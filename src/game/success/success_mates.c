@@ -1,5 +1,6 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "game/arrange/fielder_select_menu.h"
 #include "game/roster/player_code.h"
@@ -209,7 +210,7 @@ s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
     ((s32 (*)())Player_SetId)(self, b);
     memset(buf28, 0, 0x14);
     memset(bufC, 0, 0x1C);
-    if (NamePool_GetName((void *)(*(s32 *)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F4)), 0, (s32)c, buf28, bufC, &x8) >= 0) {
+    if (NamePool_GetName((void *)(*(s32 *)(((MatchState *)gMatch)->unk1A0AC + 0x9F4)), 0, (s32)c, buf28, bufC, &x8) >= 0) {
         Player_SetSavedName(self, buf28);
         Player_SetLastName(self, bufC);
         Player_SetVoiceKey(self, x8);
@@ -432,7 +433,7 @@ s32 SuccessMates_Add(s32 kind, s32 arg1) {
         ((void (*)(void *))SuccessMates_ListFreeCharacters)(&a);
         ((void (*)(void *, void *))ShortBag_GetFirst)(&b, &a);
         *(u16 *)(p + 0xe4) = *(u16 *)((void *(*)(void *))ShortBag_GetValue)(&b);
-        n = ((s32 (*)(void *, s32))NamePool_CountNames)(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9f4), 0);
+        n = ((s32 (*)(void *, s32))NamePool_CountNames)(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9f4), 0);
         x = 0;
         ((void (*)(void *, s32, s32))SuccessMates_ListFreeNames)(&c, 0, n - 1);
         if (((s32 (*)(void *))ShortBag_GetCount)(&c)) {
@@ -531,10 +532,10 @@ void Success_StartWeek(void) {
 extern "C" BOOL fn_1_226284(void);
 extern "C" void fn_1_226210(void) {
     if (fn_1_226284()) {
-        Obj226210 *p = *(Obj226210 **)(*(u8 **)(gMatch + 0x1A0AC) + 0xA00);
+        Obj226210 *p = *(Obj226210 **)(((MatchState *)gMatch)->unk1A0AC + 0xA00);
         if (p != 0) {
             delete p;
-            *(Obj226210 **)(*(u8 **)(gMatch + 0x1A0AC) + 0xA00) = 0;
+            *(Obj226210 **)(((MatchState *)gMatch)->unk1A0AC + 0xA00) = 0;
         }
     }
 }
@@ -542,7 +543,7 @@ extern "C" void fn_1_226210(void) {
 
 #pragma dont_inline reset
 BOOL fn_1_226284(void) {
-    return *(u32 *)(*(u8 **)(gMatch + 0x1A0AC) + 0xA00) != 0;
+    return *(u32 *)(((MatchState *)gMatch)->unk1A0AC + 0xA00) != 0;
 }
 
 #pragma cplusplus on

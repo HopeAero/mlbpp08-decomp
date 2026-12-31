@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -321,14 +322,6 @@ typedef struct {
     Player752DE4 player[1];            /* 0xFC, the id of each at 0x104 */
 } Team752DE4;
 typedef struct {
-    u8 pad0[0x29];
-    u8 unk29;
-    u8 pad2A[0x78 - 0x2A];
-    Team752DE4 *team;                  /* 0x78 */
-    u8 pad7C[0x19EF8 - 0x7C];
-    Team752DE4 *other;                 /* 0x19EF8 */
-} Game752DE4;
-typedef struct {
     u8 pad0[0x38];
     s32 state;                         /* 0x38 */
     u8 pad3C[0x1A04 - 0x3C];
@@ -346,8 +339,8 @@ void Celebration_WaitFiles(Self752DE4 *self) {
     if (!FileList_IsLoading(self->job)) {
         if (MatchLooks_IsAllDone(MatchLooks_Get()) && MatchLooks_IsCelebrationDone(MatchLooks_Get())) {
             if (!self->sent) {
-                Team752DE4 *team = ((Game752DE4 *)gMatch)->team;
-                Game752DE4 *game;
+                Team752DE4 *team = ((MatchState *)gMatch)->unk78;
+                MatchState *game;
                 s32 mine;
                 s32 theirs;
                 s32 i;
@@ -361,12 +354,12 @@ void Celebration_WaitFiles(Self752DE4 *self) {
                 }
                 mine = 0;
                 theirs = 0;
-                game = (Game752DE4 *)gMatch;
+                game = (MatchState *)gMatch;
                 if (game->unk29 == 0) {
-                    if (game->other == game->team) {
+                    if (game->away == game->unk78) {
                         mine = team->player[team->current.player].id;
                     }
-                    if (game->other != game->team) {
+                    if (game->away != game->unk78) {
                         theirs = team->player[team->current.player].id;
                     }
                 }
@@ -585,7 +578,7 @@ extern "C" void Celebration_Release(u8 *arg0) {
     }
     CelebrationCast_Free(arg0 + 0x1ab0);
     lbl_1_bss_259B8 = 0;
-    gMatch[0x5f] = 1;
+    ((MatchState *)gMatch)->unk5F = 1;
     fn_80044A08(Engine_GetGraphics(), 0);
 }
 #pragma cplusplus reset

@@ -1273,7 +1273,7 @@ void QuickPlayScreen_StartPlaying(u8 *arg0) {
     if (gQuickPlaySpeed != 1) {
         MiniMatch_Update();
     }
-    gMatch[0x9B] = 1;
+    ((MatchState *)gMatch)->unk9B = 1;
     s = state1438E8;
     QuickPlayScreen_SetState(arg0, &s);
 }
@@ -1335,7 +1335,7 @@ extern "C" u8 *gAtBat;
 extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
     s32 viewChanged = 0;
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
-    gMatch[0x88] = gQuickPlaySpeed == 1 ? 2 : 1;
+    ((MatchState *)gMatch)->unk88 = gQuickPlaySpeed == 1 ? 2 : 1;
     QuickPlayScreen_RefreshButtons(self);
     MiniMatch_ReadButtons();
     QuickPlayScreen_RefreshOrders(self, 0);
@@ -1418,16 +1418,16 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
             QuickPlay_CopyView();
         }
         fn_1_50E938();
-            if (gMatch[0x84] == 0xFF || ((MatchState *)gMatch)->unk59 != 0) {
-                gMatch[0x84] = 0xFF;
+            if (((MatchState *)gMatch)->unk84 == 0xFF || ((MatchState *)gMatch)->unk59 != 0) {
+                ((MatchState *)gMatch)->unk84 = 0xFF;
                 if (self->window != 0) {
-                    gMatch[0x5F] = 1;
+                    ((MatchState *)gMatch)->unk5F = 1;
                 }
                 self->timer = 10;
                 PLAY_508254(u8, 0x29) = 1;
                 PLAY_508254(s16, 0x44) = 1;
                 NEXT_STEP(self, state143918);
-            } else if (gMatch[0x84] != 0) {
+            } else if (((MatchState *)gMatch)->unk84 != 0) {
                 PLAY_508254(u8, 0x1A2) = 0;
                 PLAY_508254(u8, 0x29) = 1;
                 PLAY_508254(s16, 0x44) = 1;
@@ -1999,7 +1999,7 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
     QuickPlayScreen_RefreshOrders(self, 0);
     if (--self->wait < 0) {
         self->wait = viewSteps_5065C8[gQuickPlaySpeed];
-        if (gMatch[0x84] == 0xFF || ((MatchState *)gMatch)->unk59 != 0) {
+        if (((MatchState *)gMatch)->unk84 == 0xFF || ((MatchState *)gMatch)->unk59 != 0) {
             self->step = 4;
             if (self->callText != 0) {
                 CallText_Show(self->callText, 1);
@@ -2015,7 +2015,7 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
             }
             QuickPlayScreen_HideRunsFlip((u8 *)self);
             if (self->window != 0) {
-                gMatch[0x5F] = 1;
+                ((MatchState *)gMatch)->unk5F = 1;
                 InningBoard_Show(self->window, 1);
                 InningBoard_Refresh(self->window);
                 fn_1_A52D0((u8 *)self->window, 0);
@@ -2026,7 +2026,7 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
             if (Match_IsSuccessMode() || Match_IsLifeMode()) {
                 self->timer = 1;
             } else {
-                if (gMatch[0x1A074] != 0xFF || gMatch[0x1A084] != 0xFF) {
+                if (((MatchState *)gMatch)->unk1A074 != 0xFF || ((MatchState *)gMatch)->unk1A084 != 0xFF) {
                     self->timer = 180;
                     if (self->changeText != 0) {
                         fn_1_509E24(self->changeText, 1);
@@ -2228,7 +2228,7 @@ void QuickPlayScreen_UpdateMatchEnd(u8 *arg0) {
     }
     arg0[0x2A0] = 6;
     if (Match_IsLeagueMode() != 0) {
-        *(s32 *)(gMatch + 0x30) = lbl_1_bss_1E748;
+        ((MatchState *)gMatch)->unk30 = lbl_1_bss_1E748;
     }
     arg0[0x289] = 1;
     if (Match_IsSuccessMode() == 0 && Match_IsLifeMode() == 0) {
@@ -2250,7 +2250,7 @@ void QuickPlayScreen_GoToField(u8 *arg0) {
     Match_AssignPlayers();
     gAtBat[0x3767C] = 0;
     AtBat_SetState(7);
-    if (Match_IsLifeMode() != 0 && (*(u8 **)(gMatch + 0x19F18))[0x36] != 0xB) {
+    if (Match_IsLifeMode() != 0 && (((MatchState *)gMatch)->batter.unk10)[0x36] != 0xB) {
         AtBat_SetState(2);
     }
     if (((MatchState *)gMatch)->outs > 2) {
@@ -3213,9 +3213,9 @@ s32 QuickPlayScreen_UpdateSpeed(void *self, s32 f) {
         Sound_PlayEffect(((void *(*)(void))Engine_GetSound)(), 0x1004);
     }
     if (gQuickPlaySpeed == 1) {
-        gMatch[0x88] = 2;
+        ((MatchState *)gMatch)->unk88 = 2;
     } else {
-        gMatch[0x88] = 1;
+        ((MatchState *)gMatch)->unk88 = 1;
     }
     return r;
 }
@@ -3224,7 +3224,7 @@ s32 QuickPlayScreen_UpdateSpeed(void *self, s32 f) {
 void QuickPlayScreen_RefreshResultByStep(void *arg0) {
     switch (((u8 *)arg0)[0x2A0]) {
     case 1:
-        if (gMatch[0x84] == 0xFF) {
+        if (((MatchState *)gMatch)->unk84 == 0xFF) {
             return;
         }
         QuickPlayScreen_RefreshResult(arg0);

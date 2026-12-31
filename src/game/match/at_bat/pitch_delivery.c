@@ -98,12 +98,12 @@ void Pitch_RollDelivery(void) {
     gAtBat[0x37730] = 0;
     gAtBat[0x37731] = 0;
     if (gAtBat[0x37732] == 0) {
-        if (gAtBat[0x37711] == 1 && (s8)Player_HasGyroballTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0 && gMatch[0x19F9B] < 4) {
+        if (gAtBat[0x37711] == 1 && (s8)Player_HasGyroballTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0 && ((MatchState *)gMatch)->fielder[0].unk3 < 4) {
             gAtBat[0x37730] = 1;
             gAtBat[0x37711] = 0x1B;
         }
         if (gAtBat[0x37711] == 1 && (s8)Player_HasNaturalCutTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0) {
-            if (gMatch[0x19F9B] < 2) {
+            if (((MatchState *)gMatch)->fielder[0].unk3 < 2) {
                 gAtBat[0x37731] = Rand_TestChance(0.15f);
             } else {
                 gAtBat[0x37731] = Rand_TestChance(0.3f);
@@ -192,15 +192,15 @@ void Pitch_ScatterTarget(f32 control) {
     if (Player_HasWildTrait(PITCHER) != 0 && ((MatchState *)gMatch)->balls == 3) {
         spread += 0.75f;
     }
-    if (PITCH_F32(0x376D4) < 10.26739f && (Player_HasLowPitchTrait(PITCHER) == 0 || gMatch[0x19F9B] >= 4)) {
+    if (PITCH_F32(0x376D4) < 10.26739f && (Player_HasLowPitchTrait(PITCHER) == 0 || ((MatchState *)gMatch)->fielder[0].unk3 >= 4)) {
         spread += 0.75f;
     }
     dx = Math_GetAbsoluteFloat(PITCH_F32(0x376D0));
     dy = Math_GetAbsoluteFloat(PITCH_F32(0x376D4) - 10.26739f);
     spread += 0.1f * Math_Sqrt(Math_Square(dx) + Math_Square(dy) / (Math_Square(10.5f) + Math_Square(11.9f)));
     tired = (255.0f - PITCH_F32(0x376F8)) / 255.0f;
-    if (gMatch[0x6C8] != 0) {
-        spread += tired * (0.8f * (u32)(4 - (gMatch[0x6CF] <= 4 ? gMatch[0x6CF] : 4)));
+    if (((MatchState *)gMatch)->unk6C8 != 0) {
+        spread += tired * (0.8f * (u32)(4 - (((MatchState *)gMatch)->unk6CF <= 4 ? ((MatchState *)gMatch)->unk6CF : 4)));
     } else {
         spread += 3.0f * tired;
     }

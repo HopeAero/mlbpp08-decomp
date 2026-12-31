@@ -761,7 +761,7 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
         }
     }
     u8 *game = gMatch;
-    if ((game[0x5F] && TEAM(1)->runs > TEAM(0)->runs) || (TEAM(1)->runs > TEAM(0)->runs && (Match_IsSuccessMode() || Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) && gMatch[0x88] && gMatch[0x84] == 0xFF)) {
+    if ((game[0x5F] && TEAM(1)->runs > TEAM(0)->runs) || (TEAM(1)->runs > TEAM(0)->runs && (Match_IsSuccessMode() || Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) && ((MatchState *)gMatch)->unk88 && ((MatchState *)gMatch)->unk84 == 0xFF)) {
         if (self->innings >= ((MatchState *)gMatch)->inning) {
             u16 inning = self->innings > 10 ? self->innings - 10 : self->innings;
             s32 at = inning - 1;

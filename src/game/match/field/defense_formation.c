@@ -624,7 +624,7 @@ void Fielder_RunToShiftPlace(void) {
         distZ = Math_GetAbsoluteFloat(fielder->z - placeZ);
         step = 0.138f;
         if (FIELD_736A98[0x7584] == 2) {
-            u8 side = gMatch[0x60];
+            u8 side = ((MatchState *)gMatch)->unk60;
             if ((side == 1 && who == 5) || (side != 0 && who == 3)) {
                 step *= 2.5f;
             } else {
@@ -713,7 +713,7 @@ s32 Fielder_HasFormationChanged(s32 arg0) {
 /* Puts infield and outfield back in the normal formation at once. */
 void Defense_ResetFormation(void) {
     ((MatchState *)gMatch)->unk55 = 0;
-    gMatch[0x56] = 0;
+    ((MatchState *)gMatch)->unk56 = 0;
     Defense_PlaceFielders();
 }
 /* puts the nine fielders in their places at once */
@@ -769,7 +769,7 @@ u8 Defense_GetInfieldFormation(void) {
 
 /* Tells the formation of the outfield. */
 u8 Defense_GetOutfieldFormation(void) {
-    u8 v = gMatch[0x56];
+    u8 v = ((MatchState *)gMatch)->unk56;
     return v > 5 ? 0 : v;
 }
 
@@ -796,7 +796,7 @@ static inline void SetSlotStep(s32 step) {
 /* the buttons that change the formation; says whether it changed */
 s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
     u32 infield = ((MatchState *)gMatch)->unk55;
-    u32 outfield = gMatch[0x56];
+    u32 outfield = ((MatchState *)gMatch)->unk56;
     u32 newInfield = infield;
     u32 newOutfield = outfield;
     if (pressed & 0x10000) {
@@ -828,7 +828,7 @@ s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
     }
     if (newInfield != infield || newOutfield != outfield) {
         ((MatchState *)gMatch)->unk55 = newInfield;
-        gMatch[0x56] = newOutfield;
+        ((MatchState *)gMatch)->unk56 = newOutfield;
         if (AtBatScene_Get() != 0) {
             AtBatScene_RefreshFormation(AtBatScene_Get());
         }

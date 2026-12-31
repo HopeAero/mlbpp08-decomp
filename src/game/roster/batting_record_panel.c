@@ -1192,7 +1192,7 @@ void MilestonePanel_UpdateSlideIn(void *p) {
         arg0[0x3C] = 0;
         *(s32 *)(arg0 + 0x50) = 2;
     }
-    if (gMatch[0x22] == 1 && gGameState[0xE] != 2 && gMatch[0x4E] == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
+    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->unk4E == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
         SlideGroup_Reset(arg0 + 0x33C);
         MilestonePanel_UpdatePlace(arg0);
         *(s32 *)(arg0 + 0x50) = 4;
@@ -1214,7 +1214,7 @@ void MilestonePanel_UpdateShown(void *p) {
             }
             *(s32 *)(arg0 + 0x50) = 3;
         }
-        if (gMatch[0x22] == 1 && gGameState[0xE] != 2 && gMatch[0x4E] == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
+        if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->unk4E == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
             SlideGroup_Reset(arg0 + 0x33C);
             MilestonePanel_UpdatePlace(arg0);
             *(s32 *)(arg0 + 0x50) = 4;
@@ -1229,7 +1229,7 @@ void MilestonePanel_UpdateSlideOut(void *p) {
     if (SlideGroup_IsOver(arg0 + 0x33C) != 0) {
         *(s32 *)(arg0 + 0x50) = 0;
     }
-    if (gMatch[0x22] == 1 && gGameState[0xE] != 2 && gMatch[0x4E] == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
+    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->unk4E == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
         SlideGroup_Reset(arg0 + 0x33C);
         MilestonePanel_UpdatePlace(arg0);
         *(s32 *)(arg0 + 0x50) = 4;
@@ -1244,7 +1244,7 @@ extern "C" void MilestonePanel_UpdatePaused(void *p) {
     if (arg0[0x5C] == 0) {
         MilestonePanel_RefreshPicture(arg0);
     }
-    if (gMatch[0x22] == 0 || gMatch[0x22] == 2) {
+    if (((MatchState *)gMatch)->unk22 == 0 || ((MatchState *)gMatch)->unk22 == 2) {
         *(s32 *)(arg0 + 0x58) = 0;
         SlideGroup_Reset(arg0 + 0x33C);
         MilestonePanel_UpdatePlace(arg0);

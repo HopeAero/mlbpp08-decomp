@@ -1,5 +1,6 @@
 /* Functions from 0x001C1630 to 0x001C33B8 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -723,7 +724,7 @@ s32 SuccessMain_RunIntro(u8 *p) {
         if (*(s8 *)(p + 0x341) == 0) {
             SuccessMain_HideParts(p);
             ((s32 (*)())SuccessMain_HideAbilityPlate)(p);
-            *(s32 *)(p + 0x60) = ((s32 (*)(void *, void *, s32))SuccessCongrats_Open)(p, *(u8 **)(gMatch + 0x1A0AC) + 0x380, ((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xD));
+            *(s32 *)(p + 0x60) = ((s32 (*)(void *, void *, s32))SuccessCongrats_Open)(p, ((MatchState *)gMatch)->unk1A0AC + 0x380, ((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xD));
             p[0x341]++;
         } else if (SuccessCongrats_Get() == 0) {
             p[0x340] = 0;

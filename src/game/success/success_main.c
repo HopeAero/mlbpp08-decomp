@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -624,7 +625,7 @@ u8 lbl_1_data_46A80[68] = { 0x03, 0x3C, 0x00, 0x04, 0x03, 0x00, 0x05, 0x03, 0x00
 /* Tells where on the map a command is done. */
 s32 SuccessMain_GetCommandPlace(u8 *arg0, s32 idx) {
     u16 r = *(u16 *)&((u8 *)gSuccessCommandTable + 0x10)[(idx - 1) * 0x14];
-    if ((u32)(idx - 12) <= 9 && Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC)) == 0x36) {
+    if ((u32)(idx - 12) <= 9 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
         switch (r) {
         case 1: r = 4; break;
         case 2: r = 5; break;
@@ -1262,7 +1263,7 @@ extern "C" void SuccessMain_UpdateFigure(void *arg0) {
             return;
         }
     }
-    k = Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC)) == 0x36;
+    k = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36;
     p->tm--;
     if (p->tm <= 0) {
         p->st++;
@@ -1393,7 +1394,7 @@ extern "C" void SuccessMain_UpdateWaitingSign(void *arg0) {
                     p->spr = 0;
                 }
                 p->spr = (V *)SurfBuilder_Create(0x40);
-                k = Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC)) == 0x36;
+                k = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36;
                 Picture_Load(p->w2, 0x1049, ((s32 *)lbl_1_data_46690)[27]);
                 Pane_SetPosXY(p->w2, 160.0f, 192.0f);
                 p->w2->v10(1);
@@ -2397,7 +2398,7 @@ extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
         if (SuccessMain_IsPlaceOffered(arg0, i)) {
             s16 *pos;
             idx = i;
-            if (i == 12 && Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC)) == 0x36) {
+            if (i == 12 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
                 idx = 13;
             }
             if (idx != 0) {
@@ -2554,7 +2555,7 @@ extern "C" s32 Success_GetTeamFaceSet(void *);
 /* Starts the picture that announces the next week. */
 extern "C" void SuccessMain_StartWeekPicture(u8 *arg0) {
     arg0[0x33C] = 1;
-    if (Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC)) == 0x36) {
+    if (Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
         arg0[0x33D] = 1;
     } else {
         arg0[0x33D] = 0;

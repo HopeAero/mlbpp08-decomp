@@ -76,7 +76,7 @@ void Pitch_ReadPickoffOrder(void *arg0) {
             for (k = 1; k <= 3; k++) {
                 if ((pad & masks260868[k]) && *(gMatch + 0x20000 - 0x60c8 + k * 0x18) != 0xff) {
                     gAtBat[0x37584] = k;
-                    gMatch[0x60] = 1;
+                    ((MatchState *)gMatch)->unk60 = 1;
                     if (gAtBat[0x37584] != 0) {
                         AtBat_NotifyPitcher(6);
                     }
@@ -86,14 +86,14 @@ void Pitch_ReadPickoffOrder(void *arg0) {
     } else {
         if ((*(u32 *)(gAtBat + 0x377e4) & *(u32 *)(gAtBat + 0x377e0) & masks260868[gAtBat[0x37584]])
             & (*(u32 *)(gAtBat + 0x377ec) & *(u32 *)(gAtBat + 0x377e8))) {
-            if (gMatch[0x60] == 1) {
-                gMatch[0x60] = 0;
+            if (((MatchState *)gMatch)->unk60 == 1) {
+                ((MatchState *)gMatch)->unk60 = 0;
             }
         }
         if ((s8)Player_HasPickoffTrait(*(void **)(gMatch + 0x20000 - 0x6060))) {
-            gMatch[0x60] = 1;
-        } else if (gMatch[0x6c8] != 0) {
-            gMatch[0x60] = Rand_GetUpTo(2);
+            ((MatchState *)gMatch)->unk60 = 1;
+        } else if (((MatchState *)gMatch)->unk6C8 != 0) {
+            ((MatchState *)gMatch)->unk60 = Rand_GetUpTo(2);
         }
     }
 }
@@ -215,7 +215,7 @@ void Pitch_SelectFastball(void) {
 typedef struct P260E2C { f32 x, y; } P260E2C;
 const P260E2C lbl_1_rodata_21208[16] = { { 0,0 }, { 0,0.42f }, { 0,-0.42f }, { 0,0 }, { -0.42f,0 }, { -0.3f,0.3f }, { -0.3f,-0.3f }, { 0,0 }, { 0.42f,0 }, { 0.3f,0.3f }, { 0.3f,-0.3f }, { 0,0 }, { 0,0 }, { 0,0 }, { 0,0 }, { 0,0 } };
 static inline s32 Mode260E2C(void) {
-    if (gMatch[0x6c8] != 0) {
+    if (((MatchState *)gMatch)->unk6C8 != 0) {
         return 1;
     }
     if (gAtBat[0x377ad] == 1) {
@@ -244,7 +244,7 @@ void Pitch_MoveTarget(void) {
         return;
     }
     if (gAtBat[0x375d8] == 1) {
-        if (gMatch[0x6c8] != 0) {
+        if (((MatchState *)gMatch)->unk6C8 != 0) {
             dir = 1;
         } else {
             dir = -1;
@@ -452,7 +452,7 @@ void Pitch_UpdateWindupControls(void) {
     const f32 *c = lbl_1_rodata_211C8;
     s32 s = ((s32 (*)(void *))PitcherAnim_GetMotion)(PlateGroup_GetPitcherAnim(AtBatScene_GetPlateGroup(AtBatScene_Get())));
     s32 idx = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1;
-    if (gMatch[0x6c8] == 0 && (*(u8 **)&gGameState)[idx + 0x2b8] == 0) {
+    if (((MatchState *)gMatch)->unk6C8 == 0 && (*(u8 **)&gGameState)[idx + 0x2b8] == 0) {
         if (gAtBat[0x375d7] != 0 || gAtBat[0x37732] != 0) {
             *(f32 *)(gAtBat + 0x376d0) = ((MatchState *)gMatch)->leftBatter != 0 ? c[0xc0 / 4] : c[0xc4 / 4];
             *(f32 *)(gAtBat + 0x376d4) = c[0xc8 / 4];

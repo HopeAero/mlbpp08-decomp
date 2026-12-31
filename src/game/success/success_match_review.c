@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
@@ -754,11 +755,11 @@ void SuccessMatchReview_CopyPitcherBatting(void *arg0) {
     typedef struct { u8 a[0x10]; u8 v; } F10;
     u8 *d;
     *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = 0;
-    if (Player_GetMainPosition(lbl_1_bss_BA58) == 1 && *(u16 *)(lbl_1_bss_E820 + 4) != 0 && (*(u8 **)(gMatch + 0x1A0AC))[0x1CB] == 0) {
+    if (Player_GetMainPosition(lbl_1_bss_BA58) == 1 && *(u16 *)(lbl_1_bss_E820 + 4) != 0 && (((MatchState *)gMatch)->unk1A0AC)[0x1CB] == 0) {
         *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = 1;
     }
     if (*(s16 *)(lbl_1_bss_BA58 + 0x2D32) != 0) {
-        d = *(u8 **)(gMatch + 0x1A0AC);
+        d = ((MatchState *)gMatch)->unk1A0AC;
         d[0x194] = lbl_1_bss_E7C0[0x31];
         d[0x195] = lbl_1_bss_E7C0[0x6];
         d[0x196] = lbl_1_bss_E7C0[0x7];
@@ -868,7 +869,7 @@ void SuccessMatchReview_CheckBrokenBat(void) {
         u16 lastId;
     } StateBA58;
     StateBA58 *state;
-    u8 *p = *(u8 **)(gMatch + 0x1A0AC);
+    u8 *p = ((MatchState *)gMatch)->unk1A0AC;
     if (p[0x1A0] != 0 && !(((u32)lbl_1_bss_BA58[0x2C2D] >> 7) & 1)) {
         state = (StateBA58 *)lbl_1_bss_BA58;
         if (state->id != 1) {
@@ -923,7 +924,7 @@ u8 lbl_1_data_5A9C0[68] = {
 
 /* Adds up the plays that count toward an ability and says whether it is learned. */
 s32 SuccessMatchReview_RollAbility(void *arg0, s32 idx, u32 kind) {
-    u8 *d = *(u8 **)(gMatch + 0x1A0AC);
+    u8 *d = ((MatchState *)gMatch)->unk1A0AC;
     s32 flag = 0;
     s32 v;
     s32 n;
@@ -1487,7 +1488,7 @@ s32 SuccessMatchReview_UpdateHittingZones(void *arg0) {
 
 /* Works out how much the player impressed with his play. */
 s32 SuccessMatchReview_CalcOpinion(void *arg0) {
-    u8 *x = *(u8 **)(gMatch + 0x1A0AC);
+    u8 *x = ((MatchState *)gMatch)->unk1A0AC;
     s32 v;
     s32 f;
     s32 m;
@@ -1575,7 +1576,7 @@ void SuccessMatchReview_FillPitchingText(void) {
     if (*(s16 *)(lbl_1_bss_BA58 + 0x2D32) != 0) {
         return;
     }
-    p = *(u8 **)(gMatch + 0x1A0AC);
+    p = ((MatchState *)gMatch)->unk1A0AC;
     v = p[0x1CB];
     if (v == 0 && p[0x1CC] == 0 && p[0x1CE] == 0) {
         return;

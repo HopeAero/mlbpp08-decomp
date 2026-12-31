@@ -226,7 +226,7 @@ extern "C" void BullpenPanel_Update(u8 *arg0) {
     switch (*(s32 *)(arg0 + 0x120)) {
     case 0:
         ((VCallObjA9020 *)(arg0 + 0x40))->vf10(0);
-        side = gMatch[0x22];
+        side = ((MatchState *)gMatch)->unk22;
         if ((side == 1 && gGameState[0xE] != 2) || (side == 2 && gGameState[0xE] == 1)) {
             *(s32 *)(arg0 + 0x120) = 1;
         }
@@ -238,7 +238,7 @@ extern "C" void BullpenPanel_Update(u8 *arg0) {
         ((VCallObjA9020 *)(arg0 + 0x40))->vf10(1);
         Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x240));
         Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x248));
-        if (gMatch[0x22] == 0) {
+        if (((MatchState *)gMatch)->unk22 == 0) {
             *(s32 *)(arg0 + 0x120) = 0;
         }
         break;

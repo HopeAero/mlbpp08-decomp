@@ -479,9 +479,9 @@ void SideChangeScene_Build(Scene_2AA25C *self) {
     Math_CopyVec4_F118(&self->lookAtB, Math_SetVec4(&pos.x, 10.26739f * at.x, 0.0f, 10.26739f * at.y));
     SideChangeScene_CopyPoint(&at.x, Ballpark_GetBattingDugout(Stadium_Get()));
     Math_CopyVec4_F118(&self->lookAtA, Math_SetVec4(&pos2.x, 10.26739f * at.x, 0.0f, 10.26739f * at.y));
-    if (gMatch[0x3B3] != 0) {
+    if (((MatchState *)gMatch)->unk3B3 != 0) {
         Replay_CloseSign(Replay_Get());
-        gMatch[0x3B3] = 0;
+        ((MatchState *)gMatch)->unk3B3 = 0;
     }
     if (Match_IsSuccessMode() == 0 && ((((MatchState *)gMatch)->inning == 7 && ((MatchState *)gMatch)->bottom == 0) || (((MatchState *)gMatch)->inning == 0xE && ((MatchState *)gMatch)->bottom == 0))) {
         SideChangeCamera_StartHomeStands(self->camera);
@@ -523,7 +523,7 @@ void SideChangeScene_Build(Scene_2AA25C *self) {
     }
     self->shadows = ModelDetail_Create(self);
     ModelDetail_SetCamera(self->shadows, self->unk58);
-    gMatch[0x5F] = 0;
+    ((MatchState *)gMatch)->unk5F = 0;
     SideChangeScene_OpenBoard((u8 *)self);
     ((void (*)(void *))SideChangeScene_StartVoices)(self);
     SideChangeScene_CreateMen((u8 *)self);

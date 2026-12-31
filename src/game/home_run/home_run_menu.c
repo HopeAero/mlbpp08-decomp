@@ -208,13 +208,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -1017,8 +1017,8 @@ static inline void SetResB31A354(ResObj31A354 *self, u32 i, void *res) {
 #pragma dont_inline off
 static inline void Init3241D4(void) {
     s32 i;
-    gMatch[0x1E] = 0;
-    gMatch[0x1F] = 0;
+    ((MatchState *)gMatch)->unk1E = 0;
+    ((MatchState *)gMatch)->unk1F = 0;
     for (i = 0; i < 5; i++) {
         gMatch[0x3E + i] = 0xFF;
         gMatch[0x43 + i] = 0;
@@ -1030,8 +1030,8 @@ static inline void Init3241D4(void) {
 #pragma dont_inline off
 static inline void Init324300(void) {
     s32 i;
-    gMatch[0x1E] = 0;
-    gMatch[0x1F] = 0;
+    ((MatchState *)gMatch)->unk1E = 0;
+    ((MatchState *)gMatch)->unk1F = 0;
     for (i = 0; i < 5; i++) {
         gMatch[0x3E + i] = 0xFF;
         gMatch[0x43 + i] = 0;
@@ -1755,8 +1755,8 @@ void HomeRunMode_SetPlayer(s32 arg0, s32 arg1, void *arg2) {
         info[1] = gMatch[0xF60];
         info[3] = 0;
         Match_BuildTeamFromList(0, ents, n, info);
-        gMatch[0x6D9] = arg0;
-        gMatch[0xF75] = arg0;
+        ((MatchState *)gMatch)->teamData[0].unk1 = arg0;
+        ((MatchState *)gMatch)->teamData[1].unk1 = arg0;
     } else {
         Ent32F0E8 ents[44];
         Big32F0E8 big;
@@ -1809,8 +1809,8 @@ void HomeRunMode_SetPlayer(s32 arg0, s32 arg1, void *arg2) {
                 Player_SetRecordTeam(*(void **)((u8 *)Lineup_GetPlayerInRow((u8)i, k) + 0xC), h);
             }
         }
-        gMatch[0x6D9] = h;
-        gMatch[0xF75] = h;
+        ((MatchState *)gMatch)->teamData[0].unk1 = h;
+        ((MatchState *)gMatch)->teamData[1].unk1 = h;
     }
     *(s32 *)(gMatch + 0xF6C) = 0;
     *(s32 *)(gMatch + 0x1808) = 0;

@@ -117,7 +117,7 @@ void CpuPitch_BalanceFastballs(void) {
     u32 k;
     u8 *obj;
     obj = ((MatchState *)gMatch)->fielder[0].who;
-    type = gMatch[0x6CF];
+    type = ((MatchState *)gMatch)->unk6CF;
     home = 0;
     away = 0;
     for (i = 1; i < 13; i++) {

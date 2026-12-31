@@ -1211,11 +1211,11 @@ void Bat_MarkSwingOrBunt(void) {
     if (v == 2 || v == 0x10) {
         *((u8 *)gAtBat[0] + 0x3767A) |= 1;
         *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
-        gMatch[0x4D] = 0;
+        ((MatchState *)gMatch)->unk4D = 0;
     } else if (v == 8) {
         *((u8 *)gAtBat[0] + 0x3767A) = 4;
         *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
-        gMatch[0x4D] = 1;
+        ((MatchState *)gMatch)->unk4D = 1;
     }
 }
 
@@ -1225,7 +1225,7 @@ void Bat_MarkSwing(void) {
     if (v == 2 || v == 0x10) {
         *((u8 *)gAtBat[0] + 0x3767A) |= 1;
         *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
-        gMatch[0x4D] = 0;
+        ((MatchState *)gMatch)->unk4D = 0;
     }
 }
 
@@ -1235,7 +1235,7 @@ void Bat_MarkOffer(void) {
     if (*(s32 *)(p + 0x37654) == 1 || *(s32 *)(p + 0x37654) == 2 || *(s32 *)(p + 0x37654) == 0xF || *(s32 *)(p + 0x37654) == 0x10) {
         p[0x3767A] |= 1;
         *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
-        gMatch[0x4D] = 0;
+        ((MatchState *)gMatch)->unk4D = 0;
         return;
     }
     if (p[0x37688] == 0) {
@@ -1243,7 +1243,7 @@ void Bat_MarkOffer(void) {
     }
     p[0x3767A] = 4;
     *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
-    gMatch[0x4D] = 1;
+    ((MatchState *)gMatch)->unk4D = 1;
 }
 
 static inline s32 count_foul(void) {

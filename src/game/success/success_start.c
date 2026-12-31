@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -452,16 +453,16 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
     s32 j;
     s32 k;
     s32 l;
-    Screen_AttachNode(&p->x40, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x40, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x38 = (s32)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile((void *)p->x38, 0xBDB, 0x4000009C);
     Picture_Load(&p->x40, 0xBDB, (s32)SurfBuilder_Build((void *)p->x38, 1));
-    Screen_AttachNode(&p->x150, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x150, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x140 = (s32)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x40040550);
     Picture_Load(&p->x150, 0xBDB, (s32)SurfBuilder_Build((void *)p->x140, 1));
     ((V *)&p->x150)->v10(0);
-    Screen_AttachNode(&p->x260, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x260, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x250 = (s32)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile((void *)p->x250, 0xBDB, 0x40080C24);
     SurfBuilder_AddFromFile((void *)p->x250, 0xBDB, 0x40080C90);
@@ -470,13 +471,13 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
     Picture_Load(&p->x260, 0xBDB, (s32)SurfBuilder_Build((void *)p->x250, 1));
     Node_SetAlpha(&p->x260, 0.0f);
     ((V *)&p->x260)->v10(0);
-    Screen_AttachNode(&p->x370, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x370, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x360 = (s32)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile((void *)p->x360, 0xBDB, 0x40040694);
     SurfBuilder_AddGroup((void *)p->x360, 0xBDB, 0x40040880);
     Picture_Load(&p->x370, 0xBDB, (s32)SurfBuilder_Build((void *)p->x360, 1));
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(&p->x480[i], (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+        Screen_AttachNode(&p->x480[i], (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
         p->x470[i] = (s32)SurfBuilder_Create(0x40);
     }
     SurfBuilder_AddGroup((void *)p->x470[0], 0xBDB, 0x400C11CC);
@@ -487,13 +488,13 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
         Picture_Load(&p->x480[i], 0xBDB, (s32)SurfBuilder_Build((void *)p->x470[i], 1));
         ((V *)&p->x480[i])->v10(0);
     }
-    Screen_AttachNode(&p->x790, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x790, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x780 = (s32)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile((void *)p->x780, 0xBDB, 0x400D1AC4);
     Picture_Load(&p->x790, 0xBDB, (s32)SurfBuilder_Build((void *)p->x780, 1));
     ((V *)&p->x790)->v10(0);
     for (j = 0; j < 4; j++) {
-        Screen_AttachNode(&p->x8A0[j], (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+        Screen_AttachNode(&p->x8A0[j], (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
         p->x890[j] = (s32)SurfBuilder_Create(0x40);
     }
     SurfBuilder_AddGroup((void *)p->x890[0], 0xBDB, 0x400D1C64);
@@ -504,10 +505,10 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
         Picture_Load(&p->x8A0[k], 0xBDB, (s32)SurfBuilder_Build((void *)p->x890[k], 1));
         ((V *)&p->x8A0[k])->v10(0);
     }
-    p->xCA0 = BlinkPicture_New(p, *(u8 **)(gMatch + 0x1A0AC) + 0x380, 0xBDB, 0x400D1E8C, 0x400D1F44, 8, 0, 0.0f, 0.0f);
+    p->xCA0 = BlinkPicture_New(p, ((MatchState *)gMatch)->unk1A0AC + 0x380, 0xBDB, 0x400D1E8C, 0x400D1F44, 8, 0, 0.0f, 0.0f);
     BlinkPicture_Hide(p->xCA0);
     Pane_SetRoot(fn_1_2239F0((u8 *)p->xCA0), 1);
-    p->xCA4 = BlinkPicture_New(p, *(u8 **)(gMatch + 0x1A0AC) + 0x380, 0xBDB, 0x400D1FFC, 0x400D20B4, 8, 0, 0.0f, 0.0f);
+    p->xCA4 = BlinkPicture_New(p, ((MatchState *)gMatch)->unk1A0AC + 0x380, 0xBDB, 0x400D1FFC, 0x400D20B4, 8, 0, 0.0f, 0.0f);
     BlinkPicture_Hide(p->xCA4);
     Pane_SetRoot(fn_1_2239F0((u8 *)p->xCA4), 1);
     if (p->xEB0 != 0) {
@@ -733,7 +734,7 @@ extern "C" void SuccessStart_StepDrawFreePlaces(u8 *arg0) {
         break;
     }
     }
-    Screen_AttachNode(&p->xCB0, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->xCB0, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     Picture_Load(&p->xCB0, 0xBDB, (s32)SurfBuilder_Build((void *)p->xCA8, 1));
     if (p->xCAC != 0) {
         V *o = (V *)p->xCAC;
@@ -761,7 +762,7 @@ extern "C" void SuccessStart_StepDrawFreePlaces(u8 *arg0) {
         break;
     }
     }
-    Screen_AttachNode(&p->xDB0, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->xDB0, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     Picture_Load(&p->xDB0, 0xBDB, (s32)SurfBuilder_Build((void *)p->xCAC, 1));
     p->xEBC = 0;
     s = *(struct Unk12 *)sState5F7FC;
@@ -814,7 +815,7 @@ extern "C" void SuccessStart_StepMenu(u8 *arg0) {
             if (gSuccessFreeBatters > 0 && gSuccessFreePitchers > 0) {
                 struct Unk12 s;
                 Sound_Post(0x1001);
-                SuccessSavePort_StartQuietRead(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8), 8, *(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160), 0x2D68);
+                SuccessSavePort_StartQuietRead(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8), 8, *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x2D68);
                 s = lbl_1_data_5F810;
                 SuccessStart_SetStep((u8 *)p, &s);
             } else {
@@ -888,10 +889,10 @@ extern "C" void SuccessStart_StepCheckSave(u8 *arg0) {
         s32 x470[3]; u8 e[4]; P x480[3]; s32 x780; u8 f[0xC]; P x790; s32 x890[4]; P x8A0[4]; void *xCA0; void *xCA4; s32 xCA8, xCAC; P xCB0, xDB0; s32 xEB0, xEB4; s32 xEB8, xEBC; s32 xEC0; void *xEC4;
     } S;
     S *p = (S *)arg0;
-    if (SavePort_IsBusy(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8)) == 0) {
-        if (SavePort_GetResult(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8)) == 1) {
-            memcpy(lbl_1_bss_E7B0, *(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160), 0x10);
-            memcpy(lbl_1_bss_BA58, *(u8 **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160) + 0x10, 0x2D58);
+    if (SavePort_IsBusy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 0) {
+        if (SavePort_GetResult(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 1) {
+            memcpy(lbl_1_bss_E7B0, *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x10);
+            memcpy(lbl_1_bss_BA58, *(u8 **)(((MatchState *)gMatch)->unk1A0AC + 0x160) + 0x10, 0x2D58);
             if (lbl_1_bss_E7B0[7] != 0) {
                 fn_80010CB8(PadManager_GetMergedPad(Engine_GetPad(), 0), 1);
             } else {
@@ -905,7 +906,7 @@ extern "C" void SuccessStart_StepCheckSave(u8 *arg0) {
                 struct Unk12 s;
                 BlinkPicture_Hide(p->xCA0);
                 BlinkPicture_Hide(p->xCA4);
-                p->xEC4 = SuccessResume_Open(p, *(u8 **)(gMatch + 0x1A0AC) + 0x380);
+                p->xEC4 = SuccessResume_Open(p, ((MatchState *)gMatch)->unk1A0AC + 0x380);
                 SuccessResume_SetQuestion(p->xEC4, 2);
                 s = lbl_1_data_5F834;
                 SuccessStart_SetStep((u8 *)p, &s);
@@ -973,10 +974,10 @@ void SuccessStart_StepEraseSave(u8 *arg0) {
     struct Unk12 params;
 
     Memory_Clear(lbl_1_bss_BA58, 0x2D58);
-    memcpy(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160), lbl_1_bss_E7B0, 0x10);
-    memcpy(*(u8 **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
-    SuccessSavePort_StartWrite(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8), 8,
-               *(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160), 0x2D68);
+    memcpy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
+    memcpy(*(u8 **)(((MatchState *)gMatch)->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
+    SuccessSavePort_StartWrite(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8), 8,
+               *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x2D68);
     params = (*(struct Unk12 *)lbl_1_data_5F864);
     SuccessStart_SetStep(arg0, &params);
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "unk8003E330.h"
@@ -238,8 +239,8 @@ void Condition_SetEnergy(Unk5C15B0 *arg0, s32 arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern G5BF31C *gMatch;
-static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
+extern MatchState *gMatch;
+static inline MatchTeam *Get5BF31C(s32 i) { return &gMatch->teamData[i]; }
 
 #pragma cplusplus on
 #pragma cplusplus on

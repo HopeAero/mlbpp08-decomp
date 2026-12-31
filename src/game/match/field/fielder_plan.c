@@ -1730,7 +1730,7 @@ void Defense_GiveStealOrders(void) {
 void Defense_GivePickoffOrders(void) {
     u32 i;
     Defense_SetBallChaser(0);
-    if (gMatch[0x60] != 0) {
+    if (((MatchState *)gMatch)->unk60 != 0) {
         for (i = 0; i < 9; i++) {
             Fielder_SetOrder(i, s_popNoRunner_3B7A7C);
         }
@@ -1776,7 +1776,7 @@ void Defense_GoToDugout(void) {
         pos = *(V3B9488 *)Ballpark_GetFieldingDugout(gStadium);
         *(f32 *)(gField + (u8)i * 0x150 + 0x2FC) = pos.x;
         *(f32 *)(gField + (u8)i * 0x150 + 0x300) = pos.y;
-        if (gField[0x1DB] == 0 || ((FieldPlay *)gField)->chosen != gField[(u8)i * 0x150 + 0x2BE]) {
+        if (((FieldPlay *)gField)->unk1DB == 0 || ((FieldPlay *)gField)->chosen != gField[(u8)i * 0x150 + 0x2BE]) {
             Reset3B9488(i);
         }
     }

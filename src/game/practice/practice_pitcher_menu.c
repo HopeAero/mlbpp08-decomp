@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -291,8 +293,8 @@ static inline f32 mirrorForSide(u8 side, f32 value) {
 #pragma dont_inline reset
 
 /* The batter (0) and the runners on each base (1-3). */
-static inline BaseSlot *getBaseSlot(s32 base) {
-    return &((BaseSlotOwner *)gMatch)->slot[base];
+static inline MatchSlot *getBaseSlot(s32 base) {
+    return &((MatchState *)gMatch)->runner[base];
 }
 
 #pragma dont_inline on

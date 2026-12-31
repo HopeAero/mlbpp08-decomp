@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/field/ball.h"
@@ -150,7 +152,7 @@ void ComericaPark_Update(void *arg0) {
 
 /* Tells whether the home run just hit gets the show of Comerica Park (Detroit): its fountains. */
 s32 ComericaPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch[0xF] == 8) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 8) {
         return 5;
     }
     return 0;
@@ -209,9 +211,9 @@ extern s32 lbl_1_data_165774[];
 #pragma cplusplus on
 #pragma dont_inline off
 static inline void aim6FB730(V6FB730 *v) {
-        *(f32 *)((u8 *)gField + 0x60) = v->x / 10.26739f;
-        *(f32 *)((u8 *)gField + 0x64) = v->z / 10.26739f;
-        *(f32 *)((u8 *)gField + 0x68) = v->y / 10.26739f;
+        ((FieldPlay *)gField)->unk60 = v->x / 10.26739f;
+        ((FieldPlay *)gField)->unk64 = v->z / 10.26739f;
+        ((FieldPlay *)gField)->unk68 = v->y / 10.26739f;
 }
 /* After a home run in Comerica Park (Detroit), points the camera at its show before following the batter. */
 extern "C" void ComericaPark_StartHomeRunCamera(void *self_, s32 kind) {
@@ -225,7 +227,7 @@ extern "C" void ComericaPark_StartHomeRunCamera(void *self_, s32 kind) {
         aim6FB730(&v);
         size = 15.5f;
         far = PlayCamera_GetDistance(self + 0x40);
-        *(f32 *)((u8 *)gField + 0x6c) = 165.811f * size / far;
+        ((FieldPlay *)gField)->unk6C = 165.811f * size / far;
         *(P6FB730 *)(self + 0xfc) = *(P6FB730 *)((u8 *)lbl_1_data_165774);
     } else {
         PlayCamera_StartHomeRunTrot(self + 0x40);
@@ -249,12 +251,12 @@ void ComericaPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             v[1] = 214.4639f;
             v[2] = -1429.2024f;
             v[3] = 1.0f;
-            M2C_FIELD(gField, f32 *, 0x60) = v[0] / 10.26739f;
-            M2C_FIELD(gField, f32 *, 0x64) = v[2] / 10.26739f;
-            M2C_FIELD(gField, f32 *, 0x68) = v[1] / 10.26739f;
+            ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
+            ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
+            ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
             size = 15.5f;
             far = PlayCamera_GetDistance((u8 *)arg0 + 0x40);
-            M2C_FIELD(gField, f32 *, 0x6C) = 165.811f * size / far;
+            ((FieldPlay *)gField)->unk6C = 165.811f * size / far;
         } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
             PlayCamera_StartHomeRunThirdBase((u8 *)arg0 + 0x40);
         }

@@ -540,7 +540,7 @@ extern s32 CpuSub_PickPinchHitter(u32, u32, s32);
 
 void CpuSub_ConsiderPinchHitter(void) {
     if (hasFieldersLeft()) {
-        u32 level = (u32)gMatch[1] / 3;
+        u32 level = (u32)((MatchState *)gMatch)->unk1 / 3;
         u8 *entry = CpuSub_GetBatterEntry();
         s32 inning;
         s32 lead;
@@ -786,7 +786,7 @@ s32 CpuSub_WillBatAgain(s32 arg0) {
         return 0;
     }
     start = ((u8 *)CpuSub_GetTeam())[5];
-    end = start + 3 * (gMatch[1] - ((MatchState *)gMatch)->inning);
+    end = start + 3 * (((MatchState *)gMatch)->unk1 - ((MatchState *)gMatch)->inning);
     end += 3 - ((MatchState *)gMatch)->outs;
     if (start <= idx && idx < end) {
         return 1;
@@ -881,7 +881,7 @@ u32 CpuSub_GetBestReservePower(void) {
 s32 CpuSub_AcceptAlways_2394BC(void) { return 1; }
 
 s32 CpuSub_IsHalfInningStart_2394C4(void) {
-    return gMatch[0x1E] == 0;
+    return ((MatchState *)gMatch)->unk1E == 0;
 }
 
 s32 CpuSub_AcceptAlways_2394DC(void) { return 1; }
@@ -1017,7 +1017,7 @@ s32 CpuSub_CanHitForPitcher(void) {
 #pragma push
 #pragma inline_depth(0)
 s32 CpuSub_IsPitcherBattingInLastInning(void) {
-    if (gMatch[0x28] > ((MatchState *)gMatch)->inning) {
+    if (((MatchState *)gMatch)->unk28 > ((MatchState *)gMatch)->inning) {
         return 0;
     }
     return (*(u8 **)((u8 *)CpuSub_GetBatter() + 0xC))[0x62] == 1;

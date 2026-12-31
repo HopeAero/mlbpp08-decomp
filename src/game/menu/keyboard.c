@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -1775,7 +1776,7 @@ int League_GetKind(void) { return *(int *)fn_1_C4074(); }
 unsigned char *fn_1_CD7B4(void) {
     int a, b;
     League_GetNextMatch((int)&a, (int)&b);
-    if (a == gMatch[0x6DB]) {
+    if (a == ((MatchState *)gMatch)->teamData[0].seasonTeam) {
         return gMatch + 0x6D8;
     }
     return gMatch + 0xF74;

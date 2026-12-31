@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -1177,7 +1178,7 @@ void SuccessFaces_Show(void *arg0, s32 id, s32 a, s32 b, s32 c, s32 d) {
         break;
     }
     if (e->no == 1 || e->no == 0x36) {
-        if ((u32)Success_LoadHeroFaces(*(void **)(gMatch + 0x1A0AC)) == 1) {
+        if ((u32)Success_LoadHeroFaces((void *)((MatchState *)gMatch)->unk1A0AC) == 1) {
             ((S *)arg0)->fl |= 2;
         }
     }
@@ -1813,7 +1814,7 @@ void *SuccessStage_GetPlayerName(void *p) {
 /* Plays an event of the story. */
 void SuccessStage_PlayEvent(void *arg0, void *arg1) {
     lbl_1_bss_93EC = Player_GetMainPosition(lbl_1_bss_BA58);
-    M2C_FIELD(arg0, void **, 0x3C) = SuccessTalk_Open(*(void **)(gMatch + 0x1A0AC), arg1);
+    M2C_FIELD(arg0, void **, 0x3C) = SuccessTalk_Open((void *)((MatchState *)gMatch)->unk1A0AC, arg1);
 }
 
 /* Creates the model of the player seen while he is being made and at the end menu. */

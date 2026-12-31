@@ -1474,10 +1474,10 @@ void TeamSelectMenu_StoreTeams(Screen7606 *self) {
     if (Scr7606_vfC4(self) == 0x1A1) {
         return;
     }
-    gMatch[0x6D8] = self->team[0];
-    gMatch[0xF74] = self->team[1];
-    gGameState[0x13] = gMatch[0x6D8];
-    gGameState[0x14] = gMatch[0xF74];
+    ((MatchState *)gMatch)->teamData[0].team = self->team[0];
+    ((MatchState *)gMatch)->teamData[1].team = self->team[1];
+    gGameState[0x13] = ((MatchState *)gMatch)->teamData[0].team;
+    gGameState[0x14] = ((MatchState *)gMatch)->teamData[1].team;
     for (i = 0; i < 2; i++) {
         slot = gMatch + i * 0x89C;
         team = slot[0x6D8];

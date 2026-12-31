@@ -231,13 +231,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -519,8 +519,8 @@ s32 MatchState_Init(u8 *arg0) {
     void SoundOptions_StartMatch(void);
     s32 UniformPainter_Load(void *, s32);
     void MatchLooks_Create(u8 *);
-    gMatch[0x1A0B0] = 0;
-    *(s32 *)(gMatch + 0x30) = 0;
+    ((MatchState *)gMatch)->unk1A0B0 = 0;
+    ((MatchState *)gMatch)->unk30 = 0;
     SoundOptions_StartMatch();
     UniformPainter_Load(arg0 + 0x68, 2);
     MatchLooks_Create(arg0);
@@ -558,17 +558,17 @@ void MatchState_ResetForStart(void *arg0) {
     Match_ApplyRules();
     gMiniMatch[0x1A1] = 0;
     lbl_1_bss_1E138[0] = 1;
-    gMatch[0x3C1] = 0;
-    gMatch[0x3DB] = 0;
+    ((MatchState *)gMatch)->unk3C1 = 0;
+    ((MatchState *)gMatch)->unk3DB = 0;
     Match_SetPhase(0);
     gAtBat[0x376B3] = 0;
-    gMatch[0x88] = 0;
-    gMatch[0x89] = 0;
-    gMatch[0x8C] = 0;
+    ((MatchState *)gMatch)->unk88 = 0;
+    ((MatchState *)gMatch)->unk89 = 0;
+    ((MatchState *)gMatch)->unk8C = 0;
     ((MatchState *)gMatch)->unk3D4 = 0;
-    gMatch[0x3D5] = 0;
-    gMatch[0x3D6] = 0;
-    gMatch[0x3D7] = 0;
+    ((MatchState *)gMatch)->unk3D5 = 0;
+    ((MatchState *)gMatch)->unk3D6 = 0;
+    ((MatchState *)gMatch)->unk3D7 = 0;
     Defense_ResetFormation();
     Umpire_PlaceBeforePitch();
     if (*(u8 *)(gGameState + 0x2B8) == 0 || *(u8 *)(gGameState + 0x2B9) == 0) {
@@ -584,13 +584,13 @@ void MatchState_ResetForReturn(void *arg0) {
     ((MatchState *)gMatch)->unk3D4 = 0;
     lbl_1_bss_1E138[0] = 1;
     ((MatchState *)gMatch)->unk3D4 = 0;
-    gMatch[0x3D5] = 0;
+    ((MatchState *)gMatch)->unk3D5 = 0;
     Match_SetPhase(3);
-    gMatch[0x22] = 0;
-    gMatch[0x21] = 1;
-    gMatch[0x25] = 0;
-    *(u16 *)(gMatch + 0x34) = 0;
-    gMatch[0x88] = 0;
+    ((MatchState *)gMatch)->unk22 = 0;
+    ((MatchState *)gMatch)->unk21 = 1;
+    ((MatchState *)gMatch)->unk25 = 0;
+    ((MatchState *)gMatch)->unk34 = 0;
+    ((MatchState *)gMatch)->unk88 = 0;
     gAtBat[0x375CE] = 0;
     gAtBat[0x375D0] = 0;
     if (CommentaryTask_Get() != 0) {
@@ -851,7 +851,7 @@ void MatchState_ResetView(void) {
     s32 AtBat_PickView();
     s32 Match_IsExhibitionMode(void);
     extern u8 *gAtBat;
-    gMatch[0x21] = 1;
+    ((MatchState *)gMatch)->unk21 = 1;
     ((void (*)(void))Match_Start)();
     if (Stadium_Get()) {
         ((void (*)(void *, s32))Ballpark_UpdateScoreboard)(Stadium_Get(), 1);
@@ -863,7 +863,7 @@ void MatchState_ResetView(void) {
     if ((((s32 (*)(void))Match_IsExhibitionMode)() || Match_IsLeagueMode() || Match_IsSeasonMode()) && (u8)gGameState[0xe] == 2) {
         if (((MatchState *)gMatch)->unk3D2 != 0) {
             s32 v = 2;
-            if (gMatch[0x3d3] % 2 != 0) {
+            if (((MatchState *)gMatch)->unk3D3 % 2 != 0) {
                 v = 0;
             }
             gAtBat[0x375d8] = v;
@@ -944,7 +944,7 @@ extern "C" s32 MatchState_IsDemoOver(void *arg0) {
     if (Fade_IsRunning() != 0) {
         return 0;
     }
-    if (*(u16 *)(gMatch + 0x3D0) == 0) {
+    if (((MatchState *)gMatch)->unk3D0 == 0) {
         return 1;
     }
     if (((MatchState *)gMatch)->inning == 5 && ((MatchState *)gMatch)->bottom == 0) {
@@ -963,9 +963,9 @@ void MatchState_FinishMatch(void *arg0) {
         CommentaryTask_StopSpeech(CommentaryTask_Get());
     }
     Sound_PlayEffect(Engine_GetSound(), 0x40F);
-    *(u16 *)(gMatch + 0x36) = 4;
+    ((MatchState *)gMatch)->unk36 = 4;
     lbl_1_bss_1E138[0] = 0;
-    gMatch[0x3CA] = 0xB;
+    ((MatchState *)gMatch)->unk3CA = 0xB;
     MatchState_SetPhase(arg0, 3);
 }
 #pragma push
@@ -1242,8 +1242,8 @@ void MatchState_WaitIntro(u8 *arg0) {
             arg0[0x64] = 1;
             MatchState_GetIntroScene();
             MatchIntro_Cut();
-        } else if (M2C_FIELD(gMatch, u16 *, 0x3D0) != 0) {
-            M2C_FIELD(gMatch, u16 *, 0x3D0) -= 1;
+        } else if (((MatchState *)gMatch)->unk3D0 != 0) {
+            ((MatchState *)gMatch)->unk3D0 -= 1;
         }
     }
 }
@@ -1345,9 +1345,9 @@ extern "C" void MatchState_StartPreparation(u8 *self) {
             ((void (*)(void))RecordWatch_Open)();
         }
     }
-    gMatch[0x2c] = 0;
+    ((MatchState *)gMatch)->unk2C = 0;
     ((MatchState *)gMatch)->unk2B = 1;
-    gMatch[0x3c] = 0;
+    ((MatchState *)gMatch)->unk3C = 0;
     Match_RefreshPlace();
     Announcer_CallSituation();
     if (Injury_FindInTeams() == 1 || Injury_FindOnField() == 1) {
@@ -1383,7 +1383,7 @@ void MatchState_PrepareAtBat(u8 *arg0) {
     extern u8 AtBat_RunPreparation(void);
     extern void MatchState_SetStep(s32 *, s32);
     if (AtBat_RunPreparation() != 0) {
-        *(u16 *)(gMatch + 0x34) = 0;
+        ((MatchState *)gMatch)->unk34 = 0;
         if (((MatchState *)gMatch)->outs > 2) {
             *(s32 *)(arg0 + 0x4C) = 4;
             MatchState_SetStep((s32 *)(arg0 + 0x3A70), 2);
@@ -1466,7 +1466,7 @@ void MatchState_RunPlay(u8 *arg0) {
         lbl_1_bss_11F4C = 1;
     }
     MatchState_RunLevel((s32 *)(arg0 + 0x3a70), (s32)lbl_1_data_11FAD0, 14);
-    if (*(u32 *)(gMatch + 0x30) >= 0xFFFFFFFF) {
+    if ((u32)((MatchState *)gMatch)->unk30 >= 0xFFFFFFFF) {
         *(u32 *)(gMatch + 0x30) = 0xFFFFFFFF;
     } else {
         *(u32 *)(gMatch + 0x30) += 1;
@@ -1615,14 +1615,14 @@ s32 Replay_IsIdle(s32 arg0) {
 /* Closes a finished at-bat without a ball in play: record, injury, replay or next batter. */
 void MatchState_EndAtBat(u8 *arg0) {
     if (RecordWatch_Get() != 0) {
-        M2C_FIELD(gMatch, u16 *, 0x90) = RecordWatch_CheckPlay(RecordWatch_Get());
-        if (Match_IsSeasonMode() != 0 && M2C_FIELD(gMatch, u16 *, 0x90) != 0 && Season_AreMilestonesOff() != 0) {
-            M2C_FIELD(gMatch, u16 *, 0x90) = 0;
+        ((MatchState *)gMatch)->unk90 = RecordWatch_CheckPlay(RecordWatch_Get());
+        if (Match_IsSeasonMode() != 0 && ((MatchState *)gMatch)->unk90 != 0 && Season_AreMilestonesOff() != 0) {
+            ((MatchState *)gMatch)->unk90 = 0;
         }
     }
     Match_FinishPlay();
-    gMatch[0x3CA] = 0;
-    if (M2C_FIELD(gMatch, u16 *, 0x90) != 0) {
+    ((MatchState *)gMatch)->unk3CA = 0;
+    if (((MatchState *)gMatch)->unk90 != 0) {
         MatchState_SetLevelStep((s32 *)(arg0 + 0x3A70), 0, 0x10);
         return;
     }
@@ -1635,7 +1635,7 @@ void MatchState_EndAtBat(u8 *arg0) {
         Replay_StopRecording(Replay_Get());
         Replay_DecideToShow(Replay_Get());
     }
-    if (gMatch[0x3B3] != 0) {
+    if (((MatchState *)gMatch)->unk3B3 != 0) {
         M2C_FIELD(arg0, s32 *, 0x4C) = 0xA;
         MatchState_SetStep((s32 *)(arg0 + 0x3A70), 0xD);
         return;
@@ -1673,7 +1673,7 @@ void MatchState_StartFieldPlay(u8 *arg0)
     void PlayTask_LaunchPlay(void);
     extern u8 *gMatch;
     ((MatchState *)gMatch)->unk3C8 = 4;
-    gMatch[0x3CA] = 0;
+    ((MatchState *)gMatch)->unk3CA = 0;
     PlayTask_LaunchPlay();
     Announcer_CallSituation();
     MatchState_NextStep(arg0 + 0x3A70);
@@ -1691,8 +1691,8 @@ void MatchState_FadeInFieldPlay(u8 *arg0) {
 void MatchState_UpdateFieldPlay(u8 *arg0) {
     extern u8 *gMatch;
     extern s32 Match_CheckInningEnd(void);
-    if (gMatch[0x2C] != 0) {
-        gMatch[0x2C] = 0;
+    if (((MatchState *)gMatch)->unk2C != 0) {
+        ((MatchState *)gMatch)->unk2C = 0;
         MatchState_NextStep(arg0 + 0x3A70);
     }
     switch (Match_CheckInningEnd()) {
@@ -1713,8 +1713,8 @@ void MatchState_UpdateFieldPlay(u8 *arg0) {
         if (MatchState_IsDemoOver(arg0) != 0) {
             *(s32 *)(arg0 + 0x4C) = 0xD;
             MatchState_SetStep((s32 *)(arg0 + 0x3A70), 0xD);
-        } else if (*(u16 *)(gMatch + 0x3D0) != 0) {
-            *(u16 *)(gMatch + 0x3D0) -= 1;
+        } else if (((MatchState *)gMatch)->unk3D0 != 0) {
+            ((MatchState *)gMatch)->unk3D0 -= 1;
         }
     }
 }
@@ -1723,14 +1723,14 @@ extern u8 Match_CheckOwnPartNext(void);
 /* The play is over: checks records and the replay and covers the picture. */
 void MatchState_FadeOutFieldPlay(u8 *arg0) {
     if (RecordWatch_Get() != 0) {
-        M2C_FIELD(gMatch, u16 *, 0x90) = RecordWatch_CheckPlay(RecordWatch_Get());
-        if (Match_IsSeasonMode() != 0 && M2C_FIELD(gMatch, u16 *, 0x90) != 0 && Season_AreMilestonesOff() != 0) {
-            M2C_FIELD(gMatch, u16 *, 0x90) = 0;
+        ((MatchState *)gMatch)->unk90 = RecordWatch_CheckPlay(RecordWatch_Get());
+        if (Match_IsSeasonMode() != 0 && ((MatchState *)gMatch)->unk90 != 0 && Season_AreMilestonesOff() != 0) {
+            ((MatchState *)gMatch)->unk90 = 0;
         }
     }
     if (Replay_Get() != 0) {
         Replay_StopRecording(Replay_Get());
-        if (M2C_FIELD(gMatch, u16 *, 0x90) == 0 && Match_IsLifeMode() == 0) {
+        if (((MatchState *)gMatch)->unk90 == 0 && Match_IsLifeMode() == 0) {
             if (Match_IsSuccessMode() != 0 || Match_IsSeasonMode() != 0) {
                 if (Match_CheckOwnPartNext() == 0) {
                     Replay_DecideToShow(Replay_Get());
@@ -1740,7 +1740,7 @@ void MatchState_FadeOutFieldPlay(u8 *arg0) {
             }
         }
     }
-    if (gMatch[0x3B3] == 0) {
+    if (((MatchState *)gMatch)->unk3B3 == 0) {
         Fade_CoverWith(0xC, 0, 0, 0);
     }
     MatchState_NextStep(arg0 + 0x3A70);
@@ -1750,7 +1750,7 @@ void MatchState_EndFieldPlay(u8 *self) {
     s32 Replay_IsSignFading(void *);
     extern u8 *gAtBat;
     s32 ok = 1;
-    if (gMatch[0x3B3] != 0) {
+    if (((MatchState *)gMatch)->unk3B3 != 0) {
         if (((s32 (*)())Replay_IsSignFading)(Replay_Get())) {
             ok = 0;
         }
@@ -1760,14 +1760,14 @@ void MatchState_EndFieldPlay(u8 *self) {
     if (ok) {
         ((MatchState *)gMatch)->unk2B = 1;
         PlayTask_Close();
-        gMatch[0x3D7] = 1;
+        ((MatchState *)gMatch)->unk3D7 = 1;
         gAtBat[0x3756A] = 0;
         Match_RefreshPlace();
         Match_FinishPlay();
-        if (*(u16 *)(gMatch + 0x90) != 0) {
+        if (((MatchState *)gMatch)->unk90 != 0) {
             MatchState_SetLevelStep((s32 *)(self + 0x3A70), 0, 0x10);
-            gMatch[0x3B3] = 0;
-        } else if (gMatch[0x3B3] != 0) {
+            ((MatchState *)gMatch)->unk3B3 = 0;
+        } else if (((MatchState *)gMatch)->unk3B3 != 0) {
             *(s32 *)(self + 0x4C) = 10;
             MatchState_SetStep((s32 *)(self + 0x3A70), 0xD);
         } else if (Match_ShouldHandOver()) {
@@ -1822,8 +1822,8 @@ void MatchState_PrepareNextAtBat(u8 *arg0) {
     extern u8 AtBat_RunPreparation(void);
     extern s32 Match_CheckInningEnd(void);
     if (AtBat_RunPreparation() != 0) {
-        if (gMatch[0x61] == 0) {
-            gMatch[0x61] = 2;
+        if (((MatchState *)gMatch)->unk61 == 0) {
+            ((MatchState *)gMatch)->unk61 = 2;
         }
         switch (Match_CheckInningEnd()) {
         case 0:
@@ -1852,7 +1852,7 @@ void MatchState_WaitInningEnd(u8 *arg0) {
             Replay_StopRecording(Replay_Get());
             Replay_DecideToShow(Replay_Get());
         }
-        if (gMatch[0x3B3] == 0) {
+        if (((MatchState *)gMatch)->unk3B3 == 0) {
             Fade_CoverWith(0xc, 0, 0, 0);
         }
         MatchState_NextStep(arg0 + 0x3A70);
@@ -1863,7 +1863,7 @@ void MatchState_WaitInningEnd(u8 *arg0) {
 void MatchState_EndHalfInning(u8 *arg0) {
     s32 Replay_IsSignFading(void *);
     s32 ok = 1;
-    if (gMatch[0x3B3] != 0) {
+    if (((MatchState *)gMatch)->unk3B3 != 0) {
         if (Replay_IsSignFading(Replay_Get()) != 0) {
             ok = 0;
         }
@@ -1875,7 +1875,7 @@ void MatchState_EndHalfInning(u8 *arg0) {
     if (ok != 0) {
         AtBat_CloseScene();
         PlayTask_Close();
-        if (gMatch[0x3B3] != 0) {
+        if (((MatchState *)gMatch)->unk3B3 != 0) {
             *(s32 *)(arg0 + 0x4C) = 0xA;
             MatchState_SetStep((s32 *)(arg0 + 0x3A70), 0xD);
         } else {
@@ -1941,7 +1941,7 @@ void MatchState_RunSideChange(u8 *arg0) {
 
 /* Marks the start of the change of sides. */
 void MatchState_StartSideChange(u8 *arg0) {
-    gMatch[0x3D7] = 1;
+    ((MatchState *)gMatch)->unk3D7 = 1;
     if (((MatchState *)gMatch)->unk3D4 != 0) {
         ((MatchState *)gMatch)->unk3C8 = 0xF;
     }
@@ -1965,8 +1965,8 @@ void MatchState_WaitSideChangeScene(u8 *arg0) {
         SideChangeScene_Close();
         Stadium_Get();
         Ballpark_EndSideChange();
-        *(u16 *)(gMatch + 0x34) = 0;
-        gMatch[0x3CA] = 0;
+        ((MatchState *)gMatch)->unk34 = 0;
+        ((MatchState *)gMatch)->unk3CA = 0;
         MatchState_NextStep(arg0 + 0x3A70);
     } else if (((MatchState *)gMatch)->unk3D2 != 0) {
         if (MatchState_IsDemoOver(arg0) != 0) {
@@ -1975,8 +1975,8 @@ void MatchState_WaitSideChangeScene(u8 *arg0) {
             Ballpark_EndSideChange();
             *(s32 *)(arg0 + 0x4C) = 0xD;
             MatchState_SetStep((s32 *)(arg0 + 0x3A70), 6);
-        } else if (*(u16 *)(gMatch + 0x3D0) != 0) {
-            *(u16 *)(gMatch + 0x3D0) -= 1;
+        } else if (((MatchState *)gMatch)->unk3D0 != 0) {
+            ((MatchState *)gMatch)->unk3D0 -= 1;
         }
     }
 }
@@ -2016,7 +2016,7 @@ void MatchState_EndSideChange(u8 *arg0) {
     if (n <= 0) {
         if (((MatchState *)gMatch)->unk3C8 == 0x10) {
             if (fn_1_2B87F4() != 0) {
-                gMatch[0x21] = 0;
+                ((MatchState *)gMatch)->unk21 = 0;
                 *(s32 *)(arg0 + 0x4C) = 6;
                 MatchState_SetStep((s32 *)(arg0 + 0x3A70), 6);
             } else {
@@ -2091,9 +2091,9 @@ void MatchState_StartMatchEnd(u8 *arg0) {
     extern u8 *gMatch;
     extern const f32 lbl_1_rodata_25EE8[];
     Sound_PlayEffect(Engine_GetSound(), 0x20D5);
-    gMatch[0x3D7] = 1;
+    ((MatchState *)gMatch)->unk3D7 = 1;
     *(s32 *)(arg0 + 0x44) = 0x3C;
-    gMatch[0x5F] = 1;
+    ((MatchState *)gMatch)->unk5F = 1;
     if (Fade_GetOpacity() != (*(const f32 *)lbl_1_rodata_25EE8)) {
         Fade_CoverWith(0xc, 0, 0, 0);
     }
@@ -2247,7 +2247,7 @@ void MatchState_RunInjury(u8 *arg0) {
 void MatchState_StartInjury(u8 *arg0) {
     extern u8 *gMatch;
     extern void MatchState_NextStep(void *);
-    gMatch[0x3CB] = 0;
+    ((MatchState *)gMatch)->unk3CB = 0;
     MatchState_NextStep(arg0 + 0x3A70);
 }
 
@@ -2271,7 +2271,7 @@ void MatchState_OpenInjuryScene(u8 *arg0) {
     extern void InjuryScene_Open(void *, s32);
     AtBat_CloseScene();
     PlayTask_Close();
-    gMatch[0x2C] = 0;
+    ((MatchState *)gMatch)->unk2C = 0;
     Match_RefreshPlace();
     lbl_1_bss_1E138[0] = 1;
     InjuryScene_Open(arg0, 0);
@@ -2319,9 +2319,9 @@ void MatchState_CloseInjuryScene(u8 *arg0) {
     ((MatchState *)gMatch)->unk2B = 1;
     PlayTask_Close();
     InjuryScene_Close();
-    gMatch[0x3D7] = 1;
+    ((MatchState *)gMatch)->unk3D7 = 1;
     gAtBat[0x3756A] = 0;
-    gMatch[0x3CB] = 1;
+    ((MatchState *)gMatch)->unk3CB = 1;
     MatchState_NextStep(arg0 + 0x3A70);
 }
 
@@ -2329,17 +2329,17 @@ void MatchState_CloseInjuryScene(u8 *arg0) {
 void MatchState_EndInjury(u8 *arg0) {
     extern u8 *gMatch;
     extern u8 *gAtBat;
-    if (gMatch[0x3CB] == 1) {
-        gMatch[0x56] = 0;
+    if (((MatchState *)gMatch)->unk3CB == 1) {
+        ((MatchState *)gMatch)->unk56 = 0;
         ((MatchState *)gMatch)->unk55 = 0;
         gAtBat[0x3767C] = 0;
         if (Injury_FindOnField() == 1) {
-            gMatch[0x22] = 0;
+            ((MatchState *)gMatch)->unk22 = 0;
             if (gAtBat[0x37568] != 0) {
                 gAtBat[0x37568] = 7;
             }
             if (fn_1_2B87F4() != 0) {
-                gMatch[0x21] = 0;
+                ((MatchState *)gMatch)->unk21 = 0;
                 *(s32 *)(arg0 + 0x4C) = 6;
                 MatchState_SetStep((s32 *)(arg0 + 0x3A70), 8);
             } else {
@@ -2347,7 +2347,7 @@ void MatchState_EndInjury(u8 *arg0) {
                 MatchState_SetStep((s32 *)(arg0 + 0x3A70), 8);
             }
         } else {
-            gMatch[0x22] = 0;
+            ((MatchState *)gMatch)->unk22 = 0;
             if (gAtBat[0x37568] != 0 && gAtBat[0x37568] != 0x1A && gAtBat[0x37568] != 0x25) {
                 gAtBat[0x37568] = 7;
             }
@@ -2485,10 +2485,10 @@ void MatchState_RunPause(u8 *arg0) {
 
 /* Opens the pause menu, or goes straight to the changes the machine or an injury asked for. */
 void MatchState_OpenPauseMenu(u8 *arg0) {
-    gMatch[0x25] = 0;
-    if (gMatch[0x22] == 3) {
+    ((MatchState *)gMatch)->unk25 = 0;
+    if (((MatchState *)gMatch)->unk22 == 3) {
         MatchState_SetStep((s32 *)(arg0 + 0x3a70), 3);
-    } else if (gMatch[0x4e] == 0) {
+    } else if (((MatchState *)gMatch)->unk4E == 0) {
         *(void **)(arg0 + 0x54) = PauseMenu_New(arg0, Engine_GetRootNode());
         MatchState_NextStep(arg0 + 0x3a70);
     } else {
@@ -2505,30 +2505,30 @@ extern "C" void MatchState_UpdatePause(u8 *self) {
     V2F4750 *x;
     s32 done;
 
-    if (gMatch[0x21] != 0) {
+    if (((MatchState *)gMatch)->unk21 != 0) {
         return;
     }
-    if (gMatch[0x22] == 0) {
+    if (((MatchState *)gMatch)->unk22 == 0) {
         ((void (*)(void))Match_ResumeFromPause)();
         *(s32 *)(self + 0x44) = 10;
         MatchState_SetStep((s32 *)(self + 0x3a70), 2);
-    } else if (gMatch[0x24] != 0) {
+    } else if (((MatchState *)gMatch)->unk24 != 0) {
         MatchState_SetStep((s32 *)(self + 0x3a70), 3);
         return;
     }
     if (((s32 (*)(void))fn_1_74FF0C)() != 0) {
         if (((s32 (*)(s32))Input_GetControllerType)(0) == 3) {
             if (((s32 (*)(s32))Input_IsMinusPressed)(0) != 0) {
-                gMatch[0x25] ^= 1;
+                ((MatchState *)gMatch)->unk25 ^= 1;
             }
         } else if (((s32 (*)(s32))Input_IsDeletePressed)(0) != 0) {
-            gMatch[0x25] ^= 1;
+            ((MatchState *)gMatch)->unk25 ^= 1;
         }
     }
     if ((u8)Player_GetBattingSide((void *)((MatchState *)gMatch)->batter.who) != 2) {
         return;
     }
-    if (gMatch[0x4e] != 0) {
+    if (((MatchState *)gMatch)->unk4E != 0) {
         return;
     }
     done = 0;
@@ -2591,13 +2591,13 @@ void MatchState_FadeOutPause(u8 *arg0) {
 /* With the picture covered, goes to the replay that was chosen or prepares a screen. */
 void MatchState_WaitPauseFade(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
-        if (gMatch[0x24] == 3 || gMatch[0x24] == 4) {
+        if (((MatchState *)gMatch)->unk24 == 3 || ((MatchState *)gMatch)->unk24 == 4) {
             PauseMenu_Close(*(void **)(arg0 + 0x54));
             *(s32 *)(arg0 + 0x4C) = 9;
             MatchState_SetStep((s32 *)(arg0 + 0x3A70), 0x19);
         } else {
             ((MatchState *)gMatch)->unk3C8 = 9;
-            gMatch[0x3CA] = 0;
+            ((MatchState *)gMatch)->unk3CA = 0;
             lbl_1_bss_1E138[0] = 1;
             *(s32 *)(arg0 + 0x44) = 1;
             MatchState_NextStep(arg0 + 0x3A70);
@@ -2627,7 +2627,7 @@ void MatchState_ClosePauseViews(u8 *arg0) {
 #pragma dont_inline on
 /* Leaves the match if the player quit; otherwise goes to the chosen screen. */
 void MatchState_ChoosePauseExit(u8 *arg0) {
-    if (gMatch[0x24] == 2 && arg0[0x58] == 0) {
+    if (((MatchState *)gMatch)->unk24 == 2 && arg0[0x58] == 0) {
         PauseMenu_Close(*(void **)(arg0 + 0x54));
         MatchState_SetStep((s32 *)(arg0 + 0x3A70), 0x18);
     } else {
@@ -2670,7 +2670,7 @@ extern "C" void MatchState_LeavePauseToScreen(u8 *arg0) {
             }
             PauseMenu_Close(*(void **)(arg0 + 0x54));
         }
-        if (gMatch[0x22] == 3) {
+        if (((MatchState *)gMatch)->unk22 == 3) {
             Scene_RequestChange(Scene_GetManager(), 0x14);
             Match_PrepareMenuData();
         }
@@ -2896,7 +2896,7 @@ void MatchState_StartForcedChange(u8 *arg0)
 {
     if (Fade_IsRunning() == 0) {
         ((MatchState *)gMatch)->unk3C8 = 0x10;
-        gMatch[0x3CA] = 0;
+        ((MatchState *)gMatch)->unk3CA = 0;
         lbl_1_bss_1E138[0] = 1;
         *(s32 *)(arg0 + 0x44) = 1;
         *(s32 *)(arg0 + 0x54) = 0;
@@ -2922,7 +2922,7 @@ void MatchState_ApplyMachineChange(u8 *arg0)
     extern u8 *gMatch;
     extern void CpuSub_ApplyChanges(void);
     if (Fade_IsRunning() == 0) {
-        if (gMatch[0x4E] != 0) {
+        if (((MatchState *)gMatch)->unk4E != 0) {
             CpuSub_ApplyChanges();
         }
         AtBat_CloseScene();
@@ -3084,7 +3084,7 @@ void MatchState_EndReplay(u8 *self) {
     extern u8 *gAtBat;
     s32 Replay_GetReason(char *arg0);
     if (*(s32 *)(self + 0x44) <= 0) {
-        if (gMatch[0x24] != 3 && gMatch[0x24] != 4) {
+        if (((MatchState *)gMatch)->unk24 != 3 && ((MatchState *)gMatch)->unk24 != 4) {
             if (((s32 (*)(void))Match_CheckInningEnd)() == 1) {
                 *(s32 *)(self + 0x4c) = 4;
                 MatchState_SetStep((s32 *)(self + 0x3a70), 4);
@@ -3100,8 +3100,8 @@ void MatchState_EndReplay(u8 *self) {
                 MatchState_SetStep((s32 *)(self + 0x3a70), 4);
             }
         } else {
-            gMatch[0x22] = gMatch[0x24] - 2;
-            gMatch[0x24] = 0;
+            ((MatchState *)gMatch)->unk22 = ((MatchState *)gMatch)->unk24 - 2;
+            ((MatchState *)gMatch)->unk24 = 0;
             *(u8 *)(*(u8 **)&gAtBat + 0x37568) = 7;
             *(s32 *)(self + 0x4c) = 1;
             {
@@ -3222,7 +3222,7 @@ void MatchState_EndInningForHandOver(u8 *arg0) {
         Match_EndBatterTurn();
         QuickPlay_EndHalfInning();
         AtBat_ResetPitcherSide();
-        if (((MatchState *)gMatch)->inning == 1 && ((((MatchState *)gMatch)->bottom == 0 && gMatch[0x9C] == 0) || (((MatchState *)gMatch)->bottom != 0 && gMatch[0x9D] == 0))) {
+        if (((MatchState *)gMatch)->inning == 1 && ((((MatchState *)gMatch)->bottom == 0 && ((MatchState *)gMatch)->unk9C == 0) || (((MatchState *)gMatch)->bottom != 0 && ((MatchState *)gMatch)->unk9D == 0))) {
             AtBat_SetUpStartingPitcher();
             AtBat_RegisterPitcher();
         } else if (((MatchState *)gMatch)->inning >= 2) {
@@ -3287,7 +3287,7 @@ void MatchState_WaitHandOverFade(u8 *arg0)
         if (CommentaryTask_Get() != 0) {
             CommentaryTask_AskReset(CommentaryTask_Get());
         }
-        gMatch[0x5D] = 0;
+        ((MatchState *)gMatch)->unk5D = 0;
         *(s32 *)(arg0 + 0x44) = 1;
         ((MatchState *)gMatch)->unk3C8 = 0xD;
         MatchState_NextStep(arg0 + 0x3A70);

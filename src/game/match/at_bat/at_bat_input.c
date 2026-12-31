@@ -1182,7 +1182,7 @@ extern "C" void Input_ReadAtBat(void) {
         high0 = ((MatchState *)gMatch)->cpuRuns == 1;
         all1 = ((MatchState *)gMatch)->unk6C5 != 0;
         all0 = ((MatchState *)gMatch)->unk6C4 != 0;
-        part1 = gMatch[0x6C8] == 1;
+        part1 = ((MatchState *)gMatch)->unk6C8 == 1;
         high1 = ((MatchState *)gMatch)->unk6CE == 1;
         s32 i;
         if (all0) {
@@ -1312,7 +1312,7 @@ void SuccessMatch_MarkOwnCharge(u8 *arg0, s32 arg1) {
     if (Match_IsSuccessMode() != 0) {
         if (arg1 == 0) {
             arg0[6] = 0;
-        } else if (((MatchState *)gMatch)->fielder[1].player == *(u16 *)(gMatch + 0x1A0C8)) {
+        } else if (((MatchState *)gMatch)->fielder[1].player == ((MatchState *)gMatch)->unk1A0C8) {
             arg0[6] = arg1;
         }
     }

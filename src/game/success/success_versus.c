@@ -692,7 +692,7 @@ s32 fn_1_21CE10(void) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        u8 id = (*(u8 **)(gMatch + 0x19F18) + i)[0x42];
+        u8 id = (((MatchState *)gMatch)->batter.unk10 + i)[0x42];
         if (id == 0x8D) {
             return count;
         }

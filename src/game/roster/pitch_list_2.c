@@ -160,7 +160,7 @@ void PitchName_Refresh(NameLabel_8930C *self) {
     s32 pitch;
     u16 u;
     Surf_SetQuadCount(self->quads, 0);
-    if (*(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF) != 1 && gMatch[0x21] == 0) {
+    if (*(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF) != 1 && ((MatchState *)gMatch)->unk21 == 0) {
         if (*(s32 *)(gAtBat + 0x377F8) & 0xF800) {
             return;
         }

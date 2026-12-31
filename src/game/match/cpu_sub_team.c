@@ -695,7 +695,7 @@ void CpuSub_PickWarmUps(void) {
         }
     }
     if (canChooseReliever()) {
-        u32 level = (u32)gMatch[1] / 3;
+        u32 level = (u32)((MatchState *)gMatch)->unk1 / 3;
         u8 *team = (u8 *)CpuSub_GetTeam();
         u8 *info = (u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetEntryAtPosition(1));
         s32 inning = ((MatchState *)gMatch)->inning;
@@ -707,7 +707,7 @@ void CpuSub_PickWarmUps(void) {
         const ReliefRule *rule;
 
         stat0B = (*(u8 **)(info + 0x18))[0xB];
-        stat1F = gMatch[0x1F];
+        stat1F = ((MatchState *)gMatch)->unk1F;
         stat04 = *(u16 *)(*(u8 **)(info + 0x18) + 4);
         for (rule = sReliefRules[level]; rule->positions != 0; rule++) {
             if ((rule->positions & (1 << team[0x887])) == 0) {
@@ -925,7 +925,7 @@ static inline s32 ratingSwapGain(s32 aa, s32 ab, s32 ba, s32 bb) {
 }
 
 int CpuSub_IsHalfInningStart(void) {
-    return gMatch[0x1E] == 0;
+    return ((MatchState *)gMatch)->unk1E == 0;
 }
 
 int CpuSub_AcceptAlways_237C38(void) { return 1; }

@@ -1522,7 +1522,7 @@ void Fielder_PlayCatchMotion(s32 player, s32 mode, s32 arg2) {
             catchAction368D38[1] = 0x53;
             catchAction368D38[2] = 0x53;
         } else if ((u32)mode == 1 && ((CATCH_PLAYER(u16, 0x3A8) != 0xFFFF && CATCH_PLAYER(f32, 0x3B4) < 0.3f &&
-            M2C_FIELD(gField, u8 *, 0x1FE) < CATCH_PLAYER(u16, 0x3BA)) || Fielder_IsInLowBounceStretch(player))) {
+            ((FieldPlay *)gField)->unk1FE < CATCH_PLAYER(u16, 0x3BA)) || Fielder_IsInLowBounceStretch(player))) {
             catchAction368D38[0] = 0x54;
             catchAction368D38[1] = 0x54;
             catchAction368D38[2] = 0x54;
@@ -1533,7 +1533,7 @@ void Fielder_PlayCatchMotion(s32 player, s32 mode, s32 arg2) {
             catchAction368D38[1] = 0x4D;
             catchAction368D38[2] = 0x4D;
         } else if ((u32)mode == 1 && ((CATCH_PLAYER(u16, 0x3A8) != 0xFFFF && CATCH_PLAYER(f32, 0x3B4) >= 0.3f &&
-            M2C_FIELD(gField, u8 *, 0x1FE) < CATCH_PLAYER(u16, 0x3BA)) || Fielder_IsInBounceStretch(player))) {
+            ((FieldPlay *)gField)->unk1FE < CATCH_PLAYER(u16, 0x3BA)) || Fielder_IsInBounceStretch(player))) {
             catchAction368D38[0] = 0x51;
             catchAction368D38[1] = 0x51;
             catchAction368D38[2] = 0x51;

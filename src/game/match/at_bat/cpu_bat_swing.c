@@ -497,7 +497,7 @@ s32 CpuBat_CalcSwingTimer(void) {
     } else if (speed > 145.0f) {
         result += Random_GetRange(0, 2);
     }
-    spread = sSpread[gMatch[0x6D0]];
+    spread = sSpread[((MatchState *)gMatch)->unk6D0];
     return result + (spread - Random_GetRange(0, spread * 2 + 1));
 }
 #pragma opt_lifetimes reset
@@ -547,7 +547,7 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     s32 lead;
     f32 near;
     f32 limit;
-    level = gMatch[0x6D0];
+    level = ((MatchState *)gMatch)->unk6D0;
     batter = *(Batter265B64 **)(gMatch + 0x19F10);
     strikes = ((MatchState *)gMatch)->balls;
     balls = ((MatchState *)gMatch)->strikes;
@@ -564,8 +564,8 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     limit += 0.0039999997f * ((lead > -5 ? (lead < 5 ? lead : 5) : -5) + 5);
     limit += 0.0026666666f * batter->patience;
     limit += 0.04f * ((s8)Traits_GetPatience(batter->record) + 1);
-    if (((MatchState *)gMatch)->inning <= gMatch[1]) {
-        limit += 0.04f * ((MatchState *)gMatch)->inning / gMatch[1];
+    if (((MatchState *)gMatch)->inning <= ((MatchState *)gMatch)->unk1) {
+        limit += 0.04f * ((MatchState *)gMatch)->inning / ((MatchState *)gMatch)->unk1;
     } else {
         limit += 0.04f;
     }

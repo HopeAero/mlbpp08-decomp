@@ -1,5 +1,6 @@
 /* Functions from 0x00233AFC to 0x002351D8 of ovl_main. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -800,7 +801,7 @@ void Announcer_PlayFireworks(s32 arg0) {
 
 void Announcer_CallHitSign(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    if (gField[0xE8] == 0) {
+    if (((FieldPlay *)gField)->unkE8 == 0) {
         Announcer_Play(arg0, 0x806);
     } else {
         Announcer_Play(arg0, 0x80C);

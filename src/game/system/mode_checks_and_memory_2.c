@@ -622,8 +622,8 @@ f32 Rand_AroundZero(f32 x) {
 
 /* Moves on the random number the match keeps for itself. */
 s32 Rand_StepMatchSeed(void) {
-    *(s32 *)(gMatch + 0x1A0A8) = *(s32 *)(gMatch + 0x1A0A8) + gFrameCount + *(s32 *)(gMatch + 0x1A0A8) / 4 + 1;
-    return *(s32 *)(gMatch + 0x1A0A8);
+    ((MatchState *)gMatch)->unk1A0A8 = ((MatchState *)gMatch)->unk1A0A8 + gFrameCount + ((MatchState *)gMatch)->unk1A0A8 / 4 + 1;
+    return ((MatchState *)gMatch)->unk1A0A8;
 }
 
 /* Gives a random number from 0 to n with the match's own number, for things that do not change the game. */
@@ -634,10 +634,10 @@ s32 Rand_RangeFromMatch(s32 arg0) {
         return 0;
     }
     {
-        s32 seed = *(s32 *)(gMatch + 0x1A0A8);
-        *(s32 *)(gMatch + 0x1A0A8) = seed + gFrameCount + seed / 4 + 1;
+        s32 seed = ((MatchState *)gMatch)->unk1A0A8;
+        ((MatchState *)gMatch)->unk1A0A8 = seed + gFrameCount + seed / 4 + 1;
     }
-    r = *(s32 *)(gMatch + 0x1A0A8) % n;
+    r = ((MatchState *)gMatch)->unk1A0A8 % n;
     if ((arg0 > 0 && r < 0) || (arg0 < 0 && r > 0)) {
         r = r - (r << 1);
     }
@@ -983,18 +983,18 @@ s32 Match_CountsForStats(void) {
 #pragma opt_propagation reset
 /* Tells whether quick play is running with its screen. */
 int QuickPlay_IsShown(void) {
-    return gMatch[0x88] == 1;
+    return ((MatchState *)gMatch)->unk88 == 1;
 }
 
 /* Tells whether quick play is running with no announcer. */
 s32 QuickPlay_IsSilent(void) {
-    return gMatch[0x88] == 2;
+    return ((MatchState *)gMatch)->unk88 == 2;
 }
 
 /* Tells whether the match is being worked out by quick play, without the field. */
 s32 QuickPlay_IsActive(void) {
     s32 ret = 1;
-    u8 t = gMatch[0x88];
+    u8 t = ((MatchState *)gMatch)->unk88;
     if (t != 1 && t != 2) {
         ret = 0;
     }

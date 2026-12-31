@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -1062,8 +1063,8 @@ extern "C" void BatterPanel_SetFromQuickPlay(void *self) {
         if (now == 0) {
             return;
         }
-        form = (*(u8 **)(gMatch + 0x19F18))[0x37];
-        if ((*(u8 **)(gMatch + 0x19F18))[0x37] == 0) {
+        form = (((MatchState *)gMatch)->batter.unk10)[0x37];
+        if ((((MatchState *)gMatch)->batter.unk10)[0x37] == 0) {
             form = now->order[now->pitcher].form;
         }
         slot = now->pitcher;

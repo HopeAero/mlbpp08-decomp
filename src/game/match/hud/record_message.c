@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -576,7 +577,7 @@ extern "C" void RecordMessage_Write(u8 *self)
     s32 j;
     s32 n;
 
-    switch (*(u16 *)(gMatch + 0x90)) {
+    switch (((MatchState *)gMatch)->unk90) {
     case 1:
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
@@ -611,28 +612,28 @@ extern "C" void RecordMessage_Write(u8 *self)
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
         RecordMessage_AddText(self, msgReachedThe);
-        RecordMessage_AddNumber(self, *(u16 *)(gMatch + 0x92));
+        RecordMessage_AddNumber(self, ((MatchState *)gMatch)->unk92);
         RecordMessage_AddText(self, msgThStrikeoutOfHisCareer);
         break;
     case 8:
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
         RecordMessage_AddText(self, msgReachedThe);
-        RecordMessage_AddNumber(self, *(u16 *)(gMatch + 0x92));
+        RecordMessage_AddNumber(self, ((MatchState *)gMatch)->unk92);
         RecordMessage_AddText(self, msgThRbiOfHisCareer);
         break;
     case 9:
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
         RecordMessage_AddText(self, msgReachedThe);
-        RecordMessage_AddNumber(self, *(u16 *)(gMatch + 0x92));
+        RecordMessage_AddNumber(self, ((MatchState *)gMatch)->unk92);
         RecordMessage_AddText(self, msgThHomeRunOfHisCareer);
         break;
     case 10:
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
         RecordMessage_AddText(self, msgReachedThe);
-        RecordMessage_AddNumber(self, *(u16 *)(gMatch + 0x92));
+        RecordMessage_AddNumber(self, ((MatchState *)gMatch)->unk92);
         RecordMessage_AddText(self, msgThHitOfHisCareer);
         break;
     case 11:
@@ -764,7 +765,7 @@ extern "C" void RecordMessage_Write(u8 *self)
         RecordMessage_AddText(self, msgHomeRunsInACareerHasBeenBroken);
         break;
     }
-    if ((u32)(*(u16 *)(gMatch + 0x90) - 0xB) <= 0x1F) {
+    if ((u32)(((MatchState *)gMatch)->unk90 - 0xB) <= 0x1F) {
         RecordMessage_AddText(self, msgBy);
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgPeriod);

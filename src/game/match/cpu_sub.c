@@ -319,7 +319,7 @@ void CpuSub_PickPitcher(void) {
         CpuSub_RearrangeDefence();
     }
     if (hasPitchersLeft()) {
-        u32 level = (u32)gMatch[1] / 3;
+        u32 level = (u32)((MatchState *)gMatch)->unk1 / 3;
         u8 *team = (u8 *)CpuSub_GetTeam();
         u8 *info = (u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetEntryAtPosition(1));
         s32 inning = ((MatchState *)gMatch)->inning;
@@ -331,7 +331,7 @@ void CpuSub_PickPitcher(void) {
 
         Bases_GetMask();
         stat0B = (*(u8 **)(info + 0x18))[0xB];
-        stat1F = gMatch[0x1F];
+        stat1F = ((MatchState *)gMatch)->unk1F;
         stat04 = *(u16 *)(*(u8 **)(info + 0x18) + 4);
         for (rule = sPitcherChangeRules[level]; rule->positions != 0; rule++) {
             if ((rule->positions & (1 << team[0x887])) == 0) {
@@ -574,7 +574,7 @@ s32 CpuSub_IsPitcherOverworked(void *arg) {
 s32 CpuSub_AcceptAlways_23A328(void) { return 1; }
 
 s32 CpuSub_IsHalfInningStart_23A330(void) {
-    return gMatch[0x1E] == 0;
+    return ((MatchState *)gMatch)->unk1E == 0;
 }
 
 s32 CpuSub_AcceptAlways_23A348(void) { return 1; }

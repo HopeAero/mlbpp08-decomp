@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -966,7 +967,7 @@ s32 League_IsOpeningMatch(void) {
 }
 
 u8 League_GetHeadToHeadGameNumber(void) {
-    return League_CountHeadToHeadGames(gMatch[0x6DB], gMatch[0xF77]) + 1;
+    return League_CountHeadToHeadGames(((MatchState *)gMatch)->teamData[0].seasonTeam, ((MatchState *)gMatch)->teamData[1].seasonTeam) + 1;
 }
 
 s32 League_GetSeriesGameNumber(s32 arg0, s32 arg1) {

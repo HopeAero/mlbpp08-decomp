@@ -169,13 +169,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -959,8 +959,8 @@ extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 #pragma dont_inline off
 static inline void Init3241D4(void) {
     s32 i;
-    gMatch[0x1E] = 0;
-    gMatch[0x1F] = 0;
+    ((MatchState *)gMatch)->unk1E = 0;
+    ((MatchState *)gMatch)->unk1F = 0;
     for (i = 0; i < 5; i++) {
         gMatch[0x3E + i] = 0xFF;
         gMatch[0x43 + i] = 0;
@@ -972,8 +972,8 @@ static inline void Init3241D4(void) {
 #pragma dont_inline off
 static inline void Init324300(void) {
     s32 i;
-    gMatch[0x1E] = 0;
-    gMatch[0x1F] = 0;
+    ((MatchState *)gMatch)->unk1E = 0;
+    ((MatchState *)gMatch)->unk1F = 0;
     for (i = 0; i < 5; i++) {
         gMatch[0x3E + i] = 0xFF;
         gMatch[0x43 + i] = 0;
@@ -1284,7 +1284,7 @@ void ResultScene_Build(u8 *self)
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Ballpark_SetFieldView(Stadium_Get(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
-    gMatch[0x5F] = 1;
+    ((MatchState *)gMatch)->unk5F = 1;
     *(s32 *)(self + 0x1B14) = ((s32 (*)(void *))FeatBanner_New)(GameRoot_GetScreenLayer());
     FeatBanner_Show();
     if (*(s32 *)(self + 0x1B10) == 0) {
@@ -1442,7 +1442,7 @@ extern "C" void ResultScene_PlaceTwoHeroes(u8 *self)
     (*(V32D594 **)(self + 0x1A10))->vf58(5, *(s32 *)(gMatch + 0x1A080), *(s32 *)(self + 0x1B20));
     DressedFieldModel_SetClip(*(u8 **)(self + 0x1A10), 0x64A, poses.v[1]);
     HeroModel_Update(*(void **)(self + 0x1A10));
-    ((u8 *)used)[gMatch[0x1A085]] = 1;
+    ((u8 *)used)[((MatchState *)gMatch)->unk1A085] = 1;
     team = *(s32 *)(gMatch + 0x1A070);
     for (i = 2; i < 4; i++) {
         s32 player = ResultScene_PickTeammate(self, team, used);

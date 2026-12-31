@@ -180,13 +180,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -715,8 +715,8 @@ s32 SeasonMatchState_Init(void *arg0) {
 /* Tells whether the user's team has just won a title. */
 s32 SeasonMatchState_HasWonTitle(u8 *arg0) {
     arg0[0x3ae4] = 0;
-    if (*(u8 **)(gMatch + 0x78) == gMatch + 0x6d8) {
-        arg0[0x3ae4] = (*(u8 **)(gMatch + 0x78))[0x884];
+    if ((u8 *)((MatchState *)gMatch)->unk78 == gMatch + 0x6d8) {
+        arg0[0x3ae4] = ((u8 *)((MatchState *)gMatch)->unk78)[0x884];
     }
     if (arg0[0x3ae4] == 0) {
         return 0;
@@ -1630,7 +1630,7 @@ void SeasonMatchState_RecreateField(u8 *arg0) {
     }
     MatchState_CreateClubData(arg0);
     MatchState_ResetForReturn(arg0);
-    gMatch[0x9B] = 2;
+    ((MatchState *)gMatch)->unk9B = 2;
     Sound_PlayEffect(Engine_GetSound(), 0x2084);
     if (Announcer_Get() != 0) {
         Announcer_CallSideChange(Announcer_Get());
@@ -1819,7 +1819,7 @@ void SeasonMatchState_StartCelebration(u8 *self) {
         team = gMatch + 0x6d8;
     }
     t.v = ((u64 (*)(void *, s32))Ballpark_GetDugoutSpot)(Stadium_Get(), 0);
-    if (*(u8 **)(gMatch + 0x78) == team) {
+    if ((u8 *)((MatchState *)gMatch)->unk78 == team) {
         ((void (*)(void *, s32))fn_1_306200)(Celebration_Get(), 1);
         if (t.f[0] > (*(const f32 *)lbl_1_rodata_25F90)) {
             ((void (*)(void *, s32))fn_1_306208)(Celebration_Get(), 1);
@@ -1840,7 +1840,7 @@ void SeasonMatchState_StartCelebration(u8 *self) {
         }
     }
     ((void (*)(void *, s32))Celebration_SetTitle)(Celebration_Get(), kind);
-    ((void (*)(void *, void *))Celebration_SetTeam)(Celebration_Get(), *(void **)(gMatch + 0x78));
+    ((void (*)(void *, void *))Celebration_SetTeam)(Celebration_Get(), ((MatchState *)gMatch)->unk78);
     ((void (*)(void *, void *))fn_1_306210)(Celebration_Get(), ((u8 *(*)(void))Season_GetYearIndex)() + 0x7d8);
     ((void (*)(void *))Celebration_Start)(Celebration_Get());
     ((void (*)(s32, s32, s32, s32))Fade_UncoverFrom)(0xc, 0, 0, 0);

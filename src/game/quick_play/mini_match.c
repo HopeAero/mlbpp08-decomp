@@ -552,9 +552,9 @@ void MiniMatch_UpdatePlay(void) {
         ST287938->unk8++;
     }
     if (ST287938->unk8 > 1200) {
-        gMatch[0x2C] = 1;
+        ((MatchState *)gMatch)->unk2C = 1;
     }
-    if (gMatch[0x2C] != 0 || ((MatchState *)gMatch)->outs >= 3) {
+    if (((MatchState *)gMatch)->unk2C != 0 || ((MatchState *)gMatch)->outs >= 3) {
         how = Match_CheckEndState();
         if (how == 1) {
             ST287938->unk1 = 11;
@@ -576,7 +576,7 @@ void MiniMatch_EndPlay(void) {
     extern u8 *gMatch;
     extern u8 *gField;
     gMiniMatch[0x59] = 0;
-    if (((FieldPlay *)gField)->foul != 0 || (((MatchState *)gMatch)->play == 1 && gMatch[0x3a] == 0)
+    if (((FieldPlay *)gField)->foul != 0 || (((MatchState *)gMatch)->play == 1 && ((MatchState *)gMatch)->unk3A == 0)
         || ((MatchState *)gMatch)->play == 2 || ((MatchState *)gMatch)->play == 3 || ((MatchState *)gMatch)->play == 6) {
         gMiniMatch[1] = 2;
         gMiniMatch[0x2b] = 1;
@@ -762,11 +762,11 @@ void MiniMatch_ReplaceInjured(void) {
     case 1:
         if (((s32 (*)(s32))MiniMatch_IsMachineSide)(two) != 0 || ((s8 (*)(s32))Match_IsSideAutomatic)(two) > 0) {
             MiniMatch_KeepLineup();
-            gMatch[0x51] = 0;
+            ((MatchState *)gMatch)->unk51 = 0;
             QuickPlay_MakeSubstitutions();
             MiniMatch_NoticeChanges();
         } else {
-            if (gMatch[0x89] == 4) {
+            if (((MatchState *)gMatch)->unk89 == 4) {
                 ST287938->unk2A = 1;
             } else {
                 ST287938->unk2A = 2;
@@ -779,7 +779,7 @@ void MiniMatch_ReplaceInjured(void) {
     case 2:
         if (MiniMatch_GetSideOwner(one) == 1 || ((s8 (*)(s32))Match_IsSideAutomatic)(one) > 0) {
             MiniMatch_KeepLineup();
-            gMatch[0x51] = 0;
+            ((MatchState *)gMatch)->unk51 = 0;
             QuickPlay_MakeSubstitutions();
             MiniMatch_NoticeChanges();
         } else {
@@ -792,7 +792,7 @@ void MiniMatch_ReplaceInjured(void) {
     case 3:
         if (MiniMatch_GetSideOwner(one) == 1 || ((s8 (*)(s32))Match_IsSideAutomatic)(one) > 0) {
             MiniMatch_KeepLineup();
-            gMatch[0x51] = 0;
+            ((MatchState *)gMatch)->unk51 = 0;
             QuickPlay_MakeSubstitutions();
             MiniMatch_NoticeChanges();
         } else {
@@ -805,13 +805,13 @@ void MiniMatch_ReplaceInjured(void) {
     default:
         ST287938->unk1 = ST287938->unk1B9;
         ST287938->unk2 = 0;
-        gMatch[0x89] = 0;
+        ((MatchState *)gMatch)->unk89 = 0;
         break;
     }
     if (ST287938->unk1BA > 100) {
         ST287938->unk1 = ST287938->unk1B9;
         ST287938->unk2 = 0;
-        gMatch[0x89] = 0;
+        ((MatchState *)gMatch)->unk89 = 0;
     }
 }
 
@@ -890,7 +890,7 @@ void MiniMatch_EndMatch(void) {
     extern u8 *gAtBat;
     Match_CloseResults();
     Match_SumErrors();
-    gMatch[0x84] = 0xFF;
+    ((MatchState *)gMatch)->unk84 = 0xFF;
     gAtBat[0x37CC8] = 1;
     gMiniMatch[0x29] = 1;
     gMiniMatch[1] = 14;
@@ -1376,7 +1376,7 @@ void MiniMatch_RollContactPoint(void) {
     toY *= -1.0f;
     y *= -1.0f;
     if (PF289C30(0x767C, u8) != 0) {
-        if ((*(u8 **)(gMatch + 0x19F18))[0x11] != 0) {
+        if ((((MatchState *)gMatch)->batter.unk10)[0x11] != 0) {
             steps = PF289C30(0x7658, u8) / 24 + 1;
         } else {
             steps = PF289C30(0x7658, u8) / 32 + 1;
@@ -1940,14 +1940,14 @@ f32 Math_Atan(f32 arg0) {
 /* Notes how the match ended. */
 void Match_SetEndKind(s8 arg0) {
     extern u8 *gMatch;
-    gMatch[0x5E] = arg0;
+    ((MatchState *)gMatch)->unk5E = arg0;
 }
 /* Tells whether play goes on, the half inning is over or the match has ended. */
 s32 Match_CheckEndState(void) {
     extern void Match_CheckRunLimit(void);
     extern void Match_CheckWalkOff(void);
-    u8 a = gMatch[0xEDB];
-    u8 b = gMatch[0x1777];
+    u8 a = ((MatchState *)gMatch)->teamData[0].runs;
+    u8 b = ((MatchState *)gMatch)->teamData[1].runs;
     if (((MatchState *)gMatch)->unk5A == 0) {
         Match_CheckRunLimit();
     }
@@ -1961,11 +1961,11 @@ s32 Match_CheckEndState(void) {
         return 2;
     }
     if (((MatchState *)gMatch)->outs != 3) return 0;
-    if (((MatchState *)gMatch)->inning >= gMatch[0x28] && ((MatchState *)gMatch)->bottom == 1) {
+    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk28 && ((MatchState *)gMatch)->bottom == 1) {
         Match_SetEndKind(0);
         return 2;
     }
-    if (((MatchState *)gMatch)->inning >= gMatch[1]) {
+    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
         if (((MatchState *)gMatch)->bottom == 0) {
             u16 x;
             u16 y;
@@ -3103,8 +3103,8 @@ void MiniMatch_ClearStealMarks(void) {
 }
 
 /* The batter (0) and the runners on each base (1-3). */
-static inline BaseSlot *getBaseSlot(s32 base) {
-    return &((BaseSlotOwner *)gMatch)->slot[base];
+static inline MatchSlot *getBaseSlot(s32 base) {
+    return &((MatchState *)gMatch)->runner[base];
 }
 
 /* Small field: notes for the at-bat which bases have a runner. */
@@ -4394,7 +4394,7 @@ s32 MiniMatch_StepFielderMovement(u8 *count, u8 *timer, u8 *o1, u8 *o2, u8 *o3, 
     *out4 = Picture_ResolveData(0x2A4, shape[at].d);
     *wait = step[*now].wait;
     if (step == (Step291664 *)FileData_GetAddress(0x2A4, 0x40120C68)) {
-        if (gMatch[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             *wait = lbl_1_data_143B6C[lbl_1_data_6E210[(gField + who * 0x150)[0x308]]][*now];
         } else {
             *wait = lbl_1_data_143B48[lbl_1_data_6E210[(gField + who * 0x150)[0x308]]][*now];
@@ -5059,12 +5059,12 @@ void MiniMatch_SetMachineControl(void) {
     ((MatchState *)gMatch)->unk6C5 = 1;
     (((MatchState *)gMatch)->teams[0])[4] = 1;
     (((MatchState *)gMatch)->teams[1])[4] = 1;
-    gMatch[0x6CF] = 4;
-    gMatch[0x6D0] = 4;
+    ((MatchState *)gMatch)->unk6CF = 4;
+    ((MatchState *)gMatch)->unk6D0 = 4;
     ((MatchState *)gMatch)->level = 4;
     ((MatchState *)gMatch)->runLevel = 4;
-    gMatch[0x6D3] = 4;
-    gMatch[0x6D4] = 4;
+    ((MatchState *)gMatch)->unk6D3 = 4;
+    ((MatchState *)gMatch)->unk6D4 = 4;
 }
 
 /* Small field: puts up a call such as strike, ball, out or home run for some frames. */
@@ -5229,9 +5229,9 @@ u8 Injury_HasMarkedFielder(int arg0, int arg1) {
         if ((arg0 & ((Hand29387C *)((u8 **)lbl_1_bss_12068)[1])->slot[i].f7) && !(arg1 & ((Hand29387C *)((u8 **)lbl_1_bss_12068)[1])->slot[i].f7)) {
             ret = 1;
             if (((Hand29387C *)((u8 **)lbl_1_bss_12068)[1])->slot[i].f9 == 1) {
-                gMatch[0x89] = 4;
+                ((MatchState *)gMatch)->unk89 = 4;
             } else {
-                gMatch[0x89] = 3;
+                ((MatchState *)gMatch)->unk89 = 3;
             }
             break;
         }
@@ -5254,7 +5254,7 @@ u8 Injury_HasMarkedRunner(int a_, int b_) {
             u8 *e = *lbl_1_bss_12068 + i * 6;
             u8 v = gMatch[(u8)k * 0x18 + 0x19F38];
             if (v == e[8] && (a & e[7]) && !(b & e[7])) {
-                gMatch[0x89] = 2;
+                ((MatchState *)gMatch)->unk89 = 2;
                 ret = 1;
                 break;
             }
@@ -5305,7 +5305,7 @@ u8 Injury_GetMarkedRole(int arg0) {
         if (!r) {
             r = Injury_BatterHasMark(arg0);
             if (r) {
-                gMatch[0x89] = 1;
+                ((MatchState *)gMatch)->unk89 = 1;
                 r = 3;
             }
         }
@@ -5395,7 +5395,7 @@ u8 Injury_GetPostponedRole(void) {
         if (!r) {
             r = Injury_HasMarkedBatter(4, 0x10);
             if (r) {
-                gMatch[0x89] = 1;
+                ((MatchState *)gMatch)->unk89 = 1;
                 r = 3;
             }
         }

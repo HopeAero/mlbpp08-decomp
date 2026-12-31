@@ -292,7 +292,7 @@ void Match_RequestHudFiles(void) {
             ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), a);
             ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), b);
         }
-        if (Team_IsMii(gMatch[0x6D8]) != 0 || Team_IsMii(gMatch[0xF74]) != 0) {
+        if (Team_IsMii(((MatchState *)gMatch)->teamData[0].team) != 0 || Team_IsMii(((MatchState *)gMatch)->teamData[1].team) != 0) {
             ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x164);
         }
     }
@@ -507,14 +507,14 @@ s32 QuickPlay_StartAfterLoading(s32 arg0) {
         case 0:
             QuickPlay_StartMatch();
             Match_Start();
-            gMatch[0x88] = 1;
+            ((MatchState *)gMatch)->unk88 = 1;
             ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
             Match_RefreshPlace();
             break;
         case 2:
             QuickPlay_StartMatch();
             Match_Start();
-            gMatch[0x88] = 2;
+            ((MatchState *)gMatch)->unk88 = 2;
             ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
             Match_RefreshPlace();
             break;
