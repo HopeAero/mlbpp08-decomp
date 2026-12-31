@@ -37,6 +37,10 @@
 #include "game/roster/player_code.h"
 #include "game/season/ui/talk_panel.h"
 #include "game/success/success_game_over.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 #pragma cplusplus on
 inline void fn_1_4615B0_call(void *p) {
     ((VObj4615B0 *)p)->vf10(0);

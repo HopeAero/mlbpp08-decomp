@@ -32,6 +32,10 @@
 #include "game/roster/player_code.h"
 #include "game/ui/panel.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Edit Grade Panel: 0x670 bytes. */
 typedef struct EditGradePanel {
     u8 pad0[0x48];

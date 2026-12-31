@@ -1385,7 +1385,7 @@ extern "C" void *RankedPlayerList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_1_2CE88(void) {
+static void fn_1_2CE88(void) {
     u8 *team = (u8 *)&gArrangeBackupTeam;
     __construct_array(team + 0x7C, (void *)Player_Create, (void *)Player_Destroy, 0xE4, 40);
     __register_global_object(team, (void *)fn_1_2CF18, lbl_1_bss_20C);

@@ -95,6 +95,7 @@ game/arrange/logo_letters.c
 game/arrange/strategy_menu.c
 game/arrange/team_strength.c
 game/arrange/team_strength_menu.c
+game/edit/edit_ability_menu.c
 game/edit/edit_form_menu.c
 game/edit/edit_trait_menu.c
 game/edit/form_menu.c
@@ -107,6 +108,7 @@ game/edit/player_editor.c
 game/edit/stats_edit_menu.c
 game/edit/stats_edit_select_menu.c
 game/home_run/home_run_mode.c
+game/home_run/home_run_player_menu.c
 game/home_run/home_run_points_screen.c
 game/home_run/home_run_record_menu.c
 game/home_run/home_run_stadium_menu.c
@@ -140,12 +142,14 @@ game/life/life_career_card.c
 game/life/life_career_roll.c
 game/life/life_career_sheet_menu.c
 game/life/life_children_box_init.c
+game/life/life_choice_panel.c
 game/life/life_club_icons.c
 game/life/life_club_offer_row.c
 game/life/life_club_offer_row_2.c
 game/life/life_command_bar.c
 game/life/life_contact_panel_2.c
 game/life/life_contact_plate.c
+game/life/life_creation.c
 game/life/life_day_flags_init.c
 game/life/life_day_plan.c
 game/life/life_day_scenes.c
@@ -161,6 +165,7 @@ game/life/life_match_exp.c
 game/life/life_match_panel.c
 game/life/life_matchups.c
 game/life/life_menu.c
+game/life/life_news_init.c
 game/life/life_news_lists.c
 game/life/life_notice_list.c
 game/life/life_notice_list_2.c
@@ -190,13 +195,17 @@ game/life/life_rumors_menu.c
 game/life/life_rumors_menu_init.c
 game/life/life_save_menu_init.c
 game/life/life_save_names_init.c
+game/life/life_shop.c
+game/life/life_shop_cars.c
 game/life/life_shop_menu_init.c
 game/life/life_start_menu.c
 game/life/life_stats.c
+game/life/life_stats_cells.c
 game/life/life_stats_panel.c
 game/life/life_store_panel_2.c
 game/life/life_store_panel_3.c
 game/life/life_talk_call_2.c
+game/life/life_talk_day.c
 game/life/life_talk_free_day.c
 game/life/life_talk_hobby.c
 game/life/life_talk_morning.c
@@ -226,6 +235,7 @@ game/match/at_bat/cpu_pitch.c
 game/match/at_bat/cpu_pitch_slot.c
 game/match/at_bat/pitch.c
 game/match/at_bat/pitch_delivery.c
+game/match/at_bat/pitch_flight.c
 game/match/at_bat/strike_zone.c
 game/match/celebration.c
 game/match/celebration_cast.c
@@ -270,6 +280,7 @@ game/match/hud/line_score.c
 game/match/hud/lineup_intro.c
 game/match/hud/lineup_intro_colors.c
 game/match/hud/match_title.c
+game/match/hud/notice_card.c
 game/match/hud/outs_panel.c
 game/match/hud/pause_menu.c
 game/match/hud/pause_stats.c
@@ -314,6 +325,7 @@ game/menu/ability_plate_2.c
 game/menu/album_card.c
 game/menu/card_collection.c
 game/menu/card_player_menu.c
+game/menu/control_menu.c
 game/menu/fielder_menu.c
 game/menu/head_to_head_menu_init.c
 game/menu/input_pads.c
@@ -335,6 +347,7 @@ game/menu/shop_item_rows.c
 game/menu/team_grid.c
 game/mii/mii_team.c
 game/model/field_model.c
+game/model/model.c
 game/model/model_2.c
 game/model/model_detail.c
 game/model/model_files.c
@@ -344,6 +357,8 @@ game/model/plate_group.c
 game/practice/batting_practice.c
 game/practice/fielding_practice.c
 game/practice/pitching_practice.c
+game/practice/practice_batter_menu.c
+game/practice/practice_defense_menu.c
 game/practice/practice_pitching_menu.c
 game/practice/practice_team_menu.c
 game/profile/profile_batting_menu.c
@@ -351,6 +366,7 @@ game/profile/profile_fielder_record_menu.c
 game/profile/profile_main_menu_init.c
 game/profile/profile_match.c
 game/profile/profile_memorial_menu.c
+game/profile/profile_pitcher_record_menu.c
 game/profile/profile_pitching_menu.c
 game/profile/profile_records_menu.c
 game/profile/profile_remote_menu.c
@@ -373,6 +389,7 @@ game/roster/pitch_list.c
 game/roster/pitch_list_2.c
 game/roster/pitch_list_3.c
 game/roster/player_card.c
+game/roster/player_list_sort.c
 game/roster/player_sheet.c
 game/roster/player_table.c
 game/save/file_save_block.c
@@ -380,6 +397,7 @@ game/save/file_save_block_init.c
 game/save/life_save_layout.c
 game/save/life_save_layout_init.c
 game/save/password_input_menu.c
+game/save/player_move_menu.c
 game/save/save_block.c
 game/save/save_block_2.c
 game/save/save_block_3.c
@@ -392,6 +410,7 @@ game/save/season_save_layout_init.c
 game/save/transfer_window.c
 game/season/all_star_data.c
 game/season/arrange_export_task.c
+game/season/condition_and_rotation.c
 game/season/condition_pool.c
 game/season/contract_2.c
 game/season/day_work.c
@@ -400,6 +419,7 @@ game/season/draft_prospects_2.c
 game/season/finance_display.c
 game/season/finance_display_2.c
 game/season/growth_defaults_init.c
+game/season/injuries_and_player_worth.c
 game/season/menu/calendar_menu.c
 game/season/menu/draft_menu.c
 game/season/menu/draft_roster_summary_menu.c
@@ -422,8 +442,10 @@ game/season/menu/season_uniform_number_menu.c
 game/season/menu/skip_days_menu.c
 game/season/menu/weekly_awards_menu.c
 game/season/menu/year_stats_menu.c
+game/season/performance_score.c
 game/season/player_pool_shared.c
 game/season/player_search.c
+game/season/roster_and_period_stats.c
 game/season/roster_work_2.c
 game/season/salary_by_performance_init.c
 game/season/salary_by_value_init.c
@@ -448,11 +470,13 @@ game/season/team_score_list_3.c
 game/season/ui.c
 game/season/ui/all_star_panel.c
 game/season/ui/bonus_mark_effect.c
+game/season/ui/bracket_date_panel.c
 game/season/ui/day_games_board.c
 game/season/ui/draft_picks_panel.c
 game/season/ui/dream_draft_window.c
 game/season/ui/drifting_team_mark.c
 game/season/ui/finance_graph.c
+game/season/ui/finance_graph_3.c
 game/season/ui/game_score_line.c
 game/season/ui/growth_row_group.c
 game/season/ui/injuries_panel.c
@@ -474,6 +498,7 @@ game/season/ui/search_filter_view.c
 game/season/ui/search_range_list_constants.c
 game/season/ui/season_animated_picture_2.c
 game/season/ui/season_character_3.c
+game/season/ui/season_gauge.c
 game/season/ui/season_help_window.c
 game/season/ui/season_own_part_panel.c
 game/season/ui/season_own_part_panel_2.c
@@ -496,12 +521,14 @@ game/season/ui/season_practice_player_list_2.c
 game/season/ui/season_register_page.c
 game/season/ui/season_screen_4.c
 game/season/ui/season_slide_effect.c
+game/season/ui/season_spin_effect.c
 game/season/ui/season_stretch_effect_constants.c
 game/season/ui/season_trade_state.c
 game/season/ui/shop_notices.c
 game/season/ui/standings_row.c
 game/season/ui/talk_panel.c
 game/season/ui/talk_panel_2.c
+game/season/ui/team_player_info_list.c
 game/season/ui/team_player_stats_list.c
 game/season/ui/trade_panel.c
 game/season/ui/travel_map.c
@@ -775,6 +802,7 @@ libs/from/cf/RVL_SDK/ax/AXAlloc.c
 libs/from/cf/RVL_SDK/dvd/dvdFatal.c
 libs/from/cf/RVL_SDK/gx/GXTransform.c
 libs/from/cf/RVL_SDK/hbm/homebutton/HBMAxSound.cpp
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_common.cpp
 libs/from/cf/RVL_SDK/hbm/nw4hbm/math/math_triangular.cpp
 libs/from/cf/RVL_SDK/hbm/sound/mix.cpp
 libs/from/cf/RVL_SDK/hbm/sound/syn.cpp

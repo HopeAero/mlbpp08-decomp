@@ -9,6 +9,10 @@
 #include "game/season/trade.h"
 #include "game/season/season_dates.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Life Division Winner Block: 0x24 bytes. */
 typedef struct LifeDivisionWinnerBlock {
     /* 00 */ void *vtable;

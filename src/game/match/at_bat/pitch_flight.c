@@ -22,6 +22,10 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/model/model_node.h"
 #include "game/ui/blinker.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {

@@ -32,6 +32,10 @@
 #include "game/ui/stretch_frame.h"
 #include "game/edit/looks_editor.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Practice Defense Menu: 0x3B70 bytes. */
 typedef struct PracticeDefenseMenu {
     u8 pad0[0x3628];

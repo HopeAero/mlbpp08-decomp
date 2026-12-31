@@ -300,7 +300,7 @@ extern void *ShopWallet_Get(void *);
 
 #pragma cplusplus reset
 
-int NoticeQueue_CountEntries(void *);
+static int NoticeQueue_CountEntries(void *);
 
  int NoticeQueue_CountEntries(void *p) { return *(int *)((char *)p + 0x18); }
 

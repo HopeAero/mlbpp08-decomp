@@ -23,6 +23,10 @@
 #include "game/profile/profile_record.h"
 #include "engine/2d/picture.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Profile Pitcher Record Menu: 0x7F30 bytes. */
 typedef struct ProfilePitcherRecordMenu {
     u8 pad0[0x2FF0];

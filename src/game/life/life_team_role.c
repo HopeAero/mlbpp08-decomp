@@ -31,6 +31,10 @@
 #include "game/life/life_player.h"
 #include "game/ui/scroll_window.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Player Score List: 0x50C bytes. */
 typedef struct PlayerScoreList {
     /* 000 */ void *vtable;

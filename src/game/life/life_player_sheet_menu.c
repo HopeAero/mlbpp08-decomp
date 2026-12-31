@@ -36,6 +36,10 @@
 #include "game/edit/looks_editor.h"
 #include "game/save/unlocked_extras.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Life Panel Chunk: 0x10C bytes. */
 typedef struct LifePanelChunk {
     /* 000 */ void *vtable;

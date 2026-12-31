@@ -675,17 +675,9 @@ typedef struct {
 } Card_50F440;
 extern "C" void NoticeCard_Refresh(void *);
 extern "C" void *NoticeCard_Destroy(void *arg0, s32 arg1);
-extern u8 lbl_1_rodata_35C40[];
-extern u8 lbl_1_rodata_35C6C[];
-extern u8 lbl_1_rodata_35C98[];
-extern u8 lbl_1_rodata_35CC8[];
-extern u8 lbl_1_rodata_35D04[];
-extern u8 lbl_1_rodata_35D30[];
-extern u8 lbl_1_rodata_35D68[];
-extern u8 lbl_1_rodata_35D94[];
 const u16 * messages_50F440[8] = {
-    (u16 *)&lbl_1_rodata_35C40, (u16 *)&lbl_1_rodata_35C6C, (u16 *)&lbl_1_rodata_35C98, (u16 *)&lbl_1_rodata_35CC8,
-    (u16 *)&lbl_1_rodata_35D04, (u16 *)&lbl_1_rodata_35D30, (u16 *)&lbl_1_rodata_35D68, (u16 *)&lbl_1_rodata_35D94
+    (u16 *)&pitcherChange_50F440, (u16 *)&fielderChange_50F440, (u16 *)&pinchHitter_50F440, (u16 *)&pinchRunner_50F440,
+    (u16 *)&injury_50F440, (u16 *)&treatment_50F440, (u16 *)&playerChange_50F440, (u16 *)&gameOn_50F440
 };
 
 /* Writes the next notice: a change of players, an injury, or the best players at the end. */

@@ -37,6 +37,10 @@
 #include "game/menu/team_picker.h"
 #include "game/roster/player_code.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Home Run Player Menu: 0x2CC0 bytes. */
 typedef struct HomeRunPlayerMenu {
     u8 pad0[0x2938];

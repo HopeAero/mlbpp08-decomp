@@ -18,6 +18,10 @@
 #include "game/ui/label_and_slides.h"
 #include "game/season/season_dates.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 extern void* lbl_1_bss_22AB8[];
 extern void *ArrangeExportTask_New(void);
 static inline void *Slot_GetOrCreate(void **slot) {

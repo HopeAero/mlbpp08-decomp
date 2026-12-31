@@ -10,6 +10,10 @@
 #include "game/life/life_position_panel.h"
 #include "game/season/player_generator.h"
 #include "game/season/season_setup_and_calendar.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 #pragma cplusplus on
 static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }

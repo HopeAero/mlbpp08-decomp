@@ -24,6 +24,10 @@
 #include "game/roster/player_table.h"
 #include "game/season/performance_score.h"
 #include "game/season/roster_plan.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2B928[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2B92C[] = { 416, 450, 0xFFFF };
