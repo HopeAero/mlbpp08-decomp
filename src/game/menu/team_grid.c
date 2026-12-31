@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/packed_player_data.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -1901,13 +1902,13 @@ void Player_AddCareerHomeRuns(void *arg0, int arg1) { int p=Player_GetCareerStat
 void CareerStats_AddHomeRuns(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:14; unsigned int c:4; } *p = (void *)(arg0 + 2); p->b = Math_LimitTop(p->b + arg1, 9999); }
 
 /* Writes a batter's trajectory, from 0 to 3, on his stored record. */
-void PackedPlayer_SetTrajectory(void *arg0, unsigned int arg1) { struct { unsigned int a:20; unsigned int b:3; unsigned int c:9; } *p = (void *)((char *)arg0 + 0x68); if (arg1 > 3) arg1 = 3; p->b = arg1; }
+void PackedPlayer_SetTrajectory(PackedPlayer *arg0, unsigned int arg1) { if (arg1 > 3) arg1 = 3; arg0->trajectory = arg1; }
 
 /* Writes a batter's contact, between 1 and 15, on his stored record. */
-void PackedPlayer_SetContact(void *arg0, u8 arg1) { struct { unsigned int a:23; unsigned int b:4; unsigned int c:5; } *p = (void *)((char *)arg0 + 0x68); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
+void PackedPlayer_SetContact(PackedPlayer *arg0, u8 arg1) { if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; arg0->contact = arg1; }
 
 /* Writes a batter's power on his stored record. */
-void PackedPlayer_SetPower(void *arg0, u8 arg1) { struct { unsigned int a:8; unsigned int b:24; } *p = (void *)((char *)arg0 + 0x6c); p->a = arg1; }
+void PackedPlayer_SetPower(PackedPlayer *arg0, u8 arg1) { arg0->power = arg1; }
 
 /* Writes a player's running speed, between 1 and 15, on his stored record. */
 void PackedPlayer_SetRunSpeed(char *arg0, u8 arg1) { struct { unsigned int a:8; unsigned int b:4; unsigned int c:20; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }

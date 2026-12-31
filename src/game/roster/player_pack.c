@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/packed_player_data.h"
 #include "game/roster/player.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -68,86 +69,10 @@ typedef struct Fn2B8574Dst { u32 pad0 : 16; u32 a : 2; u32 pad1 : 14; u32 pad2 :
 extern u8 *gMiniMatch;
 typedef struct S2B71 { u8 pad[0x4c]; u32 hi : 25; u32 lo : 7; u32 a : 4; u32 b : 1; u32 c : 8; u32 d : 12; u32 rest : 7; } S2B71;
 typedef struct B5F44 { u8 pad[0xAA]; u8 a; u8 pad1[2]; u8 b; u8 c; } B5F44;
-typedef struct B5F80 { u8 pad[0x64]; s32 pad0 : 27; s32 a : 2; s32 rest : 3; } B5F80;
 typedef struct Bits50 { u8 pad[0x50]; u32 pad0 : 4; u32 a : 1; u32 pad1 : 8; u32 b : 12; u32 rest : 7; u32 w54_pad : 12; u32 c : 4; u32 d : 4; u32 rest54 : 12; } Bits50;
 typedef struct W54Lo { u8 pad[0x54]; u32 pad0 : 31; u32 a : 1; } W54Lo;
-typedef struct W5CA { u8 pad[0x5C]; u32 pad0 : 4; u32 a : 9; u32 rest : 19; } W5CA;
-typedef struct W5CB { u8 pad[0x5C]; u32 pad0 : 13; u32 b : 9; u32 rest : 10; } W5CB;
-typedef struct B5F90 { u8 pad[0x64]; s32 pad0 : 29; s32 a : 2; s32 rest : 1; s32 b : 2; s32 c : 2; s32 d : 2; s32 rest68 : 26; } B5F90;
-typedef struct W68 { u8 pad[0x68]; s32 pad0 : 18; s32 c : 2; s32 rest : 12; } W68;
 typedef struct Flag8C { u8 pad[0x8C]; u32 a : 19; u32 b : 1; u32 c : 12; } Flag8C;
-typedef struct Bits70a { u8 pad[0x70]; u32 pad0 : 21; u32 a : 2; u32 rest : 9; } Bits70a;
-typedef struct Bits70e { u8 pad[0x70]; u32 pad0 : 29; u32 a : 2; u32 rest : 1; } Bits70e;
-typedef struct Bits70f { u8 pad[0x70]; u32 pad0 : 27; s32 a : 2; u32 rest : 3; } Bits70f;
-typedef struct Bits6c { u8 pad[0x6c]; u32 pad0 : 26; s32 a : 3; s32 b : 3; } Bits6c;
-typedef struct Bits70h { u8 pad[0x70]; u32 a : 1; u32 rest : 31; } Bits70h;
-typedef struct Bits70i { u8 pad[0x70]; u32 pad0 : 1; s32 a : 2; u32 rest : 29; } Bits70i;
-typedef struct Bits70r { u8 pad[0x70]; u32 pad0 : 4; u32 a : 1; u32 rest : 27; } Bits70r;
-typedef struct Bits70s { u8 pad[0x70]; u32 pad0 : 9; u32 a : 1; u32 rest : 22; } Bits70s;
-typedef struct Bits70t { u8 pad[0x70]; u32 pad0 : 10; u32 a : 2; u32 rest : 20; } Bits70t;
-typedef struct Bits70u { u8 pad[0x70]; u32 pad0 : 12; u32 a : 1; u32 rest : 19; } Bits70u;
-typedef struct Bits70g { u8 pad[0x70]; u32 pad0 : 31; u32 a : 1; } Bits70g;
-typedef struct Bits70j { u8 pad[0x70]; u32 pad0 : 5; u32 a : 1; u32 rest : 26; } Bits70j;
-typedef struct Bits70n { u8 pad[0x70]; u32 pad0 : 3; u32 a : 1; u32 rest : 28; } Bits70n;
-typedef struct Bits70o { u8 pad[0x70]; u32 pad0 : 6; u32 a : 1; u32 rest : 25; } Bits70o;
-typedef struct Bits70p { u8 pad[0x70]; u32 pad0 : 7; u32 a : 1; u32 rest : 24; } Bits70p;
-typedef struct Bits70q { u8 pad[0x70]; u32 pad0 : 8; u32 a : 1; u32 rest : 23; } Bits70q;
-typedef struct Bits70k { u8 pad[0x70]; u32 pad0 : 13; u32 a : 1; u32 rest : 19; } Bits70k;
-typedef struct Bits70l { u8 pad[0x70]; u32 pad0 : 14; u32 a : 1; u32 rest : 18; } Bits70l;
-typedef struct Bits70m { u8 pad[0x70]; u32 pad0 : 15; u32 a : 1; u32 rest : 17; } Bits70m;
-typedef struct Bits74b { u8 pad[0x74]; u32 pad0 : 3; u32 a : 1; u32 rest : 28; } Bits74b;
-typedef struct Bits74c { u8 pad[0x74]; u32 pad0 : 5; u32 a : 1; u32 rest : 26; } Bits74c;
-typedef struct Bits74d { u8 pad[0x74]; u32 pad0 : 6; u32 a : 1; u32 rest : 25; } Bits74d;
-typedef struct Bits74a { u8 pad[0x74]; u32 a : 1; u32 rest : 31; } Bits74a;
-typedef struct Bits74g { u8 pad[0x74]; u32 pad0 : 7; u32 a : 3; u32 rest : 22; } Bits74g;
-typedef struct Bits74h { u8 pad[0x74]; u32 pad0 : 10; u32 a : 1; u32 rest : 21; } Bits74h;
-typedef struct Bits74i { u8 pad[0x74]; u32 pad0 : 11; u32 a : 1; u32 rest : 20; } Bits74i;
-typedef struct Bits74j { u8 pad[0x74]; u32 pad0 : 12; u32 a : 2; u32 rest : 18; } Bits74j;
-typedef struct Bits74e { u8 pad[0x74]; u32 pad0 : 26; u32 a : 2; u32 rest : 4; } Bits74e;
-typedef struct Bits74f { u8 pad[0x74]; u32 pad0 : 14; u32 a : 1; u32 rest : 17; } Bits74f;
-typedef struct Bits78a { u8 pad[0x78]; u32 pad0 : 30; s32 a : 2; } Bits78a;
-typedef struct Bits7Ca { u8 pad[0x7C]; s32 a : 2; u32 rest : 30; } Bits7Ca;
-typedef struct Bits7Cb { u8 pad[0x7C]; u32 pad0 : 8; s32 a : 2; u32 b : 1; u32 c : 1; s32 d : 2; u32 rest : 18; } Bits7Cb;
-typedef struct Bits7Cc { u8 pad[0x7C]; u32 pad0 : 20; s32 a : 2; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 7; } Bits7Cc;
-typedef struct Bits7Cd { u8 pad[0x7C]; u32 pad0 : 25; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 3; } Bits7Cd;
-typedef struct Bits7Ce { u8 pad[0x7C]; u32 pad0 : 14; s32 s0 : 2; s32 s1 : 2; s32 s2 : 2; u32 pad1 : 11; u32 e : 1; } Bits7Ce;
-typedef struct Bits70b { u8 pad[0x70]; u32 pad0 : 24; u32 a : 1; u32 rest : 7; } Bits70b;
-typedef struct Bits70c { u8 pad[0x70]; u32 pad0 : 25; s32 a : 2; u32 rest : 5; } Bits70c;
-typedef struct Bits70d { u8 pad[0x70]; u32 pad0 : 15; u32 a : 1; u32 rest : 16; } Bits70d;
-typedef struct Bits70 { u8 pad[0x70]; u32 pad0 : 16; u32 a : 1; u32 b : 2; u32 c : 2; u32 pad1 : 2; u32 d : 1; u32 rest : 8; } Bits70;
-typedef struct W58a { u8 pad[0x58]; u32 a : 5; u32 rest : 27; } W58a;
-typedef struct W58b { u8 pad[0x58]; u32 pad0 : 5; u32 a : 4; u32 rest : 23; } W58b;
-typedef struct W58c { u8 pad[0x58]; u32 pad0 : 9; u32 a : 5; u32 rest : 18; } W58c;
-typedef struct W58d { u8 pad[0x58]; u32 pad0 : 14; u32 a : 4; u32 rest : 14; } W58d;
-typedef struct W58e { u8 pad[0x58]; u32 pad0 : 18; u32 a : 4; u32 rest : 10; } W58e;
-typedef struct W58f { u8 pad[0x58]; u32 pad0 : 22; u32 a : 4; u32 rest : 6; } W58f;
-typedef struct W58g { u8 pad[0x58]; u32 pad0 : 26; u32 a : 4; u32 rest : 2; } W58g;
-typedef struct W5c { u8 pad[0x5c]; u32 a : 4; u32 rest : 28; } W5c;
-typedef struct W80b6 { u8 pad[0x80]; u32 pad0 : 6; u32 a : 1; u32 rest : 25; } W80b6;
-typedef struct W74d { u8 pad[0x74]; u32 pad0 : 30; u32 a : 1; u32 rest : 1; } W74d;
-typedef struct W64a { u8 pad[0x64]; s32 pad0 : 29; s32 a : 2; s32 rest : 1; } W64a;
-typedef struct W68a { u8 pad[0x68]; s32 pad0 : 8; s32 a : 2; s32 rest : 22; } W68a;
-typedef struct W74 { u8 pad[0x74]; u32 pad0 : 29; u32 a : 1; u32 rest : 2; } W74;
-typedef struct W7Cb30 { u8 pad[0x7C]; u32 pad0 : 30; u32 a : 1; u32 rest : 1; } W7Cb30;
-typedef struct W80b3 { u8 pad[0x80]; u32 pad0 : 3; u32 a : 1; u32 rest : 28; } W80b3;
-typedef struct W80b4 { u8 pad[0x80]; u32 pad0 : 4; u32 a : 1; u32 rest : 27; } W80b4;
-typedef struct Bits74k { u8 pad[0x74]; u32 pad0 : 16; s32 a : 2; u32 rest : 14; } Bits74k;
-typedef struct Bits74l { u8 pad[0x74]; u32 pad0 : 18; s32 a : 2; u32 rest : 12; } Bits74l;
-typedef struct Bits7Cf { u8 pad[0x7C]; u32 pad0 : 2; s32 a : 2; u32 rest : 28; } Bits7Cf;
-typedef struct Bits7Cg { u8 pad[0x7C]; u32 pad0 : 4; s32 a : 2; u32 rest : 26; } Bits7Cg;
 extern u8 fn_1_2B8F7C(void *);
-typedef struct W7Cs6 { u8 pad[0x7c]; u32 pad0 : 6; s32 a : 2; u32 rest : 24; } W7Cs6;
-typedef struct W80s7 { u8 pad[0x80]; u32 pad0 : 7; s32 a : 2; u32 rest : 23; } W80s7;
-typedef struct W78 { u8 pad[0x78]; s32 pad0 : 2; s32 a : 2; s32 rest : 28; } W78;
-typedef struct W74c { u8 pad[0x74]; u32 pad0 : 28; u32 a : 1; u32 rest : 3; } W74c;
-typedef struct W68b { u8 pad[0x68]; s32 pad0 : 12; s32 a : 2; s32 rest : 18; } W68b;
-typedef struct W68c { u8 pad[0x68]; s32 pad0 : 6; s32 a : 2; s32 rest : 24; } W68c;
-typedef struct W74b { u8 pad[0x74]; u32 pad0 : 31; u32 a : 1; } W74b;
-typedef struct W78a { u8 pad[0x78]; s32 a : 2; s32 rest : 30; } W78a;
-typedef struct W78b { u8 pad[0x78]; s32 pad0 : 4; s32 a : 2; s32 rest : 26; } W78b;
-typedef struct W68u { u8 pad[0x68]; u32 pad0 : 14; u32 a : 2; u32 b : 2; u32 rest : 14; } W68u;
-typedef struct W68s { u8 pad[0x68]; s32 pad0 : 18; s32 c : 2; s32 rest : 12; } W68s;
-typedef struct W6C { u8 pad[0x6C]; s32 pad0 : 24; s32 a : 2; s32 rest : 6; } W6C;
 static s32 lbl_1_data_724E0[2];
 static s32 lbl_1_data_724E8[4][4];
 extern s32 CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
@@ -165,9 +90,6 @@ s32 Player_GetNightGameTrait();
 typedef struct Bits4C { u32 pad0 : 16; u32 lo3 : 3; u32 mid6 : 6; u32 rest : 7; } Bits4C;
 typedef struct Bits54 { u32 hi12 : 12; u32 rest : 20; } Bits54;
 typedef struct Bits80 { u32 pad0 : 5; u32 b5 : 1; u32 pad6 : 3; u32 f9 : 4; u32 b13 : 1; u32 pad14 : 6; u32 year : 11; u32 b31 : 1; } Bits80;
-typedef struct Bits54x { u8 pad[0x54]; u32 pad0 : 20; u32 f3 : 3; u32 rest : 9; } Bits54x;
-typedef struct Bits54y { u8 pad[0x54]; u32 pad0 : 23; u32 f4 : 4; u32 rest : 5; } Bits54y;
-typedef struct Bits54z { u8 pad[0x54]; u32 pad0 : 27; u32 f4 : 4; u32 rest : 1; } Bits54z;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -976,7 +898,7 @@ void Player_UnpackWithRosterEntry(u8 *arg0, const Bits2B60C8 *arg1, void *arg2) 
 
 /* Opens the packed record of a player into the one the game works with. */
 void Player_Unpack(void *dst, void *srcAddr) {
-    extern unsigned int PackedPlayer_GetFace(unsigned int *);
+    extern unsigned int PackedPlayer_GetFace(PackedPlayer *);
     extern u16 PackedPlayer_GetId(void *);
     extern void Player_SetId(void *, void *);
     extern char *PackedPlayer_GetSavedName(char *);
@@ -986,27 +908,27 @@ void Player_Unpack(void *dst, void *srcAddr) {
     extern void fn_1_779E0(void *, u32);
     extern u32 fn_1_2B591C(u32 *);
     extern u32 fn_1_2B5928(u32 *);
-    extern u32 PackedPlayer_GetOrigin(u32 *);
+    extern u32 PackedPlayer_GetOrigin(PackedPlayer *);
     extern u32 fn_1_2B5940(Bits50 *);
     extern void fn_1_779F4(void *, u8);
-    extern u8 PackedPlayer_GetRecordTeam(Bits50x *);
+    extern u8 PackedPlayer_GetRecordTeam(PackedPlayer *);
     extern void Player_SetRecordTeam(void *, u8);
-    extern u32 PackedPlayer_GetUniformNumber(Bits50 *);
-    extern u32 PackedPlayer_GetSkinColor(Bits50 *);
+    extern u32 PackedPlayer_GetUniformNumber(PackedPlayer *);
+    extern u32 PackedPlayer_GetSkinColor(PackedPlayer *);
     extern void Player_SetSkinColor(void *, u32);
-    extern u32 PackedPlayer_GetBatType(Bits50 *);
+    extern u32 PackedPlayer_GetBatType(PackedPlayer *);
     extern void Player_SetBatType(void *, u32);
-    extern u32 PackedPlayer_GetGloveColor(Bits54x *);
+    extern u32 PackedPlayer_GetGloveColor(PackedPlayer *);
     extern void Player_SetGloveColor(void *, u32);
-    extern u32 PackedPlayer_GetAccessory1(Bits54y *);
+    extern u32 PackedPlayer_GetAccessory1(PackedPlayer *);
     extern void Player_SetAccessory1(void *, u32);
-    extern u32 PackedPlayer_GetAccessory2(Bits54z *);
+    extern u32 PackedPlayer_GetAccessory2(PackedPlayer *);
     extern void Player_SetAccessory2(void *, u32);
     extern u32 fn_1_2B59A0(W54Lo *);
     extern void fn_1_779FC(void *, u32);
-    extern u32 PackedPlayer_GetBattingForm(W5CA *);
+    extern u32 PackedPlayer_GetBattingForm(PackedPlayer *);
     extern void Player_SetBattingForm(void *, u16);
-    extern u32 PackedPlayer_GetPitchingForm(W5CB *);
+    extern u32 PackedPlayer_GetPitchingForm(PackedPlayer *);
     extern void Player_SetPitchingForm(void *, u16);
     extern u32 PackedPlayer_GetMainPosition(u8 *);
     extern void Player_SetMainPosition(void *, u8);
@@ -1017,7 +939,7 @@ void Player_Unpack(void *dst, void *srcAddr) {
     extern void Player_SetBattingSide(void *, u8);
     extern u32 PackedPlayer_GetThrowingHand(u8 *);
     extern void Player_SetThrowingHand(void *, u8);
-    extern s8 PackedPlayer_GetInjuryTrait(W68 *);
+    extern s8 PackedPlayer_GetInjuryTrait(PackedPlayer *);
     extern void Player_SetInjuryTrait(void *, s8);
     extern u32 PackedPlayer_GetTrajectory(u8 *);
     extern void Player_SetTrajectory(void *, u8);
@@ -1032,170 +954,170 @@ void Player_Unpack(void *dst, void *srcAddr) {
     extern void Player_SetFielding(void *, u32);
     extern u32 PackedPlayer_GetErrorResistance(u8 *);
     extern void Player_SetErrorResistance(void *, u32);
-    extern s8 PackedPlayer_GetConsistencyTrait(void *);
+    extern s8 PackedPlayer_GetConsistencyTrait(PackedPlayer *);
     extern void Player_SetConsistencyTrait(u8 *, s8);
-    extern s8 PackedPlayer_GetVersusLeftyTrait(void *);
+    extern s8 PackedPlayer_GetVersusLeftyTrait(PackedPlayer *);
     extern void Player_SetVersusLeftyTrait(void *, s8);
-    extern s8 PackedPlayer_GetClutchTrait(void *);
+    extern s8 PackedPlayer_GetClutchTrait(PackedPlayer *);
     extern void Player_SetClutchTrait(void *, s8);
-    extern s8 PackedPlayer_GetTableSetterTrait(void *);
+    extern s8 PackedPlayer_GetTableSetterTrait(PackedPlayer *);
     extern void Player_SetTableSetterTrait(void *, s8);
-    extern s8 PackedPlayer_GetTeamMoraleTrait(void *);
+    extern s8 PackedPlayer_GetTeamMoraleTrait(PackedPlayer *);
     extern void Player_SetTeamMoraleTrait(void *, s8);
-    extern s8 PackedPlayer_GetMoodMakerTrait(void *);
+    extern s8 PackedPlayer_GetMoodMakerTrait(PackedPlayer *);
     extern void Player_SetMoodMakerTrait(void *, s8);
-    extern signed char PackedPlayer_GetRallyHitterTrait(void *);
+    extern signed char PackedPlayer_GetRallyHitterTrait(PackedPlayer *);
     extern void Player_SetRallyHitterTrait(void *, s8);
-    extern signed char PackedPlayer_GetHotHitterTrait(void *);
+    extern signed char PackedPlayer_GetHotHitterTrait(PackedPlayer *);
     extern void Player_SetHotHitterTrait(void *, s8);
-    extern signed char PackedPlayer_GetBackToBackTrait(void *);
+    extern signed char PackedPlayer_GetBackToBackTrait(PackedPlayer *);
     extern void Player_SetBackToBackTrait(void *, s8);
-    extern signed char PackedPlayer_GetToughOutTrait(void *);
+    extern signed char PackedPlayer_GetToughOutTrait(PackedPlayer *);
     extern void Player_SetToughOutTrait(void *, s8);
-    extern signed char PackedPlayer_GetOppositeFieldTrait(void *);
+    extern signed char PackedPlayer_GetOppositeFieldTrait(PackedPlayer *);
     extern void Player_SetOppositeFieldTrait(void *, s8);
-    extern signed char PackedPlayer_GetSprayHitterTrait(void *);
+    extern signed char PackedPlayer_GetSprayHitterTrait(PackedPlayer *);
     extern void Player_SetSprayHitterTrait(void *, s8);
-    extern signed char PackedPlayer_GetInfieldHitTrait(void *);
+    extern signed char PackedPlayer_GetInfieldHitTrait(PackedPlayer *);
     extern void Player_SetInfieldHitTrait(u8 *, s8);
-    extern signed char PackedPlayer_GetHitForAvgTrait(void *);
+    extern signed char PackedPlayer_GetHitForAvgTrait(PackedPlayer *);
     extern void Player_SetHitForAvgTrait(void *, s8);
-    extern signed char PackedPlayer_GetPowerHitterTrait(void *);
+    extern signed char PackedPlayer_GetPowerHitterTrait(PackedPlayer *);
     extern void Player_SetPowerHitterTrait(void *, s8);
-    extern signed char PackedPlayer_GetPinchHitterTrait(void *);
+    extern signed char PackedPlayer_GetPinchHitterTrait(PackedPlayer *);
     extern void Player_SetPinchHitterTrait(void *, s8);
-    extern s8 PackedPlayer_GetTwoStrikeWeaknessTrait(Bits70d *);
+    extern s8 PackedPlayer_GetTwoStrikeWeaknessTrait(PackedPlayer *);
     extern void Player_SetTwoStrikeWeaknessTrait(void *, s8);
-    extern s8 PackedPlayer_GetFirstPitchTrait(Bits70 *);
+    extern s8 PackedPlayer_GetFirstPitchTrait(PackedPlayer *);
     extern void Player_SetFirstPitchTrait(void *, s8);
-    extern s8 PackedPlayer_GetBuntTrait(Bits70 *);
+    extern s8 PackedPlayer_GetBuntTrait(PackedPlayer *);
     extern void Player_SetBuntTrait(void *, s8);
-    extern u32 PackedPlayer_GetWalkOffTrait(Bits70 *);
+    extern u32 PackedPlayer_GetWalkOffTrait(PackedPlayer *);
     extern void Player_SetWalkOffTrait(void *, void *);
-    extern u32 PackedPlayer_GetBasesLoadedTrait(Bits70a *);
+    extern u32 PackedPlayer_GetBasesLoadedTrait(PackedPlayer *);
     extern void Player_SetBasesLoadedTrait(void *, void *);
-    extern s8 PackedPlayer_GetRefinedTrait(Bits70 *);
+    extern s8 PackedPlayer_GetRefinedTrait(PackedPlayer *);
     extern void Player_SetRefinedTrait(void *, s8);
-    extern s8 PackedPlayer_GetIntimidatingHitterTrait(Bits70b *);
+    extern s8 PackedPlayer_GetIntimidatingHitterTrait(PackedPlayer *);
     extern void Player_SetIntimidatingHitterTrait(void *, s8);
-    extern s8 PackedPlayer_GetStealingTrait(Bits70c *);
+    extern s8 PackedPlayer_GetStealingTrait(PackedPlayer *);
     extern void Player_SetStealingTrait(void *, s8);
-    extern s8 PackedPlayer_GetBaseRunningTrait(void *);
+    extern s8 PackedPlayer_GetBaseRunningTrait(PackedPlayer *);
     extern void Player_SetBaseRunningTrait(void *, s8);
-    extern u32 PackedPlayer_GetHeadfirstSlideTrait(void *);
+    extern u32 PackedPlayer_GetHeadfirstSlideTrait(PackedPlayer *);
     extern void Player_SetHeadfirstSlideTrait(void *, void *);
-    extern s8 PackedPlayer_GetTackleTrait(void *);
+    extern s8 PackedPlayer_GetTackleTrait(PackedPlayer *);
     extern void Player_SetTackleTrait(void *, s8);
-    extern s8 PackedPlayer_GetBreakupTrait(void *);
+    extern s8 PackedPlayer_GetBreakupTrait(PackedPlayer *);
     extern void Player_SetBreakupTrait(void *, s8);
-    extern s8 PackedPlayer_GetThrowingTrait(void *);
+    extern s8 PackedPlayer_GetThrowingTrait(PackedPlayer *);
     extern void Player_SetThrowingTrait(void *, s8);
-    extern s8 PackedPlayer_GetLaserBeamTrait(void *);
+    extern s8 PackedPlayer_GetLaserBeamTrait(PackedPlayer *);
     extern void Player_SetLaserBeamTrait(void *, s8);
-    extern signed char PackedPlayer_GetGoldGloverTrait(void *);
+    extern signed char PackedPlayer_GetGoldGloverTrait(PackedPlayer *);
     extern void Player_SetGoldGloverTrait(void *, s8);
-    extern s8 PackedPlayer_GetSpiderCatchTrait(void *);
+    extern s8 PackedPlayer_GetSpiderCatchTrait(PackedPlayer *);
     extern void Player_SetSpiderCatchTrait(void *, s8);
-    extern signed char PackedPlayer_GetErrorProneTrait(void *);
+    extern signed char PackedPlayer_GetErrorProneTrait(PackedPlayer *);
     extern void Player_SetErrorProneTrait(void *, s8);
-    extern signed char PackedPlayer_GetCatcherTrait(void *);
+    extern signed char PackedPlayer_GetCatcherTrait(PackedPlayer *);
     extern void Player_SetCatcherTrait(void *, s8);
-    extern signed char PackedPlayer_GetBlockerTrait(void *);
+    extern signed char PackedPlayer_GetBlockerTrait(PackedPlayer *);
     extern void Player_SetBlockerTrait(void *, s8);
-    extern s8 PackedPlayer_GetTrashTalkTrait(void *);
+    extern s8 PackedPlayer_GetTrashTalkTrait(PackedPlayer *);
     extern void Player_SetTrashTalkTrait(void *, s8);
     extern s8 PackedPlayer_GetReachTrait(void *);
     extern void Player_SetReachTrait(void *, s8);
-    extern s8 PackedPlayer_GetBuntTacticTrait(void *);
+    extern s8 PackedPlayer_GetBuntTacticTrait(PackedPlayer *);
     extern void Player_SetBuntTacticTrait(void *, s8);
-    extern s8 PackedPlayer_GetSwingTrait(void *);
+    extern s8 PackedPlayer_GetSwingTrait(PackedPlayer *);
     extern void Player_SetSwingTrait(void *, s8);
-    extern s8 PackedPlayer_GetPatienceTrait(void *);
+    extern s8 PackedPlayer_GetPatienceTrait(PackedPlayer *);
     extern void Player_SetPatienceTrait(void *, s8);
-    extern s8 PackedPlayer_GetStealTacticTrait(void *);
+    extern s8 PackedPlayer_GetStealTacticTrait(PackedPlayer *);
     extern void Player_SetStealTacticTrait(void *, s8);
     extern s8 PackedPlayer_GetAggressiveRunningTrait(void *);
     extern void Player_SetAggressiveRunningTrait(void *, s8);
     extern s8 PackedPlayer_GetAggressiveFieldingTrait(void *);
     extern void Player_SetAggressiveFieldingTrait(void *, s8);
-    extern signed char PackedPlayer_GetPopularBatterTrait(void *);
+    extern signed char PackedPlayer_GetPopularBatterTrait(PackedPlayer *);
     extern void Player_SetPopularBatterTrait(void *, s8);
-    extern signed char PackedPlayer_GetOwnMannerTrait(void *);
+    extern signed char PackedPlayer_GetOwnMannerTrait(PackedPlayer *);
     extern void Player_SetOwnMannerTrait(void *, s8);
     extern void Player_SetPitchSpeed(void *, u8);
     extern u32 PackedPlayer_GetControl(u8 *);
     extern void Player_SetControl(void *, u8);
     extern u32 PackedPlayer_GetStamina(u8 *);
     extern void Player_SetStamina(void *, u8);
-    extern s8 PackedPlayer_GetRecoveryTrait(void *);
+    extern s8 PackedPlayer_GetRecoveryTrait(PackedPlayer *);
     extern void Player_SetRecoveryTrait(void *, s8);
-    extern s8 PackedPlayer_GetPitcherConsistencyTrait(void *);
+    extern s8 PackedPlayer_GetPitcherConsistencyTrait(PackedPlayer *);
     extern void Player_SetPitcherConsistencyTrait(void *, s8);
-    extern s8 PackedPlayer_GetHeavyBallTrait(void *);
+    extern s8 PackedPlayer_GetHeavyBallTrait(PackedPlayer *);
     extern void Player_SetHeavyBallTrait(void *, s8);
-    extern s8 PackedPlayer_GetSafePitchTrait(void *);
+    extern s8 PackedPlayer_GetSafePitchTrait(PackedPlayer *);
     extern void Player_SetSafePitchTrait(void *, s8);
-    extern s8 PackedPlayer_GetBreakingSpinTrait(void *);
+    extern s8 PackedPlayer_GetBreakingSpinTrait(PackedPlayer *);
     extern void Player_SetBreakingSpinTrait(void *, s8);
-    extern s8 PackedPlayer_GetFastballLifeTrait(void *);
+    extern s8 PackedPlayer_GetFastballLifeTrait(PackedPlayer *);
     extern void Player_SetFastballLifeTrait(void *, s8);
-    extern s8 PackedPlayer_GetGyroballTrait(void *);
+    extern s8 PackedPlayer_GetGyroballTrait(PackedPlayer *);
     extern void Player_SetGyroballTrait(void *, s8);
-    extern s8 PackedPlayer_GetNaturalCutTrait(void *);
+    extern s8 PackedPlayer_GetNaturalCutTrait(PackedPlayer *);
     extern void Player_SetNaturalCutTrait(void *, s8);
-    extern s8 PackedPlayer_GetPinchPitchingTrait(void *);
+    extern s8 PackedPlayer_GetPinchPitchingTrait(PackedPlayer *);
     extern void Player_SetPinchPitchingTrait(void *, s8);
-    extern s8 PackedPlayer_GetAfterHitTrait(void *);
+    extern s8 PackedPlayer_GetAfterHitTrait(PackedPlayer *);
     extern void Player_SetAfterHitTrait(void *, s8);
-    extern s8 PackedPlayer_GetLuckTrait(void *);
+    extern s8 PackedPlayer_GetLuckTrait(PackedPlayer *);
     extern void Player_SetLuckTrait(void *, s8);
-    extern s8 PackedPlayer_GetQuickReleaseTrait(void *);
+    extern s8 PackedPlayer_GetQuickReleaseTrait(PackedPlayer *);
     extern void Player_SetQuickReleaseTrait(void *, s8);
-    extern s8 PackedPlayer_GetVersusLeftyBatterTrait(void *);
+    extern s8 PackedPlayer_GetVersusLeftyBatterTrait(PackedPlayer *);
     extern void Player_SetVersusLeftyBatterTrait(void *, s8);
-    extern signed char PackedPlayer_GetPoorSetPositionTrait(void *);
+    extern signed char PackedPlayer_GetPoorSetPositionTrait(PackedPlayer *);
     extern void Player_SetPoorSetPositionTrait(void *, s8);
-    extern signed char PackedPlayer_GetPickoffTrait(void *);
+    extern signed char PackedPlayer_GetPickoffTrait(PackedPlayer *);
     extern void Player_SetPickoffTrait(void *, s8);
-    extern signed char PackedPlayer_GetSameDeliveryTrait(void *);
+    extern signed char PackedPlayer_GetSameDeliveryTrait(PackedPlayer *);
     extern void Player_SetSameDeliveryTrait(void *, s8);
-    extern signed char PackedPlayer_GetLowPitchTrait(void *);
+    extern signed char PackedPlayer_GetLowPitchTrait(PackedPlayer *);
     extern void Player_SetLowPitchTrait(void *, s8);
-    extern s8 PackedPlayer_GetDrKTrait(void *);
+    extern s8 PackedPlayer_GetDrKTrait(PackedPlayer *);
     extern void Player_SetDrKTrait(void *, s8);
-    extern signed char PackedPlayer_GetWildTrait(void *);
+    extern signed char PackedPlayer_GetWildTrait(PackedPlayer *);
     extern void Player_SetWildTrait(void *, s8);
-    extern signed char PackedPlayer_GetCarelessTrait(void *);
+    extern signed char PackedPlayer_GetCarelessTrait(PackedPlayer *);
     extern void Player_SetCarelessTrait(void *, s8);
-    extern signed char PackedPlayer_GetPokerFaceTrait(void *);
+    extern signed char PackedPlayer_GetPokerFaceTrait(PackedPlayer *);
     extern void Player_SetPokerFaceTrait(void *, s8);
-    extern s8 PackedPlayer_GetIntimidatingPitcherTrait(void *);
+    extern s8 PackedPlayer_GetIntimidatingPitcherTrait(PackedPlayer *);
     extern void Player_SetIntimidatingPitcherTrait(void *, s8);
-    extern s8 PackedPlayer_GetBattlerTrait(void *);
+    extern s8 PackedPlayer_GetBattlerTrait(PackedPlayer *);
     extern void Player_SetBattlerTrait(void *, s8);
-    extern s8 PackedPlayer_GetShortTemperTrait(void *);
+    extern s8 PackedPlayer_GetShortTemperTrait(PackedPlayer *);
     extern void Player_SetShortTemperTrait(void *, s8);
-    extern signed char PackedPlayer_GetSlowStarterTrait(void *);
+    extern signed char PackedPlayer_GetSlowStarterTrait(PackedPlayer *);
     extern void Player_SetSlowStarterTrait(void *, s8);
-    extern signed char PackedPlayer_GetStrongFinisherTrait(void *);
+    extern signed char PackedPlayer_GetStrongFinisherTrait(PackedPlayer *);
     extern void Player_SetStrongFinisherTrait(void *, s8);
-    extern signed char PackedPlayer_GetPoorCloserTrait(void *);
+    extern signed char PackedPlayer_GetPoorCloserTrait(PackedPlayer *);
     extern void Player_SetPoorCloserTrait(void *, s8);
-    extern signed char PackedPlayer_GetReflexesTrait(void *);
+    extern signed char PackedPlayer_GetReflexesTrait(PackedPlayer *);
     extern void Player_SetReflexesTrait(void *, s8);
-    extern s8 PackedPlayer_GetPitchMixTrait(void *);
+    extern s8 PackedPlayer_GetPitchMixTrait(PackedPlayer *);
     extern void Player_SetPitchMixTrait(void *, s8);
-    extern signed char PackedPlayer_GetQuickTempoTrait(void *);
+    extern signed char PackedPlayer_GetQuickTempoTrait(PackedPlayer *);
     extern void Player_SetQuickTempoTrait(void *, s8);
-    extern signed char PackedPlayer_GetPopularPitcherTrait(void *);
+    extern signed char PackedPlayer_GetPopularPitcherTrait(PackedPlayer *);
     extern void Player_SetPopularPitcherTrait(void *, s8);
     extern void fn_1_77ACC(void *, u8);
     extern void Player_SetRookie(void *, s8);
-    extern unsigned int PackedPlayer_GetBirthYear(void *);
+    extern unsigned int PackedPlayer_GetBirthYear(PackedPlayer *);
     extern void Player_SetBirthYear(void *, u32);
-    extern unsigned int PackedPlayer_GetBirthMonth(void *);
+    extern unsigned int PackedPlayer_GetBirthMonth(PackedPlayer *);
     extern void Player_SetBirthMonth(void *, u32);
-    extern unsigned int PackedPlayer_GetBirthDay(void *);
+    extern unsigned int PackedPlayer_GetBirthDay(PackedPlayer *);
     extern void Player_SetBirthDay(void *, u32);
     extern void Player_SetProYears(void *, u32);
     extern u32 PackedPlayer_GetRunsBattedIn(u8 *);
@@ -1227,22 +1149,22 @@ void Player_Unpack(void *dst, void *srcAddr) {
     extern void Player_SetOwnPitchSpeedCut(void *, s8);
     extern u32 fn_1_4E5A78(void *, u32);
     extern void fn_1_77C70(void *, u32, u32);
-    extern s32 PackedPlayer_GetZoneUpIn(B5F80 *);
-    extern s32 PackedPlayer_GetZoneUp(B5F90 *);
-    extern s32 PackedPlayer_GetZoneUpAway(B5F90 *);
-    extern s32 PackedPlayer_GetZoneIn(B5F90 *);
-    extern s32 PackedPlayer_GetZoneMiddle(B5F90 *);
-    extern s32 PackedPlayer_GetZoneAway(void *);
-    extern s32 PackedPlayer_GetZoneDownIn(void *);
-    extern s32 PackedPlayer_GetZoneDown(void *);
-    extern s32 PackedPlayer_GetZoneDownAway(W68b *);
-    extern u32 PackedPlayer_GetHairStyle(W58a *);
-    extern u32 PackedPlayer_GetHairColor(W58b *);
-    extern u32 PackedPlayer_GetBeard(W58c *);
-    extern u32 PackedPlayer_GetBeardColor(W58d *);
-    extern u32 PackedPlayer_GetEarringSide(W58e *);
-    extern u32 PackedPlayer_GetEarringColor(W58f *);
-    extern u32 PackedPlayer_GetGlasses(W58g *);
+    extern s32 PackedPlayer_GetZoneUpIn(PackedPlayer *);
+    extern s32 PackedPlayer_GetZoneUp(PackedPlayer *);
+    extern s32 PackedPlayer_GetZoneUpAway(PackedPlayer *);
+    extern s32 PackedPlayer_GetZoneIn(PackedPlayer *);
+    extern s32 PackedPlayer_GetZoneMiddle(PackedPlayer *);
+    extern s32 PackedPlayer_GetZoneAway(PackedPlayer *);
+    extern s32 PackedPlayer_GetZoneDownIn(PackedPlayer *);
+    extern s32 PackedPlayer_GetZoneDown(PackedPlayer *);
+    extern s32 PackedPlayer_GetZoneDownAway(PackedPlayer *);
+    extern u32 PackedPlayer_GetHairStyle(PackedPlayer *);
+    extern u32 PackedPlayer_GetHairColor(PackedPlayer *);
+    extern u32 PackedPlayer_GetBeard(PackedPlayer *);
+    extern u32 PackedPlayer_GetBeardColor(PackedPlayer *);
+    extern u32 PackedPlayer_GetEarringSide(PackedPlayer *);
+    extern u32 PackedPlayer_GetEarringColor(PackedPlayer *);
+    extern u32 PackedPlayer_GetGlasses(PackedPlayer *);
     extern u32 PackedPlayer_GetGlassesColor(u8 *);
     extern u32 PackedPlayer_GetBarehandTrait(u8 *);
     extern void Player_SetBarehandTrait(void *, s32);
@@ -1250,13 +1172,13 @@ void Player_Unpack(void *dst, void *srcAddr) {
     extern void Player_SetPivotManTrait(void *, s32);
     extern u32 PackedPlayer_GetPullHitterTrait(u8 *);
     extern void Player_SetPullHitterTrait(void *, s32);
-    extern s32 PackedPlayer_GetDayGameTrait(void *);
+    extern s32 PackedPlayer_GetDayGameTrait(PackedPlayer *);
     extern void Player_SetDayGameTrait(u8 *, s32);
-    extern s32 PackedPlayer_GetNightGameTrait(void *);
+    extern s32 PackedPlayer_GetNightGameTrait(PackedPlayer *);
     extern void Player_SetNightGameTrait(void *, void *);
-    extern s32 PackedPlayer_GetRainTrait(void *);
+    extern s32 PackedPlayer_GetRainTrait(PackedPlayer *);
     extern void Player_SetRainTrait(void *, void *);
-    extern u32 PackedPlayer_GetGoodEyeTrait(void *);
+    extern u32 PackedPlayer_GetGoodEyeTrait(PackedPlayer *);
     extern void Player_SetGoodEyeTrait(void *, s32);
 
     void *src = (void *)srcAddr;
@@ -1572,15 +1494,15 @@ void Player_Unpack(void *dst, void *srcAddr) {
 }
 
 /* Tells which face a stored player has. */
-unsigned int PackedPlayer_GetFace(unsigned int *p) { return p[0x15] >> 20; }
+unsigned int PackedPlayer_GetFace(PackedPlayer *p) { return p->face; }
 
-u16 PackedPlayer_GetId(void *arg0) { return *(u16 *)arg0; }
+u16 PackedPlayer_GetId(void *arg0) { return ((PackedPlayer *)arg0)->id; }
 
-char *PackedPlayer_GetSavedName(char *p) { return p + 2; }
+char *PackedPlayer_GetSavedName(char *p) { return (char *)((PackedPlayer *)p)->savedName; }
 
-char *PackedPlayer_GetLastName(char *p) { return p + 0x16; }
+char *PackedPlayer_GetLastName(char *p) { return (char *)((PackedPlayer *)p)->lastName; }
 
-char *PackedPlayer_GetFirstName(char *p) { return p + 0x32; }
+char *PackedPlayer_GetFirstName(char *p) { return (char *)((PackedPlayer *)p)->firstName; }
 
 u32 fn_1_2B5910(u32 *p) { return (p[0x4c / 4] >> 13) & 7; }
 
@@ -1588,177 +1510,163 @@ u32 fn_1_2B591C(u32 *p) { return (p[0x4c / 4] >> 7) & 0x3F; }
 
 u32 fn_1_2B5928(u32 *p) { return p[0x4c / 4] & 0x7F; }
 
-u32 PackedPlayer_GetOrigin(u32 *p) { return p[0x50 / 4] >> 28; }
+u32 PackedPlayer_GetOrigin(PackedPlayer *p) { return p->origin; }
 
 u32 fn_1_2B5940(Bits50 *p) { return p->a; }
 
-u8 PackedPlayer_GetRecordTeam(Bits50x *p) {
-    return p->f8;
+u8 PackedPlayer_GetRecordTeam(PackedPlayer *p) {
+    return p->recordTeam;
 }
 
-u32 PackedPlayer_GetUniformNumber(Bits50 *p) { return p->b; }
+u32 PackedPlayer_GetUniformNumber(PackedPlayer *p) { return p->uniformNumber; }
 
-u32 PackedPlayer_GetSkinColor(Bits50 *p) { return p->c; }
+u32 PackedPlayer_GetSkinColor(PackedPlayer *p) { return p->skinColor; }
 
-u32 PackedPlayer_GetBatType(Bits50 *p) { return p->d; }
+u32 PackedPlayer_GetBatType(PackedPlayer *p) { return p->batType; }
 
-u32 PackedPlayer_GetGloveColor(Bits54x *p) { return p->f3; }
+u32 PackedPlayer_GetGloveColor(PackedPlayer *p) { return p->gloveColor; }
 
-u32 PackedPlayer_GetAccessory1(Bits54y *p) { return p->f4; }
+u32 PackedPlayer_GetAccessory1(PackedPlayer *p) { return p->accessory1; }
 
-u32 PackedPlayer_GetAccessory2(Bits54z *p) { return p->f4; }
+u32 PackedPlayer_GetAccessory2(PackedPlayer *p) { return p->accessory2; }
 
 u32 fn_1_2B59A0(W54Lo *p) { return p->a; }
 
 /* Reads a player's batting stance from his stored record. */
-u32 PackedPlayer_GetBattingForm(W5CA *p) { return p->a; }
+u32 PackedPlayer_GetBattingForm(PackedPlayer *p) { return p->battingForm; }
 
 /* Reads a player's pitching form from his stored record. */
-u32 PackedPlayer_GetPitchingForm(W5CB *p) { return p->b; }
+u32 PackedPlayer_GetPitchingForm(PackedPlayer *p) { return p->pitchingForm; }
 
-s8 PackedPlayer_GetInjuryTrait(W68 *p) { return p->c; }
+s8 PackedPlayer_GetInjuryTrait(PackedPlayer *p) { return p->injury; }
 
-s8 PackedPlayer_GetConsistencyTrait(void *arg0) {
-    struct { u32 pad[27]; s32 pad0 : 24; s32 a : 2; s32 rest : 6; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetConsistencyTrait(PackedPlayer *arg0) {
+    return arg0->consistency;
 }
 
-s8 PackedPlayer_GetVersusLeftyTrait(void *arg0) {
-    struct { u32 pad[27]; s32 pad0 : 26; s32 a : 3; s32 rest : 3; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetVersusLeftyTrait(PackedPlayer *arg0) {
+    return arg0->versusLefty;
 }
 
-s8 PackedPlayer_GetClutchTrait(void *arg0) {
-    struct { u32 pad[27]; s32 pad0 : 29; s32 a : 3; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetClutchTrait(PackedPlayer *arg0) {
+    return arg0->clutch;
 }
 
 /* Tells if a stored player has the Table Setter ability. */
-s8 PackedPlayer_GetTableSetterTrait(void *arg0) {
-    struct { u32 pad[28]; u32 a : 1; u32 b : 31; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetTableSetterTrait(PackedPlayer *arg0) {
+    return arg0->tableSetter;
 }
 
-s8 PackedPlayer_GetTeamMoraleTrait(void *arg0) {
-    struct { u32 pad[28]; s32 pad0 : 1; s32 a : 2; s32 rest : 29; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetTeamMoraleTrait(PackedPlayer *arg0) {
+    return arg0->teamMorale;
 }
 
-s8 PackedPlayer_GetMoodMakerTrait(void *arg0) {
-    struct { u32 pad[28]; u32 pad0 : 3; u32 a : 1; u32 rest : 28; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetMoodMakerTrait(PackedPlayer *arg0) {
+    return arg0->moodMaker;
 }
 
-signed char PackedPlayer_GetRallyHitterTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 27) & 1;
+signed char PackedPlayer_GetRallyHitterTrait(PackedPlayer *p) {
+    return p->rallyHitter;
 }
 
-signed char PackedPlayer_GetHotHitterTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 26) & 1;
+signed char PackedPlayer_GetHotHitterTrait(PackedPlayer *p) {
+    return p->hotHitter;
 }
 
-signed char PackedPlayer_GetBackToBackTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 25) & 1;
+signed char PackedPlayer_GetBackToBackTrait(PackedPlayer *p) {
+    return p->backToBack;
 }
 
-signed char PackedPlayer_GetToughOutTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 24) & 1;
+signed char PackedPlayer_GetToughOutTrait(PackedPlayer *p) {
+    return p->toughOut;
 }
 
-signed char PackedPlayer_GetOppositeFieldTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 23) & 1;
+signed char PackedPlayer_GetOppositeFieldTrait(PackedPlayer *p) {
+    return p->oppositeField;
 }
 
-signed char PackedPlayer_GetSprayHitterTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 22) & 1;
+signed char PackedPlayer_GetSprayHitterTrait(PackedPlayer *p) {
+    return p->sprayHitter;
 }
 
-signed char PackedPlayer_GetInfieldHitTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 20) & 3;
+signed char PackedPlayer_GetInfieldHitTrait(PackedPlayer *p) {
+    return p->infieldHit;
 }
 
-signed char PackedPlayer_GetHitForAvgTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 19) & 1;
+signed char PackedPlayer_GetHitForAvgTrait(PackedPlayer *p) {
+    return p->hitForAvg;
 }
 
-signed char PackedPlayer_GetPowerHitterTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 18) & 1;
+signed char PackedPlayer_GetPowerHitterTrait(PackedPlayer *p) {
+    return p->powerHitter;
 }
 
-signed char PackedPlayer_GetPinchHitterTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x70) >> 17) & 1;
+signed char PackedPlayer_GetPinchHitterTrait(PackedPlayer *p) {
+    return p->pinchHitter;
 }
 
-s8 PackedPlayer_GetTwoStrikeWeaknessTrait(Bits70d *p) { return p->a; }
+s8 PackedPlayer_GetTwoStrikeWeaknessTrait(PackedPlayer *p) { return p->twoStrikeWeakness; }
 
-s8 PackedPlayer_GetFirstPitchTrait(Bits70 *p) { return p->a; }
+s8 PackedPlayer_GetFirstPitchTrait(PackedPlayer *p) { return p->firstPitch; }
 
-s8 PackedPlayer_GetBuntTrait(Bits70 *p) { return p->b; }
+s8 PackedPlayer_GetBuntTrait(PackedPlayer *p) { return p->bunt; }
 
-u32 PackedPlayer_GetWalkOffTrait(Bits70 *p) { return p->c; }
+u32 PackedPlayer_GetWalkOffTrait(PackedPlayer *p) { return p->walkOff; }
 
-u32 PackedPlayer_GetBasesLoadedTrait(Bits70a *p) { return p->a; }
+u32 PackedPlayer_GetBasesLoadedTrait(PackedPlayer *p) { return p->basesLoaded; }
 
-s8 PackedPlayer_GetRefinedTrait(Bits70 *p) { return p->d; }
+s8 PackedPlayer_GetRefinedTrait(PackedPlayer *p) { return p->refined; }
 
-s8 PackedPlayer_GetIntimidatingHitterTrait(Bits70b *p) { return p->a; }
+s8 PackedPlayer_GetIntimidatingHitterTrait(PackedPlayer *p) { return p->intimidatingHitter; }
 
-s8 PackedPlayer_GetStealingTrait(Bits70c *p) { return p->a; }
+s8 PackedPlayer_GetStealingTrait(PackedPlayer *p) { return p->stealing; }
 
-s8 PackedPlayer_GetBaseRunningTrait(void *arg0) {
-    struct { u32 pad[28]; u32 a : 27; s32 b : 2; u32 c : 3; } *p = arg0;
-    return p->b;
+s8 PackedPlayer_GetBaseRunningTrait(PackedPlayer *arg0) {
+    return arg0->baseRunning;
 }
 
-u32 PackedPlayer_GetHeadfirstSlideTrait(void *arg0) {
-    struct { u32 pad[28]; u32 a : 29; u32 b : 2; u32 c : 1; } *p = arg0;
-    return p->b;
+u32 PackedPlayer_GetHeadfirstSlideTrait(PackedPlayer *arg0) {
+    return arg0->headfirstSlide;
 }
 
-s8 PackedPlayer_GetTackleTrait(void *arg0) {
-    struct { u32 pad[28]; u32 a : 31; u32 b : 1; } *p = arg0;
-    return p->b;
+s8 PackedPlayer_GetTackleTrait(PackedPlayer *arg0) {
+    return arg0->tackle;
 }
 
-s8 PackedPlayer_GetBreakupTrait(void *arg0) {
-    struct { u32 pad[29]; u32 a : 1; u32 b : 31; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetBreakupTrait(PackedPlayer *arg0) {
+    return arg0->breakup;
 }
 
-s8 PackedPlayer_GetThrowingTrait(void *arg0) {
-    struct { u32 pad[29]; s32 pad0 : 1; s32 a : 2; s32 rest : 29; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetThrowingTrait(PackedPlayer *arg0) {
+    return arg0->throwing;
 }
 
-s8 PackedPlayer_GetLaserBeamTrait(void *arg0) {
-    struct { u32 pad[29]; u32 pad0 : 4; u32 a : 1; u32 rest : 27; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetLaserBeamTrait(PackedPlayer *arg0) {
+    return arg0->laserBeam;
 }
 
-signed char PackedPlayer_GetGoldGloverTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x74) >> 28) & 1;
+signed char PackedPlayer_GetGoldGloverTrait(PackedPlayer *p) {
+    return p->goldGlover;
 }
 
-s8 PackedPlayer_GetSpiderCatchTrait(void *arg0) {
-    struct { u32 pad[29]; u32 pad0 : 5; u32 a : 1; u32 rest : 26; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetSpiderCatchTrait(PackedPlayer *arg0) {
+    return arg0->spiderCatch;
 }
 
-signed char PackedPlayer_GetErrorProneTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x74) >> 25) & 1;
+signed char PackedPlayer_GetErrorProneTrait(PackedPlayer *p) {
+    return p->errorProne;
 }
 
-signed char PackedPlayer_GetCatcherTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x74) >> 22) & 7;
+signed char PackedPlayer_GetCatcherTrait(PackedPlayer *p) {
+    return p->catcher;
 }
 
-signed char PackedPlayer_GetBlockerTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x74) >> 21) & 1;
+signed char PackedPlayer_GetBlockerTrait(PackedPlayer *p) {
+    return p->blocker;
 }
 
-s8 PackedPlayer_GetTrashTalkTrait(void *arg0) {
-    struct { u32 pad[29]; u32 pad0 : 11; u32 a : 1; u32 rest : 20; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetTrashTalkTrait(PackedPlayer *arg0) {
+    return arg0->trashTalk;
 }
 
 s8 PackedPlayer_GetReachTrait(void *arg0) {
@@ -1766,24 +1674,20 @@ s8 PackedPlayer_GetReachTrait(void *arg0) {
     return p->a;
 }
 
-s8 PackedPlayer_GetBuntTacticTrait(void *arg0) {
-    struct { u32 pad[29]; s32 pad0 : 16; s32 a : 2; s32 rest : 14; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetBuntTacticTrait(PackedPlayer *arg0) {
+    return arg0->buntTactic;
 }
 
-s8 PackedPlayer_GetSwingTrait(void *arg0) {
-    struct { u32 pad[29]; s32 pad0 : 18; s32 a : 2; s32 rest : 12; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetSwingTrait(PackedPlayer *arg0) {
+    return arg0->swing;
 }
 
-s8 PackedPlayer_GetPatienceTrait(void *arg0) {
-    struct { u32 pad[29]; s32 pad0 : 20; s32 a : 2; s32 rest : 10; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetPatienceTrait(PackedPlayer *arg0) {
+    return arg0->patience;
 }
 
-s8 PackedPlayer_GetStealTacticTrait(void *arg0) {
-    struct { u32 pad[29]; s32 pad0 : 22; s32 a : 2; s32 rest : 8; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetStealTacticTrait(PackedPlayer *arg0) {
+    return arg0->stealTactic;
 }
 
 s8 PackedPlayer_GetAggressiveRunningTrait(void *arg0) {
@@ -1796,167 +1700,149 @@ s8 PackedPlayer_GetAggressiveFieldingTrait(void *arg0) {
     return p->a;
 }
 
-signed char PackedPlayer_GetPopularBatterTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x74) >> 16) & 1;
+signed char PackedPlayer_GetPopularBatterTrait(PackedPlayer *p) {
+    return p->popularBatter;
 }
 
-signed char PackedPlayer_GetOwnMannerTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x74) >> 17) & 1;
+signed char PackedPlayer_GetOwnMannerTrait(PackedPlayer *p) {
+    return p->ownManner;
 }
 
-s8 PackedPlayer_GetRecoveryTrait(void *arg0) {
-    struct { u32 pad[30]; s32 pad0 : 30; s32 a : 2; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetRecoveryTrait(PackedPlayer *arg0) {
+    return arg0->recovery;
 }
 
-s8 PackedPlayer_GetPitcherConsistencyTrait(void *arg0) {
-    struct { u32 pad[31]; s32 a : 2; s32 rest : 30; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetPitcherConsistencyTrait(PackedPlayer *arg0) {
+    return arg0->pitcherConsistency;
 }
 
-s8 PackedPlayer_GetHeavyBallTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 2; s32 a : 2; s32 rest : 28; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetHeavyBallTrait(PackedPlayer *arg0) {
+    return arg0->heavyBall;
 }
 
-s8 PackedPlayer_GetSafePitchTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 4; s32 a : 2; s32 rest : 26; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetSafePitchTrait(PackedPlayer *arg0) {
+    return arg0->safePitch;
 }
 
-s8 PackedPlayer_GetBreakingSpinTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 6; s32 a : 2; s32 rest : 24; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetBreakingSpinTrait(PackedPlayer *arg0) {
+    return arg0->breakingSpin;
 }
 
-s8 PackedPlayer_GetFastballLifeTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 8; s32 a : 2; s32 rest : 22; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetFastballLifeTrait(PackedPlayer *arg0) {
+    return arg0->fastballLife;
 }
 
-s8 PackedPlayer_GetGyroballTrait(void *arg0) {
-    struct { u32 pad[31]; u32 pad0 : 10; u32 a : 1; u32 rest : 21; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetGyroballTrait(PackedPlayer *arg0) {
+    return arg0->gyroball;
 }
 
-s8 PackedPlayer_GetNaturalCutTrait(void *arg0) {
-    struct { u32 pad[31]; u32 pad0 : 11; u32 a : 1; u32 rest : 20; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetNaturalCutTrait(PackedPlayer *arg0) {
+    return arg0->naturalCut;
 }
 
-s8 PackedPlayer_GetPinchPitchingTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 12; s32 a : 2; s32 rest : 18; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetPinchPitchingTrait(PackedPlayer *arg0) {
+    return arg0->pinchPitching;
 }
 
-s8 PackedPlayer_GetAfterHitTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 14; s32 a : 2; s32 rest : 16; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetAfterHitTrait(PackedPlayer *arg0) {
+    return arg0->afterHit;
 }
 
-s8 PackedPlayer_GetLuckTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 16; s32 a : 2; s32 rest : 14; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetLuckTrait(PackedPlayer *arg0) {
+    return arg0->luck;
 }
 
-s8 PackedPlayer_GetQuickReleaseTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 18; s32 a : 2; s32 rest : 12; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetQuickReleaseTrait(PackedPlayer *arg0) {
+    return arg0->quickRelease;
 }
 
-s8 PackedPlayer_GetVersusLeftyBatterTrait(void *arg0) {
-    struct { u32 pad[31]; s32 pad0 : 20; s32 a : 2; s32 rest : 10; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetVersusLeftyBatterTrait(PackedPlayer *arg0) {
+    return arg0->versusLeftyBatter;
 }
 
-signed char PackedPlayer_GetPoorSetPositionTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x7c) >> 9) & 1;
+signed char PackedPlayer_GetPoorSetPositionTrait(PackedPlayer *p) {
+    return p->poorSetPosition;
 }
 
-signed char PackedPlayer_GetPickoffTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x7c) >> 8) & 1;
+signed char PackedPlayer_GetPickoffTrait(PackedPlayer *p) {
+    return p->pickoff;
 }
 
-signed char PackedPlayer_GetSameDeliveryTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x7c) >> 7) & 1;
+signed char PackedPlayer_GetSameDeliveryTrait(PackedPlayer *p) {
+    return p->sameDelivery;
 }
 
-signed char PackedPlayer_GetLowPitchTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x7C) >> 6) & 1;
+signed char PackedPlayer_GetLowPitchTrait(PackedPlayer *p) {
+    return p->lowPitch;
 }
 
-s8 PackedPlayer_GetDrKTrait(void *arg0) {
-    struct { u32 pad[31]; u32 a : 26; u32 b : 1; u32 c : 5; } *p = arg0;
-    return p->b;
+s8 PackedPlayer_GetDrKTrait(PackedPlayer *arg0) {
+    return arg0->drK;
 }
 
-signed char PackedPlayer_GetWildTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x7C) >> 4) & 1;
+signed char PackedPlayer_GetWildTrait(PackedPlayer *p) {
+    return p->wild;
 }
 
-signed char PackedPlayer_GetCarelessTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x7C) >> 3) & 1;
+signed char PackedPlayer_GetCarelessTrait(PackedPlayer *p) {
+    return p->careless;
 }
 
-signed char PackedPlayer_GetPokerFaceTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x7C) >> 2) & 1;
+signed char PackedPlayer_GetPokerFaceTrait(PackedPlayer *p) {
+    return p->pokerFace;
 }
 
-s8 PackedPlayer_GetIntimidatingPitcherTrait(void *arg0) {
-    struct { u32 pad[31]; u32 a : 30; u32 b : 1; u32 c : 1; } *p = arg0;
-    return p->b;
+s8 PackedPlayer_GetIntimidatingPitcherTrait(PackedPlayer *arg0) {
+    return arg0->intimidatingPitcher;
 }
 
-s8 PackedPlayer_GetBattlerTrait(void *arg0) {
-    struct { u32 pad[31]; u32 a : 31; u32 b : 1; } *p = arg0;
-    return p->b;
+s8 PackedPlayer_GetBattlerTrait(PackedPlayer *arg0) {
+    return arg0->battler;
 }
 
-s8 PackedPlayer_GetShortTemperTrait(void *arg0) {
-    struct { u32 pad[32]; u32 a : 1; u32 b : 31; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetShortTemperTrait(PackedPlayer *arg0) {
+    return arg0->shortTemper;
 }
 
-signed char PackedPlayer_GetSlowStarterTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x80) >> 30) & 1;
+signed char PackedPlayer_GetSlowStarterTrait(PackedPlayer *p) {
+    return p->slowStarter;
 }
 
-signed char PackedPlayer_GetStrongFinisherTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x80) >> 29) & 1;
+signed char PackedPlayer_GetStrongFinisherTrait(PackedPlayer *p) {
+    return p->strongFinisher;
 }
 
-signed char PackedPlayer_GetPoorCloserTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x80) >> 28) & 1;
+signed char PackedPlayer_GetPoorCloserTrait(PackedPlayer *p) {
+    return p->poorCloser;
 }
 
-signed char PackedPlayer_GetReflexesTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x80) >> 27) & 1;
+signed char PackedPlayer_GetReflexesTrait(PackedPlayer *p) {
+    return p->reflexes;
 }
 
-s8 PackedPlayer_GetPitchMixTrait(void *arg0) {
-    struct { u32 pad[32]; s32 pad0 : 7; s32 a : 2; s32 rest : 23; } *p = arg0;
-    return p->a;
+s8 PackedPlayer_GetPitchMixTrait(PackedPlayer *arg0) {
+    return arg0->pitchMix;
 }
 
-signed char PackedPlayer_GetQuickTempoTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x80) >> 25) & 1;
+signed char PackedPlayer_GetQuickTempoTrait(PackedPlayer *p) {
+    return p->quickTempo;
 }
 
-signed char PackedPlayer_GetPopularPitcherTrait(void *p) {
-    return (*(unsigned int *)((char *)p + 0x80) >> 26) & 1;
+signed char PackedPlayer_GetPopularPitcherTrait(PackedPlayer *p) {
+    return p->popularPitcher;
 }
 
 /* Reads the year a player was born from his stored record. */
-unsigned int PackedPlayer_GetBirthYear(void *p) {
-    return (*(unsigned int *)((char *)p + 0x80) >> 1) & 0x7FF;
+unsigned int PackedPlayer_GetBirthYear(PackedPlayer *p) {
+    return p->birthYear;
 }
 
-unsigned int PackedPlayer_GetBirthMonth(void *p) {
-    return *(unsigned int *)((char *)p + 0x84) >> 28;
+unsigned int PackedPlayer_GetBirthMonth(PackedPlayer *p) {
+    return p->birthMonth;
 }
 
-unsigned int PackedPlayer_GetBirthDay(void *p) {
-    return (*(unsigned int *)((char *)p + 0x84) >> 23) & 0x1F;
+unsigned int PackedPlayer_GetBirthDay(PackedPlayer *p) {
+    return p->birthDay;
 }
 
 unsigned int fn_1_2B5F14(void *p) {
@@ -1993,54 +1879,51 @@ s32 PackedPlayer_GetOwnPitchDrop(B5F44 *o) { return (s8)o->b; }
 
 s32 PackedPlayer_GetOwnPitchSpeedCut(B5F44 *o) { return (s8)o->c; }
 
-s32 PackedPlayer_GetZoneUpIn(B5F80 *o) { return o->a; }
+s32 PackedPlayer_GetZoneUpIn(PackedPlayer *o) { return o->zoneUpIn; }
 
-s32 PackedPlayer_GetZoneUp(B5F90 *p) {
-    return p->a;
+s32 PackedPlayer_GetZoneUp(PackedPlayer *p) {
+    return p->zoneUp;
 }
 
-s32 PackedPlayer_GetZoneUpAway(B5F90 *p) {
-    return p->b;
+s32 PackedPlayer_GetZoneUpAway(PackedPlayer *p) {
+    return p->zoneUpAway;
 }
 
-s32 PackedPlayer_GetZoneIn(B5F90 *p) {
-    return p->c;
+s32 PackedPlayer_GetZoneIn(PackedPlayer *p) {
+    return p->zoneIn;
 }
 
-s32 PackedPlayer_GetZoneMiddle(B5F90 *p) {
-    return p->d;
+s32 PackedPlayer_GetZoneMiddle(PackedPlayer *p) {
+    return p->zoneMiddle;
 }
 
-s32 PackedPlayer_GetZoneAway(void *arg0) {
-    struct { u32 pad[26]; s32 pad0 : 6; s32 a : 2; s32 rest : 24; } *p = arg0;
-    return p->a;
+s32 PackedPlayer_GetZoneAway(PackedPlayer *arg0) {
+    return arg0->zoneAway;
 }
 
-s32 PackedPlayer_GetZoneDownIn(void *arg0) {
-    struct { u32 pad[26]; s32 pad0 : 8; s32 a : 2; s32 rest : 22; } *p = arg0;
-    return p->a;
+s32 PackedPlayer_GetZoneDownIn(PackedPlayer *arg0) {
+    return arg0->zoneDownIn;
 }
 
-s32 PackedPlayer_GetZoneDown(void *arg0) {
-    struct { u32 pad[26]; u32 a : 10; s32 b : 2; u32 c : 20; } *p = arg0;
-    return p->b;
+s32 PackedPlayer_GetZoneDown(PackedPlayer *arg0) {
+    return arg0->zoneDown;
 }
 
-s32 PackedPlayer_GetZoneDownAway(W68b *o) { return o->a; }
+s32 PackedPlayer_GetZoneDownAway(PackedPlayer *o) { return o->zoneDownAway; }
 
-u32 PackedPlayer_GetHairStyle(W58a *o) { return o->a; }
+u32 PackedPlayer_GetHairStyle(PackedPlayer *o) { return o->hairStyle; }
 
-u32 PackedPlayer_GetHairColor(W58b *o) { return o->a; }
+u32 PackedPlayer_GetHairColor(PackedPlayer *o) { return o->hairColor; }
 
-u32 PackedPlayer_GetBeard(W58c *o) { return o->a; }
+u32 PackedPlayer_GetBeard(PackedPlayer *o) { return o->beard; }
 
-u32 PackedPlayer_GetBeardColor(W58d *p) { return p->a; }
+u32 PackedPlayer_GetBeardColor(PackedPlayer *p) { return p->beardColor; }
 
-u32 PackedPlayer_GetEarringSide(W58e *p) { return p->a; }
+u32 PackedPlayer_GetEarringSide(PackedPlayer *p) { return p->earringSide; }
 
-u32 PackedPlayer_GetEarringColor(W58f *p) { return p->a; }
+u32 PackedPlayer_GetEarringColor(PackedPlayer *p) { return p->earringColor; }
 
-u32 PackedPlayer_GetGlasses(W58g *p) { return p->a; }
+u32 PackedPlayer_GetGlasses(PackedPlayer *p) { return p->glasses; }
 
 u32 PackedPlayer_GetGlassesColor(u8 *p) { return *(u32 *)(p + 0x5C) >> 28; }
 
@@ -2050,24 +1933,20 @@ u32 PackedPlayer_GetPivotManTrait(u8 *p) { return (*(u32 *)(p + 0x74) >> 1) & 1;
 
 u32 PackedPlayer_GetPullHitterTrait(u8 *p) { return *(u32 *)(p + 0x74) & 1; }
 
-s32 PackedPlayer_GetDayGameTrait(void *arg0) {
-    struct { u32 pad[30]; s32 a : 2; s32 b : 2; s32 c : 2; u32 rest : 26; } *p = arg0;
-    return p->a;
+s32 PackedPlayer_GetDayGameTrait(PackedPlayer *arg0) {
+    return arg0->dayGame;
 }
 
-s32 PackedPlayer_GetNightGameTrait(void *arg0) {
-    struct { u32 pad[30]; s32 a : 2; s32 b : 2; s32 c : 2; u32 rest : 26; } *p = arg0;
-    return p->c;
+s32 PackedPlayer_GetNightGameTrait(PackedPlayer *arg0) {
+    return arg0->nightGame;
 }
 
-s32 PackedPlayer_GetRainTrait(void *arg0) {
-    struct { u32 pad[30]; s32 a : 2; s32 b : 2; s32 c : 2; u32 rest : 26; } *p = arg0;
-    return p->b;
+s32 PackedPlayer_GetRainTrait(PackedPlayer *arg0) {
+    return arg0->rain;
 }
 
-u32 PackedPlayer_GetGoodEyeTrait(void *arg0) {
-    struct { u32 pad[29]; u32 pad0 : 28; u32 a : 1; u32 rest : 3; } *p = arg0;
-    return p->a;
+u32 PackedPlayer_GetGoodEyeTrait(PackedPlayer *arg0) {
+    return arg0->goodEye;
 }
 
 /* Gives a loose player his level and roles from his place in the team. */
@@ -2112,147 +1991,147 @@ void Player_Pack(void *dst, void *src) {
     extern u8 fn_1_762D8(u8 *);
     extern void fn_1_2B710C(void *, u32);
     extern void fn_1_2B7134(S2B71 *, u32);
-    extern void PackedPlayer_SetOrigin(S2B71 *, u32);
+    extern void PackedPlayer_SetOrigin(PackedPlayer *, u32);
     extern u8 fn_1_76CAC(void *);
     extern void fn_1_2B7160(void *, int);
-    extern void PackedPlayer_SetRecordTeam(S2B71 *, u32);
+    extern void PackedPlayer_SetRecordTeam(PackedPlayer *, u32);
     extern u16 Player_GetUniformNumber(void *);
-    extern void PackedPlayer_SetUniformNumber(S2B71 *, u32);
-    extern void PackedPlayer_SetSkinColor(void *, u32);
-    extern void PackedPlayer_SetBatType(void *, u32);
-    extern void PackedPlayer_SetGloveColor(void *, u32);
-    extern void PackedPlayer_SetAccessory1(void *, u32);
-    extern void PackedPlayer_SetAccessory2(void *, u32);
+    extern void PackedPlayer_SetUniformNumber(PackedPlayer *, u32);
+    extern void PackedPlayer_SetSkinColor(PackedPlayer *, u32);
+    extern void PackedPlayer_SetBatType(PackedPlayer *, u32);
+    extern void PackedPlayer_SetGloveColor(PackedPlayer *, u32);
+    extern void PackedPlayer_SetAccessory1(PackedPlayer *, u32);
+    extern void PackedPlayer_SetAccessory2(PackedPlayer *, u32);
     extern u8 fn_1_76CB4(void *);
     extern void fn_1_2B721C(void *, u32);
-    extern void PackedPlayer_SetBattingForm(void *, u32);
-    extern void PackedPlayer_SetPitchingForm(void *, u32);
+    extern void PackedPlayer_SetBattingForm(PackedPlayer *, u32);
+    extern void PackedPlayer_SetPitchingForm(PackedPlayer *, u32);
     extern u8 Player_GetMainPosition(void *);
-    extern void PackedPlayer_SetMainPosition(void *, u32);
+    extern void PackedPlayer_SetMainPosition(PackedPlayer *, u32);
     extern u8 Player_GetAptitude(void *, s32);
     extern void PackedPlayer_SetAptitude(void *, u8, u8);
     extern void PackedPlayer_SetRoleAptitude(void *, u8, u8);
     extern u8 Player_GetBattingSide(void *);
-    extern void PackedPlayer_SetBattingSide(W68u *, u32);
+    extern void PackedPlayer_SetBattingSide(PackedPlayer *, u32);
     extern u8 Player_GetThrowingHand(void *);
-    extern void PackedPlayer_SetThrowingHand(W68u *, u32);
-    extern void PackedPlayer_SetInjuryTrait(W68s *, s8);
+    extern void PackedPlayer_SetThrowingHand(PackedPlayer *, u32);
+    extern void PackedPlayer_SetInjuryTrait(PackedPlayer *, s8);
     extern void PackedPlayer_SetTrajectory(void *, u8);
     extern u8 Player_GetPower(void *);
     extern u8 Player_GetRunSpeed(void *);
     extern u8 Player_GetFielding(void *);
-    extern void PackedPlayer_SetConsistencyTrait(W6C *, s8);
+    extern void PackedPlayer_SetConsistencyTrait(PackedPlayer *, s8);
     extern s8 Player_GetVersusLeftyTrait(void *);
-    extern void PackedPlayer_SetVersusLeftyTrait(Bits6c *, s8);
+    extern void PackedPlayer_SetVersusLeftyTrait(PackedPlayer *, s8);
     extern s8 Player_GetClutchTrait(void *);
-    extern void PackedPlayer_SetClutchTrait(Bits6c *, s8);
+    extern void PackedPlayer_SetClutchTrait(PackedPlayer *, s8);
     extern s8 Player_HasTableSetterTrait(void *);
-    extern void PackedPlayer_SetTableSetterTrait(Bits70h *, s8);
-    extern void PackedPlayer_SetTeamMoraleTrait(Bits70i *, s8);
-    extern void PackedPlayer_SetMoodMakerTrait(Bits70n *, s8);
+    extern void PackedPlayer_SetTableSetterTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetTeamMoraleTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetMoodMakerTrait(PackedPlayer *, s8);
     extern s8 Player_HasRallyHitterTrait(void *);
-    extern void PackedPlayer_SetRallyHitterTrait(Bits70r *, s8);
+    extern void PackedPlayer_SetRallyHitterTrait(PackedPlayer *, s8);
     extern s8 Player_HasHotHitterTrait(void *);
-    extern void PackedPlayer_SetHotHitterTrait(Bits70j *, s8);
+    extern void PackedPlayer_SetHotHitterTrait(PackedPlayer *, s8);
     extern s8 Player_HasBackToBackTrait(void *);
-    extern void PackedPlayer_SetBackToBackTrait(Bits70o *, s8);
+    extern void PackedPlayer_SetBackToBackTrait(PackedPlayer *, s8);
     extern s8 Player_HasToughOutTrait(void *);
-    extern void PackedPlayer_SetToughOutTrait(Bits70p *, s8);
+    extern void PackedPlayer_SetToughOutTrait(PackedPlayer *, s8);
     extern s8 Player_HasOppositeFieldTrait(void *);
-    extern void PackedPlayer_SetOppositeFieldTrait(Bits70q *, s8);
-    extern void PackedPlayer_SetSprayHitterTrait(Bits70s *, s8);
+    extern void PackedPlayer_SetOppositeFieldTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetSprayHitterTrait(PackedPlayer *, s8);
     extern s8 Player_GetInfieldHitTrait(void *);
-    extern void PackedPlayer_SetInfieldHitTrait(Bits70t *, s8);
+    extern void PackedPlayer_SetInfieldHitTrait(PackedPlayer *, s8);
     extern s8 Player_HasHitForAvgTrait(void *);
-    extern void PackedPlayer_SetHitForAvgTrait(Bits70u *, s8);
+    extern void PackedPlayer_SetHitForAvgTrait(PackedPlayer *, s8);
     extern s8 Player_HasPowerHitterTrait(void *);
-    extern void PackedPlayer_SetPowerHitterTrait(Bits70k *, s8);
+    extern void PackedPlayer_SetPowerHitterTrait(PackedPlayer *, s8);
     extern s8 Player_HasPinchHitterTrait(void *);
-    extern void PackedPlayer_SetPinchHitterTrait(Bits70l *, s8);
+    extern void PackedPlayer_SetPinchHitterTrait(PackedPlayer *, s8);
     extern s8 Player_HasTwoStrikeWeaknessTrait(void *);
-    extern void PackedPlayer_SetTwoStrikeWeaknessTrait(Bits70m *, s8);
+    extern void PackedPlayer_SetTwoStrikeWeaknessTrait(PackedPlayer *, s8);
     extern s8 Player_HasFirstPitchTrait(void *);
-    extern void PackedPlayer_SetFirstPitchTrait(void *, s8);
-    extern void PackedPlayer_SetBuntTrait(void *, s8);
+    extern void PackedPlayer_SetFirstPitchTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetBuntTrait(PackedPlayer *, s8);
     extern int Player_GetWalkOffTrait(void *);
-    extern void PackedPlayer_SetWalkOffTrait(void *, u32);
+    extern void PackedPlayer_SetWalkOffTrait(PackedPlayer *, u32);
     extern int Player_GetBasesLoadedTrait(void *);
-    extern void PackedPlayer_SetBasesLoadedTrait(void *, u32);
+    extern void PackedPlayer_SetBasesLoadedTrait(PackedPlayer *, u32);
     extern s8 Player_HasRefinedTrait(void *);
-    extern void PackedPlayer_SetRefinedTrait(void *, s8);
+    extern void PackedPlayer_SetRefinedTrait(PackedPlayer *, s8);
     extern s8 Player_HasIntimidatingHitterTrait(void *);
-    extern void PackedPlayer_SetIntimidatingHitterTrait(Bits70b *, s8);
-    extern void PackedPlayer_SetStealingTrait(void *, s8);
-    extern void PackedPlayer_SetBaseRunningTrait(Bits70f *, s8);
-    extern void PackedPlayer_SetHeadfirstSlideTrait(Bits70e *, u32);
-    extern void PackedPlayer_SetTackleTrait(Bits70g *, s8);
-    extern void PackedPlayer_SetBreakupTrait(Bits74a *, s8);
-    extern void PackedPlayer_SetThrowingTrait(void *, s8);
-    extern void PackedPlayer_SetLaserBeamTrait(void *, s8);
-    extern void PackedPlayer_SetGoldGloverTrait(Bits74b *, s8);
-    extern void PackedPlayer_SetSpiderCatchTrait(Bits74c *, s8);
-    extern void PackedPlayer_SetErrorProneTrait(Bits74d *, s8);
+    extern void PackedPlayer_SetIntimidatingHitterTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetStealingTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetBaseRunningTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetHeadfirstSlideTrait(PackedPlayer *, u32);
+    extern void PackedPlayer_SetTackleTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetBreakupTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetThrowingTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetLaserBeamTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetGoldGloverTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetSpiderCatchTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetErrorProneTrait(PackedPlayer *, s8);
     extern s8 Player_GetCatcherTrait(void *);
-    extern void PackedPlayer_SetCatcherTrait(Bits74g *, s8);
-    extern void PackedPlayer_SetBlockerTrait(Bits74h *, s8);
-    extern void PackedPlayer_SetTrashTalkTrait(Bits74i *, s8);
+    extern void PackedPlayer_SetCatcherTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetBlockerTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetTrashTalkTrait(PackedPlayer *, s8);
     extern s8 fn_1_203828(void *);
-    extern void PackedPlayer_SetReachTrait(Bits74j *, s8);
-    extern void PackedPlayer_SetBuntTacticTrait(Bits74k *, s8);
-    extern void PackedPlayer_SetSwingTrait(Bits74l *, s8);
-    extern void PackedPlayer_SetPatienceTrait(void *, s8);
-    extern void PackedPlayer_SetStealTacticTrait(void *, s8);
-    extern void PackedPlayer_SetAggressiveRunningTrait(void *, s8);
-    extern void PackedPlayer_SetAggressiveFieldingTrait(Bits74e *, s8);
+    extern void PackedPlayer_SetReachTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetBuntTacticTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetSwingTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetPatienceTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetStealTacticTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetAggressiveRunningTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetAggressiveFieldingTrait(PackedPlayer *, s8);
     extern s8 Player_HasPopularBatterTrait(void *);
-    extern void PackedPlayer_SetPopularBatterTrait(void *, s8);
+    extern void PackedPlayer_SetPopularBatterTrait(PackedPlayer *, s8);
     extern s8 fn_1_17C240(void *);
-    extern void PackedPlayer_SetOwnMannerTrait(Bits74f *, s8);
+    extern void PackedPlayer_SetOwnMannerTrait(PackedPlayer *, s8);
     extern u8 Player_GetPitchSpeed(void *);
-    extern void PackedPlayer_SetRecoveryTrait(Bits78a *, s8);
-    extern void PackedPlayer_SetPitcherConsistencyTrait(Bits7Ca *, s8);
-    extern void PackedPlayer_SetHeavyBallTrait(Bits7Cf *, s8);
-    extern void PackedPlayer_SetSafePitchTrait(Bits7Cg *, s8);
+    extern void PackedPlayer_SetRecoveryTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetPitcherConsistencyTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetHeavyBallTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetSafePitchTrait(PackedPlayer *, s8);
     extern s8 Player_GetBreakingSpinTrait(void *);
-    extern void PackedPlayer_SetBreakingSpinTrait(W7Cs6 *, s8);
+    extern void PackedPlayer_SetBreakingSpinTrait(PackedPlayer *, s8);
     extern s8 Player_GetFastballLifeTrait(void *);
-    extern void PackedPlayer_SetFastballLifeTrait(Bits7Cb *, s8);
-    extern void PackedPlayer_SetGyroballTrait(Bits7Cb *, s8);
-    extern void PackedPlayer_SetNaturalCutTrait(Bits7Cb *, s8);
-    extern void PackedPlayer_SetPinchPitchingTrait(Bits7Cb *, s8);
+    extern void PackedPlayer_SetFastballLifeTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetGyroballTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetNaturalCutTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetPinchPitchingTrait(PackedPlayer *, s8);
     extern s8 Player_GetAfterHitTrait(void *);
-    extern void PackedPlayer_SetAfterHitTrait(Bits7Ce *, s8);
-    extern void PackedPlayer_SetLuckTrait(Bits7Ce *, s8);
-    extern void PackedPlayer_SetQuickReleaseTrait(Bits7Ce *, s8);
-    extern void PackedPlayer_SetVersusLeftyBatterTrait(Bits7Cc *, s8);
-    extern void PackedPlayer_SetPoorSetPositionTrait(Bits7Cc *, s8);
-    extern void PackedPlayer_SetPickoffTrait(Bits7Cc *, s8);
-    extern void PackedPlayer_SetSameDeliveryTrait(Bits7Cc *, s8);
-    extern void PackedPlayer_SetLowPitchTrait(Bits7Cd *, s8);
-    extern void PackedPlayer_SetDrKTrait(Bits7Cd *, s8);
-    extern void PackedPlayer_SetWildTrait(Bits7Cd *, s8);
-    extern void PackedPlayer_SetCarelessTrait(Bits7Cd *, s8);
+    extern void PackedPlayer_SetAfterHitTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetLuckTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetQuickReleaseTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetVersusLeftyBatterTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetPoorSetPositionTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetPickoffTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetSameDeliveryTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetLowPitchTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetDrKTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetWildTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetCarelessTrait(PackedPlayer *, s8);
     extern s8 Player_HasPokerFaceTrait(void *);
-    extern void PackedPlayer_SetPokerFaceTrait(void *, s8);
-    extern void PackedPlayer_SetIntimidatingPitcherTrait(W7Cb30 *, s8);
+    extern void PackedPlayer_SetPokerFaceTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetIntimidatingPitcherTrait(PackedPlayer *, s8);
     extern s8 Player_HasBattlerTrait(void *);
-    extern void PackedPlayer_SetBattlerTrait(Bits7Ce *, s8);
+    extern void PackedPlayer_SetBattlerTrait(PackedPlayer *, s8);
     extern s8 Player_HasShortTemperTrait(void *);
-    extern void PackedPlayer_SetShortTemperTrait(void *, s8);
-    extern void PackedPlayer_SetSlowStarterTrait(void *, s8);
-    extern void PackedPlayer_SetStrongFinisherTrait(void *, s8);
-    extern void PackedPlayer_SetPoorCloserTrait(W80b3 *, s8);
-    extern void PackedPlayer_SetReflexesTrait(W80b4 *, s8);
-    extern void PackedPlayer_SetPitchMixTrait(W80s7 *, s8);
-    extern void PackedPlayer_SetQuickTempoTrait(W80b6 *, s8);
+    extern void PackedPlayer_SetShortTemperTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetSlowStarterTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetStrongFinisherTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetPoorCloserTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetReflexesTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetPitchMixTrait(PackedPlayer *, s8);
+    extern void PackedPlayer_SetQuickTempoTrait(PackedPlayer *, s8);
     extern void PackedPlayer_SetPopularPitcherTrait(void *, s8);
     extern u8 fn_1_762E0(u8 *);
     extern void fn_1_2B8040(void *, u32);
     extern void PackedPlayer_SetRookie(void *, s8);
     extern void PackedPlayer_SetBirthYear(void *, u32);
-    extern void PackedPlayer_SetBirthMonth(void *, u32);
-    extern void PackedPlayer_SetBirthDay(void *, u32);
-    extern void PackedPlayer_SetProYears(void *, u32);
+    extern void PackedPlayer_SetBirthMonth(PackedPlayer *, u32);
+    extern void PackedPlayer_SetBirthDay(PackedPlayer *, u32);
+    extern void PackedPlayer_SetProYears(PackedPlayer *, u32);
     extern u16 Player_GetRunsBattedIn(void *);
     extern void PackedPlayer_SetRunsBattedIn(void *, u16);
     extern u16 Player_GetHomeRuns(void *);
@@ -2286,40 +2165,40 @@ void Player_Pack(void *dst, void *src) {
     extern s32 fn_1_76D68(void *, u32);
     extern void fn_1_4E59C8(void *, u32, u32);
     extern s32 Player_GetZoneUpIn(s8 *);
-    extern void PackedPlayer_SetZoneUpIn(B5F80 *, s32);
+    extern void PackedPlayer_SetZoneUpIn(PackedPlayer *, s32);
     extern s32 Player_GetZoneUp(s8 *);
-    extern void PackedPlayer_SetZoneUp(W64a *, s32);
+    extern void PackedPlayer_SetZoneUp(PackedPlayer *, s32);
     extern s32 Player_GetZoneUpAway(s8 *);
-    extern void PackedPlayer_SetZoneUpAway(B5F90 *, s32);
+    extern void PackedPlayer_SetZoneUpAway(PackedPlayer *, s32);
     extern s32 Player_GetZoneIn(s8 *);
-    extern void PackedPlayer_SetZoneIn(B5F90 *, s32);
+    extern void PackedPlayer_SetZoneIn(PackedPlayer *, s32);
     extern s32 Player_GetZoneMiddle(s8 *);
-    extern void PackedPlayer_SetZoneMiddle(B5F90 *, s32);
+    extern void PackedPlayer_SetZoneMiddle(PackedPlayer *, s32);
     extern s32 Player_GetZoneAway(s8 *);
-    extern void PackedPlayer_SetZoneAway(W68c *, s32);
+    extern void PackedPlayer_SetZoneAway(PackedPlayer *, s32);
     extern s32 Player_GetZoneDownIn(s8 *);
-    extern void PackedPlayer_SetZoneDownIn(W68a *, s32);
+    extern void PackedPlayer_SetZoneDownIn(PackedPlayer *, s32);
     extern s32 Player_GetZoneDown(s8 *);
     extern void PackedPlayer_SetZoneDown();
     extern s32 Player_GetZoneDownAway(s8 *);
-    extern void PackedPlayer_SetZoneDownAway(W68b *, s32);
-    extern void PackedPlayer_SetHairStyle(W58a *, u32);
-    extern void PackedPlayer_SetHairColor(W58b *, u32);
-    extern void PackedPlayer_SetBeard(W58c *, u32);
-    extern void PackedPlayer_SetBeardColor(W58d *, u32);
-    extern void PackedPlayer_SetEarringSide(W58e *, u32);
-    extern void PackedPlayer_SetEarringColor(W58f *, u32);
-    extern void PackedPlayer_SetGlasses(W58g *, u32);
-    extern void PackedPlayer_SetGlassesColor(W5c *, u32);
-    extern void PackedPlayer_SetBarehandTrait(W74 *, s32);
-    extern void PackedPlayer_SetPivotManTrait(W74d *, s32);
-    extern void PackedPlayer_SetPullHitterTrait(W74b *, s32);
+    extern void PackedPlayer_SetZoneDownAway(PackedPlayer *, s32);
+    extern void PackedPlayer_SetHairStyle(PackedPlayer *, u32);
+    extern void PackedPlayer_SetHairColor(PackedPlayer *, u32);
+    extern void PackedPlayer_SetBeard(PackedPlayer *, u32);
+    extern void PackedPlayer_SetBeardColor(PackedPlayer *, u32);
+    extern void PackedPlayer_SetEarringSide(PackedPlayer *, u32);
+    extern void PackedPlayer_SetEarringColor(PackedPlayer *, u32);
+    extern void PackedPlayer_SetGlasses(PackedPlayer *, u32);
+    extern void PackedPlayer_SetGlassesColor(PackedPlayer *, u32);
+    extern void PackedPlayer_SetBarehandTrait(PackedPlayer *, s32);
+    extern void PackedPlayer_SetPivotManTrait(PackedPlayer *, s32);
+    extern void PackedPlayer_SetPullHitterTrait(PackedPlayer *, s32);
     extern s32 Player_GetDayGameTrait(void *);
-    extern void PackedPlayer_SetDayGameTrait(W78a *, s32);
-    extern void PackedPlayer_SetNightGameTrait(W78b *, s32);
+    extern void PackedPlayer_SetDayGameTrait(PackedPlayer *, s32);
+    extern void PackedPlayer_SetNightGameTrait(PackedPlayer *, s32);
     extern s32 Player_GetRainTrait(void *);
-    extern void PackedPlayer_SetRainTrait(W78 *, s32);
-    extern void PackedPlayer_SetGoodEyeTrait(W74c *, s32);
+    extern void PackedPlayer_SetRainTrait(PackedPlayer *, s32);
+    extern void PackedPlayer_SetGoodEyeTrait(PackedPlayer *, s32);
     u8 value;
     u16 half;
     s32 rating;
@@ -2554,56 +2433,51 @@ void fn_1_2B710C(void *arg0, u32 arg1) {
 
 void fn_1_2B7134(S2B71 *p, u32 v) { p->lo = v; }
 
-void PackedPlayer_SetOrigin(S2B71 *p, u32 v) { if (v > 9) v = 9; p->a = v; }
+void PackedPlayer_SetOrigin(PackedPlayer *p, u32 v) { if (v > 9) v = 9; p->origin = v; }
 
 void fn_1_2B7160(void *arg0, int arg1) {
     struct { u8 pad[0x50]; u32 a : 4; u32 b : 1; u32 rest : 27; u32 c : 12; u32 d : 4; u32 e : 4; u32 f : 3; u32 rest2 : 9; } *p = arg0;
     p->b = arg1;
 }
 
-void PackedPlayer_SetRecordTeam(S2B71 *p, u32 v) { p->c = v; }
+void PackedPlayer_SetRecordTeam(PackedPlayer *p, u32 v) { p->recordTeam = v; }
 
-void PackedPlayer_SetUniformNumber(S2B71 *p, u32 v) { p->d = v; }
+void PackedPlayer_SetUniformNumber(PackedPlayer *p, u32 v) { p->uniformNumber = v; }
 
 /* Writes the skin colour of a stored player. */
-void PackedPlayer_SetSkinColor(void *arg0, u32 arg1) {
-    struct { u8 pad[0x50]; u32 a : 4; u32 b : 1; u32 rest : 27; u32 c : 12; u32 d : 4; u32 e : 4; u32 f : 3; u32 rest2 : 9; } *p = arg0;
+void PackedPlayer_SetSkinColor(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 0xB) {
         arg1 = 0xB;
     }
-    p->d = arg1;
+    arg0->skinColor = arg1;
 }
 
-void PackedPlayer_SetBatType(void *arg0, u32 arg1) {
-    struct { u8 pad[0x50]; u32 a : 4; u32 b : 1; u32 rest : 27; u32 c : 12; u32 d : 4; u32 e : 4; u32 f : 3; u32 rest2 : 9; } *p = arg0;
+void PackedPlayer_SetBatType(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 0xC) {
         arg1 = 0xC;
     }
-    p->e = arg1;
+    arg0->batType = arg1;
 }
 
-void PackedPlayer_SetGloveColor(void *arg0, u32 arg1) {
-    struct { u8 pad[0x50]; u32 a : 4; u32 b : 1; u32 rest : 27; u32 c : 12; u32 d : 4; u32 e : 4; u32 f : 3; u32 rest2 : 9; } *p = arg0;
+void PackedPlayer_SetGloveColor(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 6) {
         arg1 = 6;
     }
-    p->f = arg1;
+    arg0->gloveColor = arg1;
 }
 
-void PackedPlayer_SetAccessory1(void *arg0, u32 arg1) {
-    struct { u32 pad[21]; u32 a : 23; u32 b : 4; u32 c : 4; u32 d : 1; } *p = arg0;
+void PackedPlayer_SetAccessory1(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 10) {
         arg1 = 10;
     }
-    p->b = arg1;
+    arg0->accessory1 = arg1;
 }
 
-void PackedPlayer_SetAccessory2(void *arg0, u32 arg1) {
-    struct { u32 pad[21]; u32 a : 23; u32 b : 4; u32 c : 4; u32 d : 1; } *p = arg0;
+void PackedPlayer_SetAccessory2(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 10) {
         arg1 = 10;
     }
-    p->c = arg1;
+    arg0->accessory2 = arg1;
 }
 
 void fn_1_2B721C(void *arg0, u32 arg1) {
@@ -2614,466 +2488,447 @@ void fn_1_2B721C(void *arg0, u32 arg1) {
     p->d = arg1;
 }
 
-void PackedPlayer_SetBattingForm(void *arg0, u32 arg1) {
-    struct { u32 pre : 4; u32 f : 9; u32 rest : 19; } *p = (void *)((u8 *)arg0 + 0x5c);
+void PackedPlayer_SetBattingForm(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 116) arg1 = 116;
-    p->f = arg1;
+    arg0->battingForm = arg1;
 }
 
-void PackedPlayer_SetPitchingForm(void *arg0, u32 arg1) {
-    struct { u32 pre : 13; u32 f : 9; u32 rest : 10; } *p = (void *)((u8 *)arg0 + 0x5c);
+void PackedPlayer_SetPitchingForm(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 126) arg1 = 126;
-    p->f = arg1;
+    arg0->pitchingForm = arg1;
 }
 
 /* Writes a player's main position in his stored record. */
-void PackedPlayer_SetMainPosition(void *arg0, u32 arg1) {
-    struct { u32 pre : 22; u32 f : 4; u32 rest : 6; } *p = (void *)((u8 *)arg0 + 0x5c);
+void PackedPlayer_SetMainPosition(PackedPlayer *arg0, u32 arg1) {
     if (arg1 < 1) arg1 = 1;
     if (arg1 > 10) arg1 = 10;
-    p->f = arg1;
+    arg0->mainPosition = arg1;
 }
 
-void PackedPlayer_SetBattingSide(W68u *o, u32 v) { if (v > 2) v = 2; o->a = v; }
+void PackedPlayer_SetBattingSide(PackedPlayer *o, u32 v) { if (v > 2) v = 2; o->battingSide = v; }
 
-void PackedPlayer_SetThrowingHand(W68u *o, u32 v) { if (v > 2) v = 2; o->b = v; }
+void PackedPlayer_SetThrowingHand(PackedPlayer *o, u32 v) { if (v > 2) v = 2; o->throwingHand = v; }
 
-void PackedPlayer_SetInjuryTrait(W68s *o, s8 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->c = v; }
+void PackedPlayer_SetInjuryTrait(PackedPlayer *o, s8 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->injury = v; }
 
-void PackedPlayer_SetConsistencyTrait(W6C *o, s8 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetConsistencyTrait(PackedPlayer *o, s8 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->consistency = v; }
 
-void PackedPlayer_SetVersusLeftyTrait(Bits6c *p, s8 v) {
+void PackedPlayer_SetVersusLeftyTrait(PackedPlayer *p, s8 v) {
     if (v < -2) v = -2;
     if (v > 2) v = 2;
-    p->a = v;
+    p->versusLefty = v;
 }
 
-void PackedPlayer_SetClutchTrait(Bits6c *p, s8 v) {
+void PackedPlayer_SetClutchTrait(PackedPlayer *p, s8 v) {
     if (v < -2) v = -2;
     if (v > 2) v = 2;
-    p->b = v;
+    p->clutch = v;
 }
 
-void PackedPlayer_SetTableSetterTrait(Bits70h *p, s8 v) {
+void PackedPlayer_SetTableSetterTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->tableSetter = v;
 }
 
-void PackedPlayer_SetTeamMoraleTrait(Bits70i *p, s8 v) {
+void PackedPlayer_SetTeamMoraleTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->teamMorale = v;
 }
 
-void PackedPlayer_SetMoodMakerTrait(Bits70n *p, s8 v) {
+void PackedPlayer_SetMoodMakerTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->moodMaker = v;
 }
 
-void PackedPlayer_SetRallyHitterTrait(Bits70r *p, s8 v) {
+void PackedPlayer_SetRallyHitterTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->rallyHitter = v;
 }
 
-void PackedPlayer_SetHotHitterTrait(Bits70j *p, s8 v) {
+void PackedPlayer_SetHotHitterTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->hotHitter = v;
 }
 
-void PackedPlayer_SetBackToBackTrait(Bits70o *p, s8 v) {
+void PackedPlayer_SetBackToBackTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->backToBack = v;
 }
 
-void PackedPlayer_SetToughOutTrait(Bits70p *p, s8 v) {
+void PackedPlayer_SetToughOutTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->toughOut = v;
 }
 
-void PackedPlayer_SetOppositeFieldTrait(Bits70q *p, s8 v) {
+void PackedPlayer_SetOppositeFieldTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->oppositeField = v;
 }
 
-void PackedPlayer_SetSprayHitterTrait(Bits70s *p, s8 v) {
+void PackedPlayer_SetSprayHitterTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->sprayHitter = v;
 }
 
-void PackedPlayer_SetInfieldHitTrait(Bits70t *p, s8 v) {
+void PackedPlayer_SetInfieldHitTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 2) v = 2;
-    p->a = v;
+    p->infieldHit = v;
 }
 
-void PackedPlayer_SetHitForAvgTrait(Bits70u *p, s8 v) {
+void PackedPlayer_SetHitForAvgTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->hitForAvg = v;
 }
 
-void PackedPlayer_SetPowerHitterTrait(Bits70k *p, s8 v) {
+void PackedPlayer_SetPowerHitterTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->powerHitter = v;
 }
 
-void PackedPlayer_SetPinchHitterTrait(Bits70l *p, s8 v) {
+void PackedPlayer_SetPinchHitterTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->pinchHitter = v;
 }
 
-void PackedPlayer_SetTwoStrikeWeaknessTrait(Bits70m *p, s8 v) {
+void PackedPlayer_SetTwoStrikeWeaknessTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->twoStrikeWeakness = v;
 }
 
-void PackedPlayer_SetFirstPitchTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 16; u32 f : 1; u32 rest : 15; } *p = (void *)((u8 *)arg0 + 0x70);
+void PackedPlayer_SetFirstPitchTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->firstPitch = arg1;
 }
 
-void PackedPlayer_SetBuntTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 17; u32 f : 2; u32 rest : 13; } *p = (void *)((u8 *)arg0 + 0x70);
+void PackedPlayer_SetBuntTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 2) arg1 = 2;
-    p->f = arg1;
+    arg0->bunt = arg1;
 }
 
-void PackedPlayer_SetWalkOffTrait(void *arg0, u32 arg1) {
-    struct { u32 pre : 19; u32 f : 2; u32 rest : 11; } *p = (void *)((u8 *)arg0 + 0x70);
+void PackedPlayer_SetWalkOffTrait(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 3) arg1 = 3;
-    p->f = arg1;
+    arg0->walkOff = arg1;
 }
 
-void PackedPlayer_SetBasesLoadedTrait(void *arg0, u32 arg1) {
-    struct { u32 pre : 21; u32 f : 2; u32 rest : 9; } *p = (void *)((u8 *)arg0 + 0x70);
+void PackedPlayer_SetBasesLoadedTrait(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 3) arg1 = 3;
-    p->f = arg1;
+    arg0->basesLoaded = arg1;
 }
 
-void PackedPlayer_SetRefinedTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 23; u32 f : 1; u32 rest : 8; } *p = (void *)((u8 *)arg0 + 0x70);
+void PackedPlayer_SetRefinedTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->refined = arg1;
 }
 
-void PackedPlayer_SetIntimidatingHitterTrait(Bits70b *p, s8 v) {
+void PackedPlayer_SetIntimidatingHitterTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->intimidatingHitter = v;
 }
 
-void PackedPlayer_SetStealingTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 25; s32 f : 2; u32 rest : 5; } *p = (void *)((u8 *)arg0 + 0x70);
+void PackedPlayer_SetStealingTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < -1) arg1 = -1;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->stealing = arg1;
 }
 
-void PackedPlayer_SetBaseRunningTrait(Bits70f *p, s8 v) {
+void PackedPlayer_SetBaseRunningTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->baseRunning = v;
 }
 
-void PackedPlayer_SetHeadfirstSlideTrait(Bits70e *p, u32 v) {
+void PackedPlayer_SetHeadfirstSlideTrait(PackedPlayer *p, u32 v) {
     if (v > 3) v = 3;
-    p->a = v;
+    p->headfirstSlide = v;
 }
 
-void PackedPlayer_SetTackleTrait(Bits70g *p, s8 v) {
+void PackedPlayer_SetTackleTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->tackle = v;
 }
 
-void PackedPlayer_SetBreakupTrait(Bits74a *p, s8 v) {
+void PackedPlayer_SetBreakupTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->breakup = v;
 }
 
-void PackedPlayer_SetThrowingTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 1; s32 f : 2; u32 rest : 29; } *p = (void *)((u8 *)arg0 + 0x74);
+void PackedPlayer_SetThrowingTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < -1) arg1 = -1;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->throwing = arg1;
 }
 
-void PackedPlayer_SetLaserBeamTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 4; u32 f : 1; u32 rest : 27; } *p = (void *)((u8 *)arg0 + 0x74);
+void PackedPlayer_SetLaserBeamTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->laserBeam = arg1;
 }
 
-void PackedPlayer_SetGoldGloverTrait(Bits74b *p, s8 v) {
+void PackedPlayer_SetGoldGloverTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->goldGlover = v;
 }
 
-void PackedPlayer_SetSpiderCatchTrait(Bits74c *p, s8 v) {
+void PackedPlayer_SetSpiderCatchTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->spiderCatch = v;
 }
 
-void PackedPlayer_SetErrorProneTrait(Bits74d *p, s8 v) {
+void PackedPlayer_SetErrorProneTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->errorProne = v;
 }
 
-void PackedPlayer_SetCatcherTrait(Bits74g *p, s8 v) {
+void PackedPlayer_SetCatcherTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 4) v = 4;
-    p->a = v;
+    p->catcher = v;
 }
 
-void PackedPlayer_SetBlockerTrait(Bits74h *p, s8 v) {
+void PackedPlayer_SetBlockerTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->blocker = v;
 }
 
-void PackedPlayer_SetTrashTalkTrait(Bits74i *p, s8 v) {
+void PackedPlayer_SetTrashTalkTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->trashTalk = v;
 }
 
-void PackedPlayer_SetReachTrait(Bits74j *p, s8 v) {
+void PackedPlayer_SetReachTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->reach = v;
 }
 
-void PackedPlayer_SetBuntTacticTrait(Bits74k *p, s8 v) {
+void PackedPlayer_SetBuntTacticTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->buntTactic = v;
 }
 
-void PackedPlayer_SetSwingTrait(Bits74l *p, s8 v) {
+void PackedPlayer_SetSwingTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->swing = v;
 }
 
-void PackedPlayer_SetPatienceTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 20; s32 f : 2; u32 rest : 10; } *p = (void *)((u8 *)arg0 + 0x74);
+void PackedPlayer_SetPatienceTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < -1) arg1 = -1;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->patience = arg1;
 }
 
-void PackedPlayer_SetStealTacticTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 22; s32 f : 2; u32 rest : 8; } *p = (void *)((u8 *)arg0 + 0x74);
+void PackedPlayer_SetStealTacticTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < -1) arg1 = -1;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->stealTactic = arg1;
 }
 
-void PackedPlayer_SetAggressiveRunningTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 24; u32 f : 2; u32 rest : 6; } *p = (void *)((u8 *)arg0 + 0x74);
+void PackedPlayer_SetAggressiveRunningTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->aggressiveRunning = arg1;
 }
 
-void PackedPlayer_SetAggressiveFieldingTrait(Bits74e *p, s8 v) {
+void PackedPlayer_SetAggressiveFieldingTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->aggressiveFielding = v;
 }
 
-void PackedPlayer_SetPopularBatterTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 15; u32 f : 1; u32 rest : 16; } *p = (void *)((u8 *)arg0 + 0x74);
+void PackedPlayer_SetPopularBatterTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->popularBatter = arg1;
 }
 
-void PackedPlayer_SetOwnMannerTrait(Bits74f *p, s8 v) {
+void PackedPlayer_SetOwnMannerTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->ownManner = v;
 }
 
-void PackedPlayer_SetRecoveryTrait(Bits78a *p, s8 v) {
+void PackedPlayer_SetRecoveryTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->recovery = v;
 }
 
-void PackedPlayer_SetPitcherConsistencyTrait(Bits7Ca *p, s8 v) {
+void PackedPlayer_SetPitcherConsistencyTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->pitcherConsistency = v;
 }
 
-void PackedPlayer_SetHeavyBallTrait(Bits7Cf *p, s8 v) {
+void PackedPlayer_SetHeavyBallTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->heavyBall = v;
 }
 
-void PackedPlayer_SetSafePitchTrait(Bits7Cg *p, s8 v) {
+void PackedPlayer_SetSafePitchTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->safePitch = v;
 }
 
-void PackedPlayer_SetBreakingSpinTrait(W7Cs6 *p, s8 v) { if (v < -1) v = -1; if (v > 1) v = 1; p->a = v; }
+void PackedPlayer_SetBreakingSpinTrait(PackedPlayer *p, s8 v) { if (v < -1) v = -1; if (v > 1) v = 1; p->breakingSpin = v; }
 
-void PackedPlayer_SetFastballLifeTrait(Bits7Cb *p, s8 v) {
+void PackedPlayer_SetFastballLifeTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->fastballLife = v;
 }
 
-void PackedPlayer_SetGyroballTrait(Bits7Cb *p, s8 v) {
+void PackedPlayer_SetGyroballTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->b = v;
+    p->gyroball = v;
 }
 
-void PackedPlayer_SetNaturalCutTrait(Bits7Cb *p, s8 v) {
+void PackedPlayer_SetNaturalCutTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->c = v;
+    p->naturalCut = v;
 }
 
-void PackedPlayer_SetPinchPitchingTrait(Bits7Cb *p, s8 v) {
+void PackedPlayer_SetPinchPitchingTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->d = v;
+    p->pinchPitching = v;
 }
 
-void PackedPlayer_SetAfterHitTrait(Bits7Ce *p, s8 v) {
+void PackedPlayer_SetAfterHitTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->s0 = v;
+    p->afterHit = v;
 }
 
-void PackedPlayer_SetLuckTrait(Bits7Ce *p, s8 v) {
+void PackedPlayer_SetLuckTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->s1 = v;
+    p->luck = v;
 }
 
-void PackedPlayer_SetQuickReleaseTrait(Bits7Ce *p, s8 v) {
+void PackedPlayer_SetQuickReleaseTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->s2 = v;
+    p->quickRelease = v;
 }
 
-void PackedPlayer_SetVersusLeftyBatterTrait(Bits7Cc *p, s8 v) {
+void PackedPlayer_SetVersusLeftyBatterTrait(PackedPlayer *p, s8 v) {
     if (v < -1) v = -1;
     if (v > 1) v = 1;
-    p->a = v;
+    p->versusLeftyBatter = v;
 }
 
-void PackedPlayer_SetPoorSetPositionTrait(Bits7Cc *p, s8 v) {
+void PackedPlayer_SetPoorSetPositionTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->b = v;
+    p->poorSetPosition = v;
 }
 
-void PackedPlayer_SetPickoffTrait(Bits7Cc *p, s8 v) {
+void PackedPlayer_SetPickoffTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->c = v;
+    p->pickoff = v;
 }
 
-void PackedPlayer_SetSameDeliveryTrait(Bits7Cc *p, s8 v) {
+void PackedPlayer_SetSameDeliveryTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->d = v;
+    p->sameDelivery = v;
 }
 
-void PackedPlayer_SetLowPitchTrait(Bits7Cd *p, s8 v) {
+void PackedPlayer_SetLowPitchTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->a = v;
+    p->lowPitch = v;
 }
 
-void PackedPlayer_SetDrKTrait(Bits7Cd *p, s8 v) {
+void PackedPlayer_SetDrKTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->b = v;
+    p->drK = v;
 }
 
-void PackedPlayer_SetWildTrait(Bits7Cd *p, s8 v) {
+void PackedPlayer_SetWildTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->c = v;
+    p->wild = v;
 }
 
-void PackedPlayer_SetCarelessTrait(Bits7Cd *p, s8 v) {
+void PackedPlayer_SetCarelessTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->d = v;
+    p->careless = v;
 }
 
-void PackedPlayer_SetPokerFaceTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 29; u32 f : 1; u32 rest : 2; } *p = (void *)((u8 *)arg0 + 0x7C);
+void PackedPlayer_SetPokerFaceTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->pokerFace = arg1;
 }
 
-void PackedPlayer_SetIntimidatingPitcherTrait(W7Cb30 *p, s8 v) { if (v < 0) v = 0; if (v > 1) v = 1; p->a = v; }
+void PackedPlayer_SetIntimidatingPitcherTrait(PackedPlayer *p, s8 v) { if (v < 0) v = 0; if (v > 1) v = 1; p->intimidatingPitcher = v; }
 
-void PackedPlayer_SetBattlerTrait(Bits7Ce *p, s8 v) {
+void PackedPlayer_SetBattlerTrait(PackedPlayer *p, s8 v) {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
-    p->e = v;
+    p->battler = v;
 }
 
-void PackedPlayer_SetShortTemperTrait(void *arg0, s8 arg1) {
-    struct { u32 f : 1; u32 rest : 31; } *p = (void *)((u8 *)arg0 + 0x80);
+void PackedPlayer_SetShortTemperTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->shortTemper = arg1;
 }
 
-void PackedPlayer_SetSlowStarterTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 1; u32 f : 1; u32 rest : 30; } *p = (void *)((u8 *)arg0 + 0x80);
+void PackedPlayer_SetSlowStarterTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->slowStarter = arg1;
 }
 
-void PackedPlayer_SetStrongFinisherTrait(void *arg0, s8 arg1) {
-    struct { u32 pre : 2; u32 f : 1; u32 rest : 29; } *p = (void *)((u8 *)arg0 + 0x80);
+void PackedPlayer_SetStrongFinisherTrait(PackedPlayer *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
     if (arg1 > 1) arg1 = 1;
-    p->f = arg1;
+    arg0->strongFinisher = arg1;
 }
 
-void PackedPlayer_SetPoorCloserTrait(W80b3 *p, s8 v) { if (v < 0) v = 0; if (v > 1) v = 1; p->a = v; }
+void PackedPlayer_SetPoorCloserTrait(PackedPlayer *p, s8 v) { if (v < 0) v = 0; if (v > 1) v = 1; p->poorCloser = v; }
 
-void PackedPlayer_SetReflexesTrait(W80b4 *p, s8 v) { if (v < 0) v = 0; if (v > 1) v = 1; p->a = v; }
+void PackedPlayer_SetReflexesTrait(PackedPlayer *p, s8 v) { if (v < 0) v = 0; if (v > 1) v = 1; p->reflexes = v; }
 
-void PackedPlayer_SetPitchMixTrait(W80s7 *p, s8 v) { if (v < -1) v = -1; if (v > 1) v = 1; p->a = v; }
+void PackedPlayer_SetPitchMixTrait(PackedPlayer *p, s8 v) { if (v < -1) v = -1; if (v > 1) v = 1; p->pitchMix = v; }
 
-void PackedPlayer_SetQuickTempoTrait(W80b6 *o, s8 v) { if (v < 0) v = 0; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetQuickTempoTrait(PackedPlayer *o, s8 v) { if (v < 0) v = 0; if (v > 1) v = 1; o->quickTempo = v; }
 
 void PackedPlayer_SetPopularPitcherTrait(void *arg0, s8 arg1) {
     if (arg1 < 0) arg1 = 0;
@@ -3098,24 +2953,21 @@ void PackedPlayer_SetBirthYear(void *arg0, u32 arg1) {
     ((Bits80 *)((u8 *)arg0 + 0x80))->year = arg1;
 }
 
-void PackedPlayer_SetBirthMonth(void *arg0, u32 arg1) {
-    struct { u32 f : 4; u32 rest : 28; } *p = (void *)((u8 *)arg0 + 0x84);
+void PackedPlayer_SetBirthMonth(PackedPlayer *arg0, u32 arg1) {
     if (arg1 < 1) arg1 = 1;
     if (arg1 > 12) arg1 = 12;
-    p->f = arg1;
+    arg0->birthMonth = arg1;
 }
 
-void PackedPlayer_SetBirthDay(void *arg0, u32 arg1) {
-    struct { u32 pre : 4; u32 f : 5; u32 rest : 23; } *p = (void *)((u8 *)arg0 + 0x84);
+void PackedPlayer_SetBirthDay(PackedPlayer *arg0, u32 arg1) {
     if (arg1 < 1) arg1 = 1;
     if (arg1 > 31) arg1 = 31;
-    p->f = arg1;
+    arg0->birthDay = arg1;
 }
 
-void PackedPlayer_SetProYears(void *arg0, u32 arg1) {
-    struct { u32 pre : 9; u32 f : 6; u32 rest : 17; } *p = (void *)((u8 *)arg0 + 0x84);
+void PackedPlayer_SetProYears(PackedPlayer *arg0, u32 arg1) {
     if (arg1 > 63) arg1 = 63;
-    p->f = arg1;
+    arg0->proYears = arg1;
 }
 
 void fn_1_2B8110(void *arg0, u32 arg1) {
@@ -3194,53 +3046,53 @@ void PackedPlayer_SetOwnPitchSpeedCut(void *arg0, s8 arg1) {
     *(s8 *)((u8 *)arg0 + 0xAE) = arg1;
 }
 
-void PackedPlayer_SetZoneUpIn(B5F80 *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetZoneUpIn(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneUpIn = v; }
 
-void PackedPlayer_SetZoneUp(W64a *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetZoneUp(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneUp = v; }
 
-void PackedPlayer_SetZoneUpAway(B5F90 *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->b = v; }
+void PackedPlayer_SetZoneUpAway(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneUpAway = v; }
 
-void PackedPlayer_SetZoneIn(B5F90 *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->c = v; }
+void PackedPlayer_SetZoneIn(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneIn = v; }
 
-void PackedPlayer_SetZoneMiddle(B5F90 *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->d = v; }
+void PackedPlayer_SetZoneMiddle(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneMiddle = v; }
 
-void PackedPlayer_SetZoneAway(W68c *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetZoneAway(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneAway = v; }
 
-void PackedPlayer_SetZoneDownIn(W68a *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetZoneDownIn(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneDownIn = v; }
 
 void PackedPlayer_SetZoneDown(struct { u8 pad[0x68]; s32 pad0 : 10; s32 a : 2; s32 rest : 20; } *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
 
-void PackedPlayer_SetZoneDownAway(W68b *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetZoneDownAway(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->zoneDownAway = v; }
 
-void PackedPlayer_SetHairStyle(W58a *o, u32 v) { if (v > 0x15) v = 0x15; o->a = v; }
+void PackedPlayer_SetHairStyle(PackedPlayer *o, u32 v) { if (v > 0x15) v = 0x15; o->hairStyle = v; }
 
-void PackedPlayer_SetHairColor(W58b *o, u32 v) { if (v > 0xd) v = 0xd; o->a = v; }
+void PackedPlayer_SetHairColor(PackedPlayer *o, u32 v) { if (v > 0xd) v = 0xd; o->hairColor = v; }
 
-void PackedPlayer_SetBeard(W58c *o, u32 v) { if (v > 0x1c) v = 0x1c; o->a = v; }
+void PackedPlayer_SetBeard(PackedPlayer *o, u32 v) { if (v > 0x1c) v = 0x1c; o->beard = v; }
 
-void PackedPlayer_SetBeardColor(W58d *o, u32 v) { if (v > 0xd) v = 0xd; o->a = v; }
+void PackedPlayer_SetBeardColor(PackedPlayer *o, u32 v) { if (v > 0xd) v = 0xd; o->beardColor = v; }
 
-void PackedPlayer_SetEarringSide(W58e *o, u32 v) { if (v > 3) v = 3; o->a = v; }
+void PackedPlayer_SetEarringSide(PackedPlayer *o, u32 v) { if (v > 3) v = 3; o->earringSide = v; }
 
-void PackedPlayer_SetEarringColor(W58f *o, u32 v) { if (v > 9) v = 9; o->a = v; }
+void PackedPlayer_SetEarringColor(PackedPlayer *o, u32 v) { if (v > 9) v = 9; o->earringColor = v; }
 
-void PackedPlayer_SetGlasses(W58g *o, u32 v) { if (v > 14) v = 14; o->a = v; }
+void PackedPlayer_SetGlasses(PackedPlayer *o, u32 v) { if (v > 14) v = 14; o->glasses = v; }
 
-void PackedPlayer_SetGlassesColor(W5c *o, u32 v) { if (v > 14) v = 14; o->a = v; }
+void PackedPlayer_SetGlassesColor(PackedPlayer *o, u32 v) { if (v > 14) v = 14; o->glassesColor = v; }
 
-void PackedPlayer_SetBarehandTrait(W74 *o, s32 v) { if (v != 0) o->a = 1; else o->a = 0; }
+void PackedPlayer_SetBarehandTrait(PackedPlayer *o, s32 v) { if (v != 0) o->barehand = 1; else o->barehand = 0; }
 
-void PackedPlayer_SetPivotManTrait(W74d *o, s32 v) { if (v != 0) o->a = 1; else o->a = 0; }
+void PackedPlayer_SetPivotManTrait(PackedPlayer *o, s32 v) { if (v != 0) o->pivotMan = 1; else o->pivotMan = 0; }
 
-void PackedPlayer_SetPullHitterTrait(W74b *o, s32 v) { if (v != 0) o->a = 1; else o->a = 0; }
+void PackedPlayer_SetPullHitterTrait(PackedPlayer *o, s32 v) { if (v != 0) o->pullHitter = 1; else o->pullHitter = 0; }
 
-void PackedPlayer_SetDayGameTrait(W78a *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetDayGameTrait(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->dayGame = v; }
 
-void PackedPlayer_SetNightGameTrait(W78b *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetNightGameTrait(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->nightGame = v; }
 
-void PackedPlayer_SetRainTrait(W78 *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->a = v; }
+void PackedPlayer_SetRainTrait(PackedPlayer *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->rain = v; }
 
-void PackedPlayer_SetGoodEyeTrait(W74c *o, s32 v) { if (v != 0) o->a = 1; else o->a = 0; }
+void PackedPlayer_SetGoodEyeTrait(PackedPlayer *o, s32 v) { if (v != 0) o->goodEye = 1; else o->goodEye = 0; }
 
 extern s32 Traits_HasDefensiveLiability(void *);
 extern u32 Traits_GetPitcherRole(void *);

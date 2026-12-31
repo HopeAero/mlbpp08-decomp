@@ -1,5 +1,6 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/packed_player_data.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "game/arrange/fielder_select_menu.h"
@@ -141,16 +142,14 @@ void SuccessMates_GrowAll(void) {
 
 /* Reads how fast a pitcher throws, in km/h, from his stored record. */
 u8 PackedPlayer_GetPitchSpeed(void *arg0) {
-    struct { u32 pre : 6; u32 f : 8; u32 rest : 18; } *p = (void *)((u8 *)arg0 + 0x78);
-    return p->f;
+    return ((PackedPlayer *)arg0)->pitchSpeed;
 }
 
 /* Writes a player's arm strength, between 1 and 15, on his stored record. */
 void PackedPlayer_SetArmStrength(void *arg0, u8 arg1) {
-    struct { u32 pre : 12; u32 f : 4; u32 rest : 16; } *p = (void *)((u8 *)arg0 + 0x6C);
     if (arg1 < 1) arg1 = 1;
     if (arg1 > 15) arg1 = 15;
-    p->f = arg1;
+    ((PackedPlayer *)arg0)->armStrength = arg1;
 }
 
 s32 Rand_RollDice(s32 arg0, s32 arg1) {
