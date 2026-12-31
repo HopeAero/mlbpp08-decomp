@@ -312,7 +312,7 @@ void Hud_ClearPlaySigns(void) { Hud_HideHitSign(Hud_HidePlayerName()); }
 /* Tells whether the batter is a pinch hitter in his first turn at bat. */
 s32 Match_IsPinchHitterAtBat(void) {
     s32 ret = 0;
-    u8 *p = *(u8 **)((u8 *)gMatch + 0x19F18);
+    u8 *p = ((MatchState *)gMatch)->batter.unk10;
     if (p[0x36] == 0xB && p[0x37] == 0xB && p[6] == 0) {
         ret = 1;
     }
@@ -322,7 +322,7 @@ s32 Match_IsPinchHitterAtBat(void) {
 /* Tells whether the batter is a pinch hitter who has just finished his first turn at bat. */
 s32 Match_HasPinchHitterBatted(void) {
     s32 ret = 0;
-    u8 *p = *(u8 **)((u8 *)gMatch + 0x19F18);
+    u8 *p = ((MatchState *)gMatch)->batter.unk10;
     if (p[0x36] == 0xB && p[0x37] == 0xB && p[6] == 1) {
         ret = 1;
     }
@@ -362,7 +362,7 @@ u8 Play_GetHomeRunKind(void) {
             ((MatchTeam *)lbl_1_bss_12068[0])->current == 0 && !(flags & 0x40)) {
             flags |= 0x80;
         }
-        p = *(u8 **)((u8 *)gMatch + 0x19F18);
+        p = ((MatchState *)gMatch)->batter.unk10;
         all = 0;
         if (p[0x36] == 0xB && p[0x37] == 0xB && p[6] == 0) {
             all = 1;
@@ -412,11 +412,11 @@ u8 Play_IsGameEndingHomeRun(void) {
         batting = (u16)(batting + 1);
         break;
     }
-    if (((MatchState *)gMatch)->inning >= M2C_FIELD(gMatch, u8 *, 1) && ((MatchState *)gMatch)->bottom && fielding < batting) {
+    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1 && ((MatchState *)gMatch)->bottom && fielding < batting) {
         return 1;
     }
-    if (((MatchState *)gMatch)->inning < M2C_FIELD(gMatch, u8 *, 1) && ((MatchState *)gMatch)->bottom &&
-        M2C_FIELD(gMatch, u8 *, 0x27) && batting - fielding >= M2C_FIELD(gMatch, u8 *, 0x27)) {
+    if (((MatchState *)gMatch)->inning < ((MatchState *)gMatch)->unk1 && ((MatchState *)gMatch)->bottom &&
+        ((MatchState *)gMatch)->unk27 && batting - fielding >= ((MatchState *)gMatch)->unk27) {
         ends = 1;
     }
     return ends;
@@ -455,8 +455,8 @@ static inline s32 foulC377604(void) {
 
 /* Shows on the screen the word of an umpire's call: out, foul, safe, fair and so on. */
 void Umpire_ShowCallText(s32 call) {
-    if (M2C_FIELD(gField, u8 *, 0x1D8) < 99) {
-        M2C_FIELD(gField, u8 *, 0x1D8)++;
+    if (((FieldPlay *)gField)->unk1D8 < 99) {
+        ((FieldPlay *)gField)->unk1D8++;
     }
     switch (call) {
     case 2:
@@ -492,9 +492,9 @@ void Umpire_ShowCallText(s32 call) {
         SIGN377604(10, 80);
         break;
     }
-    M2C_FIELD(gField, u8 *, 0x1C0) = 0;
+    ((FieldPlay *)gField)->unk1C0 = 0;
     if (QuickPlay_IsActive()) {
-        MiniMatch_ShowUmpireCall(M2C_FIELD(gField, u8 *, 0x52), 60);
+        MiniMatch_ShowUmpireCall(((FieldPlay *)gField)->unk52, 60);
     }
 }
 
@@ -552,9 +552,9 @@ void Hud_HideFielderName(void) {
 /* Refreshes the panel with the score of both teams after a run. */
 void Hud_UpdateScorePanel(void) {
     if (((MatchState *)gMatch)->bottom != 0) {
-        Hud_DrawScorePanel(((MatchTeam *)lbl_1_bss_12068[1])->runs, *(u16 *)((u8 *)gField + 0x102), 2);
+        Hud_DrawScorePanel(((MatchTeam *)lbl_1_bss_12068[1])->runs, ((FieldPlay *)gField)->unk102, 2);
     } else {
-        Hud_DrawScorePanel(*(u16 *)((u8 *)gField + 0x102), ((MatchTeam *)lbl_1_bss_12068[1])->runs, 1);
+        Hud_DrawScorePanel(((FieldPlay *)gField)->unk102, ((MatchTeam *)lbl_1_bss_12068[1])->runs, 1);
     }
 }
 
@@ -563,8 +563,8 @@ void Hud_StartScorePanel(void) {
     if (((FieldPlay *)gField)->overFence != 0 || ((FieldPlay *)gField)->inningOver != 0) {
         return;
     }
-    *(u16 *)((u8 *)gField + 0x102) = ((MatchTeam *)lbl_1_bss_12068[0])->runs;
-    ((u8 *)gField)[0x100] = 0x5A;
+    ((FieldPlay *)gField)->unk102 = ((MatchTeam *)lbl_1_bss_12068[0])->runs;
+    ((FieldPlay *)gField)->unk100 = 0x5A;
 }
 
 /* Shows the name of the fielder who goes for the ball or has just taken it. */
@@ -622,10 +622,10 @@ void Hud_UpdateRunnerName(void) {
 /* Blinks the sign that tells whether it was a hit, an error or a fielder's choice. */
 void Hud_BlinkHitSign(void) {
     u8 *p;
-    if (M2C_FIELD(gField, u16 *, 0xEA) == 0) {
+    if (((FieldPlay *)gField)->unkEA == 0) {
         return;
     }
-    M2C_FIELD(gField, u16 *, 0xEA) -= 1;
+    ((FieldPlay *)gField)->unkEA -= 1;
     p = gField;
     if (*(u16 *)(p + 0xEA) & 0x10) {
         Hud_ShowHitSign(p[0xE8], p[0xE9]);
@@ -634,12 +634,12 @@ void Hud_BlinkHitSign(void) {
 
 /* Starts the sign that tells whether it was a hit, an error or a fielder's choice. */
 void Hud_StartHitSign(u8 arg0) {
-    M2C_FIELD(gField, u8 *, 0xE9) = 0;
+    ((FieldPlay *)gField)->unkE9 = 0;
     if (arg0 == 1) {
-        M2C_FIELD(gField, u8 *, 0xE9) = ((FieldPlay *)gField)->chargedNumber;
+        ((FieldPlay *)gField)->unkE9 = ((FieldPlay *)gField)->chargedNumber;
     }
-    M2C_FIELD(gField, u8 *, 0xE8) = arg0;
-    M2C_FIELD(gField, u16 *, 0xEA) = 0x100;
+    ((FieldPlay *)gField)->unkE8 = arg0;
+    ((FieldPlay *)gField)->unkEA = 0x100;
     Ballpark_ShowHitSign(gStadium, gMatch, arg0);
     if (Announcer_Get() != 0) {
         Announcer_CallHitSign(Announcer_Get());

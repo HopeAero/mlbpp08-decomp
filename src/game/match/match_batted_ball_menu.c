@@ -285,10 +285,10 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
 
     if ((f & 0x8000) || (((FieldPlay *)gField)->foul && !((FieldPlay *)gField)->bounces)) {
         u8 v;
-        if (((MatchState *)gMatch)->inning >= ((u8 *)gMatch)[1] && g->x2 && ((s32 (*)(void))Match_GetBattingDeficit)() < 0) {
+        if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1 && g->x2 && ((s32 (*)(void))Match_GetBattingDeficit)() < 0) {
             *(s32 *)(self + 0x36068) = 1;
         }
-        else if (Match_IsOver() && ((u8 *)gMatch)[0x1A088] <= 1 && n1 < n2) {
+        else if (Match_IsOver() && ((MatchState *)gMatch)->unk1A088 <= 1 && n1 < n2) {
             *(s32 *)(self + 0x36068) = 2;
         }
         else if ((v = self[0x36064]) && (v & 0x20) && (v & 8)) {
@@ -315,7 +315,7 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
         else if (diff == 0 && n2 == 0 && v && (v & 0xF)) {
             *(s32 *)(self + 0x36068) = 21;
         }
-        else if (diff == 0 && n2 == 0 && arg1 && *(u16 *)(gField + 0x58) <= 0x1A) {
+        else if (diff == 0 && n2 == 0 && arg1 && ((FieldPlay *)gField)->unk58 <= 0x1A) {
             *(s32 *)(self + 0x36068) = 22;
         }
         else if (diff == 0 && n2 == 0 && arg1) {
@@ -351,23 +351,23 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
         else if (n2 == diff && n2 < n1) {
             *(s32 *)(self + 0x36068) = 20;
         }
-        else if (diff && n2 == diff && arg1 == 0 && *(u16 *)(gField + 0x58) <= 0x1A && ((FieldPlay *)gField)->unk10 >= 1) {
+        else if (diff && n2 == diff && arg1 == 0 && ((FieldPlay *)gField)->unk58 <= 0x1A && ((FieldPlay *)gField)->unk10 >= 1) {
             *(s32 *)(self + 0x36068) = 24;
         }
-        else if (diff && (s32)n2 == diff + 1 && arg1 == 0 && *(u16 *)(gField + 0x58) <= 0x1A && ((FieldPlay *)gField)->unk10 >= 1) {
+        else if (diff && (s32)n2 == diff + 1 && arg1 == 0 && ((FieldPlay *)gField)->unk58 <= 0x1A && ((FieldPlay *)gField)->unk10 >= 1) {
             *(s32 *)(self + 0x36068) = 25;
         }
         else if (v && (v & 0xF)) {
             *(s32 *)(self + 0x36068) = 26;
         }
-        else if (arg1 && *(u16 *)(gField + 0x58) <= 0x1A) {
+        else if (arg1 && ((FieldPlay *)gField)->unk58 <= 0x1A) {
             *(s32 *)(self + 0x36068) = 27;
         }
-        else if (((MatchTeam *)((MatchState *)gMatch)->teams[0])->hits == 1 && ((MatchTeam *)((MatchState *)gMatch)->teams[1])->hits == 0 && *(u16 *)(gField + 0x58) <= 0x1A) {
+        else if (((MatchTeam *)((MatchState *)gMatch)->teams[0])->hits == 1 && ((MatchTeam *)((MatchState *)gMatch)->teams[1])->hits == 0 && ((FieldPlay *)gField)->unk58 <= 0x1A) {
             *(s32 *)(self + 0x36068) = 28;
         }
         else {
-            switch (*(s16 *)(gField + 0x58)) {
+            switch ((s16)((FieldPlay *)gField)->unk58) {
             case 0x12 ... 0x1A:
                 *(s32 *)(self + 0x36068) = 29;
                 break;
@@ -401,7 +401,7 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
                 break;
             }
         }
-        *(s16 *)(self + 0x36066) = *(s16 *)(gField + 0x58);
+        *(s16 *)(self + 0x36066) = (s16)((FieldPlay *)gField)->unk58;
     } else {
         if (((u8 *)g)[0x1A] == 3) {
             *(s32 *)(self + 0x36068) = 0x24;
@@ -1174,7 +1174,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     s32 flag;
     flag = 1;
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
-        if (((u8 *)gMatch)[0x9B] != 2) {
+        if (((MatchState *)gMatch)->unk9B != 2) {
             flag = 0;
         }
     }

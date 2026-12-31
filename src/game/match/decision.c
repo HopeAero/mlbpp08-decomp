@@ -904,7 +904,7 @@ void Decision_ClearOnTie(void) {
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759E) = 0;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x375A0) = 0xFF;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x375A1) = 0;
-    gMatch[0x64] = 0xFF;
+    ((MatchState *)gMatch)->unk64 = 0xFF;
     if ((((MatchState *)gMatch)->fielder[0].who)[0x51] == 8) return;
     **(s16 **)(gMatch + 0x19FA4) -= 10;
     ((u8 *)((MatchState *)gMatch)->fielder[0].unkC)[6] += 2;
@@ -1139,24 +1139,24 @@ void Decision_Finish(void) {
     va = gAtBat->x75A2;
     vb = gAtBat->x75A0;
     c = gAtBat->x759C;
-    gMatch[0x52] = c;
-    gMatch[0x53] = va;
-    gMatch[0x54] = vb;
+    ((MatchState *)gMatch)->unk52 = c;
+    ((MatchState *)gMatch)->unk53 = va;
+    ((MatchState *)gMatch)->unk54 = vb;
     if (n != 0) {
         if (c < 0x28) {
-            p = *(P73F324 **)(*(u8 **)(gMatch + 0x78) + c * 0x2C + 0x110);
+            p = *(P73F324 **)((u8 *)((MatchState *)gMatch)->unk78 + c * 0x2C + 0x110);
             p->b1.f08 = p->x3 = 1;
             p->b2.f40 = 0;
             p->b1.f20 = 0;
         }
         if (va < 0x28) {
-            p = *(P73F324 **)(0x2C * va + *(u8 **)(gMatch + 0x7C) + 0x110);
+            p = *(P73F324 **)(0x2C * va + (u8 *)((MatchState *)gMatch)->unk7C + 0x110);
             p->x3 = 2;
             p->b1.f04 = 1;
             p->b2.f40 = 0;
         }
         if (vb < 0x28) {
-            p = *(P73F324 **)(*(u8 **)(gMatch + 0x78) + vb * 0x2C + 0x110);
+            p = *(P73F324 **)((u8 *)((MatchState *)gMatch)->unk78 + vb * 0x2C + 0x110);
             p->x3 = 3;
             p->b2.f80 = 1;
             p->b2.f40 = 0;

@@ -1197,7 +1197,7 @@ extern "C" void PlayScene_UpdateVisibility(u8 *arg0) {
         }
         PlayScene_HideBrokenBat(arg0);
     }
-    if (((u8 *)gField)[0x1C8] == 1) {
+    if (((FieldPlay *)gField)->unk1C8 == 1) {
         for (s32 i = 0; i < 9; i++) {
             SHOW_378BD8(self->objF0[i], 0);
         }
@@ -1339,8 +1339,8 @@ extern "C" void PlayScene_UpdateVisibility(u8 *arg0) {
             self->objD0[i]->vf10(0);
         }
     }
-    if (self->objCC && 100.0f == M2C_FIELD(gField, f32 *, 0x24EC) && ((u8 *)gField)[0x24E0] == 6 &&
-        ((u8 *)gField)[0x24E1] == 1) {
+    if (self->objCC && 100.0f == ((FieldPlay *)gField)->unk24EC && ((FieldPlay *)gField)->unk24E0 == 6 &&
+        ((FieldPlay *)gField)->unk24E1 == 1) {
         self->objCC->vf10(0);
     }
     for (s32 i = 0; i < 2; i++) {
@@ -1622,7 +1622,7 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
         FieldBat_SetType(arg0->obj114[0], Look_GetFieldBatModel((void *)((MatchState *)gMatch)->batter.who));
     }
     if (arg0->obj114[1]) {
-        FieldBat_SetType(arg0->obj114[1], Look_GetFieldBatModel(M2C_FIELD(gMatch, void **, 0x19F28)));
+        FieldBat_SetType(arg0->obj114[1], Look_GetFieldBatModel(((MatchState *)gMatch)->unk19F28));
         FieldBat_SetVisible(arg0->obj114[1], 0);
     }
     if (arg0->obj114[2]) {
@@ -1732,8 +1732,6 @@ void PlayScene_DressFielders(void *arg0) {
     }
 }
 extern void RunnerModel_SetSide(void *obj, s32 flag);
-typedef struct { u8 id; u8 pad01[0x17]; } Entry37A77C;
-typedef struct { u8 pad00000[0x19F38]; Entry37A77C entry[4]; } Team37A77C;
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec37A77C;
 /* Dresses the model of a runner as the player who is running. */
 void PlayScene_DressRunner(void *arg0, u8 arg1) {
@@ -1754,7 +1752,7 @@ void PlayScene_DressRunner(void *arg0, u8 arg1) {
             }
         }
         Look_DressForMatch(self->objD0[arg1], (void *)M2C_FIELD((u8 *)gField + arg1 * 0xAC, s32 *, 0x22C0), M2C_FIELD(gMatch, s32 *, 0x19EF0));
-        id = &((Team37A77C *)gMatch)->entry[arg1].id;
+        id = &((MatchState *)gMatch)->runner[arg1].player;
         if (M2C_FIELD(*lbl_1_bss_12068 + *id * 0x2C, u8 *, 0xFD) == 0) {
             RunnerModel_SetSide(self->objD0[arg1], 0);
         } else {
@@ -1812,8 +1810,8 @@ void PlayScene_DressOnDeckBatter(void *arg0) {
                 Practice_GetUniformClash();
             }
         }
-        Look_DressForMatch(M2C_FIELD(arg0, void **, 0xCC), M2C_FIELD(gMatch, void **, 0x19F28), M2C_FIELD(gMatch, s32 *, 0x19EF0));
-        if (Player_GetBattingSide(M2C_FIELD(gMatch, void **, 0x19F28)) == 0) {
+        Look_DressForMatch(M2C_FIELD(arg0, void **, 0xCC), ((MatchState *)gMatch)->unk19F28, M2C_FIELD(gMatch, s32 *, 0x19EF0));
+        if (Player_GetBattingSide(((MatchState *)gMatch)->unk19F28) == 0) {
             RunnerModel_SetSide(M2C_FIELD(arg0, void **, 0xCC), 0);
             Anim_SetMirrored(fn_1_B9BD0(M2C_FIELD(arg0, void **, 0xCC)), 0);
         } else {
@@ -2189,10 +2187,10 @@ extern "C" void PlayScene_PlaceBat(u8 *arg0) {
         } else {
             f32 r;
             PlayScene_SetFieldPos(arg0, fn_1_16CB4C(*(void **)(arg0 + 0x114)),
-                        M2C_FIELD(gField, f32 *, 0x3014),
-                        M2C_FIELD(gField, f32 *, 0x3018),
-                        M2C_FIELD(gField, f32 *, 0x301C));
-            r = Angle_Wrap(3.1415927f * M2C_FIELD(gField, f32 *, 0x302C) / 180.0f);
+                        ((FieldPlay *)gField)->unk3014,
+                        ((FieldPlay *)gField)->unk3018,
+                        ((FieldPlay *)gField)->unk301C);
+            r = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk302C / 180.0f);
             *(f32 *)((u8 *)fn_1_16CB4C(*(void **)(arg0 + 0x114)) + 0x54) = r;
             Node3D_SetChanged(fn_1_16CB4C(*(void **)(arg0 + 0x114)), 1);
         }
@@ -2236,16 +2234,16 @@ extern "C" void PlayScene_PlaceBrokenBat(u8 *arg0) {
     if (obj != 0 && *(void **)(arg0 + 0xBC) != 0) {
         p = (u8 *)gField;
         PlayScene_SetFieldPos(arg0, fn_1_16CB4C(obj), M2C_FIELD(p, f32 *, 0x3030), M2C_FIELD(p, f32 *, 0x3034), M2C_FIELD(p, f32 *, 0x3038));
-        r = Angle_Wrap(3.1415927f * M2C_FIELD(gField, f32 *, 0x304C) / 180.0f);
+        r = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk304C / 180.0f);
         *(f32 *)((u8 *)fn_1_16CB4C(*(void **)(arg0 + 0x11C)) + 0x58) = r;
-        r = Angle_Wrap(3.1415927f * M2C_FIELD(gField, f32 *, 0x3050) / 180.0f);
+        r = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk3050 / 180.0f);
         *(f32 *)((u8 *)fn_1_16CB4C(*(void **)(arg0 + 0x11C)) + 0x54) = r;
         Node3D_SetChanged(fn_1_16CB4C(*(void **)(arg0 + 0x11C)), 1);
         p = (u8 *)gField;
         PlayScene_SetFieldPos(arg0, *(void **)(arg0 + 0xBC), M2C_FIELD(p, f32 *, 0x3030), M2C_FIELD(p, f32 *, 0x3034), M2C_FIELD(p, f32 *, 0x3038));
         *(f32 *)(*(u8 **)(arg0 + 0xBC) + 0x44) = 0.0f;
-        *(f32 *)(*(u8 **)(arg0 + 0xBC) + 0x58) = Angle_Wrap(3.1415927f * M2C_FIELD(gField, f32 *, 0x304C) / 180.0f);
-        *(f32 *)(*(u8 **)(arg0 + 0xBC) + 0x54) = Angle_Wrap(3.1415927f * M2C_FIELD(gField, f32 *, 0x3050) / 180.0f);
+        *(f32 *)(*(u8 **)(arg0 + 0xBC) + 0x58) = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk304C / 180.0f);
+        *(f32 *)(*(u8 **)(arg0 + 0xBC) + 0x54) = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk3050 / 180.0f);
         Node3D_SetChanged(*(void **)(arg0 + 0xBC), 1);
     }
 }
@@ -2452,7 +2450,7 @@ extern "C" void PlayScene_ShowLandingMark(void *arg0) {
     s16 dir;
 
     if (self->objAC != 0) {
-        if (((u8 *)gMatch)[0x6C6] != 0) {
+        if (((MatchState *)gMatch)->unk6C6 != 0) {
             self->objAC->vf10(1);
             self->objC0->vf10(1);
         } else {
@@ -2592,7 +2590,7 @@ void PlayScene_PlaceCamera(u8 *arg0) {
         M2C_FIELD(cam, f32 *, 0x44) = 10.26739f * ((FieldPlay *)gField)->unk7C;
         M2C_FIELD(cam, f32 *, 0x60) = 10.26739f * ((FieldPlay *)gField)->unk80;
         M2C_FIELD(cam, f32 *, 0x68) = 10.26739f * ((FieldPlay *)gField)->unk84;
-        M2C_FIELD(cam, f32 *, 0x64) = 10.26739f * M2C_FIELD(gField, f32 *, 0x88);
+        M2C_FIELD(cam, f32 *, 0x64) = 10.26739f * ((FieldPlay *)gField)->unk88;
         break;
     }
 }
@@ -2601,7 +2599,7 @@ void PlayScene_PlaceCamera(u8 *arg0) {
 /* Sets how wide the camera of the play sees. */
 void Camera_SetPlayZoom(u8 *arg0) {
     void *p = *(void **)(arg0 + 0x4C);
-    f32 v = 0.42656f * *(f32 *)((u8 *)gField + 0x6C);
+    f32 v = 0.42656f * ((FieldPlay *)gField)->unk6C;
     *(f32 *)(arg0 + 0x8C) = v;
     if (v < 0.0f) {
         *(f32 *)(arg0 + 0x8C) = 0.042656f;
@@ -2675,10 +2673,10 @@ void PlayScene_UpdateFielderMotion(void *arg0, u8 arg1) {
         motion = FieldModel_GetMotion(((Obj3797F0 *)arg0)->objF0[arg1], 0, 2);
         next = FieldModel_GetMotion(((Obj3797F0 *)arg0)->objF0[arg1], 0, 1);
         frame = Anim_GetFrame(fn_1_B9BD0(((Obj3797F0 *)arg0)->objF0[arg1]), 0, 2);
-        M2C_FIELD(gField, s32 *, 0x324C) = motion;
-        M2C_FIELD(gField, f32 *, 0x3250) = frame;
-        M2C_FIELD(gField, u8 *, 0x3258) = Anim_IsAtEnd(fn_1_B9BD0(((Obj3797F0 *)arg0)->objF0[arg1]), 0, 2);
-        M2C_FIELD(gField, u32 *, 0x3254) = arg1;
+        ((FieldPlay *)gField)->unk324C = motion;
+        ((FieldPlay *)gField)->unk3250 = frame;
+        ((FieldPlay *)gField)->unk3258 = Anim_IsAtEnd(fn_1_B9BD0(((Obj3797F0 *)arg0)->objF0[arg1]), 0, 2);
+        ((FieldPlay *)gField)->unk3254 = arg1;
         ((Motion37C868 *)gMotionTable)[motion].fn();
         if (next >= 0x179 && next <= 0x17E) {
             PlayScene_AdvanceFielderLegs((u8 *)arg0, arg1, (void *)next);
@@ -2855,8 +2853,6 @@ extern f32 PlayScene_GetRunnerRunRate(void *arg0, s32 arg1, f32 farg0, f32 farg1
 extern void PlayScene_AdvanceRunnerArms(u8 *arg0, u8 arg1, void *arg2);
 extern void PlayScene_AdvanceRunnerLegs(u8 *arg0, u8 arg1, void *arg2);
 typedef struct { u8 b[0xAC]; } Runner37CF1C;
-typedef struct { u8 id; u8 pad01[0x17]; } Entry37CF1C;
-typedef struct { u8 pad00000[0x19F38]; Entry37CF1C entry[4]; } Team37CF1C;
 #define RUNNER ((Runner37CF1C *)gField)[arg1].b
 #define COUNT M2C_FIELD(RUNNER, u16 *, 0x22B2)
 #define PLAY(rate, layer) Anim_Advance(rate, fn_1_B9BD0(self->objD0[arg1]), 0, 0, layer)
@@ -2873,8 +2869,8 @@ static inline u8 level37CF1C(u32 i) {
     }
     return n;
 }
-static inline Entry37CF1C *entry37CF1C(u32 i) {
-    return &((Team37CF1C *)gMatch)->entry[i];
+static inline MatchSlot *entry37CF1C(u32 i) {
+    return &((MatchState *)gMatch)->runner[i];
 }
 /* Moves on the animation of the batter or a runner and goes to the next one when it ends. */
 void PlayScene_UpdateRunnerMotion(void *arg0, u8 arg1) {
@@ -3287,10 +3283,10 @@ void PlayScene_UpdateRunnerMotion(void *arg0, u8 arg1) {
             break;
         }
         motion = FieldModel_GetMotion(self->objD0[arg1], 0, 2);
-        if (skip == 0 && entry37CF1C(arg1)->id != 0xFF) {
+        if (skip == 0 && entry37CF1C(arg1)->player != 0xFF) {
             if (Motion_IsNeverMirrored(motion) != 0) {
                 Anim_SetMirrored(fn_1_B9BD0(self->objD0[arg1]), 0);
-            } else if (M2C_FIELD(*lbl_1_bss_12068 + entry37CF1C(arg1)->id * 0x2C, u8 *, 0xFD) == 0) {
+            } else if (M2C_FIELD(*lbl_1_bss_12068 + entry37CF1C(arg1)->player * 0x2C, u8 *, 0xFD) == 0) {
                 Anim_SetMirrored(fn_1_B9BD0(self->objD0[arg1]), 0);
             } else {
                 Anim_SetMirrored(fn_1_B9BD0(self->objD0[arg1]), 1);
@@ -3777,8 +3773,6 @@ extern "C" void Model_SetDetail(void *, s32);
 extern "C" void RunnerModel_SetSide(void *obj, s32 flag);
 extern u8 **lbl_1_bss_12068;
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec37F118;
-typedef struct { u8 id; u8 pad01[0x17]; } Entry37F118;
-typedef struct { u8 pad00000[0x19F38]; Entry37F118 entry[4]; } Team37F118;
 struct VObj37F118 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 struct Self37F118 {
     u8 pad00[0xC4];
@@ -3810,8 +3804,8 @@ extern "C" void PlayScene_PrepareHomeRunScene(void *arg0, u8 arg1) {
     }
     for (s32 i = 0; i < 4; i++) {
         Vec37F118 scale;
-        if (((Team37F118 *)gMatch)->entry[i].id != 0xFF) {
-            if (M2C_FIELD(*lbl_1_bss_12068 + ((Team37F118 *)gMatch)->entry[i].id * 0x2C, u8 *, 0xFD) == 0) {
+        if (((MatchState *)gMatch)->runner[i].player != 0xFF) {
+            if (M2C_FIELD(*lbl_1_bss_12068 + ((MatchState *)gMatch)->runner[i].player * 0x2C, u8 *, 0xFD) == 0) {
                 RunnerModel_SetSide(((Self37F118 *)arg0)->objD0[i], 0);
                 Anim_SetMirrored(fn_1_B9BD0(((Self37F118 *)arg0)->objD0[i]), 0);
             } else {
@@ -3842,10 +3836,10 @@ extern "C" void PlayScene_PrepareHomeRunScene(void *arg0, u8 arg1) {
         M2C_FIELD(gField, s16 *, 0xEB8) = 0xB4;
         M2C_FIELD(gField, s16 *, 0xEB6) = 0xB4;
         M2C_FIELD(gField, s16 *, 0x24FC) = 0x6E;
-        M2C_FIELD(gField, s16 *, 0x250A) = 0x6E;
-        M2C_FIELD(gField, s16 *, 0x24FE) = 0x6E;
-        M2C_FIELD(gField, s16 *, 0x2508) = 0;
-        M2C_FIELD(gField, s16 *, 0x2504) = 0xB4;
+        ((FieldPlay *)gField)->unk250A = 0x6E;
+        ((FieldPlay *)gField)->unk24FE = 0x6E;
+        ((FieldPlay *)gField)->unk2508 = 0;
+        ((FieldPlay *)gField)->unk2504 = 0xB4;
         M2C_FIELD(gField, s16 *, 0x2502) = 0xB4;
     }
 }
@@ -4022,14 +4016,14 @@ void PlayScene_StartOutfieldThrow(void *arg0, u8 arg1) {
     total = 0.0f;
     frames = Fielder_GetThrowReleaseFrame(arg1);
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B64[lbl_1_data_126AB8[((Player37F758 *)gField)[arg1].b[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131B40[lbl_1_data_126AB8[((Player37F758 *)gField)[arg1].b[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4155,14 +4149,14 @@ void PlayScene_StartRunningThrow(void *arg0, u8 arg1) {
     total = 0.0f;
     frames = Fielder_GetThrowReleaseFrame(arg1);
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B64[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131B40[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4210,14 +4204,14 @@ void PlayScene_StartTurningThrow(void *arg0, s32 arg1) {
     }
     total = 0.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4232,14 +4226,14 @@ void PlayScene_StartBarehandThrow(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 33.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4254,14 +4248,14 @@ void PlayScene_StartChargingThrow(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 40.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4276,14 +4270,14 @@ void PlayScene_StartJumpThrowArmSide(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 45.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4298,14 +4292,14 @@ void PlayScene_StartJumpThrowGloveSide(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 37.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4320,14 +4314,14 @@ void PlayScene_StartThrowOverRunner(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 29.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4359,14 +4353,14 @@ void PlayScene_StartSpinThrow(void *arg0, s32 arg1) {
     PlayScene_SetFielderMotion(arg0, arg1, motion);
     total = 0.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4382,14 +4376,14 @@ void PlayScene_StartLongQuickThrow(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 35.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4404,14 +4398,14 @@ void PlayScene_StartQuickThrow(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 30.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4426,14 +4420,14 @@ void PlayScene_StartSignatureThrow(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 34.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4447,14 +4441,14 @@ void fn_1_3813A8(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 41.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4617,14 +4611,14 @@ void PlayScene_StartShortThrow(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 28.0f;
     for (i = 0; i < 4; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131B1C[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         } else {
             total += lbl_1_data_131AF8[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 5 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4665,14 +4659,14 @@ void PlayScene_StartMediumThrow(void *arg0, s32 arg1) {
     total = 0.0f;
     frames = 36.0f;
     for (i = 0; i < 6; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131BBC[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 7 + i];
         } else {
             total += lbl_1_data_131B88[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 7 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4706,14 +4700,14 @@ void PlayScene_StartDeepThrow(void *arg0, s32 arg1) {
     frames = 54.0f;
     total = 0.0f;
     for (i = 0; i < 7; i++) {
-        if (((u8 *)gMatch)[0x60] != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             total += lbl_1_data_131C90[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 8 + i];
         } else {
             total += lbl_1_data_131C58[lbl_1_data_126AB8[((u8 *)gField + arg1 * 0x150)[0x308]] * 8 + i];
         }
         total += 1.0f;
     }
-    M2C_FIELD(gField, f32 *, 0x28) = frames / (1.0f + total);
+    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4990,7 +4984,7 @@ void PlayScene_SetBatterAtPlateMotion(void *arg0) {
 #pragma dont_inline on
 /* Tells whether the bat is no longer in the batter's hand. */
 s32 Bat_IsLetGo(void) {
-    return M2C_FIELD(gField, u8 *, 0x1D3) == 0;
+    return ((FieldPlay *)gField)->unk1D3 == 0;
 }
 #pragma dont_inline reset
 
@@ -6258,8 +6252,8 @@ void PlayScene_StartCallText(void *self) {
             CallText_SetHeight((u8 *)arg0->unk128, 122.0f);
         }
         CallText_SetOpacity(arg0->unk128, 0.0f);
-        M2C_FIELD(gField, u8 *, 0x1C0) += 1;
-        M2C_FIELD(gField, u8 *, 0x1C1) = 4;
+        ((FieldPlay *)gField)->unk1C0 += 1;
+        ((FieldPlay *)gField)->unk1C1 = 4;
     }
 }
 
@@ -6274,9 +6268,9 @@ void PlayScene_FadeInCallText(void *self) {
     if (arg0->unk80 != 0 && arg0->unk128 != 0) {
         CallText_AddOpacity(arg0->unk128, 0.2f);
         if (fn_1_22FF00(arg0->unk128) >= 1.0f) {
-            if (M2C_FIELD(gField, u8 *, 0x1C1)-- == 0) {
-                M2C_FIELD(gField, u8 *, 0x1C1) = 0x14;
-                M2C_FIELD(gField, u8 *, 0x1C0) += 1;
+            if (((FieldPlay *)gField)->unk1C1-- == 0) {
+                ((FieldPlay *)gField)->unk1C1 = 0x14;
+                ((FieldPlay *)gField)->unk1C0 += 1;
             }
         }
     }
@@ -6287,9 +6281,9 @@ void PlayScene_HoldCallText(void *self) {
     extern void CallText_SetOpacity(void *, f32);
     Unk3852D0 *arg0 = self;
     if (arg0->unk80 != 0 && arg0->unk128 != 0) {
-        if (M2C_FIELD(gField, u8 *, 0x1C1)-- == 0) {
+        if (((FieldPlay *)gField)->unk1C1-- == 0) {
             CallText_SetOpacity(arg0->unk128, 1.0f);
-            M2C_FIELD(gField, u8 *, 0x1C0) += 1;
+            ((FieldPlay *)gField)->unk1C0 += 1;
         }
     }
 }
@@ -6301,7 +6295,7 @@ void PlayScene_FadeOutCallText(void *self) {
     if (arg0->unk80 != 0 && arg0->unk128 != 0) {
         CallText_AddOpacity(arg0->unk128, -0.1f);
         if (fn_1_22FF00(arg0->unk128) <= 0.0f) {
-            M2C_FIELD(gField, u8 *, 0x1C0) += 1;
+            ((FieldPlay *)gField)->unk1C0 += 1;
         }
     }
 }
@@ -6325,10 +6319,10 @@ void Play_RunCallTextStep(void *arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetCallText(Play_GetScene(), arg0);
     }
-    if (M2C_FIELD(gField, u8 *, 0x1C0) > 4) {
-        M2C_FIELD(gField, u8 *, 0x1C0) = 0;
+    if (((FieldPlay *)gField)->unk1C0 > 4) {
+        ((FieldPlay *)gField)->unk1C0 = 0;
     }
-    gCallTextSteps[M2C_FIELD(gField, u8 *, 0x1C0)]();
+    gCallTextSteps[((FieldPlay *)gField)->unk1C0]();
 }
 
 void PlayScene_StartCallText(void *);
@@ -6383,9 +6377,9 @@ void PlayScene_UpdateCallText(void *self) {
         if (arg0->unk128 != 0) {
             CallText_Show(arg0->unk128, 0);
         }
-        if (M2C_FIELD(gField, u8 *, 0x53) != 0) {
-            M2C_FIELD(gField, u8 *, 0x53) -= 1;
-            Play_RunCallTextStep((void *)(u32)M2C_FIELD(gField, u8 *, 0x52));
+        if (((FieldPlay *)gField)->unk53 != 0) {
+            ((FieldPlay *)gField)->unk53 -= 1;
+            Play_RunCallTextStep((void *)(u32)((FieldPlay *)gField)->unk52);
         }
     }
 }
@@ -7240,7 +7234,7 @@ void PlayScene_StartRunsCard(void *arg0) {
     if (Hud_GetScoreCard() != 0 && ScoreCard_IsLoaded(Hud_GetScoreCard()) != 0) {
         n = 1;
         for (i = 1; i < 4; i++) {
-            if (((Team37F118 *)gMatch)->entry[i].id != 0xFF) {
+            if (((MatchState *)gMatch)->runner[i].player != 0xFF) {
                 n++;
             }
         }
@@ -7342,7 +7336,7 @@ extern void *Camera_GetViewMatrix(u8 *arg0);
 /* Keeps how a camera sees, to know later where things fall on the screen. */
 void Camera_SaveProjection(u8 *arg0) {
     const u8 *p = lbl_1_bss_13548;
-    M2C_FIELD(gField, u32 *, 0x1E0) |= 1;
+    ((FieldPlay *)gField)->unk1E0 |= 1;
     fn_1_386D0C(arg0);
     Camera_GetOffset(arg0);
     Math_CopyMatrix_33BAD8((void *)(p + 0x48), Camera_GetViewMatrix(arg0));

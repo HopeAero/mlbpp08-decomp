@@ -1178,7 +1178,7 @@ void Fielder_HitWall(void) {
     if ((u8)(((FieldFielder *)gCurrentFielder)->catching + 0xFC) <= 3) {
         ((FieldFielder *)gCurrentFielder)->y+= 1.0f;
     }
-    if (**(u8 **)((u8 *)gCurrentFielder + 8) != 0) {
+    if (*((FieldFielder *)gCurrentFielder)->unk8 != 0) {
         Fielder_ShowHurtMark(((FieldPlay *)gField)->now);
     } else {
         Fielder_ShowTroubleMark(((FieldPlay *)gField)->now);
@@ -1256,7 +1256,7 @@ void Fielder_UpdateSlideEnd(void) {
             Bases_GetLeadRunner() == 3 && (((FieldPlay *)gField)->unk48 > 6 || ((FieldPlay *)gField)->firstTouch >= 7)) {
             ((s32 (*)())PlayCamera_RequestShot)(((s32 (*)())Ballpark_GetStadium)() + 0x40, 3);
         }
-        if (**(u8 **)((u8 *)gCurrentFielder + 8) != 0) {
+        if (*((FieldFielder *)gCurrentFielder)->unk8 != 0) {
             Fielder_ShowHurtMark(((FieldPlay *)gField)->now);
         }
         Fielder_NextStep();
@@ -1491,9 +1491,9 @@ void Fielder_MoveThroughWalls(s32 i) {
 /* The man at the base turns to the throw and gets ready to catch it. */
 void Fielder_StartReceiveThrow(void) {
     s16 a;
-    *(f32 *)((u8 *)gCurrentFielder + 0x124) = ((FieldFielder *)gCurrentFielder)->vx;
-    *(f32 *)((u8 *)gCurrentFielder + 0x128) = ((FieldFielder *)gCurrentFielder)->vz;
-    *(u16 *)((u8 *)gCurrentFielder + 0x12C) = 0;
+    ((FieldFielder *)gCurrentFielder)->unk124 = ((FieldFielder *)gCurrentFielder)->vx;
+    ((FieldFielder *)gCurrentFielder)->unk128 = ((FieldFielder *)gCurrentFielder)->vz;
+    ((FieldFielder *)gCurrentFielder)->unk12C = 0;
     ((FieldFielder *)gCurrentFielder)->look = 0xB4;
     Fielder_SetHeadDir(((FieldPlay *)gField)->now, ((FieldFielder *)gCurrentFielder)->look);
     a = Math_WrapWholeDegrees(((FieldPlay *)gField)->unkAE + 0xB4);
@@ -1574,7 +1574,7 @@ void Fielder_CatchInDive(void) {
                 CommentaryTask_Get();
                 CommentaryTask_CallBobbledBall();
             }
-            if (*(f32 *)((u8 *)gField + 0x108) >= 8.5f) {
+            if (((FieldPlay *)gField)->unk108 >= 8.5f) {
                 ((u8 *)gField)[0x44] = 2;
                 ((FieldPlay *)gField)->chargedBy = ((FieldPlay *)gField)->now;
                 ((FieldPlay *)gField)->chargedNumber = ((FieldPlay *)gField)->now + 1;
@@ -1621,7 +1621,7 @@ void Fielder_CatchInLunge(void) {
                 CommentaryTask_Get();
                 CommentaryTask_CallBobbledBall();
             }
-            if (*(f32 *)((u8 *)gField + 0x108) >= 8.5f) {
+            if (((FieldPlay *)gField)->unk108 >= 8.5f) {
                 ((u8 *)gField)[0x44] = 2;
                 ((FieldPlay *)gField)->chargedBy = ((FieldPlay *)gField)->now;
                 ((FieldPlay *)gField)->chargedNumber = ((FieldPlay *)gField)->now + 1;
@@ -1670,7 +1670,7 @@ void Fielder_CatchSliding(void) {
                 CommentaryTask_Get();
                 CommentaryTask_CallBobbledBall();
             }
-            if (*(f32 *)((u8 *)gField + 0x108) >= 8.5f) {
+            if (((FieldPlay *)gField)->unk108 >= 8.5f) {
                 ((u8 *)gField)[0x44] = 2;
                 ((FieldPlay *)gField)->chargedBy = ((FieldPlay *)gField)->now;
                 ((FieldPlay *)gField)->chargedNumber = ((FieldPlay *)gField)->now + 1;

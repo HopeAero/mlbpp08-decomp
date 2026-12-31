@@ -2380,7 +2380,7 @@ void Stadium_CreateCrowd(u8 *arg0) {
     if (count == 0) {
         return;
     }
-    *(s32 *)(arg0 + 0x6B0) = Crowd_Open((s32)arg0, count, gMatch[0xD], -1);
+    *(s32 *)(arg0 + 0x6B0) = Crowd_Open((s32)arg0, count, ((MatchState *)gMatch)->unkD, -1);
     if (*(s32 *)(arg0 + 0x620) >= 0) {
         *(void **)(*(u8 **)(arg0 + 0x6B0) + 0x50) = FileData_LoadTexture(*(s32 *)(arg0 + 0x7E0), *(u32 *)(*(u8 **)(arg0 + 0x604) + *(s32 *)(arg0 + 0x620) * 16));
     }

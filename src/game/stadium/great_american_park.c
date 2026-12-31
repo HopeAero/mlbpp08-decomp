@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
@@ -101,7 +103,7 @@ extern "C" void GreatAmericanPark_RunHomeRunShow(u8 *arg0, s32 arg1) {
 /* Tells whether the home run just hit gets the show of Great American Ball Park (Cincinnati): smoke from its two
    chimneys. */
 s32 GreatAmericanPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch[0xF] == 0x15) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0x15) {
         return 8;
     }
     return 0;
@@ -120,12 +122,12 @@ void GreatAmericanPark_StartHomeRunCamera(void *arg0, s32 arg1) {
         v[2] = -1320.0f;
         v[3] = 1.0f;
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0x122;
-        M2C_FIELD(gField, f32 *, 0x60) = v[0] / 10.26739f;
-        M2C_FIELD(gField, f32 *, 0x64) = v[2] / 10.26739f;
-        M2C_FIELD(gField, f32 *, 0x68) = v[1] / 10.26739f;
+        ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
+        ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
+        ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
         { f32 size[1];
         size[0] = 15.5f;
-        M2C_FIELD(gField, f32 *, 0x6C) = 165.811f * size[0] / PlayCamera_GetDistance((u8 *)arg0 + 0x40); }
+        ((FieldPlay *)gField)->unk6C = 165.811f * size[0] / PlayCamera_GetDistance((u8 *)arg0 + 0x40); }
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_16543C;
     } else {
         PlayCamera_StartHomeRunTrot((u8 *)arg0 + 0x40);
@@ -148,12 +150,12 @@ void GreatAmericanPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             v[1] = 265.0f;
             v[2] = -1320.0f;
             v[3] = 1.0f;
-            M2C_FIELD(gField, f32 *, 0x60) = v[0] / 10.26739f;
-            M2C_FIELD(gField, f32 *, 0x64) = v[2] / 10.26739f;
-            M2C_FIELD(gField, f32 *, 0x68) = v[1] / 10.26739f;
+            ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
+            ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
+            ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
             size = 15.5f;
             far = PlayCamera_GetDistance((u8 *)arg0 + 0x40);
-            M2C_FIELD(gField, f32 *, 0x6C) = 165.811f * size / far;
+            ((FieldPlay *)gField)->unk6C = 165.811f * size / far;
         } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
             PlayCamera_StartHomeRunThirdBase((u8 *)arg0 + 0x40);
         }

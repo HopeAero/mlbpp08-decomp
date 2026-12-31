@@ -246,7 +246,7 @@ extern "C" void *BatterPanel_Create(void *arg0, void *owner, void *parent) {
     for (i = 0; i < 10; i++) {
         self->text[i] = 0xFFFF;
     }
-    if (*(s32 *)(gMatch + 0x30) == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0
+    if (((MatchState *)gMatch)->unk30 == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0
         && ((MatchState *)gMatch)->balls == 0 && ((MatchState *)gMatch)->outs == 0) {
         lbl_1_bss_78A0 = 0;
     }
@@ -328,7 +328,7 @@ extern "C" void BatterPanel_Update(u8 *arg0) {
         return;
     case 5:
         ((V8B250Obj *)(arg0 + 0x40))->vf10(0);
-        if (*(u8 *)(gMatch + 0x25) != 0) return;
+        if (((MatchState *)gMatch)->unk25 != 0) return;
         ((V8B250Obj *)(arg0 + 0x40))->vf10(1);
         StepState_Set(arg0 + 0x680, 2);
         return;
@@ -368,7 +368,7 @@ extern "C" void BatterPanel_UpdateHidden(void *arg0) {
             *((u8 *)arg0 + 0x6B0) = 0;
         }
     }
-    if (gMatch[0x22] != 0 && gMatch[0x25] == 0) {
+    if (((MatchState *)gMatch)->unk22 != 0 && ((MatchState *)gMatch)->unk25 == 0) {
         SlideGroup_Reset((char *)arg0 + 0x690);
         StepState_Set((char *)arg0 + 0x680, 1);
     }
@@ -431,7 +431,7 @@ extern "C" void BatterPanel_UpdateShown(void *arg0) {
             StepState_Set((char *)arg0 + 0x680, 3);
         }
     }
-    if (gMatch[0x22] != 0) {
+    if (((MatchState *)gMatch)->unk22 != 0) {
         SlideGroup_Reset((char *)arg0 + 0x690);
         StepState_Set((char *)arg0 + 0x680, 4);
     }
@@ -567,11 +567,11 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
         }
     }
     if (self->positionValue == 0xFF) {
-        if ((*(u8 **)(gMatch + 0x19F18))[0x37] == 0) {
+        if ((((MatchState *)gMatch)->batter.unk10)[0x37] == 0) {
             u8 *team = ((MatchState *)gMatch)->teams[0];
             self->positionValue = (team + team[5] * 6)[9];
         } else {
-            self->positionValue = (*(u8 **)(gMatch + 0x19F18))[0x37];
+            self->positionValue = (((MatchState *)gMatch)->batter.unk10)[0x37];
         }
     }
     if (self->position != 0) {
@@ -581,7 +581,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
             self->position->show(0);
         } else if (Match_IsPracticeMode() != 0 && (Practice_IsBatting() != 0 || Practice_IsFullBatting() != 0)) {
             self->position->show(0);
-        } else if (Match_IsSuccessMode() != 0 && gMatch[0x1A0B0] == 0) {
+        } else if (Match_IsSuccessMode() != 0 && ((MatchState *)gMatch)->unk1A0B0 == 0) {
             self->position->show(0);
         }
     }

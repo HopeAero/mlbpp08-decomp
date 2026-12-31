@@ -801,9 +801,9 @@ void AtBat_StartHalfInning(void) {
     P[0x767c] = 0;
     AtBat_ResetPitcherSide();
     if (((MatchState *)gMatch)->bottom != 0) {
-        f = gMatch[0x9d] == 0;
+        f = ((MatchState *)gMatch)->unk9D == 0;
     } else {
-        f = gMatch[0x9c] == 0;
+        f = ((MatchState *)gMatch)->unk9C == 0;
     }
     m = ((MatchState *)gMatch)->inning;
     if (m == 10 && f != 0) {
@@ -827,14 +827,14 @@ void AtBat_StartHalfInning(void) {
 void AtBat_StartInningBatter(void) {
     extern s32 Match_HasInnings(void);
     extern void AtBat_ResetForBatter(void);
-    if (((MatchState *)gMatch)->unk3D2 == 0 && ((MatchState *)gMatch)->unk3D4 == 0 && gMatch[0x51] == 0 && gMatch[0x6CA] != 0) {
-        if (Match_HasInnings() != 0 && gMatch[0x4E] == 0) {
+    if (((MatchState *)gMatch)->unk3D2 == 0 && ((MatchState *)gMatch)->unk3D4 == 0 && ((MatchState *)gMatch)->unk51 == 0 && ((MatchState *)gMatch)->unk6CA != 0) {
+        if (Match_HasInnings() != 0 && ((MatchState *)gMatch)->unk4E == 0) {
             CpuSub_UpdatePitcher();
         }
     }
-    if (gMatch[0x4E] == 0 || ((MatchState *)gMatch)->unk3D2 != 0) {
+    if (((MatchState *)gMatch)->unk4E == 0 || ((MatchState *)gMatch)->unk3D2 != 0) {
         CpuSub_SetStep(0);
-        gMatch[0x4E] = 0;
+        ((MatchState *)gMatch)->unk4E = 0;
         AtBat_ClearPlans();
         AtBat_ResetForBatter();
         if (AtBatScene_Get()) {
@@ -843,7 +843,7 @@ void AtBat_StartInningBatter(void) {
         }
         AtBat_LeaveForNext();
     } else {
-        gMatch[0x21] = 0;
+        ((MatchState *)gMatch)->unk21 = 0;
     }
 }
 #pragma cplusplus on

@@ -2033,9 +2033,9 @@ s32 Commentary_HasInfieldMoved(void) {
     return ret;
 }
 
-s32 Commentary_IsOutfieldIn(void) { return gMatch[0x56] == 1; }
+s32 Commentary_IsOutfieldIn(void) { return ((MatchState *)gMatch)->unk56 == 1; }
 
-s32 Commentary_IsOutfieldDeep(void) { return gMatch[0x56] == 2; }
+s32 Commentary_IsOutfieldDeep(void) { return ((MatchState *)gMatch)->unk56 == 2; }
 
 s32 Commentary_HasOutfieldMoved(void) {
     s32 ret = 0;
@@ -2544,7 +2544,7 @@ s32 Commentary_KeepNames(void *self, u32 sel) {
     case 28: ((void (*)(void *, s32))Commentary_AddPlayerName)(self, ((s32 (*)(void))Commentary_GetWinningPitcher)());  break;
     case 29: ((void (*)(void *, s32))Commentary_AddPlayerName)(self, ((s32 (*)(void))Commentary_GetLosingPitcher)());  break;
     case 30: ((void (*)(void *, s32))Commentary_AddPlayerName)(self, ((s32 (*)(void))Commentary_GetSavingPitcher)());  break;
-    case 31: ((void (*)(void *, s32))Commentary_AddPlayerName)(self, *(s32 *)(gMatch + 0x94));  break;
+    case 31: ((void (*)(void *, s32))Commentary_AddPlayerName)(self, ((MatchState *)gMatch)->unk94);  break;
     case 32: ((void (*)(void *, s32))Commentary_AddPlayerName)(self, ((s32 (*)(void *, s32))Commentary_FindTeamPitcherPlayer)(self, ((s32 (*)(void))Commentary_GetVisitorTeam)()));  break;
     case 33: ((void (*)(void *, s32))Commentary_AddPlayerName)(self, ((s32 (*)(void *, s32))Commentary_FindTeamPitcherPlayer)(self, ((s32 (*)(void))Commentary_GetHomeTeam)()));  break;
     case 17: r = 1; break;
@@ -2555,22 +2555,22 @@ s32 Commentary_KeepNames(void *self, u32 sel) {
 extern s32 Commentary_HasPitchingHero(void);
 #pragma dont_inline on
 void *Commentary_GetWinningTeam(void) {
-    return *(void **)(gMatch + 0x78);
+    return ((MatchState *)gMatch)->unk78;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 void *Commentary_GetLosingTeam(void) {
-    return *(void **)(gMatch + 0x7C);
+    return ((MatchState *)gMatch)->unk7C;
 }
 #pragma dont_inline reset
 
 s32 Commentary_GetPitchingHero(void) {
     s32 result = 0;
     if (Commentary_HasPitchingHero() != 0) {
-        u8 idx = gMatch[0x1A085];
+        u8 idx = ((MatchState *)gMatch)->unk1A085;
         if (idx < 0x28) {
-            u8 *tbl = *(u8 **)(gMatch + 0x1A080);
+            u8 *tbl = ((MatchState *)gMatch)->unk1A080;
             if (tbl != 0) {
                 result = *(s32 *)(tbl + idx * 0x2C + 0x104);
             }
@@ -2587,15 +2587,15 @@ s32 Commentary_HasPitchingHero(void) {
 }
 
 u8 Commentary_GetPitchingHeroReason(void) {
-    return gMatch[0x1A084];
+    return ((MatchState *)gMatch)->unk1A084;
 }
 
 s32 Commentary_GetBattingHero(void) {
     s32 result = 0;
     if (Commentary_HasBattingHero() != 0) {
-        u8 idx = gMatch[0x1A075];
+        u8 idx = ((MatchState *)gMatch)->unk1A075;
         if (idx < 0x28) {
-            u8 *tbl = *(u8 **)(gMatch + 0x1A070);
+            u8 *tbl = ((MatchState *)gMatch)->unk1A070;
             if (tbl != 0) {
                 result = *(s32 *)(tbl + idx * 0x2C + 0x104);
             }
@@ -2611,7 +2611,7 @@ s32 Commentary_HasBattingHero(void) {
 }
 
 u8 Commentary_GetBattingHeroReason(void) {
-    return gMatch[0x1A074];
+    return ((MatchState *)gMatch)->unk1A074;
 }
 
 void *Commentary_GetFielder(u32 arg0) {
@@ -2648,8 +2648,8 @@ s32 Commentary_GetWinningPitcher(void) {
     extern u8 *gMatch;
     s32 ret = 0;
     if (Commentary_GetWinningTeam() != 0) {
-        if (gMatch[0x52] != 0xFF) {
-            ret = *(s32 *)((u8 *)Commentary_GetWinningTeam() + gMatch[0x52] * 0x2C + 0x104);
+        if (((MatchState *)gMatch)->unk52 != 0xFF) {
+            ret = *(s32 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->unk52 * 0x2C + 0x104);
         }
     }
     return ret;
@@ -2658,8 +2658,8 @@ s32 Commentary_GetWinningPitcher(void) {
 s32 Commentary_GetLosingPitcher(void) {
     s32 ret = 0;
     if (Commentary_GetLosingTeam() != 0) {
-        if (gMatch[0x53] != 0xFF) {
-            ret = *(s32 *)((u8 *)Commentary_GetLosingTeam() + gMatch[0x53] * 0x2C + 0x104);
+        if (((MatchState *)gMatch)->unk53 != 0xFF) {
+            ret = *(s32 *)((u8 *)Commentary_GetLosingTeam() + ((MatchState *)gMatch)->unk53 * 0x2C + 0x104);
         }
     }
     return ret;
@@ -2668,8 +2668,8 @@ s32 Commentary_GetLosingPitcher(void) {
 s32 Commentary_GetSavingPitcher(void) {
     s32 ret = 0;
     if (Commentary_GetWinningTeam() != 0) {
-        if (gMatch[0x54] != 0xFF) {
-            ret = *(s32 *)((u8 *)Commentary_GetWinningTeam() + gMatch[0x54] * 0x2C + 0x104);
+        if (((MatchState *)gMatch)->unk54 != 0xFF) {
+            ret = *(s32 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->unk54 * 0x2C + 0x104);
         }
     }
     return ret;

@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -1041,7 +1042,7 @@ extern "C" void SuccessMatch_SetupRivals(void) {
             }
         }
     }
-    n = NamePool_CountNames(*(s32 *)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F4), 0);
+    n = NamePool_CountNames(*(s32 *)(((MatchState *)gMatch)->unk1A0AC + 0x9F4), 0);
     if (n > 100) {
         start = Rand_Range(n / 100 - 1) * 100;
         end = start + 99;
@@ -1289,12 +1290,12 @@ extern "C" void SuccessMatch_SetupRules(void) {
     F.b25 = 0;
     F.b26 = 0;
     v = Player_GetRecordTeam(B);
-    gMatch[0x6D8] = v;
-    gMatch[0x6D9] = v;
+    ((MatchState *)gMatch)->teamData[0].team = v;
+    ((MatchState *)gMatch)->teamData[0].unk1 = v;
     P[0x13] = v;
     v = B[0x13F];
-    gMatch[0xF74] = v;
-    gMatch[0xF75] = v;
+    ((MatchState *)gMatch)->teamData[1].team = v;
+    ((MatchState *)gMatch)->teamData[1].unk1 = v;
     P[0x14] = v;
     Memory_Clear(P + 0x22, 0x19);
     Memory_Clear(P + 0x3B, 0x19);
@@ -1457,15 +1458,15 @@ extern "C" void SuccessMatch_SetupPractice(void) {
     lbl_1_bss_BA58[0x140] = 0;
     SuccessMatch_SetupRules();
     lbl_1_bss_BA58[0x13C] = 2;
-    gMatch[0x1A0B4] = 0;
+    ((MatchState *)gMatch)->unk1A0B4 = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        gMatch[0x1A0B3] = 1;
+        ((MatchState *)gMatch)->unk1A0B3 = 1;
         *(s16 *)(((u8 **)gGameState)[0] + 0x138) = 1;
     } else {
-        gMatch[0x1A0B3] = 0;
+        ((MatchState *)gMatch)->unk1A0B3 = 0;
         *(s16 *)(((u8 **)gGameState)[0] + 0x138) = 0;
     }
-    gMatch[0x1A0B4] = 0;
+    ((MatchState *)gMatch)->unk1A0B4 = 0;
     Lineup_InitRequest(&hdr);
     memset(recs, 0, sizeof(recs));
     hdr.x3 = 1;
@@ -1548,11 +1549,11 @@ extern "C" void SuccessMatch_SetupChallenge(void) {
     lbl_1_bss_BA58[0x13C] = 3;
     *(s16 *)(((u8 **)gGameState)[0] + 0x138) = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        gMatch[0x1A0B3] = 1;
+        ((MatchState *)gMatch)->unk1A0B3 = 1;
     } else {
-        gMatch[0x1A0B3] = 0;
+        ((MatchState *)gMatch)->unk1A0B3 = 0;
     }
-    gMatch[0x1A0B4] = 0;
+    ((MatchState *)gMatch)->unk1A0B4 = 0;
     Lineup_InitRequest(&hdr);
     memset(recs, 0, sizeof(recs));
     hdr.x3 = 1;

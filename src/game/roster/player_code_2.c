@@ -1,5 +1,6 @@
 /* Functions from 0x0007D8B0 to 0x00086460 of ovl_main. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/roster/types.h"
 #include "engine/scene/node.h"
@@ -638,8 +639,6 @@ extern const u8 lbl_1_rodata_4F40[24];
 
 void Match_RefreshForms(s32);
 
-typedef struct { u8 pad0[0x7D8]; u8 list[0xC4]; } Team7D8B0;
-typedef struct { u8 pad0[0x29]; u8 x29; u8 pad2A[0x6D8 - 0x2A]; Team7D8B0 team[2]; } Game7D8B0;
 typedef struct { u8 pad0[0x38264]; u8 v[7]; } Rec7D8B0;
 extern u32 Match_CountPitches(void);
 #pragma fp_contract off
@@ -651,8 +650,8 @@ s32 Match_EstimateLength(void) {
     s32 count1;
     s32 i1;
     s32 i2;
-    Team7D8B0 *team0;
-    Team7D8B0 *team1;
+    MatchTeam *team0;
+    MatchTeam *team1;
     s32 players;
     u8 *g;
     s32 row;
@@ -661,18 +660,18 @@ s32 Match_EstimateLength(void) {
     Rec7D8B0 *rec;
     u32 sum;
     s32 count0;
-    Game7D8B0 *base;
+    MatchState *base;
 
     sum = ((u32 (*)(void))Match_CountPitches)();
-    base = (Game7D8B0 *)gMatch;
-    team0 = base->team;
+    base = (MatchState *)gMatch;
+    team0 = base->teamData;
     count0 = 0;
     i1 = 0;
-    while (team0->list[i1] != 0xFF) { count0++; i1++; }
-    team1 = base->team + 1;
+    while (team0->pitchersUsed[i1] != 0xFF) { count0++; i1++; }
+    team1 = base->teamData + 1;
     count1 = 0;
     i2 = 0;
-    while (team1->list[i2] != 0xFF) { count1++; i2++; }
+    while (team1->pitchersUsed[i2] != 0xFF) { count1++; i2++; }
     players = count0 + count1;
     if ((u8)players <= 1) {
         players = 2;
@@ -682,7 +681,7 @@ s32 Match_EstimateLength(void) {
         players = 0xA;
     }
     teams = 0;
-    row = base->x29 + 9;
+    row = base->unk29 + 9;
     g = gAtBat;
     for (j = 0; j < 2; g += 0x118, j++) {
         for (rec = (Rec7D8B0 *)(g + row * 7); rec->v[5] != 0xFF; rec = (Rec7D8B0 *)((u8 *)rec + 7)) {
@@ -703,7 +702,7 @@ s32 Match_EstimateLength(void) {
 
 /* Tells how long the match has really lasted, in frames. */
 s32 Match_GetFramesPlayed(void) {
-    return *(s32 *)(gMatch + 0x30);
+    return ((MatchState *)gMatch)->unk30;
 }
 
 /* Tells the inning of the match. */
@@ -901,23 +900,23 @@ s32 Match_IsLoadedPlayerUsed(s32 arg0) {
 #pragma opt_common_subs reset
 /* Gives the data of the team that won the match. */
 void *Match_GetWinner(void) {
-    return *(void **)(gMatch + 0x78);
+    return ((MatchState *)gMatch)->unk78;
 }
 
 /* Gives the data of the team that lost the match. */
 void *Match_GetLoser(void) {
-    return *(void **)(gMatch + 0x7C);
+    return ((MatchState *)gMatch)->unk7C;
 }
 
 /* Tells which pitcher won, lost or saved the match. */
 u8 Match_GetDecisionPitcher(s32 arg0) {
     switch (arg0) {
     case 0:
-        return gMatch[0x52];
+        return ((MatchState *)gMatch)->unk52;
     case 1:
-        return gMatch[0x53];
+        return ((MatchState *)gMatch)->unk53;
     case 2:
-        return gMatch[0x54];
+        return ((MatchState *)gMatch)->unk54;
     }
     return 0xFF;
 }
@@ -1136,9 +1135,9 @@ void Match_RefreshForms(s32 side) {
     Team7EBC8 *team = (Team7EBC8 *)(gMatch + 0x6D8) + side;
     if (team == M2C_FIELD(gMatch, Team7EBC8 **, 0x19EF0)) {
         Player7EBC8 *p = &team->players[team->order[team->cur].player];
-        M2C_FIELD(gMatch, u8 *, 0x19F0B) = p->form;
-        M2C_FIELD(gMatch, u8 *, 0x19F3B) = p->form;
-        M2C_FIELD(gMatch, u8 *, 0x19F23) = team->players[team->order[team->cur].player].form;
+        ((MatchState *)gMatch)->batter.unk3 = p->form;
+        ((MatchState *)gMatch)->runner[0].unk3 = p->form;
+        ((MatchState *)gMatch)->unk19F23 = team->players[team->order[team->cur].player].form;
     } else if (team == M2C_FIELD(gMatch, Team7EBC8 **, 0x19EF4)) {
         u8 *info = (u8 *)gGameState + Unk7D614_Side((u8 *)team) * 0x17;
         u8 n = info[0x110];
@@ -1150,7 +1149,7 @@ void Match_RefreshForms(s32 side) {
                 break;
             }
         }
-        M2C_FIELD(gMatch, u8 *, 0x19F9B) = team->players[idx].form;
+        ((MatchState *)gMatch)->fielder[0].unk3 = team->players[idx].form;
     }
 }
 /* how often each batter saw each kind of pitch */

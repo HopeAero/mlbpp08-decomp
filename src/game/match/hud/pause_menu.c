@@ -189,7 +189,7 @@ void* PauseMenu_Create(void* self_, int arg1_) {
     *(s32 *)(self + 0x464) = 0;
     *(s32 *)(self + 0x468) = 0;
     StepState_Set(self + 0x44, 1);
-    ((void (*)(s32))Match_SetMenuSide)(gMatch[0x22] - 1);
+    ((void (*)(s32))Match_SetMenuSide)(((MatchState *)gMatch)->unk22 - 1);
     ((void (*)(u8))Match_SetPausePad)(Match_GetMenuSide());
     if (((s32 (*)())CommentaryTask_Get)() != 0) {
         ((void (*)())CommentaryTask_Get)();
@@ -385,7 +385,7 @@ void PauseMenu_Update(u8 *arg0) {
 #pragma cplusplus on
 /* Keeps the menu of the pause hidden while the numbers of the player are in sight. */
 extern "C" void PauseMenu_WaitHidden(u8 *arg0) {
-    if (gMatch[0x25] == 0) {
+    if (((MatchState *)gMatch)->unk25 == 0) {
         (*(VObjArg **)(arg0 + 0x148))->vf10(1);
         StepState_Set(arg0 + 0x44, 1);
     }
@@ -412,7 +412,7 @@ struct V2C6B40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 /* Moves over the options of the pause and does what the chosen one asks. */
 void PauseMenu_UpdateChoice(void * self_) {
     u8 * self = (u8 *)self_;
-    if (gMatch[0x25]) {
+    if (((MatchState *)gMatch)->unk25) {
         (*(V1C6B40 **)(self + 0x148))->vf10(0);
         StepState_Set(self + 0x44, 0);
         return;
@@ -430,7 +430,7 @@ void PauseMenu_UpdateChoice(void * self_) {
         if (((s32 (*)(void *))ListCursor_MoveLeft)(self + 0x70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsCancelPressed)(team) || (!((s32 (*)(s32))Input_GetControllerType)(team) && ((V2C6B40 *(*)(void *, s32))PadManager_GetRemote)(((void *(*)(void))Engine_GetPad)(), team)->vf18(5)) || (((s32 (*)(s32))Input_GetControllerType)(team) && ((s32 (*)(s32))Input_IsFinishPressed)(team))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        gMatch[0x24] = 0;
+        ((MatchState *)gMatch)->unk24 = 0;
         StepState_Set(self + 0x44, 9);
     } else if (((s32 (*)(s32))Input_IsAcceptPressed)(team)) {
         mode = *(s32 *)(self + 0x3c);
@@ -438,19 +438,19 @@ void PauseMenu_UpdateChoice(void * self_) {
         case 1:
         case 18:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 0;
+            ((MatchState *)gMatch)->unk24 = 0;
             *(s32 *)(self + 0x474) = 0x1a3;
             StepState_Set(self + 0x44, 9);
             break;
         case 20:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 2;
+            ((MatchState *)gMatch)->unk24 = 2;
             *(s32 *)(self + 0x474) = 0x1a3;
             StepState_Set(self + 0x44, 9);
             break;
         case 2:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 2;
+            ((MatchState *)gMatch)->unk24 = 2;
             *(s32 *)(self + 0x474) = 0x1a3;
             StepState_Set(self + 0x44, 9);
             break;
@@ -468,56 +468,56 @@ void PauseMenu_UpdateChoice(void * self_) {
             break;
         case 3:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x18;
             StepState_Set(self + 0x44, 8);
             break;
         case 4:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x1a3;
             StepState_Set(self + 0x44, 8);
             break;
         case 5:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x19;
             StepState_Set(self + 0x44, 8);
             break;
         case 6:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x1a;
             StepState_Set(self + 0x44, 8);
             break;
         case 7:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x15;
             StepState_Set(self + 0x44, 8);
             break;
         case 8:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x16;
             StepState_Set(self + 0x44, 8);
             break;
         case 9:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x17;
             StepState_Set(self + 0x44, 8);
             break;
         case 23:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x1b;
             StepState_Set(self + 0x44, 8);
             break;
         case 10:
         case 11:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             if (!Input_GetControllerType(0)) {
                 *(s32 *)(self + 0x474) = 0x29;
             } else {
@@ -527,25 +527,25 @@ void PauseMenu_UpdateChoice(void * self_) {
             break;
         case 12:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x26;
             StepState_Set(self + 0x44, 8);
             break;
         case 13:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x2c;
             StepState_Set(self + 0x44, 8);
             break;
         case 14:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x4d;
             StepState_Set(self + 0x44, 8);
             break;
         case 16:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x1a3;
             StepState_Set(self + 0x44, 8);
             break;
@@ -555,7 +555,7 @@ void PauseMenu_UpdateChoice(void * self_) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                     s32 k = 4;
                     if (team == 0) k = 3;
-                    gMatch[0x24] = k;
+                    ((MatchState *)gMatch)->unk24 = k;
                     *(s32 *)(self + 0x474) = 0x1a3;
                     StepState_Set(self + 0x44, 8);
                 } else {
@@ -568,13 +568,13 @@ void PauseMenu_UpdateChoice(void * self_) {
         case 19:
             if (mode == 0xa) ((void (*)(void))HomeRunMode_Restart)();
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x1a3;
             StepState_Set(self + 0x44, 8);
             break;
         case 22:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
             *(s32 *)(self + 0x474) = 0x1a3;
             StepState_Set(self + 0x44, 8);
             break;
@@ -645,7 +645,7 @@ extern "C" void PauseMenu_UpdateQuestion(void *self) {
             Window_StartClosing(*(void **)(arg0 + 0x260));
             StepState_Set(arg0 + 0x44, 4);
         } else {
-            gMatch[0x24] = 2;
+            ((MatchState *)gMatch)->unk24 = 2;
             StepState_Set(arg0 + 0x44, 9);
         }
     } else if (Input_IsCancelPressed(pad)) {
@@ -750,8 +750,8 @@ void PauseMenu_OpenScreen(u8 *arg0) {
 /* Closes the menu of the pause and lets the match go on. */
 extern "C" void PauseMenu_Finish(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x474) == 0x1A3) {
-        M2C_FIELD(gMatch, u8 *, 0x22) = 0;
-        M2C_FIELD(gMatch, u8 *, 0x25) = 0;
+        ((MatchState *)gMatch)->unk22 = 0;
+        ((MatchState *)gMatch)->unk25 = 0;
     }
     fn_800224D4(arg0, 1);
 }

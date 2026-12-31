@@ -2941,10 +2941,10 @@ void MiniMatch_StartHalfInning(void) {
     void MiniMatch_GoToInjuries(void);
     void MiniMatch_PlaceFielders(void);
     void MiniMatch_ResetOrders(void);
-    gMatch[0x88] = 1;
-    gMatch[0x21] = 1;
-    gMatch[0x1e] = 0;
-    gMatch[0x1f] = 0;
+    ((MatchState *)gMatch)->unk88 = 1;
+    ((MatchState *)gMatch)->unk21 = 1;
+    ((MatchState *)gMatch)->unk1E = 0;
+    ((MatchState *)gMatch)->unk1F = 0;
     gMiniMatch[3] = 1;
     gMiniMatch[0x29] = 0;
     gMiniMatch[0x59] = 0;
@@ -3029,7 +3029,7 @@ void MiniMatch_PreparePitch(void) {
     gMiniMatch[3] = 1;
     gMiniMatch[0x1aa] = 0;
     gMiniMatch[0x1a9] = 0;
-    gMatch[0x60] = 0;
+    ((MatchState *)gMatch)->unk60 = 0;
     if ((u8)MiniMatch_CheckSteal()) {
         gMiniMatch[0x1a9] = 1;
     }
@@ -3080,7 +3080,7 @@ void QuickPlay_UpdatePitchArrival(void) {
         }
     } else {
         if (((MatchState *)gMatch)->unk3D4 == 0) {
-            gMatch[0x3da] = 1;
+            ((MatchState *)gMatch)->unk3DA = 1;
         }
         PitchLog_SetResult(0x8a);
     }
@@ -3095,7 +3095,7 @@ void QuickPlay_UpdatePitchArrival(void) {
         if (((MatchState *)gMatch)->balls >= 4) {
             ((MatchState *)gMatch)->balls = 0;
             ((MatchState *)gMatch)->strikes = 0;
-            gMatch[0x3d] = 1;
+            ((MatchState *)gMatch)->unk3D = 1;
             gAtBat[0x37cd0] = gAtBat[0x375c6];
             ((void (*)(u8 *, s32))SuccessMatch_MarkOwnCharge)(gAtBat + 0x37ccc, 1);
             *(u32 *)(gAtBat + 0x37ccc) = *(u32 *)(gAtBat + 0x375e4);
@@ -3351,7 +3351,7 @@ void MiniMatch_StartPlay(void) {
     int i;
     MiniMatch_UpdateFielders();
     MiniMatch_UpdateRunners();
-    gMatch[0x2C] = 0;
+    ((MatchState *)gMatch)->unk2C = 0;
     ((MatchState *)gMatch)->unk2B = 2;
     MiniMatch_CopyFielderPlaces();
     Play_Reset();
@@ -3359,7 +3359,7 @@ void MiniMatch_StartPlay(void) {
     *(s32 *)(gMiniMatch + 8) = 0;
     gMiniMatch[0xD] = 1;
     if (*(u16 *)(gMiniMatch + 0x1D0) == 2 && ((MatchState *)gMatch)->play == 2) {
-        gMatch[0x60] = 1;
+        ((MatchState *)gMatch)->unk60 = 1;
     }
     if (((MatchState *)gMatch)->play != 2) {
         gMiniMatch[0x59] = 1;

@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/season/types.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
@@ -280,8 +281,8 @@ static F5BEA40 d_5BEA40[2] = { (F5BEA40)TeamFigureRow_SumPitching, (F5BEA40)Team
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern G5BF31C *gMatch;
-static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
+extern MatchState *gMatch;
+static inline MatchTeam *Get5BF31C(s32 i) { return &gMatch->teamData[i]; }
 
 #pragma cplusplus on
 #pragma cplusplus on

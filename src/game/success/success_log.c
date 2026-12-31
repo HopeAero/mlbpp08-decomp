@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -752,7 +753,7 @@ extern u8 lbl_1_bss_BA58[];
 /* Puts the face of one's own player, with an expression, in a drawing. */
 void SuccessFace_SetPlayerPicture(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     extern s32 Success_GetTeamFaceSet(void *);
-    s32 i = Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC));
+    s32 i = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC);
     s32 r;
     i--;
     Picture_Load(arg1, ((s32 *)lbl_1_data_4B2F8)[i], ((s32 *)(lbl_1_data_4B3F0 + i * 0x140))[arg2 + arg3 * 2]);

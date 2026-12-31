@@ -381,7 +381,7 @@ extern "C" void ShiftPanel_RefreshNames(void *arg0) {
             self->name[0].vf10(0);
             break;
         }
-        switch (gMatch[0x56]) {
+        switch (((MatchState *)gMatch)->unk56) {
         case 1:
             self->name[1].vf10(1);
             Picture_Load(&self->name[1], 0x78, outfield196530);
@@ -418,25 +418,25 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
 
     self->title.vf10(0);
     self->field.vf10(0);
-    if (gMatch[0x22] != 0) return;
+    if (((MatchState *)gMatch)->unk22 != 0) return;
     if (!Practice_IsPitching()) {
         if (Practice_IsFielding()) {
             if ((*(u32 *)(gAtBat + 0x377F8) & 0xF800) ||
-                (Practice_IsFielding() && (*(u32 *)(gMatch + 0x3E0) & 8))) {
+                (Practice_IsFielding() && (((MatchState *)gMatch)->unk3E0 & 8))) {
                 s32 mask = 0x20;
                 switch (gGameState[0x2B8]) {
                 case 3: mask = 0x10; break;
                 case 1: mask = 0x10; break;
                 case 2: mask = 0x20; break;
                 }
-                if (!(*(u32 *)(gMatch + 0x3E0) & mask)) {
+                if (!(((MatchState *)gMatch)->unk3E0 & mask)) {
                     self->title.vf10(1);
                     self->field.vf10(1);
                 }
             }
         } else if (gAtBat[0x37568] == 10) {
             if ((*(u32 *)(gAtBat + 0x377F8) & 0xF800) ||
-                (Practice_IsFielding() && (*(u32 *)(gMatch + 0x3E0) & 8))) {
+                (Practice_IsFielding() && (((MatchState *)gMatch)->unk3E0 & 8))) {
                 self->title.vf10(1);
                 self->field.vf10(1);
             }
@@ -458,7 +458,7 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
             Pane_SetX(&self->fielder[i], self->originX + self->stepX * (f32)spot[i * 2]);
             Pane_SetY(&self->fielder[i], self->originY + self->stepY * (f32)spot[i * 2 + 1]);
         }
-        switch (gMatch[0x56]) {
+        switch (((MatchState *)gMatch)->unk56) {
         case 1: spot = Defense_GetPresetFormation(gGameState + 0x176, 1); break;
         case 2: spot = Defense_GetPresetFormation(gGameState + 0x176, 3); break;
         case 3: spot = Defense_GetCustomFormation(gGameState + 0x176, home, 0); break;
@@ -470,18 +470,18 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
             Pane_SetY(&self->fielder[i], self->originY + self->stepY * (f32)spot[i * 2 + 1]);
         }
     }
-    if (((MatchState *)gMatch)->unk3D2 == 0 && gMatch[0x21] == 0 && ((MatchState *)gMatch)->unk3D4 == 0 &&
-        gMatch[0x3D8] == 0 && shown) {
+    if (((MatchState *)gMatch)->unk3D2 == 0 && ((MatchState *)gMatch)->unk21 == 0 && ((MatchState *)gMatch)->unk3D4 == 0 &&
+        ((MatchState *)gMatch)->unk3D8 == 0 && shown) {
         u32 keys = *(u32 *)(gAtBat + 0x377F8);
         if ((keys & 0xF800) && (keys & 0x100000)) {
-            gMatch[0x22] = 3;
-            gMatch[0x3B4] = 1;
-            gMatch[0x3CA] = 2;
+            ((MatchState *)gMatch)->unk22 = 3;
+            ((MatchState *)gMatch)->unk3B4 = 1;
+            ((MatchState *)gMatch)->unk3CA = 2;
             *(u16 *)(gGameState + 0x2AC) = 0;
             gGameState[0x2AE] = 0;
-            gMatch[0x23] = 0;
+            ((MatchState *)gMatch)->unk23 = 0;
             *(u32 *)(gAtBat + 0x377F8) = 0;
-            gMatch[0x24] = 5;
+            ((MatchState *)gMatch)->unk24 = 5;
         }
     }
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -2636,15 +2637,13 @@ void TeamIdListIter_Assign(void *, void *);
 void TeamIdList_End(void *, void *);
 s32 TeamIdListIter_AreDifferent(void *, void *);
 u32 TeamIdList_GetCount(void *);
-typedef struct { u8 p0[0x803]; u8 f803; u8 p1[0x89C - 0x804]; } T633548;
-typedef struct { u8 p0[0x6D8]; T633548 t[2]; } G633548;
 #pragma use_lmw_stmw on
 /* Tells which team wins its division with the result the match has now. */
 s32 SeasonMatch_GetDivisionClincher(void *self, s32 arg) {
     s32 n;
     u8 *p;
-    T633548 *a;
-    T633548 *b;
+    MatchTeam *a;
+    MatchTeam *b;
     u8 *list;
     s32 cnt;
     s32 i;
@@ -2657,9 +2656,9 @@ s32 SeasonMatch_GetDivisionClincher(void *self, s32 arg) {
     if (Match_IsSeasonMode() == 0) return 0x2C;
     if (Season_IsRegularSeasonDay() == 0 && Season_IsTiebreakerGame() == 0) return 0x2C;
     g = gMatch;
-    b = (T633548 *)(g + 0xF74);
-    a = (T633548 *)(g + 0x6D8);
-    if (a->f803 == b->f803) return 0x2C;
+    b = (MatchTeam *)(g + 0xF74);
+    a = (MatchTeam *)(g + 0x6D8);
+    if (a->runs == b->runs) return 0x2C;
     n = (u8)((u8 (*)(void *, s32))Standings_GetMagicNumber)(self, arg);
     if (n <= 0) return 0x2C;
     list = ((u8 *(*)(u8, void *, s32))Standings_GetDivisionRow)((u8)Season_GetYearIndex(), self, arg);
@@ -2676,7 +2675,7 @@ s32 SeasonMatch_GetDivisionClincher(void *self, s32 arg) {
         while (TeamIdListIter_AreDifferent(it, (TeamIdList_End(t10, c), t10)) && cnt < 2) {
             s32 j;
             for (j = 0; j < 2; j++) {
-                if (*((s32 *(*)(void *))TeamIdListIter_GetItem)(it) == ((s32 (*)(T633548 *))MatchTeam_GetSeasonTeam)(&((G633548 *)gMatch)->t[j])) { cnt++; break; }
+                if (*((s32 *(*)(void *))TeamIdListIter_GetItem)(it) == ((s32 (*)(MatchTeam *))MatchTeam_GetSeasonTeam)(&((MatchState *)gMatch)->teamData[j])) { cnt++; break; }
             }
             ((s32 (*)())TeamIdListIter_Next)(it);
         }
@@ -2686,12 +2685,12 @@ s32 SeasonMatch_GetDivisionClincher(void *self, s32 arg) {
         }
         if (TeamIdList_GetCount(c) == 2 && cnt == 2) {
             s32 r;
-            if (0xA2 - ((u32 (*)(s32))TeamRecord_GetGamesPlayed)(((s32 (*)(T633548 *))MatchTeam_GetSeasonTeam)(a)) != 1 || 0xA2 - ((u32 (*)(s32))TeamRecord_GetGamesPlayed)(((s32 (*)(T633548 *))MatchTeam_GetSeasonTeam)(b)) != 1) {
+            if (0xA2 - ((u32 (*)(s32))TeamRecord_GetGamesPlayed)(((s32 (*)(MatchTeam *))MatchTeam_GetSeasonTeam)(a)) != 1 || 0xA2 - ((u32 (*)(s32))TeamRecord_GetGamesPlayed)(((s32 (*)(MatchTeam *))MatchTeam_GetSeasonTeam)(b)) != 1) {
                 ((s32 (*)())TeamIdList_Destroy)(c, -1);
                 return 0x2C;
             }
-            if (a->f803 > b->f803) r = ((s32 (*)(T633548 *))MatchTeam_GetSeasonTeam)(a);
-            else r = ((s32 (*)(T633548 *))MatchTeam_GetSeasonTeam)(b);
+            if (a->runs > b->runs) r = ((s32 (*)(MatchTeam *))MatchTeam_GetSeasonTeam)(a);
+            else r = ((s32 (*)(MatchTeam *))MatchTeam_GetSeasonTeam)(b);
             ((s32 (*)())TeamIdList_Destroy)(c, -1);
             return r;
         }
@@ -2701,11 +2700,11 @@ s32 SeasonMatch_GetDivisionClincher(void *self, s32 arg) {
         s32 wins = 0;
         s32 j;
         for (j = 0; j < 2; j++) {
-            T633548 *x = &((G633548 *)gMatch)->t[j];
-            T633548 *y = &((G633548 *)gMatch)->t[!j];
-            if (StandingsRow_IsTeam(list, (s32)((void *)((s32 (*)(T633548 *))MatchTeam_GetSeasonTeam)(x)))) {
-                if (x->f803 > y->f803) wins++;
-            } else if (StandingsRow_IsTeam(list + 4, (s32)((void *)((s32 (*)(T633548 *))MatchTeam_GetSeasonTeam)(x))) && list[5] != list[9] && x->f803 < y->f803) {
+            MatchTeam *x = &((MatchState *)gMatch)->teamData[j];
+            MatchTeam *y = &((MatchState *)gMatch)->teamData[!j];
+            if (StandingsRow_IsTeam(list, (s32)((void *)((s32 (*)(MatchTeam *))MatchTeam_GetSeasonTeam)(x)))) {
+                if (x->runs > y->runs) wins++;
+            } else if (StandingsRow_IsTeam(list + 4, (s32)((void *)((s32 (*)(MatchTeam *))MatchTeam_GetSeasonTeam)(x))) && list[5] != list[9] && x->runs < y->runs) {
                 wins++;
             }
         }
@@ -2725,7 +2724,7 @@ s32 SeasonMatch_GetFirstRoundClincher(s32 which) {
     if (Match_IsSeasonMode() == 0) {
         return 0x2C;
     }
-    obj = *(void **)(gMatch + 0x78);
+    obj = ((MatchState *)gMatch)->unk78;
     if (obj == 0) {
         return 0x2C;
     }
@@ -2778,10 +2777,10 @@ s32 SeasonMatch_GetPennantClincher(s32 arg) {
     if (Match_IsSeasonMode() == 0) {
         return 0x2C;
     }
-    if (*(void **)(gMatch + 0x78) == 0) {
+    if (((MatchState *)gMatch)->unk78 == 0) {
         return 0x2C;
     }
-    if (arg != Team_GetLeague((void *)MatchTeam_GetSeasonTeam(*(void **)(gMatch + 0x78)))) {
+    if (arg != Team_GetLeague((void *)MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78))) {
         return 0x2C;
     }
     switch (arg) {
@@ -2794,8 +2793,8 @@ s32 SeasonMatch_GetPennantClincher(s32 arg) {
     default:
         return 0x2C;
     }
-    if (Postseason_GetTeamWins((u8)Season_GetYearIndex(), MatchTeam_GetSeasonTeam(*(void **)(gMatch + 0x78)), type) >= 3) {
-        return MatchTeam_GetSeasonTeam(*(void **)(gMatch + 0x78));
+    if (Postseason_GetTeamWins((u8)Season_GetYearIndex(), MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78), type) >= 3) {
+        return MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78);
     }
     return 0x2C;
 }
@@ -2805,11 +2804,11 @@ s32 SeasonMatch_GetChampionClincher(void) {
     if (Match_IsSeasonMode() == 0) {
         return 0x2C;
     }
-    if (*(void **)(gMatch + 0x78) == 0) {
+    if (((MatchState *)gMatch)->unk78 == 0) {
         return 0x2C;
     }
-    if (Postseason_GetTeamWins((u8)Season_GetYearIndex(), MatchTeam_GetSeasonTeam(*(void **)(gMatch + 0x78)), 6) >= 3) {
-        return MatchTeam_GetSeasonTeam(*(void **)(gMatch + 0x78));
+    if (Postseason_GetTeamWins((u8)Season_GetYearIndex(), MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78), 6) >= 3) {
+        return MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78);
     }
     return 0x2C;
 }

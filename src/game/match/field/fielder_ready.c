@@ -2099,7 +2099,7 @@ void Fielder_WaitOnWall(void) {
             CommentaryTask_CallWallJump(CommentaryTask_Get());
         }
         ((FieldFielder *)gCurrentFielder)->vy = Fielder_GetJumpSpeed(((FieldFielder *)gCurrentFielder)->fielding);
-        if (((FieldFielder *)gCurrentFielder)->step == 7 && Traits_HasSpiderCatch(*(u8 **)((u8 *)gCurrentFielder + 4) + 0x7C) != 0) {
+        if (((FieldFielder *)gCurrentFielder)->step == 7 && Traits_HasSpiderCatch((u8 *)((FieldFielder *)gCurrentFielder)->player + 0x7C) != 0) {
             ((FieldFielder *)gCurrentFielder)->vy += 0.05f;
         }
         Fielder_StartJump();

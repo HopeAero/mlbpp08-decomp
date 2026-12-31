@@ -566,7 +566,7 @@ void *PitcherPanel_Create(void *self_, void *a, void *b) {
     for (i = 0; i < 10; i++) {
         self->x510[i] = 0xFFFF;
     }
-    if (*(s32 *)(gMatch + 0x30) == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0 &&
+    if (((MatchState *)gMatch)->unk30 == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0 &&
         ((MatchState *)gMatch)->balls == 0 && ((MatchState *)gMatch)->outs == 0) {
         lbl_1_bss_78E0 = 0;
     }
@@ -649,7 +649,7 @@ void PitcherPanel_Update(u8 *self) {
     case 4: PitcherPanel_UpdatePaused(self); break;
     case 5:
         ((V9183CObj *)(self + 0x40))->vf10(0);
-        if (gMatch[0x25] != 0) return;
+        if (((MatchState *)gMatch)->unk25 != 0) return;
         ((V9183CObj *)(self + 0x40))->vf10(1);
         StepState_Set(self + 0x54C, 2);
         break;
@@ -677,7 +677,7 @@ extern "C" void PitcherPanel_UpdateHidden(void *arg0) {
             StepState_Set((char *)arg0 + 0x54C, 2);
         }
     }
-    if (gMatch[0x22] != 0 && gMatch[0x25] == 0) {
+    if (((MatchState *)gMatch)->unk22 != 0 && ((MatchState *)gMatch)->unk25 == 0) {
         SlideGroup_Reset((char *)arg0 + 0x55C);
         StepState_Set((char *)arg0 + 0x54C, 1);
     }
@@ -731,7 +731,7 @@ extern "C" void PitcherPanel_UpdateShown(void *arg0) {
             StepState_Set(self->x54C, 3);
         }
     }
-    if (gMatch[0x22] != 0) {
+    if (((MatchState *)gMatch)->unk22 != 0) {
         SlideGroup_Reset(self->x55C);
         StepState_Set(self->x54C, 4);
     }

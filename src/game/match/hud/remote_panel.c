@@ -609,7 +609,7 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
             continue;
         }
         /* scenes of the match in which the marks are not drawn */
-        if (gMatch[0x22] != 0 || (gAtBat[0x37568] >= 0x21 && gAtBat[0x37568] <= 0x24) || (gAtBat[0x37568] >= 0xB && gAtBat[0x37568] <= 0x11) || gAtBat[0x37568] == 0x1D || (gAtBat[0x37568] >= 0x2A && gAtBat[0x37568] <= 0x2B)) {
+        if (((MatchState *)gMatch)->unk22 != 0 || (gAtBat[0x37568] >= 0x21 && gAtBat[0x37568] <= 0x24) || (gAtBat[0x37568] >= 0xB && gAtBat[0x37568] <= 0x11) || gAtBat[0x37568] == 0x1D || (gAtBat[0x37568] >= 0x2A && gAtBat[0x37568] <= 0x2B)) {
             if (self->showCounter != 0) {
                 self->counter.show(1);
             }

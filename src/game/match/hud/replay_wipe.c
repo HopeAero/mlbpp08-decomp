@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -1118,7 +1119,7 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
         u8 emblem;
         Screen_AttachNode(&self->emblem[i], (void *)&self->plate[i]);
         Node3D_SetIgnoreParent(&self->emblem[i], 0);
-        u8 *team = *(u8 **)(gMatch + i * 0x89C + 0xF6C);
+        u8 *team = ((MatchState *)gMatch)->teamData[i].arrangeTeam;
         if (team != 0) {
             if (Match_IsSeasonMode() != 0) {
                 emblem = gMatch[i * 0x89C + 0x6D8];

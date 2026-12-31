@@ -1717,22 +1717,22 @@ void Runner_InitOnDeckBatter(void) {
         v.y = p->y;
     }
     if (v.x > 0.0f) {
-        *(u16 *)(gField + 0x24FC) = 0xE1;
+        ((FieldPlay *)gField)->unk24FC = 0xE1;
     } else {
-        *(u16 *)(gField + 0x24FC) = 0x87;
+        ((FieldPlay *)gField)->unk24FC = 0x87;
     }
-    gField[0x24E0] = 7;
-    gField[0x24E1] = 0;
+    ((FieldPlay *)gField)->unk24E0 = 7;
+    ((FieldPlay *)gField)->unk24E1 = 0;
     *(s8 *)(gField + 0x250E) = -0x80;
-    *(u16 *)(gField + 0x2512) = 0;
-    Runner_SetDir(4, *(u16 *)(gField + 0x24FC));
-    *(u16 *)(gField + 0x2502) = 0xB4;
-    Runner_SetHeadDir(4, *(u16 *)(gField + 0x2502));
-    *(f32 *)(gField + 0x24E4) = v.x;
-    *(f32 *)(gField + 0x24E8) = v.y;
-    *(f32 *)(gField + 0x24EC) = 0.0f;
-    gField[0x2531] = 4;
-    gField[0x253C] = 1;
+    ((FieldPlay *)gField)->unk2512 = 0;
+    Runner_SetDir(4, ((FieldPlay *)gField)->unk24FC);
+    ((FieldPlay *)gField)->unk2502 = 0xB4;
+    Runner_SetHeadDir(4, ((FieldPlay *)gField)->unk2502);
+    ((FieldPlay *)gField)->unk24E4 = v.x;
+    ((FieldPlay *)gField)->unk24E8 = v.y;
+    ((FieldPlay *)gField)->unk24EC = 0.0f;
+    ((FieldPlay *)gField)->unk2531 = 4;
+    ((FieldPlay *)gField)->unk253C = 1;
     Runner_PlayOnDeckMotion();
 }
 static inline u8 Near3B8F40(f32 x, f32 y) {

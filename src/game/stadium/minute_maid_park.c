@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
@@ -483,7 +485,7 @@ extern "C" void MinuteMaidPark_SetAtBatView(O6FDBDC *arg0) {
 /* Tells whether the home run just hit gets the show of Minute Maid Park (Houston): the train that runs on the
    left, with smoke and fireworks. */
 s32 MinuteMaidPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch[0xF] == 0x16) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0x16) {
         return 1;
     }
     return 0;
@@ -580,12 +582,12 @@ extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1) {
         for (i = 0; i < 2; i++) {
             u8 *obj = (u8 *)arg0->parts[arg0->trainParts[i]];
             ((VObj10 *)obj)->vf10(1);
-            M2C_FIELD(gField, f32 *, 0x60) = *(f32 *)(obj + 0x40) / 10.26739f;
-            M2C_FIELD(gField, f32 *, 0x64) = *(f32 *)(obj + 0x48) / 10.26739f;
-            M2C_FIELD(gField, f32 *, 0x68) = *(f32 *)(obj + 0x44) / 10.26739f;
+            ((FieldPlay *)gField)->unk60 = *(f32 *)(obj + 0x40) / 10.26739f;
+            ((FieldPlay *)gField)->unk64 = *(f32 *)(obj + 0x48) / 10.26739f;
+            ((FieldPlay *)gField)->unk68 = *(f32 *)(obj + 0x44) / 10.26739f;
         }
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0xC8;
-        M2C_FIELD(gField, f32 *, 0x6C) = 1492.2991f / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
+        ((FieldPlay *)gField)->unk6C = 1492.2991f / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = cameraMethod_6FE008;
     } else {
         PlayCamera_StartHomeRunTrot((u8 *)arg0 + 0x40);

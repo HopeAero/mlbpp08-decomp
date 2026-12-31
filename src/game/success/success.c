@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -565,7 +566,7 @@ void Success_OpenScreen(u32 id) {
     case 0:
         break;
     case 1:
-        *(s32 *)&lbl_1_bss_9530 = SuccessMain_Open(*(void **)(gMatch + 0x1A0AC));
+        *(s32 *)&lbl_1_bss_9530 = SuccessMain_Open((void *)((MatchState *)gMatch)->unk1A0AC);
         break;
     case 13:
         p = (void *)Memory_New(0xEE0);
@@ -573,7 +574,7 @@ void Success_OpenScreen(u32 id) {
             p = (void *)SuccessStart_Create(p, 0);
         }
         *(void **)&lbl_1_bss_9530 = p;
-        Task_Start(p, *(void **)(gMatch + 0x1A0AC), -1);
+        Task_Start(p, (void *)((MatchState *)gMatch)->unk1A0AC, -1);
         break;
     case 14:
         p = (void *)Memory_New(0xEE0);
@@ -581,22 +582,22 @@ void Success_OpenScreen(u32 id) {
             p = (void *)SuccessStart_Create(p, 1);
         }
         *(void **)&lbl_1_bss_9530 = p;
-        Task_Start(p, *(void **)(gMatch + 0x1A0AC), -1);
+        Task_Start(p, (void *)((MatchState *)gMatch)->unk1A0AC, -1);
         break;
     case 5:
-        *(s32 *)&lbl_1_bss_9530 = SuccessEndMenu_Open(*(u8 **)(gMatch + 0x1A0AC), *(u8 **)(gMatch + 0x1A0AC) + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessEndMenu_Open(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
         break;
     case 10:
-        *(s32 *)&lbl_1_bss_9530 = SuccessSettings_Open(*(u8 **)(gMatch + 0x1A0AC), *(u8 **)(gMatch + 0x1A0AC) + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessSettings_Open(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
         break;
     case 11:
-        *(s32 *)&lbl_1_bss_9530 = SuccessNameEntry_New(*(u8 **)(gMatch + 0x1A0AC), *(u8 **)(gMatch + 0x1A0AC) + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessNameEntry_New(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
         break;
     case 12:
-        *(s32 *)&lbl_1_bss_9530 = SuccessCharMake_Open(*(u8 **)(gMatch + 0x1A0AC), *(u8 **)(gMatch + 0x1A0AC) + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessCharMake_Open(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
         break;
     case 15:
-        *(s32 *)&lbl_1_bss_9530 = SuccessGameOver_Open(*(u8 **)(gMatch + 0x1A0AC), *(u8 **)(gMatch + 0x1A0AC) + 0x380);
+        *(s32 *)&lbl_1_bss_9530 = SuccessGameOver_Open(((MatchState *)gMatch)->unk1A0AC, ((MatchState *)gMatch)->unk1A0AC + 0x380);
         break;
     default:
         *(s32 *)&lbl_1_bss_9530 = 0;
@@ -941,7 +942,7 @@ void Success_StepStart(void *arg0) {
         return;
     c1:
         if (*(s32 *)(p + 0x9F0) == 0) {
-            *(s32 *)(p + 0x9F0) = (s32)((s32 (*)())SuccessStage_Open)(*(void **)(gMatch + 0x1A0AC), p + 0x380);
+            *(s32 *)(p + 0x9F0) = (s32)((s32 (*)())SuccessStage_Open)((void *)((MatchState *)gMatch)->unk1A0AC, p + 0x380);
         }
         if (((GS *)lbl_1_bss_BA58)->x13C == 0) {
             ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep3);
@@ -1074,7 +1075,7 @@ void Success_StepChoosePhase(void *arg0) {
             ((GS *)lbl_1_bss_BA58)->b1 = 0;
         }
         if (*(s32 *)(p + 0x9F0) == 0) {
-            *(s32 *)(p + 0x9F0) = (s32)((s32 (*)())SuccessStage_Open)(*(void **)(gMatch + 0x1A0AC), p + 0x380);
+            *(s32 *)(p + 0x9F0) = (s32)((s32 (*)())SuccessStage_Open)((void *)((MatchState *)gMatch)->unk1A0AC, p + 0x380);
         }
         ((void (*)(void *, SceneMethod))Success_SetStep)(arg0, sStep15);
         break;
@@ -1203,7 +1204,7 @@ void Success_StepOpenPrologue(void *arg0) {
     void SuccessPrologue_Open();
     void Success_SetStep();
     struct Unk12 s;
-    SuccessPrologue_Open(arg0, *(u8 **)(gMatch + 0x1A0AC) + 0x380);
+    SuccessPrologue_Open(arg0, ((MatchState *)gMatch)->unk1A0AC + 0x380);
     s = (*(struct Unk12 *)lbl_1_data_52E8C);
     Success_SetStep(arg0, &s);
 }
@@ -1544,10 +1545,10 @@ void Success_StepRegisterPlayer(void *arg0) {
     lbl_1_bss_9558 = Success_StoreCreatedPlayer(lbl_1_bss_BA58);
     FileLoader_RequestList(Engine_GetFiles(), lbl_1_data_52BE8);
     Memory_Clear(lbl_1_bss_BA58, 0x2D58);
-    memcpy(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160), lbl_1_bss_E7B0, 0x10);
-    memcpy(*(u8 **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
-    SuccessSavePort_StartWrite(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8), 8,
-               *(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160), 0x2D68);
+    memcpy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
+    memcpy(*(u8 **)(((MatchState *)gMatch)->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
+    SuccessSavePort_StartWrite(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8), 8,
+               *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x2D68);
     s = (*(struct Unk12 *)lbl_1_data_52F40);
     Success_SetStep(arg0, &s);
 }
@@ -1564,7 +1565,7 @@ void Success_StepOpenSaveMenu(u8 *arg0) {
     struct Unk12 s;
 
     if (FileLoader_IsBusy(Engine_GetFiles()) == 0 &&
-        SavePort_IsBusy(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8)) == 0) {
+        SavePort_IsBusy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 0) {
         if (*(void **)(arg0 + 0x9F0) != 0) {
             Task_Kill(*(void **)(arg0 + 0x9F0));
             *(void **)(arg0 + 0x9F0) = 0;
@@ -1735,8 +1736,8 @@ void *Success_New(void *arg0, void *arg1) {
         p = Success_Create(p, arg1);
     }
     *(void **)(gMatch + 0x1A0AC) = p;
-    Task_Start(*(void **)(gMatch + 0x1A0AC), arg0, -1);
-    return *(void **)(gMatch + 0x1A0AC);
+    Task_Start((void *)((MatchState *)gMatch)->unk1A0AC, arg0, -1);
+    return (void *)((MatchState *)gMatch)->unk1A0AC;
 }
 
 /* Makes the Success game from the main menu. */
@@ -1747,8 +1748,8 @@ void *Success_NewScene(void *arg0) {
         p = Success_Create(p, 0);
     }
     *(void **)(gMatch + 0x1A0AC) = p;
-    Task_Start(*(void **)(gMatch + 0x1A0AC), arg0, -1);
-    return *(void **)(gMatch + 0x1A0AC);
+    Task_Start((void *)((MatchState *)gMatch)->unk1A0AC, arg0, -1);
+    return (void *)((MatchState *)gMatch)->unk1A0AC;
 }
 
 #pragma dont_inline reset

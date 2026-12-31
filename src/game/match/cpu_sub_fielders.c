@@ -495,7 +495,7 @@ void CpuSub_PickFielders(void) {
         CpuSub_RearrangeFielders();
     }
     if (hasFieldersLeft()) {
-        level = (u32)gMatch[1] / 3;
+        level = (u32)((MatchState *)gMatch)->unk1 / 3;
         misplaced = CpuSub_HasMovedFielder();
         {
             u32 positions[8] = { 0 };
@@ -828,7 +828,7 @@ s32 CpuSub_HasBackupForPosition(u32 arg0, u32 arg1) {
 s32 CpuSub_AcceptAlways_2386DC(void) { return 1; }
 
 s32 CpuSub_IsHalfInningStart_2386E4(void) {
-    return gMatch[0x1E] == 0;
+    return ((MatchState *)gMatch)->unk1E == 0;
 }
 
 s32 CpuSub_AcceptAlways_2386FC(void) { return 1; }

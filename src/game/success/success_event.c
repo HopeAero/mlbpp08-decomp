@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -1837,7 +1838,7 @@ void SuccessTalk_SetSpeaker(u8 *arg0, s32 arg1) {
     u32 index;
 
     *(u16 *)(arg0 + 0x8B8) = arg1 - 0xF1FF;
-    if (Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC)) == 0x36) {
+    if (Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
         switch (*(u16 *)(arg0 + 0x8B8)) {
         case 1:
             *(u16 *)(arg0 + 0x8B8) = 0x36;
@@ -4895,7 +4896,7 @@ void SuccessEvent_NamePitch(void) {
         for (i = 0; i < 9; i++) {
             ((struct Unk_BA58 *)lbl_1_bss_BA58)->slots[i] = 0;
         }
-        p = *(u8 **)(gMatch + 0x1A0AC);
+        p = ((MatchState *)gMatch)->unk1A0AC;
         PitchNameTask_Start(p, p + 0x380);
         lbl_1_bss_93E2++;
     } else if (PitchNameTask_GetCurrent() == 0) {
@@ -5724,7 +5725,7 @@ void SuccessEvent_MarkPlaces(void) {
         lbl_1_bss_BA58[0x112 + i] = 0;
     }
     away = 0;
-    if (((s32 (*)(void *))Success_GetTeamFaceSet)(*(void **)(gMatch + 0x1A0AC)) == 0x36) {
+    if (((s32 (*)(void *))Success_GetTeamFaceSet)((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
         away = 1;
     }
     if (lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] == 2 && lbl_1_bss_BA58[0x2C4A] < 3) {

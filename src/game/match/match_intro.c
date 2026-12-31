@@ -190,13 +190,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -1240,7 +1240,7 @@ extern "C" void MatchIntro_Build(void *arg0) {
     RecordedModel_SetVisible(self->effect, 0);
     MatchIntro_PlaceMen(self);
     Match_SetEndPlace();
-    *(s16 *)(gMatch + 0x3C2) = 0x348;
+    ((MatchState *)gMatch)->unk3C2 = 0x348;
     self->board = MatchTitle_New(self, GameRoot_GetScreenLayer());
     MatchIntro_StartVoices(self);
     MatchIntroCamera_StartOpening(self->camera);
@@ -1283,11 +1283,11 @@ void MatchIntro_StartVoices(void *arg0) {
         CommentaryTask_StartConditions(CommentaryTask_Get());
         CommentaryTask_CallMatchIntro(CommentaryTask_Get());
         len = CommentaryTask_GetFramesLeft(CommentaryTask_Get());
-        if (len + 0x78 > *(s16 *)(gMatch + 0x3C2)) {
+        if (len + 0x78 > ((MatchState *)gMatch)->unk3C2) {
             if (len <= 0x5DC) {
-                *(s16 *)(gMatch + 0x3C2) = len + 0x78;
+                ((MatchState *)gMatch)->unk3C2 = len + 0x78;
             } else {
-                *(s16 *)(gMatch + 0x3C2) = 0x654;
+                ((MatchState *)gMatch)->unk3C2 = 0x654;
             }
         }
     }

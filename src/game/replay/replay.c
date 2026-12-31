@@ -944,7 +944,7 @@ void Replay_StartClosing(u8 *arg0, u8 arg1) {
         arg0[0x14F] = arg1;
         CutIn_SetKind(MatchState_GetCutIns(), 0);
         Stadium_SetHomeRunShow(Ballpark_GetStadium(), 0);
-        if (((u8 *)gMatch)[0x3B3] != 0 && M2C_FIELD(arg0, void **, 0x160) != 0) {
+        if (((MatchState *)gMatch)->unk3B3 != 0 && M2C_FIELD(arg0, void **, 0x160) != 0) {
             ReplayWipe_Start(M2C_FIELD(arg0, void **, 0x160));
             Sound_PlayEffect(Engine_GetSound(), 0x2050);
         } else {
@@ -1125,7 +1125,7 @@ void Replay_RecordHit(void * self__) {
 /* Notes the moment at which the play became a home run and of what kind. */
 void Replay_NoteHomeRun(void *arg0) {
     u8 *p = M2C_FIELD(arg0, u8 **, 0x48);
-    if (*(u16 *)(p + 0x36054) == 0 && gField[0x1BF] != 0) {
+    if (*(u16 *)(p + 0x36054) == 0 && ((FieldPlay *)gField)->unk1BF != 0) {
         *(u16 *)(p + 0x36054) = M2C_FIELD(arg0, u16 *, 0x148);
         *(u8 *)(M2C_FIELD(arg0, u8 **, 0x48) + 0x36064) = Play_GetHomeRunKind();
         *(u8 *)(M2C_FIELD(arg0, u8 **, 0x48) + 0x36065) = ((MatchState *)gMatch)->hitSide;
@@ -1253,7 +1253,7 @@ void Replay_UpdatePlayback(void * self_) {
     Replay_UpdateSteps(self);
     if (self[0x188] != 0) return;
     if (self[0x14E] != 0) {
-        if (((u8 *)gMatch)[0x3B3] != 0) {
+        if (((MatchState *)gMatch)->unk3B3 != 0) {
             if (!((s32 (*)(u8 *))Replay_IsSignFading)(self)) {
                 Replay_EndPlayback(self);
                 return;
@@ -1286,7 +1286,7 @@ void Replay_UpdatePlayback(void * self_) {
         }
         default: {
             s32 n = 0;
-            switch (((u8 *)gMatch)[0x24]) {
+            switch (((MatchState *)gMatch)->unk24) {
             case 3:
                 n = 0;
                 break;
@@ -1573,10 +1573,10 @@ extern "C" void Replay_UpdateHitModels(void *arg0) {
     FieldBat_SetVisible(self->ball[1], 1);
     FieldBat_SetVisible(self->ball[0], 1);
     if (self->data->u6056 != 0 && self->frame == self->data->u6056) {
-        u8 weather = ((u8 *)gMatch)[0x22];
-        ((u8 *)gMatch)[0x22] = 0;
+        u8 weather = ((MatchState *)gMatch)->unk22;
+        ((MatchState *)gMatch)->unk22 = 0;
         Effect_StartSplash(self->u15C, self->props[5]->pos[0], self->props[5]->pos[1], self->props[5]->pos[2]);
-        ((u8 *)gMatch)[0x22] = weather;
+        ((MatchState *)gMatch)->unk22 = weather;
     }
     if (*(f32 *)(self->camera + 0x40) < *(f32 *)(self->camera + 0x60)) {
         BenchPlayers_SeatFromReplay(self->board, 1, self->data->near);
@@ -2512,7 +2512,7 @@ s32 Replay_KeepHighlight(u8 *arg0) {
     arg0[0x4F] = 1;
     p = *(u8 **)(arg0 + 0x48);
     if (*(u16 *)(p + 0x36054) != 0) {
-        v = gField[0x1BF];
+        v = ((FieldPlay *)gField)->unk1BF;
     } else {
         v = arg0[0x150];
     }
@@ -2649,7 +2649,7 @@ void ReplaySign_Close(void *arg0);
 
 /* Takes away the sign that announces a replay. */
 void Replay_CloseSign(u8 *arg0) {
-    if (((u8 *)gMatch)[0x3B3] != 0 && M2C_FIELD(arg0, void **, 0x160) != 0) {
+    if (((MatchState *)gMatch)->unk3B3 != 0 && M2C_FIELD(arg0, void **, 0x160) != 0) {
         Fade_UncoverFrom(0, 0, 0, 0);
         ReplaySign_Close(M2C_FIELD(arg0, void **, 0x160));
     }
@@ -3039,7 +3039,7 @@ void Replay_StartShowing(u8 *arg0) {
     fn_1_531D0C(arg0, (s32)MotionFiles_GetCatcherMotions(MotionFiles_Get()));
     fn_1_531D14(arg0, (s32)MotionFiles_GetUmpireMotions(MotionFiles_Get()));
     Replay_EndLoading(arg0);
-    if (((u8 *)gMatch)[0x3B3] != 0 && *(void **)(arg0 + 0x160) != 0) {
+    if (((MatchState *)gMatch)->unk3B3 != 0 && *(void **)(arg0 + 0x160) != 0) {
         ReplaySign_Close(*(void **)(arg0 + 0x160));
     } else {
         Fade_UncoverFrom(0xC, 0, 0, 0);

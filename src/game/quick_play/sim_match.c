@@ -826,9 +826,9 @@ void SimMatch_Start(void *arg0) {
     extern void SimMatch_RateBatters(void *);
 
     Match_Start();
-    gMatch[0x88] = 2;
+    ((MatchState *)gMatch)->unk88 = 2;
     *(s32 *)(gMatch + 0x78) = 0;
-    gMatch[0x9B] = 0;
+    ((MatchState *)gMatch)->unk9B = 0;
     Match_RefreshFielders();
     SimMatch_Clear(arg0);
     SimMatch_LoadTeams((u8 *)arg0);
@@ -1122,32 +1122,32 @@ void SimMatch_StoreResults(void * self_) {
 void SimMatch_StoreScore(void *arg0) {
     u8 *p = arg0;
     p[0x807] = *(s32 *)(p + 0x9CD4);
-    gMatch[0xEDB] = *(s32 *)(p + 0x9CD4);
+    ((MatchState *)gMatch)->teamData[0].runs = *(s32 *)(p + 0x9CD4);
     p[0x10A3] = *(s32 *)(p + 0x9CD8);
-    gMatch[0x1777] = *(s32 *)(p + 0x9CD8);
+    ((MatchState *)gMatch)->teamData[1].runs = *(s32 *)(p + 0x9CD8);
     p[0x808] = *(s32 *)(p + 0x9CE4);
-    gMatch[0xEDC] = *(s32 *)(p + 0x9CE4);
+    ((MatchState *)gMatch)->teamData[0].hits = *(s32 *)(p + 0x9CE4);
     p[0x10A4] = *(s32 *)(p + 0x9CE8);
-    gMatch[0x1778] = *(s32 *)(p + 0x9CE8);
+    ((MatchState *)gMatch)->teamData[1].hits = *(s32 *)(p + 0x9CE8);
     p[0x809] = *(s32 *)(p + 0x9CDC);
-    gMatch[0xEDD] = *(s32 *)(p + 0x9CDC);
+    ((MatchState *)gMatch)->teamData[0].errors = *(s32 *)(p + 0x9CDC);
     p[0x10A5] = *(s32 *)(p + 0x9CE0);
-    gMatch[0x1779] = *(s32 *)(p + 0x9CE0);
+    ((MatchState *)gMatch)->teamData[1].errors = *(s32 *)(p + 0x9CE0);
 }
 
 #pragma cplusplus reset
 
 /* Match worked out only with numbers: writes who won and who lost. */
 void SimMatch_StoreWinner(void *arg0) {
-    if (gMatch[0xEDB] == gMatch[0x1777]) {
-        *(void **)(gMatch + 0x7C) = 0;
-        *(void **)(gMatch + 0x78) = 0;
-    } else if (gMatch[0xEDB] > gMatch[0x1777]) {
-        *(void **)(gMatch + 0x78) = gMatch + 0x6D8;
-        *(void **)(gMatch + 0x7C) = gMatch + 0xF74;
+    if (((MatchState *)gMatch)->teamData[0].runs == ((MatchState *)gMatch)->teamData[1].runs) {
+        ((MatchState *)gMatch)->unk7C = 0;
+        ((MatchState *)gMatch)->unk78 = 0;
+    } else if (((MatchState *)gMatch)->teamData[0].runs > ((MatchState *)gMatch)->teamData[1].runs) {
+        ((MatchState *)gMatch)->unk78 = gMatch + 0x6D8;
+        ((MatchState *)gMatch)->unk7C = gMatch + 0xF74;
     } else {
-        *(void **)(gMatch + 0x78) = gMatch + 0xF74;
-        *(void **)(gMatch + 0x7C) = gMatch + 0x6D8;
+        ((MatchState *)gMatch)->unk78 = gMatch + 0xF74;
+        ((MatchState *)gMatch)->unk7C = gMatch + 0x6D8;
     }
 }
 

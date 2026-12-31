@@ -1764,7 +1764,7 @@ static inline f32 throwSpeed_33F8D8(s32 arg0, u8 n, f32 dist) {
     i = 0;
     d = dist;
     for (; i < n; i++) {
-        if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             sum += (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[i];
         } else {
             sum += (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[i];
@@ -1791,7 +1791,7 @@ void Fielder_PlayCatcherBackThrowMotion(s32 arg0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x147);
         }
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 40.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 40.0f);
     PACE_33F8D8
 }
 #pragma function_align reset
@@ -1802,12 +1802,12 @@ void Fielder_PlayFeedToSecondMotion(s32 arg0) {
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x13D);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 33.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 33.0f);
     } else {
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x13C);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 36.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 36.0f);
     }
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
@@ -1822,7 +1822,7 @@ void Fielder_PlayLongThrowMotion(u8 slot) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x133);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 50.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 50.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
@@ -1851,7 +1851,7 @@ void Fielder_PlayThrowAfterFakeMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x27F);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 15.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 15.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
@@ -1868,7 +1868,7 @@ void Fielder_PlayRunningThrowAfterFakeMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderPartMotion(Play_GetScene(), arg0, 0x289, 0, 0, 0);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 13.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 13.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
@@ -3599,7 +3599,7 @@ void Fielder_PlayRunningFlipMotion(s32 arg0) {
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x13A);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 14.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 14.0f);
         break;
     case 4:
     case 5:
@@ -3609,12 +3609,12 @@ void Fielder_PlayRunningFlipMotion(s32 arg0) {
             if (Play_GetScene() != 0) {
                 PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x139);
             }
-            M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 14.0f);
+            ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 14.0f);
         } else {
             if (Play_GetScene() != 0) {
                 PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x138);
             }
-            M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 14.0f);
+            ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 14.0f);
         }
         break;
     default:
@@ -3622,12 +3622,12 @@ void Fielder_PlayRunningFlipMotion(s32 arg0) {
             if (Play_GetScene() != 0) {
                 PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x138);
             }
-            M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 14.0f);
+            ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 14.0f);
         } else {
             if (Play_GetScene() != 0) {
                 PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x139);
             }
-            M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 14.0f);
+            ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 14.0f);
         }
         break;
     }
@@ -3697,7 +3697,7 @@ void Fielder_PlayCasualThrowMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x26D);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 53.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 53.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
@@ -3761,7 +3761,7 @@ void Fielder_PlayGroundTossArmSideMotion(u8 slot) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x135);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 19.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 19.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
@@ -3776,7 +3776,7 @@ void Fielder_PlayGroundTossGloveSideMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x136);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 14.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 14.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
@@ -3792,7 +3792,7 @@ void Fielder_PlayGroundTossAheadMotion(u8 slot) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x137);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 19.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 19.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
@@ -3815,7 +3815,7 @@ void Fielder_PlayThrowOverRunnerMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+    if (((MatchState *)gMatch)->unk60 != 0) {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
     } else {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
@@ -3832,7 +3832,7 @@ void Fielder_PlayChargingThrowMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+    if (((MatchState *)gMatch)->unk60 != 0) {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
     } else {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
@@ -3849,7 +3849,7 @@ void Fielder_PlayLongQuickThrowMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+    if (((MatchState *)gMatch)->unk60 != 0) {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
     } else {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
@@ -3907,7 +3907,7 @@ void Fielder_PlayGroundThrowMotion(s32 arg0, s32 arg1) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 45.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 45.0f);
     PACE_33F8D8
 }
 #pragma function_align reset
@@ -3927,7 +3927,7 @@ void Fielder_PlayQuickThrowMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+    if (((MatchState *)gMatch)->unk60 != 0) {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
     } else {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
@@ -3941,7 +3941,7 @@ void Fielder_PlayPowerThrowMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x26E);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 53.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 53.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
@@ -3967,7 +3967,7 @@ static inline f32 speed_345FF8(s32 arg0, u8 n, f32 dist) {
     i = 0;
     d = dist;
     for (; i < n; i++) {
-        if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             sum += (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[i];
         } else {
             sum += (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[i];
@@ -3987,7 +3987,7 @@ extern void PlayScene_PutBallInHand(void *, s32, s32);
 void Pitcher_PlayPickoffMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotionAt(Play_GetScene(), arg0, 0x129, 27, 0);
-        M2C_FIELD(gField, f32 *, 0x28) = speed_345FF8(arg0, 4, 28.0f);
+        ((FieldPlay *)gField)->unk28 = speed_345FF8(arg0, 4, 28.0f);
         if (*(u8 **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) != 0) {
             Vec_345FF8 to;
             Vec_345FF8 *at;
@@ -4030,7 +4030,7 @@ void Fielder_PlayShortThrowMotion(s32 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x60) != 0 && arg0 == 0) {
+    if (((MatchState *)gMatch)->unk60 != 0 && arg0 == 0) {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
     } else {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
@@ -4061,7 +4061,7 @@ void Fielder_PlayDoublePlayThrowMotion(u8 slot) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x130);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 41.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 41.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
@@ -4076,7 +4076,7 @@ void Fielder_PlayGoldGloveTakeoutThrowMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x12E);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 38.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 38.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
@@ -4091,7 +4091,7 @@ void Fielder_PlayTakeoutThrowMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x12F);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 27.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 27.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
@@ -4107,12 +4107,12 @@ void Fielder_PlayMidairThrowMotion(s32 arg0) {
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x26C);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 20.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 20.0f);
     } else {
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x26B);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 20.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 20.0f);
     }
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
@@ -4128,7 +4128,7 @@ void Fielder_PlayThrowAfterLungeMotion(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x318);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 27.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 27.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
@@ -4145,25 +4145,25 @@ void Fielder_PlaySidewaysThrowMotion(s32 arg0) {
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x3);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 38.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 38.0f);
         break;
     case 2:
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x7);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 20.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 20.0f);
         break;
     case 3:
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x6);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 36.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 36.0f);
         break;
     default:
         if (Play_GetScene() != 0) {
             PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x4);
         }
-        M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 39.0f);
+        ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 39.0f);
         break;
     }
     if (QuickPlay_IsActive() != 0) {
@@ -4191,7 +4191,7 @@ u8 Fielder_StepStandsThrowPose(s32 arg0) {
             return 0;
         }
         ((FieldPlay *)gField)->fielder[arg0].step2 += 1;
-        if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+        if (((MatchState *)gMatch)->unk60 != 0) {
             ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
         } else {
             ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
@@ -4214,7 +4214,7 @@ void Fielder_PlayMediumThrowMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+    if (((MatchState *)gMatch)->unk60 != 0) {
         u8 *p = (u8 *)gField + arg0 * 0x150;
         p[0x33A] = (lbl_1_data_131BBC + lbl_1_data_126AB8[p[0x308]] * 7)[p[0x33B]];
     } else {
@@ -4263,7 +4263,7 @@ void Fielder_PlayDeepThrowMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 3);
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+    if (((MatchState *)gMatch)->unk60 != 0) {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131C90 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 8)[((FieldPlay *)gField)->fielder[arg0].step2];
     } else {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131C58 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 8)[((FieldPlay *)gField)->fielder[arg0].step2];
@@ -4523,7 +4523,7 @@ void fn_1_348228(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x60) != 0) {
+    if (((MatchState *)gMatch)->unk60 != 0) {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131B1C + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
     } else {
         ((FieldPlay *)gField)->fielder[arg0].pace2 = (lbl_1_data_131AF8 + lbl_1_data_126AB8[((FieldPlay *)gField)->fielder[arg0].fielding] * 5)[((FieldPlay *)gField)->fielder[arg0].step2];
@@ -4537,7 +4537,7 @@ void fn_1_348348(s32 arg0) {
     if (Play_GetScene() != 0) {
         PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0x12A);
     }
-    M2C_FIELD(gField, f32 *, 0x28) = throwSpeed_33F8D8(arg0, 4, 70.0f);
+    ((FieldPlay *)gField)->unk28 = throwSpeed_33F8D8(arg0, 4, 70.0f);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 4);
     }

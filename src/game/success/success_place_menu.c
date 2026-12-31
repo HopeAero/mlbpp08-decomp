@@ -1,5 +1,6 @@
 /* Functions from 0x00216144 to 0x002181C0 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -434,7 +435,7 @@ extern "C" void SuccessPlaceMenu_UpdatePlayer(void *arg0) {
             return;
         }
     }
-    k = Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC)) == 0x36;
+    k = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36;
     p->tm--;
     if (p->tm <= 0) {
         p->st++;
@@ -874,7 +875,7 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
     for (i = 0; i < 8; i++) {
         s32 kind;
         idx = i;
-        if (i == 7 && Success_GetTeamFaceSet(*(void **)(gMatch + 0x1A0AC)) == 0x36) {
+        if (i == 7 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
             idx = 8;
         }
         kind = idx != 0 ? 1 : 4;

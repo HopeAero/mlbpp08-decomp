@@ -868,7 +868,7 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
             }
         }
     }
-    if (((FieldPlay *)gField)->unk19 || gField[0x1a]) {
+    if (((FieldPlay *)gField)->unk19 || ((FieldPlay *)gField)->unk1A) {
         if (Match_IsLifeMode()) {
             team = &PL;
             rec.value[0] = (*team)->xB + LifeStats_GetRunsBattedInUpTo((s16)game);
@@ -977,7 +977,7 @@ extern "C" s32 RecordWatch_CheckStrikeout(Entry52A2B0 *entries) {
     if (RecordWatch_TryTie(entries, 0xb, 0xf, id, a) && r < 0xb) r = 0xb;
     if (b >= 1000 && b % 500 == 0 && r < 7) {
         r = 7;
-        *(u16 *)((u8 *)gMatch + 0x92) = b;
+        ((MatchState *)gMatch)->unk92 = b;
     }
     return r;
 }

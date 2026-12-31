@@ -270,7 +270,7 @@ extern "C" void InningBoard_Update(u8 *arg0) {
     if (arg0[0x3C] != 0 && arg0[0x3D] != 0) {
         u32 inning = ((MatchState *)gMatch)->inning <= 10 ? ((MatchState *)gMatch)->inning : ((MatchState *)gMatch)->inning - 10;
         u16 idx = inning;
-        if (gMatch[0x5F] == 0) {
+        if (((MatchState *)gMatch)->unk5F == 0) {
             u32 n = *(u16 *)(arg0 + 0x3E) + 1;
             *(u16 *)(arg0 + 0x3E) = n;
             if (((MatchState *)gMatch)->bottom == 0) {

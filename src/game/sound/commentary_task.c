@@ -124,7 +124,7 @@ void Pitcher_CalcPitchAbilities(void) {
         }
     }
 
-    loss = gMatch[0x19F9B] < 5 ? gMatch[0x19F9B] : 5;
+    loss = ((MatchState *)gMatch)->fielder[0].unk3 < 5 ? ((MatchState *)gMatch)->fielder[0].unk3 : 5;
     if (Player_GetPitcherConsistencyTrait(player) > 0) {
         loss *= 0.8f;
     } else if (Player_GetPitcherConsistencyTrait(player) < 0) {

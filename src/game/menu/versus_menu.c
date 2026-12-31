@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -1638,8 +1639,8 @@ void VersusMenu_ResetSlides(char *arg0, s32 arg1) {
 
 void VersusMenu_StoreChoices(Obj758954 *self) {
     gGameState[0xE] = self->f2948;
-    gMatch[0x6D8] = 8;
-    gMatch[0xF74] = 0x19;
+    ((MatchState *)gMatch)->teamData[0].team = 8;
+    ((MatchState *)gMatch)->teamData[1].team = 0x19;
     if (gGameState[0xE] == 2) {
         gGameState[0x1A] = 3;
         gGameState[0x1B] = 3;

@@ -578,7 +578,7 @@ void BattingPractice_PreparePitch(void) {
         s32 a = *(s8 *)(gGameState + 0x13A);
         if (a == 9 || (a == 1 && *(s8 *)(gGameState + 0x13B) == 9)) {
             ((MatchState *)gMatch)->unk6C5 = 0;
-            gMatch[0x6C8] = 0;
+            ((MatchState *)gMatch)->unk6C8 = 0;
         }
     }
     if (((s32 (*)(void))Match_IsSuccessMode)() == 0) {
@@ -589,7 +589,7 @@ void BattingPractice_PreparePitch(void) {
     ((void (*)(void))Pitch_SelectHeldSlot)();
     *(u16 *)(G725660 + 0x75BA) = 0xFD;
     *(f32 *)(G725660 + 0x75A8) = 0.0f;
-    *(u16 *)(gMatch + 0x9E) = ((u16 (*)(void *))Player_GetPitchingForm)((void *)((MatchState *)gMatch)->fielder[0].who);
+    ((MatchState *)gMatch)->unk9E = ((u16 (*)(void *))Player_GetPitchingForm)((void *)((MatchState *)gMatch)->fielder[0].who);
     *(s8 *)(G725660 + 0x7687) = -1;
     G725660[0x7686] = 0;
     ((void (*)(s32))AtBat_NotifyBatter)(1);
@@ -608,12 +608,12 @@ void BattingPractice_UpdateReady(void) {
     s8 side;
     u32 f;
 
-    if (Screen_IsFadeOver() && gMatch[0x22] == 0) {
+    if (Screen_IsFadeOver() && ((MatchState *)gMatch)->unk22 == 0) {
         if (1.0f == Fade_GetOpacity()) {
             Screen_StartFadeIn(5);
         } else {
-            gMatch[0x21] = 0;
-            if (gMatch[0x6C8] != 0) {
+            ((MatchState *)gMatch)->unk21 = 0;
+            if (((MatchState *)gMatch)->unk6C8 != 0) {
                 BattingPractice_UpdatePitcher();
             }
             Batter_Update();
@@ -636,7 +636,7 @@ void BattingPractice_UpdateReady(void) {
             } else if (f & 0x10) {
                 P725844[0x75D3] = 0;
                 P725844[0x76AE] = 1;
-                gMatch[0x21] = 1;
+                ((MatchState *)gMatch)->unk21 = 1;
                 P725844[0x7650] = 1;
                 AtBat_NotifyPitcher((void *)2);
                 AtBat_NextState();
@@ -656,7 +656,7 @@ void BattingPractice_UpdateWindup(void) {
     s8 side;
 
     Batter_Update();
-    if (gMatch[0x6C8] != 0) {
+    if (((MatchState *)gMatch)->unk6C8 != 0) {
         BattingPractice_UpdatePitcher();
     }
     Pitch_UpdateWindupControls();
@@ -699,7 +699,7 @@ void BattingPractice_UpdateFlight(void) {
     s32 n;
     ((u8 *)gAtBat[0])[0x37719] = 2;
     (*(s32 *)((u8 *)gAtBat[0] + 0x37640))--;
-    if (gMatch[0x6C8] != 0) {
+    if (((MatchState *)gMatch)->unk6C8 != 0) {
         BattingPractice_UpdatePitcher();
     }
     Pitch_UpdateFlight();
@@ -856,7 +856,7 @@ void BattingPractice_UpdateAfterPitch(void) {
                 P726050[0x7998] = 0;
             }
         } else if (*(u16 *)(P726050 + 0x75BA) == 0x8B) {
-            if (SuccessMatch_IsSpecialNow() != 0 && gMatch[0x1A0B3] == 1) {
+            if (SuccessMatch_IsSpecialNow() != 0 && ((MatchState *)gMatch)->unk1A0B3 == 1) {
                 *(s8 *)(P726050 + 0x79AB) = -1;
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
@@ -948,7 +948,7 @@ void BattingPractice_WaitFrames(void) {
 /* Batting practice in Success: tells the game that the practice is over. */
 void BattingPractice_Leave(void) {
     if (Match_IsSuccessMode() != 0) {
-        gMatch[0x1A0B4] = 1;
+        ((MatchState *)gMatch)->unk1A0B4 = 1;
     }
 }
 
@@ -1129,7 +1129,7 @@ void BattingPractice_ScoreHit(void) {
 
 /* Batting practice: sets the points to start with: none, or 20 to defend when the player pitches. */
 void BattingPractice_InitScore(void) {
-    if (SuccessMatch_IsSpecialNow() != 0 && gMatch[0x1A0B3] == 1) {
+    if (SuccessMatch_IsSpecialNow() != 0 && ((MatchState *)gMatch)->unk1A0B3 == 1) {
         *(s16 *)((u8 *)gAtBat[0] + 0x379A6) = 0x14;
     } else {
         *(s16 *)((u8 *)gAtBat[0] + 0x379A6) = 0;
@@ -1150,7 +1150,7 @@ s32 BattingPractice_IsDecided(void) {
     if (SuccessMatch_IsChallenge() != 0 && *(u8 *)((u8 *)gAtBat[0] + 0x37998) == 0) {
         return 1;
     }
-    if (SuccessMatch_IsSpecialNow() != 0 && *(u8 *)(gMatch + 0x1A0B3) == 1
+    if (SuccessMatch_IsSpecialNow() != 0 && ((MatchState *)gMatch)->unk1A0B3 == 1
         && *(s16 *)((u8 *)gAtBat[0] + 0x379A6) <= 0) {
         return 1;
     }

@@ -154,13 +154,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -1086,7 +1086,7 @@ void Effect_SetParent(void *arg0, void *arg1) {
 
 /* Tells whether effects such as dust may be shown now. */
 s32 Effect_AreEnabled(void) {
-    if (gMatch[0x22] != 0 && ((u8 *)gGameState)[0xD] != 3) {
+    if (((MatchState *)gMatch)->unk22 != 0 && ((u8 *)gGameState)[0xD] != 3) {
         return 0;
     }
     return 1;

@@ -159,13 +159,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -1025,7 +1025,7 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
     if (((MatchTeam *)((MatchState *)gMatch)->home)->runs == ((MatchTeam *)((MatchState *)gMatch)->away)->runs) {
         self->kind = 5;
     } else if (((MatchState *)gMatch)->unk59 != 0) {
-        u8 play = gMatch[0x3e];
+        u8 play = ((MatchState *)gMatch)->unk3E;
         if (play == 0x1b || play == 0x1c || play == 0x1d) {
             self->kind = 2;
         } else if (play == 0x1f || play == 0x20 || play == 0x23) {
@@ -1034,17 +1034,17 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
             self->kind = 3;
             self->far = 1;
             if (((MatchState *)gMatch)->play == 0 || ((MatchState *)gMatch)->play == 4) {
-                if (gMatch[0x3e] <= 0x1a) {
+                if (((MatchState *)gMatch)->unk3E <= 0x1a) {
                     self->far = 0;
-                } else if (gMatch[0x3e] >= 0x2e && gMatch[0x3e] <= 0x3f) {
+                } else if (((MatchState *)gMatch)->unk3E >= 0x2e && ((MatchState *)gMatch)->unk3E <= 0x3f) {
                     self->far = 0;
-                } else if (gMatch[0x3e] >= 0x79 && gMatch[0x3e] <= 0x82) {
+                } else if (((MatchState *)gMatch)->unk3E >= 0x79 && ((MatchState *)gMatch)->unk3E <= 0x82) {
                     self->far = 0;
                 }
             }
         }
     } else {
-        u8 play = gMatch[0x3e];
+        u8 play = ((MatchState *)gMatch)->unk3E;
         if (play == 0x6d || play == 0x6e || play == 0x89 || play == 0x8a) {
             self->kind = 0;
         } else {

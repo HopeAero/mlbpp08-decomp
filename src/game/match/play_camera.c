@@ -413,9 +413,9 @@ extern "C" s32 PlayCamera_Start(C6EDA7C *self, u8 arg1) {
     if (QuickPlay_IsActive() != 0) {
         return 0;
     }
-    *(f32 *)(gField + 0x8C) = 0.0f;
-    *(f32 *)(gField + 0x90) = 0.0f;
-    *(f32 *)(gField + 0x94) = 0.0f;
+    ((FieldPlay *)gField)->unk8C = 0.0f;
+    ((FieldPlay *)gField)->unk90 = 0.0f;
+    ((FieldPlay *)gField)->unk94 = 0.0f;
     self->cur = 0;
     self->index = arg1;
     if (self->table[arg1]) {
@@ -465,7 +465,7 @@ s32 PlayCamera_GetHomeRunModeView(u8 *arg0) {
 s32 PlayCamera_IsHighView(u8 *arg0) {
     s32 v;
     if (((MatchState *)gMatch)->unk3D4 != 0) {
-        if (*(u8 *)(gMatch + 0x3B3) != 0) {
+        if (((MatchState *)gMatch)->unk3B3 != 0) {
             return 0;
         }
         if (gReplay != 0 && *(s32 *)(gReplay + 0x158) != 0) {
@@ -631,54 +631,54 @@ void PlayCamera_FollowSoftly(void *arg0) {
     f32 y;
     f32 z;
     if (((FieldPlay *)gField)->foul != 0) {
-        *(f32 *)(gField + 0x8C) *= 0.9f;
-        *(f32 *)(gField + 0x90) *= 0.9f;
-        *(f32 *)(gField + 0x94) *= 0.9f;
+        ((FieldPlay *)gField)->unk8C *= 0.9f;
+        ((FieldPlay *)gField)->unk90 *= 0.9f;
+        ((FieldPlay *)gField)->unk94 *= 0.9f;
         return;
     }
     if (((FieldPlay *)gField)->held != 0) {
-        range = *(f32 *)(gField + 0x6C) / 3.0f;
-        d = *(f32 *)(gField + 0x60) - ((FieldPlay *)gField)->unk80;
+        range = ((FieldPlay *)gField)->unk6C / 3.0f;
+        d = ((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            *(f32 *)(gField + 0x8C) *= 0.9f;
+            ((FieldPlay *)gField)->unk8C *= 0.9f;
         } else if (d < range && d > -range) {
             speed = 0.05f * d;
-            *(f32 *)(gField + 0x8C) += 0.05f * (speed - *(f32 *)(gField + 0x8C));
+            ((FieldPlay *)gField)->unk8C += 0.05f * (speed - ((FieldPlay *)gField)->unk8C);
         } else {
             speed = 0.1f * d;
-            *(f32 *)(gField + 0x8C) += 0.05f * (speed - *(f32 *)(gField + 0x8C));
+            ((FieldPlay *)gField)->unk8C += 0.05f * (speed - ((FieldPlay *)gField)->unk8C);
         }
-        d = *(f32 *)(gField + 0x64) - ((FieldPlay *)gField)->unk84;
+        d = ((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            *(f32 *)(gField + 0x90) *= 0.9f;
+            ((FieldPlay *)gField)->unk90 *= 0.9f;
         } else if (d < range && d > -range) {
             speed = 0.05f * d;
-            *(f32 *)(gField + 0x90) += 0.05f * (speed - *(f32 *)(gField + 0x90));
+            ((FieldPlay *)gField)->unk90 += 0.05f * (speed - ((FieldPlay *)gField)->unk90);
         } else {
             speed = 0.1f * d;
-            *(f32 *)(gField + 0x90) += 0.05f * (speed - *(f32 *)(gField + 0x90));
+            ((FieldPlay *)gField)->unk90 += 0.05f * (speed - ((FieldPlay *)gField)->unk90);
         }
-        d = *(f32 *)(gField + 0x68) - *(f32 *)(gField + 0x88);
+        d = ((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88;
         if (d < range / 4.0f && d > -range / 4.0f) {
-            *(f32 *)(gField + 0x94) *= 0.9f;
+            ((FieldPlay *)gField)->unk94 *= 0.9f;
         } else if (d < range / 2.0f && d > -range / 2.0f) {
             speed = 0.05f * d;
-            *(f32 *)(gField + 0x94) += 0.05f * (speed - *(f32 *)(gField + 0x94));
+            ((FieldPlay *)gField)->unk94 += 0.05f * (speed - ((FieldPlay *)gField)->unk94);
         } else {
             speed = 0.1f * d;
-            *(f32 *)(gField + 0x94) += 0.05f * (speed - *(f32 *)(gField + 0x94));
+            ((FieldPlay *)gField)->unk94 += 0.05f * (speed - ((FieldPlay *)gField)->unk94);
         }
     } else {
-        x = 0.1f * (*(f32 *)(gField + 0x60) - ((FieldPlay *)gField)->unk80);
-        y = 0.1f * (*(f32 *)(gField + 0x64) - ((FieldPlay *)gField)->unk84);
-        z = 0.1f * (*(f32 *)(gField + 0x68) - *(f32 *)(gField + 0x88));
-        *(f32 *)(gField + 0x8C) += 0.05f * (x - *(f32 *)(gField + 0x8C));
-        *(f32 *)(gField + 0x90) += 0.05f * (y - *(f32 *)(gField + 0x90));
-        *(f32 *)(gField + 0x94) += 0.05f * (z - *(f32 *)(gField + 0x94));
+        x = 0.1f * (((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80);
+        y = 0.1f * (((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84);
+        z = 0.1f * (((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88);
+        ((FieldPlay *)gField)->unk8C += 0.05f * (x - ((FieldPlay *)gField)->unk8C);
+        ((FieldPlay *)gField)->unk90 += 0.05f * (y - ((FieldPlay *)gField)->unk90);
+        ((FieldPlay *)gField)->unk94 += 0.05f * (z - ((FieldPlay *)gField)->unk94);
     }
-    ((FieldPlay *)gField)->unk80 += *(f32 *)(gField + 0x8C);
-    ((FieldPlay *)gField)->unk84 += *(f32 *)(gField + 0x90);
-    *(f32 *)(gField + 0x88) += *(f32 *)(gField + 0x94);
+    ((FieldPlay *)gField)->unk80 += ((FieldPlay *)gField)->unk8C;
+    ((FieldPlay *)gField)->unk84 += ((FieldPlay *)gField)->unk90;
+    ((FieldPlay *)gField)->unk88 += ((FieldPlay *)gField)->unk94;
 }
 #pragma fp_contract reset
 /* Moves what the camera looks at towards the action, without gathering speed. */
@@ -686,58 +686,58 @@ void PlayCamera_Follow(void *arg0) {
     f32 range;
     f32 d;
     if (((FieldPlay *)gField)->foul != 0) {
-        *(f32 *)(gField + 0x8C) *= 0.9f;
-        *(f32 *)(gField + 0x90) *= 0.9f;
-        *(f32 *)(gField + 0x94) *= 0.9f;
+        ((FieldPlay *)gField)->unk8C *= 0.9f;
+        ((FieldPlay *)gField)->unk90 *= 0.9f;
+        ((FieldPlay *)gField)->unk94 *= 0.9f;
         return;
     }
     if (((FieldPlay *)gField)->held != 0) {
-        range = *(f32 *)(gField + 0x6C) / 3.0f;
-        d = *(f32 *)(gField + 0x60) - ((FieldPlay *)gField)->unk80;
+        range = ((FieldPlay *)gField)->unk6C / 3.0f;
+        d = ((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            *(f32 *)(gField + 0x8C) *= 0.9f;
+            ((FieldPlay *)gField)->unk8C *= 0.9f;
         } else if (d < range && d > -range) {
-            *(f32 *)(gField + 0x8C) = 0.05f * d;
+            ((FieldPlay *)gField)->unk8C = 0.05f * d;
         } else {
-            *(f32 *)(gField + 0x8C) = 0.1f * d;
+            ((FieldPlay *)gField)->unk8C = 0.1f * d;
         }
-        d = *(f32 *)(gField + 0x64) - ((FieldPlay *)gField)->unk84;
+        d = ((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            *(f32 *)(gField + 0x90) *= 0.9f;
+            ((FieldPlay *)gField)->unk90 *= 0.9f;
         } else if (d < range && d > -range) {
-            *(f32 *)(gField + 0x90) = 0.05f * d;
+            ((FieldPlay *)gField)->unk90 = 0.05f * d;
         } else {
-            *(f32 *)(gField + 0x90) = 0.1f * d;
+            ((FieldPlay *)gField)->unk90 = 0.1f * d;
         }
-        d = *(f32 *)(gField + 0x68) - *(f32 *)(gField + 0x88);
+        d = ((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88;
         if (d < range / 4.0f && d > -range / 4.0f) {
-            *(f32 *)(gField + 0x94) *= 0.9f;
+            ((FieldPlay *)gField)->unk94 *= 0.9f;
         } else if (d < range / 2.0f && d > -range / 2.0f) {
-            *(f32 *)(gField + 0x94) = 0.05f * d;
+            ((FieldPlay *)gField)->unk94 = 0.05f * d;
         } else {
-            *(f32 *)(gField + 0x94) = 0.1f * d;
+            ((FieldPlay *)gField)->unk94 = 0.1f * d;
         }
     } else {
-        *(f32 *)(gField + 0x8C) =
-            0.1f * (*(f32 *)(gField + 0x60) - ((FieldPlay *)gField)->unk80);
-        *(f32 *)(gField + 0x90) =
-            0.1f * (*(f32 *)(gField + 0x64) - ((FieldPlay *)gField)->unk84);
-        *(f32 *)(gField + 0x94) =
-            0.1f * (*(f32 *)(gField + 0x68) - *(f32 *)(gField + 0x88));
+        ((FieldPlay *)gField)->unk8C =
+            0.1f * (((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80);
+        ((FieldPlay *)gField)->unk90 =
+            0.1f * (((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84);
+        ((FieldPlay *)gField)->unk94 =
+            0.1f * (((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88);
     }
-    ((FieldPlay *)gField)->unk80 += *(f32 *)(gField + 0x8C);
-    ((FieldPlay *)gField)->unk84 += *(f32 *)(gField + 0x90);
-    *(f32 *)(gField + 0x88) += *(f32 *)(gField + 0x94);
+    ((FieldPlay *)gField)->unk80 += ((FieldPlay *)gField)->unk8C;
+    ((FieldPlay *)gField)->unk84 += ((FieldPlay *)gField)->unk90;
+    ((FieldPlay *)gField)->unk88 += ((FieldPlay *)gField)->unk94;
 }
 
 /* Moves what the camera looks at a given part of the way to its goal. */
 void PlayCamera_Approach(f32 arg0) {
-    *(f32 *)(gField + 0x8C) = arg0 * (*(f32 *)(gField + 0x60) - ((FieldPlay *)gField)->unk80);
-    *(f32 *)(gField + 0x90) = arg0 * (*(f32 *)(gField + 0x64) - ((FieldPlay *)gField)->unk84);
-    *(f32 *)(gField + 0x94) = arg0 * (*(f32 *)(gField + 0x68) - *(f32 *)(gField + 0x88));
-    ((FieldPlay *)gField)->unk80 += *(f32 *)(gField + 0x8C);
-    ((FieldPlay *)gField)->unk84 += *(f32 *)(gField + 0x90);
-    *(f32 *)(gField + 0x88) += *(f32 *)(gField + 0x94);
+    ((FieldPlay *)gField)->unk8C = arg0 * (((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80);
+    ((FieldPlay *)gField)->unk90 = arg0 * (((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84);
+    ((FieldPlay *)gField)->unk94 = arg0 * (((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88);
+    ((FieldPlay *)gField)->unk80 += ((FieldPlay *)gField)->unk8C;
+    ((FieldPlay *)gField)->unk84 += ((FieldPlay *)gField)->unk90;
+    ((FieldPlay *)gField)->unk88 += ((FieldPlay *)gField)->unk94;
 }
 
 /* how fast the camera goes down to the ball's height, by the frames since the throw */
@@ -759,8 +759,8 @@ void PlayCamera_StartInjuryView(u8 *arg0) {
     *(s32 *)(arg0 + 0x264) = 9;
     ((FieldPlay *)gField)->unk80 = 0.0f;
     ((FieldPlay *)gField)->unk84 = 9.0f;
-    *(f32 *)(gField + 0x88) = 2.0f;
-    *(f32 *)(gField + 0x6C) = 20.0f;
+    ((FieldPlay *)gField)->unk88 = 2.0f;
+    ((FieldPlay *)gField)->unk6C = 20.0f;
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
     *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)__ptmf_null;
@@ -782,11 +782,11 @@ void PlayCamera_StartBaserunningView(u8 *arg0) {
     ((FieldPlay *)gField)->unk7C = depth;
     ((FieldPlay *)gField)->unk80 = zero;
     ((FieldPlay *)gField)->unk84 = zero;
-    *(f32 *)(gField + 0x88) = zero;
+    ((FieldPlay *)gField)->unk88 = zero;
     dist = getCameraDistance(1.0f);
     dist /= 0.5139f;
     dist /= 1.525f;
-    *(f32 *)(gField + 0x6C) =
+    ((FieldPlay *)gField)->unk6C =
         165.811f * (9.5f * (0.6f * *(f32 *)(arg0 + 0x260))) / dist;
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
@@ -1897,35 +1897,35 @@ static void showBall_6F182C(u8 *arg0, s32 frames, State_6ED57C *state) {
 void PlayCamera_AimTelevisionView(u8 *arg0) {
     if (((FieldPlay *)gField)->holder != 0) {
         u8 *ball = *(u8 **)(gField + 0xC0);
-        *(f32 *)(gField + 0x60) = *(f32 *)(ball + 0x18) + 20.0f * *(f32 *)(ball + 0x24);
-        *(f32 *)(gField + 0x64) = *(f32 *)(ball + 0x1C) + 20.0f * *(f32 *)(ball + 0x28);
-        *(f32 *)(gField + 0x68) = 0.1f * ((FieldPlay *)gField)->ballY;
+        ((FieldPlay *)gField)->unk60 = *(f32 *)(ball + 0x18) + 20.0f * *(f32 *)(ball + 0x24);
+        ((FieldPlay *)gField)->unk64 = *(f32 *)(ball + 0x1C) + 20.0f * *(f32 *)(ball + 0x28);
+        ((FieldPlay *)gField)->unk68 = 0.1f * ((FieldPlay *)gField)->ballY;
     } else if (((FieldPlay *)gField)->overFence != 0) {
-        *(f32 *)(gField + 0x60) = ((FieldPlay *)gField)->ballX;
-        *(f32 *)(gField + 0x64) = ((FieldPlay *)gField)->ballZ;
+        ((FieldPlay *)gField)->unk60 = ((FieldPlay *)gField)->ballX;
+        ((FieldPlay *)gField)->unk64 = ((FieldPlay *)gField)->ballZ;
         if (((FieldPlay *)gField)->unk272 != 0) {
-            *(f32 *)(gField + 0x68) = ((FieldPlay *)gField)->ballY;
+            ((FieldPlay *)gField)->unk68 = ((FieldPlay *)gField)->ballY;
         } else if (((FieldPlay *)gField)->ballY > 10.0f) {
-            *(f32 *)(gField + 0x68) = ((FieldPlay *)gField)->ballY;
+            ((FieldPlay *)gField)->unk68 = ((FieldPlay *)gField)->ballY;
         }
-        if (*(f32 *)(gField + 0x68) < 3.0f) {
-            *(f32 *)(gField + 0x68) = 3.0f;
+        if (((FieldPlay *)gField)->unk68 < 3.0f) {
+            ((FieldPlay *)gField)->unk68 = 3.0f;
         }
     } else {
-        *(f32 *)(gField + 0x60) = ((FieldPlay *)gField)->ballX;
-        *(f32 *)(gField + 0x64) = ((FieldPlay *)gField)->ballZ;
+        ((FieldPlay *)gField)->unk60 = ((FieldPlay *)gField)->ballX;
+        ((FieldPlay *)gField)->unk64 = ((FieldPlay *)gField)->ballZ;
         if ((s32)((MatchState *)gMatch)->firstHit != 0) {
             if (((MatchState *)gMatch)->hitY > 7.0f) {
-                *(f32 *)(gField + 0x68) = ((FieldPlay *)gField)->ballY - 3.0f;
+                ((FieldPlay *)gField)->unk68 = ((FieldPlay *)gField)->ballY - 3.0f;
             } else {
-                *(f32 *)(gField + 0x68) = 0.5f * ((FieldPlay *)gField)->ballY;
+                ((FieldPlay *)gField)->unk68 = 0.5f * ((FieldPlay *)gField)->ballY;
             }
         } else {
-            *(f32 *)(gField + 0x68) = 0.1f * ((FieldPlay *)gField)->ballY;
+            ((FieldPlay *)gField)->unk68 = 0.1f * ((FieldPlay *)gField)->ballY;
         }
     }
-    if (*(f32 *)(gField + 0x64) > 0.0f) {
-        *(f32 *)(gField + 0x64) = 0.0f;
+    if (((FieldPlay *)gField)->unk64 > 0.0f) {
+        ((FieldPlay *)gField)->unk64 = 0.0f;
         PlayCamera_UsePlace(arg0, 15);
         return;
     }
@@ -2137,10 +2137,10 @@ extern "C" void PlayCamera_Follow(void *);
 static inline void setCenter6F3EE0(s32 i, f32 z) {
     f32 v;
     v = ((FieldPlay *)gField)->runner[i].x;
-    *(f32 *)(gField + 0x60) = v;
+    ((FieldPlay *)gField)->unk60 = v;
     v = ((FieldPlay *)gField)->runner[i].z;
-    *(f32 *)(gField + 0x64) = v;
-    *(f32 *)(gField + 0x68) = z;
+    ((FieldPlay *)gField)->unk64 = v;
+    ((FieldPlay *)gField)->unk68 = z;
 }
 static inline f32 getDistance6F3EE0(f32 w) {
     f32 a[4] __attribute__((aligned(16)));
@@ -2413,7 +2413,7 @@ extern "C" void PlayCamera_UpdateRunnerShot(u8 *arg0) {
         arg0[0x28A] = 1;
         return;
     }
-    *(f32 *)(gField + 0x6C) = 663.244f / getDistance6F3EE0(1.0f);
+    ((FieldPlay *)gField)->unk6C = 663.244f / getDistance6F3EE0(1.0f);
 }
 
 #pragma cplusplus reset
@@ -2652,15 +2652,15 @@ void PlayCamera_StartPoleView(u8 *arg0) {
     ((FieldPlay *)gField)->holder = 0;
     PlayCamera_AimTelevisionView(arg0);
     zero = 0.0f;
-    ((FieldPlay *)gField)->unk80 = *(f32 *)(gField + 0x60);
+    ((FieldPlay *)gField)->unk80 = ((FieldPlay *)gField)->unk60;
     one = 1.0f;
-    v = *(f32 *)(gField + 0x64);
+    v = ((FieldPlay *)gField)->unk64;
     ((FieldPlay *)gField)->unk84 = v;
-    v = *(f32 *)(gField + 0x68);
-    *(f32 *)(gField + 0x88) = v;
-    *(f32 *)(gField + 0x8C) = zero;
-    *(f32 *)(gField + 0x90) = zero;
-    *(f32 *)(gField + 0x94) = zero;
+    v = ((FieldPlay *)gField)->unk68;
+    ((FieldPlay *)gField)->unk88 = v;
+    ((FieldPlay *)gField)->unk8C = zero;
+    ((FieldPlay *)gField)->unk90 = zero;
+    ((FieldPlay *)gField)->unk94 = zero;
     cam = (f32 *)gField;
     z = cam[0x78 / 4];
     y = cam[0x7C / 4];
@@ -2671,8 +2671,8 @@ void PlayCamera_StartPoleView(u8 *arg0) {
     x = cam[0x80 / 4];
     Vec4f_Set(target, x, y, z, one);
     Vec_Subtract(delta, target, eye);
-    *(f32 *)(gField + 0x6C) = 829.05505f / Vec_GetLength(delta);
-    *(f32 *)(gField + 0x70) = 0.0f;
+    ((FieldPlay *)gField)->unk6C = 829.05505f / Vec_GetLength(delta);
+    ((FieldPlay *)gField)->unk70 = 0.0f;
     switch (((MatchState *)gMatch)->hitSide) {
     case 1:
     case 3:
@@ -2693,11 +2693,11 @@ void PlayCamera_StartPoleView(u8 *arg0) {
 extern void PlayCamera_FollowSoftly();
 /* Follows a long ball that goes near a foul pole. */
 void PlayCamera_UpdatePoleView(u8 *arg0) {
-    *(f32 *)(gField + 0x60) = ((FieldPlay *)gField)->ballX;
-    *(f32 *)(gField + 0x64) = ((FieldPlay *)gField)->ballZ;
-    *(f32 *)(gField + 0x68) = 0.35f * ((FieldPlay *)gField)->ballY;
-    if (*(f32 *)(gField + 0x68) > 30.0f) {
-        *(f32 *)(gField + 0x68) = 30.0f;
+    ((FieldPlay *)gField)->unk60 = ((FieldPlay *)gField)->ballX;
+    ((FieldPlay *)gField)->unk64 = ((FieldPlay *)gField)->ballZ;
+    ((FieldPlay *)gField)->unk68 = 0.35f * ((FieldPlay *)gField)->ballY;
+    if (((FieldPlay *)gField)->unk68 > 30.0f) {
+        ((FieldPlay *)gField)->unk68 = 30.0f;
     }
     if (((FieldPlay *)gField)->unk7C > 0.3f) {
         ((FieldPlay *)gField)->unk7C -= 0.001f;

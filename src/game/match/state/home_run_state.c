@@ -179,13 +179,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -580,7 +580,7 @@ void HomeRunState_SetupRules(void *arg0) {
     a = ((u8 *)p)[0x36]; tmp[21] = ((u8 *)p)[0x37]; tmp[20] = a;
     a = ((u8 *)p)[0x38]; tmp[23] = ((u8 *)p)[0x39]; tmp[22] = a;
     tmp[24] = ((u8 *)p)[0x3A];
-    gMatch[0x21] = 1;
+    ((MatchState *)gMatch)->unk21 = 1;
     gGameState[0xE] = 0;
     *(s16 *)(gGameState + 4) = 0;
     tmp[3] = 2;
@@ -619,11 +619,11 @@ void HomeRunState_SetupRules(void *arg0) {
     Player_SetSkinColor((void *)((MatchState *)gMatch)->fielder[1].who, 0);
     Player_SetGloveColor((void *)((MatchState *)gMatch)->fielder[1].who, 4);
     Player_SetCatcherTrait((void *)((MatchState *)gMatch)->fielder[1].who, 2);
-    gMatch[0x6D9] = Player_GetRecordTeam((void *)((MatchState *)gMatch)->fielder[0].who);
-    gMatch[0xF75] = Player_GetRecordTeam((void *)((MatchState *)gMatch)->fielder[0].who);
+    ((MatchState *)gMatch)->teamData[0].unk1 = Player_GetRecordTeam((void *)((MatchState *)gMatch)->fielder[0].who);
+    ((MatchState *)gMatch)->teamData[1].unk1 = Player_GetRecordTeam((void *)((MatchState *)gMatch)->fielder[0].who);
     **(s16 **)(gMatch + 0x19FA4) = 0x3E8;
     *(f32 *)(gAtBat + 0x376F0) = 120.0f;
-    *(u16 *)(gMatch + 0x9E) = Player_GetPitchingForm((void *)((MatchState *)gMatch)->fielder[0].who);
+    ((MatchState *)gMatch)->unk9E = Player_GetPitchingForm((void *)((MatchState *)gMatch)->fielder[0].who);
     ((MatchState *)gMatch)->leftPitcher = Rand_Range(2);
     if (((MatchState *)gMatch)->leftPitcher > 1) {
         ((MatchState *)gMatch)->leftPitcher = 0;
@@ -1149,9 +1149,9 @@ void HomeRunState_RunRound(u8 *arg0) {
 void HomeRunState_StartRound(u8 *arg0) {
     extern u8 *gMatch;
     void HomeRunState_NextStep(void *);
-    gMatch[0x2C] = 0;
+    ((MatchState *)gMatch)->unk2C = 0;
     ((MatchState *)gMatch)->unk2B = 1;
-    gMatch[0x3C] = 0;
+    ((MatchState *)gMatch)->unk3C = 0;
     Sound_PlayEffect(Engine_GetSound(), 0x3C03);
     Sound_PlayEffect(Engine_GetSound(), 0x2084);
     HomeRunState_NextStep(arg0 + 0x3AA8);
@@ -1162,7 +1162,7 @@ void HomeRunState_PrepareAtBat(u8 *arg0) {
     extern u8 AtBat_RunPreparation(void);
     extern void HomeRunState_NextStep(void *);
     if (AtBat_RunPreparation() != 0) {
-        *(u16 *)(gMatch + 0x34) = 0;
+        ((MatchState *)gMatch)->unk34 = 0;
         HomeRunState_NextStep(arg0 + 0x3AA8);
     }
 }
@@ -1174,10 +1174,10 @@ void HomeRunState_SetLevelStep(s32 *arg0, s32 arg1, s32 arg2);
 
 /* One frame of the at-bat of the round; count, outs and runners stay at zero. */
 void HomeRunState_UpdateAtBat(u8 *self) {
-    if (gMatch[0x22] == 0) {
+    if (((MatchState *)gMatch)->unk22 == 0) {
         AtBat_Update();
-        if (gMatch[0x2C] != 0) {
-            gMatch[0x2C] = 0;
+        if (((MatchState *)gMatch)->unk2C != 0) {
+            ((MatchState *)gMatch)->unk2C = 0;
             ((MatchState *)gMatch)->unk2B = 2;
             Match_RefreshPlace();
             lbl_1_bss_1E138[0] = 2;
@@ -1195,8 +1195,8 @@ void HomeRunState_UpdateAtBat(u8 *self) {
         lbl_1_bss_1E138[0] = 0;
         Match_ReadPauseButton();
     }
-    if (gMatch[0x22] != 0) {
-        gMatch[0x21] = 0;
+    if (((MatchState *)gMatch)->unk22 != 0) {
+        ((MatchState *)gMatch)->unk21 = 0;
         *(s32 *)(self + 0x4C) = 6;
         HomeRunState_SetLevelStep((s32 *)(self + 0x3AA8), 1, 4);
         return;
@@ -1226,14 +1226,14 @@ void HomeRunState_EndTurn(u8 *arg0) {
         } else {
             *(s32 *)(arg0 + 0x44) = 0x28;
         }
-        gMatch[0x24] = 0;
+        ((MatchState *)gMatch)->unk24 = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x40F);
         HomeRunState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 1, 3);
     } else {
         Match_NextBatter();
         ((MatchState *)gMatch)->wind = 0;
         ((MatchState *)gMatch)->windSpeed = 0;
-        gMatch[0x3A] = 0;
+        ((MatchState *)gMatch)->unk3A = 0;
         ((MatchState *)gMatch)->hitDistance = 0.0f;
         ((FieldPlay *)gField)->foul = 0;
         AtBat_SetState(2);
@@ -1269,7 +1269,7 @@ void HomeRunState_StartFieldPlay(u8 *arg0)
     void PlayTask_LaunchPlay(void);
     void HomeRunState_NextStep(void *);
     ((MatchState *)gMatch)->unk3C8 = 4;
-    gMatch[0x3CA] = 0;
+    ((MatchState *)gMatch)->unk3CA = 0;
     PlayTask_LaunchPlay();
     HomeRunState_NextStep(arg0 + 0x3AA8);
 }
@@ -1291,8 +1291,8 @@ u32 __cvt_fp2unsigned(f32);
 void HomeRunState_CountHomeRun(u8 *self) {
     u32 t;
 
-    if (gMatch[0x2C] != 0) {
-        gMatch[0x2C] = 0;
+    if (((MatchState *)gMatch)->unk2C != 0) {
+        ((MatchState *)gMatch)->unk2C = 0;
         if ((s8)(u8)((FieldPlay *)gField)->overFence != 0) {
             if (++*(u16 *)(gAtBat + 0x37C0E) > *(u16 *)(gAtBat + 0x37C0A)) {
                 *(u16 *)(gAtBat + 0x37C0A) = *(u16 *)(gAtBat + 0x37C0E);
@@ -1345,7 +1345,7 @@ void HomeRunState_EndFieldPlay(u8 *self) {
     if (Fade_IsRunning() == 0) {
         lbl_1_bss_1E138[0] = 1;
         PlayTask_Close();
-        gMatch[0x3D7] = 1;
+        ((MatchState *)gMatch)->unk3D7 = 1;
         (*(u8 **)&gAtBat)[0x3756A] = 0;
         Match_RefreshPlace();
         p = Game2FE368();
@@ -1399,8 +1399,8 @@ void HomeRunState_PrepareNextAtBat(u8 *arg0) {
     u8 AtBat_RunPreparation(void);
     void HomeRunState_SetStep(s32 *, s32);
     if (AtBat_RunPreparation() != 0) {
-        if (gMatch[0x61] == 0) {
-            gMatch[0x61] = 2;
+        if (((MatchState *)gMatch)->unk61 == 0) {
+            ((MatchState *)gMatch)->unk61 = 2;
         }
         ((MatchState *)gMatch)->unk2B = 1;
         HomeRunState_SetStep((s32 *)(arg0 + 0x3AA8), 2);
@@ -1484,7 +1484,7 @@ void HomeRunState_WaitEndFade(u8 *arg0)
 {
     void HomeRunState_NextStep(void *);
     if (Fade_IsRunning() == 0) {
-        gMatch[0x3ca] = 0;
+        ((MatchState *)gMatch)->unk3CA = 0;
         lbl_1_bss_1E138[0] = 1;
         *(s32 *)(arg0 + 0x44) = 1;
         HomeRunState_NextStep(arg0 + 0x3aa8);
@@ -1626,12 +1626,12 @@ struct V2FEBD8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 /* Pause of a round of home runs: waits for the choice and lets a switch hitter change sides. */
 extern "C" void HomeRunState_SwitchBatterSide(u8 *self) {
     V2FEBD8 *obj;
-    if (gMatch[0x21] != 0) return;
-    if (gMatch[0x22] == 0) {
+    if (((MatchState *)gMatch)->unk21 != 0) return;
+    if (((MatchState *)gMatch)->unk22 == 0) {
         Match_ResumeFromPause();
         *(s32 *)(self + 0x44) = 0xA;
         HomeRunState_SetStep((s32 *)(self + 0x3AA8), 2);
-    } else if (gMatch[0x24] != 0) {
+    } else if (((MatchState *)gMatch)->unk24 != 0) {
         HomeRunState_SetStep((s32 *)(self + 0x3AA8), 3);
     }
     if ((u8)Player_GetBattingSide((void *)((MatchState *)gMatch)->batter.who) != 2) return;
@@ -1692,7 +1692,7 @@ void HomeRunState_FadeOutPause(u8 *arg0)
 void HomeRunState_WaitPauseFade(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
         ((MatchState *)gMatch)->unk3C8 = 9;
-        gMatch[0x3CA] = 0;
+        ((MatchState *)gMatch)->unk3CA = 0;
         lbl_1_bss_1E138[0] = 1;
         *(s32 *)(arg0 + 0x44) = 1;
         HomeRunState_NextStep(arg0 + 0x3AA8);
@@ -1716,7 +1716,7 @@ void HomeRunState_ClosePauseViews(u8 *arg0) {
 #pragma dont_inline on
 /* Leaves if the player quit; otherwise goes to the chosen screen (home runs). */
 void HomeRunState_ChoosePauseExit(u8 *arg0) {
-    if (gMatch[0x24] == 2) {
+    if (((MatchState *)gMatch)->unk24 == 2) {
         PauseMenu_Close(*(void **)(arg0 + 0x54));
         HomeRunState_SetStep((s32 *)(arg0 + 0x3AA8), 0x10);
     } else {

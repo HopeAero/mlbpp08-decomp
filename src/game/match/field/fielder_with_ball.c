@@ -1212,12 +1212,12 @@ void Fielder_WaitAfterWall(void) {
     s8 r = Fielder_GetOrderedThrow(&ang, &pow);
         if ((s8)r >= 0) {
             s32 dir = ((s32 (*)())Math_GetEighth)(ang);
-            ((u8 *)gField)[0x2AA] = (dir + 0xC - ((FieldFielder *)gCurrentFielder)->dir) & 7;
-            if (((u8 *)gField)[0x2AA] == 4) {
+            ((FieldPlay *)gField)->unk2AA = (dir + 0xC - ((FieldFielder *)gCurrentFielder)->dir) & 7;
+            if (((FieldPlay *)gField)->unk2AA == 4) {
                 ((s32 (*)())Fielder_ThrowToOrderedBase)();
                 ((FieldFielder *)gCurrentFielder)->timer = 0;
             } else if ((s8)r != 0 || ((FieldFielder *)gCurrentFielder)->number >= 7) {
-                if ((((u8 *)gField)[0x2AA] == 5 && !(((FieldFielder *)gCurrentFielder)->flags & 0x20)) || (((u8 *)gField)[0x2AA] == 3 && (((FieldFielder *)gCurrentFielder)->flags & 0x20))) {
+                if ((((FieldPlay *)gField)->unk2AA == 5 && !(((FieldFielder *)gCurrentFielder)->flags & 0x20)) || (((FieldPlay *)gField)->unk2AA == 3 && (((FieldFielder *)gCurrentFielder)->flags & 0x20))) {
                     ((FieldFielder *)gCurrentFielder)->timer >>= 1;
                 }
                 ((FieldPlay *)gField)->askedBase = r;
@@ -1241,7 +1241,7 @@ void Fielder_ThrowAfterStop(void) {
         M2C_FIELD(gField, u8 *, 0x3205) = ((FieldPlay *)gField)->askedBase;
         ((void (*)(void))Fielder_StartThrow)();
         ((FieldPlay *)gField)->thrownTo = ((FieldPlay *)gField)->askedBase;
-        M2C_FIELD(gField, u8 *, 0x2A8) = 1;
+        ((FieldPlay *)gField)->unk2A8 = 1;
     }
 }
 extern void Defense_ChargeWrongThrow(void);
@@ -1672,8 +1672,8 @@ void Defense_ChargeWrongThrow(void) {
 }
 /* The fielder begins a throw: motion, count of throws and possible mistake. */
 void Fielder_StartThrow(void) {
-    ((u8 *)gField)[0x201] = 0;
-    ((u8 *)gCurrentFielder)[0x135] = 0;
+    ((FieldPlay *)gField)->unk201 = 0;
+    ((FieldFielder *)gCurrentFielder)->unk135 = 0;
     ((FieldPlay *)gField)->unk274 = 0xA;
     if ((u16)((FieldFielder *)gCurrentFielder)->troubleTime != 0) {
         ((FieldFielder *)gCurrentFielder)->unk11C = 1;
@@ -1687,7 +1687,7 @@ void Fielder_StartThrow(void) {
     } else {
         ((FieldFielder *)gCurrentFielder)->timer = 0x1E;
     }
-    *(u16 *)((u8 *)gField + 0xC4) |= 1 << ((FieldFielder *)gCurrentFielder)->number;
+    ((FieldPlay *)gField)->unkC4 |= 1 << ((FieldFielder *)gCurrentFielder)->number;
     if (((FieldFielder *)gCurrentFielder)->number < 7 && ((FieldPlay *)gField)->unk2FB6 == 0 && (s8)(u8)((FieldPlay *)gField)->chargedError == 0 && ((FieldPlay *)gField)->foul == 0 && ((FieldPlay *)gField)->unk22 == 0) {
         Defense_ChargeWrongThrow();
     } else {
@@ -1697,7 +1697,7 @@ void Fielder_StartThrow(void) {
         ((FieldPlay *)gField)->throwKind26 = ((FieldPlay *)gField)->throwKind27;
         ((FieldPlay *)gField)->throwKind27 = 0;
     }
-    ((u8 *)gField)[0x2A8] = 0;
+    ((FieldPlay *)gField)->unk2A8 = 0;
     Fielder_ChangeState(7);
 }
 
@@ -1756,7 +1756,7 @@ u8 Fielder_GetOrderedBase(void) {
 /* Gets ready again the dust of the steps of a throw. */
 void Fielder_ResetThrowStepDust(s32 arg0) {
     s32 idx;
-    M2C_FIELD(gField, u8 *, 0x1FE) = ((FieldPlay *)gField)->bounces;
+    ((FieldPlay *)gField)->unk1FE = ((FieldPlay *)gField)->bounces;
     M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x394) = ((FieldPlay *)gField)->fielder[arg0].way;
     M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x393) = 0;
     idx = M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x3E6);

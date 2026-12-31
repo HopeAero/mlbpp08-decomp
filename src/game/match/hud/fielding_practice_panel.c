@@ -538,13 +538,13 @@ extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
     self = (WindPanel934EC *)arg0;
 
     self->runnerBase.vf10(0);
-    if (gMatch[0x21] == 0 && gMatch[0x22] == 0) {
+    if (((MatchState *)gMatch)->unk21 == 0 && ((MatchState *)gMatch)->unk22 == 0) {
         switch (gGameState[0x2B8]) {
         case 3: mask = 0x10; break;
         case 1: mask = 0x10; break;
         case 2: mask = 0x20; break;
         }
-        if (*(u32 *)(gMatch + 0x3E0) & mask) {
+        if (((MatchState *)gMatch)->unk3E0 & mask) {
             self->runnerBase.vf10(1);
             for (i = 0; i < 3; i++) {
                 if (gAtBat[0x37770 + i] != 0) {

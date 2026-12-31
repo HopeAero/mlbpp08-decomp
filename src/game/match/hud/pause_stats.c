@@ -366,10 +366,10 @@ extern "C" void NumberText_SetSymbol(void *, s32);
 void PauseStats_UpdateHidden(void * self_) {
     u8 * self = (u8 *)self_;
     s32 v;
-    if (gMatch[0x22] == 1 && (*(u8 **)gGameState)[0xE] != 2 && gMatch[0x4E] == 0) {
+    if (((MatchState *)gMatch)->unk22 == 1 && (*(u8 **)gGameState)[0xE] != 2 && ((MatchState *)gMatch)->unk4E == 0) {
         ((ABD28C *)(self + 0xB80))->v2(1);
         PauseStats_UpdatePlace(self);
-        if (gMatch[0x25] == 1) {
+        if (((MatchState *)gMatch)->unk25 == 1) {
             if (self[0x35] == 0) {
                 NumberText_SetValue((void *)(*(s32 *)(self + 0x250)), (*(u8 **)(gMatch + 0x20000 - 0x6110))[5] + 1, 1, 0);
                 (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(gMatch + 0x20000 - 0x60F0));
@@ -470,7 +470,7 @@ extern "C" void PauseStats_UpdateShown(void *arg0) {
         self->sliding = 2;
     }
     PauseStats_UpdatePlace(self);
-    if (gMatch[0x22] == 0 || gMatch[0x22] == 2 || (gMatch[0x22] == 1 && gMatch[0x25] == 0)) {
+    if (((MatchState *)gMatch)->unk22 == 0 || ((MatchState *)gMatch)->unk22 == 2 || (((MatchState *)gMatch)->unk22 == 1 && ((MatchState *)gMatch)->unk25 == 0)) {
         self->body.show(0);
         StepState_Set(self->chooser, 0);
     }

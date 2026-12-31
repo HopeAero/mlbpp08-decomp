@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -1069,17 +1070,17 @@ u8 *SuccessMatch_GetPlayChoices(void) {
 /* Gives the runs of the rival team. */
 u8 SuccessMatch_GetRivalScore(void) {
     if (SuccessMatch_IsAtHome() != 0) {
-        return gMatch[0xEDB];
+        return ((MatchState *)gMatch)->teamData[0].runs;
     }
-    return gMatch[0x1777];
+    return ((MatchState *)gMatch)->teamData[1].runs;
 }
 
 /* Gives the runs of the player's team. */
 u8 SuccessMatch_GetOwnScore(void) {
     if (SuccessMatch_IsAtHome() != 0) {
-        return gMatch[0x1777];
+        return ((MatchState *)gMatch)->teamData[1].runs;
     }
-    return gMatch[0xEDB];
+    return ((MatchState *)gMatch)->teamData[0].runs;
 }
 
 extern u8 lbl_1_bss_BA58[];

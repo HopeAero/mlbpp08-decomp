@@ -523,7 +523,7 @@ extern void PitchingPractice_MoveTarget(void);
 /* Runs one frame of pitching practice. */
 void PitchingPractice_Update(void) {
     *(u8 *)((u8 *)gAtBat[0] + 0x37569) = 1;
-    gMatch[0x21] = 1;
+    ((MatchState *)gMatch)->unk21 = 1;
     Input_ReadAtBat();
     gPitchingPracticeStates[*(u8 *)((u8 *)gAtBat[0] + 0x37568)]();
 }
@@ -555,7 +555,7 @@ void PitchingPractice_PrepareThrow(void) {
 
     ((void (*)(void))AtBat_RestoreCamera)();
     AtBat_RefreshForPitch();
-    gMatch[0x6C8] = 0;
+    ((MatchState *)gMatch)->unk6C8 = 0;
     if (AtBatScene_Get()) {
         AtBatScene_GetPlateGroup(AtBatScene_Get());
         PlateGroup_PlacePitcher();
@@ -580,7 +580,7 @@ void PitchingPractice_PrepareThrow(void) {
     *(f32 *)(P727D2C + 0x75FC) = 0.0f;
     *(f32 *)(P727D2C + 0x7C50) = 0.0f;
     *(f32 *)(P727D2C + 0x7C54) = 0.0f;
-    *(u16 *)(gMatch + 0x9E) = Player_GetPitchingForm((void *)(*(s32 *)(gMatch + 0x19FA0)));
+    ((MatchState *)gMatch)->unk9E = Player_GetPitchingForm((void *)(*(s32 *)(gMatch + 0x19FA0)));
     Pitch_SelectHeldSlot();
     AtBat_NextState();
 }
@@ -597,11 +597,11 @@ void PitchingPractice_UpdateReady(void) {
     s8 side;
     u32 f;
 
-    if (Screen_IsFadeOver() && gMatch[0x22] == 0) {
+    if (Screen_IsFadeOver() && ((MatchState *)gMatch)->unk22 == 0) {
         if (1.0f == Fade_GetOpacity()) {
             Screen_StartFadeIn(5);
         } else {
-            gMatch[0x21] = 0;
+            ((MatchState *)gMatch)->unk21 = 0;
             P727EAC[0x79B0]++;
             Pitch_UpdateSelection();
             side = *(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF);
@@ -613,7 +613,7 @@ void PitchingPractice_UpdateReady(void) {
             }
             Hud_ShowPitchHint();
             PitchingPractice_MoveTarget();
-            if (*(u32 *)(gMatch + 0x3E4) & 2) {
+            if (((MatchState *)gMatch)->unk3E4 & 2) {
                 if (P727EAC[0x7770] == 0) {
                     Bases_MoveRunner(0, 1);
                 } else {
@@ -779,7 +779,7 @@ void PitchingPractice_WaitFrames(void) {
 /* Pitching practice in Success: tells the game that the practice is over. */
 void PitchingPractice_Leave(void) {
     if (Match_IsSuccessMode() != 0) {
-        gMatch[0x1A0B4] = 1;
+        ((MatchState *)gMatch)->unk1A0B4 = 1;
     }
 }
 #pragma ppc_iro_level 0

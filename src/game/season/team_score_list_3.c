@@ -1,5 +1,6 @@
 /* Functions from 0x005BE6D0 to 0x005BF4F0 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/season/types.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
@@ -545,10 +546,10 @@ void *Player_GetEnergy(void *arg0) {
 #pragma dont_inline reset
 typedef struct { u8 v0; u8 pad[3]; u16 v4; } Q5BF31C;
 typedef struct { u8 pad0[0xC]; void *p0C; u8 pad1[8]; Q5BF31C *p18; } P5BF31C;
-extern G5BF31C *gMatch;
+extern MatchState *gMatch;
 extern void MatchTeam_LoadFatigue(u8 *);
 extern s32 Player_GetMainPosition(void *);
-static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
+static inline MatchTeam *Get5BF31C(s32 i) { return &gMatch->teamData[i]; }
 void TirednessRules_AddMatchFatigue(void *self) {
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -564,7 +565,7 @@ void TirednessRules_AddMatchFatigue(void *self) {
             for (j = 0; j < 40; j++) {
                 p = MatchTeam_GetPlayer(Get5BF31C(i), j);
                 if ((u8)Player_GetMainPosition(p->p0C) == 1 && p->p18->v4 != 0) {
-                    a[j] = (u8)TirednessRules_CalcMatchFatigue(self, p, j == Get5BF31C(i)->b7D8);
+                    a[j] = (u8)TirednessRules_CalcMatchFatigue(self, p, j == Get5BF31C(i)->pitchersUsed[0]);
                     total += a[j];
                 }
             }

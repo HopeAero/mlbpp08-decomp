@@ -3485,7 +3485,7 @@ void SeasonCheer_CountPlateAppearance(u8 *arg0) {
     u8 kind;
 
     if (arg0[0x4A] == 0) {
-        kind = gMatch[0x3E];
+        kind = ((MatchState *)gMatch)->unk3E;
         if (arg0[0x48] != 0) {
             if (SeasonCheer_IsHomeRun((s32)arg0, kind) != 0) {
                 *(s32 *)(arg0 + 0x14) += 1;
@@ -3536,10 +3536,10 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
     if (fn_1_697B94() == 0) {
         return result;
     }
-    if (*(s32 *)(self + 4) == gMatch[0x1E]) {
+    if (*(s32 *)(self + 4) == ((MatchState *)gMatch)->unk1E) {
         return result;
     }
-    *(s32 *)(self + 4) = gMatch[0x1E];
+    *(s32 *)(self + 4) = ((MatchState *)gMatch)->unk1E;
     self[0x4A] = 0;
     if (((MatchState *)gMatch)->unk3 == 0) {
         if (((MatchState *)gMatch)->bottom == 0) {

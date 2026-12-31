@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/pane.h"
@@ -151,7 +152,7 @@ extern "C" void SuccessStatusPanel_Build(void *arg0) {
     if (p->x38 != 0) {
         p->x5C = SuccessStage_GetScreenLayer(p->x38);
     } else {
-        p->x5C = *(u8 **)(gMatch + 0x1A0AC) + 0x380;
+        p->x5C = ((MatchState *)gMatch)->unk1A0AC + 0x380;
     }
     for (i = 0; i < 9; i++) {
         p->x9C[i] = 0;

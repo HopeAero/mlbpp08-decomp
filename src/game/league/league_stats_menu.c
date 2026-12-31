@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -685,8 +687,6 @@ u8 League_CalcMagicNumber(void) {
     b = ((s32 (*)(void))League_GetTeamCount)();
     return StandingsCalc_CalcMagicNumber(StandingsCalc_Get(), (u8 *)a, b);
 }
-typedef struct { u8 p0[3]; u8 id; u8 p1[0x803 - 4]; u8 wins; u8 p2[0x89c - 0x804]; } Team3A1620;
-typedef struct { u8 p0[0x6d8]; Team3A1620 t[2]; } G3A1620;
 typedef struct { s32 a : 8; u8 type; u8 r[2]; } Ent3A1620;
 typedef struct { s32 a, b; } It3A1620;
 typedef struct { u8 d[0x120]; } Vec3A1620;
@@ -695,10 +695,10 @@ void *TeamIdListIter_GetItem();
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline s32 cnt3A1620(Team3A1620 *ts, Ent3A1620 *p) {
-    Team3A1620 *other;
+static inline s32 cnt3A1620(MatchTeam *ts, Ent3A1620 *p) {
+    MatchTeam *other;
     s32 slot;
-    Team3A1620 *team;
+    MatchTeam *team;
     s32 count;
     s32 mine;
     s32 first;
@@ -707,13 +707,13 @@ static inline s32 cnt3A1620(Team3A1620 *ts, Ent3A1620 *p) {
     for (slot = 0; slot < 2; slot++) {
         team = &ts[slot];
         other = &ts[!slot];
-        mine = team->id;
+        mine = team->seasonTeam;
         
         if (mine == first) {
-            if (team->wins > other->wins) {
+            if (team->runs > other->runs) {
                 count++;
             }
-        } else if (mine == p[1].a && p[1].type != p[2].type && team->wins < other->wins) {
+        } else if (mine == p[1].a && p[1].type != p[2].type && team->runs < other->runs) {
             count++;
         }
     }
@@ -731,21 +731,21 @@ s32 League_GetMatchClincher(void) {
     void *TeamIdList_Destroy(register void *arg0, register int arg1);
     void *TeamIdList_Create(void *arg0);
     s32 LeagueTeam_GetGamesLeft();
-    G3A1620 *g = (G3A1620 *)gMatch;
+    MatchState *g = (MatchState *)gMatch;
     s32 n;
     Ent3A1620 *p;
 
-    if (g->t[0].wins == g->t[1].wins) {
+    if (g->teamData[0].runs == g->teamData[1].runs) {
         return 0x2c;
     }
     if (fn_1_C4044()) {
         if (!LeaguePlayoff_IsFinalMatch()) {
             return 0x2c;
         }
-        if (g->t[0].wins > g->t[1].wins) {
-            return g->t[0].id;
+        if (g->teamData[0].runs > g->teamData[1].runs) {
+            return g->teamData[0].seasonTeam;
         }
-        return g->t[1].id;
+        return g->teamData[1].seasonTeam;
     }
     n = ((s32 (*)(void))League_GetMagicNumber)();
     if (League_IsChampionDecided()) {
@@ -776,7 +776,7 @@ s32 League_GetMatchClincher(void) {
             s32 k;
 
             for (k = 0; k < 2; k++) {
-                if (*(s32 *)TeamIdListIter_GetItem(&it) == ((G3A1620 *)gMatch)->t[k].id) {
+                if (*(s32 *)TeamIdListIter_GetItem(&it) == ((MatchState *)gMatch)->teamData[k].seasonTeam) {
                     n++;
                     break;
                 }
@@ -788,14 +788,14 @@ s32 League_GetMatchClincher(void) {
             return 0x2c;
         }
         if ((u32)((s32 (*)())TeamIdList_GetCount)(&v) == 2 && n == 2) {
-            if (!(((s32 (*)(s32))LeagueTeam_GetGamesLeft)(g->t[0].id) == 1 && ((s32 (*)(s32))LeagueTeam_GetGamesLeft)(g->t[1].id) == 1)) {
+            if (!(((s32 (*)(s32))LeagueTeam_GetGamesLeft)(g->teamData[0].seasonTeam) == 1 && ((s32 (*)(s32))LeagueTeam_GetGamesLeft)(g->teamData[1].seasonTeam) == 1)) {
                 TeamIdList_Destroy(&v, -1);
                 return 0x2c;
             }
-            if (g->t[0].wins > g->t[1].wins) {
-                r = g->t[0].id;
+            if (g->teamData[0].runs > g->teamData[1].runs) {
+                r = g->teamData[0].seasonTeam;
             } else {
-                r = g->t[1].id;
+                r = g->teamData[1].seasonTeam;
             }
             TeamIdList_Destroy(&v, -1);
             return r;
@@ -803,7 +803,7 @@ s32 League_GetMatchClincher(void) {
         TeamIdList_Destroy(&v, -1);
         return 0x2c;
     } else {
-        s32 count = cnt3A1620((Team3A1620 *)((u8 *)gMatch + 0x6d8), p);
+        s32 count = cnt3A1620((MatchTeam *)((u8 *)gMatch + 0x6d8), p);
 
         if (n - count <= 0) {
             return StandingsRow_GetTeam(p);

@@ -247,8 +247,8 @@ void Defense_UpdateFielders(void) {
         *(s32 *)&gFielderProbe[6] = 0;
         ((FieldPlay *)gField)->now = i;
         gCurrentFielder = (u8 *)gField + i * 0x150 + 0x2B0;
-        if (M2C_FIELD(gCurrentFielder, u8 *, 0x134) != 0) {
-            M2C_FIELD(gCurrentFielder, u8 *, 0x134) -= 1;
+        if (((FieldFielder *)gCurrentFielder)->unk134 != 0) {
+            ((FieldFielder *)gCurrentFielder)->unk134 -= 1;
         }
         ((FieldFielder *)gCurrentFielder)->lastReach = ((FieldFielder *)gCurrentFielder)->reach;
         ((FieldFielder *)gCurrentFielder)->reach =
@@ -261,7 +261,7 @@ void Defense_UpdateFielders(void) {
                         ((MatchState *)gMatch)->fallX, ((MatchState *)gMatch)->fallZ);
         ((FieldFielder *)gCurrentFielder)->motionFrame = Play_GetFielderFrame();
         M2C_FIELD(gCurrentFielder, s32 *, 0x90) = Fielder_GetMotion(((FieldPlay *)gField)->now);
-        M2C_FIELD(gCurrentFielder, s32 *, 0x94) = Fielder_GetLegsMotion(((FieldPlay *)gField)->now);
+        ((FieldFielder *)gCurrentFielder)->unk94 = Fielder_GetLegsMotion(((FieldPlay *)gField)->now);
         Fielder_MarkRunMotions(((FieldPlay *)gField)->now);
         ((FieldFielder *)gCurrentFielder)->reachPoint = Fielder_FindReachPoint(((FieldPlay *)gField)->now);
         Fielder_UpdateReachSide(((FieldPlay *)gField)->now);
@@ -973,17 +973,17 @@ void Fielder_PlayMissMotion(void) {
     case 2:
         switch (r) {
         default:
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
             Fielder_PlayGloveUpMotion(((FieldPlay *)gField)->now);
             break;
         case 6:
         case 7:
-            M2C_FIELD(gField, u8 *, 0x115) = 1;
+            ((FieldPlay *)gField)->unk115 = 1;
             Fielder_PlayHighMissArmSideMotion(((FieldPlay *)gField)->now);
             break;
         case 1:
         case 2:
-            M2C_FIELD(gField, u8 *, 0x115) = 2;
+            ((FieldPlay *)gField)->unk115 = 2;
             Fielder_PlayHighMissGloveSideMotion(((FieldPlay *)gField)->now);
             break;
         }
@@ -991,17 +991,17 @@ void Fielder_PlayMissMotion(void) {
     case 1:
         switch (r) {
         default:
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
             Fielder_PlayMidMissMotion(((FieldPlay *)gField)->now);
             break;
         case 6:
         case 7:
-            M2C_FIELD(gField, u8 *, 0x115) = 1;
+            ((FieldPlay *)gField)->unk115 = 1;
             Fielder_PlayMidMissArmSideMotion(((FieldPlay *)gField)->now);
             break;
         case 1:
         case 2:
-            M2C_FIELD(gField, u8 *, 0x115) = 2;
+            ((FieldPlay *)gField)->unk115 = 2;
             Fielder_PlayMidMissGloveSideMotion(((FieldPlay *)gField)->now);
             break;
         }
@@ -1009,17 +1009,17 @@ void Fielder_PlayMissMotion(void) {
     default:
         switch (r) {
         default:
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
             Fielder_PlayLowMissMotion(((FieldPlay *)gField)->now);
             break;
         case 6:
         case 7:
-            M2C_FIELD(gField, u8 *, 0x115) = 1;
+            ((FieldPlay *)gField)->unk115 = 1;
             Fielder_PlayLowMissArmSideMotion(((FieldPlay *)gField)->now);
             break;
         case 1:
         case 2:
-            M2C_FIELD(gField, u8 *, 0x115) = 2;
+            ((FieldPlay *)gField)->unk115 = 2;
             Fielder_PlayLowMissGloveSideMotion(((FieldPlay *)gField)->now);
             break;
         }
@@ -1160,7 +1160,7 @@ void Fielder_GetHitByBall(void) {
     Fielder_WatchBall();
     Fielder_PlayCatchSound();
     M2C_FIELD(gCurrentFielder, s16 *, 0x48) = 0x22;
-    if (M2C_FIELD(M2C_FIELD(gCurrentFielder, u8 **, 0x8), u8 *, 0) != 0) {
+    if (M2C_FIELD(((FieldFielder *)gCurrentFielder)->unk8, u8 *, 0) != 0) {
         Fielder_ShowHurtMark(((FieldPlay *)gField)->now);
     } else {
         Fielder_ShowTroubleMark(((FieldPlay *)gField)->now);
@@ -1761,7 +1761,7 @@ void Fielder_FinishCatchMotion(void) {
         if (((FieldPlay *)gField)->unk22 != 0
             && (u8)(((FieldFielder *)gCurrentFielder)->dir + 0xFD) <= 2
             && ((FieldFielder *)gCurrentFielder)->number != 2) {
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
         }
         Fielder_PlayAimedCatchMotion(((FieldPlay *)gField)->now);
     }
@@ -1775,28 +1775,28 @@ void Fielder_PlayHighCatch(void) {
     } else if (((FieldPlay *)gField)->unk22 != 0
                && (u8)(((FieldFielder *)gCurrentFielder)->dir + 0xFD) <= 2
                && ((FieldFielder *)gCurrentFielder)->number != 2) {
-        M2C_FIELD(gField, u8 *, 0x115) = 0;
+        ((FieldPlay *)gField)->unk115 = 0;
         Fielder_PlayOverShoulderCatch(((FieldPlay *)gField)->now);
     } else {
         switch (Fielder_GetCatchSide()) {
         default:
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
             Fielder_PlayHighCatchMotion(((FieldPlay *)gField)->now);
             break;
         case 3:
         case 4:
         case 5:
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
             Fielder_PlayHighCatchMotion(((FieldPlay *)gField)->now);
             break;
         case 1:
         case 2:
-            M2C_FIELD(gField, u8 *, 0x115) = 2;
+            ((FieldPlay *)gField)->unk115 = 2;
             Fielder_PlayHighCatchGloveSideMotion(((FieldPlay *)gField)->now);
             break;
         case 6:
         case 7:
-            M2C_FIELD(gField, u8 *, 0x115) = 1;
+            ((FieldPlay *)gField)->unk115 = 1;
             Fielder_PlayHighCatchArmSideMotion(((FieldPlay *)gField)->now);
             break;
         }
@@ -1810,28 +1810,28 @@ void Fielder_PlayChestCatch(void) {
     } else if (((FieldPlay *)gField)->unk22 != 0
                && (u8)(((FieldFielder *)gCurrentFielder)->dir + 0xFD) <= 2
                && ((FieldFielder *)gCurrentFielder)->number != 2) {
-        M2C_FIELD(gField, u8 *, 0x115) = 0;
+        ((FieldPlay *)gField)->unk115 = 0;
         Fielder_PlayOverShoulderCatch(((FieldPlay *)gField)->now);
     } else {
         switch (Fielder_GetCatchSide()) {
         default:
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
             Fielder_PlayChestCatchMotion(((FieldPlay *)gField)->now);
             break;
         case 3:
         case 4:
         case 5:
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
             Fielder_PlayChestCatchMotion(((FieldPlay *)gField)->now);
             break;
         case 1:
         case 2:
-            M2C_FIELD(gField, u8 *, 0x115) = 2;
+            ((FieldPlay *)gField)->unk115 = 2;
             Fielder_PlayChestCatchGloveSideMotion(((FieldPlay *)gField)->now);
             break;
         case 6:
         case 7:
-            M2C_FIELD(gField, u8 *, 0x115) = 1;
+            ((FieldPlay *)gField)->unk115 = 1;
             Fielder_PlayChestCatchArmSideMotion(((FieldPlay *)gField)->now);
             break;
         }
@@ -1842,7 +1842,7 @@ extern void CommentaryTask_CallFlyOut(void *);
 /* A ball is caught in the air: the batter is out and the runners must go back. */
 void Play_CatchFlyOut(void) {
     if (((FieldPlay *)gField)->foul != 0) {
-        M2C_FIELD(gField, u8 *, 0x105) = 1;
+        ((FieldPlay *)gField)->unk105 = 1;
     }
     ((FieldPlay *)gField)->foul = 0;
     ((FieldPlay *)gField)->throwTarget = -1;
@@ -1855,7 +1855,7 @@ void Play_CatchFlyOut(void) {
     }
     Runner_SetBatterOut();
     Bases_SendRunnersBack();
-    if (((FieldPlay *)gField)->firstHolder < 7 || M2C_FIELD(gField, u8 *, 0x105) != 0) {
+    if (((FieldPlay *)gField)->firstHolder < 7 || ((FieldPlay *)gField)->unk105 != 0) {
         if (((MatchState *)gMatch)->bottom != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x20BA);
         } else {
@@ -1888,17 +1888,17 @@ void Fielder_PlayLowCatch(void) {
     } else {
         switch (r) {
         default:
-            M2C_FIELD(gField, u8 *, 0x115) = 0;
+            ((FieldPlay *)gField)->unk115 = 0;
             Fielder_PlayLowCatchMotion(((FieldPlay *)gField)->now);
             break;
         case 1:
         case 2:
-            M2C_FIELD(gField, u8 *, 0x115) = 2;
+            ((FieldPlay *)gField)->unk115 = 2;
             Fielder_PlayLowCatchGloveSideMotion(((FieldPlay *)gField)->now);
             break;
         case 6:
         case 7:
-            M2C_FIELD(gField, u8 *, 0x115) = 1;
+            ((FieldPlay *)gField)->unk115 = 1;
             Fielder_PlayLowCatchArmSideMotion(((FieldPlay *)gField)->now);
             break;
         }
@@ -2327,7 +2327,7 @@ void Fielder_AnnounceGreatCatch(u32 arg0) {
             if (((FieldFielder *)gCurrentFielder)->number < 7 && ((FieldPlay *)gField)->bases == 1) {
                 ((FieldPlay *)gField)->unkF5 = ((FieldFielder *)gCurrentFielder)->number;
             }
-        } else if (!(((FieldFielder *)gCurrentFielder)->flags & 1) && M2C_FIELD(gField, f32 *, 0x108) < 8.5f) {
+        } else if (!(((FieldFielder *)gCurrentFielder)->flags & 1) && ((FieldPlay *)gField)->unk108 < 8.5f) {
             Fielder_NoteGreatPlayInning(((FieldPlay *)gField)->now);
         }
     }
@@ -2373,7 +2373,7 @@ void Fielder_CatchOnWall(void) {
                 CommentaryTask_Get();
                 CommentaryTask_CallBobbledBall();
             }
-            if (M2C_FIELD(gField, f32 *, 0x108) >= 8.5f) {
+            if (((FieldPlay *)gField)->unk108 >= 8.5f) {
                 M2C_FIELD(gField, u8 *, 0x44) = 2;
                 ((FieldPlay *)gField)->chargedBy = ((FieldPlay *)gField)->now;
                 ((FieldPlay *)gField)->chargedNumber = ((FieldPlay *)gField)->now + 1;
@@ -2411,7 +2411,7 @@ void Fielder_CatchOffWallLeap(void) {
                 CommentaryTask_Get();
                 CommentaryTask_CallBobbledBall();
             }
-            if (M2C_FIELD(gField, f32 *, 0x108) >= 8.5f) {
+            if (((FieldPlay *)gField)->unk108 >= 8.5f) {
                 M2C_FIELD(gField, u8 *, 0x44) = 2;
                 ((FieldPlay *)gField)->chargedBy = ((FieldPlay *)gField)->now;
                 ((FieldPlay *)gField)->chargedNumber = ((FieldPlay *)gField)->now + 1;
@@ -2648,7 +2648,7 @@ void Play_JudgeFairOrFoul(void) {
         if (((FieldPlay *)gField)->bounces != 0) {
             Play_CallFoul();
         } else {
-            M2C_FIELD(gField, u8 *, 0x105) = 1;
+            ((FieldPlay *)gField)->unk105 = 1;
         }
     } else {
         *(s16 *)(p + 0x6) = -0x7FFF;
@@ -3012,7 +3012,7 @@ void Fielder_InitForPlay(u8 i) {
 
     MAN_357064(i) = &MEN_357064(i);
     PLAY_352254->fielder[i].player = MEN_357064(i).player;
-    *(void **)&PLAY_352254->fielder[i].pad8 = MEN_357064(i).unk10;
+    *(void **)&PLAY_352254->fielder[i].unk8 = MEN_357064(i).unk10;
     PLAY_352254->fielder[i].flags = 0;
     PLAY_352254->fielder[i].unk88 = 1;
     if (Player_GetThrowingHand(PLAY_352254->fielder[i].player)) {
@@ -3296,7 +3296,7 @@ void Fielder_KnockDownDropBall(void) {
         CommentaryTask_CallCollisionDrop(owner);
     }
     Fielder_RollInjury(((FieldPlay *)gField)->now, 0xA);
-    if (*M2C_FIELD(gCurrentFielder, u8 **, 0x8) != 0) {
+    if (*((FieldFielder *)gCurrentFielder)->unk8 != 0) {
         Fielder_ShowHurtMark(((FieldPlay *)gField)->now);
     } else {
         Fielder_ShowTroubleMark(((FieldPlay *)gField)->now);
@@ -3337,7 +3337,7 @@ void Fielder_KnockDownHoldBall(void) {
         CommentaryTask_CallUnforcedOut(owner);
     }
     Fielder_RollInjury(((FieldPlay *)gField)->now, 0xA);
-    if (*M2C_FIELD(gCurrentFielder, u8 **, 0x8) != 0) {
+    if (*((FieldFielder *)gCurrentFielder)->unk8 != 0) {
         Fielder_ShowHurtMark(((FieldPlay *)gField)->now);
     } else {
         Fielder_ShowTroubleMark(((FieldPlay *)gField)->now);
@@ -3426,7 +3426,7 @@ s32 Fielder_TagNearbyRunners(void) {
     u8 result;
 
     ((FieldPlay *)gField)->unkAE = -1;
-    M2C_FIELD(gField, s8 *, 0xAD) = -1;
+    ((FieldPlay *)gField)->unkAD = -1;
     if (((FieldPlay *)gField)->foul != 0 || ((FieldPlay *)gField)->inningOver != 0) {
         return 0;
     }
@@ -3488,7 +3488,7 @@ u8 Fielder_TryTagMidMotion(u8 idx)
     }
     if (M2C_FIELD((u8 *)gField + idx * 0xAC, s8 *, 0x2260) == 0) {
         ((FieldPlay *)gField)->unkAE = -1;
-        M2C_FIELD(gField, s8 *, 0xAD) = -1;
+        ((FieldPlay *)gField)->unkAD = -1;
         kind = M2C_FIELD((u8 *)gField + idx * 0xAC, u8 *, 0x2230);
         if (kind == 4 || kind == 6 || kind == 8) {
             Umpire_CallTaggedRunnerSafe(idx);
@@ -3496,7 +3496,7 @@ u8 Fielder_TryTagMidMotion(u8 idx)
         }
     } else {
         ((FieldPlay *)gField)->unkAE = -1;
-        M2C_FIELD(gField, s8 *, 0xAD) = -1;
+        ((FieldPlay *)gField)->unkAD = -1;
     }
     Fielder_TagOutMidMotion(idx);
     return 5;
@@ -3509,7 +3509,7 @@ s32 Fielder_TagRunnersMidMotion(void)
     u8 result;
 
     ((FieldPlay *)gField)->unkAE = -1;
-    M2C_FIELD(gField, s8 *, 0xAD) = -1;
+    ((FieldPlay *)gField)->unkAD = -1;
     if (((FieldPlay *)gField)->foul != 0 || ((FieldPlay *)gField)->inningOver != 0) {
         return 0;
     }
@@ -3616,7 +3616,7 @@ u8 Fielder_TryTagRunner(u8 idx) {
     if (!Fielder_CanTagRunner(idx)) {
         if ((u16)(diff + 0x16) <= 0x2C) {
             ((FieldPlay *)gField)->unkAE = -1;
-            M2C_FIELD(gField, s8 *, 0xAD) = -1;
+            ((FieldPlay *)gField)->unkAD = -1;
         }
         return 0;
     }
@@ -3651,7 +3651,7 @@ u8 Fielder_TryTagRunner(u8 idx) {
             return 0;
         }
         ((FieldPlay *)gField)->unkAE = -1;
-        M2C_FIELD(gField, s8 *, 0xAD) = -1;
+        ((FieldPlay *)gField)->unkAD = -1;
         kind = ((FieldPlay *)gField)->runner[idx].state;
         if (kind == 4 || kind == 6 || kind == 8) {
             Fielder_TagSafeRunner(idx);
@@ -3662,7 +3662,7 @@ u8 Fielder_TryTagRunner(u8 idx) {
             return 0;
         }
         ((FieldPlay *)gField)->unkAE = -1;
-        M2C_FIELD(gField, s8 *, 0xAD) = -1;
+        ((FieldPlay *)gField)->unkAD = -1;
     }
     Fielder_TagOutRunner(idx);
     return 5;
@@ -3909,13 +3909,13 @@ void Fielder_InitFacing(u8 arg0) {
 
 /* A short wait before the throw (a state nobody seems to use). */
 void Fielder_UpdateThrowDelay(void) {
-    gThrowDelayFuncs[M2C_FIELD(gCurrentFielder, u16 *, 0xA8)]();
+    gThrowDelayFuncs[((FieldFielder *)gCurrentFielder)->unkA8]();
 }
 
 /* Starts the short wait before the throw. */
 void Fielder_StartThrowDelay(void) {
     M2C_FIELD(gCurrentFielder, s16 *, 0xA4) = 2;
-    M2C_FIELD(gCurrentFielder, u16 *, 0xA8)++;
+    ((FieldFielder *)gCurrentFielder)->unkA8++;
 }
 
 /* Counts the short wait and then starts the throw. */

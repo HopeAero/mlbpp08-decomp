@@ -164,13 +164,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -2159,7 +2159,7 @@ void SuccessMatchState_RecreateField(u8 *arg0) {
         CommentaryTask_StartConditions(CommentaryTask_Get());
     }
     MatchState_ResetForReturn(arg0);
-    *(u8 *)(gMatch + 0x9B) = 2;
+    ((MatchState *)gMatch)->unk9B = 2;
     SuccessMatchState_NextStep(arg0 + 0x3AC4);
     Sound_FadeOutMusic(Engine_GetSound(), 0x408);
     LoadingSign_Show(1);

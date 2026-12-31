@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "engine/file/surf_builder.h"
@@ -1238,7 +1239,7 @@ void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 arg2, s32 arg3
     *(f32 *)(arg0 + 0x23C) = y;
     arg0[0x24C] = arg8;
     if (parent == 0) {
-        Screen_AttachNode(arg0 + 0x40, (void *)((*(u8 **)(gMatch + 0x1A0AC) + 0x380)));
+        Screen_AttachNode(arg0 + 0x40, (void *)((((MatchState *)gMatch)->unk1A0AC + 0x380)));
     } else {
         Screen_AttachNode(arg0 + 0x40, (void *)parent);
     }
@@ -1274,7 +1275,7 @@ void *BlinkPicture_CreateFromLayouts(u8 *arg0, void *parent, s32 arg2, s32 arg3,
     *(f32 *)(arg0 + 0x23C) = y;
     arg0[0x24C] = arg8;
     if (parent == 0) {
-        Screen_AttachNode(arg0 + 0x40, (void *)((*(u8 **)(gMatch + 0x1A0AC) + 0x380)));
+        Screen_AttachNode(arg0 + 0x40, (void *)((((MatchState *)gMatch)->unk1A0AC + 0x380)));
     } else {
         Screen_AttachNode(arg0 + 0x40, (void *)parent);
     }

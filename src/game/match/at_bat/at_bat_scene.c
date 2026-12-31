@@ -1150,7 +1150,7 @@ void AtBatScene_Update(u8 *arg0) {
         if (CallPad74B81C_v18(pad, 7)) buttons |= 0x80;
     }
     if (!arg0[0x5E]) {
-        if (gMatch[0x3B3]) {
+        if (((MatchState *)gMatch)->unk3B3) {
             Replay_Get();
             Replay_CloseSign();
             arg0[0x5E] = 1;
@@ -1173,7 +1173,7 @@ void AtBatScene_Update(u8 *arg0) {
         MilestonePanel_Refresh(*(void **)(arg0 + 0x130));
     }
 
-    if (gMatch[0x22]) {
+    if (((MatchState *)gMatch)->unk22) {
         if (!*(s32 *)(arg0 + 0x138) && !*(s32 *)(arg0 + 0x23EEC) &&
             gGameState[0xE] != 2 && gGameState[0x2B8] && gGameState[0x2B9] &&
             !Practice_IsBaserunning() && !Practice_IsPitching() && !Practice_IsFielding() &&
@@ -1582,7 +1582,7 @@ void AtBatScene_HideByMode(void *arg0) {
                             Call17B4B0_v10((void *)PlateGroup_GetUmpire(self->m1B10), 0);
                         }
                         Call17B4B0_v10(self->m48, 1);
-                        if (gMatch[0x22] == 0) {
+                        if (((MatchState *)gMatch)->unk22 == 0) {
                             if (self->m158 != 0) {
                                 fn_1_BA4C4(self->m158, 1);
                             }
@@ -1592,7 +1592,7 @@ void AtBatScene_HideByMode(void *arg0) {
             }
             break;
         case 4:
-            if (gMatch[0x1A0B0] == 0) {
+            if (((MatchState *)gMatch)->unk1A0B0 == 0) {
                 if (*(u16 *)(set + 0x138) == 0) {
                     if (((u8 *)gAtBat[0])[0x375D8] == 1) {
                         if (PlateGroup_GetCatcher(self->m1B10) != 0) {
@@ -2462,7 +2462,7 @@ void AtBatScene_UpdateRunnerMotion(void *arg0, u8 index) {
         case 0x296:
         case 0x297:
             if (Anim_IsAtEnd(fn_1_B9BD0(model), 0, 2) == 0) {
-                if (gMatch[0x22] == 0) {
+                if (((MatchState *)gMatch)->unk22 == 0) {
                     if ((u32)motion == 0x296) {
                         Anim_Advance(fn_1_B9BD0(model), 0, 0, 2, 0.5f);
                     } else {
@@ -2904,7 +2904,7 @@ extern "C" void AtBatScene_RefreshPitcherPanel(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0x124);
     if (!p)
         return;
-    return PitcherPanel_SetData(p, gMatch[0x19F9B], 0, 0, -1, -1,
+    return PitcherPanel_SetData(p, ((MatchState *)gMatch)->fielder[0].unk3, 0, 0, -1, -1,
                    *((u8 *)gAtBat[0] + 0x375D8), 6);
 }
 #pragma cplusplus reset
@@ -2921,7 +2921,7 @@ void AtBatScene_RefreshBatterPanel(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0x120);
     if (p != NULL) {
         BatterPanel_SetData(p, ((MatchState *)gMatch)->leftBatter, (*lbl_1_bss_12068)[5], -1, -1, -1,
-                   gMatch[0x19F0B], 0xFF, 0, 0, *((u8 *)gAtBat[0] + 0x375D8), 6);
+                   ((MatchState *)gMatch)->batter.unk3, 0xFF, 0, 0, *((u8 *)gAtBat[0] + 0x375D8), 6);
     }
 }
 
@@ -4015,7 +4015,7 @@ void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
     if (open != 0) {
         noData = 0;
         kind = 0;
-        if (((MatchState *)gMatch)->strikes || ((MatchState *)gMatch)->balls || gMatch[0x99]) {
+        if (((MatchState *)gMatch)->strikes || ((MatchState *)gMatch)->balls || ((MatchState *)gMatch)->unk99) {
             return;
         }
         if (((u8 *)gAtBat[0])[0x37BB8] || ((u8 *)gAtBat[0])[0x37BE0]) {
@@ -4025,10 +4025,10 @@ void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
                 kind = 3;
             }
         }
-        if ((*(u8 **)(gMatch + 0x19F18))[6] == 0) {
+        if ((((MatchState *)gMatch)->batter.unk10)[6] == 0) {
             noData = 1;
         }
-        if (Player_GetOrigin((void *)((MatchState *)gMatch)->batter.who) == 8 && (*(u8 **)(gMatch + 0x19F18))[6] == 0) {
+        if (Player_GetOrigin((void *)((MatchState *)gMatch)->batter.who) == 8 && (((MatchState *)gMatch)->batter.unk10)[6] == 0) {
             noData = 1;
         }
         if (noData && kind == 0) {
@@ -4078,7 +4078,7 @@ void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
         Camera_SetChanged(*(void **)(self + 0x170), 1);
         Draw_75267C(*(void **)(self + 0x170));
         AtBatScene_UseCamera(self);
-        gMatch[0x99] = 1;
+        ((MatchState *)gMatch)->unk99 = 1;
         if (kind == 2) {
             fn_1_2AD784((u8 *)Ballpark_GetStadium(), 0);
             Model_SetShadowMode(PlateGroup_GetBatter(self + 0x1B10), 2);

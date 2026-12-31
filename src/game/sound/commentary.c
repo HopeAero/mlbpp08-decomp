@@ -1616,7 +1616,7 @@ s32 fn_1_18A4B8(void) {
 }
 
 u32 fn_1_18A534(void) {
-    return gMatch[1];
+    return ((MatchState *)gMatch)->unk1;
 }
 
 s32 fn_1_18A544(void) {
@@ -1947,13 +1947,13 @@ s32 fn_1_18B35C(void) {
     return ret;
 }
 
-s32 fn_1_18B3A4(void) { return gMatch[0x54] != 0xFF; }
+s32 fn_1_18B3A4(void) { return ((MatchState *)gMatch)->unk54 != 0xFF; }
 
 u16 fn_1_18B3C4(void) {
     u16 ret = 0;
     if (Commentary_GetWinningTeam() != 0) {
-        if (gMatch[0x54] != 0xFF) {
-            ret = *(u16 *)((u8 *)Commentary_GetWinningTeam() + gMatch[0x54] * 0x2C + 0xF8);
+        if (((MatchState *)gMatch)->unk54 != 0xFF) {
+            ret = *(u16 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->unk54 * 0x2C + 0xF8);
         }
     }
     return ret;
@@ -2510,8 +2510,8 @@ u16 fn_1_18CBB4(void) {
     extern u8 *gMatch;
     u16 ret = 0;
     if (Commentary_GetLosingTeam() != 0) {
-        if (gMatch[0x53] != 0xFF) {
-            ret = *(u16 *)((u8 *)Commentary_GetLosingTeam() + gMatch[0x53] * 0x2C + 0xF8);
+        if (((MatchState *)gMatch)->unk53 != 0xFF) {
+            ret = *(u16 *)((u8 *)Commentary_GetLosingTeam() + ((MatchState *)gMatch)->unk53 * 0x2C + 0xF8);
         }
     }
     return ret;
@@ -2533,8 +2533,8 @@ u16 fn_1_18CC88(void) {
     extern u8 *gMatch;
     u16 ret = 0;
     if (Commentary_GetWinningTeam() != 0) {
-        if (gMatch[0x52] != 0xFF) {
-            ret = *(u16 *)((u8 *)Commentary_GetWinningTeam() + gMatch[0x52] * 0x2C + 0xF8);
+        if (((MatchState *)gMatch)->unk52 != 0xFF) {
+            ret = *(u16 *)((u8 *)Commentary_GetWinningTeam() + ((MatchState *)gMatch)->unk52 * 0x2C + 0xF8);
         }
     }
     return ret;
@@ -2869,7 +2869,7 @@ s32 fn_1_18D798(void) {
 
 s32 fn_1_18D7D4(void) {
     extern u8 *gMatch;
-    return gMatch[0x1A088] == 1;
+    return ((MatchState *)gMatch)->unk1A088 == 1;
 }
 
 s32 fn_1_18D7F4(u8 *arg0, u32 arg1) {
@@ -5157,7 +5157,7 @@ int fn_1_191B24(void) {
     return ret;
 }
 
-s32 fn_1_191B64(void) { return gMatch[0x1A088] == 0; }
+s32 fn_1_191B64(void) { return ((MatchState *)gMatch)->unk1A088 == 0; }
 
 s32 fn_1_191B80(void) { return ((FieldPlay *)gField)->groundRuleDouble == 1; }
 
@@ -5288,7 +5288,7 @@ s32 fn_1_19204C(void) {
 
 s32 fn_1_192090(void) {
     s32 ret = 1;
-    if (gMatch[0x19F0B] > 1) {
+    if (((MatchState *)gMatch)->batter.unk3 > 1) {
         ret = 0;
     }
     return ret;
@@ -5444,7 +5444,7 @@ u32 fn_1_19263C(u32 arg0) {
 u8 fn_1_192698(s32 arg0) { return gMatch[arg0 + 0x43]; }
 
 s32 fn_1_1926AC(void) {
-    return gMatch[0x22] != 0;
+    return ((MatchState *)gMatch)->unk22 != 0;
 }
 
 u8 fn_1_1926C8(void *p) {
@@ -6144,7 +6144,7 @@ u16 fn_1_19478C(u32 arg0) {
 }
 
 u32 fn_1_1947B4(void) {
-    return gMatch[0x1E];
+    return ((MatchState *)gMatch)->unk1E;
 }
 
 u8 fn_1_1947C4(s32 arg0) {
@@ -6205,7 +6205,7 @@ u8 fn_1_194950(void) {
 }
 
 s16 fn_1_194960(void) {
-    return *(s16 *)((u8 *)gField + 0x58);
+    return (s16)((FieldPlay *)gField)->unk58;
 }
 
 u8 fn_1_194970(u32 arg0, u32 arg1) {
@@ -6225,7 +6225,7 @@ int fn_1_1949B0(void) {
 }
 
 u8 fn_1_1949F0(void) {
-    return gMatch[0x1D];
+    return ((MatchState *)gMatch)->unk1D;
 }
 
 u8 fn_1_194A00(void) {
@@ -6263,19 +6263,19 @@ u8 fn_1_194AA4(void) {
 
 u8 fn_1_194AE4(void) {
     extern u8 *gMatch;
-    return gMatch[0x1A078];
+    return ((MatchState *)gMatch)->unk1A078;
 }
 
 u8 fn_1_194AF8(void) {
     extern u8 *gMatch;
-    return gMatch[0x1A079];
+    return ((MatchState *)gMatch)->unk1A079;
 }
 
-u8 fn_1_194B0C(void) { return gMatch[0x1A07A]; }
+u8 fn_1_194B0C(void) { return ((MatchState *)gMatch)->unk1A07A; }
 
 extern u32 fn_1_192414(void *);
 u8 fn_1_194B20(void) {
-    return gMatch[0x1A08A];
+    return ((MatchState *)gMatch)->unk1A08A;
 }
 
 int fn_1_194B34(void);
@@ -6329,9 +6329,9 @@ u8 fn_1_194C9C(void) {
     return gAtBat[0x38648 + fn_1_18A72C()];
 }
 
-u16 fn_1_194CD0(void) { return *(u16 *)(gMatch + 0x90); }
+u16 fn_1_194CD0(void) { return ((MatchState *)gMatch)->unk90; }
 
-u16 fn_1_194CE0(void) { return *(u16 *)(gMatch + 0x92); }
+u16 fn_1_194CE0(void) { return ((MatchState *)gMatch)->unk92; }
 
 u32 fn_1_194CF0(void) {
     if (fn_1_18B118() != 0) {

@@ -893,7 +893,7 @@ void AtBat_NotifyPitcherOfResult(void) {
                 u8 *g = gMatch;
                 u8 *h = g + 0x20000;
                 if ((*(u8 **)(h - 0x6110) + g[0])[0x806] == 0 || (*(u8 **)(h - 0x60fc))[0xb] == 0) {
-                    if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= gMatch[1]) {
+                    if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
                         AtBat_NotifyPitcher((void *)0x16);
                     } else {
                         AtBat_NotifyPitcher((void *)0xa);

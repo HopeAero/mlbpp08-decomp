@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/stadium/types.h"
@@ -419,7 +420,7 @@ void fn_1_705B84(void *arg0) {
 /* Tells whether the home run just hit gets the show of Citizens Bank Park (Philadelphia): the big bell that
    swings. */
 s32 CitizensBankPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch[0xF] == 0x12) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0x12) {
         return 4;
     }
     return 0;
@@ -467,11 +468,11 @@ void CitizensBankPark_StartHomeRunCamera(void *arg0) {
         v[2] = -1542.2089f;
         v[3] = 1.0f;
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0x122;
-        M2C_FIELD(gField, f32 *, 0x60) = v[0] / 10.26739f;
-        M2C_FIELD(gField, f32 *, 0x64) = v[2] / 10.26739f;
-        M2C_FIELD(gField, f32 *, 0x68) = v[1] / 10.26739f;
+        ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
+        ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
+        ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
         k = 15.5f;
-        M2C_FIELD(gField, f32 *, 0x6C) = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
+        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_166B4C;
     } else {
         PlayCamera_StartHomeRunTrot((u8 *)arg0 + 0x40);
@@ -503,7 +504,7 @@ extern "C" void CitizensBankPark_UpdateHomeRunCamera(void *arg0) {
             static const CamTarget target(388.26208f, 320.76031f, -1542.2089f, 1.0f);
             cam()->x = target.x / 10.26739f; cam()->z = target.z / 10.26739f; cam()->y = target.y / 10.26739f;
             k = 15.5f;
-            M2C_FIELD(gField, f32 *, 0x6C) = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
+            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
             PlayCamera_StartHomeRunThirdBase((u8 *)arg0 + 0x40);
         }

@@ -556,7 +556,7 @@ void FieldingPractice_PrepareHit(void) {
     ((MatchState *)gMatch)->strikes = 0;
     ((MatchState *)gMatch)->balls = 0;
     ((MatchState *)gMatch)->outs = 0;
-    *(u16 *)(gMatch + 0x9E) = Player_GetPitchingForm(*(s32 *)(gMatch + 0x19FA0));
+    ((MatchState *)gMatch)->unk9E = Player_GetPitchingForm(*(s32 *)(gMatch + 0x19FA0));
     *((u8 *)((s32 *)gAtBat)[0] + 0x379B9) = 0;
     AtBat_NextState();
 }
@@ -573,7 +573,7 @@ void FieldingPractice_UpdateReady(void) {
     u32 g;
     s32 i;
 
-    if (Screen_IsFadeOver() && gMatch[0x22] == 0) {
+    if (Screen_IsFadeOver() && ((MatchState *)gMatch)->unk22 == 0) {
     if (1.0f == Fade_GetOpacity()) {
         Screen_StartFadeIn(5);
         return;
@@ -581,7 +581,7 @@ void FieldingPractice_UpdateReady(void) {
     if (P726F84[0x79B9] < 0x20) {
         P726F84[0x79B9]++;
     }
-    gMatch[0x21] = 0;
+    ((MatchState *)gMatch)->unk21 = 0;
     FieldingPractice_AdjustHit();
     mode = gGameState[0x2B8];
     mask = 0x20;
@@ -598,9 +598,9 @@ m1:
 m2:
     mask = 0x20;
 done:
-    f = *(u32 *)(gMatch + 0x3E0);
+    f = ((MatchState *)gMatch)->unk3E0;
     if (f & mask) {
-        g = *(u32 *)(gMatch + 0x3E4);
+        g = ((MatchState *)gMatch)->unk3E4;
         if (g & 0x100) {
             if (P726F84[0x7770] == 0) {
                 Bases_MoveRunner(0, 1);
@@ -624,7 +624,7 @@ done:
             }
         }
     } else if ((f & 0x3C) == 0 && ((*(u32 *)(P726F84 + 0x77DC) & 0x30) != 0 || (((MatchState *)gMatch)->cpuBats != 0 && P726F84[0x79B9] >= 0x20))) {
-        gMatch[0x21] = 1;
+        ((MatchState *)gMatch)->unk21 = 1;
         if (*(u32 *)(P726F84 + 0x77DC) & 0x20) {
             ((MatchState *)gMatch)->play = 4;
             Bat_PickBuntKind();
@@ -707,7 +707,7 @@ void FieldingPractice_UpdateHit(void) {
         }
     }
     if ((*(u8 *)(((s32 *)gAtBat)[0] + 0x3756A))++ > 0x18 || playState->x375F0 > 40.0f) {
-        gMatch[0x2C] = 1;
+        ((MatchState *)gMatch)->unk2C = 1;
         *(u8 *)(((s32 *)gAtBat)[0] + 0x375DA) = 0;
         AtBat_SetState(1);
     }
@@ -726,7 +726,7 @@ void FieldingPractice_InitHit(void) {
     *(u8 *)(((s32 *)gAtBat)[0] + 0x379AF) = 6;
     ((MatchState *)gMatch)->cpuBats = 0;
     ((MatchState *)gMatch)->unk55 = 0;
-    gMatch[0x56] = 0;
+    ((MatchState *)gMatch)->unk56 = 0;
 }
 #pragma dont_inline on
 #pragma opt_loop_invariants off

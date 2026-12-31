@@ -271,7 +271,7 @@ void InningBoard_Refresh(void *arg0) {
             }
         }
     }
-    if ((gMatch[0x5F] != 0 && ((MatchTeam *)((MatchState *)gMatch)->home)->runs > ((MatchTeam *)((MatchState *)gMatch)->away)->runs) || (((MatchTeam *)((MatchState *)gMatch)->home)->runs > ((MatchTeam *)((MatchState *)gMatch)->away)->runs && (Match_IsSuccessMode() != 0 || Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) && gMatch[0x88] != 0 && gMatch[0x84] == 0xFF)) {
+    if ((((MatchState *)gMatch)->unk5F != 0 && ((MatchTeam *)((MatchState *)gMatch)->home)->runs > ((MatchTeam *)((MatchState *)gMatch)->away)->runs) || (((MatchTeam *)((MatchState *)gMatch)->home)->runs > ((MatchTeam *)((MatchState *)gMatch)->away)->runs && (Match_IsSuccessMode() != 0 || Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) && ((MatchState *)gMatch)->unk88 != 0 && ((MatchState *)gMatch)->unk84 == 0xFF)) {
             i = (u16)(((MatchState *)gMatch)->inning > 10 ? ((MatchState *)gMatch)->inning - 10 : ((MatchState *)gMatch)->inning) - 1;
             T1B3334(p->w[1][i], 1);
             if (((MatchState *)gMatch)->bottom == 0) {

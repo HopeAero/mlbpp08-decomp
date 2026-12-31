@@ -402,7 +402,7 @@ extern "C" void *MatchTitle_Destroy(void *arg0, s32 deleting) {
             }
         }
         DELETE_C19D4(self->backImage)
-        gMatch[0x9B] = 2;
+        ((MatchState *)gMatch)->unk9B = 2;
         __destroy_arr(self->rings, (void *)Node3D_Destroy, 0xF0, 2);
         __destroy_arr(self->halos, (void *)Node3D_Destroy, 0xF0, 2);
         Camera_Destroy(&self->camera, -1);

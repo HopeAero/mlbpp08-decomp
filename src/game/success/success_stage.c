@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -1290,7 +1291,7 @@ void *SuccessStage_GetDateLayer(void *arg0) {
 /* Gives the layer for a screen that covers the stage. */
 void *SuccessStage_GetScreenLayer(void *arg0) {
     if (SuccessResume_Get() != 0 || SuccessEndMenu_Get() != 0) {
-        return *(u8 **)(gMatch + 0x1A0AC) + 0x380;
+        return ((MatchState *)gMatch)->unk1A0AC + 0x380;
     }
     return M2C_FIELD(arg0, void **, 0x54);
 }

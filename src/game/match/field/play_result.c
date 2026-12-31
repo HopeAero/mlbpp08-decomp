@@ -1070,9 +1070,9 @@ static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
 
 static inline void fn_1_3D248C_Add2(float add) {
     float lim = gArmThrowPace[16];
-    *(float *)(gField + *(int *)(gField + 0x3254) * 0x150 + 0x3d0) += add;
-    if (*(float *)(gField + *(int *)(gField + 0x3254) * 0x150 + 0x3d0) >= lim) {
-        *(float *)(gField + *(int *)(gField + 0x3254) * 0x150 + 0x3d0) = lim;
+    *(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) += add;
+    if (*(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) >= lim) {
+        *(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) = lim;
     }
 }
 
@@ -1602,14 +1602,14 @@ static inline void Body3DD788(u32 n) {
     p = *(u8 **)(gMatch + 0x20000 + n * 0x18 - 0x6070);
     if (p[0x18] < 0xFF) p[0x18]++;
     Inc3DD788(n);
-    mask = *(u16 *)(gField + 0xC4);
+    mask = ((FieldPlay *)gField)->unkC4;
     for (i = 1; i <= 9; i++) {
         if (i != n && (mask & (1 << i))) {
             Games3DD788(i);
             Inc3DD788(i);
         }
     }
-    *(u16 *)(gField + 0xC4) = 0;
+    ((FieldPlay *)gField)->unkC4 = 0;
 }
 /* Gives the putout to the fielder who made it and the assists to those who helped. */
 void Play_RecordPutout(void) {
@@ -1647,7 +1647,7 @@ void Runner_RecordCaughtStealing(s32 arg0) {
     u8 *p;
     p = ((FieldPlay *)gField)->runner[arg0].injury;
     if (p[0x17] < 0xFF) p[0x17]++;
-    p = *(u8 **)(gField + 0x408);
+    p = ((FieldPlay *)gField)->fielder[1].unk8;
     if (p[0x23] < 0xFF) p[0x23]++;
     p = *(u8 **)(gMatch + 0x20000 - 0x60FC);
     if (p[0x18] < 0xFF) p[0x18]++;
@@ -1662,7 +1662,7 @@ void Runner_RecordStolenBase(s32 arg0) {
     if (p[0x16] < 0xFF) p[0x16]++;
     p = ((FieldPlay *)gField)->runner[arg0].injury;
     if (p[0x17] < 0xFF) p[0x17]++;
-    p = *(u8 **)(gField + 0x408);
+    p = ((FieldPlay *)gField)->fielder[1].unk8;
     if (p[0x24] < 0xFF) p[0x24]++;
     p = *(u8 **)(gMatch + 0x20000 - 0x60FC);
     if (p[0x17] < 0xFF) p[0x17]++;
@@ -1744,7 +1744,7 @@ void Play_EstimateHitBases(void) {
 extern u8 *lbl_1_bss_1205C;
 /* Keeps in the fielder's record the inning in which he made a great play. */
 void Fielder_NoteGreatPlayInning(s32 arg0) {
-    *(u8 *)(*(u8 **)(gField + arg0 * 0x150 + 0x2B8) + 0x40) = *lbl_1_bss_1205C;
+    *(u8 *)(((FieldPlay *)gField)->fielder[arg0].unk8 + 0x40) = *lbl_1_bss_1205C;
 }
 
 /* Works out how the play is scored and marks it if it was more than an ordinary out. */
@@ -1758,7 +1758,7 @@ void Play_ResolveResult(void) {
     if (((FieldPlay *)gField)->foul != 0) {
         return;
     }
-    switch (*(s16 *)(gField + 0x58)) {
+    switch ((s16)((FieldPlay *)gField)->unk58) {
     default:
         return;
     case 0 ... 0x3F:
@@ -1778,7 +1778,7 @@ void Play_ResolveResult(void) {
         break;
     }
     ((MatchState *)gMatch)->unk5B |= a;
-    n = *(s16 *)(gField + 0x58);
+    n = (s16)((FieldPlay *)gField)->unk58;
     if (n < 0x40) {
         b = 1;
     } else if (n < 0x49) {
@@ -1887,10 +1887,10 @@ void Play_SetHomeRunResult(void) {
     u8 *g;
     u8 *r;
     if ((s8)(u8)((FieldPlay *)gField)->overFence != 0) {
-        *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->unk48 + 0x14);
+        ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->unk48 + 0x14);
     } else {
         if (((FieldPlay *)gField)->firstTouch != 0 && ((FieldPlay *)gField)->firstTouch < 7) {
-            *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch - 1);
+            ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch - 1);
             return;
         }
         if (((FieldPlay *)gField)->firstTouch == 0) {
@@ -1898,36 +1898,36 @@ void Play_SetHomeRunResult(void) {
         } else {
             ((MatchState *)gMatch)->unk8A = ((FieldPlay *)gField)->firstTouch;
         }
-        *(u16 *)(gField + 0x58) = 0x1E;
+        ((FieldPlay *)gField)->unk58 = 0x1E;
     }
     if (((MatchState *)gMatch)->unk59 != 0) {
-        (*(u8 **)(gMatch + 0x19F18))[0x35] |= 1;
-        (*(u8 **)(gMatch + 0x19F18))[0x33] |= 0x20;
+        (((MatchState *)gMatch)->batter.unk10)[0x35] |= 1;
+        (((MatchState *)gMatch)->batter.unk10)[0x33] |= 0x20;
     }
     if ((((MatchState *)gMatch)->fielder[0].who)[0x6F] == 1) {
-        r = *(u8 **)(gMatch + 0x19F18);
+        r = ((MatchState *)gMatch)->batter.unk10;
         if (r[0x27] < 0xFF) {
             r[0x27]++;
         }
     }
     if (Bases_CountScoringAtPitch() != 0) {
-        r = *(u8 **)(gMatch + 0x19F18);
+        r = ((MatchState *)gMatch)->batter.unk10;
         if (r[0x2B] < 0xFF) {
             r[0x2B]++;
         }
     }
     if (((FieldPlay *)gField)->unk19 == 4) {
-        r = *(u8 **)(gMatch + 0x19F18);
+        r = ((MatchState *)gMatch)->batter.unk10;
         if (r[0x2F] < 0xFF) {
             r[0x2F]++;
         }
-        (*(u8 **)(gMatch + 0x19F18))[0x35] |= 2;
+        (((MatchState *)gMatch)->batter.unk10)[0x35] |= 2;
     }
     g = gMatch;
     if (g[0] == 1) {
         if (((FieldPlay *)gField)->unk19 == (*(u8 **)lbl_1_bss_12068 + g[0])[0x806] && (*(u8 **)lbl_1_bss_12068)[5] == 0) {
-            (*(u8 **)(gMatch + 0x19F18))[0x35] |= 4;
-            (*(u8 **)(gMatch + 0x19F18))[0x33] |= 0x80;
+            (((MatchState *)gMatch)->batter.unk10)[0x35] |= 4;
+            (((MatchState *)gMatch)->batter.unk10)[0x33] |= 0x80;
         }
     }
 }
@@ -1951,14 +1951,14 @@ static inline void Body3DE234(u32 n) {
     p = *(u8 **)(gMatch + 0x20000 + n * 0x18 - 0x6070);
     if (p[0x18] < 0xFF) p[0x18]++;
     Inc3DE234(n);
-    mask = *(u16 *)(gField + 0xC4);
+    mask = ((FieldPlay *)gField)->unkC4;
     for (i = 1; i <= 9; i++) {
         if (i != n && (mask & (1 << i))) {
             Games3DE234(i);
             Inc3DE234(i);
         }
     }
-    *(u16 *)(gField + 0xC4) = 0;
+    ((FieldPlay *)gField)->unkC4 = 0;
 }
 static inline void Commit3DE234(void) {
     u8 flag = ((FieldPlay *)gField)->buntFoulOut;
@@ -1972,7 +1972,7 @@ static inline void Commit3DE234(void) {
 void Play_SetOutResult(void) {
     u8 *s = gField;
     if (s[0x22] == 0 && s[0x3A] < 7 && (s[0xB] >= 2 || s[0x11] >= 2)) {
-        *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch + 0x48);
+        ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch + 0x48);
         return;
     }
     if (((FieldPlay *)gField)->infieldFly != 0) {
@@ -1992,9 +1992,9 @@ void Play_SetOutResult(void) {
                 *(u16 *)(s + 0x58) = (u8)(s[0x39] + 0x63);
             }
         } else if (s[0x105] != 0) {
-            *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch + 0x5A);
+            ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch + 0x5A);
         } else {
-            *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch + 0x51);
+            ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch + 0x51);
         }
     } else if (s[0x5A] != 0) {
         *(u16 *)(s + 0x58) = (u8)(s[0x48] + 0x51);
@@ -2047,13 +2047,13 @@ void Play_SetErrorResult(void) {
         if (p[0x3b] != 4) {
             if ((s8)(u8)((FieldPlay *)gField)->chargedError == 2 && ((FieldPlay *)gField)->unk104 != 0 && ((FieldPlay *)gField)->unk19 != 0) {
                 p[0x8a] = ((FieldPlay *)gField)->firstTouch;
-                *(u16 *)(gField + 0x58) = 0x82;
+                ((FieldPlay *)gField)->unk58 = 0x82;
                 return;
             }
         } else {
             if ((s8)(u8)((FieldPlay *)gField)->chargedError != 2 && ((FieldPlay *)gField)->unkF != 0 && ((FieldPlay *)gField)->unk10 == 0) {
                 p[0x8a] = ((FieldPlay *)gField)->firstTouch;
-                *(u16 *)(gField + 0x58) = 0x78;
+                ((FieldPlay *)gField)->unk58 = 0x78;
                 return;
             }
         }
@@ -2068,7 +2068,7 @@ void Play_SetErrorResult(void) {
     } else {
         ((MatchState *)gMatch)->unk8B = ((FieldPlay *)gField)->chargedNumber;
     }
-    *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->chargedNumber + 0x6e);
+    ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->chargedNumber + 0x6e);
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -2162,10 +2162,10 @@ void Play_SetSafeBatterResult(void) {
     if (((FieldPlay *)gField)->unkE7 == 2) {
         if (((MatchState *)gMatch)->outs < 2 && ((MatchState *)gMatch)->play == 4 && ((FieldPlay *)gField)->unkF != 0 && ((FieldPlay *)gField)->unk10 == 0) {
             ((MatchState *)gMatch)->unk8A = ((FieldPlay *)gField)->firstTouch;
-            *(u16 *)(gField + 0x58) = 0x24;
+            ((FieldPlay *)gField)->unk58 = 0x24;
             return;
         }
-        *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch + 0x24);
+        ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch + 0x24);
         return;
     }
     if ((s8)((FieldPlay *)gField)->unk56 <= 0) {
@@ -2200,7 +2200,7 @@ void Play_ChooseResult(void) {
         if (gAtBat[0x37CD1] != 0) {
             return;
         }
-        gMatch[0x5C]++;
+        ((MatchState *)gMatch)->unk5C++;
         x = (s8)((FieldPlay *)gField)->chargedBy;
         if (x >= 0) {
             n = x + 1;
@@ -2225,13 +2225,13 @@ void Play_ChooseResult(void) {
     }
     if ((s8)((FieldPlay *)gField)->unk56 == -0x80) {
         if (((FieldPlay *)gField)->unkB != 0) {
-            *(u16 *)(gField + 0x58) = 0x6E;
+            ((FieldPlay *)gField)->unk58 = 0x6E;
             return;
         }
         if (((MatchState *)gMatch)->play == 7) {
-            *(u16 *)(gField + 0x58) = 0x22;
+            ((FieldPlay *)gField)->unk58 = 0x22;
         } else {
-            *(u16 *)(gField + 0x58) = 0x21;
+            ((FieldPlay *)gField)->unk58 = 0x21;
         }
         if (((MatchState *)gMatch)->play == 5) {
             if (((FieldPlay *)gField)->unkF != 0) {
@@ -2244,7 +2244,7 @@ void Play_ChooseResult(void) {
         }
         if (gAtBat[0x37CD1] == 0) {
             gAtBat[0x37CD1] = 1;
-            gMatch[0x5C]++;
+            ((MatchState *)gMatch)->unk5C++;
         }
         return;
     }
@@ -2263,14 +2263,14 @@ void Play_ChooseResult(void) {
         if (((FieldPlay *)gField)->unk104 != 0 && ((FieldPlay *)gField)->unk19 != 0 &&
             ((((FieldPlay *)gField)->firstTouch <= 6 && Math_GetDistance(0.0f, 0.0f, ((MatchState *)gMatch)->fallX, ((MatchState *)gMatch)->fallZ) > 60.0f) ||
              ((FieldPlay *)gField)->firstTouch >= 7)) {
-            *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch + 0x78);
+            ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch + 0x78);
         } else {
             Play_SetOutResult();
         }
         return;
     }
     if (((FieldPlay *)gField)->buntFoulOut != 0) {
-        *(u16 *)(gField + 0x58) = 0x6D;
+        ((FieldPlay *)gField)->unk58 = 0x6D;
         return;
     }
     if ((s8)((FieldPlay *)gField)->unk56 == 0 && ((MatchState *)gMatch)->play == 4) {
@@ -2280,9 +2280,9 @@ void Play_ChooseResult(void) {
             return;
         }
         if (((FieldPlay *)gField)->unk19 != 0) {
-            *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch + 0x36);
+            ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch + 0x36);
         } else {
-            *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch + 0x2D);
+            ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch + 0x2D);
         }
         return;
     }
@@ -2297,10 +2297,10 @@ void Play_ChooseResult(void) {
     if (((FieldPlay *)gField)->unkE7 == 2) {
         if (((MatchState *)gMatch)->outs < 2 && ((MatchState *)gMatch)->play == 4 && ((FieldPlay *)gField)->unkF != 0 && ((FieldPlay *)gField)->unk10 == 0) {
             ((MatchState *)gMatch)->unk8A = ((FieldPlay *)gField)->firstTouch;
-            *(u16 *)(gField + 0x58) = 0x24;
+            ((FieldPlay *)gField)->unk58 = 0x24;
             return;
         }
-        *(u16 *)(gField + 0x58) = (u8)(((FieldPlay *)gField)->firstTouch + 0x24);
+        ((FieldPlay *)gField)->unk58 = (u8)(((FieldPlay *)gField)->firstTouch + 0x24);
         return;
     }
     if ((s8)((FieldPlay *)gField)->unk56 == 0) {
@@ -2357,7 +2357,7 @@ typedef struct E3DF338 { u8 f; u8 pad[7]; } E3DF338;
 /* Marks that the run of a runner will not count against the pitcher, because of an error. */
 void Runner_MarkUnearnedRun(u8 n) {
     u8 *p;
-    if (gMatch[0x5C] >= 3) {
+    if (((MatchState *)gMatch)->unk5C >= 3) {
         return;
     }
     if (((MatchState *)gMatch)->play == 1 && ((FieldPlay *)gField)->unk285 != 0 && ((FieldPlay *)gField)->firstTouch == 2 && n == 3) {
@@ -2416,40 +2416,40 @@ void Match_NoteDecidingHit(void) {
     b = (*(u8 ***)&lbl_1_bss_12068)[1][0x803];
     d = a - ((FieldPlay *)gField)->unk19;
     if ((s32)a == (s32)b) {
-        gMatch[0x64] = 0xFF;
+        ((MatchState *)gMatch)->unk64 = 0xFF;
         if (a > d) {
             *(u8 **)(gMatch + 0x74) = (*(u8 ***)&lbl_1_bss_12068)[0];
-            gMatch[0x6E] = ((MatchState *)gMatch)->batter.player;
-            *(s16 *)(gMatch + 0x6C) = *(s16 *)(gField + 0x58);
-            gMatch[0x6F] = ((FieldPlay *)gField)->unk19;
-            gMatch[0x70] = 1;
+            ((MatchState *)gMatch)->unk6E = ((MatchState *)gMatch)->batter.player;
+            *(s16 *)(gMatch + 0x6C) = (s16)((FieldPlay *)gField)->unk58;
+            ((MatchState *)gMatch)->unk6F = ((FieldPlay *)gField)->unk19;
+            ((MatchState *)gMatch)->unk70 = 1;
         }
         return;
     }
     if ((s32)a < (s32)b) return;
     if (d > (s32)b) return;
     if (((MatchState *)gMatch)->unk59 != 0) {
-        gMatch[0x67] = 3;
+        ((MatchState *)gMatch)->unk67 = 3;
         Injury_ClearNotice();
     } else if (d < (s32)b) {
-        gMatch[0x67] = 2;
+        ((MatchState *)gMatch)->unk67 = 2;
         Injury_ClearNotice();
     } else if (d == (s32)b) {
         if (d != 0 || ((MatchState *)gMatch)->inning > 6) {
-            gMatch[0x67] = 1;
+            ((MatchState *)gMatch)->unk67 = 1;
             Injury_ClearNotice();
         } else {
-            gMatch[0x67] = 0;
+            ((MatchState *)gMatch)->unk67 = 0;
             Injury_ClearNotice();
         }
     }
-    *(s16 *)(gMatch + 0x6A) = *(s16 *)(gField + 0x58);
-    r = Match_GetDecidingHitKind(*(s16 *)(gField + 0x58));
+    ((MatchState *)gMatch)->unk6A = (s16)((FieldPlay *)gField)->unk58;
+    r = Match_GetDecidingHitKind((s16)((FieldPlay *)gField)->unk58);
     if ((s8)r >= 0) {
-        gMatch[0x64] = ((MatchState *)gMatch)->batter.player;
-        gMatch[0x68] = r;
-        gMatch[0x65] = ((MatchState *)gMatch)->inning;
-        gMatch[0x66] = ((MatchState *)gMatch)->bottom;
+        ((MatchState *)gMatch)->unk64 = ((MatchState *)gMatch)->batter.player;
+        ((MatchState *)gMatch)->unk68 = r;
+        ((MatchState *)gMatch)->unk65 = ((MatchState *)gMatch)->inning;
+        ((MatchState *)gMatch)->unk66 = ((MatchState *)gMatch)->bottom;
     }
 }
 

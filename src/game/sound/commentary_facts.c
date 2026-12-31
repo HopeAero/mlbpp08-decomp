@@ -1660,7 +1660,7 @@ s32 Commentary_IsPitcherPinchHitter(void) {
 }
 
 void *Commentary_GetPitcherRecord(void) {
-    return *(void **)(gMatch + 0x19FA8);
+    return (void *)((MatchState *)gMatch)->fielder[0].unk10;
 }
 
 s32 Commentary_IsPitcherPinchRunner(void) {
@@ -1911,11 +1911,11 @@ int Commentary_IsMatchDecided(void) {
 s32 Commentary_IsStarterInLog(s32, s32);
 s32 Commentary_HasBattingTeamSubstituted(void *);
 u32 Commentary_GetMercyLead(void) {
-    return gMatch[0x27];
+    return ((MatchState *)gMatch)->unk27;
 }
 
 u32 Commentary_GetLastExtraInning(void) {
-    return gMatch[0x28];
+    return ((MatchState *)gMatch)->unk28;
 }
 
 s16 Commentary_GetFieldingLead(void) {

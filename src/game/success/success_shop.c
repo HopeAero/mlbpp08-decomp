@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -2332,7 +2333,7 @@ void SuccessStart_StepWaitFiles(u8 *arg0) {
     void SuccessStart_CountFreePlaces(void *);
     struct Unk12 params;
 
-    if (SavePort_IsBusy(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8)) == 0) {
+    if (SavePort_IsBusy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 0) {
         if (SavePort_GetResult(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8)) == 1) {
             SavedPlayers_UnpackArray(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x160), gMatch + 0xECD0, 0xC8);
         }

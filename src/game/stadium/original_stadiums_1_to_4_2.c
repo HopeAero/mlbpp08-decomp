@@ -1,5 +1,6 @@
 /* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
@@ -424,9 +425,9 @@ extern "C" void Org02Stadium_StartHomeRunCamera(u8 *arg0) {
             FieldVec low = Vec4_SetFromVec3((f32 *)(box + 0x28), 1.0f);
             FieldVec high = Vec4_SetFromVec3((f32 *)(box + 0x34), 1.0f);
             FieldVec center = Vec_Divide(Vec_Add(low, high), 2.0f);
-            M2C_FIELD(gField, f32 *, 0x60) = center.x / 10.26739f;
-            M2C_FIELD(gField, f32 *, 0x64) = center.z / 10.26739f;
-            M2C_FIELD(gField, f32 *, 0x68) = center.y / 10.26739f;
+            ((FieldPlay *)gField)->unk60 = center.x / 10.26739f;
+            ((FieldPlay *)gField)->unk64 = center.z / 10.26739f;
+            ((FieldPlay *)gField)->unk68 = center.y / 10.26739f;
             *(s32 *)(arg0 + 0x2C4) = 60;
             Stadium_SetCrowdLevel(arg0, 1);
             Stadium_SetHighView(arg0, 0);
