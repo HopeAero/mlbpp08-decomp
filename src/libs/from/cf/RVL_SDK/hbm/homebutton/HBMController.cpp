@@ -1,5 +1,8 @@
 #include "revolution/hbm/homebutton/HBMController.hpp"
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace homebutton {
 
 bool Controller::sBatteryFlag[WPAD_MAX_CONTROLLERS];

@@ -61,7 +61,7 @@ void GKI_shutdown(void);
 extern void *bta_sys_cb[36];
 
 extern u8 __DVDThreadQueue[8];
-extern u8 lbl_803158A0[1872];
+extern u8 _wcb[1872];
 s32 DVDCancelAsync(void *, void (*)(s32, void *));
 void cbForCancelSync(s32, void *);
 
@@ -218,10 +218,10 @@ typedef struct Unk800F15F8Record {
     s16 value;
     u8 pad5A[2];
 } Unk800F15F8Record;
-extern u8 lbl_8030B960[];
+extern u8 l2cb[];
 extern char lbl_8022D6D4[42];
 extern char lbl_8022D700[41];
-extern u8 lbl_8031C4B0[8];
+extern u8 BT_BD_ANY[8];
 void *l2cu_find_lcb_by_bd_addr(s32);
 s32 memcmp(void *, s32, s32);
 
@@ -239,7 +239,7 @@ typedef struct Unk800F65D0Data {
     u32 words[6];
 } Unk800F65D0Data;
 
-extern u8 lbl_8030C148[];
+extern u8 rfc_cb[];
 
 extern u8 lbl_8022F1A4[];
 typedef struct {
@@ -756,7 +756,7 @@ void *__AXGetCurrentProfile(void);
 s32 AXFXReverbHiShutdown(void);
 
 
-s32 fn_800BC288(void *arg0);
+s32 AXFXReverbHiExpSettings(void *arg0);
 
 
 void AXFXReverbHiExpShutdown(void *arg0);
@@ -1393,7 +1393,7 @@ void __a1_3d_data_type(void);
 void __a1_unused_report(void);
 
 
-void DBPrintf_8011A6F4(const char*, ...);
+void WUD_DEBUGPrint(const char*, ...);
 void SyncFlushCallback(register s32 arg0);
 
 
@@ -1507,7 +1507,7 @@ s32 TRKPPCAccessSpecialReg(s32 arg0, u32 *arg1);
 
 int __flush_buffer(void *, u32 *);
 u32 _ftell(void *);
-extern int lbl_8031B908;
+extern int errno;
 s32 _fseek(void *stream, u32 offset, s32 mode);
 
 

@@ -4,6 +4,9 @@
 #define nw4r nw4hbm
 #include <nw4r/ut.h>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace nw4r {
 namespace ut {
 namespace {

@@ -11,6 +11,9 @@
 
 #include <new.h>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace nw4hbm {
 namespace lyt {
 NW4HBM_UT_GET_DERIVED_RUNTIME_TYPEINFO(TextBox, Pane);

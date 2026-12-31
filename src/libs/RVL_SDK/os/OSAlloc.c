@@ -3,7 +3,6 @@
 #define TRUNC(n, a) (((u32)(n)) & ~((a) - 1))
 #define ROUND(n, a) (((u32)(n) + (a) - 1) & ~((a) - 1))
 
-extern s32 lbl_8031A598[];
 typedef struct Cell Cell;
 typedef struct HeapDesc HeapDesc;
 
@@ -152,8 +151,8 @@ void OSFreeToHeap(int heap, void* ptr) {
 
 int OSSetCurrentHeap(int heap) {
     int prev;
-    prev = (*(volatile int *)lbl_8031A598);
-    (*(volatile int *)lbl_8031A598) = heap;
+    prev = __OSCurrHeap;
+    __OSCurrHeap = heap;
     return prev;
 }
 
@@ -170,7 +169,7 @@ void* OSInitAlloc(void* arenaStart, void* arenaEnd, int max) {
         desc->free = desc->allocated = 0;
     }
 
-    (*(volatile int *)lbl_8031A598) = -1;
+    __OSCurrHeap = -1;
     arenaStart = (void*)((char*)HeapArray + size);
     arenaStart = (void*)ROUND(arenaStart, 0x20);
     lbl_8031B1FC = arenaStart;
@@ -204,7 +203,7 @@ int OSCreateHeap(void* start, void* end) {
     return -1;
 }
 
-s32 lbl_8031A598[2] = { -1, 0 };
+volatile OSHeapHandle __OSCurrHeap = -1;
 HeapDesc * HeapArray;
 int NumHeaps;
 void * lbl_8031B1FC;

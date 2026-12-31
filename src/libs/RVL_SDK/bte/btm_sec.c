@@ -1539,4 +1539,4 @@ static void btm_clr_client_scn(tBTM_SEC_DEV_REC* p_dev_rec) {
     p_dev_rec->p_cur_service->orig_mx_chan_id = 0;
 }
 
-const u8 lbl_8031C4B0[8] = { 255, 255, 255, 255, 255, 255, 0, 0 };
+BD_ADDR const BT_BD_ANY = { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff };

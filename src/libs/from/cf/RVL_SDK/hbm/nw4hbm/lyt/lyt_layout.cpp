@@ -7,6 +7,9 @@
 
 #include <new.h>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 #define CONVERT_OFFSET_TO_PTR(type_, ptr_, offset_) reinterpret_cast<type_*>(reinterpret_cast<u32>(ptr_) + offset_)
 
 namespace {

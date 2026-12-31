@@ -107,14 +107,14 @@ static char* bta_dm_get_remname(void);
 // .rodata
 extern const u8 lbl_8012C900[];
 
-extern const s32 lbl_8012C930[];
+extern const UINT32 bta_service_id_to_btm_srv_id_lkup_tbl[];
 
 
 const u8 lbl_8012C900[48] = {
     18, 0, 17, 1, 17, 3, 17, 17, 17, 2, 17, 8, 17, 30, 17, 5, 17, 6, 17, 9, 17, 16, 17, 4, 17, 24, 17, 27, 17, 21,
     17, 22, 17, 23, 17, 45, 17, 11, 17, 14, 17, 36, 19, 4, 17, 47, 0, 0
 };
-const s32 lbl_8012C930[24] = {
+const UINT32 bta_service_id_to_btm_srv_id_lkup_tbl[24] = {
     0, 1, 3, 11, 2, 12, 29, 6, 7, 9, 10, 4, 22, 35, 25, 27, 26, 40, 37, 39, 32, 37, 44, 0
 };
 tBTM_APPL_INFO const bta_security = {&bta_dm_authorize_cback,
@@ -252,10 +252,10 @@ void bta_dm_auth_reply(tBTA_DM_MSG* p_data) {
     if (p_data->auth_reply.response != BTA_DM_NOT_AUTH) {
         if (p_data->auth_reply.response == BTA_DM_AUTH_PERM) {
             if (p_data->auth_reply.service <= BTA_MAX_SERVICE_ID) {
-                btm_mask_index = ((UINT32 *)lbl_8012C930)[p_data->auth_reply.service] / BTM_SEC_ARRAY_BITS;
+                btm_mask_index = ((UINT32 *)bta_service_id_to_btm_srv_id_lkup_tbl)[p_data->auth_reply.service] / BTM_SEC_ARRAY_BITS;
 
                 trusted_mask[btm_mask_index] |=
-                    1 << (((UINT32 *)lbl_8012C930)[p_data->auth_reply.service] - btm_mask_index * BTM_SEC_ARRAY_BITS);
+                    1 << (((UINT32 *)bta_service_id_to_btm_srv_id_lkup_tbl)[p_data->auth_reply.service] - btm_mask_index * BTM_SEC_ARRAY_BITS);
             }
         }
 
@@ -787,7 +787,7 @@ static tBTM_STATUS bta_dm_authorize_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, 
     BCM_STRNCPY_S((char*)sec_event.authorize.bd_name, sizeof(BD_NAME), (char*)bd_name, BTA_DM_REMOTE_DEVICE_NAME_LENGTH);
 
     while (index <= BTA_MAX_SERVICE_ID) {
-        if (((UINT32 *)lbl_8012C930)[index] == service_id) {
+        if (((UINT32 *)bta_service_id_to_btm_srv_id_lkup_tbl)[index] == service_id) {
             sec_event.authorize.service = index;
             break;
         }

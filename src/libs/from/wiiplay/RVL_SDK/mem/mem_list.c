@@ -1,5 +1,5 @@
 /* these functions are twice in the executable; this is the second copy, named by its address */
-#define List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs MEMInitList_800CA59C
+#define List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs MEMInitList
 #define List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv MEMAppendListObject_800CA5B4
 #define List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv MEMRemoveListObject_800CA624
 #define List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv MEMGetNextListObject_800CA690

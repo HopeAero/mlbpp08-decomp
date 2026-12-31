@@ -709,14 +709,14 @@ unk_t UUSB_Feature(void) {
     return 0;
 }
 
-void *lbl_8031A8D0[1] = { (void *)&lbl_8012C86C };
-void *lbl_8031A8D4[1] = { (void *)&lbl_8012C878 };
-void *lbl_8031A8D8[1] = { (void *)&lbl_8031CAC8 };
-void *lbl_8031A8DC[1] = { (void *)&lbl_8012C88C };
-void *lbl_8031A8E0[2] = { (void *)&lbl_8012C8D8, 0 };
+void *p_bta_dm_rm_cfg[1] = { (void *)&lbl_8012C86C };
+void *p_bta_dm_compress_cfg[1] = { (void *)&lbl_8012C878 };
+void *p_bta_dm_pm_cfg[1] = { (void *)&lbl_8031CAC8 };
+void *p_bta_dm_pm_spec[1] = { (void *)&lbl_8012C88C };
+void *p_bta_dm_pm_md[2] = { (void *)&lbl_8012C8D8, 0 };
 u8 lbl_8031A8E8[8] = { 32, 1, 16, 2, 1, 3, 49, 2 };
-void *lbl_8031A8F0[2] = { (void *)&lbl_8012C8F0, 0 };
-void *lbl_8031A8F8[2] = { (void *)&lbl_8031C470, 0 };
+void *p_bta_hh_cfg[2] = { (void *)&lbl_8012C8F0, 0 };
+void *p_bta_sys_cfg[2] = { (void *)&lbl_8031C470, 0 };
 tUUSB_CB lbl_80304B00;
 int __ntd_pid;
 int __ntd_vid;
