@@ -91,9 +91,9 @@ other systems see [docs/dependencies.md](docs/dependencies.md); here it has only
    ninja
    ```
 
-At the end, `ninja` checks by SHA-1 that `main.dol` and `ovl_main.rel` are identical to the originals. That check does not
-prove the C by itself, because the files are still linked with their original objects: what counts is the comparison of each
-function.
+At the end, `ninja` checks by SHA-1 that `main.dol` and `ovl_main.rel` are identical to the originals. The files in
+`config/RL8E54/linked.txt` are linked from our source, so for them that check proves the C. The rest are still linked with
+their original objects, and what counts for them is the comparison of each function.
 
 ## Contributing
 

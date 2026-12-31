@@ -213,6 +213,7 @@ cflags_base = [
     f"-i build/{config.version}/include",
     f"-DBUILD_VERSION={version_num}",
     f"-DVERSION_{config.version}",
+    "-func_align 4",
 ]
 
 # Debug flags
@@ -1960,6 +1961,14 @@ config.progress_report_args = [
     # Default is "functionRelocDiffs=none", which is most lenient
     # "--config functionRelocDiffs=data_value",
 ]
+
+# Files that are linked from our source, and not only compared: config/<version>/linked.txt
+LINKED = Path("config") / config.version / "linked.txt"
+linked = {n for n in LINKED.read_text(encoding="utf-8").split("\n") if n and n[0] != "#"} if LINKED.exists() else set()
+for lib in config.libs:
+    for obj in lib["objects"]:
+        if obj.name in linked:
+            obj.completed = True
 
 if args.mode == "configure":
     # Write build.ninja and objdiff.json

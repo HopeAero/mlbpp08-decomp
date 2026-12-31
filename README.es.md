@@ -91,9 +91,9 @@ otros sistemas, ver [docs/dependencies.md](docs/dependencies.md); aquí solo se 
    ninja
    ```
 
-Al terminar, `ninja` comprueba que `main.dol` y `ovl_main.rel` sean idénticos a los originales por su SHA-1. Esa prueba no
-valida el C por sí sola, porque los archivos todavía se enlazan con sus objetos originales: lo que vale es la comparación de
-cada función.
+Al terminar, `ninja` comprueba que `main.dol` y `ovl_main.rel` sean idénticos a los originales por su SHA-1. Los archivos
+de `config/RL8E54/linked.txt` se enlazan desde nuestro código, así que para ellos esa prueba valida el C. Los demás todavía se
+enlazan con sus objetos originales, y para ellos lo que vale es la comparación de cada función.
 
 ## Colaborar
 
