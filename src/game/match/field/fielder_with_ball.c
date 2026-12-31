@@ -626,10 +626,6 @@ static inline u8 Chk361488(void) {
 extern s32 Fielder_IsBarehandCatch(s32);
 
 /* a fielder and the play, as this function sees them */
-typedef struct Field35FB9C {
-    u8 pad0[0x2B0];
-    /* 2B0 */ Man35FB9C man[24];
-} Field35FB9C;
 
 #define MIRRORED35FB9C (FIELD_CTRL(s16, 0x44) & 0x20)
 
@@ -776,7 +772,7 @@ static inline s32 aheadOr35FB9C(u8 way) {
 s32 Fielder_TrySpecialThrow(u8 to) {
     f32 dist;
     u16 angle;
-    Man35FB9C *man = &((Field35FB9C *)gField)->man[FIELD_INDEX];
+    FieldFielder *man = &((FieldPlay *)gField)->fielder[FIELD_INDEX];
     u8 side;
     s32 near;
     u8 way;

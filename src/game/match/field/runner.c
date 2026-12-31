@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
 #include "engine/sound/sound.h"
@@ -26,264 +27,10 @@
 #include "game/match/play_camera.h"
 #include "game/match/field/play_scene.h"
 /* the play: fielders and runners (same layout as in fn_1_3F137C's file) */
-struct Fielder_3DFF54;
-typedef struct Runner_3DFF54 {
-    /* 00 */ u8 state, step;
-    /* 04 */ f32 x, z, y;
-    /* 10 */ f32 vx, vy, vz;
-    /* 1C */ u16 goal;
-    /* 1E */ u16 way;
-    /* 20 */ u8 dir;
-    /* 22 */ u16 look;
-    /* 24 */ u16 head;
-    /* 26 */ u8 headDir;
-    /* 28 */ s16 tiltTo;
-    /* 2A */ s16 tilt;
-    /* 2C */ u8 tiltSide;
-    /* 2D */ u8 next;
-    /* 2E */ s8 from;
-    /* 2F */ s8 to;
-    /* 30 */ s8 forceDir;
-    /* 31 */ u8 startBase;
-    /* 32 */ s16 flags;
-    /* 34 */ u16 speedUpTime;
-    /* 36 */ u16 stopTime;
-    /* 38 */ u16 turnTime;
-    /* 3A */ u16 burstWait;
-    /* 3C */ f32 distFromBase;
-    /* 40 */ f32 ratioBack, ratioNext, ratioFar, cpuRatioFar;
-    /* 50 */ u8 unk50;
-    /* 51 */ u8 speed;
-    u8 pad52;
-    /* 53 */ u8 startLevel;
-    /* 54 */ u8 paceLevel;
-    /* 58 */ f32 pace;
-    u8 pad5C;
-    /* 5D */ u8 pose;
-    u8 pad5E[2];
-    /* 60 */ u16 homeTime;
-    /* 64 */ f32 slideZ;
-    /* 68 */ f32 motionFrame;
-    /* 6C */ f32 prevX, prevZ, prevY;
-    /* 78 */ u16 brakeTime;
-    /* 7A */ u8 brakeKind;
-    /* 7B */ u8 savedState, savedStep;
-    u8 pad7D;
-    /* 7E */ u16 waitTime;
-    /* 80 */ u8 scored;
-    u8 pad81[3];
-    /* 84 */ u16 turnCount;
-    /* 86 */ u8 unk86;
-    u8 pad87;
-    /* 88 */ u16 stateTime;
-    /* 8C */ u8 *matchSlot;
-    /* 90 */ struct Fielder_3DFF54 *who;
-    /* 94 */ u8 *injury;
-    /* 98 */ u8 action[0x14];
-} Runner_3DFF54;
-typedef struct Fielder_3DFF54 {
-    u8 pad0[0xC];
-    /* 0C */ u8 state;
-    /* 0D */ u8 step;
-    /* 0E */ u8 number;
-    u8 padF[0x18 - 0xF];
-    /* 18 */ f32 x, z, y;
-    /* 24 */ f32 vx, vz, vy;
-    /* 30 */ u16 goal;
-    /* 32 */ u16 way;
-    /* 34 */ u8 dir;
-    /* 36 */ u16 look;
-    /* 38 */ u16 head;
-    /* 3A */ u8 headDir;
-    /* 3C */ s16 tiltTo;
-    /* 3E */ s16 tilt;
-    /* 40 */ u8 tiltSide;
-    /* 41 */ u8 going;
-    /* 42 */ s8 job;
-    /* 43 */ s8 base;
-    /* 44 */ s16 flags;
-    /* 46 */ u16 lookAheadTime;
-    u8 pad48[2];
-    /* 4A */ u16 runTime;
-    /* 4C */ f32 baseX, baseZ;
-    u8 pad54[4];
-    /* 58 */ u8 fielding, arm, legs;
-    u8 pad5B;
-    /* 5C */ u8 action[0x74 - 0x5C];
-    /* 74 */ f32 landingGap;
-    /* 78 */ f32 reach, lastReach;
-    /* 80 */ u16 push;
-    /* 82 */ u8 gait, pacing;
-    /* 84 */ f32 pace;
-    u8 pad88;
-    /* 89 */ u8 pose;
-    /* 8A */ u8 pace2, step2;
-    u8 pad8C[7];
-    /* 93 */ u8 unk93;
-    u8 pad94[0xD4 - 0x94];
-    /* D4 */ u8 catching;
-    /* D5 */ u8 unkD5[11];
-    /* E0 */ u16 unkE0;
-    u8 padE2[0x110 - 0xE2];
-    /* 110 */ u8 closeAtFirst;
-    /* 112 */ s16 unk112;
-    u8 pad114[0x11A - 0x114];
-    /* 11A */ s16 troubleTime;
-    u8 pad11C;
-    /* 11D */ u8 troubleKind;
-    u8 pad11E[0x13A - 0x11E];
-    /* 13A */ u16 unk13A;
-    u8 pad13C[4];
-    /* 140 */ f32 unk140;
-    u8 pad144[4];
-    /* 148 */ s16 stickX, stickY;
-    u8 pad14C[4];
-} Fielder_3DFF54;
-typedef struct Field_3DFF54 {
-    /* 0000 */ u8 state;
-    /* 0002 */ u16 time;
-    /* 0004 */ u16 unk4;
-    /* 0006 */ s16 unk6;
-    /* 0008 */ u8 unk8;
-    /* 0009 */ s8 unk9;
-    /* 000A */ s8 unkA;
-    /* 000B */ u8 unkB, unkC;
-    /* 000D */ u8 unkD;
-    u8 unkE;
-    /* 000F */ u8 unkF;
-    /* 0010 */ u8 unk10;
-    /* 0011 */ u8 unk11;
-    /* 0012 */ u16 unk12[3];
-    /* 0018 */ u8 unk18;
-    /* 0019 */ u8 unk19;
-    u8 pad1A[6];
-    /* 0020 */ u16 unk20;
-    /* 0022 */ u8 unk22;
-    u8 pad23;
-    /* 0024 */ s8 unk24;
-    u8 pad25[0x2C - 0x25];
-    /* 002C */ u8 command;
-    /* 0030 */ Fielder_3DFF54 *near;
-    /* 0034 */ f32 nearGap;
-    /* 0038 */ u8 nearNumber;
-    /* 0039 */ u8 unk39;
-    /* 003A */ u8 unk3A;
-    /* 0040 */ s32 pad3C;
-    Runner_3DFF54 *unk40;
-    /* 0044 */ s8 unk44;
-    u8 pad45;
-    /* 0046 */ s8 unk46;
-    u8 pad47;
-    /* 0048 */ u8 unk48;
-    u8 pad49[7];
-    /* 0050 */ u8 unk50;
-    u8 pad51[3];
-    /* 0054 */ u8 unk54;
-    /* 0055 */ u8 unk55;
-    u8 pad56[4];
-    /* 005A */ u8 unk5A, unk5B;
-    /* 005C */ u8 unk5C;
-    u8 pad5D[0x74 - 0x5D];
-    /* 0074 */ f32 unk74, unk78, unk7C, unk80, unk84;
-    u8 pad88[0xB0 - 0x88];
-    /* 00B0 */ u8 unkB0;
-    /* 00B4 */ f32 unkB4;
-    s32 padB8;
-    /* 00BC */ f32 unkBC;
-    u8 padC0[0xC7 - 0xC0];
-    /* 00C7 */ u8 unkC7, unkC8;
-    /* 00C9 */ u8 unkC9;
-    /* 00CA */ u8 unkCA;
-    u8 padCB[0xE7 - 0xCB];
-    /* 00E7 */ u8 unkE7;
-    u8 padE8[0xF0 - 0xE8];
-    /* 00F0 */ s8 unkF0;
-    /* 00F4 */ u8 padF1[3];
-    u8 unkF4, unkF5;
-    /* 00F8 */ Runner_3DFF54 *unkF8;
-    /* 00FC */ u8 unkFC;
-    /* 00FD */ u8 unkFD;
-    u8 padFE[6];
-    /* 0104 */ u8 unk104;
-    u8 pad105[0x110 - 0x105];
-    /* 0110 */ u8 wait, unk111, unk112, unk113;
-    /* 0114 */ u8 unk114;
-    /* 0118 */ u8 pad115[3];
-    Runner_3DFF54 *on[9];
-    /* 013C */ Fielder_3DFF54 *cover[5];
-    /* 0150 */ u8 unk150;
-    u8 pad151[2];
-    /* 0153 */ u8 unk153;
-    u8 pad154[0x15C - 0x154];
-    /* 015C */ f32 unk15C;
-    u8 pad160[4];
-    /* 0164 */ u16 unk164;
-    u8 pad166[0x178 - 0x166];
-    /* 0178 */ f32 unk178, unk17C;
-    u8 pad180[0x19C - 0x180];
-    /* 019C */ f32 unk19C[5];
-    u8 pad1B0[2];
-    /* 01B2 */ u8 unk1B2;
-    /* 01B3 */ s8 aside;
-    /* 01B4 */ f32 asideX, asideZ;
-    u8 pad1BC[0x1C3 - 0x1BC];
-    /* 01C3 */ u8 unk1C3;
-    /* 01C4 */ u8 unk1C4, unk1C5;
-    /* 01C6 */ u8 unk1C6;
-    /* 01C7 */ u8 unk1C7;
-    u8 pad1C8[4];
-    /* 01CC */ s32 unk1CC;
-    u8 pad1D0[4];
-    /* 01D4 */ u32 unk1D4;
-    u8 pad1D8[0x271 - 0x1D8];
-    /* 0271 */ u8 unk271;
-    u8 pad272[4];
-    /* 0276 */ u16 unk276;
-    /* 0278 */ u8 unk278;
-    /* 027C */ f32 throwX, throwZ;
-    u8 pad284[4];
-    /* 0288 */ s32 unk288, unk28C;
-    /* 0290 */ s16 stickX, stickY;
-    /* 0294 */ u32 buttons;
-    u8 pad298[0x2A0 - 0x298];
-    /* 02A0 */ u8 pushed;
-    /* 02A4 */ f32 pushWay;
-    u8 pad2A8[8];
-    /* 02B0 */ Fielder_3DFF54 fielder[24];
-    /* 2230 */ Runner_3DFF54 runner[7];
-    u8 pad26E4[0x2FAC - 0x26E4];
-    /* 2FAC */ f32 unk2FAC;
-    u8 pad2FB0[0x2FB4 - 0x2FB0];
-    /* 2FB4 */ u16 ballWay;
-    /* 2FB6 */ u8 unk2FB6;
-    u8 pad2FB7;
-    /* 2FB8 */ u16 unk2FB8;
-    u8 pad2FBA[2];
-    /* 2FBC */ u16 throwTime;
-    u8 pad2FBE[0x2FE4 - 0x2FBE];
-    /* 2FE4 */ u8 unk2FE4;
-    u8 pad2FE5[0x31FC - 0x2FE5];
-    /* 31FC */ u8 now;
-    /* 31FD */ u8 nowRunner;
-    /* 31FE */ u8 bounces;
-    /* 31FF */ u8 unk31FF;
-    /* 3200 */ u8 unk3200;
-    /* 3201 */ u8 held;
-    /* 3202 */ u8 thrown;
-    /* 3203 */ u8 unk3203;
-    /* 3204 */ u8 chosen;
-    /* 3205 */ s8 unk3205;
-    u8 pad3206[2];
-    /* 3208 */ u8 unk3208;
-    /* 3209 */ u8 unk3209;
-    /* 3210 */ s32 pad320C;
-    f32 ballX, ballZ, ballY;
-    /* 321C */ f32 ballVx, ballVz, ballVy;
-} Field_3DFF54;
-#define field_3DFF54 ((Field_3DFF54 *)gField)
+#define field_3DFF54 ((FieldPlay *)gField)
 extern u8 *gField;
 extern u8 *gCurrentRunner;
-#define runner_3DFF54 ((Runner_3DFF54 *)gCurrentRunner)
+#define runner_3DFF54 ((FieldRunner *)gCurrentRunner)
 /* distance from one base to another (home, first, second, third) */
 const f32 baseGap_3DFF54[4][4] = {
     { 0.0f, 27.43f, 38.79f, 27.43f },
@@ -1561,7 +1308,7 @@ static inline s32 last_3DFD54(void) {
 void Runner_UpdateOrders(s32 arg0) {
     extern void CpuRun_Update(void);
     u8 old;
-    if (field_3DFF54->unkD == 0 && gMatch[0x3B] != 10) {
+    if (field_3DFF54->inningOver == 0 && gMatch[0x3B] != 10) {
         if (gMatch[0x6C4] != 0 || gMatch[0x6CD] == 1 || (gMatch[0x6CD] == 2 && field_3DFF54->runner[arg0].from != last_3DFD54())) {
             field_3DFF54->unk28C = 0;
             CpuRun_Update();
@@ -1590,7 +1337,7 @@ void Bases_CalcBallDistance(void) {
         x = field_3DFF54->ballX;
         z = field_3DFF54->ballZ;
         gBallPickupDistance = 0.0f;
-        if (field_3DFF54->unk3205 < 0 && field_3DFF54->held == 0) {
+        if (field_3DFF54->throwTarget < 0 && field_3DFF54->held == 0) {
             if (field_3DFF54->unk113 != 0) {
                 gap = 9999.0f;
                 for (i = 0; i < 9; i++) {
@@ -1604,11 +1351,11 @@ void Bases_CalcBallDistance(void) {
             }
             gBallPickupDistance += gap;
         }
-        if (field_3DFF54->unk39 == 0) {
-            switch (field_3DFF54->unk150) {
+        if (field_3DFF54->firstTouch == 0) {
+            switch (field_3DFF54->bases) {
             case 0:
             case 1:
-                if (field_3DFF54->unk50 != 0 && field_3DFF54->bounces == 0) {
+                if (field_3DFF54->fly != 0 && field_3DFF54->bounces == 0) {
                     x = M2C_FIELD(gMatch, f32 *, 0x36C);
                     z = M2C_FIELD(gMatch, f32 *, 0x370);
                     gBallPickupDistance = 0.0f;
@@ -1645,7 +1392,7 @@ void Bases_CalcBallDistance(void) {
 /* Compares how far the ball is and how far the runner is from the base behind, the next one and the one after. */
 void Runner_CalcBallRatios(s32 arg0) {
     extern s32 Traits_GetBaseRunning(void *);
-    Runner_3DFF54 *r = &field_3DFF54->runner[arg0];
+    FieldRunner *r = &field_3DFF54->runner[arg0];
     f32 t0, t1, t2;
     f32 back, ahead, further;
     u8 k, n1, n2;
@@ -1686,18 +1433,18 @@ void Runner_CalcBallRatios(s32 arg0) {
     t0 = gBallToBaseDistance[k];
     t1 = gBallToBaseDistance[n1];
     t2 = gBallToBaseDistance[n2];
-    if (field_3DFF54->thrown != 0 && field_3DFF54->unk3205 > 0 && (field_3DFF54->unk3205 != 4 || field_3DFF54->on[6] != 0 || field_3DFF54->on[7] != 0)) {
-        if (field_3DFF54->unk3205 != k) {
+    if (field_3DFF54->thrown != 0 && field_3DFF54->throwTarget > 0 && (field_3DFF54->throwTarget != 4 || field_3DFF54->on[6] != 0 || field_3DFF54->on[7] != 0)) {
+        if (field_3DFF54->throwTarget != k) {
             t0 = gBallToBaseDistance[(s8)gField[0x3205]];
             t0 += baseGap_3DFF54[k & 3][(s8)gField[0x3205] & 3];
             t0 *= 0.75f;
         }
-        if (field_3DFF54->unk3205 != n1) {
+        if (field_3DFF54->throwTarget != n1) {
             t1 = gBallToBaseDistance[(s8)gField[0x3205]];
             t1 += baseGap_3DFF54[n1 & 3][(s8)gField[0x3205] & 3];
             t1 *= 0.75f;
         }
-        if (field_3DFF54->unk3205 != n2) {
+        if (field_3DFF54->throwTarget != n2) {
             t2 = gBallToBaseDistance[(s8)gField[0x3205]];
             t2 += baseGap_3DFF54[n2 & 3][(s8)gField[0x3205] & 3];
             t2 *= 0.75f;
@@ -1715,8 +1462,8 @@ void Runner_CalcBallRatios(s32 arg0) {
 #pragma dont_inline off
 /* the runner in turn is the one to look at when the ball is held by the man on that base */
 static inline void look_3E0524(u32 base) {
-    if (field_3DFF54->cover[base] != 0 && field_3DFF54->unk3208 == field_3DFF54->cover[base]->number) {
-        field_3DFF54->unk40 = &field_3DFF54->runner[field_3DFF54->nowRunner];
+    if (field_3DFF54->cover[base] != 0 && field_3DFF54->holder == field_3DFF54->cover[base]->number) {
+        field_3DFF54->lead = &field_3DFF54->runner[field_3DFF54->nowRunner];
         runner_3DFF54->flags |= 0x200;
     }
 }
@@ -1724,7 +1471,7 @@ static inline void look_3E0524(u32 base) {
 void Runner_LeaveBase(void) {
     extern void Runner_MarkTagUp(void);
     extern s32 CommentaryTask_CallRunnerLeavesBase(void *);
-    Runner_3DFF54 *r;
+    FieldRunner *r;
     s32 base;
     Runner_MarkTagUp();
     if (CommentaryTask_Get() != 0) {
@@ -1739,12 +1486,12 @@ void Runner_LeaveBase(void) {
         }
     }
     runner_3DFF54->flags &= ~0x2000;
-    if (field_3DFF54->unk40 == 0) {
+    if (field_3DFF54->lead == 0) {
         base = runner_3DFF54->from >> 1;
         look_3E0524(base + 1);
         look_3E0524(base);
-        if (field_3DFF54->unk3208 != 0 && field_3DFF54->unk24 == 0) {
-            field_3DFF54->unk40 = &field_3DFF54->runner[field_3DFF54->nowRunner];
+        if (field_3DFF54->holder != 0 && field_3DFF54->thrownTo == 0) {
+            field_3DFF54->lead = &field_3DFF54->runner[field_3DFF54->nowRunner];
             runner_3DFF54->flags |= 0x200;
         }
     }
@@ -1926,7 +1673,7 @@ static s32 taken_3E0DA4(void) {
     if (runner_3DFF54->from == 8) {
         return 1;
     }
-    if (field_3DFF54->unk9 != 0) {
+    if (field_3DFF54->overFence != 0) {
         if (field_3DFF54->nowRunner != 0 || gMatch[0x20000 - 0x60B0] == 0xFF || field_3DFF54->runner[1].from != 3 || !(field_3DFF54->runner[1].distFromBase < 7.0f)) {
             runner_3DFF54->unk86 = 1;
             return 0;
@@ -1952,7 +1699,7 @@ static inline void keep_3E0DA4(s32 i) {
     gField[i * 0xAC + 0x22AC] = gField[i * 0xAC + 0x2231];
 }
 static inline void dive_3E0DA4(s32 i) {
-    Runner_3DFF54 *r = &field_3DFF54->runner[i];
+    FieldRunner *r = &field_3DFF54->runner[i];
     keep_3E0DA4(i);
     r->flags |= 0x10;
     Runner_PlayFallMotion(i);
@@ -1980,7 +1727,7 @@ void Runner_UpdateRunToFirst(void) {
         Runner_SteerToNextBase();
     }
     Runner_GlanceAtBall();
-    if (field_3DFF54->unk8 != 0) {
+    if (field_3DFF54->foul != 0) {
         leave_3E0DA4(field_3DFF54->nowRunner);
         runner_3DFF54->step++;
         return;
@@ -1996,11 +1743,11 @@ void Runner_UpdateRunToFirst(void) {
             return;
         }
         Runner_RequestCamera();
-        if (field_3DFF54->unk3205 > 0 && field_3DFF54->unk19C[field_3DFF54->unk3205] < 40.0f && field_3DFF54->unk24 == 1 && (field_3DFF54->unk3209 < 7 || field_3DFF54->unk2FB8 > 40)) {
-            field_3DFF54->unkCA = 9;
+        if (field_3DFF54->throwTarget > 0 && field_3DFF54->toBase[field_3DFF54->throwTarget] < 40.0f && field_3DFF54->thrownTo == 1 && (field_3DFF54->lastHolder < 7 || field_3DFF54->unk2FB8 > 40)) {
+            field_3DFF54->firstUmpireSign = 9;
             if (runner_3DFF54->flags & 0x1000) {
                 Runner_LowerHead();
-            } else if (slide_3E0DA4() && field_3DFF54->unk3209 < 7 && (Traits_GetHeadfirstSlide(runner_3DFF54->action) & 1)) {
+            } else if (slide_3E0DA4() && field_3DFF54->lastHolder < 7 && (Traits_GetHeadfirstSlide(runner_3DFF54->action) & 1)) {
                 keep_3E0DA4(field_3DFF54->nowRunner);
                 if (CommentaryTask_Get() != 0) {
                     CommentaryTask_CallHeadfirstSlide(CommentaryTask_Get());
@@ -2132,7 +1879,7 @@ extern void Runner_SetDir(u32, u32);
 #pragma dont_inline off
 /* the player tells the runners to go back */
 static inline s32 back_3E1738(void) {
-    if (field_3DFF54->unk9 != 0) {
+    if (field_3DFF54->overFence != 0) {
         return 0;
     }
     if ((runner_3DFF54->flags & 0x80) || runner_3DFF54->forceDir == -1) {
@@ -2259,7 +2006,7 @@ void Runner_UpdateAdvanceRun(void) {
         return;
     }
     if (runner_3DFF54->brakeTime == 0 && near_3E0DA4()) {
-        if (field_3DFF54->chosen >= 7 && field_3DFF54->unk3205 != (runner_3DFF54->from >> 1) + 1) {
+        if (field_3DFF54->chosen >= 7 && field_3DFF54->throwTarget != (runner_3DFF54->from >> 1) + 1) {
             Runner_WatchBall();
         }
         if (taken_3E0DA4()) {
@@ -2267,9 +2014,9 @@ void Runner_UpdateAdvanceRun(void) {
             return;
         }
         Runner_RequestCamera();
-        if (field_3DFF54->unk3205 > 0 && field_3DFF54->unk19C[field_3DFF54->unk3205] < 40.0f && field_3DFF54->unk3205 == (runner_3DFF54->from + 1) >> 1 && (field_3DFF54->unk3209 < 7 || field_3DFF54->unk2FB8 > 40)) {
-            if (field_3DFF54->unk3205 == 4) {
-                field_3DFF54->unkC9 = 9;
+        if (field_3DFF54->throwTarget > 0 && field_3DFF54->toBase[field_3DFF54->throwTarget] < 40.0f && field_3DFF54->throwTarget == (runner_3DFF54->from + 1) >> 1 && (field_3DFF54->lastHolder < 7 || field_3DFF54->unk2FB8 > 40)) {
+            if (field_3DFF54->throwTarget == 4) {
+                field_3DFF54->homeUmpireSign = 9;
             }
             runner_3DFF54->flags |= 0x1000;
             turn_3E1738(field_3DFF54->nowRunner);
@@ -2309,7 +2056,7 @@ void Runner_UpdateAdvanceRun(void) {
                 return;
             }
         }
-        if ((!held_3E1738() && field_3DFF54->thrown != 0 && field_3DFF54->unk3209 < 7) || (runner_3DFF54->flags & 0x200)) {
+        if ((!held_3E1738() && field_3DFF54->thrown != 0 && field_3DFF54->lastHolder < 7) || (runner_3DFF54->flags & 0x200)) {
             runner_3DFF54->flags |= 0x1000;
             turn_3E1738(field_3DFF54->nowRunner);
             Runner_CalcSpeed(field_3DFF54->nowRunner);
@@ -2469,12 +2216,12 @@ static inline s8 state_3E29D0(void) {
 void Runner_RequestCamera(void) {
     extern void *Ballpark_GetStadium(void);
     u8 first = first_3E29D0();
-    if (first == 0 && field_3DFF54->nowRunner == 0 && field_3DFF54->bounces != 0 && field_3DFF54->bounces != field_3DFF54->unk31FF && field_3DFF54->unk6 != 0 && field_3DFF54->chosen >= 7) {
+    if (first == 0 && field_3DFF54->nowRunner == 0 && field_3DFF54->bounces != 0 && field_3DFF54->bounces != field_3DFF54->hitFence && field_3DFF54->fairMark != 0 && field_3DFF54->chosen >= 7) {
         PlayCamera_RequestShot((u8 *)Ballpark_GetStadium() + 0x40, 4);
-    } else if (first == field_3DFF54->nowRunner && runner_3DFF54->from > 4 && field_3DFF54->bounces != 0 && field_3DFF54->unk6 != 0 && field_3DFF54->unkD == 0) {
-        if ((field_3DFF54->unk3A >= 7 || (field_3DFF54->unkB0 != 0 && (field_3DFF54->unk48 >= 7 || field_3DFF54->unk39 >= 7))) && runner_3DFF54->from == 7 && state_3E29D0() <= 0 && field_3DFF54->unk3205 != 4) {
+    } else if (first == field_3DFF54->nowRunner && runner_3DFF54->from > 4 && field_3DFF54->bounces != 0 && field_3DFF54->fairMark != 0 && field_3DFF54->inningOver == 0) {
+        if ((field_3DFF54->firstHolder >= 7 || (field_3DFF54->throwsCaught != 0 && (field_3DFF54->unk48 >= 7 || field_3DFF54->firstTouch >= 7))) && runner_3DFF54->from == 7 && state_3E29D0() <= 0 && field_3DFF54->throwTarget != 4) {
             PlayCamera_RequestShot((u8 *)Ballpark_GetStadium() + 0x40, 5);
-        } else if (field_3DFF54->unk3200 == 0 && (field_3DFF54->chosen >= 7 || (field_3DFF54->unk3205 < 0 && (field_3DFF54->unk48 >= 7 || field_3DFF54->unk39 >= 7))) && field_3DFF54->unk3205 != 4) {
+        } else if (field_3DFF54->outOfField == 0 && (field_3DFF54->chosen >= 7 || (field_3DFF54->throwTarget < 0 && (field_3DFF54->unk48 >= 7 || field_3DFF54->firstTouch >= 7))) && field_3DFF54->throwTarget != 4) {
             PlayCamera_RequestShot((u8 *)Ballpark_GetStadium() + 0x40, 3);
         }
     }
@@ -2499,7 +2246,7 @@ void Runner_SteerToNextBase(void) {
     u8 next;
     next = (runner_3DFF54->from >> 1) + 1;
     step = (runner_3DFF54->from & 1) ? 1 : 2;
-    if (!held_3E1738() || runner_3DFF54->distFromBase > 19.201f || (field_3DFF54->unk50 == 0 && field_3DFF54->unk3209 < 7 && (field_3DFF54->unkB0 == 0 || runner_3DFF54->state == 0)) || (runner_3DFF54->flags & 0x200) || field_3DFF54->chosen < 7 || (field_3DFF54->chosen == 9 && field_3DFF54->unk48 != 9)) {
+    if (!held_3E1738() || runner_3DFF54->distFromBase > 19.201f || (field_3DFF54->fly == 0 && field_3DFF54->lastHolder < 7 && (field_3DFF54->throwsCaught == 0 || runner_3DFF54->state == 0)) || (runner_3DFF54->flags & 0x200) || field_3DFF54->chosen < 7 || (field_3DFF54->chosen == 9 && field_3DFF54->unk48 != 9)) {
         if (Traits_GetBaseRunning(runner_3DFF54->action) == 0 && (runner_3DFF54->from & 1) && near_3E2BB4(next) && runner_3DFF54->from != 7 && held_3E1738()) {
             if (Traits_GetBaseRunning(runner_3DFF54->action) < 0) {
                 runner_3DFF54->speedUpTime = 12;
@@ -2713,7 +2460,7 @@ void Runner_UpdateReturnRun(void) {
             field_3DFF54->runner[field_3DFF54->nowRunner].paceLevel = 3;
             return;
         }
-        if (field_3DFF54->unk3205 > 0 && field_3DFF54->unk19C[field_3DFF54->unk3205] < 40.0f && field_3DFF54->unk3205 == runner_3DFF54->from >> 1 && (field_3DFF54->unk3209 < 7 || field_3DFF54->unk2FB8 > 40)) {
+        if (field_3DFF54->throwTarget > 0 && field_3DFF54->toBase[field_3DFF54->throwTarget] < 40.0f && field_3DFF54->throwTarget == runner_3DFF54->from >> 1 && (field_3DFF54->lastHolder < 7 || field_3DFF54->unk2FB8 > 40)) {
             runner_3DFF54->flags |= 0x1000;
             turn_3E3274(field_3DFF54->nowRunner);
             Runner_CalcSpeed(field_3DFF54->nowRunner);
@@ -2740,7 +2487,7 @@ void Runner_UpdateReturnRun(void) {
                 return;
             }
         }
-        if ((!held_3E3274() && field_3DFF54->thrown != 0 && field_3DFF54->unk3209 < 7) || (runner_3DFF54->flags & 0x200)) {
+        if ((!held_3E3274() && field_3DFF54->thrown != 0 && field_3DFF54->lastHolder < 7) || (runner_3DFF54->flags & 0x200)) {
             runner_3DFF54->flags |= 0x1000;
             turn_3E3274(field_3DFF54->nowRunner);
             Runner_CalcSpeed(field_3DFF54->nowRunner);
@@ -2877,7 +2624,7 @@ void Runner_UpdateOnBase(void) {
     if (state == 4 && step == 14) {
         return;
     }
-    if (field_3DFF54->runner[field_3DFF54->nowRunner].from == 8 && field_3DFF54->unk54 == 0) {
+    if (field_3DFF54->runner[field_3DFF54->nowRunner].from == 8 && field_3DFF54->groundRuleDouble == 0) {
         Runner_TouchHome(field_3DFF54->nowRunner);
     }
 }
@@ -2920,14 +2667,14 @@ void Runner_TurnToNextBase(void) {
 
 /* Notes whether a runner left his base once the fly ball was touched, so his advance is legal. */
 void Runner_MarkTagUp(void) {
-    if (field_3DFF54->unk22 == 0 && (field_3DFF54->unk39 < 7 || (field_3DFF54->bounces != 0 && field_3DFF54->unk44 != 2))) {
+    if (field_3DFF54->unk22 == 0 && (field_3DFF54->firstTouch < 7 || (field_3DFF54->bounces != 0 && field_3DFF54->chargedError != 2))) {
         return;
     }
     if (runner_3DFF54->from >> 1 != runner_3DFF54->startBase) {
         runner_3DFF54->flags &= ~0x400;
         return;
     }
-    if (field_3DFF54->unk3209 >= 7 && field_3DFF54->unkD == 0 && (field_3DFF54->unk22 != 0 || field_3DFF54->bounces == 0)) {
+    if (field_3DFF54->lastHolder >= 7 && field_3DFF54->inningOver == 0 && (field_3DFF54->unk22 != 0 || field_3DFF54->bounces == 0)) {
         if (runner_3DFF54->flags & 0x400) {
             return;
         }
@@ -2951,7 +2698,7 @@ s32 Runner_IsNextBaseTaken(void) {
 /* A runner leaves third while the one ahead is still running home: both run and he does not go faster than him. */
 void Runner_FollowRunnerHome(void) {
     extern void Runner_CalcSpeed(u8);
-    Runner_3DFF54 *r = field_3DFF54->on[7];
+    FieldRunner *r = field_3DFF54->on[7];
     switch (r->state) {
     case 1:
         if (r->step == 0 && r->turnTime != 0) {
@@ -2977,10 +2724,10 @@ void Runner_FollowRunnerHome(void) {
 #pragma dont_inline off
 /* what is said when a runner gets to his base */
 static inline void tell_3E45B0(void) {
-    if (field_3DFF54->unkB != 0 || field_3DFF54->unk44 != 0) {
+    if (field_3DFF54->unkB != 0 || field_3DFF54->chargedError != 0) {
         return;
     }
-    if (field_3DFF54->nowRunner == 0 && field_3DFF54->unk39 >= 7) {
+    if (field_3DFF54->nowRunner == 0 && field_3DFF54->firstTouch >= 7) {
         if (runner_3DFF54->from == 4 || runner_3DFF54->from == 6) {
             return;
         }
@@ -2988,7 +2735,7 @@ static inline void tell_3E45B0(void) {
     switch (gMatch[0x3B]) {
     case 1:
     case 2:
-        if (field_3DFF54->unk44 == 0 && field_3DFF54->unk112 == 0 && field_3DFF54->unk10 == 0 && runner_3DFF54->startBase != 0 && runner_3DFF54->from == (runner_3DFF54->startBase + 1) * 2) {
+        if (field_3DFF54->chargedError == 0 && field_3DFF54->unk112 == 0 && field_3DFF54->unk10 == 0 && runner_3DFF54->startBase != 0 && runner_3DFF54->from == (runner_3DFF54->startBase + 1) * 2) {
             if (CommentaryTask_Get() != 0) {
                 fn_1_26EA84(CommentaryTask_Get());
             }
@@ -3017,8 +2764,8 @@ static inline void tell_3E45B0(void) {
 static inline void check_3E45B0(s32 ok) {}
 static inline s32 say_3E45B0(void) {
     if (field_3DFF54->unkB != 0) return 0;
-    if (field_3DFF54->unk44 != 0) return 0;
-    if (field_3DFF54->nowRunner == 0 && field_3DFF54->unk39 >= 7) {
+    if (field_3DFF54->chargedError != 0) return 0;
+    if (field_3DFF54->nowRunner == 0 && field_3DFF54->firstTouch >= 7) {
         switch (runner_3DFF54->from) {
         case 4:
             check_3E45B0(runner_3DFF54->startBase == 2 || runner_3DFF54->forceDir != 0);
@@ -3031,7 +2778,7 @@ static inline s32 say_3E45B0(void) {
     switch (gMatch[0x3B]) {
     case 1:
     case 2:
-        if (field_3DFF54->unk44 == 0 && field_3DFF54->unk112 == 0 && field_3DFF54->unk10 == 0 && runner_3DFF54->startBase != 0 && runner_3DFF54->from == (runner_3DFF54->startBase + 1) * 2) {
+        if (field_3DFF54->chargedError == 0 && field_3DFF54->unk112 == 0 && field_3DFF54->unk10 == 0 && runner_3DFF54->startBase != 0 && runner_3DFF54->from == (runner_3DFF54->startBase + 1) * 2) {
             if (CommentaryTask_Get() != 0) {
                 fn_1_26EA84(CommentaryTask_Get());
             }
@@ -3128,7 +2875,7 @@ extern s32 Math_GetDirTo(f32, f32, f32, f32);
 #pragma dont_inline off
 /* the runner on the next base is himself running home, so this one may follow */
 static inline s32 follow_3E49B4(void) {
-    Runner_3DFF54 *r;
+    FieldRunner *r;
     if (runner_3DFF54->from == 8) {
         return 0;
     }
@@ -3136,7 +2883,7 @@ static inline s32 follow_3E49B4(void) {
     if (field_3DFF54->chosen < 7 || r->from != 7 || r->state != 1 || r->forceDir == -1) {
         return 0;
     }
-    if (field_3DFF54->bounces != 0 || (gMatch[0x1C] == 2 && field_3DFF54->unk5A == 0)) {
+    if (field_3DFF54->bounces != 0 || (gMatch[0x1C] == 2 && field_3DFF54->infieldFly == 0)) {
         return 1;
     }
     return 0;
@@ -3203,7 +2950,7 @@ void Runner_UpdateLeaveBase(void) {
     extern void Runner_FollowRunnerHome(void);
     extern void Runner_LeaveBase(void);
     extern void Runner_UpdateRun(void);
-    if (field_3DFF54->unkD == 0 && runner_3DFF54->forceDir == -1) {
+    if (field_3DFF54->inningOver == 0 && runner_3DFF54->forceDir == -1) {
         return_3E47D0();
         return;
     }
@@ -3250,7 +2997,7 @@ void Runner_UpdateRoundBase(void) {
             Runner_WatchBall();
         }
     }
-    if (field_3DFF54->unkD == 0 && runner_3DFF54->forceDir == -1) {
+    if (field_3DFF54->inningOver == 0 && runner_3DFF54->forceDir == -1) {
         return_3E47D0();
         return;
     }
@@ -3341,7 +3088,7 @@ void Runner_UpdateOverrunFirst(void) {
         }
     }
     Runner_UpdateRunMotion(field_3DFF54->nowRunner);
-    if (field_3DFF54->unk3205 == -1 && field_3DFF54->held == 0) {
+    if (field_3DFF54->throwTarget == -1 && field_3DFF54->held == 0) {
         runner_3DFF54->step = 11;
     } else if (runner_3DFF54->speedUpTime != 0) {
         Runner_Move(0.9f);
@@ -3395,9 +3142,9 @@ static inline void face_3E5BA8(void) {
 }
 /* takes a runner out of the play */
 static inline void remove_3E5BA8(void) {
-    Runner_3DFF54 *r = &field_3DFF54->runner[field_3DFF54->nowRunner];
-    if (r == field_3DFF54->unk40) {
-        field_3DFF54->unk40 = 0;
+    FieldRunner *r = &field_3DFF54->runner[field_3DFF54->nowRunner];
+    if (r == field_3DFF54->lead) {
+        field_3DFF54->lead = 0;
     }
     if (r->flags & 0x4000) {
         Play_SettleHitBases();
@@ -3742,7 +3489,7 @@ void Runner_StartFall(u8 arg0) {
     extern void Runner_SetDir(u32, u32);
     extern void Runner_SetHeadDir(s32, u32);
     extern void Runner_CalcSpeed(u8);
-    Runner_3DFF54 *r = &field_3DFF54->runner[field_3DFF54->nowRunner];
+    FieldRunner *r = &field_3DFF54->runner[field_3DFF54->nowRunner];
     Sound_PlayForBatter(0x2016);
     Runner_ShowHurtMark(field_3DFF54->nowRunner);
     r->flags |= 0x1000;
@@ -3882,7 +3629,7 @@ void Runner_RecordBaseReached(s32 arg0) {
     case 4:
         if (arg0 != 0) {
             field_3DFF54->unkF++;
-            if (field_3DFF54->unk8 == 0 && field_3DFF54->unkD == 0 && field_3DFF54->runner[0].flags >= 0 && field_3DFF54->unkF == 1 && field_3DFF54->unkB == 1) {
+            if (field_3DFF54->foul == 0 && field_3DFF54->inningOver == 0 && field_3DFF54->runner[0].flags >= 0 && field_3DFF54->unkF == 1 && field_3DFF54->unkB == 1) {
                 if (field_3DFF54->unk19 != 0 || field_3DFF54->unk18 != 0) {
                     if (CommentaryTask_Get() != 0) {
                         CommentaryTask_CallSqueezeSuccess(CommentaryTask_Get());
@@ -3902,13 +3649,13 @@ void Runner_RecordBaseReached(s32 arg0) {
         break;
     case 1:
     case 2:
-        if (field_3DFF54->unk44 != 0) {
-            field_3DFF54->unk112 = field_3DFF54->unk44;
+        if (field_3DFF54->chargedError != 0) {
+            field_3DFF54->unk112 = field_3DFF54->chargedError;
         }
-        if ((field_3DFF54->unk44 | field_3DFF54->unk10) == 0 && field_3DFF54->runner[arg0].from == field_3DFF54->runner[arg0].startBase * 2 + 1) {
+        if ((field_3DFF54->chargedError | field_3DFF54->unk10) == 0 && field_3DFF54->runner[arg0].from == field_3DFF54->runner[arg0].startBase * 2 + 1) {
             Runner_RecordStolenBase(arg0);
         }
-        field_3DFF54->unk44 = 0;
+        field_3DFF54->chargedError = 0;
         break;
     case 3:
     case 5:
@@ -3958,7 +3705,7 @@ void Umpire_CallSafeAtHome(void) {
 #pragma dont_inline off
 typedef struct Player_3E7208 {
     u8 pad0[0x10];
-    /* 10 */ struct Fielder_3DFF54 *who;
+    /* 10 */ FieldFielder *who;
     u8 pad14[0x18];
 } Player_3E7208;
 typedef struct Team_3E7208 {
@@ -4012,7 +3759,7 @@ void Runner_TryScore(void) {
     extern void Bases_ScoreRunner(u8);
     s32 i;
     if ((field_3DFF54->runner[3].forceDir | field_3DFF54->runner[2].forceDir | (field_3DFF54->runner[0].forceDir | field_3DFF54->runner[1].forceDir)) > 0) {
-        if (gMatch[0x1C] != 2 && field_3DFF54->unk8 == 0) {
+        if (gMatch[0x1C] != 2 && field_3DFF54->foul == 0) {
             Umpire_CallSafeAtHome();
         }
         out_3E7454();
@@ -4022,15 +3769,15 @@ void Runner_TryScore(void) {
         if (field_3DFF54->bounces == 0) {
             return;
         }
-        if (field_3DFF54->unk6 == 0) {
-            if (field_3DFF54->unk8 == 0) {
+        if (field_3DFF54->fairMark == 0) {
+            if (field_3DFF54->foul == 0) {
                 Umpire_CallSafeAtHome();
             }
             out_3E7454();
             return;
         }
     }
-    if (field_3DFF54->unk9 != 0) {
+    if (field_3DFF54->overFence != 0) {
         field_3DFF54->unk1B2++;
         Sound_PlayRunScored();
         Runner_SetScored();
@@ -4120,11 +3867,11 @@ static inline void end_3E7884(void) {
 }
 /* counts the base and moves the runner in the list of occupied bases */
 static inline void advance_3E7884(s32 i) {
-    Runner_3DFF54 *r = &field_3DFF54->runner[i];
+    FieldRunner *r = &field_3DFF54->runner[i];
     r->from++;
     if (!(r->flags & 0x80)) {
         field_3DFF54->on[r->from] = r;
-        { Runner_3DFF54 **on = field_3DFF54->on;
+        { FieldRunner **on = field_3DFF54->on;
         if (on[r->from - 1] == r) {
             on[r->from - 1] = 0;
         } }
@@ -4159,7 +3906,7 @@ void Runner_TouchNextBase(void) {
                 runner_3DFF54->step = 9;
                 return;
             }
-            if (field_3DFF54->unk1C3 == 0 || field_3DFF54->unk3205 != -1) {
+            if (field_3DFF54->unk1C3 == 0 || field_3DFF54->throwTarget != -1) {
                 runner_3DFF54->speedUpTime = 55;
                 runner_3DFF54->step = 8;
                 Math_SubtractFromAngle(&runner_3DFF54->way, 10);
@@ -4178,13 +3925,13 @@ void Runner_TouchNextBase(void) {
         return;
     }
     if (runner_3DFF54->from == 8) {
-        if (field_3DFF54->unk54 == 0) {
+        if (field_3DFF54->groundRuleDouble == 0) {
             Runner_TouchHome(field_3DFF54->nowRunner);
             return;
         }
         return;
     }
-    if (field_3DFF54->unk54 == 0 && held_3E1738() && (!taken_3E0DA4() || runner_3DFF54->from == 6)) {
+    if (field_3DFF54->groundRuleDouble == 0 && held_3E1738() && (!taken_3E0DA4() || runner_3DFF54->from == 6)) {
         Runner_StartRoundBase();
         return;
     }
@@ -4195,7 +3942,7 @@ void Runner_TouchNextBase(void) {
 #pragma dont_inline reset
 #pragma dont_inline off
 static inline void retreat_3E7D5C(s32 i) {
-    Runner_3DFF54 *r = &field_3DFF54->runner[i];
+    FieldRunner *r = &field_3DFF54->runner[i];
     r->from--;
     field_3DFF54->on[r->from] = r;
     field_3DFF54->on[r->from + 1] = 0;
@@ -4293,7 +4040,7 @@ typedef struct Match_3E8204 {
 } Match_3E8204;
 #define match_3E8204 ((Match_3E8204 *)gMatch)
 static inline void clear_3E8204(u8 i) {
-    Runner_3DFF54 *r = &field_3DFF54->runner[i];
+    FieldRunner *r = &field_3DFF54->runner[i];
     r->flags = 0;
     r->from = 0;
     r->forceDir = 0;
@@ -4310,7 +4057,7 @@ void Bases_PlaceRunners(void) {
     s32 forced = 1;
     s32 n;
     for (i = 0; i < 4; i++) {
-        Runner_3DFF54 *r = &field_3DFF54->runner[i];
+        FieldRunner *r = &field_3DFF54->runner[i];
         if (forced && match_3E8204->base[i].number < 40) {
             r->to = 1;
         } else {
@@ -4382,7 +4129,7 @@ void Runner_InitOnBase(u8 arg0) {
     extern void Runner_InitForPlay(u8);
     extern f32 Math_GetDistance(f32, f32, f32, f32);
     s32 i = arg0;
-    Runner_3DFF54 *r = &field_3DFF54->runner[ i ];
+    FieldRunner *r = &field_3DFF54->runner[ i ];
     Base_3E8204 *base = &match_3E8204->base[i ];
     r->matchSlot = (u8 *)base;
     r->who = (void *)base->who;
@@ -4441,7 +4188,7 @@ static inline void stand_3E8710(void) {
     Runner_SetHeadDir(0, field_3DFF54->runner[0].look);
     Runner_SetHeadTilt(0, field_3DFF54->runner[0].tiltTo);
 }
-static inline s16 angle_3E8710(Runner_3DFF54 *r, f32 x, f32 z) {
+static inline s16 angle_3E8710(FieldRunner *r, f32 x, f32 z) {
     return Fielder_CalcLook((u16)Math_GetDirTo(r->x, r->z, x, z), r->way, r->head);
 }
 /* he turns his head to that point */
@@ -4771,7 +4518,7 @@ void Runner_InitWithoutSteal(u8 arg0) {
     extern void Runner_SetLeadOnContact(s32);
     s32 i = arg0;
     Match_3E8204 *m = match_3E8204;
-    Runner_3DFF54 *r = &field_3DFF54->runner[i];
+    FieldRunner *r = &field_3DFF54->runner[i];
     s32 limit;
     switch (gMatch[0x3B]) {
     case 1:
@@ -4826,7 +4573,7 @@ void Runner_InitWithoutSteal(u8 arg0) {
                 back_3E9024(arg0);
                 return;
             }
-            if (field_3DFF54->unk48 < 7 && field_3DFF54->unk150 == 0) {
+            if (field_3DFF54->unk48 < 7 && field_3DFF54->bases == 0) {
                 halt_3E9024(arg0);
                 return;
             }
@@ -4960,7 +4707,7 @@ void Runner_SetBesideBase(s32 arg0) {
 void Runner_SetLeadFast(u8 arg0) {
     f32 close = 3.0f;
     f32 far = 5.0f;
-    Runner_3DFF54 *r;
+    FieldRunner *r;
     if (gMatch[0x3B] == 2 && !(arg0 < 1 || 3 < arg0) && (gAtBat + 0x30000)[arg0 + 0x776F] == 1) {
         close = 0.7f;
     }
@@ -5010,7 +4757,7 @@ void Runner_SetLeadFast(u8 arg0) {
 void Runner_SetLeadAverage(u8 arg0) {
     f32 close = 2.8f;
     f32 far = 4.8f;
-    Runner_3DFF54 *r;
+    FieldRunner *r;
     if (gMatch[0x3B] == 2 && arg0 >= 1 && arg0 <= 3 && (gAtBat + 0x30000)[arg0 + 0x776F] == 1) {
         close = 0.6f;
     }
@@ -5060,7 +4807,7 @@ void Runner_SetLeadAverage(u8 arg0) {
 void Runner_SetLeadSlow(u8 arg0) {
     f32 close = 2.0f;
     f32 far = 3.6f;
-    Runner_3DFF54 *r;
+    FieldRunner *r;
     if (gMatch[0x3B] == 2 && arg0 >= 1 && arg0 <= 3 && (gAtBat + 0x30000)[arg0 + 0x776F] == 1) {
         close = 0.5f;
     }
@@ -5108,7 +4855,7 @@ void Runner_SetLeadSlow(u8 arg0) {
 #pragma fp_contract off
 /* The lead of a runner who is stealing: it grows with his speed. */
 void Runner_SetLeadOnSteal(s32 arg0) {
-    Runner_3DFF54 *r = &field_3DFF54->runner[arg0];
+    FieldRunner *r = &field_3DFF54->runner[arg0];
     f32 lead;
     r->y = 0.0f;
     switch (r->startBase) {
@@ -5156,7 +4903,7 @@ void Runner_RunHeadStart(s32 arg0) {
     extern s32 Traits_GetStealing(void *);
     extern s32 Traits_GetQuickRelease(void *);
     extern void Runner_Move(f32);
-    Runner_3DFF54 *r = &field_3DFF54->runner[arg0];
+    FieldRunner *r = &field_3DFF54->runner[arg0];
     f32 step;
     s32 n, j;
     s8 k;
@@ -5351,7 +5098,7 @@ typedef struct Hit_3EBA8C {
 static inline void award_3EBA8C(s32 kind) {
     field_3DFF54->unkE7 = kind;
     field_3DFF54->unkFD = 0;
-    if (field_3DFF54->unk9 == 0) {
+    if (field_3DFF54->overFence == 0) {
         Hud_StartHitSign(kind);
     }
 }
@@ -5378,7 +5125,7 @@ static inline void first_3EBA8C(void) {
 void Runner_ResolveAdvance(void) {
     extern void fn_1_3FB1D8(void);
     extern void Play_DecideHitOrError(void);
-    Runner_3DFF54 *r = &field_3DFF54->runner[field_3DFF54->nowRunner];
+    FieldRunner *r = &field_3DFF54->runner[field_3DFF54->nowRunner];
     if (r->forceDir == 0) {
         r->flags &= ~0x20;
         r->flags &= ~0x40;
@@ -5394,29 +5141,29 @@ void Runner_ResolveAdvance(void) {
             if ((field_3DFF54->runner[3].forceDir | field_3DFF54->runner[2].forceDir | (field_3DFF54->runner[0].forceDir | field_3DFF54->runner[1].forceDir)) != 0) {
                 return;
             }
-            if ((field_3DFF54->unkF | field_3DFF54->unk54 | (field_3DFF54->unk10 | field_3DFF54->unk9)) == 0) {
+            if ((field_3DFF54->unkF | field_3DFF54->groundRuleDouble | (field_3DFF54->unk10 | field_3DFF54->overFence)) == 0) {
                 fn_1_3FB1D8();
             }
             Play_DecideHitOrError();
-            if (field_3DFF54->unk3200 == 0) {
+            if (field_3DFF54->outOfField == 0) {
                 if (field_3DFF54->unkF0 > 0) {
-                    if ((s32)field_3DFF54->unkE7 == 1 && field_3DFF54->unkF4 != 0) {
+                    if ((s32)field_3DFF54->unkE7 == 1 && field_3DFF54->chargedNumber != 0) {
                         first_3EBA8C();
                     }
-                } else if (field_3DFF54->unk39 == 0) {
-                    if (field_3DFF54->unkF4 != 0) {
+                } else if (field_3DFF54->firstTouch == 0) {
+                    if (field_3DFF54->chargedNumber != 0) {
                         first_3EBA8C();
                     }
-                } else if (field_3DFF54->unk39 < 7) {
-                    if ((field_3DFF54->unk44 != 0 || (field_3DFF54->unk2FB6 == 0 && field_3DFF54->unk3205 == -1)) && (s32)field_3DFF54->unkE7 == 1 && field_3DFF54->unkF4 != 0) {
+                } else if (field_3DFF54->firstTouch < 7) {
+                    if ((field_3DFF54->chargedError != 0 || (field_3DFF54->unk2FB6 == 0 && field_3DFF54->throwTarget == -1)) && (s32)field_3DFF54->unkE7 == 1 && field_3DFF54->chargedNumber != 0) {
                         first_3EBA8C();
                     }
-                } else if (field_3DFF54->unk44 == 2) {
+                } else if (field_3DFF54->chargedError == 2) {
                     first_3EBA8C();
                 }
             }
         }
-        if (field_3DFF54->unkD == 0 && (field_3DFF54->runner[3].forceDir | field_3DFF54->runner[2].forceDir | (field_3DFF54->runner[0].forceDir | field_3DFF54->runner[1].forceDir)) == 0 && field_3DFF54->unk54 == 0 && field_3DFF54->unk18 != 0) {
+        if (field_3DFF54->inningOver == 0 && (field_3DFF54->runner[3].forceDir | field_3DFF54->runner[2].forceDir | (field_3DFF54->runner[0].forceDir | field_3DFF54->runner[1].forceDir)) == 0 && field_3DFF54->groundRuleDouble == 0 && field_3DFF54->unk18 != 0) {
             field_3DFF54->unk19 = field_3DFF54->unk18;
             Play_RecordWaitingRuns();
             Sound_PlayRunScored();
@@ -5441,13 +5188,13 @@ s32 Play_AnnounceBuntOut(u32 arg0) {
     extern void CommentaryTask_CallSacrificeFailure(void *);
     extern void CommentaryTask_CallSqueezeSuccess(void *);
     extern void CommentaryTask_CallSacrificeSuccess(void *);
-    if (match_3E8204->unk3B != 4 || field_3DFF54->unkD != 0 || field_3DFF54->unk22 != 0) {
+    if (match_3E8204->unk3B != 4 || field_3DFF54->inningOver != 0 || field_3DFF54->unk22 != 0) {
         return 1;
     }
     if (match_3E8204->base[1].number == 0xFF && match_3E8204->base[2].number == 0xFF && match_3E8204->base[3].number == 0xFF) {
         return 1;
     }
-    if (arg0 != 0 || field_3DFF54->unk8 != 0 || field_3DFF54->unk22 != 0 || field_3DFF54->unk10 >= 2) {
+    if (arg0 != 0 || field_3DFF54->foul != 0 || field_3DFF54->unk22 != 0 || field_3DFF54->unk10 >= 2) {
         if (field_3DFF54->unkF == 0 && last_3EBF04()) {
             if (match_3E8204->base[3].number != 0xFF) {
                 if (field_3DFF54->unk19 != 0 || field_3DFF54->unk18 != 0) {
@@ -5545,7 +5292,7 @@ static inline s32 forced_3EC2B4(void) {
     return field_3DFF54->runner[3].forceDir | field_3DFF54->runner[2].forceDir | (field_3DFF54->runner[0].forceDir | field_3DFF54->runner[1].forceDir);
 }
 static inline void close_3EC2B4(void) {
-    if (field_3DFF54->unkD == 0 && forced_3EC2B4() == 0 && field_3DFF54->unk54 == 0 && field_3DFF54->unk18 != 0) {
+    if (field_3DFF54->inningOver == 0 && forced_3EC2B4() == 0 && field_3DFF54->groundRuleDouble == 0 && field_3DFF54->unk18 != 0) {
         field_3DFF54->unk19 = field_3DFF54->unk18;
         Play_RecordWaitingRuns();
         Sound_PlayRunScored();
@@ -5580,7 +5327,7 @@ void Runner_SetOut(u32 arg0) {
     }
     field_3DFF54->unk1C7 = gMatch[0x5C];
     if (hit_3EBA8C[(u8)arg0].done != 0) {
-        if (arg0 != 0 && field_3DFF54->unk39 != 0 && field_3DFF54->unk39 < 7 && (field_3DFF54->runner[arg0].startBase + 1) * 2 > field_3DFF54->runner[arg0].from && (gMatch[0x3B] == 0 || gMatch[0x3B] == 4)) {
+        if (arg0 != 0 && field_3DFF54->firstTouch != 0 && field_3DFF54->firstTouch < 7 && (field_3DFF54->runner[arg0].startBase + 1) * 2 > field_3DFF54->runner[arg0].from && (gMatch[0x3B] == 0 || gMatch[0x3B] == 4)) {
             gMatch[0x5C]++;
         }
     } else {
@@ -5597,7 +5344,7 @@ void Runner_SetOut(u32 arg0) {
         field_3DFF54->unk10++;
         Pitcher_CountOut();
         if (gMatch[0x1C] >= 3) {
-            field_3DFF54->unkD = 1;
+            field_3DFF54->inningOver = 1;
             if (!(field_3DFF54->unk1D4 & 1)) {
                 field_3DFF54->unk1D4 |= 1;
             }
@@ -5631,7 +5378,7 @@ void Runner_SetOut(u32 arg0) {
             voice = CommentaryTask_Get();
             if (voice != 0) {
                 if (field_3DFF54->unkF5 != 0) {
-                    if (field_3DFF54->unk10 == 2) { if (field_3DFF54->unkB0 < 3 && (field_3DFF54->unk39 < 7 || field_3DFF54->unkB != 0)) field_3DFF54->unkFD = 0; } else if (field_3DFF54->unk10 > 2 && (field_3DFF54->unk39 < 7 || field_3DFF54->unkB != 0)) { /* GUESSED: an arm with nothing in it, the original keeps its jumps */ }
+                    if (field_3DFF54->unk10 == 2) { if (field_3DFF54->throwsCaught < 3 && (field_3DFF54->firstTouch < 7 || field_3DFF54->unkB != 0)) field_3DFF54->unkFD = 0; } else if (field_3DFF54->unk10 > 2 && (field_3DFF54->firstTouch < 7 || field_3DFF54->unkB != 0)) { /* GUESSED: an arm with nothing in it, the original keeps its jumps */ }
                     if (forced_3EC2B4() == 0) {
                         Fielder_NoteGreatPlayInning((u8)(field_3DFF54->unkF5 - 1));
                         field_3DFF54->unkF5 = 0;
@@ -5639,24 +5386,24 @@ void Runner_SetOut(u32 arg0) {
                 } else {
                     CommentaryTask_CallForceOut(voice);
                     if (field_3DFF54->unk10 == 2) {
-                        if (field_3DFF54->unkB0 < 3 && (field_3DFF54->unk39 < 7 || field_3DFF54->unkB != 0)) {
+                        if (field_3DFF54->throwsCaught < 3 && (field_3DFF54->firstTouch < 7 || field_3DFF54->unkB != 0)) {
                             field_3DFF54->unkFD = 0;
                         }
-                    } else if (field_3DFF54->unk10 > 2 && (field_3DFF54->unk39 < 7 || field_3DFF54->unkB != 0)) {
+                    } else if (field_3DFF54->unk10 > 2 && (field_3DFF54->firstTouch < 7 || field_3DFF54->unkB != 0)) {
                     }
                 }
             }
-        } else if (field_3DFF54->unk10 == 2 && field_3DFF54->unkB0 < 3 && (field_3DFF54->unk39 < 7 || field_3DFF54->unkB != 0)) {
+        } else if (field_3DFF54->unk10 == 2 && field_3DFF54->throwsCaught < 3 && (field_3DFF54->firstTouch < 7 || field_3DFF54->unkB != 0)) {
             field_3DFF54->unkFD = 0;
         }
         field_3DFF54->unk12[(u8)k] |= 0x10;
     } else {
-        if (field_3DFF54->unk5A != 0 && field_3DFF54->unk22 == 0) {
+        if (field_3DFF54->infieldFly != 0 && field_3DFF54->unk22 == 0) {
             field_3DFF54->unkA = 1;
             free_3EC2B4(field_3DFF54->runner[arg0].from);
             close_3EC2B4();
         }
-        if ((field_3DFF54->unkE != 0 || field_3DFF54->unk5A != 0) && (field_3DFF54->runner[arg0].flags & 0x4000)) {
+        if ((field_3DFF54->buntFoulOut != 0 || field_3DFF54->infieldFly != 0) && (field_3DFF54->runner[arg0].flags & 0x4000)) {
             if (CommentaryTask_Get() != 0) {
                 CommentaryTask_CallBatterOutByRule(CommentaryTask_Get());
             }
@@ -5696,13 +5443,13 @@ void Runner_SetOut(u32 arg0) {
     }
     if ((u8)told != 0) {
         voice = CommentaryTask_Get();
-        if (voice != 0 && field_3DFF54->unkFD == 0 && field_3DFF54->runner[0].forceDir == 0 && field_3DFF54->runner[1].forceDir == 0 && field_3DFF54->runner[2].forceDir == 0 && field_3DFF54->runner[3].forceDir == 0 && (field_3DFF54->unk5A == 0 || field_3DFF54->thrown != 0)) {
+        if (voice != 0 && field_3DFF54->unkFD == 0 && field_3DFF54->runner[0].forceDir == 0 && field_3DFF54->runner[1].forceDir == 0 && field_3DFF54->runner[2].forceDir == 0 && field_3DFF54->runner[3].forceDir == 0 && (field_3DFF54->infieldFly == 0 || field_3DFF54->thrown != 0)) {
             CommentaryTask_CallUnforcedOut(voice);
         }
     }
     Play_AnnounceTrailingOut();
-    if (&field_3DFF54->runner[arg0] == field_3DFF54->unk40) {
-        field_3DFF54->unk40 = 0;
+    if (&field_3DFF54->runner[arg0] == field_3DFF54->lead) {
+        field_3DFF54->lead = 0;
     }
     if (!(field_3DFF54->runner[arg0].flags & 0x80)) {
         field_3DFF54->on[field_3DFF54->runner[arg0].from] = 0;
@@ -5824,8 +5571,8 @@ void Runner_StartWalkOff(s32 n) {
 #pragma dont_inline off
 /* the runner to look at keeps the play open */
 static inline void hold_3ED064(void) {
-    if (field_3DFF54->unk40 != 0) {
-        field_3DFF54->unkF8 = field_3DFF54->unk40;
+    if (field_3DFF54->lead != 0) {
+        field_3DFF54->unkF8 = field_3DFF54->lead;
     } else {
         award_3EBA8C(2);
     }
@@ -5882,27 +5629,27 @@ static inline void hit_3ED368(void) {
 /* decides whether the batter has a hit or got on by an error */
 void Play_DecideHitOrError(void) {
     extern void Play_ScoreFieldersChoice(void);
-    if (field_3DFF54->unk3A < 7) {
+    if (field_3DFF54->firstHolder < 7) {
         if (field_3DFF54->unk10 != 0) {
             return;
         }
-        if (field_3DFF54->unk44 != 0) {
-            mark_3ED368(field_3DFF54->unk46);
+        if (field_3DFF54->chargedError != 0) {
+            mark_3ED368((s8)field_3DFF54->chargedRunner);
             award_3EBA8C(1);
-        } else if (field_3DFF54->unk2FB6 == 0 || (field_3DFF54->unk2FB6 == 1 && field_3DFF54->unk3205 == 1)) {
+        } else if (field_3DFF54->unk2FB6 == 0 || (field_3DFF54->unk2FB6 == 1 && field_3DFF54->throwTarget == 1)) {
             hit_3ED368();
         } else {
             Play_ScoreFieldersChoice();
         }
-    } else if (field_3DFF54->unk44 < 0) {
-        if (field_3DFF54->unkF4 < 7) {
-            mark_3ED368(field_3DFF54->unk46);
+    } else if (field_3DFF54->chargedError < 0) {
+        if (field_3DFF54->chargedNumber < 7) {
+            mark_3ED368((s8)field_3DFF54->chargedRunner);
             award_3EBA8C(1);
         } else {
             hit_3ED368();
         }
-    } else if (field_3DFF54->unk44 >= 2 && field_3DFF54->unk44 <= 3) {
-        mark_3ED368(field_3DFF54->unk46);
+    } else if (field_3DFF54->chargedError >= 2 && field_3DFF54->chargedError <= 3) {
+        mark_3ED368((s8)field_3DFF54->chargedRunner);
         award_3EBA8C(1);
     } else {
         hit_3ED368();
@@ -5967,7 +5714,7 @@ static inline s32 sent_3ED6DC(void) {
 /* Tells whether a runner on his base must set off to the next one. */
 s32 Runner_ShouldLeaveBase(void) {
     extern s32 Runner_IsInPlay(s32);
-    if (field_3DFF54->unk9 != 0) {
+    if (field_3DFF54->overFence != 0) {
         return 1;
     }
     if (runner_3DFF54->forceDir == -1) {
@@ -6150,7 +5897,7 @@ void Runner_UpdateRun(void) {
             ahead = i;
         }
     }
-    if ((field_3DFF54->unk9 == 0 || (field_3DFF54->unk9 == 1 && field_3DFF54->nowRunner != 0)) && runner_3DFF54->from >= 6 && runner_3DFF54->from <= 7 && ahead != 0xFF && runner_3DFF54->vz > 0.0f && runner_3DFF54->flags < 0 && field_3DFF54->runner[(u32)ahead].flags < 0) {
+    if ((field_3DFF54->overFence == 0 || (field_3DFF54->overFence == 1 && field_3DFF54->nowRunner != 0)) && runner_3DFF54->from >= 6 && runner_3DFF54->from <= 7 && ahead != 0xFF && runner_3DFF54->vz > 0.0f && runner_3DFF54->flags < 0 && field_3DFF54->runner[(u32)ahead].flags < 0) {
         if (field_3DFF54->runner[ahead].distFromBase < 3.5f) {
             return;
         }
@@ -6182,11 +5929,11 @@ void Bases_UpdateForces(void) {
         field_3DFF54->unkA = -1;
         return;
     }
-    if (field_3DFF54->unk6 == 0 || field_3DFF54->bounces == 0) {
+    if (field_3DFF54->fairMark == 0 || field_3DFF54->bounces == 0) {
         return;
     }
     field_3DFF54->unkA = 1;
-    if (field_3DFF54->unk5A != 0) {
+    if (field_3DFF54->infieldFly != 0) {
         close_3EC2B4();
         return;
     }
@@ -6194,7 +5941,7 @@ void Bases_UpdateForces(void) {
         PlayCamera_RequestShot((u8 *)Ballpark_GetStadium() + 0x40, 4);
     }
     for (i = 0; i < 4; i++) {
-        Runner_3DFF54 *r = &field_3DFF54->runner[i];
+        FieldRunner *r = &field_3DFF54->runner[i];
         if (r->startBase != i) {
             break;
         }
@@ -6206,20 +5953,20 @@ void Bases_UpdateForces(void) {
     }
     if (forced_3EC2B4() == 0) {
         Play_DecideHitOrError();
-        if (field_3DFF54->unk3200 == 0) {
+        if (field_3DFF54->outOfField == 0) {
             if (field_3DFF54->unkF0 > 0) {
-                if ((s32)field_3DFF54->unkE7 == 1 && field_3DFF54->unkF4 != 0) {
+                if ((s32)field_3DFF54->unkE7 == 1 && field_3DFF54->chargedNumber != 0) {
                     first_3EBA8C();
                 }
-            } else if (field_3DFF54->unk39 == 0) {
-                if (field_3DFF54->unkF4 != 0) {
+            } else if (field_3DFF54->firstTouch == 0) {
+                if (field_3DFF54->chargedNumber != 0) {
                     first_3EBA8C();
                 }
-            } else if (field_3DFF54->unk39 < 7) {
-                if ((field_3DFF54->unk44 != 0 || (field_3DFF54->unk2FB6 == 0 && field_3DFF54->unk3205 == -1)) && (s32)field_3DFF54->unkE7 == 1 && field_3DFF54->unkF4 != 0) {
+            } else if (field_3DFF54->firstTouch < 7) {
+                if ((field_3DFF54->chargedError != 0 || (field_3DFF54->unk2FB6 == 0 && field_3DFF54->throwTarget == -1)) && (s32)field_3DFF54->unkE7 == 1 && field_3DFF54->chargedNumber != 0) {
                     first_3EBA8C();
                 }
-            } else if (field_3DFF54->unk44 == 2) {
+            } else if (field_3DFF54->chargedError == 2) {
                 first_3EBA8C();
             }
         }
@@ -6341,7 +6088,7 @@ s32 Play_GetHomeRunImportance(void) {
 #pragma dont_inline off
 /* takes runner i out of the list of occupied bases */
 static inline void vacate_3EE6D4(u8 i) {
-    Runner_3DFF54 *r = &field_3DFF54->runner[i];
+    FieldRunner *r = &field_3DFF54->runner[i];
     if (!(r->flags & 0x80)) {
         field_3DFF54->on[r->from] = 0;
     }

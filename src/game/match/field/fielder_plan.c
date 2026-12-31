@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "pair.h"
 #include "game/match/announcer.h"
@@ -1005,115 +1006,10 @@ static inline f32 Dist3B820C(V3B820C *to, V3B820C *zero, f32 *p, V3B820C *a, V3B
     return Vec_GetLength(&out);
 }
 /* One of the nine fielders of the play. */
-typedef struct Fielder_3B7A7C {
-    u8 pad0[0xC];
-    u8 state;           /* 0x0C */
-    u8 step;            /* 0x0D */
-    u8 number;          /* 0x0E: his position, 1 the pitcher */
-    u8 padF[0x18 - 0xF];
-    f32 x, z;           /* 0x18 */
-    u8 pad20[0x41 - 0x20];
-    u8 going;           /* 0x41 */
-    s8 job;             /* 0x42 */
-    s8 base;            /* 0x43 */
-    u8 pad44[4];
-    u16 delay;          /* 0x48 */
-    u8 pad4A[2];
-    f32 toX, toZ;       /* 0x4C */
-    u8 pad54[4];
-    u8 fielding, arm;
-    u8 legs;            /* 0x5A */
-    u8 pad5B[0x78 - 0x5B];
-    f32 reach, lastReach;   /* 0x78 */
-    u8 pad80[2];
-    u8 gait;            /* 0x82 */
-    u8 pad83[0x148 - 0x83];
-    s16 stickX, stickY; /* 0x148 */
-    u8 pad14C[4];
-} Fielder_3B7A7C;
 
 /* A runner, as far as this file reads him. */
-typedef struct Runner_3B7A7C {
-    u8 pad0[0x2E];
-    s8 from;            /* 0x2E */
-    s8 to;              /* 0x2F */
-    s8 out;             /* 0x30 */
-    u8 pad31;
-    s16 flags;          /* 0x32 */
-    u8 pad34[8];
-    f32 stride;         /* 0x3C */
-    u8 pad40[0xAC - 0x40];
-} Runner_3B7A7C;
 
 /* The play. */
-typedef struct Field_3B7A7C {
-    u8 state;
-    u8 pad1;
-    u16 time;                   /* 0x2 */
-    u8 pad4[4];
-    u8 unk8;
-    u8 pad9[4];
-    u8 frozen;                  /* 0xD */
-    u8 padE[0x24 - 0xE];
-    s8 leadPlace;               /* 0x24 */
-    u8 pad25[7];
-    u8 plan;                    /* 0x2C */
-    u8 pad2D[3];
-    Fielder_3B7A7C *chaser;     /* 0x30 */
-    f32 chaserGap;              /* 0x34 */
-    u8 chaserNumber;            /* 0x38 */
-    u8 ballDown;                /* 0x39 */
-    u8 pad3A;
-    s8 pitcherCovers;           /* 0x3B */
-    u8 nearNumber;              /* 0x3C */
-    u8 pad3D[3];
-    Runner_3B7A7C *runner;      /* 0x40 */
-    u8 pad44[4];
-    u8 unk48;
-    u8 pad49[3];
-    void *orders;               /* 0x4C */
-    u8 fly;                     /* 0x50 */
-    u8 pad51[4];
-    u8 toOutfield;              /* 0x55 */
-    u8 pad56[0xB0 - 0x56];
-    u8 unkB0;
-    u8 padB1[0xC0 - 0xB1];
-    Fielder_3B7A7C *receiver;   /* 0xC0 */
-    u8 padC4[0x118 - 0xC4];
-    Runner_3B7A7C *on[9];       /* 0x118 */
-    Fielder_3B7A7C *cover[5];   /* 0x13C */
-    u8 bases;                   /* 0x150 */
-    u8 pad151[0x170 - 0x151];
-    f32 cutX, cutZ;             /* 0x170 */
-    f32 farX, farZ;             /* 0x178 */
-    u8 pad180[0x1C4 - 0x180];
-    u8 hurry;                   /* 0x1C4 */
-    u8 pad1C5[7];
-    u32 outs;                   /* 0x1CC */
-    u8 slow;                    /* 0x1D0 */
-    u8 pad1D1[0x2B0 - 0x1D1];
-    Fielder_3B7A7C fielders[9]; /* 0x2B0 */
-    u8 padE80[0x2230 - 0xE80];
-    Runner_3B7A7C runners[4];   /* 0x2230 */
-    u8 pad24E0[0x2FA0 - 0x24E0];
-    f32 unk2FA0;
-    u8 pad2FA4[0x31FC - 0x2FA4];
-    u8 current;                 /* 0x31FC */
-    u8 pad31FD;
-    u8 bounces;                 /* 0x31FE */
-    u8 unk31FF;
-    u8 unk3200;
-    u8 thrown;                  /* 0x3201 */
-    u8 caught;                  /* 0x3202 */
-    u8 pad3203;
-    u8 fielding;                /* 0x3204 */
-    s8 throwTo;                 /* 0x3205 */
-    u8 pad3206[2];
-    u8 thrower;                 /* 0x3208 */
-    u8 holder;                  /* 0x3209 */
-    u8 pad320A[6];
-    f32 ballX, ballZ;           /* 0x3210 */
-} Field_3B7A7C;
 
 /* Where the ball will be, one point every six frames. */
 typedef struct BallSpot_3B7A7C { f32 x, z, y; u8 nearest; u8 padD[3]; } BallSpot_3B7A7C;
@@ -1136,8 +1032,8 @@ typedef struct Match_3B7A7C {
     u16 firstTime;              /* 0x3A4 */
     u16 secondTime;             /* 0x3A6 */
 } Match_3B7A7C;
-#define FIELD_3B7A7C ((Field_3B7A7C *)gField)
-#define MAN_3B7A7C ((Fielder_3B7A7C *)gCurrentFielder)
+#define FIELD_3B7A7C ((FieldPlay *)gField)
+#define MAN_3B7A7C ((FieldFielder *)gCurrentFielder)
 #define MATCH_3B7A7C ((Match_3B7A7C *)gMatch)
 extern f32 gLegSpeeds[];
 
@@ -1145,17 +1041,17 @@ extern f32 gLegSpeeds[];
 /* How many metres a fielder has to spare when he runs to where the ball comes down or to its next two points. */
 f32 Fielder_CalcMarginToLanding(u32 i) {
     f32 limit = 38.8f;
-    f32 speed = gLegSpeeds[FIELD_3B7A7C->fielders[i].legs];
+    f32 speed = gLegSpeeds[FIELD_3B7A7C->fielder[i].legs];
     f32 far = Math_GetDistance(0.0f, 0.0f, MATCH_3B7A7C->landX, MATCH_3B7A7C->landZ);
-    f32 toLand = Math_GetDistance(FIELD_3B7A7C->fielders[i].x, FIELD_3B7A7C->fielders[i].z, MATCH_3B7A7C->landX, MATCH_3B7A7C->landZ);
-    f32 toFirst = Math_GetDistance(FIELD_3B7A7C->fielders[i].x, FIELD_3B7A7C->fielders[i].z, MATCH_3B7A7C->firstX, MATCH_3B7A7C->firstZ);
-    f32 toSecond = Math_GetDistance(FIELD_3B7A7C->fielders[i].x, FIELD_3B7A7C->fielders[i].z, MATCH_3B7A7C->secondX, MATCH_3B7A7C->secondZ);
+    f32 toLand = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, MATCH_3B7A7C->landX, MATCH_3B7A7C->landZ);
+    f32 toFirst = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, MATCH_3B7A7C->firstX, MATCH_3B7A7C->firstZ);
+    f32 toSecond = Math_GetDistance(FIELD_3B7A7C->fielder[i].x, FIELD_3B7A7C->fielder[i].z, MATCH_3B7A7C->secondX, MATCH_3B7A7C->secondZ);
     s32 delay = 0;
     s32 extra = 0;
     f32 pace, best, land, first, second;
     if (i == 0) {
         limit = 30.0f;
-        delay = FIELD_3B7A7C->fielders[i].delay;
+        delay = FIELD_3B7A7C->fielder[i].timer;
     } else {
         extra = 10;
     }
@@ -1204,7 +1100,7 @@ f32 Fielder_CalcMarginToPath(u32 i) {
         }
     }
     Vec_Subtract(&way, &to, &from);
-    set_3B7C98(&pos, FIELD_3B7A7C->fielders[i].x, 0.0f, FIELD_3B7A7C->fielders[i].z, 1.0f);
+    set_3B7C98(&pos, FIELD_3B7A7C->fielder[i].x, 0.0f, FIELD_3B7A7C->fielder[i].z, 1.0f);
     hit.x = hit.y = hit.z = 0.0f;
     hit.w = 1.0f;
     Line_FindNearestPoint(&hit, &pos, &from, &way);
@@ -1250,11 +1146,11 @@ f32 Fielder_CalcMarginToPath(u32 i) {
     if (frame < 0) {
         return -10.0f;
     }
-    speed = gLegSpeeds[FIELD_3B7A7C->fielders[i].legs];
+    speed = gLegSpeeds[FIELD_3B7A7C->fielder[i].legs];
     pace = 0.88f * speed;
     bonus = 10;
     if (i == 0) {
-        bonus = 10 - (FIELD_3B7A7C->fielders[i].delay + 5);
+        bonus = 10 - (FIELD_3B7A7C->fielder[i].timer + 5);
     }
     reach = pace * (frame + bonus);
     Vec_Subtract(&gap, &hit, &pos);
@@ -1427,7 +1323,7 @@ s32 Defense_PickBallChaser(void) {
         }
         if (MATCH_3B7A7C->path[i].y > 4.0f) {
             FIELD_3B7A7C->fly = 1;
-            first = FIELD_3B7A7C->chaserNumber;
+            first = FIELD_3B7A7C->nearNumber;
             break;
         }
     }
@@ -1606,7 +1502,7 @@ s32 Defense_PickBallChaser(void) {
             return (s32)s_planFirst_3B7A7C;
         case 4:
             Defense_SetBallChaser(3);
-            if (FIELD_3B7A7C->plan == 0x43) {
+            if (FIELD_3B7A7C->command == 0x43) {
                 return (s32)s_planSecondNearFirst_3B7A7C;
             }
             return (s32)s_planSecond_3B7A7C;
@@ -1615,7 +1511,7 @@ s32 Defense_PickBallChaser(void) {
             return (s32)s_planThird_3B7A7C;
         case 6:
             Defense_SetBallChaser(5);
-            if (FIELD_3B7A7C->plan == 0x65) {
+            if (FIELD_3B7A7C->command == 0x65) {
                 return (s32)s_planShortNearThird_3B7A7C;
             }
             return (s32)s_planShort_3B7A7C;
@@ -1660,23 +1556,23 @@ void Defense_SetBallChaser(s32 who) {
     f32 run1;
     f32 run2;
     u8 count;
-    FIELD_3B7A7C->chaser = &FIELD_3B7A7C->fielders[who];
-    FIELD_3B7A7C->chaserNumber = who + 1;
-    FIELD_3B7A7C->chaserGap = 0.0f;
-    FIELD_3B7A7C->fielding = FIELD_3B7A7C->unk48 = FIELD_3B7A7C->chaser->number;
-    FIELD_3B7A7C->plan = 0;
+    FIELD_3B7A7C->near = &FIELD_3B7A7C->fielder[who];
+    FIELD_3B7A7C->nearNumber = who + 1;
+    FIELD_3B7A7C->nearGap = 0.0f;
+    FIELD_3B7A7C->chosen = FIELD_3B7A7C->unk48 = FIELD_3B7A7C->near->number;
+    FIELD_3B7A7C->command = 0;
     if (FIELD_3B7A7C->fly == 0) {
         other = 0;
         count = 0;
-        switch (FIELD_3B7A7C->fielding) {
+        switch (FIELD_3B7A7C->chosen) {
             case 1:
                 if (MATCH_3B7A7C->swing == 4) {
-                    FIELD_3B7A7C->plan = 0x12;
+                    FIELD_3B7A7C->command = 0x12;
                 }
                 break;
             case 2:
                 if (MATCH_3B7A7C->swing == 4) {
-                    FIELD_3B7A7C->plan = 0x21;
+                    FIELD_3B7A7C->command = 0x21;
                 }
                 break;
             case 3:
@@ -1686,7 +1582,7 @@ void Defense_SetBallChaser(s32 who) {
                     }
                 }
                 if (count >= 8) {
-                    FIELD_3B7A7C->plan = 0x31;
+                    FIELD_3B7A7C->command = 0x31;
                 }
                 break;
             case 4:
@@ -1699,9 +1595,9 @@ void Defense_SetBallChaser(s32 who) {
                     }
                 }
                 if (other >= 4) {
-                    FIELD_3B7A7C->plan = 0x43;
+                    FIELD_3B7A7C->command = 0x43;
                 } else if (count >= 6) {
-                    FIELD_3B7A7C->plan = 0x41;
+                    FIELD_3B7A7C->command = 0x41;
                 }
                 break;
             case 5:
@@ -1711,7 +1607,7 @@ void Defense_SetBallChaser(s32 who) {
                     }
                 }
                 if (count >= 8) {
-                    FIELD_3B7A7C->plan = 0x51;
+                    FIELD_3B7A7C->command = 0x51;
                 }
                 break;
             case 6:
@@ -1724,17 +1620,17 @@ void Defense_SetBallChaser(s32 who) {
                     }
                 }
                 if (other >= 4) {
-                    FIELD_3B7A7C->plan = 0x65;
+                    FIELD_3B7A7C->command = 0x65;
                 } else if (count >= 6) {
-                    FIELD_3B7A7C->plan = 0x61;
+                    FIELD_3B7A7C->command = 0x61;
                 }
                 break;
         }
     }
     if (gReplay != 0) {
-        pace = 0.88f * gLegSpeeds[FIELD_3B7A7C->fielders[who].legs];
-        toFirst = Math_GetDistance(FIELD_3B7A7C->fielders[who].x, FIELD_3B7A7C->fielders[who].z, MATCH_3B7A7C->firstX, MATCH_3B7A7C->firstZ);
-        toSecond = Math_GetDistance(FIELD_3B7A7C->fielders[who].x, FIELD_3B7A7C->fielders[who].z, MATCH_3B7A7C->secondX, MATCH_3B7A7C->secondZ);
+        pace = 0.88f * gLegSpeeds[FIELD_3B7A7C->fielder[who].legs];
+        toFirst = Math_GetDistance(FIELD_3B7A7C->fielder[who].x, FIELD_3B7A7C->fielder[who].z, MATCH_3B7A7C->firstX, MATCH_3B7A7C->firstZ);
+        toSecond = Math_GetDistance(FIELD_3B7A7C->fielder[who].x, FIELD_3B7A7C->fielder[who].z, MATCH_3B7A7C->secondX, MATCH_3B7A7C->secondZ);
         run1 = pace * MATCH_3B7A7C->firstTime;
         run2 = pace * MATCH_3B7A7C->secondTime;
         if (run1 - toFirst < 0.0f || run2 - toSecond < 0.0f) {
@@ -1769,18 +1665,18 @@ void Defense_GiveHitOrders(void) {
 /* Gives the nine fielders their orders for a bunt. */
 void Defense_GiveBuntOrders(void) {
     u32 i;
-    if (FIELD_3B7A7C->fielding == 3 || FIELD_3B7A7C->fielding == 4) {
+    if (FIELD_3B7A7C->chosen == 3 || FIELD_3B7A7C->chosen == 4) {
         Defense_SetBallChaser(2);
         for (i = 0; i < 9; i++) {
             Fielder_SetOrder(i, s_againRight_3B7A7C);
         }
-    } else if (FIELD_3B7A7C->fielding == 5 || FIELD_3B7A7C->fielding == 6) {
+    } else if (FIELD_3B7A7C->chosen == 5 || FIELD_3B7A7C->chosen == 6) {
         Defense_SetBallChaser(4);
         for (i = 0; i < 9; i++) {
             Fielder_SetOrder(i, s_againLeft_3B7A7C);
         }
-    } else if (FIELD_3B7A7C->fielding == 1 || FIELD_3B7A7C->fielding == 2) {
-        if (FIELD_3B7A7C->unk2FA0 >= 0.0f) {
+    } else if (FIELD_3B7A7C->chosen == 1 || FIELD_3B7A7C->chosen == 2) {
+        if (FIELD_3B7A7C->hitVx >= 0.0f) {
             for (i = 0; i < 9; i++) {
                 Fielder_SetOrder(i, s_againForward_3B7A7C);
             }
@@ -1919,15 +1815,15 @@ void Vec_AddSelf(void *, void *);
 static inline void relay_3B9640(u8 i) {
     if (i < 6) {
         if (FIELD_3B7A7C->fly) {
-            FIELD_3B7A7C->fielders[i].toX = MATCH_3B7A7C->restX;
-            FIELD_3B7A7C->fielders[i].toZ = MATCH_3B7A7C->restZ;
+            FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->restX;
+            FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->restZ;
         } else {
-            FIELD_3B7A7C->fielders[i].toX = FIELD_3B7A7C->cutX;
-            FIELD_3B7A7C->fielders[i].toZ = FIELD_3B7A7C->cutZ;
+            FIELD_3B7A7C->fielder[i].baseX = FIELD_3B7A7C->cutX;
+            FIELD_3B7A7C->fielder[i].baseZ = FIELD_3B7A7C->cutZ;
         }
     } else {
-        FIELD_3B7A7C->fielders[i].toX = FIELD_3B7A7C->farX;
-        FIELD_3B7A7C->fielders[i].toZ = FIELD_3B7A7C->farZ;
+        FIELD_3B7A7C->fielder[i].baseX = FIELD_3B7A7C->farX;
+        FIELD_3B7A7C->fielder[i].baseZ = FIELD_3B7A7C->farZ;
     }
 }
 
@@ -1937,15 +1833,15 @@ void Fielder_SetOrder(u8 i, void *plan) {
     u8 going = order[0];
     s8 job = order[1];
 
-    FIELD_3B7A7C->fielders[i].base = -1;
+    FIELD_3B7A7C->fielder[i].base = -1;
     if (going && job == -4 && FIELD_3B7A7C->bases >= 2) {
         job = -2;
     }
     if (going) {
         switch (job) {
             case -4:
-                FIELD_3B7A7C->fielders[i].toX = MATCH_3B7A7C->stopX;
-                FIELD_3B7A7C->fielders[i].toZ = MATCH_3B7A7C->stopZ;
+                FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->stopX;
+                FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->stopZ;
                 break;
             case -1:
                 relay_3B9640(i);
@@ -1954,14 +1850,14 @@ void Fielder_SetOrder(u8 i, void *plan) {
                 job = -1;
                 if (FIELD_3B7A7C->fly) {
                     if (i < 6) {
-                        FIELD_3B7A7C->fielders[i].toX = MATCH_3B7A7C->restX;
-                        FIELD_3B7A7C->fielders[i].toZ = MATCH_3B7A7C->restZ;
+                        FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->restX;
+                        FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->restZ;
                     } else if (FIELD_3B7A7C->bases > 2) {
-                        FIELD_3B7A7C->fielders[i].toX = MATCH_3B7A7C->path[30].x;
-                        FIELD_3B7A7C->fielders[i].toZ = MATCH_3B7A7C->path[30].z;
+                        FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->path[30].x;
+                        FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->path[30].z;
                     } else {
-                        FIELD_3B7A7C->fielders[i].toX = MATCH_3B7A7C->wallX;
-                        FIELD_3B7A7C->fielders[i].toZ = MATCH_3B7A7C->wallZ;
+                        FIELD_3B7A7C->fielder[i].baseX = MATCH_3B7A7C->wallX;
+                        FIELD_3B7A7C->fielder[i].baseZ = MATCH_3B7A7C->wallZ;
                     }
                 } else {
                     relay_3B9640(i);
@@ -1973,18 +1869,18 @@ void Fielder_SetOrder(u8 i, void *plan) {
                 corner.x = corner.y = corner.z = 0.0f;
                 corner.w = 1.0f;
                 if (i == 6) {
-                    FIELD_3B7A7C->fielders[i].toX = -37.0f;
-                    FIELD_3B7A7C->fielders[i].toZ = -25.0f;
+                    FIELD_3B7A7C->fielder[i].baseX = -37.0f;
+                    FIELD_3B7A7C->fielder[i].baseZ = -25.0f;
                     set_3B7C98(&t, 99.59368f, 0.5f, -99.59368f, 1.0f);
                     copy_3B7C98(&corner, &t);
                 } else {
-                    FIELD_3B7A7C->fielders[i].toX = 37.0f;
-                    FIELD_3B7A7C->fielders[i].toZ = -25.0f;
+                    FIELD_3B7A7C->fielder[i].baseX = 37.0f;
+                    FIELD_3B7A7C->fielder[i].baseZ = -25.0f;
                     set_3B7C98(&u, -99.59368f, 0.5f, -99.59368f, 1.0f);
                     copy_3B7C98(&corner, &u);
                 }
                 mask = 0x38600;
-                set_3B7C98(&at, 10.26739f * FIELD_3B7A7C->fielders[i].toX, 0.5f, 10.26739f * FIELD_3B7A7C->fielders[i].toZ, 1.0f);
+                set_3B7C98(&at, 10.26739f * FIELD_3B7A7C->fielder[i].baseX, 0.5f, 10.26739f * FIELD_3B7A7C->fielder[i].baseZ, 1.0f);
                 Vec_Subtract(&way, &at, &corner);
                 hit.x = hit.y = hit.z = 0.0f;
                 hit.w = 1.0f;
@@ -1994,31 +1890,31 @@ void Fielder_SetOrder(u8 i, void *plan) {
                 if (StadiumMesh_FindFirstSurface(gStadiumMesh, &hit, &corner, &at, mask)) {
                     Vec_Scale(&behind, -50.0f, Vec_NormalizeSelf(&way));
                     Vec_Add(&back, &hit, &behind);
-                    FIELD_3B7A7C->fielders[i].toX = back.x / 10.26739f;
-                    FIELD_3B7A7C->fielders[i].toZ = back.z / 10.26739f;
+                    FIELD_3B7A7C->fielder[i].baseX = back.x / 10.26739f;
+                    FIELD_3B7A7C->fielder[i].baseZ = back.z / 10.26739f;
                 }
                 break;
             }
             case 0:
-                FIELD_3B7A7C->cover[0] = &FIELD_3B7A7C->fielders[i];
-                FIELD_3B7A7C->fielders[i].toX = 0.4f * MATCH_3B7A7C->landX;
-                FIELD_3B7A7C->fielders[i].toZ = 0.4f * MATCH_3B7A7C->landZ;
+                FIELD_3B7A7C->cover[0] = &FIELD_3B7A7C->fielder[i];
+                FIELD_3B7A7C->fielder[i].baseX = 0.4f * MATCH_3B7A7C->landX;
+                FIELD_3B7A7C->fielder[i].baseZ = 0.4f * MATCH_3B7A7C->landZ;
                 break;
             default:
-                if (FIELD_3B7A7C->outs <= 1 && i == 2 && job == 1 && (FIELD_3B7A7C->runners[0].from == 0 || FIELD_3B7A7C->runners[0].from == 1)) {
-                    FIELD_3B7A7C->fielders[i].toX = 19.199999f;
-                    FIELD_3B7A7C->fielders[i].toZ = -19.4f;
+                if (FIELD_3B7A7C->throwCount <= 1 && i == 2 && job == 1 && (FIELD_3B7A7C->runner[0].from == 0 || FIELD_3B7A7C->runner[0].from == 1)) {
+                    FIELD_3B7A7C->fielder[i].baseX = 19.199999f;
+                    FIELD_3B7A7C->fielder[i].baseZ = -19.4f;
                 } else {
-                    FIELD_3B7A7C->fielders[i].toX = gFielderBaseSpots[job][0];
-                    FIELD_3B7A7C->fielders[i].toZ = gFielderBaseSpots[job][1];
+                    FIELD_3B7A7C->fielder[i].baseX = gFielderBaseSpots[job][0];
+                    FIELD_3B7A7C->fielder[i].baseZ = gFielderBaseSpots[job][1];
                 }
                 break;
         }
-        FIELD_3B7A7C->fielders[i].going = going;
-        FIELD_3B7A7C->fielders[i].job = job;
+        FIELD_3B7A7C->fielder[i].going = going;
+        FIELD_3B7A7C->fielder[i].job = job;
     } else {
-        FIELD_3B7A7C->fielders[i].going = 0;
-        FIELD_3B7A7C->fielders[i].job = 0;
+        FIELD_3B7A7C->fielder[i].going = 0;
+        FIELD_3B7A7C->fielder[i].job = 0;
     }
 }
 #pragma fp_contract reset
@@ -2045,38 +1941,38 @@ void Defense_ReleaseSpareFielders(void) {
 /* A fielder with nothing better to do covers his base, or goes back to his place. */
 /* A fielder with nothing better to do covers his base, or goes back to his place. */
 void Fielder_ReturnToPosition(u8 i) {
-    u8 *going = &FIELD_3B7A7C->fielders[0].going;
-    s8 *job = &FIELD_3B7A7C->fielders[0].job;
+    u8 *going = &FIELD_3B7A7C->fielder[0].going;
+    s8 *job = &FIELD_3B7A7C->fielder[0].job;
     u8 g = going[(u32)i * 0x150];
     s8 b = job[(u32)i * 0x150];
     if ((g | b) == 0) {
         going[(u32)i * 0x150] = 1;
-        FIELD_3B7A7C->fielders[i].job = -1;
+        FIELD_3B7A7C->fielder[i].job = -1;
     } else if (g != 1 || b != -1) {
         return;
     }
-    if (MATCH_3B7A7C->swing == 4 && (FIELD_3B7A7C->fielding == 1 || FIELD_3B7A7C->fielding == 2)) {
-        Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[i];
+    if (MATCH_3B7A7C->swing == 4 && (FIELD_3B7A7C->chosen == 1 || FIELD_3B7A7C->chosen == 2)) {
+        FieldFielder *man = &FIELD_3B7A7C->fielder[i];
         if (man->number == 3) {
             man->going = 1;
             man->job = 1;
             man->base = -1;
-            man->toX = gFielderBaseSpots[1][0];
-            man->toZ = gFielderBaseSpots[1][1];
+            man->baseX = gFielderBaseSpots[1][0];
+            man->baseZ = gFielderBaseSpots[1][1];
             return;
         }
         if (man->number == 5) {
             man->going = 1;
             man->job = 3;
             man->base = -1;
-            man->toX = gFielderBaseSpots[3][0];
-            man->toZ = gFielderBaseSpots[3][1];
+            man->baseX = gFielderBaseSpots[3][0];
+            man->baseZ = gFielderBaseSpots[3][1];
             return;
         }
     }
-    FIELD_3B7A7C->fielders[i].toX = lbl_1_data_126950[i][0];
-    FIELD_3B7A7C->fielders[i].toZ = lbl_1_data_126950[i][1];
-    FIELD_3B7A7C->fielders[i].base = -1;
+    FIELD_3B7A7C->fielder[i].baseX = lbl_1_data_126950[i][0];
+    FIELD_3B7A7C->fielder[i].baseZ = lbl_1_data_126950[i][1];
+    FIELD_3B7A7C->fielder[i].base = -1;
 }
 #pragma opt_propagation reset
 #pragma fp_contract off
@@ -2092,8 +1988,8 @@ void Fielder_FindFreeBase(void);
 
 /* The fielder whose turn it is decides where to go, each position in its own way. */
 void Fielder_UpdatePlan(s32 arg0) {
-    if (FIELD_3B7A7C->frozen == 0) {
-        gFielderPlanners[FIELD_3B7A7C->current]();
+    if (FIELD_3B7A7C->inningOver == 0) {
+        gFielderPlanners[FIELD_3B7A7C->now]();
     }
 }
 
@@ -2109,7 +2005,7 @@ void Fielder_UpdatePlanCatcher(void) {
 
 /* First baseman. */
 void Fielder_UpdatePlanFirst(void) {
-    if (FIELD_3B7A7C->caught) {
+    if (FIELD_3B7A7C->thrown) {
         Fielder_UpdatePlanInfield();
     } else {
         Fielder_UpdatePlanLooseBall();
@@ -2118,7 +2014,7 @@ void Fielder_UpdatePlanFirst(void) {
 
 /* Second baseman. */
 void Fielder_UpdatePlanSecond(void) {
-    if (FIELD_3B7A7C->caught) {
+    if (FIELD_3B7A7C->thrown) {
         Fielder_UpdatePlanInfield();
     } else {
         Fielder_UpdatePlanLooseBall();
@@ -2127,7 +2023,7 @@ void Fielder_UpdatePlanSecond(void) {
 
 /* Third baseman. */
 void Fielder_UpdatePlanThird(void) {
-    if (FIELD_3B7A7C->caught) {
+    if (FIELD_3B7A7C->thrown) {
         Fielder_UpdatePlanInfield();
     } else {
         Fielder_UpdatePlanLooseBall();
@@ -2136,7 +2032,7 @@ void Fielder_UpdatePlanThird(void) {
 
 /* Shortstop. */
 void Fielder_UpdatePlanShort(void) {
-    if (FIELD_3B7A7C->caught) {
+    if (FIELD_3B7A7C->thrown) {
         Fielder_UpdatePlanInfield();
     } else {
         Fielder_UpdatePlanLooseBall();
@@ -2160,7 +2056,7 @@ void Fielder_UpdatePlanRight(void) {
 
 /* He leaves the ball to another one and offers himself as the cut-off man, when there is none yet. */
 static inline void offer_3B9DFC(void) {
-    Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[FIELD_3B7A7C->current];
+    FieldFielder *man = &FIELD_3B7A7C->fielder[FIELD_3B7A7C->now];
     if (FIELD_3B7A7C->cover[0] == 0) {
         FIELD_3B7A7C->cover[0] = man;
         man->going = 1;
@@ -2172,17 +2068,17 @@ static inline void offer_3B9DFC(void) {
 
 /* An infielder while the ball is loose: he goes for it, or gives up and covers. */
 void Fielder_UpdatePlanLooseBall(void) {
-    Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[FIELD_3B7A7C->current];
+    FieldFielder *man = &FIELD_3B7A7C->fielder[FIELD_3B7A7C->now];
 
     if (man->going == 1 && man->job < 0) {
-        if (FIELD_3B7A7C->ballDown && FIELD_3B7A7C->caught == 0) {
-            man->toX = FIELD_3B7A7C->ballX;
-            man->toZ = FIELD_3B7A7C->ballZ;
+        if (FIELD_3B7A7C->firstTouch && FIELD_3B7A7C->thrown == 0) {
+            man->baseX = FIELD_3B7A7C->ballX;
+            man->baseZ = FIELD_3B7A7C->ballZ;
             return;
         }
         if (man->reach > man->lastReach) {
             if (FIELD_3B7A7C->pitcherCovers == 0) {
-                if (FIELD_3B7A7C->unk8 != 0) {
+                if (FIELD_3B7A7C->foul != 0) {
                     return;
                 }
                 if (MATCH_3B7A7C->swing != 0) {
@@ -2194,16 +2090,16 @@ void Fielder_UpdatePlanLooseBall(void) {
             return;
         }
         if (MATCH_3B7A7C->swing == 4) {
-            man->toX = FIELD_3B7A7C->ballX;
-            man->toZ = FIELD_3B7A7C->ballZ;
+            man->baseX = FIELD_3B7A7C->ballX;
+            man->baseZ = FIELD_3B7A7C->ballZ;
             man->going = 1;
             man->job = -1;
             man->base = -1;
             return;
         }
-        if (FIELD_3B7A7C->nearNumber >= 7) {
+        if (FIELD_3B7A7C->unk3C >= 7) {
             if (FIELD_3B7A7C->pitcherCovers == 0) {
-                if (FIELD_3B7A7C->unk8 != 0) {
+                if (FIELD_3B7A7C->foul != 0) {
                     return;
                 }
                 if (MATCH_3B7A7C->swing != 0) {
@@ -2214,9 +2110,9 @@ void Fielder_UpdatePlanLooseBall(void) {
             offer_3B9DFC();
             return;
         }
-        if (FIELD_3B7A7C->ballDown && FIELD_3B7A7C->bounces < 2) {
-            man->toX = MATCH_3B7A7C->restX;
-            man->toZ = MATCH_3B7A7C->restZ;
+        if (FIELD_3B7A7C->firstTouch && FIELD_3B7A7C->bounces < 2) {
+            man->baseX = MATCH_3B7A7C->restX;
+            man->baseZ = MATCH_3B7A7C->restZ;
             man->going = 1;
             man->job = -1;
             man->base = -1;
@@ -2228,60 +2124,60 @@ void Fielder_UpdatePlanLooseBall(void) {
 
 /* What an infielder does by his order: joins a rundown, sets up the relay, backs up home or keeps his base. */
 void Fielder_UpdatePlanInfield(void) {
-    Fielder_3B7A7C *man;
-    Field_3B7A7C *f;
+    FieldFielder *man;
+    FieldPlay *f;
     u8 now;
 
     f = FIELD_3B7A7C;
-    now = f->current;
-    man = &f->fielders[now];
+    now = f->now;
+    man = &f->fielder[now];
 
     if (man->going) {
         switch (man->job) {
             case -1:
-                if (f->caught && f->holder < 7) {
+                if (f->thrown && f->lastHolder < 7) {
                     Fielder_JoinRundown();
                     return;
                 }
-                if (f->caught == 0) {
+                if (f->thrown == 0) {
                     return;
                 }
-                if (f->holder < 7) {
+                if (f->lastHolder < 7) {
                     return;
                 }
-                if (f->thrown) {
+                if (f->held) {
                     return;
                 }
-                if (f->throwTo != 4) {
+                if (f->throwTarget != 4) {
                     return;
                 }
                 if (!(f->ballZ < -38.8f)) {
                     return;
                 }
-                if (f->current != 0) {
+                if (f->now != 0) {
                     return;
                 }
-                if (f->fielders[now].base != -1) {
+                if (f->fielder[now].base != -1) {
                     return;
                 }
-                f->fielders[now].toX = lbl_1_data_126950[0][0];
+                f->fielder[now].baseX = lbl_1_data_126950[0][0];
                 if (FIELD_3B7A7C->ballX > 5.0f) {
-                    FIELD_3B7A7C->fielders[FIELD_3B7A7C->current].toX = 5.0f + lbl_1_data_126950[0][0];
+                    FIELD_3B7A7C->fielder[FIELD_3B7A7C->now].baseX = 5.0f + lbl_1_data_126950[0][0];
                 }
                 if (FIELD_3B7A7C->ballX < -5.0f) {
-                    FIELD_3B7A7C->fielders[FIELD_3B7A7C->current].toX = lbl_1_data_126950[0][0] - 5.0f;
+                    FIELD_3B7A7C->fielder[FIELD_3B7A7C->now].baseX = lbl_1_data_126950[0][0] - 5.0f;
                 }
-                FIELD_3B7A7C->fielders[FIELD_3B7A7C->current].toZ = 3.0f + lbl_1_data_126950[0][1];
+                FIELD_3B7A7C->fielder[FIELD_3B7A7C->now].baseZ = 3.0f + lbl_1_data_126950[0][1];
                 return;
             case 0:
-                if (f->caught == 0) {
+                if (f->thrown == 0) {
                     if (f->time & 0xF) {
                         return;
                     }
                     Fielder_GoToRelaySpot();
                     return;
                 }
-                if (f->holder < 7) {
+                if (f->lastHolder < 7) {
                     Fielder_JoinRundown();
                     return;
                 }
@@ -2299,17 +2195,17 @@ void Fielder_UpdatePlanInfield(void) {
 }
 
 static inline void goHome_3B9DFC(u8 i) {
-    FIELD_3B7A7C->fielders[i].toX = lbl_1_data_126950[i][0];
-    FIELD_3B7A7C->fielders[i].toZ = lbl_1_data_126950[i][1];
-    FIELD_3B7A7C->fielders[i].base = -1;
+    FIELD_3B7A7C->fielder[i].baseX = lbl_1_data_126950[i][0];
+    FIELD_3B7A7C->fielder[i].baseZ = lbl_1_data_126950[i][1];
+    FIELD_3B7A7C->fielder[i].base = -1;
 }
 
 /* An infielder with nothing to do: he goes back to his place when the play lets him. */
 void Fielder_TryReturnToPosition(void) {
-    Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[FIELD_3B7A7C->current];
+    FieldFielder *man = &FIELD_3B7A7C->fielder[FIELD_3B7A7C->now];
 
     if (man->base >= 0) {
-        if (FIELD_3B7A7C->thrown == 0 || FIELD_3B7A7C->thrower >= 7 || FIELD_3B7A7C->throwTo == 0) {
+        if (FIELD_3B7A7C->held == 0 || FIELD_3B7A7C->holder >= 7 || FIELD_3B7A7C->throwTarget == 0) {
             return;
         }
         man->going = 1;
@@ -2318,7 +2214,7 @@ void Fielder_TryReturnToPosition(void) {
         FIELD_3B7A7C->cover[0] = 0;
         return;
     }
-    if (FIELD_3B7A7C->runner) {
+    if (FIELD_3B7A7C->lead) {
         if (FIELD_3B7A7C->time < 0x73) {
             return;
         }
@@ -2343,53 +2239,53 @@ static inline s32 leadRunner_3B9DFC(void) {
 
 /* The cut-off man's spot: halfway between the outfielder with the ball and the base where the throw goes. */
 void Fielder_GoToRelaySpot(void) {
-    Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[FIELD_3B7A7C->current];
+    FieldFielder *man = &FIELD_3B7A7C->fielder[FIELD_3B7A7C->now];
     s32 lead;
 
-    if (FIELD_3B7A7C->fielding >= 7) {
+    if (FIELD_3B7A7C->chosen >= 7) {
         lead = leadRunner_3B9DFC();
         switch (lead) {
             case 3:
             case 4:
-                if (FIELD_3B7A7C->fielding == 7) {
-                    man->toX = (9.7f + FIELD_3B7A7C->chaser->x) / 2.0f;
-                    man->toZ = (-9.7f + FIELD_3B7A7C->chaser->z) / 2.0f;
+                if (FIELD_3B7A7C->chosen == 7) {
+                    man->baseX = (9.7f + FIELD_3B7A7C->near->x) / 2.0f;
+                    man->baseZ = (-9.7f + FIELD_3B7A7C->near->z) / 2.0f;
                     return;
                 }
-                man->toX = (-19.4f + FIELD_3B7A7C->chaser->x) / 2.0f;
-                man->toZ = (-19.4f + FIELD_3B7A7C->chaser->z) / 2.0f;
+                man->baseX = (-19.4f + FIELD_3B7A7C->near->x) / 2.0f;
+                man->baseZ = (-19.4f + FIELD_3B7A7C->near->z) / 2.0f;
                 return;
             case 1:
             case 2:
-                if (FIELD_3B7A7C->fielding == 7) {
-                    man->toX = (19.4f + FIELD_3B7A7C->chaser->x) / 2.0f;
-                    man->toZ = (-19.4f + FIELD_3B7A7C->chaser->z) / 2.0f;
+                if (FIELD_3B7A7C->chosen == 7) {
+                    man->baseX = (19.4f + FIELD_3B7A7C->near->x) / 2.0f;
+                    man->baseZ = (-19.4f + FIELD_3B7A7C->near->z) / 2.0f;
                     return;
                 }
-                if (FIELD_3B7A7C->fielding == 9) {
-                    man->toX = (-9.7f + FIELD_3B7A7C->chaser->x) / 2.0f;
-                    man->toZ = (-9.7f + FIELD_3B7A7C->chaser->z) / 2.0f;
+                if (FIELD_3B7A7C->chosen == 9) {
+                    man->baseX = (-9.7f + FIELD_3B7A7C->near->x) / 2.0f;
+                    man->baseZ = (-9.7f + FIELD_3B7A7C->near->z) / 2.0f;
                     return;
                 }
                 break;
         }
-        man->toX = FIELD_3B7A7C->chaser->x / 2.0f;
-        man->toZ = FIELD_3B7A7C->chaser->z / 2.0f;
+        man->baseX = FIELD_3B7A7C->near->x / 2.0f;
+        man->baseZ = FIELD_3B7A7C->near->z / 2.0f;
     } else {
-        man->toX = MATCH_3B7A7C->path[15].x;
-        man->toZ = MATCH_3B7A7C->path[15].z;
+        man->baseX = MATCH_3B7A7C->path[15].x;
+        man->baseZ = MATCH_3B7A7C->path[15].z;
     }
 }
 #pragma fp_contract reset
 /* The cut-off man while an infielder has the ball: he picks the runner to watch and stands in the throw's way. */
 /* On which side of his base the runner to watch is: 1 before it, 2 past it, 0 when nobody leads. */
 static inline u8 runnerSide_3BA570(void) {
-    s8 lead = FIELD_3B7A7C->leadPlace;
+    s8 lead = FIELD_3B7A7C->thrownTo;
     s32 half;
     if (lead <= 0) {
         return 0;
     }
-    half = FIELD_3B7A7C->runner->from >> 1;
+    half = FIELD_3B7A7C->lead->from >> 1;
     if (lead == half) {
         return 1;
     }
@@ -2397,13 +2293,13 @@ static inline u8 runnerSide_3BA570(void) {
 }
 
 static inline void goToSpot_3BA570(f32 (*spots)[2]) {
-    MAN_3B7A7C->toX = spots[FIELD_3B7A7C->runner->from >> 1][0];
-    MAN_3B7A7C->toZ = spots[FIELD_3B7A7C->runner->from >> 1][1];
+    MAN_3B7A7C->baseX = spots[FIELD_3B7A7C->lead->from >> 1][0];
+    MAN_3B7A7C->baseZ = spots[FIELD_3B7A7C->lead->from >> 1][1];
 }
 
 /* He stands where the watched runner's base can use him. */
 static inline void backUp_3BA570(void) {
-    if (FIELD_3B7A7C->runner) {
+    if (FIELD_3B7A7C->lead) {
         switch (runnerSide_3BA570()) {
             case 1:
                 goToSpot_3BA570(s_spotsBefore_3B7A7C);
@@ -2416,12 +2312,12 @@ static inline void backUp_3BA570(void) {
                 break;
         }
     } else {
-        Fielder_TargetHomePosition(&FIELD_3B7A7C->fielders[FIELD_3B7A7C->current]);
+        Fielder_TargetHomePosition(&FIELD_3B7A7C->fielder[FIELD_3B7A7C->now]);
     }
 }
 
 static inline void giveUp_3BA570(void) {
-    if (FIELD_3B7A7C->throwTo != 0) {
+    if (FIELD_3B7A7C->throwTarget != 0) {
         FIELD_3B7A7C->cover[0] = 0;
         backUp_3BA570();
     } else {
@@ -2430,13 +2326,13 @@ static inline void giveUp_3BA570(void) {
 }
 
 /* He becomes the one who waits for the throw against this runner. */
-static inline void watch_3BA570(Runner_3B7A7C *runner) {
-    if (runner->from == 7 && FIELD_3B7A7C->on[5] == 0 && FIELD_3B7A7C->on[3] != 0 && FIELD_3B7A7C->leadPlace < 3 && runner->stride < 6.85f) {
+static inline void watch_3BA570(FieldRunner *runner) {
+    if (runner->from == 7 && FIELD_3B7A7C->on[5] == 0 && FIELD_3B7A7C->on[3] != 0 && FIELD_3B7A7C->thrownTo < 3 && runner->distFromBase < 6.85f) {
         return;
     }
-    FIELD_3B7A7C->cover[0] = &FIELD_3B7A7C->fielders[FIELD_3B7A7C->current];
-    FIELD_3B7A7C->runner = runner;
-    FIELD_3B7A7C->runner->flags |= 0x200;
+    FIELD_3B7A7C->cover[0] = &FIELD_3B7A7C->fielder[FIELD_3B7A7C->now];
+    FIELD_3B7A7C->lead = runner;
+    FIELD_3B7A7C->lead->flags |= 0x200;
     MAN_3B7A7C->going = 1;
     MAN_3B7A7C->job = 0;
     MAN_3B7A7C->base = -1;
@@ -2445,26 +2341,26 @@ static inline void watch_3BA570(Runner_3B7A7C *runner) {
 
 /* The cut-off man while an infielder has the ball: he picks the runner to watch and stands in the throw's way. */
 void Fielder_JoinRundown(void) {
-    Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[FIELD_3B7A7C->current];
+    FieldFielder *man = &FIELD_3B7A7C->fielder[FIELD_3B7A7C->now];
     s8 next;
 
-    if (FIELD_3B7A7C->unk3200 != 0) {
+    if (FIELD_3B7A7C->outOfField != 0) {
         return;
     }
-    if (FIELD_3B7A7C->runner == 0 && (FIELD_3B7A7C->time & 0x1F) != 0) {
+    if (FIELD_3B7A7C->lead == 0 && (FIELD_3B7A7C->time & 0x1F) != 0) {
         return;
     }
     if (man == FIELD_3B7A7C->cover[0]) {
-        if (man == FIELD_3B7A7C->receiver) {
+        if (man == FIELD_3B7A7C->thrower) {
             giveUp_3BA570();
             return;
         }
     } else {
-        if (man == FIELD_3B7A7C->receiver) {
+        if (man == FIELD_3B7A7C->thrower) {
             return;
         }
         if (FIELD_3B7A7C->cover[0] != 0) {
-            Fielder_3B7A7C *other = FIELD_3B7A7C->cover[0];
+            FieldFielder *other = FIELD_3B7A7C->cover[0];
             if ((other->going != 0 && other->job == 0) || ((s8)other->going | other->job | other->base) == 0) {
                 backUp_3BA570();
                 return;
@@ -2474,40 +2370,40 @@ void Fielder_JoinRundown(void) {
             return;
         }
     }
-    if (FIELD_3B7A7C->runner != 0 && (FIELD_3B7A7C->runner == FIELD_3B7A7C->on[7] || FIELD_3B7A7C->runner == FIELD_3B7A7C->on[5] || FIELD_3B7A7C->runner == FIELD_3B7A7C->on[3])) {
-        if (FIELD_3B7A7C->runner->from == 3 && FIELD_3B7A7C->on[7] != 0 && FIELD_3B7A7C->on[7]->stride >= 6.85f && FIELD_3B7A7C->on[7]->stride < 16.0f) {
-            FIELD_3B7A7C->runner = FIELD_3B7A7C->on[7];
-            FIELD_3B7A7C->runner->flags |= 0x200;
+    if (FIELD_3B7A7C->lead != 0 && (FIELD_3B7A7C->lead == FIELD_3B7A7C->on[7] || FIELD_3B7A7C->lead == FIELD_3B7A7C->on[5] || FIELD_3B7A7C->lead == FIELD_3B7A7C->on[3])) {
+        if (FIELD_3B7A7C->lead->from == 3 && FIELD_3B7A7C->on[7] != 0 && FIELD_3B7A7C->on[7]->distFromBase >= 6.85f && FIELD_3B7A7C->on[7]->distFromBase < 16.0f) {
+            FIELD_3B7A7C->lead = FIELD_3B7A7C->on[7];
+            FIELD_3B7A7C->lead->flags |= 0x200;
         }
-        watch_3BA570(FIELD_3B7A7C->runner);
+        watch_3BA570(FIELD_3B7A7C->lead);
         return;
     }
-    FIELD_3B7A7C->runner = 0;
+    FIELD_3B7A7C->lead = 0;
     next = Defense_FindTrappedRunner();
     if (next >= 0) {
-        watch_3BA570(&FIELD_3B7A7C->runners[next]);
-        if (FIELD_3B7A7C->runner != 0) {
+        watch_3BA570(&FIELD_3B7A7C->runner[next]);
+        if (FIELD_3B7A7C->lead != 0) {
             return;
         }
     }
     giveUp_3BA570();
 }
-static inline void send_3BB17C(Fielder_3B7A7C *man, f32 x, f32 z) {
-    man->toX = x;
-    man->toZ = z;
+static inline void send_3BB17C(FieldFielder *man, f32 x, f32 z) {
+    man->baseX = x;
+    man->baseZ = z;
 }
 
-void Fielder_BackUpThrow(Fielder_3B7A7C *man);
+void Fielder_BackUpThrow(FieldFielder *man);
 
 /* The outfielder with the ball in sight takes his place: the ball itself, or the spot that belongs to his position. */
 void Fielder_UpdatePlanOutfield(void) {
-    Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[FIELD_3B7A7C->current];
+    FieldFielder *man = &FIELD_3B7A7C->fielder[FIELD_3B7A7C->now];
 
     if (man->going == 0 && man->job == 0) {
         return;
     }
     if (man->job == -3) {
-        if (FIELD_3B7A7C->unkB0 == 0) {
+        if (FIELD_3B7A7C->throwsCaught == 0) {
             return;
         }
         if (man->number == 9 && FIELD_3B7A7C->on[1] != 0) {
@@ -2517,47 +2413,47 @@ void Fielder_UpdatePlanOutfield(void) {
             return;
         }
     }
-    if (FIELD_3B7A7C->caught != 0) {
+    if (FIELD_3B7A7C->thrown != 0) {
         Fielder_BackUpThrow(man);
         return;
     }
-    if (FIELD_3B7A7C->bounces < 2 && FIELD_3B7A7C->caught == 0 && FIELD_3B7A7C->ballDown != 0) {
+    if (FIELD_3B7A7C->bounces < 2 && FIELD_3B7A7C->thrown == 0 && FIELD_3B7A7C->firstTouch != 0) {
         man->going = 1;
         man->job = -1;
         man->base = -1;
-        man->toX = MATCH_3B7A7C->wallX;
-        man->toZ = MATCH_3B7A7C->wallZ;
+        man->baseX = MATCH_3B7A7C->wallX;
+        man->baseZ = MATCH_3B7A7C->wallZ;
         return;
     }
-    if (FIELD_3B7A7C->unk31FF == 0 && (FIELD_3B7A7C->time <= 0xB4 || FIELD_3B7A7C->bounces < 2) && FIELD_3B7A7C->ballDown == 0) {
+    if (FIELD_3B7A7C->hitFence == 0 && (FIELD_3B7A7C->time <= 0xB4 || FIELD_3B7A7C->bounces < 2) && FIELD_3B7A7C->firstTouch == 0) {
         return;
     }
     man->going = 1;
     man->job = -1;
     man->base = -1;
-    man->toX = FIELD_3B7A7C->ballX;
-    man->toZ = FIELD_3B7A7C->ballZ;
+    man->baseX = FIELD_3B7A7C->ballX;
+    man->baseZ = FIELD_3B7A7C->ballZ;
 }
 
 /* His spot when the ball is already caught: he covers the outfield behind the bases with a runner on. */
-void Fielder_BackUpThrow(Fielder_3B7A7C *man) {
+void Fielder_BackUpThrow(FieldFielder *man) {
     switch (man->number) {
         case 7:
-            if (FIELD_3B7A7C->on[7] != 0 && FIELD_3B7A7C->on[7]->out == 0) {
+            if (FIELD_3B7A7C->on[7] != 0 && FIELD_3B7A7C->on[7]->forceDir == 0) {
                 send_3BB17C(man, -46.8f, -47.3f);
             } else {
                 send_3BB17C(man, -34.0f, -59.0f);
             }
             break;
         case 8:
-            if (FIELD_3B7A7C->on[3] != 0 && FIELD_3B7A7C->on[3]->out == 0) {
+            if (FIELD_3B7A7C->on[3] != 0 && FIELD_3B7A7C->on[3]->forceDir == 0) {
                 send_3BB17C(man, -28.1f, -66.1f);
             } else {
                 send_3BB17C(man, 0.0f, -73.0f);
             }
             break;
         case 9:
-            if (FIELD_3B7A7C->on[5] != 0 && FIELD_3B7A7C->on[5]->out == 0) {
+            if (FIELD_3B7A7C->on[5] != 0 && FIELD_3B7A7C->on[5]->forceDir == 0) {
                 send_3BB17C(man, 28.1f, -66.1f);
             } else {
                 send_3BB17C(man, 34.0f, -59.0f);
@@ -2580,7 +2476,7 @@ void Fielder_BackUpThrow(Fielder_3B7A7C *man) {
 static inline s32 isFree_3BB3DC(u8 base) {
     u8 i;
     for (i = 0; i < 6; i++) {
-        if (i != FIELD_3B7A7C->current && FIELD_3B7A7C->fielders[i].number != FIELD_3B7A7C->thrower && FIELD_3B7A7C->fielders[i].going != 0 && FIELD_3B7A7C->fielders[i].job == base) {
+        if (i != FIELD_3B7A7C->now && FIELD_3B7A7C->fielder[i].number != FIELD_3B7A7C->holder && FIELD_3B7A7C->fielder[i].going != 0 && FIELD_3B7A7C->fielder[i].job == base) {
             return 0;
         }
     }
@@ -2589,10 +2485,10 @@ static inline s32 isFree_3BB3DC(u8 base) {
 
 /* His base is somebody else's now: he looks for another one, from home back to first, or backs up. */
 void Fielder_FindFreeBase(void) {
-    Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[FIELD_3B7A7C->current];
+    FieldFielder *man = &FIELD_3B7A7C->fielder[FIELD_3B7A7C->now];
     u8 base;
 
-    if (FIELD_3B7A7C->frozen) {
+    if (FIELD_3B7A7C->inningOver) {
         return;
     }
     if (FIELD_3B7A7C->cover[man->job] == 0 || FIELD_3B7A7C->cover[man->job] == man) {
@@ -2603,8 +2499,8 @@ void Fielder_FindFreeBase(void) {
             man->going = 1;
             man->job = base;
             man->base = -1;
-            man->toX = gFielderBaseSpots[base][0];
-            man->toZ = gFielderBaseSpots[base][1];
+            man->baseX = gFielderBaseSpots[base][0];
+            man->baseZ = gFielderBaseSpots[base][1];
             return;
         }
     }
@@ -2619,22 +2515,22 @@ void Fielder_FindFreeBase(void) {
 extern f32 gDeadBallSlowdown;
 extern u8 Fielder_IsAtGoal(u32);
 
-static inline void slow_3BB728(Fielder_3B7A7C *man, f32 rate) {
+static inline void slow_3BB728(FieldFielder *man, f32 rate) {
     man->stickX = man->stickX * rate;
     man->stickY = man->stickY * rate;
 }
 
 /* Moves the stick for a fielder nobody plays: towards the spot he was given, slower when he waits or when the game is easy. */
 void CpuField_MoveStick(s32 i) {
-    Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[i];
+    FieldFielder *man = &FIELD_3B7A7C->fielder[i];
 
     man->stickX = 0;
     man->stickY = 0;
-    if (FIELD_3B7A7C->fielding != 0 && (FIELD_3B7A7C->unk3200 != 0 || FIELD_3B7A7C->unk8 != 0) && man->state != 9) {
+    if (FIELD_3B7A7C->chosen != 0 && (FIELD_3B7A7C->outOfField != 0 || FIELD_3B7A7C->foul != 0) && man->state != 9) {
         if (gDeadBallSlowdown > 1.0f) {
             gDeadBallSlowdown = 1.0f;
         }
-        if (gDeadBallSlowdown > 0.0f && FIELD_3B7A7C->current == 0) {
+        if (gDeadBallSlowdown > 0.0f && FIELD_3B7A7C->now == 0) {
             gDeadBallSlowdown = gDeadBallSlowdown - 0.01f;
         }
         if (gDeadBallSlowdown < 0.0f) {
@@ -2644,7 +2540,7 @@ void CpuField_MoveStick(s32 i) {
         gDeadBallSlowdown = 1.0f;
     }
     if (man->going != 0) {
-        Math_GetStickForDir(Math_GetDirTo(man->x, man->z, man->toX, man->toZ), &man->stickX, &man->stickY);
+        Math_GetStickForDir(Math_GetDirTo(man->x, man->z, man->baseX, man->baseZ), &man->stickX, &man->stickY);
         if (Fielder_IsAtGoal(i)) {
             man->stickX = 0;
             man->stickY = 0;
@@ -2652,10 +2548,10 @@ void CpuField_MoveStick(s32 i) {
                 man->going = 0;
             }
         } else {
-            if ((FIELD_3B7A7C->throwTo <= 0 || man->job != FIELD_3B7A7C->throwTo || man->base != -1) && (man->job <= 0 || MATCH_3B7A7C->swing != 4) && Fielder_IsNearGoal(i)) {
+            if ((FIELD_3B7A7C->throwTarget <= 0 || man->job != FIELD_3B7A7C->throwTarget || man->base != -1) && (man->job <= 0 || MATCH_3B7A7C->swing != 4) && Fielder_IsNearGoal(i)) {
                 slow_3BB728(man, 0.8f);
             }
-            if (FIELD_3B7A7C->fielding != 0 && (FIELD_3B7A7C->unk3200 != 0 || FIELD_3B7A7C->unk8 != 0) && man->state != 9) {
+            if (FIELD_3B7A7C->chosen != 0 && (FIELD_3B7A7C->outOfField != 0 || FIELD_3B7A7C->foul != 0) && man->state != 9) {
                 if (man->gait >= 2) {
                     slow_3BB728(man, 0.3f);
                 }
