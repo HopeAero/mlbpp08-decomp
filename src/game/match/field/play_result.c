@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
 #include "engine/2d/update_task.h"
@@ -1271,7 +1272,7 @@ extern s32 Rand_Range(s32);
 /* One step of the ball in play. */
 
 /* One point of the ball's path, six frames after the one before. */
-#define GAME ((Game3D8C14 *)gMatch)
+#define GAME ((MatchState *)gMatch)
 #define STATE ((State3D8C14 *)gField)
 #define FIELDER (((Men3D8C14 *)gField)->man)
 #define MEN (((OutMen3D8C14 *)gField)->man)

@@ -1,5 +1,6 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -332,47 +333,11 @@ extern "C" const s32 lbl_1_data_60820[];
 
 #pragma dont_inline reset
 
-typedef struct {
-    u8 inning;
-    u8 unk1;
-    u8 unk2;
-    u8 pad3[0x4 - 0x3];
-    u8 unk4;
-    u8 pad5[0x8 - 0x5];
-    s32 unk8;
-    u8 padC[0x1A - 0xC];
-    u8 strikes;
-    u8 balls;
-    u8 outs;
-    u8 pad1D[0x2B - 0x1D];
-    u8 unk2B;
-    u8 pad2C[0x3B - 0x2C];
-    u8 play;
-    u8 pad3C[0x9A - 0x3C];
-    u8 unk9A;
-    u8 pad9B[0x36C - 0x9B];
-    f32 fallX;
-    f32 fallZ;
-    u8 pad374[0x3C8 - 0x374];
-    u8 unk3C8;
-    u8 pad3C9[0x19F10 - 0x3C9];
-    void *batter;
-    u8 pad19F14[0x4];
-    u8 *unk19F18;
-    u8 pad19F1C[0x19F58 - 0x19F1C];
-    s32 unk19F58;
-    u8 pad19F5C[0x19F70 - 0x19F5C];
-    s32 unk19F70;
-    u8 pad19F74[0x19F88 - 0x19F74];
-    s32 unk19F88;
-    u8 pad19F8C[0x19FA0 - 0x19F8C];
-    void *pitcher;
-} Unk23483C;
 
 /* the ballpark part of the crowd sound state (gSoundMatchSetup) */
 
 /* the game situation part of the crowd sound state (gSoundSituation) */
-extern Unk23483C *gMatch;
+extern MatchState *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
 extern void StrikeZone_DrawFrame(void *, void *, s32);

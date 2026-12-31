@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/system/task.h"
@@ -105,7 +106,7 @@ struct Vec4A16 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-extern Ent532 *gMatch;
+extern MatchState *gMatch;
 void *memset(void *, int, unsigned long);
 
 #pragma use_lmw_stmw on

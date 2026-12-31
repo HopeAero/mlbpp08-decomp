@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/fielder_catch.h"
@@ -1173,7 +1174,7 @@ void Fielder_PlayStandMotion(s32 arg0) {
     me = arg0 + 1;
     ready = 0;
     if (G_33E0F4(0x3204, u8) == me && Fielder_WillBallPassNear(arg0) != 0
-        && (G_33E0F4(0x31FE, u8) != 0 || G_33E0F4(2, u16) + 18 >= M2C_FIELD(gMatch, u16 *, 0x39E)) && Fielder_IsThrowForHim(arg0) != 0) {
+        && (G_33E0F4(0x31FE, u8) != 0 || G_33E0F4(2, u16) + 18 >= ((MatchState *)gMatch)->lowFrame) && Fielder_IsThrowForHim(arg0) != 0) {
         ready = 1;
     }
     if (G_33E0F4(0x3201, u8) == 0 && G_33E0F4(0x3202, u8) == 0 && G_33E0F4(6, s16) == 0 && G_33E0F4(8, u8) == 0 && G_33E0F4(0x3200, u8) == 0
@@ -1189,7 +1190,7 @@ void Fielder_PlayStandMotion(s32 arg0) {
         }
         return;
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x3B) == 1 && G_33E0F4(0x3205, s8) == 2 && G_33E0F4(0x3201, u8) == 0
+    if (((MatchState *)gMatch)->play == 1 && G_33E0F4(0x3205, s8) == 2 && G_33E0F4(0x3201, u8) == 0
         && Math_GetDistance(F_33E0F4(0x2C8, f32), F_33E0F4(0x2CC, f32), 0.0f, -18.4f) < 2.0f
         && Math_GetDistance(G_33E0F4(0x418, f32), G_33E0F4(0x41C, f32), 0.0f, 0.0f) < 4.0f && G_33E0F4(0x3209, u8) == 2 && G_33E0F4(0x1CC, u32) == 1
         && (F_33E0F4(0x2E2, u16) <= 90 || (F_33E0F4(0x2E2, u16) >= 270 && field_33BB5C->fielder[arg0].way <= 360)) && arg0 == 0) {
@@ -3292,8 +3293,8 @@ void Fielder_PlayRunMotion(s32 arg0) {
             FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + off + 0xF0), 0, 2);
             Fielder_GetGoalTurn(arg0);
             kind = Fielder_GetRunPace(arg0);
-            if (((FieldPlay *)gField)->held == 0 && ((FieldPlay *)gField)->fielder[arg0].reach < 4.0f && M2C_FIELD(gMatch, u8 *, 0x3C8) != 0 && ((FieldPlay *)gField)->outOfField == 0
-                && (((FieldPlay *)gField)->bounces != 0 || ((FieldPlay *)gField)->time + 18 >= M2C_FIELD(gMatch, u16 *, 0x39E)) && Fielder_WillBallPassNear(arg0) != 0 && Fielder_IsThrowForHim(arg0) != 0) {
+            if (((FieldPlay *)gField)->held == 0 && ((FieldPlay *)gField)->fielder[arg0].reach < 4.0f && ((MatchState *)gMatch)->unk3C8 != 0 && ((FieldPlay *)gField)->outOfField == 0
+                && (((FieldPlay *)gField)->bounces != 0 || ((FieldPlay *)gField)->time + 18 >= ((MatchState *)gMatch)->lowFrame) && Fielder_WillBallPassNear(arg0) != 0 && Fielder_IsThrowForHim(arg0) != 0) {
                 Fielder_SnapLookToBall(arg0, 0.4f, 0.32f);
                 if (((FieldPlay *)gField)->ballY < 0.4f && ((FieldPlay *)gField)->fielder[arg0].reach < 2.0f) {
                     Fielder_PlayCatchMotion(arg0, 1, 0);

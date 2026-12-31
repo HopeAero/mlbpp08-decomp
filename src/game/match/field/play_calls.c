@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
@@ -356,7 +357,7 @@ u8 Play_GetHomeRunKind(void) {
         if (Play_IsGameEndingHomeRun()) {
             flags |= 0x40;
         }
-        if (M2C_FIELD(gMatch, u8 *, 0) == 1 && (lbl_1_bss_12068[0] + 0x806)[M2C_FIELD(gMatch, u8 *, 0)] == 0 &&
+        if (((MatchState *)gMatch)->inning == 1 && (lbl_1_bss_12068[0] + 0x806)[((MatchState *)gMatch)->inning] == 0 &&
             lbl_1_bss_12068[0][5] == 0 && !(flags & 0x40)) {
             flags |= 0x80;
         }
@@ -410,10 +411,10 @@ u8 Play_IsGameEndingHomeRun(void) {
         batting = (u16)(batting + 1);
         break;
     }
-    if (M2C_FIELD(gMatch, u8 *, 0) >= M2C_FIELD(gMatch, u8 *, 1) && M2C_FIELD(gMatch, u8 *, 2) && fielding < batting) {
+    if (((MatchState *)gMatch)->inning >= M2C_FIELD(gMatch, u8 *, 1) && ((MatchState *)gMatch)->bottom && fielding < batting) {
         return 1;
     }
-    if (M2C_FIELD(gMatch, u8 *, 0) < M2C_FIELD(gMatch, u8 *, 1) && M2C_FIELD(gMatch, u8 *, 2) &&
+    if (((MatchState *)gMatch)->inning < M2C_FIELD(gMatch, u8 *, 1) && ((MatchState *)gMatch)->bottom &&
         M2C_FIELD(gMatch, u8 *, 0x27) && batting - fielding >= M2C_FIELD(gMatch, u8 *, 0x27)) {
         ends = 1;
     }

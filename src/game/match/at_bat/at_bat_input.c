@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "engine/system/engine.h"
@@ -720,7 +721,7 @@ static inline s32 Count73E6E8(void) {
 
 #undef G2
 
-#define G ((G741BF8 *)gMatch)
+#define G ((MatchState *)gMatch)
 
 #undef G
 
@@ -780,7 +781,7 @@ static inline s32 C744C98(s32 y) {
 #undef G
 
 #pragma use_lmw_stmw on
-#define T (((G745990 *)gMatch)->t)
+#define T (((MatchState *)gMatch)->t)
 
 #pragma use_lmw_stmw reset
 #undef T

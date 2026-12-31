@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/types.h"
@@ -702,7 +703,7 @@ void *PlayScene_Create(void *arg0, s32 mode) {
     self->mode = mode;
     self->unk60 = 0;
     if (((s32 (*)(s32))Team_HasOwnUniform)(M2C_FIELD(gMatch, s32 *, 0x19EF0)) != 0) {
-        u8 *q = M2C_FIELD(M2C_FIELD(gMatch, u8 **, 0x19EF0), u8 **, 0x894);
+        u8 *q = M2C_FIELD(((MatchState *)gMatch)->teams[0], u8 **, 0x894);
         if (q != 0 && (q[0x1B] & 4) != 0) {
             self->unk60 = 1;
             Match_IsPracticeMode();
@@ -1132,9 +1133,9 @@ void PlayScene_ScaleHomeRunBall(void *arg0) {
     f32 t;
     if (Match_IsHomeRunMode()) {
         if (PlayCamera_GetHomeRunModeView(Ballpark_GetStadium(Stadium_Get()) + 0x40) == 0) {
-            t = (150.0f + M2C_FIELD(gMatch, f32 *, 0xA4)) / 150.0f;
+            t = (150.0f + ((MatchState *)gMatch)->hitDistance) / 150.0f;
         } else {
-            t = (150.0f + M2C_FIELD(gMatch, f32 *, 0xA4)) / 150.0f;
+            t = (150.0f + ((MatchState *)gMatch)->hitDistance) / 150.0f;
             if (t >= 1.3f) {
                 t = 1.3f;
             }
@@ -1186,7 +1187,7 @@ extern "C" void PlayScene_UpdateVisibility(u8 *arg0) {
         SHOW_378BD8(self->obj98[4], 0);
     }
     if (((u8 *)gField)[0x5C] == 4 &&
-        M2C_FIELD(gMatch, u8 **, 0x19EFC)[0x803] == M2C_FIELD(gMatch, u8 **, 0x19EF8)[0x803]) {
+        ((MatchState *)gMatch)->home[0x803] == ((MatchState *)gMatch)->away[0x803]) {
         if (self->obj114[0]) {
             FieldBat_SetVisible(self->obj114[0], 0);
         }
@@ -1639,7 +1640,7 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
     arg0->obj13C = HitSign_New(arg0, arg0->unk40);
     arg0->obj140 = RunnerMarkers_New(arg0, arg0->unk40);
     arg0->obj144 = WindPanel_New(arg0->unk40, arg0);
-    WindPanel_SetWind(arg0->obj144, M2C_FIELD(gMatch, u8 *, 0x12), M2C_FIELD(gMatch, u8 *, 0x14));
+    WindPanel_SetWind(arg0->obj144, ((MatchState *)gMatch)->windSpeed, ((MatchState *)gMatch)->windFrom);
     Pane_SetPosXY(arg0->obj144, 419.0f, 367.0f);
     setVisible3797F0(arg0->obj144, 0);
 
@@ -2458,8 +2459,8 @@ extern "C" void PlayScene_ShowLandingMark(void *arg0) {
             self->objC0->vf10(0);
             return;
         }
-        PlayScene_SetFieldPos(self, self->objAC, M2C_FIELD(gMatch, f32 *, 0x36C), M2C_FIELD(gMatch, f32 *, 0x370), 0.0f);
-        PlayScene_SetFieldPos(self, self->objC0, M2C_FIELD(gMatch, f32 *, 0x36C), M2C_FIELD(gMatch, f32 *, 0x370), 0.0f);
+        PlayScene_SetFieldPos(self, self->objAC, ((MatchState *)gMatch)->fallX, ((MatchState *)gMatch)->fallZ, 0.0f);
+        PlayScene_SetFieldPos(self, self->objC0, ((MatchState *)gMatch)->fallX, ((MatchState *)gMatch)->fallZ, 0.0f);
         if (0.0f == ((FieldPlay *)gField)->ballY) {
             v = 0.1f;
         } else {
@@ -6249,7 +6250,7 @@ void PlayScene_StartCallText(void *self) {
         if ((u8)(n + 0xFF) <= 8) {
             idx = n - 1;
         }
-        if (M2C_FIELD(gMatch, u8 *, 0x3B) == 1 && M2C_FIELD(s, u32 *, 0x1CC) == 1 && (s32)s[0x24] == 2 &&
+        if (((MatchState *)gMatch)->play == 1 && M2C_FIELD(s, u32 *, 0x1CC) == 1 && (s32)s[0x24] == 2 &&
             (u32)idx <= 8 && (s32)s[idx * 0x150 + 0x2F3] == 2 && s[0x1D8] == 1) {
             CallText_SetHeight((u8 *)arg0->unk128, 194.0f);
         } else {
@@ -6756,7 +6757,7 @@ void PlayScene_StartDust(Unk385C68 *arg0, f32 f1, f32 f2)
 
 /* Raises dust where the ball bounces or somebody slides or falls. */
 void Play_RaiseDust(f32 arg0, f32 arg1) {
-    if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
+    if (((MatchState *)gMatch)->unk3C8 == 5U) {
         return;
     }
     if (((FieldPlay *)gField)->unk5C5C == 11) {
@@ -6892,7 +6893,7 @@ void PlayScene_RaiseJumpDust(void *arg0, f32 f1, f32 f2) {
 
 /* Raises the dust of a fielder who jumps or dives, if there is a scene. */
 void Play_RaiseJumpDust(f32 arg0, f32 arg1) {
-    if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
+    if (((MatchState *)gMatch)->unk3C8 == 5U) {
         return;
     }
     if (((FieldPlay *)gField)->unk5C5C == 11) {
@@ -6911,7 +6912,7 @@ void Play_RaiseJumpDust(f32 arg0, f32 arg1) {
 void Fielder_RaiseFootDust(s32 arg0, s32 arg1) {
     extern void *gMatch;
     extern void PlayScene_RaiseFielderFootDust(void *, s32, s32);
-    u8 st = M2C_FIELD(gMatch, u8 *, 0x3C8);
+    u8 st = ((MatchState *)gMatch)->unk3C8;
     if (st == 0 || st == 5U) {
         return;
     }
@@ -6931,7 +6932,7 @@ void Fielder_RaiseFootDust(s32 arg0, s32 arg1) {
 void Runner_RaiseFootDust(s32 arg0, s32 arg1) {
     extern void *gMatch;
     extern void PlayScene_RaiseRunnerFootDust(void *, s32, s32);
-    u8 st = M2C_FIELD(gMatch, u8 *, 0x3C8);
+    u8 st = ((MatchState *)gMatch)->unk3C8;
     if (st == 0 || st == 5U) {
         return;
     }
@@ -6960,7 +6961,7 @@ void PlayScene_RaiseStopDust(void *arg0, f32 f1, f32 f2) {
 
 /* Raises the dust of a runner who stops at a base or turns round, if there is a scene. */
 void Runner_RaiseStopDust(f32 arg0, f32 arg1) {
-    if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
+    if (((MatchState *)gMatch)->unk3C8 == 5U) {
         return;
     }
     if (((FieldPlay *)gField)->unk5C5C == 11) {
@@ -6978,7 +6979,7 @@ void Runner_RaiseStopDust(f32 arg0, f32 arg1) {
 void Runner_RaiseSlideDust(s32 arg0) {
     extern void *gMatch;
     extern void PlayScene_RaiseSlideDust(void *, s32);
-    if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
+    if (((MatchState *)gMatch)->unk3C8 == 5U) {
         return;
     }
     if (((FieldPlay *)gField)->unk5C5C == 11) {
@@ -7008,7 +7009,7 @@ void PlayScene_RaiseSlideDust(void *arg0, s32 arg1) {
 void Runner_RaiseHeadSlideDust(s32 arg0) {
     extern void *gMatch;
     extern void PlayScene_RaiseHeadSlideDust(void *, s32);
-    if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
+    if (((MatchState *)gMatch)->unk3C8 == 5U) {
         return;
     }
     if (((FieldPlay *)gField)->unk5C5C == 11) {
@@ -7047,7 +7048,7 @@ void PlayScene_RaiseRunDust(void *arg0, f32 arg1, f32 arg2) {
 
 /* Raises the light dust of a runner every few steps. */
 void Runner_RaiseRunDust(f32 arg0, f32 arg1) {
-    if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
+    if (((MatchState *)gMatch)->unk3C8 == 5U) {
         return;
     }
     if (((FieldPlay *)gField)->unk5C5C == 11) {
@@ -7068,7 +7069,7 @@ void Runner_RaiseBrakeDust(s32 arg0, f32 arg1, f32 arg2) {
     if (arg0 != (((FieldPlay *)gField)->time & 4)) {
         return;
     }
-    if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
+    if (((MatchState *)gMatch)->unk3C8 == 5U) {
         return;
     }
     if (((FieldPlay *)gField)->unk5C5C == 11) {

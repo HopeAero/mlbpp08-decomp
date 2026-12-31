@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -73,7 +74,7 @@ struct Vec4A16 {
 extern void Model_SetRotation(void *, void *);
 extern void *gStadium;
 
-extern Ent532 *gMatch;
+extern MatchState *gMatch;
 extern void *Ballpark_GetStadium(void);
 
 #pragma use_lmw_stmw on

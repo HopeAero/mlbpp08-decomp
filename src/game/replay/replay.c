@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -138,7 +139,7 @@ extern void Model_SetRotation(void *, void *);
 extern void Model_SetPosition(void *, void *);
 
 typedef struct { u8 pad0[0x48]; u8 *p48; u8 pad1[0x1CC - 0x4C]; s32 idx; u8 sub[1]; } Obj5324;
-extern Ent532 *gMatch;
+extern MatchState *gMatch;
 extern void Screen_StartFadeOut(s32);
 extern void Replay_Record(void *);
 extern void Replay_StartPlayback(u8 *, s32, u8);
@@ -2902,7 +2903,7 @@ void Replay_StartLookFiles(Obj5324 *arg0) {
 /* Asks for the face of each player of the visiting team of the recording. */
 void Replay_RequestAwayFaces(Obj5324 *arg0) {
     s32 i = arg0->idx;
-    if (i < gMatch->cnt + 9) {
+    if (i < gMatch->unk29 + 9) {
         ModelFiles_LoadPlayerFace(ModelFiles_Get(arg0), *(void **)(arg0->p48 + 0x36098 + i * 4), 0, i);
     } else {
         arg0->idx = 0;
@@ -2922,7 +2923,7 @@ void Replay_WaitAwayFaces(Obj5324 *arg0) {
 /* Asks for the face of each player of the home team of the recording. */
 void Replay_RequestHomeFaces(Obj5324 *arg0) {
     s32 i = arg0->idx;
-    if (i < gMatch->cnt + 9) {
+    if (i < gMatch->unk29 + 9) {
         ModelFiles_LoadPlayerFace(ModelFiles_Get(arg0), *(void **)(arg0->p48 + 0x360C0 + i * 4), 1, i);
     } else {
         arg0->idx = 0;
@@ -2962,7 +2963,7 @@ void Replay_WaitCrewFaces(Obj5324 *arg0) {
 /* Asks for the uniform of each player of the visiting team of the recording. */
 void Replay_RequestAwayUniforms(Obj5324 *arg0) {
     s32 i = arg0->idx;
-    if (i < gMatch->cnt + 9) {
+    if (i < gMatch->unk29 + 9) {
         ModelFiles_LoadPlayerUniform(ModelFiles_Get(arg0), *(void **)(arg0->p48 + 0x360E8 + i * 4), 0, i);
     } else {
         arg0->idx = 0;
@@ -2982,7 +2983,7 @@ void Replay_WaitAwayUniforms(Obj5324 *arg0) {
 /* Asks for the uniform of each player of the home team of the recording. */
 void Replay_RequestHomeUniforms(Obj5324 *arg0) {
     s32 i = arg0->idx;
-    if (i < gMatch->cnt + 9) {
+    if (i < gMatch->unk29 + 9) {
         ModelFiles_LoadPlayerUniform(ModelFiles_Get(arg0), *(void **)(arg0->p48 + 0x36110 + i * 4), 1, i);
     } else {
         arg0->idx = 0;

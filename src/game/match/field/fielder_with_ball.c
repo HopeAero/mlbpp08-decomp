@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
@@ -1342,10 +1343,10 @@ s32 Fielder_IsThrowOrdered(void) {
     if (*(gAtBat + 0x37584) != 0) {
         return 1;
     }
-    v = M2C_FIELD(gMatch, u32 *, 0xA8) & 0x7E;
+    v = ((MatchState *)gMatch)->flags & 0x7E;
     if (v != 0) {
         ((FieldFielder *)gCurrentFielder)->buttons |= v;
-        M2C_FIELD(gMatch, u32 *, 0xA8) = 0;
+        ((MatchState *)gMatch)->flags = 0;
     }
     if (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) {
         return 1;

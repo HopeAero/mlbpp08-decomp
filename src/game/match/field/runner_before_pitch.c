@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "FCE6CWidget.h"
@@ -717,7 +718,7 @@ static inline s32 Count73E6E8(void) {
 #undef GG
 #undef MAIN
 #pragma function_align reset
-#define G ((G73E918 *)gMatch)
+#define G ((MatchState *)gMatch)
 #define H (*(H73E918 **)gAtBat)
 
 #pragma opt_propagation off
@@ -726,7 +727,7 @@ static inline s32 Count73E6E8(void) {
 #undef G
 #undef H
 
-#define G ((G73ECEC *)gMatch)
+#define G ((MatchState *)gMatch)
 #define H (*(H73ECEC **)gAtBat)
 
 #pragma dont_inline off

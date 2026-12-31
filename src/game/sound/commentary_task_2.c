@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/sound/types.h"
 #include "engine/system/engine.h"
@@ -1723,7 +1724,7 @@ s32 CommentaryFacts_CalcHitAngle(void *arg0) {
     f32 b[3] __attribute__((aligned(16)));
     s32 ret;
     Math_SetVec4(a, 0.0f, -1.0f, 0.0f);
-    Math_SetVec4(b, M2C_FIELD(gMatch, f32 *, 0x330), M2C_FIELD(gMatch, f32 *, 0x334), 0.0f);
+    Math_SetVec4(b, ((MatchState *)gMatch)->path[40].x, ((MatchState *)gMatch)->path[40].z, 0.0f);
     ret = (s32)(180.0f * Vec_GetAngle(a, b) / 3.1415927f);
     if (b[0] < 0.0f) {
         ret = -ret;

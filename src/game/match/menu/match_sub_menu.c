@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/menu/types.h"
 #include "game/screen.h"
@@ -2196,7 +2197,7 @@ void MatchSub_UndoPitchingChange(void *arg0) {
     u8 i;
     u8 j;
 
-    p = M2C_FIELD(gMatch, u8 **, 0x19EF4);
+    p = ((MatchState *)gMatch)->teams[1];
     p[0x885] = gGameState[0x2AA];
     gGameState[0x28B] = gGameState[0x28C];
     gGameState[0x28D] = 0;
@@ -2268,7 +2269,7 @@ void MatchSub_UndoFieldingChanges(void *arg0) {
     u8 i;
     u8 j;
 
-    p = M2C_FIELD(gMatch, u8 **, 0x19EF4);
+    p = ((MatchState *)gMatch)->teams[1];
     p[0x885] = gGameState[0x2AA];
     gGameState[0x28B] = gGameState[0x28C];
     gGameState[0x28D] = 0;

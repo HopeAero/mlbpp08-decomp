@@ -1,5 +1,6 @@
 /* The ball in play: it flies, bounces, rolls, hits the walls, and is thrown. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/match/field/types.h"
 #include "engine/sound/sound.h"
@@ -23,50 +24,6 @@
 #pragma fp_contract off
 #pragma function_align 4
 struct Probe { f32 x, y, z, dx, dy, dz; u32 hit; };
-struct Match {
-    u8 pad0[2];
-    /* 002 */ u8 unk2, unk3;
-    u8 pad4[0x11 - 4];
-    /* 011 */ u8 wind, windSpeed, unk13, windFrom, unk15;
-    /* 016 */ u8 rain;
-    u8 pad17;
-    /* 018 */ u8 side;
-    u8 pad19;
-    /* 01A */ u8 strikes;
-    u8 pad1B[0x26 - 0x1B];
-    /* 026 */ u8 errors;
-    u8 pad27[0x3B - 0x27];
-    /* 03B */ u8 play;
-    u8 pad3C[0xA4 - 0x3C];
-    /* 0A4 */ f32 hitDistance;
-    u8 padA8[8];
-    /* 0B0 */ Spot path[41];
-    /* 340 */ u32 firstHit, lastHit;
-    u8 pad348[8];
-    /* 350 */ f32 hitX, hitZ, hitY, pad35C, wall;
-    /* 364 */ f32 firstX, firstZ;
-    /* 36C */ f32 fallX, fallZ;
-    /* 374 */ f32 secondFallX, secondFallZ;
-    /* 37C */ f32 below2mX, below2mZ;
-    /* 384 */ f32 below3mX, below3mZ;
-    u8 pad38C[8];
-    /* 394 */ f32 wallX, wallZ;
-    u8 pad39C[2];
-    /* 39E */ u16 lowFrame, fallFrame, secondFallFrame, below2mFrame, below3mFrame;
-    u8 pad3A8[4];
-    /* 3AC */ u16 hitFrame;
-    /* 3AE */ u8 hitSide;
-    u8 pad3AF[3];
-    /* 3B2 */ u8 unk3B2;
-    u8 pad3B3[0x3C8 - 0x3B3];
-    /* 3C8 */ u8 unk3C8;
-    u8 pad3C9[0x3D2 - 0x3C9];
-    /* 3D2 */ u8 unk3D2;
-    u8 pad3D3[0x6C5 - 0x3D3];
-    /* 6C5 */ u8 unk6C5;
-    u8 pad6C6[8];
-    /* 6CE */ u8 unk6CE;
-};
 struct Vec {
     f32 x __attribute__((aligned(16)));
     f32 y, z, w;
@@ -79,7 +36,7 @@ struct Vec {
 #define HIT(at) (*(f32 *)(gAtBat + (at)))
 #define STICK(at) (*(s16 *)(gAtBat + (at)))
 extern "C" {
-extern Match *gMatch;
+extern MatchState *gMatch;
 extern FieldPlay *gField;
 extern FieldFielder *gCurrentFielder;
 extern FieldRunner *gCurrentRunner;
@@ -1080,7 +1037,7 @@ static inline void setError(u8 base, u8 kind) {
 f32 Ball_PickThrowMiss(u8 base) {
     u16 chance;
     Rand_Get();
-    if (!match->errors || !base) {
+    if (!match->unk26 || !base) {
         return 0.0f;
     }
     if (field->thrower->unk9A && Rand_Range(9) == 0) {
@@ -1175,7 +1132,7 @@ f32 Ball_PickThrowMiss(u8 base) {
 f32 Ball_CalcRushedThrowMiss(u8 base) {
     f32 rate;
     f32 late;
-    if (!match->errors) {
+    if (!match->unk26) {
         return 0.0f;
     }
     rate = 0.0f;
@@ -1226,7 +1183,7 @@ f32 Ball_CalcRushedThrowMiss(u8 base) {
 /* Is the throw wild_26DD0? Then the ball goes beside the base. */
 u8 Ball_TryWildThrow(u8 base) {
     u16 chance;
-    if (!match->errors || !base || field->aside) {
+    if (!match->unk26 || !base || field->aside) {
         return 0;
     }
     if (Traits_GetThrowing(field->thrower->action) > 0 && (Rand_Get() & 3)) {
@@ -1902,7 +1859,7 @@ void Ball_LeaveField(u32 hit) {
         if (CommentaryTask_Get()) {
             CommentaryTask_SetBigMoment(CommentaryTask_Get());
         }
-        if (match->unk2) {
+        if (match->bottom) {
             play(0x20BB);
         } else {
             play(0x20A0);
@@ -2546,7 +2503,7 @@ void Ball_CalcHitCurve(void) {
         curveBy350E84(0.0001f);
     }
     if (!Trait_IsOppositeFieldActive()) {
-        if (match->side == 1) {
+        if (match->leftBatter == 1) {
             if (STICK(0x37680) < -35) {
                 curveBy350E84(0.00015f);
             } else if (STICK(0x37680) < -25) {
@@ -2565,7 +2522,7 @@ void Ball_CalcHitCurve(void) {
     way = STICK(0x37680);
     atSize = Math_GetAbsolute(at);
     offSize = Math_GetAbsolute(off);
-    if (match->side) {
+    if (match->leftBatter) {
         at *= -1.0f;
         way = way - way * 2;
     }

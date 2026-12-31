@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "engine/model/model_node.h"
@@ -77,7 +78,7 @@ extern u8 Model_GetExpression(void *);
 extern void FieldModel_StartMotion(void *, s32, s32, s32);
 extern void Anim_SetFrame(f32, void *, s32, s32);
 
-extern Ent532 *gMatch;
+extern MatchState *gMatch;
 #pragma cplusplus on
 class VObj537B3C {
 public:

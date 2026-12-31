@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
@@ -132,39 +133,13 @@ extern u8 *gAtBat;
 #pragma push
 #pragma opt_lifetimes off
 /* A fielder, the play and the match, as this file sees them. */
-typedef struct Match_352254 {
-    u8 pad0[2];
-    /* 002 */ u8 unk2, unk3;
-    u8 pad4[0x1C - 4];
-    /* 01C */ u8 outs;
-    u8 pad1D[0x26 - 0x1D];
-    /* 026 */ u8 unk26;
-    u8 pad27[0x3B - 0x27];
-    /* 03B */ u8 play;
-    u8 pad3C[0x55 - 0x3C];
-    /* 055 */ u8 unk55;
-    u8 pad56[0x36C - 0x56];
-    /* 36C */ f32 fallX, fallZ;
-    u8 pad374[0x39E - 0x374];
-    /* 39E */ u16 unk39E, unk3A0;
-    u8 pad3A2[0x6C5 - 0x3A2];
-    /* 6C5 */ u8 unk6C5;
-    u8 pad6C6[8];
-    /* 6CE */ u8 unk6CE;
-    u8 pad6CF[2];
-    /* 6D1 */ u8 level;
-    u8 pad6D2[0x19F50 - 0x6D2];
-    /* 19F50 */ u8 unk19F50;
-    u8 pad19F51[0x19F68 - 0x19F51];
-    /* 19F68 */ u8 unk19F68;
-} Match_352254;
 /* A moving point that is tested against the walls of the stadium. */
 #define PLAY_352254 ((FieldPlay *)gField)
 #define PLAY_VIEW_352254 ((const FieldPlay *)gField) /* only to look */
 #define PLAY_VIEW_352254 ((const FieldPlay *)gField) /* only to look */
-#define MATCH_VIEW_352254 ((const Match_352254 *)gMatch)
+#define MATCH_VIEW_352254 ((const MatchState *)gMatch)
 #define MAN_352254 ((FieldFielder *)gCurrentFielder)
-#define MATCH_352254 ((Match_352254 *)gMatch)
+#define MATCH_352254 ((MatchState *)gMatch)
 #define MOVER_352254 ((Mover_352254 *)gFielderProbe)
 /* Places on the field: x and z of each fielder for every way of standing. */
 extern u8 lbl_1_data_126AB8[24];
@@ -451,38 +426,10 @@ const f32 lbl_1_rodata_2724C[3] = { 1.1f, 1.3f, 1.3f };
 const f32 lbl_1_rodata_27258[3] = { 1.1f, 1.2f, 1.2f };
 const s16 lbl_1_rodata_27264[2] = { 16, 16 };
 /* A fielder, the play and the match, as this file sees them. */
-typedef struct Match_35A750 {
-    u8 pad0[2];
-    /* 002 */ u8 unk2, unk3;
-    u8 pad4[0x1C - 4];
-    /* 01C */ u8 outs;
-    u8 pad1D[0x26 - 0x1D];
-    /* 026 */ u8 unk26;
-    u8 pad27[0x3B - 0x27];
-    /* 03B */ u8 play;
-    u8 pad3C[0x55 - 0x3C];
-    /* 055 */ u8 unk55;
-    u8 pad56[3];
-    /* 059 */ u8 unk59, unk5A;
-    u8 pad5B[0x36C - 0x5B];
-    /* 36C */ f32 fallX, fallZ;
-    u8 pad374[0x39E - 0x374];
-    /* 39E */ u16 unk39E, unk3A0;
-    u8 pad3A2[0x6C5 - 0x3A2];
-    /* 6C5 */ u8 unk6C5;
-    u8 pad6C6[8];
-    /* 6CE */ u8 unk6CE;
-    u8 pad6CF[2];
-    /* 6D1 */ u8 level;
-    u8 pad6D2[0x19F50 - 0x6D2];
-    /* 19F50 */ u8 unk19F50;
-    u8 pad19F51[0x19F68 - 0x19F51];
-    /* 19F68 */ u8 unk19F68;
-} Match_35A750;
 #define PLAY_35A750 ((FieldPlay *)gField)
-#define MATCH_VIEW_35A750 ((const Match_35A750 *)gMatch)
+#define MATCH_VIEW_35A750 ((const MatchState *)gMatch)
 #define MAN_35A750 ((FieldFielder *)gCurrentFielder)
-#define MATCH_35A750 ((Match_35A750 *)gMatch)
+#define MATCH_35A750 ((MatchState *)gMatch)
 extern s32 Fielder_IsBackTurnedCatch(u8);
 extern void Fielder_SetHeadDir(u8, u16);
 extern s16 Math_WrapWholeDegrees(s16);

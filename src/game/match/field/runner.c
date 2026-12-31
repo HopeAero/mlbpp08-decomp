@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
@@ -1356,29 +1357,29 @@ void Bases_CalcBallDistance(void) {
             case 0:
             case 1:
                 if (field_3DFF54->fly != 0 && field_3DFF54->bounces == 0) {
-                    x = M2C_FIELD(gMatch, f32 *, 0x36C);
-                    z = M2C_FIELD(gMatch, f32 *, 0x370);
+                    x = ((MatchState *)gMatch)->fallX;
+                    z = ((MatchState *)gMatch)->fallZ;
                     gBallPickupDistance = 0.0f;
                 }
                 break;
             case 2:
                 if (field_3DFF54->bounces < 2) {
-                    x = M2C_FIELD(gMatch, f32 *, 0x374);
-                    z = M2C_FIELD(gMatch, f32 *, 0x378);
-                    gBallPickupDistance = 0.45f * M2C_FIELD(gMatch, u16 *, 0x3A2);
+                    x = ((MatchState *)gMatch)->secondFallX;
+                    z = ((MatchState *)gMatch)->secondFallZ;
+                    gBallPickupDistance = 0.45f * ((MatchState *)gMatch)->secondFallFrame;
                 }
                 break;
             case 3:
-                if (M2C_FIELD(gMatch, u16 *, 0x3A2) < 180) {
+                if (((MatchState *)gMatch)->secondFallFrame < 180) {
                     if (field_3DFF54->time < 180) {
-                        x = M2C_FIELD(gMatch, f32 *, 0x290);
-                        z = M2C_FIELD(gMatch, f32 *, 0x294);
+                        x = ((MatchState *)gMatch)->path[30].x;
+                        z = ((MatchState *)gMatch)->path[30].z;
                         gBallPickupDistance = 81.0f;
                     }
                 } else if (field_3DFF54->bounces < 2) {
-                    x = M2C_FIELD(gMatch, f32 *, 0x374);
-                    z = M2C_FIELD(gMatch, f32 *, 0x378);
-                    gBallPickupDistance = 0.45f * M2C_FIELD(gMatch, u16 *, 0x3A2);
+                    x = ((MatchState *)gMatch)->secondFallX;
+                    z = ((MatchState *)gMatch)->secondFallZ;
+                    gBallPickupDistance = 0.45f * ((MatchState *)gMatch)->secondFallFrame;
                 }
                 break;
             }
@@ -3723,11 +3724,11 @@ void Runner_SetScored(void) {
     s32 i;
     runner_3DFF54->scored = 1;
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        M2C_FIELD(gMatch, s16 *, 0x3B0) = -1;
+        ((MatchState *)gMatch)->hitter = -1;
         /* his place in the batting order */
         for (i = 0; i < 40; i++) {
             if (team_3E7208->player[team_3E7208->member[i].number].who == runner_3DFF54->who) {
-                M2C_FIELD(gMatch, s16 *, 0x3B0) = i;
+                ((MatchState *)gMatch)->hitter = i;
                 break;
             }
         }
@@ -3785,7 +3786,7 @@ void Runner_TryScore(void) {
     }
     for (i = 0; i < 40; i++) {
         if (team_3E7208->player[team_3E7208->member[i].number].who == runner_3DFF54->who) {
-            M2C_FIELD(gMatch, s16 *, 0x3B0) = i;
+            ((MatchState *)gMatch)->hitter = i;
             break;
         }
     }
