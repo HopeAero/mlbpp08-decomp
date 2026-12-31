@@ -197,13 +197,13 @@ void *Picture_ResolvePalettes(s32 arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 
 /* Gives a place written in a file of a screen. */
-void Layout_GetPlace(s32 arg0, s32 arg1) {
-    FileData_GetAddress(arg0, arg1);
+s16 *Layout_GetPlace(s32 arg0, s32 arg1) {
+    return (s16 *)FileData_GetAddress(arg0, arg1);
 }
 
 /* Like Layout_GetPlace; the caller reads x, y, width and height. */
-void Layout_GetArea(s32 arg0, s32 arg1) {
-    FileData_GetAddress(arg0, arg1);
+s16 *Layout_GetArea(s32 arg0, s32 arg1) {
+    return (s16 *)FileData_GetAddress(arg0, arg1);
 }
 #pragma push
 #pragma use_lmw_stmw on

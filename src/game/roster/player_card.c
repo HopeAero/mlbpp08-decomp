@@ -500,7 +500,7 @@ struct Obj3F64 {
 };
 #pragma cplusplus reset
 void *Pane_SetPosXY(void *);
-void Screen_AttachNode(void *, s32);
+void Screen_AttachNode(void *, void *);
 void PitchChart_AttachTo(void *, s32);
 void PlayerCard_ShowPage(void *, s32, s32);
 void* ModeMatch_Get(void);
@@ -2600,7 +2600,7 @@ void PlayerCard_BuildPitching(void *self, void *parent) {
         SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x40001720);
     }
     SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x400010F8);
-    Screen_AttachNode((u8 *)self + 0x190, (s32)parent);
+    Screen_AttachNode((u8 *)self + 0x190, parent);
     Pane_SetRoot((u8 *)self + 0x190, 0);
     Picture_SetData((u8 *)self + 0x190, SurfBuilder_Build((s32)OBJ(0x174), 1));
     OBJ(0x890) = NumberText_Create(parent, 1, 5);
@@ -2615,12 +2615,12 @@ void PlayerCard_BuildPitching(void *self, void *parent) {
     NumberText_SetColor(OBJ(0x894), 3);
     v = Layout_GetPlace(0x134, 0x400000DC);
     SETPOS(OBJ(0x894), v);
-    Screen_AttachNode((u8 *)self + 0x8A0, (s32)parent);
+    Screen_AttachNode((u8 *)self + 0x8A0, parent);
     Pane_SetRoot((u8 *)self + 0x8A0, 0);
     Picture_SetAutoPos((u8 *)self + 0x8A0, 0);
     v = Layout_GetPlace(0x134, 0x400000E4);
     SETPOS((u8 *)self + 0x8A0, v);
-    Screen_AttachNode((u8 *)self + 0x9A0, (s32)parent);
+    Screen_AttachNode((u8 *)self + 0x9A0, parent);
     Pane_SetRoot((u8 *)self + 0x9A0, 0);
     Picture_SetAutoPos((u8 *)self + 0x9A0, 0);
     v = Layout_GetPlace(0x134, 0x400000E8);
@@ -2674,7 +2674,7 @@ void PlayerCard_BuildPitcherProfile(void *self_, void *arg) {
     } else {
         ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001AFC4);
     }
-    Screen_AttachNode(self + 0x290, (s32)arg);
+    Screen_AttachNode(self + 0x290, arg);
     Pane_SetRoot(self + 0x290, 0);
     Picture_SetData(self + 0x290, SurfBuilder_Build((s32)*(void **)(self + 0x178), 1));
 }
@@ -2703,7 +2703,7 @@ void PlayerCard_BuildPitcherContract(void *self_, void *arg) {
         ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CBEC);
         ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x40001720);
     }
-    Screen_AttachNode(self + 0x390, (s32)arg);
+    Screen_AttachNode(self + 0x390, arg);
     Pane_SetRoot(self + 0x390, 0);
     Picture_SetData(self + 0x390, SurfBuilder_Build((s32)*(void **)(self + 0x17c), 1));
 }
@@ -2739,7 +2739,7 @@ void PlayerCard_BuildBatting(void *self, void *parent) {
     } else {
         SurfBuilder_AddFromFile(OBJ(0x180), 0x134, 0x4001E678);
     }
-    Screen_AttachNode((u8 *)self + 0x490, (s32)parent);
+    Screen_AttachNode((u8 *)self + 0x490, parent);
     Pane_SetRoot((u8 *)self + 0x490, 0);
     Picture_SetData((u8 *)self + 0x490, SurfBuilder_Build((s32)OBJ(0x180), 1));
     for (i = 0; i < 7; i++) {
@@ -2813,7 +2813,7 @@ void PlayerCard_BuildBatterProfile(void *self_, void *arg) {
     } else {
         ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F344);
     }
-    Screen_AttachNode(self + 0x590, (s32)arg);
+    Screen_AttachNode(self + 0x590, arg);
     Pane_SetRoot(self + 0x590, 0);
     Picture_SetData(self + 0x590, SurfBuilder_Build((s32)*(void **)(self + 0x184), 1));
 }
@@ -2846,7 +2846,7 @@ void PlayerCard_BuildBatterContract(void *arg0, void *arg1) {
         SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x400206BC);
     }
 
-    Screen_AttachNode(self + 0x690, (s32)arg1);
+    Screen_AttachNode(self + 0x690, arg1);
     Pane_SetRoot(self + 0x690, 0);
     Picture_SetData(self + 0x690, SurfBuilder_Build(*(s32 *)(self + 0x188), 1));
 }
@@ -3509,14 +3509,14 @@ void* ModeMatch_Get(void) { return gModeMatch[0]; }
 #pragma dont_inline reset
 
 /* Hangs a piece of a screen from another, so they move and draw together. */
-void Screen_AttachNode(void *arg0, s32 arg1) {
+void Screen_AttachNode(void *arg0, void *arg1) {
     void *var_r3;
 
     if (arg1 != 0 && (u32)arg1 != (u32)arg0) {
         if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
             Screen_DetachNode(arg0);
         }
-        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+        M2C_FIELD(arg0, void **, 0x14) = arg1;
         var_r3 = M2C_FIELD(arg1, void **, 0x20);
         if (var_r3 == NULL) {
             M2C_FIELD(arg1, void **, 0x20) = arg0;

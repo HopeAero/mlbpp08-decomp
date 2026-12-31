@@ -143,7 +143,7 @@ extern "C" void *Task_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Node_InsertAt_80018A04(void);
+extern void Node_InsertAt_80018A04(void *, void *, s32);
 extern u8 gTaskStartMessage[12];
 #pragma cplusplus on
 class Obj80062254 {
@@ -152,16 +152,16 @@ public:
     virtual void vf0C();
     virtual s32 vf10(void *);
 };
-extern "C" void *Task_Start(s32 arg0, s32 arg1) {
+extern "C" void *Task_Start(void *arg0, void *arg1, s32 arg2) {
     s32 valid;
-    if (arg1 != 0) Node_InsertAt_80018A04();
+    if (arg1 != 0) Node_InsertAt_80018A04(arg0, arg1, arg2);
     if (((Obj80062254 *)arg0)->vf10(gTaskStartMessage) == 2) {
         Task_Kill((void *)arg0);
         return NULL;
     }
     if (arg0 == 0) valid = 0;
     else valid = 0x5461736B == M2C_FIELD(arg0, s32 *, 0x24);
-    if (valid != 0) return (void *)arg0;
+    if (valid != 0) return arg0;
     return NULL;
 }
 #pragma cplusplus reset

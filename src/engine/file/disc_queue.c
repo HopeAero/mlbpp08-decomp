@@ -833,11 +833,11 @@ void Node_InsertAt(void *arg0, void *arg1, s32 arg2) {
     }
 }
 
-s32 SurfBuilder_Create(s32 arg0) {
+void *SurfBuilder_Create(s32 arg0) {
     s32 result = Memory_NewInHeap(0x1DC, 1);
     if (result != 0) result = (s32)SurfBuilder_Init((struct Sprite_800083DC *)result, arg0);
     if (result == 0) result = 0;
-    return result;
+    return (void *)result;
 }
 struct Node_800083DC;
 typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
