@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -353,7 +354,6 @@ struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus on
@@ -388,7 +388,6 @@ s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetColor(void *, s32);
-void Pane_SetRoot(void *, s32);
 
 /* Finds where a picture belongs on a Season screen. */
 void SeasonLayout_GetPicturePosition(void *arg0, void *arg1, s32 arg2) {
@@ -651,7 +650,6 @@ void *SeasonLayout_CreateNumberAtMarker(void *arg0, s32 arg1, s32 arg2, s32 arg3
     return p;
 }
 #pragma dont_inline reset
-void Pane_SetRoot(void *, s32);
 void *Picture_ResolveData(s32, s32);
 /* Measures a source picture’s width and height in pixels. */
 void SeasonLayout_GetPicturePixelSize(void *arg0, s32 arg1, s32 arg2) {

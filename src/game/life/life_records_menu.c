@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern void *SurfBuilder_Build(void *, s32);
@@ -22,7 +23,6 @@ typedef struct {
     u32 rest : 15;
     u16 id;
 } DatedEntry4443C0;
-void Pane_SetPosXY(void *, f32, f32);
 
 extern void SeasonScreen_Destroy(void*, int);
 extern void *lbl_1_data_137B80[];
@@ -99,17 +99,14 @@ extern void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -189,7 +186,6 @@ extern void *Engine_GetGraphics(void);
 
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma fp_contract on
 #pragma cplusplus reset
@@ -232,7 +228,6 @@ extern void SeasonScreen_Build(void *);
 extern void Screen_AddTitle(void *, s32, s32);
 
 extern s32 ListCursor_GetIndex(void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 void Screen_Update(void *);
 

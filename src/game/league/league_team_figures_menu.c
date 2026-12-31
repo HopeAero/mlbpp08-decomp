@@ -1,9 +1,9 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -302,7 +302,6 @@ struct Unk38A10C {
 #pragma cplusplus reset
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
-void Pane_SetRoot(void *, s32);
 
 typedef struct Unk3DD330 {
     s32 unk0;
@@ -923,7 +922,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 #pragma cplusplus on
 extern "C" {
 extern void *Screen_GetLayer(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
@@ -975,7 +973,6 @@ void League_GetMatchTeams(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3);
 
 #pragma cplusplus reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -1043,8 +1040,6 @@ extern "C" void *LeagueTableNumberCell_New(s32);
 extern "C" void *LeagueTableHeader_New(s32, s32, s32);
 extern "C" void *LeagueTableRowHead_New(s32, s32, s32, s32);
 extern "C" u8 League_GetMagicNumber(void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 

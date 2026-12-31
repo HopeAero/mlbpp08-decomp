@@ -1,5 +1,6 @@
 /* Functions from 0x00649DB4 to 0x0064AF68 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -51,7 +52,6 @@ extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObj64AA14 { virtual void vf08(); virtual void vf0C(int, float); virtual void vf10(); virtual void vf14(); virtual void vf18(int); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, int);
 extern void *Fader_Create(void *);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on

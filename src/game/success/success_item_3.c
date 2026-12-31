@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
 
@@ -96,7 +97,6 @@ extern s32 SurfBuilder_Build(s32, s32);
 extern void *Picture_AddEmpty(void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern s32 SuccessStage_Get(void);
-extern void Pane_SetRoot(void *, s32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern void Memory_Delete(void *);
 extern s32 Rand_Range(s32);

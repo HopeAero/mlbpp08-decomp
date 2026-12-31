@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void Screen_SetState(void *, s32);
 extern void *lbl_1_data_145128[];
 void ProfileStepList_ClearLinks(void *);
@@ -40,7 +41,6 @@ void Player_Destroy(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 s16 *Layout_GetPlace(s32, void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 
@@ -71,7 +71,6 @@ extern void MenuScreen_Build(void *);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void Pane_SetPosXY(void *, f32, f32);
 }
 
 #pragma fp_contract reset
@@ -378,7 +377,6 @@ void fn_1_71920(void *, void *);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *StretchFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void StretchFrame_SetInnerSize(void *, f32, f32);
 void StretchFrame_SetPos(void *, f32, f32);
 void ListCursor_InitLine(void *, s32, s32, s32);
@@ -391,8 +389,6 @@ void Screen_AttachNode(void *, void *);
 void Picture_SetData(void *, void *);
 void *SurfBuilder_Build(void *, s32);
 void *Label_Add(void *, s32, u16);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);

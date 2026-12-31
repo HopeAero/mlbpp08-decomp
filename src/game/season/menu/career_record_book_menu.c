@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -1011,7 +1012,6 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
 extern "C" {
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetAutoPos(void *, s32);
 void *SeasonHelpArrows_New(void *);
 void PageArrows_MoveIconsToLayout(void *, s32, s32 *);

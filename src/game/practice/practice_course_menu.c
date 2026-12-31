@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -134,7 +135,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 
@@ -279,7 +279,6 @@ static s32 panelIds298F54[] = {
 #pragma cplusplus on
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);

@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -707,7 +708,6 @@ void *SeasonLeadersMenu_InitLeaderEntries(void *arg0) {
 extern "C" void *Window_New(void *);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" void *SeasonHelpArrows_New(void *);

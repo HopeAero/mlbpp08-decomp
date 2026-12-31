@@ -1,5 +1,6 @@
 /* Functions from 0x00415F60 to 0x00417960 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -82,11 +83,9 @@ void Math_ClearVec4(void *);
 void Sound_PlayEffect(void *, s32);
 void Layout_LoadPoint(void *, s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
@@ -96,8 +95,6 @@ void fn_1_17308(void *);
 #pragma dont_inline reset
 
 extern void Math_ClearVec4(void *);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline on
 
@@ -161,8 +158,6 @@ s16 *Layout_GetPlace(s32, s32);
 /* constant of LifeRealPlayerMenu_UpdateTeamSlide, which uses the same pool before this function */
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 #pragma fp_contract off
@@ -170,7 +165,6 @@ extern "C" void Math_ClearVec4(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma push
 #pragma fp_contract off
 #pragma opt_optimizecontrolflow off
@@ -220,7 +214,6 @@ extern "C" s32 Season_GetDayOfMonth(void *);
 extern "C" s32 Season_GetMonth(void *);
 extern "C" s32 Season_GetWeekday(void *);
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Builds the screen of the practice: status bar, list of drills and the player's card. */
 extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
     s16 *pos;

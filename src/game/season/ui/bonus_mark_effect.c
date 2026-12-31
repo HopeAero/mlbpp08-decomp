@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 const f32 cStep6A2024[2] = { 0.04f, -0.04f };
 const f32 cFall6A2024[2] = { -1.5f, -1.5f };
@@ -83,7 +84,6 @@ public:
 };
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
-extern void Pane_SetY(void *, f32);
 void BonusMarkEffect_AddMark(void *, void *, s32);
 extern void BonusMarkEffect_Start(void *);
 #pragma cplusplus on
@@ -362,7 +362,6 @@ s32 BonusMarkEffect_IsPulsing(void *arg0) {
 #pragma inline_max_total_size(10000)
 #pragma cplusplus on
 extern "C" f32 Node_GetAlpha(void *);
-extern "C" f32 Pane_GetY(void *);
 extern "C" void *Memory_NewInHeap(u32, s32);
 struct E6A2444 {
     void *p;
@@ -448,7 +447,6 @@ u8 BonusMarkEffect_IsActive(void *arg0) {
 
 void BonusMarkEffect_UpdateBounce(void *, s32);
 void BonusMarkEffect_UpdateAppear(void *, s32);
-void Pane_SetScaleY(void *, f32);
 #pragma opt_loop_invariants off
 void BonusMarkEffect_Update(void *arg0) {
     f32 neg1;
@@ -538,8 +536,6 @@ static inline bool Eq6A2B(C6A2B *a, u32 i, C6A2B *b, u32 j) { return a == b && i
 static inline bool Eq6A2B(const It6A2B &a, const It6A2B &b) { return a.list == b.list && a.i == b.i; }
 static inline It6A2B Begin6A2B(C6A2B *l) { It6A2B t; t.list = l; t.i = 0; return t; }
 static inline It6A2B End6A2B(C6A2B *l) { It6A2B t; t.list = l; t.i = l->count; return t; }
-extern "C" void Pane_AddY(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void BonusMarkEffect_UpdateBounce(void *arg0, s32 idx) {
     L6A2B *self;
     It6A2B it;

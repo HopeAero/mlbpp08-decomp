@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -75,7 +76,6 @@ extern void Memory_Delete(void *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern void *lbl_1_data_91B4[];
-extern void Pane_SetPosXY(void *, f32, f32);
 void *IdList_Init(void *);
 void *IdList_Get(void *, u32);
 void IdList_InitBlock(void *);
@@ -274,7 +274,6 @@ u32 s_digits_86874[10] = {
     0x400C8700, 0x400C8748, 0x400C8790, 0x400C87D8, 0x400C8820, 0x400C8868, 0x400C88B0, 0x400C88F8, 0x400C8940, 0x400C8988
 };
 u32 s_kinds_86874[3] = { 0x400C85FC, 0x400C8644, 0x400C868C };
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Scene_GetManager(void);
 extern "C" s32 fn_1_DA32C(void *);
@@ -286,11 +285,6 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
-extern "C" void Pane_AddPosXY(void *, f32, f32);
-extern "C" f32 Pane_GetWorldX(void *);
-extern "C" f32 Pane_GetWorldY(void *);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Picture_ResolveData(s32, u32);

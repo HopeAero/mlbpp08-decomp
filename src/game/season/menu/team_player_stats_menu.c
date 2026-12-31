@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
 extern "C" void TeamPlayerStatsMenu_SortAndFillPlayerRows(void *);
@@ -112,7 +113,6 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 

@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -1797,7 +1798,6 @@ void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSizeVector(void *, Rect_565F8C);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetAutoPos(void *, s32);
 void *SeasonHelpArrows_New(void *);
 void PageArrows_MoveIconsToLayout(void *, s32, s32 *);

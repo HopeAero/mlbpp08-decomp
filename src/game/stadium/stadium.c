@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
@@ -2334,8 +2335,6 @@ extern "C" void Stadium_CreateScoreboard(void *self) {
 #pragma function_align reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-extern s32 Layout_GetWidth(void);
-extern s32 Layout_GetHeight(void);
 #pragma fp_contract off
 /* the piece of the screen the reflection is taken from */
 static inline void frame_6EA38C(u8 *arg0) {

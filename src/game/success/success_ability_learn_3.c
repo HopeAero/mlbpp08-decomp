@@ -1,5 +1,6 @@
 /* Functions from 0x00201C1C to 0x00201F30 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 
 typedef void (*VF214AF8)(void *, int);
@@ -9,7 +10,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 
 #include "item_data.h"

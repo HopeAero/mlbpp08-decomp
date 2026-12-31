@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -30,7 +31,6 @@ struct Unk5C2F8C {
 };
 #pragma cplusplus reset
 extern void Pane_SetPos();
-extern void Pane_SetRoot(void *, s32);
 extern void *WindowHolder_Access(void *);
 #pragma cplusplus on
 class VCls5BAB {

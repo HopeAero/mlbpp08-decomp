@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -137,7 +138,6 @@ extern void ModelFiles_LoadCrewUniform(void *, void *, s32);
 void ReplaySteps_Previous(void *);
 s32 ReplaySteps_Get(void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern f32 Random_GetFloatRange_8005F874(f32, f32);
 void Rand_ShuffleShorts(void *arg0, s32 arg1, s16 *arg2);
 
@@ -1774,8 +1774,6 @@ static f32 lbl_1_data_145594 = 40.0f;
 static f32 lbl_1_data_145598 = -4.0f;
 void *GameRoot_GetScreenLayer(void);
 void *ReplayOverlay_New(void *, void *, s32);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 void Quad_Create(void *);
 void Quad_Destroy(void);
 void *__construct_new_array(void *, void *, void *, u32, u32);

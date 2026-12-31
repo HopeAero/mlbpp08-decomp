@@ -1,5 +1,6 @@
 /* Functions from 0x00089124 to 0x00089F2C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -55,14 +56,11 @@ extern void Screen_AttachNode(void *, s32);
 extern const f32 lbl_1_rodata_51D8[];
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void *lbl_1_data_9420[];
 extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 void Picture_Create(void *);
 extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
@@ -95,7 +93,6 @@ extern void *lbl_1_data_9430[];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus reset
 
@@ -429,7 +426,6 @@ extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Color_SetFromInts(f32 *, s32, s32, s32, s32);
 extern void Node_SetColor(void *, void *);
 typedef struct S89B80 {

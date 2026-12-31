@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern int Input_IsCancelPressed(int);
 extern s32 gSuccessPhase;
@@ -25,7 +26,6 @@ extern u8 lbl_1_bss_E7B0[];
 extern void SurfBuilder_AddFromFile(s32, s32, s32);
 extern void Picture_Load(void *, s32, u32);
 extern int Input_IsAcceptPressed(int);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Sound_Post(int);
 
 extern int SurfBuilder_Create(int);
@@ -193,7 +193,6 @@ extern "C" {
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
@@ -278,7 +277,6 @@ extern int Input_IsUpPressed(int);
 extern int Input_IsDownPressed(int);
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -311,7 +309,6 @@ extern void Sound_Post(int);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma optimization_level 0
 #pragma peephole off
@@ -381,7 +378,6 @@ extern "C" {
 
 #pragma function_align reset
 
-extern void Pane_SetRoot(void *, int);
 
 #pragma cplusplus on
 #pragma dont_inline on

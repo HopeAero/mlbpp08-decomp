@@ -1,14 +1,13 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Memory_Delete(void *);
 extern void *lbl_1_data_13B018[24];
 extern void TalkPanel_Create(void*);
-extern void Pane_SetRoot(void *, s32);
 extern void TalkPanel_Build(void *);
 extern void *TalkPanel_GetContent(void *);
 extern int TalkPanel_GetKind(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Memory_New(int);
 extern void Task_Start(void *, void *, int);
 extern void TalkPanel_Destroy(void *, int);
@@ -202,12 +201,10 @@ void *lbl_1_data_13B018[24] = {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 #pragma fp_contract off
-void Pane_SetPosXY(void *, f32, f32);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 #pragma fp_contract reset
 
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 

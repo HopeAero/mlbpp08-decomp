@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -58,7 +59,6 @@ void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2);
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Picture_Load(void *, s32, u32);
-extern void Pane_AddY(void *, f32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -70,7 +70,6 @@ extern void Pane_AddY(void *, f32);
 #pragma use_lmw_stmw reset
 
 extern void *Picture_AddEmpty(void *);
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 

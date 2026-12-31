@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 struct T555A84 { s32 a, b, c; };
 struct TT555A84 { struct T555A84 t[4]; };
 extern struct TT555A84 lbl_1_rodata_2AE28;
@@ -234,17 +235,14 @@ extern void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus on
@@ -319,7 +317,6 @@ extern void Screen_Update(void *);
 
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
 extern void *Engine_GetGraphics(void);
-extern void Pane_AddX(void *, f32);
 #pragma cplusplus on
 #pragma optimization_level 3
 

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -51,7 +52,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern u8 *gMatch;
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void *Memory_New(u32);
 extern u8 *gGameState;

@@ -1,5 +1,6 @@
 /* Functions from 0x002088F0 to 0x0020D50C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -10,7 +11,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern void *SuccessStage_Get(void);
 extern void *Picture_AddEmpty(void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class V1FC75C {
 public:
@@ -66,7 +66,6 @@ extern "C" s32 SuccessTabButtons_Remove(...);
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void *CursorFrame_New(void *, s32);
@@ -501,7 +500,6 @@ extern const u8 lbl_1_rodata_18B68[];
 extern u8 gSuccessBoostTable[];
 extern void SuccessGamble_Init(void *);
 extern void *lbl_1_data_599D8[];
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern s8 lbl_1_bss_B95C[];
 extern s8 lbl_1_bss_B983;
@@ -649,7 +647,6 @@ extern "C" int Input_IsUpPressed(int);
 
 #pragma dont_inline reset
 
-extern void Pane_SetY(void *, f32);
 
 #pragma push
 #pragma dont_inline on
@@ -681,7 +678,6 @@ extern "C" {
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void *CursorFrame_New(void *, s32);
@@ -2791,7 +2787,6 @@ s16 markPos20A95C[6][2] = {
 };
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_Load(void *, s32, u32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" int SurfBuilder_Create(int);
 extern "C" void SurfBuilder_AddGroup(int, int, int);
 extern "C" s32 SurfBuilder_Build(s32, s32);

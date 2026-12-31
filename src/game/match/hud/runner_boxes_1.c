@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Node_SetAlpha(void *, f32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -67,7 +68,6 @@ extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -182,7 +182,6 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 s32 Practice_IsFielding(void);
 
 #pragma cplusplus reset
@@ -264,7 +263,6 @@ s32 Practice_IsFielding(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
@@ -344,7 +342,6 @@ void Camera_SetClearsDepth(void *, s32);
 #pragma cplusplus on
 
 extern "C" void *PlayerPlate_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
@@ -495,7 +492,6 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma opt_propagation reset
 extern u8 *gMatch;
 extern u8 *gAtBat;
-void Pane_SetPosXY(void *, f32, f32);
 s16 *Layout_GetPlace(s32, s32);
 void Picture_Load(void *, s32, s32);
 
@@ -1121,7 +1117,6 @@ extern "C" void RunnerBoxes_SetBoxVisible(ObjBA5D0 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern "C" void Math_ClearRect(f32 *);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Pane_SetRect(void *, f32 *);
 struct ElemBA958 {
     u8 pad[0xE0];
@@ -1138,8 +1133,6 @@ static V_BA67C lightTo_BA67C[3];
 static f32 cardSize_BA67C[2];
 extern void *gGraphics;
 extern "C" void Math_ClearVec4(void *);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" s32 Screen_GetPixelHeight(void *);
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);

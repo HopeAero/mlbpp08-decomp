@@ -1,7 +1,7 @@
 /* Functions from 0x003A94E0 to 0x003AC104 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 class Obj4620C4 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 #pragma cplusplus reset
@@ -143,7 +143,6 @@ s32 League_IsSkipping(void);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -617,7 +616,6 @@ extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void *Screen_GetLayer(s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -707,7 +705,6 @@ extern void League_SetMagicNumber(s32);
 extern "C" void *Screen_GetLayer(s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
 extern "C" u8 League_GetMagicNumber(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -763,7 +760,6 @@ extern "C" void League_StopSkip(s32);
 
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern "C" void Pane_SetRoot(void *, s32);
 struct V3A7844 { f32 v[4]; };
 typedef V3A7844 W3A7844 __attribute__((aligned(16)));
 #pragma dont_inline on
@@ -779,7 +775,6 @@ extern "C" void NumberText_SetValue(s32, s32, s32, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 
-extern "C" void Pane_SetRoot(void *, s32);
 struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline on
 
@@ -1057,8 +1052,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, u32);
 extern "C" void *ButtonPicture_New(void *);
 extern "C" void ButtonPicture_SetButton(void *, u32, s32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *LeagueScheduleRow_New(s32);
 extern "C" void LeagueScheduleRow_SetDay(u8 *, s32);
 extern "C" void LeagueScheduleRowList_Add(void);

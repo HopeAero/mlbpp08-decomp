@@ -1,5 +1,6 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -12,7 +13,6 @@ public:
 void LogoTextMenu_SetOnKeyboard(void *, s32);
 
 s32 Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
 void ListCursor_InitLine(void *, s32, s32, s32);
 void Picture_Load(void *, s32, s32);
@@ -104,8 +104,6 @@ extern "C" {
 void Layout_LoadPoint(void *, s32, s32);
 s32 Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(s32, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 s32 TeamPanel_CreateIn(...);
 void *CursorFrame_New(s32, s32);
@@ -117,7 +115,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline on
 
@@ -175,7 +172,6 @@ typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Screen_AttachNode(void *, void *);
 u8 *Arrange_GetEditedSlot(void);
 void Picture_Load(void *, s32, s32);
@@ -202,9 +198,7 @@ s32 ListCursor_GetIndex(void *);
 extern u8 *Arrange_GetEditedRecord(void);
 
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -290,7 +284,6 @@ extern "C" s32 TeamPanel_CreateIn(...);
 #pragma cplusplus on
 extern "C" void TeamMark_ShowRecord(void *, u8 *);
 extern "C" void TeamMark_ShowTeam(void *, u8 *);
-extern "C" void Pane_AddX(void *, f32);
 
 #pragma cplusplus reset
 

@@ -1,5 +1,6 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *lbl_1_data_13AEF8[];
 extern void *TimedTalkPanel_Create(void *);
@@ -10,14 +11,12 @@ void *LifeUsedItemsPanel_Create(void *, int, int);
 extern void Memory_Delete(void *);
 extern void TalkPanel_Create(void*);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void TalkPanel_Build(void *);
 extern void *TalkPanel_GetContent(void *);
 extern int TalkPanel_GetKind(void *);
 extern void PanelHolder_Set(void *, void *);
 extern void *PanelHolder_Access(void *);
 extern void Panel_SetPalette(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *lbl_1_data_13AFB8[];
 extern void LifeDayPlanHolder_Init(void *, int);
 extern void LifeCommandBarHolder_Init(void *, int);

@@ -1,5 +1,6 @@
 /* Functions from 0x005762D4 to 0x00576F60 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #define L57B958_DEFINED
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -54,7 +55,6 @@ extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 

@@ -1,5 +1,6 @@
 /* Functions from 0x80054350 to 0x80055614, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void Gfx_SetTextured(void *, s32);
 void Gfx_SetVertexFormat(void *, s32);
 void fn_80053C98(void *);
@@ -435,8 +436,6 @@ s32 Camera_GetScissor(s32 arg0) {
     return arg0 + 0x1B4;
 }
 
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 #pragma scheduling on
 
 extern const f32 lbl_8031BF48, lbl_8031BF4C, lbl_8031BF50, lbl_8031BF54;

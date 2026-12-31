@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -56,7 +57,6 @@ extern void Stadium_SetHighView(void *, int);
 extern void Stadium_SetCrowdLevel(void *, int);
 extern void Ballpark_SetFieldView(void *, int);
 extern void Stadium_ShowOutside(void);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObj502128 {

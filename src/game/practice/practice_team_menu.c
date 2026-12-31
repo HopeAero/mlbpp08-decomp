@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -116,7 +117,6 @@ void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 

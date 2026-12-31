@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -456,9 +457,7 @@ extern const s32 lbl_1_rodata_3D15C; /* 150 */
 extern const s32 lbl_1_rodata_3D160; /* 100 */
 extern const s32 lbl_1_rodata_3D164; /* 100 */
 
-extern void *Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -3104,7 +3103,6 @@ extern "C" void Node_SetChildrenDrawPass(void *, s32);
 extern "C" void *SkipMessageWindow_New(void *, void *, s32, void *);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void Vec_Divide(f32 *, void *, f32);
-extern "C" void Pane_AddPos(void *, void *);
 extern "C" void Node_SetDrawPassTree(void *, s32);
 extern "C" void DayAdvance_FlushMessages();
 extern "C" s32 lbl_1_data_1516A8[];

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -71,7 +72,6 @@ extern void Screen_AttachNode(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void UpdateTask_Destroy(void*, int);
 extern void *lbl_1_data_94F0[];
@@ -134,7 +134,6 @@ struct PitchChart_887A0 {
     s32 mirrored;               /* 0x1078 */
     u8 mode;                    /* 0x107C */
 };
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* reads the pitches of a player and places their icons */
@@ -213,7 +212,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);

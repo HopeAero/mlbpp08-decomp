@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -12,7 +13,6 @@ extern void MenuScreen_Destroy(void *, s32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *HomeRunRecordMenu_Create(void *);
 
 extern void Screen_AttachNode(void *, s32);
@@ -290,13 +290,6 @@ Player_3335B4 *HomeRunMode_GetClubRow(s32);
 Player_3335B4 *HomeRunMode_GetClubPointsRow(s32);
 u8 *HomeRunMode_GetPlayerData(void);
 s32 HomeRunMode_GetTeamPicture(s32);
-s32 Layout_GetWidth(void);
-void Pane_SetX(void *, f32);
-f32 Pane_GetX(void *);
-void Pane_AddX(void *, f32);
-void Pane_AddY(void *, f32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetClipping(void *, s32);
 void Pane_SetRect(void *, void *);
 void Picture_SetAutoPos(void *, s32);
 s32 Picture_IsAutoPos(void *);

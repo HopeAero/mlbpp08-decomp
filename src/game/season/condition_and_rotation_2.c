@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 /* Which of the numbers of a player go in the columns. */
 static const u8 pitcherColumns[11] = { 2, 8, 3, 9, 7, 4, 10, 5, 11, 6, 12 };
@@ -8,7 +9,6 @@ typedef struct Unk57E45CEntry { int unk0, unk4; } Unk57E45CEntry;
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *Window_New(void *);
 extern void *SeasonRosterNameRow_New(void *, s32);
 extern void StatsRowList_Destroy(void *, s32);

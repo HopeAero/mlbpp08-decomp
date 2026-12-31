@@ -1,5 +1,6 @@
 /* Functions from 0x002DA73C to 0x002DE9EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* Screen object of this file (0xB1D0 bytes, vtable lbl_1_data_73B34). */
 typedef struct Screen2DA73C {
@@ -118,7 +119,6 @@ void *StatsEditMenu_New(void *arg0) {
 extern void *lbl_1_data_73B34[];
 extern u8 lbl_1_bss_F97C[228];
 void *MenuScreen_Create(void *);
-void *Pane_Create(void *);
 void *Picture_Create(void *);
 void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, u32, u32);
@@ -202,7 +202,6 @@ void *StatsEditMenu_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, u32, u32);
-extern "C" void *Pane_Destroy(void *, s32);
 extern "C" void *MenuScreen_Destroy(void *, s32);
 extern "C" void Memory_Delete(void *);
 extern "C" void *StatsEditMenu_Destroy(Screen2DA73C *self, s32 flag) {
@@ -286,7 +285,6 @@ void StatsEditMenu_AcceptButton(void *);
 void StatsEditMenu_CancelButton(void *);
 void *DataMenu_GetText(s32);
 void HelpBox_SetText(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
 #pragma fp_contract off
 void StatsEditMenu_UpdateButtons(void *arg0) {
     u32 changed = 0;
@@ -1008,15 +1006,12 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *SurfBuilder_Create(u32);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Picture_SetData(void *, void *);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_ResetColor(void *);
 extern "C" void NumberText_SetSpacing(void *, s32);

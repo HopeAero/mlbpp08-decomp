@@ -1,5 +1,6 @@
 /* Functions from 0x0044E770 to 0x004542C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 datePoints44F1D8[2] ;
 extern s32 namePoints44F1D8[2] ;
 
@@ -714,9 +715,7 @@ extern void *Screen_GetLayer(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void Picture_Load(void *, s32, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern const f32 lbl_1_rodata_2B008[6];
 extern void LifeOptionsMenu_InitCursors(void *);

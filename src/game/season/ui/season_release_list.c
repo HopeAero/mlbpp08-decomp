@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
@@ -54,7 +55,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
 extern void *Node_AddChild(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *Window_New(void *);
 extern void Memory_Delete(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
@@ -259,7 +259,6 @@ extern "C" void TabbedRowList_SetDisplay(void *, void *);
 extern "C" void TabbedRowList_BuildRows(void *, void *);
 extern "C" void *TabbedRowList_GetPanel(void *);
 extern "C" void *Window_New(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern "C" s32 TabbedRowList_GetRow(void *, u32);

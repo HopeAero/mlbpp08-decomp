@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
@@ -53,7 +54,6 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 extern void *WindowHolder_Access(void *);
 extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
@@ -581,7 +581,6 @@ extern "C" void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 s32 lbl_1_data_162C70[2] = { 0x4001D53C, 0 };
 s32 lbl_1_data_162C78[2] = { 0x4001D480, 0x4001D484 };
 s32 lbl_1_data_162C80[2] = { 0x4001D498, 0x4001D49C };

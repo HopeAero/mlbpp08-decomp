@@ -1,5 +1,6 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 class VObjDel41DCBC { public: virtual void v08(s32); };
@@ -40,12 +41,10 @@ extern void Memory_Delete(void *);
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddEmpty(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 void *Screen_GetLayer(void *, s32);
 void *Picture_AddEmpty(void *);
-void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma function_align 4

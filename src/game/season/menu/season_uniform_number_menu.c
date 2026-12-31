@@ -1,6 +1,7 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 typedef struct Obj541 { void **vt; } Obj541;
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *lbl_1_data_146918[];
 extern void *PlayerTable_GetById(u16);
 extern s32 PageArrows_GetIndex(void *);
@@ -223,10 +224,8 @@ extern void fn_1_14348(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Pane_AddX(void *, f32);
 extern "C" void Window_FlushBatch(void *arg0);
 extern "C" void Window_SetImmediateDraw(void *arg0, u8 arg1);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *Window_New(void *arg0);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
@@ -239,13 +238,11 @@ extern int ScrollListBase_GetIndex(void *);
 
 #pragma dont_inline reset
 
-extern void Pane_AddX(void *, f32);
 extern void PlayerPlate_SetMarkVisible(void *, s32);
 extern void *PlayerTable_GetById(u16);
 
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, int);
 
 #pragma use_lmw_stmw on
 
@@ -1341,7 +1338,6 @@ void ScrollListBase_AddRowNode(void *, void *, s32);
 void *TabPanel_New(void *, s32, s32);
 void TabPanel_SetTabPictures(void *, s32, void *, s32);
 void fn_1_A433C(void *, s32);
-void Pane_AddPos(void *, void *);
 }
 typedef struct { f32 x, y, z, w; } Point54DC __attribute__((aligned(16)));
 class Widget54DC {

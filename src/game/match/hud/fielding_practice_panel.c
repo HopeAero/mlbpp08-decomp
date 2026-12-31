@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -59,12 +60,10 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void UpdateTask_Destroy(void*, int);
 extern void *FileData_LoadModel(void *, void *);
@@ -115,8 +114,6 @@ extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);
@@ -190,7 +187,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -207,7 +203,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 

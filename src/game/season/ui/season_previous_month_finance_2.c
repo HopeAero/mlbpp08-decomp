@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 int Season_GetUserLeague();
 
@@ -170,8 +171,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" Blk20 *Postseason_GetMvp(void);
 
 #pragma cplusplus reset

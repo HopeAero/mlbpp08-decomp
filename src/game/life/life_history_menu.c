@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class VDel437404 {
 public:
@@ -47,7 +48,6 @@ public:
 };
 #pragma cplusplus reset
 void Pane_SetPos(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 extern void *LifeHistoryMenu_Create(void *);
 extern s32 Scene_GetCurrent(void *);
@@ -243,7 +243,6 @@ void LifeHistoryMenu_BuildStep(u8 *arg0) {
 #pragma cplusplus on
 extern "C" s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 extern "C" void *ScrollListBase_GetLayerNode(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void LifeHistoryMenu_Update(u8 *self) {
     if (self[0x4C00] != 0) {
         s32 index = PageArrows_GetIndex(*(s32 *)(self + 0x2BC4));
@@ -370,9 +369,7 @@ extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
 extern "C" void Math_ClearRect(void *);
 extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-extern "C" void Pane_AddPos(void *, void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void SeasonLayout_GetIntegerBoundsByPair(void *, s32, void *);
@@ -385,7 +382,6 @@ extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
 extern "C" void Window_FlushBatch(void *);
 extern "C" void Window_AddText(void *, s32, u32, s32, u32);
 extern "C" void Window_SetImmediateDraw(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Window_New(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 struct List43904C;
@@ -397,7 +393,6 @@ typedef struct V43F95C V43F95C;
 extern "C" List43904C *PageScrollList_New(void *, void *, s32);
 extern "C" V43A200 *Screen_CreatePanel(void *, s32);
 extern "C" V43F95C *SeasonHelpArrows_New(void *);
-extern "C" f32 Pane_GetX(void *);
 extern "C" void PageScrollList_SetClipRect(void *, f32 *);
 struct O437A18 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();

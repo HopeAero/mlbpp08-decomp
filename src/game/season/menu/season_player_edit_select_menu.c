@@ -1,6 +1,7 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 typedef struct Obj541 { void **vt; } Obj541;
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *PlayerTable_GetById(u16);
 extern s32 PageArrows_GetIndex(void *);
 extern void SeasonRosterNameRow_ShowEmptyRow(void *);
@@ -195,7 +196,6 @@ extern void fn_1_14348(void);
 #pragma cplusplus on
 extern "C" s32 ScrollListBase_AddRowNode(...);
 extern "C" s32 SeasonRosterNameRow_New(...);
-extern "C" void Pane_SetRoot(void *, int);
 class VObjDel44E4D4;
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
@@ -213,7 +213,6 @@ extern void *PlayerTable_GetById(u16);
 
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, int);
 
 #pragma use_lmw_stmw on
 

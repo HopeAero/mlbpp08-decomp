@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -339,7 +340,6 @@ struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus on
@@ -367,7 +367,6 @@ s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
 s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 
@@ -385,7 +384,6 @@ void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -511,7 +509,7 @@ s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void *StatsListDisplay_CreatePositionedList(void *); void ColumnWidthList_Add(void *, f32 *); 
 s32 StatsListDisplay_Destroy(s32 arg0, int arg1);
 s32 Rect_GetHeight(void *); s32 Rect_GetWidth(void *); void Math_CopyVec4_F118(void *, void *); void StatsRowList_SetDisplay(void *, void *);
-void StatsRowList_BuildColumns(void *, void *); void *StatsRowList_GetHeaderStrip(void *, s32); void *Window_New(void *); void Pane_SetRoot(void *, s32);
+void StatsRowList_BuildColumns(void *, void *); void *StatsRowList_GetHeaderStrip(void *, s32); void *Window_New(void *); 
 void Window_SetImmediateDraw(void *, s32); void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32); void Window_FlushBatch(void *);
 void Window_AddText(void *, s32, s32, s32, s32); void *StatsRowList_GetRowWidget(void *, s32, s32); void *Picture_AddEmpty(void *);
 void *SeasonRosterNameRow_New(void *, s32); void Pane_SetPos(void *, void *); void *FormIcon_New(void *, void *);

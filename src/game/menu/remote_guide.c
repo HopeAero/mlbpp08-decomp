@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -268,7 +269,6 @@ static s32 panelIds298F54[] = {
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);

@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class VDel437404 {
 public:
@@ -477,7 +478,6 @@ extern "C" VObj445428 *LifeProfileFrameHolder_Get(void *);
 extern "C" void *LifeProfileFrame_New(void *);
 extern "C" VObj438E4C *LifePortrait_New(void *, void *);
 extern "C" void Vec_AddSelf(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 /* Adds the frame and the portrait of the player. */
 extern "C" void LifeProfileMenu_BuildPortrait(void *arg0) {
     u8 a[16] __attribute__((aligned(16)));
@@ -517,7 +517,6 @@ extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void *LifeProfileSheet_New(void *, s32);
 extern "C" void LifeProfileSheetHolder_Set(void *, void *);
 extern "C" VObj445428 *LifeProfileSheetHolder_Get(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 /* Adds the sheet with the data, the prizes and the teams. */
 extern "C" void LifeProfileMenu_BuildSheet(void *arg0) {
     u8 buf0[16] __attribute__((aligned(16)));
@@ -586,7 +585,6 @@ extern "C" void LifeProfileMenu_BuildList(void *arg0) {
 #pragma cplusplus reset
 
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus on
 /* Adds the cursor of the four buttons. */

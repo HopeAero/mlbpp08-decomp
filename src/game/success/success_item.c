@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -105,14 +106,12 @@ public:
     void *icon[3];
 };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern void Memory_Delete(void *);
 extern s32 lbl_1_data_50174[];
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern s32 lbl_1_data_50190[];
-extern void Pane_SetPosXY(void *, f32, f32);
 extern s32 Rand_Range(s32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 #pragma cplusplus on

@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x80056074. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Math_CalcLookAt(void *, void *, void *, void *);
 extern void Vec_Subtract(f32 *, void *, void *);
@@ -377,8 +378,6 @@ void Gfx_SetViewportOffset(void *, f32, f32);
 void Gfx_SetViewport(void *, void *);
 void fn_80045DF8(void *, void *);
 void Gfx_ClearBuffers(void *, s32, s32, f32 *, s32, f32);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 extern void *gCurrentCamera;
 }
 

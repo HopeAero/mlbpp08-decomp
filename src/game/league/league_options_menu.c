@@ -1,9 +1,9 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -321,7 +321,6 @@ s32 LeagueOptionsMenu_GetStep(void *);
 s32 ListCursor_MoveUp(void *);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 typedef struct Unk399118 {
@@ -707,7 +706,6 @@ void *Screen_GetLayer(s32, s32); void *Screen_CreatePanel(void *, s32);
 void *Picture_AddFromFile(void *, s32, u32, s32); void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32); 
 void SeasonLayout_GetPicturePosition(void *, s32, s32); 
-void Pane_SetRoot(void *, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 
@@ -1602,7 +1600,6 @@ extern "C" void LeagueOptionsMenu_Release(u8 *arg0) {
 #pragma cplusplus reset
 
 void LeagueOptionsMenu_ShowCursor(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
 void LeagueOptionsMenu_LoadOptions(void *);
 void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
@@ -2034,7 +2031,6 @@ extern void LeagueOptionsMenu_BuildScrollBar(void *);
 extern void LeagueOptionsMenu_ShowCursor(void *, s32);
 extern void Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetClipping(void *, s32);
 }
 extern "C" void LeagueOptionsMenu_BuildParts(void *arg0) {
     u8 *self = (u8 *)arg0;

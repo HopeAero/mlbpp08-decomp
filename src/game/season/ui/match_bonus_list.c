@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -136,7 +137,6 @@ public:
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 void MatchBonusRowIter_Set(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 s32 *MatchBonusRowList_GetAt(void *, u32);
@@ -271,7 +271,6 @@ extern "C" void TabbedScrollList_InitHeaderByIds(void *, void *, s32, void *, s3
 extern "C" void *SeasonButton_New(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *BonusMarkEffect_New(void);
 extern "C" void *BonusLevelFade_New(void);
 s32 lbl_1_data_160128[2] = { 0x40000068, 0x4000006C };

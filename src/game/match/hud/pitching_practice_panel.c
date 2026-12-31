@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -62,7 +63,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void UpdateTask_Destroy(void*, int);
 extern void *FileData_LoadModel(void *, void *);
 extern void *ModelNode_SetModel(void *, void *);
@@ -307,7 +307,6 @@ extern "C" {
 void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
 void Picture_SetLinearFilter(void *, s32);
 void NumberText_SetSpacing(void *, s32);
-void Pane_SetScaleX(void *, f32);
 void NumberText_SetAlign(void *, s32);
 void *PitchName_New(void *, s32);
 void PitchName_SetPos(void *, f32, f32);

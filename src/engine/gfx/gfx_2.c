@@ -1,5 +1,6 @@
 /* Functions from 0x8004403C to 0x8004C4EC. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 const f32 lbl_8031BDE8 = -10.0f;
 #include "unk8003E330.h"
@@ -230,8 +231,6 @@ extern void* memset(void*, int, u32);
 extern void Memory_Delete(void*);
 
 #pragma cplusplus on
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
@@ -249,7 +248,6 @@ extern "C" void *Gfx_Destroy(void *arg0, s32 arg1);
 
 void Gfx_OnBreakPoint(void);
 
-extern s32 Layout_GetWidth(void);
 s32 Gfx_LayoutToScreenX(s32 arg0) {
     f32 scale = 512.0f / (f32)Layout_GetWidth();
     s32 result = (s32)((f32)arg0 * scale);

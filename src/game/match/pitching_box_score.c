@@ -1,5 +1,6 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
@@ -9,7 +10,6 @@ extern void BoxScoreTable_Update(void);
 extern void PitchMark_SetType();
 extern s32 Match_GetSide(s32);
 extern void BoxScoreTable_Release(void);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 struct Obj7FC4 {
     virtual void vf08();
@@ -59,7 +59,6 @@ extern void Layout_LoadPoint(void *, s32, void *);
 extern void Math_ClearVec4(void *);
 extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void BoxScore_Accept(void);
 extern void BoxScore_Build(void);
 extern void BoxScore_Cancel(void);
@@ -249,8 +248,6 @@ struct Vb1A88E8 { f32 x, y, z, w; };
 typedef Vb1A88E8 V1A88E8 __attribute__((aligned(16)));
 extern "C" void Layout_LoadPoint(void *, s32, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -286,8 +283,6 @@ struct VM1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtu
 extern "C" void PitchReplayPanel_SetMark(void *arg0);
 extern "C" void PitchPlotResult_GetBreakStep(void *arg0, u8 arg1, s32 arg2, u8 *arg3, u8 *arg4);
 extern "C" s32 Match_GetSide(s32);
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void call803C_r1A965C(void *w, s32 k, s32 r) { PitchMark_SetType(w, (u8)k, (u8)r); }
@@ -307,7 +302,6 @@ static inline void v44_65(void *p, void *a) { ((VM1A965C *)p)->v44(a); }
 
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 
@@ -327,8 +321,6 @@ static inline u8 addB(u8 x, u8 y) {
 #pragma dont_inline reset
 
 extern void Layout_LoadPoint(void *, s32, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetRoot(void *, s32);
 extern void Math_ClearVec4(void *);
 
 #pragma use_lmw_stmw on
@@ -356,8 +348,6 @@ static inline void call368(void *w, s32 k, s32 r) {
 
 #pragma cplusplus on
 extern "C" s32 Match_GetSide(s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline off
 static inline void call803C(void *w, s32 k, s32 r) {
     PitchMark_SetType(w, (u8)k, (u8)r);
@@ -629,18 +619,14 @@ extern "C" void PlayerRowList_Create(void *);
 extern "C" void Match_ListPitchersUsed(s32, void *);
 extern "C" void *BoxScore_GetClipPane(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Layout_LoadPoint(void *, s32, void *);
 extern "C" void *BoxScore_GetSlidePane(void *, s32);
 extern "C" void *TableRow_New(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 PlayerPlate_GetWidth(void);
 extern "C" void TableRow_AddCell(void *, s32, f32, f32, f32);
 extern "C" void TableRow_BuildPicture(void *);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" u8 PlayerRowList_GetCount(void *);
 extern "C" u8 PlayerRowList_GetAt(void *, s32);
 extern "C" void *Match_GetPitchingStats(s32, u8);
@@ -767,7 +753,6 @@ void *PitchingBoxScore_GetColumn(void *arg0, s32 arg1) {
     return lbl_1_rodata_143C8 + arg1 * 16;
 }
 
-f32 Pane_GetY(void *);
 f32 ScrollBar_GetPosY(void *arg0) {
     return Pane_GetY(M2C_FIELD(arg0, void **, 0x64));
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *SuccessEndMenu_Get(void);
 extern int Input_IsRightPressed(int);
@@ -38,7 +39,6 @@ extern void SuccessShop_UpdateScrollBar(void *);
 extern void SuccessShop_DrawArrows(void *);
 extern u32 lbl_1_data_5B178[];
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void UpdateTask_Create(void *);
 extern void UpdateTask_Destroy(void *, int);
@@ -295,7 +295,6 @@ extern "C" {
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
@@ -389,7 +388,6 @@ extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -422,7 +420,6 @@ extern void Sound_Post(int);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 struct VObj_214050 {
@@ -506,7 +503,6 @@ extern "C" {
 #pragma function_align reset
 
 extern void SuccessShop_Build(void *);
-extern void Pane_SetRoot(void *, int);
 
 extern s32 SuccessShop_FadeBackground(void*);
 extern u32 SuccessShop_Slide(void*, int);

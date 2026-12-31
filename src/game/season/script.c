@@ -1,5 +1,6 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -140,7 +141,6 @@ public:
 extern "C" void TextWindow_SetSkipAllowed(int, int);
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);

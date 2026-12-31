@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -33,7 +34,6 @@ static const s16 s211CCC_tbl5[11][2] = {
 };
 extern u8 gSuccessBoostTable[];
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void UpdateTask_Create(void *);
 extern void Sound_Post(int);
 #pragma cplusplus on
@@ -199,7 +199,6 @@ extern void Sound_Post(int);
 extern u8 gSuccessBoostTable[];
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 

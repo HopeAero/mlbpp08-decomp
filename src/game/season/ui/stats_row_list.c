@@ -1,5 +1,6 @@
 /* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 struct Pair8 { s32 a, b; };
 void RowWidgetList_Begin(void *, s32);
 s32 *RowWidgetListIter_Deref(s32 *);
@@ -276,7 +277,7 @@ struct S5AF294 {
 extern "C" {
 void *Node_AddChild(void *); void *ScrollListBase_GetContentNode(void *); void Vec4_Set(void *, f32, f32, f32, f32); void Pane_SetPos(void *, void *);
 void ScrollNodeList_Push(void *, void *); void *ScrollListBase_GetBackNode(void *); void *CellStrip_New(void *); void CellStrip_AddCellsFrom(void *, void *, s32);
-void Pane_SetRoot(void *, s32); void CellStrip_Flush(void *); void *RowWidget_New(void *); void RowWidget_AddCells(void *, s32, void *, s32);
+ void CellStrip_Flush(void *); void *RowWidget_New(void *); void RowWidget_AddCells(void *, s32, void *, s32);
 void RowWidget_Flush(void *, s32); void *ScrollListBase_GetRootNode(void *); void *CursorFrame_New(void *, s32); void CursorFrame_SetSizeKind(void *, s32);
 void TabbedScrollList_Build(void *, s32); void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
 void ScrollListBase_AddRowNode(void *, void *, s32); void ScrollListBase_AddScrollBar(void *, s32); void *ScrollListBase_GetScrollBarNode(void *);

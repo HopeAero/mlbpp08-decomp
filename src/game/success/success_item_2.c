@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
 
@@ -46,7 +47,6 @@ extern s32 lbl_1_data_50370[];
 extern s32 lbl_1_data_50394[];
 extern u8 lbl_1_data_50478[];
 extern s32 lbl_1_data_503B8[];
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 struct VObj_1EB024 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();

@@ -1,7 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
@@ -187,7 +187,6 @@ void LeagueInput_SetWait(s32, s32);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -453,7 +452,6 @@ s32 LeagueAutoPress_IsOn(u8 *);
 extern "C" {
 void *Screen_GetLayer(s32, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void NumberText_SetAlign(void *, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32); void *NumberText_Create(void *, s32, s32); void NumberText_SetColor(void *, s32); void NumberText_SetValue(s32, s32, s32, s32);
-void Pane_SetRoot(void *, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 

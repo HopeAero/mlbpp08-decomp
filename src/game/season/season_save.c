@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -273,7 +274,6 @@ extern void SlotTree_Remove(void *, int);
 extern void fn_1_5F32F0(void *, void *, void *);
 extern s32 Season_IsEventDay(void *, s32, s32);
 
-extern void Pane_SetRoot(void *, s32);
 extern void *TimedValue_New(void);
 extern s32 Season_GetUserTeam();
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -617,7 +617,6 @@ void *TalkPanel_GetContent(void *);
 void *Window_New(void *);
 void Window_AddText(void *, u32, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 s32 WeeklyAward_GetLastWeek();
 }
 static inline void mark5F1124(void *marks, const s32 &cell, s32 i, s32 j) {

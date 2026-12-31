@@ -1,5 +1,6 @@
 /* Functions from 0x80042730 to 0x8004403C. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -154,10 +155,7 @@ extern "C" { void WPADControlMotor(s32, s32); }
 
 #pragma cplusplus on
 extern "C" void Node_Attach(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Sprite_SetImage(void *, void *);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
@@ -1091,7 +1089,6 @@ void Gfx_OnBreakPoint(void) {
 
 }
 
-extern s32 Layout_GetWidth(void);
 
 s32 Gfx_GetTextures(s32 arg0);
 

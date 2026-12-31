@@ -1,5 +1,6 @@
 /* Functions from 0x00462A08 to 0x004633E8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -18,7 +19,6 @@ extern void Task_Start(void *, void *, s32);
 extern void *Memory_New(u32);
 extern void *TalkPanel_GetContent(void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
@@ -37,7 +37,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, int);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -272,7 +271,7 @@ void SeasonTeamCell_SetTeam(void *, void *, s32, s32); void SurfBuilder_AddFromF
 void LifeMoodPanel_PlaceMark(void *p);
 u8 (LifeSeason_GetTeamMood)(void *arg0);
 void TalkPanel_Build(void *); void *SurfBuilder_Create(s32); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
-void Pane_SetRoot(void *, int); void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); void Pane_SetPosXY(void *, f32, f32);
+ void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); 
 #pragma fp_contract off
 extern void LifeMoodPanel_Build(u8 *self);
 extern void LifeMoodPanel_RequestFiles(void *arg0);

@@ -1,5 +1,6 @@
 /* Functions from 0x005E9A90 to 0x005EB2E4 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -22,7 +23,6 @@ typedef void (Obj5E6988::*Obj5E6988Fn)();
 struct VObjV08 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -202,7 +202,6 @@ extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void *MonthlyAwardDisplay_New(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s32 Season_GetMonth(void *);
 extern "C" void MonthlyAwardDisplay_ShowLeagueWinner(void *, s32, s32, s32);
 extern "C" void MonthlyAwardDisplay_ShowRookie(void *, s32, s32);
@@ -348,7 +347,7 @@ extern s32 gTitleLeadersCategories[][4];
 extern s32 lbl_1_data_152CA8[];
 s16 *Layout_GetPlace(s32, s32);
 void *Screen_CreatePanel(void *, s32); void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void *PanelHolder_Get(void *);
-void Pane_SetPosXY(void *, f32, f32); void *SurfBuilder_Create(s32); void ComposedPictureHolder_Set(void *, void *); s32 ComposedPictureHolder_Get(void *);
+ void *SurfBuilder_Create(s32); void ComposedPictureHolder_Set(void *, void *); s32 ComposedPictureHolder_Get(void *);
 void SurfBuilder_AddGroup(void *, s32, s32); s32 TalkPanel_GetKind(void *); void SurfBuilder_AddFromFile(void *, s32, s32);
 void *PlayerNameCard_New(void *); void PlayerRowHolder_Set(void *, void *); void PlayerNameCard_PlaceParts(void *, s32, void *);
 void *NumberText_Create(void *, s32, s32); void NumberTextHolder_Set(void *, void *); void *NumberTextHolder_Access(void *); void NumberText_SetAlign(void *, s32);

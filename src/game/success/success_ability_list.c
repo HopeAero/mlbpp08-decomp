@@ -1,5 +1,6 @@
 /* Functions from 0x001FCD38 to 0x001FFB94 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -31,7 +32,6 @@ extern u8 Player_GetStamina(void *);
 extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
 #pragma cplusplus on
 class V1FC75C {
@@ -950,7 +950,6 @@ extern "C" u32 SuccessAbilityList_Slide(void *arg0, int arg1) {
     return r != 0;
 }
 
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void *CursorFrame_New(void *, s32);

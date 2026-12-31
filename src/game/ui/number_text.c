@@ -1,5 +1,6 @@
 /* Functions from 0x000E39AC to 0x000E4C78 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -43,7 +44,6 @@ struct E78E4_Obj {
 };
 #pragma cplusplus reset
 extern void *TextField_GetSizeKind(void *, s32);
-extern void Pane_SetX(void *, f32);
 extern void *Memory_New(u32);
 
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
@@ -206,8 +206,6 @@ extern "C" void Memory_Delete(void *);
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" void fn_1_E3D58(void *arg0, s32 arg1);
 extern "C" void fn_1_E3D68(void *arg0, s32 arg1);
@@ -822,7 +820,6 @@ const u32 lbl_1_rodata_E4B8[172] = {
 
 #pragma cplusplus on
 extern "C" {
-void Pane_SetRoot(void *, s32);
 }
 #pragma dont_inline on
 #pragma dont_inline reset

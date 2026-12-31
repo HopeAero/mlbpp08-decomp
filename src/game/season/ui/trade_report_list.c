@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
@@ -50,7 +51,6 @@ struct Unk5C2F8C {
 };
 #pragma cplusplus reset
 extern void Pane_SetPos();
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 class VCls5BAB {
 public:

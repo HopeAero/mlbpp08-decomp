@@ -1,5 +1,6 @@
 /* Functions from 0x00421164 to 0x004231D8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern s32 lbl_1_data_134FD0[6];
 void *Scene_GetManager(void);
@@ -52,7 +53,6 @@ extern void *Picture_AddEmpty(s32);
 extern void Picture_Load(void *, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 struct V421C1C {
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
@@ -488,7 +488,6 @@ extern "C" void LifeMarriageMenu_BuildChildrenBoxes(void *arg0) {
 }
 
 extern "C" void *CursorFrame_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 /* Sets a point to zero. */
 extern "C" inline void Math_ClearVec4(void *arg0) {

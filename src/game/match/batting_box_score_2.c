@@ -1,5 +1,6 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
@@ -12,9 +13,7 @@ extern void Memory_Delete(void*);
 extern s32 lbl_1_data_3F970[];
 extern void *lbl_1_data_3F808[];
 void *NumberPaneList_Destroy(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Memory_NewInHeap(u32, s32);
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 class VObj1A1D54 {
 public:
@@ -146,8 +145,6 @@ extern u8 PlayerRowList_GetCount(u8 *);
 extern u8 PlayerRowList_GetAt(u8 *, s32);
 extern s32 BoxScore_GetScrollBar(u8 *, s32);
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 inline void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *TableRow_New(void *);

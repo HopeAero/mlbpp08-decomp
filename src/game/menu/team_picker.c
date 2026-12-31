@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class V2412A8 {
 public:
@@ -88,7 +89,6 @@ extern void Picture_SetData(void *, void *);
 extern void UpdateTask_Create(void *);
 extern void *Picture_Create(void *);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_bss_E970[12];
 
@@ -199,7 +199,6 @@ static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {
     return i;
 }
 /* Blank columns to skip after each letter, by character code, in the two fonts (-1: no such letter). */
-extern void Pane_SetScaleX(void *, f32);
 /* Text sprite with its own copy of the string (NameText_SetText, NameText_SetBytes). */
 typedef struct TextSprite {
     u8 pad0[0x10A];
@@ -224,7 +223,6 @@ typedef struct TextSprite {
     s32 height;
     u8 fixedLength;
 } TextSprite;
-extern void *Pane_Create(void *);
 extern void *Memory_NewInHeap(int, int);
 
 typedef struct Unk2375Inner {
@@ -2070,8 +2068,6 @@ extern "C" void TeamPicker_SetInactive(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Math_SetPoint(void *, f32, f32);
 extern "C" void TeamPicker_GetWindow(f32 *);

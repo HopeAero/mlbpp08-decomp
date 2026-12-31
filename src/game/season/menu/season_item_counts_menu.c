@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Ptmf550B68 {
     u8 pad[0x2B98];
@@ -565,7 +566,6 @@ void Picture_SetAutoPos(void *, s32);
 void Picture_SetRenderState(void *, void *);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 }
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 /* Creates the six pages, page counter and selection controls. */

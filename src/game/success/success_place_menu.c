@@ -1,5 +1,6 @@
 /* Functions from 0x00216144 to 0x002181C0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 struct Obj215A88;
 
 extern void Picture_SetAlpha(void *, s32);
@@ -22,7 +23,6 @@ extern void Player_Destroy(void *, int);
 extern void Picture_Load(void *, s32, u32);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern void *Picture_AddEmpty(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 class V1FC75C {
@@ -95,7 +95,6 @@ const u16 lbl_1_rodata_1A368[28] = {
     263, 263, 4, 65535
 };
 extern s32 lbl_1_data_5A7CC[];
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern s32 Rand_Range(s32);
 extern u8 lbl_1_bss_BA58[];
 extern void *Memory_New(s32);
@@ -159,7 +158,6 @@ typedef struct Unk8003E330 {
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetX(void *, f32);
 
 #pragma cplusplus reset
 
@@ -232,7 +230,6 @@ struct S1FC120Obj {
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
 #pragma cplusplus reset
@@ -288,7 +285,6 @@ extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -308,7 +304,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma optimization_level 0
 #pragma peephole off

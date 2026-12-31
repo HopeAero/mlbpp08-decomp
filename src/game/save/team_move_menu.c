@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -42,7 +43,6 @@ extern void *Screen_GetLayer(void *, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Screen_GetTransitions(void *);
 extern void SlideGroup_Update(void *);
 extern s32 SlideGroup_IsOver(void *);
@@ -55,7 +55,6 @@ extern int Player_IsUsed(void *);
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 class VObj2E22FC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(f32, f32); };
 extern "C" VObj2E22FC *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct ObjVt31F114 { virtual void vf08(int); };
@@ -221,14 +220,11 @@ extern int Screen_SetState();
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
 static inline s32 PageDigits(s32 x) {
@@ -247,7 +243,6 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 
@@ -892,7 +887,6 @@ extern "C" void Math_ClearVec4(f32 *);
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" s32 TeamMoveMenu_GetBlankTeam(s32);
 extern "C" void *TeamCell_Create(void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void TeamMoveMenu_ShowTeams(void *);
 extern "C" void TeamMoveMenu_BuildCells(S2E2480 *self) {
     u8 *b;
@@ -1680,8 +1674,6 @@ extern "C" void TeamMoveMenu_StartLeave(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(f32 *);
 extern "C" void Math_CopyVec4_F118(f32 *, f32 *);
-extern "C" void Pane_GetWorldPos(f32 *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 TeamMovePick_IsSet(void *arg0);

@@ -1,5 +1,6 @@
 /* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma pack(push, 2)
 #pragma pack(pop)
@@ -143,9 +144,7 @@ static inline void v3C_34CA0(void *p, f32 a, f32 b) { ((V34CA0 *)p)->v3C(a, b); 
 #pragma cplusplus reset
 extern void *Screen_CreatePanel();
 extern void *NumberText_Create();
-extern void Pane_SetRoot(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue();
@@ -318,8 +317,6 @@ extern "C" {
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 s32 SaveTeamMenu_IsDhLeague(void);
 s16 PlayerPlate_GetHeight(void);
@@ -328,8 +325,6 @@ void *PlayerPlate_New(void *, s32);
 void *PositionBadge_New(void *);
 void Screen_AttachNode(void *, void *);
 void Pane_SetRect(void *, void *);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetClipping(void *, s32);
 void *Screen_CreateButtonIcon(void *, s32);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void *fn_1_10D1C(void *);

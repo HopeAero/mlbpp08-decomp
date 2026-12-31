@@ -1,5 +1,6 @@
 /* Functions from 0x80013324 to 0x800155DC, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Node_Destroy(void*, s32);
 extern void Memory_Delete(void*);
@@ -41,8 +42,6 @@ SprdHeader gFadeScreenSprd;
 extern void *memset(void *, int, unsigned long);
 void *Memory_New(u32);
 void *FadeScreen_Init(void *);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 void Sprite_SetImage(void *, void *);
 void Node_SetColor(void *, void *);
 void *Task_Start(void *, void *, s32);

@@ -1,5 +1,6 @@
 /* Functions from 0x002181C0 to 0x002188C0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern int Input_IsCancelPressed(int);
 typedef void (*VF214AF8)(void *, int);
@@ -9,7 +10,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void Sound_Post(int);
 
@@ -196,7 +196,6 @@ extern void Sound_Post(int);
 extern int Input_IsCancelPressed(int);
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -220,7 +219,6 @@ extern int Input_IsAcceptPressed(int);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void SuccessBlinkWindow_Create(void *);
 

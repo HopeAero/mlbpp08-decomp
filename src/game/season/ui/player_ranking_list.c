@@ -1,9 +1,9 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *Window_New(void *);
 extern void NumberTextList_Begin(void *, void *);
 extern void *NumberTextIter_Get(void *);
@@ -373,7 +373,6 @@ extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 
-extern void Pane_SetRoot(void *, s32);
 extern void *Window_New(void *);
 
 #pragma cplusplus reset

@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -169,9 +170,7 @@ extern const s32 lbl_1_rodata_3D15C; /* 150 */
 extern const s32 lbl_1_rodata_3D160; /* 100 */
 extern const s32 lbl_1_rodata_3D164; /* 100 */
 
-extern void *Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 #pragma cplusplus on

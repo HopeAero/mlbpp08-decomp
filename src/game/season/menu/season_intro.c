@@ -1,5 +1,6 @@
 /* Functions from 0x00648348 to 0x00649DB4 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -77,7 +78,6 @@ extern void Memory_Delete(void *);
 extern void *Window_New(void);
 extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
-extern void Pane_SetRoot(void *, int);
 void *PictureHolder_Access(void *);
 typedef struct { char b[0x20]; } Blk20;
 extern void *PlayerRowHolder_Get(void *);
@@ -335,21 +335,15 @@ extern "C" VObjDel649A74 *ScreenShade_Add(void *);
 extern "C" VT64AAFC *SeasonTextRollShadeHolder_Get(void *);
 extern "C" void *Node_AddChild(void *);
 extern "C" void NodeHolder_Set(void *, void *);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" void Pane_SetClipping(void *, int);
-extern "C" void Pane_SetTreeRect(void *, void *);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" void Window_SetImmediateDraw(void *, int);
 extern "C" void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 extern "C" void Window_FlushBatch(void *);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void *PaletteWindow_New(void *);
 extern "C" void PaletteWindowHolder_Set(void *, void *);
 extern "C" void *PaletteWindowHolder_Access(void *);
 extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
 extern "C" void *SeasonTextRollDivisionHolder_Get(void *);
-extern "C" void Pane_AddY(void *, f32);
 extern "C" void SeasonDivisionPanel_FillDivisionStandings(void *, s32, s32);
 extern "C" Obj661704Base *SeasonTextRollLeadersPanel_New(void *);
 extern "C" Obj661704Base *SeasonTextRollPostseasonPanel_New(void *);

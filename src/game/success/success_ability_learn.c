@@ -1,5 +1,6 @@
 /* Functions from 0x001FFC70 to 0x00201500 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 
 typedef void (*VF214AF8)(void *, int);
@@ -9,7 +10,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 
 extern s16 *Layout_GetPlace(s32, s32);
@@ -25,7 +25,6 @@ static const s16 sPos18968[30][2] = {
     { 10, 242 }, { 108, 242 }, { 206, 242 }, { 304, 242 }, { 402, 242 },
     { 10, 272 }, { 108, 272 }, { 206, 272 }, { 304, 272 }, { 402, 272 },
 };
-extern void Pane_SetScaleX(void *, f32);
 extern void SuccessAbilityList_PlaceOtherCursor(u8 *);
 extern void SuccessAbilityList_DrawOtherPage(void *);
 extern void SuccessAbilityList_DrawPitchingPage(void *);
@@ -71,7 +70,6 @@ static u8 s_217968_2[0x14];
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetX(void *, f32);
 
 #pragma cplusplus reset
 

@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VObjCA704 {
@@ -34,12 +35,10 @@ extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void fn_1_16070(void *, s32);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void Screen_AttachNode(void *, s32);
 extern void* Memory_New(u32);
 
-extern void Pane_SetRoot(void *, s32);
 
 extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on

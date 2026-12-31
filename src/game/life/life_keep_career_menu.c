@@ -1,5 +1,6 @@
 /* Functions from 0x0041893C to 0x00419B04 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern u8 lbl_1_data_134918[68];
 extern u8 lbl_1_data_134958[240];
@@ -33,7 +34,6 @@ extern "C" void Picture_Load(void *, void *, void *);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, void *, void *);
 extern "C" void *CursorFrame_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern void *lbl_1_data_134914;

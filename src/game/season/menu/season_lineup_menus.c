@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -86,7 +87,6 @@ extern MenuCallback lbl_1_data_15C548[];
 extern double cos(double);
 int Scene_GetPrevious(void);
 extern s32 Random_GetBelow(s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 struct Rod28_6752 { u32 a, b, c, d, e, f, g; };
@@ -132,7 +132,6 @@ struct VObj675E54 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 int SeasonPitcherConditionList_Append(void *);
 void SeasonPitcherConditionList_InitEntry(void *);
 int SeasonPitcherConditionList_AppendToStorage(void *, void *);
-extern void Pane_SetRoot(void *, int);
 struct Unk677 { s32 v[2]; };
 #pragma cplusplus on
 struct VObj67781C {
@@ -462,7 +461,6 @@ extern s32 lbl_1_data_158288[4][17];
 #pragma dont_inline on
 
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 
 #pragma pop
 
@@ -496,7 +494,6 @@ void SeasonScreen_Refresh(void *);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Memory_New(u32);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *Season_GetUserTeam(void);
 
 #pragma cplusplus reset
@@ -693,7 +690,6 @@ extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *Season_GetCalendar(void);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, int, int);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 

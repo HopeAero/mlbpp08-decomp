@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -79,9 +80,7 @@ extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern s32 Pitch_GetInsideOutside(void);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void UpdateTask_Destroy(void*, int);
 extern void *lbl_1_data_99E8[];
 void BattingPracticePanel_FreeParts(void *);
@@ -128,7 +127,6 @@ extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetY(void *, f32);
 extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on
@@ -202,7 +200,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -292,7 +289,6 @@ int NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetColor(void *, s32);
 void NumberText_SetSpacing(void *, s32);
 void Picture_SetLinearFilter(void *, s32);
-void Pane_SetScaleX(void *, f32);
 }
 /* Creates the numbers, the timing bar and the words of the panel of batting practice. */
 extern "C" void BattingPracticePanel_Build(void *arg0) {

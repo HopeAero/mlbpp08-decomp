@@ -1,7 +1,7 @@
 /* Functions from 0x003B4724 to 0x003B636C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
@@ -65,7 +65,6 @@ extern void UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void Pane_SetRoot(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -496,7 +495,6 @@ extern void LeagueStartWindow_Open(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
@@ -586,7 +584,6 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1064,9 +1061,6 @@ void LeagueStartWindow_Open(void *arg0, s32 arg1) {
 extern "C" void *Node_AddChild(void *src);
 extern "C" void Screen_AttachNode(void *dst, void *src);
 extern "C" void *ControllerPrompt_New(void *src);
-extern "C" void Pane_SetRoot(void *obj, s32 flag);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void Quad_SetRect(void *obj, f32 *rect);
 extern "C" void Quad_SetCornerColor(void *obj, s32 i, f32 *color);
 #pragma optimize_for_size off

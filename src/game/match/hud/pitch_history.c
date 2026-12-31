@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -74,13 +75,10 @@ extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void PitchHistory_Build(void *);
 extern void *ReplayOverlay_Create(void *, s32, s32);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -121,10 +119,7 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetAutoPos(void *, s32);
@@ -198,8 +193,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -216,7 +209,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -404,8 +396,6 @@ struct EdgeMarks {
 extern "C" void EdgeMarks_Project(EdgePoint *, EdgeMarks *, f32, f32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 /* cells of the layout that hold the place of the name for each side */
 /* the arrow blinks while the ball is his */
 static inline void blinkArrow(EdgeMarks *marks, s32 arrow, s32 fielder) {
@@ -479,8 +469,6 @@ void PitchHistory_CalcPlace(void *, f32 *, f32 *, f32, f32);
 extern "C" void PitchHistory_Collect(u8 *);
 extern "C" void PitchHistory_ShowTurn(u8 *, s32);
 extern "C" void PitchHistory_RefreshZones(u8 *);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 extern u8 *gMatch;
 #pragma push
 #pragma opt_optimizecontrolflow off

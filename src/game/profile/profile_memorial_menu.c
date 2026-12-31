@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 int Engine_GetSound();
 int Sound_PlayEffect();
 void ProfileMemorialMenu_UpdateScroll(void *);
@@ -52,7 +53,6 @@ void Scene_SetFiles(void *, void *, s32);
 void *ProfileMemorialMenu_Create(void *);
 void *ProfilePitchingMenu_Create(void *);
 s16 *Layout_GetPlace(s32, void *);
-void Pane_SetPosXY(void *, f32, f32);
 void *ProfileMemorialMenu_New(void *arg0) {
     void *p = Memory_NewInHeap(0x4380, 1);
     if (p != 0) {
@@ -208,7 +208,6 @@ extern "C" void ScrollBar_Show(void *, s32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void ProfileMemorialMenu_BuildRows(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
@@ -283,13 +282,11 @@ extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void Math_CopyVec4(void *, void *);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetClipping(void *, s32);
 const T518 lbl_1_rodata_36040 = {{0x400C282C, 0x400C2874, 0x400C28BC, 0x400C2904, 0x400C294C, 0x400C2994, 0x400C29DC, 0x400C2A24, 0x400C2A6C, 0x400C2AB4, 0x400C2AFC, 0x400C2B44, 0x400C2B8C, 0x400C2BD4, 0x400C2C1C, 0x400C2C64, 0x400C2CF4, 0x400C2D84, 0x400C2DCC, 0x400C2E14, 0x400C2EA4, 0x400C2F34, 0x400C2FC4, 0x400C3054, 0x400C2CAC, 0x400C2D3C, 0x400C2E5C, 0x400C2EEC, 0x400C2F7C, 0x400C300C, 0x400C309C, 0x400C30E4}};
 const U518 lbl_1_rodata_360C0 = {{{0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}}};
 const P518 lbl_1_rodata_36180 = {0x40000964, 0xD03};
@@ -428,7 +425,6 @@ extern "C" void ProfileMemorialMenu_BuildRows(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void Pane_AddY(void *, f32);
 extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 #define LINE_STEPS 11
 /* Moves the list one step, shows only the lines that are in sight and updates the number. */

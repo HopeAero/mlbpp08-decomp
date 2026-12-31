@@ -1,5 +1,6 @@
 /* Functions from 0x00417998 to 0x004188EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 class VObj417998 {
@@ -337,7 +338,6 @@ void LifePastPlayerMenu_BuildParts(void *arg0) {
 void *Screen_GetLayer(void *, s32);
 void *LifePastPlayerOptions_New(void *);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Pane_SetPos(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 ListCursor_GetIndex(void *);

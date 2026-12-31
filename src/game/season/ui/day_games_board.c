@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -118,7 +119,6 @@ extern void UpdateTask_Create(void *);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void Layout_LoadPoint(void *, s32, s32);
 
-extern void Pane_SetRoot(void *, s32);
 extern void *TimedValue_New(void);
 #pragma cplusplus on
 class Obj60A7B0 {
@@ -336,7 +336,6 @@ extern void *TimedValue_New(void);
 
 #pragma cplusplus reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline on
 

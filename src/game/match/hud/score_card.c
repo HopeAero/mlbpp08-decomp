@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void ScoreCard_SetOldScore(void *, u16, u16);
 extern void ScoreCard_SetNewScore(void *, u16, u16);
 extern void Node_SetAlphaTree(void *, f32);
@@ -64,7 +65,6 @@ extern void Memory_Delete(void *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern u8 *gMatch;
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *ScoreCard_Create(void *);
 extern void *gScoreCard[2];
 extern void __destroy_arr(void *, void *, s32, s32);

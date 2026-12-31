@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 /* worth of each form of the day, from the best to the worst */
@@ -168,7 +169,6 @@ static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {
     return i;
 }
 /* Blank columns to skip after each letter, by character code, in the two fonts (-1: no such letter). */
-extern void Pane_SetScaleX(void *, f32);
 /* Text sprite with its own copy of the string (NameText_SetText, NameText_SetBytes). */
 typedef struct TextSprite {
     u8 pad0[0x10A];

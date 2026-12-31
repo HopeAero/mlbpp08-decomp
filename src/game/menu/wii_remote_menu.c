@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Screen_DetachNode();
 extern void Node3D_Destroy();
 
@@ -547,7 +548,6 @@ void Match_SetGameMode(s8);
 void fn_1_7580E8(s32);
 void Screen_AttachNode(void *, void *);
 Spot_19F254 *Layout_GetPlace(s32, u32);
-void Pane_SetPosXY(void *, f32, f32);
 void *MainMenu_GetHelpText(s32);
 void HelpBox_SetText(void *, void *);
 void WiiRemoteMenu_SortCards(u8 *);
@@ -732,7 +732,6 @@ void Screen_AddHelpButton(void *, s32, s32);
 void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, u32);
 void *Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetData(void *, void *);
 void *SurfBuilder_Build(void *, s32);
 void *HelpBox_New(void *, s32, s32);

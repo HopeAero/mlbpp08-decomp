@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12];
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -47,7 +48,6 @@ public:
     virtual ~Del28276C();
 };
 #pragma cplusplus reset
-extern void Pane_SetY(void *, f32);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Node3D_SetPosition(void *, f32 *);
 extern void Node3D_SetRotation(void *, void *);
@@ -131,7 +131,6 @@ void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-extern void Pane_SetClipping(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -275,13 +274,9 @@ static s32 panelIds298F54[] = {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" u32 FileData_LoadPalette(int, u32);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
@@ -563,10 +558,7 @@ extern void Player_Destroy(void *, int);
 class C2B95D0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V2B95D0;
 extern "C" void Math_ClearRect(void *);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void Node_SetDrawPass(void *, int);
 extern "C" void CreditsScreen_BuildSky(u8 *self, u8 *o) {
     V2B95D0 v;
@@ -597,15 +589,12 @@ void fn_1_2B9774(void) {
 }
 
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern s32 Layout_GetHeight(void);
 #pragma cplusplus on
 extern "C" u32 FileData_LoadTexture(int, u32);
 extern "C" int Surf_Create(int, u32 *, int, u32 *, int);
 extern "C" void Picture_SetPieceArea(u32, int, int, int, int, int, int, int);
 extern "C" u32 fn_1_B9BC8(u32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void CreditsScreen_BuildTitle(u8 *arg0) {
     *(u32 *)(arg0 + 0x3D00) = FileData_LoadTexture(0x9d5, 0x40076F80);
     *(u32 *)(arg0 + 0x3D04) = FileData_LoadPalette(0x9d5, 0x400871C0);
@@ -622,10 +611,7 @@ extern "C" void CreditsScreen_BuildTitle(u8 *arg0) {
 #pragma cplusplus on
 class C2B9890 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V2B9890;
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void CreditsScreen_BuildShade(u8 *self) {
     V2B9890 v;
     V2B9890 c0;

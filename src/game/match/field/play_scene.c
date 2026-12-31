@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void PlayScene_SetFielderPartMotion(void *, s32, s32, s32, s32, s32);
@@ -94,7 +95,6 @@ extern void *HitSign_New(void *, void *);
 extern void *RunnerMarkers_New(void *, void *);
 extern VObj37C *WindPanel_New(void *, void *);
 extern void WindPanel_SetWind(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *PitchName_New(void *, s32);
 extern void PitchName_Refresh(void *);
 extern void PitchName_SetPos(void *, f32, f32);

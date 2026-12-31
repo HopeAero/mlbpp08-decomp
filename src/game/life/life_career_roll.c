@@ -1,5 +1,6 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -30,14 +31,11 @@ u16 Life_GetHistoryCount(void);
 void LifeCareerRoll_Build(void *);
 void Scene_HideBackground(void);
 extern void SeasonScreen_Destroy(void *, int);
-void Pane_AddY(void *, f32);
 #pragma cplusplus on
 struct C41Show { virtual void v0(); virtual void v1(); virtual void show(s32); };
 #pragma cplusplus reset
 extern void Memory_Delete(void *);
 void *LifeCareerRoll_Create(void *);
-f32 Pane_GetY(void *);
-void Pane_SetY(void *, f32);
 void fn_1_41AAB8(void *, u8 *);
 /* Creates the screen where the whole history of the career goes by at the end. */
 void *LifeCareerRoll_New(void *arg0) {
@@ -214,8 +212,6 @@ extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void LoadingSign_Show(s32);
 extern void Screen_SetState(void *, int);
-extern void Pane_AddY(void *, f32);
-extern f32 Pane_GetY(void *);
 #define CALL41A004(s) ((V41A004 *)(s))->vC0(0x198, 0)
 extern "C" void LifeCareerRoll_Update(S41A004 *self);
 extern "C" void MenuScreen_BuildBackground(void);
@@ -311,8 +307,6 @@ extern "C" void LifeCareerRoll_Update(S41A004 *self) {
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddEmpty(void *);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void *TodayParkPicture_New(void *);
 extern "C" void TodayParkPicture_Show(void *, s32, s32);
 extern "C" void *ScreenShade_Add(void *);
@@ -447,10 +441,8 @@ extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
 
 void *Screen_GetLayer(void *, s32);
 void *Picture_AddEmpty(void *);
-void Pane_SetRoot(void *, s32);
 void *LifeProfileSheet_New(void *, s32);
 void SeasonLayout_GetPicturePosition(f32 *, s32, u32);
-void Pane_SetPosXY(void *, f32, f32);
 void Math_CopyPoint(void *, void *);
 /* Tells whether a fact of the history takes one line or more. */
 u8 LifeHistoryLine_GetLineCount(u8 *arg0) {

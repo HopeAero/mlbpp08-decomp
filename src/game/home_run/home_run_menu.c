@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *HomeRunMenu_GetText(s32 arg0);
 extern int fn_1_32EEF0(u8 c);
 extern int fn_1_32EEA0(u8 c);
@@ -35,11 +36,9 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern void Picture_Load(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern u8 lbl_1_bss_12084[];
 #pragma cplusplus on
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 class V330554 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
@@ -211,7 +210,6 @@ extern int Screen_SetState();
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -247,7 +245,6 @@ static inline s32 Digits2E15DC(s32 x) {
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 

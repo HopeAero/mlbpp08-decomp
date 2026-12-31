@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -78,8 +79,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern void *Memory_New(u32);
 void Screen_InsertNode(void *, void *, s32);
@@ -121,9 +120,6 @@ extern void *UpdateTask_Create(void *);
 #pragma cplusplus reset
 
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -185,8 +181,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -203,7 +197,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -226,7 +219,6 @@ extern "C" {
 
 #pragma opt_common_subs reset
 
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -350,8 +342,6 @@ static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 #pragma cplusplus on
 extern "C" {
 }
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 #pragma push
 #pragma opt_optimizecontrolflow off
 
@@ -368,9 +358,6 @@ void Pane_SetY(void *, f32);
 
 #pragma use_lmw_stmw reset
 
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -391,7 +378,6 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
@@ -407,7 +393,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 extern "C" {
 }
@@ -423,8 +408,6 @@ extern "C" {
 
 #pragma scheduling off
 #pragma scheduling reset
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
@@ -498,7 +481,6 @@ extern "C" {
 #pragma opt_strength_reduction off
 #pragma cplusplus on
 
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset

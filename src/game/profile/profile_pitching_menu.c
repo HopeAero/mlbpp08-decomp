@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 int Screen_SetState();
 /* The files of this page. */
 const s32 gProfilePitchingFiles[4] = { 0x1F, 0x647, 0xD36, 0 };
@@ -26,7 +27,6 @@ void *ProfilePitchingMenu_Create(void *);
 extern void *lbl_1_data_1447FC[];
 extern void *lbl_1_data_144690[];
 s16 *Layout_GetPlace(s32, void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 
@@ -200,12 +200,9 @@ extern "C" void MenuScreen_Build(void *);
 extern "C" void ProfilePitchingMenu_PlaceAt(void *, void *, s32);
 extern "C" void ProfilePitchingMenu_PlaceAtOffset(s32, void *, s32, s32, s32);
 extern "C" void ProfilePitchingMenu_ShowStats(void *);
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
@@ -381,8 +378,6 @@ extern "C" void ProfilePitchingMenu_Build(void *arg0) {
 #pragma cplusplus reset
 
 void ProfilePitchingMenu_ShowStats(void *);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
 void ProfilePitchingMenu_Update(void *p) {
     u8 *self = (u8 *)p;
     s32 a;

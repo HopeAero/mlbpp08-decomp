@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
 extern "C" void fn_1_E4D1C(void *);
@@ -214,7 +215,6 @@ void SearchCategoryMenu_RequestFiles(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *Window_New(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
 extern "C" void *SeasonHelpArrows_New(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);

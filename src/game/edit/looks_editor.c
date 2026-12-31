@@ -1,9 +1,9 @@
 /* Functions from 0x0000F7B8 to 0x000159D0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
-void Pane_SetRoot(void *, s32);
 extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
@@ -139,7 +139,6 @@ void LookPreview_Update(void *);
 s32 SlideGroup_IsOver(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-f32 Pane_GetY(void *);
 void Screen_SetState(void *, s32);
 u8 Player_GetSkinColor(void *);
 u32 Player_GetHairStyle(void *);
@@ -282,7 +281,6 @@ void ScrollBar_Show(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void LooksEditor_DrawOptionNumbers(void *);
-f32 Pane_GetX(void *);
 void LookPreview_ShowPart(void *, s32);
 void LooksEditor_OpenIconList(void *, s32, void *);
 s32 Input_IsUpPressed(s32);
@@ -313,7 +311,6 @@ void *Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 void MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void *Scene_GetManager(void);
 void fn_1_E4D1C(void *);
 void MenuScreen_Build(void *);

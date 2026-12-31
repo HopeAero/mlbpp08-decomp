@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -33,7 +34,6 @@ struct Obj5EF520 {
 };
 #pragma cplusplus reset
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
-extern void Pane_SetRoot(void *, s32);
 extern void *lbl_1_data_1539C0[];
 extern void PlayerRowHolder_InitNull(void);
 extern void PlayerRowHolder_Destroy(void);
@@ -156,13 +156,11 @@ void *PlayerNameCard_New(void *);
 void *PlayerNameCard_GetWindow(void *);
 void PlayerNameCard_PlaceParts(void *, s32, void *);
 void PlayerRowHolder_Set(void *, void *);
-void Pane_AddPosXY(void *, f32, f32);
 void *PlayerRowHolder_Get(void *);
 u8 *MessageQueue_GetDetails(void *);
 u32 SeasonMessageExtraList_GetCount(void *);
 void *SeasonMessage_GetQueue();
 void Math_ClearVec4(void *);
-void Pane_SetRoot(void *, s32);
 void Window_AddText(void *, u32, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);

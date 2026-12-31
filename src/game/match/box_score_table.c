@@ -1,5 +1,6 @@
 /* Functions from 0x001AC50C to 0x001AD6EC of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj2 {
     virtual void vf08();
@@ -330,7 +331,6 @@ extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void BoxScoreTable_BuildFrame(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
@@ -449,8 +449,6 @@ s32 BoxScoreTable_GetVisibleColumns(void) { return 0; }
 
 void ScrollBar_SetPosition(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetSpacing(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);

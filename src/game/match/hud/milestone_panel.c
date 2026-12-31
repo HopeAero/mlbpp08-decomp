@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -56,7 +57,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 *gMatch;
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *lbl_1_data_DE30[];
 extern void *RecordWatch_Get(void);
 extern void MilestonePanel_FindMilestone(void *, void *, void *, void *);

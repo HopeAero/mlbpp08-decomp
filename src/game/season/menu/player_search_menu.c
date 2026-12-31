@@ -1,5 +1,6 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void Memory_Delete(void *);
@@ -21,7 +22,6 @@ static inline void push59B9D4(int *s, int v) {
 
 void *ScrollListBase_GetIndex(void *arg0);
 extern void Math_ClearVec4(void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 class Unk59DE14Obj {

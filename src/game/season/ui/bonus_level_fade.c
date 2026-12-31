@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -27,7 +28,6 @@ typedef struct Slot6A4250 {
     s32 pad20[0x100 / 4];
 } Slot6A4250;
 #pragma cplusplus on
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
 extern "C" void Node_SetAlphaTree(void *, f32);
 #pragma cplusplus reset
 extern s32 lbl_1_data_140894[];
@@ -186,7 +186,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern void Node_SetAlphaTree(void *, f32);
 #pragma cplusplus on
 

@@ -1,7 +1,7 @@
 /* Functions from 0x003A5004 to 0x003A5868 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
@@ -46,7 +46,6 @@ extern void fn_1_17308(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
-void Pane_SetRoot(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -466,7 +465,6 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 extern "C" {
 extern void *Screen_GetLayer(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 }
 
 extern "C" void MenuScreen_BuildBackground(void);
@@ -564,7 +562,6 @@ extern "C" void *LeagueTeam_GetWinRate(s32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 struct VDel3A4 {
@@ -620,7 +617,6 @@ extern void *LeagueTableHeader_New(s32, s32, s32);
 extern void LeagueTableMenu_GetPartPosition(void *, s32, s32);
 #pragma ppc_iro_level 1
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
 
@@ -759,8 +755,6 @@ extern "C" void *LeagueTableRowHead_New(s32, s32, s32, s32);
 extern "C" u8 League_GetMagicNumber(void *);
 extern "C" u32 LeagueTeam_GetLosses(s32);
 extern "C" s32 LeagueTeam_CalcGamesBehind(s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 class C3A5300 { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
     virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();

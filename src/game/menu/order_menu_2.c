@@ -1,5 +1,6 @@
 /* Functions from 0x000F3028 to 0x000F672C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -51,7 +52,6 @@ virtual void vf44(void *);
 };
 extern "C" s32 Match_GetSide(s32);
 extern "C" void FormIcon_SetForm(void *, u8);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 typedef struct UnkF3980Slot {
     void *unk0;
@@ -458,7 +458,6 @@ void PreMatchMenu_CancelSide(u8 *arg0, s32 arg1) {
     }
 }
 
-void Pane_GetWorldPos(f32 *, void *);
 void StretchFrame_SetPos(void *, f32, f32);
 void fn_1_733B4(void *, s32);
 /* Positions one player's cursor frame on the selected button and splits overlapping frames. */
@@ -893,7 +892,6 @@ s32 Screen_AttachNode();
 s32 Picture_SetData();
 s32 ListCursor_InitLine();
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 struct VF52F4 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -930,7 +928,6 @@ extern "C" {
 
 #pragma cplusplus on
 
-extern "C" void Pane_GetWorldPos(f32 *, void *);
 
 #pragma cplusplus reset
 

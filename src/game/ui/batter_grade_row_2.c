@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct Vec4f {
     f32 x;
     f32 y;
@@ -7,14 +8,11 @@ typedef struct Vec4f {
     f32 w;
 } Vec4f;
 
-void Pane_SetRoot(void *arg0, s32 arg1);
 void *SurfBuilder_Create(s32);
 
 extern void Memory_Delete(void *);
 extern void* lbl_1_data_16E8[];
 void* Memory_NewInHeap(s32, s32);
-void* Pane_Create(void *);
-void *Pane_Destroy(void *, int);
 void Screen_AttachNode(void *, s32);
 void* BatterGradeRow_Create(void *);
 #pragma push

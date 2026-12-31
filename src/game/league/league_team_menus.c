@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -7,7 +8,6 @@ typedef void (*ScreenCallback)(void);
 extern u32 lbl_1_data_12A150[];
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -95,8 +95,6 @@ extern "C" void *SurfBuilder_Create(u32);
 extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
-extern "C" void Pane_AddPosXY(void *, f32, f32);
 extern "C" s32 TeamLogo_HasBigMark(void *);
 extern "C" s32 LeagueTeam_GetChampionPicture(void *);
 #pragma cplusplus reset
@@ -384,7 +382,6 @@ struct Unk38A10C {
 #pragma cplusplus reset
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 typedef struct Unk135C8 {

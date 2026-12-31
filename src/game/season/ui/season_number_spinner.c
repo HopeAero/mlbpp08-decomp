@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #define L57B958_DEFINED
 typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L57B958_Ptmf;
 typedef struct L57B958_Tbl { L57B958_Ptmf e[2]; } L57B958_Tbl;
@@ -26,7 +27,6 @@ extern void Memory_Delete(void *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
-void Pane_SetRoot(void *, s32);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
@@ -406,8 +406,6 @@ void SeasonNumberSpinner_UpdateDigits(void *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }
-extern void Pane_AddX(void *, f32);
-extern void Pane_AddY(void *, f32);
 extern void Math_CopyPoint(void *, void *);
 typedef struct Vec57BBAC { f32 x, y, z, w; } __attribute__((aligned(16))) Vec57BBAC;
 typedef struct { u8 p0[0x48]; u8 x48[0x6C]; s32 xb4; u8 p1[0x1C]; s32 xd4; u8 p2[4]; s32 xdc; u8 p3[0xC]; void *xec; u8 p4[8]; void *spr[2]; } Self57BBAC;
@@ -617,7 +615,6 @@ s32 Math_IntPower(s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void Math_ClearVec4(void *);
 void Pane_SetPos(void *, void *);
-void Pane_SetRoot(void *, s32);
 }
 static s32 d14B628_57C14C = 0x40034894;
 #pragma dont_inline on

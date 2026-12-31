@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void LifeTalkScreen_Update(void);
 extern u8 lbl_1_bss_1D580[8];
 extern s32 lbl_1_bss_1D550[12];
@@ -58,7 +59,6 @@ public:
 };
 #pragma cplusplus reset
 void Pane_SetPos(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 extern void *LifeDayAdvance_New(void *);
 extern s32 Scene_GetCurrent(void *);
@@ -106,7 +106,6 @@ extern s32 Input_IsPreviousTabPressed(s32);
 #pragma cplusplus on
 extern "C" s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 extern "C" void *ScrollListBase_GetLayerNode(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
 
 #pragma cplusplus reset
 
@@ -137,18 +136,15 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Vec_Add(void *, void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 
 extern void *lbl_1_data_136560[];
 
@@ -277,9 +273,6 @@ extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
 extern "C" void Window_FlushBatch(void *);
-extern "C" void Pane_AddPos(void *, void *);
-extern "C" void Pane_SetY(void *, f32);
-extern "C" f32 Pane_GetX(void *);
 extern "C" V43F95C *SeasonHelpArrows_New(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
 extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);

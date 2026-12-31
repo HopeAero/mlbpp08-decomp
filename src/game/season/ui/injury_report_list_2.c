@@ -1,5 +1,6 @@
 /* Functions from 0x00573DD0 to 0x0057511C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct E575020 { s16 a; s16 b; };
 #pragma cplusplus reset
@@ -31,7 +32,6 @@ struct O574D20 {
 };
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 extern void *Memory_New(u32);
 void *InjuryReportList_Create(void *arg0);
 u8 MatchInjury_RollPlayerFlags(u8);
@@ -211,7 +211,6 @@ extern void *TabbedRowList_GetRow(void *, s32);
 extern void *TabbedRowList_GetPanel(void *);
 extern void TabbedRowList_SetDisplay(void *, void *);
 extern void TabbedRowList_BuildRows(void *, void *);
-extern void Pane_AddY(void *, f32);
 __declspec(section ".rodata") static Starts574280 startIds574280 = { { 0x40020E40, 0x40020E44, 0x40020E48, 0x40020E4C, 0x40020E50 } };
 __declspec(section ".rodata") static Three574280 stepIds574280 = { 0x40020E40, 0x40020E54, 0x40020E58 };
 __declspec(section ".rodata") static Titles574280 titleIds574280 = { { 0x40020F70, 0x40020FB8, 0x40021000, 0x40021048 } };

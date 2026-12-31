@@ -1,7 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
+#include "engine/2d/pane.h"
 extern void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus on
 struct Rect105D18 {
@@ -500,8 +499,6 @@ static inline void Copy105310(A105310 *dst, A105310 *s, B105310 *q) {
 
 extern const f32 lbl_1_rodata_EECC;
 extern void *Text_GetSeasonText(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 #pragma cplusplus on
 #pragma fp_contract off
 
