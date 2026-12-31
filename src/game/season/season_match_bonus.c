@@ -1,14 +1,13 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct { s32 a, b, c; } V69A5F8Tab;
 #ifdef __cplusplus
 #else
 #endif
-extern void Pane_Destroy(void *, s32);
 extern void *Node_AddChild(void *);
 extern void *FinanceDisplay_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 struct F7D0V { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(s32); };
 #pragma cplusplus reset
@@ -55,7 +54,6 @@ void **SeasonMatchBonusManager_Init(void **arg0);
 extern void FinanceDisplay_FillMonthlyLedger(s32, s32, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_15F740[];
-void *Pane_Create(void *);
 void Memory_Delete(void *);
 void *memset(void *, int, unsigned long);
 #pragma cplusplus on
@@ -697,14 +695,9 @@ extern void SeasonHelpArrows_InitCount(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 __declspec(section ".rodata") s32 lbl_1_rodata_421E8[4] = { 0x40000128, 0x4000012c, 0x40000130, 0 };
 __declspec(section ".rodata") s32 gBalanceTierThresholds[4] = { 0, 0, 0x30d40, 0 };
 
@@ -807,7 +800,6 @@ void * gPostMatchIncomeContext[1];
 
 #pragma cplusplus on
 
-void *Pane_Create(void *);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma pool_data on

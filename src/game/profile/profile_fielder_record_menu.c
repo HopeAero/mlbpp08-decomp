@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void Screen_SetState(void *, s32);
 static u32 lbl_1_data_144B80[9] = { 0x4010C4AC, 0x4010C4F4, 0x4010C53C, 0x4010C65C, 0x4010C5CC, 0x4010C614, 0x4010C77C, 0x4010C6EC, 0x4010C734 };
 u32 cellFrames_144BA4[3] = { 0x400C200C, 0x400C2110, 0x400C2214 };
@@ -45,7 +46,6 @@ void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
 void MenuScreen_Refresh(void *);
 void MenuScreen_Create(void *);
-extern void Pane_Create(void *, void *);
 extern void *ProfileTable_GetSelectedRecord(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
@@ -54,7 +54,6 @@ void Picture_Destroy(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 s16 *Layout_GetPlace(s32, void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 
@@ -66,7 +65,6 @@ extern void MenuScreen_Build(void *);
 
 #pragma use_lmw_stmw reset
 
-extern void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -203,7 +201,6 @@ typedef struct {
 } S51CD34;
 extern "C" {
 extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 extern void TableSlide_Destroy(void *, s32);
@@ -637,16 +634,11 @@ struct Rect_51D8E0 { f32 left, top, right, bottom; };
 extern "C" {
 void *Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
 void fn_1_71920(void *, void *);
 void TableSlide_SetPart(void *, void *, s32);
 void *StretchBar_New(void *);
 void ProfileFielderRecordMenu_SetBar(void *, void *, s32, f32);
 void Math_ClearRect(void *);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
-void Pane_SetTreeRect(void *, void *);
-void Pane_SetClipping(void *, s32);
 void *TeamCell_Create(void *, s32, s32);
 void Picture_Load(void *, s32, u32);
 void *SurfBuilder_Create(s32);
@@ -654,7 +646,6 @@ void SurfBuilder_AddGroupAt(void *, s32, u32, s16, s16);
 void SurfBuilder_AddFromFileAt(void *, s32, u32, s16, s16);
 void *SurfBuilder_Build(void *, s32);
 void Picture_SetData(void *, void *);
-void Pane_ShowIfOnScreen(void *, f32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -911,7 +902,6 @@ extern "C" {
 void ProfileFielderRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg3);
 void Node_SetAlpha(void *, f32);
 f32 Node_GetAlpha(void *);
-void Pane_SetPosXY(void *, f32, f32);
 }
 class Obj51EA14 {
 public:

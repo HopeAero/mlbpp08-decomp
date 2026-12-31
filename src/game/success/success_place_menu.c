@@ -156,11 +156,6 @@ typedef struct Unk8003E330 {
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-
-
-#pragma cplusplus reset
-
 #pragma fp_contract reset
 
 #pragma dont_inline on
@@ -284,10 +279,6 @@ extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
@@ -303,7 +294,6 @@ extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimization_level 0
 #pragma peephole off

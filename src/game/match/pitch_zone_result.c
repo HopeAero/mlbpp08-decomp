@@ -1,5 +1,6 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
@@ -11,7 +12,6 @@ struct VObj1AAB3C { virtual ~VObj1AAB3C(); };
 struct VObj1A7BD8 { virtual void v00(); virtual void v04(); virtual void v08(s32); virtual void v10(s32); };
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 u8 PitchResult_GetPitcherRow(void *arg0, s32 arg1);
 s32 PitchResult_GetChosenResult(void *arg0);
 #pragma cplusplus on
@@ -67,7 +67,6 @@ extern s32 PitchResult_GetTypePicture(s32);
 extern void PitchTypeCounter_ShowCount(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 static inline void SetPosFC(void *p, f32 x, f32 y) {
     M2C_FIELD(p, f32 *, 0xFC) = x;
     M2C_FIELD(p, f32 *, 0x100) = y;
@@ -78,8 +77,6 @@ extern void Match_SwitchMenuSide(void);
 extern void PitchTypeCounter_Release(void *);
 extern void PitchResult_Release(void *);
 
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void NumberPaneList_Destroy(void *, int);
 extern void PitchResult_Destroy(void *, int);

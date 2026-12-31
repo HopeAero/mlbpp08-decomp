@@ -1,9 +1,9 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *VoiceMenu_GetHelpText(s32 arg0);
 extern u16 VoiceSearchMenu_GetKeyAt(void *, int, int);
 
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
@@ -12,15 +12,12 @@ void VoiceMenu_RestorePhrases(void);
 extern s32 VoiceSearchMenu_CanScrollUp(u8 *);
 extern void *VoiceSearchMenu_GetCursorIndex(u8 *);
 extern u32 VoiceSearchMenu_GetCursorKey(u8 *);
-extern s32 Layout_GetWidth(void);
 extern void *MessageWindow_New(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void MessageWindow_SetText(void *, void *, s32);
 extern void *VoiceSearchMenu_New(void *arg0, s32 arg1, s32 arg2);
 typedef struct { s32 a[2]; } Pair2710D4;
 extern void *Screen_GetLayer(void *, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void *Picture_ResolveData(s32, s32);
 extern void YesNoWindow_SetPicture(void *, void *, s32, s32);
@@ -33,7 +30,6 @@ extern u8 *gMatch;
 extern void *Memory_New(u32);
 extern void VoiceSearchMenu_FindFirstMatch(void *);
 extern u32 Voice_CountPlayerNames(void);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
@@ -1251,7 +1247,6 @@ struct List270F6C {
 struct List270F6C;
 extern "C" {
 void VoiceSearchMenu_DrawList(List270F6C *);
-void Pane_GetWorldPos(Pos_27064C *, void *);
 void Math_CopyVec4_F118(void *, void *);
 void StretchFrame_SetKind(void *, s32);
 void StretchFrame_SetSize(void *, f32, f32);
@@ -1279,7 +1274,7 @@ extern "C" void VoiceSearchMenu_RefreshStep(void *screen) {
         self->keysNode.show(1);
         self->letters.show(1);
         Pos_27064C button;
-        Pane_GetWorldPos(&button, &self->buttons[ListCursor_GetIndex(self->blink)]);
+        Pane_GetWorldPos((f32 *)&button, &self->buttons[ListCursor_GetIndex(self->blink)]);
         Math_CopyVec4_F118(&at, &button);
         StretchFrame_SetKind(self->hand, 0);
         self->hand->show(1);

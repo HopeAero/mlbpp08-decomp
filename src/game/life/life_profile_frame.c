@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
@@ -50,12 +51,10 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Picture_Create(void *);
-extern s32 Pane_SetRoot();
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void Pane_Draw(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
@@ -101,7 +100,6 @@ extern void *Memory_New(u32);
 
 #pragma use_lmw_stmw reset
 
-extern void Pane_Create(void *);
 
 #pragma dont_inline reset
 
@@ -614,13 +612,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_13D018[16] = {
     0, 0, (void *)LifeProfileFrame_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

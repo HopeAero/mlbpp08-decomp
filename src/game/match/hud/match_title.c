@@ -1,16 +1,15 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void UpdateTask_Create(void *);
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void Node3D_Init(void *);
 extern void Node3D_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern s32 lbl_1_bss_79E0;
 extern void FileSet_FreeAll(s32);
@@ -24,7 +23,6 @@ extern unsigned char *fn_1_C4074(void);
 extern s16 *Layout_GetPlace(s32, s32);
 
 extern u8 *gMatch;
-extern void Pane_SetRoot(void *, s32);
 extern s32 Team_IsArrange();
 extern void TeamWordmark_SetTeam(void *, s32);
 
@@ -34,7 +32,6 @@ extern void MatchTitle_BuildByKind(void *);
 extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
@@ -84,8 +81,6 @@ extern void MatchTitle_BuildByKind(void *);
 
 #pragma dont_inline reset
 
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 
 #pragma dont_inline on
 
@@ -93,7 +88,6 @@ void Pane_SetY(void *, f32);
 
 #pragma cplusplus on
 extern "C" {
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, s32);
 void UpdateTask_Destroy(void *, s32);
 void Memory_Delete(void *);
@@ -444,10 +438,6 @@ typedef struct Color_C1F0C { f32 r, g, b, a; } __attribute__((aligned(16))) Colo
 #pragma cplusplus on
 extern "C" Color_C1F0C *Math_SetVec4(Color_C1F0C *, f32, f32, f32);
 extern "C" void Node3D_SetScale(void *, Color_C1F0C *);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
-extern "C" void Pane_SetScaleX(void *, f32);
-extern "C" void Pane_SetScaleY(void *, f32);
 extern "C" f32 Angle_WrapOnce(f32);
 extern "C" void Quad_SetX(void *, f32);
 extern "C" void Quad_SetY(void *, f32);
@@ -1052,7 +1042,6 @@ extern "C" Color_C1F0C *Math_SetFourFloats(Color_C1F0C *, f32, f32, f32, f32);
 extern "C" void *Engine_GetRootNode(void);
 extern "C" void Camera_SetMode(void *, s32);
 extern "C" void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
 extern "C" void *TeamLogo_CreateOtherIn(void *);
 extern "C" void TeamLogo_SetKind(void *, s32);
@@ -1370,11 +1359,9 @@ extern "C" s32 MatchTitle_GetKind(void) {
 s32 fn_1_C4044(void) { return *(s32 *)fn_1_C4074() == 1; }
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void*, int);
 extern void Memory_Delete(void*);
 #pragma scheduling off
 

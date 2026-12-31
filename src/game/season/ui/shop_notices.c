@@ -1,5 +1,6 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -31,7 +32,6 @@ void ShopCardOffer_ShowPoster(void *);
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern void SlideGroup_AddFullScreen(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
@@ -182,14 +182,12 @@ D8008_Node *NoticeMap_CreateNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg
 int NoticeMap_IsLess(void *, void *, void *);
 void *NoticeMap_SetEntry(void *, s32 *, s32 *);
 
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 void NoticeQueue_SetPlace(int *arg0, int arg1);
 void NoticeQueue_Clear(void *arg0);
 s32 NoticeQueue_DestroyEnd(s32 arg0, int arg1);
 extern void *lbl_1_data_163738[];
 extern void *lbl_1_data_163780[];
-extern void Pane_Create(void *);
 extern void Node_SetVisible(void *, s32);
 extern void Picture_Create(void *);
 extern void Math_ClearVec4(void *);
@@ -1597,13 +1595,8 @@ void NoticeMap_SplitNode(D8008_Tree *tree, D8008_Node *node)
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * lbl_1_bss_25510[1];
 
 /* Turns three entries of the table of windows so that it stays balanced. */

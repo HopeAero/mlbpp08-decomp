@@ -1,7 +1,7 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -30,7 +30,6 @@ public:
 extern void *lbl_1_data_2D38[];
 extern void Picture_Create(void*);
 extern void Picture_Destroy(void*, int);
-extern void Pane_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_2CF8[];
 extern s32 Memory_New(s32);
@@ -46,11 +45,9 @@ public:
 };
 #pragma cplusplus reset
 extern void Picture_Load(void *, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 extern void Memory_Delete(void*);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
@@ -198,7 +195,6 @@ static inline void w2_241A4(void *o, s32 a) { ((W241A4 *)o)->m2(a); }
 extern const f32 lbl_1_rodata_6A0[2];
 
 extern void Picture_SetAutoPos(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_2DB0[];
 
@@ -326,8 +322,6 @@ public:
 extern "C" void Math_ClearVec4(void *);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Layout_LoadPoint(void *, s32, u32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, u32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" s32 Memory_New(s32);
@@ -598,14 +592,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 extern void Picture_Draw(void);

@@ -2,7 +2,6 @@
 #include "common.h"
 #include "engine/2d/pane.h"
 
-
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -11,9 +10,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void CursorFrame_SetSize(void *, f32, f32);
 
-
 extern s16 *Layout_GetPlace(s32, s32);
-
 
 #include "item_data.h"
 extern void SuccessAbilityList_DrawTacticPlates(void *arg0);
@@ -33,11 +30,9 @@ extern u8 Player_GetMainPosition(void *);
 extern s16 lbl_1_rodata_18968[][2];
 extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
 
-
 static u8 s_217968_0[0x1C];
 static u8 s_217968_1[0x1C];
 static u8 s_217968_2[0x14];
-
 
 #pragma dont_inline on
 
@@ -49,7 +44,6 @@ static u8 s_217968_2[0x14];
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -67,17 +61,10 @@ static u8 s_217968_2[0x14];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-
-#pragma cplusplus reset
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -89,74 +76,56 @@ static u8 s_217968_2[0x14];
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern u8 Player_GetMainPosition(void *);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 extern "C" void SuccessAbilityList_ShowLayer(u8 *arg0, s32 arg1);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 
@@ -164,7 +133,6 @@ extern "C" void SuccessAbilityList_ShowLayer(u8 *arg0, s32 arg1);
 
 extern "C" void SuccessAbilityList_PlaceOtherCursor(u8 *);
 #pragma cplusplus reset
-
 
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -225,7 +193,6 @@ extern "C" void SuccessAbilityList_DrawOtherPage(void *arg0) {
     SuccessAbilityList_ShowLayer((u8 *)p, 3);
 }
 #pragma cplusplus reset
-
 
 extern void SuccessAbilityList_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 
@@ -338,7 +305,6 @@ void SuccessAbilityList_DrawTacticPlates(void *arg0) {
         SuccessAbilityList_AddTacticPlate(p, m++, 0, 0, n++);
     }
 }
-
 
 extern s32 Traits_HasPinchRunnerRole(void *);
 /* Tells whether the player is a good pinch runner. */
@@ -568,7 +534,6 @@ void SuccessAbilityList_DrawPitchingPage(void *arg0) {
         SuccessAbilityList_ShowLayer(p, 1);
     }
 }
-
 
 extern s32 Traits_GetPinchPitching(void *);
 /* Tells how the pitcher does with runners in scoring position. */
@@ -841,9 +806,7 @@ const s16 sPos18968_189F8[32][2] = {
     { 402, 288 }
 };
 
-
 #pragma cplusplus reset
-
 
 extern s8 Player_HasPinchRunnerTrait(void *arg0);
 extern s8 Player_HasDefensiveSubTrait(void *arg0);

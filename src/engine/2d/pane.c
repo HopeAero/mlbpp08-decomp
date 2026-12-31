@@ -88,8 +88,8 @@ void Pane_SetPos(u8 *__restrict arg0, f32 *__restrict arg1) {
     arg0[0xA8] |= 0x40;
 }
 
-s32 Pane_GetPos(s32 arg0) {
-    return arg0 + 0x40;
+void *Pane_GetPos(void *arg0) {
+    return (u8 *)arg0 + 0x40;
 }
 
 void Pane_SetPosXY(void *arg0, f32 farg0, f32 farg1) {
@@ -535,8 +535,8 @@ void Pane_AddRect(void *__restrict arg0, void *__restrict arg1) {
     M2C_FIELD(arg0, f32 *, 0x7C) += M2C_FIELD(arg1, f32 *, 0xC);
 }
 
-s32 Pane_GetRect(s32 arg0) {
-    return arg0 + 0x70;
+void *Pane_GetRect(void *arg0) {
+    return (u8 *)arg0 + 0x70;
 }
 #pragma push
 #pragma cplusplus on

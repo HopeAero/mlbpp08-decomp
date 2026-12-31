@@ -1,5 +1,6 @@
 /* Functions from 0x00613AC0 to 0x0061A9A0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -115,7 +116,6 @@ extern void Standings_UpdateDivision(s32, s32);
 extern const f32 lbl_1_rodata_3EF78[];
 extern u32 lbl_1_data_1555B8[];
 extern u32 lbl_1_data_1555D0[];
-extern void Pane_SetRoot(void *, s32);
 extern s32 DaySimulator_GetGameCount(void *);
 extern s32 fn_1_615AB8(u8 *arg0);
 extern int BracketMoveStore_Push(void *arg0);
@@ -202,8 +202,6 @@ extern s32 Season_GetYearIndex(void);
 extern s32 Schedule_HasGame();
 extern void *Schedule_GetSlot(void *, s32);
 extern const u32 lbl_1_rodata_3EF20[];
-void Pane_Create(void *);
-void *Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 s32 Team_GetLeague(void *);
 s32 Team_GetDivision(void *);
@@ -1075,7 +1073,6 @@ extern "C" {
 extern void *Postseason_GetRound(void);
 extern void *TodayParksPanel_New(void *);
 extern void *Bracket_Create(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void BracketLines_Build(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void *BracketPath_New(void *);
@@ -2436,14 +2433,9 @@ extern void fn_1_61B1C0(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_155360[34] = {

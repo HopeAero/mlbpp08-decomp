@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -55,7 +56,6 @@ extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
 extern void *Memory_New(u32);
 extern void ButtonIcon_SetPressed(void *, s32);
-extern void Pane_Create(void *);
 extern void *lbl_1_data_15D448[];
 extern void *DraftBoard_Create(void *);
 #pragma cplusplus on
@@ -66,13 +66,11 @@ extern double cos(double);
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
-extern void *Pane_Destroy(void *, int);
 extern const u32 lbl_1_rodata_40CC8[];
 extern void *lbl_1_data_15D4D0[];
 extern void HelpBox_Create(void);
 extern int Panel_Init(void);
 extern void *Label_Add(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Text_SetLineSpacing(void *, s32);
 #pragma cplusplus on
 class Obj67A038 { public: virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual int v50(); };
@@ -93,7 +91,6 @@ extern s32 Input_IsDownPressed(s32);
 extern void Memory_Delete(void *);
 extern void Panel_SetOuterWidth(void *, f32);
 extern void *Window_New(void);
-extern void Pane_SetRoot(void *, int);
 s32 Contract_GetSalary(u32);
 extern void Pane_SetPos(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
@@ -288,7 +285,6 @@ extern s32 lbl_1_data_158288[4][17];
 #pragma dont_inline on
 
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void Math_CopyVec4_F118(void *, void *);
@@ -316,7 +312,6 @@ extern void *SeasonGrowthMenu_Destroy(void *, int);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Memory_New(u32);
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *Season_GetUserTeam(void);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
@@ -500,7 +495,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
@@ -1558,7 +1552,6 @@ extern "C" void *SeasonRosterNameRow_New(void *arg0, void *arg1);
 extern "C" void *Screen_CreateButtonIcon(void *arg0, s32 arg1);
 extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 extern "C" void *FileData_LoadPalette(s32, s32);
-extern "C" void Pane_SetScaleX(void *, f32);
 extern "C" void Window_AddPanelByIds(void *, s32, s32, s32, s32, s32);
 /* Builds one page of the draft board: the round, and a row for each team. */
 extern "C" void DraftBoard_BuildPage(S679C74 *self, s32 n, s32 *ids, s32 sel) {
@@ -1950,13 +1943,8 @@ extern void Panel_SetInnerHeight(void);
 extern void Panel_GetInnerPos(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 extern void Picture_Draw(void);

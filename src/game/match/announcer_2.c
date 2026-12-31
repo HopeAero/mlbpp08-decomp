@@ -1,5 +1,6 @@
 /* Functions from 0x002351D8 to 0x002359B4 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *memset(void *, int, u32);
 extern void StretchBar_SetPictures(void *, void *, void *, void *);
 typedef struct {
@@ -323,8 +324,6 @@ extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

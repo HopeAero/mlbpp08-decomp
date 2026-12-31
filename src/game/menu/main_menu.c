@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 class VObjD0 {
@@ -24,7 +25,6 @@ extern void MenuScreen_Init(void *);
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
 extern void Quad_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void Node3D_Init(void *);
 extern void Node3D_Destroy(void *);
@@ -35,7 +35,6 @@ extern const f32 lbl_1_rodata_BFD4;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; } SlotCC4D0;
 
 extern void Keyboard_ShowPage();
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern s32 ListCursor_GetIndex(void *);
 
@@ -44,12 +43,10 @@ extern void* Memory_New(u32);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void* Task_Start(void*, void*, s32);
 
-extern void Pane_SetRoot(void *, s32);
 extern void *CursorFrame_New(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void *FileData_LoadTexture(s32, s32);
@@ -91,11 +88,9 @@ extern void *SurfBuilder_Build(void *, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void*, int);
 extern void Memory_Delete(void*);
 #pragma scheduling off
 
@@ -854,7 +849,6 @@ void Picture_Create(void *);
 void Node3D_Init(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_ClearDescription(void *);
-void Pane_Create(void *);
 void Quad_Create(void *);
 Vec *Math_SetVec4(Vec *, f32, f32, f32);
 Color *Math_SetFourFloats(Color *, f32, f32, f32, f32);
@@ -989,7 +983,6 @@ struct MenuPart { virtual ~MenuPart(); };
 extern "C" {
 void Screen_DetachNode(void *);
 void Quad_Destroy(void *, s32);
-void Pane_Destroy(void *, int);
 void __destroy_arr(void *, void *, s32, s32);
 void Picture_Destroy(void *, s32);
 void Camera_Destroy(void *, s32);
@@ -1520,8 +1513,6 @@ void Node_SetAlphaTree(void *, f32);
 void CursorFrame_SetSize(MenuWidget *, f32, f32);
 void CursorFrame_SetOwnPicture(MenuWidget *, FlashImages *);
 void SurfBuilder_AddGroup(void *, s32, s32);
-s32 Layout_GetHeight(void);
-s32 Layout_GetWidth(void);
 void Quad_SetRect(void *, FRect *);
 void Quad_SetCornerColor(void *, s32, Color *);
 MenuWidget *ControllerPrompt_New(void *);

@@ -1,11 +1,10 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Pane_Destroy(void *, s32);
+#include "engine/2d/pane.h"
 extern void Picture_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void Picture_Create(void*);
-extern void Pane_Create(void *);
 extern s32 Memory_New(s32);
 
 #pragma cplusplus on
@@ -19,12 +18,10 @@ public:
 };
 #pragma cplusplus reset
 extern void Picture_Load(void *, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 extern void Memory_Delete(void*);
 extern const u32 lbl_1_rodata_688[2];
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
@@ -178,7 +175,6 @@ static inline void w2_241A4(void *o, s32 a) { ((W241A4 *)o)->m2(a); }
 const f32 lbl_1_rodata_6A0[2] = { 0.0f, 1.0f };
 
 extern void Picture_SetAutoPos(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void ColorNumberLabel_Build(void *);
 extern u8 lbl_1_data_2DB0[64];
 void *ColorNumberLabel_Init(void *);

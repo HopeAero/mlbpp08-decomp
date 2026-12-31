@@ -1,5 +1,6 @@
 /* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
@@ -139,7 +140,6 @@ extern "C" void *SurfBuilder_Build();
 extern "C" void Picture_SetData();
 extern "C" void SurfBuilder_AddFromFile();
 extern "C" void *SurfBuilder_Create();
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
@@ -209,7 +209,6 @@ void Match_FreeSeasonTotals(void) {
 }
 
 extern void MenuScreen_Create(void *);
-extern void Pane_Create(void *);
 extern void Slide_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *ProfileMainTab_Create(void *, int);
@@ -423,7 +422,6 @@ void ProfileCardList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 void *ProfileCardList_Destroy(void *, s32);
 void __destroy_arr(void *, void *(*)(void *, int), s32, s32);
 void Slide_Destroy(void *, s32);
-void Pane_Destroy(void *, s32);
 void MenuScreen_Destroy(void *, s32);
 void *ProfileMainMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -832,7 +830,6 @@ extern "C" void ProfileMainMenu_BuildHelpBox(void *arg0);
 extern "C" void ProfileMainMenu_BuildTabs(u8 *self);
 extern "C" void ProfileMainMenu_BuildCards(u8 *self);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline on
 #pragma ppc_iro_level 0
 extern "C" void ProfileMainMenu_BuildParts(void *page) {
@@ -947,13 +944,10 @@ extern "C" void ProfileMainMenu_RefreshPrompts(void *p) {
 #pragma cplusplus reset
 
 extern "C" {
-void Pane_GetWorldPos(f32 *, void *);
-void Pane_SetPosXY(void *, f32, f32);
 void Math_ClearVec4(f32 *);
 void Layout_LoadPoint(f32 *, s32, u32);
 void *Screen_GetLayer(void *, s32);
 void *HelpBox_New(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 void HelpBox_SetLines(void *, s32);
 s32 Profile_GetText(s32);
 void Screen_ClearHelpBar(void *);
@@ -1004,7 +998,6 @@ void *SurfBuilder_Create();
 void SurfBuilder_AddFromFile();
 void SurfBuilder_AddGroup();
 void *SurfBuilder_Build();
-void Pane_SetRoot(void *, s32);
 void Picture_SetData();
 #pragma use_lmw_stmw on
 typedef struct Table517D98_1 { s32 v[4][4]; } Table517D98_1;
@@ -1053,7 +1046,6 @@ void ProfileMainTab_SetSelected(fn_1_518790_obj *, s32);
 s32 ProfileTable_GetSideRecord(s32);
 s32 ProfileRecord_GetSlot(void);
 void ScrollBar_SetPosition(void *, int, int);
-void Pane_SetY(void *, f32);
 void ProfileCard_Show(void *, s32);
 void ProfileCard_SetEmptyMark(void *, s32);
 void ProfileMainMenu_PlaceCursor(void *);
@@ -1114,8 +1106,6 @@ extern "C" void ProfileMainMenu_RefreshTab(void *page) {
 
 #pragma cplusplus on
 extern "C" s32 ProfileCard_Create(...);
-extern "C" s32 Pane_SetClipping(...);
-extern "C" s32 Pane_SetRectTransformed(...);
 extern u8 lbl_1_bss_1E778[];
 extern "C" s32 Pane_SetRect(...);
 #pragma fp_contract off

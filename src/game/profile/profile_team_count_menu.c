@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -20,7 +21,6 @@ typedef struct Record52A088 {
     s32 index[2];    /* +0x20 */
 } Record52A088;
 extern void *Memory_NewInHeap(s32, s32);
-extern void Pane_SetRoot();
 
 #pragma cplusplus on
 class Tgt53BA2C {
@@ -102,7 +102,6 @@ struct Vec4A16 {
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern const s32 gProfileTeamCountFiles[];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -352,7 +351,6 @@ void ProfileTeamCountMenu_CopyEntry(void *arg0, const u8 *arg1) {
 #pragma dont_inline on
 s16 *Layout_GetPlace(s32, s32);
 void Picture_Load(void *, s32, u32);
-int Pane_AddPosXY();
 int FileData_LoadPalette();
 int Picture_SetPalettes();
 int TeamCell_Create();

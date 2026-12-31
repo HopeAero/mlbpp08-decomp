@@ -1,5 +1,6 @@
 /* Functions from 0x005C9C80 to 0x005CC69C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -202,10 +203,7 @@ extern s32 RosterPlan_GetRole(void *, void *);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void *Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_Destroy(void *, s32);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -242,24 +240,13 @@ extern "C" void PlayerOffers_Accept(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void Pane_AddScaleX(void *, f32);
-extern void Pane_AddScaleY(void *, f32);
-extern f32 Pane_GetScaleX(void *);
-extern f32 Pane_GetScaleY(void *);
-extern void Pane_SetScaleX(void *, f32);
-extern void Pane_SetScaleY(void *, f32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern const f32 lbl_1_rodata_3D180[];
@@ -397,7 +384,6 @@ extern "C" void BracketSegment_PlaceFirst(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" void BracketPiece_SetFlipX(void *, s32);
-extern "C" void Pane_AddY(void *, f32);
 extern "C" void BracketSegment_Place(u8 *arg0, s32 arg1, s32 arg2) {
     s32 **ends;
     u8 *p;

@@ -1,5 +1,6 @@
 /* Functions from 0x0047E98C to 0x0047F3B0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 void LifeFacePicker_BuildFaces(void *);
 void LifeFacePicker_BuildPanel(void *);
@@ -13,12 +14,10 @@ void Math_CopyVec4_F118(void *, void *);
 extern void *lbl_1_data_13B2F0[];
 void *Memory_New(u32);
 void Screen_AttachNode(void *, void *);
-void Pane_Create(void *);
 void Math_ClearVec4(void *);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class VObj47F254 {
@@ -154,7 +153,6 @@ extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 void Screen_DetachNode(void *);
 void __destroy_arr(void *, void *, s32, s32);
-void Pane_Destroy(void *, s32);
 void Memory_Delete(void *);
 u8 *Life_GetFamilyMember(s32);
 s32 LifeGirl_GetLook(s32);
@@ -349,14 +347,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const u8 days47E98C[16] = { 0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 0, 0, 0 };
 s32 lbl_1_data_13B2E8[2] = { 0x40000058, 0x4000005c };
 void *lbl_1_data_13B2F0[16] = {

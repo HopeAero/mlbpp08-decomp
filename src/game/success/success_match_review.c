@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -10,10 +11,8 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern void *SuccessStage_Get(void);
 extern void *Picture_AddEmpty(void *);
 extern s32 SuccessMatchReview_GetAbilityMessage(void *, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void FormIcon_SetPicture(void *, s32);
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
 extern s32 SuccessItem_Remove(void *, s32, s32);
 extern s32 SuccessItem_FindGearSlot(void *, s32, s32);
 extern void SuccessItem_Equip(void *, s32, s32);
@@ -116,8 +115,6 @@ extern void Screen_AttachNode(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -181,8 +178,6 @@ extern "C" u8 Player_GetAptitude(u8 *, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -239,11 +234,6 @@ extern u8 lbl_1_bss_E854[4];
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
-#pragma cplusplus reset
-
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
@@ -261,8 +251,6 @@ extern s32 SuccessParam_GetAbility(void *arg0, s32 arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma optimization_level 0
 #pragma peephole off

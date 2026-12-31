@@ -1,5 +1,6 @@
 /* Functions from 0x00594060 to 0x00595D08 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void SeasonLayout_GetPicturePosition();
 extern s32 Pane_SetPos();
@@ -12,7 +13,6 @@ extern void CellStrip_PlaceNumber();
 void CellBox_GetImage(u8 *arg0);
 extern void CellStrip_Flush(void *);
 extern void CellStrip_AddCellsFrom(void *, s32, s32);
-void Pane_Create(void *);
 extern void StretchBar_SetWidth(void *, float);
 extern void *lbl_1_data_14CFF8[];
 extern void *lbl_1_data_14CD80[];
@@ -22,10 +22,8 @@ extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Access(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void RankNumber_SetRank(void *, s32);
-extern void Pane_Destroy(void *, int);
 extern void NumberText_SetAlign(void *, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *Memory_New(u32);
 extern void *lbl_1_data_14CDC0[];
 extern s32 Standings_GetRowPlace(void *);
@@ -319,7 +317,6 @@ void RowWidget_PlaceNumber(u8 *arg0) {
 
 extern void *lbl_1_data_14CE00[];
 extern void *lbl_1_data_14CE40[];
-void Pane_Create(void *);
 void *CellBoxList_Create(void *);
 void *CellBoxList_Init(void *);
 void *CellStrip_Create(void *arg0) {
@@ -1035,14 +1032,9 @@ extern "C" void SeasonAnimatedPicture_IsPlaying(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 const s32 lbl_1_rodata_3BF98[2] = { 0, 0 };
 const f32 lbl_1_rodata_3BFA0[1] = { 30.0f };
 const f32 lbl_1_rodata_3BFA4[1] = { 24.0f };

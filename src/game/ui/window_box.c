@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -895,8 +896,6 @@ extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 extern void Picture_Draw(void);

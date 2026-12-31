@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 struct T4EC000Table { u32 w[31]; };
@@ -35,7 +36,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void *Memory_NewInHeap(s32, s32);
 extern void ScreenBase_UpdateDone(void *);
@@ -61,7 +61,6 @@ class VCls4E6554 { public:
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void MenuScreen_Build(void *);
 #pragma cplusplus reset
@@ -116,7 +115,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -209,8 +207,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void Pane_Destroy(void *, s32);
-
 #pragma cplusplus on
 
 extern void ListCursor_Create(void *);
@@ -283,11 +279,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -434,7 +425,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -443,8 +433,6 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 
@@ -635,7 +623,6 @@ struct RosterScreen_4EB6F4 {
 };
 extern "C" void Blinker_Destroy(void *, s32);
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void ListCursor_Destroy(void *, s32);
 extern "C" void MenuScreen_Destroy(void *, int);
@@ -1099,9 +1086,6 @@ extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Node_SetAlpha(void *, f32);
-extern "C" void *Pane_GetPos(void *);
-extern "C" void *Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_SetData(void *, s32);
 extern s32 boardPiece_4ECCC8;
@@ -1511,7 +1495,6 @@ extern "C" s32 CardPlayerMenu_SetPage(u8 *self, u32 v) {
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern s32 ListCursor_GetIndex(void *);
-extern void *Pane_GetPos(void *);
 s32 CardPlayerMenu_GetPlayer(void *arg0, s16 arg1) {
     return M2C_FIELD(Lineup_GetPlayerInRow(0, arg1), s32 *, 0xC);
 }

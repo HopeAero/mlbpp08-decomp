@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -36,11 +37,9 @@ struct VObj2E5244 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 extern void Picture_Load(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class VObj2E22FC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(f32, f32); };
 extern "C" VObj2E22FC *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 class V32FBDC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(int, int); };
@@ -102,9 +101,7 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
@@ -283,8 +280,6 @@ extern s32 s_listModels_2DEA34[9] ;
 extern s32 s_statModels_2DEA34[19] ;
 extern "C" {
 extern void MenuScreen_Create(void *);
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -511,9 +506,6 @@ extern "C" void StatsEditSelectMenu_Update(u8 *arg0) {
         Screen_SetState(arg0, 7);
     }
 }
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void StatsEditSelectMenu_Refresh(u8 *arg0) {
     if (*(s32 *)(arg0 + 0xD744) != 0 && *(s32 *)(arg0 + 0xDB74) != 0) {
         f32 px = Pane_GetX(*(void **)(arg0 + 0xDB74));
@@ -554,8 +546,6 @@ extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -819,11 +809,9 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 /* the cursor is on the picture's button: goes back to the list, or accepts */

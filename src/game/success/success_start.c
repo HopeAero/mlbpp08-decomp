@@ -193,7 +193,6 @@ extern "C" {
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -276,10 +275,6 @@ extern int Input_IsCancelPressed(int);
 extern int Input_IsUpPressed(int);
 extern int Input_IsDownPressed(int);
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma push
 #pragma cplusplus on
 #pragma function_align 4
@@ -308,7 +303,6 @@ extern void Sound_Post(int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimization_level 0
 #pragma peephole off
@@ -377,7 +371,6 @@ extern "C" {
 #pragma dont_inline reset
 
 #pragma function_align reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on

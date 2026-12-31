@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -39,7 +40,6 @@ extern s32 Node_IsVisible();
 extern void PlayerPlateHolder_Init(void *, int);
 extern void PlayerPlateHolder_Destroy(void *, int);
 extern s32 SeasonPracticeEntry_IsGroupLeader(s32);
-extern void Pane_SetRoot(void *, int);
 extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
 extern void *PlayerPlateHolder_Access(void *);
@@ -65,7 +65,6 @@ extern void *SeasonPracticePitchRowHolder_Destroy(void *, int);
 extern void SeasonPracticeArrowHolder_InitNull();
 extern void SeasonPracticeArrowHolder_Destroy();
 #pragma dont_inline on
-extern void Pane_TryCast(void);
 extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
@@ -73,10 +72,6 @@ extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
-extern void Pane_GetLocalRect(void);
 
 void *SeasonPracticePitcherPage_Create(void *arg0) {
     SeasonPracticePage_Create(arg0);
@@ -228,8 +223,6 @@ void SeasonPracticePitcherPage_BuildPlate(u8 *arg0) {
 extern void SeasonPracticePitchRow_GetFirstPlace(void *);
 extern void SeasonPracticePitchRow_GetSpacing(void *);
 extern void *SeasonPracticePitchRow_New(void *);
-extern void Pane_AddX(void *, f32);
-extern void Pane_AddY(void *, f32);
 #pragma cplusplus on
 extern "C" void SeasonPracticePitchRowHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
 #pragma opt_lifetimes off

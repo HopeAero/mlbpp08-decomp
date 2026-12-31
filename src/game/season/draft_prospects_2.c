@@ -1,5 +1,6 @@
 /* Functions from 0x005E3664 to 0x005E4200 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -93,7 +94,6 @@ void UpdateTask_End_4B1C(void *);
 #pragma dont_inline reset
 
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -824,7 +824,6 @@ typedef struct {
     u8 pictures[4][0x100]; u8 pad670[0xC]; P5E38B4 pos; P5E38B4 step; s32 x684; u8 x688[4]; s32 count; s32 rowX; s32 rowY; s32 moveX; s32 moveY;
 } S5E38B4;
 extern const u32 lbl_1_rodata_3D808[4];
-int Pane_SetPosXY();
 s16 *Layout_GetPlace(s32, s32);
 
 const u32 lbl_1_rodata_3D808[4] = { 0x40000090, 0x40000098, 0, 0 };

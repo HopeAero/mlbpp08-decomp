@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
 extern void *StretchBar_New(void *);
@@ -11,7 +12,6 @@ extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
 extern void Window_AddText(void *, s32, u32, s32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -251,7 +251,6 @@ extern __declspec(section ".data") u32 gTeamRecordSize[2];
 extern void UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
 void *Engine_GetSound(void);
-void Pane_SetRoot(void *, s32);
 
 typedef struct Unk399408 {
     s32 unk0;
@@ -579,7 +578,6 @@ void NumberText_SetAlign(void *, s32);
 void *LeagueTeamNamePlate_New(void *, s32, s32, s32); 
 void SeasonLayout_GetPicturePosition(void *, s32, s32); void *SeasonTeamCell_New(void *, s32, u8); 
 void *NumberText_Create(void *, s32, s32); void NumberText_SetColor(void *, s32); void NumberText_SetValue(s32, s32, s32, s32);
-void Pane_SetRoot(void *, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 
@@ -1406,14 +1404,9 @@ extern void UpdateTask_End_4B1C(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 const u32 lbl_1_rodata_28070[2] = { 4, 5 };

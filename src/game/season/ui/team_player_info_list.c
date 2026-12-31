@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 /* Pictures and places of the page (pack 0xC1E). */
 static s32 pagePictures[2] = { 0x400206B8, 0x40020700 };
@@ -16,7 +17,6 @@ typedef struct Unk57E45CEntry { int unk0, unk4; } Unk57E45CEntry;
 #pragma cplusplus on
 class VC586B94 { public: virtual void v08(s32); virtual void v0c(s32); virtual void v10(s32); };
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *Window_New(void *);
 extern void *SeasonRosterNameRow_New(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, s32);
@@ -24,7 +24,6 @@ extern void *PositionBadge_New(void *);
 extern void StatsRowList_Destroy(void *, s32);
 }
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 typedef struct Q57C96C_Node { u32 pad0; struct Q57C96C_Node *next; u32 pad8; void *items[1]; } Q57C96C_Node;
 typedef struct Q57C96C_It { u32 idx; u8 *cont; } Q57C96C_It;
 static inline void *Q57C96C_At(const Q57C96C_It *it) {
@@ -691,14 +690,9 @@ extern "C" void StatsRowList_Update(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 extern const u8 lbl_1_rodata_3ABB0[784];
@@ -1004,7 +998,6 @@ void PlayerPool_AddLeagueModeTeams(s32 *a0, s32 a1) {
 
 extern void *lbl_1_data_14C520[];
 extern void *PlayerNameCard_Create(O3A *);
-extern void Pane_Create(void *);
 void *PlayerNameCard_Create(O3A *arg0) {
     Pane_Create(arg0);
     arg0->vt = ((u32 *)lbl_1_data_14C520);
@@ -1071,7 +1064,6 @@ void *PlayerNameCard_New(void *arg0) {
     return p;
 }
 
-extern void Pane_SetRoot(void *, s32);
 extern void *Window_New(void *);
 extern void *SeasonRosterNameRow_New(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, s32);

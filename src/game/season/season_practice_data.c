@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -58,7 +59,6 @@ extern void PictureHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void *NumberTextHolder_Access(void *);
 extern void *fn_1_63BAEC(void *);
@@ -233,7 +233,6 @@ typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern s32 SeasonPractice_GetKind(s32);
 extern void *Window_New(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 extern void Window_AddText(void *, s32, u32, s32, s32);
@@ -340,7 +339,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus reset
 
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -356,7 +354,6 @@ extern "C" void Pane_Create(void *);
 
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 
 #pragma cplusplus reset
 
@@ -444,7 +441,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
@@ -503,7 +499,6 @@ typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 extern void PaletteWindowHolder_Init(void *, s32);
 extern void *lbl_1_data_160760[];
-extern void Pane_SetRoot(void *, s32);
 extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
 extern void *PlayerPlateHolder_Access(void *);
@@ -1875,13 +1870,8 @@ extern void SeasonFieldViewStatus_Build(u8 *arg0);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern u8 lbl_1_rodata_425E8[];
 extern u8 lbl_1_rodata_42600[];
 extern u8 lbl_1_rodata_42618[];

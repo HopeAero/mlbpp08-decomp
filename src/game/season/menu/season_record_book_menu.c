@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 lbl_1_data_1484E0[2];
 s32 lbl_1_data_1484E8[2];
 s32 lbl_1_data_1484F0[2];
@@ -920,7 +921,6 @@ void CursorFrame_New(void);
 void CursorFrame_SetKind(void);
 void CursorFrame_SetSizeVector(void);
 void NumberText_Create(void);
-void Pane_SetRoot(void);
 void Picture_SetAutoPos(void);
 void Vec_Scale(void);
 void Vec_Add(void);

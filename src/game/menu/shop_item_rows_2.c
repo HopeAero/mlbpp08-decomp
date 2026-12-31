@@ -1,5 +1,6 @@
 /* Functions from 0x006D95C8 to 0x006DAA8C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *Memory_NewInHeap(s32, s32);
@@ -16,7 +17,6 @@ extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 extern void SurfBuilder_Clear(void *);
 extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
 void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
@@ -55,9 +55,7 @@ void Pane_Draw(void);
 void *Memory_NewInHeap(s32, s32);
 void Screen_AttachNode(void *, s32);
 
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
 extern void Node_SetVisible(void *, s32);
 extern void Picture_Create(void *);
 
@@ -133,11 +131,6 @@ extern void *ShopCardPool_Get(void);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma dont_inline off
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -157,13 +150,8 @@ extern "C" void ShopSubitemRow_Refresh(void *arg0);
 extern "C" s32 ShopSubitemRow_GetItem(void *arg0);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 
 #pragma cplusplus reset
 
@@ -590,7 +578,6 @@ extern "C" void *ShopSubitemRow_Destroy(void *arg0, s32 arg1) {
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetSpacing(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void ShopSubitemRow_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     s16 *pos;

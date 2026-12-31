@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -82,7 +83,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern u32 lbl_1_data_156E48[2];
 extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
@@ -161,7 +161,6 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 }
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -171,7 +170,6 @@ static inline void *L612A14_Init(void *p) {
 }
 void *SeasonValueDisplay_New(void);
 void SeasonValueDisplay_SetLabelAndPosition(void *, s32, void *, u32);
-void *Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
@@ -652,14 +650,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_155220[34] = {
     0, 0, (void *)BracketDatePanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

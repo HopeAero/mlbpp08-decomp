@@ -1,5 +1,6 @@
 /* Functions from 0x8000F7C4 to 0x80010B40. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "draw_passes.h"
 
 #pragma cplusplus on
@@ -61,7 +62,6 @@ void *LoadingSign_Init(void *p, s32 arg1) {
     extern void Node_Init(void *, void *);
     extern void Scene_Init(void *);
     extern void Camera_Create(void *);
-    extern void Pane_Create(void *);
     extern void Node3D_Init(void *);
     extern void Picture_Create(void *);
     extern void Picture_Destroy(void *, s32);
@@ -99,7 +99,6 @@ void *LoadingSign_Init(void *p, s32 arg1) {
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void Picture_Destroy(void *, s32);
 extern "C" void Node3D_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void Camera_Destroy(void *, s32);
 extern "C" void Scene_Destroy(void *, s32);
 extern "C" void Node_Destroy(void *, s32);

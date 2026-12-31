@@ -1,5 +1,6 @@
 /* Functions from 0x8001F67C to 0x8001FFC8, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObj8001F7DC {
     virtual void vf08();
@@ -26,7 +27,6 @@ struct Obj8001F6C0 {
     f32 color[4];
 };
 extern "C" {
-    void *Pane_Create(void *);
     Ref8001F6C0 *RenderState_GetOverlay(void);
 }
 #pragma cplusplus reset
@@ -34,16 +34,14 @@ extern "C" {
 extern s32 gBuiltinTextTypeId;
 extern void *lbl_8014EAE0[];
 extern s32 gBuiltinTextCount;
-int Pane_TryCast(int, void *, int *);
 void Memory_DeleteArray(void *);
 void Memory_Delete(void *);
-void *Pane_Destroy(void *, int);
 int BuiltinText_TryCast(int arg0, void *arg1, int *arg2) {
     if (arg1 == &gBuiltinTextTypeId) {
         *arg2 = arg0;
         return 1;
     }
-    return Pane_TryCast(arg0, arg1, arg2);
+    return Pane_TryCast(arg0, arg1, (s32 *)arg2);
 }
 
 void BuiltinText_GetLocalRect(f32 *__restrict arg0, u8 *__restrict arg1) {
@@ -157,8 +155,6 @@ void BuiltinText_Draw(void *arg0) {
     extern s32 gGraphics;
     extern u8 gBuiltinFontImage[];
     extern void RenderState_Use(void *);
-    extern void Pane_StartClip(void *);
-    extern void Pane_SetScissor(void *);
     extern void BuiltinText_DrawGlyph(void *, f32, f32, f32, f32);
     extern void Gfx_ResetTevStages(s32);
     extern s32 Gfx_AddTevStage(s32);
@@ -279,7 +275,6 @@ struct Window_8001FCF4 {
 };
 extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
     extern s32 gGraphics;
-    extern f32 Layout_GetDepthOffset(void);
     extern void Mtx_MultVec4(Vec_8001FCF4 *, void *, Vec_8001FCF4 *);
     extern void Gfx_DrawTexturedRect(s32, Vec_8001FCF4 *, Vec_8001FCF4 *, f32 *, s32, f32);
     Window_8001FCF4 *self = (Window_8001FCF4 *)arg0;
@@ -354,8 +349,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 u8 gBuiltinFontImage[32768] = {
 #include "assets/gBuiltinFontImage.inc"
 };

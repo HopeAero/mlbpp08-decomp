@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005C9C80 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -1391,15 +1392,12 @@ extern "C" u8 Contract_CalcPitcherTitleBonus(void *a) {
 
 extern void *lbl_1_data_1504C0[];
 extern void *lbl_1_data_150500[];
-extern void *Pane_Create(void *);
 extern void *TodayParkStore_Create(void *);
 void *TodayParkList_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void *Fader_Create(void *);
 extern void Fader_SetForgetsAtEnd(void *, s32);
 extern void *TodayParkPicture_New(void *);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_Destroy(void *, s32);
 void *TodayParksPanel_Create(void *arg0) {
     Pane_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_1504C0);
@@ -1758,14 +1756,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_150398[3] = { 0, (void *)0xffffffff, (void *)fn_1_5C6E90 };

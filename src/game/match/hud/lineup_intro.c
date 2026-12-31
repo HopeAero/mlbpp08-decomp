@@ -1,12 +1,11 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void UpdateTask_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void Screen_AttachNode(void *, s32);
 extern void* Memory_New(u32);
@@ -16,13 +15,11 @@ extern void NumberText_SetAlign(void *, s32);
 extern s16 *Layout_GetPlace(s32, s32);
 
 extern u8 *gMatch;
-extern void Pane_SetRoot(void *, s32);
 extern s32 Team_IsArrange();
 
 extern void PitchChart_AttachTo(void *, void *);
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void Picture_SetData(void *, void *);
@@ -44,7 +41,6 @@ extern s32 Match_IsLifeMode(void);
 
 #pragma function_align 4
 extern void UpdateTask_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 
 #pragma function_align reset
@@ -74,8 +70,6 @@ extern "C" void NumberText_SetValue(s32, s32, s32, s32);
 #pragma dont_inline reset
 
 s16 *Layout_GetPlace(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetY(void *, f32);
 
 #pragma dont_inline on
 
@@ -83,7 +77,6 @@ void Pane_SetY(void *, f32);
 
 #pragma cplusplus on
 extern "C" {
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, s32);
 void UpdateTask_Destroy(void *, s32);
 void Memory_Delete(void *);
@@ -117,11 +110,9 @@ extern "C" void Screen_AttachNode(void *, s32);
 struct DtorC9A9C {
     virtual void vf08(s32);
 };
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void*, int);
 extern void Memory_Delete(void*);
 #pragma scheduling off
 
@@ -131,7 +122,6 @@ extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -328,9 +318,6 @@ static u8 slotOrder[6][4] = {{8}, {7, 9}, {6, 4}, {1, 3, 5}, {2}, {10}};
 f32 slideStep_11490 = 50.0f;
 f32 fadeStep_11494 = 0.1f;
 extern "C" {
-void Pane_SetY(void *, f32);
-f32 Pane_GetY(void *);
-void Pane_AddY(void *, f32);
 f32 Node_GetAlpha(void *);
 void Node_SetAlphaTree(void *, f32);
 }
@@ -464,12 +451,10 @@ void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, void *);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetData(void *, void *);
 struct MenuWidget;
 struct MenuWidget *Screen_CreatePanel(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void *TeamCell_CreateOtherIn(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);

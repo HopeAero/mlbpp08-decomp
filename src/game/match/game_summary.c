@@ -1,5 +1,6 @@
 /* Functions from 0x001AD6EC to 0x001B024C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class Item1AFD38 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 struct VObj1AE548 {
@@ -31,7 +32,6 @@ extern "C" void *NumberText_Create(void *parent, s32, s32);
 extern "C" void NumberText_SetAlign(void *obj, s32);
 extern "C" void NumberText_SetColor(void *obj, s32);
 extern "C" void NumberText_SetValue(void *obj, s32, s32, s32);
-extern "C" void Pane_SetPosXY(void *obj, f32, f32);
 struct Obj1AFACC {
     virtual ~Obj1AFACC();
 };
@@ -70,9 +70,7 @@ extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern s32 Screen_GetLayer(void *, s32);
 extern s32 TeamLogo_CreateForMatch(s32, s32, s32, s32, f32, f32);
-void Pane_SetRoot(void *, s32);
 void ScrollBar_SetPosition(void *, s32, s32);
-extern void Pane_Create(void *);
 extern void *lbl_1_data_407A0[];
 void *MatchHomeRunList_Init(void *);
 extern void *lbl_1_data_40790[];
@@ -104,7 +102,6 @@ void *SummaryTable_Create(void *);
 extern void *PictureList_Create(void *);
 extern void Slide_Create(void *);
 void DecisionPitcherRow_Create(s32 *);
-extern void Pane_Destroy(void *, int);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *HomeRunRow_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -617,7 +614,6 @@ extern "C" int GameSummary_GoBack(VObj1AE548 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void *LineScore_Add(s32 a, s32 b, s32 c, f32 x, f32 y);
 extern "C" void Screen_AddPicture(void *, s32, s32, s32);
@@ -627,8 +623,6 @@ extern "C" void GameSummary_BuildStadiumName(void *);
 extern "C" void GameSummary_BuildDecisionPitchers(void *);
 extern "C" void GameSummary_BuildHomeRuns(void *);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
@@ -875,8 +869,6 @@ extern void Layout_LoadPoint(void *, s32, s32);
 extern u8 *Match_GetLoser(void);
 extern u8 *Match_GetWinner(void);
 extern void *PlayerPlate_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern s32 ResultScreen_ShowsSeasonStats(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
@@ -1011,7 +1003,6 @@ extern "C" void *MatchHomeRunList_Create(void *arg0);
 struct L1AF204 { virtual void v0(); virtual void v1(); virtual void add(void *p); };
 struct E1AF204 { s32 id; s32 b; s32 c; };
 extern "C" {
-void Pane_SetPosXY(void *, f32, f32);
 void GameSummary_BuildHomeRuns(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
@@ -1079,7 +1070,6 @@ void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetColor(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 int MatchHomeRunList_GetCount(int *arg0) {
     return MatchHomeRunList_ReadCount(arg0);
 }
@@ -1569,14 +1559,9 @@ extern void fn_1_F68F0(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 void * gStadiumNamePictures[40] = {
     0, (void *)0x40013434, (void *)0x400134a0, (void *)0x4001350c, (void *)0x40013578, (void *)0x400135e4,

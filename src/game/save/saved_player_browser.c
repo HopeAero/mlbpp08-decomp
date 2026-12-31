@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -77,18 +78,14 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 typedef struct Pair8 { s32 a, b; } Pair8;
-extern f32 Pane_GetY(void *);
 extern u8 *gMiniMatch;
 extern void *FileData_GetAddress();
-extern void Pane_Create(void *);
 #pragma cplusplus on
 class Del28276C {
 public:
     virtual ~Del28276C();
 };
-extern "C" void Pane_Destroy(void *, s32);
 #pragma cplusplus reset
-extern void Pane_SetY(void *, f32);
 extern void Arrange_UnpackTeams(void);
 extern void SavedPlayers_UnpackAllToMatch(void);
 extern void MenuScreen_Build(void *);
@@ -193,11 +190,6 @@ void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Pane_SetPosXY(void *, f32, f32);
-
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -351,12 +343,9 @@ extern void ScrollBar_Show(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Pane_SetTreeRect(void *, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void fn_1_8216C(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
@@ -536,11 +525,7 @@ extern "C" {
 #pragma cplusplus reset
 
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
-#pragma cplusplus on
-extern "C" void Pane_SetY(void *, f32);
 
-#pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -989,9 +974,7 @@ void *PlayerSheet_CreateIn();
 void PlayerSheet_SetInputLocked(void *, s32);
 void *PlayerSheet_GetNode(void *);
 void PlayerSheet_SetAllowPageSwitch(u8 *, u8);
-void Pane_SetRoot(void *, s32);
 void ScrollBar_SetPos(void *, f32, f32);
-void Pane_ShowIfOnScreen(void *, f32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off
@@ -1156,7 +1139,6 @@ void SavedPlayerBrowser_SortPlayers(void *self_) {
 
 extern void PlayerEntryPair_Copy(void *, void *);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void Pane_SetTreeRect(void *, void *);
 /* Swaps two player pointer and index pairs in the browser list. */
 void PlayerEntryPair_Swap(Pair8 *arg0, void *arg1) {
     Pair8 tmp = *arg0;
@@ -1513,14 +1495,9 @@ extern void fn_1_B8EB8(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const s32 lbl_1_rodata_24270[1] = { 0 };
 const Entry_2C4650 lbl_1_rodata_24274[13] = {
     { 0, 0, 0 },

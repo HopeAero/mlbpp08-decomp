@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 typedef struct V68BCEC { s32 x, y, z; } V68BCEC;
@@ -1873,7 +1874,6 @@ void *GrowthResultTree_Clear(void *arg0) {
 }
 
 extern void *GrowthRowGroup_New(void *);
-extern void Pane_SetRoot(void *, s32);
 extern int GrowthRowGroupList_Append();
 void GrowthRowGroupList_Add(void *arg0, void *arg1);
 void GrowthResultTree_FreeNodes(void *arg0, void *arg1) {
@@ -2286,17 +2286,12 @@ void *lbl_1_data_15E678[3] = { 0, (void *)0xffffffff, (void *)GrowthDetailPanel_
 void *lbl_1_data_15E684[3] = { 0, (void *)0xffffffff, (void *)GrowthDetailPanel_StepIdle };
 void *lbl_1_data_15E690[3] = { 0, (void *)0xffffffff, (void *)GrowthDetailPanel_StepIdle };
 void *lbl_1_data_15E69C[3] = { 0, (void *)0xffffffff, (void *)GrowthDetailPanel_StepNextRow };
-extern "C" void Pane_TryCast(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Pane_Update(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void PageArrows_InitCount(void);
 extern "C" void PageArrows_SetIndex(void);
 extern "C" void PageArrows_MoveLeft(void);

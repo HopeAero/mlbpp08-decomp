@@ -1,10 +1,10 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *lbl_1_data_161880[16];
 extern void *Memory_New(u32);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
@@ -22,12 +22,10 @@ public:
     virtual void f10(s32);
 };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, int);
 extern void *Picture_AddEmpty(void *);
 
 extern void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_161870[];
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 class VObj6B53C8 {
@@ -93,7 +91,6 @@ extern "C" void SeasonFriendshipFace_Build(u8 *arg0) {
 void SeasonFriendshipFace_SetLevel(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), 0x13A, lbl_1_data_161870[arg1]); }
 
 #pragma dont_inline on
-extern void Pane_TryCast(void);
 extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
@@ -101,10 +98,6 @@ extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
-extern void Pane_GetLocalRect(void);
 s32 lbl_1_data_161870[3] = { 0x400c6b6c, 0x400c6b24, 0x400c6adc };   // size 16 but this is 12
 void *lbl_1_data_161880[16] = {
     0, 0, (void *)SeasonFriendshipFace_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
@@ -166,5 +159,4 @@ extern void *Memory_New(u32);
 #pragma dont_inline on
  #pragma dont_inline reset
 
-extern void Pane_Create(void*);
 

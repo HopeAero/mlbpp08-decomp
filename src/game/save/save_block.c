@@ -1,10 +1,9 @@
 /* Functions from 0x0005E638 to 0x0005EC88 of ovl_main. */
 #include "common.h"
-extern void Pane_SetRoot(void *, s32);
+#include "engine/2d/pane.h"
 
 extern void *Memory_NewInHeap(s32, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_Create(void *);
 extern void *lbl_1_data_64A0[];
 extern void *lbl_1_data_64E0[22];
 extern void *Picture_ResolveData(s32, void *);
@@ -94,7 +93,6 @@ extern "C" {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void Pane_SetRoot(void *, s32);
 void Picture_Load(void *, s32, s32);
 void Screen_AttachNode(void *, void *);
 void TeamGrid_Show(u8 *arg0);
@@ -114,12 +112,6 @@ void TeamGrid_Show(u8 *arg0);
 
 #pragma scheduling reset
 
-#pragma cplusplus on
-
-extern void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -137,8 +129,6 @@ extern void Pane_SetRoot(void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 
@@ -207,8 +197,6 @@ extern s32 FileData_LoadPalette(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Pane_Create(void *);
 
 #pragma scheduling 750
 
@@ -637,13 +625,8 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 s32 lbl_1_data_6488[3] = { 255, 255, 255 };
 s32 lbl_1_data_6494[3] = { 150, 150, 150 };
 void *lbl_1_data_64A0[16] = {

@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -18,14 +19,12 @@ typedef struct Record52A088 {
     s32 index[2];    /* +0x20 */
 } Record52A088;
 extern s32 MatchBattedBallMenu_GetFielderCount(void *, s32, s32, s32);
-extern void *Pane_Create(void *);
 extern u16 MatchBattedBallMenu_SumFielderCounts(void *, s32, s32, s32);
 extern void BattedBallTab_SetCount(u8 *, s32);
 extern s32 MatchBattedBallMenu_SumFielders(void *, s32, s32);
 extern void Math_SetPoint(void *, f32, f32);
 extern s16 *Layout_GetFileAddress();
 extern void *CursorFrame_New();
-extern void Pane_SetRoot();
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void CursorFrame_SetKind();
 extern void CursorFrame_SetSize();
@@ -87,7 +86,6 @@ inline void Math_ClearVec4(void *arg) {
 }
 #pragma dont_inline reset
 extern void Math_CopyVec4_F118(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern void *Memory_New(u32);
 extern void Screen_AttachNode(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
@@ -106,9 +104,7 @@ extern Ent532 *gMatch;
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern u8 **lbl_1_bss_12068;
-extern void Pane_AddPos(void *, void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void Picture_Create(void *);
@@ -804,7 +800,6 @@ void MatchBattedBallMenu_MoveLeft(void *arg0) {
     MatchBattedBallMenu_RefreshCursor(arg0);
 }
 
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 struct V53B21C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 static inline void V53B21C_call3C(void *p) { ((V53B21C *)p)->vf3C(); }
@@ -1023,8 +1018,6 @@ extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_AddPos(void *, void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 void MatchBattedBallMenu_BuildNumbers(void * self_) {
@@ -1258,8 +1251,6 @@ extern "C" void MatchBattedBallMenu_ShowFielderCount(u8 *self, s32 type, s32 val
 
 extern "C" void NumberText_GetDigitSize(void *, s16 *, s16 *);
 extern "C" void NumberText_GetSize(void *, s16 *, s16 *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_AddPosXY(void *, f32, f32);
 struct R53AB10 { u8 pad[0xC]; s16 x; s16 y; };
 extern "C" void MatchBattedBallMenu_PlaceNumber(void *self, void *obj, f32 *pos) {
     s16 a, b, c, d;

@@ -1,5 +1,6 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void MenuPitcherAnim_Update(void *);
@@ -79,13 +80,11 @@ int CardList_FreeBlocks(void *);
 void CardList_Clear(void *);
 extern u8 gUnlockedExtras[];
 void ScrollBar_Show(s32, s32);
-void Pane_SetY(void *, f32);
 void *ShopCart_GetEntry(void);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_Clear(void *);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
@@ -154,8 +153,6 @@ public:
     virtual void vf14(); virtual void vf18(void *); virtual void vf1C();
     virtual void vf20(); virtual void vf24(); virtual void vf28();
 };
-extern "C" f32 Pane_GetY(void *);
-extern "C" void Pane_ShowIfOnScreen(void *, f32);
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -173,9 +170,7 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void *ShopNotices_Get(void);
@@ -330,7 +325,6 @@ extern "C" void Picture_Create(void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetSpacing(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -667,7 +661,6 @@ void *ShopCardDraw_Destroy(register void *arg0, register int arg1);
 void *ShopRowList_Destroy(register void *arg0, register int arg1);
 void ShopMenu_ClearItems(u8 *arg0);
 void ShopMenu_ClearSubitems(u8 *arg0);
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, int);
 void Memory_Delete(void *);
 void __destroy_arr(void *, void *, int, int);
@@ -1437,8 +1430,6 @@ void NumberText_SetSpacing(void *, s32);
 void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, u32);
 void *SurfBuilder_Build(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
 void Picture_Load(void *, s32, s32);
 void Picture_SetData(void *, void *);
@@ -1468,8 +1459,6 @@ void fn_1_71920(void *, s16 *);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 Input_IsWiiRemote(s32);
-void Pane_SetClipping(void *, s32);
-void Pane_SetTreeRect(void *, void *);
 s16 *Picture_ResolveData(s32, s32);
 void Picture_SetAutoPos(void *, s32);
 }
@@ -1757,7 +1746,6 @@ extern "C" void ShopMenu_OpenGroup(u8 *arg0, s32 arg1) {
 extern "C" void ShopMenu_ClearItems(u8 *);
 extern "C" void ShopGroup_GetItemRange(s32 *, s32 *, s32);
 extern "C" void *ShopItemRow_New(s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s32 ShopRowList_GetCount(void *);
 extern "C" void ShopRowList_Add(void *, void *);
 extern "C" void ShopMenu_RefreshRows(void *);
@@ -1962,7 +1950,6 @@ struct Menu6DDAC4 {
     Mark6DDAC4 *mark[3];
 };
 extern "C" void CursorFrame_SetStill(void *, u8);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* puts the cursor mark of the list in use on its row and hides the others */
 extern "C" void ShopMenu_PlaceCursor(Menu6DDAC4 *self) {
     for (s32 i = 0; i < 3; i++) {
@@ -2888,8 +2875,6 @@ void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void *GameRoot_GetScreenLayer(void);
 void *Engine_GetGraphics(void);
 void Node_SetColor(void *, void *);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 void Camera_SetFov(void *, f32);
 void Camera_SetOffset(void *, f32, f32);
 void Camera_SetScissor(void *, void *);

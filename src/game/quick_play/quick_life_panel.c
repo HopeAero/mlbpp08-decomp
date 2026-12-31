@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -47,7 +48,6 @@ extern s32 stadiumPlaceId_511864;
 extern void *StadiumPreview_New(void *, s32, s32);
 extern s32 Match_GetStadium(void);
 extern s32 Match_IsNight(void);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
@@ -59,7 +59,6 @@ public:
 #pragma cplusplus on
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 extern void *Memory_New(u32);
 extern void *QuickLifePanel_New(void *, void *);
 extern void *PictureGroup_New(void *);
@@ -100,7 +99,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -164,8 +162,6 @@ struct Cls4DD5C8 {
 extern "C" void *QuickLifePanel_Create(void *);
 
 #pragma cplusplus reset
-
-extern void Pane_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -236,11 +232,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -354,7 +345,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -363,8 +353,6 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot();
 
 #pragma dont_inline on
 
@@ -533,8 +521,6 @@ extern void PositionBadge_SetPosition(void *, u8);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot(void *, s32);
 
 #define C780(a, b) ((void (*)(void *, s32, s32, s32))TeamPicker_AddTeam)(*(void **)(o + 0x2C00), a, b, ((s32 (*)(s32))Team_GetByListPlace)(i))
 
@@ -1096,14 +1082,9 @@ extern "C" void QuickLifePanel_BuildStadium(u8 *arg0) {
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_143FA0[16] = {
     0, 0, (void *)QuickLifePanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

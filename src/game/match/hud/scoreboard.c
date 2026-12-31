@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void fn_1_A4334(void *arg0, s16 arg1);
 void fn_1_A433C(u8 *arg0, u16 arg1);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -32,7 +33,6 @@ extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern s32 MatchLoad_IsInQuickPlay(void);
 extern u32 MatchLoad_Get(void);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -73,8 +73,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -193,7 +191,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 
@@ -276,11 +273,6 @@ extern void *Text_GetLanguage(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -359,8 +351,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset

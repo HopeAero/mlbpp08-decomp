@@ -1,11 +1,10 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void UpdateTask_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void Screen_AttachNode(void *, s32);
 extern void* Memory_New(u32);
@@ -14,12 +13,10 @@ extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern s16 *Layout_GetPlace(s32, s32);
 
-extern void Pane_SetRoot(void *, s32);
 
 extern void PitchChart_AttachTo(void *, void *);
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void Picture_SetData(void *, void *);
@@ -184,7 +181,6 @@ void *IntroCard_Create(void *self, void *arg1) {
 class VDBF55C { public: virtual ~VDBF55C(); };
 extern "C" {
 void Fader_Destroy(void *, s32);
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, s32);
 void UpdateTask_Destroy(void *, s32);
 void Memory_Delete(void *);

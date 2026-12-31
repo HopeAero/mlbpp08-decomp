@@ -1,5 +1,6 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct { void *a; void *b; } Unk5E30Entry;
 
 typedef struct {
@@ -152,7 +153,6 @@ struct DayMap_Sprite {
 };
 extern "C" {
 
-extern void Pane_Destroy(void *);
 extern void Memory_Delete(void*);
 }
 #pragma cplusplus reset

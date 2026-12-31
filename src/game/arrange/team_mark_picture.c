@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct {
     u8 pad[0xDC];
@@ -47,11 +48,9 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Pane_SetScaleXY(...);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *Picture_Create(void *);
 extern void *lbl_1_data_48A0[16];
-extern "C" void Pane_Create(void *);
 extern "C" void *Memory_NewInHeap(u32, s32);
 static s32 ids48[38] = {
 344,
@@ -189,7 +188,6 @@ struct Obj48DB4b {
 extern "C" {
 extern s32 Surf_Create(s32, void *, s32, void *, s32);
 extern void Surf_SetAllQuads(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetLinearFilter(void *, s32);
 extern void Picture_SetData(void *, void *);
 }
@@ -237,8 +235,6 @@ void *Picture_Create(void *);
 
 extern void *lbl_1_data_48A0[16];
 extern void *lbl_1_data_48E0[16];
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void *Memory_NewInHeap(u32, s32);
@@ -379,21 +375,15 @@ extern "C" void *TeamMark_CreateOtherIn(void *arg0, s32 arg1) {
     return obj;
 }
 
-extern "C" void Pane_SetRoot(void *, s32);
 
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void TeamMark_Build(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void * lbl_1_data_48A0[16] = {
     0, 0, (void *)TeamMarkPicture_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

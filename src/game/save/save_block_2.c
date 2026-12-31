@@ -1,16 +1,13 @@
 /* Functions from 0x0005EC88 to 0x000622AC of ovl_main. */
 #include "common.h"
-extern void Pane_SetRoot(void *, s32);
-
+#include "engine/2d/pane.h"
 
 extern void *Memory_NewInHeap(s32, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_Create(void *);
 extern u32 lbl_1_data_6538[21];
 extern void *Picture_ResolveData(s32, void *);
 extern void ButtonBar_AddPicture(void *, void *, void *);
 extern void ButtonBar_AddImage(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -66,7 +63,6 @@ public:
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
@@ -77,7 +73,6 @@ public:
 };
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 extern "C" {
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Layout_LoadPoint(void *, s32, u32);
 #define D58(o, n) ((void (*)(void *, s32))TeamGrid_Show)(o, n)
 #define P(o) (*(void **)(self + o))
@@ -93,15 +88,12 @@ extern "C" void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus reset
 
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void Layout_LoadPoint(void *, s32, u32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Screen_AttachNode(void *, void *);
 void TeamGrid_Show(u8 *arg0);
 void Input_GetButtonPicture(void* arg0, void* arg1);
@@ -118,26 +110,15 @@ void *SurfBuilder_Create(s32);
 
 #pragma use_lmw_stmw reset
 
-
 extern void Memory_Delete(void *);
 #pragma scheduling on
 
 #pragma scheduling reset
 
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-
-
-#pragma cplusplus on
-
-
-extern void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -148,14 +129,11 @@ extern void Pane_SetRoot(void *, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 
@@ -164,7 +142,6 @@ extern "C" s32 Pane_Draw(...);
 #pragma cplusplus reset
 
 #pragma scheduling on
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -188,7 +165,6 @@ extern "C" s32 Pane_Draw(...);
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -198,7 +174,6 @@ extern "C" s32 Pane_Draw(...);
 
 #pragma dont_inline reset
 
-
 #pragma scheduling reset
 
 #pragma dont_inline on
@@ -206,7 +181,6 @@ extern "C" s32 Pane_Draw(...);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -218,27 +192,21 @@ extern "C" s32 Pane_Draw(...);
 #pragma inline_depth (smart)
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Pane_Create(void *);
-
 
 #pragma scheduling 750
 
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma scheduling off
 
@@ -247,7 +215,6 @@ extern void Pane_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling reset
 
@@ -290,7 +257,6 @@ extern void Pane_Create(void *);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 #pragma opt_propagation off
 
@@ -310,12 +276,10 @@ extern void Pane_Create(void *);
 #pragma dont_inline reset
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma scheduling on
 #pragma scheduling reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma scheduling on
@@ -353,16 +317,13 @@ void *Memory_NewInHeap(s32, s32);
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling 750
 #pragma scheduling reset
@@ -373,7 +334,6 @@ void *Memory_NewInHeap(s32, s32);
 #pragma fp_contract off
 #pragma fp_contract reset
 #pragma cplusplus reset
-
 
 #pragma scheduling on
 /* Gives the picture of one of the ready made helps, such as OK or BACK. */
@@ -534,7 +494,6 @@ extern "C" void ButtonBar_AddPicture(void *arg0, void *a, void *p_) {
 #pragma pop
 #pragma cplusplus reset
 
-
 /* Adds a button with a label taken from a picture file. */
 extern "C" void ButtonBar_AddLabel(void *arg0, void *arg1, s32 arg2, void *arg3) {
     ButtonBar_AddPicture(arg0, arg1, Picture_ResolveData(arg2, arg3));
@@ -612,7 +571,6 @@ extern "C" void ButtonBar_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
 #pragma cplusplus reset
 #pragma scheduling reset
 
-
 extern void Picture_Destroy(void*, int);
 
 #pragma scheduling on
@@ -624,13 +582,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 u32 lbl_1_data_6538[21] = { 0, 1, 0, 18, 14, 0, 12, 2, 12, 2, 12, 1, 2, 2, 2, 2, 14, 12, 2, 2, 2 };
 void *lbl_1_data_658C[15] = {
     0, 0, (void *)ButtonBar_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
@@ -639,26 +592,20 @@ void *lbl_1_data_658C[15] = {
 };
 extern void *Picture_ResolveData(s32, void *);
 
-
 #pragma scheduling reset
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 
-
 #pragma scheduling on
 
-
 #pragma scheduling reset
-
 
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 
@@ -680,7 +627,6 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -697,16 +643,13 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma opt_dead_assignments reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
-
 
 #pragma inline_depth(4)
 #pragma always_inline on
@@ -722,12 +665,9 @@ extern void *Picture_ResolveData(s32, void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma scheduling 750
 #pragma scheduling reset
@@ -739,7 +679,6 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 
 #pragma scheduling on
@@ -748,7 +687,6 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-
 
 #pragma scheduling on
 #pragma scheduling reset
@@ -762,23 +700,18 @@ extern void *Picture_ResolveData(s32, void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma scheduling reset
 
 #pragma scheduling reset
-
 
 #pragma scheduling on
-
 
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
@@ -786,6 +719,4 @@ extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 

@@ -1,17 +1,14 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Math_ClearVec4(void *);
 
 extern void *lbl_1_data_65398[18];
 extern void *Memory_New(u32);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern s32 Font_GetLetterWidth();
 #pragma cplusplus on
@@ -230,7 +227,6 @@ typedef void (P25E::*P25EFn)(int);
 s32 lbl_1_data_65370[10] = {
     0x40000b68, 0x400007e4, 0x400005cc, 0x400000d8, 0x400000e0, 0x40000118, 0x4000011c, 0x40000120, 0x40000124, 0
 };
-extern "C" void Pane_TryCast(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_Update(void);
@@ -238,10 +234,6 @@ extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
-extern "C" void Pane_GetLocalRect(void);
 void *lbl_1_data_65398[18] = {
     0, 0, (void *)BatterStatsPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

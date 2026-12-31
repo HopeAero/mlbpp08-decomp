@@ -1,12 +1,12 @@
 /* Functions from 0x000159D0 to 0x00017D5C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
 void Layout_LoadPoint(void *, s32, s32);
 void *TeamWordmark_CreateIn(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 void TeamWordmark_RefreshArrangeTeam(void *, void *);
 extern s32 TeamWordmark_GetFile(s32);
 void Scene_SetFiles(void *, void *, s32);
@@ -72,7 +72,6 @@ void *TeamListTab_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 s32 ListCursor_GetIndex(void *);
 void Math_ClearVec4(void *);
-void Pane_SetPosXY(void *, f32, f32);
 void *Scene_GetManager(void);
 void *NodeGroup_Create(void *);
 void *NodeList_Create(void *);
@@ -215,7 +214,6 @@ int Memory_Delete(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Pane_Create(void *);
 int Memory_NewInHeap();
 
 extern void MenuScreen_BuildBackground(void);
@@ -440,7 +438,6 @@ extern "C" void NodeList_GoNext(void *arg0, void *arg1, int arg2) {
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *TeamListTab_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
 void fn_1_16070(void *, s32);
 /* Keeps the present place of a group of parts before going on. */

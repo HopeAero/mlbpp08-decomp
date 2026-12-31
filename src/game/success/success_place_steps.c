@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -7,8 +8,6 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_Create(void *);
 
 #include "item_data.h"
 const s32 lbl_1_rodata_1A160[2] = { 0x104B, 0 };
@@ -44,14 +43,12 @@ static u32 s5A488[3] = {
     0x19325064, 0x19324B64, 0x19324664,
 };
 extern s16 *Layout_GetArea(s32, s32);
-extern void Pane_SetRectTransformed(void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 extern void *Memory_New(s32);
 
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetClipping(void *, s32);
 
 #pragma dont_inline on
 
@@ -96,8 +93,6 @@ extern void Screen_AttachNode(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -137,8 +132,6 @@ void *Memory_New(s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
@@ -192,11 +185,6 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
-#pragma cplusplus reset
-
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
@@ -213,7 +201,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Button_Create(void);
 extern void Button_SetPicture(void *, void *, void *);
 extern void Math_ClearVec4(f32 *);

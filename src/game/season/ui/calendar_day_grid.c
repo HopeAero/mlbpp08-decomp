@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -81,7 +82,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void Screen_AttachNode(void *, void *);
@@ -115,7 +115,6 @@ typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 void Schedule_ClearGame(void *arg0, s32 arg1);
 #pragma cplusplus on
 class L62EB20_Obj {
@@ -159,7 +158,6 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 }
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -167,7 +165,6 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-void *Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
@@ -596,7 +593,6 @@ extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 #pragma cplusplus  on
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *Memory_New(int);
 }
 #pragma dont_inline on
@@ -1387,14 +1383,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * lbl_1_data_1557B0[34] = {
     0, 0, (void *)CalendarDayGrid_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

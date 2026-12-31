@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
@@ -51,7 +52,6 @@ struct Obj5BFB3C_Inner {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Pane_SetX(void *, f32);
 extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls5B9 {
@@ -76,7 +76,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-extern void Pane_Create(void *);
 extern void *memset(void *, int, u32);
 
 extern __declspec(section ".data") u32 gTeamNews;
@@ -156,10 +155,6 @@ extern void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -306,7 +301,6 @@ void *PassingPicture_Create(u8 *arg0) {
     return arg0;
 }
 
-extern void Pane_Destroy(void *, int);
 s32 PassingPicture_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         Pane_Destroy((void *)arg0, 0);
@@ -356,8 +350,6 @@ void PassingPicture_StepIdle(void) {}
 
 extern void *lbl_1_data_14FAD0[3];
 #pragma cplusplus on
-extern "C" void Pane_AddX(void *, f32);
-extern "C" f32 Pane_GetX(void *);
 #pragma cplusplus on
 extern "C" void PassingPicture_StepMove(u8 *arg0) {
     s32 next;
@@ -374,7 +366,6 @@ extern "C" void PassingPicture_StepMove(u8 *arg0) {
     }
 }
 
-extern "C" s32 Layout_GetWidth(void);
 #pragma fp_contract off
 const f32 lbl_1_rodata_3CAB4[1] = { 0.5f };
 extern "C" void PassingPicture_SetPicture(u8 *arg0, f32 arg1, Obj5BFB3C_Inner *arg2) {
@@ -524,17 +515,12 @@ extern "C" void *TradeReportList_Destroy(void *self, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_TryCast(void);
 extern void Node_SetVisible(void);
 extern void Pane_Update(void);
 extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
-extern void Pane_GetLocalRect(void);
 
 void *lbl_1_data_14FAB8[3] = { 0, (void *)-1, (void *)PassingPicture_StepIdle };
 

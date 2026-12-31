@@ -1,5 +1,6 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -11,13 +12,10 @@ extern void SurfBuilder_AddFromFile(void *, void *, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern void *Memory_New(u32);
-extern void *Pane_Create(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void Screen_AttachNode(void *, s32);
 extern s16 *Layout_GetPlace(s32, s32);
-extern f32 Pane_GetWorldX(void *);
-extern f32 Pane_GetWorldY(void *);
 #pragma cplusplus on
 class VObj408E18 {
 public:
@@ -85,7 +83,6 @@ struct Obj408EA8 {
 #pragma cplusplus reset
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void Life_SetSchool(void);
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void LifeInputPanel_Update(void *);
 extern void LifeInputPanel_Release(void *);
@@ -105,11 +102,9 @@ typedef struct {
     u8 unkA[6];
 } Data60AB0;
 
-extern s32 Pane_SetPosXY(void*);
 
 extern const Data60AB0 lbl_1_rodata_292C0[];
 void *LifeText_GetName(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 void *SurfBuilder_Create(s32);
 void *FileData_GetAddress(s32, s32);
 extern void Task_Start(void *, void *, s32);
@@ -261,14 +256,9 @@ extern "C" void fn_1_4093F0(void *arg0);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 const Data60AB0 lbl_1_rodata_292C0[12] = {

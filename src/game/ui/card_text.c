@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -34,7 +35,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_141F80[];
@@ -646,8 +646,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 const s32 letterGaps_4EE88C[288] = {

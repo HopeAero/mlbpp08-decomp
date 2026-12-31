@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 
 #pragma cplusplus on
@@ -79,7 +80,6 @@ typedef struct UnkBits_1_FD0 {
 
 extern void *Memory_New(u32);
 extern u32 lbl_1_data_140894[3];
-extern void Pane_Create(void *);
 typedef struct Unk4D8724 {
     u32 unk0;
     u32 unk4;
@@ -107,7 +107,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-void Pane_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -122,9 +121,7 @@ void Pane_Destroy(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Pane_SetRoot(void*);
 
-extern s32 Pane_SetPosXY(void*);
 
 extern s32 Pane_SetPos(void*);
 
@@ -177,7 +174,6 @@ extern "C" {
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -308,7 +304,6 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Create(void *);
 extern "C" void Picture_Create(void *);
 
 #pragma cplusplus reset
@@ -316,8 +311,6 @@ extern "C" void Picture_Create(void *);
 #pragma cplusplus on
 
 extern "C" void Math_ClearRect(void *);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Math_CopyVec4(void *, void *);
 
@@ -463,7 +456,6 @@ extern "C" extern u8 lbl_1_data_140858[];
 extern "C" extern u8 lbl_1_data_140864[];
 extern "C" extern u8 lbl_1_data_13F1F4[12];
 extern "C" extern u8 lbl_1_data_13F1E8[12];
-extern "C" void Pane_Create(void *);
 class Thing4D6674 { public: virtual ~Thing4D6674(); };
 /* list of things in linked blocks of 64 */
 #define LIST_4D6674(NAME, T, VT, BLOCKVT, OUTERVT) \
@@ -647,7 +639,6 @@ LIST_4D6D0C(Lines4D6D0C, lbl_1_data_140888, lbl_1_data_140894)
 LIST_4D6D0C(Marks4D6D0C, lbl_1_data_13F2F0, lbl_1_data_13F2FC)
 LIST_4D6D0C(Values4D6D0C, lbl_1_data_13F2D8, lbl_1_data_13F2E4)
 struct Setup4D6D0C { u8 points; u8 lines; f32 x4; f32 x8; Marks4D6D0C a; Values4D6D0C b; s32 rest[9]; ~Setup4D6D0C() {} };
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 #pragma inline_max_size(256)
@@ -1257,14 +1248,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *lbl_1_data_14E00C[];
 #pragma cplusplus on
 class V5A8A04 {
@@ -37,7 +38,6 @@ extern int Memory_Delete(void *);
 extern void *Memory_NewInHeap(s32, s32);
 extern void *Memory_New(u32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetScaleXY(void *, f32, f32);
 void *SpeechBalloon_Create(void *);
 #pragma cplusplus on
 struct VObj5A6F90 {
@@ -165,10 +165,6 @@ public:
     virtual void show(s32 on);
 };
 extern "C" {
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_AddPos(void *, void *);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
 extern VecBase_5A7490 lbl_1_bss_1ED40;
 extern Vec_5A7490 lbl_1_bss_1ED50[3];
 extern void *lbl_1_data_14E000[];
@@ -519,8 +515,6 @@ extern "C" void OfficeBalloon_Update(Obj5A79F8 *arg0) {
 #pragma cplusplus on
 #pragma ppc_iro_level 1
 extern "C" {
-void Pane_AddScaleXY(void *, f32, f32);
-f32 Pane_GetScaleX(void *);
 }
 /* the cards grow one after another; each one shrinks again when it is full size */
 extern "C" void OfficeBalloon_StepZoom(Panel_5A7490 *self) {
@@ -709,13 +703,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const f32 lbl_1_rodata_3C5D0[8] = { 0.3f, 0.05f, 4.0f, 2.0f, 6.0f, 2.5f, 8.0f, 3.0f };
 void *lbl_1_data_14DF94[9] = {
     0, (void *)0xffffffff, (void *)OfficeBalloon_StepRest, 0, (void *)0xffffffff, (void *)OfficeBalloon_StepZoom, 0, (void *)0xffffffff,

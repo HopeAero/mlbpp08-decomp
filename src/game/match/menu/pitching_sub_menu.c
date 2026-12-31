@@ -1,5 +1,6 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 class VObj255F8Cv {
@@ -14,7 +15,6 @@ s32 LineupPick_IsActive(void *);
 s32 LineupPick_GetColumn(void *);
 void FielderMenu_RefreshCards(void *);
 void *LineupColumn_GetPlate(void *, s32);
-void Pane_SetClipping(void *, s32);
 s32 LineupPick_GetIndex(void *);
 void LineupPick_Set(void *, s32, s32);
 void LineupPick_Clear(void *);
@@ -118,8 +118,6 @@ extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 }
 #pragma cplusplus on
 
@@ -136,7 +134,6 @@ extern "C" void ListCursor_DisableEntry(void *, s32);
 
 #pragma cplusplus reset
 
-void Pane_SetY(void *, f32);
 void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 
@@ -144,7 +141,6 @@ void ListCursor_SetIndex(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
-extern "C" void Pane_GetWorldPos(void *, void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma dont_inline on
 extern "C" void Math_ClearVec4(void *p);
@@ -264,7 +260,6 @@ extern "C" {
 void *fn_1_10D1C(void *);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void ScrollBar_SetPos(void *, f32, f32);
-void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
 void *LineupColumn_New(void *, void *, s32, u8);
 void *LineupColumn_GetSecondPicture(void *);
@@ -274,7 +269,6 @@ void PlayerPlate_SetForm(void *, s32);
 s16 PlayerPlate_GetWidth(void);
 void *FormIcon_New(void *, void *);
 void *WarmUpGauge_New(void *);
-void Pane_SetX(void *, f32);
 void *PlayerRow_New(void *, void *, s32, s32);
 void *SurfBuilder_Create(s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
@@ -547,7 +541,6 @@ extern "C" u8 Match_GetRowMark(void *arg0, u16 arg1);
 extern "C" u8 MatchSub_GetRelieverGroupACount(void);
 extern "C" u8 MatchSub_GetRelieverGroupBCount(void);
 extern "C" u8 Player_GetThrowingHand(void *arg0);
-extern "C" void Pane_AddY(void *, f32);
 struct Player25580C { u8 pad0[0xC]; void *face; u16 *form; };
 struct Screen25580C {
     u8 pad0[0x2B34];
@@ -698,10 +691,8 @@ extern "C" void PitchingSubMenu_FillLists(u8 *self_) {
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset
 
-extern "C" void *Pane_GetPos(void *);
 extern "C" void Pane_SetPos(void *, f32 *);
 extern "C" void Math_CopyPoint(f32 *, void *);
-extern "C" void Pane_AddY(void *, f32);
 extern "C" s16 PlayerPlate_GetHeight(void);
 #pragma cplusplus on
 /* Shows or hides the two reliever group headers and positions the second header below the first group. */
@@ -735,7 +726,6 @@ extern "C" void PitchingSubMenu_PlaceGroupHeaders(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void Pane_SetY(void *, f32);
 #pragma use_lmw_stmw on
 extern "C" VObj255F8Cv *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);

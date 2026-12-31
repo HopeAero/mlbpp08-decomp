@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 static s32 lbl_1_data_14CCC8[2] = {0x4000043C, 0x40000484};
 static s32 lbl_1_data_14CCD0[2] = {0x400005A4, 0x400005EC};
@@ -168,7 +169,6 @@ extern void SeasonSpinEffect_StepHold(void *arg0);
 extern void SeasonSpinEffect_StepFadeOut(void *arg0);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
-extern void Pane_TryCast(void);
 extern void Pane_Update(void);
 void *lbl_1_data_14CCE8[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepIdle };
 void *lbl_1_data_14CCF4[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepHold };
@@ -179,10 +179,6 @@ void *lbl_1_data_14CD18[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_S
 #pragma cplusplus on
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void fn_1_593B18(void *arg0);
 extern "C" void SeasonSpinEffect_Update(struct Ptmf593B1C *arg0);
 extern "C" void SeasonSpinEffect_StartAnimation(void *arg0);
@@ -473,7 +469,6 @@ struct V593B5C { virtual void vf08(); virtual void vf0C(f32); virtual void vf10(
 extern "C" f32 TimedValue_GetCurrentValue(void *);
 extern "C" void *SeasonAnimatedPicture_GetPicture(void *);
 extern "C" void Pane_SetRotX(void *, f32);
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
 extern "C" void *lbl_1_data_14CCF4[];
 
 extern "C" void SeasonSpinEffect_StepIdle(void) {
@@ -571,5 +566,3 @@ extern "C" void SeasonSpinEffect_PlaceSelectedArtwork(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void SeasonAnimatedPicture_IsPlaying(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_EndClip(void);

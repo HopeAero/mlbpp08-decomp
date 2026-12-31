@@ -1,5 +1,6 @@
 /* Functions from 0x005BB9C8 to 0x005BE6D0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
@@ -22,7 +23,6 @@ extern u8 *TeamRanking_GetRow(u8 *, s32, s32);
 extern u8 TeamRanking_GetLeagueIndex(void *, void *);
 extern u8 TeamRanking_GetLastPlace();
 extern u8 TeamRanking_GetPlace(u8 *, s32, s32);
-extern void Pane_SetX(void *, f32);
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 extern void Memory_DeleteArray(void *);
@@ -43,7 +43,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-extern void Pane_Create(void *);
 extern void Math_ClearVec4(void *);
 extern u32 League_GetTeamCount(void);
 extern void *Memory_NewArray(u32);
@@ -135,7 +134,6 @@ class VObj5BBA30 {
 public:
     virtual void vf08(int);
 };
-extern "C" void Pane_Destroy(void *, int);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -1482,14 +1480,9 @@ extern void fn_1_5B3C60(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const u32 gTeamRankingFilters[18] = { 3, 3, 3, 3, 3, 4, 4, 4, 4, 3, 4, 3, 3, 3, 5, 6, 7, 8 };
 const u32 gTeamRankingKeys[18] = { 8, 9, 10, 11, 12, 15, 16, 17, 18, 25, 26, 27, 28, 29, 25, 25, 26, 26 };
 void * const gTeamNeedKeys[14] = {

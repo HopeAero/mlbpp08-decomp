@@ -262,10 +262,6 @@ s32 Practice_IsFielding(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 void Camera_SetClearsDepth(void *, s32);
 
 #pragma scheduling reset

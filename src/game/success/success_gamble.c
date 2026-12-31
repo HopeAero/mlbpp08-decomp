@@ -1,5 +1,6 @@
 /* Functions from 0x0020D50C to 0x0020F2C4 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Picture_SetAlpha(void *, s32);
 typedef void (*VF214AF8)(void *, int);
@@ -14,10 +15,8 @@ extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
 extern void *Picture_AddEmpty(void *);
 extern u8 gSuccessBoostTable[];
-extern void Pane_SetPosXY(void *, f32, f32);
 extern s16 gSuccessBoostCosts[];
 extern void Sound_Post(int);
-extern void Pane_Create(void *);
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
 typedef struct Obj20E510 {
     u8 pad0[0x104];
@@ -54,7 +53,6 @@ extern void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, 
 extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 extern void *AbilityPlate_New(void *);
 extern void fn_1_1F044C(void *, s32, void *);
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern s32 SuccessGamble_UpdateWheel(void *);
 extern s32 Rand_Range(s32);
 #pragma cplusplus on
@@ -116,7 +114,6 @@ extern void Screen_AttachNode(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 
 #pragma dont_inline reset
 
@@ -165,7 +162,6 @@ extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
@@ -423,9 +419,6 @@ void *AbilityPlate_New(void *);
 void Screen_AttachNode(void *, s32);
 int SurfBuilder_Create(int);
 s32 SurfBuilder_Build(s32, s32);
-void Pane_SetScaleXY(void *, f32, f32);
-void Pane_SetRoot(void *, int);
-void Pane_Create(void *);
 void Picture_Load(void *, s32, u32);
 void *Memory_New(s32);
 }
@@ -619,7 +612,6 @@ extern "C" s32 SuccessGamble_DrawName(u8 *p, s32 alt, s32 slot, s32 id, s32 a7, 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Draws the plate of a special ability on the board or on the wheel. */
 extern "C" void SuccessGamble_DrawPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 flag;

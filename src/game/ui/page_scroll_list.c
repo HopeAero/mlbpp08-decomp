@@ -1,5 +1,6 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void **ScrollNodeListIter_Deref(void *);
@@ -9,7 +10,6 @@ extern int ScrollNodeListIter_NotEqual(void *, void *);
 extern void Memory_Delete(void *);
 
 extern void Pane_SetPos(void *, void *);
-extern void *Pane_GetRect();
 
 void *ScrollListBase_GetIndex(void *arg0);
 extern s32 ListCursor_GetCount(void *);
@@ -993,7 +993,6 @@ extern int ScrollNodeList_IsEmpty(void *);
 void *ScrollNodeList_GetAt(void *, s32);
 void *ScrollListBase_GetClipNode(void *arg0);
 void *ScrollListBase_GetContentNode(void *arg0);
-void *Pane_GetRect();
 /* Calculates and enables the clipping rectangle from the first row and visible line count. */
 void ScrollListBase_InitClip(u8 *self, s32 flag);
 #pragma fp_contract reset

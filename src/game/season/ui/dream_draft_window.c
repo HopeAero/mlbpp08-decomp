@@ -1,5 +1,6 @@
 /* Functions from 0x00570D4C to 0x005713B0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class Vt570318 {
 public:
@@ -19,7 +20,6 @@ public:
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void Memory_Delete(void *);
 void *Memory_New(u32);
@@ -269,7 +269,6 @@ struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
@@ -286,7 +285,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 
@@ -304,7 +302,6 @@ void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -417,7 +414,6 @@ extern "C" void Panel_PlacePieces(void *);
 extern "C" void Vec_Divide(void *, void *, f32);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void Pane_AddPosXY(void *, f32, f32);
 extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern "C" void *SeasonTeamCell_New(void *, s32, s32);
@@ -520,8 +516,6 @@ extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

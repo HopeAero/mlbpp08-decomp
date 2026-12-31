@@ -1,5 +1,6 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
@@ -32,12 +33,10 @@ struct VObj55498 {
 #pragma cplusplus reset
 
 extern void* lbl_1_data_4CD0[16];
-void* Pane_Create(void*);
 void* Picture_Create(void*);
 void* Memory_New(s32);
 void Screen_AttachNode(void*, void*);
 void Picture_Destroy(void*, s32);
-void Pane_Destroy(void*, s32);
 void Memory_Delete(void*);
 s32 FileData_LoadPalette(s32, s32);
 void Picture_SetPalettes(void*, void*);
@@ -129,7 +128,6 @@ extern "C" void* TeamFlag_CreateOtherIn(void* arg0) {
     return p;
 }
 
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *TeamInitial_CreateIn(void *, s32);
 extern "C" void *TeamLogo_CreateOtherIn(void *);
@@ -360,14 +358,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * lbl_1_data_4CD0[16] = {
     0, 0, (void *)TeamFlag_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

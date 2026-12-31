@@ -1,5 +1,6 @@
 /* Functions from 0x005B8698 to 0x005B9710 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct { s32 a, b, c; } Words3;
 
@@ -40,7 +41,6 @@ void Pane_Draw(void *);
 extern "C" void *Node_AddChild(void *);
 extern "C" void *SeasonTeamWordmark_New(void *, s32, s32);
 extern "C" void *SeasonTeamLogo_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Node_SetAlphaTree(void *, f32);
 extern "C" void *Fader_Create(void *);
 extern "C" void *Slide_Create(void *);
@@ -182,13 +182,8 @@ extern void DriftingTeamMark_Destroy(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const f32 lbl_1_rodata_3C860[2] = { 1.0f, 0.0f };
 void *lbl_1_data_14F628[3] = { 0, (void *)0xffffffff, (void *)DriftingTeamMark_StepNextMark };
 void *lbl_1_data_14F634[3] = { 0, (void *)0xffffffff, (void *)DriftingTeamMark_StepHold };

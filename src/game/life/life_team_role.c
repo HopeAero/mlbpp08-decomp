@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern s32 Season_IsWinter(void *arg0);
 extern u32 Roster_GetSlotPitcherRole(void *p);
@@ -89,7 +90,6 @@ extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 extern void *Memory_New(u32);
-extern void Pane_Create(void *);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
@@ -106,7 +106,6 @@ extern void Scene_Destroy(void *, s32);
 
 #pragma dont_inline reset
 
-void Pane_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -179,7 +178,6 @@ extern "C" {
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -915,7 +913,6 @@ void *LifeSaveCard_New(void *arg0, void *arg1) {
 }
 
 void *LifeSaveCard_Create(void *arg0) {
-    extern void Pane_Create(void *);
     extern void Picture_Create(void *);
     extern void TeamCellHolder_Init(void *, s32);
     extern u8 lbl_1_data_13ECE8[];
@@ -966,7 +963,6 @@ struct S4C5A1C {
 extern "C" {
 extern u8 lbl_1_data_13ECE8[];
 void TeamCellHolder_Destroy(void *, s32);
-void Pane_Destroy(void *, s32);
 }
 #define KILL(x) if (x) { delete x; x = 0; }
 extern "C" void *LifeSaveCard_Destroy(S4C5A1C *self, s32 arg1) {

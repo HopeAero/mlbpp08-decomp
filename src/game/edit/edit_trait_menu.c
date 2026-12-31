@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -42,7 +43,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern u8 fn_1_2B5940(void *);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern void *PlayerTable_GetById(u16);
@@ -51,8 +51,6 @@ extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateEnter(void *);
 extern u32 Player_GetVoiceKey(void *);
-extern f32 Pane_GetY(void *);
-extern f32 Pane_GetX(void *);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -135,7 +133,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -260,11 +257,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -394,8 +386,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot();
 
 #pragma dont_inline on
 
@@ -635,8 +625,6 @@ void HelpBox_SetText(void *, void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void *EditSession_Get(void);
@@ -1201,7 +1189,6 @@ s32 lbl_1_data_143650[9] = {0x40001C70,0x40001CB8,0x40001D00,0x40001D48,0x40001D
 s32 lbl_1_data_143674[1] = {0x40001F3C};
 extern u8 Player_GetMainPosition(void *);
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void fn_1_E5030(void *, s32, s32);
 extern void *AbilityPlate_New(void *);
 extern s32 Input_GetControllerType(s32);
@@ -1403,8 +1390,6 @@ void Traits_Assign(void *, void *);
 int Traits_Destroy(int, int);
 void CursorFrame_SetSize(void *, f32, f32);
 void *Text_GetAbilityHelp(s32, s32);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
 extern const u16 lbl_1_rodata_14CF4;
 }
 #define SELF_50518C ((Settings50518C *)self)
@@ -1586,7 +1571,6 @@ extern "C" {
 void Screen_Update(void *); void Sound_PlayEffect(void *, s32);
 void *EditSession_Get(void); void Player_Copy(void *, void *); 
 void *Traits_CopyFromPlayer(void *, void *);  
- void *Pane_SetPosXY(void *, f32, f32);
  void *fn_1_E4E08(void *); void PlayerSheet_ShowPlayer(void *, void *);
 s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32);
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -9,7 +10,6 @@ extern void *Season_GetCalendar();
 extern void Finance_SetMonthlyItem(void *, s32, s32, s32);
 extern void Finance_SetYearlyItem(void *, s32, s32, s32);
 extern void Memory_Delete(void *);
-extern void Pane_Destroy(void *, int);
 extern void *Memory_New(u32);
 #pragma optimize_for_size on
 
@@ -179,7 +179,6 @@ extern void Finance_StorePayrollForYear(void*, void*, s32);
 
 #pragma cplusplus reset
 extern u8 lbl_1_data_15F590[64];
-extern void Pane_Destroy(void *, int);
 extern u8 lbl_1_bss_1EC3C;
 extern void *gSeasonSettings;
 s32 Finance_CalcMatchPoints(s32, s32);

@@ -1,5 +1,6 @@
 /* Functions from 0x005ED1A8 to 0x005ED5CC of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -44,7 +45,6 @@ typedef struct Unk5ED1A8 {
     f32 f100, f104, f108, f10C;
     u8 f110;
 } Unk5ED1A8;
-extern void Pane_Create(void *);
 extern u32 lbl_1_data_153888[];
 extern void TimedValue_GetCurrentValue(void *);
 extern void TimedValue_GetProgress(void *);
@@ -52,7 +52,6 @@ extern u32 lbl_1_data_153838[][2];
 extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Pane_SetRotX(void *, f32);
 extern void Node_SetAlphaTree(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern void Picture_Load(void *, s32, s32);
@@ -164,7 +163,6 @@ extern void Screen_AttachNode(void *, void *);
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

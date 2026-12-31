@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -18,7 +19,6 @@ extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern s32 Match_IsHomeRunMode(void);
 #pragma cplusplus on
 struct V8B250Obj {
@@ -66,10 +66,8 @@ extern void PositionBadge_SetPosition(void *, void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
-void Pane_Create(void *);
 void Picture_Create(void *);
 extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
@@ -127,7 +125,6 @@ extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetAutoPos(void *, s32);
@@ -309,7 +306,6 @@ s32 *StepState_Destroy(s32 *arg0, s32 arg1) {
 extern void *lbl_1_data_9510[];
 void SlideGroup_Destroy(void *, s32);
 s32 *StepState_Destroy(s32 *, s32);
-void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }

@@ -1,5 +1,6 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class VObj22E214 {
 public:
@@ -52,14 +53,10 @@ Data60090 lbl_1_data_5FF38 = STEP(SeasonMessageWindow_StartSlide);
 Data60090 lbl_1_data_5FF44 = STEP(SeasonMessageWindow_UpdateSlide);
 Data60090 lbl_1_data_5FF50 = STEP(SeasonMessageWindow_StartSlide);
 void Pane_Draw(void *);
-void Pane_AddX(void *, f32);
-f32 Pane_GetX(void *);
-void Pane_SetX(void *, f32);
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
 extern "C" void SeasonMessageWindow_Build(void *);
 extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Pane_Create(void *);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *SeasonMessageWindow_New(void *arg0) {
     u8 *obj = (u8 *)Memory_NewInHeap(0x110, 1);
@@ -87,7 +84,6 @@ extern "C" void *SeasonMessageWindow_New(void *arg0) {
 extern "C" void *Node_AddChild(void);
 extern "C" void *Window_New(void *);
 extern "C" void Window_AddText(void *, s32, u32, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 Match_IsLifeMode(void);
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 extern "C" void SeasonMessageWindow_Build(void *arg0) {
@@ -326,7 +322,6 @@ struct Obj22B4A8 {
 };
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void *SeasonMessageWindow_Destroy(Obj22B4A8 *self, s32 flags) {
     if (self != 0) {
         s32 off;
@@ -390,13 +385,8 @@ extern "C" void Node_SetVisible(void);
 extern "C" void Node_Update(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 const s32 lbl_1_rodata_1AC80[6] = { 0, 1, 2, 4, 5, 0 };
 void *lbl_1_data_5FF5C[33] = {
     0, 0, (void *)SeasonMessageWindow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonMessageWindow_Draw, (void *)Pane_Update,

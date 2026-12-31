@@ -1,12 +1,11 @@
 /* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VDelF7B88 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void Memory_Delete();
-extern void Pane_Create(void *);
-extern void *Pane_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void PlayerNumberList_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
@@ -76,8 +75,6 @@ extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void LineupMenu_SetCardVisible(u8 *arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus on
@@ -403,9 +400,6 @@ extern "C" void *ScrollBar_Add(void *, s32, s32, s32, f32, s32, s32, s32, s32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" s8 *Text_GetLanguage(void);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" u8 lbl_1_bss_82A8[];
 extern "C" u8 lbl_1_bss_82B8[];
@@ -521,7 +515,6 @@ extern "C" s32 Match_GetSide(s32);
 extern "C" u8 Match_GetRowForm(s32, void *);
 extern "C" F8318Obj *PlayerRow_GetPlate(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void Pane_GetWorldPos(f32 *, void *);
 extern "C" void Math_CopyVec4_F118(f32 *, f32 *);
 extern "C" int PitcherPick_IsActive(void *);
 extern "C" int PitcherPick_GetIndex(int *);
@@ -636,7 +629,6 @@ extern "C" void PitcherMenu_RefreshCards(F77F4Obj *arg0) {
 #pragma cplusplus on
 s32 lbl_1_data_18D40 = 0x400492c4;
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *obj, f32 x, f32 y);
 extern "C" void PlayerRow_SetRolePictureFromFile(void *, s32, s32);
 extern "C" s16 PlayerPlate_GetHeight();
 extern "C" void *LineupMenu_GetButtonPicture(s32);
@@ -1123,7 +1115,6 @@ extern "C" void PitcherMenu_ScrollToTop(void *p, s32 arg1) {
     }
 }
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Advances the bullpen scroll animation and keeps the picked-pitcher frame aligned. */
 extern "C" void PitcherMenu_UpdateScroll(void *arg0) {
     struct SubF95C4 {

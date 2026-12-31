@@ -1,5 +1,6 @@
 /* Functions from 0x00694114 to 0x00694E90 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 typedef struct D8008_Node {
@@ -21,7 +22,6 @@ void *OfficeCalendarActionMap_RemoveAll(void *arg0);
 void Math_ClearVec4(f32 *);
 void Layout_LoadPoint(void *, s32, s32);
 extern void Memory_Delete(void *);
-extern void Pane_Destroy(void *, int);
 extern u32 lbl_1_data_15F304;
 extern s32 Pane_SetPos(void *);
 void OfficeCalendarActionIcons_RefreshArtwork(u8 *arg0);
@@ -47,7 +47,6 @@ extern void *Memory_New(u32);
 void OfficeCalendarActionMap_DestroySubtree(D8008_Tree *tree, D8008_Node *node);
 void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2);
 s32 OfficeDivisionStandings_Build(u8 *, void *);
-void *Pane_Create(void *);
 extern void *OfficeCalendarActionIcons_Init(u8 *, void *);
 int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 #pragma optimize_for_size on
@@ -104,16 +103,10 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset

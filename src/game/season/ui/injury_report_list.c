@@ -1,10 +1,10 @@
 /* Functions from 0x00573DD0 to 0x0057511C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Memory_Delete(void *);
 
 extern void SeasonHelpArrows_Create(void *);
 extern void SeasonHelpArrows_Destroy(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *StretchBar_New(void *);
 extern void StretchBar_SetAxis(void *, s32);
 extern void StretchBar_LoadPictures(void *, s32, s32, s32, s32);
@@ -163,14 +163,9 @@ extern "C" void SeasonHelpArrows_InitCount(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 s32 lbl_1_data_14A9B0[4] = { 0x400021e4, 0x4000222c, 0x40002274, 0 };
 void *lbl_1_data_14A9C0[22] = {
     0, 0, (void *)StandingsHelpPrompt_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

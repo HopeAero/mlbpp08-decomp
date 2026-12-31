@@ -1,7 +1,7 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
@@ -17,7 +17,6 @@ struct Obj3B2E20 {
 extern void *lbl_1_data_12D218[];
 extern void Vec_Add(void *, void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_Destroy(void *, int);
 extern void *Screen_CreatePanel(void *, s32);
 
 extern s32 Pane_SetPos();
@@ -31,7 +30,6 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
 class Obj3A09 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
@@ -55,7 +53,6 @@ extern void Memory_Delete(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -456,7 +453,6 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -539,7 +535,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -692,14 +687,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 
 extern void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2);
 extern void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2);
@@ -931,7 +921,6 @@ void LeagueTeamCards_BuildCards(u8 *arg0);
 #pragma optimize_for_size on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *obj, s32 flag);
 #pragma optimize_for_size off
 #pragma dont_inline off
 #pragma optimize_for_size reset

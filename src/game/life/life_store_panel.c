@@ -1,5 +1,6 @@
 /* Functions from 0x00460B18 to 0x00462A08 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -43,9 +44,6 @@ extern void InsertPanel_Update(void);
 extern s32 LifeText_GetName(s32, s32);
 extern void LifeItemEntry_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern f32 Pane_GetY(void *);
-extern void Pane_AddY(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void LifeStorePanel_ShowCells(void *);
 extern void LifeStorePanel_ShowName(void *);
 extern void *ListCursor_GetLastVisibleRow(void *);
@@ -57,7 +55,6 @@ extern void Task_Start(void *, void *, s32);
 extern void *Memory_New(u32);
 extern void *TalkPanel_GetContent(void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 extern "C" void LifeItemEntry_Copy(void *, s32);
 #pragma cplusplus reset
@@ -88,14 +85,11 @@ extern s32 LifeStoreItemList_FindEntry(void *arg0, u32 arg1);
 extern void CursorFrameHolder_Init(void *, int);
 extern void ListCursor_Create(void *);
 
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, int);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -296,7 +290,6 @@ void YesNoWindowHolder_Destroy();
 s32 EventPanel_Destroy(s32 arg0, int arg1);
 void *LifeStoreItemList_Destroy(void *arg0, int arg1);
 void ListCursor_Destroy(void *, s32);
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, int);
 void Memory_Delete(void *);
 void __destroy_arr(void *, void *, s32, s32);
@@ -536,7 +529,7 @@ void ComposedPictureHolder_Set(void *, void *); void *ComposedPictureHolder_Get(
 void NumberTextHolder_Set(void *, void *); void *NumberTextHolder_Access(void *); void NumberText_SetAlign(void *, s32); void NumberText_SetSymbol(void *, s32);
 void *Life_GetHouse(void); s32 LifeHouse_GetStorageSize(void *); void NumberText_SetValue(void *, s32, s32, s32); s32 Life_CountHomeItems(void);
 void *Label_Add(void *, s32, u16); u16 *Life_GetHomeItem(s32); void fn_1_71920(void *, void *); void Math_ClearRect(void *);
-void Pane_SetRectTransformed(void *, s32); void Pane_SetRect(void *, void *); void Pane_SetClipping(void *, s32);
+ void Pane_SetRect(void *, void *); 
 void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, s32); void ListCursor_SetColumns(void *, s32); void ListCursor_SetVisibleColumns(void *, s32);
 void ListCursor_SetVisibleRows(void *, s32); void ListCursor_SetScrollByLine(void *, s32); s32 ListCursor_GetVisibleRows(void *); void *ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); void ScrollBar_SetPos(void *, f32, f32);
@@ -1084,7 +1077,7 @@ extern void ComposedPictureHolder_Destroy(void *, int);
 extern "C" {
 u8 (LifeSeason_GetTeamMood)(void *arg0);
 void *SurfBuilder_Create(s32); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
-void Pane_SetRoot(void *, int); void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); void Pane_SetPosXY(void *, f32, f32);
+ void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); 
 #pragma fp_contract off
 extern void fn_1_457928(void);
 extern void UpdateTask_End_4B1C(void);

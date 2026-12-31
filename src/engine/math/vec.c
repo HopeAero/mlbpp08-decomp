@@ -1,12 +1,12 @@
 /* Functions from 0x800628BC to 0x800631F8. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 void Node_Detach(void *);
 extern void *Memory_New(s32);
 extern void UpdateTask_Create(void *);
 extern void Scene_Init(void *, void *);
 extern void Camera_Create(void *);
-extern void Pane_Create(void *);
 extern void Quad_Create(void *);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
@@ -162,11 +162,8 @@ extern "C" void Node_Attach(void *, void *);
 extern "C" void Camera_SetClearsColor(void *, s32);
 extern "C" void Color_SetFromInts(void *, s32, s32, s32, s32);
 extern "C" void Camera_SetClearColor(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void Picture_SetLinearFilter(void *, s32);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void Quad_SetRect(void *, Vec4_80062D24 *);
 extern "C" void Quad_SetCornerColor(void *, s32, Vec4_80062D24 *);
 extern "C" u8 lbl_8020A13C[], lbl_8020A25C[], lbl_8020A214[], lbl_8020A2A4[], lbl_8020A2EC[];
@@ -275,7 +272,6 @@ void OpeningScreen_SetVisible(void *arg0, s32 arg1) {
     }
 }
 
-extern void Pane_Destroy(void *, s32);
 extern void Quad_Destroy(void *, s32);
 extern void UpdateTask_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);

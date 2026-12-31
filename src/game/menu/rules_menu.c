@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
 extern int Screen_SetState(void *, s32);
 extern void MainSavePort_StartWrite();
@@ -19,7 +20,6 @@ public:
     virtual void vf18(void *); virtual s32 vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C();
 };
-extern "C" f32 Pane_GetY(void *);
 extern "C" s32 ListCursor_GetFirstRow(void *);
 #pragma cplusplus reset
 
@@ -68,7 +68,6 @@ static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern void Node_SetAlpha(void *, f32);
-extern s32 Pane_SetPosXY(void *);
 extern s32 Input_GetControllerType(s32);
 extern s32 Match_IsExhibitionMode(void);
 extern void *Memory_New(u32);
@@ -367,8 +366,6 @@ void *fn_1_755F3C(void *arg0) {
 extern "C" {
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
-extern void *Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void *Picture_Create(void);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -661,7 +658,6 @@ extern "C" void *fn_1_7565D0(void *arg0, s32 arg1) {
     extern void Slide_Destroy(void *, s32);
     extern void ListCursor_Destroy(void *, s32);
     extern void MenuScreen_Destroy(void *, s32);
-    extern void Pane_Destroy(void *, s32);
     extern void Picture_Destroy(void *, s32);
     extern void __destroy_arr(void *, void *, s32, s32);
     s32 off;
@@ -1036,12 +1032,8 @@ extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetRectTransformed(void *, s32);
 extern s16 *Layout_GetArea(s32, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void Pane_SetTreeRect(void *, void *);
 extern void *SurfBuilder_Create(u32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);

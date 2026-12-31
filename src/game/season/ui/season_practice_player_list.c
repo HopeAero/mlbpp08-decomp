@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -48,14 +49,9 @@ extern int SeasonPracticeCamera_Destroy(int arg0, int arg1);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_161AF0[3] = { 0, 0, (void *)SeasonPracticePickList_Destroy };
@@ -210,7 +206,6 @@ void SeasonPracticePickList_End(void *, void *);
 extern void SeasonPracticeEntryList_MoveNext(void *);
 extern void SeasonPracticeEntryList_GetEnd(void *, void *);
 extern s32 SeasonPracticeEntryList_AreDifferent(void *, void *);
-extern void Pane_SetRoot(void *, int);
 extern void *Picture_AddEmpty(void *);
 extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);

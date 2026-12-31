@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -116,10 +117,8 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern s32 Node_SetDrawPassTree(void *, int);
 
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetPos(void *, void *);
 extern void Picture_Load(void *, s32, s32);
@@ -781,14 +780,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_153EB8[34] = {
     0, 0, (void *)GameScoreLine_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

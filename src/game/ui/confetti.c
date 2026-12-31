@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern double sin(double);
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
@@ -144,7 +145,6 @@ extern void *lbl_1_data_197F0[];
 extern void *lbl_1_data_1980C[];
 extern void *lbl_1_data_19818[];
 extern void *lbl_1_data_19824[];
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
 class SeqOwner { public: u8 pad0; };
@@ -184,7 +184,6 @@ extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void *Memory_NewInHeap(s32, s32);
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
-extern void Pane_Destroy(void*, int);
 extern void* Task_Start(void*, void*, s32);
 
 #pragma cplusplus on
@@ -551,7 +550,6 @@ inline void Paper_1006F4::renew(PieceIter_1006F4 it) {
 extern "C" {
 void Node3D_Destroy(void *, s32);
 void Camera_Destroy(void *, int);
-void Pane_Destroy(void *, int);
 void UpdateTask_Destroy(void *, int);
 }
 struct Deleted_1002F4 { virtual void vf08(s32); };

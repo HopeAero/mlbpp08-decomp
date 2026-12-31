@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 typedef struct S578Pt { s32 a, b; } S578Pt;
@@ -18,12 +19,10 @@ extern void Sound_PlayEffect(void *, s32);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *IconHolder_Access(void *);
-extern void Pane_AddPos(void *, void *);
 extern void ButtonPicture_SetButton(void *, void *, void *);
 extern void PageArrows_InitCount(void *, s32);
 extern const u32 lbl_1_rodata_3A598[][2];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 struct VObj575 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
@@ -420,7 +419,6 @@ extern "C" void *ButtonPicture_New(void *);
 extern "C" void IconHolder_Set(void *, void *);
 extern "C" u32 Input_GetControllerType(s32);
 extern "C" s32 Input_IsWiiRemote(s32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void PageArrows_SetIconX(void *, s32, s32);
 extern "C" const s32 lbl_1_rodata_3A5A8[];
 extern "C" void Screen_AttachNodeAt(void);
@@ -434,13 +432,8 @@ extern "C" void SeasonHelpArrows_InitCount(void *arg0, s32 arg1);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 const Tbl3A570 lbl_1_rodata_3A570 = { { 35, 49, 33, 6, 15, 7, 14, 28, 11, 3 } };
 const u32 lbl_1_rodata_3A598[2][2] = { { 4, 5 }, { 6, 7 } };
 const s32 lbl_1_rodata_3A5A8[8] = { -8, 8, -9, 9, -9, -1, -8, 8 };

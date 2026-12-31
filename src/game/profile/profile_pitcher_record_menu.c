@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static u32 cellTexts[9] = { 0x4010BF8C, 0x4010BFD4, 0x4010C01C, 0x4010C37C, 0x4010C2EC, 0x4010C334, 0x4010C49C, 0x4010C40C, 0x4010C454 };
 u32 cellFrames_144E1C[3] = { 0x400C1D7C, 0x400C1E80, 0x400C1F84 };
 u32 titleText_144E28 = 0x400005B0;
@@ -47,7 +48,6 @@ void fn_1_E4D1C(void *);
 void MenuScreen_Refresh(void *);
 void *ProfilePitcherRecordMenu_Create(void *);
 void MenuScreen_Create(void *);
-extern void Pane_Create(void *, void *);
 extern void *ProfileTable_GetSelectedRecord(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
@@ -56,7 +56,6 @@ void Picture_Destroy(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 s16 *Layout_GetPlace(s32, void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 
@@ -68,7 +67,6 @@ extern void MenuScreen_Build(void *);
 
 #pragma use_lmw_stmw reset
 
-extern void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -90,7 +88,6 @@ extern void Pane_Destroy(void *, s32);
 extern "C" {
 void Node_SetAlpha(void *, f32);
 f32 Node_GetAlpha(void *);
-void Pane_SetPosXY(void *, f32, f32);
 }
 
 #pragma fp_contract reset
@@ -573,16 +570,11 @@ struct Rect_520664 { f32 left, top, right, bottom; };
 extern "C" {
 void *Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
 void fn_1_71920(void *, void *);
 void TableSlide_SetPart(void *, void *, s32);
 void *StretchBar_New(void *);
 void ProfilePitcherRecordMenu_SetBar(void *, void *, s32, f32);
 void Math_ClearRect(void *);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
-void Pane_SetTreeRect(void *, void *);
-void Pane_SetClipping(void *, s32);
 void *TeamCell_Create(void *, s32, s32);
 void Picture_Load(void *, s32, u32);
 void *SurfBuilder_Create(s32);
@@ -590,7 +582,6 @@ void SurfBuilder_AddGroupAt(void *, s32, u32, s16, s16);
 void SurfBuilder_AddFromFileAt(void *, s32, u32, s16, s16);
 void *SurfBuilder_Build(void *, s32);
 void Picture_SetData(void *, void *);
-void Pane_ShowIfOnScreen(void *, f32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);

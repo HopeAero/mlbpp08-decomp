@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -101,7 +102,6 @@ typedef void (Obj63999C::*Obj63999CFn)();
 struct VCls621B58 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern u32 lbl_1_data_156E48[2];
 extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
@@ -143,7 +143,6 @@ extern L643_Rec *fn_1_6437C8(L643_Rec *);
 extern void CustomLeagueMenu_CopyTeamEntry(L643_Rec *__restrict, L643_Rec *__restrict);
 extern void CustomLeagueMenu_AssignTeamEntry(L643_Rec *__restrict, L643_Rec *__restrict);
 extern void CursorFrame_SetSizeKind(void *, s32);
-extern void *Pane_GetPos(void *);
 extern void CustomLeague_Confirm(void *);
 extern void *DraftProspectMenu_Create(void *);
 extern s32 *fn_1_643758(s32 *);
@@ -211,7 +210,6 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 }
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -2289,7 +2287,6 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void *Pane_GetPos(void *);
 /* Moves through the league grid and marks the chosen club. */
 extern "C" void CustomLeagueMenu_HandleTeamGrid(u8 *arg0) {
     s32 idx;
@@ -2370,7 +2367,6 @@ extern "C" void CustomLeagueMenu_HandleTeamSwapInput(u8 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-extern void *Pane_GetPos(void *);
 extern void CustomLeague_Confirm(void *);
 #pragma cplusplus on
 /* Applies the custom league and returns to setup when the player confirms. */

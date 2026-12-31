@@ -1,5 +1,6 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 extern "C" void fn_1_14348(void *);
@@ -48,8 +49,6 @@ void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
-void Pane_Create(void *);
-void Pane_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_134238[];
@@ -70,9 +69,7 @@ void Sound_PlayEffect(void *, s32);
 void Layout_LoadPoint(void *, s32, s32);
 void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-void *Pane_GetPos(void *);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -85,7 +82,6 @@ void LifeSkillMenu_MoveCursor(u8 *);
 void LifeSkillMenu_Accept(void *);
 void *LifeSkillMenu_Create(void *);
 void Screen_AttachNode(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 u8 Life_GetRankPoints(void);
 u8 *LifeSkillMenu_GetRankRow(u32 arg0);

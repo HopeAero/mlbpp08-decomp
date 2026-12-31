@@ -1,5 +1,6 @@
 /* Functions from 0x005B8698 to 0x005B9710 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct { s32 a, b, c; } Words3;
 
@@ -31,7 +32,6 @@ extern Words3 lbl_1_data_14F628;
 void *DriftingTeamMark_Create(void *);
 void *Memory_New(u32);
 void Screen_AttachNode(void *, void *);
-void Pane_Create(void *);
 void *ConditionPool_CreateBase(void *);
 void ConditionPool_InitBlock(void *);
 void *ConditionPool_DestroyBase(void *, int);
@@ -104,7 +104,6 @@ void *DriftingTeamMark_Create(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void *DriftingTeamMark_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Obj5B912C *obj;

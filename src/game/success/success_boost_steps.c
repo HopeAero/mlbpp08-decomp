@@ -198,10 +198,6 @@ extern void Sound_Post(int);
 
 extern u8 gSuccessBoostTable[];
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset

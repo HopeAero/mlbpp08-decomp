@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void * SuccessModel_Open(void *, s32, s32, void *);
 extern void * SuccessLooksEditor_Open(void *);
 extern void *SuccessDataMenu_Open(void *, void *);
@@ -38,7 +39,6 @@ static MethodConst sStateB2 = { 0, -1, (void (*)(void *))SuccessModel_EndLoading
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern s32 Player_GetFace();
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void UpdateTask_Create(void *);
 typedef struct { char pad[0x6500]; int arr[3]; int idx; } Fn1D2270S;
 extern void SurfBuilder_AddGroup(void *, s32, s32);
@@ -65,15 +65,12 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern void SuccessWindow_Destroy(void *, int);
 extern s32 gSuccessPhase;
-extern void Pane_SetRoot();
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern u32 SuccessEndMenu_Slide(void *, int);
 
 extern u8 *gMatch;
 extern void Memory_Delete(void *);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
-extern void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 void* SuccessEndMenu_Get(void);
 
@@ -1353,8 +1350,6 @@ extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 extern void *lbl_1_data_48CC8[];
-extern f32 Pane_GetWorldX(void *);
-extern f32 Pane_GetWorldY(void *);
 /* Makes a picture that changes between two pictures of a file. */
 void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 x, f32 y, s32 arg8) {
     UpdateTask_Create(arg0);

@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
 #pragma cplusplus reset
@@ -150,7 +151,6 @@ static inline void S115E10_call(S115E10 *p) {
 extern __declspec(section ".data") u32 lbl_1_bss_8310;
 
 extern void Memory_Delete(void*);
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -193,7 +193,6 @@ typedef struct SeqHost14D4A0 {
 class VObj108C00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void Pane_Destroy(void*, int);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -219,7 +218,6 @@ extern void Pane_Destroy(void*, int);
 #pragma scheduling on
 
 #pragma scheduling off
-extern void Pane_Destroy(void*, int);
 
 #pragma scheduling on
 
@@ -311,7 +309,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, int);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -344,7 +341,6 @@ extern void Pane_Destroy(void *, int);
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -1200,10 +1196,7 @@ static V3_11AA64 s_14D270_step0 = STEP(CharacterView_WaitMotion), s_14D270_step1
 static V3_11AA64 s_14D270_step3 = STEP(CharacterView_UpdateFlyingBat), s_14D270_step4 = STEP(CharacterView_WaitThrowMotion), s_14D270_step5 = STEP(fn_1_14DE24);
 #pragma explicit_zero_data reset
 extern "C" u8 *gGraphics;
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Pane_SetRect(void *, f32 *);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void Camera_SetOffsetPoint(void *, f32 *);
 /* Fits the scene to its frame on screen: clips to it and moves the camera so the character stays in its middle. */
 extern "C" void CharacterView_FitFrame(void *arg0) {

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -45,7 +46,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-extern void *Pane_Create(void *);
 extern void Picture_SetAutoPos(void *, s32);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
@@ -68,7 +68,6 @@ class VCls4E9A00 { public:
     virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
 };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
@@ -109,7 +108,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *Picture_Create(void *);
@@ -159,17 +157,9 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_AddX(void *, f32);
-#pragma cplusplus on
-extern "C" void Pane_AddX(void *, f32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Pane_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -242,11 +232,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -420,7 +405,6 @@ void *AlbumCard_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void *lbl_1_data_141D88[];
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 extern "C" void *AlbumCard_Destroy(void *arg0, s32 arg1) {
     struct Obj4E9C0C { virtual void vf08(s32) = 0; };
@@ -574,7 +558,6 @@ extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 extern "C" void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void Node_SetAlphaTree(void *, f32);
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
 extern "C" void Picture_SetData(void *, s32);
 extern "C" void CardText_SetRoot(void *, s32);
 extern "C" void CardText_SetPosXY(void *, f32, f32);
@@ -723,7 +706,6 @@ extern "C" void AlbumCard_Build(PlayerCard_4E9EB8 *self) {
 }
 #pragma cplusplus reset
 
-extern void Pane_SetRoot();
 void CardText_SetRoot(void *arg0, s32 arg1) { Pane_SetRoot(arg0, arg1); }
 
 void CardText_SetPosXY(void *arg0, f32 arg1, f32 arg2) {
@@ -1182,14 +1164,9 @@ void CardText_SetVisible(void *arg0) {
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 #pragma pool_data off
 extern const u8 lbl_1_rodata_2FEB0[512];
 extern const u8 lbl_1_rodata_300B0[464];

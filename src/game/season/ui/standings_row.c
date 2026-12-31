@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -128,9 +129,7 @@ extern void *Memory_New(u32);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
-extern void Pane_SetRoot(void *, s32);
 extern void *TimedValue_New(void);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -308,7 +307,6 @@ extern void *TimedValue_New(void);
 
 #pragma cplusplus on
 
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma scheduling on
 
@@ -546,7 +544,6 @@ static inline void hide_5F5770(u8 *arg0) {
 #pragma dont_inline reset
 #pragma inline_depth reset
 
-extern "C" void Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -1162,14 +1159,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const s32 numberWidths[4] = { 3, 3, 4, 5 };
 void *lbl_1_data_154B98[34] = {
     0, 0, (void *)StandingsRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

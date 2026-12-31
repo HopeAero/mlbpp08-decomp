@@ -1,5 +1,6 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 #pragma cplusplus reset
@@ -31,7 +32,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus reset
 typedef struct { u16 v[7]; } U16x7;
 extern U16x7 lbl_1_rodata_1436C;
-extern void Pane_SetPosXY(void *, f32, f32);
 u8 PitchPlotResult_GetChosenLine(void *arg0);
 u8 PitchResult_GetPitcherRow(void *arg0, s32 arg1);
 s32 PitchResult_GetChosenResult(void *arg0);
@@ -113,7 +113,6 @@ extern void *PitchTypeRow_New(void *);
 extern void *PitchTypeTable_Create(void *);
 extern void PitchTypeTable_Build(void *);
 extern void *PitchMark_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 static inline void SetPosFC(void *p, f32 x, f32 y) {
     M2C_FIELD(p, f32 *, 0xFC) = x;
     M2C_FIELD(p, f32 *, 0x100) = y;
@@ -126,8 +125,6 @@ extern void PitchPlotResult_SetReplay(void *, int);
 extern s32 PitchPlotResult_ShowNextPitch(void *);
 extern void PitchPlotResult_HideMarks(void *);
 
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void PitchResult_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
@@ -564,10 +561,6 @@ extern u32 lbl_1_rodata_14CE8;
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void Layout_LoadPoint(void *, s32, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" s32 PitchResult_GetTypePicture(s32);
 extern "C" s32 Input_IsWiiRemote(s32);
@@ -934,8 +927,6 @@ extern "C" void PitchPlotResult_GetBreakStep(void *arg0, u8 arg1, s32 arg2, u8 *
 extern "C" s32 Player_GetThrowingHand(void *);
 extern "C" s32 Player_GetPitchType(void *, s32);
 extern "C" s32 Match_GetSide(s32);
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct R65 { u8 pad[0x2C]; } R65;
@@ -1158,7 +1149,6 @@ struct S1A9D58 { u8 pad0[0x3240]; O1A9D58 obj[2]; u8 gfx[0x100]; void *h; };
 struct D1A9D58 { u32 v[2]; };
 extern "C" void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *PitchResult_GetPartsPane(void *);
@@ -1258,8 +1248,6 @@ void PitchPlotResult_FillTeamTypes(void * arg0_) {
 extern void Layout_LoadPoint(void *, s32, void *);
 extern void *PitchResult_GetPartsPane(void *);
 extern void *PitchTypeTable_New();
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetRoot(void *, s32);
 extern void Math_ClearVec4(void *);
 void PitchTypeRow_ShowType(void *arg0, int arg1) {
     (*(struct Obj7FC4 **)((char *)arg0 + 0xF4))->vf10(arg1);
@@ -1362,8 +1350,6 @@ extern "C" void *PitchResult_GetPartsPane(void *arg0);
 extern "C" void *PitchMark_New(void *arg0, s32 arg1, s32 arg2);
 extern "C" void PitchMark_KeepPlace(void *arg0, f32 arg1, f32 arg2);
 extern "C" s32 Match_GetSide(s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline off
 static inline void call803C(void *w, s32 k, s32 r) {
     PitchMark_SetType(w, (u8)k, (u8)r);
@@ -1693,14 +1679,9 @@ extern void fn_1_F68F0(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 extern void Picture_Draw(void);

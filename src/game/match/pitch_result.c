@@ -1,5 +1,6 @@
 /* Functions from 0x001A3E6C to 0x001A674C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 void fn_1_14348(void *);
@@ -113,9 +114,7 @@ void *TableCellList_Destroy(void *, s32);
 struct V1A47AC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
 void Picture_Destroy(void *, s32);
-void Pane_Destroy(void *, s32);
 void Memory_Delete(void *);
-void Pane_SetRoot(void *, s32);
 void StretchBar_Layout(void *);
 
 extern void *TableCellList_DestroyLink(void*, int);
@@ -337,7 +336,6 @@ void *TableRow_New(void *arg0) {
     return obj;
 }
 
-void Pane_Create(void *);
 void *PitchResultColumn_Create(void *);
 void Picture_Create(void *);
 void NumberPaneList_Create(void *);
@@ -933,8 +931,6 @@ void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 extern void Math_CopyVec4_F118(void *, void *);
 s32 ListCursor_GetIndex(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_GetWorldPos(void *, void *);
 #pragma cplusplus on
 struct V1A618CObj {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(int);
@@ -1059,8 +1055,6 @@ extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" s32 PlayerPlate_GetHeight(void);
 extern "C" s32 PlayerRowList_GetCount(void *);
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetPosXY(void *obj, f32 x, f32 y);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern s32 lbl_1_data_3FB9C[];
@@ -1137,7 +1131,6 @@ public:
 extern "C" u8 lbl_1_bss_92E8[];
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" {
 #pragma dont_inline on
 __declspec(weak) void Math_ClearVec4(void *point) {
@@ -1149,10 +1142,7 @@ __declspec(weak) void Math_ClearVec4(void *point) {
 }
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void Math_CopyVec4_F118(void *, void *);
@@ -1612,14 +1602,9 @@ extern void fn_1_F68F0(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_14120[4] = { 10.0f, 160.0f, 108.0f, 412.0f };
 void *lbl_1_data_3F9B8[56] = {

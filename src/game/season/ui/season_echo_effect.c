@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -41,7 +42,6 @@ extern void Node_SetAlpha(void *, f32);
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
-extern void Pane_SetScaleXY(f32, f32);
 extern s32 __cvt_fp2unsigned(f32);
 #pragma cplusplus on
 class Unk573B00 {
@@ -705,13 +705,8 @@ extern void SeasonAnimatedPicture_IsPlaying(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_14A850[3] = { 0, (void *)0xffffffff, (void *)SeasonEchoEffect_StepIdle };
 void *lbl_1_data_14A85C[3] = { 0, (void *)0xffffffff, (void *)SeasonEchoEffect_StepStartEcho };
 void *lbl_1_data_14A868[24] = {

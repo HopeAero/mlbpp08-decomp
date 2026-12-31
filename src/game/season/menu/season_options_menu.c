@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -199,7 +200,6 @@ struct VObj65CF58 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 struct Tbl159A28 { s32 unk0; s32 rosterPanelPos; s32 playerListPos; s32 unkC; s32 buttonPos[2]; };
 struct Scr65CF58 { u8 pad0[0x30AC]; void *buttons[2]; VObj65CF58 *playerList; void *messageWindow; void *cursorFrame; void *rosterPanel; };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, int);
 extern void *FinanceReportTitle_New(void *, s32);
 extern void *fn_1_699A2C(void *, s32);
 struct Rod12 { u32 a, b, c; };
@@ -215,7 +215,6 @@ s32 Contract_GetSalary(u32);
 extern void Menu_SetButtonDisabled(void *, int);
 void SeasonOptionsMenu_SetState(void *, s32);
 extern void Pane_SetPos(void *, void *);
-void *Pane_GetPos(void);
 void *HelpBoxHolder_Access(void *);
 void *SeasonSetup_Get(void);
 extern void *Text_GetSeasonText(s32, s32);
@@ -702,10 +701,6 @@ _1_649724(void *, Unk54CB10);
 #pragma cplusplus on
 extern "C" void *Node_AddChild(void *);
 extern "C" void NodeHolder_Set(void *, void *);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" void Pane_SetY(void *, f32);
-extern "C" void Pane_AddY(void *, f32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
@@ -1269,7 +1264,6 @@ void CursorFrame_SetSizeKind(void *, int);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void fn_1_4C488(s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void SeasonOptionsTabHolder_Replace(struct VObjDel649A74 **, struct VObjDel649A74 *);
@@ -3112,7 +3106,6 @@ extern "C" void *NodeHolder_Get(void *);
 extern "C" void *GrowthReviewPage_New(void *, void *);
 extern "C" void *SeasonPicturePanel_New(void *);
 extern "C" s32 GrowthReviewTeamPanelHolder_Get(s32 *);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void SeasonPicturePanel_SetKind(s32, s32);
 extern "C" void *Season_GetUserTeam(void);
 extern "C" void SeasonPictureFigure_SetTeam(s32, void *);
@@ -5447,7 +5440,6 @@ extern "C" void *OfficeDivisionStandings_Create(void *, s32, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, int, int);
 extern "C" void OfficeDivisionStandings_SetPanelPosition(void *, void *);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" s32 Season_GetLastSeasonIndex(void *);
 extern "C" s32 *Standings_GetDivisionRow(u8, s32, s32);
 extern "C" void StandingsEntry_Copy(void *, void *);
@@ -6351,7 +6343,6 @@ struct O6595D0 { u8 pad[0x2B98]; V6595D0 *a2B98[2]; V6595D0 *a2BA0[2]; u8 pad2[8
 struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 extern "C" void *Slide_Create(void *);
 extern "C" void *FinanceReportPage_New(void *);
-extern "C" void Pane_AddX(void *, f32);
 extern "C" u32 lbl_1_data_158EA0;
 extern "C" void MonthlyResultsMenu_Build(u8 *p) {
     O6595D0 *o = (O6595D0 *)p;
@@ -7158,8 +7149,6 @@ s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 void *Screen_GetLayer(void *, int);
 void *SeasonRegisterPanel_New(void *, void *, u16);
 void *SeasonRegisterPanel_GetNode(void *arg0);
-void Pane_SetRoot(void *, int);
-void Pane_AddY(void *, f32);
 void SeasonRegisterPanel_MoveClipRect(void *, f32, f32);
 void SeasonRegisterPanel_MoveCard(void *, f32, f32);
 __declspec(section ".rodata") struct Unk8 lbl_1_rodata_40270 = { 4153, 0 };

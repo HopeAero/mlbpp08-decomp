@@ -1,5 +1,6 @@
 /* Functions from 0x005ECD84 to 0x005ED1A8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -51,9 +52,6 @@ public:
 };
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
-extern void Pane_Create(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern void *Node_AddChild(void *);
@@ -172,7 +170,6 @@ extern void Memory_Delete(void *);
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -286,22 +283,15 @@ extern "C" s32 lbl_1_data_1537E0[];
 extern "C" void *Picture_GetData(void *);
 extern "C" s32 SeasonLayout_MeasurePictureStripWidth(void *);
 extern "C" s32 SeasonLayout_MeasureFirstPictureHeight(void *);
-extern "C" void Pane_AddX(void *, f32);
-extern "C" void Pane_AddY(void *, f32);
 static inline f32 Scale5ECFE0(f32 v, f32 s) { return v * s; }
 #pragma fp_contract off
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 
 extern "C" void SeasonPictureLights_SetPlace(void *p, s32 arg1) {
     u8 *arg0 = (u8 *)p;

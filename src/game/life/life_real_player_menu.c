@@ -1,5 +1,6 @@
 /* Functions from 0x00413ED8 to 0x00415F60 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct { u8 a; u8 b; } Pair29E20;
 extern void *lbl_1_data_134328[];
 void Player_Create(void *);
@@ -72,8 +73,6 @@ void Scene_ShowBackground(void *);
 void SeasonScreen_Build(void *);
 void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
-void Pane_Create(void *);
-void Pane_Destroy(void *, s32);
 extern void* Memory_New(u32);
 extern void Task_Start(void*, void*, s32);
 void *LifeSceneQueue_Get(void);
@@ -97,11 +96,9 @@ void *Engine_GetSound(void);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Math_ClearVec4(void *);
 void Sound_PlayEffect(void *, s32);
-void Pane_SetRoot(void *, s32);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
 void Screen_AttachNode(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
@@ -113,8 +110,6 @@ void Screen_AddTitle(void *, s32, u32);
 
 extern void *Screen_CreatePanel(void *, void *);
 extern void Math_ClearVec4(void *);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline on
 
@@ -445,9 +440,6 @@ struct Scene414710 {
 };
 extern "C" void *Engine_GetGraphics(void);
 extern "C" s32 Screen_GetPixelWidth(void *);
-extern "C" f32 Pane_GetX(void *);
-extern "C" void Pane_AddX(void *, f32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void PlayerCard_SetVisible(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
@@ -786,8 +778,6 @@ extern "C" void StretchFrame_SetPos(void *, f32, f32);
 extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void Screen_AddTitle(void *, s32, u32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" void *fn_1_E4E08(void *);
@@ -904,8 +894,6 @@ void LifeRealPlayerMenu_BuildTeamPicker(void *arg0) {
 extern "C" void *DividerLine_New(void *);
 extern "C" void DividerLine_DrawHorizontal(void *, s32);
 extern "C" void DividerLine_DrawHorizontalStep(void *, s32, s32, s32);
-extern "C" void Pane_SetY(void *, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 struct Cursor415650 {
     u8 pad0[0x2B98];
     s32 mode;
@@ -1142,7 +1130,6 @@ void LifePracticeMenu_RequestFiles(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Builds the screen of the practice: status bar, list of drills and the player's card. */
 extern "C" void LifePracticeMenu_BuildStep(u8 *self);
 #pragma cplusplus reset

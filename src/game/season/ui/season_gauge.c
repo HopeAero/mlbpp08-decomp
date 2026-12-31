@@ -1,12 +1,12 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
 struct VDel592E6C { virtual void vf08(s32 arg); };
 #pragma cplusplus reset
 typedef struct VDel592E6C VDel592E6C;
 extern void *lbl_1_data_14CC70[];
-extern void *Pane_Destroy(void *, int);
 #pragma pack(push, 2)
 #pragma pack(pop)
 #pragma pack(push, 2)
@@ -43,7 +43,6 @@ public:
     virtual void vf3C();
 };
 extern "C" void Pane_Draw(void);
-extern "C" void Pane_Create(void *);
 extern "C" void Screen_AttachNode(void *, void *);
 #pragma cplusplus reset
 extern void *Memory_NewInHeap(s32, s32);
@@ -399,7 +398,6 @@ extern "C" void *SeasonGauge_New(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" {
-void Pane_SetRoot(void *, s32);
 void *StretchBar_New(void *);
 void StretchBar_Layout(void *, f32);
 void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
@@ -408,7 +406,6 @@ s32 Pane_SetPos(void *, void *);
 void Layout_LoadPoint(void *, s32, u32);
 void Picture_ApplyDepthMask(void *, void *);
 void StretchBar_SetWidth(void *, f32);
-f32 Pane_GetX(void *);
 void *Memory_NewInHeap(s32, s32);
 }
 typedef struct { f32 x, y, z, w; } Vec593524 __attribute__((aligned(16)));
@@ -671,13 +668,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 f32 lbl_1_data_14CC58[6] = { 1.0f, 1.0f, 2.0f, 0.0f, 0.0f, 0.0f };
 void *lbl_1_data_14CC70[22] = {
     0, 0, (void *)SeasonGauge_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonGauge_Update, (void *)Pane_Update,

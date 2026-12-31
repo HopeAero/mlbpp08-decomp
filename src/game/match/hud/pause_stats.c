@@ -1,18 +1,17 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
 #pragma cplusplus reset
 
 extern void UpdateTask_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 
 void *PauseStats_Create(void *);
 void PauseStats_Build(void *, void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void *Memory_NewInHeap(u32, s32);
 extern void Screen_AttachNode(void *, s32);
@@ -23,12 +22,10 @@ extern s16 *Layout_GetPlace(s32, s32);
 extern void* Task_Start(void*, void*, s32);
 
 extern u8 *gMatch;
-extern void Pane_SetRoot(void *, s32);
 
 extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void Picture_SetData(void *, void *);
@@ -424,7 +421,6 @@ void PauseStats_UpdateHidden(void * self_) {
 #pragma cplusplus on
 extern "C" s32 Input_IsGroupLeftPressed_7A1F0(s32);
 extern "C" s32 Input_IsGroupRightPressed_7A150(s32);
-extern "C" void Pane_SetX(void *, f32);
 #pragma push
 #pragma fp_contract off
 /* Goes from one page of numbers to another with two buttons and closes with the pause. */
@@ -508,7 +504,6 @@ extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetPlaying(void *, s32);
 extern "C" u32 *Match_GetRules(void);
 extern "C" void NumberText_SetColor(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void SurfBuilder_AddSurfAtPos(void *, s32, s16 *);
 extern "C" void *ButtonPicture_New(void *);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
@@ -1019,12 +1014,6 @@ int Math_LimitTop(int a, int b) {
     return b;
 }
 s16 *Layout_GetArea(s32, s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-f32 Pane_GetWorldX(void *);
-f32 Pane_GetWorldY(void *);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetTreeRect(void *, void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 
 #pragma dont_inline on

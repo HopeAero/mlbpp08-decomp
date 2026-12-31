@@ -1,8 +1,8 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *lbl_1_data_65B1C[];
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
@@ -11,7 +11,6 @@ void VoiceMenu_RestorePhrases(void);
 extern void VoiceLetterMenu_ChooseName(u8 *);
 extern s32 Voice_GetPlayerNameText(s32);
 extern s16 Voice_GetLetterStart();
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *VoiceMenu_GetHelpText(s32 arg0);
 u32 VoiceLetterMenu_CountNames(void);
 u32 VoiceLetterMenu_CanScrollDown(u8 *);
@@ -21,7 +20,6 @@ s32 VoiceLetterMenu_CanScrollUp(void *);
 s8 VoiceLetterMenu_GetCursorLetter(void *);
 extern void *Screen_GetLayer(void *, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void fn_1_17308(void *);
 extern void Screen_SetState(void *, s32);
 extern u8 *gAtBat;
@@ -36,7 +34,6 @@ extern u8 *gMatch;
 extern void *Memory_New(u32);
 extern u32 Voice_CountPlayerNames(void);
 extern void *VoiceLetterMenu_Create(void *, s32, s32);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
@@ -823,7 +820,7 @@ extern "C" void VoiceLetterMenu_BuildQuestion(u8 *arg0);
 struct V2730C8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 extern "C" {
 void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32); void Pane_SetRoot(void *, s32); void Pane_SetPosXY(void *, f32, f32);
+void *Screen_CreatePanel(void *, s32);  
 void Panel_SetPalette(void *, s32); void Screen_AddTitle(void *, s32, s32);
 void Screen_AddPicture(void *, s32, s32, s32); void Screen_AttachNode(void *, void *); 
 void *Label_Add(void *, void *, void *); 

@@ -1,5 +1,6 @@
 /* Functions from 0x001EFBD0 to 0x001F170C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "item_data.h"
 extern void Picture_Load(void *, s32, s32);
 extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -69,10 +70,8 @@ struct L1EFCA8_List { u8 pad[0x16]; u16 count; L1EFCA8_Ent *ents; };
 #pragma cplusplus reset
 typedef struct LayoutEntry { s32 id; f32 x; f32 y; } LayoutEntry;
 extern void *Label_Add(void *, s32, u16);
-extern void Pane_SetRoot(void *, s32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern void Memory_Delete(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern s32 Rand_Range(s32);
 extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
@@ -749,10 +748,8 @@ void Picture_SetAlpha(void *arg0, u8 arg1) {
     }
 }
 #pragma optimize_for_size reset
-extern f32 *Pane_GetRect(void *);
 void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1);
 extern void Pane_SetRect(void *, f32 *);
-extern void Pane_SetClipping(void *, s32);
 
 extern void* SuccessPage_Destroy(void* arg0, int arg1);
 #pragma cplusplus on

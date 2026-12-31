@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V63F218 { virtual void vf08(s32, s32); };
 #pragma cplusplus reset
@@ -144,7 +145,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern u32 lbl_1_data_156E48[2];
 extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
@@ -250,7 +250,6 @@ typedef struct L632_Stat { u32 pad[9]; u32 u0:7; u32 x:7; u32 y:10; u32 rest:8; 
 extern s32 Season_IsArrangePlace();
 extern s32 Season_GetYearIndex(void);
 extern void TeamIdList_Add(void*, void*);
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -570,7 +569,6 @@ public:
 #pragma optimization_level reset
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 #pragma scheduling on
 #pragma dont_inline on
 
@@ -2119,7 +2117,6 @@ extern "C" void StatsListDisplay_ReleaseParts(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void Layout_LoadPoint(void *, s32, u32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" s32 Rect_GetWidth(void *);

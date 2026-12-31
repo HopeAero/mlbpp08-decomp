@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void Memory_Delete(void *);
@@ -21,9 +22,6 @@ typedef struct S69051C { char pad[0x108]; void *u108; f32 u10C; f32 u110; } S690
 void *Memory_New(s32);
 extern void Memory_Delete(void *);
 extern void *lbl_1_data_15EF38[];
-void Pane_Destroy(void *, int);
-extern void Pane_SetScaleY(void *, f32);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls40 {
@@ -223,7 +221,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 
@@ -339,7 +336,6 @@ extern "C" void *SeasonHelpRow_New(void *arg0) {
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, void *);
 extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Pane_AddPos(void *, void *);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" void SeasonLayout_GetPicturePixelSize(void *, s32, u32);
 extern "C" void Vec_Subtract(void *, void *, void *);
@@ -846,14 +842,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * gExpansionTeams[2];
 
 s32 lbl_1_data_15EF10[10] = {

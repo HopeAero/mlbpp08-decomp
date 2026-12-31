@@ -219,7 +219,6 @@ extern "C" {
 
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -358,7 +357,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -376,10 +374,6 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 
 #pragma pop
 #pragma pop
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma scheduling reset
 
@@ -480,7 +474,6 @@ extern "C" {
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset

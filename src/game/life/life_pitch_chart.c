@@ -1,24 +1,21 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern s32 Pane_SetPosXY();
 void Pane_SetPos(void *);
 void Screen_AttachNode(void *, void *);
 void *LifePitchChart_Create(void *);
 void PitchChart_AttachTo(void *, void *);
 void LifePitchChart_Build(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 
 void __destroy_arr(void *, void *, s32, s32);
-void Pane_Destroy(void *, s32);
 void Picture_Destroy(void *, s32);
 int Memory_Delete(void *);
 void *Memory_NewInHeap(u32, s32);
 void Picture_Create(void *);
-void *Pane_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_132EC8[];
 void PitchChart_Destroy(void *, s32);
@@ -59,7 +56,6 @@ struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(1
 
 #pragma cplusplus on
 extern "C" {
-    void Pane_SetRoot(void *, s32);
     void Picture_Load(void *, s32, s32);
 }
 

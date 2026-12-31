@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *fn_1_ABE4C(void *arg0, int arg1);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -29,7 +30,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern u8 *gGameState;
 extern void GameRoot_New();
 extern void *GameRoot_Create(void *);
@@ -92,7 +92,6 @@ struct PmfB857 {
 #pragma cplusplus reset
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *Engine_GetRootNode(void);
 void Screen_DetachNode(void *);

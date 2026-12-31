@@ -1,5 +1,6 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct FilePair41C470 { s32 file[2]; } FilePair41C470;
 typedef struct S1D550 { u8 pad0[4]; u32 unk4; u8 pad8[9]; u8 unk11; u8 pad12[0x1E]; } S1D550;
@@ -87,7 +88,6 @@ extern void LifeStepStack_GoNextOuter(void *);
 extern void CharacterViews_LoadFiles(void *);
 extern int CharacterViews_WaitFiles(void *);
 void *LifeTalkCalls_New(void *);
-void Pane_AddY(void *, f32);
 extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
@@ -100,25 +100,16 @@ extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 struct V41A004 { virtual void d8(); virtual void d12(); virtual void d16(); virtual void d20(); virtual void d24(); virtual void d28(); virtual void d32(); virtual void d36(); virtual void d40(); virtual void d44(); virtual void d48(); virtual void d52(); virtual void d56(); virtual void d60(); virtual void d64(); virtual void d68(); virtual void d72(); virtual void d76(); virtual void d80(); virtual void d84(); virtual void d88(); virtual void d92(); virtual void d96(); virtual void d100(); virtual void d104(); virtual void d108(); virtual void d112(); virtual void d116(); virtual void d120(); virtual void d124(); virtual void d128(); virtual void d132(); virtual void d136(); virtual void d140(); virtual void d144(); virtual void d148(); virtual void d152(); virtual void d156(); virtual void d160(); virtual void d164(); virtual void d168(); virtual void d172(); virtual void d176(); virtual void d180(); virtual void d184(); virtual void d188(); virtual void vC0(s32, s32); };
-extern void Pane_AddY(void *, f32);
 #define CALL41A004(s) ((V41A004 *)(s))->vC0(0x198, 0)
 
 #undef CALL41A004
 #pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 
 extern void *TalkScreen_Create(void *);
 extern void PanelHolder_Init(void *, int);
 extern void HelpBoxHolder_Init(void *, int);
 extern void LifePlayerBoxHolder_Init(void *, int);
 extern void Picture_Create(void *);
-extern void Pane_Create(void *);
 extern void LifeStepStack_Create(s32 *);
 extern void LifeStepStack_SetOwner(int *, int);
 extern void LifeStoryPictureHolder_Init(int *, int);
@@ -161,7 +152,6 @@ void *LifeTalkScreen_Create(void *arg0) {
 
 extern void LifeStatus_ReleaseTeam(void);
 extern int LifeStepStack_Destroy(int, int);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
 extern void *LifeStoryPictureHolder_Destroy(void *, int);
 extern void *LifeBackdropHolder_Destroy(void *, int);

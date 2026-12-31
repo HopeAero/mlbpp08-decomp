@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -76,9 +77,7 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern void Memory_Delete(void *);
 extern void *Window_New(void);
-extern void Pane_SetRoot(void *, int);
 extern void Pane_SetPos(void *, void *);
-void *Pane_GetPos(void);
 void *SeasonSetup_Get(void);
 s32 Season_GetPlaceRecord(s32);
 extern void *Text_GetSeasonText(s32, s32);
@@ -232,8 +231,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) B647ED4;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
 
@@ -655,8 +652,6 @@ extern "C" {
 void *Engine_GetGraphics(void);
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 void Math_SetRect(R64BCF8 *, f32, f32, f32, f32);
 void UniformPainter_Load(void *, s32);
 void *GameRoot_GetScreenLayer(void);

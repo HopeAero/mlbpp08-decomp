@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -60,7 +61,6 @@ void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
-extern f32 Pane_GetY(void *);
 extern s32 ListCursor_GetFirstRow(void *);
 extern s32 PlayerPlate_GetHeight(void);
 extern u8 *gMiniMatch;
@@ -96,11 +96,6 @@ static inline void ClearWork_29509C(void) {
 }
 #pragma pop
 extern u8 Lineup_GetFirstReliever(u8);
-extern void Pane_Create(void *);
-#pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
-#pragma cplusplus reset
-extern void Pane_SetY(void *, f32);
 extern s32 Picture_Load(void *, s32, s32);
 extern void MenuScreen_Build(void *);
 extern void *PracticePitchingMenu_Create(void *);
@@ -203,10 +198,6 @@ typedef struct Unk29DF5C {
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 
 #pragma dont_inline on
 
@@ -460,13 +451,10 @@ extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 #pragma cplusplus on
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" s32 PlayerPlate_GetWidth(void);
-extern "C" void Pane_SetTreeRect(void *, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void fn_1_8216C(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
@@ -931,13 +919,7 @@ u8 *Match_GetPracticeSettings(void);
 void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
-void Pane_SetRoot(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
 s32 Match_GetTeam(s32);
 void *TeamCell_Create(void *, s32, s32);
 s32 Team_IsArrange(s32);
@@ -948,9 +930,6 @@ void Screen_AddHelpItem(void *, s32);
 s32 PlayerPlate_GetWidth(void);
 s32 PlayerPlate_GetHeight(void);
 void *PlayerPlate_New(void *, s32);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetTreeRect(void *, void *);
 void Math_ClearRect(void *);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -1146,7 +1125,6 @@ extern "C" void PracticeBatterMenu_WaitListSlideIn(Unk29DF5C *arg0) {
     }
 }
 #pragma cplusplus reset
-void Pane_AddY();
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -1295,7 +1273,6 @@ void Scene_SaveCursor(void *, s32, s32);
 s16 TeamList_GetTeam(s32, s32);
 int Screen_SetState(void *, s32);
 void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
-void Pane_SetX(void *, f32);
 }
 /* the screen as something with calls */
 struct Control29E05C {

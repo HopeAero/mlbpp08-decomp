@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
@@ -9,9 +10,7 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Memory_NewInHeap(s32, s32);
 extern void *CountPanel_Create(void *, s32);
 extern void CountPanel_Build(void *);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
-extern void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on

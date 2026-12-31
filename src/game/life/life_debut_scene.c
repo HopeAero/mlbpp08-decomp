@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void FieldScene_CreateNodes();
 #include "pair.h"
 typedef struct { u16 id; u8 pad[0xA]; s32 val; u8 pad2[0x1C]; } Ent4C;
@@ -74,7 +75,6 @@ extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 extern void *Memory_New(u32);
-extern void Pane_Create(void *);
 extern void *Task_Start(void *, void *, s32);
 extern s32 *LifeItemList_GetSlot(void *, u32);
 extern void *LifeDebutScene_Create(void *, void *);
@@ -96,7 +96,6 @@ extern void Scene_Init(void *);
 
 #pragma dont_inline reset
 
-void Pane_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -115,9 +114,7 @@ void Pane_Destroy(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Pane_SetRoot(void*);
 
-extern s32 Pane_SetPosXY(void*);
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, s32);
@@ -219,7 +216,6 @@ void *LifeStatsTitle_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void *LifeStatsTitle_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj4D7978 *obj = *(VObj4D7978 **)((char *)arg0 + 0x2E0);
@@ -950,14 +946,9 @@ extern void fn_1_61FB30(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const CondEntry condTable[20] = {
     { 10, 2, 20, 0, 115 },
     { 11, 2, 20, 0, 116 },

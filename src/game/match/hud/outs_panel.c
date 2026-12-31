@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -50,7 +51,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern s32 Match_IsHomeRunMode(void);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -93,8 +93,6 @@ extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern void Memory_Delete(void *);
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -135,7 +133,6 @@ extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -226,7 +223,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -250,7 +246,6 @@ extern "C" {
 #pragma opt_common_subs reset
 
 extern void *SurfBuilder_Create(s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -423,7 +418,6 @@ extern "C" {
 #pragma use_lmw_stmw reset
 
 void *SurfBuilder_Create(s32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -446,11 +440,6 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 #pragma pop
 #pragma pop
 
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -463,7 +452,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 extern "C" {
 }

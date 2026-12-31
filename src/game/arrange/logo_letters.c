@@ -1,9 +1,8 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void LogoTextMenu_SetOnKeyboard(void *, s32);
-void Pane_Destroy(void *, s32);
 
-void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObjDel41418 { public: virtual void v08(s32); };
@@ -66,16 +65,12 @@ static inline s32 N3C_41698(void *o) { return ((N41698 *)o)->f3C(); }
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 s32 TeamPanel_CreateIn(...);
 #define F(o) (*(f32 *)(tbl + (o)))
 
 }
 #undef F
 #pragma cplusplus reset
-
-extern void Pane_SetPosXY(void *, f32, f32);
 
 void Sprite_LoadImage(void *, s32, void *);
 
@@ -118,7 +113,6 @@ void LogoLetters_SetColor(void *, s32);
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void Pane_SetPosXY(void *, f32, f32);
 void *LogoLetters_Create(void *arg0);
 void LogoLetters_SetMode(void *arg0, s32 arg1);
 void Screen_AttachNode(void *, void *);
@@ -126,12 +120,6 @@ void Screen_AttachNode(void *, void *);
 
 }
 #undef OB
-#pragma cplusplus reset
-
-extern void Pane_SetPosXY(void *, f32, f32);
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
 #pragma cplusplus reset
 
 void Layout_LoadPoint(void *, s32, s32);
@@ -174,7 +162,6 @@ struct Rec44970 { s32 a, b, c, d; u16 e, f, g, h, i, j;
     inline void Set(const Rec44970 &o) { a = o.a; b = o.b; c = o.c; d = o.d; e = o.e; f = o.f; g = o.g; h = o.h; i = o.i; j = o.j; } };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec44970;
 extern "C" {
-void Pane_SetPosXY(void *, f32, f32);
 void Sprite_LoadImage(void *, s32, void *);
 void *LogoText_CreateIn(void *, s32, u16);
 void Text_SetLetterSpacing(void *, s32);
@@ -283,7 +270,6 @@ void LogoLetters_SetColor(void *arg0, s32 arg1) {
 #pragma ppc_iro_level 0
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec44E70;
 typedef struct { u8 pad[0xDC]; u8 *dc; u8 padE0[0x204 - 0xE0]; s16 s204, s206, s208, s20A; u8 pad20C[0x2F4 - 0x20C]; u8 v; } Self44E70;
-extern void Pane_SetX(void *, f32);
 extern void LogoText_SetLetterY(void *, u8, s32);
 /* Centres the letters of a logo and moves them to follow the shape of its underline. */
 void LogoLetters_Arrange(void *arg0) {
@@ -320,7 +306,6 @@ void LogoLetters_SetMode(void *arg0, s32 arg1) {
     }
 }
 
-void Pane_Create(void *);
 void Sprite_Create(void *);
 void LogoLetters_Build(void *);
 void *OriginalTeamMenu_Create(void *);
@@ -364,14 +349,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void * lbl_1_data_42F8[16] = {
     0, 0, (void *)LogoLetters_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

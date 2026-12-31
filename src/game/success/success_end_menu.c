@@ -1,12 +1,12 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void SuccessEndMenu_ShowName(void *);
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void SuccessWindow_AddTitleBar(void *, void *);
@@ -26,10 +26,8 @@ struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot();
 extern u32 SuccessEndMenu_Slide(void *, int);
 
-extern void Pane_Create(void *);
 #pragma cplusplus on
 struct fn_1_1C50C8_child {
     virtual void vf08();

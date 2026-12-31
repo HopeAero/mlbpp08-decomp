@@ -1,5 +1,6 @@
 /* Functions from 0x005EE9B4 to 0x005EEDD8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -42,16 +43,13 @@ struct V5EE6E4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 
 struct V5EE9B4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern f32 TimedValue_GetCurrentValue(void);
 extern f32 TimedValue_GetProgress(void *);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_153980[16];
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void Pane_SetScaleY(void *, f32);
 extern void Node_SetAlphaTree(void *, f32);
 extern f32 lbl_1_data_153978[];
 extern const s32 gSeasonPictureTitles[];
@@ -204,7 +202,6 @@ extern "C" int SeasonPictureTitle_UpdateOpen(u8 *arg0) {
 
 f32 lbl_1_data_153978[2] = { 2.0000763f, 0.0f };
 extern void SeasonPictureTitle_Destroy(void);
-extern void Pane_TryCast(void);
 extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
@@ -212,10 +209,6 @@ extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
-extern void Pane_GetLocalRect(void);
 void *lbl_1_data_153980[16] = {
     0, 0, (void *)SeasonPictureTitle_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

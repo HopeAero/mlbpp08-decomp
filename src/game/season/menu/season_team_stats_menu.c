@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -487,7 +488,6 @@ extern "C" void SeasonTeamStatsMenu_BuildStatisticsViews(Screen_56A988 *);
 extern "C" void SeasonTeamStatsMenu_FillPitchingStats(Screen_56A988 *);
 extern "C" void SeasonTeamStatsMenu_FillFieldingStats(Screen_56A988 *);
 extern "C" void fn_1_56BC9C(void *__restrict, const void *__restrict);
-extern "C" void *Pane_GetPos(void *);
 extern "C" void Math_CopyVec4_F118(void *, const void *);
 /* Sets up the team statistics screen. */
 extern "C" void SeasonTeamStatsMenu_Build(void *arg0) {
@@ -1041,10 +1041,7 @@ void *CursorFrame_New(void *, s32);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetAutoPos(void *, s32);
-void Pane_SetX(void *, f32);
-void Pane_AddY(void *, f32);
 void *SeasonTeamPicker_New(void *, void *, s32);
 void TeamPicker_SetPos(void *, void *);
 void SeasonTeamPicker_AddAllTeams(void *);

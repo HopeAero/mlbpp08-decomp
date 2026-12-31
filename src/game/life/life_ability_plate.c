@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
 class VObj4D7978 {
@@ -53,7 +54,6 @@ extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 extern void *Memory_New(u32);
-extern void Pane_Create(void *);
 extern void *Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
@@ -68,7 +68,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-void Pane_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -83,9 +82,7 @@ void Pane_Destroy(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Pane_SetRoot(void*);
 
-extern s32 Pane_SetPosXY(void*);
 
 extern s32 Pane_SetPos(void*);
 
@@ -140,7 +137,6 @@ extern "C" {
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -345,7 +341,6 @@ extern "C" void *LifeAbilityPlate_New(void *arg0) {
 
 extern "C" void AbilityPlate_Create(void *);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
-extern "C" void Pane_Create(void *);
 extern "C" void Picture_Create(void *);
 extern "C" void *lbl_1_data_13EFCC[];
 extern "C" void *LifeAbilityPlate_Create(void *arg0) {
@@ -678,14 +673,9 @@ extern "C" void fn_1_62FAE4(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_13EFCC[15] = {

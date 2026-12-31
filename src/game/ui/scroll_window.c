@@ -1,5 +1,6 @@
 /* Functions from 0x00540674 to 0x005421D4 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *PlayerTable_GetById(u16);
 extern void SeasonRosterNameRow_ShowEmptyRow(void *);
 
@@ -200,7 +201,6 @@ extern "C" s32 ScrollListBase_GetRootNode(...);
 extern "C" s32 ScrollListBase_AddRowNode(...);
 extern "C" s32 PictureHolder_Set(...);
 extern "C" s32 Picture_AddEmpty(...);
-extern "C" void Pane_AddX(void *, f32);
 extern "C" s32 FormIconHolder_Set(...);
 extern "C" s32 FormIcon_New(...);
 extern "C" s32 SeasonRosterNameRow_New(...);
@@ -214,7 +214,6 @@ extern "C" void Window_FlushBatch(void *arg0);
 extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e);
 extern "C" void Window_SetImmediateDraw(void *arg0, u8 arg1);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" s32 WindowHolder_Access(...);
 extern "C" s32 WindowHolder_Set(...);
 extern "C" void *Window_New(void *arg0);
@@ -270,14 +269,9 @@ extern "C" void fn_1_D8BD4(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 const s32 lbl_1_rodata_36F20[4] = { 0x40000f14, 0x40000ea8, 0x40001214, 0x40001280 };
@@ -387,7 +381,6 @@ extern const u32 lbl_1_rodata_36F38[2];
 extern const u32 lbl_1_rodata_36F30[2];
 extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern void Picture_Load(void *, s32, u32);
-extern void Pane_AddX(void *, f32);
 #pragma cplusplus on
 extern "C" void PlayerPlate_SetNumberVisible(void *, bool);
 #pragma cplusplus reset
@@ -479,7 +472,6 @@ extern "C" void *PlayerRowCellHolder_Destroy(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 extern void *lbl_1_data_1463C8[];
 extern s32 lbl_1_data_132738[];
 extern s32 lbl_1_data_15A90[];
@@ -567,7 +559,6 @@ void WindowPanelList_Init(s32 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void Window_Clear(void *);
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void Memory_Delete(void *);
 struct Head541364 { s32 *vt; VObjDel44E4D4 *next; Head541364 *prev; };
 struct List541364 { s32 *vt; s32 size; s32 cap; s32 n; Head541364 head; };
@@ -654,7 +645,6 @@ extern "C" void *Window_New(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, int);
 /* Finishes attaching a window by setting its default draw priority. */
 void Window_OnAttach(void *arg0) {
     Pane_SetRoot(arg0, 0);
@@ -858,7 +848,6 @@ void Window_SetImmediateDraw(void *arg0, u8 arg1);
 /* Finishes a batch of pictures and labels in a window so they render together. */
 void Window_FlushBatch(void *arg0);
 
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 
 #pragma cplusplus on

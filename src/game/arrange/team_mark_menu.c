@@ -198,9 +198,6 @@ s32 ListCursor_GetIndex(void *);
 extern u8 *Arrange_GetEditedRecord(void);
 
 extern s32 ListCursor_GetIndex(void *);
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);

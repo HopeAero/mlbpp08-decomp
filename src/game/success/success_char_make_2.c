@@ -1,5 +1,6 @@
 /* Functions from 0x001C0FEC to 0x001C1630 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObj1C0FEC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -12,7 +13,6 @@ struct VObj1C0FEC {
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void fn_1_1F044C(void *, s32, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern u32 lbl_1_data_46250[];
 extern void SuccessWindow_AddTitleBar(void *, void *);
 void *gSuccessMain[1];
@@ -27,7 +27,6 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern void Node_SetAlpha(void *, f32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot();
 
 extern void *Memory_NewInHeap(s32, s32);
 extern u32 SuccessDataMenu_Slide(void*, int);

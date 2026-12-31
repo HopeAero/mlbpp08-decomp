@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
 extern void *Match_GetCustomOptions(s32);
 extern void *Match_GetCpuCustomOptions(void);
@@ -37,7 +38,6 @@ public:
     virtual void vf18(void *); virtual s32 vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C();
 };
-extern "C" f32 Pane_GetY(void *);
 extern "C" s32 ListCursor_GetFirstRow(void *);
 #pragma cplusplus reset
 extern void SlideGroup_ShowAll(void *);
@@ -53,7 +53,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetDrawPass(void *, int);
-extern s32 Pane_SetPosXY(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern u8 *gGameState;
@@ -376,8 +375,6 @@ extern s32 Label_GetWidth(void *);
 extern void *ProfileTable_GetRecord(s32);
 extern void *ProfileRecord_GetName(void *);
 extern s32 Node_IsVisible(void *);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 u16 Label_GetHeight(u8 *);
 /* Pane ids and positions of this screen, by player count (f2948), side or row. */
 static u32 s_75AEF4_name0[4] = {0, 1, 2, 0};
@@ -447,8 +444,6 @@ extern "C" void MenuScreen_Create(void *);
 extern "C" void *lbl_1_data_169270[];
 extern "C" void ListCursor_Create(void);
 extern "C" void ListCursor_Destroy(void);
-extern "C" void Pane_Create(void *);
-extern "C" void Pane_Destroy(void);
 extern "C" void Picture_Destroy(void);
 extern "C" void Slide_Create(void);
 extern "C" void Slide_Destroy(void);
@@ -1308,7 +1303,6 @@ extern void SurfBuilder_AddFromFile(void *obj, s32, s32);
 extern void *SurfBuilder_Build(void *obj, s32);
 extern void Picture_SetData(void *obj, void *);
 extern s32 Screen_GetLayer(void *obj, s32);
-extern void Pane_SetRoot(void *obj, s32);
 extern void Screen_AddHelpItem(void *obj, s32);
 extern void Screen_AddHelpButton(void *obj, s32, s32);
 extern s32 lbl_1_rodata_14CE8;
@@ -1319,7 +1313,6 @@ extern void *ControllerPrompt_New(void *);
 extern s16 *Layout_GetArea(s32, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void *Engine_GetRootNode(void);
-extern void Pane_SetZ(void *, f32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void ScrollBar_SetPos(void *, f32, f32);
 #pragma cplusplus on
@@ -1330,13 +1323,9 @@ extern "C" s32 ProfileRecord_IsUsed(void *);
 extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" void Quad_SetRect(void *, void *);
-extern "C" void Pane_SetTreeRect(void *, void *);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void CursorFrame_SetOwnPicture(void *, void *);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 /* A 16-byte aligned vector (rectangle or colour). The alignment must sit on the type: on the locals it
    turns off loop strength reduction for the whole function. */
 struct Vec4_75AEF4 { f32 x, y, z, w; } __attribute__((aligned(16)));

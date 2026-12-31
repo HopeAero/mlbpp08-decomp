@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
@@ -72,7 +73,6 @@ struct VObj2D59C8 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_SetState(void *, s32);
 extern int PlayerSaveList_IsDone(void *);
 extern int PlayerSaveList_WasSaved(void *);
@@ -109,7 +109,6 @@ extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 void *DataMenu_GetText(s32 arg0);
 
-extern void *Pane_Destroy(void *, int);
 extern void ListCursor_Destroy(void *);
 extern void MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
@@ -120,7 +119,6 @@ static inline void del2C4F78(VDelObj2C4F78 **pp) {
         *pp = 0;
     }
 }
-int Pane_Create();
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -371,11 +369,7 @@ extern s32 Password_Decode(void *);
 extern s32 Password_SetText(void *, void *);
 extern s32 Password_CopyPlayerOut(void *, void *);
 extern void ScrollBar_SetPosition(void *, s32, s32);
-extern void Pane_GetWorldPos(f32 *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetScaleY(void *, f32);
 extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern s32 PasswordInputMenu_MoveCaretRight(u8 *);
@@ -389,7 +383,6 @@ extern void PasswordInputMenu_InsertChar(u8 *, s32, u16);
 extern void PasswordInputMenu_DeleteChar(u8 *, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);

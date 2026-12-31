@@ -1,5 +1,6 @@
 /* Functions from 0x005EC5C8 to 0x005ECD84 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a text of the list: its file, a list of ten identifiers, one or two texts and one more identifier */
 typedef struct Row5EC5C8 { u32 file; const u32 *ids; u32 text[2]; u32 id; } Row5EC5C8;
@@ -58,13 +59,9 @@ public:
 };
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
-extern void Pane_Create(void *);
 extern void TimedValue_GetCurrentValue(void *);
-extern void Pane_SetX(void *, f32);
 extern void Window_Clear(void *);
 extern void Window_AddText(void *, u32, u32, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern void *Window_New(void *);
@@ -181,7 +178,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw on
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 extern "C" void *Window_New(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -320,7 +316,6 @@ s32 SeasonPictureKind_HasFigure(void *arg0, s32 arg1) {
     return gSeasonPictureKinds[arg1].ids != 0;
 }
 
-extern s32 Layout_GetWidth(void);
 void SeasonPictureBack_SetLeaving(u8 *arg0, s32 arg1) {
     f32 v;
     *(u8 *)(arg0 + 0x100) = arg1;
@@ -433,14 +428,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern u32 lbl_1_data_152E80[62];
 extern u32 lbl_1_data_152F78[62];
 extern u32 lbl_1_data_153070[62];

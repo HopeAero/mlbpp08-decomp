@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
@@ -53,7 +54,6 @@ extern void Picture_Create(void *);
 typedef struct VT49A39C { u8 pad[0x10]; void (*f10)(); s32 (*f14)(); } VT49A39C;
 typedef struct V49A39C { VT49A39C *vt; } V49A39C;
 extern V49A39C *NumberRollHolder_Access(void *);
-extern s32 Pane_SetRoot();
 extern void ComposedPictureHolder_Set(void *, void *);
 extern void PictureHolder_Set(void *, void *);
 extern void NumberTextHolder_Set(void *, void *);
@@ -69,7 +69,6 @@ extern void NumberRollHolder_Set(void *, void *);
 extern V49A39C *PictureHolder_Access(void *);
 extern void Pane_Draw(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Unk499360Del {
@@ -93,7 +92,6 @@ typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
 extern void Picture_Destroy(void *, s32);
 extern void Picture_Load(void *, s32, s32);
-extern s32 Pane_SetPosXY(void*);
 extern void *ComposedPictureHolder_Get(void *);
 extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -136,7 +134,6 @@ extern void *Season_GetState(void);
 typedef struct { u32 pad : 26; s32 f26 : 3; u32 f29 : 1; u32 low : 2; } Fn5FF500Bits;
 typedef struct { u32 pad : 24; s32 f24 : 2; u32 low : 6; } Fn5FF500Bits24;
 extern void *lbl_1_data_13CC38[];
-extern void Pane_Create(void *);
 extern void PictureHolder_Init(void *, s32);
 extern void PictureHolder_Destroy(void *, s32);
 extern void ComposedPictureHolder_Init(void *, s32);
@@ -612,13 +609,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_13CBF8[16] = {
     0, 0, (void *)LifeDayPlan_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

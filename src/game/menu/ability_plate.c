@@ -1,10 +1,10 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
 extern void *memset(void *, int, u32);
-void Pane_SetRoot(void *, s32);
 
 extern void *FileData_LoadPalette(s32, s32);
 #pragma cplusplus on
@@ -37,10 +37,8 @@ void Pane_Draw(void *);
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
 extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Pane_Create(void *);
 extern "C" void Screen_AttachNode(void *, void *);
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -160,7 +158,6 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma dont_inline reset
 
 extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -170,7 +167,6 @@ extern void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Pane_Create(void *);
 void Picture_Create(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -201,7 +197,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus reset
 
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma peephole off
 
@@ -454,8 +449,6 @@ typedef struct {
     s32 y;
     s32 flags;
 } LayoutRow23306C;
-extern void Pane_SetZ(void *, f32);
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern void Picture_SetOwnTextures(void *, s32);
 extern void Picture_SetOwnPalettes(void *, s32);
 extern void Picture_SetTextures(void *, s32);
@@ -477,13 +470,8 @@ extern "C" void *StadiumPicture_Destroy(void *arg0, s32 arg1);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 
 /* Makes the pictures that a layout table tells, each at its place and depth. */
 extern "C" s32 Layout_CreatePictures(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {

@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -11,7 +12,6 @@ extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Picture_SetData(void *, void *);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 
 typedef struct Unk24E004 {
     void* unk0;
@@ -267,8 +267,6 @@ typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 
 #pragma cplusplus reset
@@ -304,7 +302,6 @@ void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-void Pane_GetWorldPos(void *, void *);
 
 }
 #pragma cplusplus reset
@@ -317,7 +314,6 @@ void Pane_GetWorldPos(void *, void *);
 
 /* TeamCell_Build belongs right after TeamCell_CreateOtherIn; same reason as below. */
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* CpuSub_PickPinchRunners belongs right before CpuSub_PickPinchRunner; same reason as below. */
 
 #pragma dont_inline off
@@ -443,7 +439,6 @@ public:
 
 extern "C" void MatchSub_UndoFieldingChanges(void *);
 extern "C" void MatchSub_UndoBullpenAndSubs(void);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void *Match_GetFieldingTeam(void);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
 extern "C" u8 Match_GetRowForm(void *, void *);
@@ -472,15 +467,12 @@ s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 PauseLineup_GetButtonPicture(...);
 extern "C" s32 Screen_GetLayer(...);
 typedef f32 V248BAC[4] __attribute__((aligned(16)));
 
 extern "C" {
 extern "C" void Screen_AttachNode(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetData(void *, void *);
 }
 
@@ -792,9 +784,7 @@ extern "C" void *Match_GetFieldingTeam(void);
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
@@ -885,7 +875,6 @@ extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
 extern "C" s32 ListCursor_DisableEntry(...);
 extern "C" s32 fn_1_82174(...);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 PauseLineup_GetButtonPicture(...);
 extern "C" s32 Screen_GetLayer(...);
 extern "C" s32 Match_GetRules(...);

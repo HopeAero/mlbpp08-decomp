@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 typedef struct { s32 a, b, c; } Unk51421C;
@@ -49,7 +50,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 *gMatch;
 extern void *memset(void *, int, u32);
 extern void UpdateTask_Destroy(void *, int);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 extern "C" void *QuickPauseMenu_Create(void *);
@@ -101,7 +101,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -237,11 +236,6 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
@@ -363,8 +357,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 
 #pragma cplusplus reset
 
-extern void Pane_SetRoot();
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -422,7 +414,6 @@ extern "C" s32 ListCursor_GetIndex(void *);
 
 extern void Math_ClearVec4(void *);
 extern s32 ListCursor_GetIndex(void *);
-extern void *Pane_GetPos(void *);
 
 #pragma cplusplus on
 #pragma inline_depth (8)
@@ -543,8 +534,6 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot(void *, s32);
 
 #define C780(a, b) ((void (*)(void *, s32, s32, s32))TeamPicker_AddTeam)(*(void **)(o + 0x2C00), a, b, ((s32 (*)(s32))Team_GetByListPlace)(i))
 

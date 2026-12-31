@@ -1,5 +1,6 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, int);
 extern void ListCursor_Destroy(void *, int);
@@ -112,7 +113,6 @@ extern void StrategyMenu_BuildOptions(void *);
 extern void StrategyMenu_BuildHelp(void *);
 extern void *Screen_GetLayer(void *, s32);
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 extern void Memory_Delete(void*);
 extern const u32 lbl_1_rodata_688[2];
@@ -121,7 +121,6 @@ extern void HelpBox_SetText(void *, void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *HelpBox_New(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void HelpBox_SetLines(void *, s32);
 extern void HelpBox_SetTextY(void *, s32);
 extern void HelpBox_SetLineSpacing(void *, s32);
@@ -607,7 +606,6 @@ void StrategyMenu_Undo(void *arg0) {
 }
 
 void CursorFrame_SetSize(void *, f32, f32);
-void Pane_GetWorldPos(void *, void *);
 void Math_CopyVec4_F118(void *, void *);
 void *StrategyOption_GetCursorPlace(void *);
 void StrategyMenu_DrawHelp(u8 *);

@@ -1,5 +1,6 @@
 /* Functions from 0x005EBED8 to 0x005EC5C8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -42,17 +43,13 @@ typedef struct Unk5EBED8 {
     u8 f110;
 } Unk5EBED8;
 extern void *lbl_1_data_152E00[];
-extern void Pane_Create(void *);
 extern s32 SeasonPictureBand_UpdateMove(s32);
 extern void *SeasonPictureBand_New(void *);
 extern void SeasonPictureBand_SetPlace(void *, s32);
 extern void TimedValue_GetCurrentValue(void *);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetScaleY(void *, f32);
 extern void TimedValue_GetProgress(void *);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Node_SetAlphaTree(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern void *Window_New(void *);
@@ -167,7 +164,6 @@ struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 extern "C" void *Window_New(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -365,7 +361,6 @@ extern "C" void *Window_New(void *);
 
 #pragma cplusplus reset
 
-extern s32 Layout_GetWidth(void);
 
 #pragma ppc_iro_level 1
 #pragma ppc_iro_level reset
@@ -381,14 +376,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 const u32 lbl_1_rodata_3DAB0[10] = {
     0x40000848, 0x40000698, 0x40000704, 0x400008B4, 0x40000920, 0x4000098C, 0x400009F8, 0x40000770,
     0x400007DC, 0x40000A94

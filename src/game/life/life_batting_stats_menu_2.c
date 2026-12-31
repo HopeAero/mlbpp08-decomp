@@ -1,5 +1,6 @@
 /* Functions from 0x004265A0 to 0x00427708 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
@@ -18,8 +19,6 @@ extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
 extern void Memory_Delete(void *);
 extern void *SeasonScreen_Create(void *);
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -30,7 +29,6 @@ extern void Screen_SetState(void *, s32);
 extern void fn_1_E4D1C(void *);
 extern s32 ListCursor_GetIndex(void *);
 extern void *lbl_1_data_135508[];
-void Pane_SetPosXY(void *, f32, f32);
 extern void DayGamesMenu_Build(void *);
 extern void DayGamesMenu_RequestFiles(void *);
 extern void fn_1_DA864(void *, void *);
@@ -749,7 +747,6 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma fp_contract off
 #pragma opt_common_subs off

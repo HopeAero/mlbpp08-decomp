@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -35,7 +36,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
 extern void PictureHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void *NumberTextHolder_Access(void *);
 extern void Window_ClearDrawLists(void);
@@ -88,7 +88,6 @@ public:
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern void *Window_New(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 extern void *NumberText_Create(void *, s32, s32);
@@ -181,7 +180,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus reset
 
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -197,7 +195,6 @@ extern "C" void Pane_Create(void *);
 
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 
 #pragma cplusplus reset
 
@@ -291,7 +288,6 @@ extern "C" Unk6A8774 *SeasonPracticeArrowHolder_Access(void *);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
@@ -328,7 +324,6 @@ typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
 extern void *PlayerPlateHolder_Access(void *);
@@ -552,10 +547,7 @@ extern "C" void *GradeIcon_CreateIn(void *);
 extern "C" void *NumberTextHolder_Get(void *);
 extern "C" void Vec_Scale(void *, void *, f32);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void Pane_AddX(void *, f32);
-extern "C" void Pane_AddY(void *, f32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_SetAutoPos(void *, s32);
 s32 textures_6AE51C[2] = { 0x400C8C98, 0x400C8F18 };
 s32 throwsBatsPictures_6AE51C[6] = { 0x400C8FC0, 0x400C9008, 0x400C90E0, 0x400C9050, 0x400C9098, 0x400C9128 };
@@ -780,13 +772,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_160A20[34] = {
     0, 0, (void *)SeasonPracticeFielderPage_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

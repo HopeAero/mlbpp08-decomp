@@ -1,6 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Pane_Create(void *);
+#include "engine/2d/pane.h"
 void SeasonScreen_Create(void *);
 void LifePlayerSheetMenu_BuildFigures(u8 *);
 void LifePlayerSheetMenu_WaitFigures(u8 *);
@@ -45,7 +45,6 @@ typedef struct {
     u16 id;
 } DatedEntry4443C0;
 void *LifePlayerSheetMenu_Create(void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 class VObj441CF0 {
@@ -128,17 +127,14 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -183,7 +179,6 @@ extern void Screen_Update(void *);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -216,7 +211,6 @@ extern s32 Screen_GetPixelWidth(void *);
 
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma fp_contract on
 #pragma cplusplus reset
@@ -243,7 +237,6 @@ extern void fn_1_E4D1C(void *);
 extern void Picture_Destroy(void *, int);
 extern void Picture_Create(void *);
 
-extern void Pane_Destroy(void *, s32);
 
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
@@ -253,7 +246,6 @@ extern void fn_1_E4D1C(void *);
 
 #pragma cplusplus reset
 
-void Pane_SetPosXY(void *, f32, f32);
 
 extern void Scene_AreFilesLoaded(void*);
 
@@ -401,7 +393,6 @@ void MenuPitcherAnim_StartDemo(void *);
 u8 PackedPlayer_GetBattingSide(void *);
 void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 void Pane_SetRect(void *, f32 *);
-void Pane_SetClipping(void *, s32);
 void Model_SetSkinColor(void *, u8);
 u32 PackedPlayer_GetSkinColor(void *);
 u16 PackedPlayer_GetBirthYear(void *);
@@ -1396,11 +1387,8 @@ extern int Camera_SetTarget();
 extern int Camera_SetUp();
 extern int Camera_SetFov();
 extern int Math_CopyRect();
-extern int Pane_GetRect();
-extern int Layout_GetWidth();
 extern int Screen_GetPixelHeight();
 extern int Camera_SetOffset();
-extern int Layout_GetHeight();
 extern int Node_SetColor();
 extern int Math_SetFourFloats();
 extern int Vec4_Set();

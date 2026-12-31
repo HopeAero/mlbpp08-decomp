@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *lbl_1_data_14B238[];
 #define L57B958_DEFINED
 #pragma cplusplus on
@@ -16,7 +17,6 @@ static inline void SafeDelete57979C(VObj57979C *&p) {
     }
 }
 #pragma cplusplus reset
-extern void Pane_Create(void *);
 extern void NodeHolder_Init(void *, int);
 extern void fn_1_D8974(int *, int);
 extern void WindowHolder_Init(void *, s32);
@@ -66,7 +66,6 @@ extern void Memory_Delete(void *);
 extern void *SeasonMessagePanel_DestroyDetailHolder(void *, s32);
 extern void *SeasonMessagePanel_DestroyPromptHolder(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void fn_1_D89B4(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
 extern void *Memory_New(u32);
@@ -93,7 +92,6 @@ extern void PaletteWindow_SetPalette(void *, s32, u32);
 extern void Sound_PlayEffect(void *, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -313,16 +311,12 @@ s32 listPos578864 = 0x40020E04;
 s32 listEnd578864 = 0x40020E08;
 s32 cursorPos578864 = 0x40000078;
  extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
- extern "C" s32 Layout_GetWidth(void);
  extern "C" s32 Slide_New(void);
  extern "C" void fn_1_D8AA4(void *, s32);
  extern "C" void NodeHolder_Set(void *, void *);
  extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
  extern "C" void *SeasonCharacter_New(void *);
  extern "C" void SeasonCharacter_ResetPosition(void *);
- extern "C" f32 Pane_GetY(void *);
- extern "C" void Pane_SetRectTransformed(void *, s32);
- extern "C" void Pane_SetClipping(void *, s32);
  extern "C" void Pane_SetRect(void *, void *);
  extern "C" void *SpeechBalloon_New(void *);
  extern "C" void *SeasonMessage_Add(void *, void *, s32, s32, s32);
@@ -337,7 +331,6 @@ extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
 extern "C" void SeasonMessagePanel_ReplaceCharacter(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" void Pane_SetScaleXY(f32, f32);
 extern "C" void SeasonMessagePanel_ReplaceDetailWidget(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 extern "C" s32 SeasonMessagePanel_GetDetailWidget(s32 *p);
 extern "C" void SeasonMessagePanel_SetChildVisibilityMode(u8 *arg0, int arg1);
@@ -385,7 +378,6 @@ extern "C" void SeasonMessagePanel_Build(void *arg0, void *arg1) {
 extern void *TextWindow_SetText(void *, void *, s32, s32, s32);
 extern const f32 lbl_1_rodata_3A860;
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Updates the sliding message panel. */
 extern "C" void SeasonMessagePanel_Update(C578P *arg0) {
     (arg0->*(arg0->fn))();
@@ -918,13 +910,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_3A880[2] = { -1.0f, 0.0f };

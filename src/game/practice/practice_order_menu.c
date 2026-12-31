@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -81,7 +82,6 @@ void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
-extern f32 Pane_GetY(void *);
 extern s32 ListCursor_GetFirstRow(void *);
 extern s32 PlayerPlate_GetHeight(void);
 typedef struct S2A7F10 {
@@ -98,11 +98,6 @@ typedef struct S2A7F10 {
 } S2A7F10;
 extern u8 *gMiniMatch;
 extern u8 Lineup_GetFirstReliever(u8);
-extern void Pane_Create(void *);
-#pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
-#pragma cplusplus reset
-extern void Pane_SetY(void *, f32);
 extern s32 Picture_Load(void *, s32, s32);
 extern void MenuScreen_Build(void *);
 extern void *Scene_GetManager(void);
@@ -177,11 +172,6 @@ void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Pane_SetPosXY(void *, f32, f32);
-
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -340,14 +330,11 @@ extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" s32 PlayerPlate_GetWidth(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Pane_SetTreeRect(void *, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void fn_1_8216C(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
@@ -392,8 +379,6 @@ void *Lineup_GetPlayerInRow(s32, s16);
 #pragma scheduling reset
 
 extern s32 ListCursor_GetRow(void *);
-extern f32 Pane_GetX(void *);
-extern void Pane_AddY(void *, f32);
 extern s32 Input_IsPreviousTabPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 ListCursor_GetColumnBottom(void *, s32);
@@ -1180,13 +1165,7 @@ u8 *Match_GetPracticeSettings(void);
 void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
-void Pane_SetRoot(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
 s32 Match_GetTeam(s32);
 void *TeamCell_Create(void *, s32, s32);
 s32 Team_IsArrange(s32);
@@ -1206,9 +1185,6 @@ void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
 void Picture_SetData(void *, void *);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetTreeRect(void *, void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);

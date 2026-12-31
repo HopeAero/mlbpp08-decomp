@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -35,7 +36,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
 extern void *lbl_1_data_1611A8[];
 extern void WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void Window_ClearDrawLists(void);
 extern void Window_FlushBatch(void);
@@ -74,7 +74,6 @@ typedef struct T160C30 {
 extern T160C30 gSeasonShopRules[];
 extern u32 TeamRecord_GetGamesPlayed(void *);
 extern u32 Team_CalcSeasonStat(s32, void *, s32);
-extern void Pane_SetY(void *, f32);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 s32 SeasonShopItem_IsUnlocked(s32);
 s32 SeasonShopRule_Check(void *, s32);
@@ -152,7 +151,6 @@ typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern s32 SeasonPractice_GetKind(s32);
 extern void *Window_New(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 extern void Picture_Load(void *, s32, s32);
@@ -280,7 +278,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus reset
 
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -296,7 +293,6 @@ extern "C" void Pane_Create(void *);
 
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 
 #pragma cplusplus reset
 
@@ -391,7 +387,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
@@ -415,7 +410,6 @@ typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -560,7 +554,6 @@ extern "C" void *Node_AddChild(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
@@ -609,7 +602,6 @@ extern "C" Unk6A9C4C *SeasonPracticingPanel_New(void *arg0) {
 struct S6AF6B4 { u8 pad[0xDC]; O6AF180 *mDC; O6AF180 *mE0; O6AF180 *mE4; O6AF180 *mE8; O6AF180 *mEC; O6AF180 *mF0; O6AF180 *mF4; };
 extern "C" void *SeasonPracticeIcon_New(void *);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void SeasonPracticingPanel_Build(S6AF6B4 *self) {
     Pane_SetRoot(self, 0);
     O6AF180 *a = (O6AF180 *)Node_AddChild(self);
@@ -851,7 +843,6 @@ u32 SeasonShopRule_HasQualityStarts(u32 arg0) {
 }
 
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-extern void Pane_SetY(void *, f32);
 u32 SeasonShopRule_HasFieldingRate(u32 arg0) {
     return Team_CalcSeasonStat(0x53, (void *)Season_GetUserTeam(), 1) >= arg0;
 }
@@ -1620,13 +1611,8 @@ extern void SeasonPracticingPanel_Destroy(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_160BF0[16] = {

@@ -1,16 +1,14 @@
 /* Functions from 0x003A467C to 0x003A5004 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
-extern void Pane_Destroy(void *, int);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, int);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
@@ -31,7 +29,6 @@ extern s32 LeagueHeadToHead_GetWins();
 
 extern void *Picture_AddEmpty(void);
 extern void Picture_Load(void *, s32, s32);
-extern void Pane_Create(void *);
 extern u32 lbl_1_data_12BB18[];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 StandingsRow_GetTeam(void *);
@@ -60,7 +57,6 @@ extern void fn_1_17308(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
-void Pane_SetRoot(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -492,7 +488,6 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 extern "C" {
 extern void *Screen_GetLayer(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -558,11 +553,7 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 u32 lbl_1_data_12BAF0[1] = { 0x400208f4 };
 s32 lbl_1_data_12BAF4 = 0x400208f0;
@@ -599,7 +590,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 struct VDel3A4 {
@@ -887,7 +877,6 @@ typedef struct S3A4D60 { u8 pad[0x2BA4]; void *f2BA4; void *a[6]; void *b[6][6];
 #pragma cplusplus on
 struct O3A4D60 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void f(int, int); };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V3A4D60;
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 void LeagueHeadToHeadMenu_BuildTable(S3A4D60 *self) {
     V3A4D60 v1;
     V3A4D60 v2;
@@ -955,15 +944,12 @@ extern "C" void *LeagueTableCell_New(s32);
 extern "C" void LeagueTableCell_SetBack(struct O3A *, s32);
 extern "C" void *LeagueTableHeader_New(s32, s32, s32);
 extern "C" void *LeagueTableRowHead_New(s32, s32, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma dont_inline on
 
-extern void Pane_TryCast(void);
 extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);

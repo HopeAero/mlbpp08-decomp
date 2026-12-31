@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V716F34 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
 #pragma cplusplus reset
@@ -57,7 +58,6 @@ static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetAlpha(void *, f32);
-extern s32 Pane_SetPosXY(void *);
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern u8 *gMatch;
@@ -186,7 +186,6 @@ void Camera_Create(void *);
 void Node3D_Init(void *);
 void StepState_Create(void *);
 void StepState_Set(void *, s32);
-void Pane_Create(void *);
 void Quad_Create(void *);
 void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
@@ -255,7 +254,6 @@ extern "C" {
 void Screen_DetachNode(void *);
 void __destroy_arr(void *, void *, s32, s32);
 void Quad_Destroy(void *, s32);
-void Pane_Destroy(void *, s32);
 void StepState_Destroy(void *, s32);
 void Node3D_Destroy(void *, s32);
 void Camera_Destroy(void *, s32);
@@ -608,8 +606,6 @@ void Node3D_SetIgnoreParent(void *, s32);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
 void PictureModel_UseSecondBlend(void *);
-s32 Layout_GetHeight(void);
-s32 Layout_GetWidth(void);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Quad_SetRect(void *, void *);
 void *Math_SetFourFloats(void *, f32, f32, f32, f32);
@@ -618,7 +614,6 @@ Node_7150A0 *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetData(void *, void *);
 Text_7150A0 *Label_Add(void *, s32, s32);
 s16 *Layout_GetPlace(s32, s32);

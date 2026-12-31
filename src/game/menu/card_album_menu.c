@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 extern void *lbl_1_data_141874[];
@@ -41,7 +42,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void *Memory_NewInHeap(s32, s32);
 extern void *CardEntryList_Init(void *);
@@ -94,7 +94,6 @@ struct Scene4E62E4 {
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void MenuScreen_Build(void *);
 #pragma cplusplus reset
@@ -149,7 +148,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
@@ -214,8 +212,6 @@ extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void Pane_SetY(void *, f32);
 
 #pragma dont_inline on
 
@@ -293,11 +289,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -1116,7 +1107,6 @@ extern "C" s32 Label_GetLetterHeight(void *);
 extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void *Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline on
 /* builds the album: two cards, two pages of 22 lines and the arrows, and the list of the players with a card */
 extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
@@ -1385,8 +1375,6 @@ void CardCollection_AddState(void *arg0, void *arg1, u8 arg2) {
 extern "C" s32 CardAlbumMenu_LoadComment(u8 *, u16, u8 *);
 struct S4E8FE4;
 extern "C" void CardAlbumMenu_ShowPageLines(S4E8FE4 *, u16 *, s32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 #pragma dont_inline on
 #pragma function_align 4
 /* writes the page of text of a player, in a bigger board when there is a text */

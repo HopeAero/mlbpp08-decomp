@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -28,7 +29,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern u8 *gGameState;
 extern u8 *MatchPlayer_GetPitchingStats(void *);
 extern void* Task_Start(void*, void*, s32);
@@ -65,8 +65,6 @@ extern u8 *MatchPlayer_GetBattingStats(void *);
 extern void *lbl_1_data_D940[];
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void UpdateTask_Destroy(void*, int);
 extern char lbl_1_data_DE30[];
 void *MilestonePanel_Create(void *arg0, void *arg1);
@@ -197,7 +195,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -280,11 +277,6 @@ extern void SlideGroup_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -359,8 +351,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset

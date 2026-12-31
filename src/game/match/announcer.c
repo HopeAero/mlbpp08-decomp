@@ -1,6 +1,6 @@
 /* Functions from 0x00233AFC to 0x002351D8 of ovl_main. */
 #include "common.h"
-void Pane_SetRoot(void *, s32);
+#include "engine/2d/pane.h"
 extern void* Engine_GetSound(void);
 extern void Sound_PlayEffect(void*, s32);
 typedef struct {
@@ -48,10 +48,8 @@ extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Pane_Create(void *);
 extern "C" void Screen_AttachNode(void *, void *);
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 Match_IsLifeMode(void);
 
 #pragma cplusplus reset
@@ -170,7 +168,6 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma dont_inline reset
 
 extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -180,7 +177,6 @@ extern void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Pane_Create(void *);
 void Picture_Create(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -217,7 +213,6 @@ extern void *SurfBuilder_Create(s32);
 
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma peephole off
 
@@ -1044,13 +1039,8 @@ extern "C" void LineupColumn_Build(List234E14 *list, s32 type, s32 wide, s32 ext
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 
 extern "C" void LineupColumn_Build(List234E14 *list, s32 type, s32 wide, s32 extra) {
     f32 numberPos[4] __attribute__((aligned(16)));

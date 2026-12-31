@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern int Memory_Delete(void *);
 void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus on
@@ -35,8 +36,6 @@ struct V51F334 {
 #pragma cplusplus reset
 s32 ListCursor_GetColumn(void *);
 s32 ListCursor_GetRow(void *);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 void *Profile_GetText(s32);
 extern s32 gProfileRecordScenes[7];
 extern s32 gProfileRecordHelp[7];
@@ -46,7 +45,6 @@ void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
 void *ProfilePitcherRecordMenu_Create(void *);
 void MenuScreen_Create(void *);
-extern void Pane_Create(void *, void *);
 void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
@@ -58,7 +56,6 @@ extern void *lbl_1_data_144D18[];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 s16 *Layout_GetPlace(s32, void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 
@@ -73,7 +70,6 @@ extern void MenuScreen_Build(void *);
 extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
 
-extern void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -93,7 +89,6 @@ extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void Pane_SetPosXY(void *, f32, f32);
 }
 
 #pragma fp_contract reset
@@ -288,10 +283,7 @@ void Screen_AddTitle(void *, s32, s32);
 void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
-void Pane_SetRoot(void *, s32);
 s16 *Layout_GetPlace(s32, void *);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 void Screen_AttachNode(void *, void *);
 s32 Picture_Load(void *, s32, s32);
 void *HelpBox_New(void *, s32, s32);

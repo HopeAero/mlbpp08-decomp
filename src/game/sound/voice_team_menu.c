@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -23,13 +24,10 @@ extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 void VoiceMenu_RestorePhrases(void);
-extern s32 Layout_GetWidth(void);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *VoiceMenu_GetHelpText(s32 arg0);
 extern void VoiceTeamMenu_RefreshPage(void *);
 extern void *Screen_GetLayer(void *, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_65C0C;
 extern s32 lbl_1_data_65C08;
@@ -473,14 +471,14 @@ s32 Input_IsLeftPressed(s32);
 #pragma cplusplus on
 extern "C" {
 void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32); void Pane_SetRoot(void *, s32); void Pane_SetPosXY(void *, f32, f32);
+void *Screen_CreatePanel(void *, s32);  
 void Panel_SetPalette(void *, s32); void Screen_AddPictureGroup(void *, s32, s32, s32); void Screen_AddTitle(void *, s32, s32);
 void Screen_AddPicture(void *, s32, s32, s32); void Screen_AttachNode(void *, void *); void Picture_Load(void *, s32, s32);
 void *Label_Add(void *, void *, void *); void *PlayerPlate_New(void *, s32); void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 void *CursorFrame_New(void *, s32); void *LineupMenu_GetCardSlot(void *, s32); s32 Input_IsWiiRemote(s32); void *Screen_CreateButtonIcon(void *, s32);
 void *Input_GetButtonPicture(s32, s32); void *PageCounter_New(void *, s32); void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, int);
 void ListCursor_SetColumns(void *, s32); void ListCursor_SetVerticalMode(void *, s32); void ListCursor_SetHorizontalMode(void *, s32); void ListCursor_SetIndex(void *, s32);
-void *YesNoWindow_Add(void *, s32, s32, s32, s32); void fn_1_4C488(void *, s32); s32 Layout_GetHeight(void); s32 Layout_GetWidth(void);
+void *YesNoWindow_Add(void *, s32, s32, s32, s32); void fn_1_4C488(void *, s32);  
 extern const s32 lbl_1_rodata_14CE8;
 s32 Voice_GetNameList(s32);
 }
@@ -1318,7 +1316,6 @@ extern "C" void VoiceTeamMenu_RefreshCard(V2764F0 *arg0);
 extern "C" void VoiceTeamMenu_RefreshPageArrows(u8 *arg0);
 struct V2760D4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void *vf14(int); };
 extern "C" {
-extern void Pane_GetWorldPos(void *, void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void CursorFrame_SetSizeKind(void *, int);
 extern void CursorFrame_SetWidth(void *, f32);

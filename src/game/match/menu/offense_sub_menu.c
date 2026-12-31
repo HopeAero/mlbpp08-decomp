@@ -1,5 +1,6 @@
 /* Functions from 0x0024FF9C to 0x00251EDC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *OffenseRowList_Destroy(void *, s32);
 extern void Slide_Destroy(void *, s32);
@@ -100,14 +101,10 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_Create(void *);
 extern "C" void Picture_Create(void *);
 extern "C" void Picture_Destroy(void *, int);
-extern "C" void Pane_Destroy(void *, s32);
 
 extern "C" {
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 }
 
 #pragma cplusplus on
@@ -124,7 +121,6 @@ extern void Picture_Destroy(void *, int);
 extern void CursorList_Create(void *);
 extern void ListCursor_Create(void *);
 extern void Slide_Create(void *);
-extern void Pane_Create(void *);
 void *OffenseRowList_Create(void *);
 
 /* Initializes the base class shared by the in-match pinch-hitter and pinch-runner screens. */
@@ -806,8 +802,6 @@ void *Screen_CreatePanel(void *, s32);
 void Screen_AddPicture(void *, s32, s32, s32);
 void Screen_AttachNode(void *, void *);
 void Pane_SetRect(void *, void *);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetClipping(void *, s32);
 void *OffenseRow_New(void *, void *);
 s16 PlayerPlate_GetHeight(void);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);

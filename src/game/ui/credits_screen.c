@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -63,13 +64,11 @@ static inline void h2A0138(int a, u8 *p) {
 }
 extern u8 *gMiniMatch;
 extern void *CreditsScreen_Create(void *);
-extern void Pane_Create(void *);
 #pragma cplusplus on
 class Del28276C {
 public:
     virtual ~Del28276C();
 };
-extern "C" void Pane_Destroy(void *, s32);
 #pragma cplusplus reset
 extern void Math_ScaleVec4(void *, f32, void *);
 extern void Math_AddVec4(void *, void *, void *);

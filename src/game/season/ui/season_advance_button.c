@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -76,9 +77,7 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern void Memory_Delete(void *);
 extern void InsertPanel_GetParent(void);
-extern void Pane_SetRoot(void *, int);
 extern void Pane_SetPos(void *, void *);
-void *Pane_GetPos(void);
 extern void *Text_GetSeasonText(s32, s32);
 extern void *Season_GetCalendar(void);
 #pragma cplusplus on
@@ -164,7 +163,6 @@ _1_649724(void *, Unk54CB10);
 
 #pragma cplusplus on
 extern "C" void *Node_AddChild(void *);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void Math_CopyVec4(void *, void *);
 
 #pragma cplusplus reset
@@ -266,7 +264,6 @@ extern s32 lbl_1_data_158288[4][17];
 #pragma dont_inline on
 
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void Pane_SetPos(void *, void *);
 
 #pragma pop
@@ -299,8 +296,6 @@ extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Color_Copy(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, int, void *);
 extern "C" void Quad_SetRect(void *, void *);
-extern "C" void Pane_SetY(void *, f32);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -483,7 +478,6 @@ struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Season_GetCalendar(void);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, int, int);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
@@ -1698,12 +1692,6 @@ extern "C" s32 SeasonAdvanceButton_UpdatePressedExit(void *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 extern f32 Math_Mix(f32 *, f32 *, f32 *);
-extern f32 Pane_GetX(void *);
-extern f32 Pane_GetY(void *);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetScaleX(void *, f32);
-extern void Pane_SetScaleY(void *, f32);
 extern void Node_SetAlpha(void *, f32);
 typedef struct { u8 p[0x178]; void *src; void *a; void *b; u32 fl; } O67E28C;
 typedef struct { f32 from[5]; f32 to[5]; } T67E28C;

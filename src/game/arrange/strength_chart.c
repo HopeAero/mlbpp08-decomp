@@ -1,5 +1,6 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -133,7 +134,6 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Create(void *);
 extern "C" void Picture_Create(void *);
 extern "C" void Picture_Destroy(void *, s32);
 extern "C" void *lbl_1_data_39F0[];
@@ -178,7 +178,6 @@ extern "C" void *StrengthChart_Create(void *self) {
 
 #pragma cplusplus on
 #pragma opt_common_subs off
-extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 /* Frees the figure of a team's strength. */
 extern "C" void *StrengthChart_Destroy(u8 *arg0, s32 arg1) {
@@ -296,12 +295,9 @@ void NumberText_SetSpacing(void *, s32);
 void Math_ClearRect(void *);
 void Math_CopyVec4(void *, const Rect3D8C8 &);
 s16 *Layout_GetPlace(s32, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetFloat(void *, f32, s32, s32, s32);
 f32 Math_GetRectWidth(f32 *);
-void Pane_SetScaleX(void *, f32);
 }
 s32 titleText3D8C8 = 0x400163E0;
 s32 headText3D8C8 = 0x400166B0;
@@ -481,7 +477,6 @@ f32 Math_GetRectWidth(f32 *arg0) {
 
 extern f64 Math_AbsDouble(f64);
 extern const f32 lbl_1_rodata_2B2C;
-void Pane_SetScaleX(void *, f32);
 extern const f32 lbl_1_rodata_2B3C[];
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetFloat(void *, f32, s32, s32, s32);
@@ -695,14 +690,9 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_2B3C[3] = { 999.9f, 90.0f, 0.0f };
 void *lbl_1_data_39F0[16] = {

@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -34,7 +35,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern void *Roster_GetManager(void);
-extern void Pane_SetRoot(void *, s32);
 extern void Memory_Delete(void *);
 extern s32 Window_IsMoving(void *);
 extern void CandidateList_SetCursorStill(void *, s32);
@@ -51,7 +51,6 @@ extern void TeamList_Destroy(void *, int);
 struct VObj625740 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
-extern void *Pane_GetPos(void *);
 extern void *DraftProspectMenu_Create(void *);
 extern void fn_1_230268(void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
@@ -1514,11 +1513,9 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void *Pane_GetPos(void *);
 
 #pragma cplusplus reset
 extern void *DraftProspectMenu_Create(void *);
-extern void *Pane_GetPos(void *);
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -2227,7 +2224,6 @@ extern "C" void RenderState_SetBlendMode(void *, s32);
 extern "C" void RenderState_SetAlphaTest(void *, s32);
 extern "C" void RenderState_SetLighting(void *, s32);
 extern "C" void RenderState_SetFog(void *, s32);
-extern "C" void Pane_AddX(void *, f32);
 extern "C" void Camera_SetMode(void *, s32);
 extern "C" void *Camera_Create(void *);
 extern "C" void *NullTextures_Get(void);

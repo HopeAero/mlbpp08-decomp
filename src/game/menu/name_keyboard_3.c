@@ -1,5 +1,6 @@
 /* Functions from 0x002316B8 to 0x00232828 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class VNode232598 {
 public:
@@ -34,7 +35,6 @@ typedef struct {
     u8 unk74;
 } S2322EC;
 extern void SlideGroup_MovePiece();
-extern void Pane_AddPosXY(void *, f32, f32);
 extern void SlideGroup_MoveClipFrames(void *, s32, s32);
 extern void Pane_SetPos(void *, f32 *);
 extern void SlidePieces_MoveNext(void *, void *, s32);
@@ -43,21 +43,16 @@ void SlidePieces_ClearPlace(s32 *);
 void SlidePieces_SetPlace(s32 *, s32 *);
 extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
-f32 Pane_GetX(void *);
 extern void *lbl_1_data_60550[];
 extern void *lbl_1_data_60528[];
 void *ClippedParts_CreateEnd(void *);
 void *ClippedParts_DestroyEnd(void *, int);
 extern void Math_ClearVec4(void *);
 extern void NumberText_ClearBox(void *);
-extern s32 Layout_GetWidth(void);
-extern s32 Layout_GetHeight(void);
 void *ClippedParts_Create(void *);
 #pragma cplusplus on
-extern "C" f32 Pane_GetY(void *);
 extern "C" int Memory_NewInHeap(s32, s32);
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -266,7 +261,6 @@ extern void SlideGroup_AddWithBox(void *, void *, void *);
 extern void SlideGroup_InitPiece(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void SlideGroup_FindClippedParts(void *);
-extern void *Pane_GetPos(void *);
 
 struct Unk231790;
 extern void SlideGroup_CopyBox(struct Unk231790 *, struct Unk231790 *);
@@ -767,8 +761,6 @@ void SlideGroup_FindClippedParts(void *arg0) {
 }
 
 extern void *gPaneTypeId;
-extern s32 Pane_IsRoot(void *);
-extern s32 Pane_IsClipping(void *);
 extern s32 Node_GetChild(s32, s32);
 extern s32 Node_CountChildren(s32);
 #pragma cplusplus on
@@ -815,7 +807,6 @@ void *ClippedParts_CreateLink(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern void Pane_MoveRect(void *, f32, f32);
 extern void ClippedParts_ClearPlace(s32 *);
 extern void ClippedParts_SetPlace(s32 *, s32 *);
 extern s32 *ClippedParts_GetEntry(void *);

@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *memset(void *, int, unsigned long);
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
 
@@ -76,7 +77,6 @@ struct VObj2D59C8 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 struct VCls2CC2C4 {
@@ -170,7 +170,6 @@ extern void MenuScreen_Init(void *);
 extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 
-extern void *Pane_Destroy(void *, int);
 extern void MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
     if (*pp != 0) {
@@ -180,7 +179,6 @@ static inline void del2C4F78(VDelObj2C4F78 **pp) {
         *pp = 0;
     }
 }
-int Pane_Create();
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -282,7 +280,6 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 
 #pragma cplusplus reset
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 
@@ -294,7 +291,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Popup_Get(void *);
 extern s32 fn_1_B8908(void);
 
@@ -755,7 +751,6 @@ extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_AddHelpItem(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Panel_SetPalette(void *, s32);
-extern void Pane_SetScaleY(void *, f32);
 extern void *MessageWindow_New(void *, s32, s32);
 extern void Screen_AttachNode(void *, void *);
 extern s32 Input_GetButtonPicture(s32, s32);
@@ -767,7 +762,6 @@ extern s16 *Layout_GetPlace(s32, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void Picture_SetData(void *, void *);
 extern void Math_CopyVec4_F118(f32 *, f32 *);
-extern void Pane_GetWorldPos(f32 *, void *);
 extern void *PlayerPlate_New(void *, s32);
 extern s16 PlayerPlate_GetWidth(void);
 extern s16 PlayerPlate_GetHeight(void);
@@ -775,7 +769,6 @@ extern void PageCounter_SetPartPos(void *, s32, f32, f32);
 extern void PageCounter_SetTotal(void *, s32);
 extern void PageCounter_SetColor(void *, s32);
 extern void *PageCounter_New(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 extern void Pane_SetRect(void *, void *);
 }
 /* A picture on the screen. */
@@ -869,7 +862,6 @@ extern void TransferWindow_OpenYesNo(void *, s32, s32);
 extern void TransferWindow_ShowArrow(void *, s32);
 extern void Math_ClearVec4(f32 *);
 extern void *Screen_GetLayer(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void PlayerMoveMenu_BuildParts(Screen2D21D0 *);
 extern void PlayerMoveMenu_AskConfirm(Screen2D21D0 *);
@@ -891,7 +883,6 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 extern void CursorFrame_SetStill(void *, s32);
 extern u8 *PlayerMoveList_GetOtherPage(u8 *);
 extern void PageCounter_SetPage(u8 *, s32);
-extern void Pane_SetX(void *, f32);
 extern void PlayerMoveMenu_ShowPagePlayers(void *, s32, void *, s32);
 }
 #pragma cplusplus reset
@@ -1712,7 +1703,6 @@ extern "C" void PlayerMoveMenu_BuildPictures(Screen2D21D0 *self) {
 
 #pragma cplusplus on
 extern "C" s32 ButtonIcon_SetSynced(...);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" s32 Screen_CreateButtonIcon(...);
 extern "C" void Layout_LoadPoint(f32 *, s32, s32);
@@ -1743,8 +1733,6 @@ extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 extern void *TransferWindow_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void MessageWindow_SetSize(void *, f32, f32);
 extern void *RemoteSavePort_New(void *, s32);
 extern void Math_ClearVec4(f32 *);
@@ -2033,7 +2021,6 @@ u8 *PlayerMoveList_GetOtherPage(u8 *arg0) {
 }
 
 extern void PageCounter_SetPage(u8 *arg0, s32 arg1);
-extern void Pane_SetX(void *arg0, f32 arg1);
 extern void PlayerMoveMenu_StartPageSlide(u8 *arg0, s32 arg1, s32 arg2);
 void PlayerMoveMenu_NextPage(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + 0x3750 + arg1 * 0x10C0;
@@ -2053,7 +2040,6 @@ void PlayerMoveMenu_NextPage(u8 *arg0, s32 arg1) {
 }
 
 extern void PageCounter_SetPage(u8 *, s32);
-extern void Pane_SetX(void *, f32);
 extern void PlayerMoveMenu_StartPageSlide(u8 *, s32, s32);
 void PlayerMoveMenu_PreviousPage(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + 0x3750 + arg1 * 0x10C0;

@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void SuccessCharMake_ListFormGroups(u8 *arg0);
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
 extern void *SurfBuilder_Create(s32);
@@ -29,7 +30,6 @@ extern s32 gSuccessPhase;
 extern s32 gSuccessCharMake[2];
 extern void *lbl_1_data_458D0[];
 extern void *SuccessCharMake_Create(void *, void *);
-extern void Pane_SetRoot();
 extern u32 ShopItem_GetPitchingForm(void *);
 extern u32 ShopItem_GetBattingForm(void *);
 extern void Player_SetPitchingForm(void *, s32);
@@ -39,7 +39,6 @@ extern u16 lbl_1_data_45728[];
 extern int Save_IsUnlocked(int);
 
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
 
 #pragma cplusplus on
 struct MenuStateObj {
@@ -407,7 +406,6 @@ int SuccessGameOver_IsFadeOutDone(void) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Pane_AddX(void *, f32);
 /* Plays the Game Over pictures one after another with fades. */
 extern "C" int SuccessGameOver_PlayPictures(void *arg0) {
     typedef struct { u8 a[0x44]; void *x44, *x48, *x4C, *x50, *x54, *x58, *x5C, *x60, *x64, *x68; s32 x6C; s32 state; u32 timer; u32 count; f32 alpha; u8 no; } S;

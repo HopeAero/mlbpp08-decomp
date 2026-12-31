@@ -1,6 +1,6 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Pane_Create(void *);
+#include "engine/2d/pane.h"
 extern void *lbl_1_data_15E320[];
 extern void *Season_GetUserTeam(void);
 #pragma cplusplus on
@@ -192,7 +192,6 @@ void *SeasonSaveCard_Create(void *arg0) {
 #pragma opt_common_subs off
 extern void *lbl_1_data_15E320[];
 void Memory_Delete(void *);
-void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class D68684C { public: virtual ~D68684C(); };
 extern "C" void *SeasonSaveCard_Destroy(u8 *self, s32 flag) {
@@ -308,7 +307,6 @@ extern int PaletteWindow_New();
 extern int Window_AddTextArray();
 extern int Picture_AddFromFile();
 extern int Window_AddText();
-extern int Pane_SetRoot();
 extern int Window_New();
 #pragma cplusplus off
 #pragma cplusplus on
@@ -1643,14 +1641,9 @@ extern void MatchRoster_UsesTodaysStarter(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const R6882FC lbl_1_rodata_41530[5] = {
     { 30, 35, 10, 1 },
     { 28, 33, 15, 3 },

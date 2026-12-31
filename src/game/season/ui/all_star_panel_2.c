@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 extern u32 lbl_1_data_150338[2];
 extern u32 lbl_1_data_150340[1];
@@ -16,7 +17,6 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Window_Clear(void *);
@@ -42,8 +42,6 @@ public:
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
-
-extern void Pane_Create(void *);
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -121,10 +119,6 @@ void *Window_New(void);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -248,8 +242,6 @@ public:
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Pane_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
@@ -459,17 +451,12 @@ extern "C" void *AllStarHeading_Destroy(VObjE0 *arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_TryCast(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Pane_Update(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
-extern "C" void Pane_GetLocalRect(void);
 
 extern "C" void *AllStarHeading_New(void *arg0) {
     void *p = Memory_New(0xE0);

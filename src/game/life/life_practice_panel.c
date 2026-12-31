@@ -1,5 +1,6 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
 struct D6A40_Del {
@@ -16,13 +17,11 @@ void PitchBarHolder_InitNull(int *);
 void *AbilityRow_Create(void *);
 void *AbilityRow_Destroy(void *, int);
 extern void *PitchBarHolder_Destroy(void *, int);
-extern s32 Pane_SetPosXY();
 void Pane_SetPos(void *);
 void *Memory_New(u32);
 void ComposedPictureHolder_InitNull(int *);
 void *LifePracticePanel_Create(void *);
 void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
@@ -45,11 +44,9 @@ struct fn_1_405DF8_cls {
 #pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
-void Pane_Destroy(void *, s32);
 void Picture_Destroy(void *, s32);
 int Memory_Delete(void *);
 void Picture_Create(void *);
-void *Pane_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *Math_ClearVec4(void *);
 
@@ -97,7 +94,6 @@ public:
 extern "C" {
     V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-    void Pane_SetRoot(void *, s32);
     void Math_CopyVec4_F118(f32 *, f32 *);
 }
 
@@ -172,7 +168,6 @@ void *ComposedPictureHolder_Destroy(void *arg0, int arg1);
 
 #pragma dont_inline reset
 
-extern void Pane_AddY(void *, f32);
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -328,7 +323,6 @@ void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 void NumberTextHolder_Set(void *, void *);
 void *NumberTextHolder_Access(void *);
-void Pane_AddPos(void *, void *);
 void *SeasonGradeIcon_New(void *);
 void GradeIconHolder_Set(void *, void *);
 void *GradeIconHolder_Get(void **);
@@ -630,13 +624,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 f32 lbl_1_data_1331BC[1] = { 4.0f };
 
 /* Draws the level and the progress of each pitch of the player. */

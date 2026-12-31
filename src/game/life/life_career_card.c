@@ -1,5 +1,6 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -12,7 +13,6 @@ extern void SurfBuilder_AddFromFile(void *, void *, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern void *lbl_1_data_1336B0[];
-extern void *Pane_Create(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void *TeamCellHolder_Destroy(void *, int);
@@ -31,15 +31,12 @@ public:
 #pragma cplusplus reset
 extern void *Screen_CreatePanel(void *, s32);
 extern void Picture_Load(void *, s32, void *);
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Picture_Destroy(void *, int);
 #include "pair.h"
 
-extern s32 Pane_SetPosXY(void*);
 
-extern void Pane_SetRoot(void *, s32);
 void *SurfBuilder_Create(s32);
 extern s32 fn_1_5FEEF0(u16);
 extern void Math_ClearVec4(void *);
@@ -162,7 +159,6 @@ void *LifeCareerCard_Create(void *arg0) {
     return arg0;
 }
 
-extern void *Pane_Create(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void Screen_AttachNode(void *, s32);
@@ -177,7 +173,6 @@ void TeamCellHolder_InitNull(void *arg0) {
     TeamCellHolder_Init((int *)arg0, 0);
 }
 void *TeamCellHolder_Destroy(void *arg0, int arg1);
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, int);
 void Memory_Delete(void *);
 void __destroy_arr(void *, void *, int, int);
@@ -726,14 +721,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_1336B0[16] = {
     0, 0, (void *)LifeCareerCard_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

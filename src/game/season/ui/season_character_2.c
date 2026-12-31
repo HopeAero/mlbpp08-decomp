@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void SeasonCharacter_ShowManager(void *);
 void SeasonCharacter_ShowSecretary(void *);
 #pragma cplusplus on
@@ -87,7 +88,6 @@ extern s32 gSeasonCharacterPlaces[5];
 extern s32 CharacterEffects_Play(void *, s32);
 extern s32 CharacterEffects_Stop(void *);
 extern s32 CharacterEffects_IsPlaying(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 typedef struct { u8 pad[0x24]; u8 b0 : 1; u8 b1 : 1; u8 flag : 1; u8 rest : 5; } Flag540;
 
 #pragma use_lmw_stmw on
@@ -279,7 +279,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma ppc_iro_level 1
 #pragma function_align 4
 struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma ppc_iro_level reset
 #pragma function_align reset
@@ -294,7 +293,6 @@ static inline void copy53A998(Q53A998 *d, Q53A998 *s) { *(I53A998 *)d = *(I53A99
 #pragma dont_inline reset
 #pragma legacy_struct_alignment reset
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 
@@ -837,20 +835,14 @@ extern void SeasonCharacter_Draw(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const s32 gSeasonCharacterFileList[7] = { 3396, 3397, 3398, 3395, 3399, 3401, 0 };
 
 void SeasonCharacter_ResetPosition(void *arg0) {
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xDC), 0.0f, 0.0f);
 }
 
-extern void Pane_SetPosXY(void *, f32, f32);
 s32 SeasonCharacter_PlayEffect(void *arg0) {
     return ((s32 (*)(void *))CharacterEffects_Play)(M2C_FIELD(arg0, void **, 0xF4));
 }

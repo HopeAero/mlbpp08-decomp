@@ -1,15 +1,13 @@
 /* Functions from 0x003B31E8 to 0x003B4724 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern void Vec_Add(void *, void *, void *);
-extern void Pane_Destroy(void *, int);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, int);
 extern void *Screen_CreatePanel(void *, s32);
 extern const f32 lbl_1_rodata_287C8[];
 #pragma cplusplus on
@@ -61,7 +59,6 @@ extern s32 LeagueHeadToHead_GetWins();
 
 extern void *Picture_AddEmpty(void);
 extern void Picture_Load(void *, s32, s32);
-extern void Pane_Create(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *memset(void *, int, u32);
 extern void *LeagueSetup_Get(void);
@@ -102,7 +99,6 @@ struct Unk38A10C {
 };
 #pragma cplusplus reset
 void Sound_PlayEffect(void *, s32);
-void Pane_SetRoot(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -533,7 +529,6 @@ extern void CursorFrame_SetStill(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
@@ -576,7 +571,6 @@ extern "C" void *LeagueTeam_GetWinRate(s32);
 
 void* LeagueTeamBests_GetTable(void);
 
-extern void Pane_GetWorldPos(void *, void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -631,7 +625,6 @@ extern void Pane_GetWorldPos(void *, void *);
 extern "C" u32 LeagueTeam_GetLosses(s32);
 extern "C" void *LeagueTeam_GetWinRate(s32);
 extern "C" s32 LeagueTeam_CalcGamesBehind(s32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -875,14 +868,9 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 
 s32 Pane_SetPos(void *);
@@ -1630,7 +1618,6 @@ const f32 lbl_1_rodata_287C8[2] = { 298.0f, 0.0f };
 #pragma optimize_for_size on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *obj, s32 flag);
 #pragma optimize_for_size off
 #pragma dont_inline off
 #pragma optimize_for_size reset

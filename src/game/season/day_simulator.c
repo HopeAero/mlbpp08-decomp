@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -177,7 +178,6 @@ extern void *lbl_1_data_15624C[];
 extern void *lbl_1_data_156240[];
 extern void Standings_UpdateDivision(s32, s32);
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern s32 DaySimulator_GetGameCount(void *);
 extern void *UpdateTask_Create(void *);
 extern void UpdateTask_Destroy(void *, int);
@@ -294,7 +294,6 @@ extern s32 PlaceRecord_IsArrange(void *);
 extern s32 Season_GetYearIndex(void);
 extern void TeamIdList_Empty(void);
 extern void TeamIdList_Add(void*, void*);
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -314,7 +313,6 @@ extern f32 lbl_1_data_156098[];
 void WeekdayPicture_ShowDay(void *, s32);
 void *SeasonValueDisplay_New(void);
 void SeasonValueDisplay_SetLabelAndPosition(void *, s32, void *, u32);
-void *Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 extern void *lbl_1_data_156008[];
 s32 Team_GetDivision(void *);
@@ -3349,14 +3347,9 @@ extern void MatchRoster_UsesTodaysStarter(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_156008[34] = {

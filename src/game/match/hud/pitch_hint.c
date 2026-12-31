@@ -1,17 +1,15 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void UpdateTask_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void Screen_AttachNode(void *, s32);
 extern void* Memory_New(u32);
 
 extern u8 *gMatch;
-extern void Pane_SetRoot(void *, s32);
 
 extern void PitchChart_AttachTo(void *, void *);
 extern void Picture_Load(void *, s32, s32);
@@ -31,7 +29,6 @@ struct ObjC6084 {
     VObjC14E0 letterNode;
 };
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void PitchHint_Build(void *, void *);
@@ -74,7 +71,6 @@ extern u8 gAtBat[];
 
 #pragma dont_inline reset
 
-void Pane_SetX(void *, f32);
 
 #pragma dont_inline on
 
@@ -82,7 +78,6 @@ void Pane_SetX(void *, f32);
 
 #pragma cplusplus on
 extern "C" {
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, s32);
 void UpdateTask_Destroy(void *, s32);
 void Memory_Delete(void *);
@@ -113,11 +108,9 @@ extern "C" void Screen_AttachNode(void *, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void*, int);
 extern void Memory_Delete(void*);
 #pragma scheduling off
 
@@ -325,7 +318,6 @@ s32 Random_GetBelow(s32);
 void Surf_SetQuadUv(void *, s32, s32, s32, s32, s32);
 void Surf_SetQuadX(void *, s32, s16, s16);
 void Surf_SetQuadY(void *, s32, s16, s16);
-void Pane_SetX(void *, f32);
 void PitchHint_DrawName(Panel_C52F4 *);
 void PitchHint_DrawKind(Panel_C52F4 *);
 }

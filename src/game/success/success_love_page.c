@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
@@ -13,9 +14,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void *SuccessStage_Get(void);
 extern void *Picture_AddEmpty(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
 
 extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
@@ -43,8 +42,6 @@ u32 lbl_1_data_5A3B8[1] = {
 };
 extern void SuccessFace_SetPlayerPicture(void *, void *, s32, s32);
 extern s16 *Layout_GetArea(s32, s32);
-extern void Pane_AddY(void *, f32);
-extern void Pane_SetRectTransformed(void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 extern void *Memory_New(s32);
@@ -63,7 +60,6 @@ struct Unk21E318 {
 
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetClipping(void *, s32);
 
 #pragma dont_inline on
 
@@ -162,8 +158,6 @@ extern void fn_800224D4(void*, int);
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -218,11 +212,6 @@ u8 SuccessEvent_IsFlagSet(s32);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
-#pragma cplusplus reset
-
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
@@ -239,7 +228,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Button_Create(void);
 extern void Button_SetPicture(void *, void *, void *);
 extern void Math_ClearVec4(f32 *);

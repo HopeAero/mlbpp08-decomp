@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -25,10 +26,8 @@ extern void Picture_Load(void *, s32, u32);
 extern int Input_IsAcceptPressed(int);
 extern void *Picture_AddEmpty(void *);
 extern void SuccessShop_UpdateScrollBar(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void Sound_Post(int);
-extern void Pane_Create(void *);
 
 extern s32 SuccessItem_Remove(void *, s32, s32);
 extern s32 SuccessItem_FindGearSlot(void *, s32, s32);
@@ -149,10 +148,7 @@ extern u32 lbl_1_data_5AE70[];
 extern u32 lbl_1_data_5AE68[];
 extern void fn_1_23FABC(void *, s32, s32, s32);
 extern void *TeamWordmark_CreateIn(void *, s32, s32);
-extern f32 Pane_GetX(void *);
-extern void *Pane_GetPos(void *);
 extern void Math_CopyVec4_F118(void *, void *);
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern void Pane_SetPos(void *, void *);
 extern void Vec_AddSelf(void *, void *);
 extern u8 lbl_1_bss_BA58[];
@@ -332,8 +328,6 @@ extern "C" {
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_SetRoot(void *, int);
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -430,11 +424,6 @@ extern int Input_IsDownPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
-#pragma cplusplus reset
-
 #pragma push
 #pragma cplusplus on
 #pragma function_align 4
@@ -465,7 +454,6 @@ extern s32 Fade_IsRunning(void);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 
@@ -1055,7 +1043,6 @@ extern "C" void SuccessVersus_BuildTeams(void *arg0) {
 
 extern void SuccessShop_Build(void *);
 extern void *TeamLogo_CreateFor(void *, void *, int);
-extern void Pane_SetRoot(void *, int);
 
 #pragma cplusplus on
 /* Builds the logos of the two teams, hidden. */

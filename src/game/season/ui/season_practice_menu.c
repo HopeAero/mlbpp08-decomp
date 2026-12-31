@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* the twelve lists of the page: column, rows, items of each row */
@@ -93,7 +94,6 @@ public:
 static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern s32 ListCursor_GetRow(void *);
 extern s32 ListCursor_GetColumn(void *);
 extern void *SeasonPracticePickIter_Get(void *);
@@ -108,7 +108,6 @@ void SeasonPracticePickList_Begin(void *arg0, u32 arg1);
 void SeasonPracticePickIter_Next(s32 *arg0);
 int SeasonPracticePickIter_NotEqual(void *arg0, void *arg1);
 void SeasonPracticePickList_End(void *, void *);
-extern void Pane_SetRoot(void *, int);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 extern void Memory_Delete(void *);
@@ -126,7 +125,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void Pane_AddX(void *, f32);
 #pragma cplusplus on
 #pragma opt_lifetimes off
 
@@ -166,7 +164,6 @@ extern void Pane_AddX(void *, f32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, int);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -545,12 +542,7 @@ extern "C" void *SeasonPracticeIconSlide_New(void);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 extern "C" void Math_CopyVec4_F118(void *, f32 *);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Pane_SetRoot(void *, int);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" s32 SeasonPracticeKind_GetPracticeCount(s32);
@@ -1087,13 +1079,8 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 const R6BDD38 lbl_1_rodata_44498[8] = {
     { 0, 0 },
     { 0, 0 },

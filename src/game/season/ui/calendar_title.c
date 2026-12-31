@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -84,7 +85,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void Screen_AttachNode(void *, void *);
@@ -164,7 +164,6 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern s32 Schedule_IsGameTeam(void *, s32, s32);
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -667,7 +666,6 @@ struct V613D8C { s32 v[4]; } __attribute__((aligned(16)));
 #pragma cplusplus  on
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *Memory_New(int);
 extern void Pane_SetPos(void *, void *);
 }
@@ -1399,7 +1397,6 @@ extern "C" {
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *CalendarTitle_New(void *);
-extern void Pane_Create(void *);
 extern void *ListCursor_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void *Season_GetCalendar(void);
@@ -1941,14 +1938,9 @@ extern "C" void SeasonHelpArrows_InitCount(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_155B90[22] = {
     0, 0, (void *)CalendarTitle_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

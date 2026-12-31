@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern void *SurfBuilder_Create(s32);
 #pragma cplusplus on
@@ -128,9 +129,7 @@ void LifeText_Get(s32 arg0, s32 arg1);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Pane_SetRoot(void*);
 
-extern s32 Pane_SetPosXY(void*);
 
 extern s32 Pane_SetPos(void*);
 
@@ -349,14 +348,9 @@ extern "C" void LifeSaveCard_Destroy(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 const u16 lbl_1_rodata_2EF48[10] = { 3850, 3851, 3852, 3853, 3854, 0, 65535, 0, 0, 0 };
 
 /* numbers of the panel: order, hour, runs and outs, with their signs */

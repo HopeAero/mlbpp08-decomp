@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -653,21 +654,11 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma function_align reset
 
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void Pane_Draw(void *);
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s32 Picture_ResolveData(s32, s32);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
@@ -704,7 +695,6 @@ struct VObj73E20 {
 extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
-extern "C" void Pane_Create(void *);
 extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
@@ -715,7 +705,6 @@ extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
 
 void StretchFrame_SetInnerSize(void *, f32, f32);
 void StretchFrame_SetColorStep(void *, s32);
-void Pane_Destroy(void *, s32);
 extern void *lbl_1_data_8B14[15];
 void StretchFrame_SetKind(void *, s32);
 void StretchFrame_SetPos(void *, f32, f32);
@@ -829,13 +818,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
@@ -846,7 +830,6 @@ extern void Pane_EndClip(void);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetWidth(void);
 extern "C" s16 PlayerPlate_GetHeight(void);
@@ -1104,13 +1087,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const u8 lbl_1_rodata_4560[236] = {
     5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5,
     8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8,

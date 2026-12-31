@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -63,13 +64,10 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern u8 *gMatch;
 extern int Match_IsSuccessMode(void);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern int Team_IsClub(int);
 extern int MiniMan_GetUniformFile(int);
-extern f32 Pane_GetY(void *);
-extern f32 Pane_GetX(void *);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class VObj502128 {
@@ -130,7 +128,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *Picture_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -180,8 +177,6 @@ extern void Season_GetCalendar(void);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void Pane_SetY(void *, f32);
 
 #pragma dont_inline on
 
@@ -262,11 +257,6 @@ extern s32 Match_IsSeasonMode(void);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -389,8 +379,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot();
 
 #pragma dont_inline on
 
@@ -557,8 +545,6 @@ extern u8 Player_GetSkinColor(void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot(void *, s32);
 
 #define C780(a, b) ((void (*)(void *, s32, s32, s32))TeamPicker_AddTeam)(*(void **)(o + 0x2C00), a, b, ((s32 (*)(s32))Team_GetByListPlace)(i))
 
@@ -835,7 +821,6 @@ void MiniMan_SetPos(u8 *arg0, f32 a, f32 b) {
     MiniMan_AlignPictures(arg0);
 }
 
-extern void Pane_SetX(void *, f32);
 /* Puts the second picture of a little man where the first one says, so that they move together. */
 void MiniMan_AlignPictures(void *p) {
     u8 *arg0 = p;
@@ -849,7 +834,6 @@ void MiniMan_AlignPictures(void *p) {
 }
 
 extern const f32 lbl_1_rodata_35E38[];
-extern void Pane_SetZ(void *, f32);
 void MiniMan_AlignPictures(void *arg0);
 void MiniMan_Build(void *arg0, f32 a, f32 b);
 void fn_1_5108D8(u8 *arg0, f32 a, f32 b) {
@@ -954,8 +938,6 @@ extern "C" void MiniMan_SetVisible(Obj510E48 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" f32 Pane_GetZ(void *);
-extern "C" void Pane_SetZ(void *, f32);
 /* Shows the mark over a little man for some frames. */
 extern "C" void MiniMan_ShowMark(void *arg0, s32 arg1, s32 arg2) {
     const K510D00 *k = &lbl_1_rodata_35E30;

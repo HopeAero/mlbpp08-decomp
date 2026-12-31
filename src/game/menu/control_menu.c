@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -55,13 +56,11 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void Pane_Create(void *);
 #pragma cplusplus on
 class Del28276C {
 public:
     virtual ~Del28276C();
 };
-extern "C" void Pane_Destroy(void *, s32);
 #pragma cplusplus reset
 extern s32 Picture_Load(void *, s32, s32);
 extern s32 CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
@@ -155,7 +154,6 @@ void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 
@@ -317,7 +315,6 @@ extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *CursorFrame_New(void *, s32);
@@ -327,8 +324,6 @@ extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void *Engine_GetRootNode(void);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
@@ -1223,14 +1218,11 @@ extern void Node_SetAlpha(void *, f32);
 extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void *Engine_GetRootNode(void);
-extern s32 Layout_GetWidth(void);
-extern s32 Layout_GetHeight(void);
 extern void Quad_SetRect(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void *ControllerPrompt_New(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 }
 #pragma push
 #pragma dont_inline off

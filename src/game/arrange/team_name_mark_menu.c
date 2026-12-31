@@ -1,7 +1,7 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern s32 Arrange_GetHelpText(s32);
 extern void HelpBox_SetText(void *, s32);
 extern void Math_ClearVec4(f32 *);
@@ -33,12 +33,10 @@ public:
 extern void *NameText_Create(void *, s32);
 extern void *lbl_1_data_4B18[];
 #pragma cplusplus on
-extern "C" s32 Pane_SetScaleXY(...);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *Memory_NewInHeap(u32, s32);
 
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
 }
 #pragma opt_common_subs on
@@ -48,7 +46,6 @@ extern void Picture_SetData(void *, void *);
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_GetWorldPos(void *, void *);
 extern u8 *Arrange_GetEditedSlot(void);
 extern void *memcpy(void *, const void *, u32);
 
@@ -68,7 +65,6 @@ extern void *lbl_1_data_4A30[];
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s32 Pane_SetPos(void *, f32 *);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Math_ClearVec4(f32 *);
@@ -77,7 +73,6 @@ extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 extern s32 Pane_SetPos();
 void Picture_Load(void *, s32, s32);
 extern void Picture_SetAutoPos(void *, s32);
@@ -211,7 +206,6 @@ void TeamNameMarkMenu_BuildHelp(void *);
 void TeamNameMarkMenu_BuildPreview(u8 *);
 void TeamNameMarkMenu_Refresh(void *);
 void Math_ClearVec4(f32 *);
-void Pane_SetRoot(void *, s32);
 void Picture_Load(void *, s32, s32);
 void Layout_LoadPoint(f32 *, s32, u32);
 }
@@ -267,7 +261,6 @@ extern "C" __declspec(weak) void Math_ClearVec4(f32 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 
 void fn_1_4C488(void *arg0, s32 arg1) {
     Pane_SetRoot(arg0, arg1);
@@ -304,7 +297,6 @@ extern void Picture_Load(void *, s32, s32);
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
-extern void *Pane_GetPos(void *);
 extern void Picture_SetData(void *, void *);
 extern s32 TeamNameMarkMenu_IsChanged(void *);
 extern s32 TeamNameMarkMenu_HasLogoText(void *);
@@ -496,7 +488,6 @@ extern void TeamFlag_ShowSlot(void *, void *);
 extern void TeamMark_ShowTeam(u8 *, u8 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void TeamLogo_ShowArrangeTeam(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern s32 fn_1_26040(s32);
@@ -737,9 +728,7 @@ extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
 extern void Text_Draw(void);
-extern void Pane_EndClip(void);
 extern void Picture_GetLocalRect(void);
 extern void fn_1_1B7688(void);
 extern void NameText_Init(void);

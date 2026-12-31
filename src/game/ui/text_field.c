@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct DD6A8Slot {
     u8 flags : 5;
@@ -37,7 +38,6 @@ extern void *lbl_1_data_161A8[];
 extern void Quad_Create(void *);
 extern void PictureList_Destroy(void *, s32);
 extern void Quad_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 static const f32 lbl_1_rodata_E3E8 = 12000.0f;
 static const f32 lbl_1_rodata_E3EC = 0.9f;
 extern void Memory_Delete(void *);
@@ -385,7 +385,6 @@ static inline void DD6A8_SetVoice(u8 *out, s32 index, u16 c)
 #pragma opt_propagation reset
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void Memory_Delete(void *);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -441,7 +440,6 @@ const f32 lbl_1_rodata_E450[] = { -230.0f, -320.0f, 320.0f, 0.3f };
 #pragma pop
 
 void *TextField_Create(void *arg0, s32 arg1, s32 arg2) {
-    extern void Pane_Create(void *);
     extern void PictureList_Create(void *);
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_161A8);
@@ -483,13 +481,8 @@ extern void TextField_HasText(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const f32 lbl_1_rodata_E460[4] = { 0.02f, 1.3f, 176.0f, 0.0f };
 void *lbl_1_data_161A8[18] = {
     0, 0, (void *)TextField_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)TextField_Draw, (void *)Pane_Update,

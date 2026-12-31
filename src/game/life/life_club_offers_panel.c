@@ -1,5 +1,6 @@
 /* Functions from 0x0045DF60 to 0x0045FD04 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 
 extern void *SeasonMessage_GetQueue(void);
@@ -87,7 +88,6 @@ void ListCursor_SetVisibleRows(void);
 void ListCursor_InitLine(void);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_New(void);
-void Pane_AddY(void);
 void Season_IsPeriodStart(void);
 int LifeClubOfferRowList_Add(int *);
 void LifeClubOfferRow_SetOffer(void *, s32, s32);
@@ -108,9 +108,7 @@ void WinterFreeAgents_New(void);
 struct Obj45F50C;
 extern u32 lbl_1_data_13A880[3];
 extern "C" void Screen_AttachNode(void *arg0, s32 arg1);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Math_CopyVec4_F118(void *arg0, void *arg1);
 extern s32 lbl_1_data_13A888;
 }
@@ -138,7 +136,6 @@ extern "C" void Picture_Load(void *, s32, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Math_SetRect(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" const f32 lbl_1_rodata_2B4C0[1] = { 0.0f };
 
 /* Builds the panel with the offers of every club that wants the player as a free agent. */
@@ -696,7 +693,6 @@ u32 lbl_1_data_13A8A8[4] = { 0x40009038, 0x4000903C, 0x40009040, 0x40009044 };
 extern "C" {
     void SurfBuilder_Clear(void *);
     void SeasonLayout_GetPicturePosition(void *, s32, s32);
-    void Pane_SetPosXY(void *, f32, f32);
     void SurfBuilder_AddFromFile(void *, s32, u32);
     void SurfBuilder_AddFromFileAtPlace(void *, s32, u32, s32, u32);
     void *SurfBuilder_Build(void *, s32);
@@ -757,7 +753,6 @@ extern "C" s32 ListCursor_GetRow(void *);
 extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void Pane_GetY(void *);
 #pragma dont_inline off
 /* Starts moving the offers of the clubs towards the chosen one. */
 extern "C" void LifeClubOffersPanel_StartScroll(u8 *arg0) {

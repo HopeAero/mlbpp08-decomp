@@ -1,5 +1,6 @@
 /* Functions from 0x0005EC88 to 0x000622AC of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *lbl_1_data_68C8[];
 typedef struct L607_Inner { s32 unk_0; u8 pad[8]; u8 unk_C; } L607_Inner;
 typedef struct L607_Obj { u8 pad[8]; s32 *unk_8; L607_Inner *unk_C; } L607_Obj;
@@ -584,8 +585,6 @@ extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 s32 lbl_1_data_65C8[23] = {0x400a83e8,0x400a8430,0x400a8478,0x400a84c0,0x400a82c8,0x400a8310,0x400a82c8,0x400a8310,0x400a86b8,0x400a8700,0x400a82c8,0x400a8310,0x400a8358,0x400a8670,0x400a8598,0x400a85e0,0x400a8628,0x400a8550,0x400a83a0,0x400a8358,0x400a82c8,0x400a8310,0x400a8670};
 static s32 t5F78C_1[23] = {0x400a8e84,0x400a8ecc,0x400a8f14,0x400a8fec,0x400a8df4,0x400a8e3c,0x400a8df4,0x400a8e3c,0x400a8f5c,0x400a8fa4,0x400a8df4,0x400a8e3c,0x400a8b24,0x400a8b6c,0x400a8d1c,0x400a8d64,0x400a8dac,0x400a8c8c,0x400a8fec,0x400a8f5c,0x400a8df4,0x400a8e3c,0x400a8b6c};
 static s32 t5F78C_2[23] = {0x400a8a94,0x400a89bc,0x400a9304,0x400a92bc,0x400a910c,0x400a9154,0x400a910c,0x400a9154,0x400a907c,0x400a90c4,0x00000000,0x00000000,0x400a8b24,0x400a8b6c,0x00000000,0x00000000,0x00000000,0x400a8cd4,0x400a92bc,0x400a8a4c,0x400a8a04,0x400a8bb4,0x400a8b6c};
@@ -2105,8 +2104,6 @@ extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -39,7 +40,6 @@ static inline void advance115034(S115034 *p) {
 }
 extern void* lbl_1_data_19AB8[];
 extern void* WindowBox_Destroy(void*, int);
-extern void Pane_SetPosXY();
 #pragma cplusplus on
 class VObj108114 {
 public:
@@ -191,7 +191,6 @@ struct SeqVecRef {
 #pragma cplusplus reset
 #pragma cplusplus reset
 extern void *Memory_NewInHeap(s32, s32);
-extern s32 Pane_SetRoot(void *);
 extern void Picture_Destroy(void*, int);
 extern void Picture_Load(void*, s32, s32);
 
@@ -267,7 +266,6 @@ extern void Picture_Load(void*, s32, s32);
 
 #pragma scheduling off
 
-extern void Pane_SetPosXY(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma scheduling on
@@ -594,8 +592,6 @@ extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

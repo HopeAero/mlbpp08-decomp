@@ -1,9 +1,9 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Traits_Destroy(void *, s32);
 extern void Slide_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, int);
 extern void ListCursor_Destroy(void *, int);
 extern void MenuScreen_Destroy(void *, int);
@@ -88,7 +88,6 @@ public:
 extern void *lbl_1_data_2A0C[];
 extern void Picture_Create(void*);
 extern void Picture_Destroy(void*, int);
-extern void Pane_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *PlayerNumberList_FindByte(void *, s32);
 extern s32 Memory_New(s32);
@@ -141,7 +140,6 @@ extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_SetState(void *, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void NumberList_FreeLink(void*);
 extern void Memory_Delete(void*);
 void NumberList_ClearLinks(void *);
@@ -156,7 +154,6 @@ extern void BenchList_Create(void *);
 extern void *KeptOrder_Clear(void *);
 extern void *PitcherRoleMenu_Create(void *);
 extern void Math_ClearVec4(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
@@ -685,7 +682,7 @@ extern "C" void *ListCursor_GetIndex(void *);
 extern "C" int Player_IsUsed(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" { s32 ListCursor_DidMove(void *); void Screen_Update(void *); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32); void ListCursor_SetIndex(void *, s32); void ListCursor_MoveLeft(void *); void ListCursor_MoveRight(void *); s32 Engine_GetSound(void); void Sound_PlayEffect(s32, s32); void Pane_SetY(void *, f32); }
+extern "C" { s32 ListCursor_DidMove(void *); void Screen_Update(void *); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32); void ListCursor_SetIndex(void *, s32); void ListCursor_MoveLeft(void *); void ListCursor_MoveRight(void *); s32 Engine_GetSound(void); void Sound_PlayEffect(s32, s32);  }
 class V206FC { public: virtual void vf8(); virtual void vfC(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual s32 vfB8(s32); virtual s32 vfBC(); virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4(); virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124(); virtual void vf128(); virtual void vf12C(); virtual void vf130(s32); virtual void vf134(); virtual void vf138(); virtual void vf13C(); };
 class B206FC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); };
 typedef struct { u8 d[0x18]; } R206FC;
@@ -989,9 +986,6 @@ extern "C" void CursorFrame_SetOwnPicture(void *, void *);
 extern "C" void Picture_SetPalettes(void *, void *);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void Pane_SetTreeRect(void *, void *);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
@@ -1286,9 +1280,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec21EFC;
 extern "C" {
 s32 ListCursor_GetVisibleRow(void *); s32 ListCursor_GetVisibleColumn(void *);
 void CursorFrame_SetStill(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
-f32 Pane_GetX(void *); f32 Pane_GetY(void *);
-void Pane_GetWorldPos(Vec21EFC *, void *);
 s32 Node_IsVisible(void *);
 }
 typedef struct { u8 p[0x2938]; O21EFC *a[3]; } S21EFC;
@@ -1320,7 +1311,7 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
             idx = *(s32 *)((s32 (*)(void *, u32))NumberList_GetAt)(REC21(I21(0x41BC)), I21(0x41C4));
             Math_ClearVec4(&v);
             {
-                Pane_GetWorldPos(&w, ((void **)(self + 0x3160))[idx]);
+                Pane_GetWorldPos((f32 *)&w, ((void **)(self + 0x3160))[idx]);
                 ((void (*)(Vec21EFC *, Vec21EFC *))Math_CopyVec4_F118)(&v, &w);
             }
             Pane_SetPosXY(A21(I21(0x41B8)), v.x, v.y);
@@ -1345,7 +1336,7 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
         {
             Math_ClearVec4(&v2);
             {
-                Pane_GetWorldPos(&w2, ((void **)(self + 0x3160))[idx]);
+                Pane_GetWorldPos((f32 *)&w2, ((void **)(self + 0x3160))[idx]);
                 ((void (*)(Vec21EFC *, Vec21EFC *))Math_CopyVec4_F118)(&v2, &w2);
             }
             Pane_SetPosXY(A21(1), v2.x, v2.y);
@@ -1474,8 +1465,6 @@ typedef struct {
 extern "C" s32 NumberList_GetCount(void *);
 extern "C" s32 NumberList_GetAt(void *, u32);
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_AddY(void *, f32);
 /* Places the groups and the names, numbers the starters and leaves a gap where a pitcher will be put. */
 extern "C" void PitcherRoleMenu_DrawGroups(S226A4 *self) {
     s32 i;
@@ -1511,7 +1500,6 @@ extern "C" void PitcherRoleMenu_DrawGroups(S226A4 *self) {
 #pragma fp_contract reset
 #pragma pop
 #pragma cplusplus on
-extern "C" f32 Pane_GetY(void *);
 extern "C" s32 NumberList_GetCount(void *);
 extern "C" s16 PlayerPlate_GetHeight(void);
 struct VObj22930 {

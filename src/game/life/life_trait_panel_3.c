@@ -1,11 +1,11 @@
 /* Functions from 0x004DD938 to 0x004E2230 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
 class VDel4FB554 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void *Pane_Create(void *);
 extern void Picture_SetAutoPos(void *, s32);
 void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
@@ -28,12 +28,9 @@ class VCls4DDBF0 { public:
     virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
 };
 #pragma cplusplus reset
-extern f32 Pane_GetY(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -86,7 +83,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
@@ -97,10 +93,7 @@ extern s32 lbl_1_data_14112C[];
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern void Pane_SetY(void *, f32);
-
 #pragma cplusplus on
-extern "C" s32 Pane_SetX(...);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
@@ -115,10 +108,6 @@ extern "C" s32 Pane_SetX(...);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-#pragma cplusplus reset
 
 extern void Slide_Destroy(void *, s32);
 extern void *fn_1_D8B7C(void *, s32);
@@ -383,8 +372,6 @@ void *LifeInputPanel_GetGroup(void *);
 V4DDFC8 SeasonLayout_GetPicturePosition(s32, s32);
 V4DDFC8 *Math_SetRect(V4DDFC8 *, f32, f32, f32, f32);
 void Pane_SetRect(void *, V4DDFC8 *);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
 void Math_CopyVec4_F118(V4DDFC8 *, const V4DDFC8 *);
 V4DDFC8 Vec_Subtract(const V4DDFC8 *, const V4DDFC8 *);
 void *Picture_AddEmpty(void *);
@@ -498,7 +485,6 @@ void LifeTraitPanel_PlaceCursor(u8 *arg0) {
 extern "C" s32 ListCursor_GetRow(...);
 extern "C" s32 Math_SetPoint(...);
 extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" f32 Pane_GetY(void *);
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
 struct ScrollMove4DE6C8 {
@@ -511,7 +497,6 @@ extern "C" u8 Life_GetLastTrait(s32 arg0);
 extern "C" u8 LifeTraitPanel_FindOption(void *arg0, s32 v);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 ListCursor_GetCount(void *arg0);
-extern "C" void Pane_SetY(void *, f32);
 
 /* Puts the cursor and the list at the extra trait the player has. */
 void LifeTraitPanel_StartAtChoice(void * self_) {
@@ -752,8 +737,6 @@ void *lbl_1_data_1412D8[28] = {
 extern "C" s32 Math_ClearVec4(...);
 extern "C" {
 void Screen_AttachNode(void *, void *);
-void *Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 void Picture_Load(void *, s32, s32);
 }
 #pragma cplusplus reset
@@ -793,5 +776,4 @@ void Picture_Load(void *, s32, s32);
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 

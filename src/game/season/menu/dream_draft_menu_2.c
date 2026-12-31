@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -50,9 +51,7 @@ extern s32 Input_IsDownPressed(s32);
 extern void Memory_Delete(void *);
 extern __declspec(section ".rodata") void *lbl_1_rodata_40810[];
 extern void *Window_New(void);
-extern void Pane_SetRoot(void *, int);
 extern void Pane_SetPos(void *, void *);
-void *Pane_GetPos(void);
 void *SeasonSetup_Get(void);
 extern void *Text_GetSeasonText(s32, s32);
 extern void SeasonScreen_Init(void *);
@@ -261,7 +260,6 @@ void Screen_AddTitle(void *, s32, u32);
 void CursorFrame_SetSizeKind(void *, int);
 void fn_1_4C488(s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void SeasonLayout_GetGridCellPosition(void *, s32, s32 *, s32, s32);
@@ -300,7 +298,6 @@ struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void Screen_AddTitle(void *, s32, u32);
 extern "C" void *Memory_New(u32);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *Season_GetUserTeam(void);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
@@ -482,7 +479,6 @@ extern void *Screen_GetLayer(void *, int);
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
@@ -2313,7 +2309,6 @@ void SeasonTeamPicker_SetTeam(void *, void *);
 void SeasonTeamPicker_AddAllTeams(void);
 void NumberText_Create(void);
 void NumberText_SetColor(void);
-void Pane_SetScaleX(void);
 void Picture_SetAutoPos(void);
 void Vec_Add(void);
 void Vec_Subtract(void);

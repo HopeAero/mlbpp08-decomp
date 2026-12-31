@@ -1,5 +1,6 @@
 /* Functions from 0x8001CFC4 to 0x8001D974, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VObj8001CF04 {
@@ -48,10 +49,7 @@ extern s32 gSpriteCount;
 extern void *lbl_80146A48[];
 
 extern void Memory_Delete(void *);
-void Pane_Destroy(void *, s32);
 
-int Pane_TryCast(int, void *, int *);
-void *Pane_Create(void *);
 void *memset(void *, int, u32);
 
 int Sprite_TryCast(int arg0, void *arg1, int *arg2) {
@@ -59,7 +57,7 @@ int Sprite_TryCast(int arg0, void *arg1, int *arg2) {
         *arg2 = arg0;
         return 1;
     }
-    return Pane_TryCast(arg0, arg1, arg2);
+    return Pane_TryCast(arg0, arg1, (s32 *)arg2);
 }
 
 void Sprite_GetLocalRect(f32 *out, const RectOwner *owner) {
@@ -251,8 +249,6 @@ static inline Mtx44_8001D4CC *Projection_8001D4CC(void *r) { return &((Renderer_
 void Sprite_Draw(void *arg0) {
     extern s32 gGraphics;
     extern void RenderState_Use(void *);
-    extern f32 Layout_GetDepthOffset(void);
-    extern void Pane_SetScissor(void *);
     extern void *Gfx_GetTextures(s32);
     extern void Gfx_SetTextured(s32, s32);
     extern void Gfx_SetViewport(s32, Viewport_8001D4CC *);
@@ -361,8 +357,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 void *lbl_80146A48[16] = {
     0, 0, (void *)Sprite_Destroy, (void *)Sprite_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

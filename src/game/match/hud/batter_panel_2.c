@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -26,7 +27,6 @@ struct VObjB8094Cls {
 #pragma cplusplus reset
 extern u32 lbl_1_data_9548[];
 extern void *lbl_1_data_9538[];
-extern void Pane_Destroy(void *, s32);
 extern s32 Match_IsHomeRunMode(void);
 extern u32 MatchLoad_Get(void);
 extern void Button_SetPicture(void *, s32, u32);
@@ -60,13 +60,11 @@ extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
 extern void *Button_Create(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *ScoreCard_Create(void *);
 extern void *lbl_1_data_9570[];
 extern void *gScoreCard[2];
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
-void Pane_Create(void *);
 void Picture_Create(void *);
 
 #pragma cplusplus on
@@ -112,7 +110,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);

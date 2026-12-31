@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -65,7 +66,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 void *EditSession_Get(void);
@@ -73,8 +73,6 @@ extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateEnter(void *);
 extern void Player_Destroy(void *, int);
-extern f32 Pane_GetY(void *);
-extern f32 Pane_GetX(void *);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class VObj502128 {
@@ -86,7 +84,6 @@ public:
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void MenuScreen_Build(void *);
 #pragma cplusplus reset
@@ -134,7 +131,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *lbl_1_data_142C4C[];
 extern void SlideGroup_Create(void *);
@@ -223,8 +219,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void Pane_Destroy(void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -285,11 +279,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -412,7 +401,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -421,8 +409,6 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot();
 
 #pragma dont_inline on
 
@@ -3671,7 +3657,6 @@ extern "C" s32 EditListPanel_UpdateInput(u8 *arg0) {
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-extern void Pane_AddPosXY(void *, f32, f32);
 extern void *CursorFrame_New(void *, s32);
 /* fills a panel with a list of pictures, and with an empty line at the end when asked */
 void EditListPanel_Fill(ListPanel_4F14F8 *self, s32 *pics, s32 count, s32 place, u8 withEmpty) {
@@ -3734,7 +3719,6 @@ void EditListPanel_SetChoice(u8 *arg0, s32 arg1) {
     Pane_SetPosXY(*(void **)(arg0 + 0x44), Pane_GetX(arg0 + *(s32 *)(arg0 + 0x2454) * 0x300 + 0x50), y);
 }
 #pragma cplusplus on
-extern "C" void Pane_AddPosXY(void *, f32, f32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *EditPanel_Create(void *, void *, s32, s16, s16);
 extern "C" void *EditPanel_Destroy(void *, s32);
@@ -3856,7 +3840,6 @@ inline NumberPanel_4F9A40::NumberPanel_4F9A40(void *window, s32 page, s16 &x, s1
     angle = 0;
 }
 #pragma cplusplus on
-extern "C" void Pane_AddPosXY(void *, f32, f32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *EditPanel_Create(void *, void *, s32, s16, s16);
 extern "C" void *EditPanel_Destroy(void *, s32);

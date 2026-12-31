@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -19,7 +20,6 @@ extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern u8 *gGameState;
 extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -48,8 +48,6 @@ public:
 #pragma cplusplus reset
 extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void PositionBadge_SetPosition(void *, void *);
@@ -61,8 +59,6 @@ extern u8 *gMatch;
 extern u8 *gGameState;
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 void Picture_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void UpdateTask_Destroy(void*, int);
@@ -109,9 +105,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);
@@ -124,7 +117,6 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
-void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
@@ -186,8 +178,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -204,7 +194,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -455,11 +444,7 @@ extern "C" void EdgeMarks_DrawCenterFielder(EdgeMarks *, s32);
 extern "C" void EdgeMarks_DrawRightFielder(EdgeMarks *, s32);
 extern "C" void EdgeMarks_DrawFielder(EdgeMarks *, s32, u32);
 extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Pane_AddX(void *, f32);
-extern "C" void Pane_AddY(void *, f32);
 extern "C" void Picture_SetPalettes(void *, void *);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern s32 edgeArrows[8] ;
 extern s32 edgeNames[2][3] ;
 /* cells of the layout that hold the place of the name for each side */
@@ -875,7 +860,6 @@ typedef struct { u8 pad[0x7060]; s32 a[99]; } S9EFD0;
 /* Prepares the empty chart of the pitches thrown: nine zones and 99 balls. */
 void *PitchHistory_Create(void *self, s32 arg1) {
     extern u8 lbl_1_data_A9D0[];
-    extern void Pane_Create(void *);
     extern void Picture_Create(void *);
     extern void Picture_Destroy(void *, s32);
     extern void __construct_array(void *, void *, void *, s32, s32);
@@ -983,8 +967,6 @@ extern "C" int Match_GetPausePad();
 extern "C" void PitchHistory_Collect(u8 *);
 extern "C" void PitchHistory_ShowTurn(u8 *, s32);
 extern "C" void PitchHistory_RefreshZones(u8 *);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 #pragma push

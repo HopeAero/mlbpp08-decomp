@@ -387,10 +387,6 @@ extern int Input_IsCancelPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma push
 #pragma cplusplus on
 #pragma function_align 4
@@ -419,7 +415,6 @@ extern void Sound_Post(int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct VObj_214050 {

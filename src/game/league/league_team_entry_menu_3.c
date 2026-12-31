@@ -1,7 +1,7 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
@@ -140,7 +140,6 @@ s32 ListCursor_GetIndex(void *);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -637,7 +636,6 @@ extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void *Screen_GetLayer(s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
@@ -675,7 +673,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline reset
 
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void Pane_GetWorldPos(void *, void *);
 
 extern void LeagueTeamNamePlate_SetBackByIndex(void *, s32);
 
@@ -735,7 +732,6 @@ extern void LeagueTeamNamePlate_SetTeam(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus  on
 extern "C" void *Screen_GetLayer(s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -980,8 +976,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 extern void Picture_Draw(void);
@@ -1494,7 +1488,7 @@ extern "C" void LeagueTeamNameMenu_PlaceCursor(void *arg0) {
     case 0:
     case 1:
         Vec4_Set(size, k[13], k[14], k[11], k[12]);
-        Pane_GetWorldPos(a, *(void **)((u8 *)arg0 + 0x2C04));
+        Pane_GetWorldPos((f32 *)a, *(void **)((u8 *)arg0 + 0x2C04));
         Math_CopyVec4_F118(pos, a);
         break;
     case 2:
@@ -1683,7 +1677,7 @@ void LeagueTeamNameMenu_EndEditing(void *arg0) {
 void LeagueTeamNameMenu_GetButtonPosition(void *arg0, u32 arg1, void *arg2) {
     u8 buf[0x10] __attribute__((aligned(16)));
     if (arg1 <= 2) {
-        Pane_GetWorldPos(buf, *(void **)((u8 *)arg0 + arg1 * 4 + 0x2C0C));
+        Pane_GetWorldPos((f32 *)buf, *(void **)((u8 *)arg0 + arg1 * 4 + 0x2C0C));
         Math_CopyVec4_F118(arg2, buf);
     }
 }
@@ -1991,7 +1985,6 @@ void *memset(void *, int, unsigned long);
 #pragma optimize_for_size on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *obj, s32 flag);
 #pragma optimize_for_size off
 #pragma dont_inline off
 #pragma optimize_for_size reset

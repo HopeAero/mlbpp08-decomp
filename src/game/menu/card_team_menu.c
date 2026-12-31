@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -32,10 +33,8 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void *Memory_NewInHeap(s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern int MenuScreen_Init(void *);
 extern void fn_1_E4D1C(void *);
 extern void *Memory_New(u32);
@@ -134,7 +133,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 
 extern void Slide_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 
@@ -320,7 +318,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset

@@ -1,19 +1,18 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void);
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
-extern s32 Pane_SetPosXY();
 extern s32 ListCursor_GetRow(void *);
 extern s32 ListCursor_GetColumn(void *);
 extern void PackedPlayer_SetThrowingHand(void *, u8);
 extern void PackedPlayer_SetBattingSide(void *, u8);
 void *Memory_New(u32);
 void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void fn_1_4C05E4(void);
 extern s32 Input_IsUpPressed(s32);
@@ -90,7 +89,6 @@ void ListCursor_Destroy(void *, s32);
 void Slide_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void fn_1_D8B7C(void *, s32);
-void Pane_Destroy(void *, s32);
 void Picture_Destroy(void *, s32);
 void LifeInputPanel_Destroy(void *, s32);
 int Memory_Delete(void *);
@@ -98,7 +96,6 @@ void *Memory_NewInHeap(u32, s32);
 void *LifeHandPanel_Create(void *);
 void *LifeInputPanel_Create(void *);
 void Picture_Create(void *);
-void *Pane_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *ListCursor_Create(void *);
 void *Math_ClearVec4(void *);
@@ -488,15 +485,12 @@ extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void PanelPictureList_Append(s32 *, s32 *);
 extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void LifeInputPanel_Build(void *);
 extern "C" V4031EC_840 *CursorFrame_New(void *, s32);
 extern "C" void *Picture_AddEmpty(void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void *Vec_Subtract(void *, void *, void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
@@ -641,7 +635,6 @@ extern "C" void LifeAdvantagePanel_PlaceCursor(u8 *arg0) {
 extern "C" s32 Math_SetPoint(...);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
-extern "C" f32 Pane_GetY(void *);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
 struct ScrollMove4027A0 {
@@ -655,7 +648,6 @@ extern "C" u8 LifeAdvantagePanel_FindTrait(void *arg0, u8 arg1);
 extern "C" void ListCursor_SetIndex(void *, u8);
 extern "C" s32 ListCursor_GetCount(void *);
 extern "C" s32 ListCursor_GetRow(void *);
-extern "C" void Pane_SetY(void *, f32);
 /* Moves the list of advantages to the one chosen before, or to the start. */
 void LifeAdvantagePanel_GoToChosen(void * self_) {
     u8 * self = (u8 *)self_;
@@ -1047,7 +1039,6 @@ extern "C" {
     void *LifeInputPanel_GetGroup(void *);
     V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-    void Pane_SetRoot(void *, s32);
     void Picture_Load(void *, s32, s32);
     void Math_CopyVec4_F118(f32 *, f32 *);
     u32 __cvt_fp2unsigned(f32);

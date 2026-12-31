@@ -1,7 +1,7 @@
 /* Functions from 0x0043D86C to 0x0043E4E8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_Create(void *);
 void SeasonScreen_Create(void *);
 void ListCursor_Create(void *);
 extern void Player_Unpack(void *, void *);
@@ -37,7 +37,6 @@ public:
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-void Pane_SetPosXY(void *, f32, f32);
 
 extern void SeasonScreen_Create(void *);
 extern void SeasonScreen_Destroy(void*, int);
@@ -104,17 +103,14 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -156,7 +152,6 @@ extern void Screen_Update(void *);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -181,7 +176,6 @@ extern "C" void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma fp_contract on
 #pragma cplusplus reset
@@ -211,9 +205,7 @@ void *Memory_New(u32);
 
 extern void Picture_Destroy(void *, int);
 extern void Picture_Create(void *);
-extern void Pane_Create(void *);
 
-extern void Pane_Destroy(void *, s32);
 
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
@@ -311,7 +303,6 @@ extern "C" void UpdateTask_TryCast(void);
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetIndex(void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 extern void *lbl_1_data_136E78[];
 /* Starts the screen of pitching statistics. */

@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct Grid331E1C {
     u8 pad0[0x2940];
     s32 col;
@@ -20,7 +21,6 @@ extern void *Lineup_GetPlayerInRow(s32, s32);
 extern void Player_Copy(void *, s32);
 extern void HomeRunMode_ReadPlayer(void *, s32, s32);
 extern void Player_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void *lbl_1_data_125E10[];
 extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, s32);
@@ -30,7 +30,6 @@ struct VObjDel3311A0 { virtual ~VObjDel3311A0(); };
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void Screen_AttachNode(void *, s32);
 
@@ -120,7 +119,6 @@ void *HomeRunPlayerMenu_New(void *arg0) {
 void *HomeRunPlayerMenu_Create(void *arg0) {
     extern void MenuScreen_Create(void *);
     extern void *lbl_1_data_125E10[];
-    extern void Pane_Create(void *);
     extern u8 *HomeRunMode_GetSettings(void);
     extern s32 Team_GetByListPlace(s32);
     extern s32 Team_GetHomeStadium(s32);
@@ -386,11 +384,6 @@ void TeamPicker_Add(void *, s32, s32, s32, s32, s32, s32);
 void *DividerLine_New(void *);
 void DividerLine_DrawHorizontal(void *, s32);
 void DividerLine_DrawHorizontalStep(void *, s32, s32, s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-f32 Pane_GetX(void *);
-void Pane_AddX(void *, f32);
-void Pane_SetRoot(void *, s32);
 void *Engine_GetGraphics(void);
 s32 Screen_GetPixelWidth(void *);
 }

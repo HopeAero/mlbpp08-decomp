@@ -1,7 +1,7 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 
 typedef struct { s32 v[9]; } TblC594;
@@ -12,7 +12,6 @@ typedef struct { u8 pad[0xF4]; SlotCC4D0 slots[1]; } ObjCC4D0;
 
 extern void Keyboard_ShowPage(void *, void *);
 extern void *lbl_1_data_14190[];
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void Task_SendMessage(void *, void *);
 extern void Keyboard_StepCursor(void *, s32, s32, s32, s32);
@@ -27,7 +26,6 @@ extern unsigned char *fn_1_C4074(void);
 extern void* Task_Start(void*, void*, s32);
 
 extern u8 *gMatch;
-extern void Pane_SetRoot(void *, s32);
 extern void *League_GetFirstTeam(void);
 extern void *League_GetSecondTeam(void);
 extern void League_BuildMatchTeam(void *, void *, s32);
@@ -42,11 +40,9 @@ extern s32 Arrange_BuildWorkTeam(s32, u8, u8, u8, void *);
 extern void TeamWordmark_ShowArrangeTeam(void *, s32, s32, s32);
 extern void TeamWordmark_SetTeam(void *, s32);
 
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void Picture_SetData(void *, void *);
@@ -108,15 +104,12 @@ extern void Keyboard_Build(void *);
 struct DtorC9A9C {
     virtual void vf08(s32);
 };
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void*, int);
 extern void Memory_Delete(void*);
 #pragma scheduling off
 
-extern void Pane_Create(void *);
 #pragma scheduling reset
 extern void Picture_Destroy(void *, s32);
 extern void Screen_ForgetChild(void *, void *);
@@ -302,7 +295,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecCAB48;
 #pragma function_align 4
 #pragma cplusplus on
 extern "C" void *lbl_1_data_14154[];
-extern "C" void Pane_Create(void *);
 extern "C" void Picture_Create(void *);
 extern "C" s32 fn_1_CC6C0(s32 arg0);
 struct ListCAFB0 {
@@ -1085,14 +1077,9 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void Task_QueryType(void);
 extern const u8 lbl_1_rodata_C000[28];

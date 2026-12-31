@@ -1,5 +1,6 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma merge_float_consts on
 
 const volatile s16 lbl_1_rodata_1ABF8 = 8;
@@ -8,13 +9,10 @@ const volatile s16 lbl_1_rodata_1ABFA = 8;
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Pane_SetPos(void *, f32 *);
-extern void Pane_SetScaleX(void *, f32);
-extern void Pane_AddX(void *, f32);
 void* TrainingCards_Get(void);
 extern s32 lbl_1_bss_BA40[];
 void SuccessBackground_ReleaseSlot(void *, u8);
 
-extern void Pane_SetScaleXY(void *, f32, f32);
 #pragma cplusplus on
 class V228A_A { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 class V228A_B { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -112,14 +110,8 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Pane_Create(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" {
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *SurfBuilder_Create(u32);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern void *SurfBuilder_Build(void *, s32);
@@ -765,12 +757,6 @@ extern "C" void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void Node_SetAlphaTree(void *, f32);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Picture_SetPalettes(void *, void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -901,7 +887,6 @@ extern "C" void TrainingCards_Build(u8 *self_) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern s32 Layout_GetWidth(void);
 s32 Screen_GetHalfWidth(void) {
     return (s32)(0.5f * (f32)Layout_GetWidth());
 }
@@ -945,7 +930,6 @@ void TrainingCards_PulseFailureSign(u8 *arg0) {
 struct V228AF8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" s32 TrainingCards_HasLosses(u8 *);
 extern "C" s32 TrainingCards_HasBonus(u8 *);
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
 extern "C" void TrainingCards_UpdateBonusSign(u8 *self) {
     if ((u32)(*(s32 *)(self + 0x170) - 3) <= 6 && *(void **)(self + 0x148) != 0 && TrainingCards_HasBonus(self) != 0) {
         if (self[0x210] != 0) {
@@ -977,7 +961,6 @@ extern "C" void TrainingCards_UpdateBonusSign(u8 *self) {
 }
 #pragma cplusplus reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Button_Create(void);
 extern void Button_SetPicture(void *, void *, void *);
 extern void Math_ClearVec4(f32 *);
@@ -1046,7 +1029,6 @@ extern "C" void TrainingCards_DestroyParts(void *self_) {
 }
 #pragma cplusplus reset
 
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern void Sound_Post(s32);
 extern u8 lbl_1_bss_BA58[232];
 s32 TrainingCards_ListAilments(u8 *arg0) {
@@ -1257,7 +1239,6 @@ extern "C" void TrainingCards_CreateCards(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void Pane_SetPos(void *, f32 *);
-extern void Pane_SetRotZ(void *, f32);
 extern void TrainingCard_ShowResult(void *);
 s32 TrainingCard_IsFaceDown(u8 *arg0);
 void TrainingCards_FinishCards(u8 *arg0) {
@@ -1382,7 +1363,6 @@ s32 TrainingCards_NarrowCard(u8 *arg0, s32 arg1, f32 arg2) {
 
 extern void TrainingCard_SetBackVisible(void *, s32);
 extern void TrainingCard_SetFaceVisible(void *, s32);
-extern void Pane_SetX(void *, f32);
 extern void TrainingCards_GetOffset(void *arg0, f32 *out, f32 *a, f32 *b);
 void TrainingCards_TurnCardUp(u8 *arg0, s32 arg1) {
     if (arg1 < 5 && *(void **)(arg0 + arg1 * 4 + 0x38) != 0) {
@@ -1391,7 +1371,6 @@ void TrainingCards_TurnCardUp(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void Pane_SetScaleX(void *, f32);
 extern void TrainingCards_CenterTurningCard(u8 *, s32, s32);
 s32 TrainingCards_NarrowLastCard(u8 *arg0, f32 step, f32 limit) {
     f32 remaining;
@@ -1688,12 +1667,8 @@ void TrainingCards_CalcLastCardPath(u8 *arg0) {
     *(f32 *)(arg0 + 0x264) = 0.05f;
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V22A684;
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern void Vec_Scale2(void *, void *, f32);
-extern void Pane_AddPos(void *, void *);
-extern void Pane_AddScaleXY(void *, f32, f32);
 extern f32 Math_DegreesToRadians(f32);
-extern void Pane_AddRotZ(void *, f32);
 s32 TrainingCards_MoveLastCard(u8 *self, s32 dir) {
     V22A684 v;
     s32 sign;

@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* No function reads these numbers. */
 const s32 lbl_1_rodata_145A0[3] = { 359, 5, 59 };
@@ -19,14 +20,11 @@ typedef struct {
     char m2D00[0x540];
     char m3240[4];
 } fn_1_1B07EC_obj;
-extern void Pane_SetRoot();
 extern void TableSlide_SetPart(void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern void Screen_SetState(void *, int);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
-extern void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, int);
 void *ResultSide_Destroy(void *, s32);

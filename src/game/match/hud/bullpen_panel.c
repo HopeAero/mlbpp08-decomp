@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -50,7 +51,6 @@ extern void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_95C8[];
 extern void BullpenPanel_Build(void *);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern u8 *gGameState;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -80,13 +80,9 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern void *Memory_NewInHeap(s32, s32);
 extern u8 *gMatch;
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
 extern void *UpdateTask_Create(void *);
@@ -130,9 +126,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -267,8 +260,6 @@ extern "C" void *BullpenPanel_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void BullpenPanel_Refresh(u8 *);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 /* Shows the pitchers warming up while a person has the game paused. */
 extern "C" void BullpenPanel_Update(u8 *arg0) {
     u8 side;

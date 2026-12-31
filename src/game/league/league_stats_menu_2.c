@@ -1,7 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
@@ -18,7 +18,6 @@ class Obj3A317C { public: virtual void v08(); virtual void v0C(); virtual void v
 #pragma cplusplus reset
 extern void *lbl_1_data_12BA20[];
 extern void *lbl_1_data_12B718[];
-extern void Pane_Destroy(void *, int);
 extern void NumberText_SetDecimalOrBlank();
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
@@ -46,7 +45,6 @@ extern "C" void Screen_Update(void *);
 extern void *Picture_AddEmpty(void);
 extern void Picture_Load(void *, s32, s32);
 extern u32 lbl_1_data_12B858[];
-extern void Pane_Create(void *);
 extern void *lbl_1_data_12B9C0[];
 void *LeagueTableCell_Create(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -117,7 +115,6 @@ struct Unk38A10C {
 };
 #pragma cplusplus reset
 void Sound_PlayEffect(void *, s32);
-void Pane_SetRoot(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -590,7 +587,6 @@ extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 extern "C" {
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -722,14 +718,9 @@ extern "C" void ScreenBase_OnResume(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 
 #pragma cplusplus reset

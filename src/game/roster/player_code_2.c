@@ -1,5 +1,6 @@
 /* Functions from 0x0007D8B0 to 0x00086460 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct Ent4F58 { u16 *str; s32 val; } Ent4F58;
 typedef struct Rec860C4 { u8 pad0[4]; u8 a[0x14]; u8 b[0x1C]; s32 v; } Rec860C4;
 extern u8 *gAtBat;
@@ -79,8 +80,6 @@ extern void Picture_Load(void *, s32, s32);
 extern void PlayerListMark_DrawPicture(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern const f32 lbl_1_rodata_4810[];
 extern u8 *gMatch;
 extern u32 MatchLoad_Get(void);
@@ -633,8 +632,6 @@ extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

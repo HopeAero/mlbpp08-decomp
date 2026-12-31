@@ -1,15 +1,13 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Memory_Delete(void*);
 extern void Picture_Load(void *, s32, u32);
 extern s16 *Layout_GetPlace(s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Memory_NewInHeap(u32, s32);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *lbl_1_data_3F744[];
 #pragma cplusplus on
 u32 lbl_1_data_3F6C0[2] = { 0x400006f4, 0x4000073c };
@@ -65,7 +63,6 @@ extern "C" void *ControllerPrompt_New(void *arg0) {
 
 void *ControllerPrompt_Destroy(u8 *arg0, s32 arg1) {
     extern void Picture_Destroy(void *, s32);
-    extern void Pane_Destroy(void *, s32);
     if (arg0 != 0) {
         Picture_Destroy(arg0 + 0x3c0, -1);
         Picture_Destroy(arg0 + 0x2c0, -1);
@@ -108,14 +105,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_3F744[15] = {
     0, 0, (void *)ControllerPrompt_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

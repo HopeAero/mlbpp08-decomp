@@ -1,5 +1,6 @@
 /* Functions from 0x0024FF9C to 0x00251EDC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 
@@ -102,10 +103,8 @@ struct Obj250168 {
 };
 extern "C" void *OffenseRow_Create(void *);
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_Create(void *);
 extern "C" void Picture_Create(void *);
 extern "C" void Picture_Destroy(void *, int);
-extern "C" void Pane_Destroy(void *, s32);
 
 extern "C" s32 MatchSubReturn_SelectOption(Obj250168 *arg0) {
     arg0->vfC0(0x199, 2);
@@ -146,9 +145,6 @@ extern "C" {
 extern s32 lbl_1_data_64810;
 s32 Picture_ResolveData(s32, s32);
 void Picture_SetData(void *, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetX(void *, f32);
 u32 *Match_GetRules(void);
 void *PlayerRow_New(void *, s32, s32, s32);
 void *BatterGradeRow_New(void *, s32);
@@ -245,7 +241,6 @@ extern "C" void OffenseRow_Fill(void *arg0, int arg1, int arg2, int arg3) {
 
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, int);
-extern void Pane_Create(void *);
 
 extern void MenuScreen_Refresh(void);
 extern void Screen_AreFilesReady(void);
@@ -298,14 +293,9 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 void *lbl_1_data_64738[54] = {
     0, 0, (void *)MatchSubReturn_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
