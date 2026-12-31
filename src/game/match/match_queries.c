@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
@@ -427,7 +428,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -564,7 +565,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (gMatch[0x1A] == 2 && gMatch[0x1B] == 3 && gMatch[0x1C] == 2) {
+    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -845,8 +846,8 @@ void Voice_CallStrike(void) {
             }
         }
     }
-    if ((u8)(gMatch[0x1A] + 0xFF) <= 2) {
-        if (Match_IsHomeRunMode() == 0) Sound_Post(lbl_1_rodata_47E58[gMatch[0x1A] - 1]);
+    if ((u8)(((MatchState *)gMatch)->strikes + 0xFF) <= 2) {
+        if (Match_IsHomeRunMode() == 0) Sound_Post(lbl_1_rodata_47E58[((MatchState *)gMatch)->strikes - 1]);
         else Sound_Post(0x203A);
     }
     if ((s32)CommentaryTask_Get() != 0) CommentaryTask_CallStrike((void *)CommentaryTask_Get());
@@ -903,15 +904,15 @@ void Catcher_ReadThrowOrder(void) {
     u8 *g = (u8 *)gAtBat[0] + 0x30000;
     u32 f;
     if ((g[0x7770] | g[0x7771] | g[0x7772]) <= 1) return;
-    if (*(u32 *)(gMatch + 0xA8) != 0) return;
+    if (((MatchState *)gMatch)->flags != 0) return;
     f = *(u32 *)(g + 0x77FC);
     if (!(f & 0x700)) return;
     if (f & 0x100) {
-        *(u32 *)(gMatch + 0xA8) |= 4;
+        ((MatchState *)gMatch)->flags |= 4;
     } else if (f & 0x200) {
-        *(u32 *)(gMatch + 0xA8) |= 8;
+        ((MatchState *)gMatch)->flags |= 8;
     } else if (f & 0x400) {
-        *(u32 *)(gMatch + 0xA8) |= 0x10;
+        ((MatchState *)gMatch)->flags |= 0x10;
     }
 }
 
@@ -961,7 +962,7 @@ void AtBat_SetView(void) {
 /* Plays the sound of the bat, wood or metal. */
 void Sound_PlayBatHit(s32 a) {
     s32 i = 0;
-    u8 t = *(u8 *)(*(u8 **)(gMatch + 0x19F10) + 0x57);
+    u8 t = *(u8 *)(((MatchState *)gMatch)->batter.who + 0x57);
     if ((u8)(t + 249) <= 3) {
         i = 1;
     }
@@ -980,7 +981,7 @@ void Ball_KeepStart(void) {
 /* Before the match, empties who would win, lose or save it and who has pitched. */
 void Decision_Reset(void) {
     extern u8 *lbl_1_bss_259A8_p;
-    if (*(u8 *)(gMatch + 0x3d4) != 0) return;
+    if (((MatchState *)gMatch)->unk3D4 != 0) return;
     ((u8 *)((s32 *)gAtBat)[0])[0x375A0] = 0xFF;
     ((u8 *)((s32 *)gAtBat)[0])[0x3759C] = 0xFF;
     ((u8 *)((s32 *)gAtBat)[0])[0x3759D] = 0xFF;
@@ -998,8 +999,8 @@ void Decision_Reset(void) {
 #define T(k) (lbl_1_bss_12068[k])
 #pragma opt_unroll_loops off
 #pragma function_align 4
-static inline s32 Count_74843C(void) { return (gMatch[0x29] != 0) + 9; }
-static inline s32 Attack_74843C(void) { return gMatch[3] ^ gMatch[2]; }
+static inline s32 Count_74843C(void) { return (((MatchState *)gMatch)->unk29 != 0) + 9; }
+static inline s32 Attack_74843C(void) { return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom; }
 static inline s32 Other_74843C(s32 side) { return side ^ 1; }
 /* At the start of a match, notes the first pitcher and the starting line-ups for the box score. */
 void Match_NoteStarters(void) {
@@ -1012,12 +1013,12 @@ void Match_NoteStarters(void) {
     s32 u;
     u8 v;
 
-    t = gMatch[3] ^ gMatch[2];
+    t = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
     u = Other_74843C(Attack_74843C());
-    B->a[u] = gMatch[0x19F98];
+    B->a[u] = ((MatchState *)gMatch)->fielder[0].player;
     B->b[u] = 0;
     B->c[u] = 0xFF;
-    if (gMatch[2] == 0) {
+    if (((MatchState *)gMatch)->bottom == 0) {
         n = Count_74843C();
         B->cnt[0] = B->cnt[1] = 0;
         for (i = 0; i < n; i++) {
@@ -1073,8 +1074,8 @@ void Lineup_AddAppearance(u8 n_, u8 kind, u8 value) {
 #pragma opt_propagation off
 /* Tells whether the pitcher of the team at bat is still the one who started. */
 u8 Match_IsBattingSideStarterIn(void) {
-    int home = gMatch[2];
-    int half = gMatch[3];
+    int home = ((MatchState *)gMatch)->bottom;
+    int half = ((MatchState *)gMatch)->unk3;
     int side = half ^ home;
     u8 *base = (u8 *)gAtBat[0];
     u8 *slots = base + 0x30000 + side;
@@ -1089,8 +1090,8 @@ u8 Match_IsBattingSideStarterIn(void) {
 #pragma opt_propagation off
 /* Tells whether the man on the mound is the one who started the match. */
 u8 Match_IsStarterPitching(void) {
-    int home = gMatch[2];
-    int half = gMatch[3];
+    int home = ((MatchState *)gMatch)->bottom;
+    int half = ((MatchState *)gMatch)->unk3;
     int side = half ^ home ^ 1;
     u8 *base = (u8 *)gAtBat[0];
     u8 *slots = base + 0x30000 + side;
@@ -1103,7 +1104,7 @@ u8 Match_IsStarterPitching(void) {
 #pragma opt_propagation reset
 /* Tells by how many runs the team at bat is losing; under zero when it is ahead. */
 s32 Match_GetBattingDeficit(void) {
-    return (*(u8 **)(gMatch + 0x19EF4))[0x803] - (*(u8 **)(gMatch + 0x19EF0))[0x803];
+    return ((MatchTeam *)((MatchState *)gMatch)->teams[1])->runs - ((MatchTeam *)((MatchState *)gMatch)->teams[0])->runs;
 }
 
 /* Tells how many frames the pitcher needs to throw to a base, fewer with the pickoff ability. */
@@ -1111,7 +1112,7 @@ s32 Pitcher_GetPickoffFrames(void) {
     s32 r;
     u8 m = *((u8 *)gAtBat[0] + 0x37584);
     if (m == 1) {
-        if (gMatch[0x19] != 0) {
+        if (((MatchState *)gMatch)->leftPitcher != 0) {
             r = 9;
         } else {
             r = 10;
@@ -1119,9 +1120,9 @@ s32 Pitcher_GetPickoffFrames(void) {
     } else if (m == 2) {
         r = 11;
     } else if (m == 3) {
-        r = (gMatch[0x19] != 0) + 9;
+        r = (((MatchState *)gMatch)->leftPitcher != 0) + 9;
     }
-    if (Traits_HasPickoff(*(u8 **)(gMatch + 0x19FA0) + 0x7C)) {
+    if (Traits_HasPickoff(((MatchState *)gMatch)->fielder[0].who + 0x7C)) {
         r = (u8)(r - 2);
     }
     return r;

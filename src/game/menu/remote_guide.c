@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -490,7 +491,7 @@ void RemoteGuide_BuildPages(void *s) {
     if (*((u8 *)s + 0x2938) == 0) {
         n = gGameState[9];
     }
-    if (n == (gMatch[3] ^ gMatch[2])) {
+    if (n == (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom)) {
         A2B05D0(s);
     } else {
         B2B05D0(s);

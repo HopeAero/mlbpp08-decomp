@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -948,7 +950,7 @@ void Player_UnpackWithRosterEntry(u8 *arg0, const Bits2B60C8 *arg1, void *arg2) 
     if (v > 2) {
         v = 2;
     }
-    arg0[0x55] = v;
+    ((Player *)arg0)->level = v;
     if (arg1->flag12) {
         Traits_SetPinchHitterRole(arg0 + 0x7C, 1);
     } else {
@@ -2074,7 +2076,7 @@ void Player_ReadRosterEntry(u8 *arg0, const Bits2B60C8 *arg1) {
     if (v > 2) {
         v = 2;
     }
-    arg0[0x55] = v;
+    ((Player *)arg0)->level = v;
     if (arg1->flag12) {
         Traits_SetPinchHitterRole(arg0 + 0x7C, 1);
     } else {
@@ -3254,7 +3256,7 @@ void Player_GetRoleSettings(Fn2B8574Dst *arg0, u8 *arg1) {
 
 /* 0 if the position (1-9) is his main one, 1 if his aptitude there is 3 or more, 2 if not. */
 u8 Player_GetPositionFit(u8 *o, u32 v) {
-    if (v == o[0x62]) return 0;
+    if (v == ((Player *)o)->mainPosition) return 0;
     if (v < 1) v = 1;
     if ((u8)v > 9) v = 9;
     if (o[(u8)v + 0x62] >= 3) return 1;
@@ -3264,12 +3266,12 @@ u8 Player_GetPositionFit(u8 *o, u32 v) {
 /* Picks the team that makes the change: 0 the batting side (pinch hitter, runner), 1 the fielding side. */
 void MatchSub_SetChangingTeam(int arg0) {
     if (arg0 == 0) {
-        *(u16 *)(gGameState + 6) = gMatch[3] ^ gMatch[2];
+        *(u16 *)(gGameState + 6) = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
         gMatch[0x22] = *(u16 *)(gGameState + 6) + 1;
         gGameState[9] = *(u16 *)(gGameState + 6);
         return;
     }
-    *(u16 *)(gGameState + 6) = (gMatch[3] ^ gMatch[2]) ^ 1;
+    *(u16 *)(gGameState + 6) = (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1;
     gMatch[0x22] = *(u16 *)(gGameState + 6) + 1;
     gGameState[9] = *(u16 *)(gGameState + 6);
 }
@@ -3535,15 +3537,15 @@ s32 fn_1_2B8E28(void) {
 }
 
 u16 fn_1_2B8F00(void) {
-    return (gMatch[0x29] != 0) + 9;
+    return (((MatchState *)gMatch)->unk29 != 0) + 9;
 }
 
 u8 fn_1_2B8F24(int arg0) {
     void *p;
     if (arg0 == 0) {
-        p = *(void **)(gMatch + 0x19EF0);
+        p = (void *)((MatchState *)gMatch)->teams[0];
     } else {
-        p = *(void **)(gMatch + 0x19EF4);
+        p = (void *)((MatchState *)gMatch)->teams[1];
     }
     return Lineup_GetFirstReliever(fn_1_2B8F7C(p)) & 0xFF;
 }
@@ -3558,9 +3560,9 @@ extern u8 fn_1_2B8F7C(void *);
 u16 fn_1_2B8F9C(int arg0) {
     void *p;
     if (arg0 == 0) {
-        p = *(void **)(gMatch + 0x19EF0);
+        p = (void *)((MatchState *)gMatch)->teams[0];
     } else {
-        p = *(void **)(gMatch + 0x19EF4);
+        p = (void *)((MatchState *)gMatch)->teams[1];
     }
     return Lineup_GetRelieverCount(fn_1_2B8F7C(p)) + Lineup_GetFirstReliever(fn_1_2B8F7C(p));
 }
@@ -3573,9 +3575,9 @@ u8 fn_1_2B9024(int arg0) {
     int count;
     int i;
     if (arg0 == 0) {
-        p = *(u8 **)(gMatch + 0x19EF0);
+        p = ((MatchState *)gMatch)->teams[0];
     } else {
-        p = *(u8 **)(gMatch + 0x19EF4);
+        p = ((MatchState *)gMatch)->teams[1];
     }
     start = Lineup_GetFirstSubstitute(fn_1_2B8F7C(p));
     end = start + Lineup_GetSubstituteCount(fn_1_2B8F7C(p));

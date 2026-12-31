@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -568,27 +569,27 @@ extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
 /* Changes the wind of Turner Field (Atlanta): it always blows the same way and only its strength changes. */
 void TurnerField_ChangeWind(u8 *arg0, s32 arg1) {
-    if (gMatch[0x11] == 0 || arg0[0x794] != 0) {
-        gMatch[0x11] = 0;
-        gMatch[0x12] = 0;
-        gMatch[0x14] = 0;
-        gMatch[0x13] = 0;
+    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
+        ((MatchState *)gMatch)->wind = 0;
+        ((MatchState *)gMatch)->windSpeed = 0;
+        ((MatchState *)gMatch)->windFrom = 0;
+        ((MatchState *)gMatch)->unk13 = 0;
     } else {
-        gMatch[0x14] = 0;
-        gMatch[0x13] = 0;
+        ((MatchState *)gMatch)->windFrom = 0;
+        ((MatchState *)gMatch)->unk13 = 0;
         if (arg1 != 0) {
-            gMatch[0x12] = Random_GetBelow_8005F600(3) + 1;
+            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            gMatch[0x12]++;
+            ((MatchState *)gMatch)->windSpeed++;
         } else if (Random_GetBelow_8005F600(4) == 1U) {
-            gMatch[0x12]--;
+            ((MatchState *)gMatch)->windSpeed--;
         }
-        if (gMatch[0x12] > 3) {
-            gMatch[0x12] = 3;
+        if (((MatchState *)gMatch)->windSpeed > 3) {
+            ((MatchState *)gMatch)->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, gMatch[0x14], gMatch[0x12]);
+    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
 }
 
 void fn_1_6E5CE8(void) {
@@ -969,14 +970,14 @@ void Crowd_SetMood(s32 arg0, s32 arg1) {
     switch (arg1) {
     case 2:
     case 8:
-        if (gMatch[2] != 0) { a = 1; b = 2; }
+        if (((MatchState *)gMatch)->bottom != 0) { a = 1; b = 2; }
         break;
     case 4:
     case 6:
-        if (gMatch[2] == 0) { a = 1; b = 2; }
+        if (((MatchState *)gMatch)->bottom == 0) { a = 1; b = 2; }
         break;
     case 9:
-        if (gMatch[2] == 0) { a = 2; b = 1; }
+        if (((MatchState *)gMatch)->bottom == 0) { a = 2; b = 1; }
         else { a = 1; b = 1; }
         break;
     case 10:
@@ -1012,27 +1013,27 @@ void CamdenYards_Build(void) {
 
 /* Changes the wind of Camden Yards (Baltimore): it always blows the same way and only its strength changes. */
 void CamdenYards_ChangeWind(u8 *arg0, s32 arg1) {
-    if (gMatch[0x11] == 0 || arg0[0x794] != 0) {
-        gMatch[0x11] = 0;
-        gMatch[0x12] = 0;
-        gMatch[0x14] = 0;
-        gMatch[0x13] = 0;
+    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
+        ((MatchState *)gMatch)->wind = 0;
+        ((MatchState *)gMatch)->windSpeed = 0;
+        ((MatchState *)gMatch)->windFrom = 0;
+        ((MatchState *)gMatch)->unk13 = 0;
     } else {
-        gMatch[0x14] = 5;
-        gMatch[0x13] = 5;
+        ((MatchState *)gMatch)->windFrom = 5;
+        ((MatchState *)gMatch)->unk13 = 5;
         if (arg1 != 0) {
-            gMatch[0x12] = Random_GetBelow_8005F600(3) + 1;
+            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            gMatch[0x12]++;
+            ((MatchState *)gMatch)->windSpeed++;
         } else if (Random_GetBelow_8005F600(4) == 1U) {
-            gMatch[0x12]--;
+            ((MatchState *)gMatch)->windSpeed--;
         }
-        if (gMatch[0x12] > 3) {
-            gMatch[0x12] = 3;
+        if (((MatchState *)gMatch)->windSpeed > 3) {
+            ((MatchState *)gMatch)->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, gMatch[0x14], gMatch[0x12]);
+    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
 }
 
 /* Removes Camden Yards (Baltimore) from memory. */

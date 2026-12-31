@@ -1,5 +1,6 @@
 /* Functions from 0x005A06E0 to 0x005A6148 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -1926,10 +1927,10 @@ void SeasonFeats_StoreTeamMatch(void *a0, void *a1) {
         MatchTeam_GetSeasonTeam(a0);
         v = fn_1_7132E8();
         PlayerPool_SetLeague(&gPlayerPool, v);
-        SeasonFeats_CheckTeam(a0, v, MatchTeam_GetSeasonTeam(a0), MatchTeam_GetSeasonTeam(a1), ((u8 *)a1)[0x886]);
+        SeasonFeats_CheckTeam(a0, v, MatchTeam_GetSeasonTeam(a0), MatchTeam_GetSeasonTeam(a1), ((MatchTeam *)a1)->unk886);
     } else if (Match_IsLeagueMode() != 0) {
         PlayerPool_SetAll(&gPlayerPool);
-        SeasonFeats_CheckTeam(a0, (void *)2, ((u8 *)a0)[3], ((u8 *)a1)[3], ((u8 *)a1)[0x886]);
+        SeasonFeats_CheckTeam(a0, (void *)2, ((MatchTeam *)a0)->seasonTeam, ((MatchTeam *)a1)->seasonTeam, ((MatchTeam *)a1)->unk886);
     }
     PlayerPool_Clear((u8 *)&gPlayerPool);
 }

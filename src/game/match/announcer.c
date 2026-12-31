@@ -1,5 +1,7 @@
 /* Functions from 0x00233AFC to 0x002351D8 of ovl_main. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -597,7 +599,7 @@ void Announcer_UpdateSituation(s32 arg0) {
     u8 scene;
 
     state.unk0 = Player_GetVoiceKey(gMatch->unk19F10);
-    unk4 = lbl_1_bss_12068[0][5];
+    unk4 = ((MatchTeam *)lbl_1_bss_12068[0])->current;
     unk5 = 0;
     unk6 = 0;
     unk8 = gMatch->unk19F18[6];
@@ -644,8 +646,8 @@ void Announcer_UpdateSituation(s32 arg0) {
     state.unk17 = gMatch->unk1A;
     state.unk18 = gMatch->unk1B;
     state.unk19 = gMatch->unk1C;
-    state.unk1A = lbl_1_bss_12068[3][0x803];
-    state.unk1B = lbl_1_bss_12068[2][0x803];
+    state.unk1A = ((MatchTeam *)lbl_1_bss_12068[3])->runs;
+    state.unk1B = ((MatchTeam *)lbl_1_bss_12068[2])->runs;
     state.unk1C = gMatch->unk0;
     state.unk20 = gMatch->unk2;
     state.unk30 = scene;
@@ -840,7 +842,7 @@ void Announcer_CallRunsCard(void *arg0_) {
 
 void Announcer_CallOuts(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    switch (((u8 *)gMatch)[0x1C]) {
+    switch (((MatchState *)gMatch)->outs) {
     case 1: Announcer_Play(arg0, 0x80D); break;
     case 2: Announcer_Play(arg0, 0x80E); break;
     case 3: Announcer_Play(arg0, 0x80F); break;

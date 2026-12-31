@@ -386,26 +386,26 @@ static inline void meetAt_359E54(s32 i, u16 at) {
 void Fielder_UpdateAfterCatch(void) {
     void Fielder_ThrowAfterCatch(void);
     Fielder_ChooseLook();
-    switch (((u8 *)gCurrentFielder)[0xD]) {
+    switch (((FieldFielder *)gCurrentFielder)->step) {
     case 0:
-        *(s8 *)((u8 *)gField + 0x3207) = -1;
-        if ((s8)((u8 *)gCurrentFielder)[0x43] > 0) {
-            Fielder_TouchBaseWithBall(((u8 *)gCurrentFielder)[0x43]);
-        } else if (*(s8 *)((u8 *)gCurrentFielder + 0x42) == *(s8 *)((u8 *)gField + 0x24)) {
-            Umpire_CallSafeOnBase(((u8 *)gField)[0x24]);
+        ((FieldPlay *)gField)->throwTo = -1;
+        if ((s8)(u8)((FieldFielder *)gCurrentFielder)->base > 0) {
+            Fielder_TouchBaseWithBall((u8)((FieldFielder *)gCurrentFielder)->base);
+        } else if (((FieldFielder *)gCurrentFielder)->job == ((FieldPlay *)gField)->thrownTo) {
+            Umpire_CallSafeOnBase((u8)((FieldPlay *)gField)->thrownTo);
         }
         Fielder_NextStep();
         Fielder_QueueThrow();
-        if (((u8 *)gField)[0x2FB6] != 0 && (s8)((u8 *)gField)[0x3207] >= 0) {
+        if (((FieldPlay *)gField)->unk2FB6 != 0 && (s8)(u8)((FieldPlay *)gField)->throwTo >= 0) {
             extern int Traits_HasPivotMan();
-            if (Traits_HasPivotMan((u8 *)gCurrentFielder + 0x5C) != 0 && (s32)((u8 *)gCurrentFielder)[0x43] == 2) {
-                *(u16 *)((u8 *)gCurrentFielder + 0x48) = *(u16 *)((u8 *)gCurrentFielder + 0x48) / 10;
+            if (Traits_HasPivotMan((u8 *)gCurrentFielder + 0x5C) != 0 && (s32)(u8)((FieldFielder *)gCurrentFielder)->base == 2) {
+                ((FieldFielder *)gCurrentFielder)->timer = ((FieldFielder *)gCurrentFielder)->timer / 10;
             } else {
-                *(u16 *)((u8 *)gCurrentFielder + 0x48) >>= 2;
+                ((FieldFielder *)gCurrentFielder)->timer >>= 2;
             }
             Fielder_SetStep(2);
         }
-        if (Fielder_IsCatching(((u8 *)gField)[0x31FC]) == 0) {
+        if (Fielder_IsCatching(((FieldPlay *)gField)->now) == 0) {
             *(u16 *)((u8 *)gCurrentFielder + 0x3C) = 0;
         }
         break;

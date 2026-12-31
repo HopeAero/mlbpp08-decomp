@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/pane.h"
 #include "game/system/mode_checks_and_memory.h"
@@ -247,11 +248,11 @@ void CpuSub_SetUpTeam(s32 arg0) {
     u8 *src;
     u8 *other;
     if (arg0 == 0) {
-        src = *(u8 **)(gMatch + 0x19EF0);
-        other = *(u8 **)(gMatch + 0x19EF4);
+        src = ((MatchState *)gMatch)->teams[0];
+        other = ((MatchState *)gMatch)->teams[1];
     } else {
-        src = *(u8 **)(gMatch + 0x19EF4);
-        other = *(u8 **)(gMatch + 0x19EF0);
+        src = ((MatchState *)gMatch)->teams[1];
+        other = ((MatchState *)gMatch)->teams[0];
     }
     *(outer - 0x79B3) = arg0;
     *(u8 **)(outer - 0x78B0) = src;
@@ -379,7 +380,7 @@ s32 CpuSub_FindBatterIndex(void) {
     s32 ret = -1;
     Unk2375Outer *outer = gAtBat;
     Unk2375Inner *inner = outer->unk38758;
-    u32 target = gMatch[0x19F08];
+    u32 target = ((MatchState *)gMatch)->batter.player;
     u32 i = inner->unk0;
     u32 end = i + inner->unkD;
     Unk236EEntry *p = &outer->unk38651[i];
@@ -402,7 +403,7 @@ static inline s32 fn_1_237088_find(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk38758;
-    target = gMatch[0x19F08];
+    target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38651[i];
@@ -426,7 +427,7 @@ static inline s32 findOtherTeamIndex(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk3875C;
-    target = gMatch[0x19F08];
+    target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38748[i];
@@ -456,7 +457,7 @@ void *CpuSub_GetBatter(void) {
     {
         Unk2375Outer *outer = gAtBat;
         inner = outer->unk38758;
-        target = gMatch[0x19F08];
+        target = ((MatchState *)gMatch)->batter.player;
         i = inner->unk0;
         end = i + inner->unkD;
         {
@@ -697,7 +698,7 @@ void CpuSub_PickWarmUps(void) {
         u32 level = (u32)gMatch[1] / 3;
         u8 *team = (u8 *)CpuSub_GetTeam();
         u8 *info = (u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetEntryAtPosition(1));
-        s32 inning = gMatch[0];
+        s32 inning = ((MatchState *)gMatch)->inning;
         s32 score = CpuSub_CountWarmingPitchers() + 100;
         s32 lead = Match_GetBattingLead() + 100;
         s32 stat0B;

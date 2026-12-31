@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/ui/talk_log.h"
 #include "game/ui/number_text.h"
@@ -47,7 +48,7 @@ typedef void (P25E::*P25EFn)(int);
 
 /* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = gMatch[0x19] != 0;
+    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }

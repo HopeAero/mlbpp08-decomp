@@ -1,5 +1,7 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/field/field_play.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -281,9 +283,9 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
     u32 n2 = p2[0x803];
     u8 diff = n1 - arg1;
 
-    if ((f & 0x8000) || (gField[8] && !gField[0x31FE])) {
+    if ((f & 0x8000) || (((FieldPlay *)gField)->foul && !((FieldPlay *)gField)->bounces)) {
         u8 v;
-        if (((u8 *)gMatch)[0] >= ((u8 *)gMatch)[1] && g->x2 && ((s32 (*)(void))Match_GetBattingDeficit)() < 0) {
+        if (((MatchState *)gMatch)->inning >= ((u8 *)gMatch)[1] && g->x2 && ((s32 (*)(void))Match_GetBattingDeficit)() < 0) {
             *(s32 *)(self + 0x36068) = 1;
         }
         else if (Match_IsOver() && ((u8 *)gMatch)[0x1A088] <= 1 && n1 < n2) {
@@ -304,7 +306,7 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
         else if (n2 > diff && n2 < n1 && arg1 == 2) {
             *(s32 *)(self + 0x36068) = 7;
         }
-        else if (lbl_1_bss_12068[0][0x804] == 1 && lbl_1_bss_12068[1][0x804] == 0 && v && (v & 0xF)) {
+        else if (((MatchTeam *)lbl_1_bss_12068[0])->hits == 1 && ((MatchTeam *)lbl_1_bss_12068[1])->hits == 0 && v && (v & 0xF)) {
             *(s32 *)(self + 0x36068) = 10;
         }
         else if (v && (v & 0x80)) {
@@ -349,10 +351,10 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
         else if (n2 == diff && n2 < n1) {
             *(s32 *)(self + 0x36068) = 20;
         }
-        else if (diff && n2 == diff && arg1 == 0 && *(u16 *)(gField + 0x58) <= 0x1A && gField[0x10] >= 1) {
+        else if (diff && n2 == diff && arg1 == 0 && *(u16 *)(gField + 0x58) <= 0x1A && ((FieldPlay *)gField)->unk10 >= 1) {
             *(s32 *)(self + 0x36068) = 24;
         }
-        else if (diff && (s32)n2 == diff + 1 && arg1 == 0 && *(u16 *)(gField + 0x58) <= 0x1A && gField[0x10] >= 1) {
+        else if (diff && (s32)n2 == diff + 1 && arg1 == 0 && *(u16 *)(gField + 0x58) <= 0x1A && ((FieldPlay *)gField)->unk10 >= 1) {
             *(s32 *)(self + 0x36068) = 25;
         }
         else if (v && (v & 0xF)) {
@@ -361,7 +363,7 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
         else if (arg1 && *(u16 *)(gField + 0x58) <= 0x1A) {
             *(s32 *)(self + 0x36068) = 27;
         }
-        else if ((*(u8 **)((u8 *)gMatch + 0x19EF0))[0x804] == 1 && (*(u8 **)((u8 *)gMatch + 0x19EF4))[0x804] == 0 && *(u16 *)(gField + 0x58) <= 0x1A) {
+        else if (((MatchTeam *)((MatchState *)gMatch)->teams[0])->hits == 1 && ((MatchTeam *)((MatchState *)gMatch)->teams[1])->hits == 0 && *(u16 *)(gField + 0x58) <= 0x1A) {
             *(s32 *)(self + 0x36068) = 28;
         }
         else {

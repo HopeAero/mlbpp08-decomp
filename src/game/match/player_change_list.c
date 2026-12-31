@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -494,7 +495,7 @@ void PlayerChangeScene_Build(u8 *self) {
     if (o[0xB1] & 1) {
         *(s32 *)(self + 0x1A0C) = 0;
         PlayerChangeScene_ListPinchChanges(self, o);
-        PlayerChangeScene_WalkNewBatter(self, *(void **)(gMatch + 0x19F10));
+        PlayerChangeScene_WalkNewBatter(self, (void *)((MatchState *)gMatch)->batter.who);
     } else if (o[0xB1] & 0xE) {
         *(s32 *)(self + 0x1A0C) = 1;
         PlayerChangeScene_ListPinchChanges(self, o);
@@ -515,7 +516,7 @@ void PlayerChangeScene_Build(u8 *self) {
     switch (*(s32 *)(self + 0x1A0C)) {
     case 2:
         if (Announcer_Get() != 0) {
-            Announcer_IntroducePitcher(Announcer_Get(), ((s32 *)lbl_1_bss_12068)[1], *(void **)(gMatch + 0x19FA0));
+            Announcer_IntroducePitcher(Announcer_Get(), ((s32 *)lbl_1_bss_12068)[1], (void *)((MatchState *)gMatch)->fielder[0].who);
         }
         if (CommentaryTask_Get() != 0) {
             CommentaryTask_CallPitcherChange(CommentaryTask_Get());

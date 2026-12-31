@@ -408,7 +408,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -544,7 +544,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (gMatch[0x1A] == 2 && gMatch[0x1B] == 3 && gMatch[0x1C] == 2) {
+    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -818,8 +818,8 @@ static inline s32 C744C98(s32 y) {
 #define T(k) (lbl_1_bss_12068[k])
 #pragma opt_unroll_loops off
 #pragma function_align 4
-static inline s32 Count_74843C(void) { return (gMatch[0x29] != 0) + 9; }
-static inline s32 Attack_74843C(void) { return gMatch[3] ^ gMatch[2]; }
+static inline s32 Count_74843C(void) { return (((MatchState *)gMatch)->unk29 != 0) + 9; }
+static inline s32 Attack_74843C(void) { return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom; }
 static inline s32 Other_74843C(s32 side) { return side ^ 1; }
 
 #undef B
@@ -1178,12 +1178,12 @@ extern "C" void Input_ReadAtBat(void) {
         bool all0;
         bool part1;
         bool high1;
-        part0 = gMatch[0x6C7] == 1;
-        high0 = gMatch[0x6CD] == 1;
-        all1 = gMatch[0x6C5] != 0;
-        all0 = gMatch[0x6C4] != 0;
+        part0 = ((MatchState *)gMatch)->cpuBats == 1;
+        high0 = ((MatchState *)gMatch)->cpuRuns == 1;
+        all1 = ((MatchState *)gMatch)->unk6C5 != 0;
+        all0 = ((MatchState *)gMatch)->unk6C4 != 0;
         part1 = gMatch[0x6C8] == 1;
-        high1 = gMatch[0x6CE] == 1;
+        high1 = ((MatchState *)gMatch)->unk6CE == 1;
         s32 i;
         if (all0) {
             PAD748934->stick[0][0] = 0.0f;
@@ -1240,11 +1240,11 @@ extern "C" void Input_ReadAtBat(void) {
 s32 Input_IsStickChosen(u32 arg0) {
     s32 r = 0;
     if (arg0 == 0) {
-        if (gMatch[0x6C3] != 0) {
+        if (((MatchState *)gMatch)->unk6C3 != 0) {
             r = 1;
         }
     } else if (arg0 == 1) {
-        if (gMatch[0x6C2] != 0) {
+        if (((MatchState *)gMatch)->unk6C2 != 0) {
             r = 1;
         }
     }
@@ -1293,7 +1293,7 @@ void AtBat_RestoreCamera(void) {
 
 /* Gives the left edge of the strike zone for the batter at the plate. */
 f32 Pitch_GetZoneLeft(void) {
-    if (gMatch[0x18] != 0) {
+    if (((MatchState *)gMatch)->leftBatter != 0) {
         return -6.276739f;
     }
     return -5.25f;
@@ -1301,7 +1301,7 @@ f32 Pitch_GetZoneLeft(void) {
 
 /* Gives the right edge of the strike zone for the batter at the plate. */
 f32 Pitch_GetZoneRight(void) {
-    if (gMatch[0x18] != 0) {
+    if (((MatchState *)gMatch)->leftBatter != 0) {
         return 5.25f;
     }
     return 6.276739f;
@@ -1312,7 +1312,7 @@ void SuccessMatch_MarkOwnCharge(u8 *arg0, s32 arg1) {
     if (Match_IsSuccessMode() != 0) {
         if (arg1 == 0) {
             arg0[6] = 0;
-        } else if (gMatch[0x19FB0] == *(u16 *)(gMatch + 0x1A0C8)) {
+        } else if (((MatchState *)gMatch)->fielder[1].player == *(u16 *)(gMatch + 0x1A0C8)) {
             arg0[6] = arg1;
         }
     }

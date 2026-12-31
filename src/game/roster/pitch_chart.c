@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
 #include "game/roster/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -761,29 +762,29 @@ extern "C" int Player_GetOtherPosition(u8 *, u8);
 s32 GradeIcon_GetPlayerPicture(void * self_, s32 id) {
     u8 * self = (u8 *)self_;
     if (id == 8) {
-        u32 v = self[0x70];
+        u32 v = ((Player *)self)->battingSide;
         if (v >= 3) v = -1;
         return v;
     }
     if (id == 9) {
-        u32 v = self[0x70];
+        u32 v = ((Player *)self)->battingSide;
         s32 r = v + 3;
         if (v >= 3) r = -1;
         return r;
     }
     if (id == 0xA) {
-        u32 v = self[0x6F];
+        u32 v = ((Player *)self)->throwingHand;
         if (v >= 2) v = -1;
         return v;
     }
     if (id == 0xB) {
-        u32 v = self[0x6F];
+        u32 v = ((Player *)self)->throwingHand;
         s32 r = v + 3;
         if (v >= 2) r = -1;
         return r;
     }
     if (id == 0xC) {
-        u32 v = self[0x71];
+        u32 v = ((Player *)self)->trajectory;
         s32 r = v + 0xD;
         if (v >= 4) r = -1;
         return r;
@@ -791,7 +792,7 @@ s32 GradeIcon_GetPlayerPicture(void * self_, s32 id) {
     if ((u32)id <= 7) return GradeIcon_GetLetterPicture(self, id);
     if ((u32)(id - 0xD) <= 2) {
         u32 x;
-        if (id == 0xD) x = self[0x62];
+        if (id == 0xD) x = ((Player *)self)->mainPosition;
         else x = Player_GetOtherPosition(self, id - 0xE);
         return PlayerSheet_GetPositionIcon((u8)x, id);
     }

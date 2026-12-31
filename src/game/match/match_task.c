@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -784,14 +785,14 @@ void MatchTask_StepStoreResult(u8 *self) {
     if (*(s32 *)(self + 0x3C) == 3) goto s3;
     goto end;
 s0:
-    if (gMatch[0] >= 1 && gGameState[0xE] != 2) {
+    if (((MatchState *)gMatch)->inning >= 1 && gGameState[0xE] != 2) {
         Scene_RequestChange(Scene_GetManager(), 0x1D);
     } else {
         Scene_RequestChange(Scene_GetManager(), 0x1E);
     }
     goto end;
 s1:
-    if (fn_1_775068() && gMatch[0] >= 9 && gGameState[0xE] != 2) {
+    if (fn_1_775068() && ((MatchState *)gMatch)->inning >= 9 && gGameState[0xE] != 2) {
         EarnedPoints_Add(0x7D0);
         ((W774E28 *)ModeMatch_Get())->v10();
     }
@@ -808,7 +809,7 @@ s2:
         } else if (p[0x803] == (*(u8 **)(g + 0x7C))[0x803]) {
             flag = 1;
         }
-        if (fn_1_775068() && gMatch[0] >= 9 && gGameState[0xE] != 2) {
+        if (fn_1_775068() && ((MatchState *)gMatch)->inning >= 9 && gGameState[0xE] != 2) {
             EarnedPoints_Add(0x7D0);
         }
         if (flag) {

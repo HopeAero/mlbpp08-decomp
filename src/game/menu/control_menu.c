@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -1123,7 +1124,7 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
     Pane_SetRoot(self->window.item[1], 0);
     mirrored = 0;
     if (self->twoPlayers != 0) {
-        mirrored = gMatch[3] ^ gMatch[2];
+        mirrored = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {

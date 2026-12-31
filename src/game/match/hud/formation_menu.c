@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -1847,7 +1848,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         s32 skill = Match_GetRowForm(lineup, lineup[5]);
         Screen_AttachNode(&self->batter, (void *)&self->markGroup);
         Pane_SetRoot(&self->batter, 0);
-        Picture_Load(&self->batter, 0xF2C, batterTex974AC[gMatch[0x18]]);
+        Picture_Load(&self->batter, 0xF2C, batterTex974AC[((MatchState *)gMatch)->leftBatter]);
         self->plate[1].name->vf44(player);
         ((void (*)(void *, u8))PositionBadge_SetPosition)(self->plate[1].hand, spot);
         FormIcon_SetForm(self->plate[1].position, skill);

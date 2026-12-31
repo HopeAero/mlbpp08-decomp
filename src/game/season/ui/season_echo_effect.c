@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -606,13 +607,13 @@ s32 PitchingRecord_GetControlPoints(void *arg0) {
 
 s32 MatchTeam_GetSeasonTeam(u8 *arg0) {
     if (arg0 != 0) {
-        return arg0[3];
+        return ((MatchTeam *)arg0)->seasonTeam;
     }
     return 0;
 }
 
 u16 MatchTeam_GetPlayerId(u8 *arg0, s32 arg1) {
-    return *(u16 *)(arg0 + arg1 * 0x2C + 0xF8);
+    return ((MatchTeam *)arg0)->players[arg1].id;
 }
 
 void *MatchTeam_GetPlayer(void *arg0, int arg1) {

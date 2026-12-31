@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -657,24 +659,24 @@ f32 Rand_Between(f32 arg0, f32 arg1) {
 
 /* Tells by how many runs the team in the field is ahead. */
 s32 Match_GetFieldingLead(void) {
-    return (*(u8 **)(gMatch + 0x19EF4))[0x803] - (*(u8 **)(gMatch + 0x19EF0))[0x803];
+    return ((MatchTeam *)((MatchState *)gMatch)->teams[1])->runs - ((MatchTeam *)((MatchState *)gMatch)->teams[0])->runs;
 }
 
 /* Tells by how many runs the team at bat is ahead. */
 s32 Match_GetBattingLead(void) {
-    return (*(u8 **)(gMatch + 0x19EF0))[0x803] - (*(u8 **)(gMatch + 0x19EF4))[0x803];
+    return ((MatchTeam *)((MatchState *)gMatch)->teams[0])->runs - ((MatchTeam *)((MatchState *)gMatch)->teams[1])->runs;
 }
 
 /* Tells which bases are taken: 1 first, 2 second, 4 third. */
 u32 Bases_GetMask(void) {
     u32 r = 0;
-    if (gMatch[0x19F50] != 0xFF) {
+    if (((MatchState *)gMatch)->runner[1].player != 0xFF) {
         r |= 1;
     }
-    if (gMatch[0x19F68] != 0xFF) {
+    if (((MatchState *)gMatch)->runner[2].player != 0xFF) {
         r |= 2;
     }
-    if (gMatch[0x19F80] != 0xFF) {
+    if (((MatchState *)gMatch)->runner[3].player != 0xFF) {
         r |= 4;
     }
     return r;
@@ -975,7 +977,7 @@ s32 Match_CountsForStats(void) {
     if (IsA296448(gMatch)) {
         return 0;
     }
-    return gMatch[0x3D4] == 0;
+    return ((MatchState *)gMatch)->unk3D4 == 0;
 }
 #pragma pop
 #pragma opt_propagation reset

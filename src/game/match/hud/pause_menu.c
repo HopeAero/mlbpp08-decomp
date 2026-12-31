@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -1243,7 +1244,7 @@ void PauseMenu_BuildLife(u8 *arg0) {
 
 /* Tells whether the side that paused is in the field, which has other options. */
 u8 PauseMenu_IsFieldingSide(void *) {
-    u8 a = gMatch[3] ^ gMatch[2];
+    u8 a = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
     return a ^ (u8)Match_GetMenuSide();
 }
 #pragma cplusplus on

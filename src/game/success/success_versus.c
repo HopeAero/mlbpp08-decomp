@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -772,7 +773,7 @@ void fn_1_21D0B8(void *arg0, s32 arg1) {
             x = 180;
         }
     }
-    if (gMatch[0x18] != 0) {
+    if (((MatchState *)gMatch)->leftBatter != 0) {
         x -= 176;
     }
     Pane_SetPosXY((void *)fn_1_8D1DC(*(s32 *)(obj + 0x15C)), (f32)x, -112.0f);

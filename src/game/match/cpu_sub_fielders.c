@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub_fielders.h"
@@ -214,7 +215,7 @@ static inline s32 fn_1_237088_find(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk38758;
-    target = gMatch[0x19F08];
+    target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38651[i];
@@ -238,7 +239,7 @@ static inline s32 findOtherTeamIndex(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk3875C;
-    target = gMatch[0x19F08];
+    target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38748[i];
@@ -538,7 +539,7 @@ void CpuSub_PickFielders(void) {
 
                 position = positions[i];
                 CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetEntryAtPosition(position));
-                inning = gMatch[0];
+                inning = ((MatchState *)gMatch)->inning;
                 lead = Match_GetBattingLead() + 100;
                 for (rule = sFielderChangeRules[level]; rule->positions != 0; rule++) {
                     if ((rule->positions & (1 << position)) == 0) {

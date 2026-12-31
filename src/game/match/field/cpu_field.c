@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -648,7 +649,7 @@ void CpuField_SteerToBall(f32 x, f32 z) {
     s8 r;
     f32 limit;
     Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), x, z), q + 0x3F8, q + 0x3FA);
-    r = abs(q[0x2E4] - Math_GetEighth(*(u16 *)((u8 *)gField + 0x2FB4)));
+    r = abs(q[0x2E4] - Math_GetEighth(((FieldPlay *)gField)->ballWay));
     limit = 1.0f;
     if (r == 0) {
         return;
@@ -658,7 +659,7 @@ void CpuField_SteerToBall(f32 x, f32 z) {
     } else if (r == 2) {
         limit = 1.0f;
     }
-    if (Math_GetDistance(*(f32 *)(((u8 *)gField + ((u8 *)gField)[0x31FC] * 0x150) + 0x2C8), *(f32 *)(((u8 *)gField + ((u8 *)gField)[0x31FC] * 0x150) + 0x2CC), x, z) < limit) {
+    if (Math_GetDistance(*(f32 *)(((u8 *)gField + ((FieldPlay *)gField)->now * 0x150) + 0x2C8), *(f32 *)(((u8 *)gField + ((FieldPlay *)gField)->now * 0x150) + 0x2CC), x, z) < limit) {
         *(s16 *)(q + 0x3F8) *= 0.7f;
         *(s16 *)(q + 0x3FA) *= 0.7f;
     }
@@ -1854,7 +1855,7 @@ s32 CpuField_PickBaseForRunner(u8 arg0) {
     half = type >> 1;
     next = half + 1;
     result = Ball_GetBaseDistanceLevel(next);
-    if (((u8 *)gField)[0x31FC] == 1) {
+    if (((FieldPlay *)gField)->now == 1) {
         return next;
     }
     if (scale * *(f32 *)((u8 *)gField + arg0 * 0xAC + 0x2274) > Fielder_GetThrowRatioLimit(result)) {
@@ -1988,10 +1989,10 @@ static inline s32 runCounts375544(void) {
     if (FIELD_BALL(u8, 0) < 7) {
         return 0;
     }
-    if (FIELD_BALL(u8, 0) >= FIELD_BALL(u8, 1) && lbl_1_bss_12068[1][0x803] == lbl_1_bss_12068[0][0x803]) {
+    if (FIELD_BALL(u8, 0) >= FIELD_BALL(u8, 1) && ((MatchTeam *)lbl_1_bss_12068[1])->runs == ((MatchTeam *)lbl_1_bss_12068[0])->runs) {
         return 1;
     }
-    if (FIELD_BALL(u8, 0x27) && lbl_1_bss_12068[0][0x803] - lbl_1_bss_12068[1][0x803] >= FIELD_BALL(u8, 0x27) - 1) {
+    if (FIELD_BALL(u8, 0x27) && ((MatchTeam *)lbl_1_bss_12068[0])->runs - ((MatchTeam *)lbl_1_bss_12068[1])->runs >= FIELD_BALL(u8, 0x27) - 1) {
         return 1;
     }
     return 0;
@@ -2522,7 +2523,7 @@ void CpuField_UpdateGoToBase(void) {
         *(u16 *)(p + 0x4A) += 1;
         return;
     }
-    CpuField_MoveStick(((u8 *)gField)[0x31FC]);
+    CpuField_MoveStick(((FieldPlay *)gField)->now);
 }
 
 void fn_1_377138(void) {

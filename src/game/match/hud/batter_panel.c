@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -245,8 +246,8 @@ extern "C" void *BatterPanel_Create(void *arg0, void *owner, void *parent) {
     for (i = 0; i < 10; i++) {
         self->text[i] = 0xFFFF;
     }
-    if (*(s32 *)(gMatch + 0x30) == 0 && gMatch[0] == 1 && gMatch[0x1A] == 0
-        && gMatch[0x1B] == 0 && gMatch[0x1C] == 0) {
+    if (*(s32 *)(gMatch + 0x30) == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0
+        && ((MatchState *)gMatch)->balls == 0 && ((MatchState *)gMatch)->outs == 0) {
         lbl_1_bss_78A0 = 0;
     }
     return self;
@@ -567,7 +568,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
     }
     if (self->positionValue == 0xFF) {
         if ((*(u8 **)(gMatch + 0x19F18))[0x37] == 0) {
-            u8 *team = *(u8 **)(gMatch + 0x19EF0);
+            u8 *team = ((MatchState *)gMatch)->teams[0];
             self->positionValue = (team + team[5] * 6)[9];
         } else {
             self->positionValue = (*(u8 **)(gMatch + 0x19F18))[0x37];
@@ -585,7 +586,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
         }
     }
     if (self->homeRunsValue == 0xFFFF) {
-        self->homeRunsValue = Match_GetPlayerHomeRuns(*(void **)(gMatch + 0x19EF0), gMatch[0x19F08]);
+        self->homeRunsValue = Match_GetPlayerHomeRuns((void *)((MatchState *)gMatch)->teams[0], ((MatchState *)gMatch)->batter.player);
     }
     if (self->homeRunsValue == 0x3FF && Match_IsSeasonMode() == 0 && Match_IsLeagueMode() == 0 && Match_IsLifeMode() == 0) {
         NumberText_SetValue(self->homeRuns, 999, 1, 1);
@@ -594,7 +595,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
         NumberText_SetValue(self->homeRuns, self->homeRunsValue, 1, 0);
     }
     if (self->runsBattedValue == 0xFFFF) {
-        self->runsBattedValue = Match_GetPlayerRunsBattedIn(*(void **)(gMatch + 0x19EF0), gMatch[0x19F08]);
+        self->runsBattedValue = Match_GetPlayerRunsBattedIn((void *)((MatchState *)gMatch)->teams[0], ((MatchState *)gMatch)->batter.player);
     }
     if (self->runsBattedValue == 0x3FF && Match_IsSeasonMode() == 0 && Match_IsLeagueMode() == 0 && Match_IsLifeMode() == 0) {
         NumberText_SetValue(self->runsBatted, 999, 1, 1);
@@ -603,7 +604,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
         NumberText_SetValue(self->runsBatted, self->runsBattedValue, 1, 0);
     }
     if (self->averageValue == 0xFFFF) {
-        self->averageValue = Match_GetPlayerAverage(*(void **)(gMatch + 0x19EF0), gMatch[0x19F08]);
+        self->averageValue = Match_GetPlayerAverage((void *)((MatchState *)gMatch)->teams[0], ((MatchState *)gMatch)->batter.player);
         self->layout = gAtBat[0x375D8];
     }
     NumberText_SetAverage(self->average, self->averageValue, 0);

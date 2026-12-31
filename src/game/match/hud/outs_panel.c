@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -467,9 +468,9 @@ extern "C" void OutsPanel_SetOuts(u8 *arg0, u32 arg1) {
         ((VCallObjB05B8 *)(arg0 + 0x10))->vf10(0);
         ((VCallObjB05B8 *)(arg0 + 0x200))->vf10(0);
         ((VCallObjB05B8 *)(arg0 + 0x300))->vf10(0);
-        if (*(s8 *)(gField + 9) == 0) {
+        if (((FieldPlay *)gField)->overFence == 0) {
             ((VCallObjB05B8 *)(arg0 + 0x10))->vf10(1);
-            if (arg1 > 2 || gField[0xD] != 0) {
+            if (arg1 > 2 || ((FieldPlay *)gField)->inningOver != 0) {
                 ((VCallObjB05B8 *)(arg0 + 0x200))->vf10(1);
                 ((VCallObjB05B8 *)(arg0 + 0x300))->vf10(1);
                 if (*(f32 *)(arg0 + 0x400) > 0.0f) {

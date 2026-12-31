@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/at_bat/at_bat_input.h"
 #include "game/match/at_bat/at_bat_scene.h"
@@ -66,7 +67,7 @@ extern void* gRemoteShake[];
 
 /* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = gMatch[0x19] != 0;
+    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -97,11 +98,11 @@ void Pitch_RollDelivery(void) {
     gAtBat[0x37730] = 0;
     gAtBat[0x37731] = 0;
     if (gAtBat[0x37732] == 0) {
-        if (gAtBat[0x37711] == 1 && (s8)Player_HasGyroballTrait(*(void **)(gMatch + 0x19FA0)) != 0 && gMatch[0x19F9B] < 4) {
+        if (gAtBat[0x37711] == 1 && (s8)Player_HasGyroballTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0 && gMatch[0x19F9B] < 4) {
             gAtBat[0x37730] = 1;
             gAtBat[0x37711] = 0x1B;
         }
-        if (gAtBat[0x37711] == 1 && (s8)Player_HasNaturalCutTrait(*(void **)(gMatch + 0x19FA0)) != 0) {
+        if (gAtBat[0x37711] == 1 && (s8)Player_HasNaturalCutTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0) {
             if (gMatch[0x19F9B] < 2) {
                 gAtBat[0x37731] = Rand_TestChance(0.15f);
             } else {
@@ -188,7 +189,7 @@ void Pitch_ScatterTarget(f32 control) {
     miss = 0.75f - 0.25f * PITCH_F32(0x37700) + (3.0f + PITCH_F32(0x376FC)) * PITCH_F32(0x37708);
     miss *= 1.5f;
     spread += 0.75f * (1.0f - control);
-    if (Player_HasWildTrait(PITCHER) != 0 && gMatch[0x1B] == 3) {
+    if (Player_HasWildTrait(PITCHER) != 0 && ((MatchState *)gMatch)->balls == 3) {
         spread += 0.75f;
     }
     if (PITCH_F32(0x376D4) < 10.26739f && (Player_HasLowPitchTrait(PITCHER) == 0 || gMatch[0x19F9B] >= 4)) {
@@ -248,7 +249,7 @@ f32 Pitch_CalcControlChance(void) {
             chance -= 0.02f;
             break;
     }
-    chance += s_formBonus[Player_GetCatcherTrait(*(void **)(gMatch + 0x19FB8))];
+    chance += s_formBonus[Player_GetCatcherTrait((void *)((MatchState *)gMatch)->fielder[1].who)];
     chance += 0.002f * Trait_CalcFieldingMorale();
     chance -= 0.01f * Trait_IsPoorCloserActive();
     chance -= 0.01f * Trait_IsPoorSetPositionActive();
@@ -313,7 +314,7 @@ void Pitch_RollArrivalPoint(void) {
         PITCH_F32(0x37754) = PITCH_F32(0x376D4);
     } else if (Practice_IsPitching() != 0) {
         Pitch_ScatterTarget(chance);
-    } else if (gMatch[0x26] == 0 || Rand_TestChance(chance) != 0 || gAtBat[0x37732] != 0) {
+    } else if (((MatchState *)gMatch)->unk26 == 0 || Rand_TestChance(chance) != 0 || gAtBat[0x37732] != 0) {
         Pitch_ScatterTarget(chance);
     } else {
         gAtBat[0x37712] = gAtBat[0x37711];

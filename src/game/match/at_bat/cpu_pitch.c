@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "FCE6CWidget.h"
 #include "game/match/at_bat/at_bat_calls.h"
@@ -416,7 +418,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -599,7 +601,7 @@ void CpuPitch_PrepareWait(void) {
             } else if (level >= 4) {
                 if (Rand_TestChance(0.125f)) {
                     n = 15;
-                } else if (Player_HasQuickTempoTrait(*(void **)(gMatch + 0x19FA0))) {
+                } else if (Player_HasQuickTempoTrait((void *)((MatchState *)gMatch)->fielder[0].who)) {
                     n = Rand_GetUpTo(66) + 20;
                 } else {
                     n = Rand_GetUpTo(116) + 25;
@@ -636,7 +638,7 @@ void CpuPitch_PrepareQuickPlay(void) {
 void CpuPitch_WaitToThrow(void) {
     if (*(((u8 **)gAtBat)[0] + 0x37858) == 0) {
         *(((u8 **)gAtBat)[0] + 0x37710) = *(((u8 **)gAtBat)[0] + 0x37854);
-        *(((u8 **)gAtBat)[0] + 0x37711) = Player_GetPitchType(*(void **)(gMatch + 0x19FA0), *(((u8 **)gAtBat)[0] + 0x37710));
+        *(((u8 **)gAtBat)[0] + 0x37711) = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, *(((u8 **)gAtBat)[0] + 0x37710));
         if (*(s32 *)(((u8 **)gAtBat)[0] + 0x37654) == 11) {
             *(((u8 **)gAtBat)[0] + 0x37858) = 10;
         } else {
@@ -698,27 +700,27 @@ s32 CpuPitch_PickPickoffBase(void) {
     if (Rand_TestChance(pickoffSkip_47510[gMatch[0x6CF]])) {
         return 0;
     }
-    if (*(gGameState + (gMatch[2] ^ gMatch[3]) + 0x2B8) == 0) {
+    if (*(gGameState + (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) + 0x2B8) == 0) {
         return 0;
     }
     diff = Match_GetBattingDeficit();
     if (diff > 4 && Rand_Percent(diff + 90)) {
         return 0;
     }
-    outs = gMatch[0x1C];
-    strikes = gMatch[0x1B];
-    balls = gMatch[0x1A];
+    outs = ((MatchState *)gMatch)->outs;
+    strikes = ((MatchState *)gMatch)->balls;
+    balls = ((MatchState *)gMatch)->strikes;
     switch (Bases_GetOccupiedMask()) {
     case 6:
-        if ((diff >= -2 && diff <= 2) && outs < 2 && (Player_GetBuntTrait(*(void **)(gMatch + 0x19F10)) > 0 || *(u16 *)((u8 *)gAtBat[0] + 0x3768C) < 70) && CpuPitch_TestPickoffChance(10)) {
+        if ((diff >= -2 && diff <= 2) && outs < 2 && (Player_GetBuntTrait((void *)((MatchState *)gMatch)->batter.who) > 0 || *(u16 *)((u8 *)gAtBat[0] + 0x3768C) < 70) && CpuPitch_TestPickoffChance(10)) {
             return 3;
         }
         break;
     case 5:
-        if ((diff >= -2 && diff <= 2) && outs < 2 && (Player_GetBuntTrait(*(void **)(gMatch + 0x19F10)) > 0 || *(u16 *)((u8 *)gAtBat[0] + 0x3768C) < 70) && CpuPitch_TestPickoffChance(10)) {
+        if ((diff >= -2 && diff <= 2) && outs < 2 && (Player_GetBuntTrait((void *)((MatchState *)gMatch)->batter.who) > 0 || *(u16 *)((u8 *)gAtBat[0] + 0x3768C) < 70) && CpuPitch_TestPickoffChance(10)) {
             return 3;
         }
-        r = *(void **)(gMatch + 0x19F58);
+        r = (void *)((MatchState *)gMatch)->runner[1].who;
         sum = Player_GetRunSpeed(r);
         sum += Player_GetStealingTrait(r) * 2;
         sum += Player_GetStealTacticTrait(r);
@@ -729,12 +731,12 @@ s32 CpuPitch_PickPickoffBase(void) {
         }
         break;
     case 4:
-        if ((diff >= -2 && diff <= 2) && outs < 2 && (Player_GetBuntTrait(*(void **)(gMatch + 0x19F10)) > 0 || *(u16 *)((u8 *)gAtBat[0] + 0x3768C) < 70) && CpuPitch_TestPickoffChance(10)) {
+        if ((diff >= -2 && diff <= 2) && outs < 2 && (Player_GetBuntTrait((void *)((MatchState *)gMatch)->batter.who) > 0 || *(u16 *)((u8 *)gAtBat[0] + 0x3768C) < 70) && CpuPitch_TestPickoffChance(10)) {
             return 3;
         }
         break;
     case 3:
-        r = *(void **)(gMatch + 0x19F70);
+        r = (void *)((MatchState *)gMatch)->runner[2].who;
         sum = Player_GetRunSpeed(r);
         sum += Player_GetStealingTrait(r) * 2;
         sum += Player_GetStealTacticTrait(r);
@@ -744,7 +746,7 @@ s32 CpuPitch_PickPickoffBase(void) {
         }
         break;
     case 2:
-        r = *(void **)(gMatch + 0x19F70);
+        r = (void *)((MatchState *)gMatch)->runner[2].who;
         sum = Player_GetRunSpeed(r);
         sum += Player_GetStealingTrait(r) * 2;
         sum += Player_GetStealTacticTrait(r);
@@ -754,7 +756,7 @@ s32 CpuPitch_PickPickoffBase(void) {
         }
         break;
     case 1:
-        r = *(void **)(gMatch + 0x19F58);
+        r = (void *)((MatchState *)gMatch)->runner[1].who;
         sum = Player_GetRunSpeed(r);
         sum += Player_GetStealingTrait(r) * 2;
         sum += Player_GetStealTacticTrait(r);
@@ -786,7 +788,7 @@ extern void CpuPitch_PickDecoySpot(void);
 /* Gives the machine's pitch its type and its target. */
 void CpuPitch_ChoosePitch(void) {
     *(((u8 **)gAtBat)[0] + 0x37710) = *(((u8 **)gAtBat)[0] + 0x37854);
-    *(((u8 **)gAtBat)[0] + 0x37711) = Player_GetPitchType(*(void **)(gMatch + 0x19FA0), *(((u8 **)gAtBat)[0] + 0x37710));
+    *(((u8 **)gAtBat)[0] + 0x37711) = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, *(((u8 **)gAtBat)[0] + 0x37710));
     if (Practice_IsSingleSkill() != 0) {
         *(((u8 **)gAtBat)[0] + 0x37859) &= 0xF;
     }
@@ -868,7 +870,7 @@ void CpuField_UpdateInfieldShift(void) {
     s32 n;
     if (*((u8 *)gAtBat[0] + 0x37857) == 0) {
         n = 28 - gMatch[0x6CF] * 2;
-        if (*((u8 *)gAtBat[0] + 0x37772) != 0 && gMatch[0x1C] < 2) {
+        if (*((u8 *)gAtBat[0] + 0x37772) != 0 && ((MatchState *)gMatch)->outs < 2) {
             if (Match_GetBattingDeficit() <= 1 && Match_GetBattingDeficit() > -1) {
                 n -= 6;
             } else if (Match_GetBattingDeficit() <= 2 && Match_GetBattingDeficit() > -2) {
@@ -876,26 +878,26 @@ void CpuField_UpdateInfieldShift(void) {
             } else {
                 n -= 2;
             }
-            if (Player_HasPowerHitterTrait(*(void **)(gMatch + 0x19F10))) {
+            if (Player_HasPowerHitterTrait((void *)((MatchState *)gMatch)->batter.who)) {
                 n += 2;
             }
         }
         if (Rand_Range(n) == 0) {
-            if (*(s32 *)((u8 *)gAtBat[0] + 0x37654) == 8 && gMatch[0x55] != 2) {
+            if (*(s32 *)((u8 *)gAtBat[0] + 0x37654) == 8 && ((MatchState *)gMatch)->unk55 != 2) {
                 if (*((u8 *)gAtBat[0] + 0x3767C) != 0 && Rand_Range(4 - gMatch[0x6CF]) == 0) {
-                    gMatch[0x55] = 1;
+                    ((MatchState *)gMatch)->unk55 = 1;
                 } else {
-                    gMatch[0x55] = 2;
+                    ((MatchState *)gMatch)->unk55 = 2;
                 }
                 if (AtBatScene_Get()) {
                     AtBatScene_RefreshFormation(AtBatScene_Get());
                 }
             } else {
-                if (gMatch[0x55] == 2 && *((u8 *)gAtBat[0] + 0x37689) == 1 && Rand_Range((gMatch[0x6CF] + 1) * 3) == 0) {
+                if (((MatchState *)gMatch)->unk55 == 2 && *((u8 *)gAtBat[0] + 0x37689) == 1 && Rand_Range((gMatch[0x6CF] + 1) * 3) == 0) {
                     goto end;
                 }
-                if (*(s32 *)((u8 *)gAtBat[0] + 0x37654) != 8 && gMatch[0x55] == 2) {
-                    gMatch[0x55] = *((u8 *)gAtBat[0] + 0x3785D);
+                if (*(s32 *)((u8 *)gAtBat[0] + 0x37654) != 8 && ((MatchState *)gMatch)->unk55 == 2) {
+                    ((MatchState *)gMatch)->unk55 = *((u8 *)gAtBat[0] + 0x3785D);
                     if (AtBatScene_Get()) {
                         AtBatScene_RefreshFormation(AtBatScene_Get());
                     }
@@ -922,7 +924,7 @@ typedef struct { u8 pad[0x378B8]; f32 x, y; f32 c[2]; f32 ex, ey; } Aim72F1DC;
 void CpuPitch_PickTarget(void) {
     f32 m;
     CpuPitch_PickSpot();
-    m = countScale_47548[gMatch[0x1A]][gMatch[0x1B]];
+    m = countScale_47548[((MatchState *)gMatch)->strikes][((MatchState *)gMatch)->balls];
     AF(0x378B8) = AF(0x378B8) * m;
     AF(0x378BC) = 10.26739f + (AF(0x378BC) - 10.26739f) * m;
     AF(0x378C8) = AF(0x378B8);
@@ -1170,7 +1172,7 @@ s32 CpuPitch_HasOppositeBreak(void) {
     s32 r = 0;
     u8 *work = (u8 *)gAtBat[0];
     u8 k;
-    o = *(void **)(gMatch + 0x19FA0);
+    o = (void *)((MatchState *)gMatch)->fielder[0].who;
     k = work[0x37710];
     switch (k) {
     case 2:
@@ -1194,7 +1196,7 @@ s32 CpuPitch_HasOtherDrop(void) {
     void *o;
     s32 r = 0;
     u8 k = *((u8 *)gAtBat[0] + 0x37710);
-    o = *(void **)(gMatch + 0x19FA0);
+    o = (void *)((MatchState *)gMatch)->fielder[0].who;
     switch (k) {
     case 2:
     case 6:
@@ -1225,7 +1227,7 @@ s32 CpuPitch_HasOtherDrop(void) {
 s32 CpuPitch_HasFirstSideBreak(void) {
     void *p;
     s32 ret = 0;
-    p = *(void **)(gMatch + 0x19FA0);
+    p = (void *)((MatchState *)gMatch)->fielder[0].who;
     if (Player_GetPitchType(p, 2) != 0 || Player_GetPitchType(p, 3) != 0) {
         ret = 1;
     }
@@ -1236,7 +1238,7 @@ s32 CpuPitch_HasFirstSideBreak(void) {
 s32 CpuPitch_HasSecondSideBreak(void) {
     void *p;
     s32 ret = 0;
-    p = *(void **)(gMatch + 0x19FA0);
+    p = (void *)((MatchState *)gMatch)->fielder[0].who;
     if (Player_GetPitchType(p, 5) != 0 || Player_GetPitchType(p, 6) != 0) {
         ret = 1;
     }
@@ -1465,7 +1467,7 @@ void CpuPitch_PickSpot(void) {
         case 0:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_475C8[Rand_GetUpToFavorHigh(5)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_475C8[Rand_GetUpToFavorHigh(5)];
                 else index = lbl_1_rodata_475C0[Rand_GetUpToFavorHigh(5)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)a)) index = (u8)a;
                 CpuPitch_AimAtNinth(index);
@@ -1473,14 +1475,14 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_475D4[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_475D4[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_475D0[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
                 (*(u8 **)gAtBat)[0x37863] = index + 8;
                 break;
             case 2:
-                if (gMatch[0x19]) index = lbl_1_rodata_475D4[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_475D4[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_475D0[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)c)) index = (u8)c;
                 CpuPitch_AimOutsideZone(index);
@@ -1491,7 +1493,7 @@ void CpuPitch_PickSpot(void) {
         case 1:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_475DC[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_475DC[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_475D8[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1499,7 +1501,7 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_475E8[Rand_GetUpToFavorHigh(7)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_475E8[Rand_GetUpToFavorHigh(7)];
                 else index = lbl_1_rodata_475E0[Rand_GetUpToFavorHigh(7)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1507,7 +1509,7 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 2:
-                if (gMatch[0x19]) index = lbl_1_rodata_475F8[Rand_GetUpToFavorHigh(4)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_475F8[Rand_GetUpToFavorHigh(4)];
                 else index = lbl_1_rodata_475F0[Rand_GetUpToFavorHigh(4)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1519,7 +1521,7 @@ void CpuPitch_PickSpot(void) {
         case 2:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_47604[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47604[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_47600[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)c)) index = (u8)c;
                 CpuPitch_AimOutsideZone(index);
@@ -1527,14 +1529,14 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_47610[Rand_GetUpToFavorHigh(4)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47610[Rand_GetUpToFavorHigh(4)];
                 else index = lbl_1_rodata_47608[Rand_GetUpToFavorHigh(4)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
                 (*(u8 **)gAtBat)[0x37863] = index + 8;
                 break;
             case 2:
-                if (gMatch[0x19]) {
+                if (((MatchState *)gMatch)->leftPitcher) {
                     if ((u8)CpuPitch_HasOppositeBreak() == 1 && (u8)CpuPitch_HasOtherDrop() == 1) index = lbl_1_rodata_47644[Rand_GetUpToFavorHigh(5)];
                     else if ((u8)CpuPitch_HasOppositeBreak() == 1) index = lbl_1_rodata_4764C[Rand_GetUpToFavorHigh(2)];
                     else if ((u8)CpuPitch_HasOtherDrop() == 1) index = lbl_1_rodata_47650[Rand_GetUpToFavorHigh(2)];
@@ -1559,7 +1561,7 @@ void CpuPitch_PickSpot(void) {
         case 0:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_47658[Rand_GetUpToFavorHigh(3)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47658[Rand_GetUpToFavorHigh(3)];
                 else index = lbl_1_rodata_47654[Rand_GetUpToFavorHigh(3)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)a)) index = (u8)a;
                 CpuPitch_AimAtNinth(index);
@@ -1567,14 +1569,14 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_47664[Rand_GetUpToFavorHigh(6)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47664[Rand_GetUpToFavorHigh(6)];
                 else index = lbl_1_rodata_4765C[Rand_GetUpToFavorHigh(6)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
                 (*(u8 **)gAtBat)[0x37863] = index + 8;
                 break;
             case 2:
-                if (gMatch[0x19]) index = lbl_1_rodata_47674[Rand_GetUpToFavorHigh(4)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47674[Rand_GetUpToFavorHigh(4)];
                 else index = lbl_1_rodata_4766C[Rand_GetUpToFavorHigh(4)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)c)) index = (u8)c;
                 CpuPitch_AimOutsideZone(index);
@@ -1585,7 +1587,7 @@ void CpuPitch_PickSpot(void) {
         case 1:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_47684[Rand_GetUpToFavorHigh(6)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47684[Rand_GetUpToFavorHigh(6)];
                 else index = lbl_1_rodata_4767C[Rand_GetUpToFavorHigh(6)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1594,7 +1596,7 @@ void CpuPitch_PickSpot(void) {
                 break;
             case 1:
             case 2:
-                if (gMatch[0x19]) index = lbl_1_rodata_47698[Rand_GetUpToFavorHigh(8)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47698[Rand_GetUpToFavorHigh(8)];
                 else index = lbl_1_rodata_4768C[Rand_GetUpToFavorHigh(8)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1606,7 +1608,7 @@ void CpuPitch_PickSpot(void) {
         case 2:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_476AC[Rand_Range(4)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_476AC[Rand_Range(4)];
                 else index = lbl_1_rodata_476A4[Rand_Range(4)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)c)) index = (u8)c;
                 CpuPitch_AimOutsideZone(index);
@@ -1614,14 +1616,14 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_476C0[Rand_GetUpToFavorHigh(8)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_476C0[Rand_GetUpToFavorHigh(8)];
                 else index = lbl_1_rodata_476B4[Rand_GetUpToFavorHigh(8)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
                 (*(u8 **)gAtBat)[0x37863] = index + 8;
                 break;
             case 2:
-                if (gMatch[0x19]) {
+                if (((MatchState *)gMatch)->leftPitcher) {
                     if ((u8)CpuPitch_HasOppositeBreak() == 1) index = lbl_1_rodata_476D0[Rand_GetUpToFavorHigh(3)];
                     else index = lbl_1_rodata_476C0[Rand_GetUpToFavorHigh(8)];
                 } else {
@@ -1721,7 +1723,7 @@ void CpuPitch_PickSpot(void) {
         case 0:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_47730[Rand_GetUpToFavorHigh(3)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47730[Rand_GetUpToFavorHigh(3)];
                 else index = lbl_1_rodata_4772C[Rand_GetUpToFavorHigh(3)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)a)) index = (u8)a;
                 CpuPitch_AimAtNinth(index);
@@ -1729,14 +1731,14 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_47738[Rand_GetUpToFavorHigh(3)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47738[Rand_GetUpToFavorHigh(3)];
                 else index = lbl_1_rodata_47734[Rand_GetUpToFavorHigh(3)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
                 (*(u8 **)gAtBat)[0x37863] = index + 8;
                 break;
             case 2:
-                if (gMatch[0x19]) index = lbl_1_rodata_47740[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47740[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_4773C[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)c)) index = (u8)c;
                 CpuPitch_AimOutsideZone(index);
@@ -1747,7 +1749,7 @@ void CpuPitch_PickSpot(void) {
         case 1:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_47748[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47748[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_47744[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1756,7 +1758,7 @@ void CpuPitch_PickSpot(void) {
                 break;
             case 1:
             case 2:
-                if (gMatch[0x19]) index = lbl_1_rodata_47754[Rand_GetUpToFavorHigh(4)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47754[Rand_GetUpToFavorHigh(4)];
                 else index = lbl_1_rodata_4774C[Rand_GetUpToFavorHigh(4)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1768,7 +1770,7 @@ void CpuPitch_PickSpot(void) {
         case 2:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_47764[Rand_Range(4)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47764[Rand_Range(4)];
                 else index = lbl_1_rodata_4775C[Rand_Range(4)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)c)) index = (u8)c;
                 CpuPitch_AimOutsideZone(index);
@@ -1776,14 +1778,14 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_47778[Rand_GetUpToFavorHigh(8)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47778[Rand_GetUpToFavorHigh(8)];
                 else index = lbl_1_rodata_4776C[Rand_GetUpToFavorHigh(8)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
                 (*(u8 **)gAtBat)[0x37863] = index + 8;
                 break;
             case 2:
-                if (gMatch[0x19]) {
+                if (((MatchState *)gMatch)->leftPitcher) {
                     if ((u8)CpuPitch_HasOppositeBreak() == 1) index = lbl_1_rodata_47788[Rand_GetUpToFavorHigh(3)];
                     else index = lbl_1_rodata_47778[Rand_GetUpToFavorHigh(8)];
                 } else {
@@ -1804,7 +1806,7 @@ void CpuPitch_PickSpot(void) {
         case 0:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_47794[Rand_GetUpToFavorHigh(5)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_47794[Rand_GetUpToFavorHigh(5)];
                 else index = lbl_1_rodata_4778C[Rand_GetUpToFavorHigh(5)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)a)) index = (u8)a;
                 CpuPitch_AimAtNinth(index);
@@ -1812,14 +1814,14 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_477A0[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_477A0[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_4779C[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
                 (*(u8 **)gAtBat)[0x37863] = index + 8;
                 break;
             case 2:
-                if (gMatch[0x19]) index = lbl_1_rodata_477A0[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_477A0[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_4779C[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)c)) index = (u8)c;
                 CpuPitch_AimOutsideZone(index);
@@ -1830,7 +1832,7 @@ void CpuPitch_PickSpot(void) {
         case 1:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_477A8[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_477A8[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_477A4[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1838,7 +1840,7 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_477B8[Rand_GetUpToFavorHigh(7)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_477B8[Rand_GetUpToFavorHigh(7)];
                 else index = lbl_1_rodata_477B0[Rand_GetUpToFavorHigh(7)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1846,7 +1848,7 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 2:
-                if (gMatch[0x19]) index = lbl_1_rodata_477C8[Rand_GetUpToFavorHigh(4)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_477C8[Rand_GetUpToFavorHigh(4)];
                 else index = lbl_1_rodata_477C0[Rand_GetUpToFavorHigh(4)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
@@ -1858,7 +1860,7 @@ void CpuPitch_PickSpot(void) {
         case 2:
             switch ((*(u8 **)gAtBat)[0x37860]) {
             case 0:
-                if (gMatch[0x19]) index = lbl_1_rodata_477D4[Rand_GetUpToFavorHigh(2)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_477D4[Rand_GetUpToFavorHigh(2)];
                 else index = lbl_1_rodata_477D0[Rand_GetUpToFavorHigh(2)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)c)) index = (u8)c;
                 CpuPitch_AimOutsideZone(index);
@@ -1866,14 +1868,14 @@ void CpuPitch_PickSpot(void) {
                 CpuPitch_SubtractBreak();
                 break;
             case 1:
-                if (gMatch[0x19]) index = lbl_1_rodata_477E0[Rand_GetUpToFavorHigh(4)];
+                if (((MatchState *)gMatch)->leftPitcher) index = lbl_1_rodata_477E0[Rand_GetUpToFavorHigh(4)];
                 else index = lbl_1_rodata_477D8[Rand_GetUpToFavorHigh(4)];
                 if ((u8)CpuPitch_ShouldUseWeakSpot((u8)b)) index = (u8)b;
                 CpuPitch_AimAtEdge(index);
                 (*(u8 **)gAtBat)[0x37863] = index + 8;
                 break;
             case 2:
-                if (gMatch[0x19]) {
+                if (((MatchState *)gMatch)->leftPitcher) {
                     if ((u8)CpuPitch_HasOppositeBreak() == 1 && (u8)CpuPitch_HasOtherDrop() == 1) index = lbl_1_rodata_47818[Rand_GetUpToFavorHigh(5)];
                     else if ((u8)CpuPitch_HasOppositeBreak() == 1) index = lbl_1_rodata_47800[Rand_GetUpToFavorHigh(2)];
                     else if ((u8)CpuPitch_HasOtherDrop() == 1) index = lbl_1_rodata_47804[Rand_GetUpToFavorHigh(2)];
@@ -1941,7 +1943,7 @@ void fn_1_731940(void) {
         e[i].g = a;
         e[i].b = b;
         e[i].a = a + b * 3;
-        e[i].r = lbl_1_rodata_20A30[gMatch[0x19]][i];
+        e[i].r = lbl_1_rodata_20A30[((MatchState *)gMatch)->leftPitcher][i];
     }
     for (i = 0; i < 13; i++) {
         for (j = 13; j > i; j--) {
@@ -1954,7 +1956,7 @@ void fn_1_731940(void) {
         s32 hard = gMatch[0x6CF] == 2;
         for (i = 0; i < 3; i++) {
             s32 zone = e[i].r;
-            if (Player_GetPitchLevel(*(void **)(gMatch + 0x19FA0), zone)) {
+            if (Player_GetPitchLevel((void *)((MatchState *)gMatch)->fielder[0].who, zone)) {
                 addWeight_731940(zone, slumpBonus_47824[hard][i] + e[i].g * -3);
             }
         }
@@ -2010,7 +2012,7 @@ void CpuPitch_PickReleaseQuality(void) {
     }
     known = *((u8 *)gAtBat[0] + 0x37711);
     if (known == 1) {
-        if (gMatch[0x1A] > 1) {
+        if (((MatchState *)gMatch)->strikes > 1) {
             s32 v = fn_1_18DDE8((u8 *)gAtBat[0] + 0x30000 + (u32)fn_1_18A72C() * 0x12C4 + 0x4FE0, 0)[3];
             if ((v >= 13 && v <= 15) || v == 6) {
                 *(f32 *)((u8 *)gAtBat[0] + 0x37850) = 0.1f + 0.1f * Rand_GetUpTo(5);
@@ -2019,7 +2021,7 @@ void CpuPitch_PickReleaseQuality(void) {
             *(f32 *)((u8 *)gAtBat[0] + 0x37850) = 0.5f + 0.1f * Rand_GetUpTo(5);
         }
     } else {
-        if (gMatch[0x1A] > 1) {
+        if (((MatchState *)gMatch)->strikes > 1) {
             *(f32 *)((u8 *)gAtBat[0] + 0x37850) = 0.5f * Rand_GetUpTo(3);
         } else {
             *(f32 *)((u8 *)gAtBat[0] + 0x37850) = 0.5f + 0.5f * Rand_GetUpTo(2);
@@ -2336,13 +2338,13 @@ static inline s32 specialAim_73264C(void) {
     u8 *g;
     *(*(u8 **)gAtBat + 0x37862) = 0;
     
-    if (gMatch[0x1B] == 3) {
+    if (((MatchState *)gMatch)->balls == 3) {
         return;
     }
     if (!specialAim_73264C()) {
         return;
     }
-    pitcher = *(void **)(gMatch + 0x19FA0);
+    pitcher = (void *)((MatchState *)gMatch)->fielder[0].who;
     side = Player_GetThrowingHand(pitcher);
     last = fn_1_18DDE8(*(u8 **)gAtBat + 0x30000 + (u32)fn_1_18A72C() * 0x12C4 + 0x4FE0, 0)[3];
     w[0] = 0;
@@ -2447,7 +2449,7 @@ static inline s32 specialAim_73264C(void) {
 #pragma opt_loop_invariants reset
 #pragma dont_inline off
 static inline void aimWide_732B74(void) {
-    f32 x = gMatch[0x18] ? -10.25f : 10.25f;
+    f32 x = ((MatchState *)gMatch)->leftBatter ? -10.25f : 10.25f;
     *(f32 *)((u8 *)gAtBat[0] + 0x378B8) = x;
     *(f32 *)((u8 *)gAtBat[0] + 0x378BC) = 20.21739f;
 }
@@ -2459,9 +2461,9 @@ u8 CpuPitch_TryPitchout(void) {
     *((u8 *)gAtBat[0] + 0x37859) = 0;
     if (*((u8 *)gAtBat[0] + 0x37770) != 0 && *((u8 *)gAtBat[0] + 0x37771) == 0) {
         s32 n = 0;
-        s32 speed = Player_GetRunSpeed(*(void **)(gMatch + 0x19F58));
-        if (speed >= 13 && Match_GetBattingDeficit() <= 4 && gMatch[0x1B] < 3 && gMatch[0x1C] < 2) {
-            n = Rand_Range(speed) - gMatch[0x1B];
+        s32 speed = Player_GetRunSpeed((void *)((MatchState *)gMatch)->runner[1].who);
+        if (speed >= 13 && Match_GetBattingDeficit() <= 4 && ((MatchState *)gMatch)->balls < 3 && ((MatchState *)gMatch)->outs < 2) {
+            n = Rand_Range(speed) - ((MatchState *)gMatch)->balls;
         }
         if (n > 11) {
             *((u8 *)gAtBat[0] + 0x37854) = 0;
@@ -2483,8 +2485,8 @@ u8 CpuPitch_TrySqueezePitchout(void) {
     if (*((u8 *)gAtBat[0] + 0x37772) != 0) {
         s32 n = 0;
         u8 strikes;
-        if (Match_GetBattingDeficit() <= 1 && (strikes = gMatch[0x1B]) < 3 && gMatch[0x1C] < 2) {
-            s32 v = lbl_1_bss_12068[0][0x804];
+        if (Match_GetBattingDeficit() <= 1 && (strikes = ((MatchState *)gMatch)->balls) < 3 && ((MatchState *)gMatch)->outs < 2) {
+            s32 v = ((MatchTeam *)lbl_1_bss_12068[0])->hits;
             n = v < 25 ? 25 - v : 0;
             n -= strikes * 4;
         }
@@ -2511,7 +2513,7 @@ u8 CpuPitch_TryIntentionalWalk(void) {
     if (Match_IsExhibitionMode()) {
         return 0;
     }
-    if (gMatch[0] < 5) {
+    if (((MatchState *)gMatch)->inning < 5) {
         return 0;
     }
     diff = Match_GetBattingDeficit();
@@ -2519,13 +2521,13 @@ u8 CpuPitch_TryIntentionalWalk(void) {
         return 0;
     }
     bases = Bases_GetOccupiedMask();
-    if (!Match_IsSuccessMode() && bases == 2 && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch[0x1C] != 0 && (gMatch[0] + 5 > gMatch[1] || Player_GetPower(*(void **)(gMatch + 0x19F28)) < 50)) {
+    if (!Match_IsSuccessMode() && bases == 2 && diff < 2 && CpuPitch_IsWalkWorthIt() && ((MatchState *)gMatch)->outs != 0 && (((MatchState *)gMatch)->inning + 5 > gMatch[1] || Player_GetPower(*(void **)(gMatch + 0x19F28)) < 50)) {
         ret = 1;
-    } else if (bases == 4 && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch[0] + 2 > gMatch[1]) {
+    } else if (bases == 4 && diff < 2 && CpuPitch_IsWalkWorthIt() && ((MatchState *)gMatch)->inning + 2 > gMatch[1]) {
         ret = 1;
-    } else if (bases == 6 && diff < 3 && CpuPitch_IsWalkWorthIt() && (gMatch[0] + 5 > gMatch[1] || Player_GetPower(*(void **)(gMatch + 0x19F28)) < 70)) {
+    } else if (bases == 6 && diff < 3 && CpuPitch_IsWalkWorthIt() && (((MatchState *)gMatch)->inning + 5 > gMatch[1] || Player_GetPower(*(void **)(gMatch + 0x19F28)) < 70)) {
         ret = 1;
-    } else if (!(bases & 1) && (bases & 6) && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch[0] >= gMatch[1]) {
+    } else if (!(bases & 1) && (bases & 6) && diff < 2 && CpuPitch_IsWalkWorthIt() && ((MatchState *)gMatch)->inning >= gMatch[1]) {
         ret = 1;
     }
     if (ret) {
@@ -2579,7 +2581,7 @@ void CpuPitch_PrepareEasy(void) {
 void CpuPitch_ChooseEasyPitch(void) {
     *(u8 *)(((s32 *)gAtBat)[0] + 0x3785A) = 0;
     *(u8 *)(((s32 *)gAtBat)[0] + 0x37710) = *(u8 *)(((s32 *)gAtBat)[0] + 0x37854);
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37711) = Player_GetPitchType(*(void **)(gMatch + 0x19FA0), *(u8 *)(((s32 *)gAtBat)[0] + 0x37710));
+    *(u8 *)(((s32 *)gAtBat)[0] + 0x37711) = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, *(u8 *)(((s32 *)gAtBat)[0] + 0x37710));
     *(s32 *)(((s32 *)gAtBat)[0] + 0x37800) = 4;
 }
 
@@ -2606,7 +2608,7 @@ void CpuRun_UpdateStealPlan(void) {
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (gMatch[0x1A] == 2 && gMatch[0x1B] == 3 && gMatch[0x1C] == 2) {
+    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);

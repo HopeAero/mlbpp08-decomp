@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/sound/types.h"
@@ -201,7 +202,7 @@ s32 CommentaryFacts_IsLifeMode(void *arg0) {
 }
 
 s32 fn_1_2678A0(void *arg0) {
-    return gMatch[0x3D2] != 0;
+    return ((MatchState *)gMatch)->unk3D2 != 0;
 }
 
 s32 Season_IsSpringGame(void);
@@ -852,14 +853,14 @@ const f32 lbl_1_rodata_21A88 = 300.0f;   /* no function of the file reads it */
 
 s32 CommentaryFacts_IsFiveGameSeries(void *arg0) {
     if (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) {
-        Schedule_CountSeriesGames(lbl_1_bss_12068[2][3], lbl_1_bss_12068[3][3]);
+        Schedule_CountSeriesGames(((MatchTeam *)lbl_1_bss_12068[2])->seasonTeam, ((MatchTeam *)lbl_1_bss_12068[3])->seasonTeam);
     }
     return 1;
 }
 
 s32 CommentaryFacts_IsFourGameSeries(void *arg0) {
     if (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) {
-        Schedule_CountSeriesGames(lbl_1_bss_12068[2][3], lbl_1_bss_12068[3][3]);
+        Schedule_CountSeriesGames(((MatchTeam *)lbl_1_bss_12068[2])->seasonTeam, ((MatchTeam *)lbl_1_bss_12068[3])->seasonTeam);
     }
     return 1;
 }
@@ -868,7 +869,7 @@ u8 LeagueSettings_GetSeriesLength(u8 *arg0);
 s32 CommentaryFacts_IsThreeGameSeries(void *arg0) {
     s32 ret = 0;
     if (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) {
-        if (Schedule_CountSeriesGames(lbl_1_bss_12068[2][3], lbl_1_bss_12068[3][3]) == 3) {
+        if (Schedule_CountSeriesGames(((MatchTeam *)lbl_1_bss_12068[2])->seasonTeam, ((MatchTeam *)lbl_1_bss_12068[3])->seasonTeam) == 3) {
             ret = 1;
         }
     } else if (CommentaryFacts_IsLeagueMode(arg0) != 0) {
@@ -897,7 +898,7 @@ u8 LeagueSettings_GetSeriesLength(u8 *arg0) {
 s32 CommentaryFacts_IsTwoGameSeries(void *arg0) {
     s32 ret = 0;
     if (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) {
-        if (Schedule_CountSeriesGames(lbl_1_bss_12068[2][3], lbl_1_bss_12068[3][3]) == 2) {
+        if (Schedule_CountSeriesGames(((MatchTeam *)lbl_1_bss_12068[2])->seasonTeam, ((MatchTeam *)lbl_1_bss_12068[3])->seasonTeam) == 2) {
             ret = 1;
         }
     }
@@ -1543,7 +1544,7 @@ s32 CommentaryFacts_GetMagicNumber(void *arg0, u8 *arg1) {
 
 s32 CommentaryFacts_IsHomeClub(void *arg0, s32 arg1) {
     s32 ret = 0;
-    if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && lbl_1_bss_12068[3][1] == arg1) {
+    if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && ((MatchTeam *)lbl_1_bss_12068[3])->unk1 == arg1) {
         ret = 1;
     }
     return ret;

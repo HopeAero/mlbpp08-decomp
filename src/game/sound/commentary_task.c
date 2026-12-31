@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/sound/types.h"
 #include "engine/memory.h"
@@ -109,7 +110,7 @@ void Pitcher_CalcPitchAbilities(void) {
     Condition266FA8 *condition;
     f32 speed, control, loss;
     s32 today, i, j, k, m, n, p;
-    player = *(void **)(gMatch + 0x19FA0);
+    player = (void *)((MatchState *)gMatch)->fielder[0].who;
     entry = *(u8 **)(gMatch + 0x19F9C);
     condition = *(Condition266FA8 **)(gMatch + 0x19FA4);
     speed = (u8)Player_GetPitchSpeed(player);

@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -753,12 +754,12 @@ void Replay_StopRecording(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x138) == 1) {
         *(s32 *)(arg0 + 0x138) = 0;
         *(u16 *)(*(u8 **)(arg0 + 0x48) + 0x36050) = *(u16 *)(arg0 + 0x148);
-        *(u8 *)(*(u8 **)(arg0 + 0x48) + 0x36065) = ((u8 *)gMatch)[0x3AE];
+        *(u8 *)(*(u8 **)(arg0 + 0x48) + 0x36065) = ((MatchState *)gMatch)->hitSide;
         Math_CopyVec4_F118(*(u8 **)(arg0 + 0x48) + 0x36080,
-                  Math_SetVec4(v, 10.26739f * *(f32 *)((u8 *)gMatch + 0x36C),
+                  Math_SetVec4(v, 10.26739f * ((MatchState *)gMatch)->fallX,
                              0.0f,
-                             10.26739f * *(f32 *)((u8 *)gMatch + 0x370)));
-        if (*(s8 *)(gField + 9) != 0) {
+                             10.26739f * ((MatchState *)gMatch)->fallZ));
+        if (((FieldPlay *)gField)->overFence != 0) {
             Replay_NoteHomeRun(arg0);
         }
         if (*(s32 *)(arg0 + 0x164) > 1) {
@@ -1116,7 +1117,7 @@ void Replay_RecordHit(void * self__) {
     for (i = 0; i < 9; i++) Replay_StoreFielderMotion(q->a[i], ((s32 *)((u8 *)Play_GetScene() + 0xf0))[i]);
     for (i = 0; i < 4; i++) Replay_StoreRunnerMotion(q->b[i], ((s32 *)((u8 *)Play_GetScene() + 0xd0))[i]);
     for (i = 0; i < 4; i++) Replay_StoreUmpireMotion(q->c[i], ((s32 *)((u8 *)Play_GetScene() + 0xe0))[i]);
-    q->d = gField[0x3208];
+    q->d = ((FieldPlay *)gField)->holder;
     Replay_NoteHomeRun(self);
 }
 #pragma use_lmw_stmw reset
@@ -1127,7 +1128,7 @@ void Replay_NoteHomeRun(void *arg0) {
     if (*(u16 *)(p + 0x36054) == 0 && gField[0x1BF] != 0) {
         *(u16 *)(p + 0x36054) = M2C_FIELD(arg0, u16 *, 0x148);
         *(u8 *)(M2C_FIELD(arg0, u8 **, 0x48) + 0x36064) = Play_GetHomeRunKind();
-        *(u8 *)(M2C_FIELD(arg0, u8 **, 0x48) + 0x36065) = ((u8 *)gMatch)[0x3AE];
+        *(u8 *)(M2C_FIELD(arg0, u8 **, 0x48) + 0x36065) = ((MatchState *)gMatch)->hitSide;
     }
 }
 typedef struct { u8 pad0[0xC4]; s32 c4[2]; s32 cc; s32 d0[8]; s32 f0[9]; s32 x114; } C52E358;
@@ -1194,7 +1195,7 @@ void Replay_StartPlayback(u8 *self, s32 a, u8 b) {
     void ReplaySteps_Set(s32 *arg0, s32 arg1, s32 arg2);
     void Replay_SelectRecording(u8 *arg0);
     extern void Replay_RestoreBallpark(void *);
-    ((u8 *)gMatch)[0x3D4] = 1;
+    ((MatchState *)gMatch)->unk3D4 = 1;
     *(s32 *)(self + 0x138) = 2;
     *(s32 *)(self + 0x13C) = a;
     *(s32 *)(self + 0x140) = 0;
@@ -1667,7 +1668,7 @@ extern "C" void Replay_ChangeToHitPart(Replay_52C8A4 *self) {
 
 /* Ends a replay and goes on to the next of the best plays, or closes. */
 void Replay_EndPlayback(u8 *arg0) {
-    ((u8 *)gMatch)[0x3D4] = 0;
+    ((MatchState *)gMatch)->unk3D4 = 0;
     *(s32 *)(arg0 + 0x138) = 0;
     Replay_DestroyScene(arg0);
     if (*(s32 *)(arg0 + 0x13C) == 2 && arg0[0x14F] != 0) {

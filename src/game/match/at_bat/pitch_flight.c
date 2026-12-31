@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -83,7 +84,7 @@ typedef void (P25E::*P25EFn)(int);
 
 /* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = gMatch[0x19] != 0;
+    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -383,7 +384,7 @@ void Bat_PlaceCursor(u8 *arg0) {
     f32 angle;
     self->shadow->pos[0] = 0.5139f * *(f32 *)(gAtBat + 0x37668);
     self->shadow->pos[1] = 0.5139f * *(f32 *)(gAtBat + 0x3766C);
-    if (gMatch[0x18] != 0) {
+    if (((MatchState *)gMatch)->leftBatter != 0) {
         angle = 180.0f - *(s16 *)(gAtBat + 0x37682);
         if (angle > 180.0f) {
             angle -= 360.0f;
@@ -431,7 +432,7 @@ extern "C" void Pitch_UpdateArrivalMark(u8 *self) {
     V263638 *obj = *(V263638 **)(self + 0xD0);
     s32 n = *(s32 *)(gAtBat + 0x37648) - *(s32 *)(gAtBat + 0x37644);
     n -= 5;
-    if (Player_HasSameDeliveryTrait(*(void **)(gMatch + 0x19FA0)) != 0) {
+    if (Player_HasSameDeliveryTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0) {
         n -= 5;
     }
     if (n < 0) {

@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "FCE6CWidget.h"
 #include "game/match/celebration_cast.h"
@@ -393,7 +394,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -529,7 +530,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (gMatch[0x1A] == 2 && gMatch[0x1B] == 3 && gMatch[0x1C] == 2) {
+    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -731,17 +732,17 @@ void CpuRun_AbandonSteal(void) {
     flag = 0;
     n = 0;
     if (kind == 1) {
-        q = *(u8 **)(gMatch + 0x19F58);
+        q = ((MatchState *)gMatch)->runner[1].who;
         n = lbl_1_rodata_47958[q[0x74]];
         n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
         flag = P[0x37BB6] > 4;
     } else if (kind == 2) {
-        q = *(u8 **)(gMatch + 0x19F70);
+        q = ((MatchState *)gMatch)->runner[2].who;
         n = lbl_1_rodata_47958[q[0x74]];
         n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
         flag = P[0x37BDE] > 4;
     } else if (kind == 3) {
-        q = *(u8 **)(gMatch + 0x19F88);
+        q = ((MatchState *)gMatch)->runner[3].who;
         n = lbl_1_rodata_47958[q[0x74]];
         n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
         flag = P[0x37C06] > 4;

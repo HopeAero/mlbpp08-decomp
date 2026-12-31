@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -1321,13 +1322,13 @@ void* RecordWatch_Get(void) { return gRecordWatch[0]; }
 void MilestonePanel_UpdatePlace(void *arg0) {
     u8 t = gAtBat[0x37568 + 0x70];
     s16 *v;
-    if (t == 2 || t == 1 || gMatch[0x18] == 0) {
+    if (t == 2 || t == 1 || ((MatchState *)gMatch)->leftBatter == 0) {
         v = Layout_GetPlace(0x78, 0x40006678);
     } else {
         v = Layout_GetPlace(0x78, 0x4000667C);
     }
     Pane_SetPosXY((u8 *)arg0 + 0x60, v[0], v[1]);
-    ((u8 *)arg0)[0x54] = gMatch[0x18];
+    ((u8 *)arg0)[0x54] = ((MatchState *)gMatch)->leftBatter;
 }
 #pragma cplusplus on
 

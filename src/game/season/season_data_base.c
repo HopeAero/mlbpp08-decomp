@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -3540,20 +3541,20 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
     }
     *(s32 *)(self + 4) = gMatch[0x1E];
     self[0x4A] = 0;
-    if (gMatch[3] == 0) {
-        if (gMatch[2] == 0) {
+    if (((MatchState *)gMatch)->unk3 == 0) {
+        if (((MatchState *)gMatch)->bottom == 0) {
             SeasonCheer_SetUserBatting(self, a, b);
         } else {
             SeasonCheer_SetUserPitching(self, a, b);
         }
     } else {
-        if (gMatch[2] == 0) {
+        if (((MatchState *)gMatch)->bottom == 0) {
             SeasonCheer_SetUserPitching(self, a, b);
         } else {
             SeasonCheer_SetUserBatting(self, a, b);
         }
     }
-    if (gMatch[2] == 0 && gMatch[0] == 1) {
+    if (((MatchState *)gMatch)->bottom == 0 && ((MatchState *)gMatch)->inning == 1) {
         n = self[0x48];
         if ((n == 1 && *(u16 *)(*(u8 **)(*(u8 **)(self + 0x3C) + 0x14) + 4) == 0) ||
             (n == 0 && *(u16 *)(*(u8 **)(*(u8 **)(self + 0x38) + 0x14) + 4) == 0)) {
@@ -3592,16 +3593,16 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
             }
         }
     }
-    if (gMatch[0] == 6 && self[0x48] == 0 && *(u16 *)(*(u8 **)(*(u8 **)(self + 0x38) + 0x14) + 4) == 0 &&
+    if (((MatchState *)gMatch)->inning == 6 && self[0x48] == 0 && *(u16 *)(*(u8 **)(*(u8 **)(self + 0x38) + 0x14) + 4) == 0 &&
         (*(u8 **)(self + 0x40))[0x803] == 0) {
         SeasonCheer_Try(self, 0xA, &result);
     }
-    if (gMatch[0] == 9) {
+    if (((MatchState *)gMatch)->inning == 9) {
         if (self[0x48] != 0 && (u32)(*(u8 **)(self + 0x40))[0x803] < (u32)(*(u8 **)(self + 0x44))[0x803]) {
             if ((*(u8 **)(self + 0x44))[0x803] - (*(u8 **)(self + 0x40))[0x803] <= 3) {
                 SeasonCheer_Try(self, 0xB, &result);
             }
-        } else if (self[0x48] == 0 && (u32)(*(u8 **)(self + 0x40))[0x803] > (u32)(*(u8 **)(self + 0x44))[0x803] && gMatch[0x1C] == 2) {
+        } else if (self[0x48] == 0 && (u32)(*(u8 **)(self + 0x40))[0x803] > (u32)(*(u8 **)(self + 0x44))[0x803] && ((MatchState *)gMatch)->outs == 2) {
             SeasonCheer_Try(self, 0xC, &result);
         }
     }

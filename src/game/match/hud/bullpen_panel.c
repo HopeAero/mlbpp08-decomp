@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -235,8 +236,8 @@ extern "C" void BullpenPanel_Update(u8 *arg0) {
         BullpenPanel_Refresh(arg0);
     case 2:
         ((VCallObjA9020 *)(arg0 + 0x40))->vf10(1);
-        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + gMatch[0x18] * 4 + 0x240));
-        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + gMatch[0x18] * 4 + 0x248));
+        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x240));
+        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x248));
         if (gMatch[0x22] == 0) {
             *(s32 *)(arg0 + 0x120) = 0;
         }

@@ -1,5 +1,7 @@
 /* Functions from 0x0007462C to 0x0007D8B0 of ovl_main. */
 #include "common.h"
+#include "game/roster/player.h"
+#include "game/match/match_state.h"
 #include "game/roster/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -1445,7 +1447,7 @@ u16 Player_GetLastNameLetter(u8 *arg0, s32 arg1)
     if (arg1 > 13) {
         arg1 = 13;
     }
-    return *(u16 *)(arg0 + arg1 * 2 + 0x14);
+    return ((Player *)arg0)->lastName[arg1];
 }
 
 /* Gives one letter of a player's first name. */
@@ -1457,7 +1459,7 @@ u16 Player_GetFirstNameLetter(u8 *arg0, s32 arg1)
     if (arg1 > 13) {
         arg1 = 13;
     }
-    return *(u16 *)(arg0 + arg1 * 2 + 0x30);
+    return ((Player *)arg0)->firstName[arg1];
 }
 
 unsigned char fn_1_76CAC(unsigned char *arg0) {
@@ -1480,13 +1482,13 @@ signed char Player_GetVersusLeftyTrait(unsigned char *arg0) {
 /* Tells how the player does in the clutch. */
 s8 Player_GetClutchTrait(u8 *arg0)
 {
-    return (s8)arg0[0x79] - 2;
+    return (s8)((Player *)arg0)->clutch - 2;
 }
 
 /* Tells how good a catcher is at helping his pitcher. */
 s8 Player_GetCatcherTrait(u8 *arg0)
 {
-    return (s8)arg0[0x7A];
+    return (s8)((Player *)arg0)->catcherSkill;
 }
 
 u8 fn_1_76CF8(u8 *arg0)
@@ -1508,37 +1510,37 @@ u8 Player_GetOwnPitchNameLetter(u8 *arg0, s32 arg1)
 
 u8 Player_GetOwnPitchType(u8 *arg0)
 {
-    return arg0[0xBE];
+    return ((Player *)arg0)->ownPitchType;
 }
 
 /* Tells how far a pitcher's own pitch drops. */
 s8 Player_GetOwnPitchDrop(u8 *arg0)
 {
-    return (s8)arg0[0xC0];
+    return (s8)((Player *)arg0)->ownPitchDrop;
 }
 
 /* Tells how far a pitcher's own pitch breaks to the side. */
 s8 Player_GetOwnPitchSideBreak(u8 *arg0)
 {
-    return (s8)arg0[0xBF];
+    return (s8)((Player *)arg0)->ownPitchSideBreak;
 }
 
 /* Tells how well a pitcher's own pitch keeps its speed until the plate. */
 s8 Player_GetOwnPitchSpeedKept(u8 *arg0)
 {
-    return (s8)arg0[0xC1];
+    return (s8)((Player *)arg0)->ownPitchSpeedKept;
 }
 
 /* Tells how late a pitcher's own pitch breaks. */
 s8 Player_GetOwnPitchLateness(u8 *arg0)
 {
-    return (s8)arg0[0xC2];
+    return (s8)((Player *)arg0)->ownPitchLateness;
 }
 
 /* Tells how much slower a pitcher's own pitch is. */
 s8 Player_GetOwnPitchSpeedCut(u8 *arg0)
 {
-    return (s8)arg0[0xC3];
+    return (s8)((Player *)arg0)->ownPitchSpeedCut;
 }
 
 u8 fn_1_76D68(u8 *arg0, u32 arg1)
@@ -1934,7 +1936,7 @@ void Player_SetLastNameLetter(u8 *arg0, s32 arg1, u16 arg2)
     if (arg1 > 13) {
         arg1 = 13;
     }
-    *(u16 *)(arg0 + arg1 * 2 + 0x14) = arg2;
+    ((Player *)arg0)->lastName[arg1] = arg2;
 }
 
 /* Writes one letter of a player's first name. */
@@ -1946,7 +1948,7 @@ void Player_SetFirstNameLetter(u8 *arg0, s32 arg1, u16 arg2)
     if (arg1 > 13) {
         arg1 = 13;
     }
-    *(u16 *)(arg0 + arg1 * 2 + 0x30) = arg2;
+    ((Player *)arg0)->firstName[arg1] = arg2;
 }
 
 void fn_1_779E0(void *arg0, u32 arg1)
@@ -1992,7 +1994,7 @@ void Player_SetVersusLeftyTrait(void *arg0, s8 arg1)
     if (arg1 > 2) {
         arg1 = 2;
     }
-    M2C_FIELD(arg0, u8 *, 0x78) = arg1 + 2;
+    ((Player *)arg0)->versusLefty = arg1 + 2;
 }
 
 /* Sets how well a batter does with runners in scoring position. */
@@ -2003,7 +2005,7 @@ void Player_SetClutchTrait(void *arg0, s8 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
-    M2C_FIELD(arg0, u8 *, 0x79) = arg1 + 2;
+    ((Player *)arg0)->clutch = arg1 + 2;
 }
 
 void Player_SetCatcherTrait(void *arg0, s8 arg1) {
@@ -2018,15 +2020,15 @@ void Player_SetPitchSpeed(void *arg0, u8 arg1) {
     if (arg1 > 170) {
         arg1 = 170;
     }
-    M2C_FIELD(arg0, u8 *, 0x90) = arg1;
+    ((Player *)arg0)->pitchSpeed = arg1;
 }
 
 void Player_SetControl(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x91) = arg1;
+    ((Player *)arg0)->control = arg1;
 }
 
 void Player_SetStamina(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x92) = arg1;
+    ((Player *)arg0)->stamina = arg1;
 }
 
 void fn_1_77ACC(void *arg0, u8 arg1) {
@@ -2050,7 +2052,7 @@ void Player_SetBirthYear(void *arg0, u32 arg1) {
     if (arg1 > 0x7FF) {
         arg1 = 0x7FF;
     }
-    M2C_FIELD(arg0, u8 *, 0x95) = arg1 - 0x76C;
+    ((Player *)arg0)->birthYear = arg1 - 0x76C;
 }
 
 /* Sets the month a player was born. */
@@ -2062,7 +2064,7 @@ void Player_SetBirthMonth(void *arg0, u32 arg1)
     if (arg1 > 12) {
         arg1 = 12;
     }
-    M2C_FIELD(arg0, u8 *, 0x96) = arg1;
+    ((Player *)arg0)->birthMonth = arg1;
 }
 
 /* Sets the day of the month a player was born. */
@@ -2073,7 +2075,7 @@ void Player_SetBirthDay(void *arg0, u32 arg1) {
     if (arg1 > 31) {
         arg1 = 31;
     }
-    M2C_FIELD(arg0, u8 *, 0x97) = arg1;
+    ((Player *)arg0)->birthDay = arg1;
 }
 
 void fn_1_77B60(void *arg0, u8 arg1) {
@@ -2085,7 +2087,7 @@ void Player_SetProYears(void *arg0, u32 arg1) {
     if (arg1 > 63) {
         arg1 = 63;
     }
-    M2C_FIELD(arg0, u8 *, 0x99) = arg1;
+    ((Player *)arg0)->proYears = arg1;
 }
 
 /* Writes one letter of the name of a pitcher's own pitch. */
@@ -2104,7 +2106,7 @@ void Player_SetOwnPitchType(void *arg0, u32 arg1) {
     if (arg1 > 28) {
         arg1 = 28;
     }
-    *(u8 *)((u8 *)arg0 + 0xBE) = arg1;
+    ((Player *)arg0)->ownPitchType = arg1;
 }
 
 /* Sets how far a pitcher's own pitch breaks to the side. */
@@ -2187,9 +2189,9 @@ void fn_1_77C9C(void *arg0, u32 arg1) {
 /* Sets a pitcher's earned run average of last season, in hundredths. */
 void Player_SetEarnedRunAverage(void *arg0, u32 arg1) {
     if (arg1 <= 0x3FFF) {
-        M2C_FIELD(arg0, u16 *, 0xA0) = arg1;
+        ((Player *)arg0)->earnedRunAverage = arg1;
     } else {
-        M2C_FIELD(arg0, u16 *, 0xA0) = 0x3FFE;
+        ((Player *)arg0)->earnedRunAverage = 0x3FFE;
     }
 }
 
@@ -2776,9 +2778,9 @@ void Match_ApplyResultToPitcher(s32 kind, s32 n) {
     u8 *r;
     s32 a = 0;
     s32 b = 0;
-    p = *(u8 **)(gMatch + 0x19F10);
-    q = *(void **)(gMatch + 0x19FA0);
-    r = *(u8 **)(gMatch + 0x19FA4);
+    p = ((MatchState *)gMatch)->batter.who;
+    q = (void *)((MatchState *)gMatch)->fielder[0].who;
+    r = (u8 *)((MatchState *)gMatch)->fielder[0].unkC;
     switch (kind) {
     case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: a = 2; b = 5; break;
     case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: a = 3; b = 10; break;
@@ -3839,7 +3841,7 @@ u16 Match_IsFirstTeamHome(void) {
 /* Sets the ballpark where the match is played. */
 void Match_SetStadium(s32 arg0) {
     gGameState[0x1F] = arg0;
-    gMatch[4] = arg0;
+    ((MatchState *)gMatch)->unk4 = arg0;
 }
 
 /* Tells the ballpark where the match is played. */
@@ -4146,22 +4148,22 @@ s32 Match_GetSideOf(u8 *arg0) {
 
 /* Gives the data of the team at bat. */
 void *Match_GetBattingTeam(void) {
-    return *(void **)(gMatch + 0x19EF0);
+    return (void *)((MatchState *)gMatch)->teams[0];
 }
 
 /* Gives the data of the team in the field. */
 void *Match_GetFieldingTeam(void) {
-    return *(void **)(gMatch + 0x19EF4);
+    return (void *)((MatchState *)gMatch)->teams[1];
 }
 
 /* Gives the data of the visiting team. */
 void *Match_GetAwayTeam(void) {
-    return *(void **)(gMatch + 0x19EF8);
+    return (void *)((MatchState *)gMatch)->away;
 }
 
 /* Gives the data of the home team. */
 void *Match_GetHomeTeam(void) {
-    return *(void **)(gMatch + 0x19EFC);
+    return (void *)((MatchState *)gMatch)->home;
 }
 
 /* Gives how a team's lineup is split: starters, bench, pitchers and minor leaguers. */

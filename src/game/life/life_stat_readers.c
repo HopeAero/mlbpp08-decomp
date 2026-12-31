@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "pair.h"
@@ -4100,7 +4101,7 @@ void Life_UpdateTeamMood(u8 *self, u8 *other, void *arg2)
                 v[n++] = 80;
             if (self[0x884] == 1)
                 v[n++] = 40;
-            if (gMatch[0x59]) {
+            if (((MatchState *)gMatch)->unk59) {
                 E4B8AB8 *e = (E4B8AB8 *)(self + 0xF8);
                 s32 found = 0;
                 s32 i;
@@ -4139,7 +4140,7 @@ void Life_UpdateTeamMood(u8 *self, u8 *other, void *arg2)
             u8 k, c;
             c = other[0x803];
             k = self[0x803];
-            if (gMatch[0x59]) {
+            if (((MatchState *)gMatch)->unk59) {
                 E4B8AB8 *e = (E4B8AB8 *)(self + 0xF8);
                 s32 found = 0;
                 s32 i;

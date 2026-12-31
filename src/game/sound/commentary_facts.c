@@ -1,5 +1,7 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "engine/memory.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/arrange/strength_chart.h"
@@ -711,7 +713,7 @@ u8 Commentary_GetBatterLastRunCode(void * arg0_) {
                 u8 *p;
                 t = 0;
                 p = (u8 *)fn_1_188FE8(Match_GetBattingPlayer(), i);
-                if (p[5] != 0xFF && p[0] == gMatch[0x19F08]) {
+                if (p[5] != 0xFF && p[0] == ((MatchState *)gMatch)->batter.player) {
                     if (p[6] != 0 && p[5] <= 0x1E) {
                         u32 sum = 0;
                         s32 m;
@@ -729,7 +731,7 @@ u8 Commentary_GetBatterLastRunCode(void * arg0_) {
                     } else {
                         t = 1;
                     }
-                } else if (p[0] != gMatch[0x19F08] && p[6] != 0) {
+                } else if (p[0] != ((MatchState *)gMatch)->batter.player && p[6] != 0) {
                     n -= p[6];
                     if (n == 0) t = 1;
                 }
@@ -764,15 +766,15 @@ int Commentary_IsPitchBreakingAway(void) {
 }
 
 s32 Commentary_IsPitcherRightHanded(void) {
-    return gMatch[0x19] == 0;
+    return ((MatchState *)gMatch)->leftPitcher == 0;
 }
 
 s32 Commentary_IsPitcherLeftHanded(void) {
-    return gMatch[0x19] == 1;
+    return ((MatchState *)gMatch)->leftPitcher == 1;
 }
 
 s32 Commentary_IsBattingLeft(void) {
-    return gMatch[0x18] == 1;
+    return ((MatchState *)gMatch)->leftBatter == 1;
 }
 int Commentary_IsPitchNearTopSpeed(u8 *self, int x) {
     extern u8 CommentaryFacts_GetPitchSpeed(void *, s32);
@@ -834,7 +836,7 @@ s32 Commentary_IsCpuBattingAgainstPlayer(void) {
 s32 Commentary_IsBattingTeamCpu(void) {
     s32 ret = 0;
     if (gMatch != 0) {
-        u8 *p = *(u8 **)(gMatch + 0x19EF0);
+        u8 *p = ((MatchState *)gMatch)->teams[0];
         if (p != 0) {
             ret = p[4] != 0;
         }
@@ -846,7 +848,7 @@ s32 Commentary_IsFieldingTeamCpu(void) {
     extern u8 *gMatch;
     s32 ret = 0;
     if (gMatch != 0) {
-        u8 *p = *(u8 **)(gMatch + 0x19EF4);
+        u8 *p = ((MatchState *)gMatch)->teams[1];
         if (p != 0) {
             ret = p[4] != 0;
         }
@@ -1385,7 +1387,7 @@ u32 Commentary_GetOutfieldHitZone(void *self_) {
 }
 
 s32 Commentary_HasHitWallOnFly(void) {
-    return ((u8 *)gField)[0x271] != 0;
+    return ((FieldPlay *)gField)->unk271 != 0;
 }
 
 s32 Commentary_HasHundredAtBats(void *arg0) {
@@ -1841,7 +1843,7 @@ u8 Commentary_AreHomeRunsEqual(void *arg0, s32 arg1, s32 arg2) {
 
 u32 Commentary_GetHitOutfielder(void) {
     extern void *gField;
-    return ((u8 *)gField)[0x48];
+    return ((FieldPlay *)gField)->unk48;
 }
 
 s32 Commentary_GetHomeRunRuns(s32 arg0, u32 arg1) {

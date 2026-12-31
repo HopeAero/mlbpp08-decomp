@@ -3,6 +3,7 @@
 #define GAME_MATCH_FIELD_FIELD_PLAY_H
 
 #include "common.h"
+#include "game/roster/player.h"
 
 /* A runner on the bases (gCurrentRunner). */
 typedef struct FieldRunner {
@@ -77,20 +78,10 @@ typedef struct FieldRunner {
     /* 98 */ u8 action[20];
 } FieldRunner;
 
-/* The player that a man on the field is. */
-typedef struct FieldPlayer {
-    u8 pad0[0x74];
-    /* 74 */ u8 unk74;
-    u8 pad75[0x1];
-    /* 76 */ u8 unk76;
-    u8 pad77[0x5];
-    /* 7C */ u8 unk7C[4];
-} FieldPlayer;
-
 /* A man on the field (gCurrentFielder). */
 typedef struct FieldFielder {
     u8 pad0[0x4];
-    /* 004 */ FieldPlayer *player;
+    /* 004 */ Player *player;
     u8 pad8[0x4];
     /* 00C */ u8 state;
     /* 00D */ u8 step;

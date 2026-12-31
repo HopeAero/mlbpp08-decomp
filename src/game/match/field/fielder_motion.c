@@ -352,7 +352,7 @@ void Runner_GetUpOnBase(u32 arg0) {
     if (arg0 >= 4) {
         return;
     }
-    if ((u8)(M2C_FIELD(gCurrentRunner, u8 *, 0x2E) - 7) <= 1 && Traits_HasTackle((u8 *)gCurrentRunner + 0x98) != 0
+    if ((u8)((u8)((FieldRunner *)gCurrentRunner)->from - 7) <= 1 && Traits_HasTackle((u8 *)gCurrentRunner + 0x98) != 0
         && ((FieldRunner *)gCurrentRunner)->state == 4 && ((FieldRunner *)gCurrentRunner)->step == 2) {
         return;
     }
@@ -1974,7 +1974,7 @@ u8 Fielder_ShouldStretch(s32 arg0) {
     s32 r;
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
-        && (u8)(M2C_FIELD(gField, u8 *, 0x225E) - 1) <= 1
+        && (u8)((u8)((FieldPlay *)gField)->runner[0].from - 1) <= 1
         && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
         && ((FieldPlay *)gField)->throwsCaught <= 2) {
         r = 0;
@@ -2062,7 +2062,7 @@ void Fielder_PlayLowCatchMotion(u8 arg0) {
     s32 r;
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
-        && (u8)(M2C_FIELD(gField, u8 *, 0x225E) - 1) <= 1
+        && (u8)((u8)((FieldPlay *)gField)->runner[0].from - 1) <= 1
         && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
         && ((FieldPlay *)gField)->throwsCaught <= 2) {
         r = 0;
@@ -2123,7 +2123,7 @@ void Fielder_PlayHighCatchMotion(u8 arg0) {
     s32 r;
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
-        && (u8)(M2C_FIELD(gField, u8 *, 0x225E) - 1) <= 1
+        && (u8)((u8)((FieldPlay *)gField)->runner[0].from - 1) <= 1
         && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
         && ((FieldPlay *)gField)->throwsCaught <= 2) {
         r = 0;
@@ -2703,7 +2703,7 @@ void Fielder_PlayJumpCatchMotion(s32 arg0) {
 void Fielder_PlayDiveMotion(s32 arg0) {
     s32 facing;
     u8 kind = Fielder_GetBallSide(arg0);
-    s16 near = Math_GetEighth(Math_WrapWholeDegrees(M2C_FIELD(gField, s16 *, 0x2FB4) - M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2)));
+    s16 near = Math_GetEighth(Math_WrapWholeDegrees((s16)((FieldPlay *)gField)->ballWay - M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2)));
     facing = Fielder_IsBallOnGloveSide(arg0);
     if (M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x384) == 1) {
         if (facing != 0) {
@@ -2866,7 +2866,7 @@ void Fielder_PlayRunningLeapMotion(s32 arg0) {
     extern void *gField;
     extern void *Play_GetScene(void);
     if (Fielder_IsBallOnGloveSide(arg0) != 0) {
-        if (*(f32 *)((u8 *)gField + 0x3218) > 1.5f) {
+        if (((FieldPlay *)gField)->ballY > 1.5f) {
             if (Play_GetScene() != 0) {
                 PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0xEA);
             }
@@ -2876,7 +2876,7 @@ void Fielder_PlayRunningLeapMotion(s32 arg0) {
             }
         }
     } else {
-        if (*(f32 *)((u8 *)gField + 0x3218) > 1.5f) {
+        if (((FieldPlay *)gField)->ballY > 1.5f) {
             if (Play_GetScene() != 0) {
                 PlayScene_SetFielderMotion(Play_GetScene(), arg0, 0xE4);
             }
@@ -2916,7 +2916,7 @@ void Fielder_PlaySlidingCatchMotion(u8 arg0) {
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 0xE);
     }
-    *(s16 *)((u8 *)gField + arg0 * 0x150 + 0x2EC) = 0;
+    ((FieldPlay *)gField)->fielder[arg0].tiltTo = 0;
 }
 
 /* Starts the movement of catching the ball in a feet first slide. */
@@ -4551,7 +4551,7 @@ void Fielder_PlayChestCatchMotion(u8 arg0) {
     s32 r;
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
-        && (u8)(M2C_FIELD(gField, u8 *, 0x225E) - 1) <= 1
+        && (u8)((u8)((FieldPlay *)gField)->runner[0].from - 1) <= 1
         && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
         && ((FieldPlay *)gField)->throwsCaught <= 2) {
         r = 0;
@@ -4734,7 +4734,7 @@ void Fielder_PlayAimedCatchMotion(u8 arg0) {
     s32 r;
     s32 flag = 0;
     if (Play_IsLongInfieldThrow() != 0
-        && (u8)(M2C_FIELD(gField, u8 *, 0x225E) - 1) <= 1
+        && (u8)((u8)((FieldPlay *)gField)->runner[0].from - 1) <= 1
         && (s32)M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2F3) == 1
         && ((FieldPlay *)gField)->throwsCaught <= 2) {
         r = 0;
@@ -4816,8 +4816,8 @@ s32 Fielder_WillBallPassNear(s32 arg0) {
 s32 Fielder_IsThrowForHim(s32 arg0) {
     s32 i;
     s32 taken;
-    u8 n = M2C_FIELD(gField, u8 *, 0x3205);
-    if (M2C_FIELD(gField, u8 *, 0x3205) > 4) {
+    u8 n = (u8)((FieldPlay *)gField)->throwTarget;
+    if ((u8)((FieldPlay *)gField)->throwTarget > 4) {
         return 1;
     }
     if (((FieldPlay *)gField)->throwTarget == M2C_FIELD((u8 *)gField + arg0 * 0x150, s8 *, 0x2F3)) {

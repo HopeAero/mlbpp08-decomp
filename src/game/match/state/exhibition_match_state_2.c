@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -796,7 +797,7 @@ void MatchCrew_Generate(s32 arg0_) {
 
 /* Gives the first-base coach of the team at bat. */
 u8 *MatchCrew_GetFirstCoach(u8 *arg0) {
-    if (gMatch[2] != 0) {
+    if (((MatchState *)gMatch)->bottom != 0) {
         return arg0 + 0x1CC;
     }
     return arg0 + 4;
@@ -804,7 +805,7 @@ u8 *MatchCrew_GetFirstCoach(u8 *arg0) {
 
 /* Gives the third-base coach of the team at bat. */
 u8 *MatchCrew_GetThirdCoach(u8 *arg0) {
-    if (gMatch[2] != 0) {
+    if (((MatchState *)gMatch)->bottom != 0) {
         return arg0 + 0x2B0;
     }
     return arg0 + 0xE8;
@@ -982,8 +983,8 @@ static inline void Fill310BC0(E310BC0 *e, u8 *team) {
 #pragma opt_loop_invariants off
 /* Chooses the seven bench players of each team again. */
 void MatchCrew_RefillBench(S310BC0 *self) {
-    Fill310BC0(self->e[0], *(u8 **)(gMatch + 0x19ef8));
-    Fill310BC0(self->e[1], *(u8 **)(gMatch + 0x19efc));
+    Fill310BC0(self->e[0], ((MatchState *)gMatch)->away);
+    Fill310BC0(self->e[1], ((MatchState *)gMatch)->home);
 }
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset

@@ -430,7 +430,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -568,7 +568,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (gMatch[0x1A] == 2 && gMatch[0x1B] == 3 && gMatch[0x1C] == 2) {
+    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -927,7 +927,7 @@ void Runner_CountReaction(void) {
 
 /* The runner sets his direction towards the next base. */
 void Runner_FaceNextBeforePitch(void) {
-    if (gMatch[0x1C] <= 2) {
+    if (((MatchState *)gMatch)->outs <= 2) {
         f32 x = ((Pt131EE0 *)gBasePositions)[gRunnerBeforePitch + 2].x;
         f32 y = ((Pt131EE0 *)gBasePositions)[gRunnerBeforePitch + 2].y;
         *(s16 *)((u8 *)gAtBat[0] + 0x30000 + gRunnerBeforePitch * 0x28 + 0x7B96) = Math_GetDirTo(
@@ -956,7 +956,7 @@ void Runner_TurnToNextBeforePitch(void) {
         }
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37779) == 1) {
             if (Match_CountsForStats() != 0) {
-                if (gMatch[2] != 0) {
+                if (((MatchState *)gMatch)->bottom != 0) {
                     Sound_Post(0x20BD);
                 } else {
                     Sound_Post(0x20A2);
@@ -1007,13 +1007,13 @@ void Runner_RunWithPitch(void) {
             }
             if (G->seen == 1) {
                 if (Match_CountsForStats() != 0) {
-                    if (gMatch[2] == 0) ((s32 (*)())Sound_Post)(0x20A2);
+                    if (((MatchState *)gMatch)->bottom == 0) ((s32 (*)())Sound_Post)(0x20A2);
                     else ((s32 (*)())Sound_Post)(0x20BD);
                 }
                 G->seen = 2;
             }
         }
-        if ((gMatch[0x1B] >= 4 && (gRunnerBeforePitch != 1 || G->state[0] != 0)) || gMatch[0x1C] >= 3) {
+        if ((((MatchState *)gMatch)->balls >= 4 && (gRunnerBeforePitch != 1 || G->state[0] != 0)) || ((MatchState *)gMatch)->outs >= 3) {
             Runner_NextStepBeforePitch();
         }
     }
@@ -1192,7 +1192,7 @@ void Bases_ReadStealOrders(void) {
     s8 f[3] = { 0, 0, 0 };
 
     found = 0;
-    if (gMatch[0x6cd] == 2) {
+    if (((MatchState *)gMatch)->cpuRuns == 2) {
         for (i = 2, p = (u8 *)H + 0x50; i >= 0; i--, p -= 0x28) {
             if (p[0x37b90] && !found) {
                 f[i] = 0;
@@ -1334,9 +1334,9 @@ void Bases_CountStealsDuringPickoff(void) {
 
 /* Notes for the at-bat which bases have a runner. */
 void Bases_RefreshRunnerMarks(void) {
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = gMatch[0x19F50] != 0xFF;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37771) = gMatch[0x19F68] != 0xFF;
-    *(u8 *)(((s32 *)gAtBat)[0] + 0x37772) = gMatch[0x19F80] != 0xFF;
+    *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = ((MatchState *)gMatch)->runner[1].player != 0xFF;
+    *(u8 *)(((s32 *)gAtBat)[0] + 0x37771) = ((MatchState *)gMatch)->runner[2].player != 0xFF;
+    *(u8 *)(((s32 *)gAtBat)[0] + 0x37772) = ((MatchState *)gMatch)->runner[3].player != 0xFF;
 }
 
 typedef struct { u8 pad0[6]; u16 h6, h8; u8 padA[0x1E]; } Row7410F4;

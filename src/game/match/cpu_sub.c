@@ -1,5 +1,6 @@
 /* Functions from 0x00239B10 to 0x0023A6FC of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/cpu_sub_fielders.h"
@@ -321,7 +322,7 @@ void CpuSub_PickPitcher(void) {
         u32 level = (u32)gMatch[1] / 3;
         u8 *team = (u8 *)CpuSub_GetTeam();
         u8 *info = (u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetEntryAtPosition(1));
-        s32 inning = gMatch[0];
+        s32 inning = ((MatchState *)gMatch)->inning;
         s32 lead = Match_GetBattingLead() + 100;
         s32 stat0B;
         s32 stat1F;
@@ -482,7 +483,7 @@ s32 CpuSub_RateReliever(void *info, u32 job, s32 current) {
         }
     } else {
         u32 state = *(u32 *)((u8 *)info + 0x24);
-        if (((state >> 10) & 7) == 2 && ((state >> 5) & 0x1F) <= gMatch[0]) {
+        if (((state >> 10) & 7) == 2 && ((state >> 5) & 0x1F) <= ((MatchState *)gMatch)->inning) {
             rating = 0xFFFF;
         }
     }
@@ -678,7 +679,7 @@ s32 fn_1_23A64C(void) {
         if (!(*entry & 1)) {
             u32 val = *(u32 *)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0x24);
             if (((val >> 10) & 7) == 2) {
-                if (((val >> 5) & 0x1F) + 2 <= gMatch[0]) {
+                if (((val >> 5) & 0x1F) + 2 <= ((MatchState *)gMatch)->inning) {
                     ret = 1;
                     break;
                 }

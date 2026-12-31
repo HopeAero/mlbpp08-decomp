@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -267,12 +268,12 @@ extern "C" void *InningBoard_Destroy(void *arg0, s32 arg1) {
 /* Makes the number of the inning being played blink. */
 extern "C" void InningBoard_Update(u8 *arg0) {
     if (arg0[0x3C] != 0 && arg0[0x3D] != 0) {
-        u32 inning = gMatch[0] <= 10 ? gMatch[0] : gMatch[0] - 10;
+        u32 inning = ((MatchState *)gMatch)->inning <= 10 ? ((MatchState *)gMatch)->inning : ((MatchState *)gMatch)->inning - 10;
         u16 idx = inning;
         if (gMatch[0x5F] == 0) {
             u32 n = *(u16 *)(arg0 + 0x3E) + 1;
             *(u16 *)(arg0 + 0x3E) = n;
-            if (gMatch[2] == 0) {
+            if (((MatchState *)gMatch)->bottom == 0) {
                 (*(V1B2C8C **)(arg0 + (idx - 1) * 4 + 0x2A8))->vf10((n >> 4) & 1);
             } else {
                 (*(V1B2C8C **)(arg0 + (idx - 1) * 4 + 0x2DC))->vf10((n >> 4) & 1);

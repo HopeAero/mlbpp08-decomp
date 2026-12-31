@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/2d/picture.h"
@@ -355,7 +356,7 @@ extern "C" void ShiftPanel_RefreshNames(void *arg0) {
             break;
         }
     } else {
-        switch (gMatch[0x55]) {
+        switch (((MatchState *)gMatch)->unk55) {
         case 2:
             self->name[0].vf10(1);
             Picture_Load(&self->name[0], 0x78, infield296530);
@@ -442,10 +443,10 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
         }
     }
     if (self->field.visible) {
-        Pane_SetX(&self->field, self->fieldX[gMatch[0x18]]);
-        Pane_SetY(&self->field, self->fieldY[gMatch[0x18]]);
-        home = (gMatch[3] ^ gMatch[2]) == 0;
-        switch (gMatch[0x55]) {
+        Pane_SetX(&self->field, self->fieldX[((MatchState *)gMatch)->leftBatter]);
+        Pane_SetY(&self->field, self->fieldY[((MatchState *)gMatch)->leftBatter]);
+        home = (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) == 0;
+        switch (((MatchState *)gMatch)->unk55) {
         case 2: spot = Defense_GetPresetFormation(gGameState + 0x176, 2); break;
         case 1: spot = Defense_GetPresetFormation(gGameState + 0x176, 1); break;
         case 3: spot = Defense_GetPresetFormation(gGameState + 0x176, 3); break;
@@ -469,7 +470,7 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
             Pane_SetY(&self->fielder[i], self->originY + self->stepY * (f32)spot[i * 2 + 1]);
         }
     }
-    if (gMatch[0x3D2] == 0 && gMatch[0x21] == 0 && gMatch[0x3D4] == 0 &&
+    if (((MatchState *)gMatch)->unk3D2 == 0 && gMatch[0x21] == 0 && ((MatchState *)gMatch)->unk3D4 == 0 &&
         gMatch[0x3D8] == 0 && shown) {
         u32 keys = *(u32 *)(gAtBat + 0x377F8);
         if ((keys & 0xF800) && (keys & 0x100000)) {
@@ -503,7 +504,7 @@ extern "C" void ShiftPanel_Build(void *arg0) {
 
     Screen_AttachNode(&self->group, (void *)self->parent);
     Screen_AttachNode(&self->title, (void *)&self->group);
-    side = gMatch[3] ^ gMatch[2] ^ 1;
+    side = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1;
     if (Input_GetControllerType(side) == 3) {
         Picture_Load(&self->title, 0x78, titleTexA96530);
     } else if (Input_GetControllerType(side) == 2) {

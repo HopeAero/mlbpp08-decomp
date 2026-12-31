@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -680,7 +681,7 @@ const u8 kCourse10B9C4[24][2] = {
 #pragma ppc_iro_level 1
 /* Selects the next pitch type and break level from the 24-pitch practice sequence. */
 void BattingPractice_PickNextPresetPitch(void) {
-    void *obj = *(void **)(gMatch + 0x19FA0);
+    void *obj = (void *)((MatchState *)gMatch)->fielder[0].who;
     s32 next = gAtBat[0x3799A];
     u8 a, b;
     next++;
@@ -720,7 +721,7 @@ void BattingPractice_PickModePitch(void) {
 
 /* Picks a random pitch type and break level from the 24-pitch practice table. */
 void BattingPractice_PickRandomPresetPitch(void) {
-    void *obj = *(void **)(gMatch + 0x19FA0);
+    void *obj = (void *)((MatchState *)gMatch)->fielder[0].who;
     s32 idx = Random_GetRange(0, 0x18);
     u8 a = kCourse10B9C4[idx][0];
     u8 b = kCourse10B9C4[idx][1];
@@ -737,7 +738,7 @@ void BattingPractice_PickRandomPresetPitch(void) {
 #pragma scheduling reset
 /* Picks a course at random among the ones the pitcher can throw. */
 void BattingPractice_PickRandomKnownPitch(void) {
-    void *obj = *(void **)(gMatch + 0x19FA0);
+    void *obj = (void *)((MatchState *)gMatch)->fielder[0].who;
     s32 course = Random_GetRange(0, 24);
     do {
         course %= 12;
@@ -754,7 +755,7 @@ void BattingPractice_PickRandomKnownPitch(void) {
 }
 /* Goes to the next course the pitcher can throw. */
 void BattingPractice_PickNextKnownPitch(void) {
-    void *obj = *(void **)(gMatch + 0x19FA0);
+    void *obj = (void *)((MatchState *)gMatch)->fielder[0].who;
     u32 course = gAtBat[0x3799A];
     do {
         course %= 12;
@@ -784,7 +785,7 @@ extern u8 *gMatch;
 extern u8 Player_GetPitchType(void *, u8);
 /* Counts down the pause before the batting practice pitcher begins throwing. */
 void BattingPractice_WaitBeforePitch(void) {
-    void *obj = *(void **)(gMatch + 0x19FA0);
+    void *obj = (void *)((MatchState *)gMatch)->fielder[0].who;
     if (gAtBat[0x37858] == 0) {
         gAtBat[0x37710] = gAtBat[0x37854];
         gAtBat[0x37711] = Player_GetPitchType(obj, gAtBat[0x37710]);
@@ -802,7 +803,7 @@ void BattingPractice_WaitBeforePitch(void) {
 /* Picks a pitch target inside the selected strike-zone squares using the standard practice box. */
 void BattingPractice_PickWideTarget(void) {
     u8 course = gAtBat[0x37854];
-    u8 speed = Player_GetPitchType(*(void **)(gMatch + 0x19FA0), course);
+    u8 speed = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, course);
     s32 zones;
     f32 y, width, height, x, left, right;
     s32 count, i;
@@ -854,7 +855,7 @@ void BattingPractice_PickWideTarget(void) {
 /* Picks a pitch target inside the selected strike-zone squares using a tighter fastball box. */
 void BattingPractice_PickTightTarget(void) {
     u8 course = gAtBat[0x37854];
-    u8 speed = Player_GetPitchType(*(void **)(gMatch + 0x19FA0), course);
+    u8 speed = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, course);
     s32 zones;
     f32 y, width, height, x, left, right;
     s32 count, i;

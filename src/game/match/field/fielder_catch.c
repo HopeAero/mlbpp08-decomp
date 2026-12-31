@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
@@ -327,12 +328,12 @@ static inline s32 checkCurrentSide(void) {
 static inline u8 Pressed35F24C(void) {
     u32 b;
     if (gAtBat[0x37584] != 0) return 1;
-    b = *(u32 *)((u8 *)gMatch + 0xA8) & 0x7E;
+    b = ((MatchState *)gMatch)->flags & 0x7E;
     if (b != 0) {
-        *(u32 *)((u8 *)gCurrentFielder + 0x14C) |= b;
-        *(u32 *)((u8 *)gMatch + 0xA8) = 0;
+        ((FieldFielder *)gCurrentFielder)->buttons |= b;
+        ((MatchState *)gMatch)->flags = 0;
     }
-    return (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x7E) != 0;
+    return (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) != 0;
 }
 
 #pragma auto_inline off
@@ -344,12 +345,12 @@ static inline u8 Chk35F5D8a(void) {
 static inline u8 Chk35F5D8b(void) {
     u32 bits;
     if (gAtBat[0x37584] != 0) return 1;
-    bits = *(u32 *)((u8 *)gMatch + 0xA8) & 0x7E;
+    bits = ((MatchState *)gMatch)->flags & 0x7E;
     if (bits != 0) {
-        *(u32 *)((u8 *)gCurrentFielder + 0x14C) |= bits;
-        *(u32 *)((u8 *)gMatch + 0xA8) = 0;
+        ((FieldFielder *)gCurrentFielder)->buttons |= bits;
+        ((MatchState *)gMatch)->flags = 0;
     }
-    return (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x7E) != 0;
+    return (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) != 0;
 }
 
 #pragma auto_inline reset
@@ -363,12 +364,12 @@ extern u32 FieldModel_GetMotion(void *, s32, s32);
 static inline u8 Chk361488(void) {
     u32 bits;
     if (gAtBat[0x37584] != 0) return 1;
-    bits = *(u32 *)((u8 *)gMatch + 0xA8) & 0x7E;
+    bits = ((MatchState *)gMatch)->flags & 0x7E;
     if (bits != 0) {
-        *(u32 *)((u8 *)gCurrentFielder + 0x14C) |= bits;
-        *(u32 *)((u8 *)gMatch + 0xA8) = 0;
+        ((FieldFielder *)gCurrentFielder)->buttons |= bits;
+        ((MatchState *)gMatch)->flags = 0;
     }
-    return (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x7E) != 0;
+    return (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) != 0;
 }
 
 /* TO REVIEW: the volatile below only forces the second read of 0x3205; the original way to write it is not known. */
@@ -666,8 +667,8 @@ s32 Fielder_CanTurnDoublePlay(s32 arg0) {
         && M2C_FIELD((u8 *)gField + arg0 * 0x150, u16 *, 0x3DC) < 16
         && M2C_FIELD((u8 *)gMatch + 0x20000, u8 *, -0x60B0) != 0xFF
         && ((FieldPlay *)gField)->unk22 == 0
-        && (s32)M2C_FIELD(gField, u8 *, 0x225E) == 1
-        && (s32)M2C_FIELD(gField, u8 *, 0x3205) == 1
+        && (s32)(u8)((FieldPlay *)gField)->runner[0].from == 1
+        && (s32)(u8)((FieldPlay *)gField)->throwTarget == 1
         && ((FieldPlay *)gField)->runner[1].distFromBase > 15.0f
         && M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x370) == 0
         && M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x371) == 2
@@ -750,7 +751,7 @@ s32 Bases_AreEmpty(void) {
 
 /* Tells whether the ball is going to the glove side of the fielder. */
 s32 Fielder_IsBallOnGloveSide(s32 arg0) {
-    if ((u16)Math_WrapWholeDegrees(M2C_FIELD(gField, s16 *, 0x2FB4) -
+    if ((u16)Math_WrapWholeDegrees((s16)((FieldPlay *)gField)->ballWay -
                          M2C_FIELD((u8 *)gField + arg0 * 0x150, s16 *, 0x2E2)) <= 0xB4) {
         return !(((FieldPlay *)gField)->fielder[arg0].flags & 0x20);
     }

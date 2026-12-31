@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -5763,7 +5764,7 @@ void SeasonCelebration_Setup(void *arg0) {
     Celebration_SetTitle(Celebration_Get(), 2);
     Season_GetCalendar();
     fn_1_306210(Celebration_Get(), Season_GetYear());
-    Celebration_SetLastPitcher(Celebration_Get(), *(s16 *)(gMatch + 0x3B0));
+    Celebration_SetLastPitcher(Celebration_Get(), ((MatchState *)gMatch)->hitter);
     d = 0;
     if (b == 1) {
         d = 1;

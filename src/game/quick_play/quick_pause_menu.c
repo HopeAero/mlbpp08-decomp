@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/quick_play/types.h"
 #include "game/screen.h"
@@ -1266,9 +1267,9 @@ extern "C" void QuickPauseMenu_Open(void *self) {
         }
     }
     InningBoard_Refresh(BOARD_514D30->count);
-    CountPanel_SetStrikes((u8 *)BOARD_514D30->balls, (s32)gMatch[0x1A]);
-    CountPanel_SetBalls((u8 *)BOARD_514D30->balls, (s32)gMatch[0x1B]);
-    CountPanel_SetOuts((u8 *)BOARD_514D30->balls, (s32)gMatch[0x1C]);
+    CountPanel_SetStrikes((u8 *)BOARD_514D30->balls, (s32)((MatchState *)gMatch)->strikes);
+    CountPanel_SetBalls((u8 *)BOARD_514D30->balls, (s32)((MatchState *)gMatch)->balls);
+    CountPanel_SetOuts((u8 *)BOARD_514D30->balls, (s32)((MatchState *)gMatch)->outs);
     CountPanel_SetTime((u8 *)BOARD_514D30->balls, (void *)Match_EstimateLength());
     ListCursor_SetIndex(BOARD_514D30->list, BOARD_514D30->players);
     CursorFrame_SetStill(BOARD_514D30->cursor, 0);

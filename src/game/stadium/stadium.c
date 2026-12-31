@@ -1,5 +1,7 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -1128,7 +1130,7 @@ extern "C" void Stadium_SetHighView(void *self, u8 closeUp) {
     if (arg0[0x5D0] != 0) {
         return;
     }
-    if (gField[0x3200] != 0) {
+    if (((FieldPlay *)gField)->outOfField != 0) {
         closeUp = 0;
     }
     if (arg0[0x7B5] == closeUp) {
@@ -1266,9 +1268,9 @@ extern "C" void Stadium_StartSideChange(fn_1_6E82F8_Cls *arg0) {
 /* Ends the change of sides in the stadium: count at zero on the scoreboard. */
 extern "C" void Stadium_EndSideChange(fn_1_6E82F8_Cls *arg0) {
     M2C_FIELD(arg0, u8 *, 0x7BD) = 0;
-    gMatch[0x1A] = 0;
-    gMatch[0x1B] = 0;
-    gMatch[0x1C] = 0;
+    ((MatchState *)gMatch)->strikes = 0;
+    ((MatchState *)gMatch)->balls = 0;
+    ((MatchState *)gMatch)->outs = 0;
     arg0->vf64(0, 0);
 }
 
@@ -2266,7 +2268,7 @@ extern "C" void Stadium_CreateScoreboard(void *self) {
             StadiumBoard_AttachPiece(SCREEN, BOARD(void **, 0x5F0)[i]);
         }
     }
-    StadiumBoard_DrawInningNumbers(SCREEN, gMatch[0]);
+    StadiumBoard_DrawInningNumbers(SCREEN, ((MatchState *)gMatch)->inning);
     ((VObj6E9F00 *)self)->v64(1, 0);
 }
 #pragma legacy_struct_alignment reset
@@ -2288,7 +2290,7 @@ void Stadium_AimVideoBoard(u8 *arg0, s32 kind) {
     if (kind == 2) {
         *(s32 *)(arg0 + 0x810) += 30;
         *(s32 *)(arg0 + 0x818) += 30;
-        if (gMatch[0x18] != 0) {
+        if (((MatchState *)gMatch)->leftBatter != 0) {
             *(s32 *)(arg0 + 0x80C) += 4;
             *(s32 *)(arg0 + 0x814) += 4;
         } else {
@@ -2706,7 +2708,7 @@ extern "C" void Stadium_HideUnseenParts(void *self) {
         (*(VObj6EB440 ***)(arg0 + 0x5F0))[i]->v10(shown);
     }
     if (*(void **)(arg0 + 0x698) != 0) {
-        if (arg0[0x7B5] != 0 && *(s8 *)(gField + 9) == 0) {
+        if (arg0[0x7B5] != 0 && ((FieldPlay *)gField)->overFence == 0) {
             Sky_Show(*(void **)(arg0 + 0x698), 0);
         } else {
             Sky_Show(*(void **)(arg0 + 0x698), 1);
@@ -2773,7 +2775,7 @@ s32 Stadium_IsHomeTeamBatting(void *arg0) {
     if (gReplay != NULL && M2C_FIELD(gReplay, s32 *, 0x138) == 2) {
         return Replay_IsBottomHalf();
     }
-    return gMatch[2] != 0;
+    return ((MatchState *)gMatch)->bottom != 0;
 }
 
 void *fn_1_6EB7CC(void *arg0, s32 arg1) {

@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "engine/memory.h"
@@ -136,13 +138,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
@@ -1117,7 +1119,7 @@ static inline s32 InBullpen314F98(void) {
     team = plan + *(u16 *)(plan + 6) * 0x17;
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
-    player = (&(*(u8 **)(gMatch + 0x19EF4))[plan[0x28B] * 6])[8];
+    player = (&(((MatchState *)gMatch)->teams[1])[plan[0x28B] * 6])[8];
     found = 0;
     for (; i < end; i++) {
         if (player == plan[i * 6 + 0x2BD]) {
@@ -1136,8 +1138,8 @@ static inline s32 ChangePitcher314F98(void) {
     u8 *p;
     u8 m;
 
-    q = *(u8 **)(gMatch + 0x19EF0);
-    m = q[5];
+    q = ((MatchState *)gMatch)->teams[0];
+    m = ((MatchTeam *)q)->current;
     e = q + m * 6;
     v = e[8];
     if (v != H314F98[0x2A2]) {
@@ -1157,7 +1159,7 @@ void LineupChange_Resolve(void *self) {
     if (MODE314F98 != 0x1A && MODE314F98 != 0x25 && MODE314F98 != 0x1C && MODE314F98 != 0) {
         MODE314F98 = 7;
     }
-    turn = gMatch[3] ^ gMatch[2];
+    turn = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
     id = (u8)*(u16 *)(H314F98 + 6);
     if (turn ^ id) {
         LineupChange_ApplyFielders(self);
@@ -1177,7 +1179,7 @@ void LineupChange_Resolve(void *self) {
         }
     }
     gMatch[0x22] = 0;
-    if (gMatch[0] == 1 && gAtBat[0x375D0] == 1) {
+    if (((MatchState *)gMatch)->inning == 1 && gAtBat[0x375D0] == 1) {
         MODE314F98 = 0;
     }
 }
@@ -1189,7 +1191,7 @@ void LineupChange_Resolve(void *self) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline u8 *Lineup3151D4(void) { return *(u8 **)(gMatch + 0x19EF4); }
+static inline u8 *Lineup3151D4(void) { return ((MatchState *)gMatch)->teams[1]; }
 /* the fielders whose player or position changed in the plan */
 void LineupChange_ApplyFielders(void *self) {
     s32 n;
@@ -1215,7 +1217,7 @@ void LineupChange_ApplyFielders(void *self) {
         }
     }
     for (i = first; i < end; i++) {
-        u8 *t = *(u8 **)(gMatch + 0x19EF4);
+        u8 *t = ((MatchState *)gMatch)->teams[1];
         u8 *e = t + i * 6;
         u8 y = e[9];
         u8 x = e[8];
@@ -1239,10 +1241,10 @@ static inline u8 SlotOf3152F8(s32 off) {
     u8 v = gMatch[off];
 
     found = 0xFF;
-    n = gMatch[0x29];
+    n = ((MatchState *)gMatch)->unk29;
     n += 9;
     for (i = 0; i < n; i++) {
-        if (v == (*(u8 **)(gMatch + 0x19EF0))[i * 6 + 8]) {
+        if (v == (((MatchState *)gMatch)->teams[0])[i * 6 + 8]) {
             found = i;
             break;
         }
@@ -1256,7 +1258,7 @@ static inline void MoveRunner3152F8(s32 off, s32 cur) {
 
     v = gMatch[off];
     if (v != H3152F8[cur]) {
-        t = *(u8 **)(gMatch + 0x19EF0);
+        t = ((MatchState *)gMatch)->teams[0];
         p = t + v * 0x2C;
         p[0xFD] = *(u8 *)(*(u8 **)(p + 0x104) + 0x70) == 1;
         (*(u8 **)(p + 0x10C))[0x36] = 0xC;
@@ -1319,7 +1321,7 @@ s32 LineupChange_HasNewPitcher(void *self) {
     u8 *plan;
     s32 team;
         plan = (u8 *)gGameState;
-        g = *(u8 **)(gMatch + 0x19EF4);
+        g = ((MatchState *)gMatch)->teams[1];
         slot = plan[0x28B];
         v = g[slot * 6 + 8];
         if (v != plan[0x294]) {
@@ -1330,7 +1332,7 @@ s32 LineupChange_HasNewPitcher(void *self) {
         }
     }
     {
-        u8 *s = *(u8 **)(g + v * 0x2C + 0x110);
+        u8 *s = ((MatchTeam *)g)->players[v].unk18;
         if (*(u16 *)(s + 4) == 0 && s[8] == 0) {
             return *(u8 *)((u8 *)gAtBat + 0x37734) == 0;
         }

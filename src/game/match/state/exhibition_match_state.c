@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
@@ -1468,8 +1469,8 @@ s32 Trait_CalcBattingMorale(void) {
         s32 end;
         u8 *e;
         s32 i;
-        i = Lineup_GetFirstStarter(gMatch[3] ^ gMatch[2]);
-        end = i + Lineup_GetStarterCount(gMatch[3] ^ gMatch[2]);
+        i = Lineup_GetFirstStarter(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom);
+        end = i + Lineup_GetStarterCount(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom);
         for (e = list + i * 6; i < end; e += 6, i++) {
             o = *(u8 **)(table + e[1] * 0x2C + 0xC);
             if (o != 0 && Traits_GetTeamMorale(o + 0x7C) > 0) return 1;
@@ -1479,8 +1480,8 @@ s32 Trait_CalcBattingMorale(void) {
         s32 i;
         u8 *e;
         s32 end;
-        i = Lineup_GetFirstBench(gMatch[3] ^ gMatch[2]);
-        end = i + Lineup_GetBenchCount(gMatch[3] ^ gMatch[2]);
+        i = Lineup_GetFirstBench(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom);
+        end = i + Lineup_GetBenchCount(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom);
         for (e = list + i * 6; i < end; e += 6, i++) {
             o = *(u8 **)(table + e[1] * 0x2C + 0xC);
             if (o != 0 && Traits_GetTeamMorale(o + 0x7C) < 0) count--;
@@ -1490,8 +1491,8 @@ s32 Trait_CalcBattingMorale(void) {
         s32 i;
         s32 end;
         u8 *e;
-        i = Lineup_GetFirstReliever(gMatch[3] ^ gMatch[2]);
-        end = i + Lineup_GetRelieverCount(gMatch[3] ^ gMatch[2]);
+        i = Lineup_GetFirstReliever(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom);
+        end = i + Lineup_GetRelieverCount(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom);
         for (e = list + i * 6; i < end; e += 6, i++) {
             o = *(u8 **)(table + e[1] * 0x2C + 0xC);
             if (o != 0 && Traits_GetTeamMorale(o + 0x7C) < 0 && (e[0] & 1)) count--;
@@ -1526,20 +1527,20 @@ s32 Trait_CalcFieldingMorale(void) {
     list = base + 7;
     table = base + 0xF8;
     count = 0;
-    i = Lineup_GetFirstStarter(gMatch[3] ^ gMatch[2] ^ 1);
-    end = i + Lineup_GetStarterCount(gMatch[3] ^ gMatch[2] ^ 1);
+    i = Lineup_GetFirstStarter(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1);
+    end = i + Lineup_GetStarterCount(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1);
     for (e = list + i * 6; i < end; e += 6, i++) {
         o = *(u8 **)(table + e[1] * 0x2C + 0xC);
         if (o != 0 && Traits_GetTeamMorale(o + 0x7C) > 0) return 1;
     }
-    i2 = Lineup_GetFirstBench(gMatch[3] ^ gMatch[2] ^ 1);
-    end2 = i2 + Lineup_GetBenchCount(gMatch[3] ^ gMatch[2] ^ 1);
+    i2 = Lineup_GetFirstBench(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1);
+    end2 = i2 + Lineup_GetBenchCount(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1);
     for (e2 = list + i2 * 6; i2 < end2; e2 += 6, i2++) {
         o = *(u8 **)(table + e2[1] * 0x2C + 0xC);
         if (o != 0 && Traits_GetTeamMorale(o + 0x7C) < 0) count--;
     }
-    i3 = Lineup_GetFirstReliever(gMatch[3] ^ gMatch[2] ^ 1);
-    end3 = i3 + Lineup_GetRelieverCount(gMatch[3] ^ gMatch[2] ^ 1);
+    i3 = Lineup_GetFirstReliever(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1);
+    end3 = i3 + Lineup_GetRelieverCount(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1);
     for (e3 = list + i3 * 6; i3 < end3; e3 += 6, i3++) {
         o = *(u8 **)(table + e3[1] * 0x2C + 0xC);
         if (o != 0 && Traits_GetTeamMorale(o + 0x7C) < 0 && (e3[0] & 1)) count--;
@@ -1550,7 +1551,7 @@ s32 Trait_CalcFieldingMorale(void) {
 
 /* The batter heats up: he already has two hits today. */
 s32 Trait_IsHotHitterActive(void) {
-    if (Traits_HasHotHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasHotHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return (*(u8 **)(gMatch + 0x19F18))[7] == 2;
     }
     return 0;
@@ -1558,7 +1559,7 @@ s32 Trait_IsHotHitterActive(void) {
 
 /* The batter hits better because the one before him got a hit. */
 s32 Trait_IsBackToBackActive(void) {
-    if (Traits_HasBackToBack(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasBackToBack(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         if (gMatch[0x1E] != 0 && gMatch[0x3E] <= 0x1E) {
             return 1;
         }
@@ -1575,13 +1576,13 @@ int Trait_IsToughOutActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if (Traits_HasToughOut(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasToughOut(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         a = 1;
     }
     if (a != 0 && gAtBat[0x3767C] == 0) {
         b = 1;
     }
-    if (b != 0 && gMatch[0x1A] == 2) {
+    if (b != 0 && ((MatchState *)gMatch)->strikes == 2) {
         c = 1;
     }
     return c;
@@ -1594,7 +1595,7 @@ int Trait_IsSprayHitterActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         a = 1;
     }
     if (a != 0 && (gAtBat + 0x30000)[0x767C] != 0) {
@@ -1609,7 +1610,7 @@ int Trait_IsOppositeFieldActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         a = 1;
     }
     if (a != 0 && (gAtBat + 0x30000)[0x767C] == 0) {
@@ -1626,7 +1627,7 @@ int Trait_IsPowerHitterActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasPowerHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasPowerHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         a = 1;
     }
     if (a != 0 && (gAtBat + 0x30000)[0x767C] != 0) {
@@ -1644,7 +1645,7 @@ int Trait_IsContactHitterActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasHitForAvg(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasHitForAvg(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         a = 1;
     }
     if (a != 0 && (gAtBat + 0x30000)[0x767C] == 0) {
@@ -1661,7 +1662,7 @@ int Trait_IsGrandSlamActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if ((Traits_GetBasesLoaded(*(u8 **)(gMatch + 0x19F10) + 0x7C) & 2) && gMatch[0x19F0B] < 4) {
+    if ((Traits_GetBasesLoaded(((MatchState *)gMatch)->batter.who + 0x7C) & 2) && gMatch[0x19F0B] < 4) {
         a = 1;
     }
     if (a != 0 && (gAtBat + 0x30000)[0x767C] != 0) {
@@ -1681,7 +1682,7 @@ int Trait_IsBasesLoadedActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if ((Traits_GetBasesLoaded(*(u8 **)(gMatch + 0x19F10) + 0x7C) & 1) && gMatch[0x19F0B] < 4) {
+    if ((Traits_GetBasesLoaded(((MatchState *)gMatch)->batter.who + 0x7C) & 1) && gMatch[0x19F0B] < 4) {
         a = 1;
     }
     if (a != 0 && (gAtBat + 0x30000)[0x767C] != 0) {
@@ -1704,13 +1705,13 @@ int Trait_IsWalkOffHomeRunActive(void) {
     c = 0;
     b = 0;
     a = 0;
-    if ((Traits_GetWalkOff(*(u8 **)(gMatch + 0x19F10) + 0x7C) & 2) && gMatch[0x19F0B] < 4) {
+    if ((Traits_GetWalkOff(((MatchState *)gMatch)->batter.who + 0x7C) & 2) && gMatch[0x19F0B] < 4) {
         a = 1;
     }
-    if (a != 0 && gMatch[0] >= gMatch[1]) {
+    if (a != 0 && ((MatchState *)gMatch)->inning >= gMatch[1]) {
         b = 1;
     }
-    if ((unsigned short)b != 0 && gMatch[2] != 0) {
+    if ((unsigned short)b != 0 && ((MatchState *)gMatch)->bottom != 0) {
         c = 1;
     }
     if (c != 0 && Match_GetBattingDeficit() < Bases_CountOccupied() + 1) {
@@ -1722,8 +1723,8 @@ int Trait_IsWalkOffHomeRunActive(void) {
 
 /* A hit would end the match and the batter is good at that. */
 s32 Trait_IsWalkOffHitActive(void) {
-    if ((Traits_GetWalkOff(*(u8 **)(gMatch + 0x19F10) + 0x7C) & 1) && gMatch[0x19F0B] < 4) {
-        if (gMatch[0] >= gMatch[1] && gMatch[2] != 0) {
+    if ((Traits_GetWalkOff(((MatchState *)gMatch)->batter.who + 0x7C) & 1) && gMatch[0x19F0B] < 4) {
+        if (((MatchState *)gMatch)->inning >= gMatch[1] && ((MatchState *)gMatch)->bottom != 0) {
             switch (Bases_CountScoringAtPitch()) {
             case 1:
                 if (Match_GetBattingDeficit() == 0) {
@@ -1745,7 +1746,7 @@ s32 Trait_IsWalkOffHitActive(void) {
 s32 Trait_CalcRunSupport(void) {
     extern u8 *gAtBat;
     extern u8 **lbl_1_bss_12068;
-    s32 idx = *(u8 *)(gAtBat + 0x30000 + (gMatch[3] ^ gMatch[2]) + 0x759A);
+    s32 idx = *(u8 *)(gAtBat + 0x30000 + (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) + 0x759A);
     u8 *p;
     s32 r;
     if (idx != 0xFF) {
@@ -1770,12 +1771,12 @@ s32 Trait_IsLostWinActive(void) {
     if (Match_GetBattingDeficit() <= 0) {
         return 0;
     }
-    idx = Decision_GetWinner((gMatch[3] ^ gMatch[2]) ^ 1);
+    idx = Decision_GetWinner((((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
     if (idx == 0xFF) {
         return 0;
     }
     if (Traits_GetLuck(*(u8 **)(lbl_1_bss_12068[1] + idx * 0x2C + 0x104) + 0x7C) < 0) {
-        if (idx != *(u8 *)(gAtBat + 0x30000 + ((gMatch[3] ^ gMatch[2]) ^ 1) + 0x759A)) {
+        if (idx != *(u8 *)(gAtBat + 0x30000 + ((((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1) + 0x759A)) {
             return 1;
         }
     }
@@ -1787,7 +1788,7 @@ extern s8 Traits_GetPitchMix(void *);
 /* The pitcher's breaking balls are sharper. */
 s32 Trait_IsGoodBreakActive(void) {
     s32 r = 0;
-    if (Traits_GetBreakingSpin(*(u8 **)(gMatch + 0x19FA0) + 0x7C) > 0 && gMatch[0x19F9B] < 4) {
+    if (Traits_GetBreakingSpin(((MatchState *)gMatch)->fielder[0].who + 0x7C) > 0 && gMatch[0x19F9B] < 4) {
         r = 1;
     }
     return r;
@@ -1796,7 +1797,7 @@ s32 Trait_IsGoodBreakActive(void) {
 /* The pitcher's breaking balls are duller. */
 s32 Trait_IsPoorBreakActive(void) {
     s32 r = 0;
-    if (Traits_GetBreakingSpin(*(u8 **)(gMatch + 0x19FA0) + 0x7C) < 0 && gMatch[0x19F9B] != 0) {
+    if (Traits_GetBreakingSpin(((MatchState *)gMatch)->fielder[0].who + 0x7C) < 0 && gMatch[0x19F9B] != 0) {
         r = 1;
     }
     return r;
@@ -1804,12 +1805,12 @@ s32 Trait_IsPoorBreakActive(void) {
 
 /* The pitcher relies on fastballs. */
 s32 Trait_IsFastballPitcher(void) {
-    return Traits_GetPitchMix(*(u8 **)(gMatch + 0x19FA0) + 0x7C) > 0;
+    return Traits_GetPitchMix(((MatchState *)gMatch)->fielder[0].who + 0x7C) > 0;
 }
 
 /* The pitcher relies on breaking balls. */
 s32 Trait_IsBreakingPitcher(void) {
-    return Traits_GetPitchMix(*(u8 **)(gMatch + 0x19FA0) + 0x7C) < 0;
+    return Traits_GetPitchMix(((MatchState *)gMatch)->fielder[0].who + 0x7C) < 0;
 }
 
 #pragma dont_inline off
@@ -1818,7 +1819,7 @@ s32 Trait_IsBreakingPitcher(void) {
 static inline s32 closeLead30E790(void) {
     s32 late, small, lead, ok;
     late = small = lead = ok = 0;
-    if ((s8)Traits_HasRefined(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0] >= 7) late = 1;
+    if ((s8)Traits_HasRefined(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->inning >= 7) late = 1;
     if (late && Match_GetBattingDeficit() <= 2) small = 1;
     if (small && Match_GetBattingDeficit() >= 0) lead = 1;
     if (lead) {
@@ -1843,7 +1844,7 @@ extern s8 Traits_GetFastballLife(void *);
 /* The pitcher's fastball keeps its speed better. */
 s32 Trait_IsGoodFastballActive(void) {
     s32 r = 0;
-    if (Traits_GetFastballLife(*(u8 **)(gMatch + 0x19FA0) + 0x7C) > 0 && gMatch[0x19F9B] < 4) {
+    if (Traits_GetFastballLife(((MatchState *)gMatch)->fielder[0].who + 0x7C) > 0 && gMatch[0x19F9B] < 4) {
         r = 1;
     }
     return r;
@@ -1852,7 +1853,7 @@ s32 Trait_IsGoodFastballActive(void) {
 /* The pitcher's fastball loses more speed. */
 s32 Trait_IsPoorFastballActive(void) {
     s32 r = 0;
-    if (Traits_GetFastballLife(*(u8 **)(gMatch + 0x19FA0) + 0x7C) < 0 && gMatch[0x19F9B] != 0) {
+    if (Traits_GetFastballLife(((MatchState *)gMatch)->fielder[0].who + 0x7C) < 0 && gMatch[0x19F9B] != 0) {
         r = 1;
     }
     return r;
@@ -1868,7 +1869,7 @@ int Trait_IsGyroballActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if (Traits_HasGyroball(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0 && gMatch[0x19F9B] < 4) {
+    if (Traits_HasGyroball(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0 && gMatch[0x19F9B] < 4) {
         a = 1;
     }
     if (a != 0 && (gAtBat[0x37715] & 0x22) == 0) {
@@ -1900,7 +1901,7 @@ s32 Trait_IsBattlerActive(void) {
     c = 0;
     b = 0;
     a = 0;
-    if (Traits_HasBattler(*(u8 **)(gMatch + 0x19FA0) + (unsigned short)0x7C) != 0 && (*(u8 **)(gMatch + 0x19FAC))[0xA] < 3) {
+    if (Traits_HasBattler(((MatchState *)gMatch)->fielder[0].who + (unsigned short)0x7C) != 0 && (((MatchState *)gMatch)->fielder[0].record)[0xA] < 3) {
         a = 1;
     }
     if (a != 0 && Match_GetBattingDeficit() >= 0) {
@@ -1923,8 +1924,8 @@ static inline s32 cl30EB30(void) {
     s32 late, small, lead, ok;
     s8 sv;
     late = small = lead = ok = 0;
-    sv = Traits_HasRefined(*(u8 **)(gMatch + 0x19F10) + 0x7C);
-    if (sv != 0 && gMatch[0] >= 7) late = 1;
+    sv = Traits_HasRefined(((MatchState *)gMatch)->batter.who + 0x7C);
+    if (sv != 0 && ((MatchState *)gMatch)->inning >= 7) late = 1;
     if (late && Match_GetBattingDeficit() <= 2) small = 1;
     if (small && Match_GetBattingDeficit() >= 0) lead = 1;
     if (lead) {
@@ -1943,7 +1944,7 @@ static inline s32 sc30EB30(void) {
 static inline s32 held30EB30(void) {
     s32 free, small, ok;
     free = small = ok = 0;
-    if ((s8)Traits_HasIntimidatingPitcher(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0 && Match_IsStarterPitching() == 0) free = 1;
+    if ((s8)Traits_HasIntimidatingPitcher(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0 && Match_IsStarterPitching() == 0) free = 1;
     if (free && Match_GetBattingDeficit() < 3) small = 1;
     if (small && Match_GetBattingDeficit() >= 0) ok = 1;
     return ok;
@@ -1961,12 +1962,12 @@ s32 Trait_IsIntimidatingPitcherActive(void) {
 
 /* The batter often swings for power. */
 s32 Trait_IsSlugger(void) {
-    return Traits_GetSwing(*(u8 **)(gMatch + 0x19F10) + 0x7C) > 0;
+    return Traits_GetSwing(((MatchState *)gMatch)->batter.who + 0x7C) > 0;
 }
 
 /* The batter often swings for contact. */
 s32 Trait_IsSlapHitter(void) {
-    return Traits_GetSwing(*(u8 **)(gMatch + 0x19F10) + 0x7C) < 0;
+    return Traits_GetSwing(((MatchState *)gMatch)->batter.who + 0x7C) < 0;
 }
 
 extern s8 Traits_HasTwoStrikeWeakness(u8 *);
@@ -1978,10 +1979,10 @@ int Trait_IsFreeSwingerActive(void) {
     a = 0;
     b = 0;
     c = 0;
-    if (Traits_HasTwoStrikeWeakness(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x1B] < 3) {
+    if (Traits_HasTwoStrikeWeakness(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->balls < 3) {
         a = 1;
     }
-    if (a != 0 && gMatch[0x1A] == 2) {
+    if (a != 0 && ((MatchState *)gMatch)->strikes == 2) {
         b = 1;
     }
     if (b != 0 && gMatch[0x19F0B] != 0) {
@@ -1992,7 +1993,7 @@ int Trait_IsFreeSwingerActive(void) {
 
 /* The batter often pulls the ball. */
 s32 Trait_IsPullHitter(void) {
-    return Traits_HasPullHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) == 1;
+    return Traits_HasPullHitter(((MatchState *)gMatch)->batter.who + 0x7C) == 1;
 }
 
 #pragma dont_inline off
@@ -2008,9 +2009,9 @@ s32 Trait_IsTimeOfDayActive(s32 arg0) {
         dir = -1;
     }
     if (((u8 *)gGameState)[0x12] == 0) {
-        return dir == Traits_GetDayGame(*(u8 **)(gMatch + 0x19F10) + 0x7C) && gMatch[0x19F0B] < 4;
+        return dir == Traits_GetDayGame(((MatchState *)gMatch)->batter.who + 0x7C) && gMatch[0x19F0B] < 4;
     } else {
-        return dir == Traits_GetNightGame(*(u8 **)(gMatch + 0x19F10) + 0x7C) && gMatch[0x19F0B] < 4;
+        return dir == Traits_GetNightGame(((MatchState *)gMatch)->batter.who + 0x7C) && gMatch[0x19F0B] < 4;
     }
 }
 #pragma ppc_iro_level reset
@@ -2020,12 +2021,12 @@ s32 Trait_IsRainActive(s32 arg0) {
     extern s32 Traits_GetRain(void *);
     s32 v;
     s32 r;
-    if (gMatch[0x16] == 0) {
+    if (((MatchState *)gMatch)->rain == 0) {
         return 0;
     }
     v = arg0 == 0 ? -1 : 1;
     r = 0;
-    if (v == Traits_GetRain(*(u8 **)(gMatch + 0x19F10) + 0x7C) && gMatch[0x19F0B] < 4) {
+    if (v == Traits_GetRain(((MatchState *)gMatch)->batter.who + 0x7C) && gMatch[0x19F0B] < 4) {
         r = 1;
     }
     return r;
@@ -2051,31 +2052,31 @@ s32 Trait_IsHotZone(u8 i, s32 on)
     }
     switch (i) {
     case 0:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xCD];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xCD];
         break;
     case 1:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xCE];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xCE];
         break;
     case 2:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xCF];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xCF];
         break;
     case 3:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xD0];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xD0];
         break;
     case 4:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xD1];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xD1];
         break;
     case 5:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xD2];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xD2];
         break;
     case 6:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xD3];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xD3];
         break;
     case 7:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xD4];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xD4];
         break;
     case 8:
-        r = v == (s8)(*(u8 **)(gMatch + 0x19F10))[0xD5];
+        r = v == (s8)(((MatchState *)gMatch)->batter.who)[0xD5];
         break;
     }
     return r;
@@ -2088,7 +2089,7 @@ int Trait_IsDrKActive(void) {
     int a;
     a = 0;
     b = 0;
-    if (Traits_HasDrK(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0 && gMatch[0x1A] == 2) {
+    if (Traits_HasDrK(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0 && ((MatchState *)gMatch)->strikes == 2) {
         a = 1;
     }
     if (a != 0 && gMatch[0x19F9B] < 4) {
@@ -2100,7 +2101,7 @@ int Trait_IsDrKActive(void) {
 /* The pitcher gets worse when a close match is about to end. */
 s32 Trait_IsPoorCloserActive(void) {
     extern s8 Traits_HasPoorCloser(void *);
-    if (Traits_HasPoorCloser(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0) {
+    if (Traits_HasPoorCloser(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0) {
         s32 v = Match_GetBattingDeficit();
         if (0 <= v && v <= 2) {
             u8 *p = gMatch;
@@ -2118,7 +2119,7 @@ s32 Trait_IsPoorCloserActive(void) {
 extern s8 Traits_HasPoorSetPosition(void *);
 /* The pitcher gets worse with runners on base. */
 s32 Trait_IsPoorSetPositionActive(void) {
-    if (Traits_HasPoorSetPosition(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0 && Bases_CountOccupied() != 0) {
+    if (Traits_HasPoorSetPosition(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0 && Bases_CountOccupied() != 0) {
         return 1;
     }
     return 0;
@@ -2136,7 +2137,7 @@ extern u8 *gAtBat;
 extern u8 **lbl_1_bss_12068;
 static inline s32 A_30F2E0(void) {
     s32 r = 0;
-    if (Traits_HasBattler(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0 && (*(u8 **)(gMatch + 0x19FAC))[0xA] < 3) r = 1;
+    if (Traits_HasBattler(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0 && (((MatchState *)gMatch)->fielder[0].record)[0xA] < 3) r = 1;
     return r;
 }
 static inline s32 B_30F2E0(void) {
@@ -2146,7 +2147,7 @@ static inline s32 B_30F2E0(void) {
 }
 static inline s32 C_30F2E0(void) {
     s32 r = 0;
-    if (B_30F2E0() && *(s16 *)*(u8 **)(gMatch + 0x19FA4) > 0) r = 1;
+    if (B_30F2E0() && *(s16 *)(u8 *)((MatchState *)gMatch)->fielder[0].unkC > 0) r = 1;
     return r;
 }
 static inline s32 D_30F2E0(void) {
@@ -2163,11 +2164,11 @@ static inline u8 *Get_30F2E0(s32 k) {
 }
 /* An intimidating batter before or after this one makes the pitcher nervous. */
 s32 Trait_IsIntimidatingHitterNear(void) {
-    if ((s8)Traits_HasIntimidatingHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C)) return 0;
+    if ((s8)Traits_HasIntimidatingHitter(((MatchState *)gMatch)->batter.who + 0x7C)) return 0;
     if (D_30F2E0()) return 0;
     if ((s8)Traits_HasIntimidatingHitter(Get_30F2E0(1))) return 1;
-    if ((*(u8 **)(gMatch + 0x19FAC))[0x19] == 0) return 0;
-    if (Bases_CountOccupied() == 0 && gMatch[0x1C] == 0) return 0;
+    if ((((MatchState *)gMatch)->fielder[0].record)[0x19] == 0) return 0;
+    if (Bases_CountOccupied() == 0 && ((MatchState *)gMatch)->outs == 0) return 0;
     if ((s8)Traits_HasIntimidatingHitter(Get_30F2E0(8))) return 1;
     return 0;
 }
@@ -2181,18 +2182,18 @@ extern s8 Traits_HasStrongFinisher(void *);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
-static inline u8 *slot30F4FC(void) { return (u8 *)(gAtBat + 0x30000 + ((gMatch[3] ^ gMatch[2]) ^ 1) + 0x75D1); }
+static inline u8 *slot30F4FC(void) { return (u8 *)(gAtBat + 0x30000 + ((((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1) + 0x75D1); }
 static inline s32 f30F4FC(void) {
     s32 r = 0;
     s32 fatigue;
 
-    fatigue = Traits_HasStrongFinisher(*(u8 **)(gMatch + 0x19FA0) + 0x7C);
+    fatigue = Traits_HasStrongFinisher(((MatchState *)gMatch)->fielder[0].who + 0x7C);
     if (fatigue != 0 && Match_IsStarterPitching() != 0) {
         if (*slot30F4FC() != 0xFF && gMatch[0x19F9B] < 4) {
             if (Match_GetBattingDeficit() >= -3) {
-                if (gMatch[0] > 8) {
+                if (((MatchState *)gMatch)->inning > 8) {
                     r = 2;
-                } else if (gMatch[0] > 5) {
+                } else if (((MatchState *)gMatch)->inning > 5) {
                     r = 1;
                 }
             } else {
@@ -2211,8 +2212,8 @@ s32 Trait_CalcStrongFinish(void) {
 /* Tells how much a slow starter loses at the beginning: 2, then 1. */
 s32 Trait_CalcSlowStart(void) {
     s32 r = 0;
-    if (Traits_HasSlowStarter(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0 && gMatch[0x19F9B] != 0) {
-        u8 v = (*(u8 **)(gMatch + 0x19FAC))[8];
+    if (Traits_HasSlowStarter(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0 && gMatch[0x19F9B] != 0) {
+        u8 v = (((MatchState *)gMatch)->fielder[0].record)[8];
         if (v < 3) {
             r = -2;
         } else if (v < 6) {
@@ -2230,8 +2231,8 @@ extern s8 Traits_HasSlowStarter(void *);
 /* Tells how the pitcher does against the left-handed batter in front. */
 s32 Trait_GetVersusLefty(void) {
     s8 r = 0;
-    if (gMatch[0x18] != 0) {
-        r = Traits_GetVersusLeftyBatter(*(u8 **)(gMatch + 0x19FA0) + 0x7C);
+    if (((MatchState *)gMatch)->leftBatter != 0) {
+        r = Traits_GetVersusLeftyBatter(((MatchState *)gMatch)->fielder[0].who + 0x7C);
     }
     return r;
 }
@@ -2239,9 +2240,9 @@ s32 Trait_GetVersusLefty(void) {
 /* The pitcher relaxes too much with a weak batter and nobody in scoring position. */
 s32 Trait_IsCarelessActive(void) {
     s32 r = 0;
-    if (Traits_HasCareless(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0) {
+    if (Traits_HasCareless(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0) {
         if (*(u16 *)(gAtBat + 0x3768C) < 0x5F) {
-            if (gMatch[0x19F68] == 0xFF && gMatch[0x19F80] == 0xFF) {
+            if (((MatchState *)gMatch)->runner[2].player == 0xFF && ((MatchState *)gMatch)->runner[3].player == 0xFF) {
                 r = -1;
             }
         }
@@ -2252,8 +2253,8 @@ s32 Trait_IsCarelessActive(void) {
 /* The pitcher gets better with runners in scoring position. */
 s32 Trait_IsPinchPitchingActive(void) {
     s32 r = 0;
-    if (Traits_GetPinchPitching(*(u8 **)(gMatch + 0x19FA0) + 0x7C) > 0) {
-        if (gMatch[0x19F68] != 0xFF || gMatch[0x19F80] != 0xFF) {
+    if (Traits_GetPinchPitching(((MatchState *)gMatch)->fielder[0].who + 0x7C) > 0) {
+        if (((MatchState *)gMatch)->runner[2].player != 0xFF || ((MatchState *)gMatch)->runner[3].player != 0xFF) {
             r = 1;
         }
     }
@@ -2263,8 +2264,8 @@ s32 Trait_IsPinchPitchingActive(void) {
 /* The pitcher gets worse with runners in scoring position. */
 s32 Trait_IsPoorPinchPitchingActive(void) {
     s32 r = 0;
-    if (Traits_GetPinchPitching(*(u8 **)(gMatch + 0x19FA0) + 0x7C) < 0) {
-        if (gMatch[0x19F68] != 0xFF || gMatch[0x19F80] != 0xFF) {
+    if (Traits_GetPinchPitching(((MatchState *)gMatch)->fielder[0].who + 0x7C) < 0) {
+        if (((MatchState *)gMatch)->runner[2].player != 0xFF || ((MatchState *)gMatch)->runner[3].player != 0xFF) {
             r = 0xFF;
         }
     }
@@ -2274,13 +2275,13 @@ s32 Trait_IsPoorPinchPitchingActive(void) {
 extern s8 Traits_HasPokerFace(void *);
 /* The pitcher does not show what he feels. */
 s32 Trait_HasPokerFace(void) {
-    return Traits_HasPokerFace(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0;
+    return Traits_HasPokerFace(((MatchState *)gMatch)->fielder[0].who + 0x7C) != 0;
 }
 
 /* The pitcher's motion does not tell which pitch is coming. */
 s32 Trait_IsPitchHidden(void) {
     s32 r = 1;
-    if (Traits_HasSameDelivery(*(u8 **)(gMatch + 0x19FA0) + 0x7C) == 0 && ((u8 *)gAtBat)[0x37711] != 1) {
+    if (Traits_HasSameDelivery(((MatchState *)gMatch)->fielder[0].who + 0x7C) == 0 && ((u8 *)gAtBat)[0x37711] != 1) {
         r = 0;
     }
     return r;
@@ -2295,7 +2296,7 @@ extern "C" void Input_DecodeRunners(void *);
 /* Reads the orders to the runners from the controller in use. */
 extern "C" void Input_ReadRunners(void *arg0) {
     if (Match_IsHomeRunMode() == 0) {
-        int side = gMatch[2] ^ gMatch[3];
+        int side = ((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3;
         switch (((M30F904 *)gGameState)->mode[side]) {
         case 0:
             Input_DecodeRunnersRemote(arg0, side);
@@ -2315,7 +2316,7 @@ extern "C" void Input_ReadRunners(void *arg0) {
 /* Reads the orders to the fielders from the controller in use. */
 void Input_ReadFielding(u8 *arg0) {
     if (Match_IsHomeRunMode() == 0) {
-        switch (*(u8 *)(gGameState + ((gMatch[2] ^ gMatch[3]) ^ 1) + 0x2B8)) {
+        switch (*(u8 *)(gGameState + ((((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1) + 0x2B8)) {
         case 0:
             Input_DecodeFieldingRemote(arg0);
             break;
@@ -2336,7 +2337,7 @@ void Input_DecodeRunners(void *arg0)
     u32 b;
     u32 f = 0;
 
-    if (gMatch[0x6C2] == 1) {
+    if (((MatchState *)gMatch)->unk6C2 == 1) {
         if (((s16 *)arg0)[7] > 0x7F) {
             f |= 2;
         }
@@ -2403,12 +2404,12 @@ void Input_DecodeRunnersRemote(void *self, s32 idx) {
     if (*(s32 *)(gRemoteShake[0] + (u8)idx * 4 + 0x48) == 2) {
         RemoteShake_CountStrong(gRemoteShake[0], idx, 2);
         flag = 1;
-        *(s32 *)(gField + 0x288) |= 0x200;
+        ((FieldPlay *)gField)->unk288 |= 0x200;
     }
     if (*(s32 *)(gRemoteShake[0] + (u8)idx * 4 + 0x48) == 1) {
         RemoteShake_CountWeak(gRemoteShake[0], idx, 2);
         flag = 1;
-        *(s32 *)(gField + 0x288) |= 0x200;
+        ((FieldPlay *)gField)->unk288 |= 0x200;
     }
     if (flag != 0) {
         s32 a = RemoteShake_GetWeakCount(gRemoteShake[0], idx, 2);
@@ -2494,7 +2495,7 @@ void Input_DecodeFielding(void *__restrict s_) {
     if (g->unk6C5 != 0) {
         return;
     }
-    if (g->unk6CE == 1 || (g->unk6CE == 2 && gField[0x3202] == 0)) return;
+    if (g->unk6CE == 1 || (g->unk6CE == 2 && ((FieldPlay *)gField)->thrown == 0)) return;
     bits = 0;
     if (g->unk6C3 != 0) {
         bits |= 0x80000000;
@@ -2592,9 +2593,9 @@ void Input_DecodeFielding(void *__restrict s_) {
     if (t & 0x3C1) {
         bits |= 0x40000000;
     }
-    *(u32 *)(gField + 0x294) = bits;
-    *(s16 *)(gField + 0x290) = s->x;
-    *(s16 *)(gField + 0x292) = s->y;
+    ((FieldPlay *)gField)->buttons = bits;
+    ((FieldPlay *)gField)->stickX = s->x;
+    ((FieldPlay *)gField)->stickY = s->y;
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -2607,7 +2608,7 @@ extern "C" void Input_DecodeFieldingRemote(void *arg0) {
     f32 stick[4] __attribute__((aligned(16)));
     u32 buttons = 0;
     Vt327B3C *pad;
-    s32 side = (gMatch[2] ^ gMatch[3]) ^ 1;
+    s32 side = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1;
     pad = PadManager_GetRemote(Engine_GetPad(), side);
     s32 changed;
     u32 off;
@@ -2648,7 +2649,7 @@ extern "C" void Input_DecodeFieldingRemote(void *arg0) {
             }
         }
     }
-    *(u32 *)(gField + 0x294) = buttons;
+    ((FieldPlay *)gField)->buttons = buttons;
 }
 #pragma cplusplus reset
 
@@ -2659,10 +2660,10 @@ void Input_DecodeFieldingNunchuk(void *__restrict arg0)
 {
     u32 f;
 
-    if (gMatch[0x6C5] != 0) {
+    if (((MatchState *)gMatch)->unk6C5 != 0) {
         return;
     }
-    if (gMatch[0x6CE] == 1 || (gMatch[0x6CE] == 2 && gField[0x3202] == 0)) {
+    if (((MatchState *)gMatch)->unk6CE == 1 || (((MatchState *)gMatch)->unk6CE == 2 && ((FieldPlay *)gField)->thrown == 0)) {
         return;
     }
     f = 0;
@@ -2684,7 +2685,7 @@ void Input_DecodeFieldingNunchuk(void *__restrict arg0)
     if (((u32 *)arg0)[1] & 0x14) {
         f |= 0x20002;
     }
-    if (gMatch[0x6C1] == 0) {
+    if (((MatchState *)gMatch)->unk6C1 == 0) {
         if (((u32 *)arg0)[1] & 0x100) {
             f |= 4;
         } else if (((u32 *)arg0)[1] & 0x40) {
@@ -2720,9 +2721,9 @@ void Input_DecodeFieldingNunchuk(void *__restrict arg0)
     if (((u32 *)arg0)[1] & 0x3C1) {
         f |= 0x40000000;
     }
-    *(u32 *)(gField + 0x294) = f;
-    *(s16 *)(gField + 0x290) = *(s16 *)((u8 *)arg0 + 0xC);
-    *(s16 *)(gField + 0x292) = *(s16 *)((u8 *)arg0 + 0xE);
+    ((FieldPlay *)gField)->buttons = f;
+    ((FieldPlay *)gField)->stickX = *(s16 *)((u8 *)arg0 + 0xC);
+    ((FieldPlay *)gField)->stickY = *(s16 *)((u8 *)arg0 + 0xE);
 }
 #pragma dont_inline reset
 

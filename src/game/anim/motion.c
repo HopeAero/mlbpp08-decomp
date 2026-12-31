@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "pair.h"
 #include "game/match/announcer.h"
@@ -109,7 +111,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
             return i;
         }
     }
-    return *(s8 *)(gField + 0x2462) <= 0 ? 3 : -1;
+    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 
@@ -957,7 +959,7 @@ extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
     gField[i * 0x150 + 0xEC1] = 2;
-    if (gMatch[0x18] != 0) {
+    if (((MatchState *)gMatch)->leftBatter != 0) {
         *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
         *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
     } else {
@@ -978,11 +980,11 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     u32 j;
     u8 best;
     f32 d;
-    *(f32 *)(gField + 0x34) = 99999.0f;
+    ((FieldPlay *)gField)->nearGap = 99999.0f;
     for (j = 0; j < 9; j++) {
         d = Math_GetDistance(*(f32 *)(gField + (u8)j * 0x150 + 0x2C8), *(f32 *)(gField + (u8)j * 0x150 + 0x2CC), x, y);
-        if (d < *(f32 *)(gField + 0x34)) {
-            *(f32 *)(gField + 0x34) = d;
+        if (d < ((FieldPlay *)gField)->nearGap) {
+            ((FieldPlay *)gField)->nearGap = d;
             best = j + 1;
         }
     }
@@ -1083,7 +1085,7 @@ void Motion_UpdateWallJumpLand(void) {
             if (Play_GetScene() == 0) return;
             if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
             FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x24a, 0, 2);
-        } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+        } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
             if (Play_GetScene() == 0) return;
             if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
             FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x248, 0, 2);
@@ -1178,7 +1180,7 @@ static void playPitch_3C83A0(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x1db, 0, 2);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x1d9, 0, 2);
@@ -4435,7 +4437,7 @@ void fn_1_3C78D4(void) {
 /* The fielder crashes into the wall on the run and falls. */
 void Motion_UpdateRunIntoWall(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    if (*(u16 *)(gField + 2) != 0) {
+    if (((FieldPlay *)gField)->time != 0) {
         if (gField[0x3258] == 0) {
             if (Play_GetScene() == 0) return;
             if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
@@ -5070,7 +5072,7 @@ void Motion_UpdateDiveAhead(void) {
         Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] + 0x250, 0, 0, 2, 1.0f);
     } else {
         if (*(float *)(gField + *(int *)(gField + 0x3254) * 0x150 + 0x2dc) > 0.0f) return;
-        if (*(unsigned short *)(gField + *(int *)(gField + 0x3254) * 0x150 + 0x3bc) > 0x96 && gField[0x22] != 0 && gField[0x3208] == *(int *)(gField + 0x3254) + 1) {
+        if (*(unsigned short *)(gField + *(int *)(gField + 0x3254) * 0x150 + 0x3bc) > 0x96 && ((FieldPlay *)gField)->unk22 != 0 && ((FieldPlay *)gField)->holder == *(int *)(gField + 0x3254) + 1) {
             if (Play_GetScene() == 0) return;
             if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
             FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 2, 0, 2);
@@ -5625,7 +5627,7 @@ void Motion_UpdateBackTurnedJumpLand(void) {
             if (Play_GetScene() == 0) return;
             if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
             FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x233, 0, 2);
-        } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+        } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
             if (Play_GetScene() == 0) return;
             if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
             FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x231, 0, 2);
@@ -5684,7 +5686,7 @@ void Motion_UpdateBackTurnedJumpArmSideLand(void) {
             if (Play_GetScene() == 0) return;
             if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
             FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x233, 0, 2);
-        } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+        } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
             if (Play_GetScene() == 0) return;
             if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
             FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x231, 0, 2);
@@ -5949,7 +5951,7 @@ void Motion_UpdateGreatWallLeapFall(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] + 0x250, 0, 0, 2, 1.0f);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x251, 0, 2);
@@ -5975,7 +5977,7 @@ void Motion_UpdateGreatWallLeapGloveSideFall(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] + 0x250, 0, 0, 2, 1.0f);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x251, 0, 2);
@@ -6001,7 +6003,7 @@ void Motion_UpdateGreatWallLeapArmSideFall(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] + 0x250, 0, 0, 2, 1.0f);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x251, 0, 2);
@@ -6043,7 +6045,7 @@ void Motion_UpdateWallLeapFall(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] + 0x250, 0, 0, 2, 1.0f);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x251, 0, 2);
@@ -6069,7 +6071,7 @@ void Motion_UpdateWallLeapGloveSideFall(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] + 0x250, 0, 0, 2, 1.0f);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x251, 0, 2);
@@ -6095,7 +6097,7 @@ void Motion_UpdateWallLeapArmSideFall(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         Anim_Advance((unsigned char *)((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] + 0x250, 0, 0, 2, 1.0f);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x251, 0, 2);
@@ -7034,7 +7036,7 @@ void Motion_UpdatePitcherLowCatchBehind(void) {
     if (Bases_HasRunnerInPlay() == 0) {
         v = 0x2F6;
     } else {
-        v = (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) ? 0x2F4 : 0x2F5;
+        v = (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) ? 0x2F4 : 0x2F5;
     }
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
@@ -7081,7 +7083,7 @@ void Motion_UpdatePitcherFallingCatch(void) {
     if (Bases_HasRunnerInPlay() == 0) {
         v = 0x2fb;
     } else {
-        v = (*(unsigned int *)(gField + 0x3254) + 1 == gField[0x3208]) ? 0x2f9 : 0x2fa;
+        v = (*(unsigned int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) ? 0x2f9 : 0x2fa;
     }
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
@@ -7314,7 +7316,7 @@ void Motion_UpdateRelayCatch(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x316, 0, 2);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x314, 0, 2);
@@ -7339,7 +7341,7 @@ void Motion_UpdateRelayHighCatch(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x316, 0, 2);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x314, 0, 2);
@@ -7365,7 +7367,7 @@ void Motion_UpdateRelayLowCatch(void) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x316, 0, 2);
-    } else if (*(int *)(gField + 0x3254) + 1 == gField[0x3208]) {
+    } else if (*(int *)(gField + 0x3254) + 1 == ((FieldPlay *)gField)->holder) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
         FieldModel_StartMotion(((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)], 0x314, 0, 2);

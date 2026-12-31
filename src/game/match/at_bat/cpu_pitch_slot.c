@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "engine/gfx/random.h"
@@ -48,7 +49,7 @@ extern u32 Player_GetPitchType(void *, u8);
 
 /* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = gMatch[0x19] != 0;
+    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -115,7 +116,7 @@ void CpuPitch_BalanceFastballs(void) {
     u32 away;
     u32 k;
     u8 *obj;
-    obj = *(u8 **)(gMatch + 0x19FA0);
+    obj = ((MatchState *)gMatch)->fielder[0].who;
     type = gMatch[0x6CF];
     home = 0;
     away = 0;

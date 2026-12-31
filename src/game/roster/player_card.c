@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
 #include "game/roster/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -2030,28 +2031,28 @@ extern "C" void Player_SetMainPosition(void *arg0, u32 arg1) {
     if (arg1 > 10) {
         arg1 = 10;
     }
-    *(u8 *)((u8 *)arg0 + 0x62) = arg1;
+    ((Player *)arg0)->mainPosition = arg1;
 }
 
 /* Sets the home runs a player hit last season. */
 extern "C" void Player_SetHomeRuns(void *arg0, u16 arg1) {
     if (arg1 == 0x3FF) {
-        *(u16 *)((u8 *)arg0 + 0x9C) = 0x3FF;
+        ((Player *)arg0)->homeRuns = 0x3FF;
     } else if (arg1 <= 0x3E7) {
-        *(u16 *)((u8 *)arg0 + 0x9C) = arg1;
+        ((Player *)arg0)->homeRuns = arg1;
     } else {
-        *(u16 *)((u8 *)arg0 + 0x9C) = 0x3E7;
+        ((Player *)arg0)->homeRuns = 0x3E7;
     }
 }
 
 /* Sets the runs a player batted in last season. */
 extern "C" void Player_SetRunsBattedIn(void *arg0, u16 arg1) {
     if (arg1 == 0x3FF) {
-        *(u16 *)((u8 *)arg0 + 0x9A) = 0x3FF;
+        ((Player *)arg0)->runsBattedIn = 0x3FF;
     } else if (arg1 <= 0x3E7) {
-        *(u16 *)((u8 *)arg0 + 0x9A) = arg1;
+        ((Player *)arg0)->runsBattedIn = arg1;
     } else {
-        *(u16 *)((u8 *)arg0 + 0x9A) = 0x3E7;
+        ((Player *)arg0)->runsBattedIn = 0x3E7;
     }
 }
 
@@ -2060,12 +2061,12 @@ extern "C" void Player_SetTrajectory(void *arg0, u32 arg1) {
     if (arg1 > 3) {
         arg1 = 3;
     }
-    *(u8 *)((u8 *)arg0 + 0x71) = arg1;
+    ((Player *)arg0)->trajectory = arg1;
 }
 
 /* Sets the number on a player's back and how many digits it is written with. */
 extern "C" void Player_SetUniformNumber(void *arg0, u16 arg1) {
-    *(u16 *)((u8 *)arg0 + 0x52) = arg1;
+    ((Player *)arg0)->uniformNumber = arg1;
 }
 
 /* Sets which hand a player throws with. */
@@ -2073,7 +2074,7 @@ extern "C" void Player_SetThrowingHand(void *arg0, u32 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
-    *(u8 *)((u8 *)arg0 + 0x6F) = arg1;
+    ((Player *)arg0)->throwingHand = arg1;
 }
 
 /* Sets which side a player bats from: right, left or both. */
@@ -2081,7 +2082,7 @@ extern "C" void Player_SetBattingSide(void *arg0, u32 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
-    *(u8 *)((u8 *)arg0 + 0x70) = arg1;
+    ((Player *)arg0)->battingSide = arg1;
 }
 
 /* Sets a player's pitching form. */
@@ -2089,7 +2090,7 @@ extern "C" void Player_SetPitchingForm(void *arg0, u32 arg1) {
     if (arg1 > 0x7E) {
         arg1 = 0x7E;
     }
-    *(u16 *)((u8 *)arg0 + 0x5E) = arg1;
+    ((Player *)arg0)->pitchingForm = arg1;
 }
 
 /* Sets a player's batting stance. */
@@ -2097,7 +2098,7 @@ extern "C" void Player_SetBattingForm(void *arg0, u32 arg1) {
     if (arg1 > 0x74) {
         arg1 = 0x74;
     }
-    *(u16 *)((u8 *)arg0 + 0x5C) = arg1;
+    ((Player *)arg0)->battingForm = arg1;
 }
 
 #pragma cplusplus reset
@@ -2110,12 +2111,12 @@ void Player_SetSampleContact(void *arg0, u32 arg1) {
     if (arg1 > 7) {
         arg1 = 7;
     }
-    *(u8 *)((u8 *)arg0 + 0x72) = arg1 << 1;
+    ((Player *)arg0)->contact = arg1 << 1;
 }
 
 /* Sets a player's power, 0 to 255. */
 void Player_SetPower(void *arg0, u8 arg1) {
-    *(u8 *)((u8 *)arg0 + 0x73) = arg1;
+    ((Player *)arg0)->power = arg1;
 }
 
 /* Sets a player's running speed, 1 to 15. */
@@ -2126,7 +2127,7 @@ void Player_SetRunSpeed(void *arg0, u32 arg1) {
     if (arg1 > 15) {
         arg1 = 15;
     }
-    *(u8 *)((u8 *)arg0 + 0x74) = arg1;
+    ((Player *)arg0)->runSpeed = arg1;
 }
 
 /* Sets a player's arm strength, 1 to 15. */
@@ -2137,7 +2138,7 @@ void Player_SetArmStrength(void *arg0, u32 arg1) {
     if (arg1 > 15) {
         arg1 = 15;
     }
-    *(u8 *)((u8 *)arg0 + 0x75) = arg1;
+    ((Player *)arg0)->armStrength = arg1;
 }
 
 /* Sets a player's fielding, 1 to 15. */
@@ -2148,7 +2149,7 @@ void Player_SetFielding(void *arg0, u32 arg1) {
     if (arg1 > 15) {
         arg1 = 15;
     }
-    *(u8 *)((u8 *)arg0 + 0x76) = arg1;
+    ((Player *)arg0)->fielding = arg1;
 }
 
 /* Sets how well a player handles a position, 0 to 7. */
@@ -2203,7 +2204,7 @@ void Player_SetZoneUpAway(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xcf] = arg1;
+    ((Player *)arg0)->hotZones[2] = arg1;
 }
 
 /* Sets how well a batter hits high and inside pitches: bad, normal or good. */
@@ -2214,12 +2215,12 @@ void Player_SetZoneUpIn(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xcd] = arg1;
+    ((Player *)arg0)->hotZones[0] = arg1;
 }
 
 /* Tells which side a player bats from: right, left or both. */
 u8 Player_GetBattingSide(u8 *arg0) {
-    return arg0[0x70];
+    return ((Player *)arg0)->battingSide;
 }
 
 /* Sets how well a batter hits high pitches over the middle. */
@@ -2230,7 +2231,7 @@ void Player_SetZoneUp(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xce] = arg1;
+    ((Player *)arg0)->hotZones[1] = arg1;
 }
 
 #pragma dont_inline on
@@ -2275,7 +2276,7 @@ void Player_SetZoneAway(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xd2] = arg1;
+    ((Player *)arg0)->hotZones[5] = arg1;
 }
 
 /* Sets how well a batter hits inside pitches at middle height. */
@@ -2286,7 +2287,7 @@ void Player_SetZoneIn(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xd0] = arg1;
+    ((Player *)arg0)->hotZones[3] = arg1;
 }
 
 /* Sets how well a batter hits pitches down the middle. */
@@ -2297,7 +2298,7 @@ void Player_SetZoneMiddle(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xd1] = arg1;
+    ((Player *)arg0)->hotZones[4] = arg1;
 }
 
 void Player_SetZoneIn(u8 *arg0, s32 arg1);
@@ -2343,7 +2344,7 @@ void Player_SetZoneDownAway(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xd5] = arg1;
+    ((Player *)arg0)->hotZones[8] = arg1;
 }
 
 /* Sets how well a batter hits low and inside pitches. */
@@ -2354,7 +2355,7 @@ void Player_SetZoneDownIn(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xd3] = arg1;
+    ((Player *)arg0)->hotZones[6] = arg1;
 }
 
 /* Sets how well a batter hits low pitches over the middle. */
@@ -2365,7 +2366,7 @@ void Player_SetZoneDown(u8 *arg0, s32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
-    arg0[0xd4] = arg1;
+    ((Player *)arg0)->hotZones[7] = arg1;
 }
 
 void Player_SetZoneDownIn(u8 *arg0, s32 arg1);
@@ -3004,7 +3005,7 @@ extern "C" void PlayerCard_DrawPitching(S3884 *self) {
 
 /* Tells a pitcher's earned run average of last season. */
 u32 Player_GetEarnedRunAverage(u8 *arg0) {
-    u32 v = *(u16 *)(arg0 + 0xA0);
+    u32 v = ((Player *)arg0)->earnedRunAverage;
     if (v > 0x3FFF) {
         return 0x3FFE;
     }
@@ -3013,17 +3014,17 @@ u32 Player_GetEarnedRunAverage(u8 *arg0) {
 
 /* Tells how fast a pitcher throws, in km/h. */
 u8 Player_GetPitchSpeed(u8 *arg0) {
-    return arg0[0x90];
+    return ((Player *)arg0)->pitchSpeed;
 }
 
 /* Tells a player's pitching form. */
 u16 Player_GetPitchingForm(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x5E);
+    return ((Player *)arg0)->pitchingForm;
 }
 
 /* Tells which hand a player throws with. */
 u8 Player_GetThrowingHand(u8 *arg0) {
-    return arg0[0x6F];
+    return ((Player *)arg0)->throwingHand;
 }
 
 /* Tells how well a pitcher does as a starter, a reliever or a closer. */
@@ -3096,17 +3097,17 @@ u8 Player_GetProYears(void *);
 u8 Player_IsRookie(void *);
 /* Tells how high a batter tends to hit the ball. */
 u8 Player_GetTrajectory(u8 *arg0) {
-    return arg0[0x71];
+    return ((Player *)arg0)->trajectory;
 }
 
 /* Tells a player's batting average of last season, in thousandths. */
 u16 Player_GetBattingAverage(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x9E);
+    return ((Player *)arg0)->battingAverage;
 }
 
 /* Tells how many home runs a player hit last season. */
 u32 Player_GetHomeRuns(u8 *arg0) {
-    u32 v = *(u16 *)(arg0 + 0x9C);
+    u32 v = ((Player *)arg0)->homeRuns;
     if (v == 0x3FF) {
         return 0x3FF;
     }
@@ -3118,7 +3119,7 @@ u32 Player_GetHomeRuns(u8 *arg0) {
 
 /* Tells how many runs a player batted in last season. */
 u32 Player_GetRunsBattedIn(u8 *arg0) {
-    u32 v = *(u16 *)(arg0 + 0x9A);
+    u32 v = ((Player *)arg0)->runsBattedIn;
     if (v == 0x3FF) {
         return 0x3FF;
     }
@@ -3383,12 +3384,12 @@ void PlayerCard_SetPlayerWithContract(u8 *arg0, void *arg1, u32 arg2, u32 arg3, 
 #pragma dont_inline on
 /* Tells how many years a player has been a professional. */
 u8 Player_GetProYears(void *arg0) {
-    return ((u8 *)arg0)[0x99];
+    return ((Player *)arg0)->proYears;
 }
 
 /* Tells whether a player is a rookie. */
 u8 Player_IsRookie(void *arg0) {
-    return (((u8 *)arg0)[0x94] >> 3) & 1;
+    return (((Player *)arg0)->isRookie >> 3) & 1;
 }
 #pragma dont_inline reset
 

@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "pair.h"
@@ -114,7 +115,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
             return i;
         }
     }
-    return *(s8 *)(gField + 0x2462) <= 0 ? 3 : -1;
+    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 
@@ -961,7 +962,7 @@ extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
     gField[i * 0x150 + 0xEC1] = 2;
-    if (gMatch[0x18] != 0) {
+    if (((MatchState *)gMatch)->leftBatter != 0) {
         *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
         *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
     } else {
@@ -983,11 +984,11 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     u32 j;
     u8 best;
     f32 d;
-    *(f32 *)(gField + 0x34) = 99999.0f;
+    ((FieldPlay *)gField)->nearGap = 99999.0f;
     for (j = 0; j < 9; j++) {
         d = Math_GetDistance(*(f32 *)(gField + (u8)j * 0x150 + 0x2C8), *(f32 *)(gField + (u8)j * 0x150 + 0x2CC), x, y);
-        if (d < *(f32 *)(gField + 0x34)) {
-            *(f32 *)(gField + 0x34) = d;
+        if (d < ((FieldPlay *)gField)->nearGap) {
+            ((FieldPlay *)gField)->nearGap = d;
             best = j + 1;
         }
     }
@@ -1176,10 +1177,10 @@ f32 Fielder_CalcMarginToPath(u32 i) {
 s32 Defense_PickOutfielder(void) {
     V3B820C a, b, d, v, z, o;
     f32 best;
-    Set3B820C(&a, *(f32 *)(gMatch + 0xB0), 0.0f, *(f32 *)(gMatch + 0xB4), 1.0f);
-    Set3B820C(&b, *(f32 *)(gMatch + 0x36C), 0.0f, *(f32 *)(gMatch + 0x370), 1.0f);
+    Set3B820C(&a, ((MatchState *)gMatch)->path[0].x, 0.0f, ((MatchState *)gMatch)->path[0].z, 1.0f);
+    Set3B820C(&b, ((MatchState *)gMatch)->fallX, 0.0f, ((MatchState *)gMatch)->fallZ, 1.0f);
     Vec_Subtract(&d, &b, &a);
-    Set3B820C(&v, *(f32 *)(gField + 0xBF8), 0.0f, *(f32 *)(gField + 0xBFC), 1.0f);
+    Set3B820C(&v, ((FieldPlay *)gField)->fielder[7].x, 0.0f, ((FieldPlay *)gField)->fielder[7].z, 1.0f);
     z.z = 0.0f; z.y = 0.0f; z.x = 0.0f; z.w = 1.0f;
     Line_FindNearestPoint(&z, &v, &a, &d);
     Vec_Subtract(&o, &v, &z);
@@ -1354,9 +1355,9 @@ s32 Defense_PickBallChaser(void) {
                 if (MATCH_3B7A7C->path[last].nearest == 5) {
                     first = 5;
                 }
-                if (gMatch[0x19F68] != 0xFF) {
+                if (((MatchState *)gMatch)->runner[2].player != 0xFF) {
                     line = 27;
-                } else if (gMatch[0x19F50] == 0xFF && *(u16 *)(gAtBat + 0x3768C) < 7) {
+                } else if (((MatchState *)gMatch)->runner[1].player == 0xFF && *(u16 *)(gAtBat + 0x3768C) < 7) {
                     line = 25;
                 }
                 if (ANGLE_3B8424 <= -line) {
@@ -1406,7 +1407,7 @@ s32 Defense_PickBallChaser(void) {
             }
         }
     }
-    if (first == 2 && second == 1 && gMatch[0x19F80] != 0xFF) {
+    if (first == 2 && second == 1 && ((MatchState *)gMatch)->runner[3].player != 0xFF) {
         between = 1;
         first = 1;
     }
@@ -1647,15 +1648,15 @@ void Defense_SetBallChaser(s32 who) {
 void Defense_PrepareForHit(void) {
     u32 i;
     for (i = 0; i < 31; i++) {
-        gMatch[i * 0x10 + 0xBC] = Near3B8F40(*(f32 *)(gMatch + i * 0x10 + 0xB0), *(f32 *)(gMatch + i * 0x10 + 0xB4));
+        gMatch[i * 0x10 + 0xBC] = Near3B8F40(((MatchState *)gMatch)->path[i].x, ((MatchState *)gMatch)->path[i].z);
     }
-    gField[0x38] = Near3B8F40(*(f32 *)(gMatch + 0x36C), *(f32 *)(gMatch + 0x370));
+    ((FieldPlay *)gField)->nearNumber = Near3B8F40(((MatchState *)gMatch)->fallX, ((MatchState *)gMatch)->fallZ);
     *(s32 *)(gField + 0x4C) = Defense_PickBallChaser();
 }
 
 /* Gives the nine fielders their orders for a batted ball. */
 void Defense_GiveHitOrders(void) {
-    void *p = *(void **)(gField + 0x4C);
+    void *p = ((FieldPlay *)gField)->orders;
     u8 i;
     for (i = 0; i < 9; i++) {
         Fielder_SetOrder(i, p);
@@ -1699,9 +1700,9 @@ void Defense_GiveBuntOrders(void) {
 /* In a play without a live ball, every fielder without a job goes to his place. */
 void Defense_GiveIdleOrders(void) {
     s32 i;
-    if (gField[0xD] == 0) {
-        *(f32 *)(gField + 0x34) = 0.0f;
-        gField[0x38] = gCurrentFielder[0xE];
+    if (((FieldPlay *)gField)->inningOver == 0) {
+        ((FieldPlay *)gField)->nearGap = 0.0f;
+        ((FieldPlay *)gField)->nearNumber = ((FieldFielder *)gCurrentFielder)->number;
         for (i = 0; i < 9; i++) {
             Fielder_ReturnToPosition(i);
         }
@@ -1714,7 +1715,7 @@ void Defense_GiveIdleOrders(void) {
 void Defense_GiveStealOrders(void) {
     u32 i;
     Defense_SetBallChaser(1);
-    if (gMatch[0x19F68] != 0xFF) {
+    if (((MatchState *)gMatch)->runner[2].player != 0xFF) {
         for (i = 0; i < 9; i++) {
             Fielder_SetOrder(i, s_popRunnerOn_3B7A7C);
         }
@@ -1775,7 +1776,7 @@ void Defense_GoToDugout(void) {
         pos = *(V3B9488 *)Ballpark_GetFieldingDugout(gStadium);
         *(f32 *)(gField + (u8)i * 0x150 + 0x2FC) = pos.x;
         *(f32 *)(gField + (u8)i * 0x150 + 0x300) = pos.y;
-        if (gField[0x1DB] == 0 || gField[0x3204] != gField[(u8)i * 0x150 + 0x2BE]) {
+        if (gField[0x1DB] == 0 || ((FieldPlay *)gField)->chosen != gField[(u8)i * 0x150 + 0x2BE]) {
             Reset3B9488(i);
         }
     }
@@ -1789,13 +1790,13 @@ void Defense_ResetAfterHomeRun(void) {
         gField[i * 0x150 + 0x2BC] = 9;
         gField[i * 0x150 + 0x2BD] = 0;
         gField[i * 0x150 + 0x2F1] = 1;
-        *(s8 *)(gField + i * 0x150 + 0x2F2) = -1;
-        *(s8 *)(gField + i * 0x150 + 0x2F3) = -1;
-        *(f32 *)(gField + i * 0x150 + 0x2FC) = lbl_1_data_126950[i][0];
-        *(f32 *)(gField + i * 0x150 + 0x300) = lbl_1_data_126950[i][1];
+        ((FieldPlay *)gField)->fielder[i].job = -1;
+        ((FieldPlay *)gField)->fielder[i].base = -1;
+        ((FieldPlay *)gField)->fielder[i].baseX = lbl_1_data_126950[i][0];
+        ((FieldPlay *)gField)->fielder[i].baseZ = lbl_1_data_126950[i][1];
     }
-    *(f32 *)(gField + 0x44C) = lbl_1_data_12D9B0;
-    *(f32 *)(gField + 0x450) = lbl_1_data_12D9B4;
+    ((FieldPlay *)gField)->fielder[1].baseX = lbl_1_data_12D9B0;
+    ((FieldPlay *)gField)->fielder[1].baseZ = lbl_1_data_12D9B4;
 }
 /* GUESS: the file's constants hold a 0.1 here that no remaining function reads; an unused helper of the original would leave it. */
 static f32 unused_3B9640(f32 value) {
@@ -1927,9 +1928,9 @@ void Fielder_SetOrder(u8 i, void *plan) {
 /* Once somebody has the ball, the fielders without a job go back to their places. */
 void Defense_ReleaseSpareFielders(void) {
     s32 i;
-    if (gField[0xD] == 0) {
-        *(f32 *)(gField + 0x34) = 0.0f;
-        gField[0x38] = gCurrentFielder[0xE];
+    if (((FieldPlay *)gField)->inningOver == 0) {
+        ((FieldPlay *)gField)->nearGap = 0.0f;
+        ((FieldPlay *)gField)->nearNumber = ((FieldFielder *)gCurrentFielder)->number;
         for (i = 0; i < 9; i++) {
             Fielder_ReturnToPosition(i);
         }

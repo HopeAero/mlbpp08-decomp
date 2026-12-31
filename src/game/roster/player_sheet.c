@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
 #include "game/roster/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -818,7 +819,7 @@ extern "C" void *PlayerSheet_Create(void *arg0, void *arg1) {
 
 /* Sets which team a player belongs to; his uniform comes from it. */
 void Player_SetRecordTeam(void *arg0, u8 arg1) {
-    *(u8 *)((u8 *)arg0 + 0x54) = arg1;
+    ((Player *)arg0)->recordTeam = arg1;
 }
 
 /* Sets how well a player avoids errors, 1 to 15. */
@@ -829,17 +830,17 @@ void Player_SetErrorResistance(void *arg0, u32 arg1) {
     if (arg1 > 15) {
         arg1 = 15;
     }
-    *(u8 *)((u8 *)arg0 + 0x77) = arg1;
+    ((Player *)arg0)->errorResistance = arg1;
 }
 
 /* Sets a player's batting average of last season, in thousandths. */
 void Player_SetBattingAverage(void *arg0, u32 arg1) {
     if (arg1 == 0x3FF) {
-        *(u16 *)((u8 *)arg0 + 0x9E) = 0x3FF;
+        ((Player *)arg0)->battingAverage = 0x3FF;
     } else if (arg1 <= 0x3E8) {
-        *(u16 *)((u8 *)arg0 + 0x9E) = arg1;
+        ((Player *)arg0)->battingAverage = arg1;
     } else {
-        *(u16 *)((u8 *)arg0 + 0x9E) = 0x3E8;
+        ((Player *)arg0)->battingAverage = 0x3E8;
     }
 }
 
@@ -851,7 +852,7 @@ void Player_SetContact(void *arg0, u32 arg1) {
     if (arg1 > 15) {
         arg1 = 15;
     }
-    *(u8 *)((u8 *)arg0 + 0x72) = arg1;
+    ((Player *)arg0)->contact = arg1;
 }
 
 /* Sets which bat a player uses. */
@@ -859,7 +860,7 @@ void Player_SetBatType(void *arg0, u32 arg1) {
     if (arg1 > 12) {
         arg1 = 12;
     }
-    *(u8 *)((u8 *)arg0 + 0x57) = arg1;
+    ((Player *)arg0)->batType = arg1;
 }
 
 /* Sets which glove a player uses. */
@@ -867,7 +868,7 @@ void Player_SetGloveColor(void *arg0, u32 arg1) {
     if (arg1 > 6) {
         arg1 = 6;
     }
-    *(u8 *)((u8 *)arg0 + 0x58) = arg1;
+    ((Player *)arg0)->gloveColor = arg1;
 }
 
 /* Sets the first wristband or accessory of a player. */
@@ -875,7 +876,7 @@ void Player_SetAccessory1(void *arg0, u32 arg1) {
     if (arg1 > 10) {
         arg1 = 10;
     }
-    *(u8 *)((u8 *)arg0 + 0x59) = arg1;
+    ((Player *)arg0)->accessory1 = arg1;
 }
 
 /* Sets the second wristband or accessory of a player. */
@@ -883,7 +884,7 @@ void Player_SetAccessory2(void *arg0, u32 arg1) {
     if (arg1 > 0xA) {
         arg1 = 0xA;
     }
-    *(u8 *)((u8 *)arg0 + 0x5A) = arg1;
+    ((Player *)arg0)->accessory2 = arg1;
 }
 
 /* Sets where a player comes from: the game's roster, Success, MLB Life. */
@@ -891,7 +892,7 @@ void Player_SetOrigin(void *arg0, u32 arg1) {
     if (arg1 > 9) {
         arg1 = 9;
     }
-    *(u8 *)((u8 *)arg0 + 0x51) = arg1;
+    ((Player *)arg0)->origin = arg1;
 }
 
 void fn_1_773C(void *arg0, u32 arg1) {
@@ -2235,30 +2236,30 @@ extern "C" void PlayerSheet_DrawBatting(Screen_6B98 *self) {
 #pragma cplusplus reset
 
 /* Tells a player's contact, 1 to 15. */
-u8 Player_GetContact(u8 *arg0) { return arg0[0x72]; }
+u8 Player_GetContact(u8 *arg0) { return ((Player *)arg0)->contact; }
 
 /* Tells a player's power, 0 to 255. */
-u8 Player_GetPower(u8 *arg0) { return arg0[0x73]; }
+u8 Player_GetPower(u8 *arg0) { return ((Player *)arg0)->power; }
 
 /* Tells a player's running speed, 1 to 15. */
-u8 Player_GetRunSpeed(u8 *arg0) { return arg0[0x74]; }
+u8 Player_GetRunSpeed(u8 *arg0) { return ((Player *)arg0)->runSpeed; }
 
 /* Tells a player's arm strength, 1 to 15. */
-u8 Player_GetArmStrength(u8 *arg0) { return arg0[0x75]; }
+u8 Player_GetArmStrength(u8 *arg0) { return ((Player *)arg0)->armStrength; }
 
 /* Tells a player's fielding, 1 to 15. */
 u8 Player_GetFielding(u8 *arg0) {
-    return arg0[0x76];
+    return ((Player *)arg0)->fielding;
 }
 
 /* Tells how well a player avoids errors, 1 to 15. */
 u8 Player_GetErrorResistance(u8 *arg0) {
-    return arg0[0x77];
+    return ((Player *)arg0)->errorResistance;
 }
 
 /* Tells a player's batting stance. */
 u16 Player_GetBattingForm(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x5C);
+    return ((Player *)arg0)->battingForm;
 }
 #pragma cplusplus on
 extern "C" s32 AbilityPlate_Show(s32, s32, s32, s32, s32);
@@ -2717,17 +2718,17 @@ extern "C" void PlayerSheet_DrawProfile(Screen_6B98 *self) {
 
 /* Tells the year a player was born. */
 u16 Player_GetBirthYear(u8 *arg0) {
-    return arg0[0x95] + 1900;
+    return ((Player *)arg0)->birthYear + 1900;
 }
 
 /* Tells the month a player was born. */
 u16 Player_GetBirthMonth(u8 *arg0) {
-    return arg0[0x96];
+    return ((Player *)arg0)->birthMonth;
 }
 
 /* Tells the day of the month a player was born. */
 u16 Player_GetBirthDay(u8 *arg0) {
-    return arg0[0x97];
+    return ((Player *)arg0)->birthDay;
 }
 
 /* Tells which recorded name the commentator uses for a player. */
@@ -2752,7 +2753,7 @@ u8 Player_GetAccessory2(void *arg0) {
 
 /* Tells the first wristband or accessory of a player. */
 u8 Player_GetAccessory1(u8 *arg0) {
-    return arg0[0x59];
+    return ((Player *)arg0)->accessory1;
 }
 
 #pragma dont_inline on
@@ -2772,10 +2773,10 @@ void PlayerSheet_ShowPlayer(u8 *arg0, u8 *arg1) {
 
 /* Tells whether there is a player in a place. */
 s32 Player_IsUsed(u8 *arg0) {
-    if (*(u16 *)arg0 == 0xFFFF) {
+    if (((Player *)arg0)->shortName[0] == 0xFFFF) {
         return 0;
     }
-    return arg0[0x51] != 0;
+    return ((Player *)arg0)->origin != 0;
 }
 
 /* Shows an unpacked player on the sheet with his years as a professional and with the team. */
@@ -3323,7 +3324,7 @@ extern "C" s32 PlayerSheet_GetOriginIcon(void *arg0) {
 
 /* Tells where a player comes from: the game's roster, Success, MLB Life. */
 u8 Player_GetOrigin(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x51);
+    return ((Player *)arg0)->origin;
 }
 
 u8 fn_1_ECBC(void *arg0) {

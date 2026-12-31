@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -169,7 +170,7 @@ extern "C" void *fn_1_7150A0(void *arg0) {
     StepState_Create(&self->step);
     self->frames = 0;
     self->blink = 0;
-    self->demo = gMatch[0x3D2] == 0;
+    self->demo = ((MatchState *)gMatch)->unk3D2 == 0;
     self->time = 0.0f;
     self->speed = 1.0f;
     Pane_Create(&self->noticeLayer);
@@ -190,7 +191,7 @@ extern "C" void *fn_1_7150A0(void *arg0) {
     fn_80061910(0x2187);
     Fade_SetColor(0, 0, 0);
     Fade_StartTo(1.0f);
-    gMatch[0x3D2] = 0;
+    ((MatchState *)gMatch)->unk3D2 = 0;
     if (Scene_GetPrevious(Scene_GetManager()) == 5) {
         self->withIntro = 0;
     } else {
@@ -502,12 +503,12 @@ void fn_1_715D44(u8 *arg0) {
     extern void DemoMatch_Setup(void *);
     if (Fade_IsRunning() == 0) {
         if (*(s32 *)(arg0 + 0x724) == 1) {
-            *(u8 *)(gMatch + 0x3d2) = 1;
+            ((MatchState *)gMatch)->unk3D2 = 1;
             *(s16 *)(gMatch + 0x3d0) = 0x2328;
             DemoMatch_Setup(arg0);
             Scene_RequestNoHistory(Scene_GetManager(), 0x19a);
         } else {
-            *(u8 *)(gMatch + 0x3d2) = 0;
+            ((MatchState *)gMatch)->unk3D2 = 0;
             Scene_RequestNoHistory(Scene_GetManager(), 3);
         }
         Screen_SetState(arg0, 8);

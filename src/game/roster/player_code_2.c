@@ -1,5 +1,6 @@
 /* Functions from 0x0007D8B0 to 0x00086460 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/roster/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -707,17 +708,17 @@ s32 Match_GetFramesPlayed(void) {
 
 /* Tells the inning of the match. */
 u8 Match_GetInning(void) {
-    return gMatch[0];
+    return ((MatchState *)gMatch)->inning;
 }
 
 /* Tells whether it is the top or the bottom of the inning. */
 u8 Match_GetHalfInning(void) {
-    return gMatch[2];
+    return ((MatchState *)gMatch)->bottom;
 }
 
 /* Tells which side is at bat, 0 or 1. */
 u8 Match_GetBattingSide(void) {
-    return gMatch[3] ^ gMatch[2];
+    return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
 }
 
 u8 fn_1_7DAA8(void *arg0) {

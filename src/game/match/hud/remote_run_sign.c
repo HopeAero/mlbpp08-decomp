@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -554,7 +555,7 @@ extern "C" void RemoteRunSign_Build(void *arg0, s32 parent)
 {
     SB4458 *self = (SB4458 *)arg0;
     s32 i;
-    u8 first = gMatch[3] ^ gMatch[2];
+    u8 first = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
     for (i = 0; i < 2; i++) {
         s16 *p;
         Screen_AttachNode(&self->a[i], (void *)parent);

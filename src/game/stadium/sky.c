@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/stadium/types.h"
 #include "game/screen.h"
@@ -638,7 +639,7 @@ struct Vec4_70EB34 {
     Vec4_70EB34(const Vec4_70EB34 &o) { x = o.x; y = o.y; z = o.z; w = o.w; }
     Vec4_70EB34 &operator=(const Vec4_70EB34 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-static inline bool Busy70EB34(void) { if (Match_IsHomeRunMode() == 0 && gMatch[0x3D4] == 0) { s32 st = *(s32 *)(gMatch + 8); if (st != 0 && st != 1) return 1; } return 0; }
+static inline bool Busy70EB34(void) { if (Match_IsHomeRunMode() == 0 && ((MatchState *)gMatch)->unk3D4 == 0) { s32 st = ((MatchState *)gMatch)->unk8; if (st != 0 && st != 1) return 1; } return 0; }
 typedef Vec4_70EB34 AVec4_70EB34 __attribute__((aligned(16)));
 /* three colours of red, green and blue for each kind */
 extern "C" u8 gSkyGradientColours[];

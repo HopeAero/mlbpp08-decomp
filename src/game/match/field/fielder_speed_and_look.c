@@ -2575,9 +2575,9 @@ s32 Fielder_HasArrivedAtBase(u8 arg0, f32 x, f32 y) {
         dy = y - gBasePositions[arg0][1];
         dy = dy < 0.0f ? -dy : dy;
     } else {
-        dx = x - *(f32 *)(((u8 *)gCurrentFielder) + 0x4C);
+        dx = x - ((FieldFielder *)gCurrentFielder)->baseX;
         dx = dx < 0.0f ? -dx : dx;
-        dy = y - *(f32 *)(((u8 *)gCurrentFielder) + 0x50);
+        dy = y - ((FieldFielder *)gCurrentFielder)->baseZ;
         dy = dy < 0.0f ? -dy : dy;
     }
     if (dx + dy < 1.2f) {
@@ -2598,9 +2598,9 @@ s32 Fielder_IsStillOnBase(u8 arg0, f32 x, f32 y) {
         dy = y - gBasePositions[arg0][1];
         dy = dy < 0.0f ? -dy : dy;
     } else {
-        dx = x - *(f32 *)(((u8 *)gCurrentFielder) + 0x4C);
+        dx = x - ((FieldFielder *)gCurrentFielder)->baseX;
         dx = dx < 0.0f ? -dx : dx;
-        dy = y - *(f32 *)(((u8 *)gCurrentFielder) + 0x50);
+        dy = y - ((FieldFielder *)gCurrentFielder)->baseZ;
         dy = dy < 0.0f ? -dy : dy;
     }
     if (dx + dy < 1.2f) {
@@ -2621,9 +2621,9 @@ s32 Fielder_IsBesideBase(u8 arg0, f32 x, f32 y) {
         dy = y - gBasePositions[arg0][1];
         dy = dy < 0.0f ? -dy : dy;
     } else {
-        dx = x - *(f32 *)(((u8 *)gCurrentFielder) + 0x4C);
+        dx = x - ((FieldFielder *)gCurrentFielder)->baseX;
         dx = dx < 0.0f ? -dx : dx;
-        dy = y - *(f32 *)(((u8 *)gCurrentFielder) + 0x50);
+        dy = y - ((FieldFielder *)gCurrentFielder)->baseZ;
         dy = dy < 0.0f ? -dy : dy;
     }
     if (dx + dy < 1.5f) {
@@ -2693,7 +2693,7 @@ s32 Bases_IsNearStandingSpot(u8 idx, f32 x, f32 y) {
         px = gBaseStandingPoints[idx][0];
         py = gBaseStandingPoints[idx][1];
     } else {
-        if (((u8 *)gMatch)[0x18] != 0) {
+        if (((MatchState *)gMatch)->leftBatter != 0) {
             px = 1.2f;
         } else {
             px = -1.2f;
@@ -2724,7 +2724,7 @@ s32 Bases_IsAtStandingSpot(u8 idx, f32 x, f32 y) {
         px = gBaseStandingPoints[idx][0];
         py = gBaseStandingPoints[idx][1];
     } else {
-        if (((u8 *)gMatch)[0x18] != 0) {
+        if (((MatchState *)gMatch)->leftBatter != 0) {
             px = 1.2f;
         } else {
             px = -1.2f;
@@ -2778,7 +2778,7 @@ u8 Fielder_GetGoalTurn(s32 idx) {
 
 /* Tells whether the wall in front of a fielder is low, middling or high. */
 s32 Fielder_GetWallHeightClass(s32 idx) {
-    f32 v = *(f32 *)(((u8 *)gField) + idx * 0x150 + 0x3F0);
+    f32 v = ((FieldPlay *)gField)->fielder[idx].unk140;
     s32 r = 0;
     if (v < 1.5f) {
         r = 1;
@@ -2820,8 +2820,8 @@ s32 Play_IsFairSpot(f32 arg0, f32 arg1) {
 
 void fn_1_3FB1D8(void) {
     if (Match_IsHomeRunMode() == 0) {
-        if (!(*(u32 *)(((u8 *)gField) + 0x1D4) & 4)) {
-            *(u32 *)(((u8 *)gField) + 0x1D4) |= 4;
+        if (!(((FieldPlay *)gField)->unk1D4 & 4)) {
+            ((FieldPlay *)gField)->unk1D4 |= 4;
         }
     }
 }

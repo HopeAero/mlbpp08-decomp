@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -409,10 +411,10 @@ extern "C" void EdgeMarks_Update(EdgeMarks *marks) {
         name->show(0);
         name++;
     }
-    if ((*(u32 *)(gField + 0x1E0) & 1) == 0 || gField[0xD] != 0 || (s8)gField[9] != 0) {
+    if ((*(u32 *)(gField + 0x1E0) & 1) == 0 || ((FieldPlay *)gField)->inningOver != 0 || (s8)(u8)((FieldPlay *)gField)->overFence != 0) {
         return;
     }
-    fielder = gField[0x3204];
+    fielder = ((FieldPlay *)gField)->chosen;
     switch (fielder) {
     case 7:
         EdgeMarks_DrawLeftFielder(marks, 0);
@@ -437,7 +439,7 @@ extern "C" void EdgeMarks_Update(EdgeMarks *marks) {
         EdgeMarks_DrawLeftFielder(marks, 0);
         EdgeMarks_DrawCenterFielder(marks, 1);
         EdgeMarks_DrawRightFielder(marks, 2);
-        other = gField[0x3204];
+        other = ((FieldPlay *)gField)->chosen;
         if (other != 0 && other <= 9) {
             blinkArrow(marks, 3, other);
         }
@@ -482,14 +484,14 @@ void EdgeMarks_Build(void *self_, void *arg1) {
     Pane_SetPosXY(self->x7B0, pos[0], pos[1]);
     self->x8B0 = (void *)((s32 (*)(s32, s32))PlayerPlate_New)((s32)(self->x7B0), (s32)(1));
     Pane_SetRoot(self->x8B0, 0);
-    set9DE48(self->x8B0, *(void **)(gMatch + 0x19FA0));
+    set9DE48(self->x8B0, (void *)((MatchState *)gMatch)->fielder[0].who);
     pos = Layout_GetPlace(0x78, 0x40041D60);
     Pane_SetPosXY(self->x8B0, pos[0], pos[1]);
     self->x8B4 = (void *)PositionBadge_New(self->x7B0);
     Pane_SetRoot(self->x8B4, 0);
     pos = Layout_GetPlace(0x78, 0x40041D64);
     Pane_SetPosXY(self->x8B4, pos[0], pos[1]);
-    ((void (*)(void *, s32))PositionBadge_SetPosition)(self->x8B4, (*(u8 **)(gMatch + 0x19FA0))[0x62]);
+    ((void (*)(void *, s32))PositionBadge_SetPosition)(self->x8B4, (((MatchState *)gMatch)->fielder[0].who)[0x62]);
 }
 #pragma dont_inline reset
 #pragma inline_depth(smart)
@@ -554,7 +556,7 @@ extern "C" void EdgeMarks_Project(EdgePoint *at, EdgeMarks *marks, f32 x, f32 y)
 extern "C" void EdgeMarks_DrawLeftFielder(EdgeMarks *marks, s32 i) {
     __attribute__((aligned(16))) EdgePoint at;
 
-    EdgeMarks_Project(&at, marks, 10.26739f * *(f32 *)(gField + 0xAA8), 10.26739f * *(f32 *)(gField + 0xAAC));
+    EdgeMarks_Project(&at, marks, 10.26739f * ((FieldPlay *)gField)->fielder[6].x, 10.26739f * ((FieldPlay *)gField)->fielder[6].z);
     if (marks->offScreen != 0) {
         marks->arrow[i].show(1);
         Picture_Load(&marks->arrow[i], 0x78, edgeArrows[marks->side]);
@@ -576,7 +578,7 @@ extern "C" void EdgeMarks_DrawLeftFielder(EdgeMarks *marks, s32 i) {
 extern "C" void EdgeMarks_DrawCenterFielder(EdgeMarks *marks, s32 i) {
     __attribute__((aligned(16))) EdgePoint at;
 
-    EdgeMarks_Project(&at, marks, 10.26739f * *(f32 *)(gField + 0xBF8), 10.26739f * *(f32 *)(gField + 0xBFC));
+    EdgeMarks_Project(&at, marks, 10.26739f * ((FieldPlay *)gField)->fielder[7].x, 10.26739f * ((FieldPlay *)gField)->fielder[7].z);
     if (marks->offScreen != 0) {
         marks->arrow[i].show(1);
         Picture_Load(&marks->arrow[i], 0x78, edgeArrows[marks->side]);
@@ -598,7 +600,7 @@ extern "C" void EdgeMarks_DrawCenterFielder(EdgeMarks *marks, s32 i) {
 extern "C" void EdgeMarks_DrawRightFielder(EdgeMarks *marks, s32 i) {
     __attribute__((aligned(16))) EdgePoint at;
 
-    EdgeMarks_Project(&at, marks, 10.26739f * *(f32 *)(gField + 0xD48), 10.26739f * *(f32 *)(gField + 0xD4C));
+    EdgeMarks_Project(&at, marks, 10.26739f * ((FieldPlay *)gField)->fielder[8].x, 10.26739f * ((FieldPlay *)gField)->fielder[8].z);
     if (marks->offScreen != 0) {
         marks->arrow[i].show(1);
         Picture_Load(&marks->arrow[i], 0x78, edgeArrows[marks->side]);
@@ -686,12 +688,12 @@ extern "C" void EdgeMarks_HidePlayer(u8 *arg0) {
 /* Notes which team opens a menu of the pause: the one in the field or the one at bat. */
 void Match_SetMenuTeam(int arg0) {
     if (arg0 == 0) {
-        *(u16 *)(gGameState + 6) = gMatch[3] ^ gMatch[2];
+        *(u16 *)(gGameState + 6) = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
         gMatch[0x22] = *(u16 *)(gGameState + 6) + 1;
         gGameState[9] = *(u16 *)(gGameState + 6);
         return;
     }
-    *(u16 *)(gGameState + 6) = (gMatch[3] ^ gMatch[2]) ^ 1;
+    *(u16 *)(gGameState + 6) = (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1;
     gMatch[0x22] = *(u16 *)(gGameState + 6) + 1;
     gGameState[9] = *(u16 *)(gGameState + 6);
 }
@@ -924,8 +926,8 @@ c2:
             if (++*(s16 *)(self + 0xD5E) > *(s16 *)(self + 0xCE4)) *(s16 *)(self + 0xD5E) = 0;
             PitchHistory_ShowTurn(self, *(s16 *)(self + 0xD5E));
         }
-        Pane_SetX(self + 0x40, *(f32 *)(self + gMatch[0x18] * 4 + 0xB44));
-        Pane_SetY(self + 0x40, *(f32 *)(self + gMatch[0x18] * 4 + 0xB4C));
+        Pane_SetX(self + 0x40, *(f32 *)(self + ((MatchState *)gMatch)->leftBatter * 4 + 0xB44));
+        Pane_SetY(self + 0x40, *(f32 *)(self + ((MatchState *)gMatch)->leftBatter * 4 + 0xB4C));
         PitchHistory_RefreshZones(self);
         if ((gMatch[0x22] == 1 && (gGameState[0xE] == 2 || gMatch[0x4E] != 0)) ||
             (gMatch[0x22] == 2 && (gGameState[0xE] != 1 || gMatch[0x4E] != 0)) || gMatch[0x22] == 0) {
