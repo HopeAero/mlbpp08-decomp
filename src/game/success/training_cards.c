@@ -316,6 +316,9 @@ typedef struct {
     u8 x27C;
     u8 x27D;
 } Scene_227468;
+
+void* TrainingCards_Get(void) { return lbl_1_bss_BA30[0]; }
+
 void *TrainingCards_Create(void *self, void *parent, void *settings) {
     s32 i;
     UpdateTask_Create(self);
@@ -388,8 +391,6 @@ void *TrainingCards_Create(void *self, void *parent, void *settings) {
     Sound_Post(0x40D);
     return self;
 }
-
-void* TrainingCards_Get(void) { return lbl_1_bss_BA30[0]; }
 
 void *TrainingCards_Create(void *, void *, void *);
 #pragma dont_inline on

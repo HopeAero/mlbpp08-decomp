@@ -2078,6 +2078,12 @@ static inline Model_52C8A4 *newExtra_5305A0(void) {
     if (p != 0) p = FieldCoachModel_Create(p);
     return (Model_52C8A4 *)p;
 }
+
+#pragma cplusplus reset
+
+int fn_1_530598(int* arg0) { return arg0[1]; }
+
+#pragma cplusplus on
 /* builds the men and the props of the second part, after the hit */
 extern "C" void Replay_BuildHitModels(void *arg0) {
     Replay_52C8A4 *self = (Replay_52C8A4 *)arg0;
@@ -2192,8 +2198,6 @@ extern "C" void Replay_BuildHitModels(void *arg0) {
     }
 }
 #pragma cplusplus reset
-
-int fn_1_530598(int* arg0) { return arg0[1]; }
 
 s32 fn_1_530B00(u8 *arg0, s32 arg1) {
     return ((s32 *)(arg0 + 0x2D4))[arg1];

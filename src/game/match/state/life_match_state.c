@@ -1931,6 +1931,14 @@ void LifeMatchState_NextStep(void *arg0);
 typedef struct { f32 x; f32 y; } V306014;
 V306014 Ballpark_GetDugoutSpot();
 #pragma opt_optimizecontrolflow off
+
+#pragma opt_optimizecontrolflow reset
+
+extern void* lbl_1_bss_259B8[];
+/* Gives the celebration of a title. */
+void* Celebration_Get(void) { return lbl_1_bss_259B8[0]; }
+
+#pragma opt_optimizecontrolflow off
 /* Tells the celebration who won, which title and which year, and starts it (MLB Life). */
 void LifeMatchState_StartCelebration(u8 *self) {
     s32 kind;
@@ -1989,10 +1997,6 @@ done:
     LifeMatchState_NextStep(self + 0x3AAC);
 }
 #pragma opt_optimizecontrolflow reset
-
-extern void* lbl_1_bss_259B8[];
-/* Gives the celebration of a title. */
-void* Celebration_Get(void) { return lbl_1_bss_259B8[0]; }
 
 void fn_1_306200(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x1A14) = arg1;

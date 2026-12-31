@@ -664,131 +664,11 @@ void LifeContactPanel_ShowTab(u8 *arg0) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 typedef struct { u8 pad[0x6C]; } E484F3C;
-/* Shares the contacts among the tabs by the kind of person, with one tab for everybody. */
-void LifeContactPanel_SortContacts(u8 *self) {
-    void LifeContactTabList_Add(void *arg0, void *arg1);
-    int LifeContactGroup_GetCount(int *arg0);
-    void *LifeContactGroup_Add(void *arg0, void *arg1);
-    s32 LifeContact_GetKind(void *);
-    s32 count;
-    s32 i;
-    u32 k;
-    s32 j;
-    void *e;
-    u32 key;
-    s32 v;
-    count = LifeContactBook_GetCount(LifeContactBook_Get());
-    for (i = 0; (u8)i < count; i++) {
-        e = LifeContactBook_GetAt(LifeContactBook_Get(), (u8)i);
-        if (((s32 (*)(void *))LifeContact_GetKind)(e) == 1) {
-            ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x22A4, &e);
-        } else if (((s32 (*)(void *))LifeContact_GetKind)(e) == 2) {
-            switch ((u8)((s32 (*)(void *))fn_1_46E358)(e)) {
-            case 4:
-                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x23C4, &e);
-                break;
-            case 5:
-                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x24E4, &e);
-                break;
-            case 2:
-                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x2604, &e);
-                break;
-            case 3:
-                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x2724, &e);
-                break;
-            case 1:
-                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x2844, &e);
-                break;
-            }
-        }
-        ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x2964, &e);
-    }
-    for (k = 0, j = 0; k < 7; k++) {
-        i = ((s32 (*)(void *))LifeContactGroup_GetCount)(self + (u8)k * 0x120 + 0x22A4);
-        if (i != 0) {
-            u8 *p;
-            key = (u8)k;
-            LifeContactTabList_Add(self + 0x2A84, &key);
-            count = i - 3;
-            if (((LifeContactPanel *)self)->unk2BA8 == 1) count = i;
-            ((s32 (*)())ListCursor_InitLine)(p = (u8 *)&((E484F3C *)(self + 0x1E6C))[(u8)j], count > 0 ? count : 1, 0, 0);
-            v = 4;
-            if (count < 4) v = count;
-            ((void (*)(void *, s32, s32))ListCursor_SetVisibleRows)(p, ((LifeContactPanel *)self)->unk2BA8 == 1 ? v : 1, v);
-            ((void (*)(void *, s32))ListCursor_SetScrollByLine)(p, 1);
-            j++;
-        }
-    }
-    ((LifeContactPanel *)self)->unk2BD6 = 1;
-}
+
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-/* Puts in a row the 3D character of a player, a manager or a coach. */
-void LifeContactPanel_ShowFace(u8 *self, void *obj, s32 idx) {
-    s32 LifeContact_GetKind(void *);
-    void *Player_Destroy(void *, s32);
-    s32 Roster_IsPlayerInMajors(void *);
-    void *Player_GetTeam(void *);
-    void Player_SetSkinColor(void *, u32);
-    void Player_SetRecordTeam(void *, u8);
-    void Player_Unpack(void *, void *);
-    void *Player_Create(void *);
-    u8 tmp[0xE0];
-    s32 kind;
-    void *o;
-    u32 who;
-    s32 msg;
-    s32 ok;
-    s32 pos;
-    s32 sub;
-    ((void (*)(void *))Player_Create)(tmp);
-    who = 0;
-    msg = -1;
-    pos = 0;
-    sub = -1;
-    o = CharacterViews_GetView(((LifeContactPanel *)self)->characterViews, idx);
-    kind = ((s32 (*)())LifeContact_GetKind)(obj);
-    if (kind == 1) {
-        msg = 0x23;
-        who = ((s32 (*)())LifeContact_GetId)(obj);
-        ok = 1;
-    } else {
-        pos = ((s32 (*)())LifeContact_GetPersonId)(obj);
-        if (pos == 0xC || pos == 0xE) {
-            msg = 0x25;
-            who = ((s32 (*)())Life_GetPlayerId)();
-            sub = (pos == 0xC) ? 0 : 2;
-            ok = 1;
-        } else if (pos == 0xD || pos == 0xF) {
-            msg = 0x27;
-            who = ((s32 (*)())Life_GetPlayerId)();
-            ok = 1;
-            sub = 3;
-            if (pos == 0xD) sub = 1;
-        } else {
-            ok = 0;
-        }
-    }
-    if (ok) {
-        ((void (*)(void *, s32))Player_Unpack)(tmp, PlayerTable_GetById(who));
-        if ((u32)(pos - 0xE) <= 1) {
-            ((void (*)(void *, u8))Player_SetRecordTeam)(tmp, ((s32 (*)(void *))Player_GetRecordTeam)(tmp) + 0x5C);
-        }
-        {
-            u8 *tbl = ((u8 *(*)(void))LifeSeason_GetTeamState)();
-            if (sub >= 0) ((void (*)(void *, u8))Player_SetSkinColor)(tmp, tbl[sub * 4]);
-        }
-        if (kind == 1) {
-            if (((s32 (*)(s32))Player_GetTeam)((u16)((s32 (*)())LifeContact_GetId)(obj)) != 0x20 && ((s32 (*)(u16))Roster_IsPlayerInMajors)(((s32 (*)())LifeContact_GetId)(obj)) == 0) {
-                ((void (*)(void *, u8))Player_SetRecordTeam)(tmp, ((s32 (*)(void *))Player_GetRecordTeam)(tmp) + 0x5C);
-            }
-        }
-        ((void (*)(void *, s32, void *))CharacterView_SetPose)(o, msg, tmp);
-    }
-    CharacterView_SetVisible(o, ok);
-    ((void (*)(void *, s32))Player_Destroy)(tmp, -1);
-}
+
 #pragma use_lmw_stmw reset
 
 /* Tells how many people a group of contacts has. */
@@ -860,6 +740,66 @@ s32 *LifeContactGroup_GetAt(void *arg0, u32 arg1) {
     return LifeContactGroup_FindEntry(arg0, arg1);
 }
 
+#pragma dont_inline on
+/* Shares the contacts among the tabs by the kind of person, with one tab for everybody. */
+void LifeContactPanel_SortContacts(u8 *self) {
+    void LifeContactTabList_Add(void *arg0, void *arg1);
+    int LifeContactGroup_GetCount(int *arg0);
+    void *LifeContactGroup_Add(void *arg0, void *arg1);
+    s32 LifeContact_GetKind(void *);
+    s32 count;
+    s32 i;
+    u32 k;
+    s32 j;
+    void *e;
+    u32 key;
+    s32 v;
+    count = LifeContactBook_GetCount(LifeContactBook_Get());
+    for (i = 0; (u8)i < count; i++) {
+        e = LifeContactBook_GetAt(LifeContactBook_Get(), (u8)i);
+        if (((s32 (*)(void *))LifeContact_GetKind)(e) == 1) {
+            ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x22A4, &e);
+        } else if (((s32 (*)(void *))LifeContact_GetKind)(e) == 2) {
+            switch ((u8)((s32 (*)(void *))fn_1_46E358)(e)) {
+            case 4:
+                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x23C4, &e);
+                break;
+            case 5:
+                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x24E4, &e);
+                break;
+            case 2:
+                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x2604, &e);
+                break;
+            case 3:
+                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x2724, &e);
+                break;
+            case 1:
+                ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x2844, &e);
+                break;
+            }
+        }
+        ((void (*)(void *, void *))LifeContactGroup_Add)(self + 0x2964, &e);
+    }
+    for (k = 0, j = 0; k < 7; k++) {
+        i = ((s32 (*)(void *))LifeContactGroup_GetCount)(self + (u8)k * 0x120 + 0x22A4);
+        if (i != 0) {
+            u8 *p;
+            key = (u8)k;
+            LifeContactTabList_Add(self + 0x2A84, &key);
+            count = i - 3;
+            if (((LifeContactPanel *)self)->unk2BA8 == 1) count = i;
+            ((s32 (*)())ListCursor_InitLine)(p = (u8 *)&((E484F3C *)(self + 0x1E6C))[(u8)j], count > 0 ? count : 1, 0, 0);
+            v = 4;
+            if (count < 4) v = count;
+            ((void (*)(void *, s32, s32))ListCursor_SetVisibleRows)(p, ((LifeContactPanel *)self)->unk2BA8 == 1 ? v : 1, v);
+            ((void (*)(void *, s32))ListCursor_SetScrollByLine)(p, 1);
+            j++;
+        }
+    }
+    ((LifeContactPanel *)self)->unk2BD6 = 1;
+}
+#pragma dont_inline reset
+
 /* Adds one person to a group of contacts. */
 void *LifeContactGroup_Add(void *arg0, void *arg1) {
     return (void *)LifeContactGroup_Append(arg0, arg1);
@@ -868,6 +808,72 @@ void *LifeContactGroup_Add(void *arg0, void *arg1) {
 /* Adds a tab for a group of contacts. */
 void LifeContactTabList_Add(void *arg0, void *arg1) {
     LifeContactTabList_Append(arg0, arg1);
+}
+
+/* Puts in a row the 3D character of a player, a manager or a coach. */
+void LifeContactPanel_ShowFace(u8 *self, void *obj, s32 idx) {
+    s32 LifeContact_GetKind(void *);
+    void *Player_Destroy(void *, s32);
+    s32 Roster_IsPlayerInMajors(void *);
+    void *Player_GetTeam(void *);
+    void Player_SetSkinColor(void *, u32);
+    void Player_SetRecordTeam(void *, u8);
+    void Player_Unpack(void *, void *);
+    void *Player_Create(void *);
+    u8 tmp[0xE0];
+    s32 kind;
+    void *o;
+    u32 who;
+    s32 msg;
+    s32 ok;
+    s32 pos;
+    s32 sub;
+    ((void (*)(void *))Player_Create)(tmp);
+    who = 0;
+    msg = -1;
+    pos = 0;
+    sub = -1;
+    o = CharacterViews_GetView(((LifeContactPanel *)self)->characterViews, idx);
+    kind = ((s32 (*)())LifeContact_GetKind)(obj);
+    if (kind == 1) {
+        msg = 0x23;
+        who = ((s32 (*)())LifeContact_GetId)(obj);
+        ok = 1;
+    } else {
+        pos = ((s32 (*)())LifeContact_GetPersonId)(obj);
+        if (pos == 0xC || pos == 0xE) {
+            msg = 0x25;
+            who = ((s32 (*)())Life_GetPlayerId)();
+            sub = (pos == 0xC) ? 0 : 2;
+            ok = 1;
+        } else if (pos == 0xD || pos == 0xF) {
+            msg = 0x27;
+            who = ((s32 (*)())Life_GetPlayerId)();
+            ok = 1;
+            sub = 3;
+            if (pos == 0xD) sub = 1;
+        } else {
+            ok = 0;
+        }
+    }
+    if (ok) {
+        ((void (*)(void *, s32))Player_Unpack)(tmp, PlayerTable_GetById(who));
+        if ((u32)(pos - 0xE) <= 1) {
+            ((void (*)(void *, u8))Player_SetRecordTeam)(tmp, ((s32 (*)(void *))Player_GetRecordTeam)(tmp) + 0x5C);
+        }
+        {
+            u8 *tbl = ((u8 *(*)(void))LifeSeason_GetTeamState)();
+            if (sub >= 0) ((void (*)(void *, u8))Player_SetSkinColor)(tmp, tbl[sub * 4]);
+        }
+        if (kind == 1) {
+            if (((s32 (*)(s32))Player_GetTeam)((u16)((s32 (*)())LifeContact_GetId)(obj)) != 0x20 && ((s32 (*)(u16))Roster_IsPlayerInMajors)(((s32 (*)())LifeContact_GetId)(obj)) == 0) {
+                ((void (*)(void *, u8))Player_SetRecordTeam)(tmp, ((s32 (*)(void *))Player_GetRecordTeam)(tmp) + 0x5C);
+            }
+        }
+        ((void (*)(void *, s32, void *))CharacterView_SetPose)(o, msg, tmp);
+    }
+    CharacterView_SetVisible(o, ok);
+    ((void (*)(void *, s32))Player_Destroy)(tmp, -1);
 }
 
 /* Shows or hides the 3D character of one row of contacts. */
@@ -927,6 +933,30 @@ public:
 extern "C" void LifeContactPanel_ShowCursor(u8 *arg0, s32 arg1) {
     (*(Obj485354 **)(arg0 + 0x2BA4))->vf10();
 }
+
+#pragma cplusplus reset
+/* Tells if the 3D characters of the contacts can be shown. */
+u8 LifeContactPanel_AreFacesReady(u8 *arg0) {
+    return arg0[0x2BD5];
+}
+#pragma cplusplus on
+
+#pragma cplusplus reset
+/* Gives the contact chosen, or nobody if he cannot be called now. */
+s32 LifeContactPanel_GetChosen(u8 *arg0) {
+    u8 *p;
+    u8 a;
+    u8 b;
+    a = ListCursor_GetIndex(arg0 + 0x1E00);
+    b = *(u32 *)LifeContactTabList_GetAt(arg0 + 0x2A84, ListCursor_GetIndex(arg0 + 0x1E00));
+    p = (u8 *)&((E6C *)(arg0 + 0x1E6C))[a];
+    if (LifeContactRow_CannotCall(*(void **)(arg0 + fn_1_83590(p) * 4 + 0x2294)) != 0) {
+        return 0;
+    }
+    return *(s32 *)LifeContactGroup_GetAt(arg0 + b * 0x120 + 0x22A4, ListCursor_GetIndex(p));
+}
+#pragma cplusplus on
+
 /* Puts the frame over the chosen contact. */
 extern "C" void LifeContactPanel_PlaceCursor(u8 *arg0) {
     f32 t = ((LifeContactPanel *)arg0)->unk2BC4 * (f32)ListCursor_GetVisibleRow(arg0 + 0x1E6C + (u8)ListCursor_GetIndex(arg0 + 0x1E00) * 0x6C);
@@ -1092,25 +1122,6 @@ extern "C" void LifeContactPanel_StepAskFiles(u8 *arg0) {
 }
 
 #pragma cplusplus reset
-
-/* Tells if the 3D characters of the contacts can be shown. */
-u8 LifeContactPanel_AreFacesReady(u8 *arg0) {
-    return arg0[0x2BD5];
-}
-
-/* Gives the contact chosen, or nobody if he cannot be called now. */
-s32 LifeContactPanel_GetChosen(u8 *arg0) {
-    u8 *p;
-    u8 a;
-    u8 b;
-    a = ListCursor_GetIndex(arg0 + 0x1E00);
-    b = *(u32 *)LifeContactTabList_GetAt(arg0 + 0x2A84, ListCursor_GetIndex(arg0 + 0x1E00));
-    p = (u8 *)&((E6C *)(arg0 + 0x1E6C))[a];
-    if (LifeContactRow_CannotCall(*(void **)(arg0 + fn_1_83590(p) * 4 + 0x2294)) != 0) {
-        return 0;
-    }
-    return *(s32 *)LifeContactGroup_GetAt(arg0 + b * 0x120 + 0x22A4, ListCursor_GetIndex(p));
-}
 
 /* Waits for the files of the 3D characters of the contacts. */
 void LifeContactPanel_StepWaitFiles(void *arg0) {

@@ -1382,6 +1382,17 @@ static inline void Init441090(u8 *self, u8 *o, s32 n, void *info) {
     B441090(o, 0);
     CP(Model_SetPosition, o, self + 0xA030);
 }
+
+#pragma dont_inline reset
+#pragma inline_depth(smart)
+#pragma fp_contract reset
+
+/* Lets the figures be made. */
+void LifePlayerSheetMenu_AllowFigures(void *arg0) { ((LifePlayerSheetMenu *)arg0)->unkA188 = 4; }
+
+#pragma dont_inline off
+#pragma fp_contract off
+#pragma inline_depth inline_depth(8)
 /* Makes the batter and the pitcher with the looks of the new player, with camera and lights. */
 void LifePlayerSheetMenu_BuildFigures(u8 *self) {
     V441090 q;
@@ -1440,12 +1451,9 @@ void LifePlayerSheetMenu_BuildFigures(u8 *self) {
     C1(MenuPitcherAnim_StartDemo, self + 0x8FB8);
     ((LifePlayerSheetMenu *)self)->unkA188 = 5;
 }
-#pragma dont_inline reset
-#pragma inline_depth(smart)
+#pragma inline_depth reset
 #pragma fp_contract reset
-
-/* Lets the figures be made. */
-void LifePlayerSheetMenu_AllowFigures(void *arg0) { ((LifePlayerSheetMenu *)arg0)->unkA188 = 4; }
+#pragma dont_inline reset
 
 /* Waits until both figures have face, uniform and movement. */
 void LifePlayerSheetMenu_WaitFigures(u8 *arg0) {

@@ -1757,6 +1757,15 @@ extern "C" void TradeProposalMenu_FinishWithdrawPrompt(VObj66EA *arg0) {
         }
     }
 }
+
+#pragma cplusplus reset
+
+/* Marks the user’s offer as waiting for an answer. */
+void TradeProposalMenu_MarkOfferPending(void) {
+    TradeOffer_SetPending((void *)Season_GetUserTeam(), 1);
+}
+
+#pragma cplusplus on
 /* Returns from the trade proposal to the team picker. */
 extern "C" void TradeProposalMenu_ReturnToTeamPicker(VObj66EA *arg0) {
     Blk66EA b;
@@ -1767,11 +1776,6 @@ extern "C" void TradeProposalMenu_ReturnToTeamPicker(VObj66EA *arg0) {
     Screen_SetState(arg0, 7);
 }
 #pragma cplusplus reset
-
-/* Marks the user’s offer as waiting for an answer. */
-void TradeProposalMenu_MarkOfferPending(void) {
-    TradeOffer_SetPending((void *)Season_GetUserTeam(), 1);
-}
 
 /* Gets the player selected in the current trade roster column. */
 u16 TradeProposalMenu_GetSelectedRosterPlayer(u8 *arg0) {

@@ -541,6 +541,18 @@ void* SeasonModeTools_NewGrowthPolicy(void) {
 }
 
 #pragma cplusplus on
+
+#pragma cplusplus reset
+
+void* SeasonModeTools_NewRosterManager(void) {
+    void* p = Memory_New(0x34D4);
+    if (p != 0) {
+        p = SeasonRosterManager_Create(p);
+    }
+    return p;
+}
+
+#pragma cplusplus on
 extern "C" void* SeasonModeTools_NewDayWork(void) {
     void* p = Memory_New(8);
     void* q;
@@ -555,14 +567,6 @@ extern "C" void* SeasonModeTools_NewDayWork(void) {
     return p;
 }
 #pragma cplusplus reset
-
-void* SeasonModeTools_NewRosterManager(void) {
-    void* p = Memory_New(0x34D4);
-    if (p != 0) {
-        p = SeasonRosterManager_Create(p);
-    }
-    return p;
-}
 
 extern u8 lbl_1_data_156A88[72];
 void* SeasonDayWork_Create(register void* arg0) {

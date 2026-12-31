@@ -98,15 +98,7 @@ u16 LifeContact_GetId(void *p) {
 
 extern void *lbl_1_data_13A7C8[];
 #pragma dont_inline on
-/* Gives the thing a talk does when it is with a girl its starting values. */
-Unk8003E330* LifeTalkGirlCall_Create(Unk8003E330* arg0) {
-    extern void *lbl_1_data_13A7C8[];
-    register void* table;
-    TalkCall_Create(arg0);
-    table = ((u8 *)lbl_1_data_13A7C8);
-    arg0->unk0 = table;
-    return arg0;
-}
+
 #pragma dont_inline reset
 
 /* Tells if a friend already taught him something. */
@@ -118,6 +110,18 @@ BOOL LifeContact_HasTaught(void *arg0) {
 void LifeContact_SetTaught(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, u8 *, 0x13) = arg1;
 }
+
+#pragma dont_inline on
+/* Gives the thing a talk does when it is with a girl its starting values. */
+Unk8003E330* LifeTalkGirlCall_Create(Unk8003E330* arg0) {
+    extern void *lbl_1_data_13A7C8[];
+    register void* table;
+    TalkCall_Create(arg0);
+    table = ((u8 *)lbl_1_data_13A7C8);
+    arg0->unk0 = table;
+    return arg0;
+}
+#pragma dont_inline reset
 
 /* Deletes the thing a talk does when it is with a girl and what it holds. */
 s32 LifeTalkGirlCall_Destroy(s32 arg0, int arg1) {

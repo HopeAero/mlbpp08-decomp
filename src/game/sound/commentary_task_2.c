@@ -134,7 +134,6 @@ extern s32 LeagueTeam_GetWins(void *);
 
 typedef void (P25E::*P25EFn)(int);
 
-
 extern "C" u32 __cvt_fp2unsigned(f32);
 
 #pragma dont_inline on
@@ -142,7 +141,6 @@ extern "C" u32 __cvt_fp2unsigned(f32);
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
 
 extern s32 Season_GetClubId(u32);
 void* Player_GetSeasonStatsById(void);
@@ -193,7 +191,6 @@ extern u32 SeasonPitching_GetGames(void*);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
@@ -1244,22 +1241,6 @@ u32 CommentaryFacts_GetTeamDivision(void *arg0, u8 *arg1) {
 
 s32 MonthlyAward_IsWinner(s32, s32, s32, u16);
 #pragma use_lmw_stmw on
-s32 CommentaryFacts_WonPitcherOfMonth(void *arg0, u16 arg1, s32 arg2, u32 arg3) {
-    s32 result = 0;
-    if (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) {
-        s32 kind = 6;
-        switch (arg3) {
-        case 4: kind = 0; break;
-        case 5: kind = 1; break;
-        case 6: kind = 2; break;
-        case 7: kind = 3; break;
-        case 8: kind = 4; break;
-        case 9: kind = 5; break;
-        }
-        result = MonthlyAward_IsWinner(kind, 0, arg2, arg1);
-    }
-    return result;
-}
 
 #pragma use_lmw_stmw on
 s32 CommentaryFacts_WonPlayerOfMonth(void *arg0, u16 arg1, u32 arg2, u32 arg3) {
@@ -1278,6 +1259,24 @@ s32 CommentaryFacts_WonPlayerOfMonth(void *arg0, u16 arg1, u32 arg2, u32 arg3) {
     }
     return ret;
 }
+
+s32 CommentaryFacts_WonPitcherOfMonth(void *arg0, u16 arg1, s32 arg2, u32 arg3) {
+    s32 result = 0;
+    if (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) {
+        s32 kind = 6;
+        switch (arg3) {
+        case 4: kind = 0; break;
+        case 5: kind = 1; break;
+        case 6: kind = 2; break;
+        case 7: kind = 3; break;
+        case 8: kind = 4; break;
+        case 9: kind = 5; break;
+        }
+        result = MonthlyAward_IsWinner(kind, 0, arg2, arg1);
+    }
+    return result;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -3743,7 +3742,6 @@ extern void *gVoiceMenuHelpTexts[];
 void *VoiceMenu_GetHelpText(s32 arg0) {
     return gVoiceMenuHelpTexts[arg0];
 }
-
 
 const s32 gCommentaryIdleTalk[58] = {
     150, 30, 136, 100, 30, 137, 70, 30, 138, 50, 0, 139, 70, 30, 140, 70, 30, 141, 70, 30, 142, 50, 30, 143, 50, 20,

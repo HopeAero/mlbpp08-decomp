@@ -504,6 +504,15 @@ extern "C" void SuccessItemMenu_DrawPlace(u8 *arg0, s32 arg1) {
         SuccessItemMenu_DrawPicture(arg0, 1, 7, arg1);
     }
 }
+
+extern s16 lbl_1_data_505F8[];
+extern s32 lbl_1_data_505D0[];
+/* Draws one picture at a place of the bag. */
+extern "C" void SuccessItemMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
+    ((SuccessItemMenu *)arg0)->unkCC = ((SuccessItemMenu *)arg0)->unkCC | (1 << arg1);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -559,8 +568,7 @@ void SuccessItemMenu_UpdateIconJump(void *self) {
 extern "C" void SuccessItemMenu_Refresh(void *);
 extern "C" void SuccessItemMenu_DrawDescription(void *);
 extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *);
-extern s16 lbl_1_data_505F8[];
-extern s32 lbl_1_data_505D0[];
+
 extern u8 lbl_1_data_50648[];
 /* Draws the bag again after an item is gone and fixes the cursor. */
 extern "C" void SuccessItemMenu_RefreshAfterRemoval(u8 *arg0) {
@@ -685,12 +693,6 @@ extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-/* Draws one picture at a place of the bag. */
-extern "C" void SuccessItemMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
-    ((SuccessItemMenu *)arg0)->unkCC = ((SuccessItemMenu *)arg0)->unkCC | (1 << arg1);
-}
 
 /* Asks whether to throw away the item. */
 extern "C" void SuccessItemMenu_AskDiscard(u8 *arg0) {

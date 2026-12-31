@@ -350,6 +350,20 @@ s32 SeasonGrowthMenu_HandleExitInput(void *arg0) {
     }
     return 0;
 }
+
+extern s32 Input_IsRepeating(void *, s32);
+s32 SeasonGrowthMenu_HandlePageInput(u8 *arg0) {
+    if (Input_IsRepeating(0, 3) != 0) {
+        GrowthPanel_MoveLeft(*(void **)(arg0 + 0x2B98));
+        return 1;
+    }
+    if (Input_IsRepeating(0, 2) != 0) {
+        GrowthPanel_MoveRight(*(void **)(arg0 + 0x2B98));
+        return 1;
+    }
+    return 0;
+}
+
 #pragma cplusplus on
 
 extern "C" void SeasonGrowthMenu_ShowSelectedPlayer(void *self, s32 arg1) {
@@ -359,7 +373,6 @@ extern "C" void SeasonGrowthMenu_ShowSelectedPlayer(void *self, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern s32 Input_IsRepeating(void *, s32);
 extern void *RosterRowList_Create(void *);
 void *RosterEventReviewMenu_Create(u8 *arg0);
 
@@ -371,18 +384,6 @@ void RosterEventReviewMenu_New(void *arg0) {
     if (p != 0) {
         Task_Start(p, arg0, -1);
     }
-}
-
-s32 SeasonGrowthMenu_HandlePageInput(u8 *arg0) {
-    if (Input_IsRepeating(0, 3) != 0) {
-        GrowthPanel_MoveLeft(*(void **)(arg0 + 0x2B98));
-        return 1;
-    }
-    if (Input_IsRepeating(0, 2) != 0) {
-        GrowthPanel_MoveRight(*(void **)(arg0 + 0x2B98));
-        return 1;
-    }
-    return 0;
 }
 
 void *RosterEventReviewMenu_Create(u8 *arg0) {

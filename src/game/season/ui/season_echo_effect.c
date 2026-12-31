@@ -529,12 +529,6 @@ int MatchRosterBase_Destroy(void *arg0_, int arg1) {
     return arg0;
 }
 
-s32 MatchPlayer_GetBattingStats(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
-}
-
- int MatchPlayer_GetPitchingStats(void *p) { return *(int *)((char *)p + 0x18); }
-
 extern s32 MatchTeam_GetSeasonTeam(u8 *);
 extern u16 MatchTeam_GetPlayerId(u8 *, s32);
 extern u8 Condition_GetInjury(void);
@@ -552,6 +546,12 @@ void MatchTeam_LoadInjuries(u8 *arg0) {
         p += 0x2C;
     }
 }
+
+s32 MatchPlayer_GetBattingStats(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x14);
+}
+
+ int MatchPlayer_GetPitchingStats(void *p) { return *(int *)((char *)p + 0x18); }
 
 #pragma opt_propagation off
 s32 BattingRecord_CountGreatPlays(u8 *arg0) {

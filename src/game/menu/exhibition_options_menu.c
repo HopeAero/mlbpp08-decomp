@@ -433,6 +433,36 @@ int ExhibitionOptionsMenu_UpdateSave(char* arg0) {
     return 0;
 }
 
+void ExhibitionOptionsMenu_FinishSave(void* arg0) {
+    Screen_SetState(arg0, 7);
+}
+
+void ExhibitionOptionsMenu_ApplySettings(void *arg0) {
+    extern void MatchOptionsMenu_ApplySettings(void);
+    extern void MatchOptionsMenu_ReadLockedOptions(void *, s32, void *);
+    extern void Match_SetOptionsAtStart(s32, void *);
+    void *a;
+    void *b;
+    void *c;
+    void *d;
+    MatchOptionsMenu_ApplySettings();
+    if (Match_GetControlMode() == 0) {
+        a = Match_GetCustomOptions(0);
+        b = Match_GetCpuCustomOptions();
+        MatchOptionsMenu_ReadLockedOptions(arg0, 0, a);
+        MatchOptionsMenu_ReadLockedOptions(arg0, 1, b);
+        Match_SetOptionsAtStart(0, a);
+        Match_SetOptionsAtStart(1, b);
+    } else if (Match_GetControlMode() == 1) {
+        c = Match_GetCustomOptions(0);
+        d = Match_GetCustomOptions(1);
+        MatchOptionsMenu_ReadLockedOptions(arg0, 0, c);
+        MatchOptionsMenu_ReadLockedOptions(arg0, 1, d);
+        Match_SetOptionsAtStart(0, c);
+        Match_SetOptionsAtStart(1, d);
+    }
+}
+
 int ExhibitionOptionsMenu_HasChanged(u8 *arg0) {
     void *a = Match_GetCustomOptions(0);
     void *b = Match_GetCustomOptions(1);
@@ -462,36 +492,6 @@ void *VersusMenu_New(void *arg0) {
     }
     Task_Start(p, arg0, -1);
     return p;
-}
-
-void ExhibitionOptionsMenu_FinishSave(void* arg0) {
-    Screen_SetState(arg0, 7);
-}
-
-void ExhibitionOptionsMenu_ApplySettings(void *arg0) {
-    extern void MatchOptionsMenu_ApplySettings(void);
-    extern void MatchOptionsMenu_ReadLockedOptions(void *, s32, void *);
-    extern void Match_SetOptionsAtStart(s32, void *);
-    void *a;
-    void *b;
-    void *c;
-    void *d;
-    MatchOptionsMenu_ApplySettings();
-    if (Match_GetControlMode() == 0) {
-        a = Match_GetCustomOptions(0);
-        b = Match_GetCpuCustomOptions();
-        MatchOptionsMenu_ReadLockedOptions(arg0, 0, a);
-        MatchOptionsMenu_ReadLockedOptions(arg0, 1, b);
-        Match_SetOptionsAtStart(0, a);
-        Match_SetOptionsAtStart(1, b);
-    } else if (Match_GetControlMode() == 1) {
-        c = Match_GetCustomOptions(0);
-        d = Match_GetCustomOptions(1);
-        MatchOptionsMenu_ReadLockedOptions(arg0, 0, c);
-        MatchOptionsMenu_ReadLockedOptions(arg0, 1, d);
-        Match_SetOptionsAtStart(0, c);
-        Match_SetOptionsAtStart(1, d);
-    }
 }
 
 #pragma scheduling reset

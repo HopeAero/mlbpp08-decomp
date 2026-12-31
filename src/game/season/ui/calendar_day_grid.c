@@ -1211,15 +1211,7 @@ void CalendarDayGrid_Clear(s32 *arg0) {
 }
 
 #pragma dont_inline on
-/* Empties the schedule of the whole year. */
-void Schedule_Clear(void) {
-    u32 i, j;
-    for (i = 0; i < 0xF5; i++) {
-        for (j = 0; j < 0x10; j++) {
-            Schedule_ClearGame((void *)Schedule_GetDate(i), j);
-        }
-    }
-}
+
 s32 CalendarDayGrid_GetDay(s32 *arg0, s32 arg1) {
     return arg0[arg1 + 0x38];
 }
@@ -1233,6 +1225,18 @@ int fn_1_6226D4(int arg0, int arg1) {
     }
     return arg0;
 }
+
+#pragma dont_inline on
+/* Empties the schedule of the whole year. */
+void Schedule_Clear(void) {
+    u32 i, j;
+    for (i = 0; i < 0xF5; i++) {
+        for (j = 0; j < 0x10; j++) {
+            Schedule_ClearGame((void *)Schedule_GetDate(i), j);
+        }
+    }
+}
+#pragma dont_inline reset
 
 /* Makes the schedule of a year: the real one of 2008 or a new one, the All-Star Game and the spring matches. */
 void Schedule_Build(void) {

@@ -1195,6 +1195,25 @@ void MatchLengthNumbers_Create(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+#pragma cplusplus on
+class V578DtorObj_1AF968 { public: virtual ~V578DtorObj_1AF968(); };
+#pragma cplusplus reset
+#pragma cplusplus on
+void MatchLengthNumbers_Release(Obj1AFACC ** arg0_) {
+    void * arg0 = (void *)arg0_;
+    u8 *p = (u8 *)arg0;
+    s32 i;
+    for (i = 0; i < 0x2; i++) {
+        V578DtorObj_1AF968 *obj = *(V578DtorObj_1AF968 **)(p + 0x0);
+        if (obj != 0) {
+            delete obj;
+            *(V578DtorObj_1AF968 **)(p + 0x0) = 0;
+        }
+        p += 4;
+    }
+}
+#pragma cplusplus reset
+
 void HeadToHeadNumbers_Create(s32 *arg0) {
     arg0[0] = 0;
     arg0[4] = 0;
@@ -1205,6 +1224,25 @@ void HeadToHeadNumbers_Create(s32 *arg0) {
     arg0[3] = 0;
     arg0[7] = 0;
 }
+
+#pragma cplusplus on
+class V578DtorObj_1AFA08 { public: virtual ~V578DtorObj_1AFA08(); };
+#pragma cplusplus reset
+#pragma cplusplus on
+void HeadToHeadNumbers_Release(Obj1AFACC ** arg0_) {
+    void * arg0 = (void *)arg0_;
+    u8 *p = (u8 *)arg0;
+    s32 i;
+    for (i = 0; i < 0x4; i++) {
+        V578DtorObj_1AFA08 *obj = *(V578DtorObj_1AFA08 **)(p + 0x0);
+        if (obj != 0) {
+            delete obj;
+            *(V578DtorObj_1AFA08 **)(p + 0x0) = 0;
+        }
+        p += 4;
+    }
+}
+#pragma cplusplus reset
 
 void *SummaryTable_Create(void *arg0) {
     Pane_Create(arg0);
@@ -1465,35 +1503,9 @@ extern "C" void *MatchHomeRunList_DestroyBlock(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus on
-class V578DtorObj_1AF968 { public: virtual ~V578DtorObj_1AF968(); };
-void MatchLengthNumbers_Release(Obj1AFACC ** arg0_) {
-    void * arg0 = (void *)arg0_;
-    u8 *p = (u8 *)arg0;
-    s32 i;
-    for (i = 0; i < 0x2; i++) {
-        V578DtorObj_1AF968 *obj = *(V578DtorObj_1AF968 **)(p + 0x0);
-        if (obj != 0) {
-            delete obj;
-            *(V578DtorObj_1AF968 **)(p + 0x0) = 0;
-        }
-        p += 4;
-    }
-}
+
 #pragma cplusplus reset
-class V578DtorObj_1AFA08 { public: virtual ~V578DtorObj_1AFA08(); };
-void HeadToHeadNumbers_Release(Obj1AFACC ** arg0_) {
-    void * arg0 = (void *)arg0_;
-    u8 *p = (u8 *)arg0;
-    s32 i;
-    for (i = 0; i < 0x4; i++) {
-        V578DtorObj_1AFA08 *obj = *(V578DtorObj_1AFA08 **)(p + 0x0);
-        if (obj != 0) {
-            delete obj;
-            *(V578DtorObj_1AFA08 **)(p + 0x0) = 0;
-        }
-        p += 4;
-    }
-}
+
 #pragma cplusplus reset
 
 extern u8 LineupMenu_GetTeam(void *);

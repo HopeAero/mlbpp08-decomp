@@ -877,6 +877,12 @@ public:
     virtual void vC();
 };
 struct S53D900 { s32 x0; void *x4; L53D900 l; };
+
+#pragma cplusplus reset
+
+void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1) { return PlayerScoreList_AccessEntry(arg0, arg1); }
+
+#pragma cplusplus on
 void TeamRoles_AssignRelievers(void * self_) {
     S53D900 * self = (S53D900 *)self_;
     u8 buf[0x520];
@@ -920,8 +926,6 @@ void TeamRoles_AssignRelievers(void * self_) {
     PlayerScoreList_Destroy(buf, -1);
 }
 #pragma cplusplus reset
-
-void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1) { return PlayerScoreList_AccessEntry(arg0, arg1); }
 
 extern s32 PlayerSearch_GetResultId(void *, s32);
 extern s32 RosterPlan_GetWholeTeamRole(void *, u16);

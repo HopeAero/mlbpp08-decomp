@@ -888,6 +888,72 @@ void *Success_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+#pragma dont_inline on
+struct Obj1F2698 {
+    u8 pad[0xA08];
+    void (Obj1F2698::*callback)();
+};
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma dont_inline on
+/* Runs one frame of the current step and counts the time played. */
+extern "C" void Success_Update(Obj1F2698 *arg0) {
+    (arg0->*arg0->callback)();
+    ++*(s32 *)(lbl_1_bss_BA58 + 0x100);
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void FileLoader_ReleaseList(void *, void *);
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" u8 lbl_1_data_52C00[];
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma dont_inline on
+/* Frees what the Success game holds. */
+extern "C" void Success_Release(u8 *arg0) {
+    Obj1F01B0 *obj;
+
+    if (*(void **)(arg0 + 0x9F0) != 0) {
+        Task_Kill(*(void **)(arg0 + 0x9F0));
+        *(void **)(arg0 + 0x9F0) = 0;
+    }
+    if (*(void **)(arg0 + 0x9FC) != 0) {
+        Memory_Free(*(void **)(arg0 + 0x9FC));
+        *(void **)(arg0 + 0x9FC) = 0;
+    }
+    obj = *(Obj1F01B0 **)(arg0 + 0xA00);
+    if (obj != 0) {
+        delete obj;
+        *(Obj1F01B0 **)(arg0 + 0xA00) = 0;
+    }
+    Screen_DetachNode(arg0 + 0x50);
+    Screen_DetachNode(arg0 + 0x2E0);
+    Screen_DetachNode(arg0 + 0x330);
+    Screen_DetachNode(arg0 + 0x460);
+    Screen_DetachNode(arg0 + 0x380);
+    Screen_DetachNode(arg0 + 0x220);
+    Screen_DetachNode(arg0 + 0x260);
+    Screen_DetachNode(arg0 + 0x2A0);
+    Screen_DetachNode(arg0 + 0x1E0);
+    Success_FreeBuffers(arg0);
+    Scene_AddFile(Scene_GetManager(), 0x1F);
+    Scene_AddFile(Scene_GetManager(), 0x647);
+    if (gSuccessPhase == 0xB) {
+        FileLoader_ReleaseList(Engine_GetFiles(), lbl_1_data_52C00);
+    }
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+
 extern struct Unk12 lbl_1_data_52C64;
 void Success_SetStep(void *arg0, struct Unk12 *arg1);
 
@@ -1755,52 +1821,9 @@ void *Success_NewScene(void *arg0) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Obj1F2698 {
-    u8 pad[0xA08];
-    void (Obj1F2698::*callback)();
-};
-/* Runs one frame of the current step and counts the time played. */
-extern "C" void Success_Update(Obj1F2698 *arg0) {
-    (arg0->*arg0->callback)();
-    ++*(s32 *)(lbl_1_bss_BA58 + 0x100);
-}
 
 #pragma cplusplus on
-extern "C" void FileLoader_ReleaseList(void *, void *);
-extern "C" u8 lbl_1_data_52C00[];
-/* Frees what the Success game holds. */
-extern "C" void Success_Release(u8 *arg0) {
-    Obj1F01B0 *obj;
 
-    if (*(void **)(arg0 + 0x9F0) != 0) {
-        Task_Kill(*(void **)(arg0 + 0x9F0));
-        *(void **)(arg0 + 0x9F0) = 0;
-    }
-    if (*(void **)(arg0 + 0x9FC) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x9FC));
-        *(void **)(arg0 + 0x9FC) = 0;
-    }
-    obj = *(Obj1F01B0 **)(arg0 + 0xA00);
-    if (obj != 0) {
-        delete obj;
-        *(Obj1F01B0 **)(arg0 + 0xA00) = 0;
-    }
-    Screen_DetachNode(arg0 + 0x50);
-    Screen_DetachNode(arg0 + 0x2E0);
-    Screen_DetachNode(arg0 + 0x330);
-    Screen_DetachNode(arg0 + 0x460);
-    Screen_DetachNode(arg0 + 0x380);
-    Screen_DetachNode(arg0 + 0x220);
-    Screen_DetachNode(arg0 + 0x260);
-    Screen_DetachNode(arg0 + 0x2A0);
-    Screen_DetachNode(arg0 + 0x1E0);
-    Success_FreeBuffers(arg0);
-    Scene_AddFile(Scene_GetManager(), 0x1F);
-    Scene_AddFile(Scene_GetManager(), 0x647);
-    if (gSuccessPhase == 0xB) {
-        FileLoader_ReleaseList(Engine_GetFiles(), lbl_1_data_52C00);
-    }
-}
 #pragma cplusplus reset
 
 #pragma cplusplus reset

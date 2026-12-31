@@ -878,10 +878,6 @@ Unk8003E330* LifePlayerTables_Create(Unk8003E330* arg0) {
 }
 
 extern void LifeContactBook_Close(void);
-/* Deletes the contacts when MLB Life ends. */
-void LifeData_CloseContacts(void) {
-    LifeContactBook_Close();
-}
 
 extern const f32 lbl_1_rodata_2FAB8[];
 extern void SeasonDataBase_DescribeParts(void);
@@ -889,6 +885,24 @@ extern void fn_1_63B7A0(void *, f32, void *);
 extern void fn_1_63B7B0(void *, f32, void *);
 #pragma opt_propagation off
 
+#pragma opt_propagation reset
+extern void *LifeSeason_DestroyState(void *, s32);
+extern void *SeasonData_DestroyLeague(void *, s32);
+extern void *LifeData_DestroyCareer(void *, s32);
+void fn_1_4DFF84(void *arg0) {
+    SeasonDataBase_Update(arg0);
+}
+
+void fn_1_4DFF88(void *arg0) {
+    SeasonDataBase_Release(arg0);
+}
+
+/* Deletes the contacts when MLB Life ends. */
+void LifeData_CloseContacts(void) {
+    LifeContactBook_Close();
+}
+
+#pragma opt_propagation off
 /* Lists the names and sizes of the parts of the saved game. */
 void LifeData_DescribeParts(void) {
     u8 sp[0x10];
@@ -908,16 +922,6 @@ void LifeData_DescribeParts(void) {
     fn_1_63B7B0(sp, k[6], (u8 *)"m_MyPlayerTotalStatsData");
 }
 #pragma opt_propagation reset
-extern void *LifeSeason_DestroyState(void *, s32);
-extern void *SeasonData_DestroyLeague(void *, s32);
-extern void *LifeData_DestroyCareer(void *, s32);
-void fn_1_4DFF84(void *arg0) {
-    SeasonDataBase_Update(arg0);
-}
-
-void fn_1_4DFF88(void *arg0) {
-    SeasonDataBase_Release(arg0);
-}
 
 typedef struct LifeTableDesc {
     void *players;

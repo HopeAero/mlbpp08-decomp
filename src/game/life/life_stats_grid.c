@@ -1405,15 +1405,7 @@ void LifeStatsGrid_SetLayout(void *arg0, void *arg1) {
 extern s32 fn_1_873A4(void *);
 extern int PlayerNumberList_GetCount(int *);
 extern int LifeStatsClubList_GetCount(int *);
-/* Tells if a table ends with the total of these seasons. */
-s32 LifeStatsGrid_HasTotalRow(void *arg0) {
-    return *(u8 *)((char *)arg0 + 0x9A0);
-}
 
-/* Tells if a table ends with the total of the whole career. */
-s32 LifeStatsGrid_HasCareerRow(void *arg0) {
-    return *(u8 *)((char *)arg0 + 0x9A1);
-}
 /* Copies the description of a table of statistics. */
 void LifeStatsLayout_Copy(Unk4D1F98 *d, Unk4D1F98 *__restrict s) {
     d->a = s->a;
@@ -1455,6 +1447,16 @@ s32 LifeStatsGrid_CountRows(void *arg0) {
         b = PlayerNumberList_GetCount((int *)((char *)arg0 + 0x90C));
         return LifeStatsGrid_HasCareerRow(arg0) + (b + a);
     }
+}
+
+/* Tells if a table ends with the total of these seasons. */
+s32 LifeStatsGrid_HasTotalRow(void *arg0) {
+    return *(u8 *)((char *)arg0 + 0x9A0);
+}
+
+/* Tells if a table ends with the total of the whole career. */
+s32 LifeStatsGrid_HasCareerRow(void *arg0) {
+    return *(u8 *)((char *)arg0 + 0x9A1);
 }
 
 /* Tells if a table moves with its own cursor. */
@@ -2280,6 +2282,24 @@ void *LifeStatsClubList_InitBlock(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+/* Deletes one part of the list of clubs of a table and the parts after it. */
+extern "C" void *LifeStatsClubList_DestroyBlock(void *arg0, s32 arg1) {
+    if (arg0 != 0) {
+        Unk4C0398 *obj = *(Unk4C0398 **)((char *)arg0 + 4);
+        *(void **)arg0 = ((u32 *)lbl_1_data_13F284);
+        if (obj != 0) {
+            if (obj != 0) {
+                obj->vf08(1);
+            }
+            *(Unk4C0398 **)((char *)arg0 + 4) = 0;
+        }
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 /* Prepares a new part of a list of points. */
 void *ScrollStepList_InitBlock(void *arg0) {
     char *end = (char *)arg0 + 0x410;
@@ -2370,21 +2390,7 @@ void LifeStatsKeeper_StoreSpring(void *arg0, char *arg1) {
 }
 
 #pragma cplusplus on
-/* Deletes one part of the list of clubs of a table and the parts after it. */
-extern "C" void *LifeStatsClubList_DestroyBlock(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        Unk4C0398 *obj = *(Unk4C0398 **)((char *)arg0 + 4);
-        *(void **)arg0 = ((u32 *)lbl_1_data_13F284);
-        if (obj != 0) {
-            if (obj != 0) {
-                obj->vf08(1);
-            }
-            *(Unk4C0398 **)((char *)arg0 + 4) = 0;
-        }
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
+
 #pragma cplusplus reset
 
 extern void LifeStats_SetAllStar(s32, void *);

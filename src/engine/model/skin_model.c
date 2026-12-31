@@ -244,6 +244,19 @@ void fn_8001111C(Unk80011Entry *arg0) {
     arg0->unk8_0 = 0;
 }
 
+#pragma cplusplus on
+extern "C" Unk80011Obj *fn_80011140(Unk80011Obj *arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        *(void **)arg0 = lbl_801465A8;
+        arg0->vf0C();
+        if (arg1 > 0) {
+            Memory_Delete(arg0);
+        }
+    }
+    return arg0;
+}
+
+#pragma cplusplus reset
 void fn_800111A8(Unk80011Entry *arg0) {
     if (arg0->unk4 != 0) {
         if (arg0->unk8_1) {
@@ -259,19 +272,7 @@ void fn_800111A8(Unk80011Entry *arg0) {
         arg0->unk8_0 = 0;
     }
 }
-
-
 #pragma cplusplus on
-extern "C" Unk80011Obj *fn_80011140(Unk80011Obj *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        *(void **)arg0 = lbl_801465A8;
-        arg0->vf0C();
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
 
 extern "C" void DeferredFree_Flush(void) {
     s32 i;
@@ -436,8 +437,6 @@ void SkinModel_CalcPose(void *arg0, void *arg1, f32 time) {
 }
 #pragma pop
 
-
-
 Unk80011724 *SkinModel_Init(Unk80011724 *arg0) {
     ModelNode_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_801465B8);
@@ -552,7 +551,6 @@ s32 SkinModel_CreateBones(Obj118A8 *self) {
 }
 #pragma pop
 
-
 s32 SkinModel_FillDefaults(s32 arg0) {
     s32 SkinModel_CreateBones(Obj118A8 *);
     s32 ModelNode_FillDefaults();
@@ -625,8 +623,6 @@ s32 SkinModel_LoadBoneMatrices(void *arg0, s32 arg1, s32 *__restrict arg2, s32 a
     Gfx_SetMatrixArray(gGraphics, buf, count);
 }
 #pragma pop
-
-
 
 extern void Node3D_Update(void *);
 extern void Node3D_Draw(void *);

@@ -536,7 +536,7 @@ int ShopCardPlaceList_AreSame(void *arg0, void *arg1) {
 }
 
 #pragma scheduling off
-void CardEntry_CopyTo(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1; }
+
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -547,6 +547,15 @@ extern "C" void ShopCardPlaceList_MoveNext(s32 *arg0, void **arg1) {
     ShopCardPlaceList_CopyPlace(arg0, (s32 *)arg1);
     *arg1 = (*(Obj6E2064 **)arg1)->vf10();
 }
+
+#pragma cplusplus reset
+#pragma dont_inline reset
+#pragma scheduling off
+void CardEntry_CopyTo(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1; }
+#pragma scheduling reset
+#pragma cplusplus on
+#pragma dont_inline on
+
 #pragma dont_inline reset
 #pragma cplusplus reset
 void ShopCardPlaceList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }

@@ -713,13 +713,13 @@ void LevelList_GetFirst(void *arg0, void *arg1) {
     LevelListIter_Init((int *)arg0, *(int *)((char *)arg1 + 0xC));
 }
 
+/* Initializes a roster list iterator with a node pointer. */
+void LevelListIter_Init(int* arg0, int arg1) { *arg0 = arg1; }
+
 /* Gives the end of the list of the majors and minors screen. */
 void LevelList_GetEnd(void *arg0, void *arg1) {
     LevelListIter_Init((int *)arg0, (int)((char *)arg1 + 4));
 }
-
-/* Initializes a roster list iterator with a node pointer. */
-void LevelListIter_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Tells if two places of the list of the majors and minors screen are different, to know when it ends. */
 int LevelList_IsNotEnd(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
@@ -1142,6 +1142,12 @@ void Pane_SetPos(void *, void *);
 void CursorFrame_SetStill(void *, s32);
 }
 struct Owner5492F4 { u8 pad0[0x2B98]; void *icon[2]; s32 marker; u8 pad2BA4[0x2C58 - 0x2BA4]; u8 cursor[0x168]; s32 nameBox; s32 frameBox; s32 countBox; u8 pad2DCC[0x2E0C - 0x2DCC]; void *list[2]; };
+
+#pragma cplusplus reset
+
+/* Gets the cursor frame graphic of a roster column. */
+extern "C" int RosterScrollList_GetCursor(u8 *arg0) { return CursorFrameHolder_Get((int *)(arg0 + 0xC2C)); }
+
 /* Updates the mini player card preview for the highlighted player or comparison pair. */
 extern "C" void LevelsMenu_UpdatePreviewCard(void *self, s32 i, s32 flag) {
     u16 v = *(u16 *)RosterScrollList_GetSelectedEntry((u8 *)((Owner5492F4 *)self)->list[ListCursor_GetIndex(((Owner5492F4 *)self)->cursor) != 0]);
@@ -1172,10 +1178,6 @@ extern "C" void LevelsMenu_UpdatePreviewCard(void *self, s32 i, s32 flag) {
         }
     }
 }
-#pragma cplusplus reset
-
-/* Gets the cursor frame graphic of a roster column. */
-extern "C" int RosterScrollList_GetCursor(u8 *arg0) { return CursorFrameHolder_Get((int *)(arg0 + 0xC2C)); }
 
 extern "C" s32 *LevelListIter_Copy(s32 *, s32 *);
 extern "C" void LevelListIter_PostIncrement(s32 *, void **, int);
@@ -1242,9 +1244,6 @@ void LevelRow_Copy(S549738 *__restrict arg0, S549738 *__restrict arg1) {
     arg0->e = arg1->e;
 }
 
-/* Copies a roster list iterator. */
-s32 *LevelListIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
-
 #pragma cplusplus on
 struct T549764Obj { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 /* Advances a roster list iterator by one node and outputs its previous position. */
@@ -1252,6 +1251,12 @@ extern "C" void LevelListIter_PostIncrement(s32 *arg0, void **arg1, int arg2) {
     LevelListIter_Copy(arg0, (s32 *)arg1);
     *arg1 = (*(T549764Obj **)arg1)->vf10();
 }
+
+#pragma cplusplus reset
+/* Copies a roster list iterator. */
+s32 *LevelListIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
+#pragma cplusplus on
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

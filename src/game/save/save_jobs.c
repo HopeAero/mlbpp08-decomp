@@ -4016,6 +4016,14 @@ void *QuietReadJob_Create(void *arg0) {
     return arg0;
 }
 
+#pragma dont_inline reset
+#pragma scheduling reset
+
+void* QuietReadJob_Destroy(void* arg0, int arg1) {
+ if (arg0 != 0) { SectionReadJob_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
+}
+
+#pragma scheduling on
 int QuietReadJob_CreateHandler(void *arg0) {
     if (M2C_FIELD(arg0, void **, 4) == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
@@ -4026,13 +4034,7 @@ int QuietReadJob_CreateHandler(void *arg0) {
     }
     return M2C_FIELD(arg0, void **, 4) != 0;
 }
-
-#pragma dont_inline reset
 #pragma scheduling reset
-
-void* QuietReadJob_Destroy(void* arg0, int arg1) {
- if (arg0 != 0) { SectionReadJob_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
-}
 
 void QuietReadJob_NewReadStep(void) {
     void *obj = Memory_NewInHeap(0x10, 1);
@@ -5163,82 +5165,17 @@ extern "C" int NandSavePort_StartCheck(P6D6E0 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" int MainSavePort_StartWrite(W6DE2C *arg0, s32 arg1, void *arg2, s32 arg3) {
-    int r = 0;
-    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
-        r = 1;
-    }
-    if (r != 0) {
-        return 0;
-    }
-    if (MainSaveBlock_SetWrite(&arg0->q280, arg1, arg2, arg3) != 0) {
-        return arg0->v54();
-    }
-    return 0;
-}
 
 extern "C" int MainSaveBlock_SetDirectWrite(void *, s32, void *, s32);
-extern "C" int MainSavePort_StartDirectWrite(W6DE2C *arg0, s32 arg1, void *arg2, s32 arg3) {
-    int r = 0;
-    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
-        r = 1;
-    }
-    if (r != 0) {
-        return 0;
-    }
-    if (MainSaveBlock_SetDirectWrite(&arg0->q280, arg1, arg2, arg3) != 0) {
-        return arg0->v54();
-    }
-    return 0;
-}
 
 #pragma cplusplus on
-extern "C" s32 MainSavePort_StartRead(void *p, s32 arg1, s32 arg2, s32 arg3) {
-    W6DE2C *arg0 = (W6DE2C *)p;
-    int r = 0;
-    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
-        r = 1;
-    }
-    if (r != 0) {
-        return 0;
-    }
-    if (MainSaveBlock_SetRead(&arg0->q280, arg1, (void *)arg2, arg3) != 0) {
-        return arg0->v54();
-    }
-    return 0;
-}
 
 #pragma cplusplus on
-extern "C" int MainSavePort_StartQuietRead(W6DE2C *arg0, s32 arg1, void *arg2, s32 arg3) {
-    int r = 0;
-    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
-        r = 1;
-    }
-    if (r != 0) {
-        return 0;
-    }
-    if (MainSaveBlock_SetQuietRead(&arg0->q280, arg1, arg2, arg3) != 0) {
-        return arg0->v54();
-    }
-    return 0;
-}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-extern "C" int MainSavePort_StartCheck(W6DE2C *arg0) {
-    int r = 0;
-    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
-        r = 1;
-    }
-    if (r != 0) {
-        return 0;
-    }
-    if (((VQ6DE2C *)&arg0->q280)->v54() != 0) {
-        return arg0->v54();
-    }
-    return 0;
-}
 #pragma cplusplus reset
 
 extern void FileLoader_RequestList(void *, void *);
@@ -5382,6 +5319,97 @@ extern "C" void *MainSavePort_New(s32 arg0, void *arg1) {
 #pragma cplusplus reset
 
 void MainSavePort_Close(void) { void (*f)() = (void (*)())NandSavePort_Close; f(); }
+
+#pragma cplusplus on
+#pragma scheduling on
+extern "C" int MainSavePort_StartWrite(W6DE2C *arg0, s32 arg1, void *arg2, s32 arg3) {
+    int r = 0;
+    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
+        r = 1;
+    }
+    if (r != 0) {
+        return 0;
+    }
+    if (MainSaveBlock_SetWrite(&arg0->q280, arg1, arg2, arg3) != 0) {
+        return arg0->v54();
+    }
+    return 0;
+}
+#pragma scheduling reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma scheduling on
+extern "C" int MainSavePort_StartDirectWrite(W6DE2C *arg0, s32 arg1, void *arg2, s32 arg3) {
+    int r = 0;
+    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
+        r = 1;
+    }
+    if (r != 0) {
+        return 0;
+    }
+    if (MainSaveBlock_SetDirectWrite(&arg0->q280, arg1, arg2, arg3) != 0) {
+        return arg0->v54();
+    }
+    return 0;
+}
+#pragma scheduling reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma scheduling on
+extern "C" s32 MainSavePort_StartRead(void *p, s32 arg1, s32 arg2, s32 arg3) {
+    W6DE2C *arg0 = (W6DE2C *)p;
+    int r = 0;
+    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
+        r = 1;
+    }
+    if (r != 0) {
+        return 0;
+    }
+    if (MainSaveBlock_SetRead(&arg0->q280, arg1, (void *)arg2, arg3) != 0) {
+        return arg0->v54();
+    }
+    return 0;
+}
+#pragma scheduling reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma scheduling on
+extern "C" int MainSavePort_StartQuietRead(W6DE2C *arg0, s32 arg1, void *arg2, s32 arg3) {
+    int r = 0;
+    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
+        r = 1;
+    }
+    if (r != 0) {
+        return 0;
+    }
+    if (MainSaveBlock_SetQuietRead(&arg0->q280, arg1, arg2, arg3) != 0) {
+        return arg0->v54();
+    }
+    return 0;
+}
+#pragma scheduling reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma scheduling on
+extern "C" int MainSavePort_StartCheck(W6DE2C *arg0) {
+    int r = 0;
+    if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
+        r = 1;
+    }
+    if (r != 0) {
+        return 0;
+    }
+    if (((VQ6DE2C *)&arg0->q280)->v54() != 0) {
+        return arg0->v54();
+    }
+    return 0;
+}
+#pragma scheduling reset
+#pragma cplusplus reset
 
 void MainSavePort_GetFileState(char *arg0) { SaveStates_Get(arg0 + 0x290, 0, 0); }
 
@@ -6166,6 +6194,25 @@ extern "C" S6F7C8 *SaveWindow_Create(S6F7C8 *self) {
     self->m10 = tbl.e[self->state];
     return self;
 }
+
+#pragma cplusplus reset
+int SaveWindow_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
+    if (arg0 != 0) {
+        if (arg1 > 0) {
+            Memory_Delete((void *)arg0);
+        }
+    }
+    return arg0;
+}
+#pragma cplusplus on
+
+#pragma cplusplus reset
+void SaveWindow_SetDevice(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+}
+#pragma cplusplus on
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -6212,20 +6259,6 @@ void SaveWindow_FinishProgress(void *arg0) {
 }
 
 #pragma cplusplus reset
-
-int SaveWindow_Destroy(void *arg0_, int arg1) {
-    int arg0 = (int)arg0_;
-    if (arg0 != 0) {
-        if (arg1 > 0) {
-            Memory_Delete((void *)arg0);
-        }
-    }
-    return arg0;
-}
-
-void SaveWindow_SetDevice(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
-}
 
 s32 SaveWindow_IsYes(void *arg0, s32 arg1) {
     return *(u8 *)(*(u8 **)((u8 *)arg0 + 0x38) + 0x777);

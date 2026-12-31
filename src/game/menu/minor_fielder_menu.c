@@ -1087,84 +1087,9 @@ extern "C" void MinorFielderMenu_ClampBenchRow(void *arg0);
 extern "C" void MinorFielderMenu_ClampMinorsRow(void *arg0);
 struct VObj;
 extern "C" int MinorFielderMenu_ApplyMove(VObj *);
-/* Picks up a fielder or completes a swap, call-up, or send-down with the other list. */
-extern "C" void MinorFielderMenu_PressAccept(u8 *obj) {
-    Match_GetSide(((VF1C64 *)obj)->vDC());
-    if (MinorFielderMenu_HasPick(obj + 0x2DE0)) {
-        if (MinorFielderMenu_ApplyMove((VObj *)obj)) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            ((VF1C64 *)obj)->vE8();
-            switch (*(s32 *)(obj + 0x2DCC)) {
-            case 0:
-                MinorFielderMenu_ClampStarterRow(obj);
-                break;
-            case 1:
-                MinorFielderMenu_ClampBenchRow(obj);
-                break;
-            case 2:
-                MinorFielderMenu_ClampMinorsRow(obj);
-                break;
-            }
-            MinorFielderMenu_ClearPick(obj + 0x2DE0);
-        } else {
-            Sound_PlayEffect(Engine_GetSound(), 0x1003);
-            return;
-        }
-    } else {
-        s32 kind;
-        s32 sum = 0;
-        if (*(s32 *)(obj + 0x2DCC) == 0) {
-            if (*(s32 *)(obj + 0x2DDC) == 0) {
-                Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                return;
-            }
-            sum = *(s32 *)(obj + 0x2DD0) + *(s32 *)(obj + 0x3650);
-            kind = 0;
-            *(s32 *)(obj + 0x2DCC) = 2;
-            *(s32 *)(obj + 0x2DD0) = 0;
-            MinorFielderMenu_ClampMinorsRow(obj);
-        } else if (*(s32 *)(obj + 0x2DCC) == 1) {
-            if (*(s32 *)(obj + 0x2DDC) == 0) {
-                Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                return;
-            }
-            sum = *(s32 *)(obj + 0x2DD0) + *(s32 *)(obj + 0x3A00);
-            *(s32 *)(obj + 0x2DCC) = 2;
-            kind = 1;
-            *(s32 *)(obj + 0x2DD0) = 0;
-            MinorFielderMenu_ClampMinorsRow(obj);
-        } else if (*(s32 *)(obj + 0x2DCC) == 2) {
-            kind = 2;
-            sum = *(s32 *)(obj + 0x2DD0) + *(s32 *)(obj + 0x32A0);
-            if (*(s32 *)(obj + 0x3A10) == 0) {
-                *(s32 *)(obj + 0x2DCC) = 0;
-                *(s32 *)(obj + 0x2DD0) = 0;
-                MinorFielderMenu_ClampStarterRow(obj);
-            } else {
-                *(s32 *)(obj + 0x2DCC) = 1;
-                *(s32 *)(obj + 0x2DD0) = 0;
-                MinorFielderMenu_ClampBenchRow(obj);
-            }
-        }
-        MinorFielderMenu_SetPick(obj + 0x2DE0, sum, kind);
-        Sound_PlayEffect(Engine_GetSound(), 0x100A);
-    }
-    ((VF1C64 *)obj)->vEC();
-}
+
 #pragma cplusplus reset
 
-/* Clears the picked-up fielder selection. */
-void MinorFielderMenu_ClearPick(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, u8 *, 8) = 0;
-}
-
-/* Stores the picked-up fielder's list and row index. */
-void MinorFielderMenu_SetPick(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0) = arg2;
-    M2C_FIELD(arg0, u8 *, 8) = 1;
-}
 #pragma cplusplus on
 extern "C" void MinorFielderMenu_ClampStarterRow(void *arg0);
 struct VF1754 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); };
@@ -1322,6 +1247,88 @@ extern "C" void MinorFielderMenu_MoveLeft(VObj *arg0) {
         }
     }
 }
+
+/* Picks up a fielder or completes a swap, call-up, or send-down with the other list. */
+extern "C" void MinorFielderMenu_PressAccept(u8 *obj) {
+    Match_GetSide(((VF1C64 *)obj)->vDC());
+    if (MinorFielderMenu_HasPick(obj + 0x2DE0)) {
+        if (MinorFielderMenu_ApplyMove((VObj *)obj)) {
+            Sound_PlayEffect(Engine_GetSound(), 0x1001);
+            ((VF1C64 *)obj)->vE8();
+            switch (*(s32 *)(obj + 0x2DCC)) {
+            case 0:
+                MinorFielderMenu_ClampStarterRow(obj);
+                break;
+            case 1:
+                MinorFielderMenu_ClampBenchRow(obj);
+                break;
+            case 2:
+                MinorFielderMenu_ClampMinorsRow(obj);
+                break;
+            }
+            MinorFielderMenu_ClearPick(obj + 0x2DE0);
+        } else {
+            Sound_PlayEffect(Engine_GetSound(), 0x1003);
+            return;
+        }
+    } else {
+        s32 kind;
+        s32 sum = 0;
+        if (*(s32 *)(obj + 0x2DCC) == 0) {
+            if (*(s32 *)(obj + 0x2DDC) == 0) {
+                Sound_PlayEffect(Engine_GetSound(), 0x1003);
+                return;
+            }
+            sum = *(s32 *)(obj + 0x2DD0) + *(s32 *)(obj + 0x3650);
+            kind = 0;
+            *(s32 *)(obj + 0x2DCC) = 2;
+            *(s32 *)(obj + 0x2DD0) = 0;
+            MinorFielderMenu_ClampMinorsRow(obj);
+        } else if (*(s32 *)(obj + 0x2DCC) == 1) {
+            if (*(s32 *)(obj + 0x2DDC) == 0) {
+                Sound_PlayEffect(Engine_GetSound(), 0x1003);
+                return;
+            }
+            sum = *(s32 *)(obj + 0x2DD0) + *(s32 *)(obj + 0x3A00);
+            *(s32 *)(obj + 0x2DCC) = 2;
+            kind = 1;
+            *(s32 *)(obj + 0x2DD0) = 0;
+            MinorFielderMenu_ClampMinorsRow(obj);
+        } else if (*(s32 *)(obj + 0x2DCC) == 2) {
+            kind = 2;
+            sum = *(s32 *)(obj + 0x2DD0) + *(s32 *)(obj + 0x32A0);
+            if (*(s32 *)(obj + 0x3A10) == 0) {
+                *(s32 *)(obj + 0x2DCC) = 0;
+                *(s32 *)(obj + 0x2DD0) = 0;
+                MinorFielderMenu_ClampStarterRow(obj);
+            } else {
+                *(s32 *)(obj + 0x2DCC) = 1;
+                *(s32 *)(obj + 0x2DD0) = 0;
+                MinorFielderMenu_ClampBenchRow(obj);
+            }
+        }
+        MinorFielderMenu_SetPick(obj + 0x2DE0, sum, kind);
+        Sound_PlayEffect(Engine_GetSound(), 0x100A);
+    }
+    ((VF1C64 *)obj)->vEC();
+}
+
+#pragma cplusplus reset
+/* Clears the picked-up fielder selection. */
+void MinorFielderMenu_ClearPick(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, u8 *, 8) = 0;
+}
+#pragma cplusplus on
+
+#pragma cplusplus reset
+/* Stores the picked-up fielder's list and row index. */
+void MinorFielderMenu_SetPick(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0) = arg2;
+    M2C_FIELD(arg0, u8 *, 8) = 1;
+}
+#pragma cplusplus on
 
 /* Drops the picked-up fielder or returns focus to the top buttons. */
 extern "C" void MinorFielderMenu_PressCancel(VObj *arg0) {
@@ -1507,7 +1514,6 @@ void *lbl_1_data_187F8[120] = {
 #pragma dont_inline reset
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
-
 
 void MinorFielderMenu_UpdateScroll(void *);
 void *MinorFielderMenu_Create(void *);

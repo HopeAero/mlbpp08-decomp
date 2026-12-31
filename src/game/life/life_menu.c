@@ -1805,15 +1805,6 @@ s32 LifeCareerSheetMenu_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-/* Runs the usual end of the entrance in the screens about the career. */
-void LifeCareerSheetMenu_EndEnter(void *arg0) {
-    SeasonScreen_Refresh(arg0);
-}
-
-/* Runs the usual start of leaving in the screens about the career. */
-void LifeCareerSheetMenu_OnLeave(void *arg0) {
-    fn_1_17308(arg0);
-}
 #pragma cplusplus on
 /* Frees everything the common part of the screens about the career: four buttons and a title built. */
 extern "C" void LifeCareerSheetMenu_Release(u8 *arg0) {
@@ -1839,6 +1830,19 @@ extern "C" void LifeCareerSheetMenu_Release(u8 *arg0) {
         arg0 += 4;
     }
 }
+#pragma cplusplus reset
+
+/* Runs the usual end of the entrance in the screens about the career. */
+void LifeCareerSheetMenu_EndEnter(void *arg0) {
+    SeasonScreen_Refresh(arg0);
+}
+
+/* Runs the usual start of leaving in the screens about the career. */
+void LifeCareerSheetMenu_OnLeave(void *arg0) {
+    fn_1_17308(arg0);
+}
+#pragma cplusplus on
+
 #pragma cplusplus reset
 
 extern void Screen_EndSheet(void *);

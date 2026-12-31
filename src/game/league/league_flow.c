@@ -2005,6 +2005,12 @@ extern s32 LeagueSetup_CountTeams(void *);
 
 void League_PickCpuRosters(void);
 #pragma dont_inline on
+
+#pragma dont_inline reset
+
+s32 LeagueDataSetup_GetKind(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
+
+#pragma dont_inline on
 void LeagueDataSetup_StartLeague(void * unused0) {
     void Condition_ClearAllFatigue(void);
     void Condition_RollStartForms(void);
@@ -2112,8 +2118,6 @@ void LeagueDataSetup_StartLeague(void * unused0) {
     LeagueRoundList_Destroy(&list, -1);
 }
 #pragma dont_inline reset
-
-s32 LeagueDataSetup_GetKind(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
 
 s32 LeagueSetup_GetSettings(void *arg0) {
     return (s32)((u8 *)arg0 + 0x2D4);

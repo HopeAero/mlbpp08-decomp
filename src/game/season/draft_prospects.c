@@ -1349,27 +1349,20 @@ void InsertPanel_StepEnter(u8 *arg0) {
 void InsertPanel_StepShown(void) {
 }
 
-void InsertPanel_StepDone(void) {
-}
-
 int IntListIter_NotEqual();
 void IntList_Begin(void *arg0, u32 arg1);
 void IntListIter_Next(s32 *arg0);
 void fn_1_DA87C(void *, s32);
 #pragma dont_inline on
-void InsertPanel_FreeFiles(u8 *arg0) {
-    void *it[2];
-    void *end[2];
-    for (IntList_Begin(it, (u32)(arg0 + 0x44)); IntList_End(end, arg0 + 0x44), IntListIter_NotEqual(it, end); IntListIter_Next((s32 *)it)) {
-        s32 *p = IntListIter_Get(it);
-        fn_1_DA87C(Scene_GetManager(), *p);
-    }
-}
+
 #pragma dont_inline reset
 
 extern Unk3DD330 lbl_1_data_151F64;
 extern s32 Scene_IsFileLoaded(void *, void *);
 void InsertPanel_StepLeave(void) {
+}
+
+void InsertPanel_StepDone(void) {
 }
 
 void InsertPanel_RequestFiles(void) {
@@ -1391,6 +1384,15 @@ void InsertPanel_LoadFiles(u8 *arg0, void **arg1) {
         }
         Scene_AddFile(Scene_GetManager(), (s32)*arg1);
         arg1++;
+    }
+}
+
+void InsertPanel_FreeFiles(u8 *arg0) {
+    void *it[2];
+    void *end[2];
+    for (IntList_Begin(it, (u32)(arg0 + 0x44)); IntList_End(end, arg0 + 0x44), IntListIter_NotEqual(it, end); IntListIter_Next((s32 *)it)) {
+        s32 *p = IntListIter_Get(it);
+        fn_1_DA87C(Scene_GetManager(), *p);
     }
 }
 

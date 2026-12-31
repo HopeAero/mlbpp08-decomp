@@ -236,8 +236,6 @@ extern "C" s32 Input_IsDeletePressed(s32);
 
 #pragma opt_lifetimes reset
 
-
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -855,12 +853,6 @@ void PlayerRankingsMenu_SetRankingMode(void *arg0, s32 arg1) {
     ((PlayerRankingsMenu *)arg0)->unk4704 = arg1;
 }
 
-/* Prepares the preset player rankings display. */
-void *PresetPlayerRankingsMenu_Create(void *arg0) {
-    PlayerRankingsMenu_Create(arg0, 0, 0);
-    *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_1476B4);
-    return arg0;
-}
 #pragma cplusplus on
 extern "C" {
 s32 Screen_GetLayer(void *, s32);
@@ -990,6 +982,13 @@ void PlayerRankingsMenu_OpenWithPreset(s32 arg0) {
     if (q != 0) {
         Task_Start(q, (void *)arg0, -1);
     }
+}
+
+/* Prepares the preset player rankings display. */
+void *PresetPlayerRankingsMenu_Create(void *arg0) {
+    PlayerRankingsMenu_Create(arg0, 0, 0);
+    *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_1476B4);
+    return arg0;
 }
 
 extern void *PlayerRankingsMenu_Destroy(void *, int);

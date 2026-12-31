@@ -64,6 +64,15 @@ void *Vec_SubtractSelf(void *arg0, void *arg1) {
     PSVECSubtract(arg0, arg1, arg0);
     return arg0;
 }
+
+#pragma fp_contract off
+f32 Vec_GetLength(const f32 *v) {
+    f32 sum = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+
+    return (f32)sqrt(sum);
+}
+#pragma fp_contract reset
+
 const s32 lbl_8031C0D8[1] = { 0 };
 
 void *Vec_NegateSelf(void *arg0, void *arg1, f32 *arg2, f32 arg3, f32 arg4) {
@@ -294,9 +303,5 @@ void Vec4_SetZero(void *arg0) {
 /* the length of a vector */
 #pragma push
 #pragma fp_contract off
-f32 Vec_GetLength(const f32 *v) {
-    f32 sum = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
 
-    return (f32)sqrt(sum);
-}
 #pragma pop

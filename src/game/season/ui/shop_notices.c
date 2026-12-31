@@ -634,13 +634,15 @@ void CardList_GoNext(s32 *arg0) {
 }
 
 int CardList_CountEntries(int *arg0);
-int CardList_GetCount(int *arg0) {
-    return CardList_CountEntries(arg0);
-}
+
 void CardList_GetEndPlace(void *, void *);
 /* Gives the place after the last card of a list. */
 void CardList_GetEndPlace(void *arg0, void *arg1) {
     CardList_SetPlace(arg0, CardList_GetCount(arg1), (s32)arg1);
+}
+
+int CardList_GetCount(int *arg0) {
+    return CardList_CountEntries(arg0);
 }
 
 /* Goes on when the list of new cards has finished coming in or going out. */

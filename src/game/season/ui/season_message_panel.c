@@ -635,6 +635,43 @@ s32 MonthlyAwardsTabs_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
+extern void *lbl_1_data_14B1F8[];
+void *SeasonMatchNumberGrid_Create(void *);
+#pragma cplusplus on
+struct V57958C { virtual void v08(); virtual void v0C(); virtual void vf10(s32); };
+#pragma cplusplus reset
+#pragma cplusplus on
+struct O57958C { u8 pad[0x38]; V57958C *objs[6]; };
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Creates the six-month awards display. */
+extern "C" void *MonthlyAwardsTabs_New(void *arg0, void *arg1) {
+    O57958C *p = (O57958C *)Memory_New(0x50);
+    V57958C *o;
+    s32 i;
+    u8 *w;
+    if (p != 0) {
+        UpdateTask_Create(p);
+        *(void **)p = ((u8 *)lbl_1_data_14B1F8);
+        for (i = 0; i < 6; i++) {
+            p->objs[i] = 0;
+        }
+    }
+    if (p != 0) {
+        Task_Start(p, (void *)arg0, -1);
+        w = (u8 *)p;
+        for (i = 0; i < 6; i++) {
+            o = (V57958C *)SeasonMatchNumberGrid_Create(arg1);
+            *(V57958C **)(w + 0x38) = o;
+            Pane_SetRoot(o, 0);
+            o->vf10(0);
+            w += 4;
+        }
+    }
+    return p;
+}
+#pragma cplusplus reset
+
 void MonthlyAwardsPage_FillAwardWinners(void *, void *);
 void MonthlyAwardsTabs_Update(void) {
 }
@@ -722,37 +759,8 @@ extern "C" void *SeasonMatchNumberGrid_Destroy(void *arg0, s32 arg1) {
 #pragma opt_strength_reduction reset
 #pragma scheduling reset
 
-extern void *lbl_1_data_14B1F8[];
-void *SeasonMatchNumberGrid_Create(void *);
 #pragma cplusplus on
-struct V57958C { virtual void v08(); virtual void v0C(); virtual void vf10(s32); };
-struct O57958C { u8 pad[0x38]; V57958C *objs[6]; };
-/* Creates the six-month awards display. */
-extern "C" void *MonthlyAwardsTabs_New(void *arg0, void *arg1) {
-    O57958C *p = (O57958C *)Memory_New(0x50);
-    V57958C *o;
-    s32 i;
-    u8 *w;
-    if (p != 0) {
-        UpdateTask_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_14B1F8);
-        for (i = 0; i < 6; i++) {
-            p->objs[i] = 0;
-        }
-    }
-    if (p != 0) {
-        Task_Start(p, (void *)arg0, -1);
-        w = (u8 *)p;
-        for (i = 0; i < 6; i++) {
-            o = (V57958C *)SeasonMatchNumberGrid_Create(arg1);
-            *(V57958C **)(w + 0x38) = o;
-            Pane_SetRoot(o, 0);
-            o->vf10(0);
-            w += 4;
-        }
-    }
-    return p;
-}
+
 #pragma cplusplus reset
 extern void *lbl_1_data_14B238[];
 extern s32 lbl_1_data_14B218[2][4];

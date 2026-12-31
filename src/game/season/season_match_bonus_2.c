@@ -175,7 +175,6 @@ struct V69F5D0 {
 
 #pragma dont_inline on
 
-
 extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 
 #pragma dont_inline reset
@@ -1234,16 +1233,7 @@ extern "C" int SeasonTravelDayAdvance_StepNextDay(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V69D87C { virtual void vf08(int); };
-/* Destroys and clears the shared season setup object. */
-extern "C" void SeasonSetup_Close(void) {
-    V69D87C *p = *(V69D87C **)gSeasonSetup;
-    if (p != 0) {
-        if (p != 0) {
-            p->vf08(1);
-        }
-        gSeasonSetup[0] = 0;
-    }
-}
+
 #pragma cplusplus reset
 void SeasonTravelDayAdvance_Start(void) {
     DayAdvance_Start();
@@ -1257,6 +1247,19 @@ void SeasonSetup_Create(void) {
     }
     gSeasonSetup[0] = p;
 }
+
+#pragma cplusplus on
+/* Destroys and clears the shared season setup object. */
+extern "C" void SeasonSetup_Close(void) {
+    V69D87C *p = *(V69D87C **)gSeasonSetup;
+    if (p != 0) {
+        if (p != 0) {
+            p->vf08(1);
+        }
+        gSeasonSetup[0] = 0;
+    }
+}
+#pragma cplusplus reset
 
 extern void* gSeasonSetup[];
 /* Gives the season being prepared: its teams, leagues and options. */

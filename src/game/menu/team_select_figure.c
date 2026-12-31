@@ -69,6 +69,50 @@ void Pane_Draw(void *);
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
 extern "C" void SeasonMessageWindow_Build(void *);
+
+class V22B4A8 { public: virtual void vf08(int); };
+struct Obj22B4A8 {
+    void *vt;
+    u8 pad[0xE4];
+    V22B4A8 *b;
+    V22B4A8 *arr[2];
+    V22B4A8 *a;
+};
+#pragma opt_strength_reduction off
+#pragma use_lmw_stmw on
+extern "C" void *SeasonMessageWindow_Destroy(Obj22B4A8 *self, s32 flags) {
+    if (self != 0) {
+        s32 off;
+        s32 i;
+        *(void **)self = ((u8 *)lbl_1_data_5FF5C);
+        for (i = 0, off = 0; i < 2; i++, off += 4) {
+            if (*(V22B4A8 **)((char *)self + off + 0xEC) != 0) {
+                if (*(V22B4A8 **)((char *)self + off + 0xEC) != 0) {
+                    (*(V22B4A8 **)((char *)self + off + 0xEC))->vf08(1);
+                }
+                *(V22B4A8 **)((char *)self->arr + off) = 0;
+            }
+        }
+        if (self->a != 0) {
+            if (self->a != 0) {
+                self->a->vf08(1);
+            }
+            self->a = 0;
+        }
+        if (self->b != 0) {
+            if (self->b != 0) {
+                self->b->vf08(1);
+            }
+            self->b = 0;
+        }
+        Pane_Destroy(self, 0);
+        if (flags > 0) Memory_Delete(self);
+    }
+    return self;
+}
+#pragma use_lmw_stmw reset
+#pragma opt_strength_reduction reset
+
 extern "C" void *SeasonMessageWindow_New(void *arg0) {
     u8 *obj = (u8 *)Memory_NewInHeap(0x110, 1);
 
@@ -308,46 +352,10 @@ s32 TeamSelectFigure_HoldsBat(u8 *arg0) {
     return r;
 }
 #pragma cplusplus on
-class V22B4A8 { public: virtual void vf08(int); };
-struct Obj22B4A8 {
-    void *vt;
-    u8 pad[0xE4];
-    V22B4A8 *b;
-    V22B4A8 *arr[2];
-    V22B4A8 *a;
-};
+
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-extern "C" void *SeasonMessageWindow_Destroy(Obj22B4A8 *self, s32 flags) {
-    if (self != 0) {
-        s32 off;
-        s32 i;
-        *(void **)self = ((u8 *)lbl_1_data_5FF5C);
-        for (i = 0, off = 0; i < 2; i++, off += 4) {
-            if (*(V22B4A8 **)((char *)self + off + 0xEC) != 0) {
-                if (*(V22B4A8 **)((char *)self + off + 0xEC) != 0) {
-                    (*(V22B4A8 **)((char *)self + off + 0xEC))->vf08(1);
-                }
-                *(V22B4A8 **)((char *)self->arr + off) = 0;
-            }
-        }
-        if (self->a != 0) {
-            if (self->a != 0) {
-                self->a->vf08(1);
-            }
-            self->a = 0;
-        }
-        if (self->b != 0) {
-            if (self->b != 0) {
-                self->b->vf08(1);
-            }
-            self->b = 0;
-        }
-        Pane_Destroy(self, 0);
-        if (flags > 0) Memory_Delete(self);
-    }
-    return self;
-}
+
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

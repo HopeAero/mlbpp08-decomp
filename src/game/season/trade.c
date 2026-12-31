@@ -5915,6 +5915,14 @@ const u32 gCpuTradeOdds[28] = {
 const f32 lbl_1_rodata_3F348[2] = { 20.0f, 0.0f };
 const u32 lbl_1_rodata_3F350[6] = { 0, 20, 40, 60, 60, 0 };
 
+int ClubTeamMap_GetNodeAtPosition(int* arg0) {
+    return *arg0;
+}
+
+void ClubTeamMap_CopyPosition(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+}
+
 /* Works out the order of the draft: the worst team of the season picks first. */
 void Draft_CalcOrder(void) {
     extern s32 lbl_1_data_156460[];
@@ -5967,14 +5975,6 @@ void Draft_CalcOrder(void) {
     }
     Draft_SetOrder(ids, n);
     TeamList_Destroy(obj, -1);
-}
-
-int ClubTeamMap_GetNodeAtPosition(int* arg0) {
-    return *arg0;
-}
-
-void ClubTeamMap_CopyPosition(s32 *arg0, s32 *arg1) {
-    *arg0 = *arg1;
 }
 
 int ClubTeamMap_IsEmpty(void) {

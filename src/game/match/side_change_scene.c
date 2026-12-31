@@ -894,6 +894,9 @@ s32 fn_1_2AB344(void *arg0) {
 s32 fn_1_2AB34C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
+
+int fn_1_2AB354(int* arg0) { return *arg0; }
+
 typedef struct S2AB578 {
     u8 pad0[0x1A10];
     u32 frame;
@@ -1017,8 +1020,6 @@ void SideChangeScene_UpdateFirstInning(S2AB578 *self) {
         }
     }
 }
-
-int fn_1_2AB354(int* arg0) { return *arg0; }
 
 void* fn_1_2AB800(void);
 extern void* gGameRoot[];

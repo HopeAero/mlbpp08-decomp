@@ -82,8 +82,6 @@ extern "C" {
 extern void Fade_CoverWith(s32, s32, s32, s32);
 extern void CameraDirector_UseCamera(void *, void *);
 
-
-
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
 extern u8 Player_GetThrowingHand(void *);
@@ -286,7 +284,6 @@ extern void Model_GetBoneTransform(void *, void *, s32);
 
 extern int fn_1_2AB354(int *);
 extern void SceneMan_Update(void *);
-
 
 extern void *FieldScene_Destroy(void *, s32);
 
@@ -584,6 +581,50 @@ extern void Node3D_SetLocalMatrix(void *, void *);
 extern unsigned int Node_IsVisible(void *);
 }
 
+#pragma fp_contract reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma fp_contract off
+extern "C" {
+extern s32 Random_GetBelow_8005F600(s32);
+extern Point_2ADBE4 *Ballpark_GetBattingOnDeckSpot(void *);
+extern void *Vec_NormalizeSelf(void *);
+extern void Model_SetPosition(void *, void *);
+extern void Model_SetRotation(void *, void *);
+extern void BatModel_SetType(void *, s32);
+extern void BenchPlayers_Build(void *, void *, void *, s32, s32);
+}
+
+#pragma fp_contract reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma fp_contract off
+extern "C" {
+extern Point_2ADBE4 *Ballpark_GetBattingDugout(void *);
+extern s32 fn_1_2AB80C(void *);
+void Camera_SetNearPlane(u8 *, f32);
+void PlayerChangeScene_CopyPoint(f32 *__restrict, f32 *__restrict);
+}
+
+#define ASSIGN_2ADBE4(to, from) ((void (*)(void *, void *))Math_CopyVec4_F118)(to, from)
+
+#pragma fp_contract reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+void fn_1_2AE26C(void *arg0) { Math_CopyVec4_F118((u8 *)arg0 + 0x60); }
+
+void fn_1_2AE274(void *arg0, f32 arg1) { *(f32 *)((u8 *)arg0 + 0x70) = arg1; }
+
+void fn_1_2AE27C(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x48) = arg1; }
+
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma fp_contract off
 /* The pitcher's warm-up throws: picks the next motion and moves the ball and its shadow with his hand. */
 extern "C" void PlayerChangeScene_UpdateWarmUp(void *arg0) {
     Scene_2ADBE4 *self = (Scene_2ADBE4 *)arg0;
@@ -675,19 +716,10 @@ extern "C" void PlayerChangeScene_UpdateWarmUp(void *arg0) {
 #pragma fp_contract reset
 #pragma dont_inline reset
 #pragma cplusplus reset
+
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma fp_contract off
-extern "C" {
-extern s32 Random_GetBelow_8005F600(s32);
-extern Point_2ADBE4 *Ballpark_GetBattingOnDeckSpot(void *);
-extern void *Vec_NormalizeSelf(void *);
-extern void Model_SetPosition(void *, void *);
-extern void Model_SetRotation(void *, void *);
-extern void BatModel_SetType(void *, s32);
-extern void BenchPlayers_Build(void *, void *, void *, s32, s32);
-}
-
 /* The new batter walks from his place towards the plate. */
 extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
     Scene_2ADBE4 *self = (Scene_2ADBE4 *)arg0;
@@ -763,17 +795,12 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
 #pragma fp_contract reset
 #pragma dont_inline reset
 #pragma cplusplus reset
+
+void fn_1_2AEA24(void *arg0, f32 arg1) { *(f32 *)((u8 *)arg0 + 0x74) = arg1; }
+
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma fp_contract off
-extern "C" {
-extern Point_2ADBE4 *Ballpark_GetBattingDugout(void *);
-extern s32 fn_1_2AB80C(void *);
-void Camera_SetNearPlane(u8 *, f32);
-void PlayerChangeScene_CopyPoint(f32 *__restrict, f32 *__restrict);
-}
-
-#define ASSIGN_2ADBE4(to, from) ((void (*)(void *, void *))Math_CopyVec4_F118)(to, from)
 /* Shows up to three pinch runners coming out of the dugout side by side. */
 extern "C" void PlayerChangeScene_ShowPinchRunners(void *arg0) {
     Scene_2ADBE4 *self = (Scene_2ADBE4 *)arg0;
@@ -854,15 +881,6 @@ extern "C" void PlayerChangeScene_ShowPinchRunners(void *arg0) {
 #pragma fp_contract reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-
-void fn_1_2AE26C(void *arg0) { Math_CopyVec4_F118((u8 *)arg0 + 0x60); }
-
-void fn_1_2AE274(void *arg0, f32 arg1) { *(f32 *)((u8 *)arg0 + 0x70) = arg1; }
-
-void fn_1_2AE27C(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x48) = arg1; }
-
-void fn_1_2AEA24(void *arg0, f32 arg1) { *(f32 *)((u8 *)arg0 + 0x74) = arg1; }
 
 /* Sets how near a camera starts to see. */
 void Camera_SetNearPlane(u8 *arg0, f32 arg1) {
@@ -1213,6 +1231,15 @@ void PlayerChangeList_SetKind(void *arg0, u8 arg1, s32 arg2) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+void fn_1_2AFD24(u8 *arg0, u8 arg1) { *arg0 = arg1; }
+
+#pragma cplusplus on
+#pragma dont_inline off
 /* Lists the pinch hitter and the pinch runners (request: which of them, and their places in the order). */
 extern "C" void PlayerChangeScene_ListPinchChanges(Scene_2ADBE4 *self, u8 *request) {
     Team_2ADBE4 *team = MATCH_2ADBE4->batting;
@@ -1279,11 +1306,8 @@ extern "C" void PlayerChangeScene_ListPinchChanges(Scene_2ADBE4 *self, u8 *reque
     fn_1_2AFD24(self->changes.data, count);
     self->unk1BCC = (s32)MATCH_2ADBE4->batting;
 }
-#pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-void fn_1_2AFD24(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 
 #pragma dont_inline on
 /* Removes the scene of a change. */

@@ -2276,6 +2276,22 @@ void EditAbilityMenu_OpenAptitudeFirstBase(u8 *arg0, s16 arg1, s16 arg2) {
     *(void **)(arg0 + 0x7B94) = var_r30;
 }
 
+/* Opens the window to change the skill at second base of the player. */
+void EditAbilityMenu_OpenAptitudeSecondBase(u8 *arg0, s16 arg1, s16 arg2) {
+    void *var_r30 = Memory_New(0x670);
+    if (var_r30 != NULL) {
+        var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
+    }
+    {
+        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[3]);
+        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
+        EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 4));
+    }
+    *(void **)(arg0 + 0x7B94) = var_r30;
+}
+
 /* Opens the window to change the skill at shortstop of the player. */
 void EditAbilityMenu_OpenAptitudeShortstop(u8 *arg0, s16 arg1, s16 arg2) {
     void *var_r30 = Memory_New(0x670);
@@ -2352,22 +2368,6 @@ void EditAbilityMenu_OpenAptitudeLeftField(u8 *arg0, s16 arg1, s16 arg2) {
         p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 7));
-    }
-    *(void **)(arg0 + 0x7B94) = var_r30;
-}
-
-/* Opens the window to change the skill at second base of the player. */
-void EditAbilityMenu_OpenAptitudeSecondBase(u8 *arg0, s16 arg1, s16 arg2) {
-    void *var_r30 = Memory_New(0x670);
-    if (var_r30 != NULL) {
-        var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
-    }
-    {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
-        EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[3]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
-        EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
-        EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 4));
     }
     *(void **)(arg0 + 0x7B94) = var_r30;
 }

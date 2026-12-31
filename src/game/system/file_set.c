@@ -687,6 +687,17 @@ int fn_1_D79C4(int* arg0) { return *arg0; }
 int FileList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
 #pragma cplusplus on
+class ObjD79E8 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Goes to the next entry of a list of files. */
+extern "C" void *FileList_MoveNext(void *arg0) {
+    *(void **)arg0 = (*(ObjD79E8 **)arg0)->vf10();
+    return arg0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 /* Gives the entry at a place of a list of files. */
 extern "C" void *FileList_GetEntry(void *arg0) {
     return (*(D7A2CObj **)arg0)->vf14();
@@ -1675,12 +1686,7 @@ extern "C" void *fn_1_D95F0(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class ObjD79E8 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-/* Goes to the next entry of a list of files. */
-extern "C" void *FileList_MoveNext(void *arg0) {
-    *(void **)arg0 = (*(ObjD79E8 **)arg0)->vf10();
-    return arg0;
-}
+
 #pragma cplusplus reset
 
 void *lbl_1_data_14CC0[3] = { 0, 0, (void *)FileSet_Destroy };

@@ -491,34 +491,7 @@ void *PlateBatterModel_GetBat(void *arg0) {
 }
 
 #pragma cplusplus on
-/* Readies the catcher of the at-bat: middle detail, his gear and round shadow. */
-extern "C" int PlateCatcherModel_Init(VObj1705D8 *arg0, void *arg1) {
-    Model_Init(arg0);
-    Model_SetDetail(arg0, 1);
-    Model_SetRoleAndGear(arg0, 3);
-    Model_SetShadowMode(arg0, 1);
-    arg0->vf50(1);
-    return 1;
-}
-/* Readies the pitcher of the at-bat: middle detail, glove and shadow at the height of the mound. */
-extern "C" int PlatePitcherModel_Init(VObj1705D8 *arg0, void *arg1) {
-    Model_Init(arg0);
-    Model_SetDetail(arg0, 1);
-    Model_SetRoleAndGear(arg0, 2);
-    Model_SetShadowMode(arg0, 2);
-    arg0->vf50(1);
-    arg0->vf44((*(f32 *)lbl_1_rodata_12E48));
-    return 1;
-}
-/* Readies the umpire behind the plate: middle detail, mask and round shadow. */
-extern "C" int PlateUmpireModel_Init(VObj1705D8 *arg0, void *arg1) {
-    Model_Init(arg0);
-    Model_SetDetail(arg0, 1);
-    Model_SetRoleAndGear(arg0, 6);
-    Model_SetShadowMode(arg0, 1);
-    arg0->vf50(1);
-    return 1;
-}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -580,6 +553,22 @@ void* PlateCatcherModel_Destroy(void* arg0, int arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+#pragma dont_inline reset
+#pragma dont_inline reset
+/* Readies the catcher of the at-bat: middle detail, his gear and round shadow. */
+extern "C" int PlateCatcherModel_Init(VObj1705D8 *arg0, void *arg1) {
+    Model_Init(arg0);
+    Model_SetDetail(arg0, 1);
+    Model_SetRoleAndGear(arg0, 3);
+    Model_SetShadowMode(arg0, 1);
+    arg0->vf50(1);
+    return 1;
+}
+#pragma cplusplus reset
+#pragma dont_inline on
+#pragma dont_inline on
+
 extern void Model_SetMittShape(void *, int);
 /* Shows the catcher with his mitt open. */
 void PlateCatcherModel_OpenMitt(void *arg0) {
@@ -620,6 +609,24 @@ void* PlatePitcherModel_Destroy(void* arg0, int arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+#pragma dont_inline reset
+#pragma dont_inline reset
+/* Readies the pitcher of the at-bat: middle detail, glove and shadow at the height of the mound. */
+extern "C" int PlatePitcherModel_Init(VObj1705D8 *arg0, void *arg1) {
+    Model_Init(arg0);
+    Model_SetDetail(arg0, 1);
+    Model_SetRoleAndGear(arg0, 2);
+    Model_SetShadowMode(arg0, 2);
+    arg0->vf50(1);
+    arg0->vf44((*(f32 *)lbl_1_rodata_12E48));
+    return 1;
+}
+#pragma cplusplus reset
+#pragma dont_inline on
+#pragma dont_inline on
+
 #pragma dont_inline reset
 
 extern void *lbl_1_data_26978[];
@@ -640,6 +647,22 @@ void* PlateUmpireModel_Destroy(void* arg0, int arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+#pragma dont_inline reset
+#pragma inline_depth reset
+/* Readies the umpire behind the plate: middle detail, mask and round shadow. */
+extern "C" int PlateUmpireModel_Init(VObj1705D8 *arg0, void *arg1) {
+    Model_Init(arg0);
+    Model_SetDetail(arg0, 1);
+    Model_SetRoleAndGear(arg0, 6);
+    Model_SetShadowMode(arg0, 1);
+    arg0->vf50(1);
+    return 1;
+}
+#pragma cplusplus reset
+#pragma dont_inline on
+#pragma inline_depth inline_depth(0)
 
 const f32 lbl_1_rodata_12E48[2] = { 2.5f, 0.0f };
 extern u32 lbl_1_data_267F8[14];

@@ -684,6 +684,12 @@ s32 LifeDayWork_Destroy(s32 arg0, int arg1) {
 #define A(k) (((s32 (*)(void *, s32, s32))Season_IsStopDay)(H(), k, Season_GetToday()) != 0)
 #define B(v, k) (v = ((s32 (*)(void *, s32))Season_GetStopDayOfMonth)(H(), k), ((s32 (*)(void *, s32))Season_GetDayOfMonthAt)(H(), v))
 #define GIVE() ((void (*)(void))Life_RunPayday)()
+
+void* fn_1_5D8FBC(void);
+extern void Life_ClearDay(void*);
+/* Forgets the experience of the last day and throws away the worn out articles. */
+void LifeDayWork_ClearDay(void) { Life_ClearDay(fn_1_5D8FBC()); }
+
 /* Runs the change of day in MLB Life and pays the player on the days he gets his money. */
 void Life_ProcessDay(void) {
     s32 Life_StartSeasonYear();
@@ -762,11 +768,6 @@ void Life_ProcessDay(void) {
         ((void (*)(void))Life_StartSeasonYear)();
     }
 }
-
-void* fn_1_5D8FBC(void);
-extern void Life_ClearDay(void*);
-/* Forgets the experience of the last day and throws away the worn out articles. */
-void LifeDayWork_ClearDay(void) { Life_ClearDay(fn_1_5D8FBC()); }
 
 s32 Season_ProcessMonthStart(void);
 s32 Season_GetMonth(void *);

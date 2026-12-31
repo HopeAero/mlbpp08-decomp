@@ -501,6 +501,71 @@ void LifeMatchEnd_LoadFiles(void) {
     fn_1_DA864(Scene_GetManager(), ((u8 *)lbl_1_rodata_2B108));
 }
 
+#pragma cplusplus on
+#pragma optimization_level 3
+extern "C" s32 LifeMatchEnd_SelectOption(struct VObjC0 *arg0);
+#pragma optimization_level reset
+#pragma cplusplus reset
+#pragma cplusplus on
+class VObjC0 {
+public:
+    virtual void vf08();
+    virtual void vf0C();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1C();
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2C();
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3C();
+    virtual void vf40();
+    virtual void vf44();
+    virtual void vf48();
+    virtual void vf4C();
+    virtual void vf50();
+    virtual void vf54();
+    virtual void vf58();
+    virtual void vf5C();
+    virtual void vf60();
+    virtual void vf64();
+    virtual void vf68();
+    virtual void vf6C();
+    virtual void vf70();
+    virtual void vf74();
+    virtual void vf78();
+    virtual void vf7C();
+    virtual void vf80();
+    virtual void vf84();
+    virtual void vf88();
+    virtual void vf8C();
+    virtual void vf90();
+    virtual void vf94();
+    virtual void vf98();
+    virtual void vf9C();
+    virtual void vfA0();
+    virtual void vfA4();
+    virtual void vfA8();
+    virtual void vfAC();
+    virtual void vfB0();
+    virtual void vfB4();
+    virtual void vfB8();
+    virtual void vfBC();
+    virtual void vfC0(int, int);
+};
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Goes on from the end of an MLB Life match to the final score. */
+extern "C" s32 LifeMatchEnd_SelectOption(VObjC0 *arg0) {
+    arg0->vfC0(0x193, 0);
+    return 1;
+}
+#pragma cplusplus reset
+
 s32 fn_1_455FEC(void) { return 0; }
 
 /* Creates the final score screen of MLB Life. */
@@ -547,6 +612,127 @@ void LifeMatchResult_LoadLogos(void) {
     MatchResult_LoadLogos();
     fn_1_DA864(Scene_GetManager(), ((u8 *)lbl_1_rodata_2B110));
 }
+
+#pragma cplusplus on
+#pragma optimization_level 3
+extern "C" s32 LifeMatchResult_SelectOption(struct VObjC0 *arg0);
+#pragma optimization_level reset
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Leaves the final score of an MLB Life match for the next screen. */
+extern "C" s32 LifeMatchResult_SelectOption(VObjC0 *arg0) {
+    arg0->vfC0(0x194, 0);
+    return 1;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma optimization_level 3
+extern "C" int LifeMatchResult_GoBack(struct VObj4556F8 *arg0);
+#pragma optimization_level reset
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Goes back from the final score of an MLB Life match. */
+extern "C" int LifeMatchResult_GoBack(VObj4556F8 *arg0) {
+    arg0->vfC0(0x1A1, 0);
+    return 1;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+/* Creates the panel that asks for the draft round of the new player. */
+extern "C" VObj4556F8 *LifeDraftPanel_New(void *arg0, void *arg1) {
+    VObj4556F8 *p = (VObj4556F8 *)Memory_New(0x7D0);
+    if (p != 0) {
+        p = (VObj4556F8 *)LifeDraftPanel_Create(p);
+    }
+    Task_Start(p, arg0, -1);
+    p->vf50(arg1);
+    return p;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void __construct_array(void *, void *, void *, int, int);
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void *ListCursor_Create(void *);
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" MenuCallback lbl_1_data_1391C8[];
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Starts the panel that asks in which round the new player was drafted. */
+extern "C" void *LifeDraftPanel_Create(void *arg0) {
+    LifeInputPanel_Create(arg0);
+    *(void **)arg0 = ((u8 *)lbl_1_data_1391C8);
+    *(u32 *)((u8 *)arg0 + 0x134) = 0;
+    Picture_Create((u8 *)arg0 + 0x140);
+    __construct_array((u8 *)arg0 + 0x240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
+    *(u32 *)((u8 *)arg0 + 0x740) = 0;
+    ListCursor_Create((u8 *)arg0 + 0x744);
+    Math_ClearVec4((u8 *)arg0 + 0x7B0);
+    *(u32 *)((u8 *)arg0 + 0x7C0) = 0;
+    *(u32 *)((u8 *)arg0 + 0x7C4) = 0;
+    return arg0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma optimization_level 3
+extern "C" void *LifeDraftPanel_Destroy(void *arg0, int arg1);
+#pragma optimization_level reset
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void __destroy_arr(void *, void *, int, int);
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void *ListCursor_Destroy(void *, s32);
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Deletes the panel of the draft round. */
+extern "C" void *LifeDraftPanel_Destroy(void *arg0, int arg1) {
+    if (arg0 != 0) {
+        ListCursor_Destroy((u8 *)arg0 + 0x744, -1);
+        __destroy_arr((u8 *)arg0 + 0x240, (void *)Picture_Destroy, 0x100, 5);
+        Picture_Destroy((u8 *)arg0 + 0x140, -1);
+        LifeInputPanel_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma optimization_level 3
+extern "C" void LifeDraftPanel_Release(void *arg0);
+#pragma optimization_level reset
+#pragma cplusplus reset
+#pragma cplusplus on
+class Obj45632C {
+public:
+    virtual ~Obj45632C();
+};
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void LifeInputPanel_Release(void *);
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Frees what the panel of the draft round made. */
+extern "C" void LifeDraftPanel_Release(void *arg0) {
+    Obj45632C *p = *(Obj45632C **)((u8 *)arg0 + 0x134);
+    if (p != 0) {
+        delete p;
+        ((LifeDraftPanel *)arg0)->unk134 = 0;
+    }
+    p = *(Obj45632C **)((u8 *)arg0 + 0x740);
+    if (p != 0) {
+        delete p;
+        ((LifeDraftPanel *)arg0)->unk740 = 0;
+    }
+    LifeInputPanel_Release(arg0);
+}
+#pragma cplusplus reset
 
 #pragma scheduling reset
 extern void LifeInputPanel_Update(void);
@@ -616,17 +802,15 @@ extern "C" void *LifeDraftNews_Destroy(void *arg0, int arg1);
 extern "C" s32 LifeDraftNews_IsBusy(void *arg0);
 extern "C" void LifeDraftNews_Release(void);
 extern "C" void LifeDraftPanel_Build(struct Obj4563BC *self);
-extern "C" void *LifeDraftPanel_Destroy(void *arg0, int arg1);
+
 extern "C" void LifeDraftPanel_HideCursor(struct Obj456724 *arg0);
 extern "C" void LifeDraftPanel_KeepChoice(char *arg0);
 extern "C" void LifeDraftPanel_Open(u8 *arg0);
-extern "C" void LifeDraftPanel_Release(void *arg0);
+
 extern "C" void LifeDraftPanel_Update(struct Obj4567AC *self);
 extern "C" void LifeDraft_ShowNews(void *arg0);
 extern "C" void LifeInputPanel_RunState(void *);
-extern "C" s32 LifeMatchEnd_SelectOption(struct VObjC0 *arg0);
-extern "C" int LifeMatchResult_GoBack(struct VObj4556F8 *arg0);
-extern "C" s32 LifeMatchResult_SelectOption(struct VObjC0 *arg0);
+
 extern "C" void LifeOfferPanel_Build(struct S45880C *self);
 extern "C" void *LifeOfferPanel_Destroy(u8 *arg0, int arg1);
 extern "C" void *LifeOfferPanel_New(void *arg0, void *arg1, void *arg2);
@@ -1714,6 +1898,13 @@ u8 LifeTalkChoice_CanPropose(void) {
 #pragma dont_inline reset
 void LifeTalk_SetOutcome(u32 arg0);
 #pragma dont_inline on
+
+#pragma opt_optimizecontrolflow reset
+#pragma dont_inline reset
+
+int fn_1_4580C0(void) { return 1; }
+
+#pragma dont_inline on
 /* Decides by chance how a date goes, different for each girl. */
 s32 LifeTalkChoice_RollDate(void) {
     s32 kind;
@@ -1756,10 +1947,7 @@ k11:
 end:
     return 1;
 }
-#pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
-
-int fn_1_4580C0(void) { return 1; }
 
 /* Tells a talk of MLB Life if the player is in the majors. */
 u8 LifeTalkChoice_IsInMajors(void *arg0) {
@@ -2346,140 +2534,12 @@ s32 LifeOffer_KeepSigned(s32 arg0) {
     return RosterRow_Copy(gLifeSignedOffer, arg0);
 }
 #pragma cplusplus on
-class VObjC0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6C();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7C();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8C();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9C();
-    virtual void vfA0();
-    virtual void vfA4();
-    virtual void vfA8();
-    virtual void vfAC();
-    virtual void vfB0();
-    virtual void vfB4();
-    virtual void vfB8();
-    virtual void vfBC();
-    virtual void vfC0(int, int);
-};
-/* Goes on from the end of an MLB Life match to the final score. */
-extern "C" s32 LifeMatchEnd_SelectOption(VObjC0 *arg0) {
-    arg0->vfC0(0x193, 0);
-    return 1;
-}
-
-/* Leaves the final score of an MLB Life match for the next screen. */
-extern "C" s32 LifeMatchResult_SelectOption(VObjC0 *arg0) {
-    arg0->vfC0(0x194, 0);
-    return 1;
-}
 
 #pragma cplusplus on
-/* Goes back from the final score of an MLB Life match. */
-extern "C" int LifeMatchResult_GoBack(VObj4556F8 *arg0) {
-    arg0->vfC0(0x1A1, 0);
-    return 1;
-}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
-/* Creates the panel that asks for the draft round of the new player. */
-extern "C" VObj4556F8 *LifeDraftPanel_New(void *arg0, void *arg1) {
-    VObj4556F8 *p = (VObj4556F8 *)Memory_New(0x7D0);
-    if (p != 0) {
-        p = (VObj4556F8 *)LifeDraftPanel_Create(p);
-    }
-    Task_Start(p, arg0, -1);
-    p->vf50(arg1);
-    return p;
-}
-
-extern "C" void __construct_array(void *, void *, void *, int, int);
-extern "C" void __destroy_arr(void *, void *, int, int);
-extern "C" void *ListCursor_Create(void *);
-extern "C" void *ListCursor_Destroy(void *, s32);
-extern "C" MenuCallback lbl_1_data_1391C8[];
-/* Starts the panel that asks in which round the new player was drafted. */
-extern "C" void *LifeDraftPanel_Create(void *arg0) {
-    LifeInputPanel_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1391C8);
-    *(u32 *)((u8 *)arg0 + 0x134) = 0;
-    Picture_Create((u8 *)arg0 + 0x140);
-    __construct_array((u8 *)arg0 + 0x240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
-    *(u32 *)((u8 *)arg0 + 0x740) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x744);
-    Math_ClearVec4((u8 *)arg0 + 0x7B0);
-    *(u32 *)((u8 *)arg0 + 0x7C0) = 0;
-    *(u32 *)((u8 *)arg0 + 0x7C4) = 0;
-    return arg0;
-}
-
-class Obj45632C {
-public:
-    virtual ~Obj45632C();
-};
-extern "C" void LifeInputPanel_Release(void *);
-
-/* Deletes the panel of the draft round. */
-extern "C" void *LifeDraftPanel_Destroy(void *arg0, int arg1) {
-    if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x744, -1);
-        __destroy_arr((u8 *)arg0 + 0x240, (void *)Picture_Destroy, 0x100, 5);
-        Picture_Destroy((u8 *)arg0 + 0x140, -1);
-        LifeInputPanel_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-/* Frees what the panel of the draft round made. */
-extern "C" void LifeDraftPanel_Release(void *arg0) {
-    Obj45632C *p = *(Obj45632C **)((u8 *)arg0 + 0x134);
-    if (p != 0) {
-        delete p;
-        ((LifeDraftPanel *)arg0)->unk134 = 0;
-    }
-    p = *(Obj45632C **)((u8 *)arg0 + 0x740);
-    if (p != 0) {
-        delete p;
-        ((LifeDraftPanel *)arg0)->unk740 = 0;
-    }
-    LifeInputPanel_Release(arg0);
-}
 
 #pragma cplusplus reset
 

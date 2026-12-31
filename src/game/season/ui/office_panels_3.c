@@ -315,6 +315,17 @@ void OfficeCalendarActionMap_InsertCursor(void *arg0, void *arg1, void *arg2, vo
 
 void *OfficeCalendarActionMap_RemoveAll(void *arg0) { extern void *OfficeCalendarActionMap_Clear(void *); return OfficeCalendarActionMap_Clear((char *)arg0 + 4); }
 
+void OfficeCalendarActionMap_CursorSet(int* arg0, int arg1);
+D8008_Node *OfficeCalendarActionMap_FirstNode(D8008_Tree *);
+/* Initializes the cursor at the first entry by key. */
+void OfficeCalendarActionMap_CursorBegin(void *arg0, void *arg1) {
+    OfficeCalendarActionMap_CursorSet(arg0, (int)OfficeCalendarActionMap_FirstNode((D8008_Tree *)((char *)arg1 + 4)));
+}
+
+void OfficeCalendarActionMap_CursorEnd(void *arg0) {
+    OfficeCalendarActionMap_CursorSet(arg0, 0);
+}
+
 /* Finds the next entry in key order. */
 int OfficeCalendarActionMap_Successor(int arg0) {
     D8008_Node *node = (D8008_Node *)arg0;
@@ -329,17 +340,6 @@ int OfficeCalendarActionMap_Successor(int arg0) {
         }
     }
     return (int)next;
-}
-
-void OfficeCalendarActionMap_CursorSet(int* arg0, int arg1);
-D8008_Node *OfficeCalendarActionMap_FirstNode(D8008_Tree *);
-/* Initializes the cursor at the first entry by key. */
-void OfficeCalendarActionMap_CursorBegin(void *arg0, void *arg1) {
-    OfficeCalendarActionMap_CursorSet(arg0, (int)OfficeCalendarActionMap_FirstNode((D8008_Tree *)((char *)arg1 + 4)));
-}
-
-void OfficeCalendarActionMap_CursorEnd(void *arg0) {
-    OfficeCalendarActionMap_CursorSet(arg0, 0);
 }
 
 void OfficeCalendarActionMap_CursorSet(int* arg0, int arg1) { *arg0 = arg1; }

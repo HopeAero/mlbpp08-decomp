@@ -852,9 +852,7 @@ s32 CardRecord_GetDebut(s32 arg0) {
 #pragma inline_depth(8)
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
-extern "C" void CardRecord_Copy(Record_4E62E4 *to, const Record_4E62E4 *from) {
-    *to = *from;
-}
+
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 #pragma inline_depth(smart)
@@ -862,6 +860,20 @@ extern "C" void CardRecord_Copy(Record_4E62E4 *to, const Record_4E62E4 *from) {
 #pragma cplusplus reset
 
 u16 CardRecord_GetPlayerId(void *arg0) { return *(u16 *)arg0; }
+
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma inline_depth inline_depth(8)
+#pragma legacy_struct_alignment on
+#pragma use_lmw_stmw on
+extern "C" void CardRecord_Copy(Record_4E62E4 *to, const Record_4E62E4 *from) {
+    *to = *from;
+}
+#pragma use_lmw_stmw reset
+#pragma legacy_struct_alignment reset
+#pragma inline_depth reset
+#pragma dont_inline reset
+#pragma cplusplus reset
 
 void CardAlbumMenu_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);

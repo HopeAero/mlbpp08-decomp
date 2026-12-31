@@ -388,6 +388,13 @@ void* PlayerSearch_DestroyFiltered(void* arg0, int arg1) {
 }
 #pragma use_lmw_stmw on
 extern void GradeFilter_SetPair(void *, s32, s32, u8);
+
+#pragma use_lmw_stmw reset
+
+void PlayerSearch_Apply(void *);
+void PlayerSearch_ApplyFiltered(void *arg0) { PlayerSearch_Apply(arg0); }
+
+#pragma use_lmw_stmw on
 void PlayerSearch_ClearFilters(u8 *self) {
     void PlayerSearch_ResetFilters(void *arg0);
     void fn_1_2E53C(void *, s32, u8);
@@ -444,9 +451,6 @@ void PlayerSearch_ClearFilters(u8 *self) {
     ((s32 (*)())LongNameFilter_SetFrom)(self + 0x15D0, (s32)buf2, 0);
 }
 #pragma use_lmw_stmw reset
-
-void PlayerSearch_Apply(void *);
-void PlayerSearch_ApplyFiltered(void *arg0) { PlayerSearch_Apply(arg0); }
 
 int Math_ClampIntInRange_588CC0(int lo, int hi, int v);
 void RangeFilter_SetPair(void *arg0, s32 arg1, s32 arg2, u8 arg3);

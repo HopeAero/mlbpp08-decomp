@@ -1455,6 +1455,12 @@ void *SuccessEndMenu_Open(void *arg0, void *arg1) {
 
 extern void* gSuccessEndMenu[];
 #pragma cplusplus on
+
+#pragma cplusplus reset
+/* Gives the last menu of Success, if it is open. */
+void* SuccessEndMenu_Get(void) { return gSuccessEndMenu[0]; }
+
+#pragma cplusplus on
 /* Sets up the last menu of Success. */
 extern "C" void *SuccessEndMenu_Create(void *arg0, void *arg) {
     SuccessWindow_Create(arg0, arg);
@@ -1473,8 +1479,6 @@ extern "C" void *SuccessEndMenu_Create(void *arg0, void *arg) {
     return arg0;
 }
 #pragma cplusplus reset
-/* Gives the last menu of Success, if it is open. */
-void* SuccessEndMenu_Get(void) { return gSuccessEndMenu[0]; }
 
 /* Closes the last menu of Success. */
 void *SuccessEndMenu_Destroy(void *arg0, int arg1) {

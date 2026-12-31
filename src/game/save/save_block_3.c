@@ -139,7 +139,6 @@ extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 extern u32 lbl_1_bss_7328[];
 
-
 #pragma cplusplus on
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 extern "C" {
@@ -155,7 +154,6 @@ extern "C" {
 }
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
@@ -173,15 +171,12 @@ void Input_GetButtonPicture(s32, void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -192,13 +187,11 @@ void Input_GetButtonPicture(s32, void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -207,7 +200,6 @@ extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
 
 #pragma scheduling on
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -231,7 +223,6 @@ extern "C" void Pane_Draw(void *);
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -241,7 +232,6 @@ extern "C" void Pane_Draw(void *);
 
 #pragma dont_inline reset
 
-
 #pragma scheduling reset
 
 #pragma dont_inline on
@@ -249,7 +239,6 @@ extern "C" void Pane_Draw(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -261,25 +250,21 @@ extern "C" void Pane_Draw(void *);
 #pragma inline_depth (smart)
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling 750
 
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma scheduling off
 
@@ -288,7 +273,6 @@ extern "C" void Pane_Draw(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling reset
 
@@ -331,7 +315,6 @@ extern "C" void Pane_Draw(void *);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 #pragma opt_propagation off
 
@@ -351,12 +334,10 @@ extern "C" void Pane_Draw(void *);
 #pragma dont_inline reset
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma scheduling on
 #pragma scheduling reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma scheduling on
@@ -393,16 +374,13 @@ extern "C" void Pane_Draw(void *);
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling 750
 #pragma scheduling reset
@@ -414,12 +392,9 @@ extern "C" void Pane_Draw(void *);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 
-
 extern "C" void Input_GetButtonPicture(s32, void *);
-
 
 #pragma dont_inline on
 #pragma dont_inline on
@@ -428,7 +403,6 @@ extern "C" void Input_GetButtonPicture(s32, void *);
 #pragma dont_inline reset
 
 #pragma scheduling on
-
 
 #pragma scheduling on
 /* Makes a picture of a button for the controller in use. */
@@ -545,7 +519,6 @@ void *Input_FindButtonPicture(void *a0, void *a1, void *a2) {
     return 0;
 }
 
-
 /* Prepares the access to a file in the console's memory. */
 L5F930_Obj* SaveFile_Create(L5F930_Obj* arg0) {
     arg0->unk0 = 0;
@@ -593,7 +566,6 @@ void SaveFile_ReadResult(s32 *p) {
     }
 }
 #pragma opt_common_subs reset
-
 
 extern void NandFile_StartCheck(void*);
 extern void *lbl_1_data_6808[];
@@ -978,7 +950,6 @@ extern "C" int SaveBlock_IsChecksumGood(void *self, u8 *data, s32 n, s32 check) 
 #pragma opt_dead_assignments reset
 #pragma cplusplus reset
 
-
 s32 SaveBlock_GetData(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 8);
 }
@@ -1356,6 +1327,15 @@ extern "C" void SaveStep_Wait(L62128_Obj *arg0) {
 extern "C" void SaveStep_OnMessage(L61490_Obj *arg0, s32 arg1) {
     arg0->vf34();
 }
+
+extern "C" void SaveStep_IsOk(L60F74_Obj *arg0) {
+    arg0->unk8->vf14();
+}
+
+extern "C" void SaveStep_OnDone(L60F74_Obj *arg0, s32 arg1) {
+    arg0->unk8->vf18();
+}
+
 #pragma cplusplus reset
 
 typedef struct L60F9C_Obj L60F9C_Obj;
@@ -1404,13 +1384,7 @@ void SaveStep_OnTimeout(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SaveStep_IsOk(L60F74_Obj *arg0) {
-    arg0->unk8->vf14();
-}
 
-extern "C" void SaveStep_OnDone(L60F74_Obj *arg0, s32 arg1) {
-    arg0->unk8->vf18();
-}
 #pragma cplusplus reset
 
 extern void *lbl_1_data_6968[];
@@ -1504,17 +1478,21 @@ void MessageStep_OnMessage(void *arg0) {
 }
 
 extern void *lbl_1_data_6A08[];
+
+#pragma cplusplus on
+extern "C" void MessageStep_Start(L612F0_Obj *arg0) {
+    arg0->vf44((void *)SaveWindow_GetMessage(arg0->unk8->unk4));
+}
+
+#pragma cplusplus reset
 void *ReadStep_Create(void *arg0) {
     register void *result = arg0;
     SaveStep_Create(result);
     *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_6A08);
     return result;
 }
-
 #pragma cplusplus on
-extern "C" void MessageStep_Start(L612F0_Obj *arg0) {
-    arg0->vf44((void *)SaveWindow_GetMessage(arg0->unk8->unk4));
-}
+
 #pragma cplusplus reset
 
 #pragma scheduling on

@@ -1682,6 +1682,9 @@ void LifeTalk_PracticeAlone(void) {
 }
 typedef struct { s32 v[9]; } T469FD4;
 extern const T469FD4 lbl_1_rodata_2B8FC;
+
+s32 fn_1_469FD0(void *arg0) { return fn_1_46A640(arg0); }
+
 /* Tells the drill done with the team, and the coach says if that ability cannot grow more. */
 void LifeTalk_PracticeWithTeam(s32 x) {
     s32 Life_ArePitchesAtLimit();
@@ -1744,8 +1747,6 @@ void LifeTalk_PracticeWithTeam(s32 x) {
         }
     }
 }
-
-s32 fn_1_469FD0(void *arg0) { return fn_1_46A640(arg0); }
 
 void LifeTalk_QueueLine(s32, s32);
 s32 fn_1_469FD0(void *);

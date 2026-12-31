@@ -1080,6 +1080,16 @@ s32 fn_1_591B18(u16);
 }
 #pragma dont_inline on
 #pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+int AllStarPositionStore_GetCount(int *arg0);
+s32 AllStarPositionList_GetCount(int *arg0) { return AllStarPositionStore_GetCount(arg0); }
+
+#pragma cplusplus on
+#pragma dont_inline on
 extern "C" void AllStarPicker_PickReserveFielders(Scene_5CDE8C *self, s32 team) {
     u8 *wishes;
     u32 count;
@@ -1124,12 +1134,8 @@ extern "C" void AllStarPicker_PickReserveFielders(Scene_5CDE8C *self, s32 team) 
         }
     }
 }
-#pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-int AllStarPositionStore_GetCount(int *arg0);
-s32 AllStarPositionList_GetCount(int *arg0) { return AllStarPositionStore_GetCount(arg0); }
 
 int AllStarPositionIter_AreDifferent(void) {
     return !AllStarPositionIter_Equal();

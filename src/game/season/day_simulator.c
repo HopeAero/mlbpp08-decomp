@@ -2475,6 +2475,12 @@ extern "C" void TeamStats_StoreMatch(s32, struct O6304C8 *, struct O6304C8 *, s3
 extern "C" void SeasonStats_StoreTeam(void *);
 extern "C" void PeriodStats_StoreTeam(void *, u8 *);
 extern "C" void TeamPeriod_StoreMatch(void *, int, s32, s32, s32);
+
+#pragma cplusplus reset
+
+void fn_1_62FE80(void) {}
+
+#pragma cplusplus on
 /* Adds a finished match to everything the season keeps, by the time of year. */
 extern "C" void SeasonStats_StoreMatch(Obj62FE84 *self, u8 *a, u8 *b, void *d) {
     s32 id = Season_GetToday();
@@ -2521,8 +2527,6 @@ extern "C" void SeasonStats_StoreMatch(Obj62FE84 *self, u8 *a, u8 *b, void *d) {
     }
 }
 #pragma cplusplus reset
-
-void fn_1_62FE80(void) {}
 
 void fn_1_630164(void) {
 }

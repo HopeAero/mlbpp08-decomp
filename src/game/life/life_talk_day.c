@@ -92,8 +92,6 @@ typedef struct UnkBits_1_740 {
     u32 unk4_30 : 2;
 } UnkBits_1_740;
 
-
-
 void *Season_GetCalendar(void);
 s32 Season_GetYear(void);
 s32 Season_GetMonth(void);
@@ -110,7 +108,6 @@ s32 Season_GetDayOfMonth(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -371,6 +368,16 @@ void *fn_1_46A9A8(register void *arg0, s32 arg1) {
 }
 #pragma use_lmw_stmw on
 s32 Season_GetEventDate(void *, s32);
+
+#pragma use_lmw_stmw reset
+
+int fn_1_46AA00(void *arg0) { return fn_1_46D3E4(arg0); }
+
+int fn_1_46AA04(int *arg0) { return fn_1_46D444(arg0); }
+
+int fn_1_46AA08(void *arg0) { return fn_1_46D440(arg0); }
+
+#pragma use_lmw_stmw on
 /* Tells how his team is in a series of seven: three wins, one from the title, three lost. */
 s32 LifeTalk_JudgeSeries(s32 team, u32 target, s32 * list_, s32 n) {
     int Schedule_HasGame(void *a);
@@ -431,12 +438,6 @@ s32 LifeTalk_JudgeSeries(s32 team, u32 target, s32 * list_, s32 n) {
     return result;
 }
 #pragma use_lmw_stmw reset
-
-int fn_1_46AA00(void *arg0) { return fn_1_46D3E4(arg0); }
-
-int fn_1_46AA04(int *arg0) { return fn_1_46D444(arg0); }
-
-int fn_1_46AA08(void *arg0) { return fn_1_46D440(arg0); }
 
 u32 PackedPlayer_GetProYears(void *);
 void *fn_1_483C3C(void *, u16);
@@ -2005,6 +2006,12 @@ typedef struct {
 } T46E360;
 typedef struct { u8 b[0xA0]; } L46E360;
 #pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+int fn_1_46E358(int* arg0) { return arg0[1]; }
+
+#pragma use_lmw_stmw on
 /* Introduces the new player to the team at his first camp. */
 void LifeTalk_GreetTeam(void) {
     s32 fn_1_873A4(void *);
@@ -2079,8 +2086,6 @@ void LifeTalk_GreetTeam(void) {
     }
 }
 #pragma use_lmw_stmw reset
-
-int fn_1_46E358(int* arg0) { return arg0[1]; }
 
 void *lbl_1_data_13ADB0[4] = { 0, 0, (void *)fn_1_46C9D4, 0 };
 void *lbl_1_data_13ADC0[6] = {

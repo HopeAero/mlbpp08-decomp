@@ -4951,36 +4951,6 @@ s32 fn_1_191448(void) {
     return (u32)Commentary_GetRunnerPlace() > 6;
 }
 
-s32 fn_1_191508(s32 arg0) {
-    s32 var_r31 = 0;
-    if (fn_1_186570() != 0) {
-        var_r31 = *(s16 *)((u8 *)gField + arg0 * 0x150 + 0x1A4) & 1;
-    }
-    return var_r31;
-}
-
-s32 fn_1_191564(s32 arg0) {
-    s32 var_r31 = 0;
-    if (fn_1_186570() != 0) {
-        var_r31 = *((u8 *)gField + arg0 * 0x150 + 0x234) == 8;
-    }
-    return var_r31;
-}
-
-s32 fn_1_1915C8(void) { return ((FieldPlay *)gField)->chargedError != 0; }
-
-s32 fn_1_1915E8(void) {
-    s32 Commentary_GetRunnerPlace();
-    return (u32)Commentary_GetRunnerPlace() >= 6;
-}
-
-s32 fn_1_191620(void) {
-    s32 Commentary_GetRunnerPlace();
-    return (u32)Commentary_GetRunnerPlace() >= 8;
-}
-
-s32 fn_1_191658(void) { return ((MatchState *)gMatch)->play == 1; }
-
 BOOL fn_1_191478(void) {
     BOOL ret = 0;
     u8 *q;
@@ -5019,6 +4989,36 @@ BOOL fn_1_1914D8(void) {
     }
     return ret;
 }
+
+s32 fn_1_191508(s32 arg0) {
+    s32 var_r31 = 0;
+    if (fn_1_186570() != 0) {
+        var_r31 = *(s16 *)((u8 *)gField + arg0 * 0x150 + 0x1A4) & 1;
+    }
+    return var_r31;
+}
+
+s32 fn_1_191564(s32 arg0) {
+    s32 var_r31 = 0;
+    if (fn_1_186570() != 0) {
+        var_r31 = *((u8 *)gField + arg0 * 0x150 + 0x234) == 8;
+    }
+    return var_r31;
+}
+
+s32 fn_1_1915C8(void) { return ((FieldPlay *)gField)->chargedError != 0; }
+
+s32 fn_1_1915E8(void) {
+    s32 Commentary_GetRunnerPlace();
+    return (u32)Commentary_GetRunnerPlace() >= 6;
+}
+
+s32 fn_1_191620(void) {
+    s32 Commentary_GetRunnerPlace();
+    return (u32)Commentary_GetRunnerPlace() >= 8;
+}
+
+s32 fn_1_191658(void) { return ((MatchState *)gMatch)->play == 1; }
 
 s32 fn_1_191674(s32 arg0) {
     s32 Commentary_IsRunnerIndex();

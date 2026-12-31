@@ -2336,6 +2336,17 @@ struct V31A64 {
     virtual void vf184(u8, void *);
     virtual void vf188(s32, void *, void *);
 };
+
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+void *fn_1_16EAC(void *);
+/* Adds a player to the working copy. */
+void *EditTeam_AddPlayer(void *arg0) { extern void *fn_1_16EAC(void *); return fn_1_16EAC((char *)arg0 + 4); }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
 /* Exchanges two players, or brings one from another list into the team, or changes his squad. */
 extern "C" s32 ArrangeRosterMenu_Exchange(u8 *self) {
     void *a;
@@ -2376,12 +2387,7 @@ extern "C" s32 ArrangeRosterMenu_Exchange(u8 *self) {
     return 1;
 }
 #pragma use_lmw_stmw reset
-#pragma dont_inline reset
 #pragma cplusplus reset
-
-void *fn_1_16EAC(void *);
-/* Adds a player to the working copy. */
-void *EditTeam_AddPlayer(void *arg0) { extern void *fn_1_16EAC(void *); return fn_1_16EAC((char *)arg0 + 4); }
 
 s32 fn_1_31D60(void) { return 0; }
 
@@ -2510,6 +2516,13 @@ extern void *EditTeam_GetPlayerCount(void *);
 extern void *EditTeam_GetPlayerAt(void *);
 extern void Player_SetSavedNameLetter(u16 *, s32, u16);
 extern void *EditTeam_GetOrders(void *);
+
+#pragma use_lmw_stmw reset
+
+/* Gives the table in use of one of the two sides. */
+void *PlayerPickMenu_GetSidePage(u8 *arg0, s32 arg1) { return PickSide_GetPage(PlayerPickMenu_GetSide(arg0, arg1)); }
+
+#pragma use_lmw_stmw on
 /* Writes the working copy in the edited team: players, orders and rotation. */
 void ArrangeRosterMenu_KeepTeam(u8 *self) {
     D320EC *d;
@@ -2545,9 +2558,6 @@ void ArrangeRosterMenu_KeepTeam(u8 *self) {
     }
 }
 #pragma use_lmw_stmw reset
-
-/* Gives the table in use of one of the two sides. */
-void *PlayerPickMenu_GetSidePage(u8 *arg0, s32 arg1) { return PickSide_GetPage(PlayerPickMenu_GetSide(arg0, arg1)); }
 
 /* Writes one letter of a player's short name. */
 void Player_SetSavedNameLetter(u16 *arg0, s32 arg1, u16 arg2) {

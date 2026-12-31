@@ -722,6 +722,18 @@ int AllStarRowList_IsEmpty(void) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_1_5C5928(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void Pane_Draw(void *);
+#pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void fn_1_5C5928(void *arg0) {
+    Pane_Draw(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void AllStarPanel_SetInputEnabled(void *arg0, int arg1) {
     ((VCls5C *)((AllStarPanel *)arg0)->pageScrollList)->vf50(arg1, 1);
 }
@@ -877,7 +889,7 @@ extern int AllStarHeadingHolder_Get(int *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void fn_1_5C5928(void *arg0);
+
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_150120[8] = { 0x400000a4, 0x400000a8, 0x40081088, 0x4008108c, 0x40000090, 0, 0x40081040, 0x40081044 };
@@ -897,7 +909,6 @@ extern "C" void *AllStarHeading_New(void *arg0);
 
 extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1);
 
-extern "C" void Pane_Draw(void *);
 extern "C" void *AllStarRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VCls5B9 *p = *(VCls5B9 **)((u8 *)arg0 + 4);
@@ -909,9 +920,6 @@ extern "C" void *AllStarRowList_DestroyBlock(void *arg0, s32 arg1) {
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
-}
-extern "C" void fn_1_5C5928(void *arg0) {
-    Pane_Draw(arg0);
 }
 
 #pragma cplusplus on

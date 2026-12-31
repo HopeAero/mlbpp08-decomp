@@ -483,6 +483,11 @@ extern "C" void OfficeBalloon_Update(Obj5A79F8 *arg0) {
     SpeechBalloon_Update((Obj5A7008 *)arg0);
     (arg0->*((Obj5A79F8Fn *)lbl_1_data_14DF94)[arg0->m390])();
 }
+
+#pragma cplusplus reset
+void OfficeBalloon_StepRest(void) {}
+#pragma cplusplus on
+
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma ppc_iro_level 1
@@ -543,8 +548,6 @@ extern "C" void OfficeBalloon_StepWait(Panel_5A7490 *self) {
     wait_5A7490(self);
 }
 #pragma cplusplus reset
-
-void OfficeBalloon_StepRest(void) {}
 
 void OfficeBalloon_SetPictureSet(void *arg0, s32 arg1) {
     ((OfficeBalloon *)arg0)->unkDC = arg1;

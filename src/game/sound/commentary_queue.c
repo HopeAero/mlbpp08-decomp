@@ -60,7 +60,6 @@ void Commentary_QueuePhraseThenFullVoice(void *arg0, s32 arg1, s32 arg2);
 extern s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2);
 s32 Commentary_GetTeamName(void *arg0, s32 arg1, s32 arg2);
 
-
 extern void Memory_Delete(void);
 extern s32 *FileData_GetAddress(s32, s32);
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
@@ -529,6 +528,10 @@ extern s32 Commentary_HandleMessage(void *arg0, void *arg1);
 extern void *Commentary_Destroy(void *arg0, s32 arg1);
 const f32 lbl_1_rodata_13290[2] = { 10.0f, 8.765616f };
 
+s32 Commentary_IsAtBat(void) { return ((MatchState *)gMatch)->unk2B == 1; }
+
+s32 Commentary_IsPitcherSteppingOff(void) { return gAtBat[0x37568] == 0x19; }
+
 void Commentary_Reset(void * self_) {
     void Commentary_ResetPlay(u8 *arg0);
     void Commentary_ResetPitch(u8 *arg0);
@@ -602,10 +605,6 @@ void Commentary_Reset(void * self_) {
     self[0x210] = 0;
     self[0x1EF] = 0;
 }
-
-s32 Commentary_IsAtBat(void) { return ((MatchState *)gMatch)->unk2B == 1; }
-
-s32 Commentary_IsPitcherSteppingOff(void) { return gAtBat[0x37568] == 0x19; }
 
 void Commentary_ResetSide(u8 *arg0) {
     arg0[0x1C1] = 0;

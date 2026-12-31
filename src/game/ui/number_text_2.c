@@ -1346,10 +1346,71 @@ void DigitList_AddLast(void *arg0, void *arg1) {
 }
 
 extern void NumberText_SetPiece(void *, s32, s32);
-extern void NumberText_GetDigitArea(void *, s16 *, s32);
 extern void NumberText_PlaceDigits(void *);
-extern void *NumberText_GetStyle(void *, void *);
+extern u8 lbl_1_data_162D8[];
+#pragma dont_inline on
+/* Writes two numbers with a bar between them, such as page 2/5. */
+void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5) {
+    u32 list[6];
+    s32 it;
+    s32 b1;
+    s32 e1;
+    s32 b2;
+    s32 e2;
+    s32 b3;
+    s32 e3;
+    s32 i;
+    DigitList_Create(list);
+    DigitList_ClearPlace(&it);
+    DigitList_Clear(arg0 + 0x144);
+    NumberText_SplitDigits(arg0, list, (u32)a1, a3, a5);
+    fn_1_E5514(&b1, list);
+    DigitList_SetPlace(&it, &b1);
+    while ((fn_1_E5524(&e1, list), DigitList_AreDifferent(&it, &e1))) {
+        DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
+        DigitList_MoveNext(&it);
+    }
+    DigitList_AddLast(arg0 + 0x144, lbl_1_data_162D8);
+    NumberText_SplitDigits(arg0, list, (u32)a2, a4, a5);
+    fn_1_E5514(&b2, list);
+    DigitList_SetPlace(&it, &b2);
+    while ((fn_1_E5524(&e2, list), DigitList_AreDifferent(&it, &e2))) {
+        DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
+        DigitList_MoveNext(&it);
+    }
+    *(s16 *)(arg0 + 0x11A) = fn_1_E5B94(arg0 + 0x144);
+    fn_1_E5514(&b3, arg0 + 0x144);
+    DigitList_SetPlace(&it, &b3);
+    for (i = 0; (fn_1_E5524(&e3, arg0 + 0x144), DigitList_AreDifferent(&it, &e3)); i += 0x1C) {
+        NumberText_SetPiece(arg0, *(s32 *)(arg0 + 0xF8) + i, *(s32 *)DigitList_GetEntry(&it));
+        DigitList_MoveNext(&it);
+    }
+    NumberText_PlaceDigits(arg0);
+    DigitList_Destroy(list, -1);
+}
+#pragma dont_inline reset
+
+/* Writes a uniform number with the digits it is worn with, such as 07. */
+void NumberText_SetUniformNumber(void *arg0, u16 arg1, s32 arg2) {
+    NumberText_SetValue(arg0, arg1 & 0x3FF, (arg1 >> 10) & 3, arg2);
+}
+
 void DigitList_AddFirst(void *arg0, void *arg1);
+#pragma dont_inline on
+/* Writes only a sign in place of a number, such as a dash. */
+void NumberText_SetSymbol(u8 *arg0, s32 arg1) {
+    DigitList_Clear(arg0 + 0x144);
+    DigitList_AddFirst(arg0 + 0x144, &arg1);
+    *(s16 *)(arg0 + 0x11A) = fn_1_E5B94(arg0 + 0x144);
+    NumberText_SetPiece(arg0, *(s32 *)(arg0 + 0xF8), arg1);
+    NumberText_PlaceDigits(arg0);
+}
+#pragma dont_inline reset
+
+extern void NumberText_GetDigitArea(void *, s16 *, s32);
+
+extern void *NumberText_GetStyle(void *, void *);
+
 /* Adds a digit at the beginning of a list. */
 void DigitList_AddFirst(void *arg0, void *arg1) {
     void *node = (void *)Memory_NewInHeap(0x10, 1);
@@ -1634,63 +1695,13 @@ extern "C" void DigitList_StepNext(void *arg0, void *arg1, int arg2) {
     *(void **)arg1 = (*(VObjE733C **)arg1)->vf10();
 }
 #pragma cplusplus reset
-extern u8 lbl_1_data_162D8[];
+
 #pragma dont_inline on
-/* Writes two numbers with a bar between them, such as page 2/5. */
-void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5) {
-    u32 list[6];
-    s32 it;
-    s32 b1;
-    s32 e1;
-    s32 b2;
-    s32 e2;
-    s32 b3;
-    s32 e3;
-    s32 i;
-    DigitList_Create(list);
-    DigitList_ClearPlace(&it);
-    DigitList_Clear(arg0 + 0x144);
-    NumberText_SplitDigits(arg0, list, (u32)a1, a3, a5);
-    fn_1_E5514(&b1, list);
-    DigitList_SetPlace(&it, &b1);
-    while ((fn_1_E5524(&e1, list), DigitList_AreDifferent(&it, &e1))) {
-        DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
-        DigitList_MoveNext(&it);
-    }
-    DigitList_AddLast(arg0 + 0x144, lbl_1_data_162D8);
-    NumberText_SplitDigits(arg0, list, (u32)a2, a4, a5);
-    fn_1_E5514(&b2, list);
-    DigitList_SetPlace(&it, &b2);
-    while ((fn_1_E5524(&e2, list), DigitList_AreDifferent(&it, &e2))) {
-        DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
-        DigitList_MoveNext(&it);
-    }
-    *(s16 *)(arg0 + 0x11A) = fn_1_E5B94(arg0 + 0x144);
-    fn_1_E5514(&b3, arg0 + 0x144);
-    DigitList_SetPlace(&it, &b3);
-    for (i = 0; (fn_1_E5524(&e3, arg0 + 0x144), DigitList_AreDifferent(&it, &e3)); i += 0x1C) {
-        NumberText_SetPiece(arg0, *(s32 *)(arg0 + 0xF8) + i, *(s32 *)DigitList_GetEntry(&it));
-        DigitList_MoveNext(&it);
-    }
-    NumberText_PlaceDigits(arg0);
-    DigitList_Destroy(list, -1);
-}
+
 #pragma dont_inline reset
 
-/* Writes a uniform number with the digits it is worn with, such as 07. */
-void NumberText_SetUniformNumber(void *arg0, u16 arg1, s32 arg2) {
-    NumberText_SetValue(arg0, arg1 & 0x3FF, (arg1 >> 10) & 3, arg2);
-}
-
 #pragma dont_inline on
-/* Writes only a sign in place of a number, such as a dash. */
-void NumberText_SetSymbol(u8 *arg0, s32 arg1) {
-    DigitList_Clear(arg0 + 0x144);
-    DigitList_AddFirst(arg0 + 0x144, &arg1);
-    *(s16 *)(arg0 + 0x11A) = fn_1_E5B94(arg0 + 0x144);
-    NumberText_SetPiece(arg0, *(s32 *)(arg0 + 0xF8), arg1);
-    NumberText_PlaceDigits(arg0);
-}
+
 #pragma dont_inline reset
 
 int DigitList_AreSame(void *, void *);

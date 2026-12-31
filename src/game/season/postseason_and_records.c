@@ -1386,6 +1386,14 @@ typedef struct {
     s32 x7F8;
     u8 x7FC;
 } S6158DC;
+
+#pragma dont_inline reset
+
+int TeamSeriesMapIter_GetNode(int* arg0) {
+    return *arg0;
+}
+
+#pragma dont_inline off
 /* Shows on the bracket each of the day's matches as the game finishes playing them by itself. */
 void BracketScreen_UpdateSimulation(S6158DC *o) {
     s32 n;
@@ -1428,10 +1436,6 @@ void BracketScreen_UpdateSimulation(S6158DC *o) {
     }
 }
 #pragma dont_inline reset
-
-int TeamSeriesMapIter_GetNode(int* arg0) {
-    return *arg0;
-}
 
 /* Tells whether there are games of the day to simulate. */
 s32 DaySimulator_IsRunning(u8 *arg0) {
@@ -1552,17 +1556,14 @@ void BracketScreen_Refresh(u8 *arg0, s32 arg1) {
     }
     *(arg0 + 0x7FE) = 1;
 }
-#pragma inline_depth(8)
-s32 BracketScreen_IsSimulatorIdle(u8 *arg0) {
-    return !((BOOL (*)(u8 *))DaySimulator_IsRunning)(*(u8 **)(arg0 + 0x7ec));
-}
-#pragma dont_inline reset
-u32 BracketScreen_AreSimulatedGamesDone(u8 *arg0) {
-    return ((u32 (*)(u8 *))DaySimulator_AreGamesDone)(*(u8 **)(arg0 + 0x7ec));
-}
 
 #pragma cplusplus on
+#pragma inline_depth inline_depth(8)
 class L615Sub { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); };
+#pragma inline_depth reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma inline_depth inline_depth(8)
 class L615Obj {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -1576,10 +1577,16 @@ public:
     char pad7F8[6];
     u8 m7FE;
 };
+#pragma inline_depth reset
 #pragma cplusplus reset
+#pragma inline_depth inline_depth(8)
 extern void BracketScreen_PlaceAllWins(u8 *arg0);
+#pragma inline_depth reset
+#pragma inline_depth inline_depth(8)
 extern void BracketScreen_ShowTodayResults(u8 *arg0);
+#pragma inline_depth reset
 #pragma cplusplus on
+#pragma inline_depth inline_depth(8)
 /* Stops playing the day's matches one by one and shows all their results. */
 extern "C" void BracketScreen_SkipSimulation(L615Obj *arg0) {
     if (arg0->m7FE != 0) {
@@ -1589,6 +1596,24 @@ extern "C" void BracketScreen_SkipSimulation(L615Obj *arg0) {
         BracketScreen_ShowTodayResults((u8 *)arg0);
     }
 }
+#pragma inline_depth reset
+#pragma cplusplus reset
+
+#pragma inline_depth(8)
+s32 BracketScreen_IsSimulatorIdle(u8 *arg0) {
+    return !((BOOL (*)(u8 *))DaySimulator_IsRunning)(*(u8 **)(arg0 + 0x7ec));
+}
+#pragma dont_inline reset
+u32 BracketScreen_AreSimulatedGamesDone(u8 *arg0) {
+    return ((u32 (*)(u8 *))DaySimulator_AreGamesDone)(*(u8 **)(arg0 + 0x7ec));
+}
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
 #pragma cplusplus reset
 extern s32 Season_GetWeekday(void *);
 #pragma cplusplus on
@@ -2628,16 +2653,20 @@ extern "C" s32 Postseason_CheckDivisionClinch(s32 self, s32 a, s32 b) {
 void fn_1_618044(void) {}
 
 extern void *Postseason_IsDivisionWinner(void *, int, u32);
-/* Tells if a team goes to the playoffs as the wild card. */
-void Postseason_IsWildCard(void *arg0, s32 arg1) {
-    Postseason_IsDivisionWinner(arg0, 3, arg1);
-}
 
 #pragma dont_inline on
 /* Tells if a team has won its division this season. */
 void *Postseason_IsDivisionWinner(void *a, int b, u32 c) {
     return (void *)((c - Postseason_GetQualifier(Season_GetLastSeasonIndex(Season_GetCalendar()), Postseason_GetQualifierPlace((int)a, b))) == 0);
 }
+
+#pragma dont_inline reset
+/* Tells if a team goes to the playoffs as the wild card. */
+void Postseason_IsWildCard(void *arg0, s32 arg1) {
+    Postseason_IsDivisionWinner(arg0, 3, arg1);
+}
+#pragma dont_inline on
+
 #pragma dont_inline reset
 #pragma cplusplus on
 #pragma dont_inline off

@@ -112,7 +112,6 @@ extern Unk8023FD68 lbl_8023FD68[48];
 extern u32 KssStream_GetPlayingPhrase(s32);
 extern s32 KssPhrase_GetBank();
 
-
 extern Unk80236930 lbl_80236930[];
 extern s32 lbl_8031ACB4;
 
@@ -3170,6 +3169,9 @@ s32 fn_800267C8(s32 arg0, s32 arg1) {
 }
 extern s32 lbl_8031A198[2];
 extern s32 gSoundPhraseLevel;
+
+int fn_800267FC(void) { return 1; }
+
 void SoundDirector_AdjustPhraseVolume(s32 id, s32 *a, s32 *b) {
     if ((u32)(id - 0x3C5B) <= 0x179) {
         SoundLevels_ApplyVolume(4, a);
@@ -3211,12 +3213,9 @@ void SoundDirector_AdjustPhraseVolume(s32 id, s32 *a, s32 *b) {
     *b = (*b << 8) >> 8;
 }
 
-int fn_800267FC(void) { return 1; }
-
 void fn_80026A20(void) {
 
 }
-
 
 void SoundDirector_EndPhrase(s32 arg0, s32 arg1) {
     M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
@@ -3743,7 +3742,6 @@ static inline s32 random80029868(void) {
 
 #pragma optimize_for_size reset
 
-
 static inline s32 findActiveChannelId(void) {
     s32 i;
 
@@ -3776,12 +3774,10 @@ static inline s32 findActiveChannelId(void) {
 
 #pragma pop
 
-
 #pragma push
 #pragma use_lmw_stmw on
 
 #pragma pop
-
 
 #pragma dont_inline on
 
@@ -3824,7 +3820,6 @@ static inline u32 WorkRest(void) {
 #pragma global_optimizer off
 
 #pragma global_optimizer reset
-
 
 #pragma push
 #pragma cplusplus on

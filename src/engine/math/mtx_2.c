@@ -12,7 +12,6 @@ void Vec_NormalizeXYZ(f32 *, f32 *, f32 *);
 }
 #endif
 
-
 typedef struct Mtx34 {
     f32 m[3][4];
 } Mtx34;
@@ -21,10 +20,8 @@ typedef struct Mtx34 {
 
 #pragma dont_inline reset
 
-
 #pragma fp_contract off
 #pragma fp_contract reset
-
 
 #pragma fp_contract off
 #pragma fp_contract reset
@@ -101,7 +98,6 @@ void Mtx_Invert(void *arg0, void *arg1) {
     extern void PSMTXInverse(void *, void *);
     PSMTXInverse(arg1, arg0);
 }
-
 
 f32 *Mtx_RotateX(f32 *arg0, f32 arg1) {
     extern void PSMTXRotRad(f32 (*)[4], s32, f32);
@@ -232,6 +228,20 @@ void Mtx_GetTranslation(f32 *__restrict arg0, Mtx34 *__restrict arg1) {
     arg0[2] = z;
     arg0[3] = 1.0f;
 }
+
+typedef struct Pos_8005FFD0 { f32 x, y, z; } Pos_8005FFD0;
+#pragma scheduling off
+void Mtx_GetTranslation3(f32 (*mtx)[4], Pos_8005FFD0 *pos) {
+    f32 z, y, x;
+
+    x = mtx[0][3];
+    y = mtx[1][3];
+    z = mtx[2][3];
+    pos->x = x;
+    pos->y = y;
+    pos->z = z;
+}
+#pragma scheduling reset
 
 #pragma fp_contract off
 /* Moves the matrix along its own axes. */
@@ -374,7 +384,6 @@ void *Mtx_MakeTRS(f32 (*__restrict m)[4], f32 *__restrict t, f32 *__restrict r, 
     Scale603DC(m, s[0], s[1], s[2]);
     return m;
 }
-
 
 #pragma inline off
 /* Rotation whose z axis is the given direction (normalized first). */
@@ -545,20 +554,10 @@ void Mtx44_SetIdentity(f32 (*arg0)[4]) {
 
 #pragma inline reset
 
-typedef struct Pos_8005FFD0 { f32 x, y, z; } Pos_8005FFD0;
 /* the position kept in the last column of a matrix */
 #pragma push
 #pragma scheduling off
-void Mtx_GetTranslation3(f32 (*mtx)[4], Pos_8005FFD0 *pos) {
-    f32 z, y, x;
 
-    x = mtx[0][3];
-    y = mtx[1][3];
-    z = mtx[2][3];
-    pos->x = x;
-    pos->y = y;
-    pos->z = z;
-}
 #pragma pop
 
 u32 lbl_802B5910[4];

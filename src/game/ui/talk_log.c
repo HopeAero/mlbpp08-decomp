@@ -895,6 +895,12 @@ extern "C" void TalkLog_FillLastLine(void *arg0) {
     }
 }
 
+#pragma cplusplus reset
+u32 TalkLogList_GetCount(void *arg0) {
+    return M2C_FIELD(arg0, u32 *, 0x84);
+}
+#pragma cplusplus on
+
 extern "C" void *TalkLogIter_MovePrev(void *arg0) {
     *(void **)arg0 = (*(VObj27E5B4 **)arg0)->vf0C();
     return arg0;
@@ -956,10 +962,6 @@ extern "C" void TalkLog_AddLine(void *arg0) {
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
-u32 TalkLogList_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, u32 *, 0x84);
-}
 
 extern u8 lbl_1_bss_EA60[116];
 #pragma cplusplus on

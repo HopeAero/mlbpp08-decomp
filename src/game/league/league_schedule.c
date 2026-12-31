@@ -1099,6 +1099,16 @@ extern "C" void LeagueScheduleMenu_UpdateSlide(void *arg0) {
 struct S3A9D4C { u8 pad[0x2BC8]; V3A9D4C *arr[8]; };
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
+
+#pragma use_lmw_stmw reset
+#pragma opt_propagation reset
+#pragma cplusplus reset
+
+extern void LeagueScheduleMenu_SetStep(void *, int);
+void LeagueScheduleMenu_SetStep(void* arg0, int arg1) { *(s32*)((u8*)arg0 + 0x2BA4) = arg1; }
+
+#pragma cplusplus on
+#pragma opt_propagation off
 void LeagueScheduleMenu_RefreshArrows(void * self_) {
     u8 * self = (u8 *)self_;
     extern u8 lbl_1_data_12C458[];
@@ -1137,12 +1147,8 @@ void LeagueScheduleMenu_RefreshArrows(void * self_) {
         SH3A9D4C(0x2C04, b);
     }
 }
-#pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
-extern void LeagueScheduleMenu_SetStep(void *, int);
-void LeagueScheduleMenu_SetStep(void* arg0, int arg1) { *(s32*)((u8*)arg0 + 0x2BA4) = arg1; }
 
 s32 LeagueScheduleMenu_StepDay(void *arg0, s32 arg1) {
     s32 next;

@@ -53,7 +53,6 @@ extern void *lbl_1_data_136300[1] ;
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -153,7 +152,6 @@ extern "C" void SeasonScreen_Refresh(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -282,10 +280,6 @@ void *LifeBracketMenu_New(void *arg0) {
 void LifeBracketMenu_NewBracket(void *arg0) { LifeBracket_New(arg0); }
 
 extern void PlayoffDayMenu_Destroy(void*, int);
-/* Deletes the bracket after a day of the postseason, in MLB Life. */
-void* LifePlayoffDayMenu_Destroy(void* arg0, int arg1) {
- if (arg0 != 0) { PlayoffDayMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
-}
 
 /* Starts the bracket after a day of the postseason, in MLB Life. */
 void *LifePlayoffDayMenu_Create(void *arg0) {
@@ -293,6 +287,11 @@ void *LifePlayoffDayMenu_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_1377E0);
     *(s32 *)((u8 *)arg0 + 0x2E1C) = 2;
     return arg0;
+}
+
+/* Deletes the bracket after a day of the postseason, in MLB Life. */
+void* LifePlayoffDayMenu_Destroy(void* arg0, int arg1) {
+ if (arg0 != 0) { PlayoffDayMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
 #pragma dont_inline on
@@ -358,6 +357,18 @@ void* LifePlayoffOtherDayMenu_Destroy(void* arg0, int arg1) {
     return arg0;
 }
 
+/* Creates the bracket after a postseason day the player's team does not play. */
+void *LifePlayoffOtherDayMenu_New(void *arg0) {
+    void *p = Memory_New(0x2E30);
+    if (p != 0) {
+        p = LifePlayoffOtherDayMenu_Create(p);
+    }
+    if (p != 0) {
+        Task_Start(p, arg0, -1);
+    }
+    return p;
+}
+
 extern void PlayoffDayMenu_Release(void *);
 extern void PlayoffDayMenu_RequestFiles(void *);
 void LifePlayoffOtherDayMenu_Release(void *arg0) { PlayoffDayMenu_Release(arg0); }
@@ -382,17 +393,7 @@ void LifePlayoffOtherDayMenu_Update(void) { PlayoffDayMenu_Update(); }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-/* Creates the bracket after a postseason day the player's team does not play. */
-void *LifePlayoffOtherDayMenu_New(void *arg0) {
-    void *p = Memory_New(0x2E30);
-    if (p != 0) {
-        p = LifePlayoffOtherDayMenu_Create(p);
-    }
-    if (p != 0) {
-        Task_Start(p, arg0, -1);
-    }
-    return p;
-}
+
 #pragma dont_inline reset
 
 extern void *lbl_1_data_137A30[];
@@ -425,12 +426,12 @@ void LifePlayoffSkipMenu_NewBracket(void *arg0) { LifeBracket_New(arg0); }
 /* Creates the step of days for the postseason that goes by. */
 void LifePlayoffSkipMenu_NewDayAdvance(void *arg0) { LifeDayAdvance_New(arg0); }
 
+void fn_1_4425A0(void) { fn_1_4CED80(); }
+
 s32 fn_1_4425A4(void) { return 0; }
 
 /* Notes the screens that close the day. */
 void LifePlayoffSkipMenu_QueueDayChange(void) { LifeSceneQueue_AddDayChange(LifeSceneQueue_Get()); }
-
-void fn_1_4425A0(void) { fn_1_4CED80(); }
 
 s32 fn_1_4425D0(void) { return 0x156; }
 

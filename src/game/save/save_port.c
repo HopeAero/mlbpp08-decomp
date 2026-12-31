@@ -31,13 +31,11 @@ extern void *lbl_1_data_6B78[];
 
 #pragma use_lmw_stmw reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 
@@ -854,6 +852,17 @@ static inline s32 stepJob(Machine_628B4 *self) {
     return going;
 }
 #pragma function_align 4
+
+#pragma function_align reset
+#pragma pop
+#pragma cplusplus reset
+
+int SavePort_AreFilesLoaded(void) { return 1; }
+
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma function_align 4
+#pragma inline_depth inline_depth(8)
 /* the answer of the player, then the job itself */
 extern "C" void SavePort_StepFirstJob(Machine_628B4 *self, s32 step) {
     switch (step) {
@@ -889,11 +898,10 @@ extern "C" void SavePort_StepFirstJob(Machine_628B4 *self, s32 step) {
         break;
     }
 }
+#pragma inline_depth reset
 #pragma function_align reset
-#pragma pop
+#pragma dont_inline reset
 #pragma cplusplus reset
-
-int SavePort_AreFilesLoaded(void) { return 1; }
 
 void SavePort_LeaveFirstJob(void) {
 }
@@ -953,7 +961,6 @@ extern "C" void SavePort_StepWork(Machine_628B4 *self, s32 step) {
 
 void SavePort_LeaveWork(void) {
 }
-
 
 void *lbl_1_data_6B68[3] = { 0, (void *)-1, (void *)SavePort_StepWait };   // size 16 but this is 12
 void * lbl_1_data_6B78[26] = {

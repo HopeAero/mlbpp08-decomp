@@ -244,6 +244,20 @@ void LifeNoticeEntryListIter_InitNull(s32 *arg0) {
 /* Copies one place of the list of notices. */
 void LifeNoticeEntryListIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
+#pragma cplusplus on
+#pragma dont_inline on
+class V4BE18C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma dont_inline on
+/* Gives what is kept at one place of the list of notices. */
+extern "C" void *LifeNoticeEntryListIter_GetValue(void *arg0) {
+    return (*(V4BE18C **)arg0)->vf14();
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+
 /* Copies one notice of the home screen. */
 void LifeNotice_Copy(s32 *arg0, const s32 *arg1) {
     arg0[0] = arg1[0];
@@ -258,11 +272,6 @@ struct L5D0D0_Node { void **vtable; L5D0D0_Node *prev; L5D0D0_Node *next; };
 L5D0D0_Node *LifeNoticeEntryListIter_GetNode(void *arg0, L5D0D0_Node **arg1);
 #pragma dont_inline on
 #pragma cplusplus on
-class V4BE18C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
-/* Gives what is kept at one place of the list of notices. */
-extern "C" void *LifeNoticeEntryListIter_GetValue(void *arg0) {
-    return (*(V4BE18C **)arg0)->vf14();
-}
 
 class V4BE1C0 { public: virtual void vf08(int); };
 /* Takes one notice out of the list. */

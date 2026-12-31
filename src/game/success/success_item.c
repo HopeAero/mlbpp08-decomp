@@ -1506,6 +1506,16 @@ s32 SuccessEquipMenu_StartEntry(void *arg0) {
 }
 
 #pragma cplusplus on
+
+#pragma cplusplus reset
+
+extern u32 SuccessEquipMenu_Slide(void*, int);
+/* Waits until the equipment screen has finished sliding in. */
+int SuccessEquipMenu_WaitEntry(void* arg0) {
+    return SuccessEquipMenu_Slide(arg0, 0) == 0;
+}
+
+#pragma cplusplus on
 /* One frame of use: takes the buttons or waits for the list of gear. */
 extern "C" s32 SuccessEquipMenu_UpdateUse(Obj1EA *obj) {
     extern s32 SuccessEquipMenu_ReadButtons(void *);
@@ -1530,12 +1540,6 @@ extern "C" s32 SuccessEquipMenu_UpdateUse(Obj1EA *obj) {
     return 0;
 }
 #pragma cplusplus reset
-
-extern u32 SuccessEquipMenu_Slide(void*, int);
-/* Waits until the equipment screen has finished sliding in. */
-int SuccessEquipMenu_WaitEntry(void* arg0) {
-    return SuccessEquipMenu_Slide(arg0, 0) == 0;
-}
 
 extern u32 SuccessEquipMenu_Slide(void*, int);
 /* Waits until the equipment screen has finished sliding out. */

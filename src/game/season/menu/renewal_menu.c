@@ -1715,6 +1715,15 @@ extern "C" s32 Input_IsAcceptPressed(s32 type);
 
 extern void *lbl_1_data_156C50[];
 
+/* Opens the contract renewals screen. */
+extern "C" void RenewalMenu_New(void *arg0) {
+    void *p = Memory_New(0x32F0);
+    void *q = p ? RenewalMenu_Create(p) : p;
+    if (q != 0) {
+        Task_Start(q, arg0, -1);
+    }
+}
+
 /* Prepares the contract renewal screen. */
 extern "C" void *RenewalMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -1738,14 +1747,6 @@ extern "C" void *RenewalMenu_Create(void *arg0) {
     memset(p + 0x2DC0, 0, 0xB0);
     memset(p + 0x2E78, 0, 0x2C);
     return arg0;
-}
-/* Opens the contract renewals screen. */
-extern "C" void RenewalMenu_New(void *arg0) {
-    void *p = Memory_New(0x32F0);
-    void *q = p ? RenewalMenu_Create(p) : p;
-    if (q != 0) {
-        Task_Start(q, arg0, -1);
-    }
 }
 
 #pragma cplusplus reset

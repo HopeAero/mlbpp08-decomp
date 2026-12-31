@@ -412,6 +412,21 @@ void *CleanupList_Destroy(Obj5A6BC4 *self, int arg1) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void *CleanupList_GetEntry(void *arg0) {
+    VObj5A6F90 *p = *(VObj5A6F90 **)arg0;
+    p->vf14();
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void *CleanupList_MoveNext(void *arg0) {
+    *(void **)arg0 = (*(VObj5A6F90 **)arg0)->vf10();
+    return arg0;
+}
+#pragma cplusplus reset
+
 #pragma dont_inline reset
 
 void CleanupList_AddLink(void *, void *);
@@ -516,15 +531,6 @@ extern "C" void *SpeechBalloon_Destroy(void *arg0, s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" void *CleanupList_GetEntry(void *arg0) {
-    VObj5A6F90 *p = *(VObj5A6F90 **)arg0;
-    p->vf14();
-}
-
-extern "C" void *CleanupList_MoveNext(void *arg0) {
-    *(void **)arg0 = (*(VObj5A6F90 **)arg0)->vf10();
-    return arg0;
-}
 #pragma dont_inline on
 extern "C" void *SpeechBalloon_New(void *arg0) {
     void *p = Memory_New(0x110);
