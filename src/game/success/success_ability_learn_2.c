@@ -1,7 +1,8 @@
 /* Functions from 0x00201500 to 0x00201C1C of ovl_main. */
 #include "common.h"
 #include "engine/2d/pane.h"
-
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -11,14 +12,10 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void CursorFrame_SetSize(void *, f32, f32);
 
-
 #include "item_data.h"
-extern void SuccessAbilityList_PlacePitchingCursor(u8 *);
-extern void SuccessAbilityList_DrawFieldingPage(void *);
 extern u8 Player_GetSubPositionGrade(void *);
 extern s8 Player_GetCatcherTrait(void *);
 extern u8 lbl_1_bss_BA58[];
-
 
 #pragma dont_inline on
 
@@ -30,7 +27,6 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -48,13 +44,10 @@ extern u8 lbl_1_bss_BA58[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -66,36 +59,27 @@ extern u8 lbl_1_bss_BA58[];
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -103,57 +87,37 @@ extern u8 lbl_1_bss_BA58[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
-
-#pragma cplusplus on
-extern "C" void SuccessAbilityList_ShowLayer(u8 *arg0, s32 arg1);
-
-#pragma cplusplus reset
-
-
-#pragma cplusplus reset
-
 #pragma cplusplus on
 
-extern "C" void SuccessAbilityList_PlacePitchingCursor(u8 *);
 #pragma cplusplus reset
 
+#pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 extern const s16 sPos18968_189F8[][2];
 
-
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void SuccessAbilityList_PickDescription(void *);
-
 
 #pragma cplusplus on
 
 extern const s16 sPos18968_189F8[32][2];
-
 
 /* Places the cursor on the pitching page. */
 void SuccessAbilityList_PlacePitchingCursor(u8 *arg0) {
@@ -168,22 +132,6 @@ void SuccessAbilityList_PlacePitchingCursor(u8 *arg0) {
 /* Draws the fielding and running abilities of the player. */
 void SuccessAbilityList_DrawFieldingPage(void *arg0) {
     s8 Player_GetInjuryTrait(void *);
-    void SuccessAbilityList_AddFieldingPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-    s8 Player_HasBlockerTrait(void *arg0);
-    s8 Player_HasTrashTalkTrait(void *arg0);
-    s8 Player_HasBreakupTrait(void *arg0);
-    s8 Player_HasTackleTrait(void *arg0);
-    u8 Player_HasHeadfirstSlideTrait(void *arg0);
-    void Player_HasPivotManTrait(void *arg0, void *arg1);
-    s8 Player_HasLaserBeamTrait(void *arg0);
-    s8 Player_HasErrorProneTrait(void *arg0);
-    s8 Player_HasSpiderCatchTrait(void *arg0);
-    void Player_HasBarehandTrait(void *arg0, void *arg1);
-    s8 Player_HasGoldGloverTrait(void *arg0);
-    s8 Player_GetBaseRunningTrait(void *arg0);
-    s8 Player_GetStealingTrait(void *arg0);
-    s8 Player_GetConsistencyTrait(void *arg0);
-    s8 Player_GetThrowingTrait(void *arg0);
     s32 m = 0;
     s32 n = 0;
     s32 v;
@@ -257,7 +205,6 @@ s8 Player_HasGoldGloverTrait(void *arg0) {
     return Traits_HasGoldGlover((u8 *)arg0 + 0x7C);
 }
 
-void Player_HasBarehandTrait(void *arg0, void *arg1);
 /* Tells whether the player is good at catching barehanded. */
 void Player_HasBarehandTrait(void *arg0, void *arg1) {
     Traits_HasBarehand((s32)((char *)arg0 + 0x7C), arg1);
@@ -281,7 +228,6 @@ s8 Player_HasLaserBeamTrait(void *arg0) {
     return Traits_HasLaserBeam((u8 *)arg0 + 0x7C);
 }
 
-void Player_HasPivotManTrait(void *arg0, void *arg1);
 /* Tells whether the player turns double plays easily. */
 void Player_HasPivotManTrait(void *arg0, void *arg1) {
     Traits_HasPivotMan((s32)((char *)arg0 + 0x7C), arg1);
@@ -318,20 +264,4 @@ s8 Player_HasBlockerTrait(void *arg0) {
 }
 
 /* Adds one ability, or an empty place, to the fielding page. */
-void SuccessAbilityList_AddFieldingPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-
-
-extern s8 Player_GetThrowingTrait(void *arg0);
-extern s8 Player_GetConsistencyTrait(void *arg0);
-extern s8 Player_GetStealingTrait(void *arg0);
-extern s8 Player_GetBaseRunningTrait(void *arg0);
-extern s8 Player_HasGoldGloverTrait(void *arg0);
-extern s8 Player_HasSpiderCatchTrait(void *arg0);
-extern s8 Player_HasErrorProneTrait(void *arg0);
-extern s8 Player_HasLaserBeamTrait(void *arg0);
-extern u8 Player_HasHeadfirstSlideTrait(void *arg0);
-extern s8 Player_HasTackleTrait(void *arg0);
-extern s8 Player_HasBreakupTrait(void *arg0);
-extern s8 Player_HasTrashTalkTrait(void *arg0);
-extern s8 Player_HasBlockerTrait(void *arg0);
 

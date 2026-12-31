@@ -9,6 +9,12 @@
 #include "game/match/hud/edge_marks.h"
 #include "game/match/hud/pitch_history.h"
 #include "game/match/hud/replay_overlay.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -115,7 +121,6 @@ extern u8 *gMatch;
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -461,10 +466,7 @@ typedef struct {
     u8 pad0[0xB54]; E9FC88 *list[99]; s32 total; s16 last; R9FC88 r[20]; s16 cur;
 } S9FC88;
 struct V9F604 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-extern "C" void *Screen_CreateButtonIcon(void *, int);
-extern "C" void *ButtonPicture_New(void *);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 
 /* the chart of the pitches thrown to a batter: nine zones, up to 99 balls */
 static s32 chartImages[5] = { 0x400DD27C, 0x400DDBA4, 0x400DDCA8, 0x400DDD14, 0x00000000 };
@@ -717,7 +719,6 @@ extern "C" void PitchHistory_ShowTurn(u8 *self, s32 idx) {
 #pragma cplusplus reset
 
 #pragma function_align 4
-extern void UpdateTask_End_4B1C(void);
 const f32 lbl_1_rodata_9740[2] = { 5.0f, 0.0f };
 
 /* Tells which ball to draw for a type of pitch, mirrored for a left-hander or for the view from behind the
@@ -733,7 +734,6 @@ s32 PitchHistory_GetBallPicture(s32 arg0, s32 arg1, u8 arg2, u8 arg3) {
     return tbl[arg2][arg3];
 }
 
-extern f32 Math_GetAbsoluteFloat(f32);
 extern f32 lbl_1_rodata_9738[];
 #pragma fp_contract off
 /* Turns the place of a pitch at the plate into a point of the chart, kept inside it. */
@@ -769,7 +769,6 @@ void PitchHistory_CalcPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 y) {
     *outY = py;
 }
 #pragma fp_contract reset
-extern s32 Player_GetHotZone(void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 /* Colours the nine zones: hot, cold or normal for this batter. */
 void PitchHistory_RefreshZones(u8 *arg0) {

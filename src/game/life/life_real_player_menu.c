@@ -10,9 +10,24 @@
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_place_picture.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_pack.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/divider_line.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 typedef struct { u8 a; u8 b; } Pair29E20;
 extern void *lbl_1_data_134328[];
-void Player_Create(void *);
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -23,7 +38,6 @@ struct VObj415024 {
 };
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void fn_1_E4D1C(void *);
 class Obj2C44 {
 public:
     virtual ~Obj2C44();
@@ -60,11 +74,7 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" u32 Node_IsVisible(void *);
 #pragma cplusplus reset
 void PlayerCard_SetInputLocked(void *, s32);
-void *Life_GetNewPlayer(void);
-void Player_Pack(void *, void *);
-u16 Player_GetId(void *);
 void Life_SetPlayerId(u16);
-u16 Life_GetPlayerId(void);
 void Player_GetTeam(u16);
 void Season_SetUserTeam(void);
 void LifeRealPlayerMenu_BuildParts(void *);
@@ -72,12 +82,8 @@ void LifeRealPlayerMenu_ShowTeam(void *);
 s32 fn_1_DA32C(void *);
 void Scene_ShowBackground(void *);
 void SeasonScreen_Build(void *);
-void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
-void *LifeSceneQueue_Get(void);
 s32 Life_PopNextScene(void *);
-s32 *Life_GetFamilyMember(s32 id);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 void LifeFamilyNameMenu_Release(void);
 void *Screen_GetLayer(void *, s32);
@@ -88,8 +94,6 @@ extern void LifeFamilyNameMenu_Create(void*);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
-extern void SeasonScreen_Destroy(void *, int);
-extern void *Player_Destroy(void *, s32);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Math_ClearVec4(void *);
 void fn_1_17308(void *);
@@ -97,7 +101,6 @@ void Screen_SetState(void *, s32);
 
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
-void Screen_AddTitle(void *, s32, u32);
 
 #pragma dont_inline on
 
@@ -262,8 +265,6 @@ extern "C" void *LifeRealPlayerMenu_Destroy(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 
 void fn_1_10C98(void *, s32);
-void Player_Create(void *);
-void Memory_Clear(void *, u32);
 void Player_Copy();
 void PackedPlayer_SetId(void *, u16);
 #pragma cplusplus on
@@ -325,7 +326,6 @@ extern "C" u16 Player_GetSavedNameLetter(void *, s32);
 extern const u16 lbl_1_rodata_14CF4;
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void PlayerCard_SetVisible(void *, s32);
 extern "C" int LifeRealPlayerMenu_ReadTeamButtons(char *p);
 extern "C" void Screen_Update(void *);
 #pragma fp_contract off
@@ -432,9 +432,7 @@ struct Scene414710 {
     Pane414710 pane;
     void *status;
 };
-extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
-extern "C" void PlayerCard_SetVisible(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void LifeRealPlayerMenu_ShowTeam(void *);
 /* Slides the players out and the ones of the new team in. */
@@ -498,9 +496,7 @@ extern "C" void LifeRealPlayerMenu_UpdateTeamSlide(Scene414710 *self) {
 void *memset(void *, int, u32);
 extern const u16 lbl_1_rodata_14CF4;
 u16 Player_GetSavedNameLetter(void *, s32);
-void PlayerCard_SetVisible(void *, s32);
 void PlayerCard_SetPlayer(void *, void *);
-void *fn_1_E4E08(void *);
 void PlayerSheet_ShowPlayer(void *, void *);
 s32 Player_IsUsed(void *);
 void PlayerCard_SetSideByPosition(void *);
@@ -689,7 +685,6 @@ struct W414D4C {
 extern "C" {
 u32 Node_IsVisible(void *);
 s32 Roster_CountPlayers(s32);
-s32 Season_GetClubId(s32);
 }
 /* Fills the plates with the players of the chosen team. */
 extern "C" void LifeRealPlayerMenu_ShowTeam(void *selfv) {
@@ -764,12 +759,8 @@ extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void SeasonTeamPicker_SetTeam(void *, s32);
 extern "C" VObj415024 *StretchFrame_New(void *, s32);
-extern "C" void StretchFrame_SetPos(void *, f32, f32);
-extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" void Screen_AddTitle(void *, s32, u32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" void *fn_1_E4E08(void *);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void *Screen_CreatePanel(void *, void *);
@@ -880,9 +871,6 @@ void LifeRealPlayerMenu_BuildTeamPicker(void *arg0) {
     SeasonTeamPicker_AddAllTeams();
 }
 #pragma cplusplus on
-extern "C" void *DividerLine_New(void *);
-extern "C" void DividerLine_DrawHorizontal(void *, s32);
-extern "C" void DividerLine_DrawHorizontalStep(void *, s32, s32, s32);
 struct Cursor415650 {
     u8 pad0[0x2B98];
     s32 mode;
@@ -1186,7 +1174,6 @@ class Obj2C44;
 
 #pragma dont_inline on
 extern void KeyboardScreen_ReceiveKey(void);
-extern void KeyboardScreen_UpdateKeyboard(void);
 extern void LifeFamilyNameMenu_AddTitle(void);
 extern void LifeFamilyNameMenu_Init(void);
 extern void LifeFamilyNameMenu_LeaveLetters(void);
@@ -1195,39 +1182,17 @@ extern void LifeFamilyNameMenu_Refresh(void);
 extern void LifeFamilyNameMenu_RequestFiles(void);
 extern void LifeFamilyNameMenu_StoreText(void);
 extern void LifeFamilyNameMenu_TypeLetter(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1238,15 +1203,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_29EF8[16] = {
     31, 1607, 4280, 1671, 3037, 4243, 4245, 4170, 4246, 4150, 4334, 4005, 1700, 3964, 0, 0
 };

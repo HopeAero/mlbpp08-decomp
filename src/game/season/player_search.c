@@ -3,8 +3,11 @@
 #include "engine/memory.h"
 #include "pair.h"
 #include "game/match/hud/pause_stats.h"
+#include "game/league/league_stats_menu.h"
+#include "game/life/life_team_role.h"
+#include "game/roster/player_code.h"
+#include "game/season/player_generator.h"
 void fn_1_2E0D8(void *arg0, s32 arg1, u8 arg2);
-extern void *PlayerScoreList_Add();
 extern void *lbl_1_data_14C818[];
 extern u8 *gSeasonFeats;
 typedef struct S5881CC {
@@ -73,9 +76,6 @@ s32 *NumberMapIter_Copy_58A2B8(s32 *, s32 *);
 int NumberTree_GetNextNode(int);
 typedef struct { s32 w[0xB]; } Unk589D00Out;
 void *SearchCondition_InitWithData();
-void NumberMap_Find(s32 *, void *, void *);
-void NumberMap_End(int *, void *);
-int NumberMap_AreDifferent(s32 *, int *);
 void NumberMap_EraseAt(u8 *, int *);
 extern void *PlayerScoreList_GetEntry();
 extern void *memset(void *, int, unsigned long);
@@ -103,12 +103,9 @@ public:
 #pragma cplusplus reset
 void *SearchConditionList_Create(void *);
 extern void *lbl_1_data_14C838[];
-extern void PlayerScoreList_Create(void *);
-extern void NumberMap_Create(void *);
 extern u16 PlayerScoreEntry_GetPlayerId(void *);
 extern void *lbl_1_data_14C850[];
 void *SearchConditionList_Init(void *);
-void NumberMap_Destroy(void *, int);
 void PlayerScoreList_Destroy(void *, int);
 
 typedef struct D8008_Node {
@@ -124,7 +121,6 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-extern void NumberMap_Clear(void *);
 #pragma cplusplus on
 struct V58C344 { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 #pragma cplusplus reset
@@ -544,7 +540,6 @@ void fn_1_2E4B0(void *arg0, s32 arg1, u8 arg2);
 s32 Math_ClampU8InRange(s32 arg0, u8 arg1, u8 arg2);
 u32 Math_GetSmallerUnsigned_589054(u32 a, u32 b);
 s32 Math_GetLargerU8(s32 a, s32 b);
-s32 fn_1_6057B8(void);
 s32 Pitch_KmhToMph(s32);
 void PlayerSearch_SetFieldingRange(u8 *arg0, s32 arg1, s32 arg2) {
     GradeFilter_SetPair(arg0 + 0x162C, arg1, arg2, 1);
@@ -948,7 +943,6 @@ void PlayerScoreList_Empty(void *arg0) {
     PlayerScoreList_Clear(arg0);
 }
 
-int PlayerScoreList_Clear(void *);
 int SearchConditionList_GetCount(int *);
 void SearchConditionListIter_Init(void *arg0, s32 arg1, s32 arg2);
 void SearchConditionList_Begin(void *arg0, u32 arg1) {
@@ -1320,7 +1314,6 @@ D8008_Node *NumberTree_GetPrevNode(D8008_Node *node) {
 
 extern void *PlayerSearch_InitBase(void *);
 extern void *ClubIdList_Create(void *);
-extern void *TeamIdList_Create(void *);
 extern void *TeamMap_Create(void *);
 extern u8 lbl_1_data_14C958[];
 #pragma cplusplus on

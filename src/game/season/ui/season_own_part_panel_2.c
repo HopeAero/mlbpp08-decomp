@@ -3,6 +3,8 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "unk8003E330.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/roster_panel.h"
 /* ids of pictures, areas and points of the page */
 /* each button: free and chosen */
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -15,7 +17,6 @@ extern void LeaderBoard_Fill(int, int);
 extern int LeaderBoard_GetCount(void *, int);
 extern int *LeaderBoard_GetEntry(void *, int, int);
 extern void LeaderBoard_Free(void);
-extern void *Team_GetLeague(void);
 extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
 struct SeqOwner6D37BC { u8 pad0; };
@@ -24,7 +25,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 
 extern s32 Finance_CalcLuxuryTax(void);
 extern void Finance_AddExpense(s32, s32);
-extern void Finance_AddTaxCount(void);
 extern const f32 lbl_1_rodata_44B10[];
 extern s32 Season_GetUserLeague(void);
 extern u8 *MonthlyAward_GetPlayer(void *, s32, s32);
@@ -38,7 +38,6 @@ extern void SeasonTrophies_AddMonthlyReliever(void);
 s32 Season_GetUserTeam(void);
 typedef struct Slot6D2104 { u8 b[0x18]; } Slot6D2104;
 extern void StandingsSortEntry_Init(void *);
-extern u32 Season_CountTeams(void);
 extern void Standings_SortAllTeams(void *, u32);
 extern s32 StandingsRow_IsTeam(void *, s32);
 extern u32 Standings_GetRowPlace(void *);
@@ -334,7 +333,6 @@ s32 Finance_GetTaxLimit(s32 arg0);
 
 /* Works out the luxury tax the user's team has to pay. */
 s32 Finance_CalcLuxuryTax(void) {
-    extern void *Season_GetCalendar(void);
     extern s32 Season_GetLastSeasonIndex(void *);
     s32 n = Finance_CalcPayroll();
     s32 k;

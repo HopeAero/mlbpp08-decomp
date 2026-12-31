@@ -2,6 +2,11 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_player.h"
+#include "game/life/life_team_role.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -27,7 +32,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline u8 GetStat4ADD94(Stats4ADD94 *s, s32 i) { return s->v[i]; }
 static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 extern void LifeCreation_GiveBreakingBalls(void *, Fn4A2A60Obj *, s32);
@@ -65,10 +69,6 @@ struct fn_1_49E8A0_child {
     virtual void vf08(s32 arg);
 };
 #pragma cplusplus reset
-extern s32 Random_GetBelow();
-extern s32 LifeSeason_GetStartKind(void);
-void *Life_GetPlayerRecord(void);
-u8 Life_GetPlayerAge(void);
 
 #pragma use_lmw_stmw on
 
@@ -157,7 +157,6 @@ u8 Life_GetPlayerAge(void);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern s32 Life_IsPitcher(void);
 
 #pragma dont_inline on
 
@@ -226,7 +225,6 @@ void PackedPlayer_SetPitchLevel(void *, u8, u8);
 
 #pragma dont_inline reset
 
-u32 Life_GetFanCount(void);
 
 void **fn_1_4AB914(void **arg0) {
     extern void *lbl_1_data_13DA70[];
@@ -250,9 +248,7 @@ extern void LifeCreation_SetGrowthLimits(void *);
 extern void LifeCreation_SetPitcherAbilities(void *, Fn4A2A60Obj *);
 extern void LifeCreation_SetFielderAbilities(void *, Fn4A2A60Obj *);
 extern void LifeCreation_SetStartExp(void *);
-extern void Life_SetPitcherRole(u8);
 #pragma cplusplus on
-extern "C" s32 Life_IsPitcher(void);
 extern "C" u8 LifeGrowth_GetHighest(s32);
 extern "C" void LifeCreation_ChooseGrowthType(void *);
 extern "C" void LifeCreation_SetPitcherLimits(void *);
@@ -260,8 +256,6 @@ extern "C" void LifeCreation_SetGrowthLimits(void *);
 extern "C" void LifeCreation_SetPitcherAbilities(void *, Fn4A2A60Obj *);
 extern "C" void LifeCreation_SetFielderAbilities(void *, Fn4A2A60Obj *);
 extern "C" void LifeCreation_SetStartExp(void *);
-extern "C" void Life_SetPitcherRole(u8);
-extern "C" void *Life_GetGrowthLimits(void);
 #pragma push
 #pragma dont_inline off
 /* the packed flags of a player that this file resets */
@@ -322,11 +316,8 @@ extern "C" void LifeCreation_SetupPlayer(void *arg0) {
 }
 #pragma pop
 #pragma pop
-extern "C" void *Life_GetAbilityExp(void);
 extern "C" u8 PackedPlayer_GetPitchType(void *, u8);
 extern "C" u8 PackedPlayer_GetPitchLevel(void *, u8);
-extern "C" s32 Life_HasTrait(s32);
-extern "C" s32 Life_GetAbility(u32);
 extern "C" s32 Pitch_KmhToMph(u32);
 extern "C" void *lbl_1_data_13DA64[];
 /* experience points of the player: 9999 = learned for good, 4999 = half learned */
@@ -625,8 +616,6 @@ extern "C" O4AEFF8 *fn_1_4AC2B0(O4AEFF8 *arg0, s32 arg1) {
 }
 extern "C" u8 LifeGrowth_GetLowest(s32);
 extern "C" u8 LifeGrowth_GetFielderHighest(s32, s32);
-extern "C" u8 Life_GetBatterType(void);
-extern "C" u8 Life_GetTrait(s32 arg0);
 /* the ten abilities of the player with the lowest value allowed for each one */
 struct Abilities4AC3A0 {
     u8 value[10];
@@ -777,7 +766,6 @@ extern "C" void LifeCreation_SetGrowthLimits(void *arg0) {
 #pragma pop
 extern "C" u8 LifeGrowth_GetPitcherHighest(s32, s32);
 extern "C" u8 LifeGrowth_GetPitchTotalLimit(s32);
-extern "C" u8 Life_GetPitcherType(void);
 /* keeps a value inside the range allowed for that ability */
 static inline u8 limit4AC8E8(s16 value, s32 i) {
     u8 highest = LifeGrowth_GetHighest(i);
@@ -899,12 +887,6 @@ extern "C" void LifeCreation_SetPitcherLimits(void *arg0) {
 #pragma pop
 
 extern "C" u8 LifeGrowth_GetTypeChance(s32, s32);
-extern "C" u8 Life_GetDraftRound(void);
-extern "C" u8 Life_GetPitcherType(void);
-extern "C" u8 Life_GetTrait(s32 arg0);
-extern "C" u8 Life_GetLastTrait(s32 arg0);
-extern "C" u8 Life_GetSchool(void);
-extern "C" void Life_SetGrowthType(u8 arg0);
 /* Chooses if the new player of MLB Life grows early or late, by chance, draft round and answers. */
 void LifeCreation_ChooseGrowthType(void * unused0) {
 
@@ -964,9 +946,6 @@ void LifeCreation_ChooseGrowthType(void * unused0) {
     ((void (*)(s32))Life_SetGrowthType)(v);
 }
 extern "C" u8 *LifeGrowth_GetPitcherStart(s32, s32);
-extern "C" u8 Life_GetGrowthType(void);
-extern "C" void Life_AddFans(s32 arg0);
-extern "C" void Life_SetFanCount(u32 arg0);
 /* the packed abilities of a player */
 struct Player4ACF00 {
     u8 pad0[0x68];
@@ -1243,10 +1222,6 @@ extern "C" void LifeCreation_SetPitcherAbilities(void *arg0, Fn4A2A60Obj *player
 }
 #pragma pop
 
-extern "C" u8 Life_GetBatterType(void);
-extern "C" u8 Life_GetGrowthType(void);
-extern "C" void Life_AddFans(s32 arg0);
-extern "C" void Life_SetFanCount(u32 arg0);
 struct Fitness_4ADD94 { s32 v[10][10]; };
 /* how well a player of one position (row) plays each of the others */
 __declspec(section ".rodata") static Fitness_4ADD94 fitness_4ADD94 = {{

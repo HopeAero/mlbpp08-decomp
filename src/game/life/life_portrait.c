@@ -6,6 +6,14 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_player.h"
+#include "game/life/life_portrait.h"
+#include "game/life/life_profile_sheet.h"
+#include "game/model/model_set.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/label_and_slides.h"
 int LifePortraitSteps_Destroy(int arg0, int arg1);
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
@@ -32,7 +40,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -67,10 +74,8 @@ typedef struct SeqSm41D334 {
 extern s32 Pane_SetRoot();
 extern void Vec_AddSelf(void *, void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
-extern void *CharacterViews_Create(void *, s32);
 extern s32 CharacterViews_WaitFiles(void *);
 extern void LifePortraitSteps_Next(void *);
-extern void *LifePortrait_Create(void *);
 extern void LifePortraitSteps_Run(void *, void *, s32);
 extern u8 lbl_1_data_13CDA0[];
 extern void Pane_Destroy(void *, s32);
@@ -89,14 +94,6 @@ extern s32 Pane_SetPosXY(void*);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern s32 Pane_SetPos();
-extern void *Picture_AddEmpty(void *);
-extern void *CharacterViews_GetView(void *, s32);
-extern void CharacterView_SetVisible(void *, u8);
-void LifePortrait_StepCreateFace(void *);
-void LifePortrait_StepLoadFace(void *);
-void LifePortrait_StepPlaceFace(void *);
-void fn_1_49B840(void);
-void fn_1_49B844(void);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -128,11 +125,7 @@ public:
     virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
 };
 #pragma cplusplus reset
-extern s32 LifeSeason_GetStartKind(void);
-void *Life_GetPlayerRecord(void);
 
-extern void *LifeProfileSheet_Create(void *);
-extern void LifeProfileSheet_Build(void *, s32);
 extern s32 lbl_1_bss_1DA38;
 extern s32 lbl_1_bss_1DA3C;
 
@@ -414,14 +407,11 @@ void *LifePortrait_StepFilesDone(void *arg0) {
     LifePortraitSteps_NextOuter((u8 *)arg0 + 0x38);
 }
 
-extern void CharacterViews_CreateAll(void *, s32);
 extern void CharacterView_SetFrameKind(void *, s32);
 extern void CharacterView_SetPlace(void *, f32, f32);
 extern void CharacterView_SetPose(void *, s32, void *);
 extern void *Player_Create(void *);
 extern void Player_Unpack(void *, void *);
-extern s32 Life_IsPlayerInMinors(void);
-extern u8 Player_GetRecordTeam(void *);
 extern void Player_SetRecordTeam(void *, u8);
 extern void *Player_Destroy(void *, int);
 #pragma dont_inline on

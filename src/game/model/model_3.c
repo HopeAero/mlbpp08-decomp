@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "engine/model/shadow.h"
+#include "engine/model/texture_set.h"
+#include "game/mii/mii_team.h"
+#include "game/model/piece_textures.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
 
 extern void *lbl_1_data_26920[];
 extern void *PlateModel_Create(void*);
@@ -11,10 +18,7 @@ extern void BatModel_RefreshModel(u8 *);
 extern void Node_Draw(void *);
 extern void BatModel_Init(u8 *, s32, s32);
 
-extern void Shadow_SetGroundHeight(void *, f32);
 extern void Node3D_SetChanged(void *, int);
-extern void *FileData_LoadPalette(s32, u32);
-extern void TextureSwap_SetPalettes(void *, s32, s32);
 extern void Model_SetSide(void *, s32);
 extern void Model_SetDetail(void *, s32);
 extern void Model_SetShadowMode(void *, s32);
@@ -57,7 +61,6 @@ struct VObj1705D8 {
 };
 extern "C" void Node3D_SetChanged(void *, int);
 extern "C" void ModelNode_SetModel(void *, s32);
-extern "C" VObj16683C *TextureSet_Create(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" void TextureSet_AddHook(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
@@ -67,8 +70,6 @@ extern "C" void RenderState_SetLighting(void *, int);
 extern "C" void RenderState_SetCulling(void *, int);
 extern "C" void ModelNode_SetShaderMode(void *, int);
 extern "C" void *FileData_LoadModel(s32, s32);
-extern "C" void Shadow_SetProjected(void *, s32);
-extern "C" void Shadow_SetFlatten(void *, s32);
 extern "C" void RenderState_SetBlend(void *, int);
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_12E48[];
@@ -97,11 +98,6 @@ extern void PlateCatcherModel_SetVisible(void *arg0, int arg1);
 extern void* PlateModel_Destroy(void* arg0, int arg1);
 extern void* PlatePitcherModel_Destroy(void* arg0, int arg1);
 extern void* PlateUmpireModel_Destroy(void* arg0, int arg1);
-extern void Screen_AttachNodeAt(void);
-extern void fn_1_114574(void);
-extern void fn_1_114578(void);
-extern void fn_1_11457C(void);
-extern void fn_1_DD6A4(void);
 extern void Node_Update(void);
 
 /* Gets a character ready to be dressed. */
@@ -257,7 +253,6 @@ void BatModel_SetSide(void *arg0, s32 arg1);
 #pragma dont_inline reset
 
 extern u32 lbl_1_data_267F8[14];
-extern void *FileData_LoadTexture(s32, u32);
 extern void AdditiveShader_SetTexture(void *, void *);
 extern void AdditiveShader_SetPalette(void *, void *);
 void BatModel_SetType(arg0, arg1)
@@ -347,8 +342,6 @@ void BatModel_Update(u8 *arg0) {
     }
     Node_Draw(arg0);
 }
-extern void *AdditiveShader_Create(void);
-extern void AdditiveShader_SetModel(void *, void *);
 #pragma cplusplus on
 class BatPart {
 public:

@@ -10,22 +10,28 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/2d/picture_anim.h"
+#include "engine/file/file_data.h"
+#include "game/edit/voice_player_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/commentary_task.h"
+#include "game/sound/voice_letter_menu.h"
+#include "game/sound/voice_search_menu.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 
-extern void ListCursor_Destroy(void *, s32);
-extern void MenuScreen_Destroy(void *, s32);
-void VoiceMenu_RestorePhrases(void);
 extern void VoicePlayerMenu_RefreshCursor(void *);
 extern void VoicePlayerMenu_BuildPanels(void *);
 extern void VoicePlayerMenu_DrawVoice(void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
 extern s32 lbl_1_data_65D90;
-extern s32 Voice_GetPlayerNameText(s32);
-extern s16 Voice_GetLetterStart();
-extern void *VoiceMenu_GetHelpText(s32 arg0);
-extern void *VoiceSearchMenu_New(void *arg0, s32 arg1, s32 arg2);
 extern void *Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void Screen_SetState(void *, s32);
@@ -37,10 +43,6 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 }
 extern u8 *gMatch;
 
-extern u32 Voice_CountPlayerNames(void);
-extern void MenuScreen_Create(void *);
-extern void ListCursor_Create(void *);
-void VoiceMenu_LowerPhrases(void);
 #pragma cplusplus on
 
 struct P25E {
@@ -58,7 +60,6 @@ typedef void (P25E::*P25EFn)(int);
 #pragma cplusplus reset
 
 s32 Sound_CheckPlaying(void *, s32);
-void Sound_PlayEffect_8002047C(void *, s32);
 s32 VoicePreview_GetSound();
 extern s32 gVoiceMenuCount[2];
 
@@ -243,23 +244,19 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma function_align reset
 
-extern void MenuScreen_Build(void *);
 extern void *fn_1_CC724(void *);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_Update(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-void *VoicePreview_Create(void *arg0);
 
-extern void MenuScreen_Init();
 #pragma cplusplus on
 struct VObj2777 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" { void fn_1_E4D1C(void *); }
+extern "C" {  }
 
 #pragma cplusplus reset
 
@@ -271,17 +268,12 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-s32 VoicePreview_ChooseMain(void *);
-s32 VoicePreview_ChooseColor(void *);
-void VoicePreview_Reset(void *);
-s32 Voice_GetGeneralNameKey(void *);
 
 s32 Input_IsRightPressed(s32 pad);
 s32 Input_IsLeftPressed(s32 pad);
 
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
-s32 ListCursor_GetIndex(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 #pragma cplusplus  on
@@ -345,7 +337,6 @@ static inline s32 c26FA7C(void *o) { return ((V26FA7C *)o)->v45(); }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern void *Voice_GetNameText(s32);
 #pragma cplusplus on
 struct VObj270154b {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -354,22 +345,18 @@ struct VObj270154b {
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
 };
 
-extern "C" s32 Voice_GetGeneralNameKey(void *);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 
-extern "C" s32 Voice_IsSet(s32);
 extern "C" void VoicePreview_Play(void *, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 
-extern "C" s32 Voice_GetPlayerNameText(s32);
 
-extern "C" void *Voice_GetGeneralNameText(s32 arg0);
 #pragma opt_loop_invariants off
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
@@ -381,20 +368,16 @@ extern "C" void *Voice_GetGeneralNameText(s32 arg0);
 
 #pragma cplusplus reset
 
-extern void *Screen_CreatePanel(void *, s32);
 #pragma cplusplus on
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern s32 Voice_GetGeneralNameKey(void*);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern s32 Voice_CountGeneralNames(void);
-extern void *Voice_GetGeneralNameText(s32);
 #pragma use_lmw_stmw on
 #pragma function_align 4
 
@@ -407,7 +390,6 @@ extern void *Voice_GetGeneralNameText(s32);
 
 #pragma push
 #pragma  cplusplus on
-extern "C" void fn_1_E4D1C(void *);
 
 #pragma pop
 
@@ -416,25 +398,16 @@ extern "C" void fn_1_E4D1C(void *);
 #pragma cplusplus reset
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
-s32 VoicePreview_ChooseMain(void *);
-s32 VoicePreview_ChooseColor(void *);
 
-s32 VoicePreview_ChooseMain(void *);
-s32 VoicePreview_ChooseColor(void *);
-void VoicePreview_Reset(void *);
 
 #pragma cplusplus on
 extern "C" {
 void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32);  
-void Panel_SetPalette(void *, s32); void Screen_AddPictureGroup(void *, s32, s32, s32); void Screen_AddTitle(void *, s32, s32);
-void Screen_AddPicture(void *, s32, s32, s32);  
+void Panel_SetPalette(void *, s32);  
 void *Label_Add(void *, void *, void *); 
-void *CursorFrame_New(void *, s32); 
 extern const s32 lbl_1_rodata_14CE8;
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
-s32 Voice_GetNameList(s32);
 }
 
 #pragma cplusplus reset
@@ -444,14 +417,9 @@ extern void Layout_LoadPoint(void *, s32, s32);
 
 void VoicePreview_Play();
 
-s32 Voice_IsSet(s32);
-extern s32 Voice_GetPlayerNameKey(void*);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-void VoiceMenu_LowerPhrases(void);
 
-void VoiceMenu_OpenWithDefault(void *, s32, s32);
-s32 VoiceMenu_GetVoice(void *);
 
 void CursorFrame_SetStill(s32, s32);
 
@@ -469,7 +437,6 @@ struct O275804 {
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32); 
 void *Label_Add(void *, void *, void *); 
-void *VoiceMenu_GetHelpText(s32); 
 void VoiceMenu_New(void *, void *);
 }
 #define P(o) (*(void **)(self + (o)))
@@ -487,7 +454,6 @@ extern void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 Voice_GetNameList(s32);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
@@ -496,7 +462,6 @@ extern "C" s32 Voice_GetNameList(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
 #pragma use_lmw_stmw on
 #pragma ppc_iro_level 0
 
@@ -510,7 +475,6 @@ extern "C" s32 ListCursor_GetIndex(void *);
 void *VoicePlayerMenu_Create(void *, void *, void *, void *);
 #pragma dont_inline on
 
-s32 ListCursor_GetIndex(void *);
 
 #pragma dont_inline reset
 
@@ -527,10 +491,7 @@ void *VoicePlayerMenu_New(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 
 extern void *lbl_1_data_65D94[];
-extern void MenuScreen_Create(void *);
-extern void ListCursor_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-void VoiceMenu_LowerPhrases(void);
 void *VoicePlayerMenu_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_65D94);
@@ -582,7 +543,6 @@ void VoicePlayerMenu_Init(void *arg0) {
     MenuScreen_Init(arg0);
 }
 
-extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 extern "C" void VoicePlayerMenu_Release(u8 *arg0) {
     VDelObj *p;
@@ -776,7 +736,6 @@ extern "C" {
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void VoicePlayerMenu_BuildOptions(u8 *);
-void ListCursor_InitLine(void *, s32, s32, s32);
 }
 extern const s32 lbl_1_rodata_14CE8;
 #define PX(o) (*(void **)(self + (o)))
@@ -917,7 +876,6 @@ extern "C" void VoicePlayerMenu_DrawVoice(void *arg0) {
 #pragma cplusplus on
 extern "C" void VoicePlayerMenu_RefreshCursor(void *p) {
     extern void CursorFrame_SetStill(s32, s32);
-    extern s32 ListCursor_GetIndex(void *);
     extern void VoicePlayerMenu_ShowHelp(u8 *, s32);
     u8 *arg0 = (u8 *)p;
     f32 pos[2] __attribute__((aligned(16)));
@@ -1021,7 +979,6 @@ extern "C" void *VoiceMenu_Create(void *arg0, void *arg1) {
 
 #pragma cplusplus reset
 
-void VoiceMenu_OpenWithDefault(void *arg0, s32 arg1, s32 arg2);
 s32 VoiceMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         UpdateTask_Destroy((void *)arg0, 0);
@@ -1054,7 +1011,6 @@ s32 VoiceMenu_GetVoice(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x48);
 }
 #pragma opt_optimizecontrolflow off
-void *VoiceLetterMenu_New(void *, s32, s32);
 void *VoicePlayerMenu_New(void *, void *, void *, void *);
 void VoiceMenu_RunStep(void * self_) {
     u8 VoiceSearchMenu_WasChosen(void *arg0);
@@ -1134,7 +1090,6 @@ s32 VoicePlayerMenu_GetResult(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x31D0);
 }
 
-void VoiceMenu_OpenWithDefault(void *arg0, s32 arg1, s32 arg2);
 u8 VoiceLetterMenu_WasChosen(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x293C);
 }
@@ -1146,7 +1101,6 @@ extern s32 Voice_IsListC(s32);
 /* Finds the written name of a recording. */
 void * Voice_GetNameText(s32 id_) {
     s32 Voice_IsListB(s32);
-    void *FileData_GetAddress(s32, s32);
     u32 id = (u32)id_;
     u32 i;
     if (id == 0) return 0;
@@ -1169,7 +1123,6 @@ void * Voice_GetNameText(s32 id_) {
 s32 Voice_GetNameList(s32 arg0) {
     s32 Voice_IsListB(s32);
     s32 Voice_IsListC(s32);
-    void *FileData_GetAddress(s32, s32);
     u32 i;
 
     if (arg0 == 0) {
@@ -1201,13 +1154,11 @@ s32 Voice_IsSet(s32 arg0) {
 }
 
 s16 Voice_GetLetterStart(s32 arg0) {
-    extern void *FileData_GetAddress(s32, s32);
     s16 *p = (s16 *)FileData_GetAddress(0xc09, 0x4000fe80);
     return p[arg0];
 }
 
 s32 Voice_GetPlayerNameKey(void *arg0) {
-    extern void *FileData_GetAddress(s32, s32);
     s32 *p = (s32 *)FileData_GetAddress(0xc09, 0x4000feb4);
     return p[(s32)arg0];
 }
@@ -1218,26 +1169,22 @@ u32 Voice_CountPlayerNames(void) {
 }
 
 s32 Voice_GetPlayerNameText(s32 arg0) {
-    extern void *FileData_GetAddress(s32, s32);
     u16 *p = (u16 *)FileData_GetAddress(0xc09, 0x40010ed0);
     s32 n = arg0 * 15;
     return (s32)(p + n);
 }
 
 s32 Voice_GetGeneralNameKey(void *arg0) {
-    extern void *FileData_GetAddress(s32, s32);
     s32 *p = (s32 *)FileData_GetAddress(0xc09, 0x40000020);
     return p[(s32)arg0];
 }
 
 void *Voice_GetGeneralNameText(s32 arg0) {
-    extern void *FileData_GetAddress(s32, s32);
     u16 *p = (u16 *)FileData_GetAddress(0xc09, 0x40001e0c);
     s32 n = arg0 * 15;
     return p + n;
 }
 
-void *FileData_GetAddress(s32, s32);
 /* Tells how many general recorded names there are. */
 s32 Voice_CountGeneralNames(void) {
     return 0x77b;
@@ -1346,28 +1293,11 @@ void VoiceMenu_RestorePhrases(void) {
     }
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1382,13 +1312,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void UpdateTask_End_4B1C(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_22170[2] = { 0, 1 };
 const s32 lbl_1_rodata_22178[2] = { 2, 0 };
 s32 lbl_1_data_65D88 = 0x40006f3c;

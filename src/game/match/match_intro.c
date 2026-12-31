@@ -18,7 +18,21 @@
 #include "game/match/recorded_model.h"
 #include "game/match/scene_man.h"
 #include "game/match/walked_in_run_scene.h"
-void *IntroModels_Destroy(void *arg0, s32 arg1);
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/mtx.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "engine/system/sound.h"
+#include "game/anim/anim.h"
+#include "game/life/life_player.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/model_set.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_table.h"
+#include "game/sound/commentary_facts.h"
+#include "game/sound/commentary_queue.h"
+#include "game/sound/commentary_task.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -49,13 +63,9 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 extern void Node3D_SetPosition(void *, f32 *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-extern void *MotionFiles_Get(void);
-extern s32 Life_IsPlayerInMinors(void);
-extern f32 Angle_Wrap(f32);
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void *Ballpark_GetStadium(void);
 extern void FileList_AddFile(void *, int);
-extern void FileList_SetLoading(void *, int);
 #pragma cplusplus on
 struct ObjVt31F114 { virtual void vf08(int); };
 struct Pm31F530 { };
@@ -132,20 +142,11 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *CommentaryTask_Get(void);
-extern void CommentaryTask_StopSpeech(void *);
-extern void Sound_Post(int);
-extern s32 FileList_IsLoading(void *);
-extern void *Announcer_Get(void);
-extern void CommentaryTask_StartConditions(void *);
 extern void *FieldScene_Create(void *, s32);
-void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
-s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void fn_80044A08(void *, s32);
 typedef struct S322D3C {
     s32 a, b, c, d;
     f32 e;
@@ -377,7 +378,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
 
 #pragma use_lmw_stmw on
 
@@ -405,7 +405,6 @@ static V12D s_2F63B4_src5;
 
 #pragma dont_inline reset
 
-s32 Fade_IsRunning(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -968,8 +967,6 @@ extern void *FileData_GetAddress(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetCulling(void *state, s32 mode);
 extern "C" void ModelNode_SetRenderState(void *obj, void *state);
 #pragma cplusplus on
 #pragma push
@@ -1249,16 +1246,12 @@ void Stadium_SetHighView(void *, s32);
 void Stadium_SetCrowdLevel(void *, s32);
 f32 fn_1_320DB4(u8 *);
 void MatchIntro_StartVoices(void *);
-void *Scene_GetCamera(void *, s32);
 void CameraDirector_UseCamera(void *, void *);
 void MatchIntro_PlaceMen(void *);
 void *IntroModels_Construct(void *);
 void IntroModels_Load(void *, void *);
-void RenderState_SetLighting(void *, s32);
-void RenderState_SetBlend(void *, s32);
 void *MatchTeam_GetSeasonTeam(s32);
 Ob322A08 *ModeMatch_Get(void);
-s32 Life_IsPlayerInMinors(void);
 }
 /* Builds the opening scene: men, ball, rosin bag, camera and, in special matches, their sign. */
 extern "C" void MatchIntro_Build(void *arg0) {
@@ -1348,7 +1341,6 @@ extern "C" void MatchIntro_Build(void *arg0) {
 
 extern f32 Stadium_SetTurfDetail(f32);
 extern s32 CommentaryTask_GetFramesLeft(void *);
-extern void CommentaryTask_CallMatchIntro(void *);
 extern void Announcer_IntroduceTeams(void *, s32, s32);
 f32 fn_1_320DB4(u8 *arg0) {
     return Stadium_SetTurfDetail(*(f32 *)(arg0 + 0x7CC));
@@ -1492,7 +1484,6 @@ extern void MatchIntro_UpdateMoundView(u8 *);
 extern void MatchIntro_UpdateWarmUp(u8 *);
 /* One frame of the opening scene, by its part. */
 void MatchIntro_Update(u8 *arg0) {
-    extern void *Scene_GetCamera(void *, s32);
     extern void CameraDirector_UseCamera(void *, void *);
     extern void Camera_SaveProjection(void *);
 
@@ -1571,7 +1562,6 @@ s32 MatchIntro_IsShotOver(u8 *arg0) {
     return *(s32 *)(arg0 + 0xC8) >= *(s32 *)(arg0 + 0xCC);
 }
 
-extern void *Scene_GetCamera(void *, s32);
 extern void CameraDirector_UseCamera(void *, void *);
 extern void Camera_SaveProjection(void *);
 /* Tells the panel of the opening scene to go on after its first part. */
@@ -1625,7 +1615,6 @@ extern void Stadium_SetCrowdLevel(void *, s32);
 extern void *fn_1_2AB800(void);
 extern void *GameRoot_GetFrontLayer(void *);
 extern s32 LineupIntro_New(void *, void *, s32);
-extern void CommentaryTask_CallFirstLineup(void *);
 /* Opening scene: shows the starting lineup over a view of the stadium. */
 void MatchIntro_StartLineupView(u8 *arg0) {
     void *p;
@@ -1675,8 +1664,6 @@ u8 Player_GetThrowingHand(void *);
 void MatchIntroCamera_StartRecorded(void *, s32, V16A);
 void fn_1_2AACAC(void *, u8);
 void *SceneMan_GetPosition(f32 *, void *);
-f32 Math_Atan2(f32, f32);
-f32 Angle_Wrap(f32);
 void SceneMan_StartClip(void *, s32, s32, s32);
 void MatchIntroCamera_Apply(void *, void *);
 void SceneMan_UpdateClipping(void *);
@@ -1853,9 +1840,7 @@ void fn_1_2AE26C(void *, f32 *);
 void fn_1_2AE274(void *, f32);
 void fn_1_2AE27C(void *, u8);
 void RecordedModel_Start(void *, s32);
-void CommentaryTask_CallWarmUp(void *);
 void Stadium_ShowMoundAndLines(void *);
-void *MotionFiles_Get(void);
 }
 #define sum_3220C8(a, b) (((V16A (*)(void *, void *))Vec_Add)(a, b))
 /* Opening scene: puts the starting pitcher on the mound to throw his warm-up pitches. */
@@ -1922,11 +1907,6 @@ extern "C" void MatchIntro_StartWarmUp(void *arg0) {
 extern "C" {
 void FieldScene_FindFielderSlot(void *, s32, s32);
 s32 fn_1_2AB354(void *);
-s32 PitchingForm_GetWarmUpFinishClip(s32);
-s32 PitchingForm_GetWarmUpReturnClip(s32);
-f32 PitchingForm_GetReleaseFrame(s32);
-s32 PitchingForm_GetNumber(void *);
-f32 Anim_GetFrame(void *, s32, s32);
 void Math_CopyPoint(f32 *, f32 *);
 void Node3D_SetUniformScale(void *, f32);
 void Model_GetBonePosition(void *, void *, s32);
@@ -2143,7 +2123,6 @@ extern "C" void MatchIntro_WaitFadeOut(VObj322D68 *arg0) {
     }
 }
 
-extern "C" s32 Fade_IsPictureVisible(void);
 /* Tells whether the opening scene has to end: a button, or the talk is over. */
 s32 MatchIntro_ShouldEnd(u8 *arg0) {
     extern s8 *gGameState;

@@ -1,6 +1,9 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/model/model_set.h"
+#include "game/profile/profile_match.h"
+#include "game/ui/window_box.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -41,12 +44,10 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void *MenuPitcherAnim_Create(s32 *);
-extern void *MotionFiles_Get(void);
 extern void *MenuPitcherAnim_Destroy(void *, int);
 extern void MenuPitcherAnim_SetModel(void *, void *);
 extern void MenuPitcherAnim_SetForm(void *, s32, s32);
 extern void MenuPitcherAnim_StartDemo(void *);
-extern void WindowBox_SetScale(void *, f32, f32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -115,7 +116,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-extern s32 Anim_IsOnFrame(void *, f32);
 extern void PitchingForm_GetReleaseFrame(void);
 extern s32 PitchingForm_GetNumber(void *);
 extern s32 PitchingForm_GetFlags(s32);
@@ -678,9 +678,7 @@ static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 
 
 #pragma dont_inline on
 
-void Anim_CreateMover(void *arg0);
 
-void *Anim_DestroyMover(void *arg0, int arg1);
 
 #pragma dont_inline reset
 
@@ -732,7 +730,6 @@ extern "C" s32 PitchingForm_GetFile(void *);
 
 #pragma dont_inline reset
 
-extern void *Anim_DestroyMover(void*, int);
 #pragma scheduling off
 #pragma scheduling 750
 

@@ -5,13 +5,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/batter_panel.h"
+#include "game/system/mode_checks_and_memory.h"
 
 
 
 extern void Screen_AttachNode(void *, s32);
 
 
-extern s32 Match_IsSuccessMode(void);
 extern s32 Node_IsVisible(void *);
 extern void *Picture_GetData(void *);
 extern s32 lbl_1_data_10B38[7];

@@ -1,6 +1,8 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_zone_chart.h"
 
 #pragma cplusplus on
 struct Obj38DEEC {
@@ -288,7 +290,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma cplusplus reset
 
-extern s32 Random_GetBelow(s32);
 
 #pragma dont_inline on
 
@@ -677,9 +678,7 @@ extern void Life_AddRenewalOffers(u8);
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-u8 LifeAgent_GetOfferChance(int arg0, int arg1);
 
-u8 LifeAgent_GetOfferRate(int arg0, int arg1);
 
 extern u32 gLifeContractOffer[];
 u8 *LifeOffer_Get(void) {

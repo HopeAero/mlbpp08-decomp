@@ -9,14 +9,18 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_table.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
-void MenuScreen_Destroy(void *, s32);
-void Screen_SetState(void *, s32);
 s32 Input_IsCancelPressed(s32);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
@@ -86,11 +90,9 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma cplusplus reset
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void fn_1_17308(void *);
 #pragma cplusplus on
 struct VDel53D0F4 { virtual void vf08(int); };
 #pragma cplusplus reset
-extern void *ProfileTable_GetSelectedRecord(void);
 #pragma cplusplus on
 struct Vec4A16 {
     f32 x, y, z, w;
@@ -103,10 +105,6 @@ struct Vec4A16 {
 
 
 extern const s32 gProfileTeamCountFiles[];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_14348(void *);
-s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 struct ObjVtC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -127,7 +125,6 @@ void *ProfileTeamCountRow_Create(void *arg0);
 void *ProfileTeamCountRow_Destroy(void *, int);
 void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_145168[];
-extern void MenuScreen_Create(void *);
 void *ProfileTeamCountMenu_New(void *arg0) {
     extern void *ProfileTeamCountMenu_Create(void *);
     void *p = Memory_NewInHeap(0x7150, 1);
@@ -240,61 +237,20 @@ void ProfileTeamCountMenu_RequestFiles(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 Team_GetByListPlace(s32);
 extern "C" u16 ProfileRecord_GetTeamPlayCount(void *, u8);
-extern "C" void *ProfileTable_GetSelectedRecord(void);
 extern "C" void ProfileTeamCountMenu_BuildRow(void *, void *, u8, void *);
-extern "C" void MenuScreen_Build(void *);
-extern "C" void fn_1_E5030(void *, s32, s32);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void ProfileTeamCountMenu_CopyEntry(void *, const u8 *);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_Init(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_Refresh(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
 extern "C" void ProfileTeamCountMenu_Build(u8 *self);
 extern "C" void ProfileTeamCountMenu_Update(void *arg0);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_E4D1C(void);
 const s32 gProfileTeamCountFiles[4] = { 3971, 1671, 3037, 0 };
 
 extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
@@ -347,11 +303,8 @@ void ProfileTeamCountMenu_CopyEntry(void *arg0, const u8 *arg1) {
 int FileData_LoadPalette();
 int Picture_SetPalettes();
 int NumberText_SetAlign();
-int NumberText_Create();
 int NumberText_CreateWithStyle();
-int NumberText_SetColor();
 int NumberText_SetValue();
-int NumberText_SetSpacing();
 typedef struct { s32 id; u16 a, b, c, d, e, f; s32 g; s32 h; s32 i; } P525424;
 #pragma cplusplus on
 class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s32); };

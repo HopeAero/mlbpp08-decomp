@@ -1,5 +1,13 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/success/success_congrats.h"
+#include "game/success/success_item.h"
+#include "game/success/success_mates.h"
+#include "game/success/success_window.h"
+#include "game/system/mode_checks_and_memory.h"
 
 extern void *memset(void *, int, unsigned long);
 extern u8 lbl_1_bss_BA58[0x2D58];
@@ -10,15 +18,11 @@ extern u8 lbl_1_bss_E850[4];
 extern void *memcpy(void *, const void *, unsigned long);
 extern s32 Success_FindFreeCreatedSlot(void *);
 extern void Player_SetRecordTeam(void *, s32);
-extern void SuccessMates_CreateSecondTeam(void);
-extern void SuccessMates_RollConditions(void);
 extern void SuccessParam_StartWeek(void *);
-extern void SuccessItem_CountDownEffects(void *);
 #pragma cplusplus on
 class Obj226210 { public: virtual ~Obj226210(); };
 #pragma cplusplus reset
 #pragma dont_inline on
-extern s32 Rand_Range(s32);
 extern void SuccessMate_Grow(void *);
 s32 Math_IntPower_224CE4(s32 base, s32 exp);
 s32 SuccessMate_GrowValue(s32 value, s32 max) {
@@ -62,14 +66,10 @@ s32 Math_IntPower_224CE4(s32 base, s32 exp) {
 }
 #pragma opt_propagation off
 u8 Player_GetMainPosition(void *);
-u8 Player_GetArmStrength(void *);
 u8 Player_GetPower(void *);
-u8 Player_GetContact(void *);
 u8 Player_GetRunSpeed(void *);
 u8 Player_GetFielding(void *);
 u8 Player_GetPitchSpeed(void *);
-u8 Player_GetControl(void *);
-u8 Player_GetStamina(void *);
 void Player_SetArmStrength(void *, u8);
 void Player_SetPower(void *, u8);
 void Player_SetContact(void *, u8);
@@ -190,7 +190,6 @@ void Player_SetPitchingForm(void *, s32);
 void Player_SetBattingForm(void *, s32);
 void Player_SetAptitude(void *, s32, s32);
 void Player_SetSkinColor(void *, s32);
-void Player_SetLevel(void *, s32);
 void Player_SetPitchType(void *, s32, s32);
 void Player_SetSavedName(void *, void *);
 void Player_SetLastName(void *, void *);
@@ -201,14 +200,11 @@ void Player_SetGloveColor(void *, u8);
 void Player_SetVersusLeftyTrait(void *, s32);
 void Player_SetClutchTrait(void *, s32);
 void Player_SetCatcherTrait(void *, s32);
-void Player_SetOwnPitchType(void *, s32);
-void Player_SetVoiceKey(void *, s32);
 s32 NamePool_GetName(s32, s32, s32, void *, void *, void *);
 
 #pragma use_lmw_stmw on
 s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
     s32 Player_SetId();
-    s32 Player_SetOrigin();
     u8 buf28[0x14];
     u8 bufC[0x1C];
     s32 x8;
@@ -399,29 +395,16 @@ typedef struct Slots225D74 { u8 pad[0x17C]; struct { u8 d[0x104]; } s[1]; } Slot
 #pragma use_lmw_stmw on
 typedef struct It225D74 { u8 d[0x18]; } It225D74;
 typedef struct Small225D74 { u8 d[8]; } Small225D74;
-extern void ShortBag_CreateCopy(void *, void *);
-extern u16 ShortBag_PickRandom(void *);
-extern void ShortBag_Destroy(void *, s32);
 s32 SuccessMates_Add(s32 kind, s32 arg1) {
-    s32 Player_SetEarnedRunAverage();
     s32 Player_SetHomeRuns();
     s32 Player_SetRunsBattedIn();
-    s32 Player_SetBattingAverage();
-    s32 fn_1_7750();
-    s32 Player_SetOrigin();
     s32 Player_SetHairStyle();
     s32 Player_SetFace();
     s32 SuccessMates_RollPlayer();
     s32 SuccessMates_ListFreeNumbers();
-    s32 ShortBag_GetCount();
-    s32 SuccessMates_ListFreeNames();
-    s32 NamePool_CountNames();
-    s32 ShortBag_GetValue();
-    s32 ShortBag_GetFirst();
     s32 SuccessMates_ListFreeCharacters();
     extern u8 lbl_1_data_5F898[];
     s32 Player_SetId();
-    s32 Player_GetRecordTeam();
     s32 SuccessMates_GetStoryRecord();
     s32 Player_Unpack();
     s32 Memory_Clear();
@@ -591,11 +574,6 @@ BOOL fn_1_226284(void) {
     return *(u32 *)(*(u8 **)(gMatch + 0x1A0AC) + 0xA00) != 0;
 }
 
-extern s32 SuccessMatch_IsAtHome(void);
-extern u8 SuccessMatch_GetOwnTeam(void);
-extern u8 SuccessMatch_GetRival(void);
-extern u8 SuccessMatch_GetRivalScore(void);
-extern u8 SuccessMatch_GetOwnScore(void);
 #pragma cplusplus on
 extern "C" void SuccessMatch_RecordResult(void) {
     s32 side = (SuccessMatch_IsAtHome() + 1) % 2;
@@ -676,10 +654,7 @@ s32 SuccessEvent_EncodePitchLetter(u32 v) {
 }
 
 extern u8 lbl_1_data_5F898[];
-void ShortBag_Create(void *);
-void ShortBag_Add(void *, void *);
 s32 SuccessMate_IsUsed(u8 *);
-void SuccessMate_SetCondition(void *, u8);
 void SuccessMates_RollConditions(void) {
     u8 *data = lbl_1_data_5F898;
     u8 str[0x18];

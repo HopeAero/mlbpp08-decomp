@@ -5,6 +5,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/inning_board.h"
+#include "engine/2d/quad.h"
+#include "game/roster/pitch_chart.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -55,8 +57,6 @@ virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34
 virtual void vf38(); virtual void vf3C();
 };
 #pragma cplusplus reset
-extern void *Quad_Create(void *);
-extern void Quad_SetDefaultRenderState(void *);
 extern void *lbl_1_data_40FD0[];
 #pragma cplusplus on
 
@@ -169,12 +169,9 @@ void ScreenShade_Update(void *arg0) {
     Pane_Draw(p);
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Quad_TryCast(void);
 extern void Quad_GetLocalRect(void);
-extern void Quad_Draw(void);
 void *lbl_1_data_40FD0[16] = {
     0, 0, (void *)ScreenShade_Destroy, (void *)Quad_TryCast, (void *)Node_SetVisible, (void *)ScreenShade_Update,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

@@ -4,6 +4,11 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/team_mark_picture.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_logo.h"
 
 #pragma cplusplus on
 struct VObj5B979C {
@@ -35,29 +40,19 @@ static Size5B9C90 lbl_1_bss_20490(40.0f, 40.0f);
 static Size5B9C90 lbl_1_bss_204A0(26.0f, 26.0f);
 #pragma cplusplus reset
 void *SeasonTeamLogo_Create(void *, void *, s32);
-void TeamLogo_Destroy(void *, s32);
-s32 TeamLogo_Init(void *);
-void TeamLogo_SetKind(void *, s32);
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
 s32 MatchTeam_GetSeasonTeam(s32);
 void SeasonTeamLogo_ShowTeam(void *, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void Pane_SetPos(void *, void *);
-void *TeamLogo_Create(void *, void *, s32);
 s32 Season_IsArrangePlace(s32);
 u8 *Season_GetArrangeRecord(s32);
 s32 fn_1_9CE74(void);
-void *TeamMarkPicture_GetFile(s32);
-s32 Season_GetShownTeam(s32, s32, s32);
-void *TeamLogo_GetFile(s32);
 void *League_GetTeamLogoFile(s32);
 void *Season_GetTeamLogoFile(s32, s32);
 s32 TeamLogo_GetKind(void *);
-void TeamLogo_SetTeam(void *, s32);
-void TeamLogo_ShowRecord(void *, void *);
 s32 Arrange_IsTeamUnedited(void);
 void TeamLogo_ShowLeagueTeam(void *, s32);
 
@@ -186,7 +181,6 @@ void *Season_GetMatchTeamLogoFile(s32 arg0) {
 }
 
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

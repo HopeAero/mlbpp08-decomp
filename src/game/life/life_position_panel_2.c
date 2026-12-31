@@ -7,13 +7,24 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "engine/file/file_data.h"
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 extern u32 lbl_1_data_13E458[][4];
 struct Rod12_4BFE { u32 a, b, c; };
-extern void *Life_GetNewPlayer(void);
-extern s32 ListCursor_GetIndex(void *);
 extern void LifeInputPanel_SetChanged(void *, int);
-extern void ListCursor_SetIndex(void *, int);
-extern s32 ListCursor_GetRow(void *);
 #pragma cplusplus on
 struct Obj4C056C {
     virtual void v08();
@@ -54,14 +65,8 @@ struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
 extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
-extern void *Scene_GetManager(void);
-extern void Scene_SetFiles(void *, void *, s32);
 void Math_ClearVec4(void *);
-void *LifeContactBook_Get(void);
-extern void LifeSeason_SetOakley(u16);
-extern void Screen_SetState(void *, int);
 #pragma cplusplus on
-extern "C" void fn_1_14348(void *);
 extern "C" void Screen_Update(void *);
 class Unk4C0398 {
 public:
@@ -119,16 +124,11 @@ class Unk4BFEA0 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" void MenuScreen_Init(void *);
 extern "C" void fn_1_E4D14(void *, int);
-extern "C" void fn_1_16070(void *, int);
 extern "C" void fn_1_CC7C8(void *, int);
 extern "C" void MenuScreen_SetHelpBarMark(u8 *, u8);
-extern "C" void fn_1_E4D1C(void *);
 extern "C" void Movie_Release(void *);
-extern "C" void MenuScreen_Build(void *);
 extern "C" void Movie_InitPlayer(void *);
-extern "C" s32 Screen_GetLayer(void *, int);
 extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void Camera_SetMode(void *, int);
 extern "C" void MovieView_SetMovie(void *, void *);
@@ -159,15 +159,10 @@ void LifeText_Get(s32 arg0, s32 arg1);
 #pragma use_lmw_stmw reset
 
 extern void *lbl_1_data_13DF70[];
-extern void MenuScreen_Create(void *);
-extern void MenuScreen_Destroy(void *, s32);
 extern void MovieView_Create(void *, void *);
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
 extern void Movie_Create(void *);
 extern void Movie_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
 extern void MovieView_Destroy(void *, s32);
 void *LifeOpeningMovie_Create(void *);
 
@@ -422,7 +417,6 @@ void *LifeItem_GetWristbandPalette(s32 arg0) {
     return lbl_1_data_13E638[arg0];
 }
 
-s32 *FileData_GetAddress(s32, s32);
 /* Gives a text of the menus of MLB Life by group and number. */
 void LifeText_Get(s32 arg0, s32 arg1) {
     s32 *p = FileData_GetAddress(0xf9a, 0x40010000 - 0x6d0c);
@@ -682,7 +676,6 @@ void LifeInputPanel_PreviousStep(u8 *arg0) {
 void Life_ForgetContact(void *arg0, u32 arg1) {
     extern void Season_ForgetPlayer(void);
     extern void LifeContactBook_RemovePlayer(void *, u32);
-    extern u16 LifeSeason_GetOakley(void);
     Season_ForgetPlayer();
     LifeContactBook_RemovePlayer(LifeContactBook_Get(), arg1);
     if (arg1 == LifeSeason_GetOakley()) {
@@ -711,7 +704,6 @@ void** LifeBracket_Create(void** arg0) {
     return arg0;
 }
 
-extern void BracketScreen_Destroy(void *, int);
 /* Deletes the playoff bracket shown in MLB Life and what it holds. */
 s32 LifeBracket_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -779,8 +771,6 @@ void* LifeClinchNews_NoteDivisionWinner(void* arg0, void* arg1) {
 }
 
 extern void Season_SetupPlayerTables(u32 *);
-extern void PlayerTable_SetRecordsFrom9001(u32);
-extern void Roster_SetTableFromTeam65(u32);
 /* Makes the whole game use the players of MLB Life. */
 void LifePlayerTables_Connect(u32 *arg0) {
     Season_SetupPlayerTables(arg0);
@@ -839,11 +829,9 @@ extern "C" void *LifePositionPanel_New(void *arg0, void *arg1) {
 }
 
 extern "C" {
-extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_13E7B0[28];
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void ListCursor_Create(void *);
 }
 /* Starts the panel that asks the new player's position. */
 extern "C" void *LifePositionPanel_Create(void *arg0) {
@@ -897,7 +885,6 @@ extern "C" void LifePositionPanel_Release(void *arg0) {
 
 void Screen_AttachNode(void *, s32);
 void LifePositionPanel_PlaceCursor(u8 *);
-s32 CursorFrame_New(s32, s32);
 #pragma optimization_level 3
 #pragma cplusplus on
 class VA4C0B5C { public:
@@ -920,18 +907,8 @@ class VB4C0B5C { public: virtual void vf08(); virtual void vf0c(); virtual void 
 struct Obj4C0B5C { u8 pad0[0x134]; VA4C0B5C *p134; u8 pad138[8]; u8 sub[0x100]; u8 s[9][0x100]; VB4C0B5C *pb40; u8 sub_b44[0x6C]; f32 x[2]; f32 y0[2]; u32 w; u32 h; };
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" u32 __cvt_fp2unsigned(f32);
-extern "C" void ListCursor_InitGrid(void *, s32, s32, s32, s32);
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern "C" void BracketScreen_BlinkTeam(void);
 extern "C" void BracketScreen_Build(void);
 extern "C" void BracketScreen_Release(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_Refresh(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void PlayerTables_CopyAllRosters(void);
 extern "C" void PlayerTables_CopyPlayers(void);
 extern "C" void PlayerTables_FindFreeIds(void);
@@ -939,44 +916,15 @@ extern "C" void Postseason_CheckChampionships(void);
 extern "C" void Postseason_CheckDivisionSeries(void);
 extern "C" void Postseason_CheckWorldSeries(void);
 extern "C" void Postseason_CloseTiebreaker(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void BracketScreen_Update(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 
 /* Builds the panel of the nine positions. */
 extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {
@@ -1024,9 +972,7 @@ extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {
 #pragma optimization_level reset
 
 void LifeInputPanel_Open(void *);
-void *Life_GetNewPlayer(void);
 u8 PackedPlayer_GetMainPosition(void *);
-void ListCursor_SetIndex(void *, int);
 void fn_1_4C05E8(void *);
 
 #pragma cplusplus on
@@ -1121,8 +1067,6 @@ extern "C" void LifePositionPanel_Update(Obj4C0E90 *self) {
 
 void fn_1_4C1094(void *arg0) { fn_1_4C05E8(arg0); }
 
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetColumn(void *);
 /* Moves the frame over the chosen position. */
 void LifePositionPanel_PlaceCursor(u8 *arg0) {
     f32 x = *(f32 *)(arg0 + 0xBB4) + (f32)(*(u32 *)(arg0 + 0xBC4) * ListCursor_GetRow(arg0 + 0xB44));

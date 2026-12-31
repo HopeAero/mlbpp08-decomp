@@ -6,6 +6,12 @@
 #include "game/match/field/play.h"
 #include "game/match/field/play_calls.h"
 #include "game/match/field/runner.h"
+#include "engine/file/file_data.h"
+#include "engine/math/buttons.h"
+#include "game/stadium/ballpark.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/stadium.h"
+#include "game/system/mode_checks_and_memory.h"
 /* fields of the play (gField), of the match (gMatch) and of the camera itself */
 #define PLAY(type, off) (*(type *)(gField + (off)))
 #define RUNNER(type, i, off) (*(type *)(gField + (i) * 0xAC + (off)))
@@ -55,8 +61,6 @@ extern void *lbl_1_data_16531C[];
 extern void *lbl_1_data_1652F8[];
 extern u8 __ptmf_null[16];
 extern u8 *gField;
-extern void *Ballpark_GetStadium();
-extern void Stadium_SetCrowdLevel(void *, s32);
 extern s32 __ptmf_test(void *);
 extern s32 __ptmf_cmpr(void *, void *);
 extern u8 PlayScene_IsRunnerMotionDone(void *, u8);
@@ -68,7 +72,6 @@ struct PtmfOwner {
     PtmfFn fn;
 };
 #pragma cplusplus reset
-extern void *FileData_GetAddress(s32, s32);
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
 extern void Stadium_SetHighView(void *, s32);
 
@@ -191,7 +194,6 @@ public:
 #pragma dont_inline reset
 
 extern void __destroy_new_array(s32, void *);
-void *CrowdPiece_Destroy(void *arg0, s32 arg1);
 
 /* delete[] of an array of CrowdPiece_Destroy-destructed objects */
 static inline void fn_1_6E5E30_delete_array(void *array) {
@@ -410,7 +412,6 @@ void PlayCamera_LoadPaths(u8 *arg0, s32 arg1) {
     }
 }
 
-extern s32 QuickPlay_IsActive();
 #pragma cplusplus on
 /* Starts the camera of the play: 8 high, 14 high that turns, 9 as on television, 11 home run trot, 7 Home Run
    mode, 6 baserunning practice, 5 injury, 0 ball by the pole. */
@@ -862,9 +863,7 @@ void PlayCamera_UpdateBaserunningView(u8 *arg0) {
     dist /= 1.525f;
     PLAY(f32, 0x6C) = 165.811f * (9.5f * CAM(f32, 0x260)) / dist;
 }
-extern void *Buttons_Get(void);
 extern s32 Buttons_GetHeld(void *, s32, s32);
-extern void Stadium_ShowOutside(void *);
 extern u8 *gAtBat;
 State_6ED57C lbl_1_data_1650E8 = { 0, -1, (s32)PlayCamera_UpdateHomeRunMode };
 /* In Home Run mode, looks from the batter at where the ball will land. */

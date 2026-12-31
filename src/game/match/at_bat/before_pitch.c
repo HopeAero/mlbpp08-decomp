@@ -9,6 +9,9 @@
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/system/mode_checks_and_memory.h"
 u8 fn_1_73594C(void);
 void AtBat_NotifyPitcher(void *arg0);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
@@ -21,7 +24,6 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern u8 Batter_IsRecentering(void);
-extern s32 fn_1_18A72C(void);
 extern void Fielder_UpdateBeforePitch(s32);
 extern void Defense_UpdateBeforePitch(void);
 
@@ -94,12 +96,9 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-extern s32 Rand_Range(s32);
-extern s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
-s32 Match_IsHomeRunMode(void);
 extern void Sound_PlayForBatter(s32);
 extern u8 Pitcher_GetDeliveryStage(void);
 extern u32 Random_GetBelow_8005F600(s32);
@@ -480,7 +479,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->balls == 3 && Player_HasWildTrait(gameState->pitcher);
@@ -497,8 +495,6 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
 
 #pragma dont_inline on
 
@@ -603,7 +599,6 @@ void AtBat_NotifyCatcher(void *arg0);
 
 #pragma dont_inline reset
 
-s32 Match_IsHomeRunMode(void);
 
 #pragma dont_inline on
 
@@ -1104,7 +1099,6 @@ void Fielder_UpdateIdleBeforePitch(void) {
 
 /* A fielder takes his waiting pose and sets how long until he makes some gesture. */
 void Fielder_StartIdleBeforePitch(void) {
-    extern s32 Rand_RangeFromMatch(s32);
     u8 *p = (u8 *)gAtBat[0];
     u32 idx = p[0x375D5];
     if (idx < 6 && (p[0x379BE + idx * 0x24] == 1 || p[0x379BE + idx * 0x24] == 6)) {

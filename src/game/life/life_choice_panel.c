@@ -6,6 +6,19 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/edit/form_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_growth_chart.h"
+#include "game/life/life_player.h"
+#include "game/life/life_talk_free_day.h"
+#include "game/life/life_talk_hobby.h"
+#include "game/life/life_talk_night.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/message_queue.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/ui/talk_log.h"
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
 class VObj46065C {
@@ -28,7 +41,6 @@ public:
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern void TalkPanel_UpdateOpen(void *);
 extern void InsertPanel_SetStepDone(void *, s32);
 extern void InsertPanel_SetNeedsAccept(void *, int);
 extern void LifeGrowthChart_StartBasics(void *);
@@ -39,34 +51,17 @@ extern void *lbl_1_data_13A9F8[];
 extern void *lbl_1_data_13A9E0[];
 extern void *IdList_DestroyMember(void *, int);
 extern void *SeasonMessageExtraList_Destroy(void *, int);
-extern void *SeasonMessage_CreateDetails(void *);
-extern void InsertPanel_Update(void);
 extern u8 lbl_1_bss_1D774[4];
-extern void LifeTalk_GoOut(void);
-extern void fn_1_479AA0(void);
-extern void fn_1_47B350(void);
-extern void LifeTalk_ChangeAgent(void);
-extern void LifeTalk_PlayGolfAlone(void);
-extern void LifeTalk_PlayDartsAlone(void);
-extern void LifeTalk_GoFishingAlone(void);
-extern void LifeTalk_DriveAlone(void);
-extern void LifeTalk_ListenMusicAlone(void);
-extern void LifeTalk_PlayGameAlone(void);
-extern void LifeTalk_ReadBookAlone(void);
-void LifeTalk_StartHobbyAlone(void);
 extern void LifeItemEntry_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 
 extern void TalkPanel_Create(void*);
-extern void TalkPanel_Build(void*);
 extern void *lbl_1_data_13AA38[];
-extern void TalkPanel_Destroy(void *, int);
 typedef struct Obj460878 { u8 pad[0x19C]; u8 sub; } Obj460878;
 extern void LifeChoiceListHolder_Init(void *, int);
 extern void LifeChoiceListHolder_Destroy(void *, int);
 extern void *TalkPanel_GetKind(void *);
-extern void *TalkPanel_GetContent(void *);
 extern void *LifeChoiceList_New(void *, void *, void *);
 extern void LifeChoiceListHolder_Set(void *, void *);
 extern void *LifeChoiceListHolder_Get(void *);
@@ -84,7 +79,6 @@ public:
 #pragma cplusplus reset
 
 extern void *lbl_1_data_13A9A8[];
-extern void MessageQueue_Create(void*);
 extern void *lbl_1_data_13A948[];
 s32 LifeAbilityExp_Create(s32 arg0);
 void LifeAbilityExp_Clear();
@@ -136,9 +130,6 @@ void *LifeGrowthPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void *Life_GetAbilityExp(void);
-extern void *LifeGrowthChart_New(void *);
-extern void *Life_GetPlayerRecord(void);
 extern void LifeGrowthChart_SetPlayer(void *, void *, void *);
 void LifeAbilityExp_Copy(u16 *dst, u16 *src);
 #pragma dont_inline reset
@@ -238,7 +229,6 @@ void* LifeMessageQueue_Create(void* arg0) {
     return result;
 }
 
-extern void MessageQueue_Destroy(void *, int);
 /* Deletes the queue of talks of MLB Life and what it holds. */
 s32 LifeMessageQueue_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -365,7 +355,6 @@ void *SeasonMessageExtraList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
-void *IdList_Destroy(void *, int);
 /* Deletes a list of player numbers kept inside another thing. */
 void *IdList_DestroyMember(register void *arg0, register int arg1) {
     if (arg0 != 0) {
@@ -486,8 +475,6 @@ void LifeChoicePanel_Build(void *arg0) {
     Pane_SetPosXY(LifeChoiceListHolder_Get(&((Obj460878 *)arg0)->sub), (f32)p[0], (f32)p[1]);
 }
 
-extern void *TalkLog_Get(void);
-extern s32 TalkLog_IsVisible(void *);
 extern s32 LifeChoiceList_UpdateScroll(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
@@ -538,22 +525,8 @@ void LifeChoicePanel_RequestFiles(void *arg0) {
     InsertPanel_LoadFiles(arg0, &s);
 }
 extern void LifeChoicePanel_RunChoice(void *arg0);
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
-extern void fn_1_5E2AC4(void);
-extern void MessageQueue_HasMessages(void);
-extern void fn_1_5E8E10(void);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_NeedsAccept(void);
 void *lbl_1_data_13A948[24] = {
     0, 0, (void *)LifeGrowthPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update,
     (void *)UpdateTask_End_4B1C, (void *)LifeGrowthPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter,

@@ -4,6 +4,9 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/confetti.h"
+#include "game/ui/number_text.h"
 
 extern void Picture_Destroy(void *, s32);
 
@@ -549,7 +552,6 @@ struct Obj42A8 {
 };
 #pragma cplusplus reset
 void Player_ClearAbilities(void *);
-void NumberText_PlaceDigits(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma push
@@ -2513,7 +2515,6 @@ extern "C" void PlayerCard_Update(Obj3F64 *arg0) {
 /* Stops or lets run the changing colours of the pitch figure. */
 void PitchChart_SetStopped(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x35) = arg1; }
 
-extern void *LayerGroup_New(void *, s32);
 extern void *LayerGroup_GetLayer(void *, s32);
 void PlayerCard_BuildPitching(void *, void *);
 void PlayerCard_BuildPitcherProfile(void *, void *);
@@ -2551,11 +2552,8 @@ void NumberText_SetAlign(UnkBits_1_2714 *arg0, u32 arg1);
 void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 s32 Input_GetControllerType(s32);
-void *NumberText_Create(void *, s32, s32);
 void Picture_SetAutoPos(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
-void *GradeIcon_CreateIn(void *);
-void *PitchChart_CreateIn(void *, void *);
 void PitchChart_SetPos(void *, f32, f32);
 typedef struct { u8 pad[0xAA0]; void *aa0[3]; } S2330;
 static s32 pitcherMsg_2330[22] = { 0x40000A40, 0x40000A88, 0x40000AD0, 0x40000B18, 0x40000B60, 0x40000BA8, 0x40000BF0, 0x40000C38, 0x40000C80, 0x40000CC8, 0x40000D10, 0x40000DA4, 0x40000DEC, 0x40000E34, 0x40000EA8, 0x40000F38, 0x4000178C, 0x40000FAC, 0x40000FF4, 0x4000103C, 0, 0 };
@@ -2575,7 +2573,6 @@ static s32 extraPos_2A48[4] = { 0x4001D270, 0x4001D274, 0x4001D278, 0 };
 
 #define OBJ(o) (*(void **)((u8 *)self + (o)))
 #define SETPOS(obj, v) ((void (*)(void *, f32, f32))Pane_SetPosXY)(obj, (v)[0], (v)[1])
-void NumberText_SetColor(void *, s32);
 /* Builds the pitching page of the player card. */
 void PlayerCard_BuildPitching(void *self, void *parent) {
     s16 *v;
@@ -2707,9 +2704,7 @@ void NumberText_SetAlign(UnkBits_1_2714 *arg0, u32 arg1);
 void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 s32 Input_GetControllerType(s32);
-void *NumberText_Create(void *, s32, s32);
 s16 *Layout_GetPlace(s32, s32);
-void *GradeIcon_CreateIn(void *);
 typedef struct { u8 pad[0xAB0]; void *a[7]; void *x[4]; void *b[3]; } S2A48;
 #define OBJ(o) (*(void **)((u8 *)self + (o)))
 #define SETPOS(obj, v) ((void (*)(void *, f32, f32))Pane_SetPosXY)(obj, (v)[0], (v)[1])
@@ -2862,7 +2857,6 @@ void PlayerCard_BuildNameplate(void *arg0, void *arg1) {
 void *(Label_Add)(void *, s32, u16); void (Label_SetFont)(void *, s32); void (Text_SetLetterSpacing)(void *, s32);
 void *(NumberText_Create)(void *, s32, s32); void (NumberText_SetColor)(void *, s32);
 extern s32 lbl_1_rodata_14CE8;
-extern void *GradeIcon_CreateIn(void *);
 /* Builds the names, the nine positions and the number of the second page of the card. */
 void PlayerCard_BuildProfile(void *self_, void *obj) {
 
@@ -2969,11 +2963,8 @@ extern "C" s32 PitchingForm_GetKind(u16);
 extern "C" void PitchChart_SetVisible(void *, s32);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" u32 Pitch_KmhToMph(u8);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void GradeIcon_SetPicture(void *, s32);
-extern "C" void GradeIcon_ShowPlayerValue(void *, void *, s32);
 extern "C" void PitchChart_SetPlayer(void *, void *);
 /* Fills the pitching page: ERA, top speed, control, stamina, form, role and pitches. */
 extern "C" void PlayerCard_DrawPitching(S3884 *self) {
@@ -3090,7 +3081,6 @@ struct S3BFC {
     V3BFC *tail[3];
 
 };
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 /* Fills the batting page: ability letters, trajectory, average, home runs, runs batted in and positions. */
 extern "C" void PlayerCard_DrawBatting(u8 *self_) {
     S3BFC *self = (S3BFC *)self_;

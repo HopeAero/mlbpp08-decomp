@@ -7,6 +7,12 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/batter_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -56,20 +62,14 @@ class VCallObjA3C48 {
 public:
     virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" void FormIcon_SetPicture(void *, u8);
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void PositionBadge_SetPosition(void *, void *);
-extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 void PitchChart_AttachTo(void *, void *);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
-extern void *Match_GetRules(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -110,7 +110,6 @@ extern void *Match_GetRules(void);
 #pragma cplusplus reset
 
 extern s32 Match_IsHomeRunMode(void);
-extern void *NumberText_Create(void *, s32, s32);
 
 void *BatterPanel_Create(void *, void *, void *);
 void BatterPanel_Build(void *);
@@ -282,7 +281,6 @@ s32 *StepState_Destroy(s32 *arg0, s32 arg1) {
     return arg0;
 }
 extern void *lbl_1_data_9510[];
-void SlideGroup_Destroy(void *, s32);
 s32 *StepState_Destroy(s32 *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
@@ -449,7 +447,6 @@ extern "C" void BatterPanel_UpdateShown(void *arg0) {
 #pragma opt_common_subs off
 /* Slides the batter's panel out. */
 extern "C" void BatterPanel_UpdateSlideOut(void *arg0) {
-    void SlideGroup_Add(void *, void *);
     void SlideGroup_StartAll(void *, s32, s32, s32, s32);
     ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
     switch (fn_1_8B58C((char *)arg0 + 0x680)) {
@@ -511,7 +508,6 @@ extern "C" u16 Match_GetPlayerAverage(void *, u8);
 extern "C" u16 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
 extern "C" void PlayerPlate_SetForm(void *, s32);
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 static inline u32 atMost_8B810(u32 value, u32 limit) {
     return value > limit ? limit : value;
 }
@@ -671,11 +667,9 @@ extern "C" void BatterPanel_SetVisible(void *arg0, void *arg1) {
 #pragma legacy_struct_alignment on
 #pragma cplusplus on
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *PositionBadge_New(void *);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetPlaying(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 /* creates the parts of the board and reads where each one goes in each layout */
 extern "C" void BatterPanel_Build(void *arg0) {
     Board_8AD48 *self = (Board_8AD48 *)arg0;
@@ -860,7 +854,6 @@ struct Player_8CBC8 {
 };
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
 #define INMATCH_8CBC8 (*(Player_8CBC8 **)(gMatch + 0x19F18))
-extern "C" void UpdateTask_End_4B1C(void);
 
 #undef SHOWN_8CBC8
 #undef INMATCH_8CBC8

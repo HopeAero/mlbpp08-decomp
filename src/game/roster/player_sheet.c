@@ -7,13 +7,25 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/match_load.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/edit/voice_player_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/sound/commentary_queue.h"
+#include "game/success/success_congrats.h"
+#include "game/ui/confetti.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, s32);
 s32 Player_IsUsed(u8 *arg0);
 
-void PlayerSheet_SetVisible(void *arg0, s32 arg1);
-void ListCursor_SetIndex(void *, s32);
 void *AbilityPlate_New(void *);
 void fn_1_DB74(u8 *arg0, u8 arg1);
 
@@ -39,7 +51,6 @@ void Pane_SetRoot(void *arg0, s32 arg1);
 void *SurfBuilder_Create(s32);
 void Picture_Load(void *, s32, s32);
 void Picture_SetAutoPos(void *, s32);
-void StretchFrame_SetInnerSize(void *arg0, f32 arg1, f32 arg2);
 #pragma cplusplus on
 struct UnkA2FCCls {
     virtual void vf08(int);
@@ -49,7 +60,6 @@ struct UnkA2FCCls {
 #pragma cplusplus reset
 
 void *Pane_SetPosXY(void *);
-void* ModeMatch_Get(void);
 s8 Injury_GetLoweredPitcherAbilities(void *);
 s8 Injury_GetLoweredBatterAbilities(void *);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -78,11 +88,9 @@ void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *LayerGroup_New(void *, s32);
 extern void *LayerGroup_GetLayer(void *, s32);
 
 void SurfBuilder_AddFromFile(void *, s32, s32);
-extern s32 Input_GetControllerType(s32);
 
 void *PlayerPlate_New(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
@@ -90,8 +98,6 @@ s16 *Layout_GetPlace(s32, s32);
 void *memset(void *, int, unsigned long);
 void Player_Unpack(void *, void *);
 void Player_ReadRosterEntry(void *, void *);
-u8 Player_GetProYears(void *);
-u8 Player_IsRookie(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -111,8 +117,6 @@ u8 Player_IsRookie(void *);
 
 #pragma dont_inline reset
 
-u8 PackedPlayer_GetProYears(void *);
-s8 PackedPlayer_IsRookie(void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
@@ -360,21 +364,11 @@ void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 void NumberText_SetAlign(void *, s32);
-void GradeIcon_SetPicture(void *, s32);
-void GradeIcon_ShowPlayerValue(void *, void *, s32);
-void *GradeIcon_CreateIn(void *);
-s32 Input_GetControllerType(s32);
-void *Screen_CreateButtonIcon(void *, s32);
-void *ButtonPicture_New(void *);
 void ButtonPicture_SetButton(void *, s32, s32);
 void *PlayerPlate_New(void *, s32);
-void *PositionBadge_New(void *);
-void *NumberText_Create(void *, s32, s32);
 void *Label_Add(void *, s32, u16);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetEra(void *, u16, s32);
-void NumberText_SetAverage(void *, u16, s32);
-void NumberText_SetColor(void *, s32);
 void PlayerSheet_SetPageColor(s32, void *, s32);
 s32 PlayerSheet_GetOriginIcon(void *);
 u8 Player_GetBattingSide(void *);
@@ -605,8 +599,6 @@ extern "C" {
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Player_Create(void *);
-void *ListCursor_Create(void *);
 void Player_SetSavedName(void *, void *);
 void Player_SetFirstName(void *, void *);
 void Player_SetLastName(void *, void *);
@@ -615,13 +607,10 @@ void Player_SetMainPosition(void *, s32);
 void Player_SetHomeRuns(void *, s32);
 void Player_SetRunsBattedIn(void *, s32);
 void Player_SetTrajectory(void *, s32);
-void Player_SetUniformNumber(void *, u16);
 void Player_SetThrowingHand(void *, s32);
 void Player_SetBattingSide(void *, s32);
 void Player_SetErrorResistance(void *, u32);
-void Player_SetBattingAverage(void *, u32);
 void Player_SetContact(void *, u32);
-void Player_SetPower(void *, u8);
 void Player_SetRunSpeed(void *, s32);
 void Player_SetArmStrength(void *, s32);
 void Player_SetFielding(void *, s32);
@@ -631,26 +620,8 @@ void Player_SetAccessory1(void *, u32);
 void Player_SetAccessory2(void *, u32);
 void Player_SetBattingForm(void *, s32);
 void Player_SetPitchingForm(void *, s32);
-void Player_SetAptitude(void *, s32, u32);
 void Player_SetPitchType(void *, s32, u32);
 void Player_SetPitchLevel(void *, s32, u32);
-void Player_SetOrigin(void *, u32);
-void fn_1_773C(void *, u32);
-void fn_1_7750(void *, u8);
-void Player_SetZoneUpLeft(void *, s32, u32);
-void Player_SetZoneUp(void *, s32);
-void Player_SetZoneUpRight(void *, s32, u32);
-void Player_SetZoneLeft(void *, s32, u32);
-void Player_SetZoneMiddle(void *, s32);
-void Player_SetZoneRight(void *, s32, u32);
-void Player_SetZoneDownLeft(void *, s32, u32);
-void Player_SetZoneDown(void *, s32);
-void Player_SetZoneDownRight(void *, s32, u32);
-void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetVerticalMode(void *, s32);
-void ListCursor_SetHorizontalMode(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32);
 extern void *lbl_1_data_16A0[];
 }
 #pragma legacy_struct_alignment on
@@ -963,8 +934,6 @@ struct Deleted_7770 {
     virtual ~Deleted_7770();
 };
 extern "C" {
-void ListCursor_Destroy(void *, s32);
-void Player_Destroy(void *, s32);
 }
 /* Frees the player sheet with all its pages. */
 extern "C" void *PlayerSheet_Destroy(Screen_6B98 *self, s32 mode) {
@@ -1207,10 +1176,6 @@ s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Match_IsSuccessMode(void);
-s32 SuccessMatch_IsStarted(void);
-s32 ListCursor_GetIndex(void *);
-s32 ListCursor_GetColumn(void *);
-s32 ListCursor_GetColumnBottom(void *, s32);
 void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
 void ListCursor_MoveLeft(void *);
@@ -1219,8 +1184,6 @@ s32 ListCursor_IsAtTop(void *);
 s32 ListCursor_IsAtBottom(void *);
 void PlayerSheet_KeepCursorPlace(void *, s32, s32);
 void PlayerSheet_DrawCursor(void *, s32);
-f32 Math_SinFloat(f32);
-s32 Player_GetHotZone(u8 *, u32, u32, u32);
 }
 typedef struct Segment_7FA8 { /* 0x1C */
     u8 unk0[0x14];
@@ -2031,17 +1994,12 @@ extern "C" void PlayerSheet_DrawHeader(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-u8 Player_GetControl(void *);
-u8 Player_GetStamina(void *);
-u8 Player_GetRecordTeam(void *);
 u16 Player_GetEarnedRunAverage(void *);
 u8 Player_GetPitchSpeed(void *);
 u16 Player_GetPitchingForm(void *);
 u8 Player_GetThrowingHand(void *);
-u8 Player_GetRoleAptitude(void *, s32);
 u16 Player_GetUniformNumber(void *);
 u8 Pitch_KmhToMph(u8);
-s32 Team_IsMinorLeague(s32);
 s32 PitchingForm_GetKind(u16);
 void PlayerSheet_DrawPitches(Screen_6B98 *);
 }
@@ -2150,19 +2108,13 @@ u8 Player_GetRecordTeam(void* arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-u8 Player_GetContact(u8 *);
 u8 Player_GetPower(u8 *);
 u8 Player_GetRunSpeed(u8 *);
-u8 Player_GetArmStrength(u8 *);
 u8 Player_GetFielding(u8 *);
-u8 Player_GetErrorResistance(u8 *);
 u16 Player_GetBattingForm(u8 *);
-u8 Player_GetTrajectory(void *);
 u16 Player_GetBattingAverage(void *);
 u16 Player_GetHomeRuns(void *);
 u16 Player_GetRunsBattedIn(void *);
-s32 BattingForm_GetKind(s32);
-s32 Player_GetHotZone(u8 *, u32, u32, u32);
 }
 #pragma dont_inline on
 /* Fills the common part of the batting and fielding pages: average, home runs, letters and hot zones. */
@@ -2637,16 +2589,6 @@ extern "C" {
 void *Player_GetFirstName(void *);
 void *Player_GetLastName(void *);
 u8 Player_GetAptitude(void *, s32);
-u8 Player_GetProYears(void *);
-u16 Player_GetBirthYear(u8 *);
-u16 Player_GetBirthMonth(u8 *);
-u16 Player_GetBirthDay(u8 *);
-u32 Player_GetVoiceKey(void *);
-u8 Player_GetBatType(void *);
-u8 Player_GetGloveColor(void *);
-u8 Player_GetAccessory2(void *);
-u8 Player_GetAccessory1(u8 *);
-void *Voice_GetNameText(s32);
 }
 /* Fills the page of the profile. */
 extern "C" void PlayerSheet_DrawProfile(Screen_6B98 *self) {
@@ -2924,7 +2866,6 @@ extern "C" void PlayerSheet_SetVisible(void *arg0, s32 arg1) {
 
 /* Tells the sheet which controller turns its pages and moves its button pictures. */
 void PlayerSheet_SetController(UnkD268 *arg0, s32 arg1) {
-    extern s32 Input_GetControllerType(s32);
     extern s16 *Layout_GetPlace(s32, s32);
     s32 mode;
     s32 i;
@@ -3094,7 +3035,6 @@ void fn_1_DB74(u8* arg0, u8 arg1) {
     arg0[0x41] = 0;
 }
 
-s32 ListCursor_GetIndex(void *);
 s32 fn_1_232F80(void *);
 s32 fn_1_232F88(void *);
 void *Text_GetAbilityHelp(s32, u8);
@@ -3276,8 +3216,6 @@ extern "C" void PlayerSheet_KeepCursorPlace(void *arg0, s32 page, s32 previous) 
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-s32 ListCursor_GetRow(void *);
-void StretchFrame_SetPos(void *, f32, f32);
 }
 #pragma fp_contract off
 /* Puts the cursor on the ability that is chosen. */
@@ -3361,9 +3299,6 @@ void PlayerSheet_SetPageColor(s32 arg0, void* arg1, s32 arg2) {
 }
 #pragma cplusplus on
 extern "C" {
-u8 Player_GetOrigin(void *);
-u8 fn_1_ECBC(void *);
-u8 fn_1_ECC4(void *);
 }
 /* Which state of the player is shown as an icon; 0 none. */
 extern "C" s32 PlayerSheet_GetOriginIcon(void *arg0) {
@@ -3440,7 +3375,6 @@ extern "C" void PlayerSheet_ClearAbilities(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void UpdateTask_End_4B1C(void);
 void *lbl_1_data_16A0[8] = {
     0, 0, (void *)PlayerSheet_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PlayerSheet_Update,
     (void *)UpdateTask_End_4B1C, 0

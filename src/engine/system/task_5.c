@@ -1,9 +1,10 @@
 /* Functions from 0x80061D8C to 0x8006280C. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/loading_sign.h"
 extern s32 gTaskCount;
 extern u8 lbl_8020FC74[12];
-void Node_Detach_80010AEC(void *);
 #pragma cplusplus on
 class TaskDeletable {
 public:
@@ -143,7 +144,6 @@ extern "C" void *Task_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Node_InsertAt_80018A04(void *, void *, s32);
 extern u8 gTaskStartMessage[12];
 #pragma cplusplus on
 class Obj80062254 {

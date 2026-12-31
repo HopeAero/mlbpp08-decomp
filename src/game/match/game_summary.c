@@ -11,6 +11,15 @@
 #include "game/match/game_summary.h"
 #include "game/match/pitch_plot_result.h"
 #include "game/match/pitch_result.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/lineup_menu.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 class Item1AFD38 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 struct VObj1AE548 {
@@ -37,9 +46,7 @@ extern "C" void *HomeRunRow_Create(void *);
 extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Screen_CreatePanel(s32 parent, s32 kind);
-extern "C" void *NumberText_Create(void *parent, s32, s32);
 extern "C" void NumberText_SetAlign(void *obj, s32);
-extern "C" void NumberText_SetColor(void *obj, s32);
 extern "C" void NumberText_SetValue(void *obj, s32, s32, s32);
 struct Obj1AFACC {
     virtual ~Obj1AFACC();
@@ -77,9 +84,7 @@ extern u8 *Match_GetHomeTeam(void);
 extern u8 *Match_GetAwayTeam(void);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern s32 Screen_GetLayer(void *, s32);
 extern s32 TeamLogo_CreateForMatch(s32, s32, s32, s32, f32, f32);
-void ScrollBar_SetPosition(void *, s32, s32);
 extern void *lbl_1_data_407A0[];
 void *MatchHomeRunList_Init(void *);
 extern void *lbl_1_data_40790[];
@@ -102,8 +107,6 @@ extern void *lbl_1_data_407E0[];
 extern void MatchLengthNumbers_Create(void *);
 void HeadToHeadNumbers_Create(s32 *);
 void *SummaryTable_Create(void *);
-extern void *PictureList_Create(void *);
-extern void Slide_Create(void *);
 void DecisionPitcherRow_Create(s32 *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -395,9 +398,7 @@ extern "C" void HomeRunRowList_MoveNext(void *arg0, void *arg1, int arg2) {
 
 void HomeRunRowList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
-void Slide_Destroy(void *, s32);
 void *HomeRunRowList_Destroy(void *, s32);
-void PictureList_Destroy(void *, s32);
 void *GameSummary_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Slide_Destroy((u8 *)arg0 + 0x2D90, -1);
@@ -455,10 +456,6 @@ extern "C" void GameSummary_Release(char *arg0) {
 }
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
-s32 Scene_GetPrevious(void *);
-void Screen_SetState(void *, s32);
 void GameSummary_LoadFiles(void *arg0) {
     s32 v;
     Scene_SetFiles(Scene_GetManager(), (void *)values_1AE200, 1);
@@ -499,8 +496,6 @@ struct Obj1AF790 {
 #pragma cplusplus reset
 
 extern void *gStadiumNamePictures[40];
-void LineupMenu_Build(void *);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 s32 Match_GetStadium(void);
 void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
@@ -523,9 +518,7 @@ extern "C" void GameSummary_Build(Obj1AE310 *arg0) {
 }
 #pragma cplusplus reset
 
-void MenuScreen_Refresh(void *);
 s32 Match_GetGameMode(void);
-void fn_1_17308(void *);
 #pragma cplusplus on
 extern "C" void GameSummary_Refresh(Obj1AE310 *arg0) {
     MenuScreen_Refresh(arg0);
@@ -536,7 +529,6 @@ extern "C" void GameSummary_Refresh(Obj1AE310 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void LineupMenu_Update(void *);
 extern "C" s32 GameSummary_UpdateScroll(Obj1AF790 *arg0);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -593,7 +585,6 @@ extern "C" void GameSummary_Cancel(Obj1AE310 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 GameSummary_SelectOption(Obj1AE310 *arg0) {
     arg0->vfC0(0x1F, 0);
@@ -617,10 +608,6 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *);
 extern "C" void GameSummary_BuildHomeRuns(void *);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void *fn_1_10D1C(void *);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
-extern "C" void ScrollBar_SetCount(void *, s32);
-extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 /* A rectangle with a constructor: the start-up code of the file fills it in. */
 struct Rect1AD6EC {
     f32 v[4];
@@ -1059,9 +1046,7 @@ void MatchHomeRun_Init(void *);
 extern u8 *Match_GetSide(void);
 extern s32 ResultScreen_ShowsSeasonStats(void *);
 void *MatchHomeRunList_FindEntry();
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetColor(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 int MatchHomeRunList_GetCount(int *arg0) {
     return MatchHomeRunList_ReadCount(arg0);
@@ -1505,16 +1490,9 @@ void HeadToHeadNumbers_Release(Obj1AFACC ** arg0_) {
 }
 #pragma cplusplus reset
 
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_AreFilesReady(void);
-extern void Screen_AttachNodeAt(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
@@ -1532,22 +1510,12 @@ extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

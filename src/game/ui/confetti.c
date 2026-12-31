@@ -5,6 +5,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/random.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/math/vec.h"
+#include "engine/scene/node3d.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/main.h"
+#include "game/save/password.h"
 extern double sin(double);
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
@@ -47,9 +56,6 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void DirectionalLight_Destroy(void *);
-extern void DirectionalLight_Init(void *);
-extern void Camera_Create(void *);
-extern void AmbientLight_Init(void *);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
 extern void Screen_AttachNode(void *, s32);
@@ -182,9 +188,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -547,7 +550,6 @@ inline void Paper_1006F4::renew(PieceIter_1006F4 it) {
 
 /* one image and one palette for each kind of paper */
 extern "C" {
-void Node3D_Destroy(void *, s32);
 void Camera_Destroy(void *, int);
 }
 struct Deleted_1002F4 { virtual void vf08(s32); };
@@ -686,7 +688,6 @@ extern "C" void Confetti_End(void) {
 extern "C" void Vec_ScaleSelf(void *, f32);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Vec_Scale2(void *, void *, f32);
-extern "C" void Vec_SubtractSelf(void *, void *);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void Node3D_SetRotation(void *, void *);
@@ -708,19 +709,14 @@ struct Colour_1012BC {
 #define WHITE_1012BC Colour_1012BC(1.0f, 1.0f, 1.0f, 1.0f)
 extern "C" {
 void Node_SetColor(void *, void *);
-void Vec4_Set(void *, f32, f32, f32, f32);
 void Vec_NormalizeSelf(void *);
 void Camera_SetLookAt(void *, void *, void *, void *);
 void Camera_SetScissor(void *, s32);
-void Node3D_Init(void *);
 void *TexQuad_New(void *, void *, void *, s32, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC);
 void TexQuad_SetIgnoreParent(void *, s32);
 void *TexQuad_GetModel(void *);
 void *TexQuad_GetRenderState(void *);
-void RenderState_SetBlendMode(void *, s32);
-void RenderState_SetBlend(void *, s32);
 void TexQuad_SetSize(void *, f32, f32);
-f32 Random_GetFloatRange_800195E4(f32, f32);
 }
 static inline void setColour_1012BC(void *to, const Vec_1006F4 &colour) { Node_SetColor(to, (void *)&colour); }
 static inline void makePicture_1012BC(Piece_1006F4 *piece, void *image, void *palette) {
@@ -856,7 +852,6 @@ extern "C" void Confetti_MovePiece(u8 *arg0) {
 #pragma opt_optimizecontrolflow off
 #pragma fp_contract off
 extern "C" {
-void TexQuad_SetImage(void *, void *);
 void TexQuad_SetPalette(void *, void *);
 }
 extern f32 lbl_1_bss_82F0;
@@ -970,7 +965,6 @@ extern "C" Obj101DD4 *ConfettiPieceList_DestroyBase(Obj101DD4 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void *LayerGroup_Create(void *, s32);
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void *ConfettiPieceList_DestroyBlock(void *arg0, s32 arg1) {

@@ -5,6 +5,18 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_schedule.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/day_simulator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/schedule.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/award_display.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -13,7 +25,6 @@
 extern s32 lbl_1_data_155BE8[3];
 typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
-extern void *Season_GetCalendar(void);
 
 /* First and last day of a week of the season calendar. */
 static inline s32 WeekStartDay(s32 week) {
@@ -42,7 +53,6 @@ static inline s32 WeekEndDay(s32 week) {
     return day + 6;
 }
 
-extern void *Season_GetUserTeam(void);
 
 #pragma cplusplus on
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
@@ -73,7 +83,6 @@ static inline void E62AF7C_init(E62AF7C *e) {
 }
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 stagePlace;
-extern void NumberText_SetColor(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
@@ -87,10 +96,7 @@ public:
 };
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
-extern s32 BracketLine_IsTeam(void *, s32);
 extern u8 lbl_1_data_155190[];
-extern void TeamList_CreateCopy(void *, void *);
-extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
 struct VObj624D54 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -173,16 +179,12 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-s32 Team_GetDivision(void *);
-extern u8 *Standings_GetLeagueRow(void *, s32);
-extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 static inline u8 fn_1_slot14(void) { return 0x14; }
 static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Standings_GetDivisionRow((void *)s, a, b); }
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
 extern void Window_AddPictureArray(void *, int, void *, int, int, int);
-extern void *Window_New();
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -207,7 +209,6 @@ extern void *Window_New();
 #pragma dont_inline reset
 
 extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
-extern "C" void AwardEntry_ClearPlayer(void *);
 
 #pragma use_lmw_stmw on
 
@@ -398,7 +399,6 @@ public:
 #pragma dont_inline reset
 #pragma scheduling reset
 
-void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -441,7 +441,6 @@ static inline void CallVf20_612178(void *obj, s32 v) {
 #pragma scheduling reset
 #pragma pop
 
-extern s32 BracketLine_IsTeam(void *, s32);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -490,7 +489,6 @@ extern s32 (*fn_1_613134(void))[8];
 
 #pragma dont_inline on
 
-extern s32 Postseason_IsDivisionSeriesSetUp(s32);
 
 #pragma dont_inline reset
 
@@ -546,7 +544,6 @@ extern s32 Postseason_IsDivisionSeriesSetUp(s32);
 #pragma use_lmw_stmw on
 struct V613D8C { s32 v[4]; } __attribute__((aligned(16)));
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void *SeasonTeamCell_New(void *arg0, s32 arg1, u8 arg2);
 
 #pragma pop
@@ -711,13 +708,6 @@ static inline void showPart6162D8(void *p, s32 a) { ((Part6162D8 *)p)->v2(a); }
 
 #pragma optimization_level reset
 
-int TeamList_Create();
-int TeamList_Add();
-int TeamList_Clear();
-s32 Postseason_GetQualifierNow(s32 x);
-void *Postseason_BreakTie(void *arg0);
-u8* Standings_GetLeagueRow(void *arg0, s32 arg1);
-s32 Team_GetDivision(void *arg0);
 #pragma use_lmw_stmw on
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -752,7 +742,6 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 
 #pragma dont_inline reset
 
-void TieList_End(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -776,13 +765,9 @@ void TieList_End(void *, void *);
 
 #pragma dont_inline reset
 
-extern u8 Postseason_GetFilledPlaces(void);
 typedef struct { s32 val; s32 id; } Cand619260;
 typedef struct { s32 w[6]; } List619260;
 
-void PostseasonSeed_Copy(void *arg0, void *arg1);
-void Schedule_PlaceDivisionSeries(void);
-void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
 void (Postseason_SetupDivisionSeries)(s32 side)
@@ -984,7 +969,6 @@ extern "C" void Postseason_SetupDivisionSeries(s32 side);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern u8 *Standings_GetLeagueRow(void *, s32);
 
 #pragma dont_inline on
 
@@ -1050,7 +1034,6 @@ extern u8 *Standings_GetLeagueRow(void *, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern "C" {
-void *Season_GetUserTeam(void);
 }
 #define B2D(p) (*(s8 *)((u8 *)(p) + 0x2d))
 
@@ -1131,7 +1114,6 @@ void *Season_GetUserTeam(void);
 /* Moves player id to team: to the free-agent pool through Roster_AddFreeAgent, otherwise into the team's
  * slot right after its last one (none when it already has 0x2C). src is the slot to copy (NULL
  * builds a new one). */
-extern "C" int Roster_IsNumberFree(void *arg0, u16 arg1);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1263,7 +1245,6 @@ s32 menuStepPlace = 0x40051E5C;
 s32 facePlaces_155928[2] = { 0x40051E50, 0x40051E4C };
 s32 sidePlace_155930 = 0x40051E48;
 
-extern void Screen_AttachNodeAt(void);
 extern void *CalendarDayInfo_Destroy(u8 *arg0, s32 arg1);
 extern void CalendarDayInfo_Build(u8 *arg0);
 extern void Pane_Update(void);
@@ -1457,7 +1438,6 @@ extern "C" void CalendarDayInfo_Build(u8 *arg0) {
     (*(VObj625740 **)(arg0 + 0xE0))->vf10(0);
 }
 #pragma cplusplus on
-extern "C" void *TeamName_Create(void *arg0, s32 arg1, u8 arg2);
 #pragma push
 struct V624EDC { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O624EDC { virtual void v08(); virtual void v0C(); virtual void setVisible(s32); };

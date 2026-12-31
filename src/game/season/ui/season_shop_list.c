@@ -6,6 +6,19 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/math/math.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/edit/looks_editor.h"
+#include "game/season/day_simulator.h"
+#include "game/season/decline.h"
+#include "game/season/ui/day_games.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_shop_list.h"
+#include "game/season/ui/season_trade_state.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -59,7 +72,6 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void *Node_AddChild(void *);
 extern void *WindowHolder_Access(void *);
 extern void NodeHolder_Set(void *, void *);
 extern void *NodeHolder_Get(void *);
@@ -71,7 +83,6 @@ extern void SeasonOptionsTabHolder_Destroy(void *, s32);
 extern void TabbedScrollList_Destroy(void *, s32);
 extern void *SeasonShopRowHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
 extern void NodeHolder_InitNull(void);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern u32 *SeasonTuning_GetTable(s32);
@@ -150,28 +161,22 @@ void FieldCameraList_InitBlock(void *);
 extern void *lbl_1_data_162A88[];
 void DirectionalLightTree_SetPair(void *arg0, const u8 *arg1, const s32 *arg2);
 typedef struct { u8 pad0[0x28]; u8 m28[8]; } Obj6C936C;
-u8 *FieldViews_GetView();
 void DirectionalLightMap_End(int *arg0, void *arg1);
 void DirectionalLightMap_Find(int *arg0, void *arg1, void *arg2);
 void AmbientLightMap_End(int *arg0, void *arg1);
 void AmbientLightMap_Find(int *arg0, void *arg1, void *arg2);
 void AmbientLightMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void *FieldViews_NewCamera(void *, void *, void *);
-extern void *FieldViews_GetAmbientLight(void *, u8);
-extern void *AmbientLight_Init(void *);
-extern void *DirectionalLight_Init(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void Vec_NormalizeSelf(void *);
 extern void DirectionalLightMap_Insert(void *, void *, void *, void *);
 extern void Node_SetColor(void *, void *);
 extern s32 Finance_GetMoney(void *);
-s32 SeasonShopList_HasPurchases(u8 *arg0);
 extern void *SeasonOptionsTabHolder_Get(void *);
 extern s32 PageArrows_GetIndex(void *);
 extern s32 SeasonShopItem_IsOwned(s32);
 extern s32 SeasonShopItem_IsUnlocked(s32);
 extern void SeasonShopList_RefreshRowCount(void *);
-extern void SeasonShopList_RefreshResetButton(u8 *);
 extern void SeasonShopCart_Clear(void *);
 int SeasonShopCart_FreeBlocks(void *);
 
@@ -293,7 +298,6 @@ extern "C" void *lbl_1_rodata_44560[];  /* stat names, [mode * 6 + n] */
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Pos6C4E80;
 
 extern "C" void Window_AddText(void *, s32, void *, s32, void *);
-extern "C" void *CursorFrame_New(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -309,7 +313,6 @@ extern "C" void *CursorFrame_New(void *, s32);
 #pragma pop
 
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
 extern void WindowHolder_Init(void *, s32);
 #pragma dont_inline on
 
@@ -330,7 +333,6 @@ extern "C" void Window_AddText(void *arg0, s32 arg1, void *arg2, s32 arg3, void 
 
 extern Entry3B550 gSeasonShopItemPictures[];
 
-extern void SeasonShopRow_ShowItem(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void *SeasonShopList_Create(void *arg0) {
     extern void TabbedScrollList_Create(void *);
@@ -423,10 +425,8 @@ extern "C" void *SeasonShopList_New(void *arg0, void *arg1) {
 struct V6C61D4 { s32 a[4]; } __attribute__((aligned(16)));
 struct P6C61D4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct S6C61D4 { u8 pad[0x960]; void *n[45]; void *m[6]; };
-extern "C" void SeasonShopList_Reset(u8 *arg0);
 extern "C" int SeasonShopRowHolder_Access(int *arg0);
 extern "C" void SeasonShopRowHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" void *SeasonShopRow_New(void *arg0);
 extern "C" void SeasonLayout_GetPictureSpanByPair(P6C61D4 *, s32, void *);
 extern "C" void TabbedScrollList_Build(void *);
 extern "C" void *ScrollListBase_GetBackNode(void *);
@@ -434,8 +434,6 @@ extern "C" void *ScrollListBase_GetRootNode(void *);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void *TabPanel_New(void *, int, int);
 extern "C" void SeasonOptionsTabHolder_Replace(void *, void *);
-extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
 extern "C" void TabPanel_SetAllTabTexts(void *, s32, const void *, s32);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 extern "C" void TabbedScrollList_InitHeaderByIds(void *, void *, s32, void *, s32, s32, s32);
@@ -541,7 +539,6 @@ extern "C" s32 SeasonShopList_GetItemAt(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 extern void ScrollList_SetCount(void *, s32, s32);
 extern void SeasonShopList_RefreshRowCount(void *);
-extern void SeasonShopList_RefreshResetButton(u8 *);
 extern void SeasonShopCart_Clear(void *);
 extern s32 SeasonShopList_GetItemAt(u8 *, s32);
 s32 SeasonShopList_GetSelectedItem(u8 *arg0) {
@@ -894,7 +891,6 @@ void* SeasonSkipTarget_Destroy(void* arg0, int arg1) {
 s32 fn_1_6C7130(void) { return 0; }
 
 extern void *lbl_1_data_1629F0[];
-extern void DayGames_Create(void*);
 void** SeasonDayGames_Create(void** arg0) {
     DayGames_Create(arg0);
     arg0[0] = &((u8 *)lbl_1_data_1629F0)[0];
@@ -920,7 +916,6 @@ extern "C" void *SeasonDayGames_New(void *arg0, void *arg1) {
 }
 
 extern "C" void DayGames_Build(void *);
-extern "C" void Postseason_CreateSimulator(void *);
 extern "C" void fn_1_62FAB8(void *);
 extern "C" void SeasonDayGames_Build(void *arg0) { DayGames_Build(arg0); }
 
@@ -1555,8 +1550,6 @@ int FieldCameraList_Clear(void *arg0) {
     return FieldCameraList_FreeBlocks(arg0);
 }
 
-extern void *Camera_Create(void *);
-void *FieldViews_Get(void);
 void *FieldViews_Get(void) {
     if (lbl_1_bss_23068 == 0) {
         FieldViews_Open();
@@ -1585,7 +1578,6 @@ extern "C" void FieldViews_DestroyRoot(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *FieldViews_NewScene(s32);
 extern "C" int FieldViews_StoreView(s32, s32, s32);
 extern "C" void *FieldViews_AddView(void *arg0, s32 arg1) {
     s32 v = *(s32 *)((u8 *)arg0 + 4);
@@ -1607,9 +1599,7 @@ extern "C" void *FieldViews_AddView(void *arg0, s32 arg1) {
 
 void FieldViewMap_Find(int *arg0, void *arg1, void *arg2);
 void FieldViewMap_Begin(int *arg0, void *arg1);
-extern void *Scene_GetCamera(void *, s32);
 extern void Camera_Copy(void *, void *);
-extern void *Scene_Init(void *);
 extern s32 Engine_GetRootNode(void);
 
 #pragma dont_inline on
@@ -1755,8 +1745,6 @@ void *FieldViews_AddCamera(u32 arg0, s32 arg1, void *arg2, void *arg3) {
     return 0;
 }
 
-extern u32 FieldViews_NewFlatCamera(void *);
-u8 *FieldViews_GetView();
 u32 FieldViews_AddFlatCamera(u32 arg0, s32 arg1) {
     u8 *p = FieldViews_GetView(arg0, arg1);
     if (p != NULL) {
@@ -1767,10 +1755,8 @@ u32 FieldViews_AddFlatCamera(u32 arg0, s32 arg1) {
 
 extern void *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Camera_SetLookAt(void *, void *, void *, void *);
-extern void Camera_SetWideAspect(void *);
 void FieldCameraList_Add(void *, void *);
 #pragma dont_inline on
-extern void Schedule_StoreMatchScore(void);
 extern void ScrollListBase_ClearCustomSteps(void);
 extern void ScrollListBase_Init(void);
 extern void ScrollListBase_InitClip(void);
@@ -1789,17 +1775,8 @@ extern void TabbedScrollList_IsBusy(void);
 extern void TabbedScrollList_SetEnabled(void);
 extern void TabbedScrollList_ShowHeaderCursor(void);
 extern void fn_1_5449E4(void);
-extern void fn_1_62DDBC(void);
 extern void DayGames_Update(void);
-extern void DayGames_End(void);
 extern void fn_1_62FABC(void);
-extern void fn_1_62FAE4(void);
-extern void fn_1_62FCA0(void);
-extern void fn_1_62FE80(void);
-extern void fn_1_630164(void);
-extern void fn_1_63016C(void);
-extern void fn_1_630170(void);
-extern void fn_1_630174(void);
 extern void *FieldCameraList_DestroyBlock(void *, s32);
 const u32 lbl_1_rodata_44758[16] = {
     0x40005044, 0x40005C98, 0x40002D14, 0x40002B2C, 0x40005148, 0x40005FB0, 0x40002D5C, 0x40002B74,
@@ -2251,7 +2228,6 @@ void DirectionalLightTree_Clear(void *arg0) {
 
 #pragma use_lmw_stmw reset
 
-int AllStarGroupMap_IsLess(void *, void *, void *);
 D8008_Node *DirectionalLightTree_Find(D8008_Tree *tree, void *key) {
     D8008_Node *node = tree->root;
     while (node != 0) {

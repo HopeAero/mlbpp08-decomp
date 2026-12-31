@@ -6,6 +6,17 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/render_state.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/team_entry_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/rating_display_base.h"
+#include "game/ui/label_and_slides.h"
 
 typedef struct Node_682 {
     u8 pad[0x148];
@@ -66,8 +77,6 @@ struct Unk68105C { char pad[0xDC]; Ptr68105CB m_DC; Ptr68105CB m_E0; Ptr68105CB 
 
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void Screen_SetState(void *, int);
-extern f32 TimedValue_GetCurrentValue(void *);
 extern f32 TimedValue_GetProgress(void *);
 #pragma cplusplus on
 class Obj68143C_A { public: virtual void v08(); virtual void v0C(); virtual int v10(); };
@@ -120,9 +129,7 @@ extern void Pane_Draw(void *);
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 extern int NumberTree_IsLess(void *, void *, void *);
-void *TalkLog_Get(void);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 typedef struct AbilityReview {
     s32 score;
@@ -133,10 +140,7 @@ typedef struct AbilityReview {
     s32 highStat;
     s32 highRank;
 } AbilityReview;
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
 
-void* SeasonMessage_GetQueue(void);
 extern void *memset(void *, int, unsigned long);
 
 typedef struct D8008_Node {
@@ -159,7 +163,6 @@ typedef struct Node_682 Node_682;
 void GrowthValuesTree_Rebalance(void *, void *);
 void GrowthValuesTree_SplitNode(u8 **, u8 *);
 Node_682 *GrowthValuesTree_InitNode(Node_682 *, const u16 *, s32, s32, Node_682 *, Node_682 *, Node_682 *);
-void *GrowthValues_Clear(void *);
 
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
@@ -168,7 +171,6 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 
@@ -194,11 +196,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void *Picture_AddEmpty(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct Obj64A8B8 {
@@ -317,8 +314,6 @@ void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
 
-extern void *SeasonGrowthMenu_Destroy(void *, int);
-
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -387,7 +382,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-
 void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
@@ -422,10 +416,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -533,7 +523,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -735,9 +724,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
@@ -1009,8 +995,6 @@ void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void TeamEntryMenu_PlaceSelectionCursor(void *, s32);
 
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
@@ -1334,7 +1318,6 @@ extern void *lbl_1_data_15DF58[];
 
 #pragma pop
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1445,9 +1428,7 @@ extern "C" void *RatingDisplayBase_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern "C" void *RenderState_GetAdditiveOverlay(void);
 extern "C" void Picture_SetRenderState(void *, void *);
-extern "C" void *TimedValue_New(void);
 extern "C" void RatingDisplayBase_Build(Obj681168 *self, void *arg1) {
     f32 pos[4] __attribute__((aligned(16)));
     V681168Node *first;
@@ -1605,7 +1586,6 @@ void GrowthValues_Reset(Blk6C3 *arg0) {
     GrowthValues_Copy(arg0, (Blk6C3 *)GrowthValues_Clear(buf));
 }
 
-void *GrowthValues_Clear(void *);
 #pragma optimize_for_size on
 Blk6C3 *GrowthValues_Copy(Blk6C3 *dst, Blk6C3 *src) {
     dst->a = src->a;
@@ -1615,7 +1595,6 @@ Blk6C3 *GrowthValues_Copy(Blk6C3 *dst, Blk6C3 *src) {
 }
 #pragma optimize_for_size reset
 extern void *lbl_1_data_15DFA0[];
-void *GrowthSource_Create(void *);
 void *GrowthValuesMap_Create(void *);
 void *GrowthSource_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_15DFA0);
@@ -2069,7 +2048,6 @@ Node_682 *GrowthValuesTree_GetPrevious(Node_682 *node)
     return p;
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_15DF30[10] = {

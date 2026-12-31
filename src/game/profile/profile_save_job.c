@@ -3,6 +3,13 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/profile/profile_match.h"
+#include "game/profile/profile_record.h"
+#include "game/profile/profile_save_job.h"
+#include "game/profile/profile_table.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/window_box.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -40,7 +47,6 @@ static inline void advance115034(S115034 *p) {
         p->count[i] = 0;
     }
 }
-extern void WindowBox_SetScale(void *, f32, f32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -180,7 +186,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void *ProfileTable_Create(void *);
 extern void *memset(void *, int, u32);
 
 typedef struct Unk10D45C {
@@ -538,32 +543,10 @@ static inline void Start108C78(u8 *p) {
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-void ProfileRecord_SetUsed(void *, s32);
 
 /* one record of the table */
-void *ProfileRecord_Destroy(void *, s32);
-s32 ProfileRecord_GetSlot(void *);
-void ProfileRecord_SetSlot(void *, s32);
-void *ProfileRecord_GetName(void *);
 void ProfileRecord_SetName(Unk10D45C *, u16 *);
-s32 ProfileRecord_IsUsed(void *);
-void fn_1_10D50C(void *, u8);
-s32 fn_1_10D514(void *);
-u16 ProfileRecord_GetTeamPlayCount(u8 *, s32);
-void ProfileRecord_SetTeamPlayCount(u8 *, s32, u16);
-u8 *ProfileRecord_GetVersusRecord(u8 *, s32);
-u8 *ProfileRecord_GetTotalRecord(u8 *);
-u8 *ProfileRecord_GetCpuRecord(u8 *);
-u8 *ProfileRecord_GetFilteredVersusRecord(u8 *, s32);
-u8 *ProfileRecord_GetFilteredTotalRecord(u8 *);
-u8 *ProfileRecord_GetFilteredCpuRecord(u8 *);
-s32 ProfileRecord_GetStatsBlock(s32);
-u8 *ProfileRecord_GetTeamStats(u8 *, s32);
 /* the table */
-void *ProfileTable_Create(void *);
-void *ProfileTable_GetRecord(s32);
-void ProfileTable_SetSideSlot(s32, s32);
-int ProfileTable_GetSideRecord(s32);
 
 #pragma dont_inline on
 
@@ -581,7 +564,6 @@ int ProfileTable_GetSideRecord(s32);
 void *ProfileSaveJob_Start(void *arg0) {
     extern void* lbl_1_bss_8318[];
     extern void *lbl_1_data_1A0D8[];
-    extern void SaveJob_Create(void *);
     u8 *p;
     if (lbl_1_bss_8318[0] != 0) {
         return lbl_1_bss_8318[0];
@@ -606,7 +588,6 @@ void *ProfileSaveJob_Start(void *arg0) {
 }
 
 #pragma dont_inline reset
-extern void SaveJob_Destroy(void *, s32);
 extern void *lbl_1_data_1A0D8[];
 /* Destroys the profile save job and frees its save data buffer. */
 void *ProfileSaveJob_Destroy(void *arg0, s32 arg1) {
@@ -631,17 +612,14 @@ void ProfileSaveJob_Stop(void) {
     }
 }
 
-extern void SaveJob_Release(void);
 
 /* Clears the active profile save job pointer when the task shuts down. */
 void ProfileSaveJob_OnStop(void) {
     extern void* lbl_1_bss_8318[];
-    extern void SaveJob_Release(void);
     SaveJob_Release();
     lbl_1_bss_8318[0] = 0;
 }
 
-void* ProfileSaveJob_GetCurrent(void);
 extern void* lbl_1_bss_8318[];
 /* Returns the currently active profile save job task. */
 void* ProfileSaveJob_GetCurrent(void) { return lbl_1_bss_8318[0]; }
@@ -1401,16 +1379,6 @@ extern void SaveJob_StartWrite(void);
 extern void SaveJob_Update(void);
 extern void SaveJob_UpdateCheck(void);
 extern void SaveJob_Write(void);
-extern void fn_1_2E978(void);
-extern void fn_1_2EA00(void);
-extern void fn_1_2EA04(void);
-extern void fn_1_2EA08(void);
-extern void fn_1_2EA0C(void);
-extern void fn_1_2EA14(void);
-extern void fn_1_2EA44(void);
-extern void fn_1_2EA54(void);
-extern void fn_1_2EA5C(void);
-extern void SaveJob_OnWriteDone(void);
 const u8 lbl_1_rodata_F108[56] = {
     0, 238, 0, 252, 1, 17, 1, 0, 0, 0, 1, 15, 1, 10, 0, 0, 0, 232, 0, 252, 1, 4, 1, 9, 0, 0, 0, 223, 0, 252, 1, 15,
     0, 252, 0, 0, 0, 254, 1, 3, 0, 252, 1, 9, 1, 2, 1, 0, 1, 14, 0, 8, 255, 255, 0, 0
@@ -1484,7 +1452,6 @@ void *lbl_1_data_1A0D8[32] = {
 };
 void * lbl_1_bss_8318[2];
 
-extern void ProfileMatch_Destroy(void);
 void *lbl_1_data_1A158[4] = {
     0, 0, (void *)ProfileMatch_Destroy, 0
 };

@@ -8,6 +8,14 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/life/life_career.h"
+#include "game/life/life_form_panel.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -28,7 +36,6 @@ extern int PanelPictureIter_NotEqual(void *, void *);
 typedef struct Rod2C148 { u32 v[10]; } Rod2C148;
 extern __declspec(section ".rodata") Rod2C148 lbl_1_rodata_2C148;
 void *ListCursor_MoveUp(void *);
-int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
 struct Obj47F914 {
@@ -57,16 +64,12 @@ extern void *LifeInputPanel_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_13B680[];
 extern void PanelPictureList_Create(void *);
-extern void Slide_Create(void *);
 extern void *LifeFormGroupList_Create(void *);
 extern void *LifeFormList_Create(void *);
 extern void *LifeFormList_Destroy(void *, int);
-extern void ListCursor_Create(void *);
 extern void Math_ClearVec4(void *);
-extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void LifeInputPanel_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
 extern void fn_1_D8B7C(void *, s32);
 #include "unk8003E330.h"
 #include "pair.h"
@@ -79,7 +82,6 @@ struct Obj48E {
 };
 #pragma cplusplus reset
 extern void LifeInputPanel_Open(void *);
-extern void ListCursor_SetIndex(void *, s32);
 extern void LifeInputPanel_SetState(void *, s32);
 extern void fn_1_4C05E8(void);
 extern void LifeInputPanel_KeepChoice(void *);
@@ -293,23 +295,17 @@ void LifeFormPanel_RunStep(void *arg0) {
 struct EmptyRect47F { f32 v[4]; EmptyRect47F() {} } __attribute__((aligned(16)));
 extern "C" {
 void *Math_SetRect(const struct EmptyRect47F &, f32, f32, f32, f32);
-void *Screen_CreatePanel(void *, s32);
 s32 Scene_GetPrevious(void *);
-void *Picture_AddEmpty(void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void ScrollBar_SetPos(void *, f32, f32);
 void ScrollBar_Show(void *, s32);
 void PanelPictureList_Append(void *, void *);
 void LifeInputPanel_Build(void *);
 void *LifeInputPanel_GetGroup(void *);
 void LifeInputPanel_SetStepCount(void *, s32);
 V4809E0 SeasonLayout_GetPicturePosition(s32, s32);
-void *CursorFrame_New(void *, s32);
-void *Scene_GetManager(void);
 void Pane_SetRect(void *, void *);
 void LifeInputPanel_SetStep(void *, s32);
 extern u8 lbl_1_bss_1D814;
-s32 CursorFrame_FitPictureFromFile(...);
 }
 #define GETPOS47F(p, id) ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(p, 0xFA3, id)
 #define ATTACH47F(p, layer) ((void (*)(void *, s32))Pane_SetRoot)(p, layer)
@@ -392,7 +388,6 @@ extern "C" void LifeFormPanel_HideCursor(char *arg0) {
 }
 #pragma cplusplus reset
 
-extern u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void *);
 extern void LifeFormPanel_FillGroups(void *);
 extern void LifeFormPanel_ShowGroups(void *);
@@ -402,9 +397,6 @@ extern s32 lbl_1_bss_1D810;
 extern s32 *LifeFormGroupList_FindEntry(void *, u32);
 s32 LifeFormList_GetCount(void *);
 void *LifeFormList_GetAt(void *, u32);
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetColumn(void *);
-extern s32 ListCursor_GetVisibleRow(void *);
 void PackedPlayer_SetPitchingForm(void *, u16);
 void PackedPlayer_SetBattingForm(void *, u16);
 /* Opens the panel of the form at the groups, or at the forms when coming back. */
@@ -429,8 +421,6 @@ void LifeFormPanel_Open(char *arg0) {
     LifeInputPanel_SetState(arg0, 2);
 }
 #pragma cplusplus on
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
-extern "C" s32 ListCursor_GetLastVisibleRow(void *);
 extern "C" void LifeFormPanel_ShowVisibleForms(u8 *arg0);
 extern "C" void LifeFormPanel_PlaceCursor(u8 *arg0);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -597,9 +587,6 @@ void LifeFormPanel_KeepChoice(void *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 CursorFrame_FitPictureFromFile(...);
-extern "C" s32 ListCursor_InitGrid(...);
-extern "C" void LifeFormGroupList_GetCount(void);
 #pragma ppc_iro_level 1
 class C4809E0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" { void Math_CopyVec4_F118(V4809E0 *, const V4809E0 *); }
@@ -697,18 +684,12 @@ void LifeFormGroupList_GetCount(void) {
 extern "C" {
 void Vec_Subtract(V4809E0 *, const V4809E0 *, const V4809E0 *);
 void CursorFrame_SetSize(void *, f32, f32);
-void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32);
 u16 PackedPlayer_GetBattingForm(void *);
 u16 PackedPlayer_GetPitchingForm(void *);
 void *LifeFormList_GetAt(void *, u32);
 s32 LifeFormList_GetCount(void *);
 u32 __cvt_fp2unsigned(f32);
-s32 ListCursor_SetVisibleRows(...);
 s32 ListCursor_SetScrollByLine(...);
-void ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPageRows(void *, s32);
 }
 struct Raw480F44 { f32 x, y, z, w; };
 typedef Raw480F44 Point480F44 __attribute__((aligned(16)));

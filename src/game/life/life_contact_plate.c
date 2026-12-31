@@ -4,6 +4,9 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/life/life_career.h"
+#include "game/life/life_trait_panel.h"
+#include "game/roster/pitch_chart.h"
 
 extern void PlayerPlate_Destroy(void*, int);
 typedef struct L4BD37C_Ent { s32 unk0; s32 unk4; u8 unk8; s32 unkC; u32 unk10; } L4BD37C_Ent;
@@ -57,7 +60,6 @@ const L4BD37C_Ent lbl_1_rodata_2E9C4[5] = {
     { 0x3, 0x3, 3, 0, 0x400758CC }, { 0xB, 0x11, 3, 0, 0x400752E4 },
 };
 extern void *lbl_1_data_13DC68[];
-extern void PlayerPlate_Create(void *);
 #pragma cplusplus on
 struct V4BD48C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(int, int, int); };
 #pragma cplusplus reset
@@ -111,7 +113,6 @@ void* LifeContactPlate_Destroy(void* arg0, int arg1) {
 
 #pragma cplusplus on
 extern "C" void *PlayerTable_GetById(u16);
-extern "C" s32 *Life_GetFamilyMember(s32);
 extern "C" void PlayerPlate_SetBack(void *, s32);
 extern "C" void PlayerPlate_SetName(void *, u16 *);
 extern "C" void PlayerPlate_SetForm(void *, s32);
@@ -152,12 +153,6 @@ extern "C" void LifeContactPlate_ShowContact(void *self, s32 *item) {
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-extern "C" void PlayerPlate_Build(void);
-extern "C" void PlayerPlate_ShowInfo(void);
-extern "C" void PlayerPlate_ShowPackedPlayer(void);
-extern "C" void PlayerPlate_ShowPlayer(void);
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void fn_1_4E16C0(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

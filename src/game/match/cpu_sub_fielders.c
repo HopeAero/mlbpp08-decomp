@@ -5,8 +5,9 @@
 #include "game/match/cpu_sub_pinch_hitter.h"
 #include "game/match/cpu_sub_team.h"
 #include "game/match/lineup_rating.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
 
-extern u32 Traits_HasDefensiveSubRole(u32 *);
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
@@ -339,7 +340,6 @@ typedef struct ReliefRule {
     u8 force;
     u8 rating;
 } ReliefRule;
-s32 Match_GetBattingLead(void);
 
 /* Either of the two pitchers waiting to come in has been chosen. */
 static inline s32 hasRelieverWaiting(void) {
@@ -454,7 +454,6 @@ typedef struct FielderChangeRule {
 } FielderChangeRule;
 typedef s32 (*FielderCondition)(u32 position, s32 misplaced);
 extern const u8 lbl_1_rodata_1F58C[];
-extern s32 Match_GetBattingLead(void);
 s32 CpuSub_AcceptAlways_2386DC(void);
 s32 CpuSub_IsHalfInningStart_2386E4(void);
 s32 CpuSub_AcceptAlways_2386FC(void);
@@ -490,7 +489,6 @@ typedef struct PinchHitRule {
 extern const PinchHitRule lbl_1_rodata_1F5D8[];
 extern const PinchHitRule lbl_1_rodata_1F680[];
 /* By the computer's level, three steps each. */
-extern s32 Match_GetFieldingLead(void);
 
 static inline s32 hasFieldersLeft(void) {
     return CpuSub_CountFieldersLeft() != 0;

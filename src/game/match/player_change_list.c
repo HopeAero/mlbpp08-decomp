@@ -8,6 +8,10 @@
 #include "game/match/player_change_scene.h"
 #include "game/match/recorded_model.h"
 #include "game/match/scene_man.h"
+#include "engine/scene/node3d.h"
+#include "game/menu/ability_plate.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/ballpark.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -54,10 +58,8 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *CommentaryTask_Get(void);
 extern void *Stadium_Get(void);
 extern void FileList_AddFile(void *, s32);
-extern void FileList_SetLoading(void *, s32);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -271,7 +273,6 @@ typedef struct Bits2A8078 {
 
 void FieldScene_Create(void *);
 
-extern void *Announcer_Get(void);
 
 #pragma dont_inline on
 
@@ -424,7 +425,6 @@ M2C_UNK PlayerChangeList_Clear(S2AD54C *s) {
 }
 #pragma pop
 #pragma cplusplus on
-extern "C" void *Ballpark_GetStadium(void);
 extern "C" void *lbl_1_bss_EB00[];
 /* Frees the men and objects of the scene of a change. */
 extern "C" void PlayerChangeScene_Release(void *arg0) {

@@ -2,6 +2,10 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "unk8003E330.h"
+#include "engine/gfx/home_menu.h"
+#include "engine/sound/sound_voice.h"
+#include "engine/system/exit.h"
+#include "engine/system/sound.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -128,7 +132,6 @@ void Exit_OnResetButton(void);
 void Exit_OnPowerButton(void);
 void OSSetResetCallback(void (*)(void));
 void OSSetPowerCallback_800A5A80(void (*)(void));
-s32 HomeMenu_IsOpen(void);
 void HBMStartBlackOut(void);
 void Exit_Finish(void);
 
@@ -263,7 +266,6 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 #pragma cplusplus on
 #pragma function_align 4
 extern "C" {
-void Exit_Request(s32);
 M2C_UNK VIWaitForRetrace();
 }
 #pragma push
@@ -301,7 +303,6 @@ extern "C" {  }
 
 #pragma opt_propagation reset
 
-void Exit_SetBlocked(s8);
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -503,9 +504,6 @@ void PADControlMotor(s32, s32);
 void PADRecalibrate(u32);
 void WPADControlMotor(s32, s32);
 s32 DVDCancelAllAsync(s32);
-void Sound_Post(s32);
-void Sound_StopAll(void);
-void Sound_GetStopFlags(void);
 void VISetBlack(s32);
 void GXAbortFrame(void);
 void GXDrawDone(void);

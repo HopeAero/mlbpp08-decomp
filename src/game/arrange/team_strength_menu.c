@@ -5,6 +5,18 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/city_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/arrange/team_strength.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_grid.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -60,13 +72,8 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void MenuScreen_Destroy(void *, s32);
 extern u8 lbl_1_data_39A8[12];
 extern u8 lbl_1_data_39C0[16];
-void *TeamStrength_Create(void *);
-int TeamStrength_Destroy(int, int);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -81,7 +88,6 @@ public:
 
 extern u8 lbl_1_data_39A8[12];
 extern u8 lbl_1_data_39C0[16];
-void *TeamStrength_Create(void *arg0);
 
 #pragma dont_inline on
 
@@ -189,21 +195,10 @@ extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void *TeamGrid_MoveLeft(void *);
-extern void *TeamGrid_MoveRight(void *);
-extern void *TeamGrid_MoveUp(void *);
-extern void *TeamGrid_MoveDown(void *);
-extern s32 TeamGrid_GetTeam(void *, s32);
-void MenuScreen_Create(void *);
-void fn_1_E4D1C(void *);
-void CityList_Release(void *);
-void MenuScreen_Build(void *);
-void Screen_AddHelpItem(void *, s32);
 void MenuScreen_Refresh(void *);
 void Screen_SetState(void *, s32);
 
 extern void fn_1_16070(void *, s32);
-extern void MenuScreen_Init(void *);
 #pragma cplusplus on
 class VCls3E604 {
 public:
@@ -382,13 +377,12 @@ virtual void v51();
 virtual void v52();
 virtual void v53();
 virtual void sel(s32 n); };
-extern "C" { void *Screen_GetLayer(void *, s32); void *Screen_CreatePanel(void *, s32); void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
+extern "C" { void *Screen_GetLayer(void *, s32);  void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void TeamGrid_SetTeam(void *, void *, s32); void *Scene_LoadCursor(void *, s32, s32); s32 Scene_HasCursor(void *, s32);  }
 extern "C" s32 Pane_SetRoot(void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 fn_1_3EAEC(void *arg0);
 extern "C" void TeamGrid_SetPos(void *arg0, f32 arg1, f32 arg2);
-extern "C" void *StrengthChart_CreateIn(void *arg0);
 extern "C" void StrengthTable_Fill(List3CA60 *self);
 #pragma dont_inline on
 /* Creates the grid of teams and the figure, and works out every strength. */
@@ -416,14 +410,8 @@ extern "C" void TeamStrengthMenu_BuildParts(void *self) {
 #pragma cplusplus reset
 
 s32 Pane_SetRoot(void *);
-void Slide_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
 void *CityMenu_Create(void *arg0);
 int CityList_Destroy(void *arg0, s32 arg1);
-void ListCursor_Create(void *);
-void Slide_Create(void *);
-void *CityList_Create(void *);
-void PictureList_Destroy(void *, s32);
 void Pane_Destroy(void *, s32);
 extern void *lbl_1_data_3B18[];
 s32 fn_1_3EAEC(void *arg0) {
@@ -436,17 +424,9 @@ void TeamGrid_SetPos(void *arg0, f32 arg1, f32 arg2) {
     Pane_SetPosXY((u8 *)arg0 + 0x140, arg1, arg2);
 }
 
-u8 *StrengthTable_FindTeam(u8 *arg0, s32 arg1);
-int TeamStrength_GetScore(u8 *arg0, int arg1);
-void StrengthChart_SetBar(u8 *arg0, u32 arg1, f32 arg2);
-void StrengthChart_SetRank(void *arg0, s32 arg1, u32 arg2);
-void StrengthChart_SetValue(void *arg0, u32 arg1, f32 arg2);
-void StrengthChart_SetCount(void *arg0, s32 arg1, u32 arg2);
-void StrengthChart_ShowData(u8 *arg0, s32 arg1);
 int StrengthTable_GetTeamCount(int *arg0);
 s32 TeamStrength_GetPlayerCount(s32 *arg0, s32 arg1);
 f32 TeamStrength_GetValue(f32 *arg0, s32 arg1);
-s32 StrengthTable_GetRank(u8 *arg0, s32 arg1, s32 arg2);
 #pragma dont_inline on
 /* Shows the figure of the team under the cursor, or hides it for an empty place. */
 void TeamStrengthMenu_ShowTeam(u8 *arg0, s32 arg1) {
@@ -582,36 +562,12 @@ extern "C" void CityMenu_Release(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void Arrange_ConfirmCity(void);
-extern void CityMenu_Build(void);
-extern void CityMenu_EndEnter(void);
-extern void CityMenu_LoadFiles(void);
-extern void CityMenu_Refresh(void);
-extern void CityMenu_SelectOption(void);
-extern void CityMenu_Update(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -626,12 +582,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_3B18[56] = {
     0, 0, (void *)CityMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)CityMenu_Release, (void *)CityMenu_Init, (void *)Screen_AreFilesReady, (void *)CityMenu_LoadFiles,

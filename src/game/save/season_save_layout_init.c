@@ -1,6 +1,10 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/save/save_block.h"
+#include "game/save/save_blocks.h"
+#include "game/save/save_jobs.h"
+#include "game/save/season_save_layout.h"
 #pragma cplusplus on
 static const char *s1_6FCC = "pawameja3";
 static const char *s2_6FD8 = ".dat";
@@ -21,18 +25,8 @@ extern "C" void fn_1_654AC(void) {
 __declspec(section ".ctors") static void (*const fn_1_654AC_ctor)(void) = fn_1_654AC;
 #pragma cplusplus reset
 
-extern void SaveLayout_GetHeaderOffset(void);
 extern void FileSaveLayout_GetSpaceNeeded(void);
-extern void FileSaveLayout_GetHeaderSize(void);
-extern void SeasonSaveLayout_Destroy(void);
-extern void SeasonSaveLayout_GetSection(void);
-extern void SeasonSaveLayout_GetKind(void);
-extern void SeasonSaveLayout_GetFileInfo(void);
-extern void SeasonSaveLayout_GetBarTimes(void);
-extern void SeasonSaveLayout_GetTitle(void);
-extern void SlotSaveLayout_GetSectionCount(void);
 extern void SlotSaveLayout_BuildPath(void);
-extern void SlotSaveLayout_GetFileCount(void);
 void *lbl_1_data_7010[14] = {
     0, 0, (void *)SeasonSaveLayout_Destroy, (void *)SeasonSaveLayout_GetSection, (void *)SeasonSaveLayout_GetKind, (void *)SlotSaveLayout_GetSectionCount, (void *)SlotSaveLayout_GetFileCount,
     (void *)SlotSaveLayout_BuildPath, (void *)FileSaveLayout_GetSpaceNeeded, (void *)FileSaveLayout_GetHeaderSize, (void *)SaveLayout_GetHeaderOffset, (void *)SeasonSaveLayout_GetTitle,

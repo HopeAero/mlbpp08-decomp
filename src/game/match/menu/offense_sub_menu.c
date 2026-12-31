@@ -9,13 +9,20 @@
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
 #include "game/match/menu/match_sub_menu.h"
+#include "engine/2d/picture_anim.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 extern void *OffenseRowList_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
-extern void CursorList_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void LineupMenu_Destroy(void *, s32);
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 #pragma cplusplus on
 struct Obj2509B0 { virtual ~Obj2509B0(); };
@@ -99,7 +106,6 @@ void OffenseRowChain_Clear(void *);
 
 
 #pragma cplusplus on
-extern "C" void *Scene_GetManager(void);
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 SuccessMatch_GetOccasion(void);
 
@@ -117,11 +123,8 @@ extern "C" {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_64880[];
-extern void LineupMenu_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void CursorList_Create(void *);
 extern void ListCursor_Create(void *);
-extern void Slide_Create(void *);
 void *OffenseRowList_Create(void *);
 
 /* Initializes the base class shared by the in-match pinch-hitter and pinch-runner screens. */
@@ -368,13 +371,10 @@ struct Obj250BB8 {
     virtual void vfE8(); virtual void vfEC();
 };
 struct VObj250C60 { virtual ~VObj250C60(); };
-extern "C" void LineupMenu_Init(void *);
 extern "C" void *fn_1_1B450(void *);
 extern "C" void LineupMenuFlags_SetHeader(u8 *, u8);
-extern "C" void LineupMenuFlags_SetTeamBanner(void *, s32);
 extern "C" void LineupMenuFlags_SetControlTag(u8 *, u8);
 extern "C" void fn_1_1B448(void *, s32);
-extern "C" void fn_1_1B458(void *, s32);
 extern "C" void fn_1_10C98(void *, s32);
 /* Enables header, team banner, control tag, and player sheet on batting substitution screens. */
 extern "C" void OffenseSubMenu_Init(Obj250BB8 *arg0) {
@@ -388,9 +388,6 @@ extern "C" void OffenseSubMenu_Init(Obj250BB8 *arg0) {
     fn_1_10C98(arg0->vfD0(), 1);
 }
 
-extern "C" void LineupMenu_Release(void *);
-extern "C" s32 fn_80020318(void *);
-extern "C" void Scene_SetFiles(void *, void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 /* packs the page needs (0 ends the list) */
 const u32 packs250CC0[11] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x6D8, 0x689, 0x219, 0x29F, 0x7BF, 0 };
@@ -426,8 +423,6 @@ void OffenseSubMenu_StartBuild(void) {
 }
 
 #pragma cplusplus on
-extern "C" void LineupMenu_Build(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpButton(void *, s32, s32);
 /* Finishes building a batting substitution screen, adds help items, and fills the player lists. */
 extern "C" void OffenseSubMenu_Build(Obj250BB8 *arg0) {
@@ -446,7 +441,6 @@ void fn_1_250DEC(void) {
 }
 
 #pragma cplusplus on
-extern "C" void LineupMenu_Update(void *);
 extern "C" void OffenseSubMenu_UpdateTopButtons(void *);
 extern "C" void OffenseSubMenu_UpdateList(void *);
 extern "C" void OffenseSubMenu_UpdateScroll(Obj251B30 *);
@@ -793,15 +787,12 @@ extern "C" {
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32);
-void Screen_AddPicture(void *, s32, s32, s32);
 void Pane_SetRect(void *, void *);
 void *OffenseRow_New(void *, void *);
 s16 PlayerPlate_GetHeight(void);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void *fn_1_10D1C(void *);
 void ScrollBar_SetPos(void *, f32, f32);
-void *CursorFrame_New(void *, s32);
 static s32 titlePos2514 = 0x400000C8, cursorTop2514 = 0x40000164, cursorNext2514 = 0x40000168, listPos2514 = 0x400000D4, headerPic2514 = 0x40000870, footerPic2514 = 0x400008B8;
 extern u8 lbl_1_bss_E9C0[];
 }
@@ -1027,7 +1018,6 @@ extern "C" void OffenseSubMenu_FillRow(void *arg0, Obj251BF4b *arg1, void *arg2)
 /* Fills the full player sheet overlay with a player's stats, years with team, and injury status. */
 void OffenseSubMenu_ShowSheetForPlayer(void *arg0, void *arg1, int arg2) {
     s32 Match_GetGameMode(void);
-    void *fn_1_E4E08(void *);
     void PlayerSheet_ShowPlayerWithYears(void *, int, int);
     void PlayerSheet_ShowPlayer(void *, int);
     void PlayerSheet_SetInjury(void *, int);
@@ -1115,29 +1105,14 @@ void *OffenseRowNode_DestroyBase(void *arg0, int arg1) {
     return arg0;
 }
 extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
@@ -1150,13 +1125,11 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 const f32 lbl_1_rodata_20544[7] = { 1.0f, 11.0f, 173.0f, 489.0f, 396.0f, 10.0f, 0.0f };
 void *lbl_1_data_64880[74] = {
     0, 0, (void *)OffenseSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

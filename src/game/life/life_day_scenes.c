@@ -3,6 +3,19 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_stat_readers.h"
+#include "game/life/life_talk_free_day.h"
+#include "game/life/life_talk_match.h"
+#include "game/life/life_talk_morning.h"
+#include "game/life/life_talk_night.h"
+#include "game/roster/player_code.h"
+#include "game/season/season_data_base.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/travel_map.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -48,28 +61,16 @@ struct Obj47F8B4 {
     virtual void vfB8(void *); virtual void vfBC(void *); virtual void vfC0(void *, s32);
 };
 #pragma cplusplus reset
-extern void LifeTalk_TellMorningNews(void);
-extern void *LifeSceneQueue_Get(void);
 extern void *Life_PopNextScene();
 extern void LifeSceneQueue_Add(void *, s32);
 extern void Screen_Build(void);
-extern void LifeGrowth_ApplyDayExp(void);
-extern void LifeTalk_TellFormHeld(void);
 extern void Life_PlanToday(void *);
 extern s32 LifePlan_IsSplit(void *);
-extern s32 LifeSeason_GetDayPart(void);
-extern void LifeTalk_ReviewNight(void);
-extern void fn_1_46A384(void);
 extern void *lbl_1_data_13B408[];
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13B330[];
 extern void fn_1_47F540(void *);
-extern void Life_StartCareer(void *);
 extern s32 LifeRivalMaker_New(void *);
 extern void Life_CreateRival(void);
-extern void *Season_GetModeData(void);
-extern s32 SeasonDataBase_IsReady(void *);
 extern void SeasonDataBase_RunSetup(void *, s32);
 extern void LifeMove_CallUpNow(void);
 extern s32 RosterCheck_New(void *);
@@ -92,7 +93,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     return 0;
 }
 
-extern void PlainScreen_Destroy(void*, int);
 void *LifeCareerStart_New(void *arg0) {
     void *p = Memory_New(0x2940);
     if (p != NULL) {
@@ -151,7 +151,6 @@ struct Obj47F544 {
 #pragma cplusplus reset
 extern void Season_SetYearIndex(s32);
 extern s32 RosterCheck_IsRunning(s32);
-extern void LifeTalk_TellOpening(void);
 s32 LifeCareerStart_Update(struct Obj47F544 *arg0) {
     Season_SetYearIndex(-1);
     if (RosterCheck_IsRunning(arg0->unk292C) != 0) {
@@ -244,7 +243,6 @@ s32 LifeDayStart_Update(struct Obj47F8B4 *arg0) {
     return 1;
 }
 
-extern void MenuScreen_Refresh(void);
 extern void Screen_AreFilesReady(void);
 extern void Screen_EndLeave(void);
 extern void Screen_EndSheet(void);
@@ -260,7 +258,6 @@ extern void Screen_RunState(void);
 extern void Screen_SetNextScene(void);
 extern void Screen_ShowMainLayers(void);
 extern void Screen_ShowSheetLayer(void);
-extern void Screen_StartBuild(void);
 extern void Screen_StartLeave(void);
 extern void Screen_StartSlideIn(void);
 extern void Screen_StartSlideOut(void);
@@ -269,28 +266,9 @@ extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
 extern void fn_1_230268(void);
 extern void fn_1_2304A0(void);
 extern void fn_1_230DD0(void);
-extern void fn_1_7877C(void);
-extern void fn_1_78780(void);
-extern void fn_1_78784(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_13B330[54] = {
     0, 0, (void *)LifeCareerStart_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_78780, (void *)fn_1_7877C, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

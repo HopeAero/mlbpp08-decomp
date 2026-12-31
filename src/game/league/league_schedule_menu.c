@@ -11,6 +11,15 @@
 #include "pair.h"
 #include "game/match/announcer.h"
 #include "game/match/hud/match_title.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -132,13 +141,9 @@ struct VObjC0 {
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
-extern s32 League_SetSkipDay(s32);
-extern void League_StartSkip(void);
 extern s32 Input_GetControllerType(s32);
-extern void Slide_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void Picture_SetPalettes(void *, void *);
-extern void NumberText_SetColor(void *, s32);
 extern void Slide_SetForgetsAtEnd(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 
@@ -164,12 +169,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 }
 #pragma pop
 
-extern void LeagueScheduleMenu_ShowDay(void *, s32);
-extern void LeagueScheduleMenu_RefreshArrows(void *);
 extern s32 Pane_SetPos();
-extern s32 League_GetDay(void);
-void LeagueScheduleMenu_PlaceCursor(void *arg0);
-u8 League_GetDayCount(void *);
 void LeagueScheduleMenu_SlideDayFast(void *arg0, s32 arg1);
 void LeagueScheduleMenu_SetCursor(u8 *arg0, s32 arg1, s32 arg2);
 void LeagueScheduleMenu_SetFocus(u8 *arg0, s32 arg1);
@@ -193,12 +193,9 @@ class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_12C638[12];
-void *LeagueScheduleRowStore_Create(void *);
-int LeagueScheduleRowStore_Clear(void *);
 void *LeagueScheduleRowList_Destroy(void *, int);
 void *LeagueScheduleMenu_Create(void *);
 extern u8 lbl_1_data_12C548[240];
-void Slide_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void Screen_SetState(void *, s32);
 #pragma cplusplus reset
@@ -219,8 +216,6 @@ public:
     virtual s32 vfB8(s32); virtual s32 vfBC();
 };
 #pragma cplusplus reset
-extern void fn_1_E4D1C(void *);
-extern s32 League_GetMatchesPerDay(void);
 #pragma cplusplus on
 struct VCls39890C {
     virtual void vf08();
@@ -248,12 +243,10 @@ typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 
-extern void *Picture_AddEmpty(void);
 static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void fn_1_230268(void *);
 extern void fn_1_CD830(void *, s32);
 typedef struct { s32 f00, f04, f08, f0C, f10, f14, f18; } Unk3ABC14;
 #pragma cplusplus on
@@ -294,7 +287,6 @@ extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
 extern void fn_1_17308(void *);
 void Screen_Update(void *);
-void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
 
 typedef struct Unk3DD330 {
@@ -310,8 +302,6 @@ extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 extern void fn_1_CD87C(void *, int);
 #pragma push
@@ -485,7 +475,6 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
-void fn_1_E4D1C(void *);
 
 #pragma cplusplus on
 
@@ -669,7 +658,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -677,7 +665,7 @@ void* League_GetSaveData(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" { void *Scene_GetManager(void); }
+extern "C" {  }
 
 #pragma cplusplus reset
 
@@ -764,7 +752,7 @@ extern void NumberText_SetValue(s32, s32, s32, s32);
 #pragma fp_contract reset
 
 #pragma cplusplus on
-extern "C" { void fn_1_CD830(void *, s32); void Slide_Create(void *); void Slide_SetForgetsAtEnd(void *, s32); }
+extern "C" { void fn_1_CD830(void *, s32);  void Slide_SetForgetsAtEnd(void *, s32); }
 
 #pragma cplusplus reset
 
@@ -819,7 +807,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -884,7 +871,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 extern "C" {
 extern void Math_ClearVec4(void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *Picture_AddEmpty(void);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -953,7 +939,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *Picture_AddEmpty(void);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -1082,9 +1067,7 @@ typedef V3A7844 W3A7844 __attribute__((aligned(16)));
 #pragma cplusplus reset
 #pragma cplusplus  on
 #pragma ppc_iro_level 1
-extern "C" void *Picture_AddEmpty(void);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" u8 League_GetDayCount(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetValue(s32, s32, s32, s32);
@@ -1338,7 +1321,6 @@ void *LeagueScheduleRowList_Create(void *arg0) {
 
 #pragma cplusplus reset
 
-void *LeagueScheduleRowStore_Destroy(void *, int);
 void *LeagueScheduleRowList_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         LeagueScheduleRowStore_Destroy(arg0, -1);
@@ -1376,7 +1358,6 @@ void *LeagueScheduleMenu_New(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 *LeagueScheduleRowList_GetAt(void *, u32);
 extern "C" int LeagueScheduleRowList_Clear(void *);
-extern "C" void fn_1_E4D1C(void *);
 struct Obj3A8690 { virtual ~Obj3A8690(); };
 struct Self3A8690 { u8 p0[0x2bc8]; Obj3A8690 *a8[8]; Obj3A8690 *a4[4]; Obj3A8690 *b4[4]; Obj3A8690 *c2[2]; };
 #define DEL(p) delete (p)
@@ -1459,7 +1440,6 @@ extern "C" void LeagueScheduleMenu_Release(u8 *self) {
 #undef DEL
 #pragma cplusplus reset
 
-s32 *LeagueScheduleRowStore_GetRow(void *, u32);
 s32 LeagueScheduleMenu_GetCursor(void *, s32);
 s32 *LeagueScheduleRowList_GetAt(void *arg0, u32 arg1) {
     return LeagueScheduleRowStore_GetRow(arg0, arg1);
@@ -1493,16 +1473,9 @@ void LeagueScheduleMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), lbl_1_rodata_284D8, 1);
 }
 
-extern void LeagueScheduleMenu_BuildButtons(void *);
-extern void LeagueScheduleMenu_BuildHeading(void *);
-extern void LeagueScheduleMenu_BuildRows(void *);
-extern void LeagueScheduleMenu_BuildCursor(void *);
-extern void LeagueScheduleMenu_BuildMessage(void *);
 extern void LeagueScheduleMenu_InitCursor(void *);
 extern s32 LeagueScheduleMenu_GetStep(void *);
 extern void LeagueScheduleMenu_UpdateInput(void *);
-extern void LeagueScheduleMenu_UpdateSlide(void *);
-extern void LeagueScheduleMenu_UpdateMessage(void *);
 void LeagueScheduleMenu_Build(void *arg0) {
     fn_1_CD8D4(arg0);
     LeagueScheduleMenu_BuildButtons(arg0);
@@ -1572,7 +1545,6 @@ void LeagueScheduleMenu_SetCursor(u8 *arg0, s32 arg1, s32 arg2) {
     LeagueScheduleMenu_PlaceCursor(arg0);
 }
 
-void LeagueScheduleMenu_RefreshCursor(u8 *arg0);
 void LeagueScheduleMenu_SetFocus(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x2BB0) = arg1;
     LeagueScheduleMenu_RefreshCursor(arg0);
@@ -1650,14 +1622,10 @@ s32 LeagueScheduleMenu_GetFocus(u8 *arg0) {
     return *(s32 *)(arg0 + 0x2BB0);
 }
 
-s32 LeagueScheduleMenu_GetCursorSlot(u8 *arg0, s32 arg1);
 s32 LeagueScheduleMenu_GetFirstSelectable(u8 *arg0);
 s32 LeagueScheduleMenu_GetLastSelectable(u8 *arg0);
-s32 LeagueScheduleMenu_GetFirstItem(u8 *arg0, s32 arg1);
-s32 LeagueScheduleMenu_GetLastItem(u8 *arg0, s32 arg1);
 void LeagueScheduleMenu_SetSelected(u8 *arg0, s32 arg1);
 void LeagueScheduleMenu_SetCursor(u8 *arg0, s32 arg1, s32 arg2);
-void LeagueScheduleMenu_PlayCursorSound(void *arg0);
 s32 LeagueScheduleMenu_GetSelected(u8 *arg0);
 void LeagueScheduleMenu_MoveLeft(u8 *arg0) {
     if (LeagueScheduleMenu_GetFocus(arg0) == 0) {
@@ -1707,10 +1675,6 @@ void LeagueScheduleMenu_MoveRight(u8 *arg0) {
     }
 }
 
-s32 LeagueScheduleMenu_StepDay(void *arg0, s32 arg1);
-void LeagueScheduleMenu_StartSlide(void *arg0, s32 arg1, s32 arg2);
-void LeagueScheduleMenu_PlaySlideSound(void *arg0);
-void LeagueScheduleMenu_PlayFastSlideSound(void *arg0);
 void LeagueScheduleMenu_SlideDay(void *arg0, s32 arg1);
 void LeagueScheduleMenu_GoToPreviousDay(void *arg0) {
     if (LeagueScheduleMenu_StepDay(arg0, 0) != 0) {
@@ -1747,7 +1711,6 @@ void LeagueScheduleMenu_GoToNextDayFast(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void LeagueScheduleMenu_ShowMessage(void *);
 extern "C" void LeagueScheduleMenu_PressAccept(void *arg0) {
     u8 *p = (u8 *)arg0;
     switch (LeagueScheduleMenu_GetFocus(p)) {
@@ -1814,7 +1777,6 @@ extern "C" void LeagueScheduleMenu_PressCancel(u8 *arg0) {
     }
 }
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

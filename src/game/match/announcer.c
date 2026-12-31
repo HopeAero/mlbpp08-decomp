@@ -8,6 +8,18 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/life/life_player.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/season/schedule_maker.h"
+#include "game/sound/commentary.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
 typedef struct {
     void *number;
     void *name;
@@ -277,7 +289,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus reset
 
 void Announcer_Play(s32, s32);
-u16 Player_GetId(void *);
 void Announcer_IntroduceBatterBriefly(s32 *, void *);
 
 #pragma dont_inline on
@@ -365,15 +376,12 @@ extern void SoundDirector_SetMatchSetup(Unk234340 *);
 extern Unk2340D4 *SoundDirector_GetSituation(void);
 extern void SoundDirector_SetSituation(Unk2340D4 *);
 extern u32 Match_GetBattingPlayer(void);
-extern u8 Player_GetOrigin(void *);
-extern s8 Player_HasPopularBatterTrait(void *);
 extern Unk23483C *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
 extern u8 Match_IsPinchHitterAtBat(void);
 extern void Announcer_IntroduceBatter(void *, void *);
 extern s32 Match_IsLifeMode(void);
-extern s32 Life_IsPlayerInMinors(void);
 extern s32 Team_GetVoiceNumber(void *);
 extern u32 Rand_StepMatchSeed(void);
 s32 Announcer_IsDayGame();
@@ -618,7 +626,6 @@ void Announcer_CallOverFence(s32 arg0) {
 #pragma function_align 4
 void Announcer_UpdateSituation(s32 arg0) {
     extern u8 **lbl_1_bss_12068;
-    extern u32 Player_GetVoiceKey(void *);
     Unk2340D4 state = *SoundDirector_GetSituation();
     u8 unk4;
     u8 unk5;
@@ -728,7 +735,6 @@ void Announcer_UpdateMatchSetup(void) {
     SoundDirector_SetMatchSetup(&state);
 }
 
-extern u32 Player_GetVoiceKey(void *arg0);
 extern s32 Voice_GetColorName(u32);
 s32 Announcer_GetNameVoice(s32 arg0, void *arg1) {
     return Voice_GetColorName(Player_GetVoiceKey(arg1));
@@ -807,8 +813,6 @@ void Announcer_ForgetBatter(s32 *arg0) {
     *arg0 = 0;
 }
 
-extern f32 Math_GetAbsoluteFloat(f32);
-extern void Sound_PostOrder(s32, s32, s32, s32);
 void fn_1_23483C(void) {
     Unk23483C *p = gMatch;
     f32 a;
@@ -883,7 +887,6 @@ void Announcer_CallReachedBase(s32 arg0) {
     Announcer_Play(arg0, 0x809);
 }
 
-extern s32 Season_IsAllStarGame(void);
 
 void Announcer_CallForcedRun(s32 arg0) {
     Announcer_Play(arg0, 0x82C);
@@ -1013,15 +1016,10 @@ extern "C" void *LineupColumn_Destroy(u8 *arg0, s32 arg1) {
 #pragma opt_strength_reduction on
 extern "C" s16 PlayerPlate_GetWidth(void);
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void *FormIcon_New(void *, s32);
-extern "C" void FormIcon_SetPicture(void *, s32);
-extern "C" void *PositionBadge_New(void *);
-extern "C" void *WarmUpGauge_New(void *);
 extern "C" s32 lbl_1_data_612D8[];
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void LineupColumn_Build(List234E14 *list, s32 type, s32 wide, s32 extra);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);

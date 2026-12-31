@@ -6,6 +6,16 @@
 #include "game/match/decision.h"
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_goal.h"
+#include "game/life/life_player.h"
+#include "game/menu/ability_plate.h"
+#include "game/quick_play/quick_play.h"
+#include "game/roster/batting_record_panel.h"
+#include "game/sound/commentary.h"
+#include "game/sound/commentary_task.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -113,8 +123,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 extern void* fn_1_32764C(void);
 extern u32 fn_1_327640(u32*);
-extern void *CommentaryTask_Get(void);
-extern void *Announcer_Get(void);
 void *Stadium_Get(void);
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
@@ -408,11 +416,6 @@ extern u8 *gAtBat;
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-extern "C" s32 fn_1_18A72C(void);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 #pragma scheduling on
 
@@ -557,7 +560,6 @@ extern "C" s32 fn_1_18A72C(void);
 
 #pragma pool_data reset
 
-
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
@@ -644,7 +646,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-extern void *fn_1_B1990(void);
 extern u8 *gMiniMatch;
 
 #pragma use_lmw_stmw on
@@ -933,7 +934,6 @@ static inline void SetResB31A354(ResObj31A354 *self, u32 i, void *res) {
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1117,7 +1117,7 @@ void SideChange_ChooseAtBatStart(void) {
     lbl_1_bss_12010 = 1;
 }
 #pragma dont_inline reset
-   void Match_StartTiebreak(void); void CommentaryTask_ResetSide(void *); void Announcer_CallSideChange(void *);
+   void Match_StartTiebreak(void);  void Announcer_CallSideChange(void *);
 /* Changes sides: notes the runs, moves the inning on and gives each team its new role. */
 void Match_ChangeSides(void) {
     void Match_ApplyPlaySettings(void);
@@ -1189,8 +1189,6 @@ void Match_SumErrors(void) {
 }
 #pragma pop
 
-extern void Match_CloseResults(void);
-extern void QuickPlay_CopyView(void);
 extern void Match_NoteWinner(void);
 extern void Match_SumErrors(void);
 extern void Match_PlayEndCheer(void);
@@ -1889,7 +1887,6 @@ extern u8 lbl_1_bss_E820[];
 void Stats_CopyPitching();
 void Stats_CopyBatting();
 s32 Player_GetMainPosition();
-u16 Player_GetId(void *);
 Tot3264EC *SuccessMates_FindPlayer(u16);
 #define G ((G3264EC *)gMatch)
 #define H ((H3264EC *)gAtBat)
@@ -2214,9 +2211,6 @@ s32 Bases_IsAnyoneOn(void) {
     return Bases_GetMask() != 0;
 }
 
-extern void *LifeSeason_GetSettings(void);
-extern u32 LifeSettings_GetAutoRunning(void *);
-extern u16 Life_GetPlayerId(void);
 /* In MLB Life, tells whether your player is on a base with the next one free. */
 s32 LifeMatch_IsOwnRunnerOn(void) {
     extern u8 **lbl_1_bss_12068;
@@ -2242,8 +2236,6 @@ s32 LifeMatch_IsOwnRunnerOn(void) {
     return 0;
 }
 
-extern s32 Life_IsPitcher(void);
-extern s32 LifeSettings_GetAutoPitcherBatting(void *);
 /* In MLB Life, tells whether it is your player's turn to bat or to pitch. */
 s32 LifeMatch_IsOwnTurn(u8 *arg0) {
     s32 id = Life_GetPlayerId();
@@ -2486,7 +2478,6 @@ void Season_GetFollowedPitcher(void) { fn_1_327640(fn_1_32764C()); }
 
 u32 fn_1_327640(u32 *arg0) { return (*arg0 >> 5) & 0xFFFF; }
 
-extern void* fn_1_B1990(void);
 void* fn_1_32764C(void) { return (char*)fn_1_B1990() + 0x14; }
 
 void* fn_1_32764C(void);

@@ -4,6 +4,15 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/replay_wipe.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/condition_pool.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/drifting_team_mark.h"
+#include "game/season/ui/season_team_logo.h"
+#include "game/ui/credits_items.h"
+#include "game/ui/label_and_slides.h"
 
 typedef struct { s32 a, b, c; } Words3;
 
@@ -40,12 +49,7 @@ void Pane_Draw(void *);
 
 #pragma dont_inline reset
 
-extern "C" void *Node_AddChild(void *);
 extern "C" void *SeasonTeamWordmark_New(void *, s32, s32);
-extern "C" void *SeasonTeamLogo_New(void *, s32);
-extern "C" void *Fader_Create(void *);
-extern "C" void *Slide_Create(void *);
-extern "C" void *TimedValue_New(void);
 
 extern "C" void DriftingTeamMark_Build(void *arg0) {
     void *p;
@@ -106,7 +110,6 @@ class P5B8D24 {
 public:
     virtual void v08(); virtual void v0C(s32, f32);
 };
-extern "C" f32 Math_SinFloat_2BFD3C(f32);
 extern "C" u32 Random_GetBelow(s32);
 extern "C" Q5B8D24 Vec_Subtract(void *, void *);
 extern void *lbl_1_data_14F64C[];
@@ -114,7 +117,6 @@ typedef struct {
     u8 p0[0xdc]; I5B8D24 vdc; u8 pe8[4]; O5B8D24 *ec; void *pf0; O5B8D24 *f4; O5B8D24 *f8; void *pfc; O5B8D24 *o100; s32 n;
 } S5B8D24;
 extern "C" void Math_SetPoint(void *arg0, f32 arg1, f32 arg2);
-extern "C" f32 Math_CosFloat_5B8FE0(f32 arg0);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void DriftingTeamMark_StepNextMark(S5B8D24 *self) {
     O5B8D24 *o;
@@ -157,8 +159,6 @@ extern "C" void DriftingTeamMark_StepNextMark(S5B8D24 *self) {
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
-extern void SeasonTeamWordmark_SetTeam(void *, s32, s32);
-extern void SeasonTeamLogo_SetTeam(void *, s32, s32);
 f32 Math_CosFloat_5B8FE0(f32 arg0) {
     return Math_CosFloat(arg0);
 }
@@ -177,8 +177,6 @@ void DriftingTeamMark_SetTeam(void *arg0, s32 arg1) {
     SeasonTeamLogo_SetTeam(M2C_FIELD(arg0, void **, 0xEC), arg1, 0);
 }
 
-extern void Screen_AttachNodeAt(void);
-extern void DriftingTeamMark_Destroy(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const f32 lbl_1_rodata_3C860[2] = { 1.0f, 0.0f };

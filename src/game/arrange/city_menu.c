@@ -7,8 +7,19 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-s32 TeamPanel_CreateIn(...);
-u32 CityLabel_GetPicture(u32 arg0);
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/team_panel.h"
+#include "game/arrange/team_strength.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -68,17 +79,12 @@ extern void fn_1_14344(void *);
 extern void Pane_SetRect(void *, void *);
 extern u8 lbl_1_bss_7150[16];
 extern s32 CityMenu_IsScrolling(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern u8 lbl_1_data_39A8[12];
 extern u8 lbl_1_data_39C0[16];
-void *TeamStrength_Create(void *);
-int TeamStrength_Destroy(int, int);
 void __construct_array(void *, void *, void *, s32, s32);
 
 extern u8 lbl_1_data_39A8[12];
 extern u8 lbl_1_data_39C0[16];
-void *TeamStrength_Create(void *arg0);
 
 #pragma dont_inline on
 
@@ -165,8 +171,6 @@ extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 void CityList_Release(void *);
-void MenuScreen_Build(void *);
-void Screen_AddHelpItem(void *, s32);
 void MenuScreen_Refresh(void *);
 void Screen_SetState(void *, s32);
 
@@ -184,7 +188,7 @@ static const s32 list3F000[7] = { 0x1F, 0x687, 0xBDD, 0x93B, 0x93F, 0x219, 0 };
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { void *Screen_GetLayer(void *, s32); void *Screen_CreatePanel(void *, s32); 
+extern "C" { void *Screen_GetLayer(void *, s32);  
 }
 #pragma dont_inline on
 
@@ -206,11 +210,9 @@ void *CityList_Create(void *);
 
 #pragma cplusplus reset
 
-u8 *Arrange_GetEditedRecord(void);
 s32 CityMenu_GetTab(void *);
 void CityMenu_DrawCursor(void *);
 s32 CityMenu_GetCell(void *);
-void TeamPanel_SetCity(void *, s32);
 extern u8 lbl_1_rodata_2B78[68];
 
 /* Asks for the files of the city screen. */
@@ -558,21 +560,13 @@ extern "C" void CityMenu_BuildLists(void *);
 extern "C" void Math_ClearVec4(void *arg0);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Panel_SetPalette(void *arg0, s32 arg1);
-extern "C" void Screen_AddPictureGroup(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern "C" s32 Input_IsWiiRemote(s32 arg0);
-extern "C" void Screen_AddPictureAt(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1);
 extern "C" void Input_GetButtonPicture(void* arg0, void* arg1);
-extern "C" void *Screen_CreateButtonIcon(void *arg0, s32 arg1);
-extern "C" void* Arrange_GetEditedSlot(void);
 extern "C" void TeamPanel_SetName(void *, void *);
 extern "C" void TeamPanel_SetInitial(void *, s32);
 extern "C" void TeamPanel_SetInitialColor(void *, s32);
 extern "C" void *ScrollBar_Add(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7, f32 arg8);
 extern "C" void *fn_1_10D1C(void *arg0);
-extern "C" void ScrollBar_SetPos(void *arg0, f32 arg1, f32 arg2);
-extern "C" void *CursorFrame_New(void *arg0, s32 arg1);
 extern "C" void CursorFrame_SetSize(void *arg0, f32 x, f32 y);
-extern "C" void ListCursor_InitLine(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 /* Creates the panels, the lists, the scroll bar and the team panel of the city screen. */
 extern "C" void CityMenu_BuildParts(void *arg0) {
     V3FE58 v;
@@ -660,7 +654,6 @@ typedef Vb40298 V40298 __attribute__((aligned(16)));
 class O40298 { public: virtual void v08(); virtual void v0C(); virtual void v10(void *); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 typedef struct R40298 { s32 a0, a1, a2, a3, a4, a5, a6, a7; } R40298;
 extern "C" u8 lbl_1_bss_7150[16];
-extern "C" void *Picture_AddFromImageAt(void *arg0, void *arg1, f32 arg2, f32 arg3);
 extern "C" void *Picture_AddFromFileAt(void *arg0, void *arg1, void *arg2, f32 arg3, f32 arg4);
 #pragma push
 #pragma fp_contract off
@@ -755,8 +748,6 @@ extern "C" void CityMenu_BuildLists(void *self) {
 void CityMenu_OpenList(Obj40770 *arg0) {
     extern void Pane_AddY(void *, f32);
     extern void CityMenu_SetListActive(void *, s32, s32);
-    extern void ScrollBar_SetCount(void *, s32);
-    extern void ScrollBar_SetPosition(void *, s32, s32);
     s32 idx = CityMenu_GetTab(arg0);
     Row40770 *row = &arg0->rows[idx];
     s32 i;
@@ -776,8 +767,6 @@ void CityMenu_OpenList(Obj40770 *arg0) {
 #pragma cplusplus reset
 
 void CityMenu_SetListActive(void *, s32, s32);
-void ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPosition(void *, s32, s32);
 /* Shows the list of the chosen tab without moving the cursor. */
 void CityMenu_ShowList(Obj40770 *arg0) {
     s32 idx = CityMenu_GetTab(arg0);
@@ -794,8 +783,6 @@ void CityMenu_ShowList(Obj40770 *arg0) {
     ScrollBar_SetPosition(arg0->scrollBar, row->page * 5 + 4, 0);
 }
 
-s32 ListCursor_GetIndex(void *);
-void PictureList_Create(void *);
 #pragma cplusplus on
 class VCls40954 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class VCls40A10 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(s32); };
@@ -853,7 +840,6 @@ extern "C" s32 CityMenu_IsScrolling(void *arg) {
     return 0;
 }
 
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 /* Slides the list to the page before. */
 extern "C" void CityMenu_PagePrevious(Obj40AD8 *arg0) {
     u8 *p;

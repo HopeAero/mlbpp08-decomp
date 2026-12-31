@@ -2,6 +2,11 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/match/field/fielder_speed_and_look.h"
+#include "game/arrange/strength_chart.h"
+#include "game/sound/commentary.h"
+#include "game/sound/commentary_queue.h"
+#include "game/sound/commentary_task.h"
+#include "game/system/mode_checks_and_memory.h"
 /* voice line of each name: with and without the pause */
 const u32 voiceLinesA[298] = {
     0x0, 0x682A, 0x682B, 0x682C, 0x682D, 0x682E, 0x682F, 0x6830, 0x6831, 0x6832, 0x6833, 0x6834,
@@ -57,74 +62,35 @@ static const u32 voiceLinesB[298] = {
     0xF158, 0xF159, 0xF15A, 0xF15B, 0xF15C, 0xF15D, 0xF15E, 0xF15F, 0xF160, 0xF161, 0xF162, 0xF163,
     0xF164, 0xF165, 0xF166, 0xF0F0, 0xF0F1, 0xF0F2, 0xF0F3, 0xF16C, 0xF16D, 0x1FFFF,
 };
-f32 fn_1_18AC10(void);
 extern u8 fn_1_2B8E28(void);
-f32 Commentary_GetLandingX(void);
-void *Commentary_GetFacts(u8 *arg0);
-u32 fn_1_18A19C(int);
 s32 Commentary_IsTeamCatchingUp(void *);
-u32 fn_1_18A6AC(int);
-u32 fn_1_18A534(void);
 extern s16 Commentary_GetFieldingLead();
 f32 Commentary_GetBaseDistance();
-extern s32 fn_1_18B118(void);
-extern s32 fn_1_18A72C(void);
 extern s32 fn_1_18A704();
-extern f32 fn_1_189AF0(int);
-extern f32 fn_1_189A8C(int);
 extern f32 Commentary_CalcAngle(s32, f32, f32);
 extern f32 Math_Atan2(f32, f32);
-extern void *fn_1_1923E8(void *);
-extern s32 Commentary_IsBottomHalf(void);
 extern s32 fn_1_19883C(void *);
 extern f32 Commentary_GetSignedLandingDistance(void *, u8);
 s32 Commentary_IsStarterInLog(s32, s32);
 s32 Commentary_HasBattingTeamSubstituted(void *);
 
-extern f32 fn_1_18949C(void);
 extern void *gField;
 extern u8 Trait_IsBasesLoadedActive(void);
 extern u8 Trait_IsGrandSlamActive(void);
-extern u32 fn_1_194CF0(void);
-extern u32 fn_1_195818(u32);
 extern u8 *Commentary_GetEntry(void *, s32);
 extern s32 Commentary_IsBattingTeamCpu(void);
 extern s32 Commentary_IsFieldingTeamCpu(void);
 extern u8 *gMatch;
 
-void* Commentary_GetBattingTeam(void);
-s32 Commentary_GetFirstTeam(void);
-s32 Commentary_GetBatterSlot(void);
-u16 CommentaryFacts_GetBatterId(void);
-int fn_1_18B0E0(void);
 s32 Commentary_IsWalkPitch(void);
 s32 Commentary_IsWalkAsked(void);
-extern u32 fn_1_18AF44(void);
-extern void Commentary_AddPlayerName(void *arg0, void *arg1);
 void *Commentary_PickPhraseOfList(void *arg0, void *arg1);
-void *Commentary_Say(void *arg0, void *arg1);
 extern s32 Commentary_GetPhraseOfList(void *arg0, u32 *arg1, s32 arg2);
 extern u8 *gAtBat;
-int CommentaryFacts_IsLifeMode(void *arg0);
-extern s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2);
 s32 Commentary_GetTeamNameA(u8 *arg0, s32 arg1);
 s32 Commentary_GetTeamNameB(u8 *arg0, s32 arg1);
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
-f32 Commentary_GetBallHeight(void);
-s32 Commentary_GetHitLift(void);
-s32 Commentary_UsesFirstVoice(void *arg0);
-s32 Commentary_GetBattingPlayer(void);
-u32 Commentary_GetPlateAppearanceCount(u32 arg0);
-void *Commentary_GetFieldingTeam(void);
-s32 Commentary_GetBatter(void);
-s32 Commentary_GetPitcher(void);
-void *Commentary_GetVisitorTeam(void);
-void *Commentary_GetHomeTeam(void);
-void *Commentary_GetWinningTeam(void);
-void *Commentary_GetLosingTeam(void);
-void *Commentary_GetChaserNumber(void);
-s32 Commentary_GetRunner(void *arg0);
 s32 fn_1_186570();
 
 #pragma dont_inline on
@@ -152,7 +118,6 @@ s32 fn_1_186570();
 #pragma optimize_for_size reset
 
 #pragma dont_inline reset
-u32 Commentary_GetPlateAppearanceCount(u32 arg0);
 
 #pragma dont_inline on
 
@@ -226,8 +191,6 @@ void *Commentary_FindTeamPitcher(void *arg0, u8 *arg1);
 
 #pragma dont_inline on
 
-extern u32 fn_1_188FA8(u32, u32);
-s32 fn_1_188FE8(u32 arg0, u32 arg1);
 
 extern f32 Commentary_GetFielderToLanding(void *, u8);
 #pragma fp_contract off
@@ -236,11 +199,7 @@ extern f32 Commentary_GetFielderToLanding(void *, u8);
 
 #pragma fp_contract reset
 
-extern f32 fn_1_1893DC(void *, f32, f32, f32, f32);
 
-int fn_1_18986C(void);
-int fn_1_1898AC(void);
-u32 fn_1_1898EC(void);
 
 #pragma dont_inline on
 
@@ -250,17 +209,11 @@ u32 fn_1_1898EC(void);
 
 #pragma dont_inline on
 
-s32 fn_1_18A038(void);
 
-extern void *Commentary_GetChaserNumber();
 
 #pragma dont_inline reset
-extern u32 fn_1_18A1D0(void*, int);
 
-u32 fn_1_18A2FC(int);
 
-extern f32 Math_GetAbsoluteFloat(f32);
-u16 fn_1_18AA28(void);
 
 extern f32 Commentary_CalcAngle(s32, f32, f32);
 
@@ -272,21 +225,12 @@ extern f32 Commentary_CalcAngle(s32, f32, f32);
 
 /* fn_1_18B9B8 uses the next float at pool offset 0x28. */
 
-int fn_1_18B0E0(void);
-int CommentaryFacts_IsRegularSeasonGame(void *arg0);
-int CommentaryFacts_IsSeasonMode(void *arg0);
-int CommentaryFacts_IsLifeMode(void *arg0);
-u16 CommentaryFacts_GetBatterId(void);
 u16 Life_GetPlayerId(void *arg0);
 #pragma dont_inline on
 
-int fn_1_18B2B4(void);
 
-int fn_1_18B2EC(void);
 
-int fn_1_18B324(void);
 
-extern s32 fn_1_18B118(void);
 
 #pragma dont_inline reset
 
@@ -296,21 +240,14 @@ extern s32 fn_1_18B118(void);
 
 s32 Ability_GetLetter(s32, u16);
 
-int fn_1_18CACC(u32 arg0);
 
 extern void *gField;
-s32 fn_1_18CE6C(void);
 
-s32 fn_1_18CEE0(void);
 
-s32 fn_1_18CF54(void);
 
-extern u32 fn_1_18AF44(void);
 extern u8 Commentary_IsPerfectGameOn(void);
-extern u32 fn_1_18A534(void);
 extern u8 Commentary_IsShutoutNearlyDone();
 extern u8 fn_1_2B90E0(s32);
-extern s32 fn_1_194868();
 
 extern u8 Commentary_IsNoHitterOn(void);
 
@@ -319,7 +256,6 @@ extern s16 Commentary_GetFieldingLead();
 #pragma use_lmw_stmw on
 
 #pragma pop
-extern u32 fn_1_18A6AC(int);
 
 #pragma optimize_for_size off
 
@@ -333,24 +269,11 @@ extern u32 fn_1_18A6AC(int);
 
 #pragma optimize_for_size reset
 extern u32 Match_GetBattingPlayer(void);
-extern u32 Commentary_GetPlateAppearanceCount(u32);
-extern u32 fn_1_188FA8(u32, u32);
-extern u32 fn_1_18DF90(u32, u32);
 
 #pragma optimize_for_size reset
 
 s32 Commentary_IsPlayerAgainstCpu(void);
 s32 CommentaryFacts_GetTeamVoice(void *, s32);
-int CommentaryFacts_IsLeagueMode(void *arg0);
-extern s32 fn_1_1915C8(void);
-extern s32 fn_1_19180C(void);
-extern u32 fn_1_1919C0(void);
-extern s32 fn_1_191A90(void);
-extern s32 fn_1_191D00(void);
-extern f32 fn_1_191D80(void);
-extern f32 fn_1_191D94(void);
-extern u8 fn_1_191DD0(void);
-extern u32 fn_1_19263C(u32 arg0);
 extern s32 Commentary_IsOnlyStarterWithoutHit(void *arg0);
 extern s32 Commentary_IsOnlyBatterWithoutHit(void *arg0);
 extern s32 Commentary_GetFullCountRunners(void);
@@ -378,19 +301,11 @@ extern s32 Commentary_IsPlayerAgainstCpu(void);
 
 extern s32 fn_1_186570();
 
-u32 fn_1_191A7C(void);
 
 extern u8 *gAtBat;
 
-u16 fn_1_194718(void);
 f32 Commentary_GetLandingAngle(s32);
-u8 fn_1_194728(void);
-s16 fn_1_194748(void);
-u32 fn_1_1947B4(void);
-u8 fn_1_1947C4(s32);
-s32 fn_1_1948DC();
 u32 Commentary_GetPreviousBatterResult(void);
-int fn_1_1949B0(void);
 u32 Commentary_GetOutfieldHitZone(void *);
 u8 Commentary_GetTeamInningRuns(void *, s32, s32);
 s32 Commentary_CountHitsInRow(void);
@@ -401,11 +316,8 @@ s32 Commentary_CountHomeRunsToLeft(void *);
 s32 Commentary_CountHomeRunsToRight(void *);
 s32 Commentary_CountBatterHomeRunsInRow(void);
 u8 Commentary_CountHomeRunsInRow(void);
-u8 fn_1_194A80(void);
-u8 fn_1_194A90(void);
 u32 Commentary_GetPitchNameCode(void *, u8);
 u16 CommentaryFacts_GetAtBats(void *, u16);
-int fn_1_194BDC(void);
 u8 Commentary_GetBatterLastRunCode(void *);
 u16 Commentary_GetSwitchHitterChange(void *);
 u32 Commentary_GetHomeRunHittersCode(void *);
@@ -420,7 +332,6 @@ u32 Commentary_GetPitcherHitBatters(void *);
 
 #pragma fp_contract reset
 
-void* Commentary_GetLosingTeam(void);
 
 #define R(a, b) fn_1_1952FC(self, a, b)
 #define S(a, b) fn_1_195368(self, a, b)
@@ -432,11 +343,7 @@ void* Commentary_GetLosingTeam(void);
 
 s32 Commentary_IsStartingBatter(void *arg0, s32 arg1);
 
-s32 fn_1_195884(u32 arg0);
-u32 fn_1_1958EC(u32 arg0);
 
-int CommentaryFacts_IsRegularSeasonGame(void *);
-s32 fn_1_1956C4(void *arg0);
 
 f32 Commentary_GetSignedLandingDistance(void *arg0, u8 arg1) {
     f32 d, c, b, a;
@@ -474,9 +381,6 @@ f32 Math_Atan2(f32 arg0, f32 arg1) {
     return atan2(arg0);
 }
 
-extern f32 Commentary_GetLandingX(void);
-extern f32 fn_1_18AC10(void);
-extern f32 fn_1_189A8C(int);
 extern u8 fn_1_2B8E28(void);
 f32 Commentary_GetLandingAngle(s32 arg0) {
     f32 a = fn_1_18AC10();
@@ -565,7 +469,6 @@ s32 Commentary_FindListEnd(void *arg0, u32 *arg1, u32 *arg2) {
     return r;
 }
 #pragma use_lmw_stmw on
-extern u32 Rand_StepMatchSeed(void);
 void *Commentary_PickPhraseOfList(void *self, void *arg1) {
     u32 *list = (u32 *)arg1;
     u32 r = 0;
@@ -889,8 +792,6 @@ int Commentary_IsPitchNearTopSpeed(u8 *self, int x) {
     return ret;
 }
 
-extern int CommentaryFacts_GetPitcherHitBatters(void *, void *);
-extern int CommentaryFacts_GetMonth(void *);
 u32 Commentary_GetPitcherHitBatters(void *arg0) {
     u16 c;
     u8 n;
@@ -1139,8 +1040,6 @@ u32 Commentary_GetEntryInningAt(void *arg0, s32 arg1) {
     return ret;
 }
 
-extern s32 Commentary_GetRunner(void *arg0);
-extern s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2);
 extern s32 CommentaryFacts_GetTeamVoice(void *arg0, s32 arg1);
 extern s32 Commentary_GetPhraseOfList(void *arg0, u32 *arg1, s32 arg2);
 s32 Commentary_GetRunnerName(void *arg0, void *arg1, s32 arg2) {
@@ -1186,7 +1085,6 @@ void Commentary_CopyTeamName(u8 *arg0, u32 arg1) {
 }
 #pragma function_align reset
 
-extern s32 fn_1_18B118(void);
 extern u8 *Commentary_GetEntry(void *, s32);
 u16 Commentary_GetPreviousResult(void *arg0, s8 arg1) {
     u32 n;
@@ -1236,7 +1134,6 @@ s32 Commentary_WasPreviousHomeRun(void *arg0, s8 arg1) {
     return 0;
 }
 
-extern s32 Commentary_GetBatterSlot(void);
 s32 Commentary_GetNotedDistance(u8 *arg0, s8 arg1, u8 arg2);
 s32 Commentary_WasPreviousLongHomeRun(void *arg0) {
     if (Commentary_WasPreviousHomeRun(arg0, 1) != 0) {
@@ -1302,7 +1199,6 @@ u32 Commentary_GetPitchNameCode(void * self_, u8 x_) {
 #pragma ppc_iro_level reset
 
 extern char *Player_GetOwnPitchName(char *);
-extern f32 fn_1_189AF0(int);
 extern f32 Commentary_GetFielderHeight(int);
 s32 Commentary_GetOwnPitchName(void) {
     s32 var_r31 = 0;
@@ -1401,7 +1297,6 @@ s32 Commentary_GetPreviousBatter(s32 arg0, u8 *arg1, s32 arg2) {
     return *(s32 *)(arg1 + e[8] * 0x2c + 0x104);
 }
 
-extern int CommentaryFacts_IsSeasonMode(void *arg0);
 extern u8 Player_GetSeasonRunsBattedIn(u16 arg0);
 u8 Commentary_CountHundredRunsIn(u8 *arg0, u8 *arg1) {
     u8 *p;
@@ -1490,7 +1385,6 @@ u32 Commentary_GetOutfieldHitZone(void *self_) {
     return result;
 }
 
-extern int CommentaryFacts_IsRegularSeasonGame(void *);
 s32 Commentary_HasHitWallOnFly(void) {
     return ((u8 *)gField)[0x271] != 0;
 }
@@ -1776,7 +1670,6 @@ s32 Commentary_IsPitcherPinchRunner(void) {
     return ret;
 }
 
-extern void *fn_1_1923E8(void *);
 void Commentary_NotePitcher(u8 *arg0, s32 arg1, u8 arg2) {
     *(arg0 + arg1 + 0x17C) = arg2;
 }
@@ -2285,10 +2178,8 @@ int Commentary_IsSeesawMatch(int arg0, int count) {
 }
 #pragma use_lmw_stmw reset
 
-void* Commentary_GetVisitorTeam(void);
 void Commentary_GetVisitorInningRuns(int arg0) { fn_1_18A1D0(Commentary_GetVisitorTeam(), arg0); }
 
-void* Commentary_GetHomeTeam(void);
 void Commentary_GetHomeInningRuns(int arg0) { fn_1_18A1D0(Commentary_GetHomeTeam(), arg0); }
 
 s32 Commentary_IsTeamCatchingUp(void *arg0) {

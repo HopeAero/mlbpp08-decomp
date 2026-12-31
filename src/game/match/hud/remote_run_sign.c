@@ -5,6 +5,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/system/mode_loader.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -31,7 +34,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *FileData_LoadPalette(s32, u32);
 extern u8 *gGameState;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -93,11 +95,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, u32);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -343,7 +340,6 @@ extern u8 *gField;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -429,7 +425,6 @@ extern u8 *gField;
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma use_lmw_stmw on
 
@@ -512,7 +507,6 @@ typedef struct { u8 p0[0x38]; f32 t[2]; EB4204 a[2]; EB4204 b[2]; u8 p1[0x7C0 - 
 extern "C" u8 *gRemoteShake;
 extern "C" void Picture_SetPalettes(void *, void *);
 extern "C" void Picture_LoadPalettes(void *, s32, s32);
-extern "C" s32 Rand_Range(s32);
 /* Shows the sign of each player with the Remote at the start of a play, and makes it tremble while he shakes it. */
 extern "C" void RemoteRunSign_Update(u8 *self)
 {

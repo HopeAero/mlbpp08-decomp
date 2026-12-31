@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/gfx/gfx.h"
+#include "engine/system/tex_set.h"
 
 const f32 lbl_8031BDE8 = -10.0f;
 #include "unk8003E330.h"
@@ -121,7 +124,6 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-void Gfx_WaitDrawDone(s32);
 
 u32 VIGetRetraceCount(void);
 
@@ -246,7 +248,6 @@ extern "C" void *Gfx_Destroy(void *arg0, s32 arg1);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void Gfx_OnBreakPoint(void);
 
 s32 Gfx_LayoutToScreenX(s32 arg0) {
     f32 scale = 512.0f / (f32)Layout_GetWidth();
@@ -502,7 +503,6 @@ typedef struct {
     u8 cacheValid;
 } Renderer_800443E0;
 extern Vec4_800443E0 lbl_802B59B0;
-s32 TexSet_Init(void *, s32);
 LightIds_800443E0 lbl_8031A1E8 = { { 1, 2 } };
 
 static inline void GfxPackColor_800443E0(GXColor_800443E0 *out, f32 *color) {
@@ -701,7 +701,6 @@ s32 Gfx_Init(GfxState *gfx) {
     f32 Camera_GetOrthoHeight(void);
     s32 GXInit(void *, s32);
     void Gfx_PickRenderMode(void *);
-    void Gfx_InitDisplayCopy(void *);
     int Gfx_InitFifo(u8 *);
     void Gfx_OnDrawSync(s32);
     void Gfx_OnPostRetrace(s32);
@@ -3693,7 +3692,6 @@ M2C_UNK Gfx_RedrawScreenCopy(GfxState *p) {
     void GXPixModeSync(void);
     void GXSetScissor(s32, s32, s32, s32);
     void TexSet_InvalidateAll_80053914();
-    void TexSet_Reset(void *);
     void TexSet_LoadImage(void *, void *, s32);
     void Gfx_DrawTexelRect(void *, f32 *, f32 *, f32 *, s32, f32);
     f32 pos[4] __attribute__((aligned(16)));

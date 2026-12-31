@@ -3,6 +3,11 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_144370[];
@@ -175,10 +180,8 @@ extern "C" s32 Match_GetPlayerRunsBattedIn(void *, u8);
 extern "C" s32 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u8 *Match_GetRowBattingRecord(void *, u8);
 extern "C" void NumberText_SetEra(void *, s32, s32);
-extern "C" void NumberText_SetAverage(void *, s32, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" u16 *Text_GetPlateResultWord(u8);
-extern "C" s32 Font_GetLetterWidth(s32, s32);
 static inline void SetA5153EC(void *o, s32 v) {
     NumberText_SetEra(o, (u16)v, 0);
 }
@@ -301,12 +304,9 @@ extern f32 lbl_1_bss_1E760[];
 extern u32 lbl_1_rodata_14CE8;
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern void *SurfBuilder_Create(s32);
-extern void *Picture_AddEmpty(void *);
 extern void *PlayerPlate_New(void *, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *Label_Add(void *, s32, u16);
 #pragma cplusplus on
@@ -338,7 +338,6 @@ extern "C" void QuickPauseDetail_Build(u8 *arg0) {
 #pragma cplusplus reset
 
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

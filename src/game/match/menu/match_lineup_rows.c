@@ -5,6 +5,14 @@
 #include "engine/system/engine.h"
 #include "game/match/menu/match_lineup_rows.h"
 #include "game/match/menu/match_sub_menu.h"
+#include "engine/gfx/random.h"
+#include "game/anim/menu_pitcher_anim.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/mii/mii_team.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/model_files.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
 
 #pragma cplusplus on
 class Cls25AF94 {
@@ -36,7 +44,6 @@ extern void MenuPitcherAnim_Create(void *);
 extern void MenuBatterModel_Init(void *, s32);
 extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void Model_SetFieldRole(void *, s32);
-extern void MenuPitcherAnim_SetModel(void *, void *);
 extern void Anim_SetMoverMirrored(void *, s32);
 extern void MenuBall_Init(void *, s32, s32);
 extern void MenuBall_SetShadowHeight(void *, f32);
@@ -56,7 +63,6 @@ public:
     Unk25B084Src *unk2628;
 };
 extern "C" void fn_1_25B158(void *, s32);
-extern "C" void MenuPitcherAnim_SetForm(void *, s32, s32);
 extern "C" void MenuPitcherAnim_StartThrowing(void *);
 
 #pragma cplusplus on
@@ -138,11 +144,7 @@ extern "C" void fn_1_25B158(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 extern void MenuPitcherAnim_Update();
-extern void MenuPitcherAnim_IsThrowingOver();
-extern void MenuPitcherAnim_IsReleaseFrame();
 extern void MenuPitcherAnim_IsFormReady();
-extern void Look_GetTeamUniform();
-extern void Look_GetFaceModel();
 extern void Look_DressForMatch();
 extern void Look_GetGloveModel();
 extern void MenuBall_Move();
@@ -154,13 +156,10 @@ extern void Model_SetAccessory2();
 extern void Model_DressPlayer();
 extern void MenuBatterModel_SetSide();
 extern void Anim_SetFrame();
-extern void ModelFiles_Get();
 extern void ModelFiles_LoadCrewFace();
-extern void ModelFiles_IsCrewFaceReady();
 extern void ModelFiles_LoadCrewUniform();
 extern void ModelFiles_IsCrewUniformReady();
 extern void PitchingForm_GetKind();
-extern void Random_GetFloat();
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus  on
@@ -308,16 +307,8 @@ extern void MenuBatterModel_SetShadowDirection(void);
 extern void MenuBatterModel_SetShadowHeight(void);
 extern void MenuBatterModel_SetShadowVisible(void);
 extern void MenuBatterModel_SetVisible(void);
-extern void Model_GetShadowHeight(void);
-extern void Model_IsShadowShown(void);
 extern void Model_IsVisible(void);
 extern void Model_Refresh(void);
-extern void Model_ShowShadow(void);
-extern void Screen_AttachNodeAt(void);
-extern void fn_1_114574(void);
-extern void fn_1_114578(void);
-extern void fn_1_11457C(void);
-extern void fn_1_DD6A4(void);
 extern void Node_Update(void);
 void *lbl_1_data_650F0[24] = {
     0, 0, (void *)BullpenPitcherModel_Destroy, (void *)Node_QueryType, (void *)MenuBatterModel_SetVisible,

@@ -10,6 +10,17 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/edit/stats_edit_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/data_menu.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 /* Screen object of this file (0xB1D0 bytes, vtable lbl_1_data_73B34). */
 typedef struct Screen2DA73C {
@@ -98,11 +109,6 @@ const s32 lbl_1_rodata_254A8[5] = { 0x2F, 0x30, 0x31, 0x32, 0x33 };
 /* Textures of the text panel, loaded for both the shown values and the edited ones. */
 extern s32 lbl_1_data_73AC8[19] ;
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void MenuScreen_Init(void *);
-void fn_1_E4D1C(void *);
-void MenuScreen_Build(void *);
 void StatsEditMenu_BuildParts(void *);
 s32 MenuSavePort_New(void *, s32);
 void Screen_SetState(void *, s32);
@@ -125,7 +131,6 @@ void *StatsEditMenu_New(void *arg0) {
 
 extern void *lbl_1_data_73B34[];
 extern u8 lbl_1_bss_F97C[228];
-void *MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, u32, u32);
 void **MyDataSession_Get(void);
 u16 Player_GetRunsBattedIn(void *);
@@ -207,7 +212,6 @@ void *StatsEditMenu_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, u32, u32);
-extern "C" void *MenuScreen_Destroy(void *, s32);
 extern "C" void *StatsEditMenu_Destroy(Screen2DA73C *self, s32 flag) {
     if (self != 0) {
         self->vtbl = ((u8 *)lbl_1_data_73B34);
@@ -285,7 +289,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 void StatsEditMenu_AcceptButton(void *);
 void StatsEditMenu_CancelButton(void *);
-void *DataMenu_GetText(s32);
 void HelpBox_SetText(void *, void *);
 #pragma fp_contract off
 void StatsEditMenu_UpdateButtons(void *arg0) {
@@ -326,29 +329,12 @@ extern "C" void StatsEditMenu_EditAverage(void *);
 extern "C" void StatsEditMenu_EditHomeRuns(void *);
 extern "C" void StatsEditMenu_EditRunsBattedIn(void *);
 extern "C" void StatsEditMenu_EditEarnedRunAverage(void *);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
@@ -364,14 +350,8 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
 extern "C" void StatsEditMenu_Refresh(u8 *arg0);
 extern "C" void StatsEditMenu_StartLeave(u8 *arg0);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 s32 lbl_1_data_73AC8[19] = {
     0x4000064c, 0x40000694, 0x40000724, 0x400006dc, 0x4000079c, 0x400007e4, 0x4000082c, 0x400008a0, 0x400008e8,
     0x40000930, 0x400009a4, 0x400009ec, 0x40000a7c, 0x40000ac4, 0x40000a34, 0x400118ac, 0x40011984, 0x4001193c,
@@ -931,7 +911,6 @@ extern "C" void StatsEditMenu_UpdateButtonCovers(void *arg0) {
 }
 
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 extern "C" void NumberText_SetDecimal(void *, s16, s16, s32, s32, s32);
 extern "C" void StatsEditMenu_ShowStats(void *arg0) {
     Screen2DA73C *self = (Screen2DA73C *)arg0;
@@ -968,10 +947,7 @@ extern "C" void StatsEditMenu_ShowStats(void *arg0) {
 
 void Player_SetRunsBattedIn(void *, u16);
 void Player_SetHomeRuns(void *, u16);
-void Player_SetBattingAverage(void *, u16);
 u8 Player_GetMainPosition(void *);
-void Player_SetEarnedRunAverage(void *, u16);
-void NumberText_SetColor(void *, s32);
 void Node_SetColor(void *, void *);
 #pragma cplusplus on
 extern "C" void StatsEditMenu_Refresh(u8 *arg0) {
@@ -1000,16 +976,9 @@ struct Sprite_2DCA04 {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void setSize(f32 width, f32 height); /* 0x3C */
 };
-extern "C" void fn_1_E5030(void *, s32, s32);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_ResetColor(void *);
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" s32 PlayerCard_CreateIn(void *, void *, s32, s32, s32);
@@ -1017,7 +986,6 @@ extern "C" void PlayerCard_SetPos(s32, f32, f32);
 extern "C" void *PlayerCard_GetNode(s32);
 extern "C" void PlayerCard_SetPlayer(s32, void *);
 extern "C" void *StretchFrame_New(void *, s32);
-extern "C" void StretchFrame_SetSize(void *, f32, f32);
 extern "C" void *HelpBox_New(void *, s32, s32);
 extern "C" void HelpBox_SetLines(void *, s32);
 #pragma fp_contract off
@@ -1334,7 +1302,6 @@ __declspec(section ".rodata") static Averages2DDB64 s_averages_2DDB64 = { {
 #pragma fp_contract off
 /* Makes up last season's batting numbers from the player's abilities. */
 void StatsEditMenu_MakeBattingStats(void *arg0) {
-    extern u8 Player_GetContact(void *);
     extern u8 Player_GetPower(void *);
     extern s32 Ability_GetLetter(s32, u8);
     extern s32 rand(void);
@@ -1421,7 +1388,6 @@ void StatsEditMenu_MakeBattingStats(void *arg0) {
 /* Makes up last season's earned run average from the pitcher's abilities. */
 void StatsEditMenu_MakeEarnedRunAverage(void *arg0) {
     extern u8 Player_GetPitchSpeed(void *);
-    extern u8 Player_GetControl(void *);
     extern u8 Player_GetPitchLevel(void *, u8);
     extern s32 Ability_GetLetter(s32, u8);
     extern s32 rand(void);
@@ -1476,7 +1442,6 @@ void StatsEditMenu_MakeEarnedRunAverage(void *arg0) {
 /* Share of the good pitching abilities the player has, from 0 to 100. */
 f32 StatsEditMenu_RateGoodTraits(void *arg0) {
     extern s8 Player_HasQuickTempoTrait(void *);
-    extern s8 Player_GetAfterHitTrait(void *);
     extern s8 Player_GetPinchPitchingTrait(void *);
     extern s8 Player_GetLuckTrait(void *);
     extern s8 Player_GetHeavyBallTrait(void *);
@@ -1486,7 +1451,6 @@ f32 StatsEditMenu_RateGoodTraits(void *arg0) {
     extern s8 Player_GetConsistencyTrait(void *);
     extern s8 Player_GetVersusLeftyBatterTrait(void *);
     extern s8 Player_HasIntimidatingPitcherTrait(void *);
-    extern s8 Player_HasBattlerTrait(void *);
     extern s8 Player_HasGyroballTrait(void *);
     extern s8 Player_HasStrongFinisherTrait(void *);
     extern s8 Player_GetSafePitchTrait(void *);
@@ -1566,14 +1530,12 @@ f32 StatsEditMenu_RateGoodTraits(void *arg0) {
 }
 /* Share of the bad pitching abilities the player has, from 0 to 100. */
 f32 StatsEditMenu_RateBadTraits(void *arg0) {
-    extern s8 Player_GetAfterHitTrait(void *);
     extern s8 Player_GetPinchPitchingTrait(void *);
     extern s8 Player_HasPoorSetPositionTrait(void *);
     extern s8 Player_HasPoorCloserTrait(void *);
     extern s8 Player_GetHeavyBallTrait(void *);
     extern s8 Player_GetLuckTrait(void *);
     extern s8 Player_GetRecoveryTrait(void *);
-    extern s8 Player_HasShortTemperTrait(void *);
     extern s8 Player_HasWildTrait(void *);
     extern s8 Player_GetConsistencyTrait(void *);
     extern s8 Player_GetVersusLeftyBatterTrait(void *);

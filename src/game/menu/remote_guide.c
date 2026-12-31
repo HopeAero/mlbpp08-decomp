@@ -9,6 +9,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -38,7 +42,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
 extern "C" int Screen_SetState(void *, s32);
-extern "C" void MenuScreen_Init(void *);
 #pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
@@ -51,8 +54,6 @@ public:
     virtual ~Del28276C();
 };
 #pragma cplusplus reset
-extern void MenuScreen_Build(void *);
-extern void *Scene_GetManager(void);
 extern u8 *gGameState;
 #pragma cplusplus on
 extern "C" {
@@ -65,12 +66,8 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void fn_1_E4D1C(void *);
-extern void MenuScreen_Destroy(void *, int);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 
-extern void MenuScreen_Create(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -249,12 +246,9 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Scene_SetFiles(void *, void *, s32);
 
 void Screen_UpdateLeave(void);
 
-extern s32 SlideGroup_IsOver(void *);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 static s32 panelIds298F54[] = {
     0x400BADF4, 0x400BADF8
 };
@@ -342,7 +336,6 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void MenuScreen_Init(void *);
 extern void SlideGroup_Create(void *);
 extern void *lbl_1_data_6F468[];
 void *RemoteGuide_Create(void *arg0, int arg1);
@@ -394,7 +387,6 @@ void *RemoteGuide_Create(void *arg0, int arg1) {
 #pragma cplusplus on
 /* Removes the screen that explains the Wii Remote. */
 extern "C" void *RemoteGuide_Destroy(void *arg0, int arg1) {
-    extern void SlideGroup_Destroy(void *, int);
     extern void __destroy_arr(void *, void *, s32, s32);
     s32 off;
     s32 i;
@@ -557,8 +549,6 @@ void RemoteGuide_BuildPages(void *s) {
 #pragma inline_depth(smart)
 
 extern void SlideGroup_ShowAll(void *);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_AddFullScreen(void *, void *);
 /* Clears the movement of the pages before a new one. */
 void RemoteGuide_ResetSlide(char *arg0) {
     SlideGroup_ShowAll(arg0 + 0x2D54);
@@ -574,30 +564,13 @@ extern "C" void RemoteGuide_StartSlide(char *arg0, s32 arg1, VDelObj *arg2, s32 
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_Refresh(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -613,12 +586,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern u32 lbl_1_data_6F428[6];
 extern u32 lbl_1_data_6F440[8];
 const s32 lbl_1_rodata_23CD8[2] = { 3502, 0 };

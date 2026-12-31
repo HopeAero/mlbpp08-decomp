@@ -6,6 +6,13 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_ranking.h"
+#include "game/save/save_block.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/label_and_slides.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 typedef struct S578Pt { s32 a, b; } S578Pt;
@@ -18,7 +25,6 @@ struct V575F18 { virtual void v0(); virtual void v1(); virtual void v2(); virtua
 #pragma cplusplus reset
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *IconHolder_Access(void *);
 extern void ButtonPicture_SetButton(void *, void *, void *);
 extern void PageArrows_InitCount(void *, s32);
 extern const u32 lbl_1_rodata_3A598[][2];
@@ -26,7 +32,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
 struct VObj575 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
-void* LeaderSnapshot_Get(void);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 Match_IsLeagueMode(void);
@@ -108,7 +113,6 @@ void LeaderSnapshot_Load(u8 *self) {
 }
 
 extern u32 LeaderSnapshot_GetCategorySortKey(void *, s32);
-extern void LeaderSnapshot_SortCategory(void *, s32);
 extern void LeaderSnapshot_StoreTopFive(void *, s32, s32);
 /* Fills the top-player results for all ten tracked statistics. */
 void LeaderSnapshot_FillCategories(u8 *self) {
@@ -141,11 +145,8 @@ void LeaderSnapshot_SortCategory(void *self, s32 arg1) {
     }
 }
 
-extern void PlayerRanking_SortByStat(void *, s32, s32, s32);
 extern s32 LeaderSnapshot_FindCategoryIndex();
-extern void PageArrows_Create(void *);
 extern void *lbl_1_data_14ADA8[];
-extern void IconHolder_Clear(void *);
 extern void IconHolder_Destroy(void *);
 /* Orders one source player list by a statistic. */
 void LeaderSnapshot_SortSourceList(void *self, void *arg1, s32 arg2) {
@@ -266,9 +267,6 @@ void LeaderSnapshot_StoreTopFive(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-extern void *PlayerRanking_Create();
-extern void PlayerRanking_FillFromLeague(void *, s32);
-extern void PlayerRanking_FillFromLeagueModeTeams(void *);
 #pragma cplusplus on
 class V575C38 { public: virtual void vf8(); virtual void vfc(); virtual ~V575C38(); };
 #pragma cplusplus reset
@@ -385,7 +383,6 @@ void *SeasonHelpArrows_Create(void *arg0) {
 }
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void PageArrows_Destroy(void *, s32);
 /* Releases the pair of navigation button icons. */
 void *SeasonHelpArrows_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -413,21 +410,10 @@ extern "C" void *SeasonHelpArrows_New(void *arg0) {
     return p;
 }
 
-extern "C" void PageArrows_Build(void *);
-extern "C" void *ButtonPicture_New(void *);
 extern "C" void IconHolder_Set(void *, void *);
-extern "C" u32 Input_GetControllerType(s32);
-extern "C" s32 Input_IsWiiRemote(s32);
-extern "C" void PageArrows_SetIconX(void *, s32, s32);
 extern "C" const s32 lbl_1_rodata_3A5A8[];
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void SeasonHelpArrows_PlayTabSound(void);
-extern "C" void *SeasonHelpArrows_SyncIconVisibility(void *arg0);
-extern "C" void SeasonHelp_SetControllerButton(void *arg0);
 extern "C" void PageArrows_MoveLeft(void);
 extern "C" void PageArrows_MoveRight(void);
-extern "C" void PageArrows_SetIndex(void);
-extern "C" void SeasonHelpArrows_InitCount(void *arg0, s32 arg1);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 const Tbl3A570 lbl_1_rodata_3A570 = { { 35, 49, 33, 6, 15, 7, 14, 28, 11, 3 } };

@@ -1,6 +1,18 @@
 /* Functions from 0x8005E4C4 to 0x8005F370. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/anim/motion.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/home_menu.h"
+#include "engine/math/skin.h"
+#include "engine/model/loading_sign.h"
+#include "engine/model/shape.h"
+#include "engine/model/skin_model.h"
+#include "engine/sound/sound_director.h"
+#include "engine/sound/sound_load.h"
+#include "engine/system/exit.h"
+#include "engine/system/frame_heap.h"
+#include "engine/system/sound.h"
 
 
 typedef s32 (*StateFunc8005E934)(s32, s32);
@@ -11,7 +23,6 @@ extern StateTable8005E934 gMainStates;
 extern StateFunc8005E934 gMainState;
 extern s32 gRootTask;
 extern s32 Engine_GetRootNode(void);
-extern void *LoadingSign_Create(void *, s32);
 extern void LoadingSign_Start(void *);
 extern s32 gMainDisplay;
 extern s32 lbl_8031AF60;
@@ -32,7 +43,6 @@ extern s32 lbl_8031AF64;
 extern s32 lbl_8031AF78;
 extern s32 lbl_8031A230;
 extern s32 lbl_8031A234;
-void *DiscErrorScreen_Create(void *);
 void DiscErrorScreen_Init(s32);
 void Exit_SetResetIgnored(s32);
 s32 BootScreenTask_New(s32);
@@ -326,7 +336,6 @@ s32 MainState_Run(s32 arg0, s32 arg1) {
     void FileLoader_Update(void);
     void HomeMenu_Update(s32);
     void HomeMenu_UpdateBlocked(s32);
-    s32 HomeMenu_IsOpen(void);
     void Task_Update(s32);
     void Task_Kill(s32);
     void Task_Pause(s32);
@@ -411,28 +420,14 @@ extern "C" {
 void *OSGetCurrentThread(void);
 s32 OSSetThreadPriority(void *thread, s32 priority);
 void OSPanic(const char *file, int line, const char *msg, ...);
-void Engine_CreateManagers(void);
 void PadManager_Init(void *arg0);
 s32 FileLoader_Init(void *arg0, s32 arg1);
 s32 Gfx_Init(void *arg0, s32 arg1);
 void fn_80044A20(void *arg0, const f32 *arg1);
 void fn_80044A34(void *arg0, const f32 *arg1);
-void DiscCheck_Start(void);
-void Sound_Init(void);
-void SoundFile_FindAll(void);
-void fn_800618FC(void);
-void DrawList_Init(s32 arg0, s32 arg1);
-void FrameHeap_Create(s32 arg0);
 void *HomeMenu_Create(void *self);
-void *HomeMenu_Destroy(void *self, s32 mode);
 void *Task_Init(void *self);
 void *Display_Init(void *self);
-void DeferredFree_Init(s32 arg0);
-void Engine_InitManagers(void);
-void MotionCache_InitAll(void);
-void Skin_Get(void);
-void Exit_SetLoopWaiting(void);
-s32 Exit_IsExiting(void);
 void fn_80040B8C(void *arg0);
 extern s32 lbl_8031BA78;
 extern char lbl_801688F8[];

@@ -3,6 +3,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/menu/controller_notice.h"
+#include "game/roster/player_pack.h"
 /* Packs this screen loads (0 ends the list). */
 const u32 packs_2A1114[12] = { 0x1f, 0x647, 0x495, 0x69b, 0x689, 0x134, 0x687, 0xbdd, 0x219, 0x29f, 0x7bf, 0x0 };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -347,10 +349,7 @@ static inline Del28276C **cell2B00(s32 screen, s32 rowOff, s32 columnOff) {
 #pragma pop
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void fn_1_2B457C(void *, s32);
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
@@ -372,8 +371,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-extern "C" void *ControllerNotice_Create(void *, s32, s32, s32, s32, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
@@ -381,7 +378,6 @@ extern "C" void *ControllerNotice_Create(void *, s32, s32, s32, s32, s32);
 
 void *ControllerNotice_Create(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern u8 lbl_1_data_72548[];
-    extern void fn_1_2B457C(void *, s32);
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *ControllerNoticePart_Create(void *);
     extern void *ControllerNoticePart_Destroy(void *, s32);

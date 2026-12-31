@@ -7,13 +7,25 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/team_mark_picture.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/arrange/team_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/team_logo.h"
+#include "game/ui/team_wordmark.h"
 
 extern s32 Arrange_GetHelpText(s32);
 extern void HelpBox_SetText(void *, s32);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
 #pragma cplusplus on
 class V4C48C {
 public:
@@ -36,7 +48,6 @@ public:
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual s32 v44(s32, s32);
 };
 #pragma cplusplus reset
-extern void *NameText_Create(void *, s32);
 extern void *lbl_1_data_4B18[];
 #pragma cplusplus on
 
@@ -48,7 +59,6 @@ extern "C" {
 #pragma optimization_level reset
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 extern u8 *Arrange_GetEditedSlot(void);
 extern void *memcpy(void *, const void *, u32);
 
@@ -74,9 +84,7 @@ extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 
 extern s32 Pane_SetPos();
 
-extern void TeamLogo_SetKind(void *, s32);
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 #pragma opt_common_subs off
@@ -88,7 +96,6 @@ extern void NumberText_SetAlign(void *, s32);
 #pragma dont_inline reset
 
 void NumberText_SetValue(void *, void *, s32, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
 
 #pragma opt_common_subs off
 
@@ -113,7 +120,6 @@ extern void ListCursor_InitLine(void *, s32, s32, s32);
 void TeamPanel_SetName(void *, void *);
 void TeamPanel_SetInitial(void *, s32);
 void TeamPanel_SetInitialColor(void *, s32);
-void TeamPanel_SetCity(void *, s32);
 void TeamNameMenu_SetOnKeyboard(void *, s32);
 
 #pragma cplusplus on
@@ -127,7 +133,6 @@ extern "C" void TeamNameMenu_DeleteLetter(void *);
 extern "C" {
 void (TeamNameMenu_DeleteLetter)(void *arg0);
 void (TeamNameMenu_SetOnKeyboard)(void *arg0, s32 arg1);
-s32 ListCursor_GetIndex(void *);
 void TeamPanel_SetName(void *, void *);
 
 }
@@ -150,8 +155,6 @@ void TeamPanel_SetName(void *, void *);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V4B1F0 __attribute__((aligned(16)));
 extern "C" {
-void Screen_AddPictureGroup(void *, s32, s32, s32);
-s32 TeamPanel_CreateIn(...);
 void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
@@ -170,11 +173,8 @@ struct D4B934 { virtual ~D4B934(); };
 
 #pragma dont_inline reset
 
-void TeamNameMarkMenu_Build(void *);
 
 extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
-extern s32 TeamNameMarkMenu_IsChanged(void *);
-extern s32 TeamNameMarkMenu_HasLogoText(void *);
 
 extern void Node_SetVisible(void *);
 
@@ -188,12 +188,9 @@ extern s32 lbl_1_data_4A24[];
 #pragma cplusplus on
 extern "C" {
 void *Screen_GetLayer(void *, s32);
-void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
-s32 fn_1_26080(s32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
 u8 *Arrange_GetEditedSlot(void);
-void fn_1_4C488(void *, s32);
 void TeamNameMarkMenu_BuildPanels(void *);
 void TeamNameMarkMenu_BuildRows(void *);
 void TeamNameMarkMenu_BuildHelp(void *);
@@ -286,8 +283,6 @@ extern "C" void TeamNameMarkMenu_BuildPanels(void *arg0) {
 #pragma cplusplus reset
 typedef struct { s32 v[8]; } Tbl4C600;
 __declspec(section ".rodata") static Tbl4C600 lbl_1_rodata_33F0 = { { 0x40042B60, 0x40042C18, 0x40042C60, 0x40042CA8, 0x40042CF0, 0x40042D38, 0x40042D80, 0x40042BA8 } };
-extern s32 TeamNameMarkMenu_IsChanged(void *);
-extern s32 TeamNameMarkMenu_HasLogoText(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 class Spr4C600 {
@@ -352,8 +347,6 @@ void TeamNameMarkMenu_DrawHelp(void *arg0, s32 arg1) {
 #pragma legacy_struct_alignment reset
 #pragma dont_inline reset
 
-extern s32 YesNoWindow_IsWaiting(void *);
-extern s32 YesNoWindow_ReadAnswer(void *);
 void TeamNameMarkMenu_Cancel(void *);
 /* Waits for the answer to the question of undoing the changes, and undoes them if it is yes. */
 void TeamNameMarkMenu_WaitAnswer(u8 *arg0) {
@@ -369,28 +362,21 @@ void TeamNameMarkMenu_WaitAnswer(u8 *arg0) {
 
 extern void Arrange_RestoreRecord(s32);
 extern void TeamNameMarkMenu_Refresh(void *);
-s32 TeamNameMarkMenu_IsChanged(void *arg0);
-s32 TeamNameMarkMenu_HasLogoText(void *arg0);
 #pragma cplusplus on
 class VObj4CF14Sub {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
-extern "C" s32 NumberText_SetSpacing(...);
-extern "C" s32 fn_1_26040(s32);
 extern "C" s32 MarkNameLabel_Create(...);
 extern "C" s32 Arrange_GetEditedRecord(...);
 extern "C" s32 TeamFlag_CreateIn(...);
 extern "C" s32 ColorNumberLabel_Create(...);
-extern "C" s32 fn_1_23FD4C(...);
 extern "C" s32 TeamWordmark_CreateIn(...);
-extern "C" s32 TeamPanel_CreateIn(...);
 typedef struct { f32 x, y; } V4C938 __attribute__((aligned(16)));
 extern "C" s32 lbl_1_data_4A18[];
 #define SPR(off) (*(void **)(self + off))
 #define PLACE(off) Pane_SetPosXY(SPR(off), v.x, v.y)
 #define NEW(off, call) SPR(off) = (void *)(call); Pane_SetRoot(SPR(off), 0)
-extern "C" void *TeamMark_CreateIn(void *arg0, s32 arg1);
 #pragma dont_inline on
 /* Builds the panel of Team Name/Mark with the name, city, logo, initial and mark. */
 extern "C" void TeamNameMarkMenu_BuildPreview(u8 *self) {
@@ -463,7 +449,6 @@ extern "C" void TeamNameMarkMenu_Cancel(void *arg0) {
 extern u8 *Arrange_GetEditedSlot(void);
 extern void Math_ClearVec4(f32 *);
 extern void TeamPanel_SetName(void *, void *);
-extern void TeamPanel_SetCity(void *, s32);
 extern void TeamPanel_SetInitial(void *, s32);
 extern void TeamPanel_SetInitialColor(void *, s32);
 extern void TeamWordmark_RefreshArrangeTeam(void *, void *);
@@ -476,7 +461,6 @@ extern void TeamFlag_ShowSlot(void *, void *);
 extern void TeamMark_ShowTeam(u8 *, u8 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void TeamLogo_ShowArrangeTeam(void *, void *);
-extern s32 fn_1_26040(s32);
 extern void MarkNameLabel_ShowTeam(void *, void *);
 typedef struct { f32 x, y; } V4CCEC __attribute__((aligned(16)));
 #pragma dont_inline on
@@ -536,8 +520,6 @@ extern "C" void TeamNameMarkMenu_DrawCursor(void *arg0) {
 extern s32 Arrange_IsRecordChanged(s32);
 extern void TeamNameMarkMenu_Refresh(void *);
 extern void TeamNameMarkMenu_DrawHelp(void *, s32);
-s32 TeamNameMarkMenu_IsChanged(void *arg0);
-s32 TeamNameMarkMenu_HasLogoText(void *arg0);
 /* Tells if something was changed in Team Name/Mark. */
 s32 TeamNameMarkMenu_IsChanged(void *arg0) {
     return Arrange_IsRecordChanged(1);
@@ -548,7 +530,6 @@ s32 TeamNameMarkMenu_HasLogoText(void *arg0) {
     return (Arrange_GetEditedSlot()[0x5D] >> 4) & 1;
 }
 
-extern void NameText_Destroy(void *, int);
 /* Frees the text with the name of a team. */
 void *TeamNameText_Destroy(void *arg0, int arg1) {
     if (arg0) {
@@ -640,53 +621,30 @@ extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void TeamNameMarkMenu_Release(void);
 extern void TeamNameMarkMenu_Init(void);
-extern void Screen_AreFilesReady(void);
 extern void TeamNameMarkMenu_LoadFiles(void);
 extern void Screen_WaitFiles(void);
-extern void Screen_StartBuild(void);
 extern void TeamNameMarkMenu_BuildStep(void);
-extern void Screen_UpdateEnter(void);
 extern void TeamNameMarkMenu_Update(void);
 extern void Screen_UpdateLeave(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_EndSheet(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void Screen_UpdateHide(void);
-extern void fn_1_230DD0(void);
 extern void Screen_UpdateReturn(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void MenuScreen_HideSheet(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_Suspend(void);
 extern void Screen_Resume(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void fn_1_14348(void);
 extern void fn_1_14344(void);
 extern void TeamNameMarkMenu_RefreshStep(void);
-extern void Screen_StartSlideIn(void);
 extern void fn_1_14340(void);
 extern void fn_1_1433C(void);
-extern void Screen_IsEnterOver(void);
 extern void fn_1_17308(void);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
-extern void Screen_StartSlideOut(void);
 extern void fn_1_14330(void);
-extern void Screen_IsLeaveOver(void);
 extern void TeamNameMarkMenu_SelectOption(void);
-extern void Screen_GoBack(void);
-extern void Screen_SetNextScene(void);
 extern void fn_1_14320(void);
 extern void Screen_GoToNextScene(void);
 extern void fn_1_1431C(void);
 extern void fn_1_10CA0(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
 extern void TeamNameMarkMenu_LoadCursor(void);
 void *lbl_1_data_4A30[58] = {
     0, 0, (void *)TeamNameMarkMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void
@@ -709,12 +667,9 @@ void *lbl_1_data_4A30[58] = {
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
 extern void Node_DrawEntry(void);
-extern void Screen_AttachNodeAt(void);
 extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
-extern void Text_Draw(void);
 extern void Picture_GetLocalRect(void);
-extern void fn_1_1B7688(void);
 extern void NameText_Init(void);
 void *lbl_1_data_4B18[20] = {
     0, 0, (void *)TeamNameText_Destroy, (void *)Picture_TryCast, (void *)fn_1_4D364, (void *)Pane_Draw, (void

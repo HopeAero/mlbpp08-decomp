@@ -7,28 +7,37 @@
 #include "engine/2d/pane.h"
 #include "pair.h"
 #include "game/match/hud/pause_stats.h"
+#include "engine/gfx/random.h"
+#include "engine/system/scene.h"
+#include "game/life/life_career_card.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_match_panel.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_talk_stage.h"
+#include "game/life/life_trait_panel.h"
+#include "game/roster/packed_player.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/team_score_list.h"
 extern s32 Season_IsWinter(void *arg0);
 extern u32 Roster_GetSlotPitcherRole(void *p);
 extern s32 StatKind_GetSeasonValue(s32 arg0, void *arg1);
-extern s32 Player_IsFitToPlay(u16 arg0);
-extern s32 Season_GetYearIndex(void);
 extern s32 Season_GetMonth(void *arg0);
-extern s32 PlayerRanking_GetRankedCount(void *);
 extern s32 PlayerRanking_GetPlayer(void *, s32);
 extern void PlayerSearch_FillFromTeam(void *, s32, s32, s32, s32, s32);
 extern void PerformanceScore_Open(void);
 extern void *PerformanceScore_Get(void);
 extern void PerformanceScore_Close(void);
 extern void PlayerRanking_SetPlayers(void *, void *);
-extern void PlayerRanking_SortByScore(void *, s32);
 extern u32 LifeStatLine_GetAtBats(void *arg0);
 extern u32 LifeStatLine_GetHits(void *arg0);
 extern unsigned int LifeStatLine_GetRunsBattedIn(unsigned int* arg0);
-extern void *Season_GetCalendar(void);
 typedef struct { s32 v[9]; } Tbl4C5184;
 extern const Tbl4C5184 lbl_1_rodata_2EEFC;
 extern u32 Life_RatePositionRival(void);
-extern s32 Random_GetBelow(s32);
 s32 Life_IsPitcher(void);
 extern void *Life_GetPlayerSlot(void);
 extern void Roster_SetSlotPitcherRole(void *, void *);
@@ -57,8 +66,6 @@ extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 extern void *lbl_1_data_13EB78[];
 void *PlayerScoreList_Init(void *);
 int PlayerScoreList_Append(void *, void *);
-void *LifeContactBook_Get(void);
-u8 *LifeContactBook_FindPerson(void *, int);
 void *Life_RollStart(void);
 s32 Life_IsPlayingWell(void);
 #pragma cplusplus on
@@ -94,11 +101,9 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Scene_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -175,7 +180,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern s32 LifeSeason_GetStartKind(void);
 extern u16 Life_GetPlayerId(void);
 #pragma dont_inline on
 
@@ -286,7 +290,6 @@ void Life_ChangeTeamRole(void *arg0) {
         Roster_RefreshTeam(8, Life_GetPlayerTeam());
     }
 }
-s32 TeamRecord_GetGamesPlayed(s32);
 typedef struct { u8 v; s32 th; } E4C4830;
 /* Chooses the role of the pitcher in his team by how much the manager trusts him. */
 void Life_UpdateTeamRole(void)
@@ -402,8 +405,6 @@ s32 Life_CanStartToday(void) {
     return 1;
 }
 #pragma cplusplus on
-extern "C" void PlayerRanking_Create(void *);
-extern "C" void PlayerRanking_Destroy(void *, s32);
 extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
 extern "C" s32 PlayerRanking_GetScore(void *, s32);
 extern "C" s32 PerformanceScore_CalcLastSeasonBatterWithSteals(void *, s32);
@@ -561,7 +562,6 @@ void *Life_IsPickedToStart(void) {
 }
 void *LifeStats_GetRecentMatch(s32);
 s32 LifeStatLine_GetHomersOrSaves(void *);
-u8 LifeContact_GetTrust(void *);
 /* form of the last five games: decides whether the good result shows up */
 s32 Life_IsPlayingWell(void)
 {
@@ -664,7 +664,6 @@ int Math_LimitBottom(int a, int b) {
     return b;
 }
 s32 Life_GetWantedOrder(void);
-void PlayerRanking_Create(void *);
 void PlayerSearch_FillFromTeam(void *, s32, s32, s32, s32, s32);
 void PerformanceScore_Open(void);
 s32 PlayerRanking_GetPlayer(void *, s32);
@@ -673,9 +672,6 @@ s32 PerformanceScore_CalcRawBatter(void *, u16);
 s32 PerformanceScore_CalcLastSeasonBatter(void *, u16);
 void PerformanceScore_Close(void);
 void PlayerRanking_SetPlayers(void *, void *);
-void PlayerRanking_SortByScore(void *, s32);
-s32 PlayerRanking_GetRankedCount(void *);
-void PlayerRanking_Destroy(void *, s32);
 void PlayerScoreEntry_Init(void *, s32, s32);
 #pragma cplusplus on
 class Big4C52AC { public: virtual s32 vf08(); };
@@ -945,7 +941,6 @@ struct S4C5A1C {
 };
 extern "C" {
 extern u8 lbl_1_data_13ECE8[];
-void TeamCellHolder_Destroy(void *, s32);
 }
 #define KILL(x) if (x) { delete x; x = 0; }
 extern "C" void *LifeSaveCard_Destroy(S4C5A1C *self, s32 arg1) {
@@ -1036,13 +1031,9 @@ typedef struct {
     u8 name[0x14];
     u16 vf4, vf6, vf8, vfa, vfc, vfe, v100, v102, v104, v106, v108, v10a, v10c, v10e;
 } S4C5E44;
-extern s32 PackedPlayer_IsUsed(void *);
-extern void *Season_GetCalendar(void);
 extern u16 Season_CalcWeekday(void *, s32, s32, s32);
 extern char *PackedPlayer_GetSavedName(void *);
-extern u16 PackedPlayer_GetPlateBack(void *);
 void LifeSaveCard_SetSave(S4C5E44 *self, u16 id, D4C5E44 *d, s32 flag) {
-    void LifeSaveCard_Refresh(void *);
     self->vde = id;
     if (d == 0) {
         self->vdd = 0;
@@ -1083,16 +1074,6 @@ int LifeSaveCard_HasSave(u8 *arg0) {
     return 0;
 }
 
-extern void LifeSaveCard_BuildPanel(void *);
-extern void fn_1_4C6C6C(void *);
-extern void LifeSaveCard_BuildEmptyPicture(void *);
-extern void LifeSaveCard_BuildBack(void *);
-extern void LifeSaveCard_BuildNamePlate(void *);
-extern void LifeSaveCard_BuildMarks(void *);
-extern void LifeSaveCard_BuildDate(void *);
-extern void LifeSaveCard_BuildNumbers(void *);
-extern void LifeSaveCard_BuildTeamCell(void *);
-extern void LifeSaveCard_Refresh(void *);
 void LifeSaveCard_BuildParts(void *arg0) {
     LifeSaveCard_BuildPanel(arg0);
     fn_1_4C6C6C(arg0);

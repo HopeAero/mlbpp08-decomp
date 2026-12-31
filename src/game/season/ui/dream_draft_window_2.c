@@ -3,6 +3,11 @@
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -31,9 +36,6 @@ extern f32 TimedValue_GetCurrentValue(void *);
 
 extern void *SeasonAnimatedPicture_Destroy(void *, int);
 extern void SeasonAnimatedPicture_BuildDefault(void *);
-extern void *Picture_AddEmpty(void *);
-extern void SeasonAnimatedPicture_UpdateIdle(void *);
-extern void SeasonAnimatedPicture_Update(void *);
 #pragma cplusplus on
 class Obj571478 {
 public:
@@ -324,7 +326,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma use_lmw_stmw reset
 
-extern void *Node_AddChild(void *);
 
 #pragma optimize_for_size on
 
@@ -343,16 +344,13 @@ struct Vec570F48 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void SeasonAnimatedPicture_Build(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" u8 TimedValue_Advance(u8 *arg0);
 extern "C" int TimedValue_Destroy(int arg0, int arg1);
 extern "C" void TimedValue_Start(u8 *arg0, f32 f1, f32 f2, f32 f3);
-extern "C" void TimedValue_IsRunning(void);
 extern "C" void TimedValue_StartTimer(Obj571478 *arg0, f32 arg1);
 extern "C" void SeasonAnimatedPicture_PlaceSelectedArtwork(void);
 extern "C" void SeasonAnimatedPicture_Draw(void);
-extern "C" void SeasonAnimatedPicture_IsPlaying(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
@@ -552,8 +550,6 @@ extern "C" void SeasonAnimatedPicture_BuildDefault(void *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void *Slide_Create(void *);
-extern "C" void *Fader_Create(void *);
 /* Builds the picture child and allocates its slide, fader and timer. */
 extern "C" void SeasonAnimatedPicture_Build(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 buf[4] __attribute__((aligned(16)));

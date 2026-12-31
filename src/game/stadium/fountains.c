@@ -1,5 +1,8 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/texture_scroll.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/fountains.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -31,7 +34,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern void Node3D_SetChanged(void *, s32);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -43,8 +45,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 
 #pragma function_align reset
 
-extern void Fountains_UpdateRun(s32);
-extern void Fountains_UpdateStop(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -102,7 +102,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" void Node3D_SetChanged(void *, s32);
-extern "C" void TextureScroll_Update(void *);
 extern "C" u32 Random_GetBelow_8005F600(s32);
 const f32 fadeSteps_6FBED0[15][2] = {
     { 1.5f, 0.0f },

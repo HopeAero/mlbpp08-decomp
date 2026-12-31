@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/life/life_trait_panel.h"
 
 #pragma cplusplus on
 class VCls4DD8B4 { public:
@@ -92,7 +93,6 @@ void LifeGauge_SetValue(u8 *arg0, s32 arg1) {
     Pane_SetScaleX(arg0 + 0x1F0, *(f32 *)(arg0 + 0xEC) * ((f32)arg1 / (f32)*(s32 *)(arg0 + 0xE4)));
 }
 
-extern void *LifeTraitPanel_Create(void *);
 #pragma cplusplus on
 /* Creates the panel that asks one more trait of the new player. */
 extern "C" void *LifeTraitPanel_New(void *arg0, void *arg1) {
@@ -106,7 +106,6 @@ extern "C" void *LifeTraitPanel_New(void *arg0, void *arg1) {
 }
 
 /* Gives the panel that asks one more trait of the new player its starting values. */
-void *LifeTraitPanel_Create(void *arg0);
 
 #pragma cplusplus reset
 
@@ -127,14 +126,12 @@ void (LifeTraitPanel_StartScroll)(u8 *arg0);
 #pragma opt_common_subs reset
 
 /* Puts the frame over the chosen trait. */
-void LifeTraitPanel_PlaceCursor(u8 *arg0);
 #pragma cplusplus on
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
 
 /* Starts moving the list of traits towards the cursor. */
-extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
 

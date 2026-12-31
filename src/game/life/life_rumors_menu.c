@@ -3,15 +3,22 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
+#include "game/life/life_career_sheet_menu.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_rumors_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
     s16 x;
     s16 y;
 } PackedPos;
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void Screen_SetState(void *, s32);
-void LifeCareerSheetMenu_Release(u8 *);
 
 #pragma cplusplus on
 
@@ -28,9 +35,7 @@ void* SeasonScreen_Init(void);
 
 #pragma optimize_for_size reset
 
-void Screen_StartBuild(void *);
 
-void *Screen_GetLayer(void *, s32);
 
 void Screen_RunState(void *);
 
@@ -38,7 +43,6 @@ void Screen_RunState(void *);
 struct VDel436128 { virtual void vf08(int); };
 #pragma cplusplus reset
 
-void Screen_SetState(void *, s32);
 #pragma cplusplus on
 #pragma opt_common_subs off
 
@@ -74,17 +78,11 @@ void Screen_SetState(void *, s32);
 #pragma c99 off
 
 void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-void *LifeCareerSheetMenu_Create(void *);
-void *LifeRumorsMenu_Create(void *);
-u16 Life_GetRumorCount(void);
 typedef struct S436C08 S436C08;
 void LifeRumorsMenu_Build(S436C08 *);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 void Pane_SetPos();
-void LifeCareerSheetMenu_Update(void *self);
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 
@@ -217,13 +215,11 @@ void LifeRumorsMenu_BuildStep(void *arg0) {
     Screen_SetState(arg0, 5);
 }
 
-void LifeCareerSheetMenu_Update(void *);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
 s32 PageArrows_GetPreviousIndex(void *);
 s32 PageArrows_GetIndex(void *);
 #pragma cplusplus on
-extern "C" void LifeCareerSheetMenu_Update(void *);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 PageArrows_GetPreviousIndex(void *);
@@ -274,55 +270,15 @@ s32 barSpot436C08[2] = { 0x40000128, 0x4000012C };
 s32 rowWidth436C08 = 48;
 s32 rowLimit436C08 = 9;
 #pragma ppc_iro_level 1
-extern void LifeCareerSheetMenu_EndEnter(void);
-extern void LifeCareerSheetMenu_OnLeave(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 gLifeRumorsFiles[4] = { 4183, 4178, 3994, 0 };
 const s32 gLifeRumorsTabTexts[5][4] = {
     { 0x400024cc, 0x40001768, 0x400010e8, 0x40001284 },
@@ -339,7 +295,6 @@ void LifeRumorsMenu_Build(S436C08 *self) {
     u16 cnt;
     extern int SeasonHelpArrows_SetButtonPositions();
     extern int PageArrows_MoveIconsToLayout();
-    extern int Life_GetRumorEntry();
     extern int LifeRumor_GetKind();
     extern int TabPanel_SetTabTexts();
     extern int TabPanel_GetPage();

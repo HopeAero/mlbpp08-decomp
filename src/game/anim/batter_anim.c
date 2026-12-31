@@ -1,6 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/model/model_set.h"
+#include "game/profile/profile_match.h"
 /* motion numbers, ten per case; BatterAnim_StartHomeRunWatch picks the table and homeRunPose the entry */
 const s32 lbl_1_rodata_11990_t[10] = { 0, 4, 8, 12, 16, 20, 24, 28, 32, 36 };
 static const s32 lbl_1_rodata_119B8_t[10] = { 2, 6, 10, 14, 18, 22, 26, 30, 34, 38 };
@@ -153,7 +155,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
 typedef struct { char pad[0x20]; int a; int b; char pad2[0x4C]; int arr[3]; int idx; } Fn12714CS;
 extern s32 Anim_IsAtEnd(void *, int, int);
 extern f32 Anim_GetFrame(void *, s32, s32);
-extern s32 Anim_IsOnFrame(void *, f32);
 extern int Anim_Advance(void *, int, int, int, float);
 #pragma cplusplus on
 struct S115E10Obj { void f(); };
@@ -660,7 +661,6 @@ typedef struct BitPacker8300 {
 
 #pragma dont_inline reset
 
-extern void *Anim_DestroyMover(void*, int);
 #pragma scheduling off
 #pragma scheduling 750
 
@@ -785,7 +785,6 @@ extern int fn_1_1821C8(void *);
 #pragma scheduling reset
 
 extern void *lbl_1_data_1BDF0[];
-void Anim_CreateMover(void *arg0);
 #pragma dont_inline on
 
 /* Creates the part that moves the batter at the plate. */
@@ -834,7 +833,6 @@ void *BatterAnim_Create(void *arg0) {
     return arg0;
 }
 #pragma dont_inline reset
-extern void SwingReach_Destroy(void *, int);
 
 
 #pragma scheduling on
@@ -1246,7 +1244,6 @@ f32 BatterAnim_CalcEase(f32 t) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma fp_contract off
-extern void PoseChange_SetOn(void *, s32);
 extern void SwingReach_SetAim(void *, void *, f32, f32, f32, f32);
 static inline f32 ease123474(void *self, f32 v, f32 max) {
     if (v <= 0.0f) {
@@ -2016,7 +2013,6 @@ void BatterAnim_WaitStrideBack(Counter3C *arg0) {
 #define S127400_SRC { 0, -1, 0 }
 #define S127400_DST { S127400_SRC, 0 }
 extern s8 lbl_1_bss_8335;
-extern void PoseChange_SetOn(void *, s32);
 
 /* Step after the last one of the stride steps: does nothing, the last clip stays as it ended. */
 void BatterAnim_EndStride(void) {
@@ -2027,7 +2023,6 @@ void BatterAnim_EndStride(void) {
 #pragma pool_data on
 extern s8 lbl_1_bss_8335;
 #pragma cplusplus on
-extern "C" void PoseChange_SetOn(void *, s32);
 extern "C" void BatterAnim_StartSwing(Counter3C *arg0);
 extern "C" void BatterAnim_HoldSwing(Counter3C *arg0);
 extern "C" void BatterAnim_WaitSwing(void *);
@@ -2195,7 +2190,6 @@ typedef struct S127F1C { u8 p0[4]; void *anim; s32 mirrored; void *model; void *
 struct O127F1C { void f(); };
 typedef void (O127F1C::*F127F1C)();
 extern "C" {
-s32 Anim_IsOnFrame(void *, f32);
 s32 BattingForm_GetMotion(void *, s32);
 s32 BattingForm_GetFile(void *);
 void Anim_StartMotion(void *, s32, s32, s32, s32);

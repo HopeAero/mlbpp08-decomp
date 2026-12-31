@@ -6,6 +6,22 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/math/mtx.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/arrange/team_panel.h"
+#include "game/league/league_stats_menu.h"
+#include "game/life/life_news.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/day_simulator.h"
+#include "game/season/performance_score.h"
+#include "game/season/roster_plan.h"
+#include "game/season/ui/weekly_award_row.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/team_logo.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void *lbl_1_data_14FA60[];
@@ -29,16 +45,10 @@ extern u8 TeamRanking_GetPlace(u8 *, s32, s32);
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 extern void *Picture_AddEmpty(void);
-extern void *TeamNameText_CreateIn(void *, int, int);
-extern void fn_1_25CF0(void *, int);
-extern s32 NameText_GetWidth(void *);
 void TeamName_SetTextX(void *, f32);
 extern u32 lbl_1_rodata_14CE8;
-extern int Match_IsLeagueMode(void);
 void TeamScoreList_Build(void *);
-void *TeamScoreList_MergeSort(void *, s32, s32, s32);
 void TeamScoreList_CalcScores(void *, s32, s32);
-s32 PlayerRanking_IsKeyLowerBetter(s32);
 void TeamScoreList_SetScope(void *, s32, s32, s32, s32);
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
@@ -77,7 +87,6 @@ extern void *Season_GetShownTeam(void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern s32 Season_GetArrangeRecord(void *);
 
 #pragma use_lmw_stmw on
 
@@ -98,7 +107,6 @@ extern s32 Season_GetArrangeRecord(void *);
 
 #pragma dont_inline reset
 
-void Team_IsArrange(void *);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -204,7 +212,6 @@ extern "C" void TeamName_ShowTeam(u8 *arg0, s32 arg1) {
     extern void Picture_LoadPalettes(void *, s32, void *);
     extern void TeamName_Show(void *, void *, s32, s32);
     extern s32 Team_GetLeague(s32);
-    extern s32 Season_GetArrangeRecord(void *);
     if (arg1 == 0x2B) {
         if (*(void **)(arg0 + 0xE8) != 0 || TeamName_AddPicture(arg0) != 0) {
             Picture_Load(*(void **)(arg0 + 0xE8), lbl_1_data_14F898[0], head_5BBC9C_14F920);
@@ -242,9 +249,6 @@ extern "C" s32 TeamName_AddPicture(u8 *);
 extern "C" void Math_ClearVec4(void *);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void Picture_LoadPalettes(void *, s32, void *);
-extern "C" void NameText_SetColor(void *, s32);
-extern "C" s32 Team_IsExpansion(s32);
-extern "C" s32 fn_1_7139DC(s32);
 extern "C" void TeamName_SetAlign(u8 *, s32);
 extern "C" s32 TeamName_AddText(u8 *);
 
@@ -255,7 +259,6 @@ static inline void Show5BBC9C(u8 *self) {
     }
 }
 
-extern "C" s32 Team_IsClub();
 /* Shows a team's name on a screen: a picture for the clubs, written text for the Arrange teams. */
 extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_) {
     u8 *self;
@@ -450,7 +453,6 @@ typedef struct S5BC340 {
 } S5BC340;
 extern "C" u32 Roster_GetTeamSize(s32, s32);
 extern "C" u32 Roster_GetPlayerIdAt(s32, s32, s32);
-extern "C" s32 Player_GetValueByKey(s32, s32);
 extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 extern "C" void TeamScoreList_CalcScores(void *self, s32 mode, s32 arg2) {
     s32 i;
@@ -552,7 +554,6 @@ public:
 };
 extern "C" void TeamScoreList_FillSeasonTeams(void *);
 extern "C" void TeamScoreList_FillLeagueModeTeams(void *);
-extern "C" int Match_IsLeagueMode(void);
 #pragma dont_inline on
 extern "C" void TeamScoreList_Build(void *arg0) {
     TeamScoreList_Clear(arg0);
@@ -580,10 +581,7 @@ typedef struct S5BC6C8 {
     N5BC6C8 *head;
     u32 count;
 } S5BC6C8;
-void TeamIdList_Create(void *);
 void TeamIdList_Destroy(void *, s32);
-u32 TeamIdList_GetCount(void *);
-u32 *fn_1_476F74(void *, s32);
 void Season_CollectTeams(void *, s32);
 void Season_CollectLeagueTeams(void *, s32);
 void Season_CollectDivisionTeams(void *, s32, s32);
@@ -723,7 +721,6 @@ s32 TeamRanking_IsNearTop(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma use_lmw_stmw on
 extern s32 gFielderNeedCategories[8];
 extern s32 gPitcherNeedCategories[4];
-extern s32 Random_GetIntRange(s32, s32);
 s32 TeamRanking_IsAboveAverage(u8 *arg0, s32 arg1, s32 arg2) {
     struct {
         u16 a;
@@ -923,7 +920,6 @@ extern "C" void TeamRanking_Fill(void *p) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-void Memory_Clear(void *arg0, u32 arg1);
 void TeamRanking_Clear(u8 *arg0) {
     Memory_Clear(arg0 + 8, 0x2370);
 }
@@ -1468,11 +1464,7 @@ u32 TeamRecord_GetExtraInningLosses(s32 arg0) {
     Unk5BE288 *p = (Unk5BE288 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->b;
 }
-extern void PlayerTable_IsFielder(void);
 extern void PlayerTable_IsPitcher(void);
-extern void Screen_AttachNodeAt(void);
-extern void PlayerTable_IsStarterRole(void);
-extern void fn_1_5B3C60(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

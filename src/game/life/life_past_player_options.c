@@ -4,9 +4,12 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/panel.h"
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Picture_Load(void *, s32, void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Picture_Destroy(void *, int);
@@ -65,8 +68,6 @@ void LifePastPlayerOptions_Build(void *arg0);
 #define B(v, k) (v = ((s32 (*)(void *, s32))Season_GetStopDayOfMonth)(H(), k), ((s32 (*)(void *, s32))Season_GetDayOfMonthAt)(H(), v))
 #define GIVE() ((void (*)(void))Life_RunPayday)()
 
-void *Season_GetCalendar(void);
-s32 Season_GetToday(void);
 
 extern void Pane_SetPos(void *, void *);
 
@@ -265,7 +266,6 @@ extern "C" void LifePastPlayerOptions_BuildFrames(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

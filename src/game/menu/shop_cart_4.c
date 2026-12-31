@@ -9,34 +9,25 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/shop_cart.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 const u32 pageTexts_44EA0[2] = { 0x946, 0 };
 /* Pictures of the two plates, 0 ends each list. */
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -51,7 +42,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
 extern void *SoundMenu_Destroy(void *arg0, s32 arg1);
 extern void SoundMenu_LoadFiles(void *arg0);
 extern void SoundMenu_Build(void *arg0);
@@ -63,11 +53,6 @@ extern void SoundMenu_UpdateSave(u8 *arg0);
 extern void SoundMenu_ShowCursor(void *arg0);
 extern void SoundMenu_HideCursor(u8 *arg0);
 extern void SoundMenu_PlayConfirmChime(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
 s32 titlePictures_164668[2] = { 0x4000128C, 0 };
@@ -111,7 +96,6 @@ struct VDel5557D4 { virtual void vf08(int); };
 #pragma cplusplus reset
 
 extern u8 *gGameState;
-extern void SoundOptions_ApplyLevels(u8 *);
 extern void *lbl_1_data_164818[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
@@ -126,12 +110,7 @@ public:
     s32 index;
 };
 #pragma cplusplus reset
-extern void *SoundMenu_Create(void *, s32);
 extern void *MainSavePort_New();
-extern void *Scene_GetManager(void);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
-extern void MenuScreen_Build(void *);
 extern void SoundMenu_BuildParts(void *);
 extern void SoundMenu_RefreshRows(void *, s32);
 #pragma cplusplus on
@@ -214,7 +193,6 @@ public:
 #pragma ppc_iro_level reset
 
 #pragma dont_inline on
-void SoundOptions_ApplyLevels(u8 *arg0);
 
 void SoundOptions_ApplyFrom(s8 *__restrict arg0);
 
@@ -222,7 +200,6 @@ typedef struct { s32 v[11]; } A6E2FF0;
 void *SoundMenu_Create(void *self_, s32 flag_) {
     void *Blinker_Destroy(void *, s32);
     extern void Blinker_Create(void *);
-    extern void MenuScreen_Create(void *);
     u8 *self = (u8 *)self_;
     u8 flag = flag_;
     MenuScreen_Create(self);
@@ -282,7 +259,6 @@ void *SoundMenu_Create(void *self_, s32 flag_) {
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *arr, void *dtor, s32 size, s32 count);
 extern "C" void *Blinker_Destroy(void *, s32);
-extern "C" void *MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 extern "C" void *SoundMenu_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
@@ -336,7 +312,6 @@ extern "C" void *SoundMenu_Destroy(void *arg0, s32 arg1) {
 
 #pragma dont_inline reset
 
-void Scene_SetFiles(void *, void *, s32);
 void SoundMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)pageTexts_44EA0, 1);
     Screen_SetState(arg0, 2);
@@ -366,9 +341,7 @@ void SoundMenu_SwitchMode(u8 *arg0);
 void SoundMenu_RefreshRows(void *, s32);
 extern u8 *gGameState;
 void Screen_Update(void *);
-void ButtonIcon_SetDisabled(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
@@ -704,14 +677,9 @@ void Blinker_Update(void *);
 #pragma fp_contract off
 extern "C" {
 void *Screen_GetLayer(void *, s32);
-void Screen_AddHelpItem(void *, s32);
-void Screen_AddTitle(void *, s32, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
-void *Screen_CreateButtonIcon(void *, s32);
 void Blinker_Add(void *, void *, s32, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);
-void *FileData_LoadPalette(s32, s32);
 }
 struct Place6E4194 { s16 x, y; };
 struct Area6E4194 { f32 v[4]; };

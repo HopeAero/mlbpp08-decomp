@@ -6,6 +6,19 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/roster/player_table.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_stage.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 struct Obj215A88;
 
 extern void Picture_SetAlpha(void *, s32);
@@ -23,11 +36,8 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void SurfBuilder_AddFromFile(s32, s32, s32);
 extern s32 lbl_1_data_5A7A0[];
-extern void *SuccessStage_GetWindowLayer(void *);
-extern void Player_Destroy(void *, int);
 extern void Picture_Load(void *, s32, u32);
 extern void Picture_SetPaletteOffset(void *, u8);
-extern void *Picture_AddEmpty(void *);
 #pragma cplusplus on
 class V1FC75C {
 public:
@@ -99,7 +109,6 @@ const u16 lbl_1_rodata_1A368[28] = {
     263, 263, 4, 65535
 };
 extern s32 lbl_1_data_5A7CC[];
-extern s32 Rand_Range(s32);
 extern u8 lbl_1_bss_BA58[];
 typedef struct Unk5A510 { s32 unk0; s32 unk4; s32 unk8; const u16 *unkC; } Unk5A510;
 extern Unk5A510 lbl_1_data_5A510[];
@@ -111,9 +120,7 @@ extern void NameKeyboard_GetText(void *, s32, void *);
 extern void NameKeyboard_SetText(void *, s32, void *);
 extern void NameScreen_FillMissing(void *);
 extern void FileLoader_ReleaseList(void *, void *);
-extern void NameKeyboard_Release(void *);
 extern void NameKeyboard_Init(void *);
-extern void NameKeyboard_Create(void *);
 extern void *lbl_1_data_5A858[];
 u8 lbl_1_bss_B9C8[28];
 u8 lbl_1_bss_B9E4[28];
@@ -179,7 +186,6 @@ typedef struct Unk8003E330 {
 extern void *NameScreen_New(void *);
 extern void *Player_GetFirstName(void *);
 extern void *Player_GetLastName(void *);
-extern void *Player_GetSavedName(void *);
 
 void NameScreen_SetFirstName(void *, void *);
 void NameScreen_SetLastName(void *, void *);
@@ -193,7 +199,6 @@ void NameScreen_SetShownName(void *, void *);
 
 #pragma dont_inline reset
 
-extern void Screen_SetState(void *, int);
 
 #pragma dont_inline on
 
@@ -445,7 +450,6 @@ extern "C" void SuccessPlaceMenu_UpdateBackground(u8 *arg0) {
 }
 
 extern u8 lbl_1_data_5A7FC[];
-extern "C" s32 SuccessWipe_GetStep(...);
 extern "C" void SuccessPlaceMenu_DrawPlayer(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 lbl_1_data_5A7F0[];
 extern "C" void SuccessPlaceMenu_HidePlayer(u8 *arg0);
@@ -537,7 +541,6 @@ extern "C" void SuccessPlaceMenu_UpdatePlayer(void *arg0) {
 #pragma cplusplus on
 extern "C" u32 lbl_1_data_5A6D0[];
 extern "C" u32 lbl_1_data_5A600[];
-extern "C" u8 Player_GetSkinColor(void *);
 extern "C" void Picture_SetAlpha(void *, s32);
 /* Draws the picture of the player with his uniform and skin colour. */
 extern "C" void SuccessPlaceMenu_DrawPlayer(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1027,19 +1030,6 @@ extern "C" void SuccessPlaceMenu_UpdateMap(void *arg0) {
 
 #pragma dont_inline on
 extern void KeyboardScreen_ReceiveKey(void);
-extern void KeyboardScreen_UpdateKeyboard(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void NameKeyboard_AddTitle(void);
-extern void NameKeyboard_Build(void);
-extern void NameKeyboard_LeaveLetters(void);
-extern void NameKeyboard_Refresh(void);
-extern void NameKeyboard_TypeLetter(void);
-extern void NameKeyboard_Update(void);
 extern s32 NameScreen_Accept(u8 *arg0);
 extern void NameScreen_AreFilesLoaded(void);
 extern s32 NameScreen_Cancel(u8 *arg0);
@@ -1050,40 +1040,15 @@ extern void NameScreen_LoadTexts(void *arg0);
 extern void NameScreen_Release(void *arg0);
 extern void NameScreen_StoreTexts(void *arg0);
 extern void Screen_EndSheet(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
 extern void fn_1_217904(void *arg0);
 extern void fn_1_2181BC(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 s32 lbl_1_data_5A508[2] = { 0x40134c40, 0x401349c0 };
 Unk5A510 lbl_1_data_5A510[12] = {
     { 0x40133880, 0x40139cec, 0x40000f8c, (u16*)&lbl_1_rodata_1A188 },
@@ -1189,7 +1154,6 @@ Unk8003E330 *NameScreen_Create(Unk8003E330 *arg0) {
     return arg0;
 }
 
-extern void NameKeyboard_Destroy(void*, int);
 #pragma dont_inline on
 /* Destroys the screen to type the player's names. */
 void* NameScreen_Destroy(void* arg0, int arg1) {
@@ -1274,14 +1238,11 @@ typedef struct S217B1C_14 { u8 b[0x14]; } S217B1C_14;
 typedef struct S217B1C_1C { u8 b[0x1c]; } S217B1C_1C;
 extern int NameKeyboard_HasText(void *, int);
 extern int NameKeyboard_IsPlainText(void *, int);
-extern int fn_1_22FA40(void *);
-extern s16 Player_GetVoiceKey(void *);
 void NameScreen_PickRealPlayer(void *arg0, void *arg1);
 
 /* Gives the name screen the name shown in the game. */
 void NameScreen_SetShownName(void *arg0, void *arg1) { memcpy(((u8 *)lbl_1_bss_BA00), arg1, 0x14); }
 
-extern M2C_UNK Player_Create();
 /* Completes the fields left empty: from the others, or with a real player's name if all are empty. */
 void NameScreen_FillMissing(void *arg0) {
     S217B1C_14 v = {0};
@@ -1343,9 +1304,6 @@ void NameScreen_FillMissing(void *arg0) {
     }
 }
 
-extern s32 Random_GetBelow(s32);
-extern s32 Roster_CountTeamPlayers(u8);
-extern s32 Roster_GetTeamPlayerIdAt(u8, s32);
 extern void *PlayerTable_GetById(u16);
 extern s32 Roster_GetTeamSlot(u8, s32);
 extern void Player_Unpack(void *, void *);

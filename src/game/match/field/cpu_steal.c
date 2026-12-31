@@ -7,6 +7,9 @@
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/system/mode_checks_and_memory.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -16,7 +19,6 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern s32 fn_1_18A72C(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -85,8 +87,6 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-extern s32 Rand_Range(s32);
-extern s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
@@ -461,7 +461,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->x1B == 3 && Player_HasWildTrait(gameState->x19FA0);
@@ -478,8 +477,6 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
 
 #pragma dont_inline on
 

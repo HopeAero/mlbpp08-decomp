@@ -7,6 +7,11 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/ui/trade_report_list.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void *TradeReportList_Create(void *);
@@ -515,7 +520,6 @@ extern "C" void *TradeReportList_Destroy(void *self, s32 flag) {
 #pragma cplusplus reset
 
 extern void Pane_Update(void);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_UpdateMatrix(void);
 
 void *lbl_1_data_14FAB8[3] = { 0, (void *)-1, (void *)PassingPicture_StepIdle };
@@ -532,30 +536,8 @@ void *lbl_1_data_14FAE8[16] = {
 };
 
 extern void TabbedRowList_Update(void);
-extern void TabbedRowList_Release(void);
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void TabbedScrollList_SetEnabled(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsSliding(void);
-extern void TradeReportList_BuildRows(void);
-extern void fn_1_5449E4(void);
-extern void ScrollListBase_Init(void);
-extern void TabbedScrollList_GetEvent(void);
-extern void ScrollList_SetCursorActive(void);
 extern void ScrollList_IsFocusedObject(void);
 extern void TradeReportList_DrawVisibleRows(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void TabbedScrollList_IsBusy(void);
-extern void TabbedScrollList_EnterHeader(void);
-extern void TabbedScrollList_ShowHeaderCursor(void);
-extern void TradeReportList_ClearReportEntries(void);
-extern void TradeReportList_GetSelectedPlayer(void);
 extern void TabbedRowList_SetDisplay(void);
 void *lbl_1_data_14FB28[32] = {
     0, 0, (void *)TradeReportList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)TabbedRowList_Update, (void *)TabbedRowList_Release,

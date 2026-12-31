@@ -4,12 +4,35 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "engine/system/sound.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/order_menu.h"
+#include "game/menu/pitcher_menu.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/password_players_menu.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
+#include "game/success/success_event.h"
+#include "game/success/success_item.h"
+#include "game/success/success_mate_row.h"
+#include "game/success/success_place_menu.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_status_panel.h"
+#include "game/ui/number_text.h"
+#include "game/ui/points_screen.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-extern void SuccessAbilityList_ShowPage(u8 *);
-extern u8 NameScreen_IsDone(void *);
 extern s32 gSuccessPhase;
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -19,19 +42,12 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern u8 lbl_1_bss_E7B0[];
 extern void *lbl_1_data_53AD0[];
-extern void *SuccessStage_Get(void);
-extern void SuccessStatusPanel_Build(void *);
 extern void Player_Destroy(void *, int);
 extern void __destroy_arr(void *, void (*)(void *, int), u32, u32);
 extern int Input_IsAcceptPressed(int);
-extern u8 Player_GetContact(u8 *);
-extern void Sound_Post(int);
 typedef struct S1FC624 { u8 pad[0x8C]; s32 target; s32 cur; } S1FC624;
 extern void Fade_SetFrames(int);
 extern void Player_Copy(void *);
-extern s32 SuccessMate_Create(s32);
-extern void *SuccessMate_Copy(u8 *, u8 *);
-extern void *SuccessPlayer_Copy(void *, void *);
 
 extern void SuccessAbilityList_MoveCursor(void *, s32);
 #pragma cplusplus on
@@ -51,15 +67,11 @@ struct V1FAE0C {
 void* SuccessPitcherMenu_Create(void* arg0);
 extern void *lbl_1_data_53A78[];
 extern void* gSuccessAbilityList[];
-extern void SuccessBlinkWindow_Create(void *);
-extern void SuccessAbilityList_Init(void *);
 extern void *SuccessAbilityList_Create(void *, void *);
 
 extern u8 lbl_1_bss_E850[];
-extern u32 SuccessItem_IsOwned(void *, int);
 #include "item_data.h"
 extern void Player_Create(void *);
-extern u8 Player_GetRecordTeam(void *);
 extern void *memset(void *, int, u32);
 extern void SuccessMatch_SetupRules(void);
 extern u8 SuccessMatch_GetTeamStadium(u8);
@@ -72,12 +84,7 @@ extern s32 Player_IsUsed(void *);
 extern void *Lineup_FindPlayerByPosition(s32, s16);
 extern void *Lineup_GetPlayerInRow(s32, s16);
 extern void Match_BuildTeamFromList(s32, void *, u16, void *);
-extern void Memory_Clear(void *, s32);
 extern void Lineup_InitRequest(void *);
-extern void NameScreen_GetShownName(void *, void *);
-extern void NameScreen_GetLastName(void *, void *);
-extern void NameScreen_GetFirstName(void *, void *);
-extern u8 SuccessMate_GetCondition(u8 *arg0);
 extern u8 lbl_1_bss_E854[];
 extern void SuccessAbilityList_MoveCursor(void *, s32);
 extern void *SuccessStatusPanel_Get(void);
@@ -85,7 +92,6 @@ extern u32 SuccessMate_IsUsed(void *);
 extern s32 Rand_Range(s32);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
-extern void Player_SetBattingAverage(void *, u32);
 extern void Player_SetEarnedRunAverage(void *, u32);
 extern void Player_SetRunsBattedIn(void *, u32);
 extern void Player_SetHomeRuns(void *, u32);
@@ -95,7 +101,6 @@ extern void Fade_StartTo(f32);
 extern void *SuccessPreMatchMenu_Create(void *);
 extern void Match_SetMenuSide(s32);
 extern u8 *gMatch;
-extern void PreMatchMenu_Create(void *);
 extern f32 Fade_GetOpacity(void);
 extern void *lbl_1_data_53668[];
 extern const s32 lbl_1_rodata_18580[];
@@ -131,7 +136,6 @@ struct Unk21E318 {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_53858[];
-extern void PitcherMenu_Create(void*);
 
 typedef struct Unk8003E330 {
     void* unk0;
@@ -143,7 +147,6 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 
 extern void *lbl_1_data_534D8[];
-extern void FielderMenu_Create(void*);
 
 #pragma dont_inline on
 
@@ -180,9 +183,7 @@ extern void FielderMenu_Create(void*);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern s32 SuccessPlayer_Create(s32 arg0);
 extern void* SuccessMate_Destroy(void* arg0, int arg1);
-extern void* SuccessPlayer_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -190,7 +191,6 @@ extern void* SuccessPlayer_Destroy(void* arg0, int arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void PointsScreen_Create(void *);
 extern void *lbl_1_data_53398[];
 extern f32 lbl_1_rodata_18550[2];
 extern void Fade_StartUncover(void);
@@ -259,10 +259,8 @@ void *SuccessNameEntry_Create(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-extern void *NameScreen_New(void *);
 extern void *Player_GetFirstName(void *);
 extern void *Player_GetLastName(void *);
-extern void *Player_GetSavedName(void *);
 extern s32 gSuccessNameEntry[2];
 /* Destroys the name entry step. */
 void* SuccessNameEntry_Destroy(void* arg0, int arg1) {
@@ -274,9 +272,6 @@ void* SuccessNameEntry_Destroy(void* arg0, int arg1) {
     return arg0;
 }
 
-void NameScreen_SetFirstName(void *, void *);
-void NameScreen_SetLastName(void *, void *);
-void NameScreen_SetShownName(void *, void *);
 /* Makes the name entry step of a new player. */
 void SuccessNameEntry_New(void *arg0, void *arg1) {
     void *p = Memory_New(0x48);
@@ -297,74 +292,28 @@ void SuccessNameEntry_OpenKeyboard(void *arg0) {
     NameScreen_SetShownName(*(void **)((u8 *)arg0 + 0x44), Player_GetSavedName(lbl_1_bss_BA58));
 }
 #pragma dont_inline on
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void PasswordPlayersMenu_BuildStep(void);
-extern void PasswordPlayersMenu_HidePassword(void);
 extern void PasswordPlayersMenu_Init(void);
-extern void PasswordPlayersMenu_ShowPassword(void);
-extern void PasswordPlayersMenu_SlideAbilityHelpIn(void);
-extern void PasswordPlayersMenu_SlideAbilityHelpOut(void);
-extern void PasswordPlayersMenu_SlideActionsIn(void);
-extern void PasswordPlayersMenu_SlideActionsOut(void);
-extern void PasswordPlayersMenu_SlideListIn(void);
-extern void PasswordPlayersMenu_SlideListOut(void);
-extern void PasswordPlayersMenu_Update(void);
-extern void PasswordPlayersMenu_UpdateAbilityHelp(void);
-extern void PasswordPlayersMenu_UpdateActions(void);
-extern void PasswordPlayersMenu_UpdateDelete(void);
-extern void PasswordPlayersMenu_UpdateExit(void);
-extern void PasswordPlayersMenu_UpdateList(void);
-extern void PasswordPlayersMenu_UpdateLoad(void);
-extern void PasswordPlayersMenu_UpdatePassword(void);
-extern void PointsScreen_Build(void);
-extern void PointsScreen_EndEnter(void);
-extern void PointsScreen_LoadFiles(void);
-extern void PointsScreen_StartBuild(void);
 extern void PointsScreen_Update(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
 extern void* SuccessAbilityList_Destroy(void* arg0, int arg1);
-extern void SuccessAbilityList_DrawCursor(void);
 extern void SuccessAbilityList_Release(void *arg0);
 extern void SuccessAbilityList_Update(void *arg0);
-extern void SuccessBlinkWindow_BlinkCursor(void);
-extern void SuccessBlinkWindow_CreateCursor(void);
-extern void SuccessBlinkWindow_DestroyCursor(void);
 extern void SuccessBlinkWindow_InitBlinks(void);
 extern void SuccessBlinkWindow_IsBlinkOn(void);
 extern void SuccessBlinkWindow_SetBlinkGroup(void);
 extern void SuccessBlinkWindow_SetBlinkOn(void);
-extern void SuccessBlinkWindow_SetState(void);
 extern void SuccessBlinkWindow_StartBlink(void);
-extern void SuccessBlinkWindow_StartSlide(void);
 extern void SuccessBlinkWindow_StopBlink(void);
 extern void SuccessBlinkWindow_UpdateBlinks(void);
-extern void SuccessBlinkWindow_UpdateSlides(void);
 extern void SuccessNameEntry_Update(void *arg0);
 extern void* SuccessPasswordInput_Destroy(void* arg0, int arg1);
 extern void* SuccessStatusPanel_Destroy(void* arg0, int arg1);
@@ -387,17 +336,6 @@ extern void fn_1_1F71CC(void *arg0, void *arg1);
 extern void fn_1_1FA580(void *arg0);
 extern void fn_1_1FA588(void);
 extern void fn_1_1FA74C(void *arg0, void *arg1);
-extern void fn_1_230DD0(void);
-extern void fn_1_2CDC7C(void);
-extern void fn_1_2CDDDC(void);
-extern void fn_1_2CDDE0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E1C94(void);
-extern void fn_1_E4D1C(void);
 void *lbl_1_data_53398[58] = {
     0, 0, (void *)SuccessPoints_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PointsScreen_LoadFiles,
@@ -503,7 +441,6 @@ void* SuccessFielderMenu_Create(void* arg0) {
     return self;
 }
 
-extern void FielderMenu_Destroy(void*, int);
 #pragma dont_inline on
 /* Destroys the screen to change batters and fielders in a Success match. */
 void* SuccessFielderMenu_Destroy(void* arg0, int arg1) {
@@ -549,7 +486,6 @@ extern "C" s32 SuccessFielderMenu_GoBack(Obj1F73C8 *arg0) {
 }
 extern "C" u8 *gGameState[];
 extern "C" s32 SuccessState_Create(s32);
-extern "C" s32 Player_GetId(...);
 #pragma use_lmw_stmw on
 /* sends the match the list of the players a scout can see, then the player himself, and keeps the line-up it answers */
 extern "C" void SuccessMatch_SetupTeams(void) {
@@ -1037,27 +973,19 @@ extern "C" void SuccessMatch_DestroyRivals(void);
 extern "C" void SuccessMatch_RollStats(u8 *);
 extern "C" void Player_SetSkinColor(void *, u32);
 extern "C" s32 Player_GetSkinColor(void *);
-extern "C" void Player_SetOrigin(void *, u32);
 extern "C" void Player_SetMainPosition(void *, u32);
-extern "C" void *FileData_GetAddress(s32, s32);
-extern "C" s32 SuccessEvent_IsFlagSet(s32);
 extern "C" u32 PackedPlayer_GetMainPosition(void *);
 extern "C" void Player_Unpack(void *, void *);
 extern "C" void Player_SetId(void *, u16);
 extern "C" s32 NamePool_CountNames(s32, s32);
 extern "C" void SuccessMates_ListFreeNames(void *, s32, s32);
-extern "C" s32 ShortBag_GetCount(void *);
 extern "C" void SuccessMatch_ListFreeNumbers(void *, void *, s32);
-extern "C" void *ShortBag_CreateCopy(void *, void *);
 extern "C" s32 ShortBag_PickRandom(void *);
-extern "C" void *ShortBag_Destroy(void *, int);
 extern "C" void SuccessMates_RollPlayer(void *, u8, u8, u16, u16, u16);
 extern "C" void ShortBag_Remove(void *, void *, u16);
-extern "C" void *ShortBag_Assign(void *, void *);
 extern "C" void Player_SetFace(void *, s32);
 extern "C" void Player_SetHairStyle(void *, u32);
 extern "C" void Player_SetRecordTeam(void *, u32);
-extern "C" void fn_1_7750(void *, u8);
 #pragma use_lmw_stmw on
 
 __declspec(section ".rodata") f32 lbl_1_rodata_18550[2] = { 0.0f, 0.0f };
@@ -1275,7 +1203,6 @@ extern "C" void SuccessMatch_SetPlayerControl(u8 *p) {
 extern "C" u16 SuccessMatch_IsAtHome(void);
 extern "C" s32 PadManager_IsMotorEnabled(s32);
 extern "C" s32 Engine_GetPad(void);
-extern "C" u8 MatchOptions_PackDifficulty(s32, s32);
 #pragma opt_propagation off
 typedef struct { u32 a : 15; u32 b15 : 1; u32 c : 3; u32 d : 5; u32 b24 : 1; u32 b25 : 1; u32 b26 : 1; u32 e : 5; } Flags1F8F20;
 #define P (gGameState[0])
@@ -1289,21 +1216,16 @@ void *lbl_1_data_534B8[8] = {
 };
 
 extern "C" void FielderMenu_Release();
-extern "C" void FielderMenu_LoadFiles();
 extern "C" void FielderMenu_Build();
 extern "C" void FielderMenu_Update();
 extern "C" void LineupMenu_UpdateSheet();
 extern "C" void FielderMenu_Refresh();
 extern "C" void fn_1_17308();
-extern "C" void fn_1_F68F0();
 extern "C" void LineupMenu_BuildParts();
-extern "C" void LineupMenu_GetSide();
 extern "C" void LineupMenu_GetTeam();
 extern "C" void FielderMenu_SetupMarks();
 extern "C" void FielderMenu_BuildParts();
 extern "C" void FielderMenu_FillLists();
-extern "C" void FielderMenu_DrawCursor();
-extern "C" void FielderMenu_BuildTopButtons();
 extern "C" void FielderMenu_UpdateTopButtons();
 extern "C" void FielderMenu_UpdateList();
 extern "C" void FielderMenu_ApplySwap();
@@ -1317,10 +1239,7 @@ extern "C" void FielderMenu_MoveLeft();
 extern "C" void FielderMenu_MoveRight();
 extern "C" void FielderMenu_PressAccept();
 extern "C" void FielderMenu_PressCancel();
-extern "C" void fn_1_ED098();
 extern "C" void FielderMenu_EndScroll();
-extern "C" void FielderMenu_CanScrollUp();
-extern "C" void FielderMenu_CanScrollDown();
 extern "C" void FielderMenu_ClampBenchRow();
 
 void *lbl_1_data_534D8[80] = {
@@ -1752,10 +1671,7 @@ void* SuccessPreMatchMenu_Destroy(void* arg0, int arg1) {
 }
 
 void fn_1_1F9DE4(void *arg0) {
-    extern void PreMatchMenu_Init(void *);
-    extern void *PreMatchMenu_GetFlags(void *);
     extern void PreMatchMenu_SetOptionsButtonVisible(void *, s32);
-    extern void PreMatchMenu_SetPresetIconVisible(void *, s32);
     PreMatchMenu_Init(arg0);
     if (fn_1_1CBA60() != 0 || fn_1_1CBA58() != 0) {
         PreMatchMenu_SetOptionsButtonVisible(PreMatchMenu_GetFlags(arg0), 0);
@@ -1796,14 +1712,11 @@ extern "C" s32 SuccessPreMatchMenu_SelectOption(Obj1F73C8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void *Scene_GetManager(void);
-extern void Scene_ForgetAfter(void *, s32);
 s32 fn_1_1F9F68(void) {
     Scene_ForgetAfter(Scene_GetManager(), 0x138);
     return 0;
 }
 
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 void fn_1_1F9F94(void *arg0) {
     Screen_AddHelpItem(arg0, 0);
@@ -1822,7 +1735,6 @@ void *SuccessOrderMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_53760[];
-extern void OrderMenu_Create(void*);
 /* Prepares the order screen of a Success match. */
 Unk8003E330* SuccessOrderMenu_Create(Unk8003E330* arg0) {
     register void* table;
@@ -1833,7 +1745,6 @@ Unk8003E330* SuccessOrderMenu_Create(Unk8003E330* arg0) {
     return self;
 }
 
-extern void OrderMenu_Destroy(void*, int);
 /* Destroys the order screen of a Success match. */
 void* SuccessOrderMenu_Destroy(register void* arg0, register int arg1) {
     if (arg0 != 0) {
@@ -1844,9 +1755,6 @@ void* SuccessOrderMenu_Destroy(register void* arg0, register int arg1) {
 }
 
 void fn_1_1FA0C8(void *arg0) {
-    void OrderMenu_Init(void *);
-    void *OrderMenu_GetFlags(void *);
-    void OrderMenu_SetMinorsTabVisible(void *, s32);
     OrderMenu_Init(arg0);
     OrderMenu_SetMinorsTabVisible(OrderMenu_GetFlags(arg0), 0);
 }
@@ -1923,7 +1831,6 @@ void* SuccessPitcherMenu_Create(void* arg0) {
     return result;
 }
 
-extern void PitcherMenu_Destroy(void*, int);
 /* Destroys the pitcher screen of a Success match. */
 void* SuccessPitcherMenu_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -1983,7 +1890,6 @@ u8 *SuccessPasswordInput_New(void *arg0) {
 }
 
 extern void *lbl_1_data_53960[];
-extern void PasswordPlayersMenu_Create(void*);
 /* Prepares the screen to type a player's password inside Success. */
 Unk8003E330* SuccessPasswordInput_Create(Unk8003E330* arg0) {
     PasswordPlayersMenu_Create(arg0);
@@ -2042,7 +1948,6 @@ void *SuccessAbilityList_Create(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern void SuccessBlinkWindow_Destroy(void*, int);
 /* Destroys the page of abilities. */
 void* SuccessAbilityList_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -2064,11 +1969,7 @@ void fn_1_1FA74C(void *arg0, void *arg1) {
 
 extern s32 SuccessDataMenu_Get(void);
 extern s32 SuccessDataMenu_IsEntryDone(void);
-extern void SuccessAbilityList_Build(void *);
-extern u32 SuccessAbilityList_Slide(void *, int);
 extern s32 SuccessAbilityList_ReadButtons(u8 *);
-extern void SuccessAbilityList_UpdateDescription(void *);
-extern void SuccessAbilityList_UpdateSwitchHitter(void *);
 extern void *SuccessAbilityList_Create(void *, void *);
 s32 SuccessAbilityList_StartEntry(void *);
 int SuccessAbilityList_WaitEntry(void *);
@@ -2142,11 +2043,9 @@ int SuccessAbilityList_Finish(void *arg0) {
     return 1;
 }
 
-extern void SuccessAbilityList_DestroyParts(void *);
 /* Frees what the page of abilities made. */
 void SuccessAbilityList_Release(void *arg0) {
     extern void* gSuccessAbilityList[];
-    extern void SuccessAbilityList_DestroyParts(void *);
     SuccessAbilityList_DestroyParts(arg0);
     gSuccessAbilityList[0] = 0;
 }
@@ -2205,10 +2104,6 @@ extern "C" s32 SuccessAbilityList_ReadButtons(u8 *p) {
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" s32 SuccessDataMenu_SetActive(...);
-extern "C" s32 SuccessAbilityList_MoveOnOther(...);
-extern "C" s32 SuccessAbilityList_MoveOnFielding(...);
-extern "C" s32 SuccessAbilityList_MoveOnBatting(...);
-extern "C" s32 SuccessAbilityList_MoveOnPitching(...);
 #pragma cplusplus on
 /* Moves the cursor over the ability plates, or gives it back to the tabs above. */
 extern "C" void SuccessAbilityList_MoveCursor(void *arg0, s32 dir) {
@@ -2391,11 +2286,9 @@ void SuccessStatusPanel_Update(void *arg0) {
     }
 }
 
-extern void SuccessStatusPanel_DestroyParts(void *);
 /* Frees what the status panel made. */
 void SuccessStatusPanel_Release(void *arg0) {
     extern void* gSuccessStatusPanel[];
-    extern void SuccessStatusPanel_DestroyParts(void *);
     SuccessStatusPanel_DestroyParts(arg0);
     gSuccessStatusPanel[0] = 0;
 }
@@ -2404,7 +2297,6 @@ void SuccessStatusPanel_Release(void *arg0) {
 void SuccessStatusPanel_ReadButtons(void *arg0) {
     extern s32 SuccessStatusPanel_CanFlip(void *);
     extern void SuccessStatusPanel_DrawAbilities(void *);
-    extern void Sound_Post(int);
     extern s32 Input_IsHeld(s32, s32);
     extern u8 *gGameState[];
     s8 v = *(s8 *)((u8 *)arg0 + 0x3D);
@@ -2448,34 +2340,19 @@ extern "C" s32 SuccessState_Create(s32 arg0);
 
 const s32 lbl_1_rodata_18580[2] = { 0, 0 };
 
-extern "C" void PreMatchMenu_Release();
-extern "C" void PreMatchMenu_LoadFiles();
 extern "C" void PreMatchMenu_Build();
 extern "C" void PreMatchMenu_Update();
 extern "C" void PreMatchMenu_BuildParts();
-extern "C" void PreMatchMenu_BuildButtons();
-extern "C" void PreMatchMenu_FillLineups();
-extern "C" void PreMatchMenu_PlayCancelSound();
-extern "C" void OrderMenu_Release();
-extern "C" void OrderMenu_LoadFiles();
 extern "C" void OrderMenu_Build();
-extern "C" void OrderMenu_Update();
 extern "C" void OrderMenu_Refresh();
-extern "C" void OrderMenu_BuildParts();
-extern "C" void OrderMenu_FillLists();
-extern "C" void OrderMenu_DrawCursor();
 extern "C" void OrderMenu_IsCpuSide();
-extern "C" void OrderMenu_BuildHelp();
 extern "C" void PitcherMenu_Release();
-extern "C" void PitcherMenu_LoadFiles();
 extern "C" void PitcherMenu_Build();
 extern "C" void PitcherMenu_Update();
 extern "C" void PitcherMenu_Refresh();
 extern "C" void PitcherMenu_BuildParts();
 extern "C" void PitcherMenu_FillList();
 extern "C" void PitcherMenu_DrawCursor();
-extern "C" void PitcherMenu_BuildTopButtons();
-extern "C" void PitcherMenu_BuildRows();
 extern "C" void PitcherMenu_UpdateTopButtons();
 extern "C" void PitcherMenu_UpdateList();
 extern "C" void PitcherMenu_FillRow();

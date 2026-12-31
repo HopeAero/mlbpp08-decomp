@@ -11,6 +11,10 @@
 #include "game/match/menu/match_sub_menu.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "game/match/state/league_match_state.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/life/life_match_teams.h"
+#include "game/season/team_news.h"
+#include "game/sound/commentary_task.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -125,7 +129,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-void Uniform_BuildForMatch(void);
 void fn_1_30174C(int *, int);
 void MatchState_SetBallparkTime(void);
 void LeagueMatchState_CreateSteps(s32 *);
@@ -136,9 +139,7 @@ void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void QuickPlayScreen_ReleaseFiles(void *);
 extern void Scene_RequestChange(void *, u32);
-extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_AskReset(void *);
-extern void CommentaryTask_StartConditions(void *);
 extern void MatchState_ResetForReturn(void *);
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
@@ -555,12 +556,10 @@ void *LeagueMatchState_Create(s32 arg0) {
 
 extern u8 lbl_1_bss_1EC3C;
 void MatchState_Destroy(void *, s32);
-void Match_CopyTeamsToLineups(void);
 s32 fn_1_CD270(void);
 void LeagueMatchState_SetStep(void *, s32);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
-void ModeFormations_Load(void);
 /* Takes apart a League match. */
 void *LeagueMatchState_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -690,7 +689,6 @@ extern "C" void LeagueMatchState_RunField(u8 *arg0) {
 void LeagueMatchState_CreateField(u8 *arg0) {
     extern void MatchState_CreateCommentary(void *);
     extern void MatchState_ResetForStart(void *);
-    extern void ModeFormations_Load(void);
     extern void LeagueMatchState_NextStep(void *);
     MatchState_CreateStadium(arg0);
     MatchState_CreateCommentary(arg0);

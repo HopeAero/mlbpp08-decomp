@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/match/match_intro_camera.h"
 #include "game/match/recorded_camera.h"
+#include "engine/math/mtx.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -883,7 +884,6 @@ void MatchIntroCamera_UpdateOpening(u8 *arg0) {
     Vec_AddSelf(arg0 + 0x90, arg0 + 0xB0);
 }
 
-extern void *Mtx_SetIdentity(void *);
 extern f32 *Mtx_RotateY(void *, f32);
 extern void Mtx_MultVec4(f32 *, void *, void *);
 extern void Vec_Add(f32 *, void *, void *);

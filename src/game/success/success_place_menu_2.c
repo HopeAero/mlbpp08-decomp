@@ -4,6 +4,12 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/success/success_game_over.h"
+#include "game/success/success_item.h"
+#include "game/success/success_match_review.h"
+#include "game/success/success_place_menu.h"
+#include "game/success/success_window.h"
 
 extern int Input_IsCancelPressed(int);
 typedef void (*VF214AF8)(void *, int);
@@ -13,17 +19,11 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
-extern void Sound_Post(int);
 
-extern void SuccessBlinkWindow_Create(void *);
 
 #include "item_data.h"
-extern s32 SuccessOrderBoard_Slide(void *, s32);
-extern int FileList_IsLoaded(void *);
-extern void SuccessOrderBoard_Build(void *);
 extern void Quad_Destroy(void *, s32);
 extern void Quad_Create(void *, void *);
-extern void SuccessOrderBoard_Init(void *);
 extern void *gSuccessOrderBoard[];
 extern const s32 lbl_1_rodata_1A3E8[];
 extern void *lbl_1_data_5A950[];
@@ -100,7 +100,6 @@ struct Unk21E318 {
 
 #pragma dont_inline on
 
-extern void SuccessBlinkWindow_Destroy(void*, int);
 
 #pragma cplusplus on
 class V1FA7A0 {
@@ -154,7 +153,6 @@ extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
-extern void FileList_Release(void *);
 
 #pragma dont_inline on
 
@@ -188,7 +186,6 @@ extern void FileList_Release(void *);
 
 #pragma dont_inline reset
 
-extern void Sound_Post(int);
 
 extern int Input_IsCancelPressed(int);
 
@@ -204,7 +201,6 @@ extern int Input_IsCancelPressed(int);
 
 #pragma dont_inline reset
 
-extern void FileList_Load(void*);
 
 extern int Input_IsAcceptPressed(int);
 
@@ -212,7 +208,6 @@ extern int Input_IsAcceptPressed(int);
 
 #pragma dont_inline reset
 
-extern void SuccessBlinkWindow_Create(void *);
 
 #pragma optimization_level 0
 #pragma peephole off
@@ -233,24 +228,11 @@ extern void SuccessBlinkWindow_Create(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern void NameScreen_Finish(u8 *arg0);
-extern void SuccessBlinkWindow_BlinkCursor(void);
-extern void SuccessBlinkWindow_CreateCursor(void);
-extern void SuccessBlinkWindow_DestroyCursor(void);
 extern void SuccessBlinkWindow_InitBlinks(void);
-extern void SuccessBlinkWindow_IsBlinkOn(void);
-extern void SuccessBlinkWindow_SetBlinkGroup(void);
-extern void SuccessBlinkWindow_SetBlinkOn(void);
-extern void SuccessBlinkWindow_SetState(void);
-extern void SuccessBlinkWindow_StartBlink(void);
-extern void SuccessBlinkWindow_StartSlide(void);
 extern void SuccessBlinkWindow_StopBlink(void);
-extern void SuccessBlinkWindow_UpdateBlinks(void);
-extern void SuccessBlinkWindow_UpdateSlides(void);
 extern void *SuccessOrderBoard_Destroy(void *arg0, int arg1);
 extern void SuccessOrderBoard_Release(void *arg0);
 extern void SuccessOrderBoard_Update(void *arg0);
-extern void fn_1_1EF9B0(void);
 extern void fn_1_218354(void *arg0, void *arg1);
 
 #pragma dont_inline reset
@@ -352,7 +334,6 @@ extern "C" void SuccessOrderBoard_Update(void *arg0) {
 const s32 lbl_1_rodata_1A3E8[2] = { 3041, 0 };
 /* Asks for the files of the line-up board. */
 s32 SuccessOrderBoard_LoadFiles(void *arg0) {
-    extern void FileList_Load(void *);
     extern const s32 lbl_1_rodata_1A3E8[];
     FileList_Load(((u8 *)lbl_1_rodata_1A3E8));
     return 1;
@@ -368,8 +349,6 @@ int SuccessOrderBoard_StartEntry(void *arg0) {
     return 1;
 }
 
-extern s32 SuccessOrderBoard_FadeBackground(void *, s32);
-extern s32 SuccessOrderBoard_Slide(void *, s32);
 extern s32 SuccessOrderBoard_ReadButtons(void *);
 /* Waits until the board is in place and the background dark. */
 s32 SuccessOrderBoard_UpdateEntry(void *arg0) {
@@ -397,7 +376,6 @@ public:
 };
 extern "C" {
 s32 SuccessOrderBoard_ReadButtons(void *);
-s32 SuccessOrderBoard_Slide(void *, s32);
 #pragma cplusplus on
 /* One frame of use of the line-up board. */
 extern "C" s32 SuccessOrderBoard_UpdateUse(V2185E8 *arg0) {
@@ -425,7 +403,6 @@ int SuccessOrderBoard_Finish(void *arg0) {
     return 1;
 }
 
-extern void SuccessOrderBoard_DestroyParts(void *);
 extern const s32 lbl_1_rodata_1A3E8[];
 /* Frees what the line-up board made. */
 void SuccessOrderBoard_Release(void *arg0) {
@@ -436,7 +413,6 @@ void SuccessOrderBoard_Release(void *arg0) {
 
 s32 SuccessOrderBoard_Confirm(void *);
 s32 Input_IsHeld(s32, s32);
-void ScrollBar_SetPosition(void *, s32, s32);
 /* Closes the board, or scrolls the bench with up and down. */
 s32 SuccessOrderBoard_ReadButtons(void *arg0) {
     u8 *self = (u8 *)arg0;

@@ -1,9 +1,8 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/life/life_news_lists.h"
 extern u8 lbl_1_bss_1D780[];
-void *LifeDivisionWinnerList_Create(void *arg0);
-void *LifeWildCardList_Create(void *arg0);
 extern void LifeDivisionWinnerList_Destroy(void);
 extern void LifeWildCardList_Destroy(void);
 extern void __register_global_object(void *, void *, void *);

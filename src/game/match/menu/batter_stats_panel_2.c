@@ -7,18 +7,19 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/panel.h"
 
 extern void Text_SetLineSpacing(void *);
 extern void *Scene_CreateManager(void);
 extern void Scene_RequestChange(void *, s32);
-extern void *Panel_Create(void *, s32);
 extern void *lbl_1_data_65408[];
 extern u8 lbl_1_data_65414[];
 extern void *lbl_1_data_65440[];
 extern s32 Pitch_GetSlotStrength(s32);
 extern void Panel_SetOuterWidth(void *, f32);
 extern s32 Panel_Init(void *);
-extern void Panel_Destroy(void *, int);
 extern u8 *gMatch;
 
 #pragma cplusplus on
@@ -47,7 +48,6 @@ extern void *lbl_1_data_65420[];
 extern s32 lbl_1_bss_EA38[2];
 
 extern "C" void Pane_Update(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_UpdateMatrix(void);
 /* Allocates and attaches the root game flow task that creates the scene manager. */
 extern "C" void MainFlowTask_New(void *arg0) {
@@ -141,7 +141,6 @@ extern "C" void MainFlowTask_StepInitialize(P25E *arg0, s32 arg1) {
 
 extern void *Scene_CreateManager(void);
 extern void Scene_RequestChange(void *, s32);
-extern void *Panel_Create(void *, s32);
 extern void *lbl_1_data_65408[];
 extern u8 lbl_1_data_65414[];
 extern void *lbl_1_data_65440[];
@@ -225,13 +224,7 @@ extern "C" void *HelpBox_Destroy(void *arg0, int arg1) {
 }
 extern "C" s32 HelpBox_Init(Cls25ED *self);
 extern "C" void HelpBox_ResetWidth(Cls25ED *self);
-extern "C" void Panel_SetSize(void);
-extern "C" void Panel_SetInnerSize(void);
-extern "C" void Panel_Draw(void);
-extern "C" void Panel_SetInnerWidth(void);
 extern "C" void Panel_SetOuterHeight(void);
-extern "C" void Panel_SetInnerHeight(void);
-extern "C" void Panel_GetInnerPos(void);
 extern "C" void Picture_GetLocalRect(void);
 
 /* Initializes the nine-slice frame graphics and default size of a help-text box. */

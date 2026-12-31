@@ -4,6 +4,11 @@
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "engine/2d/picture_anim.h"
+#include "game/roster/pitch_chart.h"
+#include "game/save/save_jobs.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/form_icon.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -43,8 +48,6 @@ struct V70AA4 {
 #pragma cplusplus reset
 extern void *fn_1_159C0(void *);
 extern void PictureAnim_SetPlaying(void *, s32);
-extern f32 PictureAnim_GetTime(void *);
-extern void PictureAnim_SetTime(void *, f32);
 #pragma cplusplus on
 struct VObj70CCC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
@@ -78,7 +81,6 @@ static inline int IsKind67(C6707C *t) { return t->i31C == 6 || t->i31C == 7; }
 static inline int IsState8Kind67(C6707C *t) { return t->i318 == 8 && IsKind67(t); }
 #pragma cplusplus reset
 
-extern void SaveWindow_ShowMessage(void *, s32);
 #pragma scheduling off
 #pragma scheduling on
 
@@ -222,7 +224,6 @@ static inline s32 get_state_665F8(void) {
 #pragma scheduling 750
 
 #pragma pop
-extern void SaveWindow_ShowMessage(void *, s32);
 
 #pragma scheduling on
 #pragma cplusplus on
@@ -941,7 +942,6 @@ extern "C" void *AnimPicture_CreateIn(void *, void *);
 extern "C" void fn_1_159B8(void *, s32, s32);
 extern "C" void *fn_1_159C8(void *);
 extern "C" void PictureAnim_SetLoop(void *, s32);
-extern "C" void PictureAnim_SetSpeed(void *, f32);
 #pragma cplusplus on
 /* the pictures of the face, by number */
 s32 faces70CCC[10] = { 0x40075FA4, 0x40075FFC, 0x40076054, 0x400760AC, 0x40076104, 0x4007615C, 0x400761B4, 0x400761FC, 0x400842CC, 0x40084324 };
@@ -969,7 +969,6 @@ extern "C" void FormIcon_Build(u8 *arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-extern void FormIcon_SetPicture(void *, s32);
 void FormIcon_SetForm(void *arg0, s32 arg1) {
     if ((u32)(arg1 - 8) > 1) {
         FormIcon_SetPicture(arg0, arg1);
@@ -977,7 +976,6 @@ void FormIcon_SetForm(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" int Match_IsSuccessMode(void);
 extern "C" u32 *Match_GetRules(void);
 extern "C" f32 *Pane_GetPos(void *);
 extern "C" void Pane_SetPos(void *, f32 *);
@@ -1038,9 +1036,7 @@ struct V71028 { virtual void v08(); virtual void v0C(); virtual void v10(int); }
 struct S71028 { u8 pad0[0x1D0]; V71028 *m1d0; u8 pad1d4[0xC]; u8 m1e0[0x100]; s32 m2e0; s32 m2e4; u8 m2e8; u8 pad[3]; u32 m2ec; s32 m2f0; };
 extern "C" void Pane_SetY(void *, f32);
 extern "C" void PictureAnim_SetPlaying(void *, s32);
-extern "C" void PictureAnim_SetTime(void *, f32);
 extern "C" void *fn_1_159C0(void *);
-extern "C" void FormIcon_SetPicture(void *, s32);
 extern "C" void FormIcon_UpdateChange(void *arg0) {
     S71028 *self = (S71028 *)arg0;
     const f32 frames = 30.0f;
@@ -1121,7 +1117,6 @@ void *ZoneGrid_New(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);

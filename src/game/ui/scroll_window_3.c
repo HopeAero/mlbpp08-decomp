@@ -4,6 +4,8 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_game_over.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -37,9 +39,7 @@ class VtObj547988 { public: virtual void vf08(); virtual void vf0C(); virtual vo
 void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ScrollList_Build(void *);
-void ListCursor_SetIndex(void *, s32);
 extern void CursorFrame_SetStill(void *);
-extern int ListCursor_GetIndex(void *);
 extern void TabbedScrollList_UpdateHeaderPos(void *);
 int TabbedScrollList_GetHeaderIndex(void *arg0);
 extern void Pane_SetPos(void *, void *);
@@ -459,7 +459,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(int);
 };
 extern "C" void ScrollListBase_SetPerLine(void *, s32);
-extern "C" s32 ListCursor_GetPerLine(void *);
 extern "C" void ScrollList_SetCount(u8 *, s32, s32);
 extern "C" s32 ScrollListBase_GetVisibleLines(void *);
 /* Prepares a list that scrolls: its rows, columns and place on the screen. */
@@ -476,7 +475,6 @@ extern "C" void ScrollList_Init(void *arg0, s32 arg1, void *arg2, void *arg3, s3
 
 extern "C" s32 ScrollList_NeedsScroll(void *);
 extern "C" s32 ScrollListBase_GetMaxTopLine(void *);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 extern "C" void fn_1_54566C(void *arg0) {
 }
 
@@ -714,7 +712,6 @@ extern "C" void *ScrollList_BuildVisibleRange(void *self_);
 void ScrollList_Relayout(void *arg0);
 
 #pragma cplusplus on
-extern "C" int ListCursor_GetIndex(void *);
 extern "C" void *ScrollListBase_GetSlide(void *);
 /* Tells a scrolling list how many entries it has and puts its cursor back in range. */
 extern "C" void ScrollList_SetCount(u8 *arg0, s32 arg1, s32 arg2);
@@ -764,7 +761,6 @@ extern "C" void ScrollList_SetInputActive(Unk546C10 *arg0, void *arg1);
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
-extern int ListCursor_GetIndex(void *);
 extern int ScrollListBase_GetPerLine(void *);
 /* Checks whether the list cursor is currently visible and blinking. */
 int ScrollList_IsCursorActive(const void *arg0);

@@ -6,6 +6,24 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_choice_panel.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_debut_scene.h"
+#include "game/life/life_item.h"
+#include "game/life/life_people.h"
+#include "game/life/life_player_data.h"
+#include "game/life/life_school_panel.h"
+#include "game/life/life_trait_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_generator.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/ui/injury_report_list.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -40,7 +58,6 @@ typedef struct Blob70 { s32 w[27]; } Blob70;
 typedef struct V3I485 { s32 x, y, z; } V3I485;
 typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
-extern void *LifeContactBook_FindPerson(void *, s32);
 typedef struct Unk4A2CB4 {
     u32 year : 8;
     u32 month : 4;
@@ -94,15 +111,12 @@ extern s32 LifeChoiceList_GetPictureFile(s32);
 typedef struct { s32 a[12]; } Tbl492B44;
 extern const Tbl492B44 lbl_1_rodata_2CC70;
 extern f32 Pane_GetY(void*);
-extern s32 ListCursor_GetFirstRow(void*);
 extern void *LifeModeData_Create(void *);
 extern void *LifeDayWork_Create(void *);
 extern void *LifeClinchNews_Create(void *);
 extern void *fn_1_492ED8(void *);
-extern void *LifePlayerFilter_Create(void *);
 extern void CleanupList_Add(void *, void (*)(void));
 extern void PlayerFilter_Free(void);
-extern void *SeasonMatch_Create(void *);
 extern void ModeMatch_Free(void);
 extern void ConditionRules_Free(void);
 void *LifeMood_Create(void *);
@@ -163,9 +177,7 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     }
     return 0;
 }
-extern void *LifeContactBook_Get(void);
 s32 Life_CountCars(void);
-extern u16 *LifeText_GetName(int, int);
 extern u16 *Text_Append(u16 *, u16 *);
 extern u16 lbl_1_bss_1D998[0x40];
 #pragma cplusplus on
@@ -178,7 +190,6 @@ struct VObj5C {
     virtual void vf58(); virtual void *vf5C();
 };
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -242,7 +253,6 @@ struct It483C3C {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 extern "C" void *ListCursor_MoveDown(void *);
 #pragma opt_propagation off
 
@@ -262,8 +272,6 @@ extern void CursorFrameHolder_Access(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void ScrollBar_SetCount(void *, s32);
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -337,8 +345,6 @@ extern s32 PlayerTable_IsPitcher(u16);
 
 #pragma dont_inline reset
 
-extern void *LifeContactBook_FindPerson(void *, s32);
-
 extern u16 Life_GetRumorCount(void);
 extern Unk4A2CB4 *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
@@ -382,18 +388,10 @@ static inline s32 fn_1_489C70_HasKey(Unk4A2CB4 key) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V48DE8C;
-struct Vc48DE8C {
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
-extern Vc48DE8C *Screen_CreatePanel(void *, s32);
-extern Vc48DE8C *CursorFrame_New(void *, s32);
 
 }
 #pragma opt_common_subs reset
@@ -803,7 +801,6 @@ extern "C" void *LifeChoiceList_New(void *arg0, void *arg1, void *arg2) {
 }
 extern "C" void LifeChoiceList_Build(u8 *self, void *parent);
 extern "C" void *LifeChoiceList_Destroy(u8 *arg0, int arg1);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void *LifeChoiceEntryList_Destroy(void *arg0, int arg1);
 extern "C" int LifeChoiceEntryListNode_GetPrevious(int* arg0);
 extern "C" s32 LifeChoiceEntryListNode_GetNext(void *arg0);
@@ -837,9 +834,6 @@ extern "C" int LifeModeTools_GetLastPlayerId(void);
 extern "C" int LifeModeTools_GetMaxYears(void);
 extern "C" void fn_1_493664(void);
 extern "C" void* fn_1_493668(void* arg0, int arg1);
-extern "C" void fn_1_5FC6E4(void);
-extern "C" void fn_1_5FC830(void);
-extern "C" void fn_1_5FC9A0(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
@@ -992,7 +986,6 @@ class O4915C8 { public: virtual void v08(); virtual void v0C(); virtual void v10
 extern "C" {
 void ListCursor_SetOrientation(void *, s32);
 void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetScrollByLine(void *, s32);
 void PanelHolder_Set(void *, void *);
 void *PanelHolder_Access(void *);
 void *PanelHolder_Get(void *);
@@ -1005,8 +998,6 @@ void *Label_Add(void *, s32, u16);
 void LabelHolder_Set(void *, void *);
 s32 ListCursor_GetCount(void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, f32, s32, s32, s32);
-void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 void CursorFrame_SetSize(void *, f32, f32);
 extern const s32 lbl_1_rodata_14CE8;
 }
@@ -1220,11 +1211,9 @@ typedef struct { u8 d[0x120]; } Vec491E1C;
 /* Fills the list with what can be chosen: agents, hobbies, books, movies, cars. */
 void LifeChoiceList_Fill(void * self_, void * n_) {
     void LifeChoiceList_ShowRows(u8 *);
-    s32 ListCursor_GetVisibleRows(void *);
     void LifeChoiceList_PlaceCursor(char *arg0);
     void* LifeChoiceEntryList_GetCount(char* arg0);
     void LifeChoiceEntryList_PushBack(void *arg0, Blob70 *arg1);
-    s32 LifeCar_GetName();
     s32 Life_GetCar();
     void LifeItem_GetName(int arg0);
     void LifeItemList_GetAt(void);
@@ -1413,8 +1402,6 @@ void LifeChoiceList_StartScroll(char *arg0) {
 
 extern void Pane_AddY(void *, f32);
 extern void Pane_SetY(void *, f32);
-extern s32 ListCursor_GetVisibleRows(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 extern void LifeChoiceList_ShowRows(u8 *);
 /* Moves the list until it reaches its place. */
 u8 LifeChoiceList_UpdateScroll(char *arg0) {
@@ -1492,7 +1479,6 @@ void* LifeModeTools_Create(void* arg0) {
     return result;
 }
 
-extern void fn_1_5FC604(void*, int);
 void* LifeModeTools_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { fn_1_5FC604(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -1502,7 +1488,6 @@ void* LifeModeTools_Destroy(void* arg0, int arg1) {
 void fn_1_492CD8(void) {
 }
 
-void* fn_1_573FA8(void);
 extern void* LifePlayerFilter_New(void*);
 void LifeModeTools_CreatePlayerFilter(void) { LifePlayerFilter_New(fn_1_573FA8()); }
 
@@ -1522,13 +1507,10 @@ s32 fn_1_492D64(void) {
     return 0x20;
 }
 
-extern void* LifeData_New(void*);
 void* LifeModeTools_NewData(void* arg0, void* arg1) {
     return LifeData_New(arg1);
 }
 
-void* fn_1_4C322C(void*);
-void* fn_1_489278(void* arg0);
 #pragma dont_inline on
 void* fn_1_492D74(void) {
     void* p = Memory_New(4);
@@ -1602,8 +1584,6 @@ void fn_1_492F14(void *arg0) {
     *(void **)arg0 = ((unsigned char *)lbl_1_data_13C324);
 }
 
-void* LifeGameTime_Create(void*);
-void* LifeCalendar_Create(void*);
 void* fn_1_492FB4(void*);
 Unk8003E330* LifeStatsKeeper_Create(Unk8003E330*);
 void* LifeModeTools_NewGameTime(void) {
@@ -1670,7 +1650,6 @@ int fn_1_49307C(int arg0, int arg1) {
     return arg0;
 }
 
-void* LifeMessageQueue_Create(void*);
 void* DayEvents_Create(void*);
 void* SkipTarget_Init(void*);
 void* fn_1_493330();
@@ -1986,8 +1965,6 @@ void* LifeItem_GetData(s32 arg0) {
     return (u8 *)gLifeShopStock + arg0 * 16;
 }
 
-extern void *LifeItemIcon_Create(void *);
-extern void LifeItemIcon_Build(void *);
 void *LifeItemIcon_New(void *arg0) {
     void *p = Memory_NewInHeap(0x120, 1);
     if (p != 0) {

@@ -11,11 +11,18 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/match_title.h"
 #include "game/match/hud/runner_boxes.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/scene/node3d.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/scene.h"
+#include "game/arrange/arrange_team.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_match_card.h"
+#include "game/menu/boot_scene.h"
+#include "game/ui/team_logo.h"
 
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void Node3D_Init(void *);
-extern void Node3D_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern s32 lbl_1_bss_79E0;
@@ -23,19 +30,15 @@ extern void FileSet_FreeAll(s32);
 extern void FileSet_Delete(s32);
 extern s32 FileSet_AreLoaded(s32);
 
-extern unsigned char *League_GetSaveData(void);
 extern unsigned char *fn_1_C4074(void);
 
 extern u8 *gMatch;
-extern s32 Team_IsArrange();
 extern void TeamWordmark_SetTeam(void *, s32);
 
 extern void PitchChart_AttachTo(void *, void *);
 extern void *MatchTitle_Create(void *, void *);
 extern void MatchTitle_BuildByKind(void *);
 extern void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 extern void *Surf_Create(s32, void **, s32, void **, s32);
 
 extern s32 Match_IsSeasonMode(void);
@@ -267,7 +270,6 @@ extern "C" void *MatchTitle_Create(void *arg0, void *parent) {
 extern "C" {
 void __destroy_arr(void *, void *, s32, s32);
 void Camera_Destroy(void *, s32);
-void Scene_Destroy(void *, s32);
 }
 class Owned_C19D4 { public: virtual ~Owned_C19D4(); };
 #define DELETE_C19D4(slot) if (*(Owned_C19D4 **)&(slot)) { if (*(Owned_C19D4 **)&(slot)) { delete *(Owned_C19D4 **)&(slot); *(Owned_C19D4 **)&(slot) = 0; } }
@@ -427,7 +429,6 @@ typedef struct Color_C1F0C { f32 r, g, b, a; } __attribute__((aligned(16))) Colo
 #pragma cplusplus on
 extern "C" Color_C1F0C *Math_SetVec4(Color_C1F0C *, f32, f32, f32);
 extern "C" void Node3D_SetScale(void *, Color_C1F0C *);
-extern "C" f32 Angle_WrapOnce(f32);
 extern "C" void Quad_SetX(void *, f32);
 extern "C" void Quad_SetY(void *, f32);
 extern "C" void Quad_SetScaleX(void *, f32);
@@ -962,10 +963,7 @@ extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
 
 /* Creates the number of the day of a League, with one digit. */
 void MatchTitle_BuildDay(u8 *self) {
-    extern u8 League_GetHeadToHeadGameNumber(void);
     extern void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
-    extern void *FileData_LoadTexture(s32, s32);
-    extern void *FileData_LoadPalette(s32, s32);
     extern void *Surf_Create(s32, void **, s32, void **, s32);
     s16 *pos;
     u8 n;
@@ -990,7 +988,6 @@ void MatchTitle_BuildDay(u8 *self) {
 #pragma dont_inline on
 /* Creates the number of the day of a League, with two digits. */
 void MatchTitle_BuildLongDay(u8 *self) {
-    u8 League_GetHeadToHeadGameNumber(void);
     u32 n;
     s16 *pos;
 
@@ -1021,17 +1018,13 @@ void MatchTitle_BuildLongDay(u8 *self) {
 extern "C" Color_C1F0C *Math_SetFourFloats(Color_C1F0C *, f32, f32, f32, f32);
 extern "C" void Camera_SetMode(void *, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
-extern "C" void TeamLogo_SetKind(void *, s32);
 extern "C" s32 TeamLogo_HasBigMark(void *);
-extern "C" void TeamLogo_SetTeam(void *, s32);
 extern "C" void TeamLogo_ShowArrangeTeam(void *, s32);
 extern "C" void TeamLogo_ShowDefaultMark(void *, s32, s32);
 extern "C" void TeamWordmark_RefreshArrangeTeam(void *, s32);
 extern "C" void SeasonTeamLogo_SetMatchTeam(void *, u8 *);
 extern "C" void TeamWordmark_ShowMatchTeam(void *, u8 *);
-extern "C" s32 Arrange_BuildMatchTeam(u8 *);
 extern "C" s32 Match_IsLeagueMode(void);
-extern "C" s32 Team_IsMii(s32);
 extern "C" u16 fn_1_C2A28(void *);
 extern "C" u16 fn_1_C2A30(void *);
 extern "C" void Node3D_SetX(void *, f32);
@@ -1041,8 +1034,6 @@ extern "C" void TexQuad_SetIgnoreParent(void *, s32);
 extern "C" void TexQuad_SetSize(void *, f32, f32);
 extern "C" void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 extern "C" void *TexQuad_GetRenderState(void *);
-extern "C" void RenderState_SetBlend(void *, s32);
-extern "C" void RenderState_SetBlendMode(void *, s32);
 #pragma dont_inline on
 /* Builds the title before a match with both teams, visitor at home team. */
 extern "C" void MatchTitle_Build(u8 *arg0) {
@@ -1252,8 +1243,6 @@ struct Calendar_C3DE4 {
     virtual u32 kindOf(s32 team, s32 rival);
     virtual u32 gameOf(u32 kind, s32 team, s32 rival);
 };
-extern "C" s32 League_IsOpeningMatch(void);
-extern "C" u8 League_GetHeadToHeadGameNumber(void);
 /* Tells which title goes with the match: spring, playoffs, All-Star, a day of the League or a plain one. */
 extern "C" s32 MatchTitle_GetKind(void) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
@@ -1346,9 +1335,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern void TeamLogo_SetTeam(void *, s32);
 extern void TeamLogo_ShowArrangeTeam(void *, s32);
-extern s32 Team_IsArrange(void);
 
 #pragma dont_inline on
 unsigned char *fn_1_C4074(void) { return League_GetSaveData(); }

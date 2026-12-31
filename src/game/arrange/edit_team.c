@@ -1,12 +1,12 @@
 /* Functions from 0x000362DC to 0x0003ABC8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_table.h"
 extern void *lbl_1_data_3970[];
 extern u8 lbl_1_data_2078[16];
 extern u8 lbl_1_data_21D0[12];
 extern u8 lbl_1_data_21DC[12];
-extern void Player_Create(void *);
-extern void Player_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
 class Node362DC {
@@ -46,12 +46,9 @@ struct O363DC {
 extern void *EditTeam_Destroy(void *arg0, s32 arg1);
 s32 lbl_1_bss_6F68[4];
 u8 lbl_1_bss_6F78[0x10] = {0};
-extern void Player_ClearAbilities(void *);
-extern void Player_Destroy(void *, s32);
 extern void __register_global_object(void *, void *, void *);
 extern void *memset(void *, int, u32);
 extern u8 *PlayerTable_GetById(u16);
-extern s32 Roster_CountTeamPlayers(u32);
 extern u16 *Roster_GetTeamSlot(u32, s16);
 extern void Player_UnpackWithRosterEntry(void *, void *, void *);
 

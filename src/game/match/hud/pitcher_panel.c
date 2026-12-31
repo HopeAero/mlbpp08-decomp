@@ -7,6 +7,13 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/batter_panel.h"
 #include "game/match/hud/pitcher_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_congrats.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -52,8 +59,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern s32 Match_IsHomeRunMode(void);
-extern s32 Match_IsPracticeMode(void);
 extern s32 MatchLoad_IsInQuickPlay(void);
 extern u32 MatchLoad_Get(void);
 extern int fn_1_8B374(int *);
@@ -65,8 +70,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-extern "C" int Match_IsSuccessMode();
-extern "C" s32 SuccessMatch_IsBattingPractice(void);
 class VCallObjA3C48 {
 public:
     virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
@@ -102,20 +105,14 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(s32);
 };
-extern "C" void FormIcon_SetPicture(void *, u8);
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 void PitchChart_AttachTo(void *, void *);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
-extern void *Match_GetRules(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -151,14 +148,12 @@ extern void *Match_GetRules(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma cplusplus reset
 
-void SlideGroup_Destroy(void *, s32);
 s32 *StepState_Destroy(s32 *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
@@ -795,7 +790,6 @@ extern "C" void PitcherPanel_UpdateShown(void *arg0) {
 
 /* Slides the pitcher's panel out. */
 extern "C" void PitcherPanel_UpdateSlideOut(void *arg0) {
-    void SlideGroup_Add(void *, void *);
     void SlideGroup_StartAll(void *, s32, s32, s32, s32);
     ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
     switch (fn_1_8B58C((char *)arg0 + 0x54C)) {
@@ -840,12 +834,10 @@ extern "C" void PitcherPanel_UpdatePaused(void *arg0) {
 }
 #pragma cplusplus reset
 extern "C" void PlayerPlate_SetForm(void *, s32);
-extern "C" void FormIcon_SetPicture(void *, u8);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma push
 #pragma opt_optimizecontrolflow off
 class VA6578 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(u32); virtual void v48(); virtual void v4C(void *, s32, s32); };
-extern "C" u8 *Match_GetPracticeSettings();
 extern "C" s32 MatchLoad_IsOnField(u32);
 extern "C" u16 Match_GetPlayerEra(void *, u8);
 extern "C" void NumberText_SetEra(void *, u16, s32);
@@ -995,11 +987,8 @@ struct Screen_A5978 {
     virtual void vf48(); virtual void vf4C(u16 *, s32, s32);
 };
 extern "C" {
-s32 Practice_IsBatting(void);
-s32 Practice_IsPitching(void);
 void *FormIcon_New(void *, void *);
 void FormIcon_SetPlaying(void *, s32);
-void NumberText_SetColor(void *, s32);
 void NumberText_SetSymbol(void *, s32);
 }
 /* "DUMMY" in the numbers of the font */
@@ -1178,7 +1167,6 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
 #pragma cplusplus on
 #pragma cplusplus on
 
-extern "C" void UpdateTask_End_4B1C(void);
 void *lbl_1_data_B698[8] = {
     0, 0, (void *)PitcherPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PitcherPanel_Update,
     (void *)UpdateTask_End_4B1C, 0

@@ -3,6 +3,13 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/season_picture.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/scroll_window.h"
 
 /* a text of the list: its file, a list of ten identifiers, one or two texts and one more identifier */
 typedef struct Row5EC5C8 { u32 file; const u32 *ids; u32 text[2]; u32 id; } Row5EC5C8;
@@ -61,19 +68,11 @@ public:
 };
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
-extern void TimedValue_GetCurrentValue(void *);
-extern void Window_Clear(void *);
 extern void Window_AddText(void *, u32, u32, s32, s32);
-extern void *Picture_AddEmpty(void *);
-extern void *TimedValue_New(void);
-extern void *Window_New(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-u32 SeasonPictureKind_GetFile(s32 arg0);
-u32 SeasonPictureKind_GetFrontPicture(void *arg0, s32 arg1);
 extern void WindowHolder_Destroy();
-extern void WindowHolder_InitNull();
 extern void PictureHolder_Destroy();
 
 #pragma dont_inline on
@@ -177,7 +176,6 @@ extern void PictureHolder_Destroy();
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
-extern "C" void *Window_New(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -199,8 +197,6 @@ extern s32 lbl_1_data_152CD0[];
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 
-extern "C" void NodeHolder_InitNull();
-extern "C" void Memory_DestroyHolder();
 extern void *lbl_1_data_152E40[];
 
 extern "C" void *SeasonPictureBack_Create(void *arg0) {
@@ -230,7 +226,6 @@ extern "C" void *SeasonPictureBack_Destroy(S5EC670 *arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *Window_New(void *);
 extern "C" void SeasonPictureBack_Build(u8 *arg0) {
     Obj5ED3 *n;
     Obj5ED3 *old;
@@ -423,7 +418,6 @@ extern "C" void *SeasonPictureLights_Destroy(u8 *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 
 #pragma fp_contract off
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -9,16 +9,30 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/state/life_match_state.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_goal.h"
+#include "game/life/life_match_teams.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/life/life_talk_screen.h"
+#include "game/roster/batting_record_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/player_generator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_data_base.h"
+#include "game/season/trade.h"
+#include "game/season/ui/award_display.h"
+#include "game/ui/number_text.h"
 
-extern void *TeamNews_Init(u8 *);
-extern void *SeasonFeats_Init(u8 *);
-extern s32 TeamRecord_Init(s32);
 extern void *fn_1_4DF194(u8 *);
 extern void *fn_1_4DF2E8(void *);
 extern void *fn_1_4DF3CC(void *);
 extern void *PostseasonData_Clear(void *);
 void PostseasonSeries_Clear(u32 *arg0);
-void AwardEntry_InitPlayerEntry(void *);
 typedef struct { u8 pad[0x26]; s8 guard; u8 pad2; u8 obj[0xC]; u8 buf[0x16]; s8 guard2; u8 pad3; u8 obj2[0xC]; u8 buf2[0x18]; } Bss1E038;
 extern Bss1E038 lbl_1_bss_1E038;
 typedef struct {
@@ -30,9 +44,6 @@ typedef struct {
     u32 f : 4;
     u32 g : 8;
 } Bits4E0460;
-extern s32 LifeSeason_GetStartKind(void);
-extern void *LifeSeason_GetSettings(void);
-extern u32 LifeSettings_GetAutoDifficulty(u32 *);
 extern void *LifeSaveSummary_Clear(Bits4E0460 *);
 extern s32 Match_IsLifeMode(void);
 extern u8 Player_GetAptitude(void *, s32);
@@ -41,7 +52,6 @@ extern void LifeCareer_Copy(void *, void *);
 extern void *LifeContactBook_Get(void);
 extern s32 LifeContactBook_GetCount(void *);
 extern Elem4E0600 *LifeContactBook_GetAt(void *, s32);
-extern void LifeContactInfo_Clear(void *);
 extern void LifeData_StoreContact(Elem4E0600 *__restrict, Elem4E0600 *__restrict);
 typedef struct {
     u32 pad : 16;
@@ -64,7 +74,6 @@ extern int Match_GetGameMode(void);
 extern u8 PackedPlayer_GetOrigin(void *);
 extern u8 fn_1_2B5940(void *);
 extern int Match_IsSuccessMode(void);
-extern u8 Player_GetOrigin(void *);
 extern u8 fn_1_76CAC(void *);
 extern void *lbl_1_data_1414F0[];
 void *PlayerPlate_Create(void *);
@@ -79,7 +88,6 @@ class VCls4E1308 { public:
 };
 #pragma cplusplus reset
 extern void PlayerPlateInfo_Set();
-void *Player_GetSavedName(void *);
 extern unsigned int Node_IsVisible(void *);
 #pragma cplusplus on
 class VCls4E1B70 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
@@ -193,7 +201,6 @@ s32 fn_1_4DFC64(s32 arg0);
 s32 PlayerSeasonData_Create(s32 arg0);
 s32 fn_1_4DFD44(s32 arg0);
 extern void Life_ClearCareer(void *);
-extern void LifeCareerStats_Create(void *);
 extern void LifeCareer_Create(void *);
 extern void *lbl_1_data_14141C[];
 
@@ -220,20 +227,15 @@ extern "C" void *PlayerPlate_Destroy(u8 *arg0, s32 arg1);
 extern "C" void PlayerPlate_ShowInfo(u8 *arg0);
 extern "C" s32 PlayerPlate_ShowPackedPlayer(u8 *arg0);
 extern "C" s32 PlayerPlate_ShowPlayer(u8 *arg0);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Season_SetupLeague(void);
 extern "C" void fn_1_4DFF84(void *arg0);
 extern "C" void fn_1_4DFF88(void *arg0);
 extern "C" void fn_1_4E02CC(void *arg0);
 extern "C" void fn_1_4E16C0(void);
-extern "C" void SeasonDataBase_StepLoadFiles(void);
-extern "C" void SeasonDataBase_StepWaitFiles(void);
 extern "C" void fn_1_63ADCC(void);
 extern "C" void fn_1_63AE48(void);
 extern "C" void SeasonDataBase_StepMarkLoaded(void);
 extern "C" void SeasonDataBase_StepWaitReady(void);
-extern "C" void fn_1_63AF20(void);
-extern "C" void SeasonDataBase_StartSeason(void);
 extern "C" void SeasonDataBase_CopyStartingData(void);
 extern "C" void SeasonDataBase_AfterLoad(void);
 extern "C" void Pane_Update(void);
@@ -390,8 +392,6 @@ void *fn_1_4DF200(void *arg0) {
     return arg0;
 }
 
-extern void SavedCondition_Init(void *);
-extern void SavedTeam_Init(void *);
 typedef struct { u32 a : 3; u32 b : 7; u32 c : 22; } Bits38;
 typedef struct {
     u8 pad0[0x18];
@@ -629,7 +629,6 @@ void* fn_1_4DF8B8(u8* arg0) {
     return arg0;
 }
 
-void AwardEntry_InitPlayerEntry(void *);
 void *AllStarPlayer_Clear(void *);
 void *AllStarCandidate_Clear(void *);
 /* Empties the teams, the candidates and the hosts of the All-Star Game. */
@@ -656,7 +655,6 @@ void *AllStarData_Clear(u8 *arg0) {
     return arg0;
 }
 
-extern void AwardEntry_Clear(void *);
 extern void *PostseasonData_Destroy(void *, int);
 extern void SeasonState_Clear(void *);
 extern void LifeSettings_Create(void *);
@@ -687,7 +685,6 @@ void *LeagueData_Destroy(void *arg0, s32 arg1) {
 
 s32 LifeMoveRules_Create(s32 arg0);
 extern void LifeMoveRules_Clear(u32 *);
-extern int LifeSettings_Destroy(int, int);
 #pragma dont_inline on
 /* Deletes the data of a season. */
 void *SeasonData_DestroyLeague(void *arg0, s32 arg1) {
@@ -873,7 +870,6 @@ void *LifeData_Get(void) {
 }
 
 Unk8003E330* LifePlayerTables_Create(Unk8003E330* arg0);
-extern void fn_1_63AC80(void);
 extern void LifeContactBook_Create(void);
 /* Makes what the data of MLB Life need: the tables of players and the contacts. */
 void LifeData_CreateParts(void *arg0) {
@@ -888,7 +884,6 @@ void LifeData_CreateParts(void *arg0) {
 }
 
 extern u8 lbl_1_data_13E6F0[104];
-extern Unk8003E330* PlayerTables_Create(Unk8003E330*);
 /* Gives the tables of players of MLB Life their starting values. */
 Unk8003E330* LifePlayerTables_Create(Unk8003E330* arg0) {
     void* table;
@@ -963,10 +958,7 @@ extern void Season_SetState(u32);
 extern void Life_SetPlayerData(u32);
 extern void LifeStats_SetData(u32);
 extern void Player_SetSeasonDataTable(u32, u32, u16);
-extern void Player_SetSeasonStatsTable(u32, u32, u16);
 extern void Player_SetPostseasonStatsTable(u32, u32, u16);
-extern void Season_SetPlayerTables(void *, void *, void *);
-extern void SeasonOptions_AllowAll(void);
 extern void SeasonOptions_SetReplayAmount(int);
 extern void Season_SetPlayStyle(int);
 extern void SeasonOptions_SetMatchInfoHidden(int);
@@ -1016,7 +1008,6 @@ typedef struct Bits4E0278 {
     u32 unk0_0 : 2;
 } Bits4E0278;
 
-void* SeasonOptions_GetData(void);
 extern void SeasonOptions_WriteReplayAmountField(void*, int);
 void SeasonOptions_SetReplayAmount(int arg0) { SeasonOptions_WriteReplayAmountField(SeasonOptions_GetData(), arg0); }
 
@@ -1051,7 +1042,6 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern void *memset(void *, int, unsigned long);
 extern void LifeContactBook_Clear();
 extern void LifeContactBook_Add();
-extern void LifeDay_GetFlags(void);
 extern void LifeDayFlags_Clear(void);
 extern void Life_RecheckDayEvents(void);
 extern void Life_SetPlayerData(u32);
@@ -1072,7 +1062,6 @@ extern s32 Season_GetDayOfMonth(void *);
 extern void *Life_GetPlayerRecord(void);
 extern void *Life_GetPlayerTeam(void);
 extern s32 Season_GetClubId(void *);
-extern s32 LifeSeason_GetDayPart(void);
 /* Puts in the saved game of MLB Life the date, the player and his team. */
 void Life_FillSaveSummary(u8 *self, u8 *dst) {
     struct {
@@ -1242,9 +1231,6 @@ typedef struct {
     u32 last;
 } Obj4E10A4;
 extern void LifeData_CopyPlayerStats(void *, void *);
-extern s32 LifeSeason_GetStartKind(void);
-extern void *LifeSeason_GetSettings(void);
-extern u32 LifeSettings_GetAutoDifficulty(u32 *);
 extern void Life_UseCurrentPlayerRecord(void);
 /* Makes the screens read the present player again. */
 void LifeData_UseCurrentPlayer(u8 *self) {
@@ -1658,7 +1644,6 @@ extern "C" void *PlayerPlate_Destroy(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 NumberText_SetAlign(...);
-extern "C" s32 NumberText_Create(...);
 extern "C" s32 Layout_LoadPoint(...);
 extern "C" s32 Math_ClearVec4(...);
 extern "C" s32 PlayerPlateName_New(...);
@@ -1796,7 +1781,6 @@ s32 PlayerPlateInfo_GetForm(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 8);
 }
 
-void* Season_GetOptions(void);
 extern u32 SeasonOptions_HidesPlateIcons(void*);
 /* Tells if the options of the season hide the icons of the plates. */
 u32 PlayerPlate_AreIconsHidden(void) { return SeasonOptions_HidesPlateIcons(Season_GetOptions()); }

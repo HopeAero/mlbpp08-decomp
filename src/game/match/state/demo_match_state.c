@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "game/match/hud/edge_marks.h"
 #include "game/match/state/match_state.h"
+#include "game/anim/umpire_anim_and_dressing.h"
 #pragma dont_reuse_strings on
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -119,7 +120,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-void Uniform_BuildForMatch(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset

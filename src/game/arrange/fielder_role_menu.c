@@ -8,6 +8,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 struct V1A3AC {
@@ -21,12 +30,9 @@ struct V1A3AC {
 };
 #pragma cplusplus reset
 void Layout_LoadPoint(void *, s32, s32);
-void Scene_SetFiles(void *, void *, s32);
 void RoleMenu_DrawCursor(void *);
-void MenuScreen_Refresh(void *);
 void PlayerCard_SetPlayer(void *, void *);
 void PlayerCard_SetInjury(void *, s32);
-extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
 class Obj2 {
@@ -52,9 +58,6 @@ struct MarkList198B0 {
     MarkFlags198B0 flags[40];
     u8 unkFF30;
 };
-extern "C" u32 Traits_HasPinchHitterRole(u32 *);
-extern "C" u32 Traits_HasDefensiveSubRole(u32 *);
-extern "C" u32 Traits_HasPinchRunnerRole(u32 *);
 extern "C" u32 Traits_HasDefensiveLiability(u32 *);
 #pragma cplusplus reset
 void ScrollBar_SetPosition(s32, s32, s32);
@@ -63,7 +66,6 @@ s32 Input_IsDataPressed(s32);
 s32 Match_IsLifeMode(void);
 u8 Player_GetMainPosition(void *);
 void Screen_Update(void);
-void Screen_SetState(void *, s32);
 
 void CursorFrame_SetSize(void *, f32, f32);
 s32 Input_IsUpPressed(s32);
@@ -123,42 +125,27 @@ public:
 void *FielderRoleMenu_Create(void *);
 typedef struct ListNodeVtbl { void *unk0; void *unk4; void (*dtor)(void *, int); } ListNodeVtbl;
 typedef struct ListNode { ListNodeVtbl *vtbl; struct ListNode *next; struct ListNode *prev; } ListNode;
-void ScreenBase_UpdateDone(void *);
 extern int Traits_Destroy();
-extern void Slide_Destroy(void *, s32);
-void MenuScreen_Create(void *);
-void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-s32 ListCursor_GetIndex(void *);
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
 void RoleMenu_DrawHelp(void *, s32);
 s32 Scene_GetCurrent(void *);
 void Scene_SaveCursor(void *, s32, s32);
-void *Scene_GetManager(void);
-void fn_1_E4D1C(void *);
-void MenuScreen_Build(void *);
 void Screen_AddHelpButton(void *, s32, s32);
 void RoleMenu_BuildParts(void *);
 s32 Arrange_GetHelpText(s32);
 void HelpBox_SetText(void *, s32);
 typedef struct Rod4B4 { s32 v[3]; } Rod4B4;
-s32 Screen_GetLayer(void *, s32);
 u8 *Arrange_GetEditedSlot(void);
-u8 fn_1_16EA4(void *);
 void Screen_AttachNode(void *, s32);
-void Screen_AddHelpItem(void *, s32);
 
-void fn_1_E5030(void *, s32, s32);
 void *CursorFrame_New(s32, s32);
 s32 Screen_CreatePanel(s32, s32);
-void fn_1_10C98(void *, s32);
-void *fn_1_10D1C(void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -209,7 +196,6 @@ extern "C" void MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
 
 #pragma dont_inline on
@@ -272,10 +258,6 @@ s32 ListCursor_MoveRight(void *);
 #pragma dont_inline reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, s32);
-extern void MenuScreen_Destroy(void *, s32);
-int MenuScreen_Init(void *);
-void fn_1_16070(void *, s32);
 
 #pragma cplusplus on
 
@@ -285,8 +267,6 @@ void fn_1_16070(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void ListCursor_InitLine(void *cursor, s32 rows, s32 cols, s32 wrap);
 struct S162E8 {
 #define P(o) virtual void p##o();
     P(08)P(0C)P(10)P(14)P(18)P(1C)P(20)P(24)P(28)P(2C)P(30)P(34)P(38)P(3C)P(40)P(44)P(48)P(4C)P(50)P(54)P(58)P(5C)P(60)P(64)P(68)P(6C)P(70)P(74)P(78)P(7C)P(80)P(84)P(88)P(8C)P(90)P(94)P(98)P(9C)P(A0)P(A4)P(A8)P(AC)P(B0)P(B4)P(B8)P(BC)P(C0)P(C4)P(C8)P(CC)P(D0)P(D4)P(D8)P(DC)
@@ -340,10 +320,8 @@ struct Pair8 {
 typedef struct Pair16 Pair16;
 typedef struct Pair8 Pair8;
 
-s32 Traits_Assign(s32 arg0, void *arg1);
 #pragma push
 #pragma legacy_struct_alignment on
-s32 Traits_Assign(s32 arg0, void *arg1);
 
 #pragma pop
 
@@ -367,8 +345,6 @@ void *FielderRoleMenu_New(void *arg0) {
     return p;
 }
 #pragma cplusplus on
-extern "C" void Slide_Create(void *);
-extern "C" void Player_ClearAbilities(void *);
 extern "C" void *lbl_1_data_2230[];
 struct Item17DC0 { virtual ~Item17DC0(); };
 struct Screen17DC0 {
@@ -591,9 +567,7 @@ class V18378 { public:
 };
 typedef struct T18378 { u8 b[0x14]; } T18378;
 extern "C" {
-void MenuScreen_Build(void *); void Screen_AddHelpItem(void *, s32); void ListCursor_SetOrientation(void *, s32); void fn_1_8216C(void *, s32); void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32); void ListCursor_SetIndex(void *, s32); void ListCursor_SetVisibleColumns(void *, s32); void ListCursor_SetVisibleRows(void *, s32); s32 ListCursor_GetCount(void *);
-void ListCursor_SetScrollByLine(void *, s32); void Screen_SetState(void *, s32);
+void ListCursor_SetScrollByLine(void *, s32); 
 }
 #pragma use_lmw_stmw on
 /* Builds the fielder role screen with the fielders of the major league squad. */
@@ -754,15 +728,10 @@ public:
 };
 class O18638 { public: virtual void f8(); virtual void fC(); virtual void f10(); virtual void f14(); virtual void f18(); virtual s32 f1C(); };
 extern "C" {
-int ListCursor_GetRow(void *);
 u32 Traits_HasDefensiveLiability(u32 *);
-u32 Traits_HasPinchRunnerRole(u32 *);
-u32 Traits_HasDefensiveSubRole(u32 *);
-u32 Traits_HasPinchHitterRole(u32 *);
 int Player_IsUsed(void *);
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
-void ListCursor_SetIndex(void *, s32);
 s32 Input_IsDataPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsUpPressed(s32);
@@ -770,13 +739,8 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsAcceptPressed(s32);
-void Screen_SetState(void *arg0, s32 arg1);
 void Screen_Update(void);
 u8 ListCursor_DidMove(u8 *arg0);
-s32 ListCursor_GetColumn(void *);
-s32 ListCursor_GetIndex(void *);
-int ListCursor_GetCurrentRowStart(void *);
-int ListCursor_GetCurrentRowEnd(void *);
 void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
 void Traits_SetPinchHitterRole(void *, s32);
@@ -935,11 +899,9 @@ extern "C" void PlayerCard_SetInputLocked(void *arg0, bool arg1);
 extern "C" void ScrollBar_SetPosX(void *, f32);
 extern "C" void ScrollBar_SetPosY(void *, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
-extern "C" void PlayerCard_SetVisible(void *, int);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void Button_SetPicture(void *, s32, s32);
 extern "C" void *Button_Create(void *, void *);
 
@@ -1224,7 +1186,6 @@ extern "C" void FielderRoleMenu_StartScroll(u8 *arg0) {
 
 /* Changes the help line for the option or the column under the cursor. */
 void FielderRoleMenu_DrawHelp(void *arg0) {
-    extern s32 ListCursor_GetColumn(void *);
     s32 idx;
     if (M2C_FIELD(arg0, s32 *, 0x2938) == 0) {
         Picture_Load((char *)arg0 + 0x2C50, 0x9D4, helpPictures[ListCursor_GetIndex((char *)arg0 + 0x2944)]);
@@ -1239,11 +1200,10 @@ class V19B2C { public: virtual void v08(); virtual void v0C(); virtual void v10(
 typedef struct W19B2C { u8 b[0x6c]; } W19B2C;
 typedef struct S19B2C { u8 p0[0x2938]; s32 sel; V19B2C *obj[2]; W19B2C w[2]; u8 p1[0x2a1c - 0x2a1c]; f32 x0[2]; f32 y0[2]; f32 dx[2]; f32 dy[2]; } S19B2C;
 extern "C" {
-int ListCursor_GetVisibleColumn(void *); int ListCursor_GetVisibleRow(void *);  
 s32 ListCursor_GetVisibleRows(void *); s32 ListCursor_GetFirstRow(void *); void ScrollBar_SetPosition(s32, s32, s32); 
-void PlayerCard_SetPlayer(void *, void *); void PlayerCard_SetVisible(void *, int); void PlayerCard_SetInputLocked(void *, bool); int Match_IsLeagueMode(void); int Match_IsSeasonMode(void);
-s32 Match_IsLifeMode(void); int Player_GetConditionData(u16); int Contract_GetYearsWithTeam(u16); void SeasonPlayerCard_SetPlayer(void *, void *); void PlayerCard_SetFilled(void *, int);
-void *fn_1_E4E08(void *); void PlayerSheet_ShowPlayer(void *, void *); void PlayerSheet_ShowPlayerWithYears(void *, void *, u8); void PlayerCard_SetInjury(void *, s32); void PlayerSheet_SetInjury(void *, u8);
+void PlayerCard_SetPlayer(void *, void *);  void PlayerCard_SetInputLocked(void *, bool); int Match_IsLeagueMode(void); int Match_IsSeasonMode(void);
+s32 Match_IsLifeMode(void); int Player_GetConditionData(u16); int Contract_GetYearsWithTeam(u16);  void PlayerCard_SetFilled(void *, int);
+ void PlayerSheet_ShowPlayer(void *, void *); void PlayerSheet_ShowPlayerWithYears(void *, void *, u8); void PlayerCard_SetInjury(void *, s32); void PlayerSheet_SetInjury(void *, u8);
 }
 #pragma fp_contract off
 /* Puts the cursor in its place and shows the player it is on. */
@@ -1405,7 +1365,6 @@ void RoleMenu_Refresh(void *arg0) {
     s32 Scene_GetCurrent(void *);
     s32 Scene_HasCursor(void *, s32);
     s32 Scene_LoadCursor(void *, s32, s32);
-    void ListCursor_SetIndex(void *, s32);
     void RoleMenu_DrawCursor(void *);
     MenuScreen_Refresh(arg0);
     if (Scene_HasCursor(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager())) != 0) {
@@ -1489,51 +1448,16 @@ extern "C" int RoleMenu_GoBack(void *arg0) {
 s32 Scene_GetPrevious(void *);
 void RoleMenu_BuildHelp(void *);
 extern s32 lbl_1_data_2338[];
-void Screen_AddTitle(void *menu, s32 file, s32 id);
-void Screen_AddPictureGroup(void *menu, s32 file, s32 id, s32 layer);
-void ListCursor_InitLine(void *cursor, s32 rows, s32 cols, s32 wrap);
 #pragma cplusplus on
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_4A0[3] = { 31, 2390, 0 };
 
 /* Creates the pictures, the three options and the cursor of the Role Setup menu. */

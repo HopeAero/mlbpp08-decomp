@@ -1,10 +1,11 @@
 /* Functions from 0x8006161C to 0x80061D8C. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/sound/sound_engine.h"
+#include "engine/sound/sound_load.h"
 
 
 extern void KssStream_GetQueuedCount(void);
-extern void SoundLoad_RequestMode(s32, s32);
 extern f32 Vec_GetLength(void *);
 extern f64 sin(f64);
 extern f64 cos(f64);
@@ -93,7 +94,6 @@ s32 Sound_Init(void) {
     return 1;
 }
 
-void SoundEngine_PostOrder(s32, s32, s32, s32);
 void SoundEngine_PostChange(s32, s32, s16, s32);
 void KssStream_FindQueuedPhrase(s32);
 

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "game/arrange/arrange_teams_menu.h"
 typedef struct L5BCC0_Obj { s32 unk0; s16 unk4; s16 unk6; u8 unk8; u8 unk9; u8 unkA; u8 unkB; } L5BCC0_Obj;
 extern void Blinker_ApplyEntry(void *, void *);
 extern void BlinkList_ClearPlace(s32 *);
@@ -45,7 +46,6 @@ extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 
 
 #pragma cplusplus on
-extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -72,7 +72,6 @@ extern "C" {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void TeamGrid_Show(u8 *arg0);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 

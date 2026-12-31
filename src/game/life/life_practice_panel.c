@@ -7,6 +7,20 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_career.h"
+#include "game/life/life_pitch_chart.h"
+#include "game/life/life_player.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/life/life_school_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/season_change_gauge.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_gauge.h"
+#include "game/success/success_mates.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -16,14 +30,12 @@ struct D890C_Holder {
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_1331F8[];
-extern void PanelHolder_InitNull();
 extern void PanelHolder_Destroy();
 void PitchBarHolder_InitNull(int *);
 void *AbilityRow_Create(void *);
 void *AbilityRow_Destroy(void *, int);
 extern void *PitchBarHolder_Destroy(void *, int);
 void Pane_SetPos(void *);
-void ComposedPictureHolder_InitNull(int *);
 void *LifePracticePanel_Create(void *);
 #pragma cplusplus on
 struct fn_1_405DF8_cls {
@@ -82,15 +94,7 @@ struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(1
 extern s32 PackedPlayer_GetThrowingHand(s32);
 
 #pragma cplusplus on
-class V4031EC_134 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-};
 extern "C" {
-    V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
     void Math_CopyVec4_F118(f32 *, f32 *);
 }
@@ -115,7 +119,6 @@ extern "C" void Pane_Draw(void *);
 
 #pragma cplusplus on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -124,9 +127,7 @@ extern "C" void Pane_Draw(void *);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class V4031EC_134;
 struct B4045A4 { f32 v[4]; } __attribute__((aligned(16)));
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
@@ -148,8 +149,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void *ComposedPictureHolder_Destroy(void *arg0, int arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -267,7 +266,6 @@ void *AbilityRow_Destroy(void *arg0, int arg1) {
 }
 
 extern void *PitchBarHolder_Destroy(void *, int);
-extern void *ComposedPictureHolder_Destroy(void *, int);
 /* Deletes the card with the player's abilities. */
 void *LifePracticePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -311,17 +309,13 @@ struct Card4077 {
     void *field;
 };
 extern "C" {
-void *Life_GetPlayerRecord(void);
-s32 Life_IsPitcher(void);
 void PanelHolder_Set(void *, void *);
 void Panel_SetPalette(void *, s32);
 void SeasonLayout_GetGridCellPosition(void *, s32, s32 *, s32, s32);
 void NumberTextHolder_Set(void *, void *);
 void *NumberTextHolder_Access(void *);
-void *SeasonGradeIcon_New(void *);
 void GradeIconHolder_Set(void *, void *);
 void *GradeIconHolder_Get(void **);
-void *SeasonChangeGauge_New(void *, s32);
 void fn_1_2460A0(void *, void *);
 void *fn_1_246094(void *);
 void SeasonGauge_SetWidthByPictures(void *, s32, s32 *);
@@ -329,10 +323,8 @@ void LifePracticePanel_ShowPitching(Card4077 *);
 void LifePracticePanel_ShowBatting(u8 *);
 void LifePracticePanel_ShowPitches(void *);
 void LifePracticePanel_ShowAbilities(u8 *, s32);
-void *LifePitchChart_New(void *, void *);
 void LifePitchChart_SetPlayer(void *, void *);
 void LifePitchChart_SetPos(void *);
-void *LifeConditionGauge_New(void *, void *);
 void LifeConditionGauge_SetPos(void *, f32, f32);
 void *LifeZoneChart_New(void *, void *, s32);
 void LifeZoneChart_SetPlayer(void *, void *);
@@ -340,7 +332,6 @@ void LifeZoneChart_SetPos(void *, void *);
 void Vec_Add(void *, void *, void *);
 typedef struct VObj4088A8 VObj4088A8;
 extern "C" VObj4088A8 *PanelHolder_Access(void *);
-extern "C" s32 PanelHolder_Get(...);
 }
 #define PAGE4077(n) ((void *)PanelHolder_Access(&self->page[n]))
 #define OWNER4077(n) (((void *(*)(void *))PanelHolder_Get)(&self->page[n]))
@@ -348,7 +339,6 @@ extern "C" s32 PanelHolder_Get(...);
 #pragma ppc_iro_level 1
 #pragma opt_optimizecontrolflow off
 /* builds the card */
-extern "C" void ComposedPictureHolder_Set(void *, void *);
 extern "C" void *ComposedPictureHolder_Get(void *);
 /* Builds the three pages of the card: pitching, batting and the level of each pitch. */
 extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
@@ -497,15 +487,12 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" u8 PackedPlayer_GetPitchSpeed(void *);
 extern "C" u8 Pitch_KmhToMph(u8);
 extern "C" u8 Pitch_ClampSpeedKmh(u8);
 extern "C" u8 PackedPlayer_GetStamina(void *);
 extern "C" u8 PackedPlayer_GetControl(void *);
 /* writes the three abilities of a pitcher: speed, control and stamina, with a grade and a bar */
-extern "C" void *Life_GetAbilityExp(void);
 extern "C" u16 AbilityExp_GetAbility(u16 *arg0, s32 arg1);
-extern "C" void SeasonGauge_SetValue(void *, f32);
 extern "C" s32 GradeIcon_ShowPackedValue();
 /* Writes speed, control and stamina with how much is missing for the next point. */
 extern "C" void LifePracticePanel_ShowPitching(Card4077 *self) {
@@ -548,7 +535,6 @@ VObj4088A8 *PanelHolder_Access(void *);
 struct VObj4088A8b { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
 #pragma dont_inline on
-void *Life_GetAbilityExp(void);
 u8 PackedPlayer_GetTrajectory(void *);
 u8 PackedPlayer_GetErrorResistance(void *);
 u8 PackedPlayer_GetFielding(void *);
@@ -559,7 +545,6 @@ u8 PackedPlayer_GetContact(void *);
 void *NumberTextHolder_Access(void *);
 void NumberText_SetValue(void *, s32, s32, s32);
 void *fn_1_246094(void *);
-void SeasonGauge_SetValue(void *, f32);
 /* Writes the seven abilities of a batter with how much is missing for the next point. */
 void LifePracticePanel_ShowBatting(u8 *self) {
     void *GradeIconHolder_Get(void **arg0);
@@ -597,7 +582,6 @@ void LifePracticePanel_ShowBatting(u8 *self) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" s32 PanelHolder_Get(...);
 extern "C" s32 LifeAbilityPlate_New(...);
 extern "C" void PitchBarHolder_Set(void *a0, void *a1);
 extern "C" u16 AbilityExp_GetPitch(u8 *arg0, u8 arg1);
@@ -614,7 +598,6 @@ typedef struct { u8 t[12]; } Tbl408588;
 
 __declspec(section ".rodata") static Tbl408588 lbl_1_rodata_292A8 = { { 6, 1, 2, 5, 4, 3, 0xc, 7, 8, 0xb, 0xa, 9 } };
 #pragma legacy_struct_alignment on
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 f32 lbl_1_data_1331BC[1] = { 4.0f };

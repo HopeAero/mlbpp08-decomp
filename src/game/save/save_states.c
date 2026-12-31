@@ -1,6 +1,8 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/save/save_block.h"
+#include "game/save/save_jobs.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -119,13 +121,11 @@ typedef struct Unk65AD8 {
 
 extern void FileStates_Destroy(Unk8003E330*, int);
 extern void SaveLayout_Destroy(void *, int);
-extern void SaveStep_SetStatus(void *, int);
 extern void SaveStep_OnMessage(void *, s32);
 extern void* lbl_1_bss_7350[];
 extern void * const lbl_1_rodata_3C08[];
 extern s32 RemoteSaveBlock_Get(void *);
 #pragma scheduling off
-extern void *SaveLayout_Create(void *);
 extern void *lbl_1_data_7074[];
 #pragma scheduling on
 void *RemoteSaveLayout_Create(void *arg0) {
@@ -470,7 +470,6 @@ extern "C" void RemoteFileState_AreAllGood(V657C8 *self) { self->v18(); }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SaveStep_Create(void *);
 extern "C" void *lbl_1_data_7148[];
 extern "C" void *WindowCloseStep_Create(void *arg0) {
     struct O65D9C { s32 pad0[3]; void *vt; s32 state; void (O65D9C::*func)(); } *obj;
@@ -482,7 +481,6 @@ extern "C" void *WindowCloseStep_Create(void *arg0) {
     return obj;
 }
 #pragma cplusplus reset
-extern void SaveStep_Destroy(void*, int);
 #pragma push
 #pragma scheduling 750
 void* WindowCloseStep_Destroy(void* arg0, int arg1) {
@@ -502,16 +500,12 @@ extern "C" void WindowCloseStep_Start(L61FE8_Obj *arg0) {
 }
 
 #pragma cplusplus reset
-extern void SaveLayout_GetHeaderOffset(void);
-extern void SaveStep_TakeBlock(void);
 extern void SaveStep_Update(void);
 extern void SaveStep_Begin(void);
 extern void SaveStep_End(void);
-extern void SaveStep_OnEnd(void);
 extern void SaveStep_Wait(void);
 extern void SaveStep_IsOk(void);
 extern void SaveStep_PassMessage(void);
-extern void SaveStep_OnTimeout(void);
 extern void WindowCloseStep_SetPart(void *arg0, s32 arg1);
 void * const lbl_1_rodata_3C08[3] = { 0, (void *)0x20080121, (void *)0x20080121 };
 const s32 lbl_1_rodata_3C14[9] = { 0, 0, 0, 80, 3000, 0, 80, 3400, 0 };
@@ -530,7 +524,6 @@ void WindowCloseStep_SetPart(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
 
-extern void SaveWindow_AskClose(void *);
 #pragma cplusplus on
 extern "C" void WindowCloseStep_AskClose(void *arg0) {
     SaveWindow_AskClose(((void **)((B69AC8 *)arg0)->p8)[1]);
@@ -546,7 +539,6 @@ extern "C" void WindowCloseStep_AskClose(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 SaveWindow_IsClosed(void *);
 extern "C" void WindowCloseStep_WaitClosed(void *arg0) {
     if (SaveWindow_IsClosed(((void **)((B69AC8 *)arg0)->p8)[1]) != 0) {
         switch (*(s32 *)((u8 *)arg0 + 0x10)) {

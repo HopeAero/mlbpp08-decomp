@@ -7,6 +7,23 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_pitch_chart.h"
+#include "game/life/life_player.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/player_generator.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_mates.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/panel.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 /* The background. */
 u32 titleText_133F90 = 0x400002AC;
 /* The three tabs. */
@@ -52,19 +69,12 @@ static u32 pitcherChart = 0x40000114;
 #pragma cplusplus on
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void fn_1_E4D1C(void *);
 #pragma cplusplus reset
 void SeasonScreen_Build(void *);
-void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
 void *Screen_GetLayer(void *, s32);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
-extern void SeasonScreen_Destroy(void *, int);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void *CursorFrame_New(void *, s32);
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -75,8 +85,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 
 void SeasonScreen_Refresh(void *);
-void Screen_AddTitle(void *, s32, u32);
-void *Life_GetPlayerRecord(void);
 
 extern void* LifeAbilityHistoryMenu_Create(void*);
 
@@ -217,9 +225,7 @@ void LifeAbilityHistoryMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-s32 Scene_GetCurrent(void *);
 u8 *Life_GetRetirementData(void);
-s32 Season_GetYearIndex(void);
 s32 Life_GetYearRecord(u32);
 void LifeAbilityHistoryMenu_Build(void *);
 u8 LifeRetirement_GetYearIndex(u8 *);
@@ -386,13 +392,11 @@ typedef struct {
     u8 flag;
 } Self41166C;
 extern "C" {
-    void *Screen_CreatePanel(void *, void *);
     void SeasonLayout_GetIntegerBoundsByPair(void *, s32, void *);
     s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
     void *Screen_GetLayer(void *, s32);
     void Panel_SetPalette(void *, s32);
     void *Picture_AddFromFile(void *, s32, s32, s32);
-    u8 PackedPlayer_GetPitchSpeed(void *);
     void NumberText_SetAlign(void *, s32);
     u8 PackedPlayer_GetRecordTeam(void *);
     u16 PackedPlayer_GetUniformNumber(void *);
@@ -401,26 +405,17 @@ extern "C" {
     void *LifeZoneChart_New(void *, void *, s32);
     void LifeZoneChart_SetPlayer(void *, void *);
     void LifeZoneChart_SetPos(void *, void *);
-    void *LifePitchChart_New(void *, void *);
     void LifePitchChart_SetPlayer(void *, void *);
     void LifePitchChart_SetPos(void *, void *);
-    s32 Life_IsPitcher(void);
-    void *SeasonGradeIcon_New(void *);
-    void *Window_New(void *);
     void Window_AddPicture(void *, s32, s32, s32, s32);
     void Window_AddText(void *, s32, s32, s32, s32);
     void Window_SetImmediateDraw(void *, s32);
-    void Window_FlushBatch(void *);
     void *SeasonRosterNameRow_New(void *, s32);
-    void *PaletteWindow_New(void *);
     void PaletteWindow_SetPalette(void *, s32, s32);
     void *PageScrollList_New(void *, void *, s32);
     void PageScrollList_InitByIds(void *, s32, s32, s32, void *);
-    void PageScrollList_SetEdgeFade(void *, s32);
     void PageScrollList_SetWrapFade(void *, s32);
-    void *ScrollListBase_GetLayerNode(void *, s32);
     void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
-    void ScrollListBase_AddRowNode(void *, void *, s32);
     void GradeIcon_ShowPackedValue(void *, void *, s32);
     u8 PackedPlayer_GetTrajectory(void *);
     u8 PackedPlayer_GetStamina(void *);
@@ -431,47 +426,23 @@ extern "C" {
     u8 PackedPlayer_GetRunSpeed(void *);
     u8 PackedPlayer_GetPower(void *);
     u8 PackedPlayer_GetContact(void *);
-    void *CursorFrame_New(void *, s32);
-    void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
     u8 Pitch_KmhToMph(u8);
-    void *NumberText_Create(void *, s32, s32);
     void NumberText_SetValue(void *, s32, s32, s32);
     void NumberText_SetUniformNumber(void *, u16, s32);
-    void NumberText_GetSize(void *, s16 *, s16 *);
 }
 #define Pos41166C(obj, id, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, id, name); Pane_SetPos(obj, &v); }
 #define PosB41166C(obj, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, 0xF8E, name); LifePitchChart_SetPos(obj, &v); }
 #define PosP41166C(obj, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, 0xF8E, name); LifeZoneChart_SetPos(obj, &v); }
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -482,14 +453,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_29B98[10] = { 3982, 3965, 3964, 4005, 1671, 3037, 308, 671, 0, 0 };
 
 /* Builds the page of the team list: the three tabs, and for every man a row with his number, name, icon and the statistics of

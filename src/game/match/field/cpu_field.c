@@ -3,6 +3,9 @@
 #include "game/match/field/fielder.h"
 #include "game/match/field/fielder_catch.h"
 #include "game/match/field/fielder_with_ball.h"
+#include "game/model/model.h"
+#include "game/stadium/ballpark.h"
+#include "game/system/mode_checks_and_memory.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void Vec_NormalizeSelf(void *);
@@ -10,7 +13,6 @@ extern void *gStadiumMesh;
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern void *gField;
-extern u8 *Ballpark_GetStadium(void *);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern u8 Math_GetEighth(u16);
@@ -63,7 +65,6 @@ static f32 lbl_1_data_1275A8 = 3.0f;
 
 extern void *gCurrentFielder;
 extern u32 Math_GetDirTo(f32, f32, f32, f32);
-extern s32 Rand_Range(s32);
 extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void *gMatch;
 extern f32 gBasePositions[];
@@ -175,7 +176,6 @@ s16 Bases_GetRunnerFlags(void);
 
 #pragma dont_inline reset
 
-extern s32 Rand_Get(void);
 
 #pragma dont_inline reset
 
@@ -334,7 +334,6 @@ extern void CpuField_ThrowOrRunToBase(u8);
 #pragma dont_inline reset
 
 /* declarations for the block moved up for the split at CpuField_Reset: */
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 #pragma dont_inline on
 

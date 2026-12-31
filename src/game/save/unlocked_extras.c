@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "unk8003E330.h"
+#include "game/save/unlocked_extras.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/points_screen.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Ent6D548C { u32 unk0, unk4, unk8, unkC, unk10; u8 unk14, unk15; } Ent6D548C;
@@ -72,15 +75,12 @@ extern void UnlockedExtras_Clear(void *);
 extern u32 Save_IsUnlocked(void);
 extern void Save_MarkUnlocksChanged(void);
 extern void Save_SetFlag(u8 *, s32, u8);
-extern void Save_ClearUnlocksChanged(void);
-void Save_SetUnlocked(s32, u8);
 extern s32 lbl_1_data_1632F8;
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 
 extern void UnlockedExtras_Unpack(void *, int);
 extern u8 *Save_GetUnlockedExtras(void);
@@ -450,7 +450,6 @@ void Save_SetFlag(u8 *arg0, s32 arg1, u8 arg2) {
     arg0[arg1] = arg2;
 }
 
-void Save_ClearUnlocksChanged(void);
 void Save_ClearUnlocksChanged(void) {
     lbl_1_bss_232A0[0] = 0;
 }
@@ -776,7 +775,6 @@ void *ShopItem_Get(u32 arg0) {
 }
 
 extern s32 Save_IsFlagSet(void *, s32);
-extern s32 Shop_GetPoints(void *);
 extern BOOL UnlockedExtras_WasShopVisited(void *);
 extern s32 UnlockedExtras_GetDoubles(void *);
 extern BOOL fn_1_6D5740(void *);
@@ -806,7 +804,6 @@ BOOL fn_1_6D5740(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x178) != 0;
 }
 
-extern void Shop_SetPoints(void *, u32);
 void UnlockedExtras_SetShopVisited(void *arg0, u8 arg1);
 void UnlockedExtras_SetDoubles(u8 *arg0, s32 arg1);
 void fn_1_6D5854(u8 *arg0, u8 arg1);

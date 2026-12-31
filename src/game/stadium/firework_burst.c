@@ -2,6 +2,12 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/model_node.h"
+#include "engine/model/texture_table.h"
+#include "game/stadium/comerica_park.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -34,9 +40,7 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2);
 extern void Memory_Delete(void *);
-extern void ModelNode_Destroy(void *, s32);
 void PieceMesh_Destroy(void *, s32);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -195,29 +199,15 @@ static inline void cp_6FC48C(T6FC48C *d, const T6FC48C *s) { *d = *s; }
 __declspec(section ".rodata") static T6FC48C lbl_1_rodata_45660 = { { -120.0f, 120.0f, 0.10000000149011612f, 0.0f, -120.0f, -120.0f, 0.10000000149011612f, 1.0f, 0.0f, -120.0f, 1.0f, 1.0f, 0.0f, 120.0f, 1.0f, 0.0f, 0.0f, 120.0f, 1.0f, 0.0f, 0.0f, -120.0f, 1.0f, 1.0f, 120.0f, -120.0f, 0.10000000149011612f, 1.0f, 120.0f, 120.0f, 0.10000000149011612f, 0.0f } };
 __declspec(section ".rodata") static T6FC48C lbl_1_rodata_456E0 = { { -60.0f, 60.0f, 0.10000000149011612f, 0.0f, -60.0f, -60.0f, 0.10000000149011612f, 1.0f, 0.0f, -60.0f, 1.0f, 1.0f, 0.0f, 60.0f, 1.0f, 0.0f, 0.0f, 60.0f, 1.0f, 0.0f, 0.0f, -60.0f, 1.0f, 1.0f, 60.0f, -60.0f, 0.10000000149011612f, 1.0f, 60.0f, 60.0f, 0.10000000149011612f, 0.0f } };
 static s32 d_6FC48C = 0x40000060;
-extern "C" void *FileData_LoadTexture(s32, u32);
-extern "C" void *FileData_LoadPalette(s32, s32);
 extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
-extern "C" void *TextureTable_Create(s32);
 extern "C" void TextureTable_SetTextures(void *, void *);
 extern "C" void TextureTable_SetPalettes(void *, void *);
 extern "C" void PieceMesh_SetPieceCount(void *, s32);
 extern "C" void *PieceMesh_GetPiece(void *, s32);
 extern "C" void MeshVertex_Init(void *);
-extern "C" void MeshPiece_AllocVertices(void *, s32, s32);
-extern "C" void MeshPiece_Build(void *);
 extern "C" void MeshPiece_AddVertex(void *, void *);
-extern "C" void MeshPiece_SetTexture(void *, s32);
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetDepthTest(void *, s32);
-extern "C" void RenderState_SetDepthCompare(void *, s32);
-extern "C" void RenderState_SetDepthWrite(void *, s32);
-extern "C" void RenderState_SetBlend(void *, s32);
-extern "C" void RenderState_SetBlendMode(void *, s32);
-extern "C" void RenderState_SetLighting(void *, s32);
-extern "C" void RenderState_SetCulling(void *, s32);
 extern "C" s32 rand(void);
 extern "C" s32 FireworkBurst_CreatePalettes(u8 *);
 
@@ -335,7 +325,6 @@ extern "C" s32 FireworkBurst_Build(u8 *self, s32 arg1, s32 arg2) {
 #pragma opt_strength_reduction reset
 #pragma inline_depth(smart)
 
-s32 ModelNode_GetRenderState(void *arg0);
 s32 fn_1_6FC8C0(u8 *arg0)
 {
     return ModelNode_GetRenderState(arg0 + 0x20);
@@ -404,7 +393,6 @@ extern "C" void FireworkBurst_Start(u8 *arg0, f32 *__restrict arg1, f32 arg2, u8
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_max_size(3000)
-extern "C" void *FileData_LoadTexture(s32, u32);
 extern "C" s32 rand(void);
 extern "C" void DCFlushRange(void *, u32);
 extern "C" s32 lbl_1_data_1658F0[];

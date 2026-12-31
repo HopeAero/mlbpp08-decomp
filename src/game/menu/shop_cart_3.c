@@ -3,6 +3,9 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/menu/shop_cart.h"
+#include "game/save/unlocked_extras.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
 
@@ -17,7 +20,6 @@ void *lbl_1_data_164658[4] = { 0, 0, (void *)ShopCart_Destroy, 0 };
 extern u32 gShopCart;
 extern void Task_Start(s32, s32, s32);
 extern u8 *gGameState;
-extern void SoundOptions_ApplyLevels(u8 *);
 #pragma cplusplus on
 class C6EDA7C;
 typedef void (C6EDA7C::*Pm6EDA7C)();
@@ -30,7 +32,6 @@ public:
     s32 index;
 };
 #pragma cplusplus reset
-extern void *SoundMenu_Create(void *, s32);
 #pragma cplusplus on
 struct VObj6E1778 {
     virtual void vf08(int);
@@ -48,8 +49,6 @@ extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
 
 void *ShopCartEntry_Init(u8 *);
 extern void ShopCart_Allocate(void);
-extern s32 Save_IsUnlocked(s32);
-extern void *ShopCart_GetEntry(void *, s32);
 extern void ShopCartEntry_SetOwned(void *, s32);
 
 #pragma dont_inline on
@@ -68,7 +67,6 @@ extern void ShopCartEntry_SetOwned(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void *ShopCardPool_Get(void);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
@@ -94,7 +92,6 @@ void *ShopCardPool_Get(void);
 #pragma auto_inline reset
 #pragma cplusplus reset
 
-extern void *ShopCart_Get(void);
 extern void *lbl_1_data_164658[];
 
 #pragma scheduling off
@@ -180,7 +177,6 @@ extern "C" void ShopCart_Free(void) {
 
 extern u32 gShopCart;
 extern void ShopCart_Allocate(void);
-void *ShopCart_Get(void);
 void *ShopCart_Get(void) {
     if (gShopCart == 0) {
         ShopCart_Allocate();
@@ -196,9 +192,7 @@ extern void ShopCardPool_AddFielderCards(void *, s32);
 extern void ShopCardPool_AddPitcherCards(void *, s32);
 extern s32 ShopItem_GetKind(void *);
 extern s32 ShopItem_GetSubgroup(u32);
-extern s32 ShopCart_IsGroupOwned(void *, s32);
 extern s32 ShopCartEntry_IsOwned(void *);
-extern void Save_SetUnlocked(s32, u8);
 #pragma use_lmw_stmw on
 void ShopCart_Buy(void *arg0) {
     s32 i;
@@ -280,7 +274,6 @@ void ShopCardPool_AddPitcherCards(void *arg0, s32 arg1) {
 s32 ShopCart_IsGroupOwned(void *arg0, s32 arg1) {
     extern void ShopGroup_GetItemRange(s32 *, s32 *, s32);
     extern s32 ShopCart_IsOwned(void *, s32);
-    extern s32 fn_1_6D585C(s32);
     extern s32 fn_1_6DD9E0(void);
     s32 lo, hi;
     s32 i;
@@ -584,7 +577,6 @@ void *SoundMenu_NewInMatch(s32 arg0) {
     Task_Start((s32)p, arg0, -1);
     return p;
 }
-void *SoundMenu_Create(void *self_, s32 flag_);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

@@ -9,6 +9,8 @@
 #include "game/match/field/fielder_throw.h"
 #include "game/match/field/fielder_with_ball.h"
 #include "game/match/field/play_scene.h"
+#include "game/anim/motion.h"
+#include "game/sound/commentary_task.h"
 extern void Fielder_SetHeadTilt(u8, u16);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
@@ -388,7 +390,6 @@ void (*gHardHitResultFuncs[10])(void) = {
 
 #pragma dont_inline reset
 
-extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma dont_inline reset
 
@@ -852,7 +853,6 @@ extern s32 Fielder_IsBackTurnedCatch(u8);
 extern s32 Fielder_IsInFirstHopCatch(u8);
 extern s32 Fielder_IsInOverheadStretch(u8);
 extern s32 Pitcher_IsInComebackerCatch(u8);
-extern s32 Fielder_IsInStretchCatch(u8);
 extern void Fielder_SetHeadDir(u8, u16);
 extern s16 Math_WrapWholeDegrees(s16);
 extern int Traits_HasPivotMan();

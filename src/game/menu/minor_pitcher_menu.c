@@ -7,11 +7,21 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/minor_fielder_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
-void *Scene_GetManager(void);
-void *LineupMenu_AppendTeamLogoFile(void *, void *);
 const s32 lbl_1_rodata_EC98[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
-void Scene_SetFiles(void *, void *, s32);
 #pragma cplusplus on
 class VObj {
 public:
@@ -58,13 +68,9 @@ struct Obj2DE0Owner {
 };
 #pragma cplusplus reset
 void *MinorPitcherMenu_Create(void *);
-void *LineupMenu_Create(void *);
 extern void *lbl_1_data_18EE4[];
 void __construct_array(void *, void *, void *, s32, s32);
-void CursorList_Create(void *);
 void ListCursor_Create(void *);
-void Slide_Create(void *);
-void RowNodeList_Create(void *);
 void PlayerNumberList_Create(void *);
 void MinorPitcherMenu_InitPick(void *);
 void *MinorPitcherColumn_Create(void *);
@@ -138,11 +144,7 @@ void *MinorPitcherColumn_Destroy(void *arg0, int arg1) {
 
 void __destroy_arr(void *, void *, s32, s32);
 void PlayerNumberList_Destroy(void *, s32);
-void RowNodeList_Destroy(void *, s32);
-void Slide_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
-void CursorList_Destroy(void *, s32);
-void LineupMenu_Destroy(void *, s32);
 /* Destroys the major/minor-league pitcher roster screen. */
 void *MinorPitcherMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -163,14 +165,10 @@ void *MinorPitcherMenu_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-void LineupMenu_Init(void *);
 void *fn_1_1B450(void *);
 void LineupMenuFlags_SetHeader(void *, s32);
-void LineupMenuFlags_SetTeamBanner(void *, s32);
 void fn_1_1B448(void *, s32);
 void LineupMenuFlags_SetControlTag(void *, s32);
-void fn_1_1B458(void *, s32);
-void fn_1_1B460(void *, s32);
 void fn_1_10C98(void *, s32);
 void LineupMenu_SaveBackup(void *);
 #pragma cplusplus on
@@ -188,13 +186,8 @@ extern "C" void MinorPitcherMenu_Init(VObj *arg0) {
 }
 #pragma cplusplus reset
 
-void LineupMenu_Release(void *);
-void LineupMenu_Build(void *);
-void LineupMenu_Update(void *);
 void MinorPitcherMenu_UpdateScroll(void *);
 void MenuScreen_Refresh(void *);
-void Screen_AddTitle(void *, s32, s32);
-void Screen_AddHelpItem(void *, s32);
 void Screen_SetState(void *, s32);
 extern s32 lbl_1_data_18ED0[5];
 #pragma cplusplus on
@@ -502,12 +495,9 @@ extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern void *fn_1_10D1C(void *);
-extern void *Screen_CreatePanel(void *, s32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern void ScrollBar_SetPos(void *, f32, f32);
-extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern s16 PlayerPlate_GetHeight(void);
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 extern s8 *Text_GetLanguage(void);
 extern s32 Match_GetSide(s32);
@@ -623,7 +613,6 @@ extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void *LineupMenu_GetButtonPicture(s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 const f32 lbl_1_rodata_ECF0[2] = { 0.0f, 1.0f };
@@ -685,8 +674,6 @@ extern "C" {
 s32 Match_GetSide(s32);
 s32 Match_GetRowPlayerRecord(s32, void *);
 s32 Lineup_FindRowOfPlayer(u8, s16);
-void PlayerNumberList_ClearAll(void *);
-void PlayerNumberList_Add(void *, u8 *);
 s32 Lineup_CountStarters(s32);
 s32 Match_CountTeamRelievers(s32);
 s32 Match_CountTeamMinorPitchers(s32);
@@ -695,7 +682,6 @@ s32 Match_GetMinorPitcherIndex(s32, s32);
 s32 Match_GetRowPosition(s32, s32);
 s32 Player_GetMainPosition(s32);
 void PlayerPlate_SetNumber(void *, s32);
-void FormIcon_SetPicture(void *, s32);
 void ScrollBar_SetCount(void *, s32);
 int MinorPitcherMenu_GetFreeMajorSlots(VObj *);
 int MinorPitcherMenu_GetSendablePitchers(VObj *);
@@ -793,7 +779,6 @@ extern "C" u8 Match_GetRowForm(s32, void *);
 extern "C" FAE80Sub *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
 extern "C" void PlayerPlate_SetNumberVisible(void *, s32);
-extern "C" void FormIcon_SetForm(void *, u8);
 /* Displays a pitcher's name and condition icon in a list row. */
 extern "C" void MinorPitcherMenu_FillRow(VObj *arg0, FAE80Obj *arg1, void *arg2) {
     s32 p = Match_GetSide(arg0->v53());
@@ -1548,30 +1533,14 @@ extern "C" s32 MinorPitcherMenu_IsStarterBatter(VObj *arg0, s32 arg1) {
 const f32 lbl_1_rodata_ED00[8] = { 25.0f, 174.0f, 153.0f, 397.0f, 198.0f, 111.0f, 324.0f, 391.0f };
 
 extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
@@ -1585,13 +1554,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 void *lbl_1_data_18EE4[121] = {
     0, 0, (void *)MinorPitcherMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)MinorPitcherMenu_Release, (void *)MinorPitcherMenu_Init,

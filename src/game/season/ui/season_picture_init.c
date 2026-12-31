@@ -3,6 +3,8 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/season_picture.h"
 
 typedef struct {
     s32 id;
@@ -32,9 +34,7 @@ void fn_1_5ED5CC(void) {
     lbl_1_data_153838[9].value = lbl_1_data_153834;
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void SeasonPictureLogo_Destroy(void);
-extern void SeasonPictureLogo_Build(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

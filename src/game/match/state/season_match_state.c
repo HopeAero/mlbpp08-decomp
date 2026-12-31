@@ -17,6 +17,13 @@
 #include "game/match/state/exhibition_match_state.h"
 #include "game/match/state/league_match_state.h"
 #include "game/match/state/life_match_state.h"
+#include "engine/system/sound.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/life/life_match_teams.h"
+#include "game/menu/ability_plate.h"
+#include "game/season/season_data_base.h"
+#include "game/season/team_news.h"
+#include "game/sound/commentary_task.h"
 #pragma dont_reuse_strings on
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
@@ -137,7 +144,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 void SeasonMatchState_SetStep(s32 *, s32);
 void SeasonMatchState_SetLevelStep(s32 *, s32, s32);
-void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
 extern void Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
@@ -148,11 +154,7 @@ extern void MatchState_ChooseAfterMatch(void *);
 void SeasonMatchState_SetLevelStep(s32 *, s32, s32);
 extern void QuickPlayScreen_ReleaseFiles(void *);
 extern void Scene_RequestChange(void *, u32);
-extern void *CommentaryTask_Get(void);
-extern void Sound_Post(int);
-extern void *Announcer_Get(void);
 extern void CommentaryTask_AskReset(void *);
-extern void CommentaryTask_StartConditions(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
@@ -162,7 +164,6 @@ s32 Fade_IsRunning(void);
 #pragma cplusplus reset
 extern void QuickPlayScreen_StartLoading(void *);
 extern s32 fn_1_506668(void *);
-extern void CommentaryTask_CallMatchOver(void *);
 extern void Announcer_CallMatchEnd(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
@@ -543,10 +544,8 @@ void MatchState_EnterPause(void *, s32);
 #pragma optimize_for_size reset
 
 void MatchState_Destroy(void *, s32);
-void Match_CopyTeamsToLineups(void);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
-void ModeFormations_Load(void);
 
 #pragma dont_inline on
 
@@ -739,8 +738,6 @@ void SeasonMatchState_Update(void *arg0) {
     MatchState_Update(arg0);
 }
 
-extern void SeasonCheer_New(void);
-extern void SeasonCheer_Free(void);
 /* Lets go of everything a Season match used. */
 void SeasonMatchState_Release(void *arg0) {
     MatchState_ReleaseCommentary(arg0);
@@ -1668,7 +1665,6 @@ void SeasonMatchState_UpdateQuickPlay(u8 *arg0) {
 
 /* Creates the ballpark, the models and the comments to go from quick play to the field (Season). */
 void SeasonMatchState_RecreateField(u8 *arg0) {
-    extern void *Announcer_Get(void);
     extern void Announcer_CallSideChange(void *);
     extern void MatchState_CreateClubData(void *);
     Match_KeepOnlyHudFiles();

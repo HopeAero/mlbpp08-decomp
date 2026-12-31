@@ -2,10 +2,13 @@
 #include "common.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
-extern void *MiiTeams_GetBuilder(void);
+#include "game/mii/mii.h"
+#include "game/mii/mii_team.h"
+#include "game/mii/mii_teams.h"
+#include "game/profile/profile_match.h"
+#include "game/ui/points_screen.h"
 extern void *MiiTeams_GetMiiSource(void *, s32, s32);
 extern void *MiiTeams_GetMii(void *, s32, s32);
-extern u16 MiiTeams_GetMiiIndex(void *, s32, s32);
 
 typedef struct DD6A8Slot {
     u8 flags : 5;
@@ -37,7 +40,6 @@ static inline void E592C_Free(void **slot) {
 extern const f32 lbl_1_rodata_E384;
 static const f32 lbl_1_rodata_E3E8 = 12000.0f;
 static const f32 lbl_1_rodata_E3EC = 0.9f;
-void *PointsScreen_Create(void *);
 static inline int fn_1_E740C_valid(u32 idx) {
     if (idx > 14) {
         return 0;
@@ -123,7 +125,6 @@ static inline void *Call_D9B8C(u8 *self, s32 id) {
 
 #pragma dont_inline reset
 
-extern void MiiTeam_BuildPlayer(void *, s32, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -241,7 +242,6 @@ extern u16 *fn_1_DB7C8(void *);
 extern s32 fn_1_DB7D0(void *);
 extern u16 fn_1_DB668(u16);
 extern u16 fn_1_DB618(s32, s32, s32);
-extern u16 Font_CountFittingLetters(s32, u16 *, s32, s32);
 extern u32 fn_1_DB7F4(void *);
 extern s32 fn_1_DB800(void *);
 
@@ -335,7 +335,6 @@ void Gfx_SetAlphaCompare(void *, s32, u8, s32, s32, u8);
 void Gfx_SetBlendMode(void *, s32, s32, s32, s32);
 }
 /* Draws the shadow of the model and leaves the drawing state as it was. */
-extern "C" void* fn_1_DB788(void* arg0);
 extern "C" void fn_1_DD218(u8 *self) {
     if (*(void **)(self + 0xF0) != 0) {
         Node3D_TurnToCamera();

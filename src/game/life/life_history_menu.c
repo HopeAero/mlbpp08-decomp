@@ -4,6 +4,24 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
+#include "game/life/life_history.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_profile_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/player_generator.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/panel.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 class VDel437404 {
 public:
@@ -11,16 +29,7 @@ public:
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_136198[];
-void LifeCareerSheetMenu_Create(void *);
 
-
-void* Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
-void Screen_SetState(void *, s32);
-#pragma cplusplus on
-struct V43F95C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(s32); };
-#pragma cplusplus reset
-extern void fn_1_14348(void *);
 extern void SeasonScreen_Init(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
 typedef struct {
@@ -51,18 +60,12 @@ public:
 void Pane_SetPos(void *, void *);
 
 extern void *LifeHistoryMenu_Create(void *);
-extern s32 Scene_GetCurrent(void *);
-extern void *Life_GetRetirementData(void);
 extern u8 LifeRetirement_GetYearIndex(void *);
-extern s32 Season_GetYearIndex(void);
-extern s16 Life_GetHistoryCount(void);
 struct S437A18;
 extern void LifeHistoryMenu_Build(struct S437A18 *self);
 extern void LifeCareerSheetMenu_BuildStep(void *);
-extern void *LifeProfileMenu_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void LifeCareerSheetMenu_Destroy(void*, int);
-extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1];
 #pragma cplusplus on
@@ -154,7 +157,6 @@ void* LifeHistoryMenu_Destroy(void* arg0, int arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void LifeCareerSheetMenu_Release(u8 *);
 extern "C" void LifeHistoryMenu_Release(u8 *arg0) {
     u8 *q;
     u8 *r;
@@ -242,7 +244,6 @@ void LifeHistoryMenu_BuildStep(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
-extern "C" void *ScrollListBase_GetLayerNode(void *, s32);
 extern "C" void LifeHistoryMenu_Update(u8 *self) {
     if (self[0x4C00] != 0) {
         s32 index = PageArrows_GetIndex(*(s32 *)(self + 0x2BC4));
@@ -268,56 +269,16 @@ extern "C" void LifeHistoryMenu_Update(u8 *self) {
         }
     }
 }
-extern "C" void LifeCareerSheetMenu_EndEnter(void);
-extern "C" void LifeCareerSheetMenu_OnLeave(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 screenFiles437590[5] = { 4182, 4178, 4170, 3994, 0 };
 const f32 lbl_1_rodata_2A8F4[1] = { 0.0f };
 
@@ -367,7 +328,6 @@ struct S437A18 {
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
 extern "C" void Math_ClearRect(void *);
-extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
@@ -375,23 +335,14 @@ extern "C" void SeasonLayout_GetIntegerBoundsByPair(void *, s32, void *);
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void Vec_Add(void *, void *, void *);
-extern "C" void SeasonHelpArrows_SetButtonPair(void *, s32);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
-extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
-extern "C" void Window_FlushBatch(void *);
 extern "C" void Window_AddText(void *, s32, u32, s32, u32);
 extern "C" void Window_SetImmediateDraw(void *, s32);
-extern "C" void *Window_New(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 struct List43904C;
 struct V43A200;
-struct V43F95C;
 typedef struct List43904C List43904C;
 typedef struct V43A200 V43A200;
-typedef struct V43F95C V43F95C;
 extern "C" List43904C *PageScrollList_New(void *, void *, s32);
-extern "C" V43A200 *Screen_CreatePanel(void *, s32);
-extern "C" V43F95C *SeasonHelpArrows_New(void *);
 extern "C" void PageScrollList_SetClipRect(void *, f32 *);
 struct O437A18 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -407,8 +358,7 @@ typedef struct { f32 x, y, z, w; } V437A18 __attribute__((aligned(16)));
 typedef struct { s32 x, y, z, w; } I437A18 __attribute__((aligned(16)));
 typedef struct { f32 a, b, c, d; } B437A18 __attribute__((aligned(16)));
 extern "C" {
-void *Life_GetHistoryEntry(s32);
-void *LifeHistoryLine_Create(void *, void *, s32); s32 LifeHistoryLine_GetLineCount(void); void LifeHistoryLine_Attach(void *, void *); void LifeHistoryLine_SetPos(void *, void *); void *NumberText_Create(void *, s32, s32);
+ s32 LifeHistoryLine_GetLineCount(void); void LifeHistoryLine_Attach(void *, void *); void LifeHistoryLine_SetPos(void *, void *); 
 void NumberText_SetAlign(void *, s32); void NumberText_SetValue(void *, s32, s32, s32); void NumberText_SetSymbol(void *, s32);
 void *Math_SetPoint(void *, f32, f32); void PageScrollList_InitByIds(void *, s32, s32, s32, void *); 
 }

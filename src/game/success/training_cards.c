@@ -8,6 +8,16 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/gfx/random.h"
+#include "engine/system/sound.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_event.h"
+#include "game/success/success_prologue.h"
+#include "game/success/success_window.h"
+#include "game/success/training_card.h"
+#include "game/success/training_cards.h"
+#include "game/system/mode_checks_and_memory.h"
 #pragma merge_float_consts on
 
 const volatile s16 lbl_1_rodata_1ABF8 = 8;
@@ -16,7 +26,6 @@ const volatile s16 lbl_1_rodata_1ABFA = 8;
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Pane_SetPos(void *, f32 *);
-void* TrainingCards_Get(void);
 extern s32 lbl_1_bss_BA40[];
 void SuccessBackground_ReleaseSlot(void *, u8);
 
@@ -45,12 +54,10 @@ extern void *lbl_1_data_5FEE0[];
 extern s32 lbl_1_data_5FD58[];
 extern s32 lbl_1_bss_BA38[];
 void *TrainingCards_Create(void *, void *, void *);
-extern void Sound_Post(s32);
 extern void fn_800224D4(void *, s32);
 extern void TrainingCards_SetFailureSignVisible(u8 *, s32);
 extern void TrainingCards_PulseFailureSign(u8 *);
 extern s32 PadManager_IsMotorEnabled(void);
-extern void Input_StartRumbleWithStrength(s32, s32, f32);
 extern s32 Input_IsAcceptPressed(s32);
 extern u8 lbl_1_bss_E7B0[16];
 extern s32 TrainingCards_LowerGauge(void *, s32);
@@ -59,7 +66,6 @@ extern void TrainingCards_SetNumbersVisible(void *, s32);
 extern s32 TrainingCards_FillGauge(void *, s32);
 extern void TrainingCards_RefreshStatus();
 #pragma dont_inline on
-extern s32 Rand_Range(s32);
 
 #pragma opt_propagation off
 u8 Player_GetMainPosition(void *);
@@ -147,7 +153,6 @@ extern "C" void SurfBuilder_Clear(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 FileList_IsLoaded(void *);
 extern void TrainingCards_Build(u8 *);
 void TrainingCards_SetWaitStep(u8 *arg0, s32 arg1);
 
@@ -500,9 +505,7 @@ void TrainingCards_Update(u8 *arg0) {
 }
 #pragma dont_inline reset
 
-extern void FileList_Load(void*);
 s32 TrainingCards_LoadFiles(void *arg0) {
-    extern void FileList_Load(void *);
     FileList_Load(sceneFiles_227468_5FB30);
     return 1;
 }
@@ -566,7 +569,6 @@ s32 TrainingCards_PlayLastCard(u8 *self) {
     void TrainingCards_StartReveal(u8 *arg0);
     s32 TrainingCards_SpinLastCard(u8 *self, f32 step);
     void TrainingCards_FinishCards(u8 *arg0);
-    s32 Random_GetBelow(s32);
     if (self[0x27c] != 0 && Input_IsAcceptPressed(0) != 0) {
         TrainingCards_FinishCards(self);
         return 1;
@@ -720,7 +722,6 @@ s32 TrainingCards_Close(u8 *arg0) {
 }
 
 extern void TrainingCards_DestroyParts(void *);
-extern void FileList_Release(void *);
 void TrainingCards_Release(void) {
     ((void (*)(void))TrainingCards_DestroyParts)();
     FileList_Release(sceneFiles_227468_5FB30);
@@ -733,7 +734,6 @@ typedef struct { u8 pad : 6; u8 silver : 1; u8 gold : 1; } Flags_228110;
 extern "C" const volatile s16 lbl_1_rodata_1ABF8;
 extern "C" const volatile s16 lbl_1_rodata_1ABFA;
 extern "C" void *Picture_AddFromImage(void *, void *, s32);
-extern "C" s32 Screen_GetHalfHeight(void);
 extern "C" s32 Screen_GetHalfWidth(void);
 extern "C" void *TrainingCards_CreateButton(void *, void *, void *, void *);
 extern "C" void TrainingCards_AddPicture(void *, s32, s32, void *);
@@ -885,7 +885,6 @@ s32 Screen_GetHalfWidth(void) {
 }
 
 #pragma cplusplus on
-extern "C" void Sound_Post(s32);
 extern "C" void TrainingCards_SetFailureSignVisible(u8 *arg0, s32 arg1) {
     V228A_A *a = *(V228A_A **)(arg0 + 0x54);
     if (a != 0) {
@@ -1022,7 +1021,6 @@ extern "C" void TrainingCards_DestroyParts(void *self_) {
 }
 #pragma cplusplus reset
 
-extern void Sound_Post(s32);
 extern u8 lbl_1_bss_BA58[232];
 s32 TrainingCards_ListAilments(u8 *arg0) {
     s32 n = 0;
@@ -1128,8 +1126,6 @@ extern "C" void TrainingCards_DrawPoints(Scene_227468 *self, u8 num, s32 idx) {
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
-extern "C" s32 Rand_Range(s32);
-extern "C" s32 Random_GetBelow(s32);
 struct S2295D8 { u8 pad0[0x19C]; s8 a; s8 b; u8 pad1[2]; s32 r[5]; u8 pad2[0x1CC - 0x1B4]; u8 x; u8 y; };
 extern "C" void TrainingCards_DealCards(u8 *self) {
     s32 i;
@@ -1200,8 +1196,6 @@ extern "C" void TrainingCards_DealCards(u8 *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" u8 SuccessEvent_IsFlagSet(s32);
-extern "C" void *TrainingCard_New(void *arg0, u8 *arg1);
 #pragma use_lmw_stmw on
 extern "C" void TrainingCards_CreateCards(u8 *arg0) {
     typedef struct { u8 pad : 6; u8 b1 : 1; u8 b0 : 1; } Flags190;
@@ -1231,8 +1225,6 @@ extern "C" void TrainingCards_CreateCards(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void Pane_SetPos(void *, f32 *);
-extern void TrainingCard_ShowResult(void *);
-s32 TrainingCard_IsFaceDown(u8 *arg0);
 void TrainingCards_FinishCards(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     u8 *p;
@@ -1282,7 +1274,6 @@ f32 TrainingCards_MeasureGauge(void *arg0) {
     return out[0];
 }
 
-s32 TrainingCard_IsSuccessShown(s32 arg0);
 s32 TrainingCards_WidenCard(u8 *arg0, s32 arg1, f32 arg2) {
     f32 v[4] __attribute__((aligned(16)));
     f32 t;
@@ -1353,8 +1344,6 @@ s32 TrainingCards_NarrowCard(u8 *arg0, s32 arg1, f32 arg2) {
     return 0;
 }
 
-extern void TrainingCard_SetBackVisible(void *, s32);
-extern void TrainingCard_SetFaceVisible(void *, s32);
 extern void TrainingCards_GetOffset(void *arg0, f32 *out, f32 *a, f32 *b);
 void TrainingCards_TurnCardUp(u8 *arg0, s32 arg1) {
     if (arg1 < 5 && *(void **)(arg0 + arg1 * 4 + 0x38) != 0) {
@@ -1438,13 +1427,7 @@ s32 TrainingCards_WidenLastCard(u8 *arg0, f32 step, f32 limit) {
 #pragma dont_inline on
 extern s32 TrainingCards_NarrowLastCard(u8 *, f32, f32);
 extern s32 TrainingCards_WidenLastCard(u8 *, f32, f32);
-extern s32 TrainingCard_IsFaceDown(u8 *);
-extern void TrainingCard_ShowSuccess(u8 *);
-extern void TrainingCard_ShowFailure(u8 *);
-extern void TrainingCard_TurnFaceDown(void *);
 extern void TrainingCards_CenterTurningCard(u8 *, s32, s32);
-extern void Sound_Post(s32);
-extern s32 Random_GetBelow(s32);
 s32 TrainingCards_SpinLastCard(u8 *self, f32 step) {
     u32 n;
     if (*(void **)(self + 0x48) == 0) {
@@ -1490,7 +1473,6 @@ s32 TrainingCards_SpinLastCard(u8 *self, f32 step) {
 }
 #pragma dont_inline reset
 
-extern s32 Random_GetBelow(s32);
 void TrainingCards_StartReveal(u8 *arg0) {
     if (*(u8 **)(arg0 + 0x48) == 0) {
         *(s32 *)(arg0 + 0x1F8) = 3;
@@ -1618,8 +1600,6 @@ done:
 #pragma dont_inline reset
 
 void TrainingCards_PlayResultSound(u8 *arg0) {
-    s32 TrainingCard_IsSuccessShown(s32);
-    void Sound_Post(s32);
     s32 obj;
     s8 kind;
     obj = *(s32 *)(arg0 + 0x48);
@@ -1660,7 +1640,6 @@ void TrainingCards_CalcLastCardPath(u8 *arg0) {
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V22A684;
 extern void Vec_Scale2(void *, void *, f32);
-extern f32 Math_DegreesToRadians(f32);
 s32 TrainingCards_MoveLastCard(u8 *self, s32 dir) {
     V22A684 v;
     s32 sign;
@@ -1901,7 +1880,6 @@ s32 TrainingCards_HasBonus(u8 *arg0) {
 }
 
 extern s32 FileData_LoadPalette(void *, s32);
-extern s32 FileLoader_GetFileSize(void *, s32);
 extern s32 FileLoader_RequestInto(void *, s32, s32, s32);
 extern void FileLoader_Release(void *, s32);
 void TrainingCards_LoadPalette(void *arg0, s32 *arg1, s32 arg2) {

@@ -7,6 +7,17 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/season_scenes.h"
+#include "game/season/ui/player_rating_display.h"
+#include "game/season/ui/rating_display_base.h"
+#include "game/season/ui/season_own_part_panel.h"
+#include "game/season/ui/season_practice_panels.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -39,10 +50,7 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     return 0;
 }
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Player_Create(void *);
-extern void Player_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj6A041C {
 public:
@@ -120,7 +128,6 @@ public:
 };
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
-extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_1600B0[];
@@ -148,7 +155,6 @@ public:
 };
 extern "C" Unk6A1C64 *SeasonMessage_GetQueue(void);
 extern "C" void Postseason_CloseTiebreaker(Unk6A1C64 *);
-extern "C" void SeasonTrophies_AddWildCard(void);
 #pragma cplusplus reset
 extern void *PlayerRatingDisplayHolder_Destroy(void *, int);
 extern void WindowHolder_Init(void *, s32);
@@ -285,11 +291,8 @@ extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *Slide_New(void);
 extern "C" void fn_1_D8AA4(void *, void *);
 extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
-extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Math_SetPoint(void *, f32, f32);
-extern "C" void *PlayerRatingDisplay_New(void *, void *);
-extern "C" void RatingDisplayBase_SetPosXY(void *, f32, f32);
 extern "C" void PageArrows_Build(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
 extern "C" void PageArrows_InitCount(void *, s32);
@@ -646,7 +649,6 @@ Unk8003E330* SeasonBracket_Create(void* arg0) {
     return result;
 }
 
-extern void BracketScreen_Destroy(void *, int);
 s32 SeasonBracket_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         BracketScreen_Destroy((void *)arg0, 0);
@@ -678,8 +680,6 @@ extern "C" void *SeasonBracket_New(void *arg0, void *arg1, void *arg2) {
 }
 #pragma cplusplus reset
 
-extern void Finance_GetMoney(void);
-extern void Finance_PayDailySalaries(void);
 void fn_1_6A1BCC(void) {
     Finance_GetMoney();
 }
@@ -743,8 +743,6 @@ extern "C" void SeasonPostseasonCheck_NoteUserWildCard(void) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SeasonTrophies_AddDivisionTitle(void);
-extern "C" void SeasonTrophies_AddPennant(void);
 extern "C" void SeasonPostseasonCheck_NoteUserDivisionTitle(void) {
     SeasonTrophies_AddDivisionTitle();
     SeasonMessage_GetQueue()->vf08(0x63, 0);
@@ -752,7 +750,6 @@ extern "C" void SeasonPostseasonCheck_NoteUserDivisionTitle(void) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SeasonTrophies_AddDivisionSeries(void);
 extern "C" void SeasonPostseasonCheck_NoteUserSeriesWin(void *arg0, s32 arg1) {
     SeasonTrophies_AddDivisionSeries();
     if (arg1 != 0) {
@@ -795,9 +792,7 @@ extern "C" void SeasonPostseasonCheck_NoteUserChampionshipLoss(void *arg0, s32 a
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SeasonTrophies_AddWorldSeries(void);
 extern "C" void fn_1_697BF4(s32);
-extern "C" s32 Team_IsLowPayroll(void);
 extern "C" void SeasonPostseasonCheck_NoteUserWorldSeriesWin(void) {
     SeasonTrophies_AddWorldSeries();
     if (Team_IsLowPayroll() != 0) {
@@ -819,21 +814,15 @@ extern "C" void SeasonPostseasonCheck_NoteUserWorldSeriesLoss(void *arg0, s32 ar
 
 #pragma cplusplus on
 
-extern "C" void BracketScreen_BlinkTeam(void);
 extern "C" void BracketScreen_Build(void);
 extern "C" void BracketScreen_Release(void);
 extern "C" void PlayerTables_CopyPlayers(void);
 extern "C" void PlayerTables_FindFreeIds(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void PageArrows_PlaySound(void);
 extern "C" void PageArrows_MoveLeft(void);
 extern "C" void PageArrows_MoveRight(void);
 extern "C" void PageArrows_SetIndex(void);
 extern "C" void PageArrows_Refresh(void);
-extern "C" void fn_1_614E90(void);
-extern "C" void BracketScreen_Update(void);
-extern "C" void fn_1_617C0C(void);
-extern "C" void fn_1_618044(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *gGrowthPanelSteps[6] = {

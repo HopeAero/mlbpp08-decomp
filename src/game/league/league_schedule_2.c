@@ -3,11 +3,12 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "pair.h"
+#include "game/league/league_flow.h"
+#include "game/league/league_team_entry_menu.h"
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 extern s32 League_GetDay(void);
-extern s32 League_GetTeamCount(void *);
 typedef struct Rec39EE3C { u8 a; s32 b, c, d, e, f, g; } Rec39EE3C;
 void LeagueGame_Copy(Rec39EE3C *, Rec39EE3C);
 extern int League_IsMatchPlayed(s32 arg0);
@@ -20,7 +21,6 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
-u8 *League_GetState(void *);
 typedef struct { s32 f00, f04, f08, f0C, f10, f14, f18; } Unk3ABC14;
 extern Unk3ABC14 League_GetMatch(s32 arg0, s32 arg1);
 extern __declspec(section ".data") u32 gSavedTeams;
@@ -138,7 +138,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
-extern s32 League_GetTeamCount();
 
 #pragma dont_inline on
 

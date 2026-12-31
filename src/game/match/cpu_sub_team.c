@@ -1,6 +1,7 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/pane.h"
+#include "game/system/mode_checks_and_memory.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 /* worth of each form of the day, from the best to the worst */
@@ -661,7 +662,6 @@ s32 CpuSub_CountWarmingPitchers(void) {
 
 #pragma push
 s32 CpuSub_PickWarmUp(u32, s32);
-s32 Match_GetBattingLead(void);
 s32 CpuSub_CountWarmingPitchers(void);
 int CpuSub_AcceptAlways(void);
 int CpuSub_IsHalfInningStart(void);
@@ -923,7 +923,6 @@ typedef struct FielderChangeRule {
     u8 force;
     u8 rating;
 } FielderChangeRule;
-extern s32 Match_GetBattingLead(void);
 
 /* When the computer sends in a pinch hitter: a row applies to the batting positions in its mask, between two
    innings and two score differences (0 = no limit), with the bases as in its mask. */
@@ -940,7 +939,6 @@ typedef struct PinchHitRule {
     u8 rating;
 } PinchHitRule;
 /* By the computer's level, three steps each. */
-extern s32 Match_GetFieldingLead(void);
 
 static inline s32 hasFieldersLeft(void) {
     return CpuSub_CountFieldersLeft() != 0;

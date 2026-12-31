@@ -5,6 +5,10 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/life/life_stats_grid.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/ui/season_message_panel.h"
+#include "game/season/ui/team_player_stats_list.h"
 #define L57B958_DEFINED
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -231,9 +235,6 @@ s32 markPos5765E8[2] = { 0x40021600, 0x40021604 };
 extern void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
-extern void ColumnWidthList_Add(void *, f32 *);
-extern void StatsListDisplay_Create(void *);
-extern void StatsListDisplay_ReleaseParts(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void PlayerNameCard_PlacePartsAt(void *, void *, void *);
@@ -251,7 +252,6 @@ typedef struct {
     void *mark[22];
     void *number[11];
 } S5765E8;
-void *MonthIcon_New(void *, s32);
 typedef struct { s32 v[4]; } __attribute__((aligned(8))) TstartIds5765E8;
 __declspec(section ".rodata") static TstartIds5765E8 startIds5765E8 = { { 0x400213A0, 0x400213A4, 0x400213A8, 0x400213AC } };
 __declspec(section ".rodata") static J5765E8 stepIds5765E8 = { 0x400213A0, 0x400213B0, 0x400213B4 };
@@ -454,7 +454,6 @@ extern "C" void TabbedScrollList_IsBusy(void);
 extern "C" void TabbedScrollList_SetEnabled(void);
 extern "C" void TabbedScrollList_ShowHeaderCursor(void);
 extern "C" void fn_1_5449E4(void);
-extern "C" void TabbedRowList_Release(void);
 extern "C" void TabbedRowList_Update(void);
 
 #pragma cplusplus reset

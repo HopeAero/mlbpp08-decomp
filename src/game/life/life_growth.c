@@ -1,6 +1,9 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_growth_extra.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -26,7 +29,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -61,8 +63,6 @@ struct fn_1_49E8A0_child {
     virtual void vf08(s32 arg);
 };
 #pragma cplusplus reset
-extern s32 LifeSeason_GetTeamState(void);
-extern s32 LifeSeason_GetStartKind(void);
 void *Life_GetPlayerRecord(void);
 u8 Life_GetPlayerAge(void);
 
@@ -256,7 +256,6 @@ extern s32 Life_IsPitcher(void);
 
 #pragma function_align reset
 
-void *Life_GetDayExp(void);
 
 #pragma dont_inline on
 
@@ -284,7 +283,6 @@ u8 PackedPlayer_GetPitchLevel(void *, u8);
 #pragma use_lmw_stmw reset
 /* the chances the batting AI works with: ten main ones, forty-nine more and one per fielding place */
 typedef struct { s16 main[10]; s16 more[49]; s16 place[13]; } Chances_4A974C;
-extern void *Life_GetEquippedItem(s32 arg0);
 /* Raises the experience won by the glove, bat and spikes worn: up to 30% more, half if they are worn out. */
 void LifeGrowth_ApplyGearBonus(void) {
     u16 *second = (u16 *)Life_GetEquippedItem(1);
@@ -374,7 +372,6 @@ void LifeGrowth_ApplyGearBonus(void) {
         p->main[3] = (f32)p->main[3] * c;
     }
 }
-extern u8 Life_GetPracticeBonusDays(s32 arg0);
 #pragma opt_strength_reduction off
 /* Raises the experience won while a protein or a finished book still works. */
 void LifeGrowth_ApplyMedicineBonus(void) {
@@ -426,8 +423,6 @@ void LifeGrowth_ApplyTeamThemeBonus(void) {
     }
 }
 extern u8 Life_GetPlayerAge(void);
-extern u8 Life_GetGrowthType(void);
-extern f32 LifeGrowth_GetAgeRate(s32 arg0, s32 arg1);
 #pragma function_align 4
 /* Multiplies the experience won by what the age and the growth type of the player give. */
 void LifeGrowth_ApplyAgeRate(void) {
@@ -452,7 +447,6 @@ void LifeGrowth_ApplyAgeRate(void) {
     }
 }
 #pragma function_align reset
-extern int Life_GetFatigue(void);
 #pragma function_align 4
 /* takes a percentage off every chance, 90 at most */
 void LifeGrowth_ApplyFatigueCut(void) {

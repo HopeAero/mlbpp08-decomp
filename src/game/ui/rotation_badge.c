@@ -6,6 +6,12 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/skip_message_window.h"
+#include "game/ui/accept_prompt.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -59,7 +65,6 @@ public:
     virtual void vf3C(void *);
 };
 #pragma cplusplus reset
-extern void AcceptPrompt_SetVisible(void *, s32);
 extern void *WindowBox_Create();
 #pragma cplusplus on
 struct S105B10;
@@ -279,7 +284,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 
 #pragma cplusplus reset
@@ -459,7 +463,6 @@ extern void *lbl_1_data_19A58[];
 extern u32 Engine_GetFrameCount(void);
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void NumberText_SetSpacing(void *, s32);
 
 #pragma dont_inline on
 
@@ -573,17 +576,11 @@ extern "C" void *SkipMessageWindow_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void WindowBox_GetLayoutBounds(void);
 extern "C" s32 WindowBox_Init(void *);
 extern "C" void WindowBox_SetOuterHeight(void);
 extern "C" void WindowBox_SetOuterWidth(void);
 extern "C" void WindowBox_Update(void);
-extern "C" void SkipMessageWindow_ShowOpenedContents(void);
-extern "C" void SkipMessageWindow_StartClosing(void);
-extern "C" void WindowBox_SetInnerHeight(void);
-extern "C" void WindowBox_SetInnerWidth(void);
-extern "C" void WindowBox_SetInnerSize(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_GetLocalRect(void);
@@ -634,14 +631,11 @@ struct Vec105B10 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct S105B10 : public V105B10 { u8 p0[0x14C - 4]; s32 x14c; u8 p1[0x180 - 0x150]; Vec105B10 x180; Vec105B10 x190; s32 x1a0; void *x1a4; V105B10 *x1a8; void *x1ac; };
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
-extern "C" void *Node_AddChild(void *);
 extern "C" void Vec_Divide(void *, void *, f32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" V105B10 *Label_Add(void *, s32, s32);
-extern "C" void *AcceptPrompt_New(void *, void *);
 extern "C" void AcceptPrompt_SetRoot(void *, s32);
 extern "C" void AcceptPrompt_SetPos(void *, void *);
-extern "C" void Panel_PlacePieces(void *);
 extern s32 lbl_1_rodata_14CE8;
 extern const f32 lbl_1_rodata_EEC8[];
 extern "C" s32 SkipMessageWindow_Build(S105B10 *self, void *arg1) {

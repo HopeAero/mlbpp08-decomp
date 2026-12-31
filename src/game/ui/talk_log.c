@@ -7,6 +7,11 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/2d/quad.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/roster/player_code.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/talk_log.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -18,7 +23,6 @@ void TalkLogList_InitLink(void *);
 extern void *lbl_1_data_6DBE8[];
 extern s32 lbl_1_data_6DC00[];
 extern void *lbl_1_data_6DBDC[];
-void TalkLogLine_Clear(void *);
 void TalkLogList_ClearLinks(void *);
 extern u8 *gMatch;
 #pragma cplusplus on
@@ -701,10 +705,7 @@ static inline void Cb27DEA4(void *o, void *p) { ((V27DEA4b *)o)->f18(p); }
 typedef struct Q27DEA4 { f32 v[4]; } Q27DEA4 __attribute__((aligned(16)));
 struct Unk27EF90;
 void TalkLog_BuildLines(struct Unk27EF90 *);
-extern void Quad_Create(void *);
 extern void Color_SetAlpha(void *arg0, f32 arg1);
-extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void *Slide_Create(void *arg0);
 void TalkLog_Build(void *self, s32 arg1) {
     Q27DEA4 a;
     Q27DEA4 b;
@@ -815,10 +816,6 @@ struct S27E204 {
     u8 p298[4];
     u8 fa:2, fb:1, fc:5;
 };
-extern "C" s32 Input_IsLogPressed(void);
-extern "C" s32 Input_IsLogHeld(void);
-extern "C" s32 Input_IsLogUpHeld(void);
-extern "C" s32 Input_IsLogDownHeld(void);
 void TalkLog_UpdateInput(void * self_) {
     S27E204 * self = (S27E204 *)self_;
     self->fb = 0;

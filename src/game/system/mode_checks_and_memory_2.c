@@ -3,6 +3,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/field/fielder_speed_and_look.h"
+#include "engine/gfx/random.h"
+#include "game/success/success_congrats.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
@@ -59,7 +61,6 @@ extern "C" {
 VObjF *PadManager_GetMergedPad(s32, s32);
 }
 #pragma cplusplus reset
-extern s32 Random_GetRange(s32, s32);
 extern f64 sqrt(f64);
 
 typedef struct Unk28FA58Elem {
@@ -904,7 +905,6 @@ s32 SuccessMatch_IsTraining(void) {
     return ret;
 }
 
-extern s32 SuccessMatch_IsSpecialKind(void);
 /* Tells whether a practice or special match of Success is being played. */
 s32 SuccessMatch_IsSpecialNow(void) {
     s32 ret = 0;
@@ -914,7 +914,6 @@ s32 SuccessMatch_IsSpecialNow(void) {
     return ret;
 }
 
-extern s32 SuccessMatch_IsAnyKind(void);
 /* Tells whether a match or practice of Success is being played. */
 s32 SuccessMatch_IsAnyNow(void) {
     s32 ret = 0;

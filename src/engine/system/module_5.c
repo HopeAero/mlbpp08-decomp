@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
+#include "engine/gfx/camera.h"
+#include "engine/gfx/polygon_list.h"
+#include "engine/model/projected_shadow_shader.h"
 extern s32 lbl_8031AE74;
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -395,13 +398,9 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma dont_inline reset
 
 extern void RefObject_Release(void);
-extern void fn_8000E184(void);
 extern int fn_80053ABC(int arg0, void *arg1, int *arg2);
 extern void* fn_80053B2C(void* arg0, s32 arg1);
 extern void fn_80053B90(void *arg0, s32 arg1);
-extern void PolygonList_TryCast(void);
-extern void PolygonList_Destroy(void);
-extern void PolygonList_Draw(void);
 extern void ModelRender_BeginPass(void);
 extern void ModelRender_EndPass(void);
 extern void ModelRender_BeginModel(void);

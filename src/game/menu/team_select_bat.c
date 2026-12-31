@@ -3,6 +3,11 @@
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/model_node.h"
+#include "game/menu/team_select_figure.h"
+#include "game/model/model_set.h"
 
 #pragma cplusplus on
 struct Ptmf22B770 {
@@ -14,7 +19,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void ModelNode_Destroy(void *, s32);
 extern void BatModel_Destroy(void *, s32);
 extern void BatModel_SetType(void *, s32);
 extern void BatModel_SetSide(void *, s32);
@@ -25,7 +29,6 @@ typedef struct { s32 kind; s32 column; } PanelSlot1B748;
 /* lbl_1_rodata_1B748: the slots, then the floats their screen uses (+0x70) */
 extern const PanelSlot1B748 s_1B748[14];
 
-extern u32 *FileData_GetAddress(s32, s32);
 
 typedef struct { s32 a, b, c; } Data60090;
 extern void *lbl_1_data_60090[];
@@ -69,13 +72,6 @@ extern const f32 lbl_1_rodata_1AC98[];
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 TeamSelectFigure_IsBatter(u8 *arg0);
-extern "C" void TeamSelectFigure_SetLook(void *arg0, void *arg1, s32 arg2);
-extern "C" void TeamSelectFigure_SetMotion(void *arg0, void *arg1);
-extern "C" void TeamSelectFigure_FadeToMotion(void *arg0, void *arg1, f32 arg2);
-extern "C" void TeamSelectFigure_SetMiiLook(void *arg0, void *arg1, s32 arg2);
-extern "C" void TeamSelectFigure_UpdateMotion(u8 *arg0);
-extern "C" s32 TeamSelectFigure_HoldsBat(u8 *arg0);
 
 extern "C" void *TeamSelectBat_Create(u8 *arg0) {
     typedef void (Ptmf22B770::*Pmf)();
@@ -109,15 +105,9 @@ extern "C" void *TeamSelectBat_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void *ModelSet_GetBatLayer(void *);
 extern "C" void BatModel_Attach(void *, void *, s32, s32);
 extern "C" void BatModel_SetShadow(void *, s32);
-extern "C" void *FileData_LoadModel(s32, u32);
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, s32);
-extern "C" void RenderState_SetCulling(void *, s32);
-extern "C" void RenderState_SetBlend(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 /* Readies the bat and two other objects held by the player shown while choosing teams. */
 extern "C" void TeamSelectBat_Build(u8 *arg0, void *arg1, void *arg2, s32 arg3) {

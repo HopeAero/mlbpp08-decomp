@@ -3,6 +3,9 @@
 #include "game/screen.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/mii/mii.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 extern void NumberPaneList_FreeLink(void*);
@@ -18,12 +21,8 @@ void *NumberPaneList_CreateItems(void *);
 extern unsigned char lbl_1_data_3F970[];
 extern unsigned char lbl_1_data_3F808[];
 extern void *BoxScoreTable_Create(void *);
-extern void *PictureList_Create(void *);
-extern void *Scene_GetManager(void);
-extern s32 Scene_GetPrevious(void *);
 void *BattingBoxScore_Create(void *);
 void *NumberPaneList_Destroy(void *, s32);
-void *PictureList_Destroy(void *, s32);
 void *BoxScoreTable_Destroy(void *, int);
 s32 BoxScoreTable_SwitchTeam(void);
 void Match_SwitchMenuSide(void);

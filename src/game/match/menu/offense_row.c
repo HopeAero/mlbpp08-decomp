@@ -10,6 +10,13 @@
 #include "engine/2d/pane.h"
 #include "game/match/match_heroes_and_sides.h"
 #include "game/match/menu/match_sub_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/form_icon.h"
 
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 
@@ -56,10 +63,8 @@ struct Obj250090 {
     virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
     virtual void vfB8(int);
 };
-extern "C" void *Scene_GetManager(void);
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void Scene_ForgetAfter(void *, int);
 extern "C" s32 MatchSubReturn_FinishChanges(Obj250090 *arg0) {
     s32 id;
     MatchSub_MarkPinchHitter();
@@ -228,7 +233,6 @@ struct Obj250538 {
 };
 extern "C" Obj250538 *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void FormIcon_SetPicture(void *, int);
 extern "C" void BatterGradeRow_SetPlayer(void *, int, int);
 extern "C" void OffenseRow_Fill(void *arg0, int arg1, int arg2, int arg3) {
     PlayerRow_GetPlate(*(void **)((u8 *)arg0 + 0x1E0))->vf44(arg1);
@@ -240,54 +244,21 @@ extern "C" void OffenseRow_Fill(void *arg0, int arg1, int arg2, int arg3) {
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, int);
 
-extern void MenuScreen_Refresh(void);
-extern void Screen_AreFilesReady(void);
-extern void Screen_AttachNodeAt(void);
-extern void Screen_Build(void);
 extern void Screen_EndLeave(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_HideSheetLayer(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_OpenSheet(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_ShowSheetLayer(void);
-extern void Screen_StartBuild(void);
 extern void Screen_StartLeave(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_230268(void);
-extern void fn_1_2304A0(void);
-extern void fn_1_230DD0(void);
 extern void fn_1_7877C(void);
 extern void fn_1_78780(void);
 extern void fn_1_78784(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

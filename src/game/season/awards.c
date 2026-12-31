@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/match/hud/pause_stats.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_team_role.h"
+#include "game/season/contract.h"
+#include "game/season/player_generator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/sound/commentary_task.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -42,7 +49,6 @@ extern int PlayerRanking_SetScore();
 extern int PlayerRanking_SortByScore();
 extern void *PlayerRanking_Destroy(void *, int);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
-extern int Postseason_GetChampion(void);
 extern void LeagueBests_Init(void *);
 extern s32 Season_GetCalendar(void);
 extern void LeagueBests_Clear(void *);
@@ -95,7 +101,6 @@ class VObj5D1604 { public:
     virtual void vf18(); virtual void vf1C(s32, s32);
 };
 #pragma cplusplus reset
-void *Season_GetMode(void);
 extern s32 Team_GetLeague(s32);
 u32 Player_GetSeasonAtBats(void *);
 u32 Player_GetSeasonSteals(void *);
@@ -106,7 +111,6 @@ static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) 
     dst->b = src->b;
     dst->body = src->body;
 }
-s32 Season_GetYearIndex(void);
 #pragma cplusplus on
 class VCls_5D0190 {
 public:
@@ -128,9 +132,6 @@ void PlayerSearch_SetPositionFilter(void *, int);
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
 }
-extern s32 Postseason_WonDivision(s32, s32, s32);
-extern s32 Postseason_WonPennant(s32, s32);
-extern int Postseason_IsChampion(int);
 extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
@@ -185,7 +186,6 @@ extern u16 Contract_GetPastServiceTime(void *);
 /* Pitcher raise percent: sum of the season stat grades, adjusted by
    Contract_CalcTeamRate (mirrored around 100 when the sum is negative), then
    Contract_ScaleByAtBats, bonuses, and the cap curve with rating range +-400. */
-extern s8 Contract_GradeAtBats(void *);
 
 extern s32 Player_IsSeasonPitchingQualified(void *);
 
@@ -208,7 +208,6 @@ s32 Player_GetSeasonStrikeoutsPerNine(void *);
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
 #define D1 ((s16)lbl_1_data_150424)
-int Player_GetSeasonPitchingGames();
 u32 Player_GetSeasonGamesStarted(u16);
 s32 Player_GetSeasonWins(u16);
 u32 Player_GetSeasonLosses(u16);
@@ -349,7 +348,6 @@ static inline void refresh5CACD0(void *self) { ((VObj5D1604 *)self)->vf10(); }
 static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter_Get())->vf10(team); }
 #pragma cplusplus reset
 /* The list helpers are only declared, not defined, ahead of this function. */
-extern void FreeAgentMarket_PlanTeamOffers(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -425,9 +423,7 @@ s32 fn_1_5D0D20(s32, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-void PlayerScoreList_Create(void *);
 void PlayerScoreList_Destroy(void *, s32);
-void PlayerScoreList_Add(void *, void *);
 u16 PlayerScoreEntry_GetPlayerId(void *);
 void *PlayerScoreList_GetEntry(void *, s32);
 void PlayerRanking_SetPlayers(void *, void *);
@@ -944,7 +940,6 @@ s32 AwardScore_CalcRookiePitcher(void * self, void * p__, s32 unused2) {
     u32 t;
     u32 x;
     u32 r;
-    extern int Player_GetSeasonPitchingGames();
     p = p_;
     n = ((u32 (*)(s32))Player_GetSeasonPitchingGames)(p);
     if (n == 0) return 0;
@@ -1063,7 +1058,6 @@ void MonthlyAward_RunRelievers(void) {
 
 extern int PlayerSearch_FillFromOtherTeams();
 extern int PlayerRanking_GetCount();
-extern int MonthlyAward_GiveReliever();
 extern s32 MonthlyAward_CalcRelieverScore(void *);
 #pragma cplusplus on
 extern "C" void MonthlyAward_PickReliever(void) {
@@ -1281,9 +1275,7 @@ extern "C" void MonthlyAward_FillBests(void *out, s32 arg1) {
 void PlayerList_FillFromTeam(void *, s32, s32, s32, s32, s32);
 s32 MonthlyAward_CalcBatterScore(s32, s32);
 s32 MonthlyAward_CalcPitcherScore(void *, s32, s32);
-int Random_GetBelow();
 int PlayerSearch_SetRookiesOnly();
-int MonthlyAward_GiveRookie();
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on

@@ -10,6 +10,10 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/menu/shop_cart.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/text_window.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
@@ -25,12 +29,10 @@ int NoticeQueue_GetCount(void *);
 void ShopNotices_StartTalk(void *, void *);
 extern void* lbl_1_bss_25510[];
 void NoticeQueue_ClearEntries(void *);
-extern void *ShopCardPool_Get(void);
 void NoticeMap_GetEndPlace();
 void NoticeMap_Find(int *, void *, void *);
 void NoticeMap_Insert(void *, void *, void *, void *);
 void *ShopCardOffer_Create(void *);
-void *ShopCardList_New(s32);
 void ShopCardOffer_Build(void *);
 extern u8 gUnlockedExtras[];
 void ShopCardOffer_SayWelcome(void *);
@@ -189,7 +191,6 @@ extern void Math_ClearVec4(void *);
 extern void *ShopNotices_Get(void);
 extern void *TextWindow_New(s32, void *, s32, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void TextWindow_SetPosXY(void *, f32, f32);
 extern void fn_1_2809D8(void *, s32);
 extern void TextWindow_SetLetterSpacing(void *, s32);
 extern void TextWindow_SetFastTextAllowed(void *, s32);
@@ -572,8 +573,6 @@ extern "C" s32 ShopNewCards_IsBusy(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void ShopCardList_Clear(s32);
-extern "C" void ShopCardList_AddCard(s32, s32, s32);
 extern "C" void ShopNewCards_SayTotals(void *);
 extern "C" void CardList_ClearPlace(void *);
 extern "C" void CardList_GetFirstPlace(void *, u32);
@@ -700,12 +699,6 @@ s32 Input_IsDownPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
 s32 Node_IsVisible(s32);
-s32 ShopCardList_IsScrolling(void *arg0);
-s32 ShopCardList_IsTeamMoving(void *arg0);
-void ShopCardList_ScrollUp(void *arg0);
-void ShopCardList_ScrollDown(void *arg0);
-s32 ShopCardList_ShowNextTeam(void *arg0);
-s32 ShopCardList_ShowPreviousTeam(void *arg0);
 void ShopNewCards_SayFromDoubles(void *arg0);
 void ShopNewCards_CloseList(void *arg0);
 #pragma dont_inline on
@@ -1586,7 +1579,6 @@ void NoticeMap_SplitNode(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void * lbl_1_bss_25510[1];

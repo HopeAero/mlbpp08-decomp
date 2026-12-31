@@ -3,6 +3,10 @@
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/ui/credits_items.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -14,8 +18,6 @@ struct Obj57191C {
 extern "C" void SeasonAnimatedPicture_StartAnimation(Obj57191C *);
 extern "C" void SeasonAnimatedPicture_Finish(u8 *);
 #pragma cplusplus reset
-void *SeasonAnimatedPicture_Init(void *);
-extern void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 typedef struct { s32 a, b, c; } Words3_5739;
 extern Words3_5739 lbl_1_data_14A930;
@@ -26,7 +28,6 @@ extern f32 lbl_1_rodata_3A4DC;
 extern s32 lbl_1_data_14A8E8;
 extern void Pane_SetPosXY(void *, f32, f32);
 extern f32 TimedValue_GetElapsed(void *);
-extern f32 TimedValue_GetCurrentValue(void *);
 extern void *SeasonAnimatedPicture_GetPicture(void *);
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
@@ -81,10 +82,6 @@ struct Obj56562C {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void *SeasonAnimatedPicture_Destroy(void *, int);
-extern void SeasonAnimatedPicture_BuildDefault(void *);
-extern void SeasonAnimatedPicture_UpdateIdle(void *);
-extern void SeasonAnimatedPicture_Update(void *);
 extern void *SeasonAnimatedPicture_GetTimer();
 #pragma cplusplus on
 class Unk53CD88 {
@@ -466,7 +463,6 @@ extern "C" void *SeasonFloatEffect_New(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void *TimedValue_New(void);
 void SeasonFloatEffect_Build(void *arg0) {
     SeasonAnimatedPicture_BuildDefault(arg0);
     *(void **)((u8 *)arg0 + 0x108) = TimedValue_New();
@@ -485,7 +481,6 @@ public:
     void (Obj573924::*pmf)();
 };
 extern "C" {
-extern f32 Math_SinFloat_2BFD3C(f32);
 extern f32 Pane_GetY(void *);
 extern void Pane_AddY(void *, f32);
 }
@@ -587,10 +582,7 @@ extern s32 lbl_1_data_14A8F0[2];
 void SeasonFloatEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14A8E8, lbl_1_data_14A8F0[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
-extern void Screen_AttachNodeAt(void);
-extern void SeasonAnimatedPicture_Build(void);
 extern void SeasonAnimatedPicture_Draw(void);
-extern void SeasonAnimatedPicture_IsPlaying(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

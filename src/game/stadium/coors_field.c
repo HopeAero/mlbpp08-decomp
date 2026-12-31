@@ -3,8 +3,12 @@
 #include "engine/2d/update_task.h"
 #include "game/match/field/ball.h"
 #include "game/match/play_camera.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/firework_burst.h"
+#include "game/stadium/stadium.h"
 
-extern void Stadium_HideUnseenParts(void *);
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
@@ -16,18 +20,11 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void *Fountains_Open(void *, void *, void *, void *);
-void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2);
 extern void *lbl_1_data_165520[];
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -44,7 +41,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 extern void Fountains_UpdateRun();
@@ -203,26 +199,10 @@ s32 fn_1_6F6EFC(void *arg0, s32 arg1) {
     return CoorsField_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
 }
 
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RequestFiles(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
 extern void Stadium_SetTimeOfDay(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
-extern void fn_1_6E82F4(void);
 void *lbl_1_data_165520[44] = {
     0, 0, (void *)JacobsField_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_6F6BAC, (void *)PlayCamera_StartInjuryView,

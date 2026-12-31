@@ -10,6 +10,10 @@
 #include "game/match/match_queries.h"
 #include "game/match/side_change_scene.h"
 #include "game/match/walked_in_run_scene.h"
+#include "engine/math/math.h"
+#include "engine/math/vec.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -1254,7 +1258,6 @@ extern "C" void FieldScene_Release(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 MatchLoad_GetLayer(s32, s32);
-extern "C" void *Scene_Init(void *);
 extern "C" s32 FieldScene_CreateNodes(u8 *arg0, s32 arg1) {
     void *p;
     s32 i;
@@ -1304,10 +1307,8 @@ extern "C" s32 FieldScene_CreateNodes(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1] = y; v[2] = z; v[3] = w; return v; }
-extern "C" void *Camera_Create(void *);
 extern "C" void Camera_SetLookAt(void *, f32 *, f32 *, f32 *);
 extern "C" void Camera_SetClearsDepth(void *, s32);
-extern "C" void Camera_SetWideAspect(void *);
 #pragma dont_inline off
 #pragma inline_depth(smart)
 typedef struct {
@@ -1353,10 +1354,7 @@ extern "C" s32 FieldScene_CreateCamera(void *arg0, void *arg1) {
 #pragma dont_inline on
 #pragma cplusplus reset
 
-extern "C" void *AmbientLight_Init(void *);
-extern "C" void *DirectionalLight_Init(void *);
 extern "C" void Node_SetColor(void *, void *);
-extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void Vec_NormalizeSelf(void *);
 extern "C" s32 FieldScene_CreateLights(u8 *arg0, void *arg1) {
     f32 a[4] __attribute__((aligned(16)));

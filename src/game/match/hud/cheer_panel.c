@@ -6,6 +6,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/menu/name_keyboard.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -99,7 +100,6 @@ extern void Screen_AttachNode(void *, s32);
 void PitchChart_AttachTo(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -140,7 +140,6 @@ extern s32 SlideGroup_IsOver(void *);
 
 #pragma cplusplus reset
 
-void SlideGroup_Destroy(void *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
@@ -498,7 +497,6 @@ s32 CheerPanel_FadeOutText(u8 *arg0, f32 arg1) {
 }
 extern void *Math_SetRect(f32 *, f32, f32, f32, f32);
 extern void *Label_Add(void *, s32, u16);
-extern void SlideGroup_AddWithBox(void *, void *, int *);
 extern void Math_SetIntRect(int *p, int a, int b, int c, int d);
 #pragma cplusplus on
 

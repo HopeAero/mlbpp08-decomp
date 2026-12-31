@@ -7,6 +7,10 @@
 #include "game/match/at_bat/at_bat_input.h"
 #include "game/match/at_bat/cpu_pitch.h"
 #include "game/match/at_bat/pitch.h"
+#include "engine/gfx/random.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/window_box.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -44,7 +48,6 @@ static inline void advance115034(S115034 *p) {
         p->count[i] = 0;
     }
 }
-extern void WindowBox_SetScale(void *, f32, f32);
 extern void Pane_Draw(void *);
 extern void *Picture_Create(void *);
 
@@ -151,8 +154,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
 }
 extern s8 *Text_GetLanguage(void);
 extern s32 Picture_IsAutoPos(void *);
-extern s32 Rand_Range(s32);
-extern s32 Random_GetRange(s32, s32);
 extern s32 lbl_1_data_19EB0[];
 extern void *lbl_1_data_19F10[];
 extern void *Picture_ResolveData(s32, u32);
@@ -239,8 +240,6 @@ extern void (*lbl_1_data_19F50[])(void);
 extern void (*lbl_1_data_19F90[])(void);
 extern void (*lbl_1_data_19FD0[])(void);
 extern void (*lbl_1_data_1A030[])(void);
-extern s32 Match_IsSuccessMode(void);
-extern s32 SuccessMatch_IsChallenge(void);
 extern void CpuPitch_Run(void);
 
 #pragma cplusplus on
@@ -930,7 +929,6 @@ void fn_1_10C978(void) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_TryCast(void);

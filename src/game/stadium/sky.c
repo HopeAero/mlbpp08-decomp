@@ -2,6 +2,13 @@
 #include "common.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/model/model_node.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/sky.h"
+#include "game/system/mode_checks_and_memory.h"
 
 #pragma cplusplus on
 struct V70F2A0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -43,7 +50,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void *Scene_GetCamera(void *, s32);
 extern void Memory_Delete(void *);
 void PieceMesh_Destroy(void *, s32);
 void Task_Destroy(void *, s32);
@@ -53,7 +59,6 @@ struct V700D2C {
     virtual s32 vf18(); virtual s32 vf1C();
 };
 #pragma cplusplus reset
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -440,15 +445,11 @@ struct Band_70E574 {
 extern "C" {
 void PieceMesh_SetPieceCount(void *, s32);
 void *PieceMesh_GetPiece(void *, s32);
-void MeshPiece_SetTexture(void *, s32);
-void MeshPiece_AllocVertices(void *, s32, s32);
 void MeshVertex_Init(void *);
 void MeshPiece_AddVertex(void *, f32 *);
-void MeshPiece_Build(void *);
 void ModelNode_SetShader(void *, void *);
 Widget_70E574 *NullTextures_Get(void);
 void ModelNode_SetTextureSet(void *, void *);
-void Node3D_SetIgnoreParent(void *, s32);
 void Node3D_SetChanged(void *, s32);
 Widget_70E574 *RenderState_Create(void);
 void RenderState_SetDepthWrite(void *, s32);
@@ -530,7 +531,6 @@ extern "C" s32 Sky_BuildGradient(V700D2C *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" {
-void *FileData_LoadModel(s32, s32);
 void ModelNode_SetModel(void *, void *);
 void RenderState_SetBlend(void *, s32);
 void RenderState_SetBlendMode(void *, s32);
@@ -609,11 +609,9 @@ extern "C" void Sky_Release(u8 *arg0) {
     }
 }
 extern "C" {
-s32 Match_IsHomeRunMode(void);
 void Vec_Subtract(void *, void *, void *);
 f32 *Vec_NormalizeSelf(void *);
 f32 Vec_Dot2(void *, void *);
-void MeshPiece_Reset(void *);
 }
 #pragma fp_contract off
 #pragma dont_inline off
@@ -648,11 +646,9 @@ static inline s32 isMode8_70EE2C(void) {
 #pragma dont_inline off
 extern "C" u8 *gMatch;
 extern "C" {
-extern "C" s32 Match_IsHomeRunMode(void);
 void Vec_Subtract(void *, void *, void *);
 f32 *Vec_NormalizeSelf(void *);
 f32 Vec_Dot2(void *, void *);
-void MeshPiece_Reset(void *);
 }
 struct Vec4_70EB34 {
     f32 x, y, z, w;
@@ -875,7 +871,6 @@ struct F5E8Obj {
     virtual void vf0C(s32 on);
     virtual void vf10();
 };
-extern "C" void Sky_SetAtBatView(void *, s32);
 /* Hides one of the two models of the sky during the at-bat, where it is not seen. */
 void Sky_SetAtBatView(void *arg0, s32 arg1) {
     void *p;

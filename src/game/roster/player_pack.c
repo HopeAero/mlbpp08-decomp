@@ -11,6 +11,15 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/menu/match_sub_menu.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/controller_notice.h"
+#include "game/model/plate_group.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/roster/pitch_chart.h"
+#include "game/sound/commentary_task.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_settings.h"
+#include "game/ui/panel.h"
 /* Packs this screen loads (0 ends the list). */
 
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -151,7 +160,6 @@ public:
 static s32 lbl_1_data_724E0[2];
 static s32 lbl_1_data_724E8[4][4];
 extern s32 CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern u8 Match_GetBattingPlayer(void);
 extern u8 fn_1_18A72C(void);
 extern u8 **lbl_1_bss_12068;
 extern u8 *gAtBat;
@@ -162,7 +170,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 s32 Player_GetNightGameTrait();
-extern void *CommentaryTask_Get(void);
 
 typedef struct Bits4C { u32 pad0 : 16; u32 lo3 : 3; u32 mid6 : 6; u32 rest : 7; } Bits4C;
 typedef struct Bits54 { u32 hi12 : 12; u32 rest : 20; } Bits54;
@@ -201,8 +208,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 }
 
 void Player_HasPullHitterTrait(void *arg0, void *arg1);
-void Player_HasBarehandTrait(void *arg0, void *arg1);
-void Player_HasPivotManTrait(void *arg0, void *arg1);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -249,24 +254,16 @@ void Player_HasPivotManTrait(void *arg0, void *arg1);
 
 #pragma use_lmw_stmw on
 
-s8 Player_GetInjuryTrait(void *arg0);
 s8 Player_GetClutchTrait(void *arg0);
 
 s8 Player_GetVersusLeftyTrait(void *arg0);
 
-s8 Player_GetStealingTrait(void *arg0);
 
-s8 Player_GetBaseRunningTrait(void *arg0);
 
-s8 Player_GetThrowingTrait(void *arg0);
 
-s8 Player_GetConsistencyTrait(void *arg0);
 
-s8 Player_GetPitcherConsistencyTrait(void *arg0);
 
-s8 Player_GetPinchPitchingTrait(void *arg0);
 
-s8 Player_GetVersusLeftyBatterTrait(void *arg0);
 
 s8 Player_GetAfterHitTrait(void *arg0);
 
@@ -274,20 +271,16 @@ s8 Player_GetFastballLifeTrait(void *arg0);
 
 s8 Player_GetBreakingSpinTrait(void *arg0);
 
-s8 Player_GetQuickReleaseTrait(void *arg0);
 
-s8 Player_GetRecoveryTrait(void *arg0);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 s8 Player_HasHitForAvgTrait(void *arg0);
-s8 Player_GetBuntTrait(void *arg0);
 int Player_GetBasesLoadedTrait(void *arg0);
 
 s8 Player_HasPowerHitterTrait(void *arg0);
 
-s8 Player_HasSprayHitterTrait(void *arg0);
 
 s8 Player_HasOppositeFieldTrait(void *arg0);
 
@@ -315,41 +308,23 @@ s8 Player_HasIntimidatingHitterTrait(void *arg0);
 
 s8 Player_HasRefinedTrait(void *arg0);
 
-s8 Player_HasGoldGloverTrait(void *arg0);
 
-s8 Player_HasSpiderCatchTrait(void *arg0);
 
-s8 Player_HasErrorProneTrait(void *arg0);
 
-s8 Player_HasLaserBeamTrait(void *arg0);
 
-unsigned char Player_HasHeadfirstSlideTrait(void *arg0);
 
-s8 Player_HasTackleTrait(void *arg0);
 
-s8 Player_HasBreakupTrait(void *arg0);
 
-s8 Player_HasTrashTalkTrait(void *arg0);
 
-s8 Player_HasBlockerTrait(void *arg0);
 
-s8 Player_HasLowPitchTrait(void *arg0);
 
-s8 Player_HasPoorCloserTrait(void *arg0);
 
-s8 Player_HasWildTrait(void *arg0);
 
-s8 Player_HasStrongFinisherTrait(void *arg0);
 
-s8 Player_HasSlowStarterTrait(void *arg0);
 
-s8 Player_HasDrKTrait(void *arg0);
 
-s8 Player_HasPickoffTrait(void *arg0);
 
-s8 Player_HasSameDeliveryTrait(void *arg0);
 
-s8 Player_HasReflexesTrait(void *arg0);
 
 s8 Player_HasShortTemperTrait(void *arg0);
 
@@ -357,17 +332,11 @@ s8 Player_HasBattlerTrait(void *arg0);
 
 s8 Player_HasPokerFaceTrait(void *arg0);
 
-s8 Player_HasIntimidatingPitcherTrait(void *arg0);
 
-s8 Player_HasGyroballTrait(void *arg0);
 
-s8 Player_HasNaturalCutTrait(void *arg0);
 
-s8 Player_HasCarelessTrait(void *arg0);
 
-s8 Player_HasQuickTempoTrait(void *arg0);
 
-s8 Player_HasMoodMakerTrait(void *arg0);
 
 #pragma dont_inline on
 
@@ -383,7 +352,6 @@ void Player_HasGoodEyeTrait(void *arg0, void *arg1);
 
 #pragma dont_inline reset
 
-u8 fn_1_286208(void *arg0);
 
 #pragma dont_inline on
 
@@ -397,7 +365,6 @@ u8 fn_1_286208(void *arg0);
 
 #pragma dont_inline reset
 
-extern u8 fn_1_286208();
 
 #pragma dont_inline on
 
@@ -475,7 +442,6 @@ u8 Player_GetBattingSide(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *CursorFrame_New(void *, s32);
 
 #pragma cplusplus reset
@@ -691,8 +657,6 @@ static s32 title_2B[4] = {0x0, 0x40052374, 0x400e72b8, 0x40052374};
 static s32 extra_2B[4] = {0x0, 0x40055820, 0x0, 0x400018fc};
 #pragma explicit_zero_data reset
 
-void *Screen_CreatePanel(void *, s32);
-void *Screen_CreateButtonIcon(void *, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 s32 PadManager_IsMotorEnabled(void);
@@ -1314,7 +1278,6 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern void Player_SetQuickTempoTrait(void *, s8);
     extern signed char PackedPlayer_GetPopularPitcherTrait(void *);
     extern void Player_SetPopularPitcherTrait(void *, s8);
-    extern u8 fn_1_286208(void *);
     extern void fn_1_77ACC(void *, u8);
     extern s8 PackedPlayer_IsRookie(void *);
     extern void Player_SetRookie(void *, s8);
@@ -2302,7 +2265,6 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetBattingSide(W68u *, u32);
     extern u8 Player_GetThrowingHand(void *);
     extern void PackedPlayer_SetThrowingHand(W68u *, u32);
-    extern s8 Player_GetInjuryTrait(void *);
     extern void PackedPlayer_SetInjuryTrait(W68s *, s8);
     extern u8 Player_GetTrajectory(void *);
     extern void PackedPlayer_SetTrajectory(void *, u8);
@@ -2318,7 +2280,6 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetFielding(void *, u8);
     extern u8 Player_GetErrorResistance(void *);
     extern void PackedPlayer_SetErrorResistance(void *, u8);
-    extern s8 Player_GetConsistencyTrait(void *);
     extern void PackedPlayer_SetConsistencyTrait(W6C *, s8);
     extern s8 Player_GetVersusLeftyTrait(void *);
     extern void PackedPlayer_SetVersusLeftyTrait(Bits6c *, s8);
@@ -2326,9 +2287,7 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetClutchTrait(Bits6c *, s8);
     extern s8 Player_HasTableSetterTrait(void *);
     extern void PackedPlayer_SetTableSetterTrait(Bits70h *, s8);
-    extern s8 Player_GetTeamMoraleTrait(void *);
     extern void PackedPlayer_SetTeamMoraleTrait(Bits70i *, s8);
-    extern s8 Player_HasMoodMakerTrait(void *);
     extern void PackedPlayer_SetMoodMakerTrait(Bits70n *, s8);
     extern s8 Player_HasRallyHitterTrait(void *);
     extern void PackedPlayer_SetRallyHitterTrait(Bits70r *, s8);
@@ -2340,7 +2299,6 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetToughOutTrait(Bits70p *, s8);
     extern s8 Player_HasOppositeFieldTrait(void *);
     extern void PackedPlayer_SetOppositeFieldTrait(Bits70q *, s8);
-    extern s8 Player_HasSprayHitterTrait(void *);
     extern void PackedPlayer_SetSprayHitterTrait(Bits70s *, s8);
     extern s8 Player_GetInfieldHitTrait(void *);
     extern void PackedPlayer_SetInfieldHitTrait(Bits70t *, s8);
@@ -2354,7 +2312,6 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetTwoStrikeWeaknessTrait(Bits70m *, s8);
     extern s8 Player_HasFirstPitchTrait(void *);
     extern void PackedPlayer_SetFirstPitchTrait(void *, s8);
-    extern s8 Player_GetBuntTrait(void *);
     extern void PackedPlayer_SetBuntTrait(void *, s8);
     extern int Player_GetWalkOffTrait(void *);
     extern void PackedPlayer_SetWalkOffTrait(void *, u32);
@@ -2364,45 +2321,28 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetRefinedTrait(void *, s8);
     extern s8 Player_HasIntimidatingHitterTrait(void *);
     extern void PackedPlayer_SetIntimidatingHitterTrait(Bits70b *, s8);
-    extern s8 Player_GetStealingTrait(void *);
     extern void PackedPlayer_SetStealingTrait(void *, s8);
-    extern s8 Player_GetBaseRunningTrait(void *);
     extern void PackedPlayer_SetBaseRunningTrait(Bits70f *, s8);
     extern unsigned char Player_HasHeadfirstSlideTrait(void *);
     extern void PackedPlayer_SetHeadfirstSlideTrait(Bits70e *, u32);
-    extern s8 Player_HasTackleTrait(void *);
     extern void PackedPlayer_SetTackleTrait(Bits70g *, s8);
-    extern s8 Player_HasBreakupTrait(void *);
     extern void PackedPlayer_SetBreakupTrait(Bits74a *, s8);
-    extern s8 Player_GetThrowingTrait(void *);
     extern void PackedPlayer_SetThrowingTrait(void *, s8);
-    extern s8 Player_HasLaserBeamTrait(void *);
     extern void PackedPlayer_SetLaserBeamTrait(void *, s8);
-    extern s8 Player_HasGoldGloverTrait(void *);
     extern void PackedPlayer_SetGoldGloverTrait(Bits74b *, s8);
-    extern s8 Player_HasSpiderCatchTrait(void *);
     extern void PackedPlayer_SetSpiderCatchTrait(Bits74c *, s8);
-    extern s8 Player_HasErrorProneTrait(void *);
     extern void PackedPlayer_SetErrorProneTrait(Bits74d *, s8);
     extern s8 Player_GetCatcherTrait(void *);
     extern void PackedPlayer_SetCatcherTrait(Bits74g *, s8);
-    extern s8 Player_HasBlockerTrait(void *);
     extern void PackedPlayer_SetBlockerTrait(Bits74h *, s8);
-    extern s8 Player_HasTrashTalkTrait(void *);
     extern void PackedPlayer_SetTrashTalkTrait(Bits74i *, s8);
     extern s8 fn_1_203828(void *);
     extern void PackedPlayer_SetReachTrait(Bits74j *, s8);
-    extern s8 Player_GetBuntTacticTrait(void *);
     extern void PackedPlayer_SetBuntTacticTrait(Bits74k *, s8);
-    extern s8 Player_GetSwingTrait(void *);
     extern void PackedPlayer_SetSwingTrait(Bits74l *, s8);
-    extern s8 Player_GetPatienceTrait(void *);
     extern void PackedPlayer_SetPatienceTrait(void *, s8);
-    extern s8 Player_GetStealTacticTrait(void *);
     extern void PackedPlayer_SetStealTacticTrait(void *, s8);
-    extern s8 Player_HasAggressiveRunningTrait(void *);
     extern void PackedPlayer_SetAggressiveRunningTrait(void *, s8);
-    extern s8 Player_HasAggressiveFieldingTrait(void *);
     extern void PackedPlayer_SetAggressiveFieldingTrait(Bits74e *, s8);
     extern s8 Player_HasPopularBatterTrait(void *);
     extern void PackedPlayer_SetPopularBatterTrait(void *, s8);
@@ -2414,67 +2354,42 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetControl(void *, u8);
     extern u8 Player_GetStamina(void *);
     extern void PackedPlayer_SetStamina(void *, u8);
-    extern s8 Player_GetRecoveryTrait(void *);
     extern void PackedPlayer_SetRecoveryTrait(Bits78a *, s8);
-    extern s8 Player_GetPitcherConsistencyTrait(void *);
     extern void PackedPlayer_SetPitcherConsistencyTrait(Bits7Ca *, s8);
-    extern s8 Player_GetHeavyBallTrait(void *);
     extern void PackedPlayer_SetHeavyBallTrait(Bits7Cf *, s8);
-    extern s8 Player_GetSafePitchTrait(void *);
     extern void PackedPlayer_SetSafePitchTrait(Bits7Cg *, s8);
     extern s8 Player_GetBreakingSpinTrait(void *);
     extern void PackedPlayer_SetBreakingSpinTrait(W7Cs6 *, s8);
     extern s8 Player_GetFastballLifeTrait(void *);
     extern void PackedPlayer_SetFastballLifeTrait(Bits7Cb *, s8);
-    extern s8 Player_HasGyroballTrait(void *);
     extern void PackedPlayer_SetGyroballTrait(Bits7Cb *, s8);
-    extern s8 Player_HasNaturalCutTrait(void *);
     extern void PackedPlayer_SetNaturalCutTrait(Bits7Cb *, s8);
-    extern s8 Player_GetPinchPitchingTrait(void *);
     extern void PackedPlayer_SetPinchPitchingTrait(Bits7Cb *, s8);
     extern s8 Player_GetAfterHitTrait(void *);
     extern void PackedPlayer_SetAfterHitTrait(Bits7Ce *, s8);
-    extern s8 Player_GetLuckTrait(void *);
     extern void PackedPlayer_SetLuckTrait(Bits7Ce *, s8);
-    extern s8 Player_GetQuickReleaseTrait(void *);
     extern void PackedPlayer_SetQuickReleaseTrait(Bits7Ce *, s8);
-    extern s8 Player_GetVersusLeftyBatterTrait(void *);
     extern void PackedPlayer_SetVersusLeftyBatterTrait(Bits7Cc *, s8);
-    extern s8 Player_HasPoorSetPositionTrait(void *);
     extern void PackedPlayer_SetPoorSetPositionTrait(Bits7Cc *, s8);
-    extern s8 Player_HasPickoffTrait(void *);
     extern void PackedPlayer_SetPickoffTrait(Bits7Cc *, s8);
-    extern s8 Player_HasSameDeliveryTrait(void *);
     extern void PackedPlayer_SetSameDeliveryTrait(Bits7Cc *, s8);
-    extern s8 Player_HasLowPitchTrait(void *);
     extern void PackedPlayer_SetLowPitchTrait(Bits7Cd *, s8);
-    extern s8 Player_HasDrKTrait(void *);
     extern void PackedPlayer_SetDrKTrait(Bits7Cd *, s8);
-    extern s8 Player_HasWildTrait(void *);
     extern void PackedPlayer_SetWildTrait(Bits7Cd *, s8);
-    extern s8 Player_HasCarelessTrait(void *);
     extern void PackedPlayer_SetCarelessTrait(Bits7Cd *, s8);
     extern s8 Player_HasPokerFaceTrait(void *);
     extern void PackedPlayer_SetPokerFaceTrait(void *, s8);
-    extern s8 Player_HasIntimidatingPitcherTrait(void *);
     extern void PackedPlayer_SetIntimidatingPitcherTrait(W7Cb30 *, s8);
     extern s8 Player_HasBattlerTrait(void *);
     extern void PackedPlayer_SetBattlerTrait(Bits7Ce *, s8);
     extern s8 Player_HasShortTemperTrait(void *);
     extern void PackedPlayer_SetShortTemperTrait(void *, s8);
-    extern s8 Player_HasSlowStarterTrait(void *);
     extern void PackedPlayer_SetSlowStarterTrait(void *, s8);
-    extern s8 Player_HasStrongFinisherTrait(void *);
     extern void PackedPlayer_SetStrongFinisherTrait(void *, s8);
-    extern s8 Player_HasPoorCloserTrait(void *);
     extern void PackedPlayer_SetPoorCloserTrait(W80b3 *, s8);
-    extern s8 Player_HasReflexesTrait(void *);
     extern void PackedPlayer_SetReflexesTrait(W80b4 *, s8);
-    extern s8 Player_GetPitchMixTrait(void *);
     extern void PackedPlayer_SetPitchMixTrait(W80s7 *, s8);
-    extern s8 Player_HasQuickTempoTrait(void *);
     extern void PackedPlayer_SetQuickTempoTrait(W80b6 *, s8);
-    extern s8 Player_HasPopularPitcherTrait(void);
     extern void PackedPlayer_SetPopularPitcherTrait(void *, s8);
     extern u8 fn_1_762E0(void *);
     extern void fn_1_2B8040(void *, u32);
@@ -3864,8 +3779,6 @@ s32 fn_1_2B90E0(int arg0) {
     return ret;
 }
 
-extern void Screen_AttachNodeAt(void);
-extern void ControllerNotice_Destroy(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

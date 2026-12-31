@@ -6,6 +6,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -37,8 +40,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern int MenuScreen_Init(void *);
-extern void fn_1_E4D1C(void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -78,8 +79,6 @@ static inline void initLayer507160(void **slot, void **parent) {
     }
 }
 extern void SlideGroup_Create(void *);
-extern void SlideGroup_Destroy(void *, s32);
-extern void MenuScreen_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -97,7 +96,6 @@ extern __declspec(section ".data") u32 gSeasonState;
 extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
-
 
 #pragma dont_inline on
 
@@ -246,11 +244,6 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *p, int f);
-
-#pragma cplusplus reset
-
 #pragma optimize_for_size on
 
 #pragma use_lmw_stmw on
@@ -383,7 +376,6 @@ void *CardTeamMenu_New(void *arg0) {
     Task_Start(p, arg0, -1);
     return p;
 }
-extern void Fader_Create(void *);
 extern void Blinker_Create(void *);
 extern u32 lbl_1_data_142024[];
 void * CardTeamMenu_Create(void * self_) {

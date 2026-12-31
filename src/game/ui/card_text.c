@@ -5,6 +5,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/menu/album_card.h"
+#include "game/roster/pitch_chart.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -633,9 +635,7 @@ void CardText_PlaceLetters(TextSprite_4EE554 *self, u16 *text, s32 count) {
 
 #pragma inline_depth (smart)
 
-extern void Screen_AttachNodeAt(void);
 extern void Text_Draw(void);
-extern void CardText_SetVisible(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

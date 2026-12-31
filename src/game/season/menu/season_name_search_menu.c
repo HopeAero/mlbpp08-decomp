@@ -3,6 +3,13 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/menu/season_name_search_menu.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 static s32 s_560EE4_first[2];
 static s32 s_560EE4_a[2];
 static s32 s_560EE4_b[2];
@@ -28,22 +35,13 @@ extern void NameKeyboard_GetText(void *, s32, void *);
 extern void SearchSession_SetNames(void *, void *, void *, void *);
 extern void SearchSession_SetNameFilterOn(void *, s32);
 extern void NameKeyboard_SetText(void *, int, void *);
-extern void NameKeyboard_Destroy(void *, int);
-extern void fn_1_230DD0(void *);
-extern void fn_1_17308(void *);
-extern void fn_1_14348(void *);
-void Screen_AddTitle(void *, s32, s32);
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
-extern void *SearchSession_Get(void);
-extern void NameKeyboard_Create(void *);
 extern void *lbl_1_data_147DE8[62];
 extern void SearchSession_GetNames(void *, void *, void *, void *);
-extern void NameKeyboard_GoBack(void *);
-void *SeasonNameSearchMenu_Create(void *arg0);
 void SeasonNameSearchMenu_New(void *arg0) {
     void *p = Memory_New(0x2F10);
     void *q = p ? SeasonNameSearchMenu_Create(p) : p;
@@ -104,55 +102,16 @@ void SeasonNameSearchMenu_AddTitle(void *arg0) {
 }
 
 extern void KeyboardScreen_ReceiveKey(void);
-extern void KeyboardScreen_UpdateKeyboard(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void NameKeyboard_Build(void);
 extern void NameKeyboard_Init(void);
-extern void NameKeyboard_LeaveLetters(void);
-extern void NameKeyboard_LoadFiles(void);
-extern void NameKeyboard_Refresh(void);
-extern void NameKeyboard_Release(void);
-extern void NameKeyboard_TypeLetter(void);
-extern void NameKeyboard_Update(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void * lbl_1_data_147DE8[62] = {
     0, 0, (void *)SeasonNameSearchMenu_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey, (void *)Screen_RunState,
     (void *)NameKeyboard_Release, (void *)NameKeyboard_Init, (void *)Screen_AreFilesReady,

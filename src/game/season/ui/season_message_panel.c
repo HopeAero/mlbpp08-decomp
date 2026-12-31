@@ -7,6 +7,15 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/team_news.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/match_display_counter.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 extern void *lbl_1_data_14B238[];
 #define L57B958_DEFINED
 #pragma cplusplus on
@@ -63,15 +72,12 @@ extern "C" void Pane_Draw(void *);
 typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 /* list refreshed by RosterEventList_DrawVisibleEvents: eleven visible rows, picture ids in pack 0x6AA */
 void MonthIcon_SetMonth(O3A *, s32);
-extern void Window_Clear(void *);
 extern void Window_SetImmediateDraw(void *, s32);
-extern void Window_FlushBatch(void *);
 
 extern void *SeasonMessagePanel_DestroyDetailHolder(void *, s32);
 extern void *SeasonMessagePanel_DestroyPromptHolder(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void fn_1_D89B4(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
 extern void *Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
@@ -310,7 +316,6 @@ s32 lbl_1_data_14B0E4 = 0x40020E10;
 s32 listPos578864 = 0x40020E04;
 s32 listEnd578864 = 0x40020E08;
 s32 cursorPos578864 = 0x40000078;
- extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
  extern "C" s32 Slide_New(void);
  extern "C" void fn_1_D8AA4(void *, s32);
  extern "C" void NodeHolder_Set(void *, void *);
@@ -318,7 +323,6 @@ s32 cursorPos578864 = 0x40000078;
  extern "C" void *SeasonCharacter_New(void *);
  extern "C" void SeasonCharacter_ResetPosition(void *);
  extern "C" void Pane_SetRect(void *, void *);
- extern "C" void *SpeechBalloon_New(void *);
  extern "C" void *SeasonMessage_Add(void *, void *, s32, s32, s32);
  extern "C" void TextWindow_SetPos(void *, void *);
  extern "C" void TextWindow_SetWaitMarkEnabled(void *, s32);
@@ -327,7 +331,6 @@ s32 cursorPos578864 = 0x40000078;
 extern "C" void *SeasonMessagePanel_GetCharacter(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *Node_AddChild(void *);
-extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
 extern "C" void SeasonMessagePanel_ReplaceCharacter(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
@@ -545,7 +548,6 @@ extern void *NumberRollHolder_Access(void *);
 #pragma cplusplus on
 struct V5794F0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
-extern void MatchDisplayCounter_StartCount(void *, void *, void *, s32);
 extern void *lbl_1_data_14B1B8[];
 /* Prepares a display for a Season total. */
 O3A *SeasonValueDisplay_Create(O3A *arg0) {
@@ -570,9 +572,7 @@ u8 *SeasonValueDisplay_Destroy(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void NumberText_SetAlign(void *, s32);
 extern void NumberRollHolder_Set(void *, void *);
@@ -583,7 +583,6 @@ extern void *NumberTextHolder_Access(void *);
 struct V578A;
 extern "C" V578A *MatchDisplayCounter_Create(void);
 #pragma cplusplus reset
-void MatchDisplayCounter_SetColors(void *arg0, s32 arg1, s32 arg2);
 void MatchDisplayCounter_SetNumberText(void *arg0, s32 arg1);
 void SeasonValueDisplay_SetTargetValue(O3A *arg0, void *arg1);
 #pragma dont_inline on
@@ -780,10 +779,6 @@ extern "C" void *MonthlyAwardsTabs_New(void *arg0, void *arg1) {
 #pragma cplusplus reset
 extern void *lbl_1_data_14B238[];
 extern s32 lbl_1_data_14B218[2][4];
-extern void MonthlyAwardDisplay_ShowLeagueWinner(void *, void *, s32, s32);
-extern void MonthlyAwardDisplay_ShowRookie(void *, void *, s32);
-extern void MonthlyAwardDisplay_ShowReliever(void *, void *, s32);
-void *MonthlyAwardDisplay_New(void *);
 #pragma cplusplus on
 /* Creates the grid containing the number panels. */
 extern "C" void *SeasonMatchNumberGrid_Create(void *arg0) {
@@ -889,7 +884,6 @@ extern "C" void *MonthIcon_New(void *arg0, s32 arg1) {
     return p;
 }
 #pragma cplusplus reset
-extern void *PaletteWindow_New(void *);
 extern void *Node_AddChild(void *);
 void MonthIcon_Build(O3A *);
 /* Creates the hidden window that will show a player kind icon. */
@@ -905,7 +899,6 @@ void MonthIcon_SetMonth(O3A *arg0, s32 arg1) {
     PaletteWindow_SetPalette(arg0->f_dc, 0x29, lbl_1_data_14B2A8[(s32)arg0->f_e0]);
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const f32 lbl_1_rodata_3A880[2] = { -1.0f, 0.0f };

@@ -1,5 +1,11 @@
 /* Functions from 0x005C645C to 0x005C6C00 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_trait_panel.h"
+#include "game/roster/packed_player.h"
+#include "game/season/all_star_data.h"
+#include "game/season/player_generator.h"
+#include "game/season/postseason_and_records.h"
 
 typedef struct S32x20 { s32 v[20]; } S32x20;
 extern const s32 gAllStarHostTeams[];
@@ -11,25 +17,18 @@ extern void * const gAllStarVoteSlots[];
 extern void *AllStar_GetCandidate(void);
 extern void *Player_GetTeam(void);
 extern void *Team_GetLeague(void);
-extern void AllStarCandidate_Clear(void *);
 extern void AllStarPlayer_SetFigures(void *, s32, void *);
 extern void AllStar_SetVotes(void *, void *);
 extern void AllStar_StoreCandidate(void *, s32, void *, void *);
 extern const unsigned char gAllStarVotePositions[];
 #pragma use_lmw_stmw on
-extern s32 AllStar_GetHostLeague(void *);
 extern void AllStar_CountPlayers(void *);
 extern void *PlayerTable_GetById(void *);
-extern s32 PackedPlayer_IsUsed(void *);
-extern void AwardEntry_Clear(void *);
 extern void AllStar_AddPlayer(void *, void *);
 void *AllStarPlayer_InitWithVotes(void *arg0, void *arg1);
 s32 AllStar_PickRandomHost(s32 arg0);
 void AllStar_SetHostTeam(u8, s32);
-s32 Random_GetBelow(s32);
-s32 Season_PickStadium(s32);
 s32 AllStar_GetHostTeam(u8);
-s32 Season_GetClubLeague(s32);
 void AllStar_InitHostTeams(void) {
     S32x20 buf;
     s32 i;

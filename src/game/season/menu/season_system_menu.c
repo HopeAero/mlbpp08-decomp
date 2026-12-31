@@ -6,6 +6,19 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_items_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/player_move_list.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -24,11 +37,9 @@ extern void ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void SeasonScreen_Create(void *);
 #pragma cplusplus on
 class Obj64996C { public: virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9(); virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void vC0(s32, s32); };
 #pragma cplusplus reset
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
 void ListCursor_Destroy(void *, int);
 extern s32 Input_IsCancelPressed(s32);
@@ -47,7 +58,6 @@ extern void *Text_GetSeasonText(s32, s32);
 struct VObj6555C0 { virtual ~VObj6555C0(); };
 #pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
-void* fn_1_E4D1C();
 #pragma cplusplus on
 struct VObj652B {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -70,7 +80,6 @@ extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Screen_AddTitleAt(void *, f32, f32, int, int);
 
-extern void SeasonScreen_UpdateSceneAudio(void *);
 #pragma cplusplus on
 struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct Obj6813 {
@@ -80,7 +89,6 @@ struct Obj6813 {
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
-void *TalkLog_Get(void);
 s32 YesNoWindow_IsWaiting(s32);
 s32 YesNoWindow_ReadAnswer(s32);
 void CursorFrame_SetStill(s32, s32);
@@ -91,8 +99,6 @@ void SeasonScreen_RequestCommonFiles(void *);
 void SeasonScreen_Build(void *);
 extern s32 YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void fn_1_4C488(s32, s32);
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
 
 #pragma cplusplus on
 struct VObj64B {
@@ -101,10 +107,6 @@ struct VObj64B {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-void* SeasonMessage_GetQueue(void);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 void SeasonScreen_Refresh(void *);
 void fn_1_14348(void *);
 extern void *memset(void *, int, unsigned long);
@@ -118,8 +120,6 @@ void fn_1_17308(void *);
 extern void Screen_Update(void *);
 void *Screen_GetLayer(void *, int);
 
-extern void SeasonScreen_Destroy(void*, int);
-int SeasonScreen_AreFilesReady(void);
 
 #pragma cplusplus reset
 
@@ -214,12 +214,10 @@ void SeasonScreen_Build(void *);
 #pragma push
 #pragma dont_inline on
 
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void fn_1_4C488(s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
-void *CursorFrame_New(void *, s32);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
@@ -232,11 +230,9 @@ s32 Rect_GetHeight(void *);
 
 #pragma dont_inline on
 
-extern void *Scene_GetManager(void);
 
 #pragma cplusplus reset
 
-extern s32 Screen_IsLeaveOver(void *);
 
 #pragma cplusplus reset
 
@@ -301,7 +297,6 @@ void *Screen_GetLayer(void *, int);
 
 
 void ListCursor_Destroy(void *, int);
-void SeasonScreen_Create(void *);
 void ListCursor_Create(void *);
 void *SeasonSaveReader_Get(void);
 void SeasonScreen_Build(void *);
@@ -312,8 +307,6 @@ void Screen_AddTitleAt(void *, f32, f32, int, int);
 void ListCursor_InitLine(void *, int, int, int);
 void SeasonSaveReader_Create(void *, int, int);
 extern int SeasonSaveReader_IsOpen(void);
-extern int SeasonSaveReader_IsDone(void *);
-extern int SeasonSaveReader_HasSucceeded(void *);
 extern s32 SeasonSaveReader_IsSlotUsable(void *, s32);
 extern s32 SeasonSaveReader_GetSeasonSummary(void *, s32);
 extern s32 SeasonSaveReader_GetLastSlot(void *);
@@ -331,12 +324,9 @@ void SeasonScreen_RequestCommonFiles(void *);
 
 #pragma dont_inline reset
 
-extern s32 SeasonSaveReader_MustReload(void *);
 
 #pragma cplusplus on
 extern "C" int SeasonSaveReader_IsOpen(void);
-extern "C" int SeasonSaveReader_IsDone(void *);
-extern "C" int SeasonSaveReader_HasSucceeded(void *);
 extern "C" void SeasonSaveCard_Show(void *, s32, s32);
 
 #pragma dont_inline on
@@ -355,15 +345,12 @@ extern "C" void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 fn_1_686708(...);
-extern "C" void *Screen_CreatePanel(void *, s32);
 struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
 void Screen_GoToNextScene(void *);
 
-extern void SeasonScreen_BuildSceneHelp(void *);
 
 #pragma dont_inline on
 
@@ -376,9 +363,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -469,8 +453,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void SeasonSaveReader_Forget(void*);
 
 extern int SeasonSaveReader_IsOpen(void);
-extern int SeasonSaveReader_IsDone(void *);
-extern int SeasonSaveReader_HasSucceeded(void *);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
@@ -479,7 +461,6 @@ extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
-void *Screen_CreatePanel(void *, s32);
 #define A658 (*(void **)((u8 *)arg0 + 0x2C24))
 #define B658 (*(void **)((u8 *)arg0 + 0x2C28))
 #define C658 (*(void **)((u8 *)arg0 + 0x2C18))
@@ -956,7 +937,6 @@ extern "C" void SeasonSystemMenu_HandleMainMenuButton(u8 *arg0) {
 #pragma cplusplus reset
 
 extern s32 SeasonSaveReader_GetSeasonBlock(void *);
-extern s32 SeasonSaveReader_WasRefused(void *);
 extern void SeasonSaveCard_Show(void *, s32, s32);
 /* Updates which Season system choices are available. */
 void SeasonSystemMenu_RefreshSystemChoices(u8 *arg0) {
@@ -1013,30 +993,14 @@ extern "C" void SeasonSystemMenu_RefreshSystemCursor(void *self, int arg1) {
 struct V6635A8 { s32 a[4]; } __attribute__((aligned(16)));
 struct O6635A8 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(f32); virtual void v44(f32); };
 struct S6635A8 { u8 pad[0x2C14]; void *m2C14; void *m2C18; O6635A8 *m2C1C[3]; O6635A8 *m2C28[3]; s32 m2C34; };
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_IsEnterOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -1045,13 +1009,6 @@ extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 
 /* Creates the system option pictures and selection controls. */
 extern "C" void SeasonSystemMenu_BuildSystemOptions(void *self_) {

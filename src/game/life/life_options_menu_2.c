@@ -8,6 +8,23 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_goal.h"
+#include "game/life/life_player.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 extern s32 datePoints44F1D8[2] ;
 extern s32 namePoints44F1D8[2] ;
 
@@ -50,8 +67,6 @@ extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void *LifeText_Get(s32, s32);
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern void Pane_SetPos(void *, void *);
-extern s32 YesNoWindow_IsWaiting(void *);
-extern s32 YesNoWindow_ReadAnswer(void *);
 extern void Screen_SetState(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
@@ -61,37 +76,17 @@ extern void CursorFrame_SetStill(void *, s32);
 
 extern void *LifeOptionsMenu_Create(void *);
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_Init(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -102,14 +97,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 /* file of the page's pictures, files it loads, ids of the pictures and points */
 s32 textFile44F1D8[4] = { 0xF87, 0xF9A, 0x10B7, 0x0, };
 s32 packs44F1D8[6] = { 0x1F, 0x647, 0x0, 0x0, 0x0, 0x0, };
@@ -148,10 +135,7 @@ void *LifeOptionsMenu_New(void *arg0) {
     return obj;
 }
 
-extern s32 Scene_GetCurrent(void *);
-extern void *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void *);
-extern s32 Life_IsPitcher(void);
 typedef struct Bits44FADC {
     u32 a0 : 4; u32 a4 : 8; u32 a12 : 4; u32 a16 : 4; u32 a20 : 4; u32 a24 : 4; u32 a28 : 4;
     u32 b0 : 4; u32 b4 : 4; u32 b8 : 4; u32 b12 : 8; u32 b20 : 4; u32 b24 : 8;
@@ -160,7 +144,6 @@ typedef struct Bits44FADC {
     u8 d6;
 } Bits44FADC;
 void Math_ClearVec4(void *);
-void SeasonScreen_Create(void *);
 static inline void init44E9F0(u8 *p, u8 *end) { do { Math_ClearVec4(p); p += 0x10; } while (p < end); }
 extern void *lbl_1_data_1389A8[];
 /* Starts the MLB Life options. */
@@ -226,10 +209,7 @@ extern void LifeOptionsMenu_UpdateButtons(void *);
 extern void LifeOptionsMenu_WaitExitAnswer(void *);
 extern void LifeOptionsMenu_ShowValues(void *);
 extern void LifeOptionsMenu_PlaceCursor(void *);
-extern void *Scene_GetManager(void);
 
-extern void ListCursor_Destroy(void *, s32);
-extern void SeasonScreen_Destroy(void *, s32);
 /* Deletes the MLB Life options. */
 void *LifeOptionsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -269,7 +249,6 @@ void LifeOptionsMenu_Init(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void LifeOptionsMenu_DeletePictures(void *arg0, V44FF10 **arg1, u16 arg2);
 struct Del44EE34 { virtual ~Del44EE34(); };
-extern "C" void fn_1_E4D1C(void *);
 /* Frees everything the MLB Life options built. */
 extern "C" void LifeOptionsMenu_Release(u8 *self) {
     if (*(Del44EE34 **)(self + 0x3514)) {
@@ -348,7 +327,6 @@ extern "C" void LifeOptionsMenu_OnLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the MLB Life options. */
 void LifeOptionsMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), packs44F1D8, 1);
@@ -384,23 +362,8 @@ void LifeOptionsMenu_Update(u8 *arg0) {
     LifeOptionsMenu_PlaceCursor(arg0);
 }
 typedef struct { u32 a:4, b:4, c:4, d:4, e:4, f:4, g:4, h:4; } Nib44F2EC;
-void *LifeSeason_GetSettings(void);
-s32 Input_GetControllerType(s32);
-s32 LifeSettings_GetAutoDifficulty(void *);
 s32 fn_1_4D856C(void *);
 s32 fn_1_4D8588(void *);
-s32 fn_1_4D85A4(void *);
-s32 LifeSettings_GetAutoPitcherBatting(void *);
-s32 LifeSettings_GetAutoRunning(void *);
-s32 LifeSettings_GetCpuPitchingLevel(void *);
-s32 LifeSettings_GetCpuRunningLevel(void *);
-s32 LifeSettings_GetCpuBattingLevel(void *);
-s32 LifeSettings_GetCpuFieldingLevel(void *);
-s32 LifeSettings_GetBattingCursor(void *);
-s32 LifeSettings_GetBattingCursorVariant(void *);
-s32 LifeSettings_GetPitchCursor(void *);
-s32 fn_1_4D86C8(void *);
-s32 LifeSettings_GetPitchDisplay(void *);
 s32 fn_1_4D8718(void *);
 s32 LifeSettings_GetPitchMark(void *);
 s32 fn_1_4D8750(void *);
@@ -515,17 +478,6 @@ void LifeSettings_SetAutoDifficulty(void *, s32);
 void fn_1_4D855C(void *, s32);
 void fn_1_4D8578(void *, s32);
 void fn_1_4D8594(void *, s32);
-void LifeSettings_SetAutoPitcherBatting(void *, s32);
-void LifeSettings_SetAutoRunning(void *, s32);
-void LifeSettings_SetCpuPitchingLevel(void *, s32);
-void LifeSettings_SetCpuRunningLevel(void *, s32);
-void LifeSettings_SetCpuBattingLevel(void *, s32);
-void LifeSettings_SetCpuFieldingLevel(void *, s32);
-void LifeSettings_SetBattingCursor(void *, s32);
-void LifeSettings_SetBattingCursorVariant(void *, s32);
-void LifeSettings_SetPitchCursor(void *, s32);
-void fn_1_4D86B8(void *, s32);
-void LifeSettings_SetPitchDisplay(void *, s32);
 void fn_1_4D8708(void *, s32);
 void LifeSettings_SetPitchMark(void *, s32);
 void fn_1_4D8740(void *, s32);
@@ -715,9 +667,6 @@ void LifeOptionsMenu_ClearPictures(void *arg0, u32 *arg1, u16 arg2) {
 }
 
 extern void *Screen_GetLayer(void *, s32);
-extern void *Picture_AddEmpty(void *);
-extern void *Screen_CreatePanel(void *, s32);
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern const f32 lbl_1_rodata_2B008[6];
 extern void LifeOptionsMenu_InitCursors(void *);
@@ -1236,10 +1185,8 @@ void LifeOptionsMenu_BuildCursor(void *arg0) {
     CursorFrame_SetSize(*(void **)((u8 *)arg0 + 0x3514), k[2], k[3]);
 }
 
-extern "C" void *LifeTextFrame_New(void *, s32, s32, s32);
 extern "C" void LifeTextFrame_SetLineSpacing(void *, s32, s32);
 extern "C" void LifeTextFrame_SetLineY(void *, s32, s32);
-extern "C" void LifeTextFrame_SetLineCount(void *, s32);
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 /* Adds the frame of the rows of the options. */
 extern "C" void LifeOptionsMenu_BuildFrame(void *arg0) {
@@ -1282,7 +1229,6 @@ extern "C" void LifeOptionsMenu_BuildTextBox(void *p) {
     LifeTextFrame_SetLineY(*(void **)(arg0 + 0x3518), 4, 0);
     LifeTextFrame_SetLineCount(*(void **)(arg0 + 0x3518), 2);
 }
-extern "C" s32 ListCursor_GetIndex(void *);
 #pragma opt_optimizecontrolflow off
 typedef struct { u32 a0 : 4; u32 a4 : 4; u32 a8 : 4; u32 a12 : 4; u32 a16 : 4; u32 : 12; } W98_451950;
 typedef struct { u32 : 12; u32 b12 : 4; u32 b16 : 4; u32 b20 : 4; u32 b24 : 4; u32 b28 : 4; } W9C_451950;
@@ -1600,8 +1546,6 @@ extern "C" void LifeOptionsMenu_WaitExitAnswer(void *arg0) {
 extern "C" s32 YesNoWindow_Open(...);
 extern "C" s32 ListCursor_MoveRight(...);
 extern "C" s32 ListCursor_MoveLeft(...);
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" s32 ListCursor_GetPreviousIndex(...);
 extern "C" { s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); }
 class V452630 { public: virtual void v0(s32 a, s32 b); virtual void v1(s32 a, s32 b); virtual void v2(s32 a, s32 b); virtual void v3(s32 a, s32 b); virtual void v4(s32 a, s32 b); virtual void v5(s32 a, s32 b); virtual void v6(s32 a, s32 b); virtual void v7(s32 a, s32 b); virtual void v8(s32 a, s32 b); virtual void v9(s32 a, s32 b); virtual void v10(s32 a, s32 b); virtual void v11(s32 a, s32 b); virtual void v12(s32 a, s32 b); virtual void v13(s32 a, s32 b); virtual void v14(s32 a, s32 b); virtual void v15(s32 a, s32 b); virtual void v16(s32 a, s32 b); virtual void v17(s32 a, s32 b); virtual void v18(s32 a, s32 b); virtual void v19(s32 a, s32 b); virtual void v20(s32 a, s32 b); virtual void v21(s32 a, s32 b); virtual void v22(s32 a, s32 b); virtual void v23(s32 a, s32 b); virtual void v24(s32 a, s32 b); virtual void v25(s32 a, s32 b); virtual void v26(s32 a, s32 b); virtual void v27(s32 a, s32 b); virtual void v28(s32 a, s32 b); virtual void v29(s32 a, s32 b); virtual void v30(s32 a, s32 b); virtual void v31(s32 a, s32 b); virtual void v32(s32 a, s32 b); virtual void v33(s32 a, s32 b); virtual void v34(s32 a, s32 b); virtual void v35(s32 a, s32 b); virtual void v36(s32 a, s32 b); virtual void v37(s32 a, s32 b); virtual void v38(s32 a, s32 b); virtual void v39(s32 a, s32 b); virtual void v40(s32 a, s32 b); virtual void v41(s32 a, s32 b); virtual void v42(s32 a, s32 b); virtual void v43(s32 a, s32 b); virtual void v44(s32 a, s32 b); virtual void v45(s32 a, s32 b); virtual void v46(s32 a, s32 b); };
 #pragma dont_inline on
@@ -1716,7 +1660,7 @@ typedef struct { u32 a0 : 4; u32 a4 : 4; u32 a8 : 4; u32 a12 : 4; u32 a16 : 4; u
 typedef struct { u32 b0 : 4; u32 b4 : 4; u32 b8 : 4; u32 b12 : 4; u32 b16 : 4; u32 b20 : 4; u32 b24 : 4; u32 b28 : 4; } W9C_452B5C;
 typedef struct { u32 c0 : 4; u32 : 28; } WA0_452B5C;
 typedef struct { u8 p0[0x2B98]; W98_452B5C w98; W9C_452B5C w9c; WA0_452B5C wa0; u8 pA4[2]; u8 mode; u8 pA7[4]; u8 flag; u8 pAC; u8 on; u8 pAE[2]; u8 sub[0x6C]; u8 sub2[4]; } S452B5C;
-extern "C" { s32 ListCursor_MoveRight(...); s32 ListCursor_MoveLeft(...); void ListCursor_SetIndex(void *, s32); s32 ListCursor_GetPreviousIndex(...); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsRumbleEnabled(s32); void Input_TestRumble(s32); s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
+extern "C" { s32 ListCursor_MoveRight(...); s32 ListCursor_MoveLeft(...);   s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsRumbleEnabled(s32);  s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
 #define SND_452B5C(id) ((void (*)(s32, s32))Sound_PlayEffect)(((s32 (*)(void))Engine_GetSound)(), id)
 
 /* Handles the 14 rows of the MLB Life options when the player is a pitcher. */
@@ -1910,8 +1854,7 @@ void LifeOptionsMenu_UpdatePitcherRows(void * self_) {
 }
 #undef SND_452B5C
 
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" { s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsRumbleEnabled(s32); void Input_TestRumble(s32); s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
+extern "C" { s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsRumbleEnabled(s32);  s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
 struct B453174 { u32 a : 4, b : 4, c : 4, d : 4, e : 4, f : 4, g : 4, h : 4; };
 #define W ((B453174 *)(self + 0x2B98))
 #define Z ((B453174 *)(self + 0x2B9C))
@@ -2160,10 +2103,6 @@ extern "C" void LifeOptionsMenu_PlaceCursor(void *p) {
 }
 
 extern "C" {
-void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetIndex(void *, s32);
 }
 
 /* Prepares the choice of rows and of buttons. */

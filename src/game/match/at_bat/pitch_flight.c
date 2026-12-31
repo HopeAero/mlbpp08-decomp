@@ -9,6 +9,14 @@
 #include "game/match/at_bat/strike_zone.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/match_heroes_and_sides.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/mtx.h"
+#include "game/arrange/strength_chart.h"
+#include "game/model/plate_group.h"
+#include "game/roster/player_code.h"
+#include "game/stadium/ballpark.h"
+#include "game/success/success_ability_learn.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void Node_SetColor(void *, void *);
 
 extern u8 Player_GetOwnPitchType(void *);
@@ -206,15 +214,6 @@ extern "C" const Spin_263084 gPitchSpins[28] = {
     { { 0.0f, 1.0f, 0.0f }, 1.5707964f, { -1.0f, 0.0f, 0.0f }, 0.40840703f },
     { { 0.0f, 0.0f, 1.0f }, 0.0f, { 0.0f, 0.0f, 1.0f }, 0.47123894f },
 };
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetDepthCompare(void *, s32);
-extern "C" void RenderState_SetDepthTest(void *, s32);
-extern "C" void RenderState_SetDepthWrite(void *, s32);
-extern "C" void RenderState_SetLighting(void *, s32);
-extern "C" void RenderState_SetBlend(void *, s32);
-extern "C" void RenderState_SetCulling(void *, s32);
-extern "C" void *Stadium_Get(void);
-extern "C" void *Ballpark_GetNode(void *);
 extern "C" void *fn_1_2359B4(void *, void *, void *, void *);
 extern "C" void fn_1_235D00(void *);
 extern "C" Vec_263084 Vec_Scale(const void *, f32);
@@ -223,7 +222,6 @@ extern "C" void fn_1_235AF8(void *, s32);
 extern "C" void Pitch_RedrawStrikeZoneFrame(u8 *);
 extern "C" void *ModelNode_Init(void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" s32 Match_IsPracticeMode(void);
 #pragma push
 #pragma dont_inline off
 static inline Model_263084 *newModel_263084(void) {
@@ -422,8 +420,6 @@ three:
 }
 
 #pragma cplusplus on
-extern "C" s8 Player_HasSameDeliveryTrait(void *);
-extern "C" f32 Math_GetAbsoluteFloat(f32);
 struct Ball_263084;
 extern "C" void Pitch_MoveArrivalMark(Ball_263084 *);
 /* Makes the mark of where the pitch will arrive appear a few frames after the release, and moves it. */
@@ -740,10 +736,7 @@ extern "C" void Pitch_UpdateAimRings(Ball_263084 *self) {
 #pragma pop
 #pragma cplusplus reset
 void *Pitch_GetStrikeZoneFrame(void *);
-void *PlateGroup_GetBatter();
 void *Node3D_GetLocalMatrix();
-void Mtx_MakeFromDir();
-void Mtx_GetRotation();
 #pragma cplusplus  on
 class V264764 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 class W264764 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual s32 v38(); };

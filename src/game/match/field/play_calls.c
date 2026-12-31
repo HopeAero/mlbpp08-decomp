@@ -5,13 +5,15 @@
 #include "game/match/field/fielder.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/play_calls.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/model.h"
+#include "game/sound/commentary_task.h"
+#include "game/system/mode_checks_and_memory.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern void *gField;
-extern s32 Match_IsPracticeMode(void);
-extern s32 Match_IsHomeRunMode(void);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 
@@ -21,12 +23,10 @@ static inline s32 fn_1_368894_chk(s32 i) {
 extern void *gStadium;
 extern void Hud_ShowHitSign(s32 arg0, s32 arg1);
 extern void Ballpark_ShowHitSign(void *a, void *b, s32 c);
-extern void *Announcer_Get(void);
 extern void Announcer_CallHitSign(void *a);
 extern u8 **lbl_1_bss_12068;
 extern void Hud_DrawScorePanel(s32, s32, s32);
 
-extern s32 QuickPlay_IsActive(void);
 extern void *gCurrentFielder;
 extern void *gMatch;
 extern f32 gBasePositions[];
@@ -91,7 +91,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-extern void *CommentaryTask_Get(void);
 
 #pragma dont_inline on
 
@@ -262,7 +261,6 @@ typedef struct SteerBits { u32 v[5]; } SteerBits;
 #pragma dont_inline reset
 
 /* declarations for the block moved up for the split at CpuField_Reset: */
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -527,7 +525,6 @@ void Hud_ShowBatterName(s32 arg0, s32 arg1) {
 }
 
 extern void PlayScene_SetHomeRunTitle(void *, u32);
-extern void CommentaryTask_CallHomeRun(void *);
 /* Shows the words of a home run, by its kind, and lets the commentators talk about it. */
 void Hud_ShowHomeRunTitle(void) {
     u32 sp = (u8)Play_GetHomeRunKind();

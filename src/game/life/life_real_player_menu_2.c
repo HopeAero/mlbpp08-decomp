@@ -7,6 +7,15 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/life/life_command_bar.h"
+#include "game/life/life_player_data.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_screen.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -20,10 +29,7 @@ struct VObj415024 {
 };
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void *LifePastFile_Get(void);
 extern "C" void LifePastFile_StartLoad(void *, s32);
-extern "C" void LifePastFile_Forget(void);
-extern "C" void fn_1_E4D1C(void *);
 class Obj2C44 {
 public:
     virtual ~Obj2C44();
@@ -62,26 +68,18 @@ typedef struct { u32 w[0x1A35]; } Cp68D4;
 typedef struct { u32 w[0xD57]; } Cp355C;
 typedef struct { u32 w[0x2C]; } Cp2C;
 u16 Life_GetPlayerId(void);
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
 void SeasonScreen_Build(void *);
-void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void LifePastFile_Open(void *, s32);
 void LifeAlbumMenu_SetState(void *, s32);
 M2C_UNK LifeAlbumMenu_BuildParts(void *);
 void *Screen_GetLayer(void *, s32);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
-extern void SeasonScreen_Destroy(void *, int);
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-void *CursorFrame_New(void *, s32);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -195,8 +193,6 @@ struct VObj415F60 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
     virtual void vf20(); virtual void vf24(); virtual s32 vf28();
 };
-extern "C" void *LifePlayerBox_New(void *, void *);
-extern "C" void *LifePracticeList_New(void *, void *);
 extern "C" void *LifePracticePanel_New(void *, void *);
 extern "C" void LifePlayerBox_SetValues(void *, void *);
 extern "C" u8 Life_GetEnergy(void);
@@ -205,7 +201,6 @@ extern "C" s32 Life_GetShownCondition(void);
 extern "C" u8 Life_GetConditionTrend(void);
 extern "C" s32 Life_GetMoney(void);
 extern "C" u8 Roster_IsPlayerInMajors(u16);
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_GetYear(void *);
 extern "C" s32 Season_GetDayOfMonth(void *);
 extern "C" s32 Season_GetMonth(void *);
@@ -447,11 +442,9 @@ void *LifeAlbumMenu_New(void *arg0) {
 
 extern u8 lbl_1_data_134660[];
 void Math_ClearVec4(void *);
-void ListCursor_Create(void *);
 void LifeCareerCardHolder_InitNull(void *arg0);
 void *LifeCareerCardHolder_Destroy(void *, s32);
 void LifeCareerCardHolder_Init(int *, int);
-void ListCursor_Destroy(void *, s32);
 void *LifeData_Get(void);
 void *LifeData_GetPastPlayer(void *, u8);
 void LifeData_UseCurrentPlayer(void);
@@ -602,9 +595,7 @@ extern "C" u8 LifeAlbumLoader_IsDone(u8 *p);
 class Obj2C44;
 #pragma dont_inline on
 extern "C" {
-s32 LifePastFile_IsOpen(void);
 s32 LifePastFile_GetCareer(void *, s32);
-void *LifePastFile_Get(void);
 void CursorFrame_SetStill(void *, s32);
 void LifeCareerCard_ShowCareer(void *, s32, s32, s32);
 Obj2C44 *LifeCareerCardHolder_Get(void *);
@@ -671,7 +662,6 @@ extern "C" void LifeCareerCard_ShowCareer(void *, s32, s32, s32);
 extern "C" void LifeAlbumMenu_SetState(void *, s32);
 extern "C" void ListCursor_MoveUp(void *);
 extern "C" void ListCursor_MoveDown(void *);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 LifeCareerCard_HasCareer(void *);
 extern "C" void *LifeData_Get(void);
 extern "C" void LifeData_UseCurrentPlayer(void);
@@ -800,11 +790,6 @@ extern "C" void LifeAlbumMenu_BuildCursor(void *self) {
 }
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
-extern void ListCursor_SetOrientation(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 void *LifeCareer_Create(u8 *arg0);
 void *LifeCareer_Copy(u8 *arg0, u8 *arg1);
 /* Puts the cursor on the chosen career. */

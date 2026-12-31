@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
+#include "engine/file/file_data.h"
+#include "engine/system/tex_set.h"
 
 #pragma cplusplus on
 class Unk8001CA24Ref {
@@ -45,7 +48,6 @@ typedef struct EAE0_Mtx { f32 m[3][4]; } EAE0_Mtx;
 typedef struct EAE0_View { f32 v[6]; } EAE0_View;
 typedef struct EAE0_Bits { int a : 14; int mode : 2; int rest : 16; } EAE0_Bits;
 
-s32 Texture_IsBadPalette(void *);
 static inline s32 EAE0_IsBusy(void *p)
 {
     s32 (*func)(void *) = Texture_IsBadPalette;
@@ -106,9 +108,6 @@ static inline int DFB8_IsComp(void *data)
     return 1;
 }
 
-void *FileData_GetAddress(s32, s32);
-void *FileData_LoadPalette(s32, s32);
-void *FileData_LoadTexture(s32, s32);
 
 static inline void *LoadTexList(s32 heap, s32 data)
 {
@@ -738,7 +737,6 @@ void Pane_SetScissor(void *);
 void Mtx_GetRotationOnly(void *, void *);
 s32 memcmp(void *, void *, u32);
 void *Gfx_GetTextures(void *);
-void TexSet_Reset(void *);
 void TexSet_InvalidateAll_80053918(void *, void *);
 void TexSet_LoadPalette(void *, void *, s32);
 void TexSet_LoadImage(void *, void *, s32);
@@ -970,7 +968,6 @@ void Picture_Draw(void *self)
     }
 }
 
-extern void Node_Insert(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

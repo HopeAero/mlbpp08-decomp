@@ -4,6 +4,14 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/life/life_growth_chart.h"
+#include "game/life/life_pitch_chart.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_gauge.h"
+#include "game/success/success_mates.h"
+#include "game/ui/page_scroll_list.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -26,9 +34,7 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void *Life_GetDayExp(void *);
 extern s32 LifeGrowthChart_ShowBasic(void *, s32, s32);
-extern u8 PackedPlayer_GetPitchSpeed(void *);
 extern s32 LifeGrowthChart_FillBasic(void *, s32);
-extern u32 Pitch_ClampSpeedKmh(u32);
 extern s32 Pitch_KmhToMph(u32);
 extern u32 PackedPlayer_GetStamina(u8 *);
 extern u32 PackedPlayer_GetControl(u8 *);
@@ -150,11 +156,9 @@ struct It483C3C {
 
 #pragma dont_inline reset
 
-extern void UpdateTask_End_4B1C(void *);
 
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void UpdateTask_End_4B1C(void *);
 
 #pragma opt_propagation off
 
@@ -528,7 +532,6 @@ void LifeGrowthChart_SetPlayer(u8 *arg0, s32 arg1, s32 arg2) {
 extern "C" {
 extern s32 SeasonChangeGauge_IsIdle(void *);
 extern void GradeIcon_ShowPackedValue(void *, void *, s32);
-extern s32 Input_IsLogHeld(void);
 extern s32 LifeAbilityPlate_IsGaugeDone(void *);
 extern void LifeAbilityPlate_SetPitchLevel(void *, s32);
 extern void LifeAbilityPlate_SetSpecialLevel(void *, s32);
@@ -780,7 +783,6 @@ extern void NumberText_SetAlign(void *, s32);
 extern Part48A0F4 *SeasonGradeIcon_New(void *);
 extern Part48A0F4 *SeasonChangeGauge_New(void *, s32);
 extern void SeasonGauge_SetWidthByPictures(void *, s32, u32 *);
-extern void *LifePitchChart_New(void *, void *);
 extern void LifePitchChart_SetPlayer(void *, void *);
 extern void LifePitchChart_SetPos(void *, const Place48AFF4 *);
 extern void *LifeZoneChart_New(void *, void *, s32);
@@ -789,14 +791,12 @@ extern void LifeZoneChart_SetPos(void *, const Place48AFF4 *);
 extern void LifeGrowthChart_FillPitcher(u8 *);
 extern void LifeGrowthChart_FillFielder(u8 *);
 extern Part48A0F4 *PageScrollList_New(void *, void *, s32);
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern void ScrollListBase_SetExtraRows(void *, s32);
 extern Ball48AFF4 *fn_1_40888C(void *, s32);
 extern u32 PackedPlayer_GetThrowingHand(void *);
 extern s32 PackedPlayer_GetPitchLevel(void *, u32);
 extern u16 AbilityExp_GetPitch(void *, u8);
 extern s16 LifeDayExp_GetPitch(void *, u8);
-extern s16 LifeDayExp_GetSpecial(u8 *, s32);
 extern Part48A0F4 *LifeAbilityPlate_New(void *);
 extern Part48A0F4 *ChangeArrow_New(void *, s32);
 extern void ChangeArrow_Start(void *);
@@ -1199,7 +1199,6 @@ extern "C" {
 extern void SeasonChangeGauge_SetChange(void *, s32, f32, f32);
 extern void SeasonChangeGauge_StartChange(void *);
 extern void SeasonChangeGauge_Pause(void *);
-extern void SeasonGauge_SetValue(void *, f32);
 /* one basic ability: with a change it moves the bar from the old value, without one it only shows it */
 s32 LifeGrowthChart_ShowBasic(void *arg0, s32 index, s32 change) {
     Panel48A0F4 *self = (Panel48A0F4 *)arg0;

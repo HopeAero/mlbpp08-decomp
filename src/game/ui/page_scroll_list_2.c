@@ -3,6 +3,11 @@
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "engine/math/vec.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/home_run/home_run_record_menu.h"
+#include "game/roster/player_sheet.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void **ScrollNodeListIter_Deref(void *);
@@ -23,7 +28,6 @@ extern void LifeStatsCells_DestroyRowList(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void *lbl_1_data_14D1A8[];
 
-extern void fn_1_3349F4(void *, f32);
 extern void *SeasonLayout_GetMarkerHeightByPair(void *, void *);
 extern void *SeasonLayout_GetMarkerWidthByPair(void *, void *);
 extern void ScrollListBase_AddScrollBar(void *, void *);
@@ -46,7 +50,6 @@ extern s32 ScrollListBase_GetCount(u8 *);
 extern s32 ScrollListBase_GetVisibleLines(u8 *);
 extern s32 ScrollListBase_GetTotalLines(u8 *);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void *fn_1_10D1C(void *);
 extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
@@ -105,8 +108,6 @@ extern void ScrollListBase_InitClip(u8 *, s32);
 extern void Math_CopyRect(void *, void *);
 extern void ScrollListBase_Build(u8 *, void *);
 extern void ListCursor_SetIndex(void *, s32);
-extern void ListCursor_SetHorizontalMode(void *, s32);
-extern void ListCursor_SetVerticalMode(void *, s32);
 
 extern void *ScrollListBase_GetLayerNode(void *, int);
 extern void fn_1_32EB0(void *);
@@ -575,7 +576,6 @@ extern "C" void ScrollListBase_SetScrollBarFast(void *arg0, s32 arg1) {
     }
 }
 
-extern void fn_1_3349F4(void *, f32);
 extern void *SeasonLayout_GetMarkerHeightByPair(void *, void *);
 extern void *SeasonLayout_GetMarkerWidthByPair(void *, void *);
 extern void ScrollListBase_AddScrollBar(void *, void *);
@@ -645,7 +645,6 @@ void ScrollNodeList_Clear(void *arg0) {
 
 #pragma fp_contract off
 typedef struct { f32 x0, y0, x1, y1; } R59AAA0;
-void Math_SetRect(void *, f32, f32, f32, f32);
 void *ScrollNodeList_GetAt(void *, s32);
 void *ScrollListBase_GetClipNode(void *arg0);
 void *ScrollListBase_GetContentNode(void *arg0);
@@ -1082,7 +1081,6 @@ void ScrollListBase_SetStep(void *arg0, void *arg1) {
     Math_CopyVec4_F118((u8 *)arg0 + 0x220, arg1);
 }
 
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void *Vec_AddSelf(void *, void *);
 /* Calculates the cumulative pixel offset after a given number of lines. */
 void ScrollListBase_CalcOffset(void *p, s32 arg1, void *arg2) {

@@ -9,6 +9,16 @@
 #include "game/match/player_change_scene.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/recorded_model.h"
+#include "engine/file/file_data.h"
+#include "engine/system/scene.h"
+#include "game/anim/anim.h"
+#include "game/arrange/strength_chart.h"
+#include "game/menu/ability_plate.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary_facts.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/stadium.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -41,7 +51,6 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void *FileData_GetAddress(s32, s32);
 extern void Vec_Scale(void *, f32, void *);
 extern void Vec_Add(void *, void *, void *);
 extern u8 fn_1_AB514(u8 *);
@@ -63,14 +72,10 @@ struct VObjG : VObjF { s32 pad[13]; s32 f38; };
 extern "C" {
 }
 #pragma cplusplus reset
-extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_UpdateBigMoment(void *);
 extern void CommentaryTask_ResetBatter(void *);
-extern void CommentaryTask_CallNewBatter(void *);
 extern void Announcer_CallNewBatter(void *);
 extern void Fade_CoverWith(s32, s32, s32, s32);
-extern void *Scene_GetCamera(void *, s32);
-extern void *Stadium_Get(void);
 extern void CameraDirector_UseCamera(void *, void *);
 
 typedef struct Unk28FA58Elem {
@@ -307,9 +312,7 @@ extern void BatModel_SetTransform(void *, void *);
 extern int fn_1_2AB354(int *);
 extern void SceneMan_Update(void *);
 
-extern void *Announcer_Get(void);
 
-extern s32 Fade_IsRunning(void);
 extern void *FieldScene_Destroy(void *, s32);
 
 #pragma dont_inline on
@@ -456,7 +459,6 @@ extern s32 ChangeList_GetEntering(void *, u8);
 extern void fn_1_319FE8(void *, s32);
 extern u8 lbl_1_bss_EB04;
 extern u8 lbl_1_bss_EB05;
-extern void Stadium_ShowMoundAndLines(void *);
 extern s32 FieldScene_FindFielder(void *, void *, s32);
 extern void SceneMan_SetSpot(void *, void *, s32);
 extern void SceneMan_FacePlace(void *, void *);
@@ -621,7 +623,6 @@ extern s32 PitchingForm_GetWarmUpReturnClip(void *);
 extern s32 PitchingForm_GetWarmUpSetReturnClip(void *);
 extern f32 PitchingForm_GetReleaseFrame(void *);
 extern f32 PitchingForm_GetSetReleaseFrame(void *);
-extern f32 Anim_GetFrame(void *, s32, s32);
 extern void Model_GetBonePosition(void *, void *, s32);
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
@@ -728,7 +729,6 @@ extern Object_2ADBE4 *DressedFieldModel_New(void *, s32);
 extern s32 Random_GetBelow_8005F600(s32);
 extern void DressedFieldModel_SetClip(void *, s32, s32);
 extern Point_2ADBE4 *Ballpark_GetBattingOnDeckSpot(void *);
-extern f32 Math_Atan2(f32, f32);
 extern void *Vec_NormalizeSelf(void *);
 extern void Model_SetPosition(void *, void *);
 extern void Model_SetRotation(void *, void *);
@@ -736,7 +736,6 @@ extern void Model_SetSide(void *, s32);
 extern void *BatModel_Create(void *);
 extern void *ModelSet_GetScene(void *);
 extern void BatModel_Attach(void *, void *, void *, s32);
-extern u8 Player_GetBatType(void *);
 extern void BatModel_SetType(void *, s32);
 extern void BenchPlayers_Build(void *, void *, void *, s32, s32);
 }
@@ -967,7 +966,6 @@ extern "C" {
 extern Point_2ADBE4 *Ballpark_GetFieldingDugout(void *);
 extern u8 ChangeList_GetNewPosition(void *, u8);
 extern void Math_CopyPoint(void *, void *);
-extern f32 Math_GetAbsoluteFloat(f32);
 s32 fn_1_2AF534(s32);
 }
 

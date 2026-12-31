@@ -1,5 +1,7 @@
 /* Functions from 0x80021D74 to 0x80022500. */
 #include "common.h"
+#include "engine/file/flip_sprite.h"
+#include "engine/gfx/texture_scroll.h"
 
 
 u8 *Picture_GetPalettes(s32);
@@ -34,8 +36,6 @@ extern void (*lbl_8014EB70[])(void *);
 
 
 #pragma fp_contract off
-extern void UpdateTask_End(void);
-extern void UpdateTask_Update(void);
 extern void *PaletteAnim_Destroy(void *arg0, s32 arg1);
 extern void PaletteAnim_End(Unk80021FCC *arg0);
 extern void PaletteAnim_Update(Unk80021FCC *arg0);
@@ -316,7 +316,6 @@ typedef struct Unk80022380 {
 extern s32 lbl_8031ABC8[2];
 extern s32 gUpdateTaskCount;
 extern void *lbl_8014EBB0[];
-void fn_80018960(void *, s32);
 void Task_Init(void *);
 void Task_Destroy(void *, s32);
 

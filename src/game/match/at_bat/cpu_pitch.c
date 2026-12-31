@@ -15,6 +15,10 @@
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/points_screen.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -31,12 +35,8 @@ extern void CpuPitch_PrepareWait(void);
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 extern void (*gCpuStealSteps[])(void);
 extern u8 Player_GetPitchType(void *, u8);
-extern s32 fn_1_18A72C(void);
-extern s32 Rand_GetUpTo(s32);
 extern u8 Player_GetPower(void *);
 extern u8 Player_GetRunSpeed(void *);
-extern s8 Player_GetStealTacticTrait(void *);
-extern s8 Player_GetStealingTrait(void *);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -75,14 +75,12 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern s32 Match_IsExhibitionMode(void);
 extern u8 *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
 extern u8 **lbl_1_bss_12068;
 extern void *gAtBat[];
-extern u8 *fn_1_18DDE8(void *, u32);
 extern u8 CpuPitch_PickSlotByStrength(s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
@@ -110,13 +108,10 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-extern s32 Rand_Range(s32);
-extern s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
 extern s32 Match_GetBattingPlayer(void);
-s32 Match_IsHomeRunMode(void);
 extern void Sound_PlayForBatter(s32);
 extern s8 Player_GetBuntTrait(void *);
 #pragma auto_inline off
@@ -489,7 +484,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->balls == 3 && Player_HasWildTrait(gameState->pitcher);
@@ -506,8 +500,6 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
 
 #pragma dont_inline on
 
@@ -533,13 +525,11 @@ extern s32 Rand_Range();
 
 #pragma inline_depth(reset)
 
-extern s32 Match_IsSeasonMode(void);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern s32 Match_IsLeagueMode(void);
 
 #pragma push
 #pragma opt_common_subs off
@@ -592,10 +582,8 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma fp_contract off
 
-extern s32 Rand_Percent(s32);
 
 #pragma fp_contract on
-extern s8 Player_HasPowerHitterTrait(void *);
 extern s8 Player_GetBuntTrait(void *);
 
 #pragma opt_propagation off
@@ -640,7 +628,6 @@ void CpuPitch_PickEasyTarget(void) {
     *(f32 *)((u8 *)gAtBat[0] + 0x378BC) += dy;
 }
 #pragma opt_common_subs reset
-extern s8 Player_HasQuickTempoTrait(void *);
 static inline s32 runnerInScoring_72E328(u8 *p) {
     s32 ret = 1;
     s32 low = p[0x37770] || p[0x37771];
@@ -693,7 +680,6 @@ void CpuPitch_PrepareWait(void) {
 }
 #pragma opt_common_subs reset
 
-s32 Match_IsHomeRunMode(void);
 
 #pragma dont_inline on
 
@@ -760,7 +746,6 @@ u8 CpuPitch_TestPickoffChance(s8 arg0) {
     }
     return Rand_TestChance(v / 100.0f);
 }
-extern s8 Player_GetBuntTacticTrait(void *);
 const f32 pickoffSkip_47510[5] = { 0.95f, 0.8f, 0.5f, 0.2f, 0.0f };
 const s8 pickoffFirst_47524[3][4] = { { 2, 1, 0, -2 }, { 1, 0, 1, -1 }, { 1, 2, 2, 3 } };
 const s8 pickoffSteal_47530[3][4] = { { 3, 2, 1, -1 }, { 0, 1, 2, 0 }, { 2, 3, 3, 4 } };
@@ -857,7 +842,6 @@ void CpuPitch_PickDecoySpot(void) {
 }
 #pragma opt_common_subs reset
 
-extern s32 Practice_IsSingleSkill(void);
 extern void CpuPitch_PickDecoySpot(void);
 /* Gives the machine's pitch its type and its target. */
 void CpuPitch_ChoosePitch(void) {
@@ -904,9 +888,6 @@ s32 CpuPitch_MoveAimTo(f32 x, f32 y) {
 #pragma opt_common_subs off
 /* Moves the machine's aim during the pitcher's motion, to the target or to the decoy point. */
 void CpuPitch_UpdateAim(void) {
-    extern s32 Match_IsExhibitionMode(void);
-    extern s32 Match_IsSeasonMode(void);
-    extern s32 Match_IsLeagueMode(void);
     extern void CpuPitch_PickDecoySpot(void);
     extern s32 CpuPitch_MoveAimTo(f32, f32);
     extern s32 Pitcher_GetMotionState(void);

@@ -6,6 +6,13 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
+#include "game/life/life_items_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/travel_map.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -31,9 +38,7 @@ struct VObj498B0C {
 #pragma cplusplus reset
 extern s32 Life_HasTitle(s32, s32);
 extern void Life_AddTitleToday(s32, s32);
-extern void *Season_GetCalendar(void);
 
-extern void Screen_Build(void *);
 void SeasonSaveReader_Create(void *, int, int);
 void *SeasonSaveReader_Get(void);
 void SeasonSaveReader_StartCheck(void *, int);
@@ -49,7 +54,6 @@ typedef struct Unk4A2C8C {
     u16 unk4;
     u8 unk6;
 } Unk4A2C8C;
-extern u16 Life_GetTitleCount(void);
 extern Unk4A2C8C *Life_GetTitleEntry(s32);
 extern void Life_AddTitleEntry(Unk4A2C8C *);
 extern s32 Season_GetYear(void *);
@@ -151,8 +155,6 @@ void LifeCareerCheck_Release(void *arg0) {
 }
 
 extern s32 SeasonSaveReader_IsOpen();
-extern s32 SeasonSaveReader_IsDone();
-extern s32 SeasonSaveReader_HasSucceeded();
 s32 SeasonSaveLoader_HasPastFile(u8 *arg0);
 void LifePastCheck_SetHasPlayers(u8 arg0);
 
@@ -315,7 +317,6 @@ extern "C" s32 LifePastCheck_Update(void *arg0) {
 #pragma cplusplus reset
 extern void Life_AddCommonFiles(void *);
 extern void *Scene_GetManager(void);
-extern s32 Scene_GetCurrent(void *);
 extern void *SeasonSceneConfig_Lookup(void);
 extern void SeasonFileList_AddFileIds(void *, void *);
 extern void *LifeMenu_GetBackdrop(void);
@@ -484,49 +485,17 @@ void LifeSceneQueue_AddDayChange(void *arg0) {
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
 extern "C" void fn_1_7877C(void);
-extern "C" void Screen_AreFilesReady(void);
-extern "C" void fn_1_230268(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void Screen_StartBuild(void);
 extern "C" void fn_1_78784(void);
 extern "C" void Screen_StartLeave(void);
 extern "C" void Screen_EndLeave(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_EndSheet(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void Screen_UpdateHide(void);
-extern "C" void fn_1_230DD0(void);
 extern "C" void Screen_UpdateReturn(void);
-extern "C" void fn_1_2304A0(void);
 extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_ShowSheetLayer(void);
-extern "C" void Screen_HideSheetLayer(void);
-extern "C" void Screen_ShowMainLayers(void);
 extern "C" void Screen_Suspend(void);
 extern "C" void Screen_Resume(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_14344(void);
-extern "C" void MenuScreen_Refresh(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_14334(void);
-extern "C" void Screen_StartSlideOut(void);
-extern "C" void fn_1_14330(void);
-extern "C" void Screen_IsLeaveOver(void);
-extern "C" void fn_1_14328(void);
-extern "C" void Screen_GoBack(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void fn_1_14320(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void fn_1_1431C(void);
 void *lbl_1_data_13C740[53] = {
     0, 0, (void *)LifePastCheck_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifePastCheck_Release, (void *)fn_1_7877C, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

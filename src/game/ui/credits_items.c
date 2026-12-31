@@ -8,6 +8,15 @@
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/hud/replay_wipe.h"
 #include "game/match/hud/runner_boxes.h"
+#include "engine/gfx/random.h"
+#include "engine/math/vec.h"
+#include "engine/scene/node3d.h"
+#include "game/model/model.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/saved_player_browser.h"
+#include "game/sound/commentary.h"
+#include "game/ui/credits_build.h"
+#include "game/ui/credits_items.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -52,11 +61,9 @@ public:
 extern void Vec_Scale(void *, f32, void *);
 extern void Vec_Add(void *, void *, void *);
 extern void *Vec_AddSelf(void *, void *);
-extern void *Vec_SubtractSelf(void *, void *);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Node3D_SetPosition(void *, f32 *);
 extern void Node3D_SetRotation(void *, void *);
-extern void CreditsScreen_RemoveItem(void *, void *);
 #pragma cplusplus on
 extern "C" {
 }
@@ -81,12 +88,9 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-f32 Math_SinFloat(f32);
-extern f32 Random_GetFloatRange_800195E4(f32, f32);
 void Anim_SetMotion(void *, int, void *, int, int);
 void Anim_SetMirrored(void *, int);
 void Anim_UpdateBlend(void *, int);
-void MenuBatterModel_PlaceBat(void *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -466,9 +470,7 @@ void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2);
 
 #pragma cplusplus reset
 
-extern s32 Random_GetSecondRange(s32, s32);
 s32 CreditsScreen_AddItem(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
-void CreditsDaylight_SetSpeed(void *arg0, f32 farg0);
 void CreditsDaylight_SetTarget(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);
 int CreditsScreen_StartLeaving(u8 *p);
 int CreditsScreen_StartShadeFade(u8 *p);
@@ -799,7 +801,6 @@ extern "C" s32 CreditsScreen_AddItem(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, voi
 }
 #pragma cplusplus reset
 #pragma function_align reset
-f32 Math_SinFloat_2BFD3C(f32 x);
 extern void Vec_Scale2(void *, void *, f32);
 /* one flying object of the scene: position, three turn angles, and the state of its movement */
 typedef struct Fly2BFA9C {
@@ -820,7 +821,6 @@ typedef struct Fly2BFA9C {
 extern void Node3D_SetRotationY(void *, f32);
 extern void Node3D_SetRotationZ(void *, f32);
 extern void Node3D_AddRotationY(void *, f32);
-extern void Node3D_AddRotationZ(void *, f32);
 /* sets one tilt angle, brought back into -PI..PI */
 #define WRAP_2BFA9C(o, i, v) \
     o->rot[i] = v; \
@@ -1049,9 +1049,7 @@ extern "C" void CreditsScreen_PutItem(void *arg0, u8 *arg1, u8 *arg2) {
     }
 }
 #pragma cplusplus on
-extern "C" void fn_1_2B9FB0(void *arg0, s32 arg1, void *arg2);
 extern "C" u8 *CreditsScreen_FindFreeModel(u8 *arg0);
-extern "C" f32 Random_GetFloatRange_800195E4(f32, f32);
 #pragma fp_contract off
 extern "C" void CreditsScreen_StartItemEffect(void *arg0, u8 *arg1, u8 *arg2) {
     f32 a1[4] __attribute__((aligned(16)));
@@ -1264,7 +1262,6 @@ extern "C" void CreditsScreen_PulseItem(void *arg0, u8 *arg1) {
 }
 
 #pragma cplusplus reset
-f32 fn_1_18A9D0(f32 arg0);
 #pragma fp_contract off
 void CreditsScreen_SquashItem(void *arg0, u8 *arg1) {
     f32 c[4] __attribute__((aligned(16)));
@@ -1493,7 +1490,6 @@ void CreditsScreen_FlyItemUp_2C1474(void *arg0, u8 *arg1) {
         CreditsScreen_RemoveItem(arg0, arg1);
     }
 }
-extern void Node3D_AddRotationX(void *, f32);
 extern f32 *Node3D_GetRotation(void *);
 extern void Node3D_SetRotationX(void *, f32);
 #pragma ppc_iro_level 0
@@ -2076,7 +2072,6 @@ void CreditsScreen_PopItem(void *arg0, u8 *arg1) {
 #pragma fp_contract reset
 
 #pragma cplusplus on
-extern "C" void *SavedPlayerBrowser_Create(void *);
 extern "C" void *SavedPlayerBrowser_New(void *arg0) {
     VObj2B3214 *p = (VObj2B3214 *)Memory_New(0xF70);
     if (p != 0) {

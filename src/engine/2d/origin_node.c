@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
 
 #pragma cplusplus on
 struct VObj8001CF04 {
@@ -73,10 +74,6 @@ extern "C" void OriginNode_Draw(VObj8001CF04 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Node_EndDraw(void);
-extern void Node_ClearChanged(void);
-extern void Node_UpdateMatrix(void);
-extern void Node_Insert(void);
 extern void Node_Update(void);
 extern void Node_DrawSelf(void);
 void *lbl_80146A10[14] = {

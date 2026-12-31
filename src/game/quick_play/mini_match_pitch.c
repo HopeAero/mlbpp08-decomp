@@ -10,6 +10,19 @@
 #include "game/match/at_bat/at_bat.h"
 #include "game/match/decision.h"
 #include "game/match/match_setup.h"
+#include "engine/math/vec.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/team_mark.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/plate_group.h"
+#include "game/quick_play/mini_match.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/season/performance_score.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_list.h"
+#include "game/success/success_settings.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -89,9 +102,7 @@ public:
 };
 extern "C" void MessageWindow_Destroy(void *, s32);
 #pragma cplusplus reset
-extern s32 PlayerTable_GetSubPositionGrade(void *arg0);
 extern void *Vec_AddSelf(void *, void *);
-extern u8 fn_1_18A72C(void);
 extern u8 **lbl_1_bss_12068;
 extern u8 *gAtBat;
 #pragma cplusplus on
@@ -128,10 +139,6 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-void MiniMatch_ShowCall(int, int);
-void MiniMatch_AddFielderMark(int, int);
-void MiniMatch_SetBatterHurtPose(void);
-void MiniMatch_AnimateRunner(int);
 void Match_LogResult(int, int);
 void PitchLog_SetResult(int);
 void Bases_AdvanceForced(void);
@@ -146,7 +153,6 @@ extern void (*lbl_1_data_6E280[])(void);
 
 void MiniMatch_SetManMovement(Unk28FA58Elem *, u32);
 
-void Player_HasPullHitterTrait(void *arg0, void *arg1);
 void Player_HasBarehandTrait(void *arg0, void *arg1);
 void Player_HasPivotManTrait(void *arg0, void *arg1);
 u32 PlayerTable_HasPoorSetPositionTrait(void *arg0);
@@ -545,7 +551,6 @@ extern "C" void YesNoWindow_ReadButtons(Unk282E18 *self) {
 /* Keeps the answer pointed at and closes the window. */
 void YesNoWindow_Accept(void *arg0) {
     void MessageWindow_Accept(void *);
-    void ButtonIcon_SetFrame(void *, s32);
     void *p;
     MessageWindow_Accept(arg0);
     *((u8 *)arg0 + 0x581) = *((u8 *)arg0 + 0x582);
@@ -557,7 +562,6 @@ void YesNoWindow_Accept(void *arg0) {
 /* Goes to no first, and the second time closes the window with it. */
 void YesNoWindow_Cancel(void *arg0) {
     void MessageWindow_Cancel(void *);
-    void ButtonIcon_SetFrame(void *, s32);
     void *p;
     if (*((u8 *)arg0 + 0x582) != 0 && *(s32 *)((u8 *)arg0 + 0x468) == 0) {
         *((s8 *)arg0 + 0x582) = !*((const u8 *)arg0 + 0x582);
@@ -575,8 +579,6 @@ void YesNoWindow_Cancel(void *arg0) {
 class V282FD8 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(void *); };
 typedef struct { s32 l, t, r, b; } R282FD8;
 extern "C" void *Picture_ResolveData(s32, s32);
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
-extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void Pane_MeasureOwnBox(R282FD8 *, void *);
 extern "C" void *Label_Add(void *, s32, s32);
 typedef struct { u16 v[4]; } W282FD8;
@@ -679,7 +681,6 @@ extern "C" void YesNoWindow_BuildAnswers(void *arg0)
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-s8 Player_GetInjuryTrait(void *arg0);
 s8 Player_GetSubPositionGrade(void *arg0);
 s8 Player_GetClutchTrait(void *arg0);
 
@@ -874,7 +875,6 @@ s32 Ability_GradeSetPosition(void *arg0) {
     return ret;
 }
 
-s8 Player_GetAfterHitTrait(void *arg0);
 /* Gives the grade of a player of the match, 1 to 5 with 3 as normal: how he pitches after giving up a hit. */
 s32 Ability_GradeAfterHit(void *arg0) {
     s8 r = Player_GetAfterHitTrait(arg0);
@@ -890,7 +890,6 @@ s32 Ability_GradeAfterHit(void *arg0) {
     return ret;
 }
 
-s8 Player_GetFastballLifeTrait(void *arg0);
 /* Gives the grade of a player of the match, 1 to 5 with 3 as normal: how much life his fastball has. */
 s32 Ability_GradeFastballLife(void *arg0) {
     s8 r = Player_GetFastballLifeTrait(arg0);
@@ -906,7 +905,6 @@ s32 Ability_GradeFastballLife(void *arg0) {
     return ret;
 }
 
-s8 Player_GetBreakingSpinTrait(void *arg0);
 /* Gives the grade of a player of the match, 1 to 5 with 3 as normal: how much spin his breaking balls have. */
 s32 Ability_GradeBreakingSpin(void *arg0) {
     s8 r = Player_GetBreakingSpinTrait(arg0);
@@ -1161,39 +1159,31 @@ s32 Ability_MatchesRecovery(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline reset
-s8 Player_HasHitForAvgTrait(void *arg0);
-s8 Player_GetBuntTrait(void *arg0);
-int Player_GetBasesLoadedTrait(void *arg0);
 /* Tells whether a player of the match gets many hits. */
 int Ability_HasHitForAvg(void *arg0) {
     return Player_HasHitForAvgTrait(arg0) != 0;
 }
 
-s8 Player_HasPowerHitterTrait(void *arg0);
 /* Tells whether a player of the match gets many home runs. */
 int Ability_HasPowerHitter(void *arg0) {
     return Player_HasPowerHitterTrait(arg0) != 0;
 }
 
-s8 Player_HasSprayHitterTrait(void *arg0);
 /* Tells whether a player of the match hits well to all fields. */
 int Ability_HasSprayHitter(void *arg0) {
     return Player_HasSprayHitterTrait(arg0) != 0;
 }
 
-s8 Player_HasOppositeFieldTrait(void *arg0);
 /* Tells whether a player of the match is good at hitting to the opposite field. */
 int Ability_HasOppositeField(void *arg0) {
     return Player_HasOppositeFieldTrait(arg0) != 0;
 }
 
-s8 Player_HasHotHitterTrait(void *arg0);
 /* Tells whether a player of the match heats up with each hit. */
 int Ability_HasHotHitter(void *arg0) {
     return Player_HasHotHitterTrait(arg0) != 0;
 }
 
-s8 Player_HasToughOutTrait(void *arg0);
 /* Tells whether a player of the match has excellent bat control. */
 int Ability_HasToughOut(void *arg0) {
     return Player_HasToughOutTrait(arg0) != 0;
@@ -1209,7 +1199,6 @@ int Ability_HasBuntMaster(void *arg0) {
     return Player_GetBuntTrait(arg0) == 2;
 }
 
-s8 Player_GetInfieldHitTrait(void *arg0);
 /* Tells whether a player of the match starts fast from home plate. */
 int Ability_HasInfieldHitter(void *arg0) {
     return Player_GetInfieldHitTrait(arg0) == 1;
@@ -1220,25 +1209,21 @@ int Ability_HasGreatInfieldHitter(void *arg0) {
     return Player_GetInfieldHitTrait(arg0) == 2;
 }
 
-s8 Player_HasBackToBackTrait(void *arg0);
 /* Tells whether a player of the match hits well if the previous batter got a hit. */
 int Ability_HasBackToBack(void *arg0) {
     return Player_HasBackToBackTrait(arg0) != 0;
 }
 
-s8 Player_HasFirstPitchTrait(void *arg0);
 /* Tells whether a player of the match is good against the first pitch. */
 int Ability_HasFirstPitch(void *arg0) {
     return Player_HasFirstPitchTrait(arg0) != 0;
 }
 
-s8 Player_HasTableSetterTrait(void *arg0);
 /* Tells whether a player of the match is good at getting on base. */
 int Ability_HasTableSetter(void *arg0) {
     return Player_HasTableSetterTrait(arg0) != 0;
 }
 
-s8 Player_HasTwoStrikeWeaknessTrait(void *arg0);
 /* Tells whether a player of the match bats poorly with two strikes. */
 int Ability_HasTwoStrikeWeakness(void *arg0) {
     return Player_HasTwoStrikeWeaknessTrait(arg0) != 0;
@@ -1249,25 +1234,21 @@ int Ability_HasBasesLoaded(void *arg0) {
     return Player_GetBasesLoadedTrait(arg0) & 1;
 }
 
-int Player_GetWalkOffTrait(void *arg0);
 /* Tells whether a player of the match hits well to end the game. */
 int Ability_HasWalkOff(void *arg0) {
     return Player_GetWalkOffTrait(arg0) & 1;
 }
 
-s8 Player_HasRallyHitterTrait(void *arg0);
 /* Tells whether a player of the match hits well when his team is losing. */
 int Ability_HasRallyHitter(void *arg0) {
     return Player_HasRallyHitterTrait(arg0) != 0;
 }
 
-s8 Player_HasPinchHitterTrait(void *arg0);
 /* Tells whether a player of the match is a good pinch hitter. */
 int Ability_HasPinchHitter(void *arg0) {
     return Player_HasPinchHitterTrait(arg0) != 0;
 }
 
-s8 Player_HasIntimidatingHitterTrait(void *arg0);
 /* Tells whether a player of the match makes pitchers nervous. */
 int Ability_HasIntimidatingHitter(void *arg0) {
     return Player_HasIntimidatingHitterTrait(arg0) != 0;
@@ -1278,7 +1259,6 @@ void Ability_HasPullHitter(void *arg0, void *arg1) {
     Player_HasPullHitterTrait(arg0, arg1);
 }
 
-s8 Player_HasRefinedTrait(void *arg0);
 /* Tells whether a player of the match is a smart hitter with a great swing. */
 int Ability_HasRefined(void *arg0) {
     return Player_HasRefinedTrait(arg0) != 0;
@@ -1450,19 +1430,16 @@ int Ability_HasUnlucky(void *arg0) {
     return Player_GetLuckTrait(arg0) < 0;
 }
 
-s8 Player_HasShortTemperTrait(void *arg0);
 /* Tells whether a player of the match loses his cool when he is hit. */
 int Ability_HasShortTemper(void *arg0) {
     return Player_HasShortTemperTrait(arg0) != 0;
 }
 
-s8 Player_HasBattlerTrait(void *arg0);
 /* Tells whether a player of the match pitches full of fighting spirit. */
 int Ability_HasBattler(void *arg0) {
     return Player_HasBattlerTrait(arg0) != 0;
 }
 
-s8 Player_HasPokerFaceTrait(void *arg0);
 /* Tells whether a player of the match shows no tiredness or feelings. */
 int Ability_HasPokerFace(void *arg0) {
     return Player_HasPokerFaceTrait(arg0) != 0;
@@ -1495,7 +1472,6 @@ int Ability_HasCareless(void *arg0) {
 /* Tells whether a player of the match is extremely popular with the fans. */
 int Ability_HasPopular(void *arg0) {
     extern s8 Player_HasPopularPitcherTrait(void);
-    extern s8 Player_HasPopularBatterTrait(void *);
     int ret = 0;
     if (Player_HasPopularPitcherTrait() != 0 || Player_HasPopularBatterTrait(arg0) != 0) {
         ret = 1;
@@ -1679,52 +1655,42 @@ s32 Ability_HasAllStar(void) { return 0; }
 s32 Ability_HasSummer(void) { return 0; }
 
 int fn_1_284B6C(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 1;
 }
 
 int fn_1_284B9C(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 2;
 }
 
 int fn_1_284BCC(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 3;
 }
 
 int fn_1_284BFC(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 4;
 }
 
 int fn_1_284C2C(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 5;
 }
 
 int fn_1_284C5C(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 6;
 }
 
 int fn_1_284C8C(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 7;
 }
 
 int fn_1_284CBC(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 8;
 }
 
 int fn_1_284CEC(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 9;
 }
 
 int fn_1_284D1C(void *arg0) {
-    extern u8 fn_1_762E0(void *);
     return fn_1_762E0(arg0) == 10;
 }
 
@@ -1776,7 +1742,6 @@ int Ability_HasCloserRole(void *arg0) {
     return Player_GetPitcherRole(arg0) == 7;
 }
 
-s8 Player_HasPinchHitterRole(void *arg0);
 /* Tells whether a player of the match is used as a pinch hitter. */
 int Ability_HasPinchHitterRole(void *arg0) {
     return Player_HasPinchHitterRole(arg0) != 0;
@@ -2709,7 +2674,6 @@ s32 Ability_HasSummerById(void) {
     return fn_1_62AD38();
 }
 
-u8 fn_1_286208(void *arg0);
 
 int fn_1_2861D4(void) {
     extern void *PlayerTable_GetById(void);
@@ -3007,8 +2971,6 @@ void MiniMatch_UpdateState(void) {
     lbl_1_data_6E244[gMiniMatch[1]]();
 }
 
-u8 Injury_GetPostponedRole(void);
-u8 Injury_GetNewRole(void);
 /* Small field: begins a half inning, unless an injury has to be dealt with first. */
 void MiniMatch_StartHalfInning(void) {
     void MiniMatch_LoadPlayers(void);
@@ -3042,8 +3004,6 @@ void MiniMatch_StartHalfInning(void) {
 /* Small field: brings the next batter with the changes of players. */
 void MiniMatch_PrepareBatter(void) {
     extern u8 *gMiniMatch;
-    extern u8 Injury_GetPostponedRole(void);
-    extern u8 Injury_GetNewRole(void);
     extern void MiniMatch_GoToInjuries(void);
     extern void MiniMatch_KeepLineup(void);
     extern void QuickPlay_PrepareBatter(void);
@@ -3068,8 +3028,6 @@ void MiniMatch_PreparePitch(void) {
     extern u8 *gMiniMatch;
     extern u8 *gAtBat;
     extern u8 *gMatch;
-    extern u8 Injury_GetPostponedRole(void);
-    extern u8 Injury_GetNewRole(void);
     extern void MiniMatch_GoToInjuries(void);
     extern void QuickPlay_PreparePitch(void);
     extern void Match_RefreshBatter(void);
@@ -3120,7 +3078,6 @@ void MiniMatch_PreparePitch(void) {
 /* Small field: moves fielders, runners and ball until the pitch is caught or the pitcher throws to a base. */
 void MiniMatch_UpdatePitching(void) {
     extern u8 *gMiniMatch;
-    extern void MiniMatch_UpdateFielders(void);
     extern void MiniMatch_UpdateRunners(void);
     extern void MiniMatch_UpdateBall(void);
     extern void MiniMatch_UpdateMarks(void);
@@ -3236,10 +3193,7 @@ void MiniMatch_CallCountEnd(void) {
         gMiniMatch[2]++;
     }
 }
-s32 Announcer_Get();
 void Announcer_CallOuts();
-int MiniMatch_GoToEnd();
-s32 MiniMatch_CheckRunnersGoing();
 void SuccessMatch_ChangeOwnOutCount();
 s32 Match_IsOver();
 #define G gMatch
@@ -3437,7 +3391,6 @@ void MiniMatch_StartPickoff(void) {
 void MiniMatch_StartPlay(void) {
     void MiniMatch_CopyFielderPlaces(void);
     void MiniMatch_UpdateRunners(void);
-    void MiniMatch_UpdateFielders(void);
     extern void Play_Reset(void);
     int i;
     MiniMatch_UpdateFielders();
@@ -3464,17 +3417,6 @@ void MiniMatch_StartPlay(void) {
 #pragma use_lmw_stmw reset
 
 extern void MessageWindow_Cleanup(void);
-extern void MiniMatch_ChangeSides(void);
-extern void MiniMatch_CheckInningEnd(void);
-extern void MiniMatch_EndMatch(void);
-extern void MiniMatch_EndPlay(void);
-extern void MiniMatch_UpdateInjuries(void);
-extern void MiniMatch_UpdatePlay(void);
-extern void Screen_AttachNodeAt(void);
-extern void fn_1_288AD4(void);
-extern void fn_1_28BC04(void);
-extern void fn_1_28BC08(void);
-extern void fn_1_4C058(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const u8 gPlayerGradeLetters[88] = {

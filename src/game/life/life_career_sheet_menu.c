@@ -6,15 +6,22 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_career_sheet_menu.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_rumors_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
     s16 x;
     s16 y;
 } PackedPos;
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 void Screen_SetState(void *, s32);
-void LifeCareerSheetMenu_Release(u8 *);
 
 #pragma cplusplus on
 
@@ -31,7 +38,6 @@ void* SeasonScreen_Init(void);
 
 #pragma optimize_for_size reset
 
-void Screen_StartBuild(void *);
 
 void *Screen_GetLayer(void *, s32);
 extern void SeasonScreen_Build(void *);
@@ -88,11 +94,8 @@ s32 lbl_1_data_135E28[2] = { 0x40000064, 0x40000068 };
 void LifeCareerSheetMenu_BuildButtons(void *);
 void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
 void Screen_AddTitleAt(void *, s32, s32, f32, f32);
-void *LifeRumorsMenu_Create(void *);
 
 extern const s32 gLifeCareerSheetFiles[];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 void LifeCareerSheetMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), ((u8 *)gLifeCareerSheetFiles), 1);
@@ -107,9 +110,7 @@ void LifeCareerSheetMenu_BuildStep(void *arg0) {
     Screen_AddTitleAt(arg0, 0x1052, lbl_1_data_135DF8[*(s32 *)((u8 *)arg0 + 0x2B98)], v[0], v[1]);
     Screen_SetState(arg0, 5);
 }
-s32 Scene_GetCurrent();
 void Pane_SetPos();
-void LifeCareerSheetMenu_Update(void *self);
 #pragma cplusplus on
 class Obj4362D8 {
 public:
@@ -242,36 +243,15 @@ class V436504 { public: virtual void v08(); virtual void v0C(); virtual void v10
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec436504;
 typedef struct { u8 pad[0x2b9c]; V436504 *arr[4]; } Obj436504;
 extern "C" void LifeCareerSheetMenu_Destroy(void);
-extern "C" void LifeCareerSheetMenu_EndEnter(void);
-extern "C" void LifeCareerSheetMenu_OnLeave(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -283,14 +263,6 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 gLifeCareerSheetFiles[2] = { 4178, 0 };
 
 extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {

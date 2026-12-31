@@ -10,6 +10,19 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/2d/quad.h"
+#include "engine/gfx/render_state.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/team_entry_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/label_and_slides.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -61,7 +74,6 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void Screen_SetState(void *, int);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
 extern u32 PlayerTable_GetMainPosition(u16);
@@ -82,7 +94,6 @@ extern s32 Input_IsDownPressed(s32);
 extern void InsertPanel_GetParent(void);
 extern void Pane_SetPos(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
-extern void *Season_GetCalendar(void);
 #pragma cplusplus on
 class VObj65D {
 public:
@@ -105,9 +116,7 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
-void *TalkLog_Get(void);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 typedef struct AbilityReview {
     s32 score;
@@ -118,17 +127,13 @@ typedef struct AbilityReview {
     s32 highStat;
     s32 highRank;
 } AbilityReview;
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
 
-void* SeasonMessage_GetQueue(void);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-extern void *Season_GetCalendar(void);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
@@ -136,7 +141,6 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 
@@ -164,7 +168,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *Node_AddChild(void *);
 extern "C" void Math_CopyVec4(void *, void *);
 
 #pragma cplusplus reset
@@ -285,12 +288,9 @@ void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
 
-extern void *SeasonGrowthMenu_Destroy(void *, int);
 
 #pragma cplusplus on
-extern "C" void Math_SetRect(f32 *, f32, f32, f32, f32);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Quad_Create(void *);
 extern "C" void Color_Copy(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, int, void *);
 extern "C" void Quad_SetRect(void *, void *);
@@ -396,10 +396,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -466,7 +462,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Season_GetCalendar(void);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, int, int);
 
@@ -510,7 +505,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -712,7 +706,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline reset
 
 
-extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
@@ -984,7 +977,6 @@ void *Text_GetSeasonText(s32, s32);
 
 #pragma cplusplus reset
 
-extern void TeamEntryMenu_PlaceSelectionCursor(void *, s32);
 
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
@@ -1324,13 +1316,11 @@ void tmp_b(void *arg0, int arg1) {
 
 #pragma pop
 
-void *Season_GetCalendar(void);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void InsertPanel_Destroy(void *, int);
 
 #pragma push
 #pragma opt_optimizecontrolflow off
@@ -1487,7 +1477,6 @@ struct Color_67D960 {
 #define SMALL_PLACE_67D960(kind) (((Quad_67D960 (*)(s32))SeasonAdvanceButton_GetSmallButtonPosition)(kind))
 #define RECT_67D960(x, y, z, w) (((const Quad_67D960 &(*)(const Quad_67D960 &, f32, f32, f32, f32))Math_SetRect)(Quad_67D960(), x, y, z, w))
 #define CORNER_67D960(sprite, i, alpha) ((void (*)(void *, s32, const Quad_67D960 &))Quad_SetCornerColor)(sprite, i, ((const Quad_67D960 &(*)(const Color_67D960 &, f32))Color_SetAlpha)(Color_67D960(((const Quad_67D960 &(*)(const Quad_67D960 &, f32, f32, f32, f32))Math_SetFourFloats)(Quad_67D960(), 0.752941191f, 0.752941191f, 0.752941191f, 1.0f)), alpha))
-extern "C" void *RenderState_GetAdditiveOverlay(void);
 extern "C" void Picture_SetRenderState(void *, void *);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void InsertPanel_GetParent(void);
@@ -1601,11 +1590,9 @@ void SeasonAdvanceButton_Update(u8 *arg0) {
 }
 #pragma ppc_iro_level 1
 #pragma cplusplus on
-extern "C" f32 Math_Mix(f32 *, f32 *, f32 *);
 extern "C" float Math_MinFloat(float a, float b);
 extern "C" void SeasonAdvanceButton_ApplyButtonMotion(void * o_, void * tr_, f32 t);
 extern "C" s32 Season_IsOffSeason(void *);
-extern "C" void *Season_GetCalendar(void);
 extern "C" void Quad_GetCornerColor(void *, void *, s32);
 #define LERP_67D960 ((f32 (*)(const f32 &, const f32 &, const f32 &))Math_Mix)
 /* a step of the button that appears: 1 when it is all there */
@@ -1674,7 +1661,6 @@ extern "C" s32 SeasonAdvanceButton_UpdatePressedExit(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
-extern f32 Math_Mix(f32 *, f32 *, f32 *);
 typedef struct { u8 p[0x178]; void *src; void *a; void *b; u32 fl; } O67E28C;
 typedef struct { f32 from[5]; f32 to[5]; } T67E28C;
 /* Moves and sizes both halves of the animated button. */
@@ -1772,19 +1758,6 @@ f32 SeasonAdvanceButton_GetSlideDistance(s32 arg0) {
     return c[0];
 }
 
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepEnter(void);
-extern void InsertPanel_StepShown(void);
-extern void InsertPanel_StepLeave(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_TurnPage(void);
-extern void InsertPanel_IsStepDone(void);
-extern void fn_1_5E2AC4(void);
-extern void fn_1_5E2AC8(void);
-extern void fn_1_5E2AF0(void);
 void *lbl_1_data_15DD68[26] = {
     0, 0, (void *)SeasonAdvanceButton_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,
     (void *)SeasonAdvanceButton_Update, (void *)UpdateTask_End_4B1C, (void *)SeasonAdvanceButton_Build, (void *)InsertPanel_IsStepDone,

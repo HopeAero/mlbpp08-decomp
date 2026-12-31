@@ -9,18 +9,30 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-void *VoiceMenu_GetHelpText(s32 arg0);
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/edit/voice_player_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/commentary_task.h"
+#include "game/sound/voice_search_menu.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/message_window.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 extern u16 VoiceSearchMenu_GetKeyAt(void *, int, int);
 
-extern void ListCursor_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
-void VoiceMenu_RestorePhrases(void);
 extern s32 VoiceSearchMenu_CanScrollUp(u8 *);
 extern void *VoiceSearchMenu_GetCursorIndex(u8 *);
 extern u32 VoiceSearchMenu_GetCursorKey(u8 *);
-extern void *MessageWindow_New(void *, s32, s32);
 extern void MessageWindow_SetText(void *, void *, s32);
-extern void *VoiceSearchMenu_New(void *arg0, s32 arg1, s32 arg2);
 typedef struct { s32 a[2]; } Pair2710D4;
 extern void *Screen_GetLayer(void *, s32);
 extern void *Picture_ResolveData(s32, s32);
@@ -32,10 +44,7 @@ extern void Math_ClearVec4(void *);
 extern u8 *gMatch;
 
 extern void VoiceSearchMenu_FindFirstMatch(void *);
-extern u32 Voice_CountPlayerNames(void);
 extern void MenuScreen_Create(void *);
-extern void ListCursor_Create(void *);
-void VoiceMenu_LowerPhrases(void);
 #pragma cplusplus on
 
 struct P25E {
@@ -285,22 +294,11 @@ extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -315,7 +313,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
 extern void *VoicePreview_Destroy(void *arg0, s32 arg1);
 extern void *VoiceSearchMenu_Destroy(void *arg0, s32 arg1);
 extern void VoiceSearchMenu_Init(void);
@@ -327,11 +324,6 @@ extern void VoiceSearchMenu_StartLeave(u8 *arg0);
 extern void VoiceSearchMenu_Update(void *arg0);
 extern int VoiceSearchMenu_SelectOption(void);
 extern void VoiceSearchMenu_GoToNextScene(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 s32 s_keysOrigin_27064C = 0x40005b3c;
 const u16 *s_rows_27064C[3] = { s_row1_27064C, lbl_1_rodata_21ED0, lbl_1_rodata_21EE8 };
 extern u16 s_typed_27064C[];
@@ -346,7 +338,6 @@ void *VoiceSearchMenu_New(void *arg0, s32 arg1, s32 arg2) {
 
 extern void *lbl_1_data_65A08[];
 extern void __construct_array(void *, void *, void *, s32, s32);
-void *VoicePreview_Create(void *arg0);
 void *VoiceSearchMenu_Create(void *arg0, s32 arg1, s32 arg2) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_65A08);
@@ -534,11 +525,7 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-s32 VoicePreview_ChooseMain(void *);
-s32 VoicePreview_ChooseColor(void *);
-void VoicePreview_Reset(void *);
 u16 VoiceSearchMenu_GetFirstMatch(void *);
-s32 Voice_GetGeneralNameKey(void *);
 void VoiceSearchMenu_AskChoice(u8 *);
 void VoiceSearchMenu_PlayChoice(u8 *);
 s32 VoiceSearchMenu_MoveUp(u8 *);
@@ -573,7 +560,6 @@ extern "C" void VoiceSearchMenu_PlayTyped(u8 *obj);
 void VoiceSearchMenu_TypeKey(void *obj);
 void VoiceSearchMenu_EraseLetter(void *obj);
 int VoiceSearchMenu_IsFieldEmpty(void *__restrict obj);
-void ListCursor_SetIndex(void *list, s32 idx);
 s32 VoiceSearchMenu_MoveKeyCursor(u8 *obj, s32 dx, s32 dy);
 s32 Input_IsRightPressed(s32 pad);
 s32 Input_IsLeftPressed(s32 pad);
@@ -627,7 +613,6 @@ void VoiceSearchMenu_UpdateKeys(void *a) {
 }
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
-s32 ListCursor_GetIndex(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -859,10 +844,6 @@ s32 VoiceSearchMenu_MoveDown(u8 *arg0) {
     return r;
 }
 
-extern s32 YesNoWindow_IsWaiting(void *);
-extern s32 YesNoWindow_ReadAnswer(void *);
-extern void *Voice_GetNameText(s32);
-extern void StretchFrame_SetStill(void *, s32);
 #pragma cplusplus on
 struct VObj270154 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -943,7 +924,6 @@ struct VObjC270 {
 
 extern "C" u16 VoiceSearchMenu_GetLastMatch(void *);
 extern "C" u16 VoiceSearchMenu_GetFirstMatch(void *);
-extern "C" s32 Voice_GetGeneralNameKey(void *);
 
 extern "C" s32 VoiceSearchMenu_CanScrollUp(u8 *arg0) {
     return *(s32 *)(arg0 + 0x370C) > 0;
@@ -982,10 +962,7 @@ extern "C" void VoiceSearchMenu_AskChoice(u8 *arg0) {
 
 #pragma cplusplus on
 
-extern "C" s32 Window_IsMoving(void *);
-extern "C" void MessageWindow_Open(void *, s32, s32);
 extern "C" s32 VoiceSearchMenu_FindTypedName(u8 *, s32 *);
-extern "C" s32 Voice_IsSet(s32);
 extern "C" void VoicePreview_Play(void *, s32);
 
 extern "C" void VoiceSearchMenu_WaitNotFound(void *p) {
@@ -1104,15 +1081,12 @@ struct Screen_27064C {
 };
 extern "C" {
 extern const u32 lbl_1_rodata_14CE8;   /* the usual style of a text */
-void *Screen_CreatePanel(void *, s32);
 void Layout_LoadPoint(void *, s32, s32);
 void Panel_SetPalette(void *, s32);
-s32 Voice_GetNameList(s32);
 void Screen_AddTitle(void *, s32, s32);
 void *TextField_New(void *, s32, s32);
 void TextField_ShowCursor(void *, s32);
 void *StretchFrame_New(void *, s32);
-void ListCursor_InitLine(void *, s32, s32, s32);
 void VoiceSearchMenu_BuildKeys(Screen_27064C *);
 void VoiceSearchMenu_BuildList(Screen_27064C *);
 void VoiceSearchMenu_BuildButtons(u8 *);
@@ -1216,7 +1190,6 @@ extern "C" void VoiceSearchMenu_DrawCurrentName(void *p0) {
     }
     ((VObj2777 *)(arg0 + 0x3520))->vf10(0);
 }
-extern "C" void *Voice_GetGeneralNameText(s32 arg0);
 struct Line270F6C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
     virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
@@ -1236,14 +1209,8 @@ struct List270F6C;
 extern "C" {
 void VoiceSearchMenu_DrawList(List270F6C *);
 void Math_CopyVec4_F118(void *, void *);
-void StretchFrame_SetKind(void *, s32);
-void StretchFrame_SetSize(void *, f32, f32);
-void ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPosition(void *, s32, s32);
-s32 ListCursor_GetIndex(void *);
 void TextField_GetChars(int);
 int TextField_GetCursor(int);
-s32 Font_GetLetterWidth(s32, s32);
 }
 #pragma ppc_iro_level 1
 #pragma opt_optimizecontrolflow off
@@ -1360,7 +1327,6 @@ extern "C" void VoiceSearchMenu_BuildButtons(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void *Screen_CreatePanel(void *, s32);
 #pragma cplusplus on
 struct VObj2718 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
@@ -1370,9 +1336,7 @@ struct VObj2718 {
 };
 #pragma cplusplus on
 extern "C" {
-void Label_SetFont(void *, s32);
 void fn_1_E3D60(void *, s32);
-void Text_SetLetterSpacing(void *, s32);
 }
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -1420,7 +1384,6 @@ void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 }
 /* what an empty line shows until it is filled */
 struct Sample_2713EC { u16 text[8]; };
@@ -1508,11 +1471,6 @@ extern "C" void VoiceSearchMenu_BuildList(Screen_27064C *self) {
 
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void fn_1_4C488(void *, s32);
-extern "C" void YesNoWindow_SetPictureFromFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern "C" void YesNoWindow_SetBoxSize(void *arg0, s32 arg1, s32 arg2);
-extern "C" void Screen_SetNodePos(void *, f32, f32);
-extern "C" void YesNoWindow_SetKeepsOpen(u8 *arg0, u8 arg1);
 extern "C" void VoiceSearchMenu_BuildQuestion(void *p) {
     u8 *arg0 = (u8 *)p;
     f32 pos[2] __attribute__((aligned(16)));
@@ -1538,13 +1496,11 @@ extern "C" void VoiceSearchMenu_BuildQuestion(void *p) {
 #pragma cplusplus reset
 
 void* VoiceSearchMenu_GetCursorIndex();
-extern s32 Voice_GetGeneralNameKey(void*);
 
 void YesNoWindow_SetPictureFromFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     YesNoWindow_SetPicture(arg0, Picture_ResolveData(arg1, arg2), arg3, arg4);
 }
 
-void MessageWindow_SetBoxSize(void *arg0, s32 arg1, s32 arg2);
 void YesNoWindow_SetBoxSize(void *arg0, s32 arg1, s32 arg2) {
     MessageWindow_SetBoxSize(arg0, arg1, arg2);
 }
@@ -1639,8 +1595,6 @@ void VoiceSearchMenu_EraseLetter(void *arg0) {
 int VoiceSearchMenu_IsFieldEmpty(void *__restrict arg0) {
     return !TextField_GetCursor(*(int *)((char *)arg0 + 0x2bf8));
 }
-extern s32 Voice_CountGeneralNames(void);
-extern void *Voice_GetGeneralNameText(s32);
 #pragma use_lmw_stmw on
 #pragma function_align 4
 /* Looks for the typed name among the recorded ones; tells whether it is there. */
@@ -1742,8 +1696,6 @@ u16 VoiceSearchMenu_GetFirstMatch(void *__restrict arg0) {
 #pragma optimize_for_size on
 /* Finds the last recorded name that starts like the typed text. */
 u16 VoiceSearchMenu_GetLastMatch(void *__restrict arg0) {
-    extern s32 Voice_CountGeneralNames(void);
-    extern void *Voice_GetGeneralNameText(s32);
     s32 count;
     u16 result = 0;
     u16 *list = ((u16 *(*)(s32))TextField_GetChars)(*(s32 *)((u8 *)arg0 + 0x2BF8));

@@ -2,10 +2,12 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/stadium.h"
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 
-extern void Stadium_HideUnseenParts(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -15,15 +17,11 @@ struct FieldVec {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
 extern f32 *PlayCamera_GetPlace(void *, f32 *, u8);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern void Stadium_Release(void *);
 
 #pragma function_align 4
 
@@ -31,7 +29,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -168,8 +165,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #ifndef VOBJ_CLASSES
 #define VOBJ_CLASSES
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
-extern "C" void Stadium_Update(void *);
 
 #pragma cplusplus reset
 
@@ -203,7 +198,6 @@ extern "C" void Stadium_Update(void *);
 
 #pragma dont_inline reset
 
-extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -216,7 +210,6 @@ extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern "C" void Stadium_HideUnseenParts(void *);
 
 #pragma cplusplus on
 extern "C" {
@@ -291,24 +284,8 @@ extern void Sky_GetOutsideTint();
 extern void Node_SetColor();
 extern s32 Org04Stadium_Destroy(s32 arg0, int arg1);
 extern void Org04Stadium_TintBySky(S704F10 *p, s32 a1, s32 a2, u8 *c);
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
-extern void fn_1_6E82F4(void);
 extern s32 fn_1_7050F8(s32 arg0, s32 arg1);
 
 /* Gives the sky of the invented stadium of file org04 its colours, with a tint of its own for the scenery outside. */

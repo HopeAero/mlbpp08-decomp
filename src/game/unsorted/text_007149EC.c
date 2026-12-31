@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/logo_scene.h"
+#include "game/season/ui/travel_map.h"
 #pragma cplusplus on
 const char *lbl_1_data_1678EC = "pawameja3";
 const char *lbl_1_data_1678F8 = ".dat";
@@ -22,37 +25,13 @@ extern "C" void fn_1_7149EC(void) {
     lbl_1_data_16790C.c = lbl_1_data_1678F8;
 }
 
-extern "C" void BootScene_AreFilesLoaded(void);
-extern "C" void BootScene_Build(void);
-extern "C" void BootScene_Destroy(void);
-extern "C" void BootScene_GoToLogos(void);
-extern "C" void BootScene_LoadFiles(void);
-extern "C" void BootScene_Update(void);
 extern "C" void ScreenBase_ForgetChild(void);
-extern "C" void ScreenBase_Release(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_OpenSheet(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_StartBuild(void);
 extern "C" void Screen_Suspend(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void BootScene_DestroyThunk(void);
-extern "C" void ScreenBase_Init(void);
-extern "C" void ScreenBase_CompilePictures(void);
-extern "C" void ScreenBase_UpdateHide(void);
-extern "C" void ScreenBase_ShowHiddenPage(void);
-extern "C" void ScreenBase_UpdateReturn(void);
-extern "C" void ScreenBase_UpdateEnter(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateSheet(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_ShowSheetLayer(void);
-extern "C" void ScreenBase_HideSheetLayer(void);
-extern "C" void ScreenBase_ShowMainLayers(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 void *lbl_1_data_167930[40] = {
     0, 0, (void *)BootScene_Destroy, (void *)UpdateTask_TryCast, (void *)ScreenBase_ForgetChild, (void *)Screen_RunState,
     (void *)ScreenBase_Release, (void *)ScreenBase_Init, (void *)BootScene_AreFilesLoaded, (void *)BootScene_LoadFiles,

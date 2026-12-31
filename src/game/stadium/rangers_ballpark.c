@@ -2,6 +2,14 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/system/scene.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/fireworks.h"
+#include "game/stadium/stadium.h"
+#include "game/stadium/stadium_mesh.h"
 
 #pragma cplusplus on
 struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(); };
@@ -10,9 +18,7 @@ struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); vi
 extern void Task_Kill(void *);
 extern u32 __ptmf_null[4];
 extern u32 lbl_1_data_167368[3];
-extern void StadiumMesh_ClearSpecialHit(void *);
 
-extern void Stadium_HideUnseenParts(void *);
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
@@ -25,10 +31,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void *Scene_GetCamera(void *, s32);
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
@@ -42,8 +44,6 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
 extern void PlayCamera_StartHomeRunThirdBase(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -57,7 +57,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -76,15 +75,6 @@ extern void Stadium_StartSideChange(void *);
 
 extern void Stadium_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
-
-#pragma cplusplus on
-extern "C" s32 Fireworks_Open(s32 arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetArea(void *arg0, f32 *arg1, f32 *arg2);
-extern "C" void Fireworks_SetSize(void *arg0, f32 arg1, f32 arg2);
-extern "C" void Fireworks_SetPace(void *arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetOn(u8 *arg0, s32 arg1);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -110,7 +100,6 @@ extern "C" void Fireworks_SetOn(u8 *arg0, s32 arg1);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -225,8 +214,6 @@ struct T6FFDDC {
 #ifndef VOBJ_CLASSES
 #define VOBJ_CLASSES
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
-extern "C" void Stadium_Update(void *);
 
 #pragma cplusplus reset
 
@@ -250,7 +237,6 @@ extern "C" void Stadium_Update(void *);
 
 #pragma dont_inline reset
 
-extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -259,7 +245,6 @@ extern void Stadium_HideUnseenParts(void *);
 #ifndef VOBJ_CLASSES
 #define VOBJ_CLASSES
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
 
 #pragma dont_inline on
 
@@ -294,11 +279,6 @@ extern "C" void Stadium_HideUnseenParts(void *);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Stadium_Update(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -499,22 +479,9 @@ void *fn_1_710030(void *arg0, s32 arg1) {
     return (void *)RangersBallpark_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
 }
 
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
 extern void Stadium_SetTimeOfDay(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
 const u8 lbl_1_rodata_45E78[8] = { 0, 3, 0, 0, 0, 0, 0, 0 };
 u32 lbl_1_data_167368[3] = { 0, 36, 0 };
 u32 lbl_1_data_167374[3] = { 0, 44, 0 };

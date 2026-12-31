@@ -3,6 +3,32 @@
 #include "engine/system/task.h"
 #include "game/match/field/ball.h"
 #include "game/match/hud/batter_panel.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/system/scene.h"
+#include "game/stadium/angel_stadium.h"
+#include "game/stadium/ballpark.h"
+#include "game/stadium/cellular_field.h"
+#include "game/stadium/citizens_bank_park.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/coors_field.h"
+#include "game/stadium/great_american_park.h"
+#include "game/stadium/kauffman_stadium.h"
+#include "game/stadium/lamp_glare.h"
+#include "game/stadium/lens_flare.h"
+#include "game/stadium/miller_park.h"
+#include "game/stadium/minute_maid_park.h"
+#include "game/stadium/oakland_coliseum.h"
+#include "game/stadium/original_stadiums_1_to.h"
+#include "game/stadium/original_stadiums_1_to_4.h"
+#include "game/stadium/original_stadiums_5_and.h"
+#include "game/stadium/rangers_ballpark.h"
+#include "game/stadium/safeco_field.h"
+#include "game/stadium/shea_stadium.h"
+#include "game/stadium/stadium.h"
+#include "game/stadium/stadium_view.h"
+#include "game/stadium/tropicana_field.h"
+#include "game/stadium/wrigley_field.h"
+#include "game/ui/text_picture.h"
 
 #pragma cplusplus on
 struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(); };
@@ -49,8 +75,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 extern void Crowd_SetMood(void *, s32);
-extern s32 Stadium_SetRain(void *, s32, s32, s32);
-extern void Stadium_SetHomeRunShow(void *, s32);
 extern void Stadium_GetViewPlane(f32 *, void *, s32);
 
 extern u8 *gMatch;
@@ -73,10 +97,8 @@ extern void Stadium_GetDugoutSpot(void *, int);
 extern void Stadium_Show(void *);
 extern void Stadium_SetVideoBoardParent(void *);
 extern void Stadium_GetOnDeckSpot(s32);
-extern void *Scene_GetCamera(void *, s32);
 extern void Camera_Copy(void *, void *);
 extern void Camera_SetChanged(void *, s32);
-extern void Stadium_ShareCamera(void *);
 typedef struct { f32 x, y; } Vec2f702290;
 extern f32 lbl_1_rodata_45AD0;
 #pragma cplusplus on
@@ -85,7 +107,6 @@ struct V700D2C {
     virtual s32 vf18(); virtual s32 vf1C();
 };
 #pragma cplusplus reset
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -156,7 +177,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 extern void UpdateTask_Create(s32);
 
@@ -360,7 +380,6 @@ void Ballpark_Release(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Ballpark_IsReady(void *arg0, void *arg1);
 extern "C" void Stadium_FreeSecondLoad(void *);
 extern "C" s32 ScoreCard_IsLoaded(void *);
 /* Loads the stadium step by step, and removes it when another one is needed. */
@@ -440,46 +459,9 @@ extern u8 gGameState[];
 typedef struct { u8 pad[0x3c]; void *x3c; s32 x40; s32 x44; s32 x48; u8 pad4c[4]; u8 x50; } S701FB4;
 extern const s32 gStadiumSettingToFiles[43] ;
 extern f32 gStadiumGravity[43][2] ;
-extern "C" void AngelStadium_Open(void);
-extern "C" void AttPark_Open(void);
-extern "C" void Ballpark_Destroy(void);
-extern "C" void BullpenStadium_Open(void);
-extern "C" void BuschStadium_Open(void);
 extern "C" void CamdenYards_Open(void);
-extern "C" void CellularField_Open(void);
 extern "C" void ChaseField_Open(void);
-extern "C" void CitizensBankPark_Open(void);
-extern "C" void ComericaPark_Open(void);
-extern "C" void CoorsField_Open(void);
-extern "C" void DodgerStadium_Open(void);
-extern "C" void DolphinStadium_Open(void);
-extern "C" void FenwayPark_Open(void);
-extern "C" void GreatAmericanPark_Open(void);
-extern "C" void JacobsField_Open(void);
-extern "C" void KauffmanStadium_Open(void);
-extern "C" void Metrodome_Open(void);
-extern "C" void MillerPark_Open(void);
-extern "C" void MinuteMaidPark_Open(void);
-extern "C" void Ml01Stadium_Open(void);
-extern "C" void OaklandColiseum_Open(void);
-extern "C" void Org01Stadium_Open(void);
-extern "C" void Org02Stadium_Open(void);
-extern "C" void Org03Stadium_Open(void);
-extern "C" void Org04Stadium_Open(void);
-extern "C" void Org05Stadium_Open(void);
-extern "C" void Org06Stadium_Open(void);
-extern "C" void PetcoPark_Open(void);
-extern "C" void PncPark_Open(void);
-extern "C" void RangersBallpark_Open(void);
-extern "C" void RfkStadium_Open(void);
-extern "C" void RogersCentre_Open(void);
-extern "C" void SafecoField_Open(void);
-extern "C" void SeasonStadium_Open(void);
-extern "C" void SheaStadium_Open(void);
-extern "C" void TropicanaField_Open(void);
 extern "C" void TurnerField_Open(void);
-extern "C" void WrigleyField_Open(void);
-extern "C" void YankeeStadium_Open(void);
 extern "C" void UpdateTask_TryCast(void);
 const s32 gStadiumSettingToFiles[43] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
@@ -512,7 +494,6 @@ done:
 }
 #pragma dont_inline reset
 
-extern "C" void StadiumView_SetLayers(void *, void *);
 /* Tells whether the stadium is ready; when its files arrive, builds it. */
 extern "C" s32 Ballpark_IsReady(void *arg0, void *arg1) {
     V7020A0Obj *p;
@@ -677,7 +658,6 @@ extern "C" void Ballpark_SetFieldView(O702380 *arg0) {
 }
 #pragma cplusplus reset
 
-void Stadium_EndHighView(void*);
 /* Ends the high camera when the ball leaves the field. */
 void Ballpark_EndHighView(void* arg0) {
     if (*(s32*)((u8*)arg0 + 0x40) == 5) {
@@ -716,7 +696,6 @@ extern "C" void Ballpark_ShowHitSign(O702380 *arg0) {
     }
 }
 
-extern "C" void Stadium_SetCrowdLevel(void *, s32);
 /* Chooses which part of the crowd of the stadium is shown. */
 extern "C" void Ballpark_SetCrowdLevel(O702380 *arg0, s32 arg1) {
     if (arg0->state == 5) {
@@ -805,7 +784,6 @@ extern "C" void Ballpark_SetTimeOfDay(O702380 *arg0) {
     }
 }
 
-extern "C" void Stadium_ShowFinalScore(void *);
 /* Leaves the final score on the scoreboard of the stadium. */
 extern "C" void Ballpark_ShowFinalScore(O702380 *arg0) {
     if (arg0->state == 5) {

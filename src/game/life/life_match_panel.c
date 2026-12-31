@@ -6,6 +6,12 @@
 #include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "engine/file/file_data.h"
+#include "game/life/life_match_panel.h"
+#include "game/life/life_position_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 class VObj4C6E44 {
 public:
@@ -73,31 +79,6 @@ extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 void Math_ClearVec4(void *);
 #pragma cplusplus on
-class Unk4C0398 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    u8 pad4[0x11C];
-    Unk4C0398 *frame;
-};
 extern "C" {
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
@@ -105,7 +86,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -130,15 +110,8 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-
 
 extern s32 Pane_SetPos(void*);
-
-#pragma cplusplus on
-extern "C" Unk4C0398 *Screen_CreatePanel(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -227,17 +200,6 @@ extern "C" {
 
 extern const u16 lbl_1_rodata_2EF48[10];
 
-extern void LifeSaveCard_BuildPanel(void *);
-extern void fn_1_4C6C6C(void *);
-extern void LifeSaveCard_BuildEmptyPicture(void *);
-extern void LifeSaveCard_BuildBack(void *);
-extern void LifeSaveCard_BuildNamePlate(void *);
-extern void LifeSaveCard_BuildMarks(void *);
-extern void LifeSaveCard_BuildDate(void *);
-extern void LifeSaveCard_BuildNumbers(void *);
-extern void LifeSaveCard_BuildTeamCell(void *);
-extern void LifeSaveCard_Refresh(void *);
-
 #pragma cplusplus on
 struct Obj4C6068 { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 
@@ -325,13 +287,9 @@ struct Panel_4C61D0 {
     u8 portrait[1];             /* 0xC5C */
 };
 extern "C" {
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, u32);
-void NumberText_SetPlaces(void *, s32);
-void NumberText_SetColor(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetSymbol(void *, s32);
-void *FileData_LoadPalette(s32, s32);
 void Picture_LoadPalettes(void *, s32, void *);
 }
 #define PICTURE_4C61D0(p) ((Drawn_4C61D0 *)(p))
@@ -339,7 +297,6 @@ void Picture_LoadPalettes(void *, s32, void *);
 #define PLACE_4C61D0(p, at) ((void (*)(void *, void *))Pane_SetPos)(p, at)
 #define PLACE_XY_4C61D0(p, x, y) ((void (*)(void *, f32, f32))Pane_SetPosXY)(p, x, y)
 #define FIND_4C61D0(at, file, name) Layout_LoadPoint(at, (void *)(file), (void *)(name))
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void LifeSaveCard_Destroy(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);

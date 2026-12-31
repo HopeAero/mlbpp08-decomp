@@ -7,6 +7,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
+#include "game/roster/pitch_chart.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -80,7 +81,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-void Screen_InsertNode(void *, void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on

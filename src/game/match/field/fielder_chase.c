@@ -11,6 +11,9 @@
 #include "game/match/field/play.h"
 #include "game/match/field/play_calls.h"
 #include "game/match/field/play_scene.h"
+#include "game/replay/replay.h"
+#include "game/stadium/ballpark.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void PlayCamera_RequestShot(void *, s32);
 extern void Fielder_SetHeadTilt(u8, u16);
 extern void Fielder_LookAhead(void);
@@ -20,7 +23,6 @@ extern void StadiumMesh_MovePlayer();
 extern void *gStadiumMesh;
 extern f32 gFielderProbe[];
 
-extern u8 *Ballpark_GetStadium(void *);
 
 extern u16 Fielder_GetStickDir(u8);
 extern u8 Math_GetEighth(u16);
@@ -89,7 +91,6 @@ extern void Fielder_SetSpeedAhead(u8);
 
 extern void *CommentaryTask_Get(void);
 
-s32 Rand_Get(void);
 
 #pragma dont_inline on
 
@@ -191,7 +192,6 @@ extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma opt_propagation reset
 
-extern void Replay_SetReason(void *, s32);
 
 #pragma ppc_iro_level 0
 

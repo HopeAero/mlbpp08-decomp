@@ -3,6 +3,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/depth_clear.h"
 
 #pragma cplusplus on
 struct VObj8001CF04 {
@@ -351,7 +352,6 @@ void Sprite_Draw(void *arg0) {
 }
 #pragma pop
 
-extern void Node_Insert(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

@@ -7,17 +7,24 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
+#include "engine/2d/quad.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/system/sound.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_char_make.h"
+#include "game/success/success_faces.h"
+#include "game/success/success_log.h"
+#include "game/success/success_main.h"
+#include "game/success/success_settings.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
 extern s32 lbl_1_data_48150[3][2];
-extern void SuccessWindow_AddTitleBar(void *, void *);
-extern s32 SuccessWipe_GetStep(s8 *);
 extern u8 lbl_1_bss_BA58[];
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 extern void Picture_SetAlpha(void *, s32);
 extern u8 lbl_1_data_4B3F0[];
 extern u8 lbl_1_data_4B2F8[];
 extern void Picture_SetPaletteOffset(void *, s32);
-int SuccessFaces_GetSkinPalette(void *);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -38,7 +45,6 @@ extern void Pane_SetPos(void *, f32 *);
 extern u8 *gMatch;
 
 extern s32 Success_GetTeamFaceSet(void *);
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
@@ -75,8 +81,6 @@ typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA6
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void *Quad_Create(void *);
 
 #pragma cplusplus reset
 
@@ -233,7 +237,6 @@ extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-u16 Label_GetWidth(void *arg0);
 #pragma cplusplus on
 struct fn_1_1B8454_font {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -241,7 +244,6 @@ struct fn_1_1B8454_font {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *text);
 };
-extern "C" s32 Text_GetLetterSpacing(void *arg0);
 static inline s32 fn_1_1B8454_width(void *text) {
     return ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text) - Text_GetLetterSpacing(text);
 }
@@ -376,8 +378,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma cplusplus reset
 
-extern void Sound_Post(s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -422,7 +422,6 @@ extern "C" void Fade_StartTo(f32);
 
 #pragma dont_inline reset
 
-extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -476,8 +475,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 
 #pragma opt_propagation reset
 
-extern void Sound_Post(s32);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -494,11 +491,8 @@ extern void Sound_Post(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void* SuccessMain_Get(void);
 
 extern void Fade_StartTo(f32);
-extern s32 SuccessStage_GetFade(void *);
 #pragma cplusplus on
 struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
 struct G1C19D0 {
@@ -520,7 +514,6 @@ struct G1C19D0 {
     u8 unk2C4D;
 };
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
-extern "C" s32 SuccessMain_GetWeekPictureStep(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -534,18 +527,10 @@ extern "C" s32 SuccessMain_GetWeekPictureStep(void *arg0);
 #pragma cplusplus reset
 
 extern u8 lbl_1_bss_BA58[232];
-extern void Sound_Post(s32);
 
 #pragma function_align 4
 
 #pragma dont_inline on
-
-extern s32 Input_IsLogHeld(void);
-
-#pragma cplusplus on
-extern "C" void Sound_Post(s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -685,7 +670,6 @@ extern "C" s32 Success_GetTeamFaceSet(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SuccessStage_HoldFade(u8 *arg0, u8 arg1);
 
 #pragma cplusplus on
 /* Text lists of the window, one per kind, ended by id 0 (.data+0x46990). */
@@ -725,7 +709,6 @@ struct Data46C98 {
     s32 unk4D0;
 };
 /* The same tables as this menu's code uses them (.data+0x47094). */
-void SuccessSettings_DrawValues(u8 *);
 #pragma cplusplus on
 class Part1C7904 {
 public:
@@ -769,7 +752,6 @@ namespace q1C7894 { extern "C" struct G1C7894 lbl_1_bss_BA58; }
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void SuccessSettings_DrawValues(u8 *);
 
 #pragma cplusplus on
 
@@ -853,7 +835,6 @@ namespace q1CAEFC { extern "C" struct G1CAEFC lbl_1_bss_BA58; }
 
 #pragma dont_inline on
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) C1CB218;
-extern s32 Fade_SetColorVector(void *arg0);
 extern s32 Fade_SetOpacity(void);
 extern s32 Fade_SetSeconds(void);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) O1CB218;
@@ -885,24 +866,11 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" s32 FileLoader_IsBusy(void *);
-extern "C" void SuccessLog_Update(u8 *);
-extern "C" void SuccessBackground_Update(u8 *);
-extern "C" void SuccessStage_UpdateFade(u8 *);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma fp_contract off
-
-#pragma cplusplus on
-extern "C" void *Picture_AddEmpty(void *);
-
-#pragma cplusplus reset
 
 #pragma fp_contract reset
 
@@ -958,8 +926,6 @@ extern "C" void SuccessWindow_SetHelpBox(void *arg0, V1B2C8C *arg1, void *arg2, 
     arg1->vf10(1);
 }
 
-extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
-extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void SuccessLog_DrawArrows(void *log);
 extern "C" void SuccessLog_DrawBar(void *log);
 #pragma push
@@ -1034,7 +1000,6 @@ extern "C" void SuccessLog_DestroyParts(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void SuccessLog_Scroll(void *);
 extern "C" void SuccessLog_Fill(u8 *arg0);
-extern "C" s32 SuccessWindow_FadeShade();
 /* Shows the past messages while the button is held on the main screen. */
 extern "C" void SuccessLog_Update(u8 *p) {
     class V {
@@ -1214,7 +1179,6 @@ extern "C" void SuccessLog_DrawLine(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 #pragma cplusplus reset
-void SuccessLog_AddLine(void *, u16 *, s32);
 void SuccessLog_DrawArrows(void *);
 /* Tells whether the message log is on the screen. */
 s32 SuccessLog_IsOpen(void *arg0) {
@@ -1293,7 +1257,6 @@ extern "C" void SuccessLog_DrawArrows(void *arg0) {
     }
 }
 
-extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 /* Puts the grip of the bar according to the messages seen. */
 extern "C" void SuccessLog_DrawBar(void *arg0) {
     s16 total = ((Log1CEC80 *)arg0)->count;
@@ -1323,7 +1286,6 @@ extern "C" void SuccessLog_DrawBar(void *arg0) {
 
 #pragma cplusplus reset
 
-void SuccessFaces_Reset(u8 *arg0);
 /* Prepares the stage for a scene: takes the characters out and starts fading it in. */
 void SuccessStage_StartEvent(u8 *arg0) {
     arg0[0xF8] = 1;
@@ -1350,7 +1312,6 @@ void SuccessStage_HoldFade(u8 *arg0, u8 arg1) {
     arg0[0xF9] = arg1;
 }
 #pragma cplusplus on
-extern "C" void SuccessFaces_Hide(u8 *arg0, s32 arg1);
 /* Fades the background and the characters in or out. */
 void SuccessStage_UpdateFade(u8 * arg0_) {
     void * arg0 = (void *)arg0_;
@@ -1460,7 +1421,6 @@ s32 SuccessBackground_GetLoaded(void *arg0, u8 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void SuccessBackground_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" u8 SuccessBackground_IsLoading(u8* arg0);
 /* Fades from one background to the other, with the sound of some places. */
 void SuccessBackground_Update(u8 * arg0_) {

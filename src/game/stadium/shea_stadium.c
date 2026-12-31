@@ -3,6 +3,10 @@
 #include "engine/2d/update_task.h"
 #include "game/match/field/ball.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/texture_scroll.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -57,7 +61,6 @@ extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
 extern void PlayCamera_StartHomeRunThirdBase(void *);
 extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -148,7 +151,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -520,11 +522,6 @@ extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
 extern void YankeeStadium_Build(void);
 extern s32 YankeeStadium_Destroy(s32 arg0, int arg1);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
 extern void *fn_1_703FE0(void *arg0, s32 arg1);
 const u8 lbl_1_rodata_45B50[8] = { 0, 3, 0, 0, 0, 0, 0, 0 };

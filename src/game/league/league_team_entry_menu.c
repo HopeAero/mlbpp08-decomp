@@ -7,6 +7,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/league/league_flow.h"
+#include "game/league/league_match_card.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_stats_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/sound/voice_team_menu.h"
 typedef struct S3AEEF4 {
     u8 b00, b01, b02, pad03;
     u16 h04, h06, h08, h0A, h0C, h0E, h10, h12, h14, h16, h18, h1A, h1C, h1E;
@@ -33,7 +41,6 @@ extern void LeagueTeam_SetTeamId(s32, s32);
 extern void LeagueTeam_SetShortName(void *, const u16 *);
 extern void *LeagueTeam_GetOptions(void);
 extern void LeagueTeam_SetCpu(void *, u8);
-extern s32 League_GetDay(void);
 extern s32 League_GetTeamCount(void *);
 typedef struct F3AED8C { u32 pad:18; u32 v:6; u32 rest:8; } F3AED8C;
 extern s32 LeagueTeam_GetBackdropFile(s32);
@@ -46,9 +53,7 @@ typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
 extern void *Picture_AddEmpty(void);
-int League_GetKind(void);
 extern void *memset(void *, int, u32);
-u8 *League_GetState(void *);
 typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 #pragma cplusplus on
 class C3A75 {
@@ -223,11 +228,8 @@ extern s32 LeagueTeam_IsCpu(s32);
 
 #pragma dont_inline reset
 
-extern void LeagueTeamRoster_Create(void *);
 extern void LeagueTeamRoster_Destroy(void *, int);
 extern void LeagueTeamRoster_Fill(void *, s32);
-extern u8 *LeagueTeamRoster_GetPlayers(void *);
-extern s32 LeagueTeamRoster_GetCount(void *);
 
 #pragma use_lmw_stmw on
 
@@ -280,16 +282,6 @@ extern s32 LeagueTeamRoster_GetCount(void *);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void* League_GetMatchIndex(void);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void LeaguePlayoff_GetCurrentMatch(u32 *arg0, void **arg1);
-
-#pragma cplusplus reset
-
 extern void League_LowerConditionCounters(void*);
 
 #pragma dont_inline on
@@ -300,10 +292,6 @@ extern void League_LowerConditionCounters(void*);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" int League_GetKind(void);
-
-#pragma cplusplus reset
 extern u8 *Arrange_GetTeam(u32);
 extern void LeagueTeam_SetupRotation(void *);
 extern void LeagueTeam_SetSlot(void *, s32);
@@ -429,8 +417,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void* League_GetMatchIndex(void);
 
 extern void* memset(void*, int, unsigned long);
 
@@ -902,8 +888,6 @@ extern s32 LeagueTeam_ClearStreak(s32);
 extern void League_StoreMatchRuns(u8 *, u8 *, s32);
 extern void SeasonStats_StoreTeam(void *);
 extern void TeamRecord_StoreMatch(void *, void *, s32);
-extern void League_UpdateTeamBests(void *, void *);
-extern void League_UpdateStandings(void);
 void League_StoreMatchResult(void *a0, void *a1, s32 a2) {
     switch (League_GetKind()) {
     case 0:
@@ -933,7 +917,6 @@ void League_StoreMatchResult(void *a0, void *a1, s32 a2) {
     }
 }
 
-extern void League_StoreMatchScore(void *, void *, s32, s32);
 void League_StoreMatchRuns(u8 *arg0, u8 *arg1, s32 arg2) {
     void *r;
     void *a;
@@ -1366,7 +1349,6 @@ extern u8 *Arrange_GetTeam(u32 arg0);
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

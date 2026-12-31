@@ -1,6 +1,7 @@
 /* Functions from 0x8005F37C to 0x8005F554, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/model/shadow.h"
 
 s32 TextureSource_GetCurrent(void) {
     extern s32 gCurrentTextureSource;
@@ -110,7 +111,6 @@ void *TextureSource_Destroy(void *arg0, s32 arg1) {
 
 
 extern void RefObject_Release(void);
-extern void fn_8000F570(void);
 void *lbl_801689D0[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureSource_QueryType, (void *)TextureSource_Destroy, (void *)TextureSource_Apply, (void *)TextureSource_AfterDraw,
     (void *)TextureSource_GetCount, (void *)TextureSource_GetTexture, (void *)TextureSource_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,

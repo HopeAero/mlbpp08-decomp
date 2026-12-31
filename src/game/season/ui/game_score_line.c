@@ -7,6 +7,13 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_generator.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/season_picture.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -64,7 +71,6 @@ extern void PackedPlayer_SetAptitude(void *, u8, u8); /* set the level at a posi
 extern void PackedPlayer_SetRoleAptitude(void *, u8, u8); /* set a pitcher role's level: 0..2 */
 extern const s32 gMadeUpPositions[10][10]; /* [main position][position] */
 extern const s32 lbl_1_rodata_3DFF8[2];
-extern void TimedValueHolder_Destroy(void *, s32);
 extern u8 lbl_1_data_15498C[12], lbl_1_data_154998[12], lbl_1_data_1549A4[12], lbl_1_data_154980[12], lbl_1_data_1549B0[12];
 extern u8 lbl_1_data_15495C[12], lbl_1_data_154968[12];
 /* Object with 32 numbered child icons on a layout. */
@@ -101,7 +107,6 @@ typedef struct Unk5F3978 {
     u32 unk104_3 : 29;
 } Unk5F3978;
 extern void GameScoreLine_SetInning(void *, s32, s32);
-extern void fn_1_5F605C(void *, s32);
 #pragma cplusplus on
 class Unk5F0FCCDel {
 public:
@@ -118,8 +123,6 @@ public:
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 
-extern void *Picture_AddEmpty(void *);
-extern void *TimedValue_New(void);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class Obj60A7B0 {
@@ -229,8 +232,6 @@ typedef struct {
     u8 x88, x89, x8A;
 } S5ED744;
 extern "C" u8 lbl_1_data_153910[];
-extern "C" void SeasonPictureFrame_Create(void *);
-extern "C" void *TimedValue_New(void);
 static inline void *rst5ED744(V5ED744 *&m, void *q) {
     if (m != 0 && m != q) delete m;
     m = (V5ED744 *)q;
@@ -246,7 +247,6 @@ static inline void fill5ED744(S5ED744 *self) {
         rstW5ED744(self->x68[i], TimedValue_New());
     }
 }
-extern "C" void TimedValueHolder_InitNull(s32 *arg0);
 #pragma inline_depth(8)
 #pragma dont_inline off
 static inline S5ED744 *mk5ED744(void) {
@@ -272,7 +272,6 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void *TimedValue_New(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -478,7 +477,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *ScoreLine_Destroy(u8 *arg0, s32 arg1);
 struct V5F4BC4 { virtual void vf08(int); };
 extern "C" void *lbl_1_data_153EB8[];
 #pragma use_lmw_stmw on
@@ -486,9 +484,7 @@ extern "C" void *lbl_1_data_153EB8[];
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void fn_1_5F6048(void *, int);
 #pragma cplusplus on
-extern "C" void *ScoreLine_Create(void *);
 extern "C" void *GameScoreLine_Create(void *arg0);
 
 #pragma function_align 4
@@ -588,9 +584,7 @@ extern "C" void *GameScoreLine_New(void *arg0) {
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern "C" void *Window_New(void *);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
-extern "C" void ScoreLine_ShowPlainScore(u8 *arg0, int arg1, int arg2);
 struct Place5F4E4C { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct V5F4E4C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 /* pictures and places of the panel */
@@ -616,11 +610,8 @@ typedef struct {
     void *x124;
     void *x128;
 } S5F4E4C;
-extern "C" void ScoreLine_Build(void *);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetColor(void *, int);
 
 static inline void *mkA5F4E4C() {
     void *p = Memory_New(0xE0);
@@ -707,7 +698,6 @@ extern "C" void GameScoreLine_ShowInningSuffix(void *arg0, s32 arg1) {
     Picture_Load(*(void **)((u8 *)arg0 + 0x10C), 0x698, kindPictures_153E78[i]);
 }
 
-extern "C" void ScoreLine_ShowPlainScore(u8 *, int, int);
 extern "C" void fn_1_5F5194(void *arg0, int arg1) {
     (*(VObj5F4DD4 **)((u8 *)arg0 + 0x104))->vf10();
 }
@@ -762,7 +752,6 @@ extern "C" void GameScoreLine_Reset(u8 *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

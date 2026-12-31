@@ -7,6 +7,25 @@
 #include "engine/2d/pane.h"
 #include "pair.h"
 #include "game/match/hud/pause_stats.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_people.h"
+#include "game/life/life_stats_grid.h"
+#include "game/life/life_talk_call.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_table.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/menu/team_player_stats_menu.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/team_player_stats_list.h"
+#include "game/success/success_mates.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/grid_scroll_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 /* Which of the numbers of a player go in the columns. */
 static const u8 pitcherColumns[11] = { 2, 8, 3, 9, 7, 4, 10, 5, 11, 6, 12 };
 static const u8 batterColumns[11] = { 6, 12, 5, 11, 7, 4, 10, 3, 9, 2, 8 };
@@ -14,7 +33,6 @@ typedef struct Unk57E45CEntry { int unk0, unk4; } Unk57E45CEntry;
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 extern "C" {
-extern void *Window_New(void *);
 extern void *SeasonRosterNameRow_New(void *, s32);
 extern void StatsRowList_Destroy(void *, s32);
 }
@@ -30,7 +48,6 @@ extern u8 Rotation_GetTurn(void *);
 extern u16 Rotation_PickFillInStarter(void *);
 u16 Rotation_GetStarterAt(void *arg0, s32 arg1);
 extern void IdList_Create(void *);
-extern void List_AddPlayerId(void *, void *);
 void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_14B900[];
 #pragma cplusplus on
@@ -56,16 +73,10 @@ public:
 #pragma cplusplus reset
 extern void *TeamPitchList_Create(void *);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
-extern void *GridScrollList_GetNode(void *);
 extern unsigned int Node_IsVisible(void *);
 extern void StatsRowList_DrawVisibleRows(void *);
-extern void *ScrollList_BuildVisibleRange(void *);
 extern void ScrollRangeList_Begin(void *, void *);
-extern void ScrollRangeList_End(void *, void *);
-extern s32 ScrollRangeListIter_NotEqual(void *, void *);
-extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
-extern void FormIcon_SetForm(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct Unk57DA70 {
@@ -75,57 +86,26 @@ typedef struct Unk57DA70 {
 /* What energyBonus adds to the condition roll: the first line with a limit that is high enough counts. */
 
 extern s32 PlayerTable_GetMainPosition(u16);
-extern void PlayerTable_SetPitchSpeed(void);
 extern void ScrollListBase_ClearCustomSteps(void);
 extern void ScrollListBase_Init(void);
 extern void ScrollListBase_InitClip(void);
 extern void ScrollListBase_IsActive(void);
 extern void ScrollListBase_SetPosition(void);
 extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_IsCursorActive(void);
 extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
 extern void Season_GetTeamOfPlayer(void);
-extern void TabbedScrollList_GetEvent(void);
-extern void TabbedScrollList_IsBusy(void);
-extern void TabbedScrollList_SetEnabled(void);
-extern void TeamPlayerStatsMenu_IsRosterPlayerRookie(void);
-extern void PlayerTable_SetMainPosition(void);
 extern u8 PlayerTable_GetBattingSide(void *);
-extern void PlayerTable_SetBattingSide(void);
 extern u8 PlayerTable_GetThrowingHand(void *);
-extern void PlayerTable_SetThrowingHand(void);
 extern void PlayerTable_GetTrajectory(void);
-extern void PlayerTable_SetTrajectory(void);
 extern u8 PlayerTable_GetContact(void *);
-extern void PlayerTable_SetContact(void);
 extern u8 PlayerTable_GetPower(void *);
-extern void PlayerTable_SetPower(void);
 extern u8 PlayerTable_GetRunSpeed(void *);
-extern void PlayerTable_SetRunSpeed(void);
 extern u8 PlayerTable_GetArmStrength(void *);
-extern void PlayerTable_SetArmStrength(void);
 extern u8 PlayerTable_GetFielding(void *);
-extern void PlayerTable_SetFielding(void);
 extern u8 PlayerTable_GetErrorResistance(void *);
-extern void PlayerTable_SetErrorResistance(void);
 extern void PlayerTable_GetPitchSpeed(void);
 extern void PlayerTable_GetControl(void);
-extern void PlayerTable_SetControl(void);
 extern u8 PlayerTable_GetStamina(u16);
-extern void PlayerTable_SetStamina(void);
-extern void PlayerTable_GetProYears(void);
-extern void fn_1_434248(void);
-extern void fn_1_5449E4(void);
-extern void GridScrollList_IsSliding(void);
-extern void GridScrollList_ShowHeaderCursor(void);
-extern void GridScrollList_EnterHeader(void);
-extern void GridScrollList_WaitEnterHeader(void);
-extern void GridScrollList_SetPosition(void);
-extern void GridScrollList_SetVisible(void);
 extern void *TeamPitchList_Destroy(void *arg0, s32 arg1);
 #pragma cplusplus on
 struct Page57F618;
@@ -229,7 +209,6 @@ void ConditionMap_Clear(void *);
 s32 ConditionMap_DestroyTree(s32, int);
 void ConditionList_PushBack(int, const Unk57E45CEntry *);
 void *ConditionListNode_Create(void *, const Unk57E45CEntry);
-extern s32 Season_CountTeams();
 extern void Rotation_SetTurn();
 extern void Rotation_Clear();
 extern u8 Roster_GetSlotLevel(void *);
@@ -238,7 +217,6 @@ void PlayerSlotMap_InitTree(void *);
 void PlayerSlotMap_Clear(void *);
 s32 PlayerSlotMap_DestroyTree(s32 arg0, int arg1);
 extern s32 fn_1_873A4();
-extern void *Season_GetMode(void);
 void IdListIter_Set(s32 *arg0, s32 arg1, s32 arg2);
 void *StarterScoreList_Init(void *);
 extern void *lbl_1_data_14B99C[];
@@ -270,7 +248,6 @@ typedef struct Unk581AB0 {
     u32 unk10[4];
     u32 unk20[1];
 } Unk581AB0;
-s32 PlayerValue_GetMax(s32 arg0);
 
 typedef struct D8008_Node {
     u8 pad0[0x8];
@@ -361,8 +338,6 @@ void ConditionMap_CreateSnapshot(void *);
 int ConditionMap_ArePositionsDifferent(void *, void *);
 int ConditionMap_GetEntryAtPosition(int *);
 int *ConditionMap_AdvancePosition(int *);
-extern s32 Random_GetBelow(s32);
-extern s32 Random_GetRange(s32, s32);
 void AbilitySet_SetPosition(int *, int);
 extern void AbilitySet_ClearTree(void *);
 D8008_Node *AbilitySet_FindFirstTreeEntry(D8008_Tree *);
@@ -670,10 +645,8 @@ s32 Player_IsFitToPlay(u16 arg0) {
     return Condition_GetAbsence(r31 + 4) != 2;
 }
 #pragma cplusplus on
-extern "C" void *Season_GetMode(void);
 extern "C" void fn_1_57DFAC(void *arg0, int arg1);
 extern "C" void Condition_SetForm(void *, s32);
-extern "C" s32 Random_GetBelow(s32);
 class C57DE20 { public: virtual void v08(); virtual void v0C(); virtual s32 v10(void *); };
 class D57DE20 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual s32 v24(s32); virtual s32 v28(); };
 #pragma dont_inline on
@@ -1068,10 +1041,6 @@ void ConditionMap_MarkNewTreeEntry(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-extern void ConditionRules_GetFormFall(void);
-extern void ConditionRules_GetFormRise(void);
-extern void fn_1_3B434C(void);
-extern void fn_1_4890B8(void);
 extern int ConditionListNode_GetPrev(int* arg0);
 extern s32 ConditionListNode_GetNext(void *arg0);
 extern void *ConditionListNode_GetValuePtr(void *arg0);
@@ -1410,7 +1379,6 @@ void *TeamPitchList_Create(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 SeasonGradeIcon_ShowPackedValue(...);
-extern "C" s32 PackedPlayer_GetPitchSpeed(...);
 extern "C" s32 Pitch_KmhToMph(...);
 extern "C" s32 NumberText_SetSymbol(...);
 extern "C" s32 PackedPlayer_GetThrowingHand(...);
@@ -1542,11 +1510,9 @@ typedef struct Page57F618 {
     void *frames[11];
 } Page57F618;
 extern "C" {
-void StatsListDisplay_CreatePositionedList(void *);
 void StatsListDisplay_Destroy(void *, s32);
 s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
-void ColumnWidthList_Add(void *, f32 *);
 void SeasonLayout_GetIntegerBounds(Place57F618 *, s32, s32, s32);
 s32 Rect_GetHeight(Place57F618 *);
 s32 Rect_GetWidth(Place57F618 *);
@@ -1556,14 +1522,11 @@ void StatsRowList_BuildColumns(void *, void *);
 void *StatsRowList_GetHeaderStrip(void *, s32);
 void *StatsRowList_GetRowWidget(void *, s32, s32);
 void Window_SetImmediateDraw(void *, s32);
-void Window_FlushBatch(void *);
 void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 void Window_AddText(void *, s32, s32, s32, s32);
-void *Picture_AddEmpty(void *);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *SeasonGradeIcon_New(void *);
 void *FormIcon_New(void *, void *);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void ScrollListBase_ShowPageCounter(void *, s32, void *);
 }
@@ -1866,7 +1829,6 @@ u16 Rotation_GetStarterAt(void *arg0, s32 arg1) {
 typedef struct It580398 { s32 idx; void *list; } It580398;
 typedef struct Ent580398 { u16 id; u16 pad; s32 score; } Ent580398;
 typedef struct List580398 { u8 b[0x220]; } List580398;
-extern s32 Random_GetBelow(s32);
 s32 *StarterScoreIter_Get(void *arg0);
 
 u16 Rotation_PickFillInStarter(void *arg0) {
@@ -2534,7 +2496,6 @@ void PlayerSlotMap_ClearTree(void *arg0) {
     }
 }
 
-int NumberTree_IsLess(void *, void *, void *);
 D8008_Node *PlayerSlotMap_FindTreeEntry(D8008_Tree *tree, void *key) {
     D8008_Node *node = tree->root;
     while (node != 0) {
@@ -3583,37 +3544,30 @@ void fn_1_5837BC(int arg0) { PerformanceScore_CalcPitcher(PerformanceScore_Get()
 extern void PerformanceScore_CalcBatter(void*, int);
 void fn_1_5837F0(int arg0) { PerformanceScore_CalcBatter(PerformanceScore_Get(), arg0); }
 
-extern s32 PlayerWorth_CalcPitching(void *, s32, s32);
 void fn_1_583824(void *arg0) {
     PlayerWorth_CalcPitching(arg0, 0, 1);
 }
 
-extern s32 PlayerWorth_CalcRunning(void *, s32, s32);
 void fn_1_583830(void *arg0) {
     PlayerWorth_CalcRunning(arg0, 0, 1);
 }
 
-extern s32 PlayerWorth_CalcDefense(void *, s32, s32);
 void fn_1_58383C(void *arg0) {
     PlayerWorth_CalcDefense(arg0, 0, 1);
 }
 
-extern s32 PlayerWorth_CalcBatting(void *, s32, s32);
 void fn_1_583848(void *arg0) {
     PlayerWorth_CalcBatting(arg0, 0, 1);
 }
 
-extern s32 PlayerWorth_CalcPitcher(void *, s32, s32);
 void fn_1_583854(void *arg0) {
     PlayerWorth_CalcPitcher(arg0, 0, 1);
 }
 
-extern s32 PlayerWorth_CalcFielder(void *, s32, s32);
 void fn_1_583860(void *arg0) {
     PlayerWorth_CalcFielder(arg0, 0, 1);
 }
 
-extern s32 PlayerWorth_Calc(void *, s32, s32);
 void fn_1_58386C(void *arg0) {
     PlayerWorth_Calc(arg0, 0, 1);
 }

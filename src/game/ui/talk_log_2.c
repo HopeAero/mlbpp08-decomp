@@ -1,8 +1,8 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/ui/talk_log.h"
 
 extern u8 *gAtBat;
-void TalkLogLine_Clear(void *);
 extern u8 *gMatch;
 
 #pragma cplusplus on

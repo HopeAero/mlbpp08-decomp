@@ -2,9 +2,13 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "engine/system/exit.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/save/save_block.h"
+#include "game/save/save_jobs.h"
 
 extern s32 FileData_LoadPalette(s32, s32);
-extern void *ButtonIcon_GetKindData(u32);
 struct L5D0D0_Node;
 #pragma cplusplus on
 class V5FEB0 {
@@ -26,7 +30,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C();
 };
-extern "C" void SaveStep_DeleteNext(void *);
 struct Pad60C3C { s32 unk0; struct Node60C3C *next; s32 unk8; };
 struct Node60C3C : Pad60C3C { virtual ~Node60C3C(); };
 class L624E8_Sub {
@@ -84,7 +87,6 @@ public:
 
 #pragma use_lmw_stmw reset
 
-extern u8 *Arrange_GetEditedSlot(void);
 
 #pragma scheduling on
 
@@ -92,7 +94,6 @@ extern u8 *Arrange_GetEditedSlot(void);
 
 #pragma cplusplus on
 
-extern "C" u8 *Arrange_GetEditedSlot(void);
 
 #pragma cplusplus on
 
@@ -551,7 +552,6 @@ void *SavePort_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void Exit_SetBlocked(s8);
 #pragma cplusplus on
 /* Runs one frame of the way in to the saved game, and stops the console from closing the game while it works. */
 extern "C" void SavePort_Update(L624E8_Obj *arg0) {
@@ -567,7 +567,6 @@ extern "C" void SavePort_Update(L624E8_Obj *arg0) {
 
 #pragma cplusplus on
 extern "C" void HomeMenu_SetBlocked(s8);
-extern "C" void SaveStepsJob_Cancel(void *p);
 /* Drops the job in hand when the way in to the saved game closes. */
 extern "C" void SavePort_Close(L624E8_Obj *arg0) {
     bool ready = false;
@@ -696,8 +695,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual s32 vf20(); virtual u8 *vf24();
 };
 #pragma cplusplus reset
-extern s32 SaveWindow_IsClosed(void *);
-extern void SaveWindow_SetDevice(void *, s32);
 extern void HomeMenu_SetBlocked(s8);
 
 s32 SavePort_StartDeleteJob(void) { return 0; }
@@ -768,10 +765,7 @@ void SavePort_StepFirstJob(Machine_628B4 *, s32);
 void SavePort_StepIdle(L624E8_Obj *, s32);
 void SavePort_StepWork(Machine_628B4 *, s32);
 void SaveStepsJob_Drop(L617C8_Obj *);
-s32 SaveWindow_IsClosed(void *);
-void *WindowCloseJob_Create(void *);
 void SaveBlock_ResetForRetry(V5FEB0 *);
-void Exit_Request(s32);
 void SavePort_StepWait(Machine_628B4 *, s32);
 }
 /* the function of each state, as the compiler lays out a pointer to a member: no offset, not virtual, the function */

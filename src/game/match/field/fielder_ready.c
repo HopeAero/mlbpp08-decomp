@@ -10,6 +10,12 @@
 #include "game/match/field/play_result.h"
 #include "game/match/field/play_scene.h"
 #include "game/match/field/runner.h"
+#include "game/anim/motion.h"
+#include "game/model/model.h"
+#include "game/replay/replay.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/ballpark.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void PlayCamera_RequestShot(void *, s32);
 extern void Fielder_SetHeadTilt(u8, u16);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
@@ -21,7 +27,6 @@ extern u8 Math_GetEighthTo(f32, f32, f32, f32);
 extern u8 Anim_MirrorDir(u8);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
-extern u8 *Ballpark_GetStadium(void *);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern void Fielder_TurnBodyToHead(s32);
@@ -37,7 +42,6 @@ extern void *gCurrentFielder;
 extern u32 Math_GetDirTo(f32, f32, f32, f32);
 extern void Fielder_SetHeadDir(u8, u16);
 extern void Fielder_SetDir(u8, u16);
-extern void CommentaryTask_CallWallJump(void *);
 extern s8 Traits_HasSpiderCatch(void *);
 extern void Fielder_StartJump(void);
 extern s16 Math_WrapWholeDegrees(s16);
@@ -128,7 +132,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-extern void *CommentaryTask_Get(void);
 
 #pragma dont_inline on
 
@@ -162,7 +165,6 @@ extern u8 *gAtBat;
 #pragma dont_inline reset
 
 extern void Fielder_WatchBall(void);
-extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma dont_inline reset
 
@@ -290,7 +292,6 @@ static inline s32 checkCurrentSide(void) {
 
 #pragma opt_propagation reset
 
-extern void Replay_SetReason(void *, s32);
 
 #pragma ppc_iro_level 0
 
@@ -484,7 +485,6 @@ void Fielder_UpdateJumpLanding(void);
 extern void *gReplay;
 
 /* declarations for the block moved up for the split at CpuField_Reset: */
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 static inline u8 Chk361488(void) {
     u32 bits;
@@ -708,7 +708,6 @@ static inline f32 throwTo361E80(u16 *angle, u8 *p, f32 *at) {
 /* TO REVIEW: the volatile below only forces the second read of 0x3205; the original way to write it is not known. */
 
 extern s32 Traits_HasGoldGlover(void *);
-extern int Match_IsSuccessMode();
 
 /* the game is set to play the fielding with a pad, and nothing is being replayed */
 static inline s32 byHand36231C(void) {
@@ -801,9 +800,6 @@ extern void Fielder_ClimbDownWall(void);
 extern u8 Fielder_DropOffWall(void);
 extern void Fielder_AimAwayFromHome(s32);
 extern u8 Fielder_CanReachInWallLeap(s32);
-extern int Fielder_IsJumpingDownWall();
-extern int Fielder_IsJumpingDownWithoutBall();
-extern int Fielder_IsInWallCrash();
 
 /* the fielder slows down a little; 0 when he has stopped */
 static inline s32 brake36304C(void) {
@@ -1080,7 +1076,6 @@ s32 Fielder_IsOnWall(s32 arg0) {
     return ret;
 }
 extern u8 Math_GetEighthDown(u16);
-extern int Fielder_IsBackTurnedAtWall();
 typedef struct Play363964 {
     u8 pad0[0x2B0];
     u8 man[24][0x150];
@@ -1430,7 +1425,6 @@ void Fielder_StartRunToBase(s32 arg0) {
     Fielder_StartRunToBaseMotion(M2C_FIELD(gField, u8 *, 0x31FC));
 }
 #pragma dont_inline reset
-extern int Fielder_IsInStandMotion();
 extern void Fielder_TurnAround(s32);
 extern u8 Fielder_FindLowBallFrame(s32, f32);
 
@@ -1484,8 +1478,6 @@ void Fielder_GetReadyForGrounder(void) {
         }
     }
 }
-extern int Pitcher_IsDucking();
-extern int Fielder_IsWatchingHit();
 extern u8 Fielder_IsUnderFly(s32);
 extern void Fielder_LowerHead(void);
 extern void Fielder_CampUnderFly(void);
@@ -1875,7 +1867,6 @@ extern u8 Fielder_IsHighThrowClose(s32);
 extern u8 Fielder_CheckThrowArrival(s32);
 extern f32 Math_GetDistanceSquared(f32, f32, f32, f32);
 extern s8 Bases_FindRunnerGoingTo(u8);
-extern void CommentaryTask_CallThrowingError(void *);
 
 /* the fielder waits at a base for the throw */
 void Fielder_WaitForThrow(void) {
@@ -2006,8 +1997,6 @@ void Fielder_SlideAfterJump(void) {
         }
     }
 }
-extern int Fielder_IsRisingAfterBigLeap();
-extern int Fielder_IsInBigLeap();
 extern void Fielder_DriftWithStick(s32);
 
 /* one of the four slides and dives to a side */
@@ -2189,9 +2178,6 @@ static inline s32 Mv366B90(void) {
 }
 /* A fielder comes down from the wall. */
 void Fielder_ClimbDownWall(void) {
-    extern int Fielder_IsJumpingDownWithoutBall();
-    extern int Fielder_IsInWallCrash();
-    extern int Fielder_IsJumpingDownWall();
     if (Fielder_IsJumpingDownWithoutBall(((u8 *)gField)[0x31FC]) != 0 &&
         *(f32 *)((u8 *)gCurrentFielder + 0x8C) < 10.0f) return;
     if (Mv366B90() != 0) return;
@@ -2206,8 +2192,6 @@ void Fielder_ClimbDownWall(void) {
     *(f32 *)((u8 *)gCurrentFielder + 0x13C) = 0.0f;
     Fielder_EndCatchMotion();
 }
-extern void CommentaryTask_CallQuickFlyWait(void *);
-extern void CommentaryTask_CallFlyWait(void *);
 
 /* a fielder waits under a fly ball: the cameras and voices are told once */
 void Fielder_CampUnderFly(void) {

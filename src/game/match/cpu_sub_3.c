@@ -5,6 +5,10 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -24,7 +28,6 @@ struct VObj23C5E0 {
 #pragma cplusplus reset
 extern void *lbl_1_bss_E970[12];
 
-extern s32 Text_GetLength();
 extern void LogoText_PlaceLetters();
 extern void *memset(void *, int, u32);
 extern const u16 lbl_1_rodata_14CF4;
@@ -84,13 +87,11 @@ typedef struct LabelSprite {
 extern const s32 lbl_1_rodata_1FF50[12];
 /* Loads one of the 12 palettes the label sprites share. */
 static inline void loadLabelPalette(s32 index) {
-    extern void *FileData_LoadPalette(s32, s32);
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
     lbl_1_bss_E970[index] = FileData_LoadPalette(0x21A, id);
 }
-extern void TextBase_Destroy(void *, s32);
 extern void *lbl_1_data_61848[];
 extern void *lbl_1_data_617E0[];
 
@@ -209,7 +210,6 @@ extern void *lbl_1_data_617E0[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern s32 Match_IsSeasonMode();
 
 #pragma dont_inline on
 
@@ -221,9 +221,6 @@ extern s32 Match_IsSeasonMode();
 extern void *LogoText_Destroy(void *arg0, s32 arg1);
 extern s32 LogoText_Init(void *arg0, s32 arg1, s16 arg2);
 extern s32 LogoText_SetText(void *arg0, u16 *arg1);
-extern void Screen_AttachNodeAt(void);
-extern void Text_Draw(void);
-extern void fn_1_1B7688(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -427,7 +424,6 @@ s32 fn_1_23C44C(void *arg0, void *arg1) {
     return TeamLogo_ShowArrangeTeam(M2C_FIELD(arg0, void **, 0xE4), arg1);
 }
 
-extern s32 Match_IsSeasonMode(void);
 
 #pragma cplusplus on
 /* Puts a team in a cell with the colour of its league. */
@@ -560,8 +556,6 @@ void *LogoText_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 #pragma dont_inline off
 /* Makes room for the letters of a written logo and loads its picture and its twelve palettes. */
 s32 LogoText_Init(void *arg0, s32 arg1, s16 arg2) {
@@ -623,7 +617,6 @@ s32 LogoText_Init(void *arg0, s32 arg1, s16 arg2) {
     return 1;
 }
 #pragma dont_inline reset
-extern s32 Text_GetLength(void *, u16 *);
 extern void LogoText_PlaceLetters(void *, u16 *, s32);
 #pragma opt_propagation off
 /* Writes a text with the letters of a written logo. */

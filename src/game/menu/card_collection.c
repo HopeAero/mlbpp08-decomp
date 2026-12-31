@@ -4,6 +4,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/card_team_menu.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -36,9 +38,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-extern int Team_IsClub(int);
-extern u32 CardCollection_GetTeamPlayers(u32);
-extern s32 CardCollection_GetTeamSize(s32);
 typedef struct T4E94E0 { u32 a[30]; } T4E94E0;
 extern const T4E94E0 gCardTeamFiles;
 extern void *PlayerTable_GetById(u16);

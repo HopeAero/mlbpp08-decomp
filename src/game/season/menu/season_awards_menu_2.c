@@ -7,12 +7,23 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/menu/season_awards_menu.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 struct Ptmf444AF4 {
@@ -24,8 +35,6 @@ extern "C" void Screen_Update(void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 
-extern void *Scene_GetManager(void);
-extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
@@ -48,7 +57,6 @@ struct Obj56562C {
 extern void *Screen_GetLayer();
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_E4D1C(void *);
 extern void fn_1_14348(void *);
 void SeasonAwardsMenu_HandlePageInput(void *);
 void SeasonAwardsMenu_InstallStepMethod(void *, void *);
@@ -61,8 +69,6 @@ typedef struct Unk55CDA8 {
 } Unk55CDA8;
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -72,7 +78,6 @@ extern void *memset(void *, int, unsigned long);
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #pragma cplusplus reset
 
-extern void SeasonScreen_Destroy(void *, int);
 
 #pragma cplusplus on
 
@@ -116,27 +121,12 @@ struct Screen55D {
 #pragma cplusplus reset
 const s32 files55D[2] = { 0xBDE, 0 };
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -148,12 +138,7 @@ extern void SeasonAwardsMenu_RequestFiles(void *arg0);
 extern void SeasonAwardsMenu_StartEnter(void *arg0);
 extern void SeasonAwardsMenu_StartLeave(void *arg0);
 extern void SeasonAwardsMenu_Update(struct Ptmf444AF4 *arg0);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -164,15 +149,7 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
 extern void SeasonAwardsMenu_Init(struct Obj56562C *arg0);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 static s32 titleTex55D = 0x400D3838;
 static s32 subtitleTex55D = 0x400D37CC;
 static s32 helpTex55D = 0x400D38A4;
@@ -429,9 +406,6 @@ extern "C" void SeasonAwardsMenu_UpdatePageFade(Screen55D *self) {
 extern "C" void ScrollPageCounter_SetCurrent(void *, s32);
 extern "C" void Awards_GetWinner(Player55D *, s32, s32);
 extern "C" void PlayerNameCard_ShowRecord(void *, void *);
-extern "C" Player55D *AllStar_GetMvp(void);
-extern "C" Player55D *Postseason_GetMvp(void);
-extern "C" void *SeasonAwardsMenu_CopyAwardDisplayRecord(u8 *, u8 *);
 /* shows the parts of a page and fades them in or out */
 extern "C" void SeasonAwardsMenu_DrawAwardPage(Screen55D *self, s32 page, f32 alpha) {
     s32 tab;
@@ -549,7 +523,6 @@ extern "C" void SeasonAwardsMenu_DrawAwardPage(Screen55D *self, s32 page, f32 al
 #pragma use_lmw_stmw reset
 
 void *AwardEntry_CopyTeamEntry(void *, void *);
-void *SeasonAwardsMenu_CopyAwardDisplayRecord(u8 *dst, u8 *src);
 /* Copies the award winner’s display details. */
 void *SeasonAwardsMenu_CopyAwardDisplayRecord(u8 *dst, u8 *src) {
     AwardEntry_CopyTeamEntry(dst, src);
@@ -586,16 +559,12 @@ void *SeasonPlayerRecord_Copy(void *__restrict arg0, void *__restrict arg1) {
 }
 #pragma cplusplus on
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void *SeasonHelpArrows_New(void *);
-extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
 extern "C" void *ScrollPageCounter_New(void *);
 extern "C" void ScrollPageCounter_SetPositions(void *, s32, s32 *);
 extern "C" void ScrollPageCounter_SetTotal(void *, s32);
 extern "C" void *Window_New(void *);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
-extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void Vec_Scale(void *, void *, f32);

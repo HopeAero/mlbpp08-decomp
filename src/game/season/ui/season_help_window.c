@@ -7,6 +7,12 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/text_window.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -21,7 +27,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern unsigned int Node_IsVisible(void *);
 #pragma cplusplus on
 struct Unk5C2F8C;
@@ -72,7 +77,6 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 extern void **LifeHelpTextWindow_Create(void **);
 extern void *ListCursorHolder_Access_5C1204(void *);
-extern s32 ListCursor_GetIndex(void *);
 extern void HelpText_GetTitle(void *, s32);
 extern void SeasonHelpWindow_Build(void *, void *);
 s32 SeasonHelpWindow_GetPage(char *arg0);
@@ -91,7 +95,6 @@ extern void PictureHolder_Init(void *, s32);
 extern void PictureHolder_Destroy(void *, s32);
 extern void fn_1_D881C(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
 
 void WindowHolder_Init(void *, int);
 #pragma cplusplus on
@@ -328,7 +331,7 @@ int NodeHolder_Get(int *);
 void Window_AddText(void *, s32, s32, s32, s32);
 void *fn_1_D88E0(void *);
 void *ButtonBarHolder_Access(void *);
-void Node_AddChild(); void SeasonMessage_Add(); void NodeHolder_Set(); void TextWindow_SetCursorEnabled(); void TextWindow_SetPos(); void TextWindow_SetClipping(); void TextWindow_SetLineHeight(); void TextWindow_SetWaitMarkEnabled(); void TextWindow_SetBaseColor(); void WindowHolder_Get(); void PictureHolder_Set(); void ScrollPageCounter_New(); void ScrollPageCounter_SetAlign(); void ScrollPageCounter_SetPositions(); void ScrollPageCounter_SetColor(); void ButtonBar_New(); void ButtonBar_SetPos(); void ListCursor_SetHorizontalMode(); void ListCursor_Create(); void fn_1_D890C();
+  void NodeHolder_Set();     void TextWindow_SetWaitMarkEnabled();  void WindowHolder_Get(); void PictureHolder_Set(); void ScrollPageCounter_New(); void ScrollPageCounter_SetAlign(); void ScrollPageCounter_SetPositions(); void ScrollPageCounter_SetColor(); void ButtonBar_New(); void ButtonBar_SetPos();   void fn_1_D890C();
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
 void ButtonBarHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 void ListCursorHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
@@ -391,7 +394,6 @@ extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_MoveLeft(void *);
 extern void ListCursor_MoveRight(void *);
-extern s32 ListCursor_GetPreviousIndex(void *);
 void SeasonHelpWindow_Update(u8 *arg0) {
     s32 n;
     s32 m;
@@ -450,7 +452,6 @@ extern void ButtonBar_AddLabel(void *, s32, s32, s32);
 extern void ButtonBar_Finish(void *);
 extern void SeasonHelpWindow_ShowPage(void *, s32);
 extern void ScrollPageCounter_SetTotal(void *, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
 void fn_1_5C0B60(void) {
 }
 

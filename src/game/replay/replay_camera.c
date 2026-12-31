@@ -3,6 +3,9 @@
 #include "engine/memory.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/hud/cut_in.h"
+#include "game/replay/replay.h"
+#include "game/stadium/ballpark.h"
+#include "game/stadium/stadium.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -83,8 +86,6 @@ struct Vec4A16 {
 #pragma cplusplus reset
 extern void *gStadium;
 
-extern void *Ballpark_GetStadium(void);
-extern void Stadium_SetHomeRunShow(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -303,7 +304,6 @@ extern "C" void ReplayCamera_Update(Obj52B510 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void *gCutIn;
-extern "C" void Ballpark_SetCrowdMood(void *, s32);
 extern "C" void Replay_RestoreCamera(void *, void *);
 extern "C" void ReplayCamera_FollowRecorded(void *arg0, void *arg1) {
     u8 *p;
@@ -479,7 +479,6 @@ extern "C" void ReplayCamera_RunShots(ReplayCamera_52B240 *self, ReplayKey_52B61
 #pragma cplusplus reset
 
 extern "C" void Camera_SetFov(void *, f32);
-extern "C" void Replay_StartClosing(u8 *, u8);
 extern "C" void ReplayCamera_WaitCutIn(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0x60);
     f32 f = M2C_FIELD(p, f32 *, 0x1D8);

@@ -5,15 +5,21 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/strength_chart.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_club_offer_row.h"
+#include "game/life/life_talk_match.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/ui/panel.h"
 
 extern void *lbl_1_data_13AEF8[];
 extern void *TimedTalkPanel_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void PictureHolder_InitNull(void);
 extern void PictureHolder_Destroy(void);
 void *LifeUsedItemsPanel_Create(void *, int, int);
 extern void TalkPanel_Create(void*);
-extern void *Screen_CreatePanel(void *, s32);
 extern void TalkPanel_Build(void *);
 extern void *TalkPanel_GetContent(void *);
 extern int TalkPanel_GetKind(void *);
@@ -28,7 +34,6 @@ extern void LifeDayPlanHolder_Destroy(void *, int);
 void *LifeTourPanel_Create(void *, int, int);
 extern void TalkPanel_Destroy(void *, int);
 extern void LifeItemList_Clear(void *);
-extern void Math_GetAbsoluteFloat(f32);
 
 extern void InsertPanel_LoadFiles(void *, void *);
 s32 *LifeItemList_FindEntry(void *, u32);
@@ -123,7 +128,6 @@ extern "C" {
 void TimedTalkPanel_Build(void);
 void LifeItemList_Create(List47BCD8 *);
 void LifeItemList_Destroy(List47BCD8 *, s32);
-s32 fn_1_469FD0(List47BCD8 *);
 s32 *LifeItemList_GetSlot(void *, u32);
 void LifeItemList_Add(void *);
 void LifeItemList_Empty(void *);
@@ -354,16 +358,6 @@ void *LifeTourPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void LifeTourPanel_Build(void);
-extern void LifeTourPanel_RequestFiles(void);
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_Update(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
-extern void fn_1_5E2AC4(void);
 extern void TalkPanel_StepEnter(void);
 extern void TalkPanel_UpdateOpen(void);
 extern void TalkPanel_StepLeave(void);

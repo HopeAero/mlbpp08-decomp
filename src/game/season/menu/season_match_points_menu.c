@@ -6,6 +6,16 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/season_roster_move_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/ui/match_bonus_list.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -90,14 +100,11 @@ extern void Screen_AddTitleAt(void *, f32, f32, int, int);
 
 extern s32 SeasonSceneAudio_TryPlayHomeMusic(void *);
 extern void SeasonScreen_UpdateSceneAudio(void *);
-extern void SeasonTabbedReportMenu_Refresh(void *);
 extern void MatchBonusList_StartBars(void *);
 extern void fn_1_6A3858(void *);
 extern s32 MatchBonusList_AreBarsDone(void *);
 extern void MatchBonusList_FinishBars(void *);
 extern void MatchBonusList_ShowLevelChanges(void *);
-extern void TabbedScrollList_SetHeaderActive(void *, s32);
-extern void MatchBonusList_StartEffects(void *);
 extern void *PointsTotalHolder_Access(void *);
 extern void MatchBonusTotal_StartCount(void);
 typedef struct { s32 a, b, c; } Unk15A3A4;
@@ -113,7 +120,6 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
-void *TalkLog_Get(void);
 extern void TalkLog_SetEnabled(void *, s32);
 extern void Screen_SetState(void *, int);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
@@ -126,8 +132,6 @@ typedef struct AbilityReview {
     s32 highStat;
     s32 highRank;
 } AbilityReview;
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
 
 void fn_1_14348(void *);
 void fn_1_17308(void *);
@@ -147,7 +151,6 @@ int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 
@@ -288,11 +291,9 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern s32 Screen_IsLeaveOver(void *);
 
 #pragma cplusplus reset
 
-extern void *SeasonGrowthMenu_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
@@ -419,9 +420,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -695,7 +693,6 @@ static inline bool is65D0CC(u8 x) { if (x == 2) { return true; } else { return f
 
 #pragma dont_inline on
 
-extern void *SeasonTabbedReportMenu_Create(void *);
 
 #pragma dont_inline on
 
@@ -747,7 +744,6 @@ void SeasonMatchPointsMenu_Release(void *arg0) {
 
 extern void *MatchBonusTotal_New(void);
 extern void PointsTotalHolder_Set(void *, void *);
-extern void SeasonTabbedReportMenu_Build(void *);
 void SeasonMatchPointsMenu_RequestFiles(void *arg0) {
     SeasonTabbedReportMenu_RequestFiles(arg0);
 }
@@ -778,7 +774,6 @@ void SeasonMatchPointsMenu_UpdateSceneAudio(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SeasonTabbedReportMenu_Update(void *);
 extern "C" void SeasonMatchPointsMenu_Update(Unk6534D0 *arg0) {
     SeasonTabbedReportMenu_Update(arg0);
     (arg0->*(arg0->cb))();
@@ -817,18 +812,15 @@ void SeasonMatchPointsMenu_HandleHeaderButtons(u8 *arg0) {
 extern void SeasonMatchPointsMenu_AddLevelRows(void *);
 extern void SeasonMatchPointsMenu_AddEventRows(void *);
 extern void MatchBonusTotal_SetAmount(void *, s32);
-extern int TabbedScrollList_IsHeaderActive(void *);
 void SeasonMatchPointsMenu_FillMatchBonusRows(u8 *arg0) {
     SeasonMatchPointsMenu_AddLevelRows(arg0);
     SeasonMatchPointsMenu_AddEventRows(arg0);
     MatchBonusTotal_SetAmount(PointsTotalHolder_Access(arg0 + 0x2BAC), *(s32 *)(arg0 + 0x2BB0));
 }
 struct P65F0EC { u8 b0; u8 pad[3]; s32 x4; s32 x8; s32 xC; s32 x10; s32 x14; s32 x18; };
-extern void *SeasonTabbedReportMenu_GetNextRowLayer(u8 *);
 extern void *MatchBonusRow_New(void *, int);
 extern void MatchBonusRow_SetText(void *, void *);
 extern void MatchBonusRow_SetAmount(void *, int);
-extern void MatchBonusList_AddRow(void *, void *);
 void SeasonMatchPointsMenu_AddLevelRows(void *self) {
     char buf[200];
     void *mgr;
@@ -881,7 +873,6 @@ void SeasonMatchPointsMenu_AddEventRows(void *arg0) {
     extern void SeasonMatchBonusManager_CopyEventBonusText(void *, int, void *, int);
     extern void MatchBonusRow_SetText(void *, void *);
     extern void MatchBonusRow_SetAmount(void *, int);
-    extern void MatchBonusList_AddRow(void *, void *);
     u8 *base = arg0;
     void *team;
     int i;
@@ -936,25 +927,11 @@ extern "C" void PointsTotalHolder_Set(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_IsEnterOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -962,8 +939,6 @@ extern void SeasonScreen_FinishPictureBuild(void);
 extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
 extern void SeasonScreen_UpdateLeave(void);
-extern void SeasonTabbedReportMenu_AddReportEntranceSlide(void);
-extern void SeasonTabbedReportMenu_AddReportExitSlide(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -972,13 +947,7 @@ extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
 extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_40370[2] = { 100, 100 };
 void *lbl_1_data_15A398[3] = { 0, (void *)0xffffffff, (void *)SeasonMatchPointsMenu_StepShowRows };
 void *lbl_1_data_15A3A4[3] = { 0, (void *)0xffffffff, (void *)fn_1_65EFE8 };

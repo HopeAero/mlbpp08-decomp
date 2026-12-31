@@ -7,6 +7,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/game_root.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/system/mode_checks_and_memory.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -59,7 +63,6 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *);
 extern "C" void *CutIn_Create(CutIn_A1BA4 *, s32);
 extern "C" void CutIn_Play(CutIn_A1BA4 *);
 #pragma cplusplus reset
-extern s32 Match_IsPracticeMode(void);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -532,20 +535,10 @@ struct Screen_A1BA4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18();
 };
 extern "C" {
-void RenderState_SetBlendMode(void *, s32);
-void RenderState_SetBlend(void *, s32);
-void RenderState_SetLighting(void *, s32);
-void RenderState_SetDepthTest(void *, s32);
-void RenderState_SetDepthCompare(void *, s32);
-void RenderState_SetDepthWrite(void *, s32);
-void *RenderState_Create(void);
 void Camera_SetFov(void *, f32);
-s32 Practice_IsBatting(void);
 void Camera_SetChanged(void *, s32);
 void Camera_SetClearsDepth(void *, s32);
-void *Scene_Init(void *);
 s32 *FileData_GetAddress(s32, s32);
-void *Camera_Create(void *);
 void Camera_SetLookAt(void *, Point_A1BA4 *, Point_A1BA4 *, Point_A1BA4 *);
 void ModelNode_SetRenderState(void *, void *);
 void CutIn_UnpackCurves(CutIn_A1BA4 *);

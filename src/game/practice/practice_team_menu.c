@@ -7,6 +7,14 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/team_strength_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_grid.h"
+#include "game/menu/team_setup_scene.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -36,17 +44,12 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
 extern "C" int Screen_SetState(void *, s32);
-extern "C" void MenuScreen_Init(void *);
 #pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void MenuScreen_Build(void *);
-extern void *Scene_GetManager(void);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
 #pragma cplusplus on
 extern "C" {
 }
@@ -58,7 +61,6 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void fn_1_E4D1C(void *);
 typedef struct Bits297E7C {
     u32 a : 3;
     u32 pad1 : 6;
@@ -70,11 +72,8 @@ typedef struct Bits297E7C {
     u32 e : 2;
     u32 pad4 : 3;
 } Bits297E7C;
-extern void MenuScreen_Destroy(void *, int);
-extern void Screen_AddHelpItem(void *, s32);
 
 extern void *lbl_1_data_6F168[];
-extern void MenuScreen_Create(void *);
 extern void *PracticeTeamMenu_Create(void *);
 
 typedef struct Unk28FA58Elem {
@@ -255,7 +254,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Scene_SetFiles(void *, void *, s32);
 
 void Screen_UpdateLeave(void);
 u8 *Match_GetPracticeSettings(void);
@@ -266,10 +264,8 @@ Bits297E7C *Match_GetRules(void);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" s32 Match_GetTeam(s32);
-extern "C" s32 Team_IsArrange(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 
 #pragma cplusplus reset
@@ -373,9 +369,6 @@ void PracticeTeamMenu_LoadFiles(void *arg0) {
 }
 
 void PracticeTeamMenu_Build(void *arg0) {
-    s32 fn_1_DA32C(void *);
-    void Scene_ShowBackground(void *);
-    extern void MenuScreen_Build(void *);
     void PracticeTeamMenu_BuildParts(void *);
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
@@ -386,14 +379,7 @@ void PracticeTeamMenu_Build(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-s32 TeamGrid_IsScrolling(void *);
-void TeamGrid_MoveRight(void *);
-void TeamGrid_MoveLeft(void *);
-void TeamGrid_MoveUp(void *);
-void TeamGrid_MoveDown(void *);
-s32 TeamGrid_GetTeam(void *, s32);
 void TeamGrid_SetCursorTag(void *, s32, s32);
-void TeamGrid_SetCursorInUse(void *, s32);
 u8 *Arrange_GetSlot(s32);
 void TeamWordmark_ShowArrangeTeam(void *, void *, s32, s32);
 void TeamWordmark_SetTeam(void *, s32);
@@ -407,7 +393,6 @@ void Match_SetNight(s32);
 void Match_SetFirstTeamHome(s32);
 void Match_SetUniformKind(s32, s32);
 s32 Match_GetUniformKind(s32);
-void Match_BuildArrangeTeam(s32, s32, s32);
 void Lineup_InitRequest(void *);
 void fn_1_3FE010(s32, u8, void *);
 s32 Lineup_GetMinorPitcherCount(u8);
@@ -642,10 +627,7 @@ extern "C" {
 void *TeamWordmark_CreateIn(void *, s32, s32);
 void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void fn_1_3EAEC(void *, s32);
-void TeamGrid_SetPos(void *, f32, f32);
 void TeamGrid_RefreshArrangeTeams(void *);
-void Screen_AddPicture(void *, s32, s32, s32);
-void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
 }
 typedef struct Layers_2A9B54 { s32 of[2]; } Layers_2A9B54;
 /* makes the parts of the team choice: one or two logos, the grid of teams and the frames */
@@ -698,29 +680,12 @@ extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
 void PracticeTeamMenu_Refresh(void) {}
 void PracticeTeamMenu_StartLeave(void) {}
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -735,12 +700,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_6F168[56] = {
     0, 0, (void *)PracticeTeamMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)PracticeTeamMenu_Release, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PracticeTeamMenu_LoadFiles,

@@ -6,19 +6,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/life/life_player.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/ui/talk_panel.h"
 
 extern void *lbl_1_data_13B018[24];
 extern void TalkPanel_Create(void*);
-extern void TalkPanel_Build(void *);
-extern void *TalkPanel_GetContent(void *);
 extern int TalkPanel_GetKind(void *);
-extern void TalkPanel_Destroy(void *, int);
 
 typedef struct Unk16_47C82C { s32 a; s32 b; s32 c; s32 d; } Unk16_47C82C;
 extern Unk16_47C82C lbl_1_rodata_2C0F8;
 extern void InsertPanel_LoadFiles(void *, void *);
 
-extern void *Life_GetPlayerRecord(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -146,22 +147,8 @@ void LifeBlankPanel_RequestFiles(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void InsertPanel_Update(void);
-extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void InsertPanel_IsStepDone(void);
-extern "C" void TalkPanel_HasMorePages(void);
-extern "C" void TalkPanel_StartEnter(void);
-extern "C" void TalkPanel_StartLeave(void);
 extern "C" void TalkPanel_TurnPage(void);
-extern "C" void InsertPanel_FreeFiles(void);
-extern "C" void fn_1_5E2AC4(void);
-extern "C" void TalkPanel_NeedsAccept(void);
-extern "C" void fn_1_457928(void);
-extern "C" void InsertPanel_StepNone(void);
 extern "C" void TalkPanel_StepEnter(void);
-extern "C" void TalkPanel_UpdateOpen(void);
-extern "C" void InsertPanel_StepDone(void);
-extern "C" void TalkPanel_StepLeave(void);
 void *lbl_1_data_13B018[24] = {
     0, 0, (void *)LifeBlankPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update,
     (void *)UpdateTask_End_4B1C, (void *)LifeBlankPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter,

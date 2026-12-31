@@ -6,6 +6,11 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/season_setup_and_calendar.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -36,8 +41,6 @@ struct Obj5EF520 {
 #pragma cplusplus reset
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void *lbl_1_data_1539C0[];
-extern void PlayerRowHolder_InitNull(void);
-extern void PlayerRowHolder_Destroy(void);
 extern void *EventPanel_Destroy(void *, int);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -71,8 +74,6 @@ struct VObj5EF468 {
 #pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-extern void PlayerRowHolder_InitNull();
-extern void PlayerRowHolder_Destroy();
 extern void EventPanel_LoadFiles(void *, void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -157,7 +158,6 @@ void PlayerRowHolder_Set(void *, void *);
 void *PlayerRowHolder_Get(void *);
 u8 *MessageQueue_GetDetails(void *);
 u32 SeasonMessageExtraList_GetCount(void *);
-void *SeasonMessage_GetQueue();
 void Math_ClearVec4(void *);
 void Window_AddText(void *, u32, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -213,7 +213,6 @@ void RetiredPlayersPanel_RequestFiles(void *arg0) {
 }
 const s32 lbl_1_rodata_3DD98[2] = { 0xDAA, 0 };
 
-extern void *SeasonMessage_GetQueue();
 extern u8 *MessageQueue_GetDetails(void *);
 extern void *PlayerRowHolder_Get(void *);
 extern u32 SeasonMessageExtraList_GetCount(void *);
@@ -302,13 +301,6 @@ void EventPanel_LoadFiles(void *arg0, void *arg1);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_Update(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
 void *lbl_1_data_1539C0[24] = {
     0, 0, (void *)RetiredPlayersPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)RetiredPlayersPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

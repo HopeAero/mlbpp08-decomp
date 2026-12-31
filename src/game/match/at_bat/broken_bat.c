@@ -5,6 +5,11 @@
 #include "game/match/at_bat/broken_bat.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/play_calls.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/model/model.h"
+#include "game/roster/packed_player.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -101,7 +106,6 @@ extern const f32 lbl_1_rodata_28DDC[];
 static inline u8 conv_28DD8(u32 x) {
     return ((s32)((lbl_1_rodata_28DD8[0] + (f32)x) / lbl_1_rodata_28DDC[0])) & 7;
 }
-extern void Player_PickPositionByRank(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 extern u8 *gField;
 extern u8 *gMatch;
 
@@ -408,7 +412,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 #pragma use_lmw_stmw on
 
@@ -484,7 +487,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma dont_inline on
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -776,7 +778,6 @@ extern float gArmThrowPace[16];
 
 #pragma opt_common_subs reset
 
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 #pragma dont_inline off
 inline u32 fn_1_3D5A34_GetSlotId(u8 slot) {
@@ -1037,7 +1038,6 @@ void fn_1_3FB5D0(u8 *arg0, u8 *arg1) {
     arg0[0xBD] = arg1[8];
 }
 extern u8 *gMatch;
-s32 Rand_Range(s32);
 #define G (gAtBat + 0x30000)
 #define C gField
 #define F(o) (*(f32 *)(C + (o)))

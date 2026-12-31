@@ -7,10 +7,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/score_card.h"
+#include "engine/file/file_data.h"
+#include "engine/scene/node3d.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/scene.h"
 extern void ScoreCard_SetOldScore(void *, u16, u16);
 extern void ScoreCard_SetNewScore(void *, u16, u16);
 extern void Node3D_SetUniformScale(void *, f32);
-extern f32 Angle_WrapOnce(f32);
 extern void Node3D_SetRotationZ(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -39,8 +42,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *FileData_LoadTexture(s32, u32);
-extern void *FileData_LoadPalette(s32, u32);
 extern s32 lbl_1_bss_12068;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -104,12 +105,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *FileData_LoadTexture(s32, u32);
-extern "C" void *FileData_LoadPalette(s32, u32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma dont_inline on
 
 #pragma cplusplus reset
@@ -159,13 +154,9 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-int Node3D_Init();
-void Node3D_Destroy();
-
 /* Prepares the empty card of the score. */
 void *ScoreCard_Create(void *p) {
     void *Camera_Create(void *);
-    void *Scene_Init(void *);
     extern void *lbl_1_data_9580[];
     s32 i;
     s32 j;
@@ -336,7 +327,6 @@ extern "C" void ScoreCard_FreeParts(void *card) {
 #pragma use_lmw_stmw reset
 
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
 /* Destroys the card of the score. */
 void *ScoreCard_Destroy(u8 *self, s32 deleting) {
     if (self != 0) {
@@ -780,7 +770,6 @@ void ScoreCard_BuildEffects(void *card) {
     extern void TexQuad_SetUV(void *, f32, f32, f32, f32);
     extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
     extern void *TexQuad_GetRenderState(void *);
-    extern f32 Angle_WrapOnce(f32);
     Card8F80C *self = card;
     Color8F80C cornerD, d, cornerC, c, cornerB, b, cornerA, a;
     s32 i;
@@ -1246,7 +1235,6 @@ void ScoreCard_BuildLogos(void *card) {
     extern void TexQuad_SetUV(void *, f32, f32, f32, f32);
     extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
     extern void *TexQuad_GetRenderState(void *);
-    extern f32 Angle_WrapOnce(f32);
     extern s32 Team_IsArrange(u8);
     extern s32 Arrange_BuildMatchTeam(u8 *);
     extern void *TeamWordmark_CreateIn(void *, s32, s32);

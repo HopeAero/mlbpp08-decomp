@@ -4,6 +4,17 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/season/ui/weekly_award_row.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 class Vt570318 {
 public:
@@ -11,7 +22,6 @@ public:
 };
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 struct Obj57068C {
@@ -27,10 +37,7 @@ static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
 
-extern void *Scene_GetManager(void);
-extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
-extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
 struct Obj56562C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -48,16 +55,9 @@ struct Obj56562C {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void *Screen_GetLayer();
-extern void fn_1_230DD0(void *);
-extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_E4D1C(void *);
-extern void fn_1_14348(void *);
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -72,8 +72,6 @@ extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30]
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
-
-extern void SeasonScreen_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsHelpPressed(void);
@@ -99,11 +97,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 extern void Vec_AddSelf(void *, void *);
 
 extern void Screen_Update(void *);
-#pragma cplusplus on
-
-extern "C" void Screen_UpdateHide(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -143,7 +136,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -158,7 +150,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
 #define DEL(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
@@ -202,7 +193,6 @@ extern "C" void fn_1_E4D1C(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_1_E4D1C(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -235,7 +225,6 @@ extern "C" {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -411,7 +400,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void Math_SetPoint(void *, f32, f32);
 
 void Math_ClearVec4(void *);
-void Math_SetRect(void *, f32, f32, f32, f32);
 
 #pragma dont_inline on
 
@@ -548,15 +536,11 @@ struct V570460 { virtual void v08(); virtual void v0C(); virtual void v10(); vir
 struct Vec570460 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct S570460 { u8 pad[0x2B98]; void *b98; V570460 *b9c; void *ba0[25]; };
 
-extern "C" void *Window_New(void *);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void *PageScrollList_New(void *, void *, s32);
-extern "C" void *ScrollListBase_GetContentNode(void *);
-extern "C" void *WeeklyAwardRow_New(void *);
 extern "C" void *WeeklyAwardRow_GetSize(void *);
 extern "C" void PageScrollList_Init(void *, s32, s32, void *);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
-extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
 extern "C" void PageScrollList_UpdateVisibleRows(void *, f32);
 extern "C" void PageScrollList_SetClipRect(void *, void *);
@@ -630,51 +614,15 @@ void WeeklyAwardsMenu_FillWeeks(void *arg0) {
     }
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void * lbl_1_data_149D68[90] = {
     0, 0, (void *)WeeklyAwardsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)WeeklyAwardsMenu_Release, (void *)WeeklyAwardsMenu_Init, (void *)SeasonScreen_AreFilesReady, (void *)WeeklyAwardsMenu_RequestFiles,

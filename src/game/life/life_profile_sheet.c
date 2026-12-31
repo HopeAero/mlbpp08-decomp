@@ -6,15 +6,21 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_career.h"
+#include "game/life/life_club_icons.h"
+#include "game/life/life_origin_box.h"
+#include "game/life/life_player.h"
+#include "game/life/life_profile_sheet.h"
+#include "game/life/life_trait_row.h"
+#include "game/roster/pitch_chart.h"
+#include "game/sound/commentary.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
-extern void *LifeClubIcons_New(void *);
-extern void *LifeOriginBox_New(void *);
-extern void *LifeTraitRow_New(void *, void *);
 extern void LifeClubIconsHolder_Set(void *, void *);
 extern void *LifeClubIconsHolder_Access(void *);
 extern void LifeOriginBoxHolder_Set(void *, void *);
@@ -29,8 +35,6 @@ extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern s32 Pane_SetPos();
-extern void *Picture_AddEmpty(void *);
-extern u8 Life_GetCareerClubCount(void);
 extern void LifeProfileSheet_MeasureRows(u8 *);
 extern void LifeProfileSheet_BuildProfileTitle(void *);
 extern void LifeProfileSheet_BuildOrigin(u8 *);
@@ -39,7 +43,6 @@ extern int LifeProfileSheet_HasPrizes(void *);
 extern void LifeProfileSheet_BuildPrizes(void *);
 extern void LifeProfileSheet_BuildClubTitle(void *);
 extern void LifeProfileSheet_BuildClubs(u8 *);
-extern u16 LifePrizes_CountTimes(void *);
 typedef struct Unk49CC3C {
     u8 pad[0x110];
     u32 f110[10];
@@ -66,10 +69,7 @@ public:
     virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
 };
 #pragma cplusplus reset
-void *Life_GetPlayerRecord(void);
 
-extern void *LifeProfileSheet_Create(void *);
-extern void LifeProfileSheet_Build(void *, s32);
 extern s32 lbl_1_bss_1DA3C;
 
 typedef struct Unk4A2C8C {
@@ -181,8 +181,6 @@ void *LifeProfileSheet_Create(void *arg0) {
 extern void LifeTraitRowHolder_Init(int *, int);
 extern void LifeYearRowHolder_Init(int *, int);
 extern void LifePrizeRowHolder_Init(int *, int);
-extern void *LifeProfileSheet_Create(void *);
-extern void LifeProfileSheet_Build(void *, s32);
 extern void LifeYearRowHolder_Set(void *, void *);
 extern void *LifeYearRowHolder_Access(void *);
 /* Leaves empty the place that keeps a row of the profile. */
@@ -335,7 +333,6 @@ extern "C" void LifeProfileSheet_BuildProfileTitle(void *p) {
     ((VObj49D7B0 *)*(void **)(arg0 + 0x170))->vf10(1);
     SurfBuilder_Clear(*(void **)(arg0 + 0x160));
 }
-extern void *Picture_AddEmpty(void *);
 #pragma cplusplus on
 /* Puts the heading of the prizes part. */
 extern "C" void LifeProfileSheet_BuildPrizeTitle(void *p) {
@@ -528,8 +525,6 @@ u16 LifePrizes_CountTimes(void *p) {
 
 #pragma cplusplus reset
 
-extern void *LifeStats_GetSeasonAwards(s32);
-extern int fn_1_18E314(void *, int);
 #pragma use_lmw_stmw on
 /* Finds the years in which the player won a prize. */
 void LifeProfileSheet_FindPrizeYears(Unk49CC3C *arg0, s32 arg1) {
@@ -797,7 +792,6 @@ extern "C" void LifePrizeRowHolder_Set(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void * lbl_1_data_13CEC8[16] = {

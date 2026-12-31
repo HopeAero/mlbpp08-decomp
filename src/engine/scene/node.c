@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
+#include "engine/model/skin_model.h"
 
 void *ScreenEffect_Destroy(void *, int);
 
@@ -301,10 +303,6 @@ void FrameEffect_Apply(void *arg0) {
 void *lbl_80146638[4] = { 0, 0, (void *)ScreenEffect_Destroy, 0 };
 void *lbl_80146648[4] = { 0, 0, (void *)FrameEffect_Destroy, (void *)FrameEffect_Apply };
 
-extern void Node_EndDraw(void);
-extern void Node_Insert(void);
-extern void SkinModel_QueryType(void);
-extern void SkinModel_FillDefaults(void);
 extern void Node3D_Update(void);
 extern void Node3D_Draw(void);
 extern void Node3D_CalcMatrix(void);

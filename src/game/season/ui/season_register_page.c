@@ -5,8 +5,11 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void *SeasonRegisterListIter_Get(void *arg0);
-extern void *SeasonRegisterPage_GetName(void *arg0, u32 arg1);
+#include "game/league/league_stats_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_practice.h"
+#include "game/season/ui/season_register_page.h"
+#include "game/season/ui/season_register_panel.h"
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *arg);
 #pragma cplusplus reset
@@ -365,7 +368,6 @@ extern "C" void Pane_Draw(void *);
 #pragma opt_optimizecontrolflow reset
 
 /* A list of s32: constructor, destructor, append, begin, end, compare, value and next. */
-extern void *TeamIdList_Create(void *);
 
 #pragma cplusplus reset
 
@@ -382,8 +384,6 @@ public:
 };
 #pragma cplusplus reset
 
-void *SeasonRegisterPage_Create(void *);
-void SeasonRegisterPage_Build(void *);
 
 void *SeasonRegisterPage_Create(void *arg0) {
     int i, j;
@@ -537,13 +537,8 @@ extern "C" void *SeasonRegisterPage_GetName(void *arg0, u32 arg1) {
 
 #pragma cplusplus reset
 
-void *SeasonRegisterPage_Destroy(void *arg0, s32 arg1);
 /* used by the page of 6C0EC0, defined before it */
-extern void *SeasonRegisterListIter_Get(void *arg0);
-extern void *SeasonRegisterPage_GetName(void *arg0, u32 arg1);
 
-extern void Screen_AttachNodeAt(void);
-extern void SeasonRegisterPage_DestroyThunk(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_161E88[18] = {

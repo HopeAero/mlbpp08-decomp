@@ -13,6 +13,18 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/pause_menu.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/menu/card_album_menu.h"
+#include "game/menu/card_collection.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/save/save_block.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 struct T4EC000Table { u32 w[31]; };
 struct T4EC000Args { u32 w[13]; };
@@ -47,9 +59,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
-extern void Screen_UpdateEnter(void *);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class VCls4E6554 { public:
@@ -70,17 +80,12 @@ class VCls4E6554 { public:
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, s32);
-#pragma cplusplus on
-extern "C" void MenuScreen_Build(void *);
-#pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern int MenuScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 extern void fn_1_10C98(void *, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
 extern void Roster_SetFreeAgentTable(void *, s32);
-extern void fn_1_E4D1C(void *);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
@@ -125,7 +130,6 @@ static inline void initLayer507160(void **slot, void **parent) {
 }
 extern void *Screen_CreatePanel(s32, s32);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
@@ -176,8 +180,6 @@ public:
 };
 #pragma cplusplus reset
 extern void fn_1_17308(void *);
-extern void *Scene_GetManager(void);
-extern s32 Scene_GetCurrent(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
 
@@ -335,14 +337,8 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *p, int f);
-
-#pragma cplusplus reset
-
 #pragma optimize_for_size on
 
-extern void Scene_SetFiles(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma dont_inline on
@@ -359,8 +355,6 @@ void MenuScreen_Refresh(void *);
 #pragma dont_inline reset
 
 extern void *Lineup_GetPlayerInRow(s32, s16);
-extern u16 Player_GetId(void *);
-extern s32 CardCollection_FindPlayer(u32, u16);
 #pragma cplusplus on
 class Obj4E7CC8 {
 public:
@@ -627,7 +621,6 @@ extern "C" void Blinker_Destroy(void *, s32);
 extern "C" void Picture_Destroy(void *, s32);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void ListCursor_Destroy(void *, s32);
-extern "C" void MenuScreen_Destroy(void *, int);
 extern "C" void *lbl_1_data_141EA4[];
 #define FREE_4EB978(part) if (part != 0) { delete part; part = 0; }
 #define AT_4EB978(offset) ((RosterScreen_4EB6F4 *)((u8 *)self + (offset)))
@@ -747,7 +740,6 @@ extern "C" void CardPlayerMenu_RequestFiles(u8 *arg0) {
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void *FileData_GetAddress(int, void *);
 extern "C" void PlayerTable_SetMainTable(void *, s32, s32);
 extern "C" void Roster_SetTeamTable(void *, s32, s32, s32);
@@ -756,8 +748,6 @@ extern "C" s32 CardPlayerMenu_GetLeague(u8 *);
 extern "C" void Lineup_InitRequest(void *);
 extern "C" void fn_1_3FE010(s32, u8, void *);
 extern "C" s32 CardPlayerMenu_GetPlayer(void *, s16);
-extern "C" u16 Player_GetId(void *);
-extern "C" s32 CardCollection_FindPlayer(u32, u16);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void fn_1_8216C(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
@@ -892,8 +882,6 @@ extern "C" void ListCursor_MoveRight(void *);
 extern "C" s32 ListCursor_DidMove(void *);
 extern "C" s32 Player_IsUsed(void *);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" void *fn_1_E4E08(void *);
-extern "C" u8 CardCollection_GetState(s32, u32);
 extern "C" s32 CardPlayerMenu_SetPage(u8 *, u32);
 extern "C" void CardPlayerMenu_PlaceCursor(void *);
 #define SOUND_4EC5DC(id) Sound_PlayEffect(Engine_GetSound(), id)
@@ -1041,29 +1029,21 @@ extern "C" s32 CardPlayerMenu_GoBack(Obj4E7CC8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 typedef struct { f32 x, y, z, w; } Point_4ECCC8 __attribute__((aligned(16)));
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
 extern "C" void TeamWordmark_SetTeam(void *, void *);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void PlayerPlate_SetMarkVisible(u8 *, s32);
 extern "C" u8 CardPlayerMenu_GetRowPosition(void *, s16);
-extern "C" void *PositionBadge_New(void *);
 extern "C" void PositionBadge_SetPosition(void *, u8);
 extern "C" void Math_CopyPoint(void *, void *);
-extern "C" void *ButtonPicture_New(void *);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
 extern "C" s32 Input_IsWiiRemote(s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void Blinker_Add(void *, void *, s32, s32);
 extern "C" void Blinker_SetFade(void *, s32);
-extern "C" void *Scene_GetManager(void);
-extern "C" s32 Scene_GetCurrent(void *);
 extern "C" s32 Scene_LoadCursor(void *, s32, s32);
 extern "C" s32 Scene_HasCursor(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
@@ -1504,27 +1484,12 @@ void CardPlayerMenu_PlaceCursor(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
@@ -1538,11 +1503,6 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const f32 lbl_1_rodata_338B0[2] = { 0.0f, 1.0f };
 s32 boardPiece_4ECCC8 = 0x40000e18;
 void *lbl_1_data_141EA4[55] = {

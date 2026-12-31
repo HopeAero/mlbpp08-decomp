@@ -7,6 +7,16 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_stats.h"
+#include "engine/gfx/random.h"
+#include "game/league/league_team_menus.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/season/contract_offers.h"
+#include "game/season/performance_score.h"
+#include "game/season/player_generator.h"
+#include "game/season/player_search.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/ui/label_and_slides.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -95,7 +105,6 @@ void *FreeAgentNode_SetPair(u16 *arg0, const u16 *arg1, s32 arg2);
 extern u8 lbl_1_data_14FAA0[];
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { void *vt; u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0;
-s32 Season_GetYearIndex(void);
 extern s32 lbl_1_bss_2096C;
 
 typedef struct Node5CBE84 Node5CBE84;
@@ -133,8 +142,6 @@ public:
 
 
 extern s32 Season_CountTeams(void);
-extern int Random_GetRange(s32, s32);
-extern void *RosterPlan_GetShared(void);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
 #pragma dont_inline on
 
@@ -230,7 +237,6 @@ struct Obj5C9E40 {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void Contract_CountFutureFreeAgents(u8 *arg0);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void *BracketSegment_Destroy(void *arg0, s32 arg1);
 extern "C" void BracketSegment_Build(void *arg0);
 extern "C" void fn_1_5CA404(void *arg0);
@@ -238,7 +244,6 @@ extern "C" void BracketSegment_GrowAcross(u8 *arg0);
 extern "C" void BracketSegment_GrowDown(u8 *arg0);
 extern "C" void *FreeAgentMarket_Destroy(void *arg0, s32 arg1);
 extern "C" void *FreeAgentMap_Destroy(void *, int);
-extern "C" void PlayerOffers_Accept(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
@@ -333,8 +338,6 @@ extern "C" void *BracketSegment_New(void *arg0) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-extern void *Node_AddChild();
-extern void *BracketPiece_New(void *);
 extern void BracketPiece_GetPictureData(void *);
 extern s32 SeasonLayout_MeasurePictureStripWidth();
 #pragma cplusplus on
@@ -511,9 +514,7 @@ void fn_1_5CA524(void *arg0, void *arg1) {
 void *FreeAgentNeeds_Create(void *arg0) {
     typedef struct { u8 pad[0x78]; u8 m78[4]; } Obj;
     extern void RosterIdList_Create(void *);
-    extern void NumberMap_Create(void *);
     extern void fn_1_5CA5C8(void *);
-    extern void NumberMap_Clear(void *);
     RosterIdList_Create(arg0);
     NumberMap_Create((u8 *)arg0 + 0x78);
     fn_1_5CA5C8(arg0);
@@ -536,7 +537,6 @@ int fn_1_5CA5D0(void *arg0) {
     return fn_1_5CBF48(arg0);
 }
 
-extern s32 NumberMap_GetCount(void *);
 s32 FreeAgentNeeds_CountReplaced(u8 *arg0) {
     return NumberMap_GetCount(arg0 + 0x78);
 }
@@ -553,9 +553,7 @@ void *PlayerOffers_Create();
 void *FreeAgentMap_Create(void *);
 void *FreeAgentMap_Destroy(void *, int);
 void *FreeAgentNeeds_Destroy(void *, s32);
-void *PlayerOffers_Destroy(void *, s32);
 void *RosterIdList_Destroy(void *, int);
-void NumberMap_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
@@ -670,7 +668,6 @@ int FreeAgentMapIter_GetNode(int* arg0) { return *arg0; }
 int FreeAgentTree_GetNext(int);
 void FreeAgentMap_Begin(int *arg0, void *arg1);
 void FreeAgentMap_End(int *arg0, void *arg1);
-extern void fn_1_81B80(void *);
 extern void fn_1_81B84(void *, void *);
 int *FreeAgentMapIter_Next(int *arg0) {
     if (*arg0 != 0) {
@@ -681,8 +678,6 @@ int *FreeAgentMapIter_Next(int *arg0) {
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 void *FreeAgentMarket_GetPlayerOffers(u8 *self, u32 id) {
-    u8 Roster_CountPitchers(s32);
-    s32 Roster_CountFielders(s32);
     void RosterRow_SetOfferingTeam(u8 *arg0, s32 arg1, s32 arg2);
     s32 n[32];
     s32 a[32];
@@ -754,13 +749,8 @@ void FreeAgentMarket_MakeOffers(u8 *arg0) {
     extern void FreeAgentMarket_AddNewFreeAgents(u8 *);
     extern s32 **Season_GetTeamList();
     extern int RosterRow_HasNewTeam(u8 *);
-    extern int NumberMap_Insert();
     extern int PlayerSearch_SetCandidates();
-    extern void NumberMap_Create(void *);
-    extern void NumberMap_Destroy(void *, int);
-    extern void *RosterPlan_GetShared(void);
     extern void RosterPlan_LoadTeam(void *, s32, s32);
-    extern int PlayerTable_IsFielder(void *);
     u8 a[16];
     u8 b[16];
     int it;
@@ -822,7 +812,6 @@ s32 Contract_WillBeFreeAgent(void *arg0, s32 arg1) {
 
 void *NumberMap_Assign(u8 *, void *);
 extern int Contract_GetYears(void *);
-extern int PlayerTable_IsFielder(void *);
 extern s32 FreeAgentMarket_PickFielder(u8 *, void *);
 extern void FreeAgentMarket_PickPitcher(void *, void *);
 s32 FreeAgentMarket_HasYearRoom(void *arg0, s32 arg1) {
@@ -967,13 +956,11 @@ void FreeAgentMarket_AddNewFreeAgents(u8 *arg0) {
     }
 }
 #pragma use_lmw_stmw reset
-extern int NumberMap_Insert();
 #pragma cplusplus on
 class Lineup_5CB418 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual s32 isFree(u16); };
 typedef struct { u8 list[0x78]; u8 used[0x10]; } Side_5CB418;
 typedef struct { u8 pad0[0x4C24]; Side_5CB418 sides[0x20]; u8 players[0x10]; } Scene_5CB418;
 extern "C" {
-void *RosterPlan_GetShared(void);
 void *RosterPlan_GetTeam(void);
 void FreeAgentMap_Begin(int *, void *);
 void FreeAgentMap_End(int *, void *);
@@ -988,7 +975,6 @@ int fn_1_5CA5CC(void *arg0);
 s32 FreeAgentNeeds_CountReplaced(u8 *arg0);
 int fn_1_5CA5DC(void *arg0);
 s32 RosterPlan_GetImportance(void *, u16);
-int Random_GetRange(s32, s32);
 void *PlayerFilter_Get(void);
 void FreeAgentMarket_PickReplacement(void *arg0, void *arg1);
 void FreeAgentMarket_AddOffer(u8 *arg0, u16 id, void *arg2);
@@ -1251,7 +1237,6 @@ s32 FreeAgentMap_GetCount(void *arg0) {
 
 extern void FreeAgentMap_Insert(void *, void *, void *, void *);
 void *FreeAgentTree_Insert(void *, void *, void *);
-extern int NumberTree_IsLess(void *, void *, void *);
 void FreeAgentTree_Recolor(Tree5CC1A0 *, Node5CBE84 *);
 void FreeAgentTree_Rebalance(void *, Node5CBE84 *);
 void *FreeAgentNode_Init(u8 *, const u16 *, s32, s32, s32, s32, s32);

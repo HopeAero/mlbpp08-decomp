@@ -5,6 +5,11 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_player.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/panel.h"
 
 void LifeFacePicker_BuildFaces(void *);
 void LifeFacePicker_BuildPanel(void *);
@@ -38,15 +43,11 @@ public:
 #pragma cplusplus reset
 extern s32 Life_GetBabyDueDay(void *);
 extern s32 Life_GetSpouse(void);
-extern u32 Life_CountChildren(void);
 extern s32 LifePerson_GetAge(s32);
 extern s32 Life_IsDebutPlanned(void);
-extern void *LifeContactBook_Get(void);
-extern s32 LifeContactBook_GetCount(void *);
 extern u8 *LifeContactBook_GetAt(void *, s32);
 extern s32 Season_GetCalendar(void);
 extern s32 Season_GetMonth(s32);
-extern s32 Random_GetBelow(s32);
 extern s32 Season_CalcDayOfYear(s32, s32, s32);
 extern s32 Season_GetRegularSeasonEnd(s32);
 extern s32 Season_CalcEventDate(s32, s32, s32);
@@ -147,7 +148,6 @@ s32 Life_TryBaby(void) {
 #pragma use_lmw_stmw reset
 
 extern s32 lbl_1_data_13B2E8[2];
-extern void *Screen_CreatePanel(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 void __destroy_arr(void *, void *, s32, s32);
@@ -160,10 +160,8 @@ int Life_IsBabyExpected(void *arg0) {
 typedef struct { u32 year : 8; u32 mon : 4; u32 day : 5; u32 rest : 15; } D47ECB8;
 typedef struct { s32 state; u8 pad[0x14]; D47ECB8 date; s8 x1c; u8 x1d; } S47ECB8;
 void *Life_AddBaby(void) {
-    s32 Random_GetBelow();
     s32 Life_GetSpouse();
     u8 Life_GetSpouseLook(s32 arg0);
-    s32 Life_GetPlayerRecord();
     s32 Season_GetDayOfMonth();
     s32 Season_GetMonth();
     s32 Season_GetCalendar();
@@ -340,7 +338,6 @@ void LifeFacePicker_BuildPanel(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

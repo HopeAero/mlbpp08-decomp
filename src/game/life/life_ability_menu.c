@@ -6,24 +6,39 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_ability_menu.h"
+#include "game/life/life_ability_plate.h"
+#include "game/life/life_career.h"
+#include "game/life/life_pitch_chart.h"
+#include "game/life/life_player.h"
+#include "game/menu/ability_plate.h"
+#include "game/menu/name_keyboard.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_gauge.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_mates.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void fn_1_E4D1C(void *);
 #pragma cplusplus reset
-u16 Life_GetPlayerId(void);
 void SeasonScreen_Build(void *);
-void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
 void *LifeAbilityMenu_Create(void *);
 void *Screen_GetLayer(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
-extern void SeasonScreen_Destroy(void *, int);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void *CursorFrame_New(void *, s32);
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -32,7 +47,6 @@ extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-void *PositionBadge_New(void *);
 s32 PackedPlayer_GetMainPosition(void *);
 void PositionBadge_SetPosition(void *, u8);
 /* Creates the screen with all the abilities of the MLB Life player. */
@@ -188,30 +202,18 @@ typedef struct Point_40D8E8 Place_40D8E8 __attribute__((aligned(16)));
 extern "C" {
 void *Picture_AddFromFile(void *, s32, s32, s32);
 Place_40D8E8 SeasonLayout_GetPicturePosition(s32, s32);
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void *TabPanel_New(void *, s32, s32);
-void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
-void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
 void TabPanel_SetTabTexts(void *, s32, const s32 *);
 void *TabPanel_GetPage(void *, s32);
-void *Window_New(void *);
 void Window_SetImmediateDraw(void *, s32);
-void Window_FlushBatch(void *);
 void Window_AddText(void *, s32, s32, s32, s32);
 void Window_AddPicture(void *, s32, s32, s32, s32);
 void *SeasonRosterNameRow_New(void *, s32);
-void *PaletteWindow_New(void *);
 void PaletteWindow_SetPalette(void *, s32, s32);
-void *SeasonGradeIcon_New(void *);
 void GradeIcon_ShowPackedValue(void *, void *, s32);
-void GradeIcon_SetPicture(void *, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetUniformNumber(void *, u16, s32);
-void NumberText_GetSize(void *, s16 *, s16 *);
 void NumberText_SetValue(void *, s32, s32, s32);
-s32 Life_IsPlayerInMinors(void);
-u8 Life_GetYearsWithTeam(void);
 u8 PackedPlayer_GetRecordTeam(void *);
 u16 PackedPlayer_GetUniformNumber(void *);
 u32 PackedPlayer_GetBattingForm(void *);
@@ -220,12 +222,8 @@ u8 PackedPlayer_GetThrowingHand(void *);
 u8 PackedPlayer_GetBattingSide(void *);
 s32 BattingForm_GetKind(u16);
 s32 PitchingForm_GetKind(u16);
-void *SeasonGauge_New(void *, s32);
 void SeasonGauge_SetWidthByPictures(void *, s32, s32 *);
-void SeasonGauge_SetValue(void *, f32);
-u8 PackedPlayer_GetPitchSpeed(void *);
 u8 Pitch_KmhToMph(u8);
-void *Life_GetAbilityExp(void);
 u16 AbilityExp_GetAbility(void *, s32);
 u8 PackedPlayer_GetTrajectory(void *);
 u8 PackedPlayer_GetStamina(void *);
@@ -236,7 +234,6 @@ u8 PackedPlayer_GetArmStrength(void *);
 u8 PackedPlayer_GetRunSpeed(void *);
 u8 PackedPlayer_GetPower(void *);
 u8 PackedPlayer_GetContact(void *);
-void *LifePitchChart_New(void *, void *);
 void LifePitchChart_SetPos(void *, const Place_40D8E8 &);
 void LifePitchChart_SetPlayer(void *, void *);
 void *LifeZoneChart_New(void *, void *, s32);
@@ -245,10 +242,7 @@ void LifeZoneChart_SetPlayer(void *, void *);
 u16 PackedPlayer_GetBirthYear(void *);
 u16 PackedPlayer_GetBirthMonth(void *);
 u16 PackedPlayer_GetBirthDay(void *);
-u8 PackedPlayer_GetProYears(void *);
-s8 PackedPlayer_IsRookie(void *);
 u8 PackedPlayer_GetAptitude(void *, u8);
-void *LifeAbilityPlate_New(void *);
 u8 Ability_GetGradeById(u16, s32);
 s32 Player_HasAbility(u16, s32, s32);
 void AbilityPlate_Show(void *, s32, u8, s32, s32);
@@ -520,8 +514,6 @@ extern "C" void LifeAbilityMenu_Release(Scene_40D8E8 *self) {
 #pragma cplusplus reset
 
 void SeasonScreen_Refresh(void *);
-void Screen_AddTitle(void *, s32, u32);
-void *Life_GetPlayerRecord(void);
 void *LifeAbilityMenu_Create(void *);
 void LifeAbilityMenu_EndEnter(void *arg0) {
     SeasonScreen_Refresh(arg0);
@@ -553,8 +545,6 @@ s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
 s32 Input_IsMinusPressed(s32);
 void LifeAbilityPlate_ShowGauge(void *, u8);
-s32 fn_1_232F80(void *);
-s32 fn_1_232F88(void *);
 }
 struct Fade_40E6AC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
@@ -1005,18 +995,6 @@ extern "C" void LifeAbilityMenu_BuildPlates(Scene_40D8E8 *self, s32 page) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Player_GetAbilityPlate(void *player, s32 skill);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" u16 AbilityExp_GetSpecial(u8* arg0, s32 arg1);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void LifeAbilityPlate_ShowSpecial(u8 *self, u32 kind, u32 team, u8 b, s32 c);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" s32 LifeAbilityPlate_SetGauge(...);
-#pragma cplusplus reset
-#pragma cplusplus on
 /* the plates of the basic special abilities: which one goes where */
 typedef struct Plate_4104BC {
     s32 skill;
@@ -1199,36 +1177,16 @@ s32 PackedPlayer_GetIntimidatingPitcherTrait(void *);
 s32 PackedPlayer_GetLowPitchTrait(void *);
 int AbilityPlate_ClampLevel(int, int, int);
 }
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -1239,14 +1197,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 s32 pitchPlaces_40D8E8[3] = { 0x400002d8, 0x400002e0, 0x400002e4 };
 s32 pitchShift_40D8E8[2] = { 0x400002d8, 0x400002dc };
 

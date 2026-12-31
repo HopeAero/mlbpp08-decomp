@@ -1,5 +1,20 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/random.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_player.h"
+#include "game/life/life_rank.h"
+#include "game/life/life_shop_menu.h"
+#include "game/life/life_start_days.h"
+#include "game/life/life_talk_call.h"
+#include "game/life/life_talk_day.h"
+#include "game/life/life_talk_match.h"
+#include "game/life/life_talk_stage.h"
+#include "game/life/life_zone_chart.h"
+#include "game/season/roster_plan.h"
 s32 Roster_GetTeamSize(void);
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2BA78[] = { 79, 0xFFFF };
@@ -47,12 +62,8 @@ static inline void *Obj46CD30_vf14(void *p) {
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern void LifeTalk_QueueLine(s32, s32);
 extern void LifeTalk_ChangeAgent(void);
-extern void LifeTalk_QueueNews(s32, s32);
-extern s32 Random_GetRange(s32, s32);
 extern s32 LifeText_GetName(s32, s32);
-extern s32 Random_GetBelow(s32);
 extern void LifeItemEntry_Create(void *);
 typedef struct UnkBits_1_790 {
     u32 unk0;
@@ -120,7 +131,6 @@ typedef struct UnkBits4726D0 {
     u32 unk0_17 : 15;
 } UnkBits4726D0;
 
-extern void LifeTalk_QueueGirlTalk(int, int);
 
 typedef struct UnkBits472710 {
     u32 unk0;
@@ -131,15 +141,12 @@ typedef struct UnkBits472710 {
 } UnkBits472710;
 
 extern s32 LifeChoiceList_GetChoice(s32);
-extern void LifeTalk_QueueStory(s32, s32);
 
 void *Season_GetCalendar(void);
 s32 Life_GetSeasonStat(s32, s16);
-void LifeTalk_SetNumber(s32, u32);
 
 #pragma dont_inline on
 
-extern void *Life_GetPlayerRecord(void);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -207,24 +214,17 @@ void *Schedule_FindTeamGame();
 s32 Schedule_HasTeamGame(s32, void *);
 s32 Schedule_GetWinnerTeam(void *);
 
-u8 *Life_GetDayBatting(void);
-u8 *Life_GetDayPitching(void);
 void *PlayerTable_GetById(u16);
-s32 Life_IsPitcher(void);
 s32 Season_GetYearIndex(void);
-s32 Life_IsPlayerInMajors(void);
 s32 Life_GetPlayerId(void);
 s32 Season_IsAllStarDay(void *);
 s32 Season_IsInPeriod(void *, s32, s32);
-s32 LifeText_FormatDollars(s32);
 void Life_AddMoney(s32);
 typedef struct { u32 v[6]; } Record465938;
 extern const Record465938 lbl_1_rodata_2BAF8;
 extern const Record465938 lbl_1_rodata_2BB10;
 
 s32 LifeSeason_GetStartKind(void);
-s32 Life_GetPlayerLeague(void);
-u8 *LifeDay_GetFlags(void);
 u32 Season_GetStopDate(void *, s32);
 u8 PackedPlayer_GetMainPosition(void *);
 s32 LifeSeason_HasNoOakley(void);
@@ -253,45 +253,30 @@ u32 Season_GetEventDate(void *, s32);
 #pragma use_lmw_stmw reset
 
 u32 PackedPlayer_GetProYears(void *);
-void *LifeContactBook_Get(void);
 void *fn_1_483C3C(void *, u16);
 void LifeContact_AddPlayer(u16, u8);
 int Schedule_IsGameTeam(void *, int, int);
 int fn_1_46EAD8(void *, int);
-s32 LifeContactBook_GetCount(void *);
-s32 Life_GetPlayerTeam(void);
 s32 Life_GetFanCount(void);
-s32 LifeDayFlags_IsDebut(void *);
 s32 Life_GetSpouse(void);
 s32 Life_GetFiancee(void);
 s32 fn_1_4A3A68(void);
 s32 Schedule_GetGameTeam(void *, s32);
 void fn_1_4A3A50(s32);
 s32 Postseason_GetSeriesTeam(s32, s32);
-s32 LifeTalk_JudgeSeries(s32, u32, s32 *, s32);
 s32 fn_1_4A3AC0(void);
 s32 Life_GetMatchGuest(void);
-void *LifeContactBook_FindPerson(void *, s32);
 s32 fn_1_4A3AEC(void);
 s32 Life_IsDating(s32);
-int Life_HasItem(int, int, int);
-void LifeContact_AddTrust(void *, s32);
 void *LifeContactBook_GetAt(void *, s32);
-u32 Life_CountChildren(void);
 s32 LifeContact_GetKind(void *);
 u32 Season_CalcEventDate(void *, s32, s32);
 void LifeContact_AddPerson(s32, s32, s32, s32);
 u32 fn_1_107A00(s32, s32, s32);
-u32 LifeContact_GetId(void *);
-s32 LifeTalk_PickTeammateLike(s32, u16, u32, s32, s32, u16 *);
 void *Life_GetGirlRecord(s32);
 u32 Life_GetCareerDonations(void);
-u32 LifeContact_GetTrust(void *);
 u32 fn_1_46C788(UnkBits_1_120 *);
 u32 fn_1_46C794(UnkBits_1_210 *);
-extern void LifeTalk_SetText(s32 a, s32 arg1);
-extern void LifeTalk_SetPlayer(s32 a, u16 b);
-extern void fn_1_46499C(s32 a);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma cplusplus on
@@ -337,8 +322,6 @@ extern s32 Season_GetTeamOfPlayer(u16);
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" int Season_GetLastSeasonYear();
-extern "C" s32 Random_GetRange(s32, s32);
-extern "C" void LifeTalk_SetTeam(s32, u32);
 /* what is said on the days of the draft, on the all-star vote and about the player's fame */
 
 #pragma opt_propagation reset
@@ -347,7 +330,6 @@ extern "C" void LifeTalk_SetTeam(s32, u32);
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 
-int Life_HasItem(int a, int b, int c);
 int Schedule_HasGame(void *a);
 int Schedule_IsGameTeam(void *a, int b, int c);
 
@@ -419,7 +401,6 @@ u16 LifeTalk_PickTeammateNear(s32 team, s32 farm, s32 sameType, s32 checkLevel) 
     void *IdList_Create(void *);
     extern u16 *fn_1_87FE8(void *, u32);
     extern s32 fn_1_873A4(void *);
-    extern int List_AddPlayerId(void *, u16 *);
     extern u32 fn_1_107A00(s32, s32, s32);
     extern u32 PackedPlayer_GetProYears(void *);
     extern s32 Roster_IsPlayerInMinors(u16);
@@ -509,17 +490,13 @@ int fn_1_46EB44(void *a, int b) {
 s32 LifeTalk_PickGearLender(u16 *out, u8 *result, u8 *level, s32 team) {
     
     void *IdList_Create(void *);
-    extern void *LifeContactBook_Get(void);
     extern s32 Life_FindClubIndex(s32);
     extern s32 PlayerTable_GetRecordTeam(u16);
     extern u16 *fn_1_87FE8(void *, u32);
     extern s32 fn_1_873A4(void *);
-    extern int List_AddPlayerId(void *, u16 *);
     extern u32 fn_1_107A00(s32, s32, s32);
     extern u32 PackedPlayer_GetProYears(void *);
     extern s32 LifeContact_GetKind(void *);
-    extern u32 LifeContact_GetId(void *);
-    extern s32 LifeContactBook_GetCount(void *);
     extern void *LifeContactBook_GetAt(void *, s32);
     u8 list[0xA0];
     u16 id;
@@ -575,9 +552,6 @@ extern "C" void Life_AddFans(s32);
 extern "C" u32 fn_1_4A3DC0(void);
 extern "C" void fn_1_4A3DA8(u32 arg0);
 extern "C" void fn_1_4A3D7C(u32 arg0);
-extern "C" s32 Life_HasNextStart(void);
-extern "C" s32 Life_GetDaysToStart(s32);
-extern "C" void LifeTalk_SetTeam(s32 a, u32 b);
 extern "C" s32 Roster_GetTeamSize(void);
 extern "C" void fn_1_47013C(UnkBits472710 *, u32);
 extern "C" s32 Life_GetRankPoints(void);
@@ -585,8 +559,6 @@ extern "C" void *Roster_GetPlayerSlot(void *);
 extern "C" s32 Life_GetDraftRound(void);
 extern "C" void RosterPlan_LoadTeam(void *, s32, s32);
 extern "C" s32 RosterPlan_GetImportance(void *, u16);
-extern "C" void RosterPlan_DestroyShared(void);
-extern "C" void *RosterPlan_GetShared(void);
 /* chooses what the announcer of the season says before the match */
 extern "C" void LifeTalk_ReviewPregame(void) {
     u16 player;
@@ -1132,7 +1104,7 @@ extern "C" void LifeTalk_ReviewPregame(void) {
 void fn_1_47013C(UnkBits472710 *arg0, u32 arg1) {
     arg0->unk4_0 = arg1;
 }
-int PackedPlayer_GetUniformNumber(); void LifeTalk_SetUniformNumber(s32, u16); int fn_1_465934(); int fn_1_46A43C(); int LifeSeason_GetTeamState(); int Season_GetLastSeasonYear();
+int PackedPlayer_GetUniformNumber(); void LifeTalk_SetUniformNumber(s32, u16);   int LifeSeason_GetTeamState(); int Season_GetLastSeasonYear();
 #pragma opt_optimizecontrolflow off
 /* Tells the first days of spring training: greeting, theme of the team, Oakley and the managers. */
 void LifeTalk_ReviewCampStart(void) {
@@ -1234,10 +1206,8 @@ void LifeTalk_ReviewCampStart(void) {
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" void Contract_MakeLifeRenewalOffer(void);
 extern "C" u32 Life_GetSalary(void);
 extern "C" s32 Life_GetAgent(void);
-extern "C" void Life_KeepSalary(void);
 extern "C" s32 Contract_WillBeFreeAgent(u16, s32);
 extern "C" s32 Season_IsPeriodStart(void *, s32, s32);
 extern "C" s32 Season_IsPeriodEnd(void *, s32, s32);
@@ -1577,7 +1547,6 @@ void LifeTalk_ChangeAgent(void) {
 }
 
 u32 Season_GetLastSeasonIndex(void *);
-s32 LifeTalk_PickTeammate(s32, s32, s32);
 void Life_SetPlaneBuyTold(s32);
 void Life_SetHouse4BuyTold(s32);
 void Life_SetHouse5BuyTold(s32);
@@ -1590,9 +1559,6 @@ void Life_SetCar9SaleTold(s32);
 void Life_SetCar10SaleTold(s32);
 void Life_SetCar5SaleTold(s32);
 void Life_SetTvBuyTold(s32);
-void LifeRank_CheckFriends(void);
-void LifeRank_CheckFans(void);
-void LifeRank_CheckDonations(void);
 s32 Life_GetDayRankPoints(void);
 s32 Life_CalcRankAfter(s32);
 s32 Life_GetRank(void);
@@ -1621,7 +1587,6 @@ void LifeTalkCall_SetContact(void *);
 s32 fn_1_4A3A10(void);
 void Life_AddRankPoints(s32);
 void Life_AddFans(s32);
-s32 Life_CalcPledgeAmount(s32);
 void Life_SetPledgeAmount(u16);
 s32 *Postseason_GetSeriesOfYear(u8, s32);
 s32 fn_1_4A3E00(void);
@@ -2222,8 +2187,6 @@ u32 fn_1_472710(UnkBits472710 *arg0) {
     return arg0->unk4_9;
 }
 
-extern s32 Life_HasNextStart(void);
-extern s32 Life_GetDaysToStart(s32);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 extern s32 Roster_GetTeamSize(void);

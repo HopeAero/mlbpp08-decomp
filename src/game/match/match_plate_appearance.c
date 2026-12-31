@@ -16,6 +16,17 @@
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/life/life_career.h"
+#include "game/life/life_player.h"
+#include "game/life/life_stats.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/season_data_base.h"
+#include "game/sound/commentary.h"
+#include "game/sound/commentary_facts.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -25,7 +36,6 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern u16 Life_GetPlayerId(void);
 extern u8 Player_GetOwnPitchType(void *);
 void HitForecast_ResolveByDirection(void);
 /* What the pitcher's ability (0 to 15) adds to a chance, and to a distance in feet. */
@@ -48,10 +58,8 @@ extern void Stats_AddOne(void *);
 extern void Math_CountUp(void *);
 typedef u16 Arg743014;
 extern void PitchLog_SetResult(Arg743014);
-extern s32 fn_1_18A72C(void);
 extern s32 Match_IsPracticeMode(void);
 extern u8 Player_GetRunSpeed(void *);
-extern void *ModeMatch_Get(void);
 extern u8 *lbl_1_bss_12060;
 extern u8 *lbl_1_bss_12064;
 
@@ -101,7 +109,6 @@ extern u8 *gGameState;
 extern u8 **lbl_1_bss_12068;
 extern void *gAtBat[];
 extern void HitForecast_RollError(s32);
-extern u8 Math_ClampInt(s32, s32, s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -135,14 +142,12 @@ extern s32 Match_IsSuccessMode(void);
 
 extern s32 Match_GetBattingPlayer(void);
 extern void Sound_PlayForBatter(s32);
-extern f32 Math_GetAbsoluteFloat(f32);
 extern s32 Match_CountsForStats(void);
 int Bat_CanBreak(s32 kind);
 extern u8 Player_GetMainPosition(void *);
 void OwnPlayer_NoteBrokenBat(void);
 void HitForecast_Resolve(void);
 extern void HitForecast_PredictLanding(void);
-extern u8 Player_GetOrigin(void *);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -808,8 +813,6 @@ extern s32 Match_IsRealMatch(void);
 #pragma inline_depth(smart)
 
 extern void *gField;
-extern void *Math_SetVec4(f32 *, f32, f32, f32);
-extern f32 Math_Atan2(f32, f32);
 
 #pragma opt_lifetimes reset
 
@@ -1197,11 +1200,9 @@ extern u8 *lbl_1_bss_12064;
 extern u32 lbl_1_bss_1206C;
 extern u32 lbl_1_bss_12070;
 extern u8 **lbl_1_bss_12068;
-void *SeasonCheer_Get(void);
 void SeasonCheer_CountPlateAppearance(void *);
 s32 Play_IsNotOrdinaryOut(s16);
 void MiniMatch_ShowHitCall(s32);
-void Match_ApplyResultToPitcher(s32, s32);
 void SuccessMatch_CountOwnWalkAllowed(void);
 void SuccessMatch_CountOwnHomeRunAllowed(void);
 void fn_1_74535C(void);
@@ -2019,8 +2020,6 @@ void Match_AddRuns(s32 arg0) {
 extern u8 Match_AreRunsAdded(void);
 extern void Math_CountUp(void *);
 extern void Stats_AddOne(void *);
-extern s32 fn_1_18A72C(void);
-extern void Match_UpdateWarmUps(void);
 /* Ends the match when the home team goes ahead in its last inning. */
 void Match_CheckWalkOff(void) {
     if (gMatch[0] >= gMatch[1] && gMatch[2] != 0 && Match_GetBattingDeficit() < 0) {
@@ -2329,7 +2328,6 @@ void SuccessMatch_CountFirstStrikeHit(void) {
 }
 
 extern s32 LifeMatch_IsOwnPlayerActing(s32);
-extern u8 *Life_GetDayStats(void);
 extern void Pitch_GetGridCell(s32 *, s32 *);
 extern u8 Pitch_GetZonePartOfCell(s32, s32);
 extern void LifeMatch_AddZoneHits(u8 *, s32, s32);
@@ -2517,7 +2515,6 @@ void OwnPlayer_CountHitByZone(void) {
     }
 }
 
-int Math_GetSmallerInt(int a, int b);
 extern s32 LifeMatch_IsOwnPlayerActing(s32);
 extern void Pitch_GetGridCell(s32 *, s32 *);
 extern u8 Pitch_GetZonePartOfCell(s32, s32);
@@ -2914,7 +2911,6 @@ typedef struct { void *player; s32 unk4; u8 *name; u8 pad[0xC]; } E745C90;
 /* In quick play, rolls whether the fielder of the play makes an error, and writes it down. */
 void HitForecast_RollError(s32 num) {
     s32 Player_GetPositionFit();
-    s32 Player_GetErrorResistance();
     s32 next;
     s32 t;
     s32 kind;
@@ -2957,7 +2953,6 @@ void HitForecast_RollError(s32 num) {
 #pragma function_align 4
 /* Works out whether the ball goes over the fence, and on which side. */
 u8 HitForecast_ResolveHomeRun(void) {
-    f32 Math_GetAbsoluteFloat(f32);
     s32 StadiumMesh_ClearsWall(void *mesh, f32 *spot, f32 *range);
     void *StadiumMesh_Get(void);
     static const s16 limits[9] = { -44, -33, -22, -11, 11, 22, 33, 44, 181 };
@@ -3399,7 +3394,6 @@ void HitForecast_ResolveShallowOutfield(void) {
 /* Works out a very long ball to one side: fly out, double or triple. */
 void HitForecast_ResolveDeepSide(void) {
     void HitForecast_RollDoubleOrTriple(void);
-    u8 Player_GetArmStrength(u8 *);
     s32 level;
     s32 bonus;
     s16 angle = playState->x37680;
@@ -3424,7 +3418,6 @@ void HitForecast_ResolveDeepSide(void) {
 void HitForecast_ResolveMiddleGrounder(void) {
     s8 Player_GetThrowingTrait(void *);
     u8 Player_GetBattingSide(void *);
-    u8 Player_GetArmStrength(u8 *);
     s32 speed = Player_GetRunSpeed(*(void **)(gMatch + 0x19F10));
     speed -= 6;
     if (Player_GetBattingSide(*(void **)(gMatch + 0x19F10))) {

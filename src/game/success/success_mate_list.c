@@ -6,6 +6,11 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/menu/name_keyboard.h"
+#include "game/success/success_mate_row.h"
+#include "game/success/success_stage.h"
+#include "game/ui/label_and_slides.h"
 
 extern s32 SurfBuilder_Clear();
 #pragma cplusplus on
@@ -17,13 +22,7 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void *SuccessStage_Get(void);
-extern void *Picture_AddEmpty(void *);
-extern void Slide_Destroy(void *, s32);
-extern void SlideGroup_Destroy(void *, s32);
 extern void SlideGroup_Create(void *, void *);
-extern void Sound_Post(int);
-extern void Slide_Create(void *);
 extern void SuccessMateList_Init(void *);
 extern void SuccessMateList_SetState(void *, s32);
 extern void *lbl_1_data_53010[];
@@ -305,7 +304,6 @@ s32 SuccessMateList_ShowArrows(u8 *arg0) {
 void SuccessMateList_Scroll(u8 *arg0, s32 arg1) {
     extern void SuccessMateList_StartScroll(void *, s32);
     extern void SuccessMateList_UpdateScrollBar(void *);
-    extern void Sound_Post(int);
     if (*(s32 *)(arg0 + 0x158) == 5) {
         if (arg1 == -1 && *(s32 *)(arg0 + 0x148) > 0) {
             SuccessMateList_StartScroll(arg0, 0);
@@ -320,7 +318,6 @@ void SuccessMateList_Scroll(u8 *arg0, s32 arg1) {
 
 /* Goes to the next page of data: summary, pitching, batting or special abilities. */
 void SuccessMateList_NextPage(u8 *arg0) {
-    extern void Sound_Post(int);
     extern void SuccessMateList_Sort(void *, s32);
     extern void SuccessMateList_Refresh(void *);
     Sound_Post(0x1004);
@@ -335,7 +332,6 @@ void SuccessMateList_NextPage(u8 *arg0) {
 
 /* Goes to the previous page of data. */
 void SuccessMateList_PreviousPage(u8 *arg0) {
-    extern void Sound_Post(int);
     extern void SuccessMateList_Sort(void *, s32);
     extern void SuccessMateList_Refresh(void *);
     Sound_Post(0x1004);
@@ -475,7 +471,6 @@ void SuccessMateList_Refresh(void *arg0) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 SuccessMateRow_ShowPlayer();
 /* Puts a team mate in a row with the data of the page. */
 extern "C" void SuccessMateList_FillRow(void *p_, s32 i, s32 k) {
     class V {

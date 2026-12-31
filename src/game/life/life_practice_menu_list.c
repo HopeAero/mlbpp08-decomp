@@ -8,6 +8,17 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/blinker.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -56,14 +67,12 @@ struct fn_1_4072EC_cls {
 };
 #pragma cplusplus reset
 
-void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void Pane_Destroy(void *, s32);
 void Blinker_Destroy(void *, s32);
 void CursorFrameHolder_Destroy(void *, s32);
 void *Pane_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *ListCursor_Create(void *);
 
 #pragma dont_inline on
 
@@ -79,11 +88,7 @@ void *ListCursor_Create(void *);
 
 #pragma cplusplus on
 
-extern "C" int ListCursor_GetIndex(void *);
-extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" {
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
-extern "C" int ListCursor_GetIndex(void *);
 extern "C" void *ListCursor_MoveUp(void *);
 extern "C" void *ListCursor_MoveDown(void *);
 }
@@ -92,12 +97,10 @@ extern "C" f32 Pane_GetY(void *);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
-extern "C" s32 ListCursor_GetCount(void *);
 extern "C" void Pane_SetY(void *, f32);
 
 #pragma dont_inline reset
 
-extern "C" void ListCursor_SetCount(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -107,21 +110,8 @@ extern "C" void ListCursor_SetCount(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V4031EC_134 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-};
-class V4031EC_840 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 extern "C" {
-    V4031EC_134 *Screen_CreatePanel(void *, s32);
     void Pane_SetRoot(void *, s32);
-    V4031EC_840 *CursorFrame_New(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -149,9 +139,6 @@ extern void Pane_SetY(void *, f32);
 
 #pragma cplusplus on
 
-
-extern "C" s32 ListCursor_GetVisibleRow(void *);
-
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -160,8 +147,6 @@ extern "C" s32 ListCursor_GetVisibleRow(void *);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class V4031EC_134;
-class V4031EC_840;
 struct B4045A4 { f32 v[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline on
@@ -182,8 +167,6 @@ struct B4045A4 { f32 v[4]; } __attribute__((aligned(16)));
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void *ComposedPictureHolder_Destroy(void *arg0, int arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -348,10 +331,6 @@ struct List4068 {
 };
 extern "C" {
 void LifePracticeList_FillDrills(void *);
-void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetVisibleRows(void *, s32);
-void ListCursor_SetScrollByLine(void *, s32);
 void PanelHolder_Set(void *, void *);
 struct VObj4088A8 *PanelHolder_Access(void *);
 void Math_ClearRect(f32 *);
@@ -359,14 +338,10 @@ void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
 void Pane_SetClipping(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 void CursorFrameHolder_Set(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
-u8 *LifeSeason_GetTeamState(void);
 void Blinker_Add(void *, void *, s32, s32);
 void Blinker_SetFade(void *, s32);
-void *ComposedPictureHolder_Destroy(void *, int);
 int DrillList_GetSize(int *);
 s32 *DrillList_At(void *, int);
 u8 LifeAbility_GetLevel(u8 *);
@@ -375,9 +350,7 @@ void LifePracticeList_DrawRow(u8 *, s32, s32, s32);
 void LifePracticeList_PlaceCursor(char *);
 void *ComposedPictureHolder_Get(void **);
 void ComposedPictureHolder_Set(void *, void *);
-void *Life_GetPracticeRecord(s32);
 void CursorFrameHolder_Access(void *);
-void Blinker_Update(s32);
 }
 #pragma dont_inline on
 /* builds the list */
@@ -584,7 +557,6 @@ extern "C" void LifePracticeList_DrawRow(u8 *arg0, s32 line, s32 ability, s32 ra
 #pragma cplusplus reset
 
 extern void LifePracticeList_DrawRow(u8 *, s32, s32, s32);
-extern void *Life_GetPracticeRecord(s32 arg0);
 #pragma dont_inline on
 /* Draws again the visible rows of the list of drills while it slides. */
 void LifePracticeList_RefreshRows(u8 *self) {
@@ -606,7 +578,6 @@ void LifePracticeList_RefreshRows(u8 *self) {
 }
 #pragma dont_inline reset
 
-extern s32 ListCursor_GetVisibleRow(void *);
 extern void CursorFrameHolder_Access(void *);
 /* Puts the cursor on the chosen drill. */
 void LifePracticeList_PlaceCursor(char *arg0) {
@@ -643,7 +614,6 @@ void LifePracticeList_MoveDown(u8 *arg0) {
 }
 
 extern f32 Pane_GetY(void *);
-extern s32 ListCursor_GetFirstRow(void *);
 /* Starts sliding the list of drills to the chosen row. */
 void LifePracticeList_StartScroll(char *arg0) {
     f32 f;
@@ -655,10 +625,7 @@ void LifePracticeList_StartScroll(char *arg0) {
     *(f32 *)(arg0 + 0x268) = (v - f) / 8.0f;
 }
 
-extern void Blinker_Update(s32);
 extern void Pane_AddY(void *, f32);
-extern s32 ListCursor_GetVisibleRows(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 extern void LifePracticeList_RefreshRows(u8 *);
 #pragma cplusplus on
 struct VObj406F74 {
@@ -706,7 +673,6 @@ extern "C" u8 LifePracticeList_Update(u8 *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-int ListCursor_GetIndex(void *);
 s32 *DrillList_At(void *, int);
 /* Tells which drill is under the cursor of the MLB Life practice list. */
 s32 LifePracticeList_GetDrill(u8 *arg0) {
@@ -841,7 +807,6 @@ s32 *DrillList_GetAt(void *arg0, u32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);

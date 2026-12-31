@@ -7,6 +7,15 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/edit/look_preview.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -86,8 +95,6 @@ int fn_1_88310(int *);
 
 /* Prepares the list where a batting stance or a pitching form is chosen, with a player who shows it. */
 void *FormMenu_Create(void *arg0) {
-    extern void MenuScreen_Create(void *);
-    extern void Player_Create(void *);
     extern void LookPreview_Create(void *);
     extern void *lbl_1_data_90CC[];
     extern u8 lbl_1_bss_7548[];
@@ -141,9 +148,6 @@ int fn_1_86644(void *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void LookPreview_Destroy(void *, s32);
-extern "C" void Player_Destroy(void *, s32);
-extern "C" void MenuScreen_Destroy(void *, s32);
 /* Puts away the list of forms. */
 extern "C" void *FormMenu_Destroy(u8 *arg0, s32 arg1) {
     extern void *lbl_1_data_90CC[];
@@ -273,22 +277,13 @@ u32 s_digits_86874[10] = {
     0x400C8700, 0x400C8748, 0x400C8790, 0x400C87D8, 0x400C8820, 0x400C8868, 0x400C88B0, 0x400C88F8, 0x400C8940, 0x400C8988
 };
 u32 s_kinds_86874[3] = { 0x400C85FC, 0x400C8644, 0x400C868C };
-extern "C" void *Scene_GetManager(void);
-extern "C" s32 fn_1_DA32C(void *);
-extern "C" void Scene_ShowBackground(void *);
 extern "C" void fn_1_10C98(void *, s32);
-extern "C" void MenuScreen_Build(void *);
-extern "C" void Screen_AddTitle(void *, s32, s32);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void LookPreview_Attach(void *, void *, void *, s32);
 extern "C" void LookPreview_SetClip(void *, s32, s32, s32, s32);
 extern "C" void LookPreview_SetCenter(void *, s32, s32);
@@ -463,9 +458,7 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" void *fn_1_E4E08(void *);
 extern "C" void *Picture_GetData(void *);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 /* reads the buttons, moves the cursor and draws the visible rows */
 extern "C" void FormMenu_Update(Screen_86874 *self) {
     s32 index;
@@ -638,7 +631,6 @@ void *fn_1_87ED4(void *arg0, u32 arg1) { return IdList_Get(arg0, arg1); }
 
 extern void LookPreview_Update(void *);
 extern int fn_1_1430C(void *);
-extern void Screen_UpdateEnter(void *);
 /* Waits until the player has his face and uniform before the list of forms comes in. */
 void FormMenu_UpdateEnter(u8 *arg0) {
     LookPreview_Update(arg0 + 0x2ae0);
@@ -704,7 +696,6 @@ void FormMenu_FindPresentForm(u8 *arg0) {
     }
 }
 
-extern void *EditSession_Get(void);
 extern u16 Player_GetPitchingForm(u8 *);
 extern u16 Player_GetBattingForm(u8 *);
 #pragma inline_depth(0)
@@ -834,29 +825,13 @@ extern "C" void *IdList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -871,13 +846,10 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230268(void);
-extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 void *lbl_1_data_90CC[55] = {
     0, 0, (void *)FormMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

@@ -1,6 +1,7 @@
 /* Collision of the ball and the players with the stadium: triangles, walls and ground. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma auto_inline off
@@ -50,7 +51,6 @@ struct FieldFile { u8 pad0[0x10]; s32 nodes, order, points, faces; };
 extern "C" {
 extern void *gStadiumMesh;
 extern const FieldVec lbl_802B59B0;
-extern void *FileData_GetAddress(s32, s32);
 void *memset(void *, int, u32);
 FieldVec Vec_Divide(const FieldVec &, f32);
 FieldVec Vec_Scale2(f32, const FieldVec &);

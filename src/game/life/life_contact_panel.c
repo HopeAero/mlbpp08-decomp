@@ -5,9 +5,22 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_form_panel.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_people.h"
+#include "game/life/life_player.h"
+#include "game/life/life_talk_call.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_character.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
 extern int Season_IsInPeriod(int, int, int);
 extern s32 Season_GetToday(void);
-extern s32 Life_IsPlayerInMajors(void);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -22,15 +35,11 @@ typedef struct SeqSm41D334 {
 } SeqSm41D334;
 #pragma cplusplus reset
 extern s32 PlayerTable_GetById(u16);
-#pragma cplusplus on
-extern "C" u8 *Life_GetFamilyMember(s32);
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 extern s32 *LifeContactGroup_FindEntry(void *, u32);
 extern int LifeContactTabList_Append();
 extern void *CharacterViews_GetView(void *, s32);
-extern void CharacterView_SetVisible(void *, u8);
 
 extern s32 CharacterViews_WaitFiles(void *);
 extern void LifeContactSteps_Next(void *);
@@ -40,7 +49,6 @@ extern void CharacterViews_LoadFiles(void *);
 extern void LifeContactSteps_Run(void *, void *, s32);
 extern void LifeContactSteps_NextOuter(void *);
 void *ListCursor_MoveUp(void *);
-int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
 struct Obj48AEAC {
@@ -53,11 +61,9 @@ extern void Picture_Load(void *, s32, s32);
 extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Pane_Create(void *);
-extern void ListCursor_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
 #include "pair.h"
@@ -68,7 +74,6 @@ extern s32 Season_GetCalendar(void);
 #pragma cplusplus on
 struct VObj488 { virtual ~VObj488(); };
 #pragma cplusplus reset
-extern void *LifeContactBook_Get(void);
 
 extern s32 *LifeContactTabList_FindEntry(void *, u32);
 
@@ -76,13 +81,9 @@ extern s32 *LifeContactTabList_FindEntry(void *, u32);
 
 #pragma dont_inline reset
 
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetVisibleRow(void *);
 extern s32 Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
-extern "C" s32 ListCursor_GetLastVisibleRow(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" void *ListCursor_MoveDown(void *);
@@ -99,7 +100,6 @@ class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 extern void **PanelPictureList_At(void *, u32);
 
 #pragma cplusplus on
-extern "C" void LifeFormGroupList_GetCount(void);
 #pragma ppc_iro_level 1
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4809E0;
 extern "C" { V4809E0 SeasonLayout_GetPicturePosition(s32, s32); void Math_CopyVec4_F118(V4809E0 *, const V4809E0 *); }
@@ -146,12 +146,10 @@ public:
 #pragma cplusplus on
 
 /* Gives the list of all the people the player knows, and makes it the first time. */
-void *LifeContactBook_Get(void);
 
 #pragma cplusplus reset
 
 /* Tells how many people the player knows. */
-s32 LifeContactBook_GetCount(void *arg0);
 
 #pragma cplusplus on
 /* Gives one of the people the player knows, by place. */
@@ -170,10 +168,7 @@ extern "C" __attribute__((never_inline)) void *fn_1_483C3C(void *arg0, u32 arg1)
 
 #pragma cplusplus reset
 
-void *LifeContactPanel_Create(void *);
-void LifeContactPanel_SetFullRows(void *, void *);
 void *LifeContactTab_Destroy(void *, s32);
-void *LifeContactGroup_Create(void *);
 void *LifeContactGroup_Destroy(register void *, register int);
 void *LifeContactTabList_Create(void *);
 void LifeContactSteps_Init(s32 *);
@@ -464,16 +459,12 @@ V4809E0 Vec_Subtract(const V4809E0 *, const V4809E0 *);
 void LifeContactPanel_SortContacts(u8 *);
 s32 Pane_SetRoot(void *, s32);
 Picture484690 *SeasonHelpArrows_New(void *);
-void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
 void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
 void SeasonHelpArrows_SetButtonPair(void *, s32);
 void LifeContactPanel_BuildTabs(void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void ScrollBar_SetPos(void *, f32, f32);
-void *LifeContactRow_New(void *);
 s32 Pane_SetPosXY(void *, f32, f32);
 void Picture_Load(void *, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 int NumberText_SetAlign(void *, s32);
 Picture484690 *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
@@ -539,7 +530,6 @@ typedef struct { u8 win0[0x100], win1[0x100], win2[0x100], win3[0x100]; s32 x400
 
 /* Builds the tabs of the groups of contacts that are not empty. */
 void LifeContactPanel_BuildTabs(void *self_) {
-    void ListCursor_InitLine(void *arg0, s32 arg1, s32 arg2, s32 arg3);
     s32 *LifeContactTabList_GetAt(void *arg0, u32 arg1);
     static const Tbl484A08 t = { {
         { 0x400022E8, 0x400019B8, 0x4000368C, 0x400038C0 }, { 0x40002600, 0x40001ABC, 0x400035FC, 0x40003830 },
@@ -609,8 +599,6 @@ class Obj4856D8;
 extern "C" void LifeContactTab_SetChosen(Obj4856D8 *arg0, s32 arg1);
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void ScrollBar_SetCount(void *, s32);
-extern void ScrollBar_SetPageRows(void *, s32);
 int LifeContactTabList_ReadCount(int *arg0);
 int LifeContactGroup_ReadCount(int *arg0);
 int LifeContactGroup_Append();
@@ -649,10 +637,7 @@ void LifeContactPanel_ShowTab(u8 *arg0) {
 typedef struct { u8 pad[0x6C]; } E484F3C;
 /* Shares the contacts among the tabs by the kind of person, with one tab for everybody. */
 void LifeContactPanel_SortContacts(u8 *self) {
-    void ListCursor_InitLine(void *arg0, s32 arg1, s32 arg2, s32 arg3);
     void LifeContactTabList_Add(void *arg0, void *arg1);
-    s32 ListCursor_SetScrollByLine();
-    s32 ListCursor_SetVisibleRows();
     int LifeContactGroup_GetCount(int *arg0);
     s32 fn_1_46E358();
     void *LifeContactGroup_Add(void *arg0, void *arg1);
@@ -713,9 +698,6 @@ void LifeContactPanel_SortContacts(u8 *self) {
 #pragma use_lmw_stmw on
 /* Puts in a row the 3D character of a player, a manager or a coach. */
 void LifeContactPanel_ShowFace(u8 *self, void *obj, s32 idx) {
-    u16 Life_GetPlayerId(void);
-    u32 LifeContact_GetId(void *);
-    s32 LifeContact_GetPersonId(void *);
     s32 LifeContact_GetKind(void *);
     s32 Player_Destroy();
     s32 CharacterView_SetPose();
@@ -793,16 +775,10 @@ int LifeContactGroup_GetCount(int *arg0) {
 #pragma use_lmw_stmw on
 struct Row484D9C { virtual ~Row484D9C(); virtual void m0C(); virtual void show(s32); };
 extern "C" {
-int ListCursor_GetIndex(void *);
-s32 ListCursor_GetRow(void *);
-s32 ListCursor_GetVisibleRow(void *);
 s32 *LifeContactTabList_GetAt(void *, u32);
 int LifeContactGroup_GetCount(int *);
 s32 *LifeContactGroup_GetAt(void *, u32);
-void LifeContactPanel_SetFaceVisible(void *, u8, s32);
 void LifeContactRow_SetContact(void *, void *, u8);
-void *Scene_GetManager(void);
-s32 Scene_GetCurrent(void *);
 bool LifeContactPanel_CannotCall(void *, void *);
 void LifeContactRow_SetCannotCall(u8 *, bool);
 void LifeContactPanel_ShowFace(u8 *, void *, s32);
@@ -884,8 +860,6 @@ void LifeContactPanel_SetFullRows(void *arg0, void *arg1) {
     *((u8 *)arg0 + 0x2BA8) = (u8)(u32)arg1;
 }
 
-extern s32 fn_1_83590(void *);
-extern s32 LifeContactRow_CannotCall(void *);
 typedef struct E6C { u8 pad[0x6C]; } E6C;
 #pragma cplusplus on
 class Obj485354 {
@@ -936,8 +910,6 @@ extern "C" void LifeContactPanel_PlaceCursor(u8 *arg0) {
 }
 
 extern "C" s32 LifeContact_GetKind(void *);
-extern "C" s32 LifeContact_GetPersonId(void *);
-extern "C" u32 LifeContact_GetId(void *);
 extern "C" s32 Player_GetTeam(u16);
 #pragma optimization_level 1
 /* Tells if a contact cannot be called: children, the staff in winter or of the other level, and retired players. */
@@ -1159,7 +1131,6 @@ void CharacterViews_CreateAll(void *, void *);
 void *CharacterViews_GetView(void *, s32);
 void CharacterView_SetFrameKind(void *, s32);
 void CharacterView_SetPlace(void *, f32, f32);
-void CharacterView_SetVisible(void *, u8);
 void LifeContactSteps_Next(void *);
 }
 /* Puts the 3D characters beside their rows and shows those in view. */

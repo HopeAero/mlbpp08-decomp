@@ -7,6 +7,23 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/count_panel.h"
+#include "engine/gfx/random.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_stats_menu.h"
+#include "game/menu/display_style_menu.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_pack.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/skip_days_menu.h"
+#include "game/season/performance_score.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/team_news.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/season_change_gauge.h"
+#include "game/season/ui/weekly_award_row.h"
+#include "game/ui/label_and_slides.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -55,7 +72,6 @@ static inline s32 WeekEndDay(s32 week) {
 }
 
 extern u32 Season_GetToday(void);
-extern void *Season_GetUserTeam(void);
 s32 Team_GetLeague(void *);
 
 s32 PlayerRanking_GetScore(void *, s32);
@@ -66,11 +82,8 @@ struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidate
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
-extern void *TeamNews_GetTrade(s32, s32);
 extern u32 fn_1_107A00(s32, s32, s32);
 extern void *Season_GetChangeFlags(void);
-extern void DayEvents_AddUserFlag(u32 *, u32);
-extern void DayEvents_AddLeagueFlag(u32 *, u32);
 struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
 struct Bits60EB { u32 pad : 10; u32 hi : 7; u32 lo : 7; u32 rest : 8; };
 typedef struct {
@@ -106,7 +119,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern void *Roster_GetManager(void);
-extern void Roster_DeletePlayer(void *, u16);
 extern s32 BracketLine_Update(u8 *arg0);
 extern s32 BracketLine_IsTeam(void *, s32);
 extern void *BracketSegment_New(void *);
@@ -144,28 +156,17 @@ struct Unk610F98Cls {
 };
 #pragma cplusplus reset
 extern void Schedule_MakeEventGame(void *, s32, s32, s32);
-extern s32 Roster_FindPlayerSlotIndex(void *);
-extern void *NumberMap_Create(void *);
 extern int FreeNumberList_FreeAll(void *);
 extern int FreeNumberList_Append(void *, u16 *);
 extern void *FreeNumberList_Init(void *);
 extern void *lbl_1_data_154EE0[];
 extern void Roster_CollectUsedNumbers(void *, void *);
-extern void NumberMap_End(void *, void *);
-extern void NumberMap_Find(void *, void *, void *);
-extern int NumberMap_AreSame(void *, void *);
-extern void NumberMap_Destroy(void *, int);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
-extern void PlayerTable_SetRecordsFrom4001(u32);
-extern void PlayerTable_SetRecordsFrom5001(u32);
-extern void PlayerTable_SetRecordsFrom5321(u32);
 extern void Roster_SetTeamTable(u32, u32, u32, u32);
 extern void Roster_SetFreeAgentTable(u32, u32);
 extern void *lbl_1_bss_13428;
 extern u64 *lbl_1_bss_13434;
 extern int NumberMap_IsEmpty();
-extern void NumberMap_Clear(void *);
-extern void NumberMap_Insert(void *, void *, void *, void *);
 extern void *PackedPlayer_IsUsed();
 extern void PlayerTables_CopyRoster(void *, void *, void *, s32);
 extern void PackedPlayer_ClearSeasonFigures(void *);
@@ -197,7 +198,6 @@ extern const s32 lbl_1_rodata_3EF10[];
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern u32 lbl_1_data_155188[2];
-extern void *Scene_GetManager();
 extern s32 Postseason_GetSeriesTeam(void *, s32);
 extern s32 *Postseason_GetSeries(s32);
 extern void *PlayerTable_GetById();
@@ -301,12 +301,9 @@ extern s32 Roster_GetTeamSize(s32, s32);
 extern s32 Roster_GetPlayerIdAt(s32, s32, s32);
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-void *Scene_GetManager(void);
 s32 Scene_IsFileLoaded(void *, s32);
-void Scene_AddFile(void *, s32);
 void TodayParkList_Create(void *);
 void TodayParkPicture_ListToday(void *);
-void *Picture_AddEmpty(void *);
 void TodayParkList_Destroy(void *, s32);
 void TodayParkIter_Init(void *, s32, s32);
 void *TodayParkIter_Get(void *);
@@ -324,7 +321,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_154E70[];
-extern void* InjuryRules_Create(void*);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -407,7 +403,6 @@ int SeasonInjury_CanHappen(s32 arg0, s32 arg1) {
 
 extern s32 Season_IsOffSeason(void *);
 extern s32 TradeOffer_HasPlayer(s32);
-extern s32 Random_GetBelow(s32);
 extern void *Player_GetTeam(void *);
 extern void *SeasonMessage_GetQueue(void);
 extern s32 Condition_GetInjuryDays(s32);
@@ -509,7 +504,6 @@ extern "C" u8 *Record_GetYearFeatPitcher(s32 arg0, s32 arg1) {
 
 extern "C" void AllStar_RemovePlayer(void *);
 extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
-extern "C" void AwardEntry_ClearPlayer(void *);
 extern "C" void TeamNews_ForgetPlayer(void *, void *);
 extern "C" void Record_ForgetPlayer(void *, int, void *, int, int);
 /* Takes a player off awards, lists, histories and records because he is deleted. */
@@ -532,11 +526,6 @@ extern "C" void Season_ForgetPlayer(void *arg0, void *arg1) {
     }
 }
 
-extern "C" s32 TeamNews_GetTradeCount(s32);
-extern "C" s32 TeamNews_GetLevelMoveCount(s32);
-extern "C" void *TeamNews_GetLevelMove(s32, s32);
-extern "C" s32 TeamNews_GetInjuryCount(s32);
-extern "C" void *TeamNews_GetInjury(s32, s32);
 #pragma use_lmw_stmw on
 /* Takes a player off the injuries, moves and trades kept for each of the 32 teams. */
 extern "C" void TeamNews_ForgetPlayer(void *arg0, void *arg1) {
@@ -570,9 +559,6 @@ extern "C" void TeamNews_ForgetPlayer(void *arg0, void *arg1) {
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-extern "C" void InjuryRules_HealsFaster(void);
-extern "C" void InjuryRules_AdjustChance(void);
-extern "C" void fn_1_39D9DC(void);
 void *lbl_1_data_154E70[16] = {
     0, 0, (void *)SeasonInjury_Destroy, (void *)SeasonInjury_AnnounceHealed, (void *)SeasonInjury_AnnounceListEnd,
     (void *)fn_1_60CCE8, (void *)SeasonInjury_AnnounceLong, (void *)SeasonInjury_AnnounceVeryLong,
@@ -848,7 +834,6 @@ extern void Season_ClearTeamPlayedMarks();
 extern void Player_ClearPlayedMark();
 extern s32 Player_HasPlayedThisYear();
 
-extern void PackedPlayer_SetProYears();
 /* Clears at the start of the season the mark of having played this year. */
 void Season_ClearPlayedMarks(void) {
     s32 *p = Season_GetTeamList();
@@ -2713,7 +2698,6 @@ extern "C" void fn_1_610A34_old(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_154F38[];
-extern void GameMode_Create(void*);
 /* Prepares the part that answers for the Season mode about players and teams. */
 Unk8003E330* SeasonMode_Create(Unk8003E330* arg0) {
     register void* table;
@@ -2723,7 +2707,6 @@ Unk8003E330* SeasonMode_Create(Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void GameMode_Destroy(void *, int);
 /* Puts away the part that answers for the Season mode. */
 s32 SeasonMode_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -2739,7 +2722,6 @@ void* SeasonMode_GetTeamOfPlayer(void* arg0, void* arg1) {
 }
 
 #pragma use_lmw_stmw on
-extern void Player_SetConditionCounter(void *, s32, u8);
 /* Works out a player's age today. */
 void Player_GetAge(void *arg0, void *arg1) {
     s32 c;
@@ -2786,7 +2768,6 @@ void SeasonMode_CalcAge(void *arg0, u8 a1, u8 a2, u8 a3) {
     Player_CalcAge(Season_GetYear(), e, d, a1, a2, a3);
 }
 
-extern int PlayerTable_IsFielder(void *);
 extern u32 PlayerTable_GetBatterStars(void *);
 extern u32 PlayerTable_GetPitcherStars(void *);
 /* Gives the potential of a player, as a batter or as a pitcher. */
@@ -2987,7 +2968,6 @@ extern "C" void PlayerTables_CopyPlayers(void *arg0) {
     ((VObj624D54 *)arg0)->vf14();
 }
 #pragma cplusplus reset
-extern void Roster_FindFreeIds(void *, u8 *, u32);
 extern void Condition_BuildTable(s32);
 /* Looks for the free numbers of player of the season and prepares the conditions. */
 void PlayerTables_FindFreeIds(void *arg0) {
@@ -3013,18 +2993,13 @@ void PlayerTables_NoteExisting(char *owner) {
         }
     }
 }
-extern void *TeamIdList_Create(void *);
 extern void *TeamIdList_Destroy(void *, int);
-extern void TeamIdList_Begin(void *, void *);
-extern void *TeamIdListIter_GetItem(void *);
 extern void *TeamIdListIter_Next(void *);
-extern void TeamIdList_End(void *, void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
 extern void NumberMap_Erase(void *, void *);
 extern void NumberMap_Begin(void *, void *);
 extern u16 *NumberMapIter_GetNode(void *);
 extern void NumberMapIter_Next(void *);
-extern s32 NumberMap_AreDifferent(void *, void *);
 extern s32 lbl_1_data_154F90[];
 /* Deletes the players who are on no team and not among the free agents. */
 void Roster_DeleteLostPlayers(char *arg0) {
@@ -3193,8 +3168,6 @@ void ParkPicture_Load(void *arg0, s32 arg1, s32 arg2) {
     Picture_Load(arg0, gParkPictureLayouts[arg1], ((s32 *)((u8 *)gParkPictureIds + arg1 * 8))[arg2]);
 }
 
-extern void IntList_Empty(void *);
-extern void IntList_Add(void *, s32 *);
 void TodayParkIter_Next(s32 *arg0);
 #pragma dont_inline on
 /* Asks for the files of the stadiums where there are games to show today. */
@@ -3981,7 +3954,6 @@ s32 Postseason_IsSeriesClosed(s32 arg0) {
     return (lbl_1_rodata_3EEF0[arg0] & *(u16 *)((char *)fn_1_613134() + 0x284)) != 0;
 }
 
-extern void *Postseason_GetData(void);
 s32 (*fn_1_613134(void))[8] { return Postseason_GetData(); }
 
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1) {
@@ -4118,7 +4090,6 @@ int Postseason_IsMvp(u32 arg0) {
 #pragma dont_inline on
 
 extern void Roster_MovePlayerLevel(void);
-extern void Screen_AttachNodeAt(void);
 extern void GameMode_GetAgeGroup(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);

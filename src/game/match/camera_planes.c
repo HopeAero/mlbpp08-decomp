@@ -4,6 +4,9 @@
 #include "FCE6CWidget.h"
 #include "game/match/celebration_cast.h"
 #include "game/match/recorded_camera.h"
+#include "engine/math/mtx.h"
+#include "engine/model/model_node.h"
+#include "engine/system/scene.h"
 typedef struct V4_7556B4 { f32 x, y, z, w; } V4_7556B4;
 
 #pragma cplusplus on
@@ -32,7 +35,6 @@ static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf4
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 static inline void Load7535E4(void *obj, s32 a, s32 b) { ModelNode_SetModel(obj, FileData_LoadModel(a, b)); }
 struct VPad74B81C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -266,7 +268,6 @@ struct Self7531F4 {
 extern "C" {
 void RecordedCamera_Apply(void *, void *);
 void CameraDirector_UseCamera(void *, s32);
-void *Scene_GetCamera(void *, s32);
 extern void *gStadium;
 }
 static inline void Notify7531F4(Self7531F4 *self) {
@@ -280,7 +281,6 @@ static inline void Notify7531F4(Self7531F4 *self) {
 #pragma pop
 #pragma cplusplus reset
 
-extern void *FileData_LoadModel(s32, s32);
 #pragma push
 #pragma inline_depth(smart)
 
@@ -290,7 +290,7 @@ extern void *FileData_LoadModel(s32, s32);
 
 typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
-void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
+ void ModelNode_SetModel(void *, void *);
 }
 #pragma inline_depth(8)
 static inline void set7541D4(D7541D4 *d, void *a, void *x) { d->magic = 0x4D415443; d->size = 0x10; d->data = a; d->x = x; }
@@ -312,7 +312,6 @@ static inline void set7541D4(D7541D4 *d, void *a, void *x) { d->magic = 0x4D4154
 #pragma cplusplus reset
 
 extern const f32 lbl_1_rodata_48284;
-extern void Mtx_SetIdentity(void *);
 #pragma opt_unroll_loops off
 
 void *fn_1_7556B4(u8 *arg0) {
@@ -432,7 +431,6 @@ void Camera_CalcViewCorners(void *self_) {
 }
 
 extern void Vec_Subtract(void *, void *, void *);
-extern void Mtx_MakeFromDir(void *, f32, f32, f32);
 extern void Mtx_Translate(void *, void *);
 extern void Mtx_MultVec(void *, void *, void *);
 extern void Plane_CrossSegment(void *, void *, void *, void *);

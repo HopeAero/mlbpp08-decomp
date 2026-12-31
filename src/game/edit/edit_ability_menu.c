@@ -10,12 +10,21 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/life/life_amount_input.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 extern "C" {
-void ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPosition(void *, s32, s32);
-void SlideGroup_Add(void *, void *);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 }
 #pragma cplusplus reset
@@ -46,7 +55,6 @@ public:
 };
 #pragma cplusplus reset
 typedef struct { u8 pad[0x7B58]; void *firstBaseLetter; u8 pad2[0xC]; void *rightFieldLetter; void *centerFieldLetter; void *leftFieldLetter; u8 pad3[0x24]; u8 player[1]; } Obj4F4B64;
-extern void GradeIcon_SetPicture(void *, s32);
 extern u8 Player_GetAptitude(void *, s32);
 typedef struct {
     u8 *cont;
@@ -74,10 +82,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-void *EditSession_Get(void);
-extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
-extern void Screen_UpdateEnter(void *);
 extern void Player_Destroy(void *, int);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -90,13 +95,8 @@ public:
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-#pragma cplusplus on
-extern "C" void MenuScreen_Build(void *);
-#pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern int MenuScreen_Init(void *);
 extern void fn_1_10C98(void *, s32);
-extern void fn_1_E4D1C(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
@@ -140,8 +140,6 @@ extern void *lbl_1_data_142C4C[];
 extern void SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern void Panel_SetPalette(void *, s32);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Destroy(void *, s32);
 extern void EditPanel_SetHeight(void *, s32);
 #pragma cplusplus on
 class V4FDA24 {
@@ -151,7 +149,6 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Player_Create(void *);
 extern void *EditAbilityMenu_Create(void *);
@@ -185,7 +182,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 extern __declspec(section ".data") u32 gLifeStats;
 
 extern void fn_1_17308(void *);
-extern void *Scene_GetManager(void);
 
 #pragma dont_inline on
 
@@ -327,14 +323,8 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *p, int f);
-
-#pragma cplusplus reset
-
 #pragma optimize_for_size on
 
-extern void Scene_SetFiles(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma dont_inline on
@@ -425,7 +415,6 @@ typedef struct NumberLayout4EA854 {
     void *format;
     u8 decimals;
 } NumberLayout4EA854;
-extern void NumberText_SetColor(void *, s32);
 
 s32 FileData_LoadPalette(s32, s32);
 
@@ -460,9 +449,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 #pragma inline_depth (smart)
-
-extern void MenuScreen_Build(void *);
-extern void Screen_AddHelpItem(void *, s32);
 
 #pragma cplusplus on
 
@@ -863,7 +849,6 @@ extern void *lbl_1_data_142B20[];
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *obj, int flag);
 static inline void SafeDelete502128(VObj502128 *&p) {
     if (p != 0) {
         delete p;
@@ -1215,21 +1200,12 @@ void EditAbilityMenu_AreFilesReady(void) {
 extern "C" void EditAbilityMenu_ListBatterLines(void* );
 extern "C" void EditAbilityMenu_ListPitcherLines(void* );
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void Player_Copy(void *, void *);
 extern "C" void *fn_1_10D1C(void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
-extern "C" void *GradeIcon_CreateIn(void *);
-extern "C" void *ButtonPicture_New(void *);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" s32 Input_IsWiiRemote(s32);
-extern "C" void Scene_ShowBackground(void *);
-extern "C" s32 fn_1_DA32C(void *);
-extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *);
 struct Screen_4F27EC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
@@ -1510,7 +1486,6 @@ extern "C" void EditAbilityMenu_ShowPitch(u8 *arg0, int arg1, int arg2, int arg3
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void ButtonIcon_SetPressed(void *, s32);
 struct Lines_4F377C {};
 typedef void (Lines_4F377C::*Show_4F377C)();
 /* puts the visible lines, their values and the cursor in place after a change */
@@ -1626,7 +1601,6 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" void *fn_1_E4E08(void *);
 extern "C" s32 Input_IsDataPressed(s32);
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -1801,7 +1775,6 @@ extern "C" void EditAbilityMenu_Update(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Player_GetHotZone(void *, s32, s32, s32);
 /* Shows the hot and cold zones of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowHotZones(u8 *arg0) {
     s16 j;
@@ -1847,11 +1820,8 @@ void EditAbilityMenu_ShowBattingSide(u8 *arg0) {
     Pane_SetPosXY(arg0 + 0x6AE0, (f32)x, (f32)y);
 }
 
-extern void GradeIcon_ShowPlayerValue(void *, void *, s32);
 extern u8 Player_GetTrajectory(void *);
-extern u8 Player_GetContact(void *);
 extern u8 Player_GetFielding(void *);
-extern u8 Player_GetErrorResistance(void *);
 /* Shows the trajectory of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowTrajectory(u8 *arg0) {
     GradeIcon_ShowPlayerValue(*(void **)(arg0 + 0x7B34), arg0 + 0x7B98, 12);
@@ -1880,7 +1850,6 @@ void EditAbilityMenu_ShowRunSpeed(u8 *arg0) {
     NumberText_SetValue(*(void **)(arg0 + 0x7AEC), Player_GetRunSpeed(arg0 + 0x7B98), 1, 0);
 }
 
-extern u8 Player_GetArmStrength(void *);
 /* Shows the arm strength of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowArmStrength(u8 *arg0) {
     GradeIcon_ShowPlayerValue(*(void **)(arg0 + 0x7B44), arg0 + 0x7B98, 3);
@@ -1974,14 +1943,12 @@ void EditAbilityMenu_ShowPitchSpeed(u8 *arg0) {
 
 /* Shows the control of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowControl(u8 *arg0) {
-    extern u8 Player_GetControl(void *);
     NumberText_SetValue(*(void **)(arg0 + 0x7B00), Player_GetControl(arg0 + 0x7B98), 1, 0);
     GradeIcon_ShowPlayerValue(*(void **)(arg0 + 0x7B74), arg0 + 0x7B98, 6);
 }
 
 /* Shows the stamina of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowStamina(u8 *arg0) {
-    extern u8 Player_GetStamina(void *);
     NumberText_SetValue(*(void **)(arg0 + 0x7B04), Player_GetStamina(arg0 + 0x7B98), 1, 0);
     GradeIcon_ShowPlayerValue(*(void **)(arg0 + 0x7B78), arg0 + 0x7B98, 7);
 }
@@ -2146,7 +2113,6 @@ extern void EditNumberPanel_SetTitle(u8 *, s32, s32, s32);
 extern void EditNumberPanel_SetLetter(u8 *, s32, s32, s32);
 extern void EditNumberPanel_SetValue(void *, s32);
 extern u8 Player_GetRunSpeed(void *);
-extern u8 Player_GetControl(void *);
 /* Opens the window to change the trajectory of the player. */
 void EditAbilityMenu_OpenTrajectory(u8 *arg0, s16 arg1, s16 arg2) {
     void *var_r30 = Memory_New(0x990);
@@ -2499,7 +2465,6 @@ void EditAbilityMenu_OpenControl(u8 *arg0, s16 arg1, s16 arg2) {
     *(void **)(arg0 + 0x7B94) = var_r30;
 }
 
-extern u8 Player_GetStamina(void *);
 /* Opens the window to change the stamina of the player. */
 void EditAbilityMenu_OpenStamina(u8 *arg0, s16 arg1, s16 arg2) {
     void *var_r30 = Memory_New(0x990);
@@ -3528,10 +3493,8 @@ extern "C" void *EditPanel_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* One frame of a small window: opens, asks for the answer and closes; tells the answer when closed. */
 extern "C" s32 EditPanel_Update(u8 *arg0) {
-    extern void SlideGroup_Add(void *, void *);
     extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
     extern void SlideGroup_Update(void *);
-    extern s32 SlideGroup_IsOver(void *);
     if (*(s32 *)(arg0 + 0x20) == 0) {
         (*(VArg4F9190 **)(arg0 + 0x28))->vf10(1);
         SlideGroup_Add(arg0 + 4, *(void **)(arg0 + 0x28));
@@ -3650,7 +3613,6 @@ extern "C" s32 EditListPanel_UpdateInput(u8 *arg0) {
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-extern void *CursorFrame_New(void *, s32);
 /* fills a panel with a list of pictures, and with an empty line at the end when asked */
 void EditListPanel_Fill(ListPanel_4F14F8 *self, s32 *pics, s32 count, s32 place, u8 withEmpty) {
     s16 *p;
@@ -3712,7 +3674,6 @@ void EditListPanel_SetChoice(u8 *arg0, s32 arg1) {
     Pane_SetPosXY(*(void **)(arg0 + 0x44), Pane_GetX(arg0 + *(s32 *)(arg0 + 0x2454) * 0x300 + 0x50), y);
 }
 #pragma cplusplus on
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *EditPanel_Create(void *, void *, s32, s16, s16);
 extern "C" void *EditPanel_Destroy(void *, s32);
 /* the panels that open over the list; their members call the engine's own constructors and destructors */
@@ -3833,7 +3794,6 @@ inline NumberPanel_4F9A40::NumberPanel_4F9A40(void *window, s32 page, s16 &x, s1
     angle = 0;
 }
 #pragma cplusplus on
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *EditPanel_Create(void *, void *, s32, s16, s16);
 extern "C" void *EditPanel_Destroy(void *, s32);
 /* the panels that open over the list; their members call the engine's own constructors and destructors */
@@ -3967,7 +3927,6 @@ extern "C" void *EditNumberPanel_Destroy(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma fp_contract off
-extern f64 Math_SinOfFrame(s32);
 extern void Node_SetColor(void *, void *);
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) Color_4FA044;
 /* moves between the digits and changes the one marked; 1 when accepted, -1 when left */
@@ -4319,7 +4278,6 @@ extern "C" void EditGradePanel_SetRange(void *a0, s32 arg1, s32 arg2, s32 arg3, 
     *(s32 *)(arg0 + 0x664) = arg4;
 }
 
-extern "C" void ButtonIcon_SetPressed(void *, s32);
 /* Shows a grade as a letter in the window, with its arrows. */
 extern "C" void EditGradePanel_SetGrade(u8 *arg0, s32 arg1) {
     if (arg1 < 1) {
@@ -4624,27 +4582,12 @@ void EditZonePanel_SetZone(u8 *arg0, s32 arg1, s32 arg2) {
     *(s16 *)(arg0 + arg1 * 2 + 0x1A74) = arg2;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -4659,11 +4602,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_142B20[55] = {
     0, 0, (void *)EditAbilityMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)EditAbilityMenu_AreFilesReady,

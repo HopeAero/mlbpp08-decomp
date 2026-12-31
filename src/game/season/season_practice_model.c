@@ -5,6 +5,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/mii/mii_team.h"
+#include "game/mii/mii_teams.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/decline.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/season_practice_data.h"
+#include "game/season/season_scenes.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/team_growth.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -37,24 +51,14 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     return 0;
 }
 extern u32 Season_GetToday(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsInPeriod(void *, s32, u32);
-extern void SeasonMatch_IncrementRegularGameCount(void);
-extern void SeasonMatch_IncrementDayGameCount(void);
 extern void SeasonMatch_ClearResultScratch(void *);
 extern void SeasonMatch_PutUserFirst(void *, void *, void *);
-extern void *SeasonMatchBonusManager_Get(void);
 extern void PostMatchIncome_RecordGameEarnings(void *, s32, s32, u8);
-extern s32 SeasonOptions_IsImprovementOn(void);
-extern void TeamGrowth_New(void);
-extern void *TeamGrowth_Get(void);
 extern void TeamGrowth_AddSource(void *, s32, s32);
-extern void fn_1_7B450(s32);
 extern void MenuBatterModel_Create(void *);
 extern void fn_1_6A08E0(int *, int);
 extern void *PracticeBallHolder_Destroy(void *, s32);
-extern void Player_Create(void *);
-extern void Player_Destroy(void *, s32);
 extern void MenuBatterModel_Destroy(void *, s32);
 extern void *lbl_1_data_15FEE4[];
 #pragma cplusplus on
@@ -64,9 +68,7 @@ public:
 };
 typedef void (Obj6A041C::*Obj6A041CFn)();
 extern void *lbl_1_data_15FE90[];
-extern "C" s32 SeasonPractice_GetFieldRole();
 #pragma cplusplus reset
-extern s32 SeasonPractice_GetFieldRole();
 #pragma cplusplus on
 class Obj6A0A98 {
 public:
@@ -87,7 +89,6 @@ typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 #pragma cplusplus reset
 extern void UniformPainter_Load(void *, s32);
-extern void Uniform_BuildForUserTeam(void);
 extern s32 Look_GetCatcherGear(void *);
 extern void Model_SetGloveShape(void *, s32);
 extern void *lbl_1_data_15FFA0[];
@@ -132,7 +133,6 @@ extern void SeasonPracticeModel_SetBallDisplay(void *, s32);
 extern void *lbl_1_data_15FE38[];
 extern s32 Model_IsFaceReady(void *);
 extern s32 Model_IsUniformReady(void *);
-extern void SeasonMatch_Create(void*);
 /* Initializes the regular-season match handler. */
 Unk8003E330* SeasonRegularMatch_Init(register Unk8003E330* arg0) {
     SeasonMatch_Create(arg0);
@@ -140,7 +140,6 @@ Unk8003E330* SeasonRegularMatch_Init(register Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void SeasonMatch_Destroy(void *, int);
 /* Destroys the regular-season match handler. */
 s32 SeasonRegularMatch_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -266,11 +265,8 @@ void SeasonPracticeModel_DressStandardCoach(void *arg0) {
 }
 
 void *memset(void *dst, int val, u32 n);
-void Look_DressForUserTeam(void *arg0, void *arg1);
 extern int Season_GetUserTeam(void);
-extern int Season_GetClubId(int);
 extern void Player_SetRecordTeam(void *, u8);
-extern void Player_SetUniformNumber(void *, u16);
 extern void Model_SetSkinColor(void *, s32);
 extern void Model_SetFace(void *, s32);
 extern void Model_SetExpression(void *, s32);
@@ -322,7 +318,6 @@ extern "C" void SeasonPracticeModel_DressCoach(void *arg0, int arg1) {
 extern void *memset(void *, int, u32);
 extern void *PlayerTable_GetById(void *);
 extern void Player_Unpack(void *, void *);
-extern void Look_DressForUserTeam(void *, void *);
 extern s32 Look_GetBatModel(void *);
 extern s32 Look_GetGloveModel(void *);
 extern void Model_SetGloveColor(void *, s32);
@@ -505,7 +500,6 @@ void PracticeBallHolder_SetBall(u32 *arg0, u32 arg1) {
     *arg0 = arg1;
 }
 
-extern void UniformPainter_Destroy(void *, int);
 /* Cleans up the practice uniform painter and its controller. */
 void *SeasonPracticeUniform_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -529,7 +523,6 @@ extern void MotionFiles_ReleaseMemory(void *);
 extern void ModelFiles_CreateMemory(void *, s32, s32);
 extern void *MotionFiles_Get(void);
 extern void MotionFiles_CreateMemory(void *, s32, s32, s32);
-extern void UniformPainter_Create(void *);
 /* Creates the uniform loading controller for Season practice. */
 void *SeasonPracticeUniform_New(void *arg0) {
     void *p = Memory_New(0x3A44);
@@ -636,27 +629,8 @@ extern void MenuBatterModel_SetShadowDirection(void);
 extern void MenuBatterModel_SetShadowHeight(void);
 extern void MenuBatterModel_SetShadowVisible(void);
 extern void MenuBatterModel_SetVisible(void);
-extern void Model_GetShadowHeight(void);
-extern void Model_IsShadowShown(void);
 extern void Model_IsVisible(void);
 extern void Model_Refresh(void);
-extern void Model_ShowShadow(void);
-extern void Screen_AttachNodeAt(void);
-extern void SeasonMatch_CountsForStats(void);
-extern void SeasonMatch_GetKind(void);
-extern void SeasonMatch_GetSeriesGame(void);
-extern void SeasonMatch_IsOwnClub(void);
-extern void SeasonMatch_ShowsMilestones(void);
-extern void SeasonMatch_Store(void);
-extern void SeasonMatch_StoreScore(void);
-extern void SeasonMatch_StoreTeams(void);
-extern void SeasonMatch_StoreTie(void);
-extern void fn_1_114574(void);
-extern void fn_1_114578(void);
-extern void fn_1_11457C(void);
-extern void SeasonMatch_RefreshTeamCards(void);
-extern void fn_1_60AAE4(void);
-extern void fn_1_DD6A4(void);
 extern void Node_Update(void);
 void *lbl_1_data_15FE38[16] = {
     0, 0, (void *)SeasonRegularMatch_Destroy, (void *)SeasonMatch_ShowsMilestones,

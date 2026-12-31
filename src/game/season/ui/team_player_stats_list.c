@@ -4,6 +4,13 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/life/life_stats_grid.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/grid_scroll_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -16,9 +23,7 @@ static inline void cp573174(void *dst, void *src) {
 }
 
 extern void *lbl_1_data_14A720[];
-extern void *Picture_AddEmpty(void *);
 void *StatsListAttachment_InitAttachment(void *);
-void ColumnWidthList_Create(void *);
 void ColumnWidthList_Destroy(void *, int);
 void *StatsListAttachment_Create(void *);
 void *StatsListDisplay_Create(void *);
@@ -364,7 +369,6 @@ s32 Rect_GetWidth(void *);
 void Math_ClearVec4(void *);
 s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
 s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline on
@@ -505,14 +509,14 @@ extern "C" {
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
 s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
-void *StatsListDisplay_CreatePositionedList(void *); void ColumnWidthList_Add(void *, f32 *); 
+void *StatsListDisplay_CreatePositionedList(void *);  
 s32 StatsListDisplay_Destroy(s32 arg0, int arg1);
 s32 Rect_GetHeight(void *); s32 Rect_GetWidth(void *); void Math_CopyVec4_F118(void *, void *); void StatsRowList_SetDisplay(void *, void *);
 void StatsRowList_BuildColumns(void *, void *); void *StatsRowList_GetHeaderStrip(void *, s32); void *Window_New(void *); 
 void Window_SetImmediateDraw(void *, s32); void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32); void Window_FlushBatch(void *);
-void Window_AddText(void *, s32, s32, s32, s32); void *StatsRowList_GetRowWidget(void *, s32, s32); void *Picture_AddEmpty(void *);
+void Window_AddText(void *, s32, s32, s32, s32); void *StatsRowList_GetRowWidget(void *, s32, s32); 
 void *SeasonRosterNameRow_New(void *, s32); void Pane_SetPos(void *, void *); void *FormIcon_New(void *, void *);
-void *NumberText_Create(void *, s32, s32); void NumberText_SetAlign(void *, s32); void *SeasonGradeIcon_New(void *); void ScrollListBase_ShowPageCounter(void *, s32, s32 *);
+ void NumberText_SetAlign(void *, s32);  void ScrollListBase_ShowPageCounter(void *, s32, s32 *);
 }
 struct S572120 {
     u8 pad[0x100c]; void *x100c, *x1010; struct { void *p; s32 q; } x1014[11]; void *x106c[11]; void *x1098[11];
@@ -720,9 +724,7 @@ extern "C" void ScrollRangeList_End(void *, void *);
 extern "C" s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern "C" void ScrollRangeListIter_Next(void *);
 extern "C" s32 *ScrollRangeListIter_Deref(void *);
-extern "C" void FormIcon_SetForm(void *, s32);
 extern "C" void SeasonGradeIcon_ShowPackedValue(void *, s32, s32, s32, s32);
-extern "C" void *GridScrollList_GetNode(void *arg0);
 /* Draws the names and numbers visible in the statistics list. */
 extern "C" void TeamPlayerStatsList_DrawVisibleRows(S5729AC *self) {
     It5729AC it;
@@ -864,13 +866,6 @@ extern void TabbedScrollList_GetEvent(void);
 extern void TabbedScrollList_IsBusy(void);
 extern void TabbedScrollList_SetEnabled(void);
 extern void fn_1_5449E4(void);
-extern void GridScrollList_IsSliding(void);
-extern void GridScrollList_ShowHeaderCursor(void);
-extern void GridScrollList_EnterHeader(void);
-extern void GridScrollList_WaitEnterHeader(void);
-extern void GridScrollList_SetPosition(void);
-extern void GridScrollList_SetVisible(void);
-extern void TeamPlayerStatsList_Destroy(void);
 extern void StatsRowList_Release(void);
 extern void StatsRowList_Update(void);
 const u8 lbl_1_rodata_3A4B8[16] = { 0, 0, 0, 0, 63, 128, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0 };

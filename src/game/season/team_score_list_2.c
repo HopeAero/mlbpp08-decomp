@@ -1,6 +1,7 @@
 /* Functions from 0x005BB9C8 to 0x005BE6D0 of ovl_main. */
 #include "common.h"
 #include "unk8003E330.h"
+#include "game/season/team_score_list.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
@@ -209,7 +210,6 @@ u32 TeamFigure_IsPlain(u32 *arg0) {
     return *arg0 & 1;
 }
 
-extern s32 TeamFigure_IsBest(void*);
 s32 TeamFigure_IsBest(void *arg0) {
     return (*(u32 *)arg0 >> 1) & 1;
 }

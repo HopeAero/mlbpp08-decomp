@@ -6,6 +6,10 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct Obj3B2E20 {
@@ -19,11 +23,8 @@ struct Obj3B2E20 {
 extern void *lbl_1_data_12D218[];
 extern void Vec_Add(void *, void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void *Screen_CreatePanel(void *, s32);
 
 extern s32 Pane_SetPos();
-extern s32 LeagueTeamCards_IsChosenShaded(void *);
-extern s32 LeagueTeamCards_GetIndex(void *);
 #pragma cplusplus on
 struct Obj38DEEC {
     char pad[0x2ba4];
@@ -51,7 +52,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -659,39 +659,17 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 #pragma function_align reset
 #pragma opt_propagation reset
 
-extern void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2);
-extern void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2);
-extern void *LeagueTeamCards_New(void *, s32);
-
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
 
-extern void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2);
-extern void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2);
-
 s32 Pane_SetPos(void *);
-
-void LeagueTeamCard_SetName(void *arg0, s32 arg1);
-
-#pragma cplusplus on
-
-extern "C" void LeagueTeamCard_ShowTeam(void *a, s32 arg1);
-
-extern "C" void LeagueTeamCard_ShowLeagueTeam(void *a, s32 arg1);
-
-extern "C" void LeagueTeamCard_SetShaded(void *arg0, s32 arg1);
-#pragma cplusplus reset
-
-s32 LeagueTeamCard_IsShaded(void *arg0);
 
 #pragma cplusplus off
 #pragma cplusplus reset
 
-void LeagueTeamCards_SetName(void *, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -768,7 +746,6 @@ extern "C" void *LeagueTeamCards_New(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void LeagueTeamCards_BuildCards(u8 *arg0);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void LeagueTeamCards_Build(u8 *arg0) {
@@ -814,12 +791,10 @@ extern "C" void LeagueTeamCards_Build(u8 *arg0) {
 
 #pragma cplusplus reset
 
-void LeagueTeamCard_ShowTeam(void *, s32);
 void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2) {
     LeagueTeamCard_ShowTeam(((void **)(arg0 + 0xE4))[arg1], arg2);
 }
 
-void LeagueTeamCard_ShowLeagueTeam(void *, s32);
 void LeagueTeamCards_ShowLeagueTeam(u8 *arg0, s32 arg1, s32 arg2) {
     LeagueTeamCard_ShowLeagueTeam(((void **)(arg0 + 0xE4))[arg1], arg2);
 }
@@ -833,13 +808,11 @@ void LeagueTeamCards_SetName(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-void LeagueTeamCard_SetShaded(void *, s32);
 void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2) {
     LeagueTeamCard_SetShaded(((void **)(arg0 + 0xE4))[arg1], arg2);
 }
 
 s32 LeagueTeamCards_IsChosenShaded(void *arg0) {
-    extern s32 LeagueTeamCard_IsShaded(void *);
     return LeagueTeamCard_IsShaded(M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x100) * 4, void **, 0xE4));
 }
 
@@ -852,7 +825,6 @@ extern u32 lbl_1_data_12D1F8[6];
 const f32 lbl_1_rodata_287A8[4] = { 407.0f, 120.0f, 62.0f, 106.0f };
 
 extern u32 lbl_1_data_12D1F8[];
-void LeagueTeamCards_BuildCards(u8 *arg0);
 
 #pragma dont_inline on
 #pragma dont_inline reset

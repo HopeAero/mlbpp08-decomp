@@ -9,9 +9,23 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/league/league_flow.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/roster_plan.h"
+#include "game/season/ui/player_search_result_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/panel.h"
 
 #define HAVE_S549738
-extern void *Season_GetMode(void);
 #pragma cplusplus on
 class VObj544500 {
 public:
@@ -33,7 +47,6 @@ int ScrollList_DidPlayMoveSound(u8 *arg0);
 u32 ScrollList_IsInputEnabled(void *arg0);
 void TabbedScrollList_CheckHeaderInput(u8 *arg0, s32 arg1, s32 arg2);
 void ScrollList_IsCursorVisible(void *arg0);
-extern void ListCursor_Destroy(void *, s32);
 void *ScrollList_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 void *ScrollList_Create(void *);
@@ -71,13 +84,6 @@ void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void TabbedScrollList_InitHeader(void *, s32, void *, void *, s32, s32, s32);
 void ScrollList_Build(void *);
-void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetIndex(void *, s32);
-void ListCursor_SetHorizontalMode(void *, s32);
-void ListCursor_SetVerticalMode(void *, s32);
-extern int ListCursor_GetIndex(void *);
 extern void TabbedScrollList_UpdateHeaderPos(void *);
 extern void Pane_SetPos(void *, void *);
 typedef struct L542CA4_Iter { u32 idx; void *list; } L542CA4_Iter;
@@ -242,7 +248,6 @@ struct Vec4_548 {
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" s32 Picture_AddEmpty(...);
 extern "C" void Window_FlushBatch(void *arg0);
 extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e);
@@ -252,13 +257,6 @@ extern "C" void Input_IsDownPressed(void);
 extern "C" void Input_IsLeftPressed(void);
 extern "C" void Input_IsRightPressed(void);
 extern "C" void Input_IsUpPressed(void);
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void *, void *, s32);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
 extern "C" int ScrollList_IsCursorActive(const void *arg0);
 extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
 extern "C" int ScrollList_IsSliding(void *arg0);
@@ -280,10 +278,6 @@ extern "C" void TabbedScrollList_Update(void *self);
 extern "C" void TabbedScrollList_UpdateHeaderInput(u8 *self);
 extern "C" void TabbedScrollList_UpdateListFocus(void *arg0);
 extern "C" void TabbedScrollList_WaitEnterHeader(void *self);
-extern "C" void PlayerFilter_AllowsTrade(void);
-extern "C" void PlayerFilter_AllowsPlayer(void);
-extern "C" void PlayerFilter_AllowsTeam(void);
-extern "C" void fn_1_40A704(void);
 extern "C" int fn_1_54437C(int arg0, int arg1);
 extern "C" void* fn_1_5443BC(void* arg0, int arg1);
 extern "C" void fn_1_5449E4(void *arg0);
@@ -312,7 +306,6 @@ extern s32 lbl_1_data_15A9C[];
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, void *);
 class Sprite54238C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 struct Block54238C { s32 *vt; Block54238C *next; Block54238C *prev; void *data[64]; };
@@ -807,13 +800,10 @@ void Window_SetPanelColor(u8 *self, void *arg1) {
 }
 
 extern void *lbl_1_data_146420[];
-extern void NumberTextHolder_InitNull(void *);
 extern void NumberTextHolder_Destroy(void *, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Access(void *);
 extern void NumberText_SetAlign(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetSymbol(void *, s32);
 /* Sets up a page number indicator that shows current and total pages. */
 void *ScrollPageCounter_Create(void *arg0) {
@@ -912,14 +902,10 @@ void ScrollPageCounter_SetColor(void *arg0, s32 arg1) {
     }
 }
 
-extern void *fn_1_CD824();
 extern void Rotation_Refresh(void *, void *);
 extern void TeamRoles_FixLineups(void *);
-extern void Roster_ClearNonPitcherRoles(void *);
-extern void *RosterPlan_GetShared();
 extern void RosterPlan_LoadTeam(void *, void *, int);
 extern void TeamRoles_ApplyPlan();
-extern void RosterPlan_DestroyShared();
 /* Fills a parameter block used to calculate how likely a trade is to succeed. */
 void Trade_InitChanceParams(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     arg0[0] = arg1;
@@ -983,7 +969,6 @@ extern u8 Roster_CountFielders(void *);
 extern u8 Roster_CountPitchers(void *);
 extern u8 Roster_CountFitFielders(void *);
 extern u8 Roster_CountMajorsPitchers(void *);
-extern s32 Roster_GetMajorsLimit(void);
 void *ScrollList_Create(void *);
 s32 Roster_CheckValidity(void *arg0);
 /* Automatically fixes a team's major and minor league roster and rebuilds its lineup. */
@@ -1023,7 +1008,6 @@ s32 Roster_CheckValidity(void *arg0) {
 }
 
 extern void Math_ClearVec4(void *);
-extern void ListCursor_Create(void *);
 extern void *lbl_1_data_1464D8[];
 s32 Roster_CheckValidity(void *arg0);
 s32 Roster_HasViolation(void *arg0, s32 arg1);
@@ -1144,7 +1128,6 @@ extern unsigned int Node_IsVisible(void *);
 extern s32 TabbedScrollList_HasHeader(void *arg0);
 void TabbedScrollList_InitHeader(void *, s32, void *, void *, s32, s32, s32);
 void ScrollList_Build(void *);
-void ListCursor_SetCount(void *, s32);
 void fn_1_5449E4(void *arg0) {
     fn_1_54566C(arg0);
 }
@@ -1387,8 +1370,6 @@ const Tbl36F50 lbl_1_rodata_36F50 = {
 void ScrollList_Relayout(void *arg0);
 
 #pragma cplusplus on
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" int ListCursor_GetIndex(void *);
 extern "C" void *ScrollListBase_GetSlide(void *);
 #pragma cplusplus reset
 
@@ -1401,7 +1382,6 @@ s32 ScrollList_ResetToTop(void *arg0, s32 arg1);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void ScrollListBase_GetScrollPos(void *);
 #pragma opt_lifetimes off
 #pragma peephole off
 #pragma opt_common_subs off
@@ -1426,7 +1406,6 @@ extern "C" int ScrollList_IsSliding(void *arg0);
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
-extern int ListCursor_GetIndex(void *);
 /* Checks whether the list cursor is currently visible and blinking. */
 int ScrollList_IsCursorActive(const void *arg0);
 

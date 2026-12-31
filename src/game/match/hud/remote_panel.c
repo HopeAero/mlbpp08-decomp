@@ -7,6 +7,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/at_bat/bat.h"
+#include "game/system/mode_loader.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -435,7 +436,6 @@ extern void NumberText_SetAlign(void *, s32);
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma use_lmw_stmw on
 

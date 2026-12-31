@@ -9,6 +9,17 @@
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/cpu_sub_team.h"
+#include "engine/file/file_data.h"
+#include "engine/system/sound.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/player_code.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/team_logo.h"
+#include "game/ui/text_picture.h"
 #pragma cplusplus on
 class V2412A8 {
 public:
@@ -35,7 +46,6 @@ struct Obj2412A8 {
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern void Slide_Create(void *);
 extern void Slide_SetForgetsAtEnd(void *, s32);
 extern void *TeamPicker_CreateList(void *);
 extern void TeamPicker_ClearPlace(void *);
@@ -84,7 +94,6 @@ extern void TeamPicker_GetLogoPos(void *, int);
 extern f32 TeamPicker_GetLogoGap(void);
 extern void TeamPicker_GetLeftGroupPos(void *);
 extern void TeamPicker_GetRightGroupPos(void *);
-extern s32 Input_IsWiiRemote(s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void TeamPicker_MovePlace(void *, void *, s32);
 extern void TeamPicker_DrawStrips(void *);
@@ -112,7 +121,6 @@ extern void StretchFrame_SetSize(void *, f32, f32);
 extern void fn_1_CC7C0(void *, s32);
 extern void fn_1_243070(void *);
 extern void StretchFrame_SetPosVector(void *, void *);
-extern void StretchFrame_SetColorStep(void *, s32);
 void fn_1_242BF4(u8 *arg0, u8 arg1);
 void TeamPicker_SetFrameColor(u8 *arg0, s32 arg1);
 #pragma cplusplus on
@@ -174,7 +182,6 @@ typedef struct LabelSprite {
 extern const s32 lbl_1_rodata_1FF50[12];
 /* Loads one of the 12 palettes the label sprites share. */
 static inline void loadLabelPalette(s32 index) {
-    extern void *FileData_LoadPalette(s32, s32);
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
@@ -293,7 +300,6 @@ extern void *lbl_1_data_64040[];
 extern void *lbl_1_data_640A4[];
 extern int PickerTeamList_Empty();
 extern int fn_1_243458(int *);
-extern void Slide_Destroy(void *, s32);
 extern void *TeamPicker_DestroyList(void *, s32);
 extern void *PickerTeamList_Create(void *);
 extern void *PickerTeamList_FindEntry(void *, void *);
@@ -595,7 +601,6 @@ typedef struct PinchHitRule {
     u8 rating;
 } PinchHitRule;
 /* By the computer's level, three steps each. */
-extern s32 Match_GetFieldingLead(void);
 
 static inline s32 hasFieldersLeft(void) {
     return CpuSub_CountFieldersLeft() != 0;
@@ -911,9 +916,7 @@ static inline u32 isSubstitute(u32 position) {
 
 #pragma pop
 
-extern void TeamLogo_SetTeam(void *, s32);
 
-extern void *FileData_LoadPalette(s32, s32);
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -941,10 +944,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 Team_IsMlb(s32);
-extern "C" s32 Team_IsArrange(s32);
-extern "C" s32 Team_IsNone(s32);
-extern "C" s32 Team_IsLeagueLogo(s32);
 
 #pragma cplusplus reset
 
@@ -975,7 +974,6 @@ typedef struct NameRef61890 { s32 file; void *name; } NameRef61890;
 #pragma opt_propagation off
 
 #pragma pop
-extern void TeamLogo_SetTeam(void *, s32);
 
 #pragma cplusplus on
 
@@ -1287,9 +1285,6 @@ void TeamPicker_Add(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5,
 
 extern int PickerTeamList_Add(void *, void *);
 extern s32 LeagueTeam_GetTeamId(void *);
-extern s32 Team_IsMlb(s32);
-extern s32 Team_GetMlbLeague(s32);
-extern s32 Team_IsArrange(s32);
 void TeamPicker_Add(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, void *arg6);
 int fn_1_2404C4(void *arg0, void *arg1) {
     return PickerTeamList_Add(arg0, arg1);
@@ -1300,11 +1295,6 @@ s32 TeamPicker_GetLeagueGroup(s32 arg0) {
     return arg0 * 3 + 0x40000000;
 }
 
-extern s32 Team_IsNone(s32);
-extern s32 Team_IsFreePlayerPage(s32);
-extern s32 Team_IsClubOrExpansion(s32);
-extern s32 Team_IsAllStar(s32);
-extern s32 Team_IsLeagueLogo(s32);
 #pragma dont_inline on
 /* Works out the group of a team: league and division, whole league, or players without a club. */
 s32 TeamPicker_GetGroup(s32 arg0, s32 arg1, s32 arg2) {
@@ -1597,7 +1587,6 @@ s32 TeamPicker_GetPreviousGroupTeam(Unk240D58 *arg0) {
     return *(s32 *)TeamPicker_GetEntry(local20);
 }
 
-extern void Sound_Post(s32);
 extern void TeamPicker_SlideForward(void *);
 /* Starts to move a bar to the next team, with its sound. */
 void TeamPicker_StartForward(void *arg0) {
@@ -1938,7 +1927,6 @@ extern "C" void TeamPicker_MovePlace(void *arg0, void *arg1, s32 arg2) {
         TeamPicker_GoPreviousPlace((s32 *)arg1);
     }
 }
-extern "C" s32 Season_GetShownTeam(...);
 extern s32 lbl_1_data_64018[];
 typedef struct { s32 v[2]; } It241B34;
 typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *x14; } P241B34;
@@ -2023,7 +2011,6 @@ extern "C" void TeamPicker_DrawStrips(void *);
 extern "C" void TeamPicker_GoPreviousPlace(s32 *arg0) { *arg0 = *arg0 - 1; }
 
 extern "C" void StretchFrame_SetStill(void *, s32);
-extern "C" void ButtonIcon_SetPressed(void *, s32);
 /* Turns off the frame and the buttons of a bar of teams while something else is used, or on again. */
 extern "C" void TeamPicker_SetInactive(u8 *arg0, s32 arg1) {
     u8 *p;
@@ -2281,7 +2268,6 @@ extern "C" void TeamPicker_FreeLogoBacks(u8 *arg0) {
     }
 }
 
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
 typedef void (*Fn2)(void *, void *);
 /* Creates the seven logos of a bar of teams. */
 extern "C" void TeamPicker_BuildLogos(u8 *arg0) {

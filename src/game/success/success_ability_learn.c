@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -10,7 +12,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void CursorFrame_SetSize(void *, f32, f32);
-
 
 #include "item_data.h"
 extern void SuccessAbilityList_DrawTacticPlates(void *arg0);
@@ -22,13 +23,9 @@ static const s16 sPos18968[30][2] = {
     { 10, 242 }, { 108, 242 }, { 206, 242 }, { 304, 242 }, { 402, 242 },
     { 10, 272 }, { 108, 272 }, { 206, 272 }, { 304, 272 }, { 402, 272 },
 };
-extern void SuccessAbilityList_PlaceOtherCursor(u8 *);
-extern void SuccessAbilityList_DrawOtherPage(void *);
-extern void SuccessAbilityList_DrawPitchingPage(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern s16 lbl_1_rodata_18968[][2];
-extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
 
 static u8 s_217968_0[0x1C];
 static u8 s_217968_1[0x1C];
@@ -123,21 +120,14 @@ extern u8 Player_GetMainPosition(void *);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void SuccessAbilityList_ShowLayer(u8 *arg0, s32 arg1);
 
 #pragma cplusplus reset
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" void SuccessAbilityList_PlaceOtherCursor(u8 *);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void SuccessAbilityList_AddStatePlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern "C" s32 SuccessAbilityList_DrawPicture(...);
 /* Draws the page with usual role, tactics, growth and illnesses. */
 extern "C" void SuccessAbilityList_DrawOtherPage(void *arg0) {
     class V {
@@ -194,8 +184,6 @@ extern "C" void SuccessAbilityList_DrawOtherPage(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void SuccessAbilityList_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
-
 /* Adds an illness or growth plate, or an empty place, to the page. */
 void SuccessAbilityList_AddStatePlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 != 0) {
@@ -210,20 +198,6 @@ void SuccessAbilityList_AddStatePlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* Draws the role and the tactics of the player. */
 void SuccessAbilityList_DrawTacticPlates(void *arg0) {
     void SuccessAbilityList_AddTacticPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-    s8 Player_GetBuntTacticTrait(void *arg0);
-    s8 Player_GetTeamMoraleTrait(void *arg0);
-    s8 Player_HasMoodMakerTrait(void *arg0);
-    s8 Player_HasQuickTempoTrait(void *arg0);
-    s8 Player_GetPitchMixTrait(void *arg0);
-    s8 Player_HasAggressiveFieldingTrait(void *arg0);
-    s8 Player_HasAggressiveRunningTrait(void *arg0);
-    s8 Player_GetStealTacticTrait(void *arg0);
-    s8 Player_GetPatienceTrait(void *arg0);
-    s8 Player_GetSwingTrait(void *arg0);
-    s8 Player_HasPopularPitcherTrait(void *arg0);
-    s8 Player_HasDefensiveLiabilityTrait(void *arg0);
-    s8 Player_HasDefensiveSubTrait(void *arg0);
-    s8 Player_HasPinchRunnerTrait(void *arg0);
     s32 m = 0;
     s32 n = 0;
     s32 k;
@@ -392,7 +366,6 @@ s8 Player_GetBuntTacticTrait(void *arg0) {
 
 extern s16 lbl_1_rodata_18968[][2];
 extern const s16 sPos18968_189F8[][2];
-extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
 /* Adds one ability, or an empty place, to the last page. */
 void SuccessAbilityList_AddTacticPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg3 != 0) {
@@ -437,7 +410,6 @@ s32 SuccessAbilityList_MoveOnOther(s8 *arg0, s32 arg1) {
 }
 
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void SuccessAbilityList_PickDescription(void *);
 /* Places the cursor on the last page. */
 void SuccessAbilityList_PlaceOtherCursor(u8 *arg0) {
     s8 i;
@@ -449,28 +421,6 @@ void SuccessAbilityList_PlaceOtherCursor(u8 *arg0) {
 /* Draws the pitching abilities of the player. */
 void SuccessAbilityList_DrawPitchingPage(void *arg0) {
     void SuccessAbilityList_AddPitchingPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-    s8 Player_HasCarelessTrait(void *arg0);
-    s8 Player_HasNaturalCutTrait(void *arg0);
-    s8 Player_HasGyroballTrait(void *arg0);
-    s8 Player_HasIntimidatingPitcherTrait(void *arg0);
-    s8 Player_GetLuckTrait(void *arg0);
-    s8 Player_HasReflexesTrait(void *arg0);
-    s8 Player_HasSameDeliveryTrait(void *arg0);
-    s8 Player_HasPickoffTrait(void *arg0);
-    s8 Player_HasDrKTrait(void *arg0);
-    s8 Player_HasSlowStarterTrait(void *arg0);
-    s8 Player_HasStrongFinisherTrait(void *arg0);
-    s8 Player_HasWildTrait(void *arg0);
-    s8 Player_HasPoorCloserTrait(void *arg0);
-    s8 Player_GetSafePitchTrait(void *arg0);
-    s8 Player_GetHeavyBallTrait(void *arg0);
-    s8 Player_HasLowPitchTrait(void *arg0);
-    s8 Player_GetPitcherConsistencyTrait(void *arg0);
-    s8 Player_GetRecoveryTrait(void *arg0);
-    s8 Player_GetQuickReleaseTrait(void *arg0);
-    s8 Player_HasPoorSetPositionTrait(void *arg0);
-    s8 Player_GetVersusLeftyBatterTrait(void *arg0);
-    s8 Player_GetPinchPitchingTrait(void *arg0);
     s32 m = 0;
     s32 n = 0;
     s32 k;
@@ -807,41 +757,4 @@ const s16 sPos18968_189F8[32][2] = {
 };
 
 #pragma cplusplus reset
-
-extern s8 Player_HasPinchRunnerTrait(void *arg0);
-extern s8 Player_HasDefensiveSubTrait(void *arg0);
-extern s8 Player_HasDefensiveLiabilityTrait(void *arg0);
-extern s8 Player_HasPopularPitcherTrait(void *arg0);
-extern s8 Player_GetSwingTrait(void *arg0);
-extern s8 Player_GetPatienceTrait(void *arg0);
-extern s8 Player_GetStealTacticTrait(void *arg0);
-extern s8 Player_HasAggressiveRunningTrait(void *arg0);
-extern s8 Player_HasAggressiveFieldingTrait(void *arg0);
-extern s8 Player_GetPitchMixTrait(void *arg0);
-extern s8 Player_HasQuickTempoTrait(void *arg0);
-extern s8 Player_HasMoodMakerTrait(void *arg0);
-extern s8 Player_GetTeamMoraleTrait(void *arg0);
-extern s8 Player_GetBuntTacticTrait(void *arg0);
-extern s8 Player_GetPinchPitchingTrait(void *arg0);
-extern s8 Player_GetVersusLeftyBatterTrait(void *arg0);
-extern s8 Player_HasPoorSetPositionTrait(void *arg0);
-extern s8 Player_GetQuickReleaseTrait(void *arg0);
-extern s8 Player_GetRecoveryTrait(void *arg0);
-extern s8 Player_GetPitcherConsistencyTrait(void *arg0);
-extern s8 Player_HasLowPitchTrait(void *arg0);
-extern s8 Player_GetHeavyBallTrait(void *arg0);
-extern s8 Player_GetSafePitchTrait(void *arg0);
-extern s8 Player_HasPoorCloserTrait(void *arg0);
-extern s8 Player_HasWildTrait(void *arg0);
-extern s8 Player_HasStrongFinisherTrait(void *arg0);
-extern s8 Player_HasSlowStarterTrait(void *arg0);
-extern s8 Player_HasDrKTrait(void *arg0);
-extern s8 Player_HasPickoffTrait(void *arg0);
-extern s8 Player_HasSameDeliveryTrait(void *arg0);
-extern s8 Player_HasReflexesTrait(void *arg0);
-extern s8 Player_GetLuckTrait(void *arg0);
-extern s8 Player_HasIntimidatingPitcherTrait(void *arg0);
-extern s8 Player_HasGyroballTrait(void *arg0);
-extern s8 Player_HasNaturalCutTrait(void *arg0);
-extern s8 Player_HasCarelessTrait(void *arg0);
 

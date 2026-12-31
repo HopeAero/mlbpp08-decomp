@@ -3,6 +3,9 @@
 #include "game/screen.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/player_code.h"
+#include "game/season/team_news.h"
+#include "game/ui/scroll_window.h"
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -16,7 +19,6 @@ extern void *Defense_GetCustomFormation(void *, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void Pane_Draw(void *);
 extern void *Picture_AddEmpty(void);
-extern void *Window_New(void *);
 extern void Window_AddPictureArray(void *, int, int, int, int, int);
 extern int lbl_1_rodata_3C578[];
 #pragma cplusplus on
@@ -34,7 +36,6 @@ extern void *CleanupList_MoveNext(void *);
 extern void *CleanupList_DestroyLink(void *, int);
 extern unsigned char lbl_1_data_14DEE0[72];
 extern f32 lbl_1_data_14DEB8[4];
-void *SpeechBalloon_Create(void *);
 void *CleanupList_CreateLink(void *, void *);
 #pragma cplusplus on
 struct VObj5A6F90 {
@@ -57,7 +58,6 @@ struct VObj5A6F90 {
 };
 #pragma cplusplus reset
 extern void CleanupList_FreeLink(void *);
-void* ModeFormations_GetFirst(void);
 extern void* gModeFormations[];
 #pragma scheduling 7450
 typedef struct { u8 b[0x28]; } Ent5A6190;
@@ -235,7 +235,6 @@ void *TeamNews_GetTrade(s32 arg0, s32 arg1) {
     return &side->recs[arg1];
 }
 
-extern void *Defense_GetPresetFormation(void *, int);
 s32 TeamNews_GetTradeCount(s32 arg0) {
     return *(s32 *)((u8 *)(gTeamNews + gTeamNewsSize[0] * arg0) + 0xDA0);
 }
@@ -293,7 +292,6 @@ void* ModeFormations_GetFirst(void) { return gModeFormations[0]; }
 void *ModeFormations_GetSecond(void) { return (char *)gModeFormations[0] + 0xE; }
 
 extern void *lbl_1_data_14DE18[];
-void *CleanupList_Create(void *);
 void *CleanupList_CreateItems(void *);
 void *CleanupList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_14DE18);

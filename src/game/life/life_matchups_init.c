@@ -1,9 +1,8 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/edit/form_menu.h"
 
-extern void IdList_Create(void *);
-extern void IdList_Destroy(void *, s32);
 extern void __register_global_object(void *, void *, void *);
 static u8 reg0[0x10], obj0[0xA0];
 static u8 reg1[0x10], obj1[0xA0];

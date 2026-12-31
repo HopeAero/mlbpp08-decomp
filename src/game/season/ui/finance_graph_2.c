@@ -6,9 +6,17 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "engine/2d/mesh_pane.h"
+#include "engine/gfx/polygon_list.h"
+#include "engine/gfx/render_state.h"
+#include "engine/system/model_textures.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/finance_display.h"
+#include "game/season/season_scenes.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/label_and_slides.h"
 
 extern void* lbl_1_bss_22AB8[];
-extern void *SeasonSceneQueue_Create(void *);
 extern void *ArrangeExportTask_New(void);
 static inline void *Slot_GetOrCreate(void **slot) {
     if (*slot == 0) {
@@ -16,7 +24,6 @@ static inline void *Slot_GetOrCreate(void **slot) {
     }
     return *slot;
 }
-extern void *Season_GetCalendar();
 #pragma optimize_for_size on
 
 #pragma dont_inline on
@@ -71,7 +78,6 @@ extern void *Season_GetCalendar();
 
 #pragma use_lmw_stmw reset
 
-extern void *Node_AddChild(void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -285,19 +291,13 @@ extern "C" void *fn_1_6993A8(void *arg0) {
 #pragma inline_depth(8)
 #pragma inline_max_size(2000)
 extern "C" {
-void *NullTextures_Get(void);
-void *RenderState_GetOverlay(void);
-void *Node_AddChild(void *);
-void *MeshPane_Create(void *);
 void MeshPane_SetMesh(void *, void *);
 void MeshPane_SetMaterial(void *, void *);
 void MeshPane_SetRenderState(void *, void *);
 void Polygon_Create(void *);
-void Polygon_Destroy(void *, s32);
 void Polygon_SetCorners(void *, void *, void *, void *, void *);
 void Polygon_CalcNormal(void *);
 void Polygon_SetColors(void *, void *, void *, void *, void *);
-void *PolygonList_New(s32, s32);
 void PolygonList_AddPolygon(void *, void *);
 }
 extern "C" u8 lbl_1_bss_22AC0[];
@@ -360,8 +360,6 @@ extern "C" void fn_1_699454(Self699454 *self) {
 #pragma opt_common_subs reset
 #pragma ppc_iro_level reset
 
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void fn_1_6992A8(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

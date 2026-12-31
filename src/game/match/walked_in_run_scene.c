@@ -10,6 +10,10 @@
 #include "game/match/recorded_camera.h"
 #include "game/match/scene_man.h"
 #include "game/match/walked_in_run_scene.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/model/field_model.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -55,7 +59,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 *gMatch;
 extern void *gStadium;
 extern void FieldScene_RequestFiles(void *);
-extern void FileList_SetLoading(void *, int);
 extern void ModelSet_Destroy(void *, s32);
 extern void FieldScene_Build(void *);
 extern void FieldScene_CreateNodes(void *, int);
@@ -451,7 +454,6 @@ extern void SceneMan_SetPosition(void *, V4E2A48 *, s32);
 extern void Model_SetRotation(void *, V4E2A48 *);
 extern void Anim_SetFrame(void *, s32, s32, f32);
 extern void SceneMan_WalkTo(void *, V4E2A48 *, s32, s32);
-extern void DressedFieldModel_AdvanceMotion(void *, s32, f32);
 extern void SceneMan_StartMotion(void *, s32, s32, f32);
 extern void SceneMan_FacePlace(void *, V4E2A48 *);
 }
@@ -545,7 +547,6 @@ struct Self4E2F18 { u8 pad00[0x38]; s32 state; u8 pad3C[0x54 - 0x3C]; void *unk5
 static inline void Cp4E2F18(V4E2F18 *d, const V4E2F18 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
 extern "C" {
 extern void FieldScene_Update(void);
-extern void *Scene_GetCamera(void *, s32);
 extern void RecordedCamera_Apply(void *, void *);
 extern void Camera_SaveProjection(void *);
 extern void Model_GetBonePosition(V4E2F18 *, void *, s32);
@@ -705,7 +706,6 @@ extern void FieldScene_CreateCamera(void);
 extern void FieldScene_CreateLights(void);
 extern void FieldScene_WaitFiles(void);
 extern void FieldScene_UpdateLeave(void);
-extern void fn_1_5AEC8(void);
 void *lbl_1_data_141580[16] = {
     0, 0, (void *)SpareScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
     (void *)SpareScene_Release, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights,

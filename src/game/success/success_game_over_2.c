@@ -6,11 +6,17 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_card.h"
+#include "game/success/success_char_make.h"
+#include "game/success/success_game_over.h"
+#include "game/success/success_window.h"
 extern void SuccessCharMake_ListFormGroups(u8 *arg0);
-extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern void SuccessCharMake_OpenPage(void *);
-extern void SuccessCharMake_ShowPosition(void *, s32);
 #pragma cplusplus on
 struct VObj1C068C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -18,14 +24,11 @@ struct VObj1C068C {
     virtual void v28();
 };
 #pragma cplusplus reset
-extern void FileList_Load(void *);
 extern u8 lbl_1_bss_BA58[];
-extern void SuccessWindow_Create(void *, void *);
 extern void Task_Kill(s32);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void SuccessWindow_Destroy(void *, int);
 struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
 extern s32 gSuccessPhase;
 extern s32 gSuccessCharMake[2];
@@ -35,9 +38,7 @@ extern u32 ShopItem_GetPitchingForm(void *);
 extern u32 ShopItem_GetBattingForm(void *);
 extern void Player_SetPitchingForm(void *, s32);
 extern void Player_SetBattingForm(void *, s32);
-extern s32 SuccessCharMake_GetFormGroup(s32, s32);
 extern u16 lbl_1_data_45728[];
-extern int Save_IsUnlocked(int);
 
 #pragma cplusplus on
 struct MenuStateObj {
@@ -60,7 +61,6 @@ extern void *lbl_1_data_456C8[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 void SuccessGameOver_SetStep(void *arg0, s32 arg1);
 void SuccessGameOver_SetPicture(void *arg0, s32 arg1);
-void *SuccessGameOver_Create(void *arg0, void *arg1);
 
 void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
@@ -280,8 +280,6 @@ extern void SuccessGameOver_Release(void);
 extern s32 SuccessGameOver_Update(void *arg0);
 extern void SuccessPage_Release(void);
 extern void SuccessPage_Update(void);
-extern void fn_1_1F1530(void);
-extern void fn_1_1F1700(void);
 
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
 void *SuccessGameOver_Create(void *arg0, void *arg1) {
@@ -318,15 +316,12 @@ void SuccessGameOver_SetStep(void *arg0, s32 arg1) {
 
 void SuccessGameOver_SetStep(void *arg0, s32 arg1);
 void SuccessGameOver_SetPicture(void *arg0, s32 arg1);
-void *SuccessGameOver_Create(void *arg0, void *arg1);
 /* Sets which picture of the Game Over scene is on. */
 void SuccessGameOver_SetPicture(void *arg0, s32 arg1) {
     ((s32 *)arg0)[0x70 / 4] = arg1;
 }
 
-extern void Sound_Post(s32);
 extern int SuccessGameOver_PlayPictures(void *arg0);
-extern void SuccessPage_Destroy(void*, int);
 /* Frees the Game Over scene. */
 void* SuccessGameOver_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -370,7 +365,6 @@ s32 SuccessGameOver_Update(void *arg0) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" u8 Player_GetSkinColor(void *arg0);
 extern "C" void Fade_StartTo(f32);
 extern "C" void Fade_SetFrames(s32);
 extern "C" void Fade_StartCover(void);
@@ -466,8 +460,6 @@ extern "C" int SuccessGameOver_PlayPictures(void *arg0) {
 
 #pragma cplusplus on
 extern u32 lbl_1_data_45668[];
-extern "C" s32 SuccessPage_AddPicture(...);
-extern "C" s32 SuccessPage_GetLayer(void *arg0);
 extern "C" void Fade_StartUncover(void);
 extern "C" f32 Fade_GetOpacity(void);
 extern "C" void *Picture_AddFromFile(void *arg0, void *arg1, void *arg2, s16 *arg3);
@@ -542,7 +534,6 @@ void SuccessGameOver_Release(void) {
 extern "C" s32 Player_SetBirthDay(...);
 extern "C" s32 Player_SetBirthMonth(...);
 extern "C" s32 Player_SetBirthYear(...);
-extern "C" s32 Player_SetUniformNumber(...);
 /* Deletes the pictures of the Game Over scene. */
 extern "C" void SuccessGameOver_DestroyParts(void *arg0) {
     class V {
@@ -645,10 +636,6 @@ void *SuccessCharMake_Open(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" void SuccessCharMake_ListForms(u8 *arg0, s32 arg1);
 
-extern "C" void Player_SetBeard(u8 *, s32);
-extern "C" void Player_SetHairColor(u8 *, s32);
-extern "C" void Player_SetHairStyle(u8 *, s32);
-extern "C" void Player_SetFace(u8 *, s32);
 extern "C" void fn_1_779FC(u8 *, s32);
 extern "C" void Player_SetAccessory2(u8 *, s32);
 extern "C" void Player_SetAccessory1(u8 *, s32);
@@ -659,13 +646,7 @@ extern "C" void Player_SetMainPosition(u8 *, s32);
 extern "C" void Player_SetThrowingHand(u8 *, s32);
 extern "C" void Player_SetBattingSide(u8 *, s32);
 extern "C" void Player_SetSkinColor(u8 *, s32);
-extern "C" void Player_SetBeardColor(u8 *, s32);
-extern "C" void Player_SetGlassesColor(u8 *, s32);
-extern "C" void Player_SetEarringSide(u8 *, s32);
-extern "C" void Player_SetEarringColor(u8 *, s32);
 extern "C" void Player_SetRoleAptitude(u8 *, u8, u8);
-extern "C" void Player_SetAptitude(u8 *, u8, u8);
-extern "C" void SuccessCharMake_Init(void *);
 extern "C" s32 Team_GetByListPlace(s32);
 /* Sets up the making of the player: a plain player and the lists of what can be chosen. */
 extern "C" void *SuccessCharMake_Create(void *arg0, void *arg1) {
@@ -784,7 +765,6 @@ extern "C" void SuccessCharMake_Update(MenuStateObj *arg0) {
 
 /* Asks for the files of the making of the player. */
 s32 SuccessCharMake_LoadFiles(void *arg0) {
-    extern void FileList_Load(void *);
     extern const s32 lbl_1_rodata_14E18[];
     FileList_Load(((u8 *)lbl_1_rodata_14E18));
     return 1;
@@ -792,7 +772,6 @@ s32 SuccessCharMake_LoadFiles(void *arg0) {
 
 /* Builds the screen with the player's model and starts bringing it in. */
 s32 SuccessCharMake_StartEntry(void *arg0) {
-    extern int FileList_IsLoaded(void *);
     extern void SuccessCharMake_Build(void *);
     extern void *SuccessModel_Open(void *, s32, s32, void *);
     extern u32 SuccessCharMake_Slide(void *, s32);
@@ -845,7 +824,6 @@ extern "C" s32 SuccessCharMake_UpdateUse(void *arg0) {
 s32 SuccessCharMake_WaitExit(void *arg0) {
     extern u32 SuccessCharMake_Slide(void *, s32);
     extern void Fade_CoverWith(s32, s32, s32, s32);
-    extern void Sound_Post(s32);
     if (SuccessCharMake_Slide(arg0, 0) == 1) {
         return 0;
     }
@@ -876,7 +854,6 @@ s32 SuccessCharMake_Close(void *arg0) {
 /* Lets go of the parts and files of the making of the player. */
 void SuccessCharMake_Release(void *arg0) {
     extern void SuccessCharMake_DestroyParts(void *);
-    extern void FileList_Release(void *);
     extern const s32 lbl_1_rodata_14E18[];
     extern s32 gSuccessCharMake[2];
     SuccessCharMake_DestroyParts(arg0);
@@ -910,8 +887,6 @@ s32 SuccessCharMake_ReadButtons(void *arg0) {
     return 0;
 }
 #pragma cplusplus on
-extern "C" void SuccessCharMake_DrawScrollBar(void *);
-extern "C" void SuccessCharMake_DrawLeagueMark(u8 *arg0, s32 arg1);
 extern "C" void SuccessCharMake_TryBattingForm(s8 *arg0, s32 arg1);
 extern "C" void SuccessCharMake_TryPitchingForm(s8 *arg0, s32 arg1);
 #pragma dont_inline on
@@ -1080,7 +1055,6 @@ void SuccessCharMake_TryBattingForm(s8 *arg0, s32 arg1) {
 }
 #pragma cplusplus on
 extern const u8 lbl_1_rodata_14E20[];
-extern "C" s32 Player_SetPitcherRole(...);
 #pragma dont_inline on
 /* Takes the answer and goes to the next question; at the end writes all of them in the player. */
 extern "C" s32 SuccessCharMake_Accept(void *arg0) {
@@ -1284,7 +1258,6 @@ s32 SuccessCharMake_GoBack(void * p_) {
 /* Shows a question with its answers and the cursor where it was. */
 void SuccessCharMake_OpenPage(void *arg0) {
     void SuccessCharMake_RefreshAnswers(void *);
-    void SuccessCharMake_DrawScrollBar(void *);
     extern u8 lbl_1_data_456F8[];
     typedef struct { u8 a[0x40]; s8 cur; u8 b[0x13D]; s8 kind; u8 c; u8 sv[0x34]; s8 top, x1B5, step, n, x1B8; u8 d[10]; s8 x1C3; u8 e[0x80]; s8 x244; } S;
     typedef struct { s8 a, b; } T;
@@ -1415,13 +1388,6 @@ s32 SuccessCharMake_GetFormGroup(s32 arg0, s32 arg1) {
     }
 }
 
-extern void SuccessCharMake_BlinkCursor(void);
-extern void SuccessCharMake_DrawCursor(void);
-extern void SuccessWindow_CreateCursor(void);
-extern void SuccessWindow_DestroyCursor(void);
-extern void SuccessWindow_SetState(void);
-extern void SuccessWindow_StartSlide(void);
-extern void SuccessWindow_UpdateSlides(void);
 const s32 lbl_1_rodata_14E18[2] = { 2695, 0 };
 const u8 lbl_1_rodata_14E20[12] = { 0, 4, 1, 3, 2, 9, 5, 6, 7, 8, 0, 0 };
 const s16 lbl_1_rodata_14E2C[14] = { 3, 4, 5, 6, 7, 8, 9, 10, 0, 11, 0, 0, 0, 12 };

@@ -6,6 +6,19 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/minor_fielder_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 struct VDelF7B88 { virtual void vf08(int); };
@@ -13,13 +26,9 @@ struct VDelF7B88 { virtual void vf08(int); };
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void PlayerNumberList_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
-extern void RowNodeList_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_18D44[];
-extern void RowNodeList_Create(void *);
 extern void PitcherPick_Init(void *);
-extern void Slide_Create(void *);
 extern void ListCursor_Create(void *);
 extern void PlayerNumberList_Create(void *);
 extern void PitcherMenu_InitOptionFlags(u8 *);
@@ -31,7 +40,6 @@ extern u32 *Match_GetRules(void);
 
 #pragma dont_inline reset
 
-extern void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
 struct ObjF6EF4 {
@@ -51,7 +59,6 @@ struct ObjF6EF4 {
     virtual void vfD8(); virtual s32 vfDC(); virtual s32 vfE0();
 };
 extern "C" void *fn_1_1B450(void *);
-extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" s32 Match_GetSide(s32);
 extern "C" s32 Input_GetSidePort(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -75,7 +82,6 @@ extern "C" void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void LineupMenu_SetCardVisible(u8 *arg0, s32 arg1, s32 arg2);
 
@@ -257,14 +263,9 @@ void *PitcherMenu_Destroy(void *arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void LineupMenu_Init(void *);
 extern "C" void LineupMenuFlags_SetHeader(void *, s32);
-extern "C" void LineupMenuFlags_SetTeamBanner(void *, s32);
 extern "C" void fn_1_1B448(void *, s32);
 extern "C" void LineupMenuFlags_SetControlTag(void *, s32);
-extern "C" void fn_1_1B458(void *, s32);
-extern "C" void fn_1_1B460(void *, s32);
-extern "C" void fn_1_10C98(void *, s32);
 extern "C" void LineupMenu_SaveBackup(F77F4Obj *arg0);
 /* Enables team header, pitcher cards, and player sheet and backs up the lineup. */
 extern "C" void PitcherMenu_Init(F77F4Obj *arg0) {
@@ -279,7 +280,6 @@ extern "C" void PitcherMenu_Init(F77F4Obj *arg0) {
     LineupMenu_SaveBackup(arg0);
 }
 
-extern "C" void LineupMenu_Release(void *);
 /* Frees the bullpen panel, starting pitcher row, and cursor frames of the pitcher screen. */
 extern "C" void PitcherMenu_Release(char *arg0) {
     VDelF7B88 *p;
@@ -310,10 +310,7 @@ extern "C" void PitcherMenu_Release(char *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-void *Scene_GetManager(void);
-void *LineupMenu_AppendTeamLogoFile(void *, void *);
 const s32 lbl_1_rodata_EC20[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
-void Scene_SetFiles(void *, void *, s32);
 /* Requests the graphics files needed by the pitcher lineup screen. */
 void PitcherMenu_LoadFiles(void *arg0) {
     void *p = LineupMenu_AppendTeamLogoFile(arg0, (void *)lbl_1_rodata_EC20);
@@ -324,9 +321,6 @@ void PitcherMenu_LoadFiles(void *arg0) {
 extern s32 lbl_1_data_18D30[4];
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void Screen_AddTitle(void *, s32, s32);
-extern "C" void LineupMenu_Build(void *arg0);
 /* Builds the pitcher lineup screen, title, help bar, and pitcher lists. */
 extern "C" void PitcherMenu_Build(F77F4Obj *arg0) {
     LineupMenu_Build(arg0);
@@ -353,8 +347,6 @@ struct OwnerF8100 {
     void *first;
     ListF8100 list;
 };
-extern "C" int PlayerNumberList_ClearAll(void *);
-extern "C" int PlayerNumberList_Add(void *, u8 *);
 extern "C" u8 Lineup_CountStarters(s32);
 extern "C" u8 Match_GetRowPosition(s32, u8);
 extern "C" u8 Player_GetMainPosition(s32);
@@ -363,14 +355,12 @@ extern "C" u8 Match_GetRelieverIndex(s32, s32);
 extern "C" s32 Lineup_FindRowOfPlayer(u8, s16);
 extern "C" void ScrollBar_SetCount(s32, s32);
 extern "C" s32 Match_GetRowPlayerRecord(s32, void *);
-extern "C" void MenuScreen_Refresh(void *);
 /* Refreshes the cursors and player cards on the pitcher lineup screen. */
 extern "C" void PitcherMenu_Refresh(F77F4Obj *arg0) {
     MenuScreen_Refresh(arg0);
     arg0->vfE4();
 }
 
-extern "C" void LineupMenu_Update(void *);
 extern "C" void PitcherMenu_UpdateScroll(void *);
 /* Updates one frame of the pitcher lineup screen in top-button, list, or scroll state. */
 extern "C" void PitcherMenu_Update(F77F4Obj *arg0) {
@@ -400,7 +390,6 @@ struct ObjF7E34 {
 extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, f32, s32, s32, s32, s32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" s8 *Text_GetLanguage(void);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" u8 lbl_1_bss_82A8[];
@@ -522,7 +511,6 @@ extern "C" int PitcherPick_IsActive(void *);
 extern "C" int PitcherPick_GetIndex(int *);
 extern "C" void PitcherMenu_RefreshCards(F77F4Obj *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void FormIcon_SetForm(void *, u8);
 /* Displays a pitcher's name and condition icon in a pitcher list row. */
 extern "C" void PitcherMenu_FillRow(F77F4Obj *arg0, F8318Obj *arg1, void *arg2) {
     s32 p = Match_GetSide(arg0->vfD4());
@@ -633,61 +621,27 @@ s32 lbl_1_data_18D40 = 0x400492c4;
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
 extern "C" void PlayerRow_SetRolePictureFromFile(void *, s32, s32);
 extern "C" s16 PlayerPlate_GetHeight();
-extern "C" void *LineupMenu_GetButtonPicture(s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" u8 PitcherMenu_IsMinorsEnabled(u8 *arg0);
 extern "C" u8 *PitcherMenu_GetOptionFlags(u8 *arg0);
 extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void PitcherMenu_BuildRows(void *arg0);
 extern "C" void PitcherMenu_BuildTopButtons(u8 *arg0);
 extern "C" s32 PitcherMenu_GoBack(F77F4Obj *arg0);
 extern "C" s32 PitcherMenu_SelectOption(F77F4Obj *arg0, s32 arg1);
 extern "C" void PitcherMenu_UpdateList(ObjF6EF4 *arg0);
 extern "C" void PitcherMenu_UpdateTopButtons(F77F4Obj *arg0);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 
 /* Creates the starting pitcher row and 40 reusable bullpen list rows. */
 extern "C" void PitcherMenu_BuildRows(void *arg0) {

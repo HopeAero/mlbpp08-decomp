@@ -3,11 +3,21 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_goal.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_stat_readers.h"
+#include "game/life/life_stats_cells.h"
+#include "game/roster/player_code.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/season_setup_and_calendar.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
 #pragma cplusplus reset
-extern s32 Random_GetBelow(s32);
 extern u8 lbl_1_data_140870[12];
 extern u32 lbl_1_data_14087C[3];
 extern u8 lbl_1_data_140888[12];
@@ -17,8 +27,6 @@ extern Fn4D6610Ret LifeStats_GetReaders(void *);
 typedef struct { int pad[2]; void (*f8)(void); int pad2[5]; } Fn4D6610RetS;
 typedef struct { int pad[7]; s32 (*f1C)(int); int pad2[2]; } Fn4D6610RetT;
 typedef struct { u32 (*f0)(u8); int pad[9]; } Fn4D6610RetU;
-extern void *LifeStats_GetSeason(s32);
-extern s32 Stats_CalcRate(s32, s32);
 static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     u32 a = *(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 22;
     u32 b = (*(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 12) & 0x3FF;
@@ -30,7 +38,6 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     }
     return mode == 3 ? b : 0;
 }
-s32 Life_IsPitcher(void);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -76,7 +83,6 @@ int Math_GetSmallerUnsigned(int, int);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -147,7 +153,6 @@ extern "C" {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern u16 Life_GetPlayerId(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -157,7 +162,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -278,12 +282,10 @@ class Obj4D00F4 { public: virtual ~Obj4D00F4(); };
 
 #pragma cplusplus on
 
-extern "C" void *Season_GetCalendar(void);
 struct Vec4D0774 {
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
-extern "C" void *fn_1_4D7970(u8 *);
 extern "C" void ColumnWidthList_GetAt(void *, u32);
 extern "C" void Life_GetSeasonStat(void *, void *);
 extern "C" void LifeStats_GetTotalUpTo(void *, void *);
@@ -336,9 +338,7 @@ extern u32 lbl_1_data_13F2FC[3];
 extern u32 lbl_1_data_13F2E4[3];
 
 s32 Match_GetSideOf(void *);
-s32 Match_GetSide(s32);
 
-s32 LifeSeason_IsSkipping(void);
 void LifeDifficulty_AddMatch(void *, u8 *, u8 *);
 void LifeStats_UpdateStreaks(void *, void *, void *);
 #pragma use_lmw_stmw on
@@ -354,8 +354,6 @@ void LifeStats_UpdateStreaks(void *, void *, void *);
 #pragma scheduling on
 
 extern void *MatchTeam_GetSeasonTeam(void *);
-extern s32 Match_CountPlateAppearances(s32);
-extern u8 *Match_GetPlateAppearance(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
@@ -398,7 +396,6 @@ void Life_KeepDayStats(void * self, void * a, void * b_, void * c_, s32 d) {
     void fn_1_4D4E40(u8 *arg0, s32 arg1, s32 arg2);
     void fn_1_4D4ED8(void);
     extern u8 gMatch[];
-    s32 Life_GetDayStats();
     u8 *t;
     u8 *g;
     s32 team;
@@ -505,16 +502,12 @@ void fn_1_4D4F18(u8 *arg0, s8 arg1) {
     arg0[0xF] = Math_ClampIntInRange(-128, (s8)arg0[0xF] + arg1, 128);
 }
 
-int Math_GetLargerInt_4B87CC(int a, int b);
 int Math_ClampIntInRange(int lo, int hi, int v) {
     return Math_GetLargerInt_4B87CC(Math_GetSmallerInt(v, hi), lo);
 }
 
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_4A5784();
-int LifeStats_GetStreaks();
-int fn_1_4BA8B0();
 void fn_1_4D52A8(Unk4A6BB8* arg0, s32 arg1);
 void LifeStreaks_AddWinStreak(unsigned int *arg0, int arg1);
 void LifeStreaks_SetLossStreak(unsigned int *arg0, int arg1);
@@ -588,9 +581,7 @@ void LifeStats_UpdateStreaks(void * unused_, void * p_, void * q_) {
 }
 #pragma dont_inline reset
 
-void *LifeSeason_GetDifficultyRecord(void);
 s32 Season_HasGamesNow(void *);
-void *Season_GetCalendar(void);
 void Schedule_StoreMatchScore(void);
 void Life_UpdateTeamMood(void *, void *, void *);
 typedef int Amt;
@@ -673,7 +664,6 @@ void LifeDifficulty_AddMatch(void *a, u8 *b, u8 *c) {
     }
 }
 
-void *Season_GetCalendar(void);
 void LifeDifficulty_AddOuts(u16 *p, Amt d);
 void LifeDifficulty_AddEarnedRuns(u16 *p, Amt d);
 void LifeDifficulty_AddAtBats(void *, u16);
@@ -694,11 +684,8 @@ void LifeDifficulty_AddHits(void *p, u8 d) {
     ((u16 *)p)[3] = Math_GetSmallerInt(((u16 *)p)[3] + d, 999);
 }
 typedef struct { u8 pad0; u8 p0 : 4; u8 f4 : 1; u8 f5 : 1; u8 f6 : 1; u8 p7 : 1; u8 g0 : 1; u8 g1 : 1; u8 g2 : 6; } A4D5868;
-extern s32 Life_IsPlayerInMinors(void);
 /* Gives or takes fans by how he played today; half in the minors. */
 void Life_WinFans(void * arg0, void * a_, void * b_) {
-    s32 Life_AddFans();
-    s32 Life_GetDayStats();
     A4D5868 * a = (A4D5868 *)a_;
     u8 * b = (u8 *)b_;
     s32 x = Random_GetBelow(10);
@@ -753,8 +740,6 @@ void Life_WinFans(void * arg0, void * a_, void * b_) {
 
 #pragma opt_optimizecontrolflow off
 extern s32 Season_GetMonth(void *);
-extern void *Season_GetCalendar(void);
-extern u32 LifeSettings_GetAutoDifficulty(u32 *);
 extern void LifeDifficulty_AddMatchCount(u8 *, s32);
 extern u8 LifeDifficulty_GetMatchCount(u8 *);
 extern void LifeDifficulty_SetMatchCount(u8 *, s32);
@@ -770,7 +755,6 @@ void LifeDifficulty_Adjust(void * unused0) {
     s32 LifeDay_GetFlags();
     void LifeDayFlags_SetDifficultyUp(UnkFlags40A9 *arg0, s32 arg1);
     void LifeDifficulty_Apply(void *arg0, s32 side, s32 level);
-    s32 LifeSeason_GetSettings();
 
     u32 a;
     u32 r;
@@ -844,7 +828,6 @@ u8 LifeDifficulty_GetMatchCount(u8 *arg0) {
     return arg0[1];
 }
 
-s32 Math_GetSmallerU8_4BC620(s32 a, s32 b);
 int Math_ClampIntInRange_4D5D10(int lo, int hi, int v);
 
 void LifeDifficulty_SetMatchCount(u8 *arg0, s32 arg1) {
@@ -1231,369 +1214,6 @@ struct Grid4D6674 : Part4D6674 {
 };
 /* makes a grid of rows and columns from its description */
 
-extern "C" void LifeStats_GetSeasonWins(void);
-extern "C" void LifeStats_GetSeasonLosses(void);
-extern "C" void LifeStats_GetSeasonPitchingGames(void);
-extern "C" void LifeStats_GetSeasonStarts(void);
-extern "C" void LifeStats_GetSeasonCompleteGames(void);
-extern "C" void LifeStats_GetSeasonShutouts(void);
-extern "C" void LifeStats_GetSeasonSaves(void);
-extern "C" void LifeStats_GetSeasonSaveChances(void);
-extern "C" void LifeStats_GetSeasonOuts(void);
-extern "C" void LifeStats_GetSeasonHitsAllowed(void);
-extern "C" void LifeStats_GetSeasonGamesFinished(void);
-extern "C" void LifeStats_GetSeasonEarnedRuns(void);
-extern "C" void LifeStats_GetSeasonWalksAllowed(void);
-extern "C" void LifeStats_GetSeasonRunnersCaught(void);
-extern "C" void LifeStats_GetSeasonPitchingGrounders(void);
-extern "C" void LifeStats_GetSeasonPitchingFlies(void);
-extern "C" void LifeStats_GetSeasonStrikeouts(void);
-extern "C" void LifeStats_GetSeasonHolds(void);
-extern "C" void LifeStats_GetSeasonStealsAllowed(void);
-extern "C" void LifeStats_GetSeasonHomeRunsAllowed(void);
-extern "C" void LifeStats_GetSeasonRunsAllowed(void);
-extern "C" void LifeStats_GetSeasonQualityStarts(void);
-extern "C" void LifeStats_GetSeasonHitBatters(void);
-extern "C" void LifeStats_GetSeasonWildPitches(void);
-extern "C" void LifeStats_GetSeasonTotalBasesAllowed(void);
-extern "C" void LifeStats_GetSeasonBattersFaced(void);
-extern "C" void LifeStats_GetSeasonPitches(void);
-extern "C" void LifeStats_GetSeasonLongestSaveStreak(void);
-extern "C" void LifeStats_GetSeasonLongestOutRun(void);
-extern "C" void LifeStats_GetSeasonGames(void);
-extern "C" void LifeStats_GetSeasonRuns(void);
-extern "C" void LifeStats_GetSeasonHits(void);
-extern "C" void LifeStats_GetSeasonDoubles(void);
-extern "C" void LifeStats_GetSeasonTriples(void);
-extern "C" void LifeStats_GetSeasonHomeRuns(void);
-extern "C" void LifeStats_GetSeasonRunsBattedIn(void);
-extern "C" void LifeStats_GetSeasonWalks(void);
-extern "C" void LifeStats_GetSeasonSteals(void);
-extern "C" void LifeStats_GetSeasonCaughtStealing(void);
-extern "C" void LifeStats_GetSeasonBatterStrikeouts(void);
-extern "C" void LifeStats_GetSeasonSacrificeFlies(void);
-extern "C" void LifeStats_GetSeasonHitByPitch(void);
-extern "C" void LifeStats_GetSeasonPitchesSeen(void);
-extern "C" void LifeStats_GetSeasonSacrificeBunts(void);
-extern "C" void LifeStats_GetSeasonDoublePlays(void);
-extern "C" void LifeStats_GetSeasonPlateAppearances(void);
-extern "C" void LifeStats_GetSeasonGrounders(void);
-extern "C" void LifeStats_GetSeasonFlies(void);
-extern "C" void LifeStats_GetSeasonIntentionalWalks(void);
-extern "C" void LifeStats_GetSeasonDesignatedHitterStarts(void);
-extern "C" void LifeStats_GetSeasonLongestHittingStreak(void);
-extern "C" void LifeStats_GetSeasonLongestOnBaseStreak(void);
-extern "C" void LifeStats_GetSeasonLongestHitlessRun(void);
-extern "C" void LifeStats_GetSeasonFieldingGames(void);
-extern "C" void LifeStats_GetSeasonErrors(void);
-extern "C" void LifeStats_GetSeasonPutouts(void);
-extern "C" void LifeStats_GetSeasonAssists(void);
-extern "C" void LifeStats_GetSeasonPassedBalls(void);
-extern "C" void LifeStats_GetSeasonFieldStarts(void);
-extern "C" void LifeStats_GetSeasonOutsInField(void);
-extern "C" void LifeStats_GetSeasonGamesInField(void);
-extern "C" void LifeStats_GetSeasonTotalBases(void);
-extern "C" void LifeStats_GetSeasonAtBats(void);
-extern "C" void LifeStats_CalcSeasonOnBase(void);
-extern "C" void LifeStats_CalcSeasonSlugging(void);
-extern "C" void LifeStats_CalcSeasonAverage(void);
-extern "C" void LifeStats_GetSeasonExtraBaseHits(void);
-extern "C" void LifeStats_CalcSeasonStealRate(void);
-extern "C" void LifeStats_CalcSeasonGroundFlyRatio(void);
-extern "C" void LifeStats_CalcSeasonOps(void);
-extern "C" void LifeStats_CalcSeasonEra(void);
-extern "C" void LifeStats_CalcSeasonWinRate(void);
-extern "C" void LifeStats_CalcSeasonPitchingGroundFlyRatio(void);
-extern "C" void LifeStats_CalcSeasonSluggingAgainst(void);
-extern "C" void LifeStats_CalcSeasonOnBaseAgainst(void);
-extern "C" void LifeStats_CalcSeasonAverageAgainst(void);
-extern "C" void LifeStats_CalcSeasonStrikeoutWalkRatio(void);
-extern "C" void LifeStats_CalcSeasonWhip(void);
-extern "C" void LifeStats_CalcSeasonWalksPerNine(void);
-extern "C" void LifeStats_CalcSeasonStrikeoutsPerNine(void);
-extern "C" void LifeStats_CalcSeasonHomeRunsPerNine(void);
-extern "C" void LifeStats_CalcSeasonQualityStartRate(void);
-extern "C" void LifeStats_CalcSeasonRangeFactor(void);
-extern "C" void LifeStats_CalcSeasonFieldingPercentage(void);
-extern "C" void LifeStats_GetWinsUpTo(void);
-extern "C" void LifeStats_GetLossesUpTo(void);
-extern "C" void LifeStats_GetPitchingGamesUpTo(void);
-extern "C" void LifeStats_GetStartsUpTo(void);
-extern "C" void LifeStats_GetCompleteGamesUpTo(void);
-extern "C" void LifeStats_GetShutoutsUpTo(void);
-extern "C" void LifeStats_GetSavesUpTo(void);
-extern "C" void LifeStats_GetSaveChancesUpTo(void);
-extern "C" void LifeStats_GetOutsUpTo(void);
-extern "C" void LifeStats_GetHitsAllowedUpTo(void);
-extern "C" void LifeStats_GetGamesFinishedUpTo(void);
-extern "C" void LifeStats_GetEarnedRunsUpTo(void);
-extern "C" void LifeStats_GetWalksAllowedUpTo(void);
-extern "C" void LifeStats_GetRunnersCaughtUpTo(void);
-extern "C" void LifeStats_GetPitchingGroundersUpTo(void);
-extern "C" void LifeStats_GetPitchingFliesUpTo(void);
-extern "C" void LifeStats_GetStrikeoutsUpTo(void);
-extern "C" void LifeStats_GetHoldsUpTo(void);
-extern "C" void LifeStats_GetStealsAllowedUpTo(void);
-extern "C" void LifeStats_GetHomeRunsAllowedUpTo(void);
-extern "C" void LifeStats_GetRunsAllowedUpTo(void);
-extern "C" void LifeStats_GetQualityStartsUpTo(void);
-extern "C" void LifeStats_GetHitBattersUpTo(void);
-extern "C" void LifeStats_GetWildPitchesUpTo(void);
-extern "C" void LifeStats_GetTotalBasesAllowedUpTo(void);
-extern "C" void LifeStats_GetBattersFacedUpTo(void);
-extern "C" void LifeStats_GetPitchesUpTo(void);
-extern "C" void LifeStats_GetLongestSaveStreakUpTo(void);
-extern "C" void LifeStats_GetLongestOutRunUpTo(void);
-extern "C" void LifeStats_GetGamesUpTo(void);
-extern "C" void LifeStats_GetRunsUpTo(void);
-extern "C" void LifeStats_GetHitsUpTo(void);
-extern "C" void LifeStats_GetDoublesUpTo(void);
-extern "C" void LifeStats_GetTriplesUpTo(void);
-extern "C" void LifeStats_GetHomeRunsUpTo(void);
-extern "C" void LifeStats_GetRunsBattedInUpTo(void);
-extern "C" void LifeStats_GetWalksUpTo(void);
-extern "C" void LifeStats_GetStealsUpTo(void);
-extern "C" void LifeStats_GetCaughtStealingUpTo(void);
-extern "C" void LifeStats_GetBatterStrikeoutsUpTo(void);
-extern "C" void LifeStats_GetSacrificeFliesUpTo(void);
-extern "C" void LifeStats_GetHitByPitchUpTo(void);
-extern "C" void LifeStats_GetPitchesSeenUpTo(void);
-extern "C" void LifeStats_GetSacrificeBuntsUpTo(void);
-extern "C" void LifeStats_GetDoublePlaysUpTo(void);
-extern "C" void LifeStats_GetPlateAppearancesUpTo(void);
-extern "C" void LifeStats_GetGroundersUpTo(void);
-extern "C" void LifeStats_GetFliesUpTo(void);
-extern "C" void LifeStats_GetIntentionalWalksUpTo(void);
-extern "C" void LifeStats_GetDesignatedHitterStartsUpTo(void);
-extern "C" void LifeStats_GetLongestHittingStreakUpTo(void);
-extern "C" void LifeStats_GetLongestOnBaseStreakUpTo(void);
-extern "C" void LifeStats_GetLongestHitlessRunUpTo(void);
-extern "C" void LifeStats_GetFieldingGamesUpTo(void);
-extern "C" void LifeStats_GetErrorsUpTo(void);
-extern "C" void LifeStats_GetPutoutsUpTo(void);
-extern "C" void LifeStats_GetAssistsUpTo(void);
-extern "C" void LifeStats_GetPassedBallsUpTo(void);
-extern "C" void LifeStats_GetFieldStartsUpTo(void);
-extern "C" void LifeStats_GetOutsInFieldUpTo(void);
-extern "C" void LifeStats_GetGamesInFieldUpTo(void);
-extern "C" void LifeStats_GetTotalBasesUpTo(void);
-extern "C" void LifeStats_GetAtBatsUpTo(void);
-extern "C" void LifeStats_CalcOnBaseUpTo(void);
-extern "C" void LifeStats_CalcSluggingUpTo(void);
-extern "C" void LifeStats_CalcAverageUpTo(void);
-extern "C" void LifeStats_GetExtraBaseHitsUpTo(void);
-extern "C" void LifeStats_CalcStealRateUpTo(void);
-extern "C" void LifeStats_CalcGroundFlyRatioUpTo(void);
-extern "C" void LifeStats_CalcOpsUpTo(void);
-extern "C" void LifeStats_CalcEraUpTo(void);
-extern "C" void LifeStats_CalcWinRateUpTo(void);
-extern "C" void LifeStats_CalcPitchingGroundFlyRatioUpTo(void);
-extern "C" void LifeStats_CalcSluggingAgainstUpTo(void);
-extern "C" void LifeStats_CalcOnBaseAgainstUpTo(void);
-extern "C" void LifeStats_CalcAverageAgainstUpTo(void);
-extern "C" void LifeStats_CalcStrikeoutWalkRatioUpTo(void);
-extern "C" void LifeStats_CalcWhipUpTo(void);
-extern "C" void LifeStats_CalcWalksPerNineUpTo(void);
-extern "C" void LifeStats_CalcStrikeoutsPerNineUpTo(void);
-extern "C" void LifeStats_CalcHomeRunsPerNineUpTo(void);
-extern "C" void LifeStats_CalcQualityStartRateUpTo(void);
-extern "C" void LifeStats_CalcRangeFactorUpTo(void);
-extern "C" void LifeStats_CalcFieldingPercentageUpTo(void);
-extern "C" void LifeStats_GetMinorsWins(void);
-extern "C" void LifeStats_GetMinorsLosses(void);
-extern "C" void LifeStats_GetMinorsPitchingGames(void);
-extern "C" void LifeStats_GetMinorsStarts(void);
-extern "C" void LifeStats_GetMinorsCompleteGames(void);
-extern "C" void LifeStats_GetMinorsShutouts(void);
-extern "C" void LifeStats_GetMinorsSaves(void);
-extern "C" void LifeStats_GetMinorsSaveChances(void);
-extern "C" void LifeStats_GetMinorsOuts(void);
-extern "C" void LifeStats_GetMinorsHitsAllowed(void);
-extern "C" void LifeStats_GetMinorsGamesFinished(void);
-extern "C" void LifeStats_GetMinorsEarnedRuns(void);
-extern "C" void LifeStats_GetMinorsWalksAllowed(void);
-extern "C" void LifeStats_GetMinorsRunnersCaught(void);
-extern "C" void LifeStats_GetMinorsPitchingGrounders(void);
-extern "C" void LifeStats_GetMinorsPitchingFlies(void);
-extern "C" void LifeStats_GetMinorsStrikeouts(void);
-extern "C" void LifeStats_GetMinorsHolds(void);
-extern "C" void LifeStats_GetMinorsStealsAllowed(void);
-extern "C" void LifeStats_GetMinorsHomeRunsAllowed(void);
-extern "C" void LifeStats_GetMinorsRunsAllowed(void);
-extern "C" void LifeStats_GetMinorsQualityStarts(void);
-extern "C" void LifeStats_GetMinorsHitBatters(void);
-extern "C" void LifeStats_GetMinorsWildPitches(void);
-extern "C" void LifeStats_GetMinorsTotalBasesAllowed(void);
-extern "C" void LifeStats_GetMinorsBattersFaced(void);
-extern "C" void LifeStats_GetMinorsPitches(void);
-extern "C" void LifeStats_GetMinorsLongestSaveStreak(void);
-extern "C" void LifeStats_GetMinorsLongestOutRun(void);
-extern "C" void LifeStats_GetMinorsGames(void);
-extern "C" void LifeStats_GetMinorsRuns(void);
-extern "C" void LifeStats_GetMinorsHits(void);
-extern "C" void LifeStats_GetMinorsDoubles(void);
-extern "C" void LifeStats_GetMinorsTriples(void);
-extern "C" void LifeStats_GetMinorsHomeRuns(void);
-extern "C" void LifeStats_GetMinorsRunsBattedIn(void);
-extern "C" void LifeStats_GetMinorsWalks(void);
-extern "C" void LifeStats_GetMinorsSteals(void);
-extern "C" void LifeStats_GetMinorsCaughtStealing(void);
-extern "C" void LifeStats_GetMinorsBatterStrikeouts(void);
-extern "C" void LifeStats_GetMinorsSacrificeFlies(void);
-extern "C" void LifeStats_GetMinorsHitByPitch(void);
-extern "C" void LifeStats_GetMinorsPitchesSeen(void);
-extern "C" void LifeStats_GetMinorsSacrificeBunts(void);
-extern "C" void LifeStats_GetMinorsDoublePlays(void);
-extern "C" void LifeStats_GetMinorsPlateAppearances(void);
-extern "C" void LifeStats_GetMinorsGrounders(void);
-extern "C" void LifeStats_GetMinorsFlies(void);
-extern "C" void LifeStats_GetMinorsIntentionalWalks(void);
-extern "C" void LifeStats_GetMinorsDesignatedHitterStarts(void);
-extern "C" void LifeStats_GetMinorsLongestHittingStreak(void);
-extern "C" void LifeStats_GetMinorsLongestOnBaseStreak(void);
-extern "C" void LifeStats_GetMinorsLongestHitlessRun(void);
-extern "C" void LifeStats_GetMinorsFieldingGames(void);
-extern "C" void LifeStats_GetMinorsErrors(void);
-extern "C" void LifeStats_GetMinorsPutouts(void);
-extern "C" void LifeStats_GetMinorsAssists(void);
-extern "C" void LifeStats_GetMinorsPassedBalls(void);
-extern "C" void LifeStats_GetMinorsFieldStarts(void);
-extern "C" void LifeStats_GetMinorsOutsInField(void);
-extern "C" void LifeStats_GetMinorsGamesInField(void);
-extern "C" void LifeStats_GetMinorsTotalBases(void);
-extern "C" void LifeStats_GetMinorsAtBats(void);
-extern "C" void LifeStats_CalcMinorsOnBase(void);
-extern "C" void LifeStats_CalcMinorsSlugging(void);
-extern "C" void LifeStats_CalcMinorsAverage(void);
-extern "C" void LifeStats_GetMinorsExtraBaseHits(void);
-extern "C" void LifeStats_CalcMinorsStealRate(void);
-extern "C" void LifeStats_CalcMinorsGroundFlyRatio(void);
-extern "C" void LifeStats_CalcMinorsOps(void);
-extern "C" void LifeStats_CalcMinorsEra(void);
-extern "C" void LifeStats_CalcMinorsWinRate(void);
-extern "C" void LifeStats_CalcMinorsPitchingGroundFlyRatio(void);
-extern "C" void LifeStats_CalcMinorsSluggingAgainst(void);
-extern "C" void LifeStats_CalcMinorsOnBaseAgainst(void);
-extern "C" void LifeStats_CalcMinorsAverageAgainst(void);
-extern "C" void LifeStats_CalcMinorsStrikeoutWalkRatio(void);
-extern "C" void LifeStats_CalcMinorsWhip(void);
-extern "C" void LifeStats_CalcMinorsWalksPerNine(void);
-extern "C" void LifeStats_CalcMinorsStrikeoutsPerNine(void);
-extern "C" void LifeStats_CalcMinorsHomeRunsPerNine(void);
-extern "C" void LifeStats_CalcMinorsQualityStartRate(void);
-extern "C" void LifeStats_CalcMinorsRangeFactor(void);
-extern "C" void LifeStats_CalcMinorsFieldingPercentage(void);
-extern "C" void LifeStats_CalcVersusClubEra(void);
-extern "C" void LifeStats_GetVersusClubWins(void);
-extern "C" void LifeStats_GetVersusClubLosses(void);
-extern "C" void LifeStats_GetVersusClubSaves(void);
-extern "C" void LifeStats_GetVersusClubOuts(void);
-extern "C" void LifeStats_GetVersusClubEarnedRuns(void);
-extern "C" void LifeStats_CalcVersusClubAverageAgainst(void);
-extern "C" void LifeStats_GetVersusClubAtBatsAgainst(void);
-extern "C" void LifeStats_GetVersusClubHitsAllowed(void);
-extern "C" void LifeStats_GetVersusClubHomeRunsAllowed(void);
-extern "C" void LifeStats_GetVersusClubStrikeouts(void);
-extern "C" void LifeStats_CalcVersusClubAverage(void);
-extern "C" void LifeStats_GetVersusClubAtBats(void);
-extern "C" void LifeStats_GetVersusClubHits(void);
-extern "C" void LifeStats_GetVersusClubHomeRuns(void);
-extern "C" void LifeStats_GetVersusClubRunsBattedIn(void);
-extern "C" void LifeStats_CalcVersusClubEraUpTo(void);
-extern "C" void LifeStats_GetVersusClubWinsUpTo(void);
-extern "C" void LifeStats_GetVersusClubLossesUpTo(void);
-extern "C" void LifeStats_GetVersusClubSavesUpTo(void);
-extern "C" void LifeStats_GetVersusClubOutsUpTo(void);
-extern "C" void LifeStats_CalcVersusClubAverageAgainstUpTo(void);
-extern "C" void LifeStats_GetVersusClubAtBatsAgainstUpTo(void);
-extern "C" void LifeStats_GetVersusClubHitsAllowedUpTo(void);
-extern "C" void LifeStats_GetVersusClubHomeRunsAllowedUpTo(void);
-extern "C" void LifeStats_GetVersusClubStrikeoutsUpTo(void);
-extern "C" void LifeStats_CalcVersusClubAverageUpTo(void);
-extern "C" void LifeStats_GetVersusClubAtBatsUpTo(void);
-extern "C" void LifeStats_GetVersusClubHitsUpTo(void);
-extern "C" void LifeStats_GetVersusClubHomeRunsUpTo(void);
-extern "C" void LifeStats_GetVersusClubRunsBattedInUpTo(void);
-extern "C" void LifeStats_CalcAllStarEra(void);
-extern "C" void LifeStats_GetAllStarWins(void);
-extern "C" void LifeStats_GetAllStarLosses(void);
-extern "C" void LifeStats_GetAllStarSaves(void);
-extern "C" void LifeStats_GetAllStarOuts(void);
-extern "C" void LifeStats_GetAllStarEarnedRuns(void);
-extern "C" void LifeStats_CalcAllStarAverageAgainst(void);
-extern "C" void LifeStats_GetAllStarAtBatsAgainst(void);
-extern "C" void LifeStats_GetAllStarHitsAllowed(void);
-extern "C" void LifeStats_GetAllStarHomeRunsAllowed(void);
-extern "C" void LifeStats_GetAllStarStrikeouts(void);
-extern "C" void LifeStats_CalcAllStarAverage(void);
-extern "C" void LifeStats_GetAllStarAtBats(void);
-extern "C" void LifeStats_GetAllStarHits(void);
-extern "C" void LifeStats_GetAllStarHomeRuns(void);
-extern "C" void LifeStats_GetAllStarRunsBattedIn(void);
-extern "C" void LifeStats_CalcPostseasonEra(void);
-extern "C" void LifeStats_GetPostseasonWins(void);
-extern "C" void LifeStats_GetPostseasonLosses(void);
-extern "C" void LifeStats_GetPostseasonSaves(void);
-extern "C" void LifeStats_GetPostseasonOuts(void);
-extern "C" void LifeStats_GetPostseasonEarnedRuns(void);
-extern "C" void LifeStats_CalcPostseasonAverageAgainst(void);
-extern "C" void LifeStats_GetPostseasonAtBatsAgainst(void);
-extern "C" void LifeStats_GetPostseasonHitsAllowed(void);
-extern "C" void LifeStats_GetPostseasonHomeRunsAllowed(void);
-extern "C" void LifeStats_GetPostseasonStrikeouts(void);
-extern "C" void LifeStats_CalcPostseasonAverage(void);
-extern "C" void LifeStats_GetPostseasonAtBats(void);
-extern "C" void LifeStats_GetPostseasonHits(void);
-extern "C" void LifeStats_GetPostseasonHomeRuns(void);
-extern "C" void LifeStats_GetPostseasonRunsBattedIn(void);
-extern "C" void LifeStats_CalcWorldSeriesEra(void);
-extern "C" void LifeStats_GetWorldSeriesWins(void);
-extern "C" void LifeStats_GetWorldSeriesLosses(void);
-extern "C" void LifeStats_GetWorldSeriesSaves(void);
-extern "C" void LifeStats_GetWorldSeriesOuts(void);
-extern "C" void LifeStats_GetWorldSeriesEarnedRuns(void);
-extern "C" void LifeStats_CalcWorldSeriesAverageAgainst(void);
-extern "C" void LifeStats_GetWorldSeriesAtBatsAgainst(void);
-extern "C" void LifeStats_GetWorldSeriesHitsAllowed(void);
-extern "C" void LifeStats_GetWorldSeriesHomeRunsAllowed(void);
-extern "C" void LifeStats_GetWorldSeriesStrikeouts(void);
-extern "C" void LifeStats_CalcWorldSeriesAverage(void);
-extern "C" void LifeStats_GetWorldSeriesAtBats(void);
-extern "C" void LifeStats_GetWorldSeriesHits(void);
-extern "C" void LifeStats_GetWorldSeriesHomeRuns(void);
-extern "C" void LifeStats_GetWorldSeriesRunsBattedIn(void);
-extern "C" void LifeStats_CalcRecentEra(void);
-extern "C" void LifeStats_GetRecentWins(void);
-extern "C" void LifeStats_GetRecentLosses(void);
-extern "C" void LifeStats_GetRecentSaves(void);
-extern "C" void LifeStats_GetRecentOuts(void);
-extern "C" void LifeStats_GetRecentEarnedRuns(void);
-extern "C" void LifeStats_CalcRecentAverageAgainst(void);
-extern "C" void LifeStats_GetRecentAtBatsAgainst(void);
-extern "C" void LifeStats_GetRecentHitsAllowed(void);
-extern "C" void LifeStats_GetRecentHomeRunsAllowed(void);
-extern "C" void LifeStats_GetRecentStrikeouts(void);
-extern "C" void LifeStats_CalcRecentAverage(void);
-extern "C" void LifeStats_GetRecentAtBats(void);
-extern "C" void LifeStats_GetRecentHits(void);
-extern "C" void LifeStats_GetRecentHomeRuns(void);
-extern "C" void LifeStats_GetRecentRunsBattedIn(void);
-extern "C" void LifeStats_CalcVersusPlayerEra(void);
-extern "C" void LifeStats_GetVersusPlayerWins(void);
-extern "C" void LifeStats_GetVersusPlayerLosses(void);
-extern "C" void LifeStats_GetVersusPlayerSaves(void);
-extern "C" void LifeStats_GetVersusPlayerOuts(void);
-extern "C" void LifeStats_GetVersusPlayerEarnedRuns(void);
-extern "C" void LifeStats_CalcVersusPlayerAverageAgainst(void);
-extern "C" void LifeStats_GetVersusPlayerAtBatsAgainst(void);
-extern "C" void LifeStats_GetVersusPlayerHitsAllowed(void);
-extern "C" void LifeStats_GetVersusPlayerHomeRunsAllowed(void);
-extern "C" void LifeStats_GetVersusPlayerStrikeouts(void);
-extern "C" void LifeStats_CalcVersusPlayerAverage(void);
-extern "C" void LifeStats_GetVersusPlayerAtBats(void);
-extern "C" void LifeStats_GetVersusPlayerHits(void);
-extern "C" void LifeStats_GetVersusPlayerHomeRuns(void);
-extern "C" void LifeStats_GetVersusPlayerRunsBattedIn(void);
 Fn4D6610Ret gLifeStatReaders[84] = {
     { (void (*)(void *))LifeStats_GetSeasonGames, (void (*)(void *))LifeStats_GetGamesUpTo, (void (*)(void))LifeStats_GetMinorsGames, 0, 0, 0, 0, 0, 0, 0 },
     { (void (*)(void *))LifeStats_GetSeasonAtBats, (void (*)(void *))LifeStats_GetAtBatsUpTo, (void (*)(void))LifeStats_GetMinorsAtBats, (s32 (*)(void *, void *))LifeStats_GetVersusClubAtBats, (s32 (*)(void *))LifeStats_GetAllStarAtBats, (s32 (*)(void *))LifeStats_GetPostseasonAtBats, (s32 (*)(void *))LifeStats_GetWorldSeriesAtBats, (s32 (*)(void *))LifeStats_GetRecentAtBats, (s32 (*)(void *))LifeStats_GetVersusPlayerAtBats, (s32 (*)(void *, void *))LifeStats_GetVersusClubAtBatsUpTo },

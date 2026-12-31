@@ -1,6 +1,10 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/anim/anim.h"
+#include "game/anim/batter_anim.h"
+#include "game/profile/profile_match.h"
+#include "game/sound/commentary_queue.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -138,7 +142,6 @@ typedef struct Unk133ACC { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void
 typedef struct Unk133160 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; u8 pad14[0xC]; s32 motion; s32 nextMotion; u8 pad28[4]; u8 unk2C; u8 pad2D[7]; s32 count[3]; s32 index; } Unk133160;
 
 typedef struct Seq1335E8 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; u8 pad14[0xC]; s32 motion; s32 nextMotion; u8 pad28[0xC]; s32 count[3]; s32 index; } Seq1335E8;
-extern void *CatcherMotions_GetMotion(void *, s32);
 extern s32 CatcherMotions_GetFile(void *);
 extern void Anim_UpdateBlend(void *, s32);
 extern u8 lbl_1_data_1D220[];
@@ -590,7 +593,6 @@ typedef struct BitPacker8300 {
 
 #pragma dont_inline reset
 
-extern void *Anim_DestroyMover(void*, int);
 #pragma scheduling off
 #pragma scheduling 750
 
@@ -713,7 +715,6 @@ extern void *Anim_DestroyMover(void*, int);
 
 #pragma scheduling reset
 
-void Anim_CreateMover(void *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1089,7 +1090,6 @@ void CatcherAnim_StartRest(Unk133160 *arg0) {
     }
 }
 
-extern void CatcherAnim_Destroy(void);
 const f32 lbl_1_rodata_12BE8 = 0.0f;
 
 /* Waits for the end of the motion with which the catcher rests in his squat. */
@@ -1581,7 +1581,6 @@ extern "C" void CatcherAnim_RunReach(StepRun *arg0) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-void Anim_StartFourMotions(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void PlateModel_NoteFourMotions(void *, s32, u16, s32, u16, s32, u16, s32, u16, s32);
 void Anim_SetFourWayShare(void *, f32);
 void Anim_SetFourWayCross(void *, f32);

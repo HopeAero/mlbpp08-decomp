@@ -1,5 +1,6 @@
 /* Functions from 0x80056074 to 0x80056D6C. */
 #include "common.h"
+#include "engine/math/math.h"
 
 #pragma cplusplus on
 
@@ -105,7 +106,6 @@ extern "C" {
 
 #pragma pop
 
-extern s32 Buttons_DestroyBase(s32 arg0, s32 arg1);
 extern s32 Buttons_Destroy(s32, int);
 
 #pragma fp_contract off
@@ -113,7 +113,6 @@ extern s32 Buttons_Destroy(s32, int);
 #pragma fp_contract reset
 
 #pragma dont_inline on
-void Buttons_CreateBase(void **arg0);
 #pragma dont_inline reset
 
 /* Pad button that bit arg0 of the masks of Buttons_GetHeld and Buttons_GetPressed stands for. */
@@ -140,7 +139,6 @@ s32 Buttons_GetPadButton(u32 arg0) {
 s32 Buttons_Destroy(s32, int);
 void **Buttons_Get(void) {
     void __register_global_object(void *, void *, void *);
-    void Buttons_CreateBase(void **);
     extern void *lbl_80156930[];
     extern u32 lbl_802B5730[];
     extern s8 lbl_8031AE98;

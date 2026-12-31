@@ -1,5 +1,12 @@
 /* Functions from 0x004B98FC to 0x004BC7D4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_growth_extra.h"
+#include "game/life/life_people.h"
+#include "game/life/life_player.h"
+#include "game/roster/packed_player.h"
+#include "game/roster/player_pack.h"
+#include "game/success/success_mates.h"
 
 void *memset(void *, int, unsigned long);
 int Life_GetPlayerId(void);
@@ -7,7 +14,6 @@ s32 Roster_IsPlayerInMajors(u16);
 s32 PlayerTable_IsFielder(u16);
 s32 PlayerTable_IsPitcher(u16);
 u8 PackedPlayer_GetMainPosition(void *);
-s32 Life_IsPitcher(void);
 u16 Life_GetHouseMonthsLeft(void);
 u16 Life_GetHousePayment(void);
 s32 Life_GetMoney(void);
@@ -31,12 +37,10 @@ s32 Season_CalcDayOfYear(void *, s32, s32);
 void *Schedule_GetGame(s32, s32);
 s32 Schedule_GetGameTeam(void *, s32);
 void Life_SetDebutDay(u16);
-void* Life_GetPlayerRecord(void);
 void LifeGrowth_RaisePitchLimit(void);
 extern u8 PackedPlayer_SumPitchLevels(void*);
 u8 PackedPlayer_GetPitchType(void *arg0, u8 arg1);
 u8 PackedPlayer_GetPitchLevel(void *arg0, u8 arg1);
-u8 Life_SumPitchLevels(void);
 u8 LifeGrowthLimits_GetPitchTotal(void *arg0);
 u8 *Life_GetGrowthLimits(void);
 s32 LifeStaffLook_Create(s32 arg0);
@@ -49,9 +53,6 @@ typedef struct { Bonus4BC4FC e[26]; } BonusTable4BC4FC;
 extern const BonusTable4BC4FC lbl_1_rodata_2E218;
 extern void Life_AddEnergy(s8 arg0);
 extern void Life_AddSkillExp(s32 arg0, s32 arg1);
-s32 Math_GetSmallerU8_4BC620(s32 a, s32 b);
-s32 Life_IsPlayerInMajors(void);
-s32 Life_HasItem(s32 arg0, s32 arg1, s32 arg2);
 typedef struct Blk4B9C50A { s32 w[16]; } Blk4B9C50A;
 typedef struct Blk4B9C50B { s32 w[17]; } Blk4B9C50B;
 typedef struct Blk4B9C50C { s32 w[7]; } Blk4B9C50C;
@@ -263,15 +264,12 @@ void Life_UsePastPlayerRecord(void) {
     lbl_1_bss_1DCC4[0] = 1;
 }
 
-void Life_UseCurrentPlayerRecord(void);
 void Life_UseCurrentPlayerRecord(void) {
     lbl_1_bss_1DCC4[0] = 0;
 }
 
 void *Life_GetYearRecord(s32);
-s32 PackedPlayer_IsUsed(void *);
 void *PlayerTable_GetById(u16);
-void *Season_GetMode(void);
 u8 *Life_GetRetirementData(void);
 u8 LifeRetirement_GetAge(u8 *arg0);
 s32 Season_GetTeamOfPlayer(u16);
@@ -449,7 +447,6 @@ s32 Life_HasItem(s32 arg0, s32 arg1, s32 arg2) {
     return found;
 }
 
-s32 Life_IsAtHome(void);
 /* Tells if the MLB Life player has a computer or a home theatre at hand. */
 s32 Life_HasComputer(s32 arg0) {
     s32 ret = 0;
@@ -606,8 +603,6 @@ void *Season_GetCalendar(void);
 s32 Season_GetMonth(void);
 void Life_CalcJanuaryPay(void);
 s32 Life_GetSpouse(void);
-u16 LifeGirl_GetLivingCost(s32);
-u8 Life_CountChildren(void);
 /* Tells how much the MLB Life player is paid this month. */
 void Life_GetPayToday(void) {
     Season_GetCalendar();
@@ -662,20 +657,11 @@ u8 Life_CountChildren(void) {
 /* Chooses what kind of player he is, by his abilities and his numbers. */
 s32 Life_ChooseNickname(void) {
     unsigned int LifeStatLine_GetHomersOrSaves(unsigned int* arg0);
-    u8 PackedPlayer_GetPitchSpeed(void *);
     s32 PackedPlayer_GetTwoStrikeWeaknessTrait(void *);
     s32 PackedPlayer_GetIntimidatingHitterTrait(void *);
     s32 PackedPlayer_GetStealingTrait(void *);
-    s32 PackedPlayer_GetShortTemperTrait(void *);
     void *LifeStats_GetWorldSeries(s32);
-    void *LifeStats_GetSeasonAwards(s32);
-    void *Life_GetPlayerRecord(void);
-    s32 Life_GetPlayerAge(void);
-    s32 Life_IsPitcher(void);
-    s32 Life_IsFielder(void);
-    u8 Life_CountChildren(void);
     u32 LifeStatLine_GetAtBatsOrWins(void *);
-    s32 Life_HasTrait(s32);
     u8 PackedPlayer_SumPitchLevels(void *);
     u8 PackedPlayer_GetPitchType(void *, u8);
     u8 PackedPlayer_GetPitchLevel(void *, u8);
@@ -905,8 +891,6 @@ u32 PackedPlayer_HasPitch(void *arg0, u8 arg1) {
     return 0;
 }
 s32 PackedPlayer_GetStealingTrait(void *);
-s32 PackedPlayer_GetBaseRunningTrait(void *);
-s32 PackedPlayer_GetThrowingTrait(void *);
 s32 PackedPlayer_GetHitForAvgTrait(void *);
 s32 PackedPlayer_GetPowerHitterTrait(void *);
 s32 PackedPlayer_GetSprayHitterTrait(void *);
@@ -917,41 +901,25 @@ s32 PackedPlayer_GetBuntTrait(void *);
 s32 PackedPlayer_GetInfieldHitTrait(void *);
 s32 PackedPlayer_GetBackToBackTrait(void *);
 s32 PackedPlayer_GetFirstPitchTrait(void *);
-s32 PackedPlayer_GetTableSetterTrait(void *);
 s32 PackedPlayer_GetTwoStrikeWeaknessTrait(void *);
 s32 PackedPlayer_GetBasesLoadedTrait(void *);
 s32 PackedPlayer_GetWalkOffTrait(void *);
 s32 PackedPlayer_GetRallyHitterTrait(void *);
 s32 PackedPlayer_GetPinchHitterTrait(void *);
-s32 PackedPlayer_GetHeadfirstSlideTrait(void *);
 s32 PackedPlayer_GetIntimidatingHitterTrait(void *);
 s32 PackedPlayer_GetRefinedTrait(void *);
-s32 PackedPlayer_GetLaserBeamTrait(void *);
 s32 PackedPlayer_GetGoldGloverTrait(void *);
 s32 PackedPlayer_GetBlockerTrait(void *);
 s32 PackedPlayer_GetCatcherTrait(void *);
-s32 PackedPlayer_GetPinchPitchingTrait(void *);
-s32 PackedPlayer_GetVersusLeftyBatterTrait(void *);
 s32 PackedPlayer_GetPoorSetPositionTrait(void *);
-s32 PackedPlayer_GetAfterHitTrait(void *);
-s32 PackedPlayer_GetFastballLifeTrait(void *);
-s32 PackedPlayer_GetBreakingSpinTrait(void *);
-s32 PackedPlayer_GetQuickReleaseTrait(void *);
-s32 PackedPlayer_GetRecoveryTrait(void *);
-s32 PackedPlayer_GetHeavyBallTrait(void *);
-s32 PackedPlayer_GetSafePitchTrait(void *);
 s32 PackedPlayer_GetPoorCloserTrait(void *);
 s32 PackedPlayer_GetWildTrait(void *);
 s32 PackedPlayer_GetStrongFinisherTrait(void *);
 s32 PackedPlayer_GetSlowStarterTrait(void *);
-s32 PackedPlayer_GetDrKTrait(void *);
 s32 PackedPlayer_GetPickoffTrait(void *);
 s32 PackedPlayer_GetSameDeliveryTrait(void *);
 s32 PackedPlayer_GetReflexesTrait(void *);
-s32 PackedPlayer_GetShortTemperTrait(void *);
-s32 PackedPlayer_GetNaturalCutTrait(void *);
 s32 PackedPlayer_GetCarelessTrait(void *);
-s32 PackedPlayer_GetIntimidatingPitcherTrait(void *);
 s32 PackedPlayer_GetLowPitchTrait(void *);
 /* Tells how good the MLB Life player is at a special ability. */
 s32 Life_GetAbility(u32 sel) {
@@ -1073,7 +1041,6 @@ u8 PackedPlayer_GetRunSpeed(void *);
 u8 PackedPlayer_GetArmStrength(void *);
 u8 PackedPlayer_GetFielding(void *);
 u8 PackedPlayer_GetErrorResistance(void *);
-u8 PackedPlayer_GetPitchSpeed(void *);
 u8 PackedPlayer_GetControl(void *);
 u8 PackedPlayer_GetStamina(void *);
 u8 LifeGrowthLimits_GetHighest(u8 *arg0, s32 arg1);
@@ -1149,7 +1116,6 @@ u8 LifeGrowthLimits_GetPitchTotal(void *arg0) {
 /* Raises to the top the limit of an ability by training with a friend who is better at it. */
 s32 LifeGrowth_LearnFromPlayer(void *self, u32 n) {
     void LifeGrowth_RaiseLimit(s32 arg0);
-    u8 LifeGrowth_GetHighest(s32 arg0);
     void *m;
     s32 i;
     u8 lim;
@@ -1230,7 +1196,6 @@ goto done;
 #pragma opt_optimizecontrolflow reset
 
 s32 Life_ArePitchesAtLimit(void);
-s32 Life_IsPitcher(void);
 #pragma dont_inline on
 /* Raises the total of breaking balls allowed by training with a pitcher friend who has more. */
 s32 LifeGrowth_LearnPitchesFromPlayer(void *arg0, u32 arg1) {
@@ -1252,7 +1217,6 @@ s32 LifeGrowth_LearnPitchesFromPlayer(void *arg0, u32 arg1) {
 }
 #pragma dont_inline reset
 typedef struct Unk4BBF44 { u16 a; u8 b; u8 c; } Unk4BBF44;
-u8 LifeGrowth_GetHighest(s32 arg0);
 u8 *Life_GetGrowthLimits(void);
 void LifeGrowthLimits_SetHighest(u8 *arg0, s32 arg1, u8 arg2);
 void LifeGrowthLimits_SetPitchTotal(u8 *arg0, s32 arg1);
@@ -1306,7 +1270,6 @@ void Life_GiveItem(s32 arg0) {
 s32 LifeItem_CanEquip(s32);
 s32 LifeItem_GetFlags(s32);
 void Life_SetEquippedItem(s32, Unk4BBF44 *);
-void Life_UpdateLookGear(void);
 u32 LifeHouse_GetStorageSize(void *);
 s32 Life_AddHomeItem(Unk4BBF44 *);
 #pragma opt_optimizecontrolflow off
@@ -1489,7 +1452,6 @@ s32 Life_TravelWithTeam(void) {
 }
 #pragma function_align reset
 #pragma dont_inline reset
-s32 Math_GetSmallerU8_4BC620(s32 a, s32 b);
 s32 Math_GetSmallerU8_4BC620(s32 a, s32 b) {
     return a < b ? a : (u8)b;
 }

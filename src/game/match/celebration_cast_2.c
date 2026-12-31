@@ -4,6 +4,8 @@
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
 #include "game/match/celebration_cast.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/model_node.h"
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -12,12 +14,8 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 
 #pragma cplusplus on
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 #pragma cplusplus reset
 extern void Node3D_SetChanged(void *, s32);
-extern void *RenderState_Create(void);
-extern void RenderState_SetLighting(void *, int);
-extern void RenderState_SetCulling(void *, int);
 extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
 
@@ -210,13 +208,12 @@ struct Vec7531F4 {
 #pragma pop
 #pragma cplusplus reset
 
-extern void *FileData_LoadModel(s32, s32);
 
 #pragma cplusplus on
 
 extern "C" {
-  void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
-void ModelNode_SetRenderState(void *, void *); void RenderState_SetLighting(void *, int); }
+   void ModelNode_SetModel(void *, void *);
+void ModelNode_SetRenderState(void *, void *);  }
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
 #pragma cplusplus on
@@ -265,12 +262,8 @@ extern "C" void Model_SetGloveShape(void *, s32);
 extern "C" void Model_DressPlayer(void *);
 extern "C" void Model_SetShadowMode(void *, int);
 extern "C" void *ModelNode_Init(void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void RenderState_SetCulling(void *, int);
 
 /* Dresses an actor for his part: helmet, mask or cap, or the one covered by a special piece. */
 extern "C" void CelebrationActor_SetPart(Model755400 *self, s32 mode, s32 loop, s32 active) {

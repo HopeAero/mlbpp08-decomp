@@ -5,6 +5,12 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/announcer.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_practice_men.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/season_practice_pitcher_page.h"
+#include "game/season/ui/season_practice_player_card.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -63,7 +69,6 @@ public:
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-extern void *SeasonPracticingPanelHolder_Access(void *);
 #pragma cplusplus on
 class Obj6A0A98 {
 public:
@@ -181,7 +186,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -196,7 +200,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -208,10 +211,6 @@ extern "C" {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 *SeasonPracticeEntryList_GetEntry(void *);
-void SeasonPracticeEntryList_GetEnd(void *, void *);
-int SeasonPracticeEntryList_AreDifferent(void *, void *);
 
 #pragma cplusplus on
 struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
@@ -228,12 +227,6 @@ extern "C" {
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
-
-#pragma cplusplus reset
-
-void SeasonPracticeMen_SetCount();
 int SeasonPracticeScene_GetMen(char *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -293,8 +286,6 @@ class Obj6A92A8 {
 typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 #pragma cplusplus reset
-
-extern void *SeasonFriendshipFace_New(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -465,10 +456,8 @@ extern "C" void *SeasonPracticeGroupRow_Destroy(void *arg0, s32 arg1) {
 struct V6AF180 { s32 a[4]; } __attribute__((aligned(16)));
 class O6AF180 { public: virtual ~O6AF180(); virtual void v0C(); virtual void v10(int); u8 pad[0x14C]; s32 m150; };
 struct S6AF180 { u8 pad[0xDC]; O6AF180 *mDC; O6AF180 *mE0; O6AF180 *mE4; O6AF180 *mE8; };
-extern "C" void *Node_AddChild(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-extern "C" void *SeasonFriendshipFace_New(void *);
 extern "C" void Pane_SetPos(void *, void *);
 u32 labels_6AF180[3] = { 0x400311C0, 0x400C78E0, 0x400C76C0 };
 u32 digits_6AF180[3] = { 0x400C68D4, 0x400C691C, 0x400C6964 };
@@ -569,7 +558,6 @@ extern "C" void *SeasonPracticingPanel_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *lbl_1_data_160B30[34] = {

@@ -8,6 +8,17 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -15,14 +26,11 @@ typedef void (*MenuCallback)(void);
 struct VEC76C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 struct ObjEDB68 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-void MatchOptions_ApplyPreset(void *, s32, s32, s32);
 extern s32 Match_GetGameMode(void);
 extern s8 *Match_GetOptions(s32);
 extern s32 Match_GetOptionPreset(s32);
 extern s32 Match_GetControlMode(void);
 extern void Match_SetConditionChoice(s32, s8);
-void MatchOptions_ResetDefaults(u8 *, s32);
-extern void MatchOptions_InitForPractice(void);
 
 #pragma cplusplus on
 class ECA44Obj {
@@ -474,7 +482,6 @@ extern MenuCallback lbl_1_data_187B0[];
 extern s32 lbl_1_data_187C8[];
 void *Match_GetOptionsAtStart(s32);
 void *Match_GetCpuCustomOptions(void);
-void MatchOptions_ApplyPreset(void *, s32, s32, s32);
 /* Resets saved custom options and match-start option copies to defaults. */
 void MatchOptions_ResetAllCustom(void) {
     s32 i;
@@ -493,7 +500,6 @@ s8 MatchOptions_PackDifficulty(s32 arg0, s32 arg1) {
     return arg1 + (arg0 - 1) * 5 + 1;
 }
 
-void *FielderMenu_Create(void *);
 void LinkedListNode_InitBase(void *);
 /* Creates the starting-lineup fielder editing screen. */
 void *FielderMenu_New(void *arg0) {
@@ -506,16 +512,12 @@ void *FielderMenu_New(void *arg0) {
 }
 
 extern MenuCallback lbl_1_data_18640[];
-extern void LineupMenu_Create(void *);
 extern void __construct_array(void *, void *, void *, u32, u32);
-extern void CursorList_Create(void *);
 extern void ListCursor_Create(void *);
-extern void Slide_Create(void *);
 extern u32 *Match_GetRules(void);
 void *FielderMenu_InitBenchPanel(void *arg0);
 void LineupPick_Init(void *arg0);
 void FielderMenu_InitOptionFlags(u8 *arg0);
-void *RowNodeList_Create(void *arg0);
 /* Initializes the starting-lineup fielder editing screen object. */
 void *FielderMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
@@ -741,12 +743,8 @@ extern "C" void LinkedListIter_PostIncrement(void *arg0, void *arg1, int arg2) {
 /* Copies a linked list iterator value during post-increment. */
 extern "C" void LinkedListIter_Assign(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
-extern "C" void Slide_Destroy(void *, s32);
 extern "C" void *FielderMenu_DestroyBenchPanel(void *, s32);
 extern "C" void ListCursor_Destroy(void *, s32);
-extern "C" void CursorList_Destroy(void *, s32);
-extern "C" void *RowNodeList_Destroy(void *, s32);
-extern "C" void LineupMenu_Destroy(void *, s32);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline on
 /* Destroys the three layout nodes of the bench panel. */
@@ -777,14 +775,10 @@ extern "C" void *FielderMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 extern "C" void LineupMenuFlags_SetHeader(u8 *, u8);
-extern "C" void LineupMenuFlags_SetTeamBanner(void *, s32);
 extern "C" void LineupMenuFlags_SetControlTag(u8 *, u8);
 
-extern "C" void LineupMenu_Init(void *);
 extern "C" void *fn_1_1B450(void *);
 extern "C" void fn_1_1B448(void *, s32);
-extern "C" void fn_1_1B458(void *, s32);
-extern "C" void fn_1_1B460(void *, s32);
 extern "C" void fn_1_10C98(void *, s32);
 extern "C" void LineupMenu_SaveBackup(void *);
 /* Initializes the fielder lineup editing screen and its display marks. */
@@ -808,7 +802,6 @@ extern "C" void FielderMenu_SetupMarks(ECA44Obj *arg0) {
 /* Sets whether a lineup screen shows the top header banner. */
 extern "C" void LineupMenuFlags_SetHeader(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 
-extern "C" void LineupMenuFlags_SetTeamBanner(void *, s32);
 /* Sets whether a lineup screen shows the team name banner. */
 extern "C" void LineupMenuFlags_SetTeamBanner(void *arg0, s32 arg1) { ((u8 *)arg0)[1] = arg1; }
 
@@ -817,7 +810,6 @@ extern "C" void LineupMenuFlags_SetControlTag(u8* arg0, u8 arg1) {
     arg0[2] = arg1;
 }
 
-extern "C" void LineupMenu_Release(void *);
 /* Frees the lineup table and bench panel of the fielder lineup screen. */
 extern "C" void FielderMenu_Release(ECA44Obj *arg0) {
     if (arg0->unk2B34 != 0) {
@@ -831,12 +823,9 @@ extern "C" void FielderMenu_Release(ECA44Obj *arg0) {
     LineupMenu_Release(arg0);
 }
 
-extern "C" void *Scene_GetManager(void);
-extern "C" void *LineupMenu_AppendTeamLogoFile(void *, void *);
 extern const s32 lbl_1_rodata_E9E8[12] = {
     0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0,
 };
-extern "C" void Scene_SetFiles(void *, void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 /* Requests the graphics files needed by the fielder lineup screen. */
 extern "C" void FielderMenu_LoadFiles(void *arg0) {
@@ -846,7 +835,6 @@ extern "C" void FielderMenu_LoadFiles(void *arg0) {
 }
 #pragma cplusplus reset
 
-void LineupMenu_Update(void *);
 void FielderMenu_UpdateScroll(void *);
 #pragma cplusplus on
 class ECCFCObj {
@@ -882,10 +870,7 @@ public:
     u8 unk31BC[0xC];
 };
 
-extern "C" void LineupMenu_Build(void *);
 extern "C" s32 Match_GetSide(s32);
-extern "C" void Screen_AddTitle(void *, s32, s32);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
@@ -921,14 +906,12 @@ extern "C" void Pane_SetRect(void *, void *);
 extern "C" s32 Match_IsDhUsed(void);
 extern "C" void *LineupColumn_New(void *, void *, s32, s32);
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern s32 lbl_1_data_18638;
 extern s32 lbl_1_data_1863C;
 extern u8 lbl_1_bss_8208[16];
 extern "C" u8 *Lineup_GetRow(u8, s32);
 extern "C" int LinkedList_GetCount(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
 /* Builds the fielder lineup screen and its help bar. */
 extern "C" void FielderMenu_Build(ECCFCObj *arg0) {
     LineupMenu_Build(arg0);
@@ -1168,7 +1151,6 @@ void RowNodeList_Add(void *arg0, void *arg1) {
 #pragma cplusplus on
 class EDCC4Obj;
 class ECCFCObj;
-extern "C" void FormIcon_SetForm(void *, u8);
 extern "C" void FielderMenu_FillBenchRow(ECCFCObj *, EDCC4Obj *, void *);
 extern "C" void FielderMenu_ScrollBenchUp(ObjEF2F0 *);
 class ED974Item {
@@ -1218,18 +1200,13 @@ void *LinkedListNode_Create(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void *LineupMenu_GetButtonPicture(s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" s32 FielderMenu_IsMinorsEnabled(u8 *);
 extern "C" void *FielderMenu_GetOptionFlags(void *);
 extern "C" s32 FielderMenu_ApplySwap(ECCFCObj *arg0);
-extern "C" void FielderMenu_BuildTopButtons(u8 *arg0);
-extern "C" s32 FielderMenu_CanScrollDown(void *arg0);
-extern "C" s32 FielderMenu_CanScrollUp(void *arg0);
 extern "C" BOOL FielderMenu_CanSwapPlayers(ECCFCObj *arg0, u32 arg1, u32 arg2);
 extern "C" BOOL FielderMenu_CanSwapPositions(ECCFCObj *arg0, s32 arg1, s32 arg2);
 extern "C" void FielderMenu_ClampBenchRow(ECCFCObj *arg0);
-extern "C" void FielderMenu_DrawCursor(u8 *self);
 extern "C" void FielderMenu_EndScroll(ECCFCObj *arg0);
 extern "C" void FielderMenu_FillLists(ECCFCObj *arg0);
 extern "C" s32 FielderMenu_GetFocusedPlayer(ECCFCObj *arg0);
@@ -1241,36 +1218,20 @@ extern "C" void FielderMenu_MoveUp(ECCFCObj *arg0);
 extern "C" void FielderMenu_PressAccept(ECCFCObj *arg0);
 extern "C" void FielderMenu_PressCancel(ECCFCObj *arg0);
 extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
 extern "C" int LinkedListNode_GetNext(void *arg0);
 extern "C" int LinkedListNode_GetPrev(void *arg0);
 extern "C" void *LinkedListNode_GetValuePtr(void *arg0);
 extern "C" s32 LinkedList_GetNth(s32 arg0, int arg1);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" int RowNodeList_GetCount(void *arg0);
 extern "C" void RowNodeList_SetVisible(s32 arg0, s32 arg1);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
@@ -1284,13 +1245,6 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 const f32 lbl_1_rodata_EA40[2] = { 0.0f, 1.0f };
 
 /* Builds the top navigation buttons (Done, Pitchers, and optionally Minors). */
@@ -1560,8 +1514,6 @@ extern "C" void LineupMenu_SetCardVisible(void *, s32, s32);
 extern "C" void LineupMenu_ShowCardPlayer(void *, s32, u8);
 extern "C" void LineupMenu_ShowSheetPlayer(void *, u8);
 extern "C" void FielderMenu_ClampStarterRow(ECCFCObj *);
-extern "C" void LineupPick_Clear(void *);
-extern "C" void LineupPick_Set(void *, s32, s32);
 #pragma dont_inline on
 /* Updates the two player cards and the player sheet for the highlighted and picked players. */
 extern "C" void FielderMenu_RefreshCards(ECCFCObj *arg0) {

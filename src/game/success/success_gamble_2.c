@@ -2,6 +2,20 @@
 #include "common.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/picture.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/model/plate_group.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_boost_menu.h"
+#include "game/success/success_boost_steps.h"
+#include "game/success/success_gamble.h"
+#include "game/success/success_item.h"
+#include "game/success/success_settings.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -11,16 +25,10 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 void SuccessBoostMenu_SortPage(u8 *, s32);
 extern s32 SuccessBoostMenu_TakeNextSorted(u8 *, s32, s32);
-extern u8 Player_GetTrajectory(u8 *);
-extern u8 Player_GetContact(u8 *);
 extern u8 Player_GetPower(u8 *);
 extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetArmStrength(u8 *);
 extern u8 Player_GetFielding(u8 *);
-extern u8 Player_GetErrorResistance(u8 *);
 extern u8 Player_GetPitchSpeed(void *);
-extern u8 Player_GetControl(void *);
-extern u8 Player_GetStamina(void *);
 extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern u8 gSuccessBoostTable[];
@@ -28,12 +36,8 @@ extern const u8 lbl_1_rodata_19EF8[];
 extern s8 lbl_1_bss_B95C[];
 extern s8 lbl_1_bss_B983;
 extern s16 gSuccessBoostCosts[];
-extern void SuccessBoostMenu_ApplyAbility(void *);
-
-
 
 extern u8 lbl_1_bss_E850[];
-extern u32 SuccessItem_IsOwned(void *, int);
 #include "item_data.h"
 
 typedef struct { s16 v[5]; } T210DD8;
@@ -43,19 +47,12 @@ extern void Player_SetErrorResistance(u8 *, u8);
 extern void Player_SetFielding(u8 *, u8);
 extern void Player_SetArmStrength(u8 *, u8);
 extern void Player_SetRunSpeed(u8 *, u8);
-extern void Player_SetPower(u8 *, u8);
 extern void Player_SetContact(u8 *, u8);
 extern void Player_SetTrajectory(u8 *, u8);
-extern s32 SuccessBoost_CalcMissing(void *);
-extern void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern s8 lbl_1_bss_B978[];
-extern void SuccessBoostMenu_DrawGrid(void *arg0);
 extern s8 Player_GetCatcherTrait(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
-
-extern s32 SuccessBoostMenu_GetAbility(void *, s32);
-extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
 
 #pragma dont_inline on
 
@@ -145,100 +142,11 @@ extern "C" u8 Player_GetAptitude(u8 *, s32);
 
 #pragma dont_inline reset
 
-void Player_HasPullHitterTrait(void *arg0, void *arg1);
-
-extern s8 Player_HasOppositeFieldTrait(void *arg0);
-extern s8 Player_HasToughOutTrait(void *arg0);
-extern s8 Player_GetInfieldHitTrait(void *arg0);
-extern s8 Player_HasFirstPitchTrait(void *arg0);
-extern s8 Player_HasTableSetterTrait(void *arg0);
-
-void Player_HasBarehandTrait(void *arg0, void *arg1);
-
-void Player_HasPivotManTrait(void *arg0, void *arg1);
-
-extern s8 Player_HasPinchRunnerTrait(void *arg0);
-extern s8 Player_HasDefensiveSubTrait(void *arg0);
-extern s8 Player_HasDefensiveLiabilityTrait(void *arg0);
-extern s8 Player_GetSwingTrait(void *arg0);
-extern s8 Player_GetPatienceTrait(void *arg0);
-extern s8 Player_GetStealTacticTrait(void *arg0);
-extern s8 Player_HasAggressiveRunningTrait(void *arg0);
-extern s8 Player_HasAggressiveFieldingTrait(void *arg0);
-extern s8 Player_GetPitchMixTrait(void *arg0);
-extern s8 Player_HasQuickTempoTrait(void *arg0);
-extern s8 Player_HasMoodMakerTrait(void *arg0);
-extern s8 Player_GetTeamMoraleTrait(void *arg0);
-extern s8 Player_GetBuntTacticTrait(void *arg0);
-extern s8 Player_GetPinchPitchingTrait(void *arg0);
-extern s8 Player_GetVersusLeftyBatterTrait(void *arg0);
-extern s8 Player_GetQuickReleaseTrait(void *arg0);
-extern s8 Player_GetRecoveryTrait(void *arg0);
-extern s8 Player_GetPitcherConsistencyTrait(void *arg0);
-extern s8 Player_HasLowPitchTrait(void *arg0);
-extern s8 Player_GetHeavyBallTrait(void *arg0);
-extern s8 Player_GetSafePitchTrait(void *arg0);
-extern s8 Player_HasPoorCloserTrait(void *arg0);
-extern s8 Player_HasWildTrait(void *arg0);
-extern s8 Player_HasStrongFinisherTrait(void *arg0);
-extern s8 Player_HasSlowStarterTrait(void *arg0);
-extern s8 Player_HasPickoffTrait(void *arg0);
-extern s8 Player_HasReflexesTrait(void *arg0);
-extern s8 Player_GetThrowingTrait(void *arg0);
-extern s8 Player_GetConsistencyTrait(void *arg0);
-extern s8 Player_GetStealingTrait(void *arg0);
-extern s8 Player_GetBaseRunningTrait(void *arg0);
-extern s8 Player_HasGoldGloverTrait(void *arg0);
-extern s8 Player_HasErrorProneTrait(void *arg0);
-extern s8 Player_HasLaserBeamTrait(void *arg0);
-extern u8 Player_HasHeadfirstSlideTrait(void *arg0);
-extern s8 Player_HasTackleTrait(void *arg0);
-extern s8 Player_HasBlockerTrait(void *arg0);
-
 extern s8 Player_GetClutchTrait(void *);
 extern void Player_SetClutchTrait(void *, s8);
 extern s8 Player_GetVersusLeftyTrait(void *);
 extern void Player_SetVersusLeftyTrait(void *, s8);
-extern s8 Player_GetInjuryTrait(void *);
-extern void Player_SetInjuryTrait(void *, s8);
-extern void Player_SetStealingTrait(void *, s8);
-extern void Player_SetBaseRunningTrait(void *, s8);
-extern void Player_SetThrowingTrait(void *, s8);
-extern void Player_SetConsistencyTrait(u8 *, s8);
-extern void Player_SetPitcherConsistencyTrait(void *, s8);
-extern void Player_SetPinchPitchingTrait(void *, s8);
-extern void Player_SetVersusLeftyBatterTrait(void *, s8);
-extern s8 Player_GetAfterHitTrait(void *);
-extern void Player_SetAfterHitTrait(void *, s8);
-extern s8 Player_GetFastballLifeTrait(void *);
-extern void Player_SetFastballLifeTrait(void *, s8);
-extern s8 Player_GetBreakingSpinTrait(void *);
-extern void Player_SetBreakingSpinTrait(void *, s8);
-extern void Player_SetQuickReleaseTrait(void *, s8);
-extern void Player_SetRecoveryTrait(void *, s8);
-extern s8 Player_HasHitForAvgTrait(void *);
-extern s8 Player_HasPowerHitterTrait(void *);
-extern s8 Player_HasSprayHitterTrait(void *);
-extern s8 Player_GetBuntTrait(void *);
-extern s8 Player_HasTwoStrikeWeaknessTrait(void *);
-extern s8 Player_HasPinchHitterTrait(void *);
 extern s8 Player_GetCatcherTrait(void *);
-extern u8 Player_GetPitcherRole(void *);
-extern void Player_SetPitcherRole(void *, void *);
-extern s8 Player_HasShortTemperTrait(void *);
-extern s8 Player_HasBattlerTrait(void *);
-extern s8 Player_HasPokerFaceTrait(void *);
-extern s8 Player_HasPinchHitterRole(void *);
-extern void Player_GetDayGameTrait(void *, void *);
-extern void Player_GetRainTrait(void *, void *);
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-void Player_GetDayGameTrait(void *arg0, void *arg1);
-
-void Player_GetRainTrait(void *arg0, void *arg1);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -247,7 +155,9 @@ void Player_GetRainTrait(void *arg0, void *arg1);
 
 #pragma dont_inline reset
 
-extern s32 SuccessItem_GetEquippedBonus(void *, s32);
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma fp_contract off
 
@@ -265,7 +175,6 @@ extern u8 lbl_1_bss_E854[4];
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern s32 SuccessBoost_GetPitchSlot(u32 arg0);
 extern u8 Player_GetPitchType(void *, int);
 extern u8 Player_GetPitchLevel(void *, int);
 
@@ -278,27 +187,18 @@ extern u8 Player_GetPitchLevel(void *, int);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern u8 SuccessBoost_GetPitchType(u32);
 #pragma dont_inline on
 
 extern void Player_SetPitchType(void *, s32, s32);
 extern void Player_SetPitchLevel(void *, u32, u32);
 
 #pragma cplusplus on
-
-extern "C" s32 SuccessBoostMenu_CalcChance(u8 *, s32);
-
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void SuccessBoostMenu_DrawValue(int, int, int, int, int, int);
 #pragma opt_propagation on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
-s32 SuccessBoost_IsSecondPitch(void *, s32);
 
 #pragma cplusplus on
 
@@ -315,8 +215,6 @@ s32 SuccessBoost_IsSecondPitch(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-
-extern "C" s32 SuccessBoost_GetPitchSlot(u32 arg0);
 
 #pragma optimization_level reset
 
@@ -346,11 +244,8 @@ extern "C" {
 
 extern u8 gSuccessBoostTable[];
 
-extern u32 SuccessBoostMenu_IsOffered(u8 *, s32);
-extern void SuccessBoostMenu_SortPages(u8 *);
 #pragma opt_loop_invariants off
 /* Makes the list of abilities of the six pages. */
-void SuccessBoostMenu_FillPages(void *arg0);
 
 /* Tells whether a pitch upgrade makes sense for this player. */
 u32 SuccessBoostMenu_IsOffered(u8 * p, s32 id) {
@@ -466,7 +361,6 @@ void SuccessBoostMenu_SortPage(u8 *p, s32 side) {
     }
 }
 
-extern s32 SuccessBoostMenu_CalcChance(u8 *, s32);
 #pragma opt_propagation off
 /* Takes the next ability not used yet, first only the ones that can be paid. */
 s32 SuccessBoostMenu_TakeNextSorted(u8 *arg0, s32 side, s32 mode) {
@@ -504,7 +398,6 @@ s32 SuccessBoostMenu_TakeNextSorted(u8 *arg0, s32 side, s32 mode) {
     return -1;
 }
 #pragma opt_propagation reset
-s32 SuccessBoostMenu_GetAbility(void *arg0, s32 i);
 #pragma dont_inline on
 /* Gives the ability at a line of the page shown. */
 s32 SuccessBoostMenu_GetAbility(void *arg0, s32 i) {
@@ -667,16 +560,10 @@ extern "C" s32 SuccessBoost_CalcMissing(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void SuccessBoostMenu_LoadPitching(u8 *);
-extern void SuccessBoostMenu_LoadBatting(u8 *);
 extern void SuccessBoost_CalcTableCost(void *, s32);
-extern u8 Player_GetTrajectory(u8 *);
-extern u8 Player_GetContact(u8 *);
 extern u8 Player_GetPower(u8 *);
 extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetArmStrength(u8 *);
 extern u8 Player_GetFielding(u8 *);
-extern u8 Player_GetErrorResistance(u8 *);
 extern s32 SuccessBoost_CalcPositionCost(void *, s32, u8 *);
 extern s32 SuccessBoost_CalcPitchCost(s32, s32, u8 *);
 
@@ -1953,7 +1840,6 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
     }
 }
 
-extern void Player_SetAptitude(void *, u32, u32);
 /* Teaches the trial player another position a little. */
 void SuccessBoostMenu_LearnPosition(u8 *arg0, s32 arg1) {
     Player_SetAptitude(arg0 + 0x83C, (u8)arg1, 5);
@@ -1999,9 +1885,6 @@ void SuccessBoostMenu_ScrollToAbility(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void SuccessBoostMenu_DrawGridCell(void *, s32, s32, s32, s32);
-extern "C" s16 SuccessBoostMenu_GetGridPos(u8 *arg0, s32 arg1, s32 arg2);
-extern "C" s32 Player_GetAbilityLevel(u8 *arg0, s32 arg1);
 /* Draws a page of plates with every special ability. */
 extern "C" void SuccessBoostMenu_DrawGrid(void *arg0) {
     class V {

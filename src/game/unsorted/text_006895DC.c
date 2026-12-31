@@ -1,9 +1,9 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/season/team_growth.h"
 
 extern s32 gGrowthCosts[4][3];
-void GrowthCost_Create(s32 *arg0, s32 arg1, s32 arg2);
 void fn_1_6895DC(void) {
     GrowthCost_Create(gGrowthCosts[0], 0xB4, 0xFF);
     GrowthCost_Create(gGrowthCosts[1], 0x96, 0xFF);

@@ -3,6 +3,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
+#include "engine/system/tex_set.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -152,7 +153,6 @@ extern void* memset(void*, int, u32);
 
 #pragma push
 #pragma ppc_iro_level 1
-s32 TexSet_Init(void *, s32);
 
 /* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
 

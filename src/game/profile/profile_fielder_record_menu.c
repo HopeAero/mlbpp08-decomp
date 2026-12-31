@@ -12,15 +12,18 @@
 #include "game/match/announcer.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/pitch_result.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_table.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 void Screen_SetState(void *, s32);
 static u32 lbl_1_data_144B80[9] = { 0x4010C4AC, 0x4010C4F4, 0x4010C53C, 0x4010C65C, 0x4010C5CC, 0x4010C614, 0x4010C77C, 0x4010C6EC, 0x4010C734 };
 u32 cellFrames_144BA4[3] = { 0x400C200C, 0x400C2110, 0x400C2214 };
 u32 titleText_144BB0 = 0x400005F8;
 static u32 sumText = 0x400EB180;
 u32 headTexts_144BB8[19] = { 0x400EABBC, 0x400EAC04, 0x400EAC4C, 0x400EAC94, 0x400EACDC, 0x400EAD24, 0x400EAD6C, 0x400EADB4, 0x400EADFC, 0x400EAE44, 0x400EAE8C, 0x400EAED4, 0x400EAF1C, 0x400EAF64, 0x400EAFAC, 0x400EAFF4, 0x400EB03C, 0x400EB084, 0x400EB0CC };
-void Screen_AddHelpItem(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
 struct V522EF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 #pragma cplusplus reset
@@ -47,24 +50,17 @@ struct V518CCC {
 #pragma cplusplus reset
 void *ProfileFielderRecordMenu_Create(void *);
 extern void NumberText_SetValue(void *, u32, s32, s32);
-void MenuScreen_Init(void *);
-void fn_1_E4D1C(void *);
 void MenuScreen_Refresh(void *);
-void MenuScreen_Create(void *);
-extern void *ProfileTable_GetSelectedRecord(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void MenuScreen_Build(void *);
 
 #pragma use_lmw_stmw on
 
@@ -209,7 +205,6 @@ extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 extern void TableSlide_Destroy(void *, s32);
-extern void MenuScreen_Destroy(void *, s32);
 extern void *lbl_1_data_144C04[];
 }
 /* Destructor: frees every part, then the members from the last to the first. */
@@ -380,13 +375,9 @@ struct Page_51D0B0 {
 };
 struct Record_51D0B0 { u16 v[15]; };
 extern "C" {
-void MenuScreen_Build(void *);
-void *ProfileTable_GetSelectedRecord(void);
 s32 Team_GetByListPlace(s32);
 void *ProfileRecord_GetTeamStats(void *, s32);
 void ProfileFielderRecordMenu_CopyStats(u16 *, u16 *__restrict);
-void Screen_AddTitle(void *, s32, u32);
-void Screen_AddHelpItem(void *, s32);
 void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *);
 void Screen_SetState(void *, s32);
 }
@@ -641,7 +632,6 @@ void ProfileFielderRecordMenu_SetBar(void *, void *, s32, f32);
 void Math_ClearRect(void *);
 void Picture_Load(void *, s32, u32);
 void Picture_SetData(void *, void *);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
@@ -1005,9 +995,7 @@ extern "C" void ProfileFielderRecordMenu_StartScroll(void *arg0, s32 way) {
 }
 #pragma cplusplus reset
 
-extern void NumberText_SetRateToOne(void *, u16, s32);
 extern void NumberText_SetSlugging(void *, u16, s32);
-extern void NumberText_SetAverage(void *, u16, s32);
 extern void NumberText_SetRateToFive(void *, u16, s32);
 void *ProfileFielderRecordMenu_Create(void *arg0);
 void ProfileFielderRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg3) {
@@ -1024,28 +1012,12 @@ void ProfileFielderRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg
     }
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1061,12 +1033,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_144C04[55] = {
     0, 0, (void *)ProfileFielderRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfileFielderRecordMenu_Release, (void *)ProfileFielderRecordMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfileFielderRecordMenu_RequestFiles,

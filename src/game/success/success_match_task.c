@@ -8,6 +8,11 @@
 #include "game/match/celebration_cast.h"
 #include "game/match/match_task.h"
 #include "game/match/recorded_camera.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_record.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_match_task.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -98,7 +103,6 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-void* Scene_GetManager(void);
 
 #pragma dont_inline on
 
@@ -192,8 +196,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline reset
 
 void *ProfileTable_GetSideRecord(s32);
-s32 ProfileRecord_IsUsed(void *);
-s32 ProfileRecord_GetSlot(void *);
 
 #pragma dont_inline on
 
@@ -379,14 +381,6 @@ typedef struct Obj758954 {
     /* 0x6860 */ u8 f6860[0x100];
     /* 0x6960 */ s32 f6960[2];
 } Obj758954;
-extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_8216C(void *, s32);
-extern void ListCursor_SetScrollByLine(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetVisibleColumns(void *, s32);
-extern void ListCursor_SetVisibleRows(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 /* The base screen: vfC0 switches to another state. */
 class Screen758954 {
@@ -498,7 +492,6 @@ static s32 s_75AEF4_sideCursor[2][4];
 static s32 s_75AEF4_rowPos[2][2];
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" s32 ProfileRecord_IsUsed(void *);
 
 #pragma cplusplus on
 #pragma fp_contract off
@@ -674,7 +667,6 @@ extern "C" void *SuccessMatchTask_Open(void *arg0, void *arg1, s32 arg2)
 }
 #pragma cplusplus reset
 
-void* SuccessMatchTask_Get(void);
 void* SuccessMatchTask_Get(void) { return gSuccessMatchTask[0]; }
 
 s32 SuccessMatchTask_IsInPreMatchMenu(u8 *arg0) {

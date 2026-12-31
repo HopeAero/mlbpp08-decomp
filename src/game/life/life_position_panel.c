@@ -4,7 +4,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
-extern s32 Random_GetBelow(s32);
+#include "engine/gfx/random.h"
 #pragma cplusplus on
 struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));

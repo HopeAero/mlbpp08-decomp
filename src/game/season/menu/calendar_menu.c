@@ -6,11 +6,28 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/awards.h"
+#include "game/season/contract.h"
+#include "game/season/menu/shared_screens.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/calendar_list.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_item.h"
+#include "game/ui/message_window.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
-s32 AwardScore_CalcRookie(void *arg0, void *arg1);
 /* Draft class generation (Draft_CreateProspects): what PlayerGenerator_CreatePlayer makes a prospect from. */
 typedef struct DraftGen {
     int a;
@@ -26,7 +43,6 @@ struct CObj53EA30 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(s
 #pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
-extern s32 Season_GetCalendar(void);
 #pragma cplusplus on
 struct Obj5DAE4C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -84,8 +100,6 @@ extern void *Screen_GetLayer(void *, int);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
 extern s32 Player_GetTeam(s32);
-void *Scene_GetManager(void);
-extern void *SeasonScreen_FinishWithSound(void *, int, u32);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -119,7 +133,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 typedef struct { s32 a, b, c; } Unk5DD540_vec;
 
 #pragma dont_inline on
@@ -144,7 +157,6 @@ extern u16 Contract_GetPastServiceTime(void *);
 /* Pitcher raise percent: sum of the season stat grades, adjusted by
    Contract_CalcTeamRate (mirrored around 100 when the sum is negative), then
    Contract_ScaleByAtBats, bonuses, and the cap curve with rating range +-400. */
-extern s8 Contract_GradeAtBats(void *);
 
 #pragma dont_inline on
 
@@ -173,7 +185,6 @@ extern const s32 lbl_1_rodata_3D15C; /* 150 */
 extern const s32 lbl_1_rodata_3D160; /* 100 */
 extern const s32 lbl_1_rodata_3D164; /* 100 */
 
-
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -193,7 +204,6 @@ extern const s32 lbl_1_rodata_3D164; /* 100 */
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -257,12 +267,10 @@ struct Obj5C9D58 {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *PlayerFilter_Get(void);
 static inline void refresh5CACD0(void *self) { ((VObj5D1604 *)self)->vf10(); }
 static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter_Get())->vf10(team); }
 #pragma cplusplus reset
 /* The list helpers are only declared, not defined, ahead of this function. */
-extern void FreeAgentMarket_PlanTeamOffers(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -279,7 +287,6 @@ extern void FreeAgentMarket_PlanTeamOffers(void *);
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -382,8 +389,6 @@ s32 Season_GetYearIndex(void);
    three groups by the percentages at lbl_1_rodata_3D338, drop one random
    player from 1..3 of the groups, and give the rest the requested salary
    and a CPU contract length (Contract_PickYears). */
-extern u32 ShortBag_GetCount(void *);
-extern void ShortBag_Add(void *, void *);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -394,8 +399,6 @@ extern void ShortBag_Add(void *, void *);
    who become free agents are kept on a list unless the team would fall below
    1 pitcher / 9 position players (ContractRenewal_CanLosePlayer); when the mode says the team
    re-signs him, the salary is applied and the CPU length from Contract_PickYears. */
-extern void ShortBag_Add(void *, void *);
-extern void *PlayerFilter_Get(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -505,8 +508,6 @@ extern "C" u32 Season_GetToday(void);
 extern "C" s32 Season_IsDayInRange(u32 *, u32);
 
 #pragma cplusplus reset
-
-extern void *PlayerFilter_Get(void);
 
 #pragma dont_inline reset
 
@@ -780,7 +781,6 @@ extern "C" {
 #undef set_5DB2F4
 
 extern void SeasonScreen_Refresh(void *);
-extern void SeasonScreen_UpdateSceneAudio(void *);
 extern s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus on
@@ -811,7 +811,6 @@ public:
     virtual void vfE8(); virtual void vfEC(); virtual u32 vfF0(); virtual void vfF4(int);
 };
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void SeasonScreen_UpdateSceneAudio(void *);
 extern "C" s32 Input_IsAcceptPressed(s32);
 class Obj5DBED8 {
 public:
@@ -821,8 +820,6 @@ public:
 
 extern void *fn_1_14340(void *);
 extern void *fn_1_14330(void *);
-extern void SlideGroup_Add(void *, void *);
-extern void CalendarBaseMenu_ShowGamesPicture(void *, s32);
 #pragma cplusplus on
 class VObj5DF48C { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
@@ -830,16 +827,6 @@ class VObj5DF48C { public:
 #pragma cplusplus reset
 
 void SeasonScreen_RequestCommonFiles(void *);
-
-void Screen_ClearHelpBar(void *);
-void SeasonScreen_FinishPictureBuild(void *);
-
-void Screen_FinishHelpBar(void *);
-
-#pragma cplusplus on
-extern "C" void CalendarBaseMenu_ShowGamesPane(void *arg0, int unused);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -916,7 +903,6 @@ void SeasonScreen_Refresh(void *);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Season_GetSkipTarget(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -935,9 +921,6 @@ extern "C" void *Season_GetSkipTarget(void);
 #pragma cplusplus reset
 
 extern void SlideGroup_Create(void *);
-extern void SlideGroup_Destroy(void *, int);
-extern void *CalendarBaseMenu_Create(void *);
-extern s32 CalendarBaseMenu_Destroy(s32, int);
 extern void *lbl_1_data_151A18[];
 
 #pragma cplusplus on
@@ -1009,7 +992,6 @@ void *CalendarMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void CalendarBaseMenu_Release(void *arg0);
 extern "C" void CalendarMenu_Release(void *arg0) {
     Obj5DBED8 *p;
     p = *(Obj5DBED8 **)((u8 *)arg0 + 0x2BC0);
@@ -1030,7 +1012,6 @@ extern "C" void CalendarMenu_Release(void *arg0) {
     CalendarBaseMenu_Release(arg0);
 }
 
-extern "C" void CalendarBaseMenu_RequestFiles(void *arg0);
 struct Rod20c { u32 a, b, c, d, e; };
 __declspec(section ".rodata") static Rod20c lbl_1_rodata_3D540 = { 4153, 41, 1696, 2783, 0 };   // size 24 but this is 20
 extern "C" void CalendarMenu_RequestFiles(void *arg0) {
@@ -1062,15 +1043,10 @@ public:
     u8 slide[0x2BE0 - 0x2BC4];
     void *dayAdvance;
 };
-extern "C" void CalendarBaseMenu_Build(void *);
 extern "C" void *CalendarMonth_New(void *, void *);
 extern "C" void CalendarMonth_SetMonthRange(void *, s32, s32);
-extern "C" void *CalendarList_New(void *, void *);
 extern "C" void CalendarList_SetVisible(void *, s32);
-extern "C" void *ScrollListBase_GetLayerNode(void *, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void fn_1_4C488(void *, s32);
-extern "C" void *MessageWindow_New(void *, s32, s32);
 extern "C" void CalendarMenu_Build(Obj5DE6C4 *arg0) {
     void *p;
     CalendarBaseMenu_Build(arg0);
@@ -1126,10 +1102,8 @@ public:
     u8 pad1[0x2BBC - 0x2BB0];
     void *yesNoWindow;
 };
-extern "C" s32 YesNoWindow_IsWaiting(void *);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void CalendarBaseMenu_Update(void *);
 extern "C" void CalendarMenu_Update(Obj5DE91C *arg0) {
     (arg0->*(arg0->pmf))();
     if (YesNoWindow_IsWaiting(arg0->yesNoWindow) == 0 && Input_IsHelpPressed() != 0) {
@@ -1147,9 +1121,7 @@ struct Obj5DECAC {
 typedef void (Obj5DECAC::*Obj5DECAC_PMF)();
 extern "C" {
     void SlideGroup_Update(void *);
-    s32 SlideGroup_IsOver(void *);
     void CalendarList_SetVisible(void *, s32);
-    s32 Window_IsMoving(void *);
     void CalendarMonth_SetActive(void *, s32);
     void ScrollList_SetCursorStill(void *, s32);
 }
@@ -1169,7 +1141,6 @@ public:
 extern "C" {
 void *Text_GetSeasonText(s32, s32);
 void MessageWindow_SetText(void *, void *, s32);
-void MessageWindow_Open(void *, s32, s32);
 s32 CalendarMonth_CanSkipToChosenDay(void *);
 s32 CalendarMonth_IsCursorOnDay(void *, s32);
 s32 CalendarMonth_GetChosenDate(void *);
@@ -1184,8 +1155,6 @@ s32 Input_IsCancelPressed(s32);
 }
 
 extern "C" void CalendarMenu_SetStep(Obj5DECAC *arg0, Obj5DECAC_PMF arg1);
-extern "C" void CalendarBaseMenu_ShowGamesHelp(void *arg0);
-extern "C" void CalendarBaseMenu_FillDayGames(void *arg0);
 /* Handles the buttons of the calendar while it shows a month. */
 extern "C" void CalendarMenu_UpdateMonthView(u8 *self) {
     CalendarBaseMenu_Update(self);
@@ -1248,7 +1217,6 @@ int CalendarMenu_CanSkipFrom(void) { return 1; }
 
 void CalendarMenu_WaitDayAdvance(u8 *arg0) {
     s32 DayAdvance_IsActive(void *);
-    extern void *SeasonScreen_FinishWithSound(void *, int, u32);
     if (DayAdvance_IsActive(*(void **)(arg0 + 0x2BE0)) == 0) {
         SeasonScreen_FinishWithSound(arg0, 1, 0);
     }
@@ -1334,7 +1302,6 @@ extern "C" void CalendarMenu_UpdateListView(u8 *self) {
 }
 #pragma cplusplus reset
 
-extern "C" s32 YesNoWindow_ReadAnswer(void *);
 extern "C" s32 CalendarList_GetChosenDay(void *);
 extern "C" void SkipTarget_Set(void *, s32, s32);
 extern "C" void Screen_SetState(void *, s32);
@@ -1359,12 +1326,9 @@ extern "C" void CalendarMenu_WaitListSkipAnswer(Obj5DE6C4 *arg0) {
 
 #pragma cplusplus on
 extern "C" void CalendarMenu_WaitMonthSkipAnswer(Obj5DE6C4 *arg0) {
-    extern s32 YesNoWindow_IsWaiting(void *);
-    extern s32 YesNoWindow_ReadAnswer(void *);
     extern u32 Season_GetToday(void);
     extern s32 Season_GetYearIndex(void);
     extern s32 CalendarMonth_GetChosenDate(void *);
-    extern void *Season_GetSkipTarget(void);
     extern void SkipTarget_Set(void *, s32, s32);
     if (YesNoWindow_IsWaiting(arg0->yesNoWindow) == 0) {
         if (YesNoWindow_ReadAnswer(arg0->yesNoWindow) != 0) {
@@ -1422,35 +1386,16 @@ extern "C" void CalendarMenu_BuildHelpBar(Obj5DBC58 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1461,13 +1406,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_1519C4[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateMonthView };
 void *lbl_1_data_1519D0[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateListView };
 void *lbl_1_data_1519DC[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateMonthView };

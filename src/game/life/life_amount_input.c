@@ -7,6 +7,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/points_screen.h"
 
 void LifeAmountInput_StepWait(void *);
 void LifeAmountInput_StepChange(void *);
@@ -74,7 +82,6 @@ struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
-extern void ListCursor_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_13DF30[];
@@ -106,7 +113,6 @@ void *LifeAmountInput_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void ListCursor_Destroy(void *, s32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 /* Deletes the number that is changed digit by digit and what it holds. */
@@ -185,7 +191,6 @@ void LifeAmountInput_StepWait(void *arg0) {
 
 f64 Math_SinOfFrame(s32 arg0);
 extern void Node_SetColor(void *, void *);
-extern int ListCursor_GetIndex(void *);
 extern int Input_IsUpPressed(int);
 extern int Input_IsDownPressed(int);
 extern int Input_IsRightPressed(int);
@@ -199,7 +204,6 @@ extern int ListCursor_MoveRight(void *);
 extern int ListCursor_DidWrap(void *);
 extern void LifeAmountInput_Close(void*, int);
 extern void LifeAmountInput_PlaceMark(void *);
-extern void ListCursor_SetIndex(void *, int);
 extern void LifeAmountInput_SetStep(void *, int);
 #pragma cplusplus on
 struct L4BF0C8_VObj {
@@ -296,7 +300,6 @@ void LifeAmountInput_PlaceMark(void *self_) {
 }
 #pragma ppc_iro_level reset
 
-extern int Math_IntPower(int, int);
 #pragma use_lmw_stmw on
 /* Adds or takes one from a digit without touching the others. */
 int LifeAmountInput_StepDigit(void *arg0, int arg1, int arg2, int arg3) {
@@ -417,8 +420,6 @@ void LifeAmountInput_SetValue(void *arg0, int arg1) {
 extern void LifeAmountInput_SetValue(void*, int);
 extern void fn_1_A433C(void*, s16);
 extern void LifeAmountInput_Build(void*, void*);
-extern void ListCursor_InitLine(void*, int, int, int);
-extern void ListCursor_SetHorizontalMode(void*, int);
 extern void ListCursor_DisableEntry(void*, u16);
 extern void LifeAmountInput_Close(void*, int);
 #pragma optimize_for_size on
@@ -477,14 +478,10 @@ typedef struct {
     void *unk3A0[2];
 } Obj4BF3AC;
 extern void *lbl_1_data_13DF28[];
-void *Node_AddChild(void *);
 void *Picture_AddFromFile(void *, s32, void *, s32);
-void Math_SetRect(void *, f32, f32, f32, f32);
 void Math_ClearVec4(void *);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void *GradeIcon_CreateIn(void *);
-void *Screen_CreateButtonIcon(void *, s32);
 void Pane_SetRect(void *, void *);
 void LifeAmountInput_SetDigitWidth(L4BF290_Obj *, int);
 void LifeAmountInput_SetLimits(L4BF290_Obj *, int, int);
@@ -589,7 +586,6 @@ void LifeAmountInput_InitPlaces(void) {
     Math_SetPoint(&lbl_1_bss_1DFC0, 0.0f, 27.0f);
 }
 
-extern void UpdateTask_End_4B1C(void);
 void * lbl_1_data_13DF28[2] = { (void *)0x40034894, 0 };
 void *lbl_1_data_13DF30[8] = {
     0, 0, (void *)LifeAmountInput_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeAmountInput_Update,

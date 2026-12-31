@@ -6,6 +6,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/season_data_base.h"
+#include "game/ui/page_scroll_list.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -68,7 +71,6 @@ typedef struct SeqSm6D37BC {
 #pragma cplusplus reset
 
 extern u8 *gMatch;
-extern void *SeasonCheer_Get(void);
 extern void *SeasonCheer_Pick(void *, void *, void *);
 extern int SeasonCheer_GetWaitTime(void *, void *);
 extern f32 SeasonCheer_GetMotionSpeed(void *, void *);
@@ -77,7 +79,6 @@ extern int SeasonCheer_GetMotion(void *, void *);
 extern int SeasonCheer_GetPose(void *, void *);
 extern int SeasonCheer_GetCharacter(void *, void *);
 extern void CheerPanel_SetMessage(void *, f32, int, int, int, int, int);
-extern s32 SlideGroup_IsOver(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
@@ -86,7 +87,6 @@ extern s8 lbl_1_bss_23111;
 extern void CheerTaskSteps_Run(void *, void *, s32);
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 
 void CheerTaskSteps_SetLevelStep(s32 *, s32, s32);
 

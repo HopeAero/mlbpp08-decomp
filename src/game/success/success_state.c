@@ -1,5 +1,6 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/system/mode_checks_and_memory.h"
 
 extern void *memset(void *, int, unsigned long);
 
@@ -19,7 +20,6 @@ static void *ballJoints_227468[6] = { (void *)0x40043CA0, (void *)0x40043CA8, (v
 static s32 tbl22A[10] = { 0x40064800, 0x4006F020, 0x4006F060, 0x4006F0A0, 0x4006F0E0, 0x4006F120, 0x4006F160, 0x4006F1E0, 0x4006F220, 0x4006F1A0 };
 
 #pragma dont_inline on
-extern s32 Rand_Range(s32);
 
 #pragma opt_propagation off
 
@@ -147,7 +147,6 @@ typedef struct { f32 x; f32 y; } __attribute__((aligned(16))) Point_228110;
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
-extern "C" s32 Rand_Range(s32);
 
 #pragma use_lmw_stmw reset
 

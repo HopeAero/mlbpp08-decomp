@@ -5,6 +5,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/all_star_row.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -363,7 +365,6 @@ typedef struct { f32 x, y, z, w; } V5C47E8 __attribute__((aligned(16)));
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-void AllStarRow_HasCandidate(void);
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -621,7 +622,6 @@ void AllStarPanel_AddHeading(void *arg0, s32 arg1) {
     *(f32 *)((char *)arg0 + 0xC6C) = *(f32 *)((char *)arg0 + 0xC6C) + *(f32 *)((char *)arg0 + 0xF4);
 }
 
-void *AllStarRow_New(void *arg0);
 int AllStarPanel_AddRow(u8 *arg0, s32 arg1) {
     void *obj;
     obj = AllStarRow_New(ScrollListBase_GetContentNode(*(void **)(arg0 + 0x100)));
@@ -639,7 +639,6 @@ void AllStarRowList_Add(void *arg0, void *arg1) {
 
 extern const s32 lbl_1_rodata_3D040[8];
 extern const s32 lbl_1_rodata_3D060[8];
-extern int AllStarRow_ShowCandidate(s32, void *, s32, s32, s32);
 void AllStarPanel_FillPosition(u8 *arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 max;
     s32 i;
@@ -904,7 +903,6 @@ extern int AllStarHeadingHolder_Get(int *);
 #pragma cplusplus on
 extern "C" void fn_1_5C5928(void *arg0);
 extern "C" void Pane_Update(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_UpdateMatrix(void);
 s32 lbl_1_data_150120[8] = { 0x400000a4, 0x400000a8, 0x40081088, 0x4008108c, 0x40000090, 0, 0x40081040, 0x40081044 };
 s32 lbl_1_data_150140[2] = { 0x400000a4, 0x400000a8 };

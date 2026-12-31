@@ -7,6 +7,32 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/mii/mii.h"
+#include "game/season/contract_offers.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/custom_league_menu.h"
+#include "game/season/menu/renewal_menu.h"
+#include "game/season/player_generator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/schedule.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/season_data_base.h"
+#include "game/season/season_mode_data.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/trade.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/calendar_month.h"
+#include "game/season/ui/offer_dialog.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -20,8 +46,6 @@ extern u32 starTex644[2] ;
 extern s32 lbl_1_data_155BE8[3] ;
 typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
-extern void *Season_GetCalendar(void);
-extern s32 Season_GetShortYear(void);
 extern s32 Season_GetDaysInMonth(void *, s32, s32);
 
 /* First and last day of a week of the season calendar. */
@@ -50,8 +74,6 @@ static inline s32 WeekEndDay(s32 week) {
     }
     return day + 6;
 }
-
-extern void *Season_GetUserTeam(void);
 
 #pragma cplusplus on
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
@@ -101,8 +123,6 @@ typedef void (Obj63999C::*Obj63999CFn)();
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
 extern u8 lbl_1_data_155190[];
-extern void TeamList_CreateCopy(void *, void *);
-extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
 class L640_Virt { public: virtual void v0(); virtual void v1(); virtual void v2(int); virtual void v3(int); };
 struct L6410_Obj { char pad[0x32C4]; L640_Virt *m32C4; };
@@ -138,14 +158,9 @@ typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]
 extern void Pane_SetPos(void *, void *);
 extern void fn_1_230268(void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
-extern s32 CalendarMonth_GetShownMonth();
-extern void *Season_GetCalendar(void);
 extern void Math_ClearVec4(void *);
 extern s32 Rect_GetWidth(void *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-extern void *Scene_GetManager();
-extern void Scene_SetFiles(void *, void *, s32);
-extern void fn_1_E4D1C(void *);
 extern void *PlayerTable_GetById();
 struct D8008_Tree;
 extern s32 Roster_CountPlayers();
@@ -192,7 +207,6 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 }
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
-extern s32 Season_GetYearIndex(void);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -204,19 +218,13 @@ int RenewalRowStorage_AppendRow(void *);
 int RenewalRowStorage_GetCount(int *);
 void *RenewalRowStorage_Create(void *);
 extern void *lbl_1_data_156C40[];
-extern void *SeasonScreen_Create(void *);
-extern void *SeasonScreen_Destroy(void *, int);
 typedef struct Pk9 { u32 a; u32 b; u8 c; } Pk9;
-s32 Team_GetDivision(void *);
-extern u8 *Standings_GetLeagueRow(void *, s32);
-extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 static inline u8 fn_1_slot14(void) { return 0x14; }
 static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Standings_GetDivisionRow((void *)s, a, b); }
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern s32 Roster_GetTeamSize(s32, s32);
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-void *Scene_GetManager(void);
 s32 ScrollListBase_GetIndex(void *);
 #pragma cplusplus on
 class VCls58 {
@@ -263,9 +271,6 @@ typedef struct D8008_Tree {
     s32 cmp;
 } D8008_Tree;
 
-
-extern void *Season_GetCalendar(void);
-
 #pragma push
 #pragma ppc_iro_level 0
 
@@ -286,7 +291,6 @@ extern void *Season_GetCalendar(void);
 #pragma dont_inline reset
 
 extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
-extern "C" void AwardEntry_ClearPlayer(void *);
 
 #pragma use_lmw_stmw on
 
@@ -310,7 +314,6 @@ extern "C" void AwardEntry_ClearPlayer(void *);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 static inline u32 get60FB_rec2C(s32 arg0) {
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
@@ -339,7 +342,6 @@ typedef struct RankEntry {
     s32 rank;
     s32 value;
 } RankEntry;
-
 
 #pragma dont_inline on
 
@@ -385,8 +387,6 @@ extern "C" void fn_1_610A34_old(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 
 extern s32 Contract_GetSalary();
-
-extern int Contract_GetYears(void *);
 
 #pragma opt_propagation off
 
@@ -484,7 +484,6 @@ public:
 #pragma scheduling reset
 
 void BracketLine_SetLastStretch(void *, s32);
-extern void *Season_GetCalendar(void);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -763,13 +762,7 @@ extern s32 Roster_CountPlayers(s32);
 
 #pragma optimization_level reset
 
-int TeamList_Create();
-int TeamList_Add();
-int TeamList_Clear();
 s32 Postseason_GetQualifierNow(s32 x);
-void *Postseason_BreakTie(void *arg0);
-u8* Standings_GetLeagueRow(void *arg0, s32 arg1);
-s32 Team_GetDivision(void *arg0);
 #pragma use_lmw_stmw on
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -804,7 +797,6 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 
 #pragma dont_inline reset
 
-void TieList_End(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -824,8 +816,6 @@ void TieList_End(void *, void *);
 typedef struct { s32 val; s32 id; } Cand619260;
 typedef struct { s32 w[6]; } List619260;
 
-void PostseasonSeed_Copy(void *arg0, void *arg1);
-void Schedule_PlaceDivisionSeries(void);
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
@@ -1028,8 +1018,6 @@ extern "C" void Postseason_SetupDivisionSeries(s32 side);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern u8 *Standings_GetLeagueRow(void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1093,7 +1081,6 @@ extern "C" s32 Text_GetSeasonText(s32, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern "C" {
-void *Season_GetUserTeam(void);
 }
 #define B2D(p) (*(s8 *)((u8 *)(p) + 0x2d))
 
@@ -1576,8 +1563,6 @@ typedef struct ModeGlobals {
 
 #pragma cplusplus reset
 
-void* Season_GetCalendar(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1617,16 +1602,6 @@ u16 Contract_GetNextSalary(void);
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *Season_GetCalendar(void);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *Season_GetCalendar(void);
 
 #pragma cplusplus reset
 
@@ -1672,7 +1647,6 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma use_lmw_stmw reset
 
-s32 Season_GetYearIndex(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1685,7 +1659,6 @@ s32 Season_GetYearIndex(void);
 
 #pragma dont_inline reset
 
-extern void TradeResult_Init(void *);
 extern void TradeResult_Copy(Pk9 *__restrict, const Pk9 *__restrict);
 
 #pragma cplusplus on
@@ -1763,8 +1736,6 @@ static inline s32 isAtLeast(u32 value, u32 min) {
 
 #pragma dont_inline reset
 
-void* RosterFiller_Get(void);
-
 #pragma scheduling off
 
 #pragma scheduling 750
@@ -1812,7 +1783,6 @@ void* RosterFiller_Get(void);
 /* Season start, after every team has its place (Season_AddArrangeTeam / ArrangeImport_KeepClub): each Arrange team in a place 0-29 takes
    the players of one MLB team that left, in order; one in the expansion places 0x1E / 0x1F gets the default
    rosters 0x41 / 0x42. ArrangeImport_CopyPlayers copies them. */
-int ClubSet_IsEmpty();
 
 /* Season block (Season_GetData): the player records and the team rosters. */
 typedef struct SeasonPlayer { u8 data[0xB0]; } SeasonPlayer;
@@ -1922,11 +1892,6 @@ extern "C" void RenewalMenu_New(void *arg0) {
 }
 
 #pragma cplusplus reset
-extern void RosterFiller_New();
-extern void *RosterFiller_Get();
-extern void RosterFiller_Free();
-extern void Renewal_ReleaseUnsigned(void *, void *, void *);
-extern void Renewal_ReleasePlayer(void *, s32, s32);
 extern void RosterRow_CreateWithValues(void *, s32, s32, s32, s32, s32, s32);
 extern void *RenewalContractList_InitStorage(void *);
 extern void *RenewalContractList_DestroyStorage(void *, int);
@@ -2073,7 +2038,6 @@ extern "C" void RenewalMenu_StartLeave(L6410_Obj *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
 extern const s32 lbl_1_rodata_3FA48[];
 const s32 lbl_1_rodata_3FA48[3] = { 2273, 4020, 0 };
 /* Loads the resources for the contract renewals screen. */
@@ -2083,7 +2047,6 @@ void RenewalMenu_RequestFiles(void *arg0) {
 }
 
 extern void SeasonScreen_Build(void *);
-extern void Screen_AddTitle(void *, int, s32);
 extern void RenewalMenu_BuildRenewalControls(void *);
 extern void RenewalMenu_FillContractRows(void *);
 extern void RenewalMenu_SetStep(void *, int);
@@ -2133,8 +2096,6 @@ struct S64135C {
 };
 #pragma cplusplus reset
 
-extern int YesNoWindow_IsWaiting(void *);
-extern int YesNoWindow_ReadAnswer(void *);
 extern void CursorFrame_SetStill(void *, s32);
 extern void Screen_SetState(void *, int);
 extern int YesNoWindow_IsCancelled(void *);
@@ -2179,12 +2140,10 @@ extern "C" void RenewalMenu_HandleRenewalInput(S64135C *arg0) {
     extern s32 Input_IsDataPressed(s32);
     extern s32 Input_IsAcceptPressed(s32);
     extern void RosterPanel_ShowNextPage(void *);
-    extern s32 PlayerCard_ShowById(void *, u16);
     extern s32 TabbedScrollList_GetHeaderIndex(void *);
     extern void YesNoWindow_Open(void *, s32, s32);
     extern s32 Menu_IsButtonDisabled(void *);
     extern void RenewalMenu_RefreshProjectedRoster(void *);
-    extern void Menu_SetButtonDisabled(void *, s32);
     extern s32 RenewalMenu_AreOffersUnchanged(void *);
     extern void *TabbedRowList_GetCursor(void *);
     extern void RenewalMenu_ShowSelectedOffer(void *, int);
@@ -2328,18 +2287,14 @@ extern "C" void RenewalMenu_FinishExitPrompt(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Screen_GetTransitions();
 extern void SlideGroup_Update();
 extern int SlideGroup_IsOver();
 extern void OfferDialog_StartInput(void *);
 extern u8 PackedPlayer_GetMainPosition();
-extern void RosterRow_Create(void *);
-extern void OfferDialog_ShowPlayer(void *, void *);
 int YesNoWindow_IsCancelled(void *arg0) {
     return *(u8 *)((u8 *)arg0 + 0x580);
 }
 
-void *OfferDialog_GetRoot(void *arg0);
 #pragma cplusplus on
 extern "C" void SlideGroup_Reset(void);
 extern "C" void SlideGroup_Add(void *, void *);
@@ -2388,10 +2343,8 @@ extern "C" void RenewalMenu_FinishOfferSlide(void *arg0) {
 extern "C" s32 OfferDialog_GetSalary(void *);
 extern "C" s32 OfferDialog_GetYears(void *);
 extern "C" void RenewalMenu_RefreshProjectedRoster(void *);
-extern "C" void Menu_SetButtonDisabled(void *, s32);
 extern "C" s32 RenewalMenu_AreOffersUnchanged(void *);
 extern "C" void *TabbedRowList_GetCursor(void *);
-extern "C" s32 OfferDialog_GetChoice(void *);
 /* Keeps what was decided for a player on the screen of contracts to renew. */
 extern "C" void RenewalMenu_TakeAnswer(void *arg0) {
     s32 r = OfferDialog_GetChoice(*(void **)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0x2ba8) * 4 + 0x32d0));
@@ -2512,15 +2465,10 @@ s32 RenewalMenu_AreOffersUnchanged(void *arg0) {
 #pragma cplusplus on
 extern "C" u32 lbl_1_data_156C38[2];
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *SeasonButton_New(void *, s32);
 extern "C" void *RosterPanel_New(void *);
-extern "C" void RosterPanel_SetMode(void *, s32);
 extern "C" void *OfferDialog_New(void *, void *, s32, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void fn_1_4C488(void *, s32);
 extern "C" void YesNoWindow_SetText(void *, s32, s32, s32, s32);
-extern "C" void *RenewalPlayerList_New(void *arg0, void *arg1);
 /* Creates the renewal controls and confirmation window. */
 extern "C" void RenewalMenu_BuildRenewalControls(void *arg0) {
     u8 *p;
@@ -2588,23 +2536,15 @@ typedef struct {
 } Obj641EC4;
 extern s32 Roster_CountPlayers(s32);
 extern void RosterSort_SortIdsByPosition(u16 *, s32, s32);
-extern void RenewalPlayerList_AppendRow(u8 *, void *);
 extern s32 SeasonButton_GetPictureId(void *, s32);
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
 extern void ScrollList_SetCount(void *, s32, s32);
 extern s32 Finance_GetYearPayroll(s32);
 extern void RosterPanel_SetCellValue(void *, s32, s32, s32);
 extern void RenewalMenu_RefreshProjectedRoster(void *);
 extern s32 RenewalMenu_AreOffersUnchanged(void *);
-extern void Menu_SetButtonDisabled(void *, s32);
 extern u32 lbl_1_data_156C38[2];
 #pragma cplusplus on
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoBack(void);
@@ -2615,7 +2555,6 @@ extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
 extern "C" void Screen_SetNextScene(void);
 extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
 extern "C" void Screen_StartSlideIn(void);
 extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
@@ -2624,13 +2563,8 @@ extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_Init(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -2642,14 +2576,7 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
 extern "C" void *RenewalRowStorage_DestroyPage(void *, s32);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 
 /* Fills the renewal list with contract years, current salary and proposed salary. */
 extern "C" void RenewalMenu_FillContractRows(void *a0) {
@@ -2823,8 +2750,6 @@ extern "C" void *RenewalRowStorage_DestroyPage(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-
-extern void *CustomLeagueMenu_Create(void *arg0);
 
 /* Opens the custom league setup screen. */
 void CustomLeagueMenu_New(void *arg0) {

@@ -3,6 +3,10 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/2d/quad.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/number_text.h"
 
 typedef struct DD6A8Slot {
     u8 flags : 5;
@@ -36,9 +40,6 @@ struct VObjD9998 {
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_161A8[];
-extern void Quad_Create(void *);
-extern void PictureList_Destroy(void *, s32);
-extern void Quad_Destroy(void *, s32);
 static const f32 lbl_1_rodata_E3E8 = 12000.0f;
 static const f32 lbl_1_rodata_E3EC = 0.9f;
 static inline int fn_1_E740C_valid(u32 idx) {
@@ -437,7 +438,6 @@ const f32 lbl_1_rodata_E450[] = { -230.0f, -320.0f, 320.0f, 0.3f };
 #pragma pop
 
 void *TextField_Create(void *arg0, s32 arg1, s32 arg2) {
-    extern void PictureList_Create(void *);
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_161A8);
     Quad_Create((u8 *)arg0 + 0xF0);
@@ -471,9 +471,7 @@ extern "C" void *TextField_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void TextField_Build(void);
-extern void TextField_Draw(void);
 extern void TextField_HasText(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);

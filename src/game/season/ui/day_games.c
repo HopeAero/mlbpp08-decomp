@@ -4,6 +4,15 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_schedule.h"
+#include "game/life/life_skin_panel.h"
+#include "game/season/day_simulator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/schedule.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/calendar_month.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -14,7 +23,6 @@ extern u32 lbl_1_data_156E48[2] ;
 
 typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
-extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetDayOfMonth(void *);
 extern s32 Season_GetShortYear(void);
@@ -48,8 +56,6 @@ static inline s32 WeekEndDay(s32 week) {
 }
 
 extern u32 Season_GetToday(void);
-extern void *Season_GetUserTeam(void);
-s32 Team_GetLeague(void *);
 
 #pragma cplusplus on
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
@@ -89,8 +95,6 @@ typedef void (Obj63999C::*Obj63999CFn)();
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
 extern u8 lbl_1_data_155190[];
-extern void TeamList_CreateCopy(void *, void *);
-extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
 struct VObj624D54 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -121,7 +125,6 @@ typedef struct L643_Ent { s32 a, b, c, d, e, f, g, h, i; } L643_Ent;
 typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]; } L643_Obj;
 extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
-extern s32 CalendarMonth_GetShownMonth();
 extern void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus on
 class L62EB20_Obj {
@@ -174,13 +177,9 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-s32 Team_GetDivision(void *);
-extern u8 *Standings_GetLeagueRow(void *, s32);
-extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 static inline u8 fn_1_slot14(void) { return 0x14; }
 static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Standings_GetDivisionRow((void *)s, a, b); }
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
-void SeasonDatePanel_SetGauge(void *arg0, f32 arg1);
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
 s32 Schedule_GetGameTeam(void *, s32);
@@ -207,7 +206,6 @@ s32 Schedule_GetGameTeam(void *, s32);
 #pragma dont_inline reset
 
 extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
-extern "C" void AwardEntry_ClearPlayer(void *);
 
 #pragma use_lmw_stmw on
 
@@ -679,13 +677,7 @@ extern s32 Season_GetWeekday(void *);
 
 #pragma optimization_level reset
 
-int TeamList_Create();
-int TeamList_Add();
-int TeamList_Clear();
 s32 Postseason_GetQualifierNow(s32 x);
-void *Postseason_BreakTie(void *arg0);
-u8* Standings_GetLeagueRow(void *arg0, s32 arg1);
-s32 Team_GetDivision(void *arg0);
 #pragma use_lmw_stmw on
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -720,7 +712,6 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 
 #pragma dont_inline reset
 
-void TieList_End(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -740,8 +731,6 @@ void TieList_End(void *, void *);
 typedef struct { s32 val; s32 id; } Cand619260;
 typedef struct { s32 w[6]; } List619260;
 
-void PostseasonSeed_Copy(void *arg0, void *arg1);
-void Schedule_PlaceDivisionSeries(void);
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
@@ -944,7 +933,6 @@ extern "C" void Postseason_SetupDivisionSeries(s32 side);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern u8 *Standings_GetLeagueRow(void *, s32);
 
 #pragma dont_inline on
 
@@ -1004,7 +992,6 @@ extern u8 *Standings_GetLeagueRow(void *, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern "C" {
-void *Season_GetUserTeam(void);
 }
 #define B2D(p) (*(s8 *)((u8 *)(p) + 0x2d))
 
@@ -1706,7 +1693,6 @@ void DayGames_ShowStopMark(void *arg0) {
     SeasonDatePanel_ShowStopMark(*(s32 *)((u8 *)arg0 + 0x3C));
 }
 
-extern void fn_1_4CC5E8(void);
 s32 picturePlace62DB5C = 0x40000068;
 void *lbl_1_data_155FAC[11] = {
     0, 0, (void *)DayGames_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DayGames_Update, (void *)DayGames_End,

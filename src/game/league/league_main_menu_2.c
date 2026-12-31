@@ -8,12 +8,25 @@
 #include "engine/2d/pane.h"
 #include "pair.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/league/league_flow.h"
+#include "game/league/league_main_menu.h"
+#include "game/league/league_match_card.h"
+#include "game/league/league_team_menus.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/ui/injury_report_list.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/system/popup.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 extern "C" {
 extern u32 lbl_1_data_12A170[2];
 }
 #pragma cplusplus reset
-extern void NumberText_SetColor(void *, s32);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
@@ -49,23 +62,17 @@ typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 extern s32 LeagueHeadToHead_GetLosses();
 extern s32 LeagueHeadToHead_GetWins();
 
-void* ModeMatch_Get(void);
 void* LeagueSave_Get(void);
 void LeagueSave_StartSave(void *);
 void LeagueMode_WaitSave(void *);
 void LeagueMode_WaitLoad(void *);
-void Popup_Get(void);
 int fn_1_B8908(void);
 extern s32 LeagueSave_GetResult(void *);
 extern void League_ClearUnsaved();
-extern void ModeMatch_Reset(void *);
-extern void *LeagueSetup_Get(void);
-extern void Random_SkipSome(void);
 extern void GameModeParts_Create(void *);
 extern void *LeagueSave_New(void *);
 extern void LeagueSave_ClearData();
 extern void League_InitPlayerTables(void *);
-extern void MatchPlayerRecordCache_Init(void);
 extern void LeagueMode_ResetState(void);
 extern u8 *gGameState;
 typedef struct { u8 b[16]; } Bytes16;
@@ -87,7 +94,6 @@ extern __declspec(section ".data") u32 gTeamRecordSize[2];
 extern void* gLeagueMode[];
 extern s32 LeagueMode_Start(void *);
 void** LeagueMode_Create(void** arg0);
-void LeagueMode_Close(void);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -95,9 +101,7 @@ extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-void *Scene_GetManager(void);
 extern void LeagueTeamNamePlate_SetBackByIndex(void *, s32);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern void LeagueTeamNamePlate_SetTeam(void *, s32);
 typedef struct Unk8003E330 {
  void* unk0;
@@ -232,14 +236,10 @@ extern s32 Scene_LoadCursor(void *, s32, s32);
 
 #pragma dont_inline reset
 
-void League_ClearManagedTeam(void);
-
 extern u8 gLeagueUnsaved[8];
 
 #pragma cplusplus on
 
-extern "C" void LeagueSetup_Free(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -284,11 +284,6 @@ extern "C" void LeagueSetup_Free(void);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void* LeagueMode_Get(void);
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -297,12 +292,6 @@ extern "C" void* LeagueMode_Get(void);
 extern u8 lbl_1_bss_13610[8];
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void ModeMatch_Reset(void *);
-extern "C" void *ModeMatch_Get(void);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -329,10 +318,8 @@ extern "C" void *ModeMatch_Get(void);
 #pragma opt_strength_reduction on
 #pragma dont_inline on
 extern "C" {
-void *Node_AddChild(void *);
 void LeagueTeamNamePlate_SetBackByIndex(void *, s32); void LeagueTeamNamePlate_SetTeam(void *, s32);
-void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-void NumberText_SetColor(void *, s32); void NumberText_SetValue(s32, s32, s32, s32);
+ void NumberText_SetValue(s32, s32, s32, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 
@@ -388,7 +375,7 @@ void NumberText_SetColor(void *, s32); void NumberText_SetValue(s32, s32, s32, s
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" { void *Scene_GetManager(void); }
+extern "C" {  }
 
 #pragma cplusplus reset
 
@@ -433,7 +420,6 @@ void LeagueMode_Close(void) {
     gLeagueMode[0] = 0;
 }
 #pragma dont_inline reset
-void* LeagueMode_Get(void);
 void* LeagueMode_Get(void) { return gLeagueMode[0]; }
 
 extern void *lbl_1_data_12A130[];
@@ -507,13 +493,8 @@ void LeagueMode_Update(void *arg0) {
     }
 }
 
-void MatchPlayerRecordCache_Close(void);
-void LeagueSetup_Free(void);
 void Scene_RequestChange(void *, s32);
-void ModeMatch_Reset(void *);
 
-void fn_1_7B450(s32);
-void GameModeParts_Destroy(void);
 void LeagueSave_StartSave(void *);
 void LeagueMode_WaitSave(void *);
 void LeagueMode_WaitLoad(void *);
@@ -574,7 +555,6 @@ void LeagueSave_StartLoad(void *arg0)
 extern void *LeagueSave_Get();
 extern s32 LeagueSave_GetResult();
 extern u8 lbl_1_data_12A270[];
-extern void *Node_AddChild(void *);
 void LeagueMode_WaitLoad(void *arg0) {
     LeagueSave_Get();
     if (LeagueSave_GetResult() == 2) {
@@ -702,7 +682,6 @@ void StandingsNumber_StyleEqualValue(void *arg0) {
 }
 
 extern u8 lbl_1_data_12A22C[];
-extern void *LeagueMatchCard_Create(void *);
 void LeagueMatchCard_SetTeam(void *arg0, s32 arg1, s32 arg2) {
     LeagueTeamNamePlate_SetBackByIndex(((void **)((u8 *)arg0 + 0xFC))[arg1], arg2);
     LeagueTeamNamePlate_SetTeam(((void **)((u8 *)arg0 + 0xFC))[arg1], arg2);
@@ -796,16 +775,12 @@ extern "C" VCls39890C *LeagueMainMatchCard_New(VCls39890C *owner) {
 }
 #pragma cplusplus reset
 
-void LeagueMainMatchCard_BuildBackground(void *);
-void LeagueMatchCard_BuildLayers(void *);
-void LeagueMainMatchCard_BuildParts(void *);
 void LeagueMainMatchCard_Build(void *arg0) {
     LeagueMatchCard_BuildLayers(arg0);
     LeagueMainMatchCard_BuildBackground(arg0);
     LeagueMainMatchCard_BuildParts(arg0);
 }
 
-extern s32 League_CountHeadToHeadGames(u8, u8);
 extern void LeagueMatchCard_SetMatch();
 void LeagueMainMatchCard_SetGameNumber(u8 *arg0, s32 arg1) {
     NumberText_SetValue(*(s32 *)(arg0 + 0x114), arg1, 1, 0);

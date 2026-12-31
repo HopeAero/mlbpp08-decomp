@@ -7,6 +7,15 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/batter_panel.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_card.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_event.h"
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
 extern u8 lbl_1_bss_BA58[];
@@ -24,7 +33,6 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 
 extern u8 *gMatch;
-extern void Screen_SetState(void *, int);
 extern void ListCursor_Destroy(void *, int);
 #pragma cplusplus on
 struct fn_1_1C50C8_child {
@@ -36,8 +44,6 @@ struct fn_1_1C50C8_child {
 
 extern u8 lbl_1_bss_BA58[232];
 
-void fn_1_14348(void *);
-s32 Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, s32);
 extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
@@ -91,7 +97,6 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus reset
 
-extern void *FileData_GetAddress(s32, s32);
 static inline void Clr1B4740(void **pp) {
     *pp = 0;
 }
@@ -228,7 +233,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma use_lmw_stmw on
 
-extern void Player_CreateCopy(void *, void *);
 
 
 #pragma cplusplus on
@@ -640,7 +644,6 @@ extern "C" const s16 lbl_1_rodata_17D40[5][4][2];
 
 #pragma cplusplus reset
 
-extern void Player_Destroy(void *, int);
 extern void StepState_Destroy(void *, int);
 extern void MenuScreen_Destroy(void *, int);
 #pragma cplusplus on
@@ -896,8 +899,6 @@ extern "C" void SuccessSaveMenu_UpdatePassword(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void YesNoWindow_Open(void *, s32, s32);
-extern "C" s32 YesNoWindow_IsWaiting(void *);
-extern "C" s32 YesNoWindow_ReadAnswer(void *);
 extern "C" void PlayerSheet_SetInputLocked(void *, int);
 extern "C" void CursorFrame_SetStill(void *, s32);
 /* Asks if the player really wants to leave without saving. */
@@ -939,7 +940,6 @@ extern "C" void PasswordGrid_ShowPlayer(void *, void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *YesNoWindow_Add(s32, s32, s32, s32, s32);
-extern "C" void fn_1_4C488(void *, s32);
 extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern "C" void *PlayerSaveList_New(void *, s32);
 extern u16 lbl_1_data_48F7C[];
@@ -1017,44 +1017,15 @@ extern "C" void MenuScreen_HideSheet(void);
 extern "C" void MenuScreen_Init(void);
 extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_1D7BAC(void);
-extern "C" void fn_1_230268(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_E4D1C(void);
 u32 lbl_1_data_48F70[3] = { 0x40020A58, 0x40020AA0, 0x40020AE8 };
 u16 lbl_1_data_48F7C[74] = {

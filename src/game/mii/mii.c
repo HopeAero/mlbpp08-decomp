@@ -4,6 +4,10 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/gfx/gfx.h"
+#include "engine/scene/node3d.h"
+#include "game/mii/mii_team.h"
+#include "game/roster/pitch_chart.h"
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -347,7 +351,6 @@ void* Mii_GetSlot(char* arg0, int arg1) {
 
 extern s32 gGraphics;
 extern void GXFlush(void);
-extern void Gfx_WaitDrawDone(s32);
 extern void GXDisableBreakPt(void);
 typedef struct ClearColorDC19C { u8 r, g, b, a; } ClearColorDC19C;
 extern u8 Gfx_GetCopyVertFilter(s32);
@@ -785,7 +788,6 @@ void Mii_UpdateReady(DCF50Obj *self) {
 }
 #pragma function_align reset
 
-extern void Node3D_Init(void *);
 void fn_1_DD130(void) {}
 
 /* Prepares the drawing of a Mii's head. */
@@ -796,7 +798,6 @@ void *MiiHeadModel_Create(void *arg0) {
     return arg0;
 }
 
-extern void* Node3D_Destroy(void*, s32);
 #pragma scheduling 750
 /* Puts away the drawing of a Mii's head. */
 void* MiiHeadModel_Destroy(void* arg0, int arg1) {
@@ -852,15 +853,8 @@ s8 lbl_1_bss_81D5;
 u32 lbl_1_bss_81D8[4];
 u32 lbl_1_bss_81E8[4];
 
-extern void Node3D_QueryType();
 extern void Node3D_Draw();
 extern void Node3D_Update();
-extern void Screen_AttachNodeAt();
-extern void Node3D_CalcMatrix();
-extern void Node3D_ClearChanged();
-extern void fn_1_DD218();
-extern void fn_1_DD6A4();
-extern void Node3D_LoadMatrix();
 
 void *lbl_1_data_15C90[8] = {
     0, 0, (void *)Mii_DestroyManager,

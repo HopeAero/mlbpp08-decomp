@@ -6,6 +6,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/life/life_player.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -485,7 +488,6 @@ extern "C" {
 s32 Match_GetGameMode(void);
 void *NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetSpacing(void *, s32);
 }
 /* Creates the pictures and the numbers of the panel of the distance. */
 extern "C" void DistancePanel_Build(void *arg0) {
@@ -570,7 +572,6 @@ extern "C" void DistancePanel_UpdateFlight(void *arg0, u32 metres) {
 
 s32 Match_GetGameMode(void);
 s32 Match_IsLifeMode(void);
-int Life_IsPlayerInMinors();
 #pragma cplusplus on
 class V_A19C8 { public: virtual void a(); virtual void b(); virtual void set(s32); };
 /* Shows how far a home run went, in feet, and a second number beside it. */
@@ -602,7 +603,6 @@ extern "C" void Hud_ShowHomeRunDistance(u8 *self, u32 a, u32 b, f32 x, f32 y) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

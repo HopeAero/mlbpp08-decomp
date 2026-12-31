@@ -6,6 +6,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/season/menu/player_search_menu.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
@@ -14,7 +17,6 @@ extern s32 Input_IsCancelPressed(s32);
 extern void SeasonNumberSpinner_RefreshDigitCursor(s32);
 extern void *NumberSpinner_GetValue(void *);
 extern void NumberSpinner_SetValue(void *, s32);
-s32 SeasonNumberSpinner_GetEditResult(void *arg0);
 
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
@@ -55,7 +57,6 @@ extern "C" void ScrollList_Update(void *);
 
 extern void ScrollListBase_InitClip(u8 *, s32);
 
-extern s32 Node_AddChild(void *);
 extern void Pane_SetPos(void *, void *);
 void *ScrollListBase_GetContentNode(void *);
 void Math_CopyVec4_F118(void *, void *);
@@ -529,7 +530,6 @@ extern "C" {
 extern int PlayerSearch_GetFilterGroup(int);
 extern void *ScrollListBase_GetRootNode(void *);
 extern void *ScrollListBase_GetBackNode(void *);
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetSizeVector(void *, void *);
 extern void *Window_New(void *);
 extern void Window_SetImmediateDraw(void *, s32);

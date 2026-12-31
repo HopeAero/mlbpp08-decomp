@@ -1,6 +1,12 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/arrange/arrange_roster.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_table.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void Traits_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void* Arrange_GetEditedSlot(void);
@@ -311,7 +317,6 @@ extern "C" void PlayerList_SortByPosition(PlayerList *list) {
 
 #pragma function_align 4
 
-extern s32 Team_IsArrange(u8);
 extern s32 Arrange_BuildWorkTeam(u8, u8, u8, u8, void *);
 
 /* Empties the 32 places of teams made in Arrange. */
@@ -559,7 +564,6 @@ static inline void C297(R297 *d, R297 *s) {
 #pragma inline_max_size(20000)
 #pragma inline_max_total_size(90000)
 extern "C" void Arrange_FillFromClub(Team *team, s32 club);
-extern "C" s32 Team_IsAllStar(s32 club);
 /* Fills a saved place with a club of the game; its players get the club number. */
 extern "C" void Arrange_CreateTeam(u32 number, u8 club) {
     Team *team = savedTeam(number);
@@ -736,8 +740,6 @@ void Arrange_FixRotation(void) {
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma legacy_struct_alignment on
-extern "C" s32 Roster_CountTeamPlayers(u8 club);
-extern "C" s32 Roster_GetTeamPlayerIdAt(u8 club, s16 slot);
 extern "C" void *PlayerTable_GetById(u16 id);
 extern "C" void *Roster_GetTeamSlot(u8 club, s16 slot);
 extern "C" void *Lineup_GetTeamOrders(u8 club, s32 kind);
@@ -941,8 +943,6 @@ s32 Match_GetIconTeam(u8 *arg0) {
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
 #pragma optimize_for_size off
-extern "C" s32 Team_IsExpansion(u8 club);
-extern "C" s32 Team_IsMlb(u8 club);
 #define WORK_TEAM ((Team &)gArrangeWorkTeam)
 /* Builds the work team from its number, club, flags and settings; 0 if they are not valid. */
 extern "C" s32 Arrange_BuildWorkTeam(u8 used, u8 index, u8 club, u8 flags, void *__restrict settings) {
@@ -1027,7 +1027,6 @@ s32 Arrange_BuildMatchTeam(u8 *arg0) {
 /* The team being edited, and the copy kept to find out whether it changed. */
 #define CURRENT_TEAM gEditedArrangeSlot
 #define TEAM_BACKUP ((Team &)gArrangeBackupTeam)
-extern "C" s32 Match_IsArrangeMode(void);
 /* Keeps a copy of the edited team, to know later whether it changed. */
 extern "C" void Arrange_KeepBackup(void) {
     if (Match_IsArrangeMode() == 0) return;
@@ -1037,8 +1036,6 @@ extern "C" void Arrange_KeepBackup(void) {
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-extern s32 Match_IsArrangeMode(void);
-extern void Player_ClearAbilities(void *);
 extern void Traits_Destroy(void *, s32);
 extern void *lbl_1_data_2DF0[];
 extern void *lbl_1_data_2DFC[];
@@ -1136,7 +1133,6 @@ struct RankedList {
 };
 extern "C" void *RankedPlayerList_Create(void *);
 extern "C" void RankedPlayerList_Add(RankedList *list, const RankedPlayer *item);
-extern "C" void *PlayerList_Create(void *);
 extern "C" void *PlayerList_Destroy(void *, int);
 extern "C" int fn_1_16EAC(void *, const Player *);
 extern "C" void *Player_Copy(void *, const void *);
@@ -1438,9 +1434,6 @@ extern "C" void *RankedPlayerList_DestroyBlock(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern "C" void *Player_Create(void *);
-extern "C" void *Player_Destroy(void *, int);
-extern "C" void fn_1_2CF18(void *, int);
 extern "C" void __register_global_object(void *, void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on

@@ -1,6 +1,7 @@
 /* Functions from 0x8004C4EC to 0x80050D28. */
 #include "common.h"
 #include "unk8003E330.h"
+#include "engine/system/exit.h"
 
 #pragma cplusplus on
 struct Vec4_42730 {
@@ -164,7 +165,6 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-void Exit_SetBlocked(s8);
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off

@@ -7,6 +7,22 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/gfx/random.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/season_practice_data.h"
+#include "game/season/season_practice_men.h"
+#include "game/season/ui/season_help_window.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/season_practice_kind_grid.h"
+#include "game/season/ui/season_practice_panels.h"
+#include "game/season/ui/season_practice_player_card.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -41,8 +57,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
 extern void PictureHolder_Destroy(void *, s32);
 extern void CursorFrameHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
 extern void *SeasonPracticeLevelIconHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -52,9 +66,7 @@ public:
 };
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
-extern void *SeasonPracticingPanelHolder_Access(void *);
 extern void *NodeHolder_Access(void *);
-extern void *NodeHolder_Access_5C1280(void *);
 extern unsigned int Node_IsVisible(void *);
 #pragma cplusplus on
 class Obj6A0A98 {
@@ -85,9 +97,6 @@ public:
 };
 #pragma cplusplus reset
 extern void CursorFrame_SetStill(void *, s32);
-extern void SeasonPracticeKindGrid_PlaceCursor(void *);
-extern void ListCursor_SetIndex(void *, s32);
-extern u32 SeasonPracticeKind_GetCell(s32);
 
 extern void *WindowHolder_Access(void *);
 
@@ -107,7 +116,6 @@ public:
 };
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
-extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Window_AddText(void *, s32, u32, s32, s32);
 
@@ -117,8 +125,6 @@ extern void Math_ClearVec4(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_160678[];
 extern void SeasonPracticeLevelIconHolder_InitNull(int *);
-extern void PictureHolder_InitNull(int *);
-extern void *ListCursor_Create(void *);
 
 #pragma dont_inline on
 
@@ -199,7 +205,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -213,7 +218,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 
@@ -229,15 +233,11 @@ extern void CursorFrameHolder_Init(void *, s32);
 
 #pragma dont_inline reset
 
-extern s32 *SeasonPracticeEntryList_GetEntry(void *);
-void SeasonPracticeEntryList_GetEnd(void *, void *);
-int SeasonPracticeEntryList_AreDifferent(void *, void *);
-
 #pragma cplusplus on
 struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
 class Unk6B078C;
 extern "C" {
-void CursorFrameHolder_Set(void *, s32); s32 CursorFrame_New(void *, s32);
+void CursorFrameHolder_Set(void *, s32); 
 }
 #pragma opt_lifetimes off
 
@@ -250,14 +250,6 @@ void CursorFrameHolder_Set(void *, s32); s32 CursorFrame_New(void *, s32);
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
-
-#pragma cplusplus reset
-
-extern int Random_GetBelow(int);
-
-void SeasonPracticeMen_SetCount();
 int SeasonPracticeScene_GetMen(char *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -300,7 +292,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
@@ -361,12 +352,10 @@ void *SeasonPracticeKindGrid_Destroy(void *arg0, s32 arg1) {
 struct V6A89C0 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O6A89C0 { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 struct S6A89C0 { u8 pad[0x1C0]; f32 m1c0, m1c4; u8 pad1[8]; f32 m1d0, m1d4; };
-extern "C" void SeasonPracticeLevelIcon_ShowKind(u8 *arg0, s32 arg1);
 extern "C" s32 SeasonPracticeLevelIconHolder_Access(s32 *arg0);
 extern "C" void SeasonPracticeLevelIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 extern "C" Unk6B078C *SeasonPracticeLevelIcon_New(void *arg0);
 extern "C" void NodeHolder_Set(void *, void *);
-extern "C" void *Node_AddChild(void *);
 extern "C" void *PictureHolder_Access(void *);
 extern "C" void PictureHolder_Set(void *, void *);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
@@ -379,12 +368,6 @@ extern "C" void CursorFrame_SetKind(void *, s32);
 struct C6A89C0 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 extern "C" void CursorFrame_SetSizeVector(void *, void *);
-extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void ListCursor_SetColumns(void *, s32);
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void ListCursor_SetHorizontalMode(void *, s32);
-extern "C" void ListCursor_SetVerticalMode(void *, s32);
 u32 texture_6A89C0 = 0x4003350C;
 u32 boxPicture_6A89C0 = 0x40033548;
 u32 textures_6A89C0[2] = { 0x400316A0, 0x400316A4 };
@@ -480,13 +463,8 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-void SeasonPracticeKindGrid_SetCellMasked(u8 *arg0, s32 arg1, s32 arg2);
 u32 SeasonPracticeKindGrid_IsCellMasked(u8 *arg0, s32 arg1);
 s32 SeasonPracticeMenu_IsKindOpen(void *);
-u32 SeasonPracticeKind_GetPracticeAt(s32, s32);
-void *SeasonPracticeKind_GetByCell(s32);
-u32 SeasonPracticeKind_GetPracticeCount(s32);
-extern s32 ListCursor_GetIndex(void *);
 s32 SeasonPracticeKindGrid_IsCursorActive(u8 *arg0) {
     if (Node_IsVisible(CursorFrameHolder_Access(arg0 + 0x150)) == 0 || CursorFrame_IsBlinking(CursorFrameHolder_Access(arg0 + 0x150)) == 0) {
         return 0;
@@ -558,10 +536,7 @@ extern "C" s32 SeasonPracticeKindGrid_GetPractice(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus reset
-extern s32 ListCursor_GetColumn(void *);
-extern s32 ListCursor_GetRow(void *);
 void *SeasonPracticeKindGrid_GetKind(void *arg0) {
-    extern s32 ListCursor_GetIndex(void *);
     return SeasonPracticeKind_GetByCell(ListCursor_GetIndex((u8 *)arg0 + 0x154));
 }
 
@@ -591,9 +566,7 @@ extern "C" void SeasonPracticeKindGrid_MoveCursor(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void SeasonPracticeKindGrid_Move(Unk6A935C *arg0, s32 arg1) {
-    extern s32 ListCursor_GetIndex(void *);
     extern void SeasonPracticeKindGrid_MoveCursor(void *, s32);
-    extern void SeasonPracticeKindGrid_PlaceCursor(void *);
     s32 prev;
 
     if (SeasonPracticeKindGrid_IsCursorActive((u8 *)arg0) != 0) {
@@ -630,10 +603,7 @@ void SeasonPracticeKindGrid_MoveLeft(void *arg0) {
 }
 
 s32 SeasonPracticeKindGrid_Cancel(Unk6A935C *arg0) {
-    extern s32 ListCursor_GetIndex(void *);
     extern s32 SeasonPracticeMenu_IsKindOpen(void *);
-    extern void ListCursor_SetIndex(void *, s32);
-    extern void SeasonPracticeKindGrid_PlaceCursor(void *);
     extern void SeasonPracticeKindGrid_SetKindOpen(void *, u8);
 
     if (ListCursor_GetIndex(arg0->unk154) == 0) {
@@ -699,7 +669,6 @@ extern "C" void SeasonPracticeLevelIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel4
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *const  lbl_1_rodata_425B8[12] = {

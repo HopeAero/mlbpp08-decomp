@@ -1,6 +1,7 @@
 /* Functions from 0x00158E04 to 0x00166398 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/model/uniform_painter.h"
 
 #pragma cplusplus on
 class SeqOwner159 { public: u8 pad0; };
@@ -131,7 +132,6 @@ extern void UniformPainter_PaintCap(void *, TexSlot158FB4 *, TexSlot158FB4 *, Te
 extern void UniformPainter_UseShirtPicture(void *, TexSlot158FB4 *, TexSlot158FB4 *, TexSource158FB4 *);
 extern void fn_1_157384(void *, s32, s32, s32);
 extern void fn_1_157A58(void *, s32, s32, s32);
-extern void UniformCanvas_SetTarget(void *, s32, s32, s32);
 /* Tells which kind of piece it is, which painter it uses and whose look it follows. */
 int PieceTextures_Init(u8 *arg0, int arg1, int arg2, int arg3) {
     *(int *)(arg0 + 0x10) = arg1;

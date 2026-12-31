@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -16,8 +17,6 @@
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void *FileData_LoadTexture(s32, u32);
-extern void *FileData_LoadPalette(s32, u32);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
 #pragma cplusplus on
 struct VObjB8094Cls {
@@ -75,9 +74,6 @@ extern u8 *gAtBat;
 #pragma cplusplus on
 /* follows the pitch the player has chosen: big icon, flash and level */
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, u32);
-#pragma cplusplus reset
 
 extern void Surf_SetQuad(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #pragma inline_depth(smart)
@@ -104,10 +100,7 @@ extern void *PitchSpeed_Destroy(void *arg0, int arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-extern "C" void *FileData_LoadTexture(s32, u32);
-extern "C" void *FileData_LoadPalette(s32, u32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 /* Creates the panel with the speed of the pitch. */
 extern "C" void *PitchSpeed_New(s32 arg0) {

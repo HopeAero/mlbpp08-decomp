@@ -10,12 +10,22 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/cpu_sub_team.h"
 #include "game/match/hud/pause_menu.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/strength_chart.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/team_picker.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_game_over.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern void Slide_Create(void *);
 #pragma cplusplus on
 class V24A0B4 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
@@ -96,7 +106,6 @@ static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
 }
 extern s32 ListCursor_GetVisibleRows(void *);
 extern s32 ListCursor_GetFirstRow(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 extern u8 *Arrange_GetTeam(s32);
 extern void TeamGrid_HideUnseenRows(void *);
 /* One letter of a text sprite: corners, texture coordinates and color. */
@@ -155,7 +164,6 @@ typedef struct LabelSprite {
 extern const s32 lbl_1_rodata_1FF50[12];
 /* Loads one of the 12 palettes the label sprites share. */
 static inline void loadLabelPalette(s32 index) {
-    extern void *FileData_LoadPalette(s32, s32);
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
@@ -255,20 +263,8 @@ typedef struct Unk23B248Side {
 
 extern Unk2375Outer *gAtBat;
 
-typedef struct Unk24DEB0SubVTable {
-    u8 pad0[0x10];
-    void (*unk10)(void *, s32);
-} Unk24DEB0SubVTable;
-
-typedef struct Unk24DEB0Sub {
-    Unk24DEB0SubVTable *vtable;
-} Unk24DEB0Sub;
-
-extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
-extern void Slide_Destroy(void *, s32);
-void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
 
 #pragma auto_inline off
@@ -547,7 +543,6 @@ typedef struct PinchHitRule {
     u8 rating;
 } PinchHitRule;
 /* By the computer's level, three steps each. */
-extern s32 Match_GetFieldingLead(void);
 
 static inline s32 hasFieldersLeft(void) {
     return CpuSub_CountFieldersLeft() != 0;
@@ -863,7 +858,6 @@ static inline u32 isSubstitute(u32 position) {
 
 #pragma pop
 
-extern void *FileData_LoadPalette(s32, s32);
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -891,7 +885,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 Team_IsArrange(s32);
 
 #pragma cplusplus reset
 
@@ -958,8 +951,6 @@ typedef struct NameRef61890 { s32 file; void *name; } NameRef61890;
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern s32 Team_IsArrange(s32);
 
 #pragma dont_inline on
 
@@ -1102,9 +1093,6 @@ typedef struct TeamGrid {
 } TeamGrid;
 extern void *lbl_1_data_64308[];
 extern s32 TeamList_GetTeam(s32, s32);
-extern void ListCursor_SetIndex(void *, s32);
-extern void *ListCursor_Create(void *);
-extern void ListCursor_Destroy(void *, s32);
 extern u32 lbl_1_data_64268[];
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -1123,15 +1111,7 @@ static inline void Clear243708(TeamGrid *self) {
 #pragma opt_lifetimes off
 #pragma cplusplus on
 extern "C" {
-void ListCursor_SetOrientation(void *, s32);
-void fn_1_8216C(void *, s32);
-void fn_1_8215C(void *, s32);
 void ListCursor_SetScrollByLine(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetVisibleColumns(void *, s32);
-void ListCursor_SetVisibleRows(void *, s32);
-void ListCursor_SetIndex(void *, s32);
 s32 TeamList_GetTeam(s32, s32);
 }
 /* empties the 68 places of the grid */
@@ -1230,7 +1210,6 @@ extern "C" void *TeamGrid_Create(TeamGrid *self, f32 margin, s32 kind, s32 colum
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 extern "C" void *lbl_1_data_64308[];
-extern "C" void ListCursor_Destroy(void *, s32);
 /* Destroys a grid of teams. */
 extern "C" void *TeamGrid_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -1299,15 +1278,12 @@ class GridMove { public: virtual void v08(); virtual void v0C(); virtual void v1
 typedef struct { f32 x0, y0, x1, y1; } GridRect;
 extern "C" {
 void *Math_SetRect(GridRect *, f32, f32, f32, f32);
-void *Screen_CreatePanel(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, f32, s32, s32);
 void ScrollBar_SetPosX(void *, f32);
 void ScrollBar_SetPosY(void *, f32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
-s32 Team_IsArrange(s32);
 s32 TeamList_GetTeam(s32, s32);
-s32 ListCursor_CountRows(...);
 void TeamGrid_UpdateScrollBar(void *, s32, s32);
 void TeamGrid_ScrollToCursor(void *, s32, s32);
 }
@@ -1442,7 +1418,6 @@ extern "C" void TeamGrid_SetCursorTag(char *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void ListCursor_CopyPlace(void *, void *);
 class V244498 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
 #pragma ppc_iro_level 0
 #define GRID ((TeamGrid *)self_)
@@ -1495,9 +1470,7 @@ extern "C" void TeamGrid_SetCursorInUse(void *self_, s32 side) {
 #undef GRID
 
 void ListCursor_IsAtTop(void *);
-s32 ListCursor_GetIndex(void *);
 s32 TeamList_GetTeam(s32, s32);
-void ListCursor_SetIndex(void *, s32);
 void TeamGrid_PlaceCursor(void *, s32);
 void TeamGrid_UpdateScrollBar(void *, s32, s32);
 void TeamGrid_ScrollToCursor(void *, s32, s32);
@@ -1685,7 +1658,6 @@ extern "C" void TeamGrid_RefreshArrangeTeams(u8 *arg0) {
 
 extern u32 TeamList_GetCount(u32);
 extern s32 Team_GetByListPlace(s32);
-extern void UpdateTask_End_4B1C(void);
 u32 lbl_1_data_64268[8] = { 30, 32, 62, 64, 32, 68, 67, 67 };
 s32 lbl_1_data_64288[4] = { 0x400af21c, 0x400af264, 0x400af2ac, 0 };
 f32 lbl_1_data_64298[2][3][2] = {
@@ -1898,8 +1870,6 @@ u32 TeamList_GetCount(u32 arg0) {
 }
 #pragma fp_contract off
 
-extern s32 ListCursor_GetColumn(void *);
-extern s32 ListCursor_GetVisibleRow(void *);
 /* puts the frame and the tag of a cursor over its logo */
 void TeamGrid_PlaceCursor(void *self_, s32 side) {
     TeamGrid *self;
@@ -1927,7 +1897,6 @@ void TeamGrid_UpdateScrollBar(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern f32 Math_GetAbsoluteFloat(f32);
 #pragma cplusplus on
 /* Slides the rows of a grid of teams until the cursor can be seen. */
 extern "C" void TeamGrid_ScrollToCursor(void *arg0, s32 arg1, s32 arg2) {
@@ -1960,7 +1929,6 @@ extern "C" void TeamGrid_ScrollToCursor(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 ListCursor_CountRows(...);
 class O245E40 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 const f32 lbl_1_rodata_20350[2] = { 1.0f, 0.0f };
 

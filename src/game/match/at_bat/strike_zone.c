@@ -4,6 +4,10 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "game/match/at_bat/strike_zone.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/model/model_node.h"
+#include "engine/system/model_textures.h"
+#include "game/menu/name_keyboard.h"
 
 #pragma cplusplus on
 class VObj231524 {
@@ -19,10 +23,8 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void ModelNode_Destroy(void *, s32);
 extern void Node3D_SetLocalMatrix(void *, void *);
 /* lbl_1_rodata_1B748: the slots, then the floats their screen uses (+0x70) */
-void *SlidePieces_CreateEnd(void *);
 
 #pragma cplusplus on
 extern "C" void Node3D_SetChanged(void *, s32);
@@ -220,7 +222,6 @@ extern "C" void ModelNode_SetRenderState(void *, void *);
 
 #pragma peephole reset
 
-void *SlidePieces_CreateEnd(void *);
 
 #pragma dont_inline on
 
@@ -623,9 +624,6 @@ extern "C" void PieceMesh_SetPieceCount(void *, s32);
 extern "C" void Node3D_SetPosition(void *, s32);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" void *PieceMesh_GetPiece(void *, s32);
-extern "C" void MeshPiece_SetTexture(void *, s32);
-extern "C" void MeshPiece_AllocVertices(void *, s32, s32);
-extern "C" void *NullTextures_Get(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 #pragma cplusplus on
 extern "C" void fn_1_235D00(u8 *arg0) {
@@ -696,8 +694,6 @@ extern "C" void fn_1_235EE4(void *arg0) {
 #pragma inline_depth(8)
 extern "C" {
 u8 SCGetAspectRatio(void);
-void MeshPiece_Reset(void *);
-void MeshPiece_Build(void *);
 void fn_1_2369A4(void *, void *, Vec_235EE4, f32, f32, s32);
 }
 /* draws the border of the box */

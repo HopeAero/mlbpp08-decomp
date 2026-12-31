@@ -9,6 +9,16 @@
 #include "engine/2d/pane.h"
 #include "game/match/at_bat/broken_bat.h"
 #include "game/match/match_load.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/roster/packed_player.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/contract_offers.h"
+#include "game/ui/number_text.h"
 typedef struct Ent4F58 { u16 *str; s32 val; } Ent4F58;
 typedef struct Rec860C4 { u8 pad0[4]; u8 a[0x14]; u8 b[0x1C]; s32 v; } Rec860C4;
 extern u8 *gAtBat;
@@ -21,9 +31,7 @@ extern u16 *fn_1_81720(u16 *);
 extern void RosterSort_SwapIds(u16 *, u16 *);
 extern s32 ListCursor_GetFirstLineEntry(void *, s32);
 extern s32 ListCursor_GetLastLineEntry(void *, s32);
-extern void Player_CreateCopy(void *, void *);
 extern void Player_Copy(void *, void *);
-extern void Player_Destroy(void *, s32);
 extern const u8 lbl_1_rodata_4800[];
 extern int FileLoader_Request(void *, int);
 extern int FileLoader_IsLoaded(void *, int);
@@ -33,7 +41,6 @@ extern s32 lbl_1_data_8F00[];
 extern void *lbl_1_data_8EE8[];
 extern void *lbl_1_data_8ED8[];
 extern void *lbl_1_data_8EC0[];
-extern void RosterRow_Create(void *);
 extern void *NumberMap_Create(void *);
 extern void *gFade;
 extern void *lbl_1_bss_7538;
@@ -72,20 +79,17 @@ typedef struct UnkBits_1_328 {
     u32 unk0_20 : 2;
     u32 unk0_22 : 10;
 } UnkBits_1_328;
-extern void Player_PickPositionByRank(u8, u8, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 extern s32 FadeScreen_SetParent(void *, s32, s32);
 extern s32 FadeScreen_GetParent(void *);
 extern s32 FadeScreen_SetColor(void *, void *);
 extern void Color_SetFromBytes(f32 *, s32, s32, s32, s32);
 extern void PlayerListMark_DrawPicture(void *);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern const f32 lbl_1_rodata_4810[];
 extern u8 *gMatch;
 extern u8 *Lineup_GetRow(u8, u16);
 extern u16 *Lineup_GetPlayer(u8, s32);
 extern void *Match_MakeDisplayPlayer(u8 *, u8);
-extern u8 Player_GetRoleAptitude(u8 *, u32);
 void * lbl_1_bss_7538;
 void * gFade;
 u32 lbl_1_bss_7548[26];
@@ -147,16 +151,13 @@ typedef struct {
     s32 cmp;
 } Unk85028Tree;
 extern u32 Input_GetControllerType();
-extern s32 FileData_GetAddress();
 extern void NumberMap_Clear(void *);
 extern void NumberMap_Find(void *, void *, void *);
 extern void NumberMap_End(void *, void *);
 extern void ListCursor_SetIndex(void *, s32);
 extern s32 fn_1_83580(void *);
-extern s32 ListCursor_GetVisibleRows(void *);
 extern s32 ListCursor_GetVisibleColumns(void *);
 extern s32 fn_1_83598(void *);
-extern s32 ListCursor_GetFirstRow(void *);
 int NumberMap_AreDifferent(void *, void *);
 s32 fn_1_83588(void *);
 s32 fn_1_83590(void *);
@@ -254,7 +255,6 @@ typedef struct {
 
 /* Gathers all the special abilities of a player in one block of bits. */
 void Player_PackTraits(void *self, Bits74960 *b);
-void Player_ClearAbilities(void *);
 void Traits_Destroy(void *, s32);
 
 #pragma dont_inline on
@@ -268,27 +268,15 @@ u8 fn_1_762E0(u8 *arg0);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-u16 Player_GetId();
-s32 fn_1_ECC4();
 u16 Player_GetUniformNumber();
-s32 Player_GetRecordTeam();
 s32 Player_GetSkinColor();
-s32 Player_GetBatType();
-s32 Player_GetGloveColor();
-s32 Player_GetAccessory1();
-s32 Player_GetAccessory2();
 u16 Player_GetBattingForm();
 u16 Player_GetPitchingForm();
 s32 Player_GetAptitude();
 s32 Player_GetThrowingHand();
 s32 Player_GetBattingSide();
-s32 Player_GetTrajectory();
 s32 Player_GetPower();
 s32 Player_GetPitchSpeed();
-s32 Player_GetControl();
-s32 Player_IsRookie();
-s32 Player_GetBirthYear();
-s32 Player_GetProYears();
 s32 Player_GetPitchType();
 s32 Player_GetPitchLevel();
 s32 Player_GetHairStyle();
@@ -302,10 +290,8 @@ s32 Player_GetGlassesColor();
 u32 Player_GetFace();
 s32 Player_IsUsed();
 u16 Player_GetSavedNameLetter();
-void Traits_CopyFromPlayer();
 void Traits_Destroy();
 s32 fn_1_16EA4();
-u8 Player_GetRoleAptitude(u8 *, u32);
 s32 Player_GetMainPosition();
 s32 Player_HasInvalidData(void *p);
 u8 fn_1_762D8(u8 *arg0);
@@ -336,16 +322,8 @@ s32 Player_GetZoneAway(s8 *arg0);
 s32 Player_GetZoneDownIn(s8 *arg0);
 s32 Player_GetZoneDown(s8 *arg0);
 s32 Player_GetZoneDownAway(s8 *arg0);
-u8 Player_GetStamina(u8 *);
-s32 Player_GetContact();
 s32 Player_GetRunSpeed();
-s32 Player_GetArmStrength();
 s32 Player_GetFielding();
-s32 Player_GetErrorResistance();
-s32 Player_GetBirthMonth();
-s32 Player_GetBirthDay();
-s32 Player_GetOrigin();
-s32 fn_1_ECBC();
 
 void (Player_WriteCode)(u8 *self, u8 *d)
 {
@@ -594,7 +572,6 @@ extern void Player_WriteCode(u8 *, u8 *);
 #pragma opt_lifetimes reset
 
 #pragma use_lmw_stmw reset
-extern u8 Player_GetStamina(u8 *);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -621,9 +598,7 @@ extern "C" void *PlayerListMark_Destroy(void *arg0, s32 arg1);
 extern "C" void *RosterRowBlock_Destroy(void *, s32);
 extern "C" void *RosterRowList_Destroy(register void *arg0, register int arg1);
 extern "C" void *RosterRowList_Free(void *, int);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_32EB0(void);
-extern "C" void UpdateTask_End_4B1C(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
@@ -956,7 +931,6 @@ typedef struct Rec7DDD8 {
 } Rec7DDD8;
 s8 guard7DDD8; static u32 chain7DDD8[3]; static Rec7DDD8 lbl_1_bss_7430;
 extern "C" void __register_global_object(void *, void *, void *);
-extern "C" void Player_Destroy(void *, s32);
 extern "C" void Player_SetSavedName(void *, void *);
 static inline u8 *ById7DDD8(u8 *team, u8 id)
 {
@@ -1526,9 +1500,7 @@ u8 RosterSort_GetPositionGroups(u32 a, u32 b, u32 c) {
 #pragma optimize_for_size reset
 
 extern void *fn_1_81CC4(void *, u32);
-extern void Player_CreateCopy(void *, void *);
 extern void Player_Copy(void *, void *);
-extern void Player_Destroy(void *, s32);
 extern const u8 lbl_1_rodata_4800[];
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -2042,8 +2014,6 @@ extern "C" void RosterSort_SortFielders(E80B44 *arr, s32 *ids, s32 n, s32 kind) 
 typedef struct { u8 d[0xE4]; } R80D58;
 void __construct_array(void *, void *, void *, u32, u32);
 void __destroy_arr(void *, void *, u32, u32);
-s32 Player_Create();
-void Player_Destroy(void *, s32);
 typedef void (*Sort80D58)(void *, s32 *, s32, s32);
 #pragma dont_inline off
 static inline u8 *record80D58(void *a, s32 n) { return (u8 *)a + n * sizeof(R80D58); }
@@ -2494,7 +2464,6 @@ void *ListCursor_Create(void *arg0) {
 
 extern void *NumberMap_Destroy(void *, int);
 extern void *NumberMap_Create(void *);
-extern void RosterRow_Create(void *);
 extern void *lbl_1_data_8EE8[];
 extern void *lbl_1_data_8ED8[];
 /* Destroys the cursor of a list. */
@@ -2515,7 +2484,6 @@ void ListCursor_InitLine(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     ListCursor_InitGrid(arg0, arg1, arg1, arg2, arg3);
 }
 
-extern void ListCursor_SetScrollByLine(void *, s32);
 void fn_1_8215C(void *, s32);
 void ListCursor_SetOrientation(void *, s32);
 void ListCursor_SetCount(void *, s32);
@@ -4315,7 +4283,6 @@ public:
     virtual void vf10(s32);
 };
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 const u8 lbl_1_rodata_4800[16] = { 1, 3, 7, 11, 15, 5, 13, 9, 2, 6, 14, 10, 4, 12, 8, 0 };
 const f32 lbl_1_rodata_4810[3] = { 16.0f, 37.0f, 27.0f };
 

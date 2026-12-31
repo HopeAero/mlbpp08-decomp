@@ -5,6 +5,18 @@
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_career_card.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_debut_scene.h"
+#include "game/life/life_people.h"
+#include "game/life/life_player.h"
+#include "game/life/life_stats_grid.h"
+#include "game/life/life_trait_panel.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/scroll_window.h"
 extern s32 Season_GetEventDate(void *, s32);
 extern void RosterWork_End(void);
 extern void Season_SetDate(void);
@@ -20,9 +32,6 @@ extern void *lbl_1_data_13355C[];
 void LifeStatsKind_Clear(void *arg0);
 extern void *Pane_Create(void *);
 extern void Screen_AttachNode(void *, s32);
-extern void LifeCareerCard_InitValues(void *, void *);
-extern void LifeCareerCard_BuildParts(void *);
-void *LifeCareerCard_Create(void *arg0);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void Pane_Destroy(void *, int);
@@ -44,10 +53,8 @@ extern void *lbl_1_data_1334D0[];
 extern void *lbl_1_data_133488[];
 extern void DayWork_Create(void*);
 extern void *lbl_1_data_133400[];
-extern void fn_1_544330(void*);
 extern s32 Pane_SetPosXY(void*);
 extern u16 Life_GetPlayerId();
-extern u16 LifeSeason_GetOakley(void);
 extern void RosterWork_Create(void*);
 extern void *lbl_1_data_133420[];
 
@@ -167,7 +174,6 @@ typedef struct { u8 p0[0x35]; u8 b35; u8 p36[0x40 - 0x36]; V409E38 a; V409E38 b;
 #define F63250 ((V409E38 (*)(const V409E38 &, const V409E38 &))Vec_Add)
 extern s32 lbl_1_data_1333D8;
 extern s32 lbl_1_data_1333DC;
-extern "C" void FormIcon_SetForm();
 extern void Pane_SetPos(void *, void *);
 extern s32 Pane_GetPos(void*);
 extern "C" void Vec_Scale2();
@@ -402,7 +408,6 @@ void* LifePlayerFilter_Create(void* arg0) {
     return arg0;
 }
 
-extern void fn_1_5443BC(void *, int);
 s32 LifePlayerFilter_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         fn_1_5443BC((void *)arg0, 0);
@@ -483,17 +488,12 @@ u32 LifeMove_MustGoUp(UnkFlags40A9 *arg0);
 void LifeRosterWork_RunToday(void *arg0) {
     extern void RosterWork_StartDay(void *);
     extern void *CpuTrade_Get(void);
-    extern void Life_GetPlayerSlot(void);
     extern u8 Roster_GetSlotLevel(void);
-    extern void *LifeSeason_GetMoveRules(void);
-    extern void *Season_GetCalendar(void);
     extern s32 Season_GetToday(void);
     extern s32 Season_IsEventDay(void *, s32, s32);
-    extern void *RosterPlan_GetShared(void);
     extern void RosterPlan_LoadTeam(void *, s32, s32);
     extern void MajorsPicker_Create(void *);
     extern void MajorsPicker_MovePlayer(void *, u16, s32, s32);
-    extern void MajorsPicker_Destroy(void *, s32);
     char buf[0x1B88];
     u16 id;
     void *flags;
@@ -542,8 +542,6 @@ u32 LifeMove_MustGoUp(UnkFlags40A9 *arg0) {
 
 /* Notes that the player was called up or sent down when his level changed today. */
 void LifeRosterWork_NoteLevel(void *arg0) {
-    extern void *LifeSeason_GetMoveRules(void);
-    extern void Life_GetPlayerSlot(void);
     extern u8 Roster_GetSlotLevel(void);
     extern void LifeMove_NoteCallUp(void *);
     extern void LifeMove_NoteSendDown(void *);
@@ -577,7 +575,6 @@ void LifeMove_NoteSendDown(void *arg0) {
 void LifeMove_CallUpNow(void* arg0) {
     extern void MajorsPicker_Create(void*);
     extern void MajorsPicker_MovePlayer(void*, u16, s32, s32);
-    extern void MajorsPicker_Destroy(void*, s32);
     char sp8[0x1B90];
     u16 id = Life_GetPlayerId(arg0);
     MajorsPicker_Create(sp8);
@@ -705,7 +702,6 @@ void Life_ProcessDay(void) {
     s32 Life_RunPayday();
     s32 Season_GetDayOfMonth();
     s32 Season_GetMonth(void *);
-    void *Season_GetCalendar(void);
     s32 Season_GetYear();
     s32 Life_StartDay();
     s32 Season_StepDay();
@@ -783,13 +779,11 @@ extern void Life_ClearDay(void*);
 void LifeDayWork_ClearDay(void) { Life_ClearDay(fn_1_5D8FBC()); }
 
 s32 Season_ProcessMonthStart(void);
-void *Season_GetCalendar(void);
 s32 Season_GetMonth(void *);
 void Life_StartNewYear(void);
 void Life_StartMonth(void);
 void DayWork_ProcessDay(void);
 void Life_EndDay(void);
-void LifeContact_ForgetOldFriends(void);
 s32 Season_GetToday(void);
 void fn_1_4A5B08(void);
 void DayWork_FinishDay(void);
@@ -844,7 +838,6 @@ s32 LifeDayWork_ProcessMonthEnd(void)
 }
 
 void Life_ApplyTeamMove(void);
-void LifeRest_EndOwnEarly(void);
 void Life_ShowCondition(void);
 /* Applies the player's change of team or level and shows his form of the day. */
 void LifeDayWork_ApplyMoves(void) {
@@ -1041,10 +1034,7 @@ typedef struct { s32 a; s32 b; u8 c; u8 d[2]; u8 e; u8 f; u8 pad[0x33]; } __attr
 void *LifeStatsGrid_InitSetup(u8 *arg0);
 s32 LifeStatsTable_GetLayout(void *arg0, u32 arg1);
 void Screen_AttachNode(void *, s32);
-s32 Life_IsPitcher(void);
-void *LifeStatsTitle_New();
 void *LifeStatsGrid_New();
-s32 LifeStatsGrid_GetLineCount();
 void SeasonLayout_GetPicturePosition(void *, s32, void *);
 void Math_CopyVec4_F118();
 void Pane_SetRoot(void *, s32);
@@ -1140,16 +1130,12 @@ void LifeStatsKind_Copy(void *__restrict arg0, void *__restrict arg1) {
 
 #pragma pop
 void PlayerTable_GetById(u16);
-s32 Life_IsPitcher(void);
 extern void DayWork_EndRegularDay(void);
 extern void DayWork_ProcessWeekEnd(void);
 extern void ModeData_CopyToGame(void);
 extern void Season_AdvanceDay(void);
 extern void Season_CloseYear(void);
-extern void Season_IsFinalDay(void);
 extern void Season_OpenSeason(void);
-extern void PlayerFilter_AllowsTeam(void);
-extern void Calendar_SetToday(void);
 extern void DayWork_SetPostseason(void);
 extern void DayWork_EndSpringDay(void);
 extern void ModeData_IsPlayerCopied(void);

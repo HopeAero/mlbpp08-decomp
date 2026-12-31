@@ -3,18 +3,22 @@
 #include "engine/memory.h"
 #include "pair.h"
 #include "game/match/hud/milestone_panel.h"
+#include "game/arrange/arrange_search_mode.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/player_search.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/roster_plan.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/season_change_gauge.h"
 #pragma pack(push, 2)
 #pragma pack(pop)
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern unsigned int PerformanceScore_CalcPoints(unsigned int, unsigned int, unsigned int, unsigned int);
-extern s32 LastSeason_GetHits(s32);
-extern s32 LastSeason_GetHomeRuns(s32);
-extern s32 LastSeason_GetRunsBattedIn(s32);
-extern s32 LastSeason_GetAverage(s32);
 extern void *LeagueBests_Init(void *);
 extern s32 LeagueBests_Copy(u32 *, u32 *);
-void *Season_GetMode(void);
 u32 LeagueBests_CalcBatterScore(void *, s32, s32);
 void LeagueBests_Fill(void *, s32);
 void *PerformanceScore_Init(void *);
@@ -87,7 +91,6 @@ typedef struct UnkBits_1_120 {
 
 #pragma use_lmw_stmw reset
 
-int Math_ClampIntInRange_588CC0(int lo, int hi, int v);
 
 static inline s32 conv588C4C(s32 x) { return Math_ClampIntInRange_588CC0(x, 0, 0x3C); }
 
@@ -344,13 +347,8 @@ class List58F8E0 { public: virtual s32 count(); virtual void build(); u8 pad[0x1
 typedef struct { s32 all[12]; s32 own[12]; } Leaders58F8E0;
 extern s32 statKinds58F8E0[12] ;
 /* fills the league leaders of the twelve kinds of record: of everybody and of the given team */
-extern "C" void *PlayerRanking_Create(void *arg0);
-extern "C" void PlayerRanking_FillFromLeague(void *arg0, s32 arg1);
-extern "C" void PlayerRanking_SortByStat(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" s32 PlayerRanking_GetScore(u8 *arg0, s32 arg1);
 extern "C" void PlayerList_FillFromTeam(void *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5);
-extern "C" void PlayerSearch_SetRookiesOnly(u8 *p, u8 v);
-extern "C" void *PlayerRanking_Destroy(void *arg0, int arg1);
 extern "C" void LeagueBests_Fill(void *self, s32 team) {
     u8 list[0x1AE0];
 
@@ -382,10 +380,6 @@ extern "C" void LeagueBests_Fill(void *self, s32 team) {
 }
 #pragma use_lmw_stmw reset
 
-extern s32 LastSeason_GetHits(s32);
-extern s32 LastSeason_GetHomeRuns(s32);
-extern s32 LastSeason_GetRunsBattedIn(s32);
-extern s32 LastSeason_GetAverage(s32);
 extern void *LeagueBests_Init(void *);
 extern "C" s32 LeagueBests_Clear(void *arg0) {
     u8 buf[0x60];
@@ -404,7 +398,6 @@ s32 LeagueBests_Copy(u32 *__restrict arg0, u32 *__restrict arg1) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" s32 LastSeason_GetSteals(s32);
 extern "C" u32 LastSeason_CalcBatterScoreWithSteals(void *arg0, s32 arg1, s32 arg2) {
     u32 r = PerformanceScore_CalcPoints(300, 100, LastSeason_GetHits(arg1), 100);
     r += PerformanceScore_CalcPoints(100, 0, LastSeason_GetHomeRuns(arg1), 100);
@@ -1039,7 +1032,6 @@ s32 PlayerTable_HasStarterStamina(void *arg0) {
 }
 
 extern s32 Player_IsMoveLocked(void *);
-extern u8 fn_1_5B7EA0(void *);
 extern int Roster_IsPlayerInMinors(void *);
 /* Tells whether a player is not a pitcher, by his number. */
 int PlayerTable_IsFielder(void *arg0) {
@@ -1180,14 +1172,10 @@ int Roster_IsMajorsFielder(void *arg0) {
     return ret;
 }
 
-extern void *LevelMoveRecord_Init(void *);
-extern void AwardEntry_LoadPlayerClubDetails(void *, void *);
 extern s32 TeamNews_HasLevelMove(void *, void *);
 extern void TeamNews_AddLevelMove(void *, void *);
 void Roster_SetSlotLevel(void *arg0, int arg1);
 #pragma cplusplus on
-extern "C" void *LevelMoveRecord_Init(void *);
-extern "C" void AwardEntry_LoadPlayerClubDetails(void *, void *);
 extern "C" s32 TeamNews_HasLevelMove(void *, void *);
 extern "C" void TeamNews_AddLevelMove(void *, void *);
 extern "C" void Roster_SetSlotLevel(void *arg0, int arg1);
@@ -1317,12 +1305,6 @@ void fn_1_591BB0(void *arg0, void *arg1, s32 arg2) {
 
 #pragma cplusplus on
 
-extern "C" void GameMode_ResetCounter(void);
-extern "C" void GameMode_GetYearsWithTeam(void);
-extern "C" void GameMode_GetContractYears(void);
-extern "C" void GameMode_GetSalary(void);
-extern "C" void GameMode_GetPlayerLeague(void);
-extern "C" void GameMode_DressPlayer(void);
 s32 statKinds58F8E0[12] = { 3, 6, 7, 11, 15, 28, 37, 36, 33, 35, 40, 63 };
 void *lbl_1_data_14CAC8[4] = { 0, 0, (void *)PerformanceScore_Destroy, (void *)PerformanceScore_FillBests };
 void *lbl_1_data_14CAD8[22] = {

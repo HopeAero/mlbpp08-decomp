@@ -3,6 +3,14 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "game/edit/looks_editor.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/team_entry_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/season_practice_data.h"
+#include "game/season/ui/player_rating_display.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -63,13 +71,11 @@ extern s32 lbl_1_bss_22958[29];
 extern void *lbl_1_data_15E0B4[];
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void Screen_SetState(void *, int);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern f32 lbl_1_data_15DF18_00;
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
-extern s32 Random_GetBelow(s32);
 extern s32 *ExpansionGradeList_GetAt(void *, u32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -110,10 +116,8 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
-void *TalkLog_Get(void);
 void *Season_GetUserTeam(void);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 typedef struct AbilityReview {
     s32 score;
@@ -124,8 +128,6 @@ typedef struct AbilityReview {
     s32 highStat;
     s32 highRank;
 } AbilityReview;
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
 
 void* SeasonMessage_GetQueue(void);
 
@@ -141,7 +143,6 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 
@@ -283,7 +284,6 @@ void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma cplusplus reset
 
-extern void *SeasonGrowthMenu_Destroy(void *, int);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -386,10 +386,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -498,7 +494,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" void SeasonExpansionRoster_PickPresetClubs(void);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -700,7 +695,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline reset
 
 
-extern void Screen_SetState(void *, int);
 
 int Season_GetClubId();
 #pragma cplusplus on
@@ -970,7 +964,6 @@ void *Text_GetSeasonText(s32, s32);
 
 #pragma cplusplus reset
 
-extern void TeamEntryMenu_PlaceSelectionCursor(void *, s32);
 
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
@@ -1542,7 +1535,6 @@ extern int ExpansionGradeList_Append();
 #pragma cplusplus on
 /* 40 places: a random number of each kind, kind 0 in the rest */
 typedef void (*AddKind)(void *list, const s32 &kind);
-extern "C" s32 Random_GetRange(s32, s32);
 extern "C" void ExpansionCountryList_Add(void);
 extern "C" void SeasonExpansionRoster_FillCountries(void *arg0) {
     s32 i;
@@ -1571,7 +1563,6 @@ extern "C" void SeasonExpansionRoster_FillCountries(void *arg0) {
 #pragma cplusplus reset
 
 extern u8 lbl_1_data_15E000[];
-extern s32 Random_GetRange(s32, s32);
 void ExpansionGradeList_Add(void *arg0, void *arg1);
 void ExpansionCountryList_Add(void) {
     ExpansionCountryList_Append();
@@ -1621,7 +1612,6 @@ __declspec(section ".rodata") static P683F84 lbl_1_rodata_41480 = { 9, 2 };
 __declspec(section ".rodata") static P683F84 lbl_1_rodata_41484 = { 1, 0 };
 __declspec(section ".rodata") static P683F84 lbl_1_rodata_41488 = { 0, 2 };
 #pragma legacy_struct_alignment on
-extern s32 Random_GetRange(s32, s32);
 void SeasonExpansionRoster_FillPositions(void *arg0) {
     s32 i;
 
@@ -2207,7 +2197,6 @@ void *Growth_FindRecord(u32 arg0) {
 }
 
 void* fn_1_6CC6CC(void);
-extern void* SeasonPracticeData_GetRecordAt(void*, int);
 void* Growth_GetRecordAt(int arg0) { return SeasonPracticeData_GetRecordAt(fn_1_6CC6CC(), arg0); }
 
 void *Growth_GetRecord(u32 arg0) {
@@ -2270,7 +2259,6 @@ u8 Growth_GetChosenTrait(u8 *arg0) { return *(u8 *)(arg0 + 0x3E); }
 
 int Growth_HasChosenTrait(u8 *arg0) { return arg0[0x3E] < 0x21; }
 
-extern void fn_1_6837A0(void);
 s32 lbl_1_data_15E028[3] = { 4, 3, 2 };
 void *lbl_1_data_15E034[3] = { 0, 0, (void *)ExpansionPositionList_Destroy };
 void *lbl_1_data_15E040[3] = { 0, 0, (void *)ExpansionGradeList_Destroy };

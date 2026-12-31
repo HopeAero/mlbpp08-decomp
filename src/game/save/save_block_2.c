@@ -6,10 +6,12 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/save/save_block.h"
 
 extern u32 lbl_1_data_6538[21];
 extern void *Picture_ResolveData(s32, void *);
-extern void ButtonBar_AddPicture(void *, void *, void *);
 extern void ButtonBar_AddImage(void *, void *);
 #pragma cplusplus on
 class Obj59BB0 {
@@ -61,7 +63,6 @@ extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -91,7 +92,6 @@ class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void Layout_LoadPoint(void *, s32, u32);
-void TeamGrid_Show(u8 *arg0);
 void Input_GetButtonPicture(void* arg0, void* arg1);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
@@ -330,7 +330,6 @@ extern "C" s32 Pane_Draw(...);
 
 #pragma scheduling on
 /* Gives the picture of one of the ready made helps, such as OK or BACK. */
-extern "C" void *ButtonBar_GetHelpPicture(s32 arg0);
 
 extern void *lbl_1_data_658C[];
 extern "C" void ButtonBar_Build(void *, void *);
@@ -569,7 +568,6 @@ extern "C" void ButtonBar_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
 /* Gives the picture of a button for the controller in use. */
 void Input_GetButtonPicture(void* arg0, void* arg1);
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 u32 lbl_1_data_6538[21] = { 0, 1, 0, 18, 14, 0, 12, 2, 12, 2, 12, 1, 2, 2, 2, 2, 14, 12, 2, 2, 2 };
@@ -701,7 +699,6 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 

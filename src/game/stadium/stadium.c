@@ -10,6 +10,24 @@
 #include "game/match/camera_planes.h"
 #include "game/match/game_root.h"
 #include "game/match/play_camera.h"
+#include "engine/file/depth_clear.h"
+#include "engine/file/file_data.h"
+#include "engine/file/flip_sprite.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/math/mtx.h"
+#include "engine/model/texture_source.h"
+#include "game/replay/replay_mix.h"
+#include "game/roster/pitch_chart.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/lamp_glare.h"
+#include "game/stadium/miller_park.h"
+#include "game/stadium/stadium.h"
+#include "game/stadium/stadium_board.h"
+#include "game/stadium/stadium_mesh.h"
+#include "game/stadium/stadium_view.h"
+#include "game/system/mode_checks_and_memory.h"
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
@@ -41,18 +59,11 @@ extern s32 lbl_1_data_1646C0[][6];
 extern s32 Memory_New(s32);
 extern void Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
-extern void *Stadium_Create(void *, s32);
-extern void *Stadium_Destroy(void *, s32);
-extern void Stadium_Build(void *);
 extern void *StadiumTree_Destroy(void *, s32);
-extern void *StadiumMesh_Destroy(void *, s32);
-extern void *CaptureTexture_Destroy(void *, s32);
-extern void *StadiumView_Destroy(void *, s32);
 extern void *lbl_1_data_164DC0[];
 extern u8 *gReplay;
 extern u8 *gMatch;
 extern s32 Replay_IsBottomHalf(void);
-extern void Stadium_SetDistantDrawing(void *, s32);
 extern void *lbl_1_data_164E70[];
 extern u8 *gGameState;
 extern void *__construct_new_array(void *, void *, void *, s32, s32);
@@ -71,11 +82,8 @@ public:
 };
 #pragma cplusplus reset
 extern u8 *gField;
-extern void Stadium_SetCrowdLevel(void *, s32);
 extern void Sky_Show(void *, s32);
 extern void *ModelNode_GetTextureSet(void *);
-extern void fn_8005F444(void *, s32);
-extern void fn_8005F454(void *, f32);
 #pragma cplusplus on
 struct V6E7600 {
     virtual void vf08();
@@ -90,9 +98,6 @@ struct PtmfOwner {
     char pad[0xBC];
     PtmfFn fn;
 };
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void Stadium_Update(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 class Obj6E8AC4 {
@@ -110,11 +115,8 @@ public:
     virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(s32 a);
 };
 #pragma cplusplus reset
-extern void LampGlare_Show(void *, s32);
-extern void *FileData_GetAddress(s32, s32);
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
 extern void StadiumView_SetLight(void *, s32);
-extern void Stadium_ShowLampPieces(void *);
 extern void Stadium_SetHighView(void *, u8);
 extern void Sky_SetHighView(void *, s32);
 extern void Rain_Set();
@@ -286,12 +288,9 @@ extern void Stadium_SetWind(void *, u8, u8);
 
 #pragma dont_inline on
 
-extern s32 Match_IsHomeRunMode(void);
-
 #pragma dont_inline reset
 
 extern void __destroy_new_array(s32, void *);
-void *CrowdPiece_Destroy(void *arg0, s32 arg1);
 
 /* delete[] of an array of CrowdPiece_Destroy-destructed objects */
 static inline void fn_1_6E5E30_delete_array(void *array) {
@@ -300,11 +299,9 @@ static inline void fn_1_6E5E30_delete_array(void *array) {
     }
 }
 
-void Crowd_SetMood(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void CaptureTexture_Init(void *);
 extern void StadiumMesh_Create(void *);
 extern void StadiumTree_Create(void *);
 extern void *memset(void *, int, u32);
@@ -430,7 +427,6 @@ typedef struct { u32 pad : 11; u32 colour : 2; u32 rest : 19; } Team_6E72D8;
 #define TEAM_6E72D8 (gGameState[0x12])
 extern "C" void *FileList_New(void);
 extern "C" Tri32F Stadium_GetFiles(s32);
-extern "C" void PitchChart_Detach(void *, s32, s32);
 extern "C" void fn_800139E4(void *, s32);
 extern "C" void FileList_AddFile(void *, s32);
 /* asks for the files of the model */
@@ -592,9 +588,6 @@ extern "C" void Stadium_WaitFiles(char* arg0) {
     }
 }
 extern "C" void SkinModel_CalcPose(void *, s32, f32);
-extern "C" void DepthClear_SetTop(void *, f32);
-extern "C" void DepthClear_SetBottom(void *, f32);
-extern "C" void Stadium_ShareCamera(void *);
 extern "C" u8 *gAtBat;
 extern "C" s32 Motion_GetLength(s32);
 class VObj6E7140 {
@@ -698,7 +691,6 @@ extern "C" void Stadium_RestoreForReplay(void *self, u8 *look) {
     ((VObj6E72D8 *)self)->v8C(*(s32 *)look);
 }
 #pragma dont_inline off
-extern "C" void Screen_InsertNode(void *, void *, s32);
 static inline void setMotion_6E74C4(void *model, void *motion) {
     Screen_DetachNode(model);
     if (motion != 0) {
@@ -1366,7 +1358,6 @@ extern "C" s32 Stadium_SetRain(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 0;
 }
-extern "C" s32 Rand_Range(s32);
 
 #define BLINK(off) (*(s8 *)(gMatch + (off)))
 /* one step of the wind: at most two away from where it started, and round the eight directions */
@@ -1451,7 +1442,6 @@ extern "C" void Stadium_ChangeWind(u8 *self, s32 flag) {
 #pragma dont_inline reset
 #pragma optimization_level 3
 extern "C" void *FileData_LoadMotion(s32, u32);
-extern "C" void Mtx_SetIdentity(void *);
 extern "C" void Mtx_RotateY(void *, f32);
 #pragma dont_inline off
 /* the flag of the ball park: which way it blows and how hard */
@@ -1657,15 +1647,6 @@ extern "C" void Stadium_LoadTurfDetail(u8 *arg0) {
 extern "C" void StadiumView_CreateLayers(void *);
 extern "C" void *memset(void *, int, u32);
 extern "C" void fn_1_6E962C(void *);
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetBlend(void *, s32);
-extern "C" void fn_80019FE8(void *, s32);
-extern "C" void RenderState_SetBlendMode(void *, s32);
-extern "C" void RenderState_SetAlphaReference(void *, f32);
-extern "C" void RenderState_SetDepthWrite(void *, s32);
-extern "C" void RenderState_SetDepthCompare(void *, s32);
-extern "C" void *DepthClear_Init(void *);
-extern "C" void DepthClear_CreateRenderState(void *);
 extern "C" void *ModelNode_Init(void *);
 extern "C" void *FileData_LoadModel(s32, u32);
 extern "C" void ModelNode_SetModel(void *, void *);
@@ -1673,7 +1654,6 @@ extern "C" u8 *ModelNode_GetModel(void *);
 extern "C" void *SharedSkin_Init(void *);
 extern "C" void SharedSkin_SetSource(void *, void *);
 extern "C" void *SkinModel_Init(void *);
-extern "C" void *FlagPicture_Create(void);
 extern "C" void fn_1_702744(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, s32);
 extern "C" void Vec4_SetFromVec3(f32 *, f32 *, f32);
@@ -1896,15 +1876,11 @@ void fn_1_6E962C(void *arg0) {
 #pragma dont_inline off
 #pragma function_align 4
 extern "C" void StadiumMesh_Load(void *, s32, void *);
-extern "C" void fn_80044A08(void *, s32);
-extern "C" void Stadium_BuildPieces(void *);
 extern "C" void *Sky_Open(void *, s32, s32, s32, s32);
 extern "C" void StadiumTree_Load(void *, s32, void *);
 extern "C" void *Scene_Init(void *);
-extern "C" void *Camera_Create(void *);
 extern "C" void Camera_SetClearsDepth(void *, s32);
 extern "C" void *LampGlare_Open(void *, s32, void *, s32, void *, s32);
-extern "C" s32 Match_IsPracticeMode(void);
 extern "C" f32 *Scene_GetCamera(void *, s32);
 extern "C" void *Rain_Open(void *, void *, s32);
 extern "C" void Stadium_CreateScoreboard(void *);
@@ -2100,17 +2076,6 @@ extern "C" void Stadium_Build(void *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 extern void Node3D_SetIgnoreParent(void *, s32);
-extern void *RenderState_Create(void);
-extern void RenderState_SetLighting(void *, s32);
-extern void RenderState_SetBlend(void *, s32);
-extern void fn_80019FE8(void *, s32);
-extern void RenderState_SetBlendMode(void *, s32);
-extern void RenderState_SetAlphaTest(void *, s32);
-extern void RenderState_SetAlphaCompare(void *, s32);
-extern void RenderState_SetAlphaReference(void *, f32);
-extern void RenderState_SetDepthWrite(void *, s32);
-extern void RenderState_SetCulling(void *, s32);
-extern void RenderState_SetDepthCompare(void *, s32);
 #define SKIN_6E9C18(i) ((*(Skin_6E7ECC **)(arg0 + 0x5F8))[i])
 /* gives a part of the model its way of drawing: shared with the others of the same flags */
 void Stadium_SetPieceDrawMode(u8 *arg0, void *model, u32 flags) {
@@ -2200,16 +2165,11 @@ extern "C" void StadiumBoard_DrawRuns(void *, s32, s32);
 extern "C" void StadiumBoard_DrawHits(void *, s32, s32);
 extern "C" void StadiumBoard_DrawErrors(void *, s32, s32);
 extern "C" void StadiumBoard_DrawCount(void *, s32, s32, s32);
-extern "C" s32 Match_IsHomeRunMode(void);
-extern "C" s32 Match_IsSeasonMode(void);
 extern "C" void StadiumBoard_DrawTeamNames(void *, void *, void *, s32, s32);
 extern "C" void StadiumBoard_Clear(void *);
 extern "C" void *Team_GetAbbreviation(u8);
-extern "C" void StadiumBoard_SetFigureColour(void *, s32, s32);
-extern "C" void StadiumBoard_SetNameColour(void *, s32, s32);
 extern "C" void StadiumBoard_AttachPiece(void *, void *);
 extern "C" void StadiumBoard_DrawInningNumbers(void *, u8);
-extern "C" void *FileData_LoadTexture(s32, u32);
 typedef struct { u16 a, b; } NoLogo_6E9F00;
 class VObj6E9F00 {
 public:
@@ -2352,10 +2312,8 @@ void Stadium_AimVideoBoard(u8 *arg0, s32 kind) {
     }
 }
 #pragma fp_contract reset
-extern void *FileData_LoadTexture(s32, u32);
 extern s32 TextureSet_Create(void);
 extern void CaptureTexture_SetSource(void *, s32 *);
-extern void CaptureTexture_SetSize(void *, s32, s32);
 extern void CaptureTexture_SetTarget(void *, void *);
 extern void TextureSet_AddHook(s32, void *);
 extern void ModelNode_SetTextureSet(void *, s32);
@@ -2397,7 +2355,6 @@ void Stadium_CreateVideoBoard(u8 *arg0) {
 }
 #pragma dont_inline reset
 #pragma fp_contract reset
-s32 Crowd_Open(s32, s32, s32, s32);
 extern void Vec4_SetFromVec3(f32 *, f32 *, f32);
 extern void Vec_Add(f32 *, f32 *, f32 *);
 extern void Vec_Divide(f32 *, f32 *, f32);
@@ -3089,11 +3046,6 @@ void StadiumView_SetLayers(void *arg0, void *arg1) {
 
 extern void PlayCamera_StartHomeRunTrot(void);
 extern void PlayCamera_UpdateHomeRunTrot(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
 const f32 lbl_1_rodata_44FF4[1] = { 0.8f };
 void * lbl_1_data_164D10[44] = {
     0, 0, (void *)Stadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

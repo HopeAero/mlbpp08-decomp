@@ -1,6 +1,7 @@
 /* Functions from 0x8005E4C4 to 0x8005F370. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/model/shadow.h"
 
 extern u8 gModelTexturesTypeTag[4];
 int TextureSource_QueryType(int, void*, int*);
@@ -196,7 +197,6 @@ void DefaultTextures_SetLinearFilter(void) {
 
 
 extern void RefObject_Release(void);
-extern void fn_8000F570(void);
 extern void TextureSource_GetCount(void);
 extern void TextureSource_GetTexture(void);
 extern void TextureSource_GetPalette(void);

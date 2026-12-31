@@ -13,6 +13,21 @@
 #include "game/match/game_root.h"
 #include "game/match/match_setup.h"
 #include "game/match/menu/match_lineup_rows.h"
+#include "engine/2d/picture_anim.h"
+#include "engine/file/file_data.h"
+#include "engine/math/math.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/anim/menu_pitcher_anim.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_picker.h"
+#include "game/mii/mii.h"
+#include "game/model/model.h"
+#include "game/ui/number_text.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -43,11 +58,8 @@ extern u8 *gMatch;
 extern u8 *Match_GetChangeState(void);
 extern u8 fn_1_7DAA8(void *);
 extern void MatchSub_BuildBenchList(void *, s32);
-extern void FielderMenu_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ModelSet_Create(void *);
-extern void AmbientLight_Init(void *);
-extern void DirectionalLight_Init(void *);
 extern void DirectionalLight_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_64468[8];
@@ -126,7 +138,6 @@ typedef struct LabelSprite {
 extern const s32 lbl_1_rodata_1FF50[12];
 /* Loads one of the 12 palettes the label sprites share. */
 static inline void loadLabelPalette(s32 index) {
-    extern void *FileData_LoadPalette(s32, s32);
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
@@ -241,13 +252,10 @@ typedef struct Unk24DEB0 {
     Unk24DEB0Sub unk3860;
 } Unk24DEB0;
 
-extern void MenuScreen_ShowSheet(void *);
-extern void MenuScreen_HideSheet(void *);
 
 extern void *DefenseSubMenu_Create(void*);
 extern void *lbl_1_data_64488[86];
 
-void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
 
 #pragma auto_inline off
@@ -712,7 +720,6 @@ extern u32 Traits_GetPitcherRole(void *);
 
 extern s32 Match_IsSeasonMode(void);
 
-extern void *FileData_LoadPalette(s32, s32);
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -1093,15 +1100,9 @@ static inline s32 canChooseReliever(void) {
 #pragma cplusplus on
 extern "C" void *fn_1_1B450(void *);
 extern "C" void LineupMenuFlags_SetHeader(void *, s32);
-extern "C" void LineupMenuFlags_SetTeamBanner(void *, s32);
 extern "C" void LineupMenuFlags_SetControlTag(void *, s32);
-extern "C" void fn_1_10C98(void *, s32);
 
 extern "C" s32 Match_GetGameMode(void);
-extern "C" s32 fn_80020318(void *);
-extern "C" void *Scene_GetManager(void);
-extern "C" void Scene_SetFiles(void *, void *, s32);
-extern "C" void Screen_SetState(void *, s32);
 extern "C" void Screen_StartBuild(void);
 extern "C" void *BullpenStage_New(void *);
 
@@ -1160,7 +1161,6 @@ extern "C" s32 SuccessMatch_GetOccasion(void);
 #pragma cplusplus reset
 #pragma opt_propagation off
 s32 ListCursor_GetIndex(void *);
-void Screen_SetState(void *, s32);
 #pragma cplusplus  on
 class V247414 {
 public:
@@ -1361,8 +1361,6 @@ extern "C" void BullpenStage_Cleanup(S24A65C *arg0) {
 }
 
 extern "C" u8 Match_GetBattingSide(void);
-extern "C" void MenuPitcherAnim_Destroy(void *, int);
-extern "C" void MenuBall_Destroy(void *, int);
 extern "C" void MenuBatterModel_Destroy(void *, int);
 /* Destroys a 3D animated bullpen pitcher model with its ball and pitch animation. */
 extern "C" void *BullpenPitcherModel_Destroy(void *arg0, s32 arg1) {
@@ -1405,9 +1403,7 @@ struct Stage24A824 {
     s32 state;
 };
 extern "C" {
-void *Scene_Init(void *);
 void ModelSet_Init(void *, void *, s32);
-void *Camera_Create(void *);
 void Camera_SetLookAt(void *, V4_24A824 *, V4_24A824 *, V4_24A824 *);
 void Camera_SetChanged(void *, s32);
 void Camera_SetFov(void *, f32);
@@ -1415,7 +1411,6 @@ void Camera_SetClearsDepth(void *, s32);
 void Camera_SetCenteredScissor(void *, s32);
 void Node_SetColor(void *, V4_24A824 *);
 void Vec_NormalizeSelf(V4_24A824 *);
-void Camera_SetWideAspect(void *);
 void *ModelSet_GetModelLayer(void *);
 void *ModelSet_GetShadowLayer(void *);
 u8 *LineupMenu_CreateFielder(void *, void *, void *, void *, s32);
@@ -2714,7 +2709,6 @@ void MatchSub_PlayConfirmChime(void) {
 }
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void FielderMenu_Create(void *);
 /* Initializes the base class shared by the in-match fielding and pitching substitution screens. */
 void *DefenseSubMenu_Create(void *arg0) {
     FielderMenu_Create(arg0);
@@ -2740,20 +2734,10 @@ void *DefenseSubMenu_Destroy(void *arg0, int arg1) {
 extern void FielderMenu_Init(void *);
 extern void *fn_1_1B450(void *);
 extern void LineupMenuFlags_SetHeader(void *, s32);
-extern void LineupMenuFlags_SetTeamBanner(void *, s32);
 extern void LineupMenuFlags_SetControlTag(void *, s32);
 extern void fn_1_1B448(void *, s32);
-extern void fn_1_1B458(void *, s32);
-extern void fn_1_1B460(void *, s32);
-extern void fn_1_10C98(void *, s32);
-extern void FielderMenu_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern s32 Match_GetGameMode(void);
-extern s32 fn_80020318(void *);
-extern void *LineupMenu_AppendTeamLogoFile(void *, void *);
-extern void *Scene_GetManager(void);
-extern void Scene_SetFiles(void *, void *, s32);
-extern void Screen_SetState(void *, s32);
 extern const s32 lbl_1_rodata_20460[];
 /* Initializes the base defensive substitution menu by delegating to the fielder menu. */
 void DefenseSubMenu_Init(void *arg0) {
@@ -3032,52 +3016,26 @@ void *FieldingSubMenu_New(void *arg0) {
     return q;
 }
 
-extern void FielderMenu_CanScrollDown(void);
-extern void FielderMenu_CanScrollUp(void);
 extern void FielderMenu_CanSwapPlayers(void);
 extern void FielderMenu_CanSwapPositions(void);
 extern void FielderMenu_ClampBenchRow(void);
 extern void FielderMenu_EndScroll(void);
 extern void FielderMenu_UpdateList(void);
 extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_OpenSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 const s32 lbl_1_rodata_20460[12] = { 31, 1671, 3037, 1691, 1712, 1711, 308, 1673, 671, 1983, 537, 0 };
 void *lbl_1_data_64468[8] = {
     0, 0, (void *)BullpenStage_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)BullpenStage_Update,

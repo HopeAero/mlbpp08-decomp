@@ -5,6 +5,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/mode_loader.h"
 extern void RecordMessage_AddText(u8 *arg0, u16 *arg1);
 extern void *memset(void *, int, u32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -427,7 +430,6 @@ extern const u16 lbl_1_rodata_14CF4;
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma use_lmw_stmw on
 
@@ -522,7 +524,6 @@ extern "C" void *RecordMessage_Destroy(void *arg0, s32 arg1) {
 #pragma opt_lifetimes off
 extern "C" void RecordMessage_AddPlayerName(void *);
 extern "C" void RecordMessage_AddNumber(void *, s32);
-extern "C" s32 Font_GetLetterWidth(s32, u16);
 extern "C" void HelpBox_SetText(void *, void *);
 extern "C" const u16 lbl_1_rodata_14CF2;
 typedef struct { u8 p[0x1C0]; u16 t[256]; } OB3434;
@@ -941,7 +942,6 @@ extern "C" void RecordMessage_AddNumber(void *arg0, s32 value)
 }
 #pragma legacy_struct_alignment reset
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

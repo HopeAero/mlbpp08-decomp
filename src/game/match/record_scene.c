@@ -10,6 +10,12 @@
 #include "game/match/hud/record_message.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/scene_man.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/math/mtx.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/model/model.h"
+#include "game/stadium/stadium.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -64,7 +70,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 extern void (*_ctors[])(void);
 extern void (*_dtors[])(void);
 extern void *gRootTask;
-extern void *fn_800222A0(void *);
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern void Vec_Subtract(void *, void *, void *);
@@ -271,7 +276,6 @@ void RecordScene_Close(void) {
 
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
-extern void FileList_SetLoading(void *, s32);
 extern void FieldScene_Release(void *);
 extern void ModelSet_Destroy(void *, s32);
 #pragma cplusplus on
@@ -336,9 +340,7 @@ s32 MatchLoad_GetCrew(void *);
 void FieldScene_Build(void *);
 void FieldScene_CreateNodes(void *, s32);
 void Stadium_SetHighView(void *, s32);
-void Stadium_SetCrowdLevel(void *, s32);
 void Ballpark_SetFieldView(void *, s32);
-void Stadium_ShowOutside(void *);
 void ModelSet_Init(void *, void *, s32);
 void RecordedCamera_Load(void *, s32, u32);
 void *FieldScene_GetSpot(s32);
@@ -347,7 +349,6 @@ void *Ballpark_GetBattingDugout(void *);
 void Vec_Subtract(void *, void *, void *);
 void Vec_Scale(void *, void *, f32);
 void Vec_Add(void *, void *, void *);
-f32 Angle_Wrap(f32);
 void BenchPlayers_Build(void *, u32, void *, s32, s32);
 void *SceneMan_Create(void *);
 void SceneMan_CreateModel(void *, void *, s32);
@@ -357,7 +358,6 @@ void SceneMan_SetVisible(void *, s32);
 void SceneMan_SetPosition(void *, void *, s32);
 void SceneMan_StartMotion(void *, s32, s32, f32);
 void SceneMan_StartClip(void *, s32, u32, s32);
-void Model_SetSide(void *, s32);
 void SceneMan_FacePlace(void *, void *);
 void RecordMessage_Write(void *);
 void CommentaryTask_CallRecord(s32);
@@ -533,7 +533,6 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
 
 extern void FieldScene_Update(void);
 extern void Fade_CoverWith(s32, s32, s32, s32);
-extern void *Scene_GetCamera(void *, s32);
 extern void RecordedCamera_Apply(void *, void *);
 extern void Camera_SaveProjection(void *);
 extern void SceneMan_Update(void *);

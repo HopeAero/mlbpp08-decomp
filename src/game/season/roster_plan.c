@@ -5,6 +5,24 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/random.h"
+#include "engine/math/mtx.h"
+#include "game/edit/form_menu.h"
+#include "game/life/life_team_role.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/condition.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/performance_score.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_message_panel.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 void *RoleMap_Create(void *arg0);
 extern int RosterPlan_AddPlayer(void *, u16);
 extern int RoleMap_GetCount(void *);
@@ -18,9 +36,7 @@ void RosterPlan_UpdateCanPlay(u8 *, void *, s32);
 void *RoleMap_Destroy(void *arg0, int arg1);
 extern void ScrollList_SetCount(void *, s32, s32);
 extern void *lbl_1_data_14F5E8[];
-extern void PlayerRanking_Create(void *);
 extern void TeamRanking_Init(void *);
-extern void PlayerRanking_Destroy(void *, s32);
 void ConditionMapIter_Copy(s32 *arg0, s32 *arg1);
 s32 ConditionPool_TakeLast(void);
 void ConditionMap_Find(void *arg0, void *arg1, void *arg2);
@@ -83,7 +99,6 @@ extern void PlayerSearch_FillFromLeagueModeTeam(void *, s32, s32, s32);
 void PlayerSearch_ExcludePosition(void *, s32);
 void PlayerSearch_SetPositionFilter(void *, s32);
 void PlayerSearch_SetPitcherType(void *, s32);
-void PlayerList_SortByKey(void *, s32, s32);
 s32 PlayerRanking_GetPlayer(void *, s32);
 s32 *TabList_Get(void *, u32);
 int RoleMapIter_AreSame(void *, void *);
@@ -138,10 +153,8 @@ s32 RosterPlan_CountStarterPitchers(s32 *);
 s32 TeamRanking_IsAboveAverage(void *, s32, s32);
 s32 TeamRanking_IsNearBottom(void *, s32, s32, s32);
 s32 TeamRanking_PickWeakerCategory(void *, s32, s32, s32 *, s32);
-s32 Season_IsExpansionPlace(s32);
 void *TabList_Free(void *, int);
 int TabList_Clear(void *);
-void SeasonHelpArrows_Create(void *);
 void *TabList_Create(void *);
 void TabList_Reset(void *);
 void Memory_Delete();
@@ -247,7 +260,6 @@ class V5B19A0 {
 public:
     virtual void vf08(s32);
 };
-extern "C" void *SeasonMessagePanel_New(void *, void *);
 extern "C" void SeasonMessagePanel_SetCharacter(void *, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
 extern "C" void HelpBox_SetLines(void *, s32);
@@ -349,7 +361,6 @@ void TabList_Reset(void *arg0) {
     TabList_Clear(arg0);
 }
 #pragma cplusplus on
-extern "C" s32 SeasonHelpArrows_Destroy(...);
 extern "C" int TabListIter_AreDifferent(void);
 extern "C" void TabList_End(void *arg0, int *arg1);
 extern "C" void TabListIter_Next(s32 *arg0);
@@ -458,8 +469,6 @@ typedef struct { s32 index; u8 b; u8 pad[3]; s32 prev; s32 next; void *a; void *
 void TabPanel_BuildPages(u8 *self) {
     void TabList_Add(void *arg0);
     s32 Window_New();
-    s32 Node_AddChild();
-    s32 SeasonHelp_SetControllerButton();
     s32 i;
     Node5B1FA0 *node;
     ((void (*)(void *))SeasonHelp_SetControllerButton)(self);
@@ -971,7 +980,6 @@ int PlayerNameCard_ShowTeam();
 int PlayerNameCard_SetMarkVisible();
 int ScrollList_BuildVisibleRange();
 int ScrollRangeListIter_Deref();
-int ScrollRangeListIter_Copy();
 #define P(o) (*(void **)(self + (o)))
 
 void CandidateList_UpdateRows(u8 *self) {
@@ -1073,7 +1081,6 @@ void CandidateList_Clear(void *arg0) {
 }
 #pragma legacy_struct_alignment on
 #pragma optimization_level 3
-s32 Node_AddChild();
 #pragma cplusplus on
 #pragma dont_inline on
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec5B330C;
@@ -1092,7 +1099,6 @@ void *ScrollListBase_GetBackNode(void *);
 void *ScrollListBase_GetRootNode(void *);
 void *ScrollListBase_GetContentNode(void *);
 void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
-void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -1100,10 +1106,8 @@ void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetHeight(void *);
 s32 Rect_GetWidth(void *);
 void Pane_SetPos(void *, void *);
-void *PlayerNameCard_New(void *);
 void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 void *Picture_AddFromFile(void *, s32, s32, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
 void ScrollListBase_AddRowNode(void *, void *, s32);
@@ -1731,10 +1735,6 @@ s32 PlayerSearch_CountCandidates(...);
 s32 PlayerSearch_GetResultId(...);
 void PlayerSearch_SetStaminaRange(void *, s32, s32);
 void PlayerSearch_SetPitcherType(void *, s32);
-void PlayerSearch_ExcludePitcherType(void *, s32);
-void PlayerRanking_Create(void *);
-void PlayerRanking_Destroy(void *, s32);
-void PlayerList_SortByKey(void *, s32, s32);
 s32 PlayerRanking_GetPlayer(void *, s32);
 void RosterPlan_SetRotationSize(void *, s32);
 s8 Math_ClampS8(s8, s8, s8);
@@ -1824,7 +1824,6 @@ s8 Math_ClampS8(s8 arg0, s8 arg1, s8 arg2) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" s32 PlayerWorth_CalcPitcher(...);
 extern "C" void fn_1_5B4FE4(void *arg0, u8 arg1);
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -1916,9 +1915,7 @@ extern "C" s32 RosterPlan_FindBestPitcherOfType(Outer *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" s32 PlayerSearch_GetResultId(...);
 extern "C" void fn_1_5B5264(void *arg0, s32 arg1);
-extern "C" void PlayerSearch_ExcludePitcherType(void *, s32);
 extern "C" void PlayerSearch_SetStaminaRange(void *, s32, s32);
-extern "C" s32 Roster_CountMajorsPitchers(...);
 extern "C" s32 PlayerSearch_CountCandidates(...);
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
@@ -1980,7 +1977,6 @@ struct S5B526C { u8 p0[0x78]; s32 x78; u8 q0[4]; s32 x80; u8 q1[0x90 - 0x84]; s3
 extern "C" {
 void PlayerSearch_SetThrowingHandFilter(void *, s32);
 void RosterPlan_SetLeftReliever(u8 *, u8);
-void PlayerSearch_ExcludePitcherType(void *, s32);
 void RosterPlan_SetRotationSize(void *, s32);
 s8 Math_ClampS8(s8, s8, s8);
 }
@@ -2084,7 +2080,6 @@ void RosterPlan_SetLeftReliever(u8 *arg0, u8 arg1) {
     arg0[0x74] = arg1;
 }
 #pragma cplusplus on
-extern "C" s32 PlayerTable_IsFielder(...);
 extern "C" void *RosterPlan_CountCanPlay(u8 *arg0, u32 arg1);
 extern "C" s8 RosterPlan_CalcSurplus(void *arg0, s32 arg1);
 #pragma opt_common_subs off
@@ -2158,7 +2153,6 @@ s32 RosterPlan_CountOutfielders(u8 *arg0) {
     return RosterPlan_CountMainPosition(arg0, 7) + RosterPlan_CountMainPosition(arg0, 8) + RosterPlan_CountMainPosition(arg0, 9);
 }
 
-extern void fn_1_86644(void *);
 extern void List_AddPlayerId(void *, int);
 void *RosterPlan_CountCanPlay(u8 *arg0, u32 arg1) {
     if (arg1 != 0 && arg1 < 10) {
@@ -2400,7 +2394,6 @@ s32 Draft_NeedsBatter(u8 *self) {
     return Rand_TestPerMille(500);
 }
 
-extern s32 Random_GetRange(s32, s32);
 
 #pragma dont_inline on
 int Rand_TestPerMille(int arg0) {
@@ -2492,7 +2485,6 @@ void RosterPlan_AddCoveredKinds(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 extern "C" void PlayerSearch_SetThrowingHandFilter(void *, s32);
-extern "C" void PlayerSearch_ExcludePitcherType(void *, s32);
 extern "C" s32 TeamRanking_PickPitcherNeed(void *, s32);
 extern "C" s32 RosterPlan_GetRotationSize(void *);
 extern "C" s32 fn_1_5B66B4(void *);
@@ -2539,14 +2531,9 @@ s32 fn_1_5B66B4(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" s32 PlayerScoreList_Destroy(...);
-extern "C" s32 Random_GetIntRange(...);
-extern "C" s32 PlayerRanking_GetRankedCount(...);
-extern "C" s32 Season_GetClubId(...);
 extern "C" s32 fn_1_5BEDF0(...);
 extern "C" s32 PlayerRanking_SetPlayers(...);
 extern "C" s32 PlayerScoreEntry_Init(...);
-extern "C" s32 PlayerScoreList_Add(...);
-extern "C" s32 PlayerScoreList_Create(...);
 #pragma use_lmw_stmw on
 class V5B66C4 { public: virtual s32 v08(); virtual s32 v0C(); };
 extern "C" s32 RosterPlan_PickFromList(void *self, void *src, s32 sort, u32 n_, s32 flag) {
@@ -2606,7 +2593,6 @@ void RosterPlan_ClearPositionCounts(void *arg0) {
     }
 }
 
-int PlayerTable_CanPlayPosition(void *, u8);
 void RosterPlan_AddCanPlay(u8 *arg0, s32 arg1);
 void RosterPlan_RemoveCanPlay(u8 *arg0, s32 arg1);
 void RosterPlan_AddMainPosition(u8 *arg0, s32 arg1) {
@@ -2871,7 +2857,6 @@ typedef struct {
     s32 unk4;
     s32 cmp;
 } RbTree;
-extern int NumberTree_IsLess(void *, void *, void *);
 extern void *RoleTree_Rebalance(void *, void *);
 void RoleTree_SplitNode(RbTree *tree, RbN *node);
 void *RoleTree_InitNode(u16 *arg0, const u16 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
@@ -2989,7 +2974,6 @@ typedef struct {
     s32 unk4;
     s32 cmp;
 } Unk85028Tree_5B7414;
-extern void Screen_AttachNodeAt(void);
 extern void ScrollListBase_ClearCustomSteps(void);
 extern void ScrollListBase_Init(void);
 extern void ScrollListBase_InitClip(void);
@@ -3003,8 +2987,6 @@ extern void ScrollList_Relayout(void);
 extern void ScrollList_SetCursorActive(void);
 extern void ScrollList_SetPageCurrent(void);
 extern void ScrollList_SetPageTotal(void);
-extern void SeasonHelpArrows_PlayTabSound(void);
-extern void SeasonHelpArrows_SyncIconVisibility(void);
 extern void TabbedScrollList_EnterHeader(void);
 extern void TabbedScrollList_GetEvent(void);
 extern void TabbedScrollList_IsBusy(void);
@@ -3013,7 +2995,6 @@ extern void TabbedScrollList_ShowHeaderCursor(void);
 extern void TabbedScrollList_Update(void);
 extern void fn_1_5449E4(void);
 extern void fn_1_547984(void);
-extern void SeasonHelpArrows_InitCount(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -3316,7 +3297,6 @@ void Player_SetAbsence(void *arg0, u32 *arg1) {
 }
 
 extern u8 *Player_FindConditionEntry(void *);
-u32 Condition_GetAbsence(u32 *arg0);
 u32 Player_GetAbsence(void *arg0) {
     return Condition_GetAbsence((u32 *)(Player_FindConditionEntry(arg0) + 4));
 }

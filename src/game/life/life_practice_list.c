@@ -2,8 +2,13 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
-extern s32 Random_GetBelow(s32);
-s32 Life_IsPitcher(void);
+#include "engine/gfx/random.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_practice_gains.h"
+#include "game/season/season_setup_and_calendar.h"
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -25,8 +30,6 @@ struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
 extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
-void *LifeContactBook_Get(void);
-u8 *LifeContactBook_FindPerson(void *, int);
 #pragma cplusplus on
 extern "C" {
 }
@@ -35,7 +38,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -61,7 +63,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Life_IsPlayerInMajors(void);
 
 #pragma dont_inline on
 
@@ -126,8 +127,6 @@ void *Life_GetPracticeRecord(s32);
 void *Life_GetDayExp(void);
 u8 Life_GetEnergy(void);
 u8 Life_GetFatigue(void);
-void *LifeDay_GetFlags(void);
-const u8 *LifePractice_GetDrillGains(u32, s32);
 f32 LifePractice_GetCoachRate(s32);
 s32 LifePractice_TryLearnPitch(s32, s32);
 u8 LifePractice_TrainPitch(s32, s32, u32);
@@ -209,12 +208,10 @@ typedef struct { s32 pitch; u8 a; u8 b; } PitchEntry_4C167C;
 typedef struct { PitchEntry_4C167C e[24]; } PitchTable_4C167C;
 extern PitchTable_4C167C pitchKinds_4C167C;
 extern PitchTable_4C167C pitchSlots_4C167C;
-void *Life_GetPlayerRecord(void);
 u8 PackedPlayer_GetPitchType(void *, u8);
 void PackedPlayer_SetPitchType(void *, u8, u8);
 void PackedPlayer_SetPitchLevel(void *, u8, u8);
 u8 *Life_GetGrowthLimits(void);
-u8 Life_SumPitchLevels(void);
 s32 Life_GetPitcherType(void);
 static inline u8 firstOf_4C167C(PitchTable_4C167C table, s32 pitch) {
     s32 i;
@@ -276,7 +273,6 @@ s32 LifePractice_TryLearnPitch(s32 pitch, s32 mode) {
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 /* One more session for a pitch the player already throws. */
-u8 *LifePractice_GetPitchGains(void);
 #pragma function_align 4
 u8 LifePractice_TrainPitch(s32 pitch, s32 mode, u32 times) {
     f32 rate = 1.0f;
@@ -408,10 +404,7 @@ void LifePracticeList_FillDrills(TrainingList_4C1C6C *list) {
     add_4C1C6C(list, 0x23);
 }
 /* Adds the pitches to the list: first the ones he throws, then the ones open to him. */
-s32 Life_IsPlayerInMinors(void);
-void *Season_GetCalendar(void);
 s32 Season_IsCampTime(void *);
-s32 Life_HasItem(s32, s32, s32);
 #pragma use_lmw_stmw on
 #pragma function_align 4
 void LifePracticeList_AddPitchDrills(TrainingList_4C1C6C *list) {

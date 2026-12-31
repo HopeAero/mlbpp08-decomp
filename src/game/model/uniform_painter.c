@@ -2,6 +2,12 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/system/tex_set.h"
+#include "game/mii/mii_team.h"
+#include "game/model/uniform_painter.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/quat.h"
 
 extern void *gMotionClips[];
 
@@ -65,8 +71,6 @@ typedef struct {
 extern Bss156A0C gCapImage;
 
 void Screen_AttachNode(void *, s32);
-void UniformCanvas_Begin(void *);
-void fn_1_156C94(void *);
 void UniformCanvas_Reset(void *);
 extern s32 gGraphics;
 extern s32 lbl_1_bss_8A2C;
@@ -75,7 +79,6 @@ extern f32 lbl_1_bss_83C8[4];
 extern f32 lbl_1_bss_83D8[4];
 int Look_GetHeadGearPlace(void *);
 void *Gfx_GetTextures(s32);
-void TexSet_Reset(void *);
 void TexSet_LoadPalette(void *, void *, s32);
 void TexSet_LoadImage(void *, void *, s32);
 void TexSet_InvalidateAll_80053914(void *, void *);
@@ -243,7 +246,6 @@ void UniformCanvas_PaintShirtBase(void *);
 void UniformPainter_PaintNumber(void *);
 void UniformCanvas_PaintCapBase(void *);
 void UniformCanvas_RestoreScreen(void);
-void fn_1_1795E8(void);
 void DCFlushRange(void *, u32);
 void *memcpy(void *, const void *, unsigned long);
 extern u8 gMem1Heap[];
@@ -877,10 +879,6 @@ void UniformCanvas_Reset(void *arg0)
     M2C_FIELD(arg0, s32 *, 0x1FC) = -1;
 }
 
-extern void Screen_AttachNodeAt(void);
-extern void fn_1_114578(void);
-extern void fn_1_11457C(void);
-extern void fn_1_DD6A4(void);
 extern void Node_Update(void);
 extern void Node_Draw(void);
 const f32 lbl_1_rodata_12D0C[43] = {

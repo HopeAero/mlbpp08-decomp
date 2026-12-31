@@ -11,11 +11,17 @@
 #include "game/match/pitch_plot_result.h"
 #include "game/match/pitch_result.h"
 #include "game/match/pitch_zone_result.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
 
-extern s32 Match_GetSide(s32);
 extern void PitchResult_ShowTeam(void *);
 #pragma cplusplus on
 struct VObj1AAB3C { virtual ~VObj1AAB3C(); };
@@ -76,13 +82,11 @@ static inline void SetPosFC(void *p, f32 x, f32 y) {
     M2C_FIELD(p, f32 *, 0xFC) = x;
     M2C_FIELD(p, f32 *, 0x100) = y;
 }
-extern void Match_SwitchMenuSide(void);
 extern void PitchTypeCounter_Release(void *);
 
 extern void __destroy_arr(void *, void *, int, int);
 extern void *lbl_1_data_3FE08[];
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Scene_GetManager(void);
 extern s32 Scene_GetPrevious(void);
 void *PitchZoneResult_Create(void *);
 void *PitchTypeCounter_Create(void *);
@@ -212,8 +216,6 @@ int PitchZoneResult_SwitchTeam(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern u32 lbl_1_data_3FDF8[];
 extern u32 lbl_1_data_3FDF0[];
 #pragma ppc_iro_level 1
@@ -221,8 +223,6 @@ struct V1A6BBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(voi
 struct Vec1A6BBC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void PitchResult_BuildParts(void *);
 extern "C" void PitchZoneResult_BuildCounters(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void PitchZoneResult_BuildParts(u8 *self) {
     s32 i;
     s32 j;
@@ -633,52 +633,21 @@ extern "C" void PitchTypeCounter_ShowTwoTypes(void *arg0, s32 arg1, s32 arg2, s3
 
 #pragma dont_inline on
 
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 extern void PitchResult_Build(void);
 extern void PitchResult_UpdateButtons(void);
 extern void PitchResult_Accept(void);
 extern void PitchResult_Cancel(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 u32 lbl_1_data_3FDF0[2] = { 0x4000051C, 0x40048734 };
 u32 lbl_1_data_3FDF8[4] = { 0x40047ED4, 0x40047314, 0x40047318, 0 };
 void *lbl_1_data_3FE08[94] = {

@@ -3,12 +3,18 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/math/vec.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary_facts.h"
+#include "game/system/mode_checks_and_memory.h"
 
 extern void *gFirstCommentator;
 extern void *gSecondCommentator;
 extern void Commentary_Reset(void *);
 extern u32 Rotation_GetPitcher(void *, s32);
-extern u32 Player_GetId(void *);
 extern s32 Commentary_GetPitcher(void);
 extern u32 Player_GetSeasonHittingStreak(u16);
 extern s32 CommentaryFacts_IsSpringGame(void *);
@@ -26,7 +32,6 @@ typedef struct { Unk12_25E e[19]; } Tbl26EB54;
 extern const s32 gCommentaryIdleTalk[];
 extern u8 *gAtBat;
 extern u8 *gGameState;
-extern void *ModeMatch_Get(void);
 s32 fn_1_268A50(void *arg0);
 int League_IsSeasonKind(void);
 extern s32 Commentary_GetFirstTeam(void);
@@ -63,8 +68,6 @@ extern u8 *gMatch;
 extern u8 **lbl_1_bss_12068;
 extern u32 Schedule_CountSeriesGames(u8, u8);
 extern u8 *League_GetSettings(void);
-extern void Math_SetVec4(f32 *, f32, f32, f32);
-extern f32 Vec_GetAngle(f32 *, f32 *);
 extern s32 CommentaryFacts_IsRegularSeasonGame(void *);
 extern s32 StatKind_GetCurrentValue(s32, s32);
 extern u16 Player_GetSeasonWins(u16 arg0);
@@ -745,7 +748,6 @@ s32 CommentaryFacts_IsLastSeasonGame(void *arg0) {
     return ret;
 }
 
-extern u8 Player_GetArmStrength(void *);
 s32 CommentaryFacts_HasStrongArm(void *a, void *b) {
     s32 r = 0;
     if (b != 0) {
@@ -2051,7 +2053,6 @@ s32 CommentaryFacts_GetProYears(void *arg0, void *arg1) {
     return (u8)Player_GetProYears(arg1);
 }
 
-extern int Player_GetProYears(void *);
 extern int Season_IsRegularSeasonDay(void);
 extern int Season_IsAllStarGame(void);
 extern int League_IsSeasonKind(void);
@@ -3214,7 +3215,6 @@ void CommentaryTask_NoteInjuryEnd(void) {
     if (gSecondCommentator != 0) Commentary_NoteInjuryEnd(gSecondCommentator);
 }
 
-extern void Commentary_StopTalking(void *);
 void CommentaryTask_StopHomeRunCall(void) {
     if (gFirstCommentator != 0) Commentary_StopTalking(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_StopTalking(gSecondCommentator);
@@ -3556,7 +3556,6 @@ void CommentaryTask_CallHitByPitch(void *arg0) { CommentaryTask_AddEvent(arg0, 0
 
 void CommentaryTask_CallNewBatter(void *arg0) { CommentaryTask_AddEvent(arg0, 0x5C); }
 
-extern s32 Rand_RangeFromMatch(s32);
 #pragma function_align 4
 void CommentaryTask_UpdateIdleTalk(u8 *arg0) {
     Tbl26EB54 tbl = (*(const Tbl26EB54 *)gCommentaryIdleTalk);

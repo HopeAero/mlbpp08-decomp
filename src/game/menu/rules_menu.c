@@ -12,6 +12,21 @@
 #include "FCE6CWidget.h"
 #include "game/match/celebration_cast.h"
 #include "game/match/recorded_camera.h"
+#include "engine/file/file_data.h"
+#include "engine/model/model_node.h"
+#include "game/menu/exhibition_options_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/rules_menu.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/text_picture.h"
 extern int Screen_SetState(void *, s32);
 extern void MainSavePort_StartWrite();
 extern int SavePort_IsBusy();
@@ -58,7 +73,6 @@ static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf4
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 static inline void Load7535E4(void *obj, s32 a, s32 b) { ModelNode_SetModel(obj, FileData_LoadModel(a, b)); }
 struct VPad74B81C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -73,16 +87,12 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern s32 Input_GetControllerType(s32);
-extern s32 Match_IsExhibitionMode(void);
 extern u8 *gGameState;
 extern void *gAtBat[];
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
-void* Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 extern void *Picture_Create(void);
 extern void Picture_Load(void *, s32, void *);
@@ -116,7 +126,6 @@ extern void Picture_Load(void *, s32, void *);
 
 #pragma inline_depth(reset)
 
-extern s32 Match_IsSeasonMode(void);
 
 #pragma dont_inline on
 
@@ -182,7 +191,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 extern int Screen_SetState();
 
-void *Text_GetMatchSetupText(u32 arg0);
 
 #pragma dont_inline on
 
@@ -283,7 +291,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern void *FileData_LoadModel(s32, s32);
 #pragma push
 #pragma inline_depth(smart)
 
@@ -293,8 +300,7 @@ extern void *FileData_LoadModel(s32, s32);
 
 typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
-  void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
-void *FileData_LoadPalette(s32, s32); 
+   void ModelNode_SetModel(void *, void *);
 }
 #pragma inline_depth(8)
 static inline void set7541D4(D7541D4 *d, void *a, void *x) { d->magic = 0x4D415443; d->size = 0x10; d->data = a; d->x = x; }
@@ -347,7 +353,6 @@ static inline f32 Dot755DE4(const V755DE4 *a, const V755DE4 *b) {
 #pragma function_align reset
 #pragma ppc_iro_level reset
 
-extern void *fn_1_755FAC(void *);
 
 void *fn_1_755F3C(void *arg0) {
     void *p = Memory_New(0x6f40);
@@ -362,28 +367,11 @@ void *fn_1_755F3C(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-extern void MenuScreen_Create(void *);
-extern void ListCursor_Create(void *);
 extern void *Picture_Create(void);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Slide_Create(void *);
-extern s32 Input_GetControllerType(s32);
-extern s32 Match_IsLeagueMode(void);
-extern s32 Match_IsSeasonMode(void);
-extern s32 Match_IsExhibitionMode(void);
-extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_8216C(void *, s32);
-extern void ListCursor_SetVerticalMode(void *, s32);
-extern void ListCursor_SetHorizontalMode(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetVisibleColumns(void *, s32);
-extern void ListCursor_SetVisibleRows(void *, s32);
 extern void ListCursor_SetScrollByLine(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 extern s32 fn_1_CD800(void);
-extern s32 Team_GetMlbLeague(s32);
 extern u8 *gGameState;
 extern void *lbl_1_data_168DB4[];
 }
@@ -653,9 +641,6 @@ extern "C" void *fn_1_755FAC(void *arg0) {
 #pragma use_lmw_stmw on
 extern "C" void *fn_1_7565D0(void *arg0, s32 arg1) {
     extern void *lbl_1_data_168DB4[];
-    extern void Slide_Destroy(void *, s32);
-    extern void ListCursor_Destroy(void *, s32);
-    extern void MenuScreen_Destroy(void *, s32);
     extern void Picture_Destroy(void *, s32);
     extern void __destroy_arr(void *, void *, s32, s32);
     s32 off;
@@ -708,11 +693,7 @@ void fn_1_75676C(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void MenuScreen_Build(void *);
 void fn_1_7567B4(void *arg0) {
-    s32 fn_1_DA32C(void *);
-    void Scene_ShowBackground(void *);
-    extern void MenuScreen_Build(void *);
     void RulesMenu_Build(void *);
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
@@ -736,12 +717,7 @@ extern s32 ListCursor_MoveRight(void *);
 extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern s32 ListCursor_GetVisibleColumn(void *);
-extern s32 ListCursor_GetVisibleRow(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void Picture_SetPalettes(void *, void *);
@@ -771,30 +747,12 @@ static inline u8 isEnabled_755FAC(RuleScreen_755FAC *self, s32 row) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_Init(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
@@ -810,16 +768,7 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_756810(void *arg0);
-extern "C" void fn_1_75706C(u8 *arg0);
-extern "C" void fn_1_757084(u8 *arg0);
 extern "C" void fn_1_75709C(char *arg0);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_E4D1C(void);
 const s32 s_textures_755FAC[2] = { 214, 0 };
 
 extern "C" void fn_1_756810(void *arg0) {
@@ -1024,8 +973,6 @@ void fn_1_75709C(char *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-extern void Screen_AddTitle(void *, s32, s32);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
@@ -1033,14 +980,11 @@ extern s16 *Layout_GetArea(s32, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern s32 ListCursor_CountRows(void *, s32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, f32, s32, s32);
 extern void *fn_1_10D1C(void *);
-extern void ScrollBar_SetPos(void *, f32, f32);
 extern void ScrollBar_Show(void *, s32);
 extern void *HelpBox_New(void *, s32, s32);
 extern void HelpBox_SetLines(void *, s32);
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern s32 MainSavePort_New(void *, s32);
 }

@@ -6,14 +6,17 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/math/vec.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/roster/pitch_chart.h"
 extern void SurfBuilder_AddSurf(void *, s32);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void DividerLine_Build();
 extern void DividerPieceList_FreeLink(void *);
 
 extern void *Picture_ResolveData(s32, void *);
 extern s32 FileData_LoadPalette(s32, s32);
-extern void *ButtonIcon_GetKindData(u32);
 #pragma cplusplus on
 class V5C510_Obj {
 public:
@@ -37,7 +40,6 @@ public:
 #pragma cplusplus reset
 struct L5D0D0_Node;
 extern void DividerLine_Clear(void *);
-extern void *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Math_CopyPoint(void *, void *);
 struct L5E4A4_Obj;
 extern void Math_CopyVec4_F118(void *, void *);
@@ -90,7 +92,6 @@ extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -127,7 +128,6 @@ class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
-void TeamGrid_Show(u8 *arg0);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 
@@ -140,7 +140,6 @@ void TeamGrid_Show(u8 *arg0);
 
 #pragma use_lmw_stmw reset
 
-extern u8 *Arrange_GetEditedSlot(void);
 
 #pragma scheduling on
 
@@ -150,7 +149,6 @@ extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 
-extern "C" u8 *Arrange_GetEditedSlot(void);
 
 #pragma cplusplus on
 
@@ -1364,7 +1362,6 @@ void *DividerPieceList_DestroyLink(void *arg0, int arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *lbl_1_data_63C8[17] = {

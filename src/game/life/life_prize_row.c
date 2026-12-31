@@ -7,6 +7,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_day_plan.h"
+#include "game/roster/pitch_chart.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -32,7 +34,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -72,7 +73,6 @@ struct fn_1_49E8A0_child {
     virtual void vf08(s32 arg);
 };
 #pragma cplusplus reset
-extern s32 LifeSeason_GetStartKind(void);
 
 
 #pragma use_lmw_stmw on
@@ -247,7 +247,6 @@ extern "C" void LifePrizeRow_Build(u8 *self, u32 kind, s32 n)
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_13CD08[16] = {

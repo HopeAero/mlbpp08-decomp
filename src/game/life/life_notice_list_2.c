@@ -8,11 +8,15 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/batting_box_score.h"
+#include "game/life/life_amount_input.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
 #pragma cplusplus reset
-extern void *LifeAmountInput_Create(void *, void *, void *, void *);
 #pragma cplusplus on
 struct V4BE668 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void vf1c(void *); };
 #pragma cplusplus reset
@@ -168,11 +172,9 @@ void LifeNoticeEntryList_GetEnd(void *arg0, void *arg1) { LifeNoticeEntryListIte
 /* Tells if two places of the list of notices are different. */
 int LifeNoticeEntryListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
-extern void ComposedPictureHolder_Set(void *, void *);
 #pragma cplusplus on
 struct V4BDFC8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
-extern void ComposedPictureHolder_Destroy(void *, int);
 #pragma dont_inline on
 /* Deletes the notices of the home screen and what it holds. */
 void *LifeNoticeList_Destroy(void *arg0, int arg1) {
@@ -316,8 +318,6 @@ static s32 tblD4BE3AC[5] = { 3, 2, 5, 4, 6 };
 static s32 tblE4BE3AC[9][2] = { {0,0}, {0,0}, {0,0}, {0x400000A0,0}, {0x400000A8,0}, {0x400000AC,0}, {0x400000B0,0}, {0x400000A4,0}, {0x400000B4,0} };
 class V4BE3AC { public: virtual void v08(); virtual void v0C(); virtual void v10(void *); virtual void v14(); virtual void v18(); };
 extern "C" void *ComposedPictureHolder_Get(void *);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline on
@@ -405,7 +405,6 @@ extern "C" void *LifeAmountInput_New(void *arg0, void *arg1, void *arg2, void *a
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

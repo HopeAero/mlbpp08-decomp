@@ -8,7 +8,20 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
-extern void fn_1_E4D1C(void *);
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_family_card.h"
+#include "game/life/life_family_menu.h"
+#include "game/life/life_talk_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_number_spinner.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 class VObjDel41DCBC { public: virtual void v08(s32); };
 struct D6A40_Del { virtual ~D6A40_Del(); };
@@ -17,21 +30,16 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-void *SeasonScreen_Create(void *);
 typedef struct S41C2 { s32 a, b; } S41C2;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
 
 /* The switch in LifeTalkScreen_ShowSpeaker supplies the 33 case addresses when recovered. */
 
-void Screen_StartBuild(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, int);
 void SeasonScreen_Build(void);
-extern void SeasonScreen_Destroy(void *, int);
 void *LifeFamilyMenu_Create(void *);
 
 #pragma use_lmw_stmw on
@@ -44,11 +52,9 @@ void *LifeFamilyMenu_Create(void *);
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Picture_AddEmpty(void *);
 
 #pragma cplusplus reset
 void *Screen_GetLayer(void *, s32);
-void *Picture_AddEmpty(void *);
 
 #pragma cplusplus on
 #pragma function_align 4
@@ -62,7 +68,6 @@ typedef struct PackedPos {
     s16 y;
 } PackedPos;
 
-void PackedDate_Clear(u32 *arg0);
 
 #pragma c99 on
 #pragma use_lmw_stmw on
@@ -82,7 +87,6 @@ extern "C" {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void *Season_GetCalendar(void);
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -444,8 +448,6 @@ void LifeFamilyMenu_FillDefaults(void *self_) {
     void LifeFamilyMenu_SortChildren(void *);
     void LifeFamilyMenu_MixSkin(void *arg0);
     void LifeFamilyMenu_CalcChildAgeLimit(u8 *self);
-    void PackedDate_Copy(s32 *arg0, s32 *arg1);
-    s32 NamePool_IsReady(void *arg0);
     S41E064 *self = (S41E064 *)self_;
     D41E064 d;
     s32 n;
@@ -735,10 +737,6 @@ extern "C" void LifeFamilyMenu_BuildDateFrame(void *arg0) {
     Pane_SetPos(LifeDateFrameHolder_Get(base + 0x3134), base + 0x2D80);
     ((Unk41DDA0Cls *)LifeDateFrameHolder_Get(base + 0x3134))->vf10(0);
 }
-extern "C" int NumberSpinner_SetValue();
-extern "C" int SeasonNumberSpinner_SetValueRange();
-extern "C" s32 fn_1_404828(...);
-extern "C" int NumberSpinner_GetNode();
 extern "C" s32 NumberSpinner_New(...);
 typedef struct { u32 year : 8; u32 month : 4; u32 day : 5; u32 rest : 15; } Date41EB28;
 class Obj41EB28 { public: virtual void vf08(); virtual void vf0c(); virtual void vf10(s32); };
@@ -791,7 +789,6 @@ extern "C" void LifeFamilyMenu_BuildFacePicker(void *arg0) {
     ((Unk41DDA0Cls *)LifeFacePickerHolder_Get(base + 0x3138))->vf10(0);
 }
 
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 /* Adds the cursor of the rows and the one of the faces. */
 extern "C" void LifeFamilyMenu_BuildCursors(void *arg0) {
@@ -849,10 +846,6 @@ typedef struct { u32 year : 8, month : 4, day : 5, rest : 15; } D41F070;
 extern void PackedDate_CopyFrom(s32 *arg0, s32 *arg1);
 extern void Pane_SetPos(void *, void *);
 extern void LifeFamilyMenu_CalcChildAgeLimit(u8 *self);
-extern int NumberSpinner_GetValue();
-extern int NumberSpinner_GetNode();
-extern int NumberSpinner_SetValue();
-extern int SeasonNumberSpinner_SetValueRange();
 #pragma cplusplus on
 class V41F070 { public: virtual void v0(); virtual void v1(); virtual void v2(s32); };
 struct E41F070 { u8 a[0x10], b[0x10], c[0x10], d[0x10]; };
@@ -1402,7 +1395,6 @@ void LifeFamilyMenu_UpdateDateDigit(void *arg0) {
 #pragma opt_strength_reduction off
 #pragma ppc_iro_level 0
 typedef struct { u32 year : 8, month : 4, day : 5, rest : 15; } D420644;
-extern void PackedDate_Copy(s32 *arg0, s32 *arg1);
 extern s32 LifeFamilyDate_CalcAge(D420644);
 extern void *Life_GetNewPlayer(void);
 extern u16 PackedPlayer_GetBirthYear(void *);
@@ -1439,9 +1431,7 @@ void LifeFamilyMenu_CalcChildAgeLimit(u8 *self) {
 #pragma dont_inline on
 typedef struct { u32 year : 8, month : 4, day : 5, rest : 15; } D420784;
 typedef struct { u8 pad[0x18]; D420784 date; } P420784;
-extern void PackedDate_Copy(s32 *arg0, s32 *arg1);
 extern s32 LifeFamilyDate_CalcAge();
-extern int SeasonNumberSpinner_SetValueRange();
 extern void LifeFamilyMenu_CalcChildAgeLimit(u8 *self);
 extern void LifeFamilyMenu_SortChildren(void *);
 extern void LifeFamilyMenu_RefreshCards(u8 *arg0);
@@ -1640,7 +1630,6 @@ void LifeFamilyMenu_MixSkin(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 extern void *LifeFamilyCardHolder_Get(void *);
-extern void LifeFamilyCard_Refresh(void *, void *);
 /* Writes again the cards of all the family. */
 void LifeFamilyMenu_RefreshCards(u8 *arg0) {
     u16 i;
@@ -1763,35 +1752,16 @@ extern "C" void LifeDateFrameHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1802,14 +1772,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_134ED8[60] = {
     0, 0, (void *)LifeFamilyMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeFamilyMenu_Release, (void *)LifeFamilyMenu_Init, (void *)SeasonScreen_AreFilesReady,

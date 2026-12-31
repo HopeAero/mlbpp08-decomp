@@ -1,6 +1,10 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/system/engine.h"
+#include "engine/math/buttons.h"
+#include "engine/math/skin.h"
+#include "engine/model/shape.h"
+#include "engine/system/main.h"
 
 #pragma cplusplus on
 struct Unk8005833C {
@@ -172,8 +176,6 @@ extern "C" {
 
 #pragma pop
 
-extern void AnimKeys_ReadColors(s32, s32, s32, u8 *, u8 *);
-extern void AnimKeys_ReadScaled(s32, s32, s32, f32 *, f32 *, f32);
 
 #pragma push
 #pragma inline_depth(1)
@@ -193,8 +195,6 @@ s32 fn_8005810C(void *arg0, u8 *arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
-    void AnimKeys_ReadPacked(s32, s32, s32, s16 *, s16 *);
-    void AnimKeys_ReadShorts(s32, s32, s32, s16 *, s16 *);
     register s32 *flags;
 
     M2C_FIELD(arg0, s16 *, 0x44) = M2C_FIELD(arg1, s16 *, 0x14);
@@ -221,8 +221,6 @@ s32 fn_800581AC(void *arg0, s32 arg1) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0xC) + (arg1 * 0x18);
 }
 
-void AnimKeys_ReadPacked(s32, s32, s32, s16 *, s16 *);
-void AnimKeys_ReadShorts(s32, s32, s32, s16 *, s16 *);
 s32 fn_800581C0(void *arg0, s32 arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
@@ -308,7 +306,6 @@ typedef struct ShapeObject {
 extern void Memory_DeleteArray(void *);
 extern void Memory_Free(void *);
 void Shape_FreeMeshes(void *);
-void *ListNode_Destroy(void *, s32);
 
 static inline void FreeShapeGroups(ShapeObject *shape) {
     s32 i;
@@ -1253,7 +1250,6 @@ extern void DCFlushRange(void *, u32);
 extern void Thread_Yield(void);
 extern s32 Project_Relocate(void *, void *);
 extern void Memory_Free(void *);
-extern void *Heap_AllocFromTail(void *, u32, s32);
 extern void *Memory_NewArray(s32);
 extern void Memory_DeleteArray(void *);
 extern s32 DVDOpen(s32, void *);
@@ -1492,7 +1488,6 @@ void Memory_Free(void *arg0);
 
 void *Heap_Alloc(void *heapArg, s32 size, s32 align);
 
-void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align);
 
 extern void *Heap_Alloc(void *, s32, s32);
 extern void Node_Destroy(s32, s32);

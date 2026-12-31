@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "engine/gfx/random.h"
+#include "game/menu/card_collection.h"
+#include "game/menu/shop_cart.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/menu/shop_menu.h"
+#include "game/menu/shop_menu_lists.h"
+#include "game/roster/player_card.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
 
@@ -64,14 +71,9 @@ void ShopCardPlaceList_Clear(void *);
 extern void *lbl_1_data_16461C[];
 extern s32 lbl_1_data_164640[];
 extern u16 CardCollection_GetPlayerId(void *, void *);
-extern void CardCollection_LoadPlayer(void *, u16);
 void *ShopCardPlaceList_Create(void *);
 
 extern void *lbl_1_data_164610[];
-extern void CardList_Create(void *);
-extern void ShopCardPool_Clear();
-extern void *Player_Create(void *);
-extern void *Player_Destroy(void *, int);
 extern u8 Player_GetMainPosition(void *);
 extern s32 CardCollection_GetCardCount(s32);
 void ShopCardPool_LoadPlayer(void *, void *, void *);
@@ -245,7 +247,6 @@ extern "C" void ShopCardPool_Free(void) {
 #pragma cplusplus reset
 
 extern void ShopCardPool_Allocate(void);
-void *ShopCardPool_Get(void);
 #pragma dont_inline on
 void *ShopCardPool_Get(void) {
     if (gShopCardPool == 0) {
@@ -255,17 +256,13 @@ void *ShopCardPool_Get(void) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void CardList_Clear(void *);
-extern "C" s32 Random_GetSecondBelow();
 extern "C" void ShopCardPlaceList_RemoveFirst(void *arg0);
 extern "C" void ShopCardPlaceList_SetPlace(s32 *arg0, s32 *arg1);
 extern "C" void ShopCardPlaceList_ClearPlace(s32 *arg0);
 extern "C" s32 ShopCardPool_GetPitcherTotal(void *arg0);
 extern "C" s32 ShopCardPool_GetFielderTotal(void *arg0);
 extern "C" void CardList_GetAt(void);
-extern "C" s32 ShopCardPool_CountPitchers(...);
 extern "C" s32 ShopCardPool_CountFielders(...);
-extern "C" s32 ShopCardDraw_Clear(...);
 class Obj6E1CB0;
 extern "C" void ShopCardPlaceList_GetEntry(Obj6E1CB0 **arg0);
 #pragma cplusplus reset
@@ -421,7 +418,6 @@ void ShopCardPool_FillMissing(u8 *self) {
     void CardEntry_CopyTo(void *arg0, void *arg1);
     void ShopCardPlaceList_MoveNext(s32 *arg0, void **arg1);
     int ShopCardPlaceList_AreSame(void *arg0, void *arg1);
-    s32 Random_GetSecondBelow();
     s32 ShopCardPlaceList_GetCount();
     void ShopCardPlaceList_Add(void *arg0, void *arg1);
     s32 CardList_GetCount();
@@ -564,7 +560,6 @@ typedef struct L5D0D0_Node L5D0D0_Node;
 L5D0D0_Node *ShopCardPlaceList_GetLink(void *arg0, L5D0D0_Node **arg1);
 L5D0D0_Node *ShopCardPlaceList_GetLink(void *arg0, L5D0D0_Node **arg1) { return *arg1; }
 
-extern void CardList_Clear(void *);
 void ShopCardPool_Clear(u8 *arg0) {
     CardList_Clear(arg0 + 4);
     ShopCardPlaceList_Clear(arg0 + 0x224);
@@ -585,7 +580,6 @@ int CardList_Append(void *arg0, void *arg1) {
 
 void CardList_ReadAt(void) { CardList_FindEntry(); }
 
-void *CardList_InitBlock(void *);
 int CardList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x20c, 1);
     if (node != 0) {
@@ -630,7 +624,6 @@ void CardEntry_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair
 
 #pragma dont_inline reset
 
-extern void *ShopCardPool_Get(void);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 

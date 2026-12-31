@@ -6,6 +6,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/player_search.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/season_gauge.h"
+#include "game/ui/label_and_slides.h"
 static s32 lbl_1_data_14CCC8[2] = {0x4000043C, 0x40000484};
 static s32 lbl_1_data_14CCD0[2] = {0x400005A4, 0x400005EC};
 static s32 lbl_1_data_14CCD8[2] = {0x40000044, 0x40000054};
@@ -14,15 +21,11 @@ static s32 lbl_1_data_14CCE0[2] = {0x40000044, 0x40000054};
 #pragma pack(pop)
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void SeasonAnimatedPicture_Destroy(void *, int);
-extern void *Picture_AddEmpty(void *);
-extern void SeasonAnimatedPicture_Build(void *, int, int, int);
 extern void *lbl_1_data_14CD24[23];
 typedef struct { s32 a, b, c; } Words3_593C50;
 extern void *lbl_1_data_14CD00[];
 #pragma cplusplus on
 struct V593C50A { virtual void vf08(); virtual void vf0C(int, f32); virtual int vf10(); };
-extern "C" void SeasonAnimatedPicture_UpdateIdle(void *);
 extern "C" V593C50A *SeasonAnimatedPicture_GetTimer(void *);
 extern "C" V593C50A *SeasonAnimatedPicture_GetFader(void *);
 extern "C" s32 __cvt_fp2unsigned(f32);
@@ -44,7 +47,6 @@ public:
 
 #pragma use_lmw_stmw reset
 
-int Math_ClampIntInRange_588CC0(int lo, int hi, int v);
 
 static inline s32 conv588C4C(s32 x) { return Math_ClampIntInRange_588CC0(x, 0, 0x3C); }
 
@@ -161,7 +163,6 @@ extern "C" void fn_1_58C90C_tmp(void *arg0, s32 arg1) {
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNodeAt(void);
 extern void SeasonAnimatedPicture_Draw(void);
 extern void *SeasonSpinEffect_Destroy(void *arg0, int arg1);
 extern void SeasonSpinEffect_StepIdle(void);
@@ -180,10 +181,8 @@ extern "C" void Pane_UpdateMatrix(void);
 extern "C" void fn_1_593B18(void *arg0);
 extern "C" void SeasonSpinEffect_Update(struct Ptmf593B1C *arg0);
 extern "C" void SeasonSpinEffect_StartAnimation(void *arg0);
-extern "C" void SeasonAnimatedPicture_IsPlaying(void);
 extern "C" void SeasonSpinEffect_Build(void *arg0);
 extern "C" void SeasonSpinEffect_PlaceSelectedArtwork(u8 *arg0);
-extern "C" void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 void *lbl_1_data_14CD24[23] = {
     0, 0, (void *)SeasonSpinEffect_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonAnimatedPicture_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
@@ -202,7 +201,6 @@ enum { MARK_NONE, MARK_ENOUGH, MARK_TOO_FEW };
 
 #pragma use_lmw_stmw on
 /* fills the league leaders of the twelve kinds of record: of everybody and of the given team */
-extern "C" void *PlayerRanking_Create(void *arg0);
 
 #pragma use_lmw_stmw reset
 
@@ -292,8 +290,6 @@ static inline void Copy5920C8(Fade5920C8 *d, const Fade5920C8 *s) {
 }
 
 static inline void Set5920C8(Self5920C8 *self, s32 i, f32 v) {
-    void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2);
-    void SeasonGauge_SetBarVisible(u8 *arg0, s32 arg1, s32 arg2);
     f32 w;
     self->fade[i].value = v;
     w = Wrap59257C(v);
@@ -345,8 +341,6 @@ static inline f32 Wrap59269C(f32 v) {
     return v;
 }
 static inline void Set59269C(Self59269C *self, s32 i, f32 v) {
-    void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2);
-    void SeasonGauge_SetBarVisible(u8 *arg0, s32 arg1, s32 arg2);
     f32 w;
     ((Fade59269C *)((u8 *)self + i * 0x18 + 0xFC))->value = v;
     w = Wrap59269C(v);
@@ -357,8 +351,6 @@ static inline void Set59269C(Self59269C *self, s32 i, f32 v) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-void SeasonGauge_SetBarVisible(u8 *, s32, s32);
-void SeasonGauge_SetBarValue(void *, int, f32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline u8 High592924(Self59269C *self, s32 i) {
@@ -389,7 +381,6 @@ extern void *SeasonSpinEffect_Create(void *);
 
 void *SeasonSpinEffect_Create(void *arg0) {
     typedef struct { s32 a, b, c; } Words3;
-    void SeasonAnimatedPicture_Init(void *);
     extern void *lbl_1_data_14CD24[23];
     extern void *lbl_1_data_14CCE8[];
     SeasonAnimatedPicture_Init(arg0);
@@ -456,7 +447,6 @@ extern "C" void fn_1_593B18(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SeasonAnimatedPicture_Update(void *);
 extern "C" void SeasonSpinEffect_Update(Ptmf593B1C *arg0) {
     SeasonAnimatedPicture_Update(arg0);
     (arg0->*(arg0->pmf))();
@@ -464,7 +454,6 @@ extern "C" void SeasonSpinEffect_Update(Ptmf593B1C *arg0) {
 #pragma cplusplus reset
 
 struct V593B5C { virtual void vf08(); virtual void vf0C(f32); virtual void vf10(); virtual int vf14(); };
-extern "C" f32 TimedValue_GetCurrentValue(void *);
 extern "C" void *SeasonAnimatedPicture_GetPicture(void *);
 extern "C" void Pane_SetRotX(void *, f32);
 extern "C" void *lbl_1_data_14CCF4[];
@@ -523,8 +512,6 @@ extern "C" void SeasonSpinEffect_StepFadeOut(void *arg0) {
 }
 
 extern "C" s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
-extern "C" void *SeasonAnimatedPicture_GetLayoutId(void *);
-extern "C" void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" s32 Pane_SetPos(void *, void *);
 
@@ -562,4 +549,3 @@ extern "C" void SeasonSpinEffect_PlaceSelectedArtwork(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void SeasonAnimatedPicture_IsPlaying(void);

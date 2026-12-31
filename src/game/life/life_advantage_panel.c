@@ -9,6 +9,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
 u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void);
 void LifeInputPanel_Update(void *);
@@ -89,7 +91,6 @@ void *LifeAdvantagePanel_Create(void *);
 void *PanelPictureList_Init(void *);
 extern void *lbl_1_data_132738[];
 void ListCursor_Destroy(void *, s32);
-void Slide_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void fn_1_D8B7C(void *, s32);
 void LifeInputPanel_Destroy(void *, s32);
@@ -100,7 +101,6 @@ void *ListCursor_Create(void *);
 void *Math_ClearVec4(void *);
 extern void *lbl_1_data_132760[];
 extern void *lbl_1_data_1326C8[];
-void *Slide_Create(void *);
 void *PanelPictureList_Create(void *);
 
 #pragma cplusplus on
@@ -350,7 +350,6 @@ public:
     virtual void m23(); virtual void m24(); virtual void m25();
 };
 extern "C" {
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 extern "C" void LifeAdvantagePanel_PlaceCursor(u8 *arg0);
 extern "C" void LifeAdvantagePanel_GoToChosen(void *self_);
 extern "C" void LifeAdvantagePanel_StartScroll(u8 *arg0);
@@ -483,12 +482,10 @@ extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern "C" void LifeInputPanel_Build(void *);
 extern "C" V4031EC_840 *CursorFrame_New(void *, s32);
-extern "C" void *Picture_AddEmpty(void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *Vec_Subtract(void *, void *, void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void ListCursor_SetColumns(void *, s32);
 extern "C" void ListCursor_SetVisibleRows(void *, s32);
@@ -726,7 +723,6 @@ extern "C" u8 LifeAdvantagePanel_FindTrait(void *arg0, u8 arg1) {
 
 extern s32 lbl_1_data_1324D8[34];
 extern s32 lbl_1_data_132560[33];
-extern "C" void ScrollBar_SetCount(void *, s32);
 extern "C" void *PanelPictureList_At(void *, void *);
 #pragma cplusplus on
 #pragma dont_inline on

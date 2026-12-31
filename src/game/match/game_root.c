@@ -16,6 +16,23 @@
 #include "game/match/hud/runner_boxes.h"
 #include "game/match/match_setup.h"
 #include "game/match/remote_shake.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/math/math.h"
+#include "engine/sound/sound_load.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "engine/system/sound.h"
+#include "game/home_run/home_run_stadium_menu.h"
+#include "game/menu/input_pads.h"
+#include "game/menu/shop_menu_lists.h"
+#include "game/model/model.h"
+#include "game/model/model_files.h"
+#include "game/model/model_set.h"
+#include "game/profile/profile_main_menu.h"
+#include "game/profile/profile_table.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/system/mode_loader.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -44,12 +61,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern u8 *gGameState;
 extern void *GameRoot_Create(void *);
-extern void GameData_DisconnectTables(void);
-extern void ProfileTable_Free(void);
-extern void ExtrasSave_Stop(void);
-extern void HomeRunMode_FreeMemory(void);
-extern void Match_FreeSeasonTotals(void);
-extern void QuickPlay_FreeMemory(void);
 extern void *Popup_New(void);
 extern s32 lbl_1_bss_1205C;
 extern s32 lbl_1_bss_12060;
@@ -92,7 +103,6 @@ struct PmfB857 {
 #pragma cplusplus reset
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
-void Screen_InsertNode(void *, void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -174,7 +184,6 @@ extern void FileLoader_Release(void *, s32);
 #pragma cplusplus reset
 
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
 
 extern int FileLoader_IsLoaded(void *, int);
 
@@ -290,8 +299,6 @@ void FileLoader_ReleaseList(void *, s32);
 extern s32 FileLoader_RequestList(void *, const s32 *);
 extern s32 FileLoader_AreLoaded(void *, const s32 *);
 
-void *Scene_Init(void *);
-void *Camera_Create(void *);
 
 #pragma scheduling reset
 
@@ -472,7 +479,6 @@ void *Camera_Create(void *);
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma use_lmw_stmw on
 
@@ -506,8 +512,6 @@ void ModeLoader_FreeModule(u8 *arg0);
 extern u8 *gMatch;
 extern u8 *gGameState;
 
-extern "C" void *Scene_Init(void *);
-extern "C" void *Camera_Create(void *);
 
 #pragma cplusplus reset
 
@@ -560,8 +564,6 @@ void *GameRoot_GetFrontLayer(void) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void ModelFiles_Create(void *);
-extern "C" void MotionFiles_Create(void *);
 struct B8310Obj;
 typedef void (B8310Obj::*B8310Pmf)(int);
 struct B8310Obj {
@@ -618,8 +620,6 @@ extern s32 fn_1_B8AC8(u8 *);
 extern void *lbl_1_data_F650[];
 extern char lbl_1_data_F65C[];
 extern char lbl_1_data_F694[];
-extern void fn_800618FC(void);
-extern s32 SoundLoad_IsBusy(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -634,8 +634,6 @@ extern "C" void GameRoot_SetState(B8310Obj *self, const B8310Pmf &next, char *la
 }
 #pragma cplusplus reset
 
-extern "C" void MotionFiles_Destroy(void *, s32);
-extern "C" void ModelFiles_Destroy(void *, s32);
 /* Destroys the root of the game. */
 extern "C" void *GameRoot_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
@@ -728,7 +726,6 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
     s32 fn_1_DBB80();
     void *fn_1_B8D70(u8 *arg0);
     s32 PieceLoader_Create();
-    s32 ModelFiles_Get();
     s32 ModelFiles_ReserveBasics();
     s32 Mii_GetManager();
     s32 MiiTeams_Create();
@@ -827,8 +824,6 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
 }
 #pragma opt_optimizecontrolflow reset
 
-extern int fn_800224F4(void *);
-extern void Input_UpdatePads(void);
 void fn_1_B8970(u8 *arg0, s32 arg1);
 u8 fn_1_B8908(u8 *arg0) {
     return arg0[0x774];
@@ -925,15 +920,8 @@ s32 LoadingSign_IsMade(void) {
     return 0;
 }
 
-extern void Input_InitPads(void);
-extern void QuickPlay_AllocateMemory(void);
-extern void Match_AllocateSeasonTotals(void);
-extern void HomeRunMode_AllocateMemory(void);
-extern void GameData_ConnectTables(void);
 extern void fn_1_B8CD0(void);
 extern void *fn_1_B8D70(u8 *);
-extern void ExtrasSave_Start(u8 *);
-extern void ProfileTable_Allocate(void);
 extern void Input_SetControllerType(s32, s32);
 /* Sets aside the memory of the match, the at-bat, the play and the settings and leaves the pointers to them. */
 s32 GameRoot_AllocateGameData(u8 *arg0) {
@@ -1054,12 +1042,9 @@ void *RunnerBoxes_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma use_lmw_stmw reset
 extern u8 lbl_1_data_100AC[];
 extern void RunnerModel_Create();
-extern void RunnerModel_Destroy();
 extern void ModelSet_Create();
 extern void ModelSet_Destroy();
-extern void AmbientLight_Init();
 extern void AmbientLight_Destroy();
-extern void DirectionalLight_Init();
 extern void DirectionalLight_Destroy();
 /* Prepares the three little windows of the runners, each with its own camera, lights and model. */
 void * RunnerBoxes_Create(void * self_) {

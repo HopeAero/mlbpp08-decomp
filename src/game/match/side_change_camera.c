@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/side_change_camera.h"
+#include "engine/math/mtx.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -556,7 +557,6 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
 }
 
 extern void Vec_Subtract(f32 *, void *, void *);
-extern void *Mtx_SetIdentity(void *);
 extern f32 *Mtx_RotateY(void *, f32);
 extern void Mtx_MultVec4(f32 *, void *, void *);
 /* Camera of the change of sides: turns a little and moves its target each frame. */

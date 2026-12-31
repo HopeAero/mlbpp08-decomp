@@ -7,6 +7,27 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_flow.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_stats_menu.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_match_teams.h"
+#include "game/life/life_news.h"
+#include "game/life/life_people.h"
+#include "game/menu/boot_scene.h"
+#include "game/profile/profile_main_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/majors_picker.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/schedule.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/trade.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/calendar_month.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -22,7 +43,6 @@ typedef struct RetireRule {
 } RetireRule;
 typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
-extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetDayOfMonth(void *);
 extern s32 Season_GetShortYear(void);
@@ -56,9 +76,7 @@ static inline s32 WeekEndDay(s32 week) {
 }
 
 extern u32 Season_GetToday(void);
-void Schedule_FindScheduledRival(u32, void *, s32 *, s32 *);
 extern void *Season_GetUserTeam(void);
-s32 Team_GetLeague(void *);
 extern int Match_IsLifeMode(void);
 
 #pragma cplusplus on
@@ -66,8 +84,6 @@ struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidate
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
-extern void *LifeRoster_Create(void *);
-extern void LifeRoster_Destroy(void *, s32);
 void **SimMatchRoster_Create(void **arg0);
 s32 SimMatchRoster_Destroy(s32 arg0, int arg1);
 #pragma cplusplus on
@@ -108,14 +124,12 @@ extern s32 Season_IsRegularSeason(void *);
 extern s32 Season_IsTiebreakerTime(void *);
 extern s32 Season_IsPostseason(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
 #pragma cplusplus on
 struct V639788 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(void *); };
 extern "C" V639788 *PlayerFilter_Get(void);
-extern "C" void RosterPlan_GetShared(void);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Obj62EAA0 {
@@ -171,7 +185,6 @@ struct Obj62EE90 {
 };
 #pragma cplusplus reset
 extern void *SimMatch_New(void);
-extern void DaySimulator_ResetMatch(void);
 extern void SimMatch_Start(void *);
 extern s32 SimMatch_PlayInnings(void *);
 extern void SimMatch_Delete(void);
@@ -179,22 +192,9 @@ extern void DaySimulator_GoToNextGame(void *);
 extern void *lbl_1_data_1560A0[];
 extern void *lbl_1_data_15624C[];
 extern void *lbl_1_data_156240[];
-extern void Standings_UpdateDivision(s32, s32);
 extern s32 BracketLine_IsTeam(void *, s32);
 extern s32 DaySimulator_GetGameCount(void *);
 extern u8 lbl_1_data_155190[];
-extern void TeamStats_AddWinVsAmerican(s32 arg0);
-extern void TeamStats_AddLossVsAmerican(s32 arg0);
-extern void TeamStats_AddLossVsEast(s32 arg0);
-extern void TeamStats_AddLossVsCentral(s32 arg0);
-extern void TeamStats_AddLossVsWest(s32 arg0);
-extern void TeamStats_AddLossVsNational(s32 arg0);
-extern void TeamStats_AddWinVsEast(s32 arg0);
-extern void TeamStats_AddWinVsCentral(s32 arg0);
-extern void TeamStats_AddWinVsWest(s32 arg0);
-extern void TeamStats_AddWinVsNational(s32 arg0);
-extern void TeamList_CreateCopy(void *, void *);
-extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
 struct VObj624D54 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -222,17 +222,11 @@ typedef struct L643_Ent { s32 a, b, c, d, e, f, g, h, i; } L643_Ent;
 typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]; } L643_Obj;
 extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
-extern s32 CalendarMonth_GetShownMonth();
-extern void *Season_GetCalendar(void);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void Math_ClearVec4(void *);
 extern s32 Rect_GetWidth(void *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
 extern void Layout_LoadPoint(void *, s32, u32);
-extern s32 Season_GetClubId(u32);
-extern s32 Season_IsTeamPlace();
-extern s32 *Season_GetTeamList();
-extern s32 Season_CountTeams();
 extern s32 MatchTeam_GetSeasonTeam();
 extern void *Season_GetTodaysGameSlot();
 extern void Schedule_StoreResult();
@@ -291,7 +285,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern s32 Season_IsArrangePlace();
 extern s32 PlaceRecord_IsArrange(void *);
 extern s32 Season_GetYearIndex(void);
-extern void TeamIdList_Empty(void);
 extern void TeamIdList_Add(void*, void*);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
@@ -313,9 +306,6 @@ void WeekdayPicture_ShowDay(void *, s32);
 void *SeasonValueDisplay_New(void);
 void SeasonValueDisplay_SetLabelAndPosition(void *, s32, void *, u32);
 extern void *lbl_1_data_156008[];
-s32 Team_GetDivision(void *);
-extern u8 *Standings_GetLeagueRow(void *, s32);
-extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 static inline u8 fn_1_slot14(void) { return 0x14; }
 static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Standings_GetDivisionRow((void *)s, a, b); }
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
@@ -330,7 +320,6 @@ extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
 s32 Schedule_GetGameTeam(void *, s32);
 extern void Window_AddPictureArray(void *, int, void *, int, int, int);
-extern void *Window_New();
 extern void *lbl_1_data_156168[];
 extern void SeasonMatchRoster_Create(void*);
 #include "unk8003E330.h"
@@ -351,8 +340,6 @@ typedef struct Unk3DD330 {
     s32 unk8;
 } Unk3DD330;
 
-
-extern void *Season_GetCalendar(void);
 extern void *Season_GetUserTeam(void);
 
 #pragma push
@@ -375,7 +362,6 @@ extern void *Season_GetUserTeam(void);
 #pragma dont_inline reset
 
 extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
-extern "C" void AwardEntry_ClearPlayer(void *);
 
 #pragma use_lmw_stmw on
 
@@ -428,7 +414,6 @@ typedef struct RankEntry {
     s32 value;
 } RankEntry;
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -473,11 +458,6 @@ extern void Player_SetConditionCounter(void *, s32, u8);
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-extern "C" s32 Season_GetClubId(u32);
-
-#pragma cplusplus reset
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -491,12 +471,8 @@ extern "C" s32 Season_GetClubId(u32);
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 
-extern void *TeamIdList_Create(void *);
 extern void *TeamIdList_Destroy(void *, int);
-extern void TeamIdList_Begin(void *, void *);
-extern void *TeamIdListIter_GetItem(void *);
 extern void *TeamIdListIter_Next(void *);
-extern void TeamIdList_End(void *, void *);
 
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
@@ -583,7 +559,6 @@ public:
 #pragma scheduling reset
 
 void BracketLine_SetLastStretch(void *, s32);
-extern void *Season_GetCalendar(void);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -672,7 +647,6 @@ extern s32 (*fn_1_613134(void))[8];
 #pragma dont_inline reset
 
 extern s32 (*fn_1_613134(void))[8];
-extern s32 Season_IsTeamPlace(s32);
 extern s32 Schedule_GetGame(s32, s32);
 
 #pragma dont_inline on
@@ -801,7 +775,6 @@ extern void fn_1_5F5194(void *, int);
 #pragma pop
 
 #pragma cplusplus on
-extern "C" u32 DaySimulator_AreGamesDone(u8 *arg0);
 struct V6158DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual s32 vf20(); };
 struct U6158DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
@@ -852,7 +825,6 @@ extern u32 Season_GetToday(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern s32 Season_CountTeams(void);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -868,16 +840,9 @@ extern s32 Season_CountTeams(void);
 
 #pragma optimization_level reset
 
-int TeamList_Create();
-int TeamList_Add();
-int TeamList_Clear();
 u32 Season_GetToday(void);
 s32 Postseason_GetQualifierNow(s32 x);
-void *Postseason_BreakTie(void *arg0);
-u8* Standings_GetLeagueRow(void *arg0, s32 arg1);
-s32 Team_GetDivision(void *arg0);
 void* Season_GetUserTeam(void);
-s32 Season_IsTeamPlace();
 #pragma use_lmw_stmw on
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -912,7 +877,6 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 
 #pragma dont_inline reset
 
-void TieList_End(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -932,8 +896,6 @@ void TieList_End(void *, void *);
 typedef struct { s32 val; s32 id; } Cand619260;
 typedef struct { s32 w[6]; } List619260;
 
-void PostseasonSeed_Copy(void *arg0, void *arg1);
-void Schedule_PlaceDivisionSeries(void);
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
@@ -1137,8 +1099,6 @@ extern "C" s32 Season_GetUserLeague(void);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-extern u8 *Standings_GetLeagueRow(void *, s32);
 
 #pragma dont_inline on
 
@@ -1471,14 +1431,12 @@ extern "C" void Window_AddPanelByIds(void *, s32, s32, s32, s32, s32);
 
 #pragma dont_inline reset
 
-void Schedule_FindScheduledRival(u32 arg0, void *arg1, s32 *arg2, s32 *arg3);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Schedule_FindScheduledRival(u32, void *, s32 *, s32 *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
@@ -1526,7 +1484,6 @@ extern s32 Season_IsAnyTeamPlace(s32);
 
 #pragma dont_inline reset
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 #pragma cplusplus on
 
@@ -1687,8 +1644,6 @@ typedef struct ModeGlobals {
 
 #pragma cplusplus reset
 
-void* Season_GetCalendar(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1710,8 +1665,6 @@ static inline int VF20_62DDC4(void *g) { return ((VC62DDC4 *)g)->v20(); }
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-u16 AllStar_GetHostTeam(u8 arg0);
 
 void *SeasonDatePanel_Create(void *arg0) {
     Pane_Create(arg0);
@@ -2309,8 +2262,6 @@ void SortEntry_Set(s32 *arg0, s32 arg1, s32 arg2) {
 void *RosterCheck_Create(void *arg0) {
     extern void *lbl_1_data_156224[];
     extern void *lbl_1_data_1561A0[];
-    extern void *TeamIdList_Create(void *);
-    extern void TeamIdListIter_Init(void *);
     UpdateTask_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_156224);
     *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1561A0);
@@ -2351,8 +2302,6 @@ extern "C" void RosterCheck_Update(Obj6928D8 *self) {
 extern void *RosterCheck_Create();
 extern void *Season_CreateLevelTask();
 extern void MajorsPicker_Create(void *);
-extern void MajorsPicker_Run(void *);
-extern void MajorsPicker_Destroy(void *, int);
 void fn_1_62F634(void) {
 }
 
@@ -2363,7 +2312,6 @@ void RosterCheck_CreateLevelTask(void *arg0) {
 void fn_1_62F668(void) {
 }
 
-extern s32 Roster_CheckValidity(void *);
 extern void RosterPlan_LoadTeam(void *, void *, s32);
 extern void *lbl_1_data_1561AC[];
 extern void *lbl_1_data_1561B8[];
@@ -2400,7 +2348,6 @@ void RosterCheck_StepStore(Obj5C7114 *arg0) {
 void RosterCheck_StepNextTeam(Obj5C7114 *arg0) {
     extern void *lbl_1_data_1561DC[];
     extern void *lbl_1_data_1561E8[];
-    extern void TeamIdList_End(void *, void *);
     extern void *TeamIdListIter_Next(void *);
     extern int TeamIdListIter_IsSame(void *, void *);
     extern void RosterPlan_DestroyShared(void);
@@ -2432,7 +2379,6 @@ void RosterCheck_StepEnd(u8 *arg0) {
 }
 
 extern void *lbl_1_data_156218[];
-extern int fn_1_476F4C(void *);
 extern void TeamIdListIter_Assign(void *, void *);
 /* Starts to put in order all the teams of the season. */
 void RosterCheck_Start(Obj5C7114 *arg0) {
@@ -2635,7 +2581,6 @@ public:
     virtual void vf20(void *a, u8 v); virtual void vf24(void *a, u8 v);
 };
 extern "C" u32 Season_GetToday(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" void *ModeMatch_Get(void);
 extern "C" int ModeMatch_UsesSeasonStats(void *);
 struct O6304C8;
@@ -2713,7 +2658,6 @@ public:
     virtual void vf20(void *a, u8 v); virtual void vf24(void *a, u8 v);
 };
 extern "C" u32 Season_GetToday(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" void PeriodStats_StoreTeam(void *, u8 *);
 extern "C" void TeamPeriod_StoreMatch(void *, int, s32, s32, s32);
 /* The same for a match without a winner. */
@@ -2882,15 +2826,6 @@ void TeamStats_AddLoss(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void TeamMonth_AddRuns(s32 arg0, u32 arg1, s32 arg2);
-void TeamWeek_AddRuns(s32 arg0, s32 arg1);
-void TeamMonth_AddRunsAllowed(s32 arg0, u32 arg1, s32 arg2);
-void TeamWeek_AddRunsAllowed(s32 arg0, s32 arg1);
-int ModeMatch_HasWinner(void *arg0);
-void TeamMonth_AddWin(s32 arg0, u32 arg1);
-void TeamWeek_AddWin(s32 arg0);
-void TeamMonth_AddLoss(s32 arg0, u32 arg1);
-void TeamWeek_AddLoss(s32 arg0);
 /* Adds a match to a team's figures of the month and of the week. */
 void TeamPeriod_StoreMatch(void *arg0, int arg1, s32 arg2, s32 arg3, s32 arg4) {
     TeamMonth_AddRuns(arg2, (u8)Season_GetMonth(Season_GetCalendar()), arg3);
@@ -3139,7 +3074,6 @@ s32 Season_GetArrangeRecord_631078(void *arg0) {
 }
 
 extern s32 ArrangeRecord_HasOwnUniform(s32);
-extern s32 Season_IsClubPlace(s32);
 extern s32 Season_IsAllStarPlace(s32);
 s32 Season_HasArrangeUniform(s32 arg0) {
     if (Season_IsArrangePlace(arg0) != 0 && ArrangeRecord_HasOwnUniform(Season_GetArrangeRecord((void *)arg0)) != 0) return 1;
@@ -3176,7 +3110,6 @@ void* Season_GetUserTeam(void) {
 }
 
 void* Season_GetUserTeam(void);
-extern s32 Season_GetClubId(u32);
 void Season_GetUserClubId(void) {
     Season_GetClubId((u32)Season_GetUserTeam());
 }
@@ -3290,7 +3223,6 @@ s32 Season_IsTeamCountChanged(void) {
     return Season_CountTeams() != 30;
 }
 
-extern void Schedule_FindScheduledRival(u32, void *, s32 *, s32 *);
 /* Finds the rival of the user's team today, if it is a time with games. */
 s32 Season_FindTodaysRival(s32 *arg0, s32 *arg1)
 {
@@ -3322,12 +3254,8 @@ extern void MatchRoster_FillAllStars(void);
 extern void MatchRoster_FillSpringTeam(void);
 extern void MatchRoster_FillTeam(void);
 extern void MatchRoster_SetupTeam(void);
-extern void Screen_AttachNodeAt(void);
 extern void Season_SetupMatchBetween(void);
 extern void Season_SetupTodaysMatch(void);
-extern void fn_1_3FFF3C(void);
-extern void fn_1_3FFF40(void);
-extern void fn_1_3FFF48(void);
 extern void fn_1_49307C(void);
 extern void fn_1_4CE2FC(void);
 extern void fn_1_5F7124(void);

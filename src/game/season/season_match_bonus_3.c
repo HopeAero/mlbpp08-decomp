@@ -5,6 +5,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "engine/file/file_data.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
 #ifdef __cplusplus
 #else
 #endif
@@ -13,8 +16,6 @@ extern s32 lbl_1_data_15F990[2];
 struct F7D0V { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(s32); };
 #pragma cplusplus reset
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-extern void *Picture_AddEmpty(void *);
-extern void *FileData_LoadPalette(s32, s32);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_421E8[];
 void Pane_SetPos(void *, void *);
 
@@ -94,7 +95,6 @@ extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

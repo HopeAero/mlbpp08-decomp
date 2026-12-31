@@ -1,5 +1,18 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_history.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_people.h"
+#include "game/life/life_phone_menu.h"
+#include "game/life/life_player.h"
+#include "game/life/life_school_panel.h"
+#include "game/life/life_start_days.h"
+#include "game/life/life_talk_call.h"
+#include "game/life/life_talk_free_day.h"
+#include "game/roster/player_card.h"
 /* tables of the shared money and number texts (16-bit codes that end in 0xFFFF) */
 typedef struct { u16 code[2]; } Sign_477F8C;
 typedef struct { u16 code[3]; } Unit_477F8C;
@@ -11,14 +24,12 @@ __declspec(section ".rodata") static Sign_477F8C lbl_1_rodata_2BEE8 __attribute_
 __declspec(section ".rodata") static Digits_477F8C lbl_1_rodata_2BEEC __attribute__((aligned(4))) = { { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF } };
 
 void LifeTalk_QueueStory(s32, s32);
-extern void *LifeDay_GetFlags(void);
 
 s32 Math_GetSmallerU8_478E1C(s32 a, s32 b);
 
 /* Tells the opening of the career of a known player. */
 void LifeTalk_TellOpening(void) {
     struct Unk478254 { u16 a; u8 b; u8 c; } s;
-    s32 LifeSeason_GetStartKind(void);
     void LifeTalk_QueueStory(s32, s32);
     void LifeItemEntry_Create(void *);
     void fn_1_46499C(struct Unk478254);
@@ -58,11 +69,8 @@ extern void *IdList_Destroy(void *, int);
 extern s32 Roster_GetTeamSize(s32, s32);
 extern u16 fn_1_107A00(s32, s32, s32);
 extern void *PlayerTable_GetById(u16);
-extern u8 PackedPlayer_GetProYears(void *);
-extern void *Life_GetPlayerRecord(void);
 extern s32 Roster_IsPlayerInMinors(u16);
 extern s32 Roster_IsPlayerInMajors(u16);
-extern int List_AddPlayerId(void *, u16 *);
 extern s32 fn_1_873A4(void *);
 extern s32 Random_GetBelow(s32);
 extern u16 *fn_1_87FE8(void *, u32);
@@ -115,19 +123,12 @@ extern void *fn_1_46A9A8(List4784B8 *, s32);
 extern s32 fn_1_46AA00(List4784B8 *, s32 *);
 extern s32 fn_1_46AA04(List4784B8 *);
 extern s32 *fn_1_46AA08(List4784B8 *, u16);
-extern void *LifeContactBook_Get(void);
-extern s32 LifeContactBook_GetCount(void *);
 extern void *LifeContactBook_GetAt(void *, s32);
-extern void *LifeContactBook_FindPerson(void *, s32);
 extern s32 LifeContact_GetKind(void *);
-extern u16 LifeContact_GetId(void *);
-extern s32 LifeContact_GetPersonId(void *);
 extern u8 PlayerTable_GetRecordTeam(u16);
 extern s32 Life_FindClubIndex(u8);
 extern s32 Life_GetPlayerId(void);
-extern u16 LifeSeason_GetOakley(void);
 extern u8 LifeContact_GetTrust(void *);
-extern u16 *LifeText_GetName(s32, s32);
 extern u16 *LifeText_FormatDollars(s32);
 extern void LifeTalk_QueueLine(s32, s32);
 extern void LifeTalk_QueueGirlTalk(s32, s32);
@@ -183,17 +184,13 @@ s32 LifeTalk_PickFriendOnTeam(u16 *player, u8 *kind, s32 team) {
 }
 #pragma use_lmw_stmw reset
 extern void fn_1_478DDC(void *, s32);
-extern void LifeContact_SetTrust(void *, s32);
 extern u32 fn_1_4A3A3C(void);
 extern void fn_1_4A3A24(u32);
 extern s32 fn_1_4A3D54(void);
 extern s32 fn_1_4A3D68(void);
-extern s32 Life_GetPlayerTeam(void);
 extern u32 LifeDayFlags_IsWeddingDay(void *);
-extern void Life_AddHistoryEventOnce(s32, u32);
 extern s32 Life_GetFiancee(void);
 extern void Life_SetSpouse(s32);
-extern void LifeGirl_DropAllButWife(void);
 extern void Life_AddMoney(s32);
 extern void fn_1_4A39CC(u32);
 /* the day after a love affair begins: the partner's friends and the team talk about it, and it costs money */
@@ -391,7 +388,6 @@ void LifeContact_SetTrust(void *arg0, s32 arg1) {
 s32 Math_GetSmallerU8_478E1C(s32 a, s32 b) {
     return a < b ? a : (u8)b;
 }
-extern void *LifePhoneMenu_GetCalled(void);
 extern void fn_1_46E358(void *);
 extern u8 PackedPlayer_GetMainPosition(void *);
 extern u32 Season_GetToday(void);
@@ -402,18 +398,12 @@ extern u8 Life_GetEnergy(void);
 extern s32 Life_IsDebutPlanned(void);
 extern s32 Season_GetCalendar(void);
 extern u32 Season_GetMonthEnd(s32, s32);
-extern s32 Life_IsPitcher(void);
-extern s32 LifeGirl_WouldDate(s32);
 extern void Life_StartDating(s32);
 extern u32 Random_GetRange(s32, s32);
 extern void Life_AddEnergy(s32);
 extern void LifeContact_AddTrust(void *, s32);
-extern s32 LifeSeason_GetDayPart(void);
 extern s32 Schedule_IsNightGame(s32);
-extern s32 Life_IsPlayerInMajors(void);
 extern s32 Player_GetAbsence(u16);
-extern s32 Life_HasNextStart(void);
-extern s32 Life_GetDaysToStart(s32);
 extern void fn_1_4A3AA8(s32);
 extern void fn_1_4A3AD4(u32);
 extern void Life_SetMatchGuest(u16);
@@ -727,8 +717,6 @@ extern s32 LifeGirl_RateDate(u16, s32);
 extern s32 LifeGirl_RateEveningDate(u16, s32);
 extern void LifeTalk_SetOutcome(void);
 extern s32 Season_IsTiebreakerTime(s32);
-extern s32 Life_HasItem(s32, s32, s32);
-extern s32 LifeGirl_AnswerProposal(s32, s32);
 typedef struct { u8 v[10]; } Costs479AA0;
 typedef struct { s32 v[6]; } Talks479AA0;
 typedef struct { Talks479AA0 of; } __attribute__((aligned(8))) TalksCopy479AA0;

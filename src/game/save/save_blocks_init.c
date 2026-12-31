@@ -1,6 +1,8 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/save/save_block.h"
+#include "game/save/save_blocks.h"
 #pragma cplusplus on
 static const char *s1_6E88 = "pawameja3";
 static const char *s2_6E98 = ".dat";
@@ -18,18 +20,8 @@ extern "C" void fn_1_6528C(void) {
 __declspec(section ".ctors") static void (*const fn_1_6528C_ctor)(void) = fn_1_6528C;
 #pragma cplusplus reset
 
-extern void SaveLayout_GetHeaderOffset(void);
 extern void FileSaveLayout_GetSpaceNeeded(void);
-extern void FileSaveLayout_GetHeaderSize(void);
-extern void MainSaveLayout_Destroy(void);
-extern void MainSaveLayout_GetSection(void);
-extern void MainSaveLayout_GetKind(void);
-extern void MainSaveLayout_GetFileInfo(void);
-extern void MainSaveLayout_GetSectionCount(void);
 extern void MainSaveLayout_BuildPath(void);
-extern void MainSaveLayout_GetFileCount(void);
-extern void MainSaveLayout_GetBarTimes(void);
-extern void MainSaveLayout_GetTitle(void);
 char lbl_1_data_6ED8[5] = "%s%s";
 void *lbl_1_data_6EE0[14] = {
     0, 0, (void *)MainSaveLayout_Destroy, (void *)MainSaveLayout_GetSection, (void *)MainSaveLayout_GetKind, (void *)MainSaveLayout_GetSectionCount, (void *)MainSaveLayout_GetFileCount,

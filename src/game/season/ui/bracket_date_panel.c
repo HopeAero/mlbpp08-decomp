@@ -5,6 +5,11 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_message_panel.h"
+#include "game/ui/label_and_slides.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -14,7 +19,6 @@ extern u32 lbl_1_data_156E48[2];
 extern s32 lbl_1_data_155BE8[3];
 typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
-extern void *Season_GetCalendar(void);
 
 /* First and last day of a week of the season calendar. */
 static inline s32 WeekStartDay(s32 week) {
@@ -83,7 +87,6 @@ public:
 };
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
-extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
 extern u8 lbl_1_data_155190[];
 #pragma cplusplus on
@@ -166,16 +169,12 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-void *SeasonValueDisplay_New(void);
 void SeasonValueDisplay_SetLabelAndPosition(void *, s32, void *, u32);
-extern u8 *Standings_GetLeagueRow(void *, s32);
-extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 static inline u8 fn_1_slot14(void) { return 0x14; }
 static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Standings_GetDivisionRow((void *)s, a, b); }
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-void *Picture_AddEmpty(void *);
 extern void *Window_New();
 #include "unk8003E330.h"
 #include "pair.h"
@@ -389,7 +388,6 @@ public:
 #pragma dont_inline reset
 #pragma scheduling reset
 
-void BracketLine_SetLastStretch(void *, s32);
 static inline s32 FindSlot_612178(u8 *self, s32 chara) {
     s32 i;
     for (i = 0; i < 8; i++) {
@@ -432,7 +430,6 @@ static inline void CallVf20_612178(void *obj, s32 v) {
 #pragma scheduling reset
 #pragma pop
 
-extern s32 BracketLine_IsTeam(void *, s32);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -577,7 +574,6 @@ extern "C" void BracketDatePanel_Build(void *arg0) {
     extern void *NumberText_Create(void *, s32, s32);
     extern void NumberText_SetAlign(void *, s32);
     extern void NumberText_SetSpacing(void *, s32);
-    void *Picture_AddEmpty(void *);
     void **o;
     s32 *q;
     u32 i;
@@ -637,7 +633,6 @@ extern "C" void BracketDatePanel_ShowStopMark(s32 arg0) {
     (*(VObj625740 **)(arg0 + 0xF4))->vf10(1);
 }
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

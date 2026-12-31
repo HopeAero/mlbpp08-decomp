@@ -7,6 +7,12 @@
 #include "game/match/at_bat/at_bat_scene.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/hud/runner_boxes.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf.h"
+#include "game/model/model.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/system/mode_loader.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -32,8 +38,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void *FileData_LoadTexture(s32, u32);
-extern void *FileData_LoadPalette(s32, u32);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
 #pragma cplusplus on
 struct VObjB8094Cls {
@@ -42,7 +46,6 @@ struct VObjB8094Cls {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-void Surf_SetQuadUv(void*, s32, s16, s16, s16, s16);
 extern s32 lbl_1_bss_12068;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -106,8 +109,6 @@ extern u8 *gMatch;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *FileData_LoadTexture(s32, u32);
-extern "C" void *FileData_LoadPalette(s32, u32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 
 #pragma cplusplus reset
@@ -182,7 +183,6 @@ extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-s32 Practice_IsFielding(void);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -365,7 +365,6 @@ extern void Vec_Subtract(void *, void *, void *);
 
 #pragma dont_inline reset
 
-void UpdateTask_End_4B1C(void);
 
 #pragma schedule off
 #pragma schedule reset
@@ -448,7 +447,6 @@ void UpdateTask_End_4B1C(void);
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma use_lmw_stmw on
 
@@ -553,10 +551,10 @@ struct Scene_B92C8 {
 extern "C" {
 extern u8 *gMatch; extern s32 lbl_1_bss_12068; extern u8 *gAtBat;
  void *Math_SetVec4(void *, f32, f32, f32); void Node_SetColor(void *, void *); void Vec_NormalizeSelf(void *); void Camera_SetMode(void *, s32); void Camera_SetClearsDepth(void *, s32);
-void Math_CopyVec4_F118(void *, void *); s32 Match_GetStadium(void); void ModelSet_Init(void *, void *, s32); void RunnerModel_Init(void *, void *); void Model_SetDetail(void *, s32); void Look_DressForMatch(void *, s32, s32); void RunnerModel_SetSide(void *, s32);
-void FieldModel_StartMotion(void *, s32, s32, s32); void Anim_UpdateBlend(void *, s32); void PlayerPlate_SetBackVisible(void *, s32); s32 Input_GetControllerType(s32); void RunnerBoxes_PlaceCameras(u8 *); void RunnerBoxes_PlaceRunners(u8 *); void RunnerBoxes_Refresh(u8 *);
+void Math_CopyVec4_F118(void *, void *); s32 Match_GetStadium(void); void ModelSet_Init(void *, void *, s32); void RunnerModel_Init(void *, void *);  void Look_DressForMatch(void *, s32, s32); 
+ void Anim_UpdateBlend(void *, s32); void PlayerPlate_SetBackVisible(void *, s32); s32 Input_GetControllerType(s32); void RunnerBoxes_PlaceCameras(u8 *); void RunnerBoxes_PlaceRunners(u8 *); void RunnerBoxes_Refresh(u8 *);
 void Screen_AttachNode(void *, s32); void RunnerBoxes_PlaceWindows(struct ObjBA958 *);
-void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *); s32 Practice_IsFielding(void); void Math_CopyFourFloats(f32 *__restrict, f32 *__restrict); void fn_1_B9B98(void *, s16, s16, s16, s16); void fn_1_B9BB8(void *, s32, s32);   s32 fn_1_79B98(...);
+void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *);  void Math_CopyFourFloats(f32 *__restrict, f32 *__restrict); void fn_1_B9B98(void *, s16, s16, s16, s16); void fn_1_B9BB8(void *, s32, s32);   s32 fn_1_79B98(...);
 }
 TexRec_B92C8 stadiumTex_B92C8[42] = {
     { 0, 0, 0 },
@@ -895,9 +893,7 @@ struct ObjBA5D0;
 extern "C" void RunnerBoxes_SetBoxVisible(ObjBA5D0 *, s32, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" s32 Practice_IsFielding(void);
 extern "C" void Look_DressForMatch(void *, s32, s32);
-extern "C" void RunnerModel_SetSide(void *, s32);
 extern "C" u8 *Match_GetOptions(s32);
 extern "C" void RunnerBoxes_HideNames(u8 *arg0);
 extern "C" void RunnerBoxes_SetVisible(void *arg0, s32 arg1);
@@ -1201,7 +1197,6 @@ extern "C" void RunnerBoxes_PlaceWindows(ObjBA958 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma cplusplus off
-extern s32 Practice_IsFielding(void);
 #pragma cplusplus reset
 
 #pragma cplusplus reset

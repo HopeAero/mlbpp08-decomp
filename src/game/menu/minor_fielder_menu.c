@@ -7,6 +7,18 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 struct VEFC38 {
@@ -23,16 +35,10 @@ struct VEFC38 {
     u8 padEC[0x2DD4 - 4];
     s32 unk2DD4;
 };
-extern "C" void LineupMenu_Build(void *);
-extern "C" void Screen_AddTitle(void *, s32, s32);
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void MinorFielderMenu_SetTab(u8 *, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" s32 lbl_1_data_187E0[];
 struct VDelEFAE8 { virtual void vf08(int); };
-extern "C" void LineupMenu_Release(void *);
 struct ObjF25A8_Sub {
     virtual void vf08();
     virtual void vf0C();
@@ -60,32 +66,20 @@ struct ObjF25A8 {
 extern s16 PlayerPlate_GetHeight(void);
 extern void ScrollBar_SetPosition(s32, s32, s32);
 
-void *Scene_GetManager(void);
-void *LineupMenu_AppendTeamLogoFile(void *, void *);
 const s32 lbl_1_rodata_EA70[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
-void Scene_SetFiles(void *, void *, s32);
 void MenuScreen_Refresh(void *);
-void LineupMenu_Update(void *);
 void MinorFielderMenu_UpdateScroll(void *);
-void LineupMenu_Init(void *);
 void *fn_1_1B450(void *);
 void LineupMenuFlags_SetHeader(void *, s32);
-void LineupMenuFlags_SetTeamBanner(void *, s32);
 void fn_1_1B448(void *, s32);
 void LineupMenuFlags_SetControlTag(void *, s32);
-void fn_1_1B458(void *, s32);
-void fn_1_1B460(void *, s32);
 void fn_1_10C98(void *, s32);
 void LineupMenu_SaveBackup(void *);
 void Picture_Destroy(void *, s32);
 void Pane_Destroy(void *, s32);
 void PlayerNumberList_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void RowNodeList_Destroy(void *, s32);
-void Slide_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
-void CursorList_Destroy(void *, s32);
-void LineupMenu_Destroy(void *, s32);
 void *MinorFielderMenu_Create(void *);
 void Pane_Create(void *);
 void Picture_Create(void *);
@@ -166,12 +160,8 @@ void *MinorFielderMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_187F8[];
-void LineupMenu_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void CursorList_Create(void *);
 void ListCursor_Create(void *);
-void Slide_Create(void *);
-void RowNodeList_Create(void *);
 void PlayerNumberList_Create(void *);
 void MinorFielderMenu_InitPick(void *);
 void *MinorFielderTab_Create(void *);
@@ -654,12 +644,9 @@ int Pane_SetPosXY(void *, f32, f32);
 s32 Match_GetSide(s32);
 void *Screen_GetLayer(void *, s32);
 void *fn_1_10D1C(void *);
-void *Screen_CreatePanel(void *, s32);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void ScrollBar_SetPos(void *, f32, f32);
-void *Screen_CreateButtonIcon(void *, s32);
 void *Input_GetButtonPicture(s32, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetStill(void *, s32);
 s32 Input_IsWiiRemote(s32);
 void *PlayerRow_New(void *, void *, s32, s32);
@@ -864,7 +851,6 @@ extern "C" u32 Match_GetBenchPlayerIndex(s32, s32);
 extern "C" u32 Match_GetMinorFielderIndex(s32, s32);
 extern "C" u8 *Lineup_GetRow(u8, s16);
 extern "C" void PlayerPlate_SetNumber(void *, s32);
-extern "C" void FormIcon_SetPicture(void *, s32);
 extern "C" void ScrollBar_SetCount(void *, s32);
 #pragma cplusplus reset
 u8 Player_GetMainPosition(void *);
@@ -977,7 +963,6 @@ public:
 extern "C" s32 Match_GetSide(s32);
 extern "C" void *Match_GetPlayerRecord(s32, void *);
 extern "C" s32 Match_GetPlayerForm(s32, void *);
-extern "C" void FormIcon_SetForm(void *, u8);
 /* Displays a fielder's name and condition icon in a list row. */
 extern "C" void MinorFielderMenu_FillRow(VObjI *arg0, F11E8Obj *arg1, void *arg2) {
     s32 p = Match_GetSide(arg0->v53());
@@ -1489,30 +1474,14 @@ extern "C" void MinorFielderMenu_SetTab(u8 *arg0, s32 mode) {
 #pragma cplusplus on
 
 extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
@@ -1526,13 +1495,6 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 s32 lbl_1_data_187E0[4] = { 0x400480c4, 0x4004a7f8, 0x40047d98, 0x40047e04 };
 s32 lbl_1_data_187F0 = 0x40047e70;
 s32 lbl_1_data_187F4 = 0x40047eb8;

@@ -5,6 +5,24 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_trait_panel.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/player_card.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_game_over.h"
+#include "game/success/success_item.h"
+#include "game/success/success_log.h"
+#include "game/success/success_match_review.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -12,15 +30,8 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void *SuccessStage_Get(void);
-extern void *Picture_AddEmpty(void *);
 extern s32 SuccessMatchReview_GetAbilityMessage(void *, u32);
-extern void FormIcon_SetPicture(void *, s32);
-extern s32 SuccessItem_Remove(void *, s32, s32);
-extern s32 SuccessItem_FindGearSlot(void *, s32, s32);
-extern void SuccessItem_Equip(void *, s32, s32);
 
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 extern int SurfBuilder_Create(int);
 
@@ -30,7 +41,6 @@ extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
 
 extern u8 lbl_1_bss_E850[];
-extern u32 SuccessItem_IsOwned(void *, int);
 #include "item_data.h"
 s32 SuccessMatchReview_RollAbility(void *, s32, u32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -38,12 +48,8 @@ extern void PositionBadge_SetPosition(void *, u8);
 extern u32 SuccessMate_IsUsed(void *);
 extern s32 lbl_1_data_5A9B8[];
 extern s32 lbl_1_data_5A9A8[];
-extern void SuccessWindow_AddTitleBar(void *, void *);
-extern void *fn_1_10D1C(void *);
 extern void ScrollBar_Show(void *, s32);
-extern void ScrollBar_SetPos(void *, f32, f32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void SuccessOrderBoard_BuildRows(void *);
 extern void Quad_SetCornerColor(void *, s32, f32 *);
 extern void Quad_SetRect(void *, void *);
@@ -52,20 +58,13 @@ extern f32 *Color_Copy(f32 *, f32 *);
 extern f32 *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 extern void *PlayerPlate_New(void *, s32);
 extern void *FormIcon_New(void *, void *);
-extern void *PositionBadge_New(void *);
-extern void *NumberText_Create(void *, s32, s32);
 extern void SuccessOrderBoard_FillRow(void *, s32);
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern u16 lbl_1_bss_93F0;
-extern s32 SuccessOrderBoard_Slide(void *, s32);
-extern void SuccessOrderBoard_Build(void *);
-extern void SuccessOrderBoard_Init(void *);
 extern void *gSuccessVersus[];
 extern u8 lbl_1_bss_E7C0[];
 extern u8 lbl_1_bss_E820[];
-extern void *SuccessVersus_Create(void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 *gMatch;
 
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -119,7 +118,6 @@ extern void *Math_SetRect(void *, f32, f32, f32, f32);
 
 #pragma dont_inline reset
 
-extern void *Player_GetSavedName(void *);
 
 #pragma dont_inline on
 
@@ -130,7 +128,6 @@ extern void *Player_GetSavedName(void *);
 
 #pragma cplusplus on
 
-extern "C" s32 Player_GetId(...);
 
 #pragma cplusplus reset
 
@@ -164,7 +161,6 @@ extern u8 Player_GetMainPosition(void *);
 
 #pragma cplusplus on
 
-extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 extern "C" u8 Player_GetAptitude(u8 *, s32);
 
@@ -179,7 +175,6 @@ extern "C" u8 Player_GetAptitude(u8 *, s32);
 #pragma dont_inline reset
 
 extern s8 Player_GetCatcherTrait(void *);
-extern u8 Player_GetPitcherRole(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -242,7 +237,6 @@ extern u8 lbl_1_bss_E854[4];
 
 #pragma dont_inline reset
 
-extern s32 SuccessParam_GetAbility(void *arg0, s32 arg1);
 
 #pragma dont_inline on
 
@@ -271,18 +265,13 @@ extern s16 lbl_1_bss_93FC;
 
 #pragma dont_inline on
 
-extern s32 SuccessOrderBoard_FadeBackground(void *, s32);
-extern s32 SuccessOrderBoard_Slide(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-s32 SuccessOrderBoard_Slide(void *, s32);
 }
 #pragma cplusplus reset
 
-extern void SuccessOrderBoard_DestroyParts(void *);
 
-void ScrollBar_SetPosition(void *, s32, s32);
 extern void * gSuccessVersus[2];
 
 /* Clears the parts of the line-up board. */
@@ -581,7 +570,6 @@ extern "C" void SuccessOrderBoard_BuildRows(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 PlayerPlate_ChooseBack();
 /* Puts a player in a row: the starters by the batting order, the rest as bench pitchers or fielders. */
 extern "C" void SuccessOrderBoard_FillRow(void *arg0, s32 k) {
     class V {
@@ -1431,15 +1419,6 @@ extern s32 Player_GetZoneAway(void *);
 extern s32 Player_GetZoneDownIn(void *);
 extern s32 Player_GetZoneDown(void *);
 extern s32 Player_GetZoneDownAway(void *);
-extern void Player_SetZoneUpIn(void *, s32);
-extern void Player_SetZoneUp(void *, s32);
-extern void Player_SetZoneUpAway(void *, s32);
-extern void Player_SetZoneIn(void *, s32);
-extern void Player_SetZoneMiddle(void *, s32);
-extern void Player_SetZoneAway(void *, s32);
-extern void Player_SetZoneDownIn(void *, s32);
-extern void Player_SetZoneDown(void *, s32);
-extern void Player_SetZoneDownAway(void *, s32);
 typedef struct H21ADA0 { u8 pad[0x2C34]; s16 h[9]; } H21ADA0;
 #pragma use_lmw_stmw on
 /* Changes the nine hitting zones by where the player hit well or badly. */
@@ -1660,7 +1639,6 @@ void* SuccessVersus_Get(void) { return gSuccessVersus[0]; }
 
 #pragma cplusplus on
 /* Prepares the versus screen with teams, stadium and kind of match. */
-extern "C" void *SuccessVersus_Create(void *arg0, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 #pragma cplusplus reset
 
 #pragma dont_inline reset

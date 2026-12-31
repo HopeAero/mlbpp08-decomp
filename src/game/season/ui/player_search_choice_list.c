@@ -4,6 +4,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/season/menu/season_player_edit.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/ui/stretch_frame.h"
 
 extern void *lbl_1_data_14D9F0[];
 extern void *lbl_1_data_14DA60[];
@@ -350,7 +353,6 @@ s32 Rect_GetWidth(const Rect59FE3C *);
 s32 Rect_GetHeight(const Rect59FE3C *);
 void Panel_SetPalette(void *, s32);
 void *ScrollListBase_GetRootNode(void *);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSizeVector(void *, Colors59FE3C);
 void ScrollList_InitByIds(void *, void *, s32, s32 *, s32, s32, s32);
 void *ScrollListBase_GetContentNode(void *);
@@ -360,8 +362,6 @@ void Window_AddText(void *, s32, s32, s32, s32);
 void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 void Window_FlushBatch(void *);
 void Math_CopyVec4_F118(Vec59FE3C *, const Vec59FE3C *);
-void *SearchSession_Get(void);
-s32 PlayerSearch_GetMode(void *);
 void CardEntryList_Add(void *, const s32 &);
 void ScrollListBase_AddRowNode(void *, s32, s32);
 void ScrollListBase_AddScrollBarByIds(void *, s32, s32 *, s32);

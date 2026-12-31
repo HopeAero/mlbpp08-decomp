@@ -1,9 +1,9 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/roster/pitch_list.h"
 
 extern f32 lbl_1_bss_9540[];
-void Math_SetFourOnes(f32 *arg0);
 
 static const char *s1_52BA4 = "pawameja3";
 static const char *s2_52BB0 = ".dat";

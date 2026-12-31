@@ -6,6 +6,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/player_sheet.h"
+#include "game/success/success_game_over.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void **ScrollNodeListIter_Deref(void *);
@@ -20,7 +22,6 @@ extern s32 ListCursor_GetCount(void *);
 extern s32 ScrollListBase_GetVisibleItems(u8 *);
 extern void Math_ClearVec4(void *);
 extern void ScrollListBase_CalcOffset(void *, s32, void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 extern s32 ScrollListBase_GetCount(u8 *);
 
 #pragma cplusplus on
@@ -74,8 +75,6 @@ extern void Math_CopyRect(void *, void *);
 extern void ScrollListBase_Build(u8 *, void *);
 extern void Slide_SetForgetsAtEnd(int, s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void ListCursor_SetHorizontalMode(void *, s32);
-extern void ListCursor_SetVerticalMode(void *, s32);
 
 void PageScrollList_SetEdgeFade(void *, s32);
 void PageScrollList_SetInputEnabled(void *, s32);
@@ -397,7 +396,6 @@ void PageScrollList_ClearCustomSteps(void *arg0) {
 
 extern void PageScrollList_SetTopIndex(void *, s32);
 extern void PageScrollList_UpdateScrollBar(u8 *);
-extern void ScrollBar_SetCount(void *, s32);
 #pragma cplusplus on
 extern "C" void PageScrollList_ResetToTop(Unk599498 *, s32);
 /* Updates the total number of rows in a smooth-scrolling list and syncs its scroll bar. */

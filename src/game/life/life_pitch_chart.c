@@ -7,6 +7,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
 void Pane_SetPos(void *);
 void *LifePitchChart_Create(void *);
 void PitchChart_AttachTo(void *, void *);
@@ -15,7 +17,6 @@ void LifePitchChart_Build(void *, void *);
 void __destroy_arr(void *, void *, s32, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_132EC8[];
-void PitchChart_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj404FB8 { public: virtual void v08(s32); };
 #pragma cplusplus reset
@@ -158,7 +159,6 @@ void *LifePitchChart_New(void *arg0, void *arg1) {
     LifePitchChart_Build(p, arg1);
     return p;
 }
-extern void PitchChart_Create(void *);
 typedef struct { u8 state : 5; u8 kind : 3; } Mark404D10;
 typedef struct {
     void *vtable;
@@ -542,7 +542,6 @@ void LifePitchChart_SetPos(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_End_4B1C(void);
 s32 titleTex4055 = 0x4007ecc8;
 void *lbl_1_data_132EC8[8] = {
     0, 0, (void *)LifePitchChart_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifePitchChart_UpdateColors, (void *)UpdateTask_End_4B1C, 0

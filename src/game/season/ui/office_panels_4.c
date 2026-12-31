@@ -7,6 +7,12 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/life/life_team_role.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/office_panels.h"
+#include "game/season/ui/season_team_logo.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct VObj69503C { virtual void vf8(int); };
 struct Ent69503C { s32 unk0; VObj69503C *a; VObj69503C *b; VObj69503C *c; };
@@ -38,15 +44,11 @@ public:
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2);
-s32 OfficeDivisionStandings_Build(u8 *, void *);
 void *OfficeStandingsValueList_InitStorage(void *);
 void *OfficeStandingsWidgetList_InitStorage(void *);
-int Math_LimitRange(int lo, int hi, int v);
 extern void *lbl_1_data_15F368[];
 #pragma optimize_for_size on
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 
 #pragma dont_inline on
 
@@ -100,7 +102,6 @@ extern void *OfficeStandingsValueList_DestroyBlockChain(void *, s32);
 extern void *OfficeStandingsValueList_DestroyStorage(register void *arg0, register int arg1);
 extern void *OfficeStandingsWidgetList_DestroyBlockChain(void *, s32);
 extern void *OfficeStandingsWidgetList_DestroyStorage(register void *arg0, register int arg1);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -237,16 +238,12 @@ int OfficeStandingsWidgetList_ClearStorage(void *arg0) {
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
 typedef struct { s32 x0; void *a; void *b; void *c; u8 f; } E6952B0;
-void Screen_CreatePanel(void);
 void Panel_SetOpacity(void *, f32);
 void NumberText_SetAlign(void *, s32);
-void *SeasonTeamLogo_New(void *, s32);
 int OfficeStandingsWidgetList_AppendToStorage(void *arg0, void *arg1);
-void OfficeDivisionStandings_RefreshRows(void *);
 void OfficeDivisionStandings_GetEmblemPosition(f32 *arg0, s32 arg1);
 void OfficeDivisionStandings_GetValuePosition(f32 *arg0, s32 arg1);
 void OfficeDivisionStandings_GetFrameSize(f32 *arg0, s32 arg1);
-void *NumberText_Create(void *, s32, s32);
 extern u32 lbl_1_data_15F360;
 extern u32 lbl_1_data_15F364;
 #pragma cplusplus on
@@ -357,7 +354,6 @@ typedef struct { s32 x0; void *a; void *b; void *c; u8 f; } E695524;
 typedef struct { s32 x0; s32 type; f32 f8; } Q695524;
 typedef struct { s32 a, b; } It695524;
 void StandingsRow_GetTeam(void);
-void SeasonTeamLogo_SetTeam(void *, s32, s32);
 int OfficeStandingsValueList_ClearStorage(void *arg0);
 void OfficeStandingsWidgetList_CursorEnd(void *arg0, int *arg1);
 void OfficeStandingsValueList_CursorEnd(void *arg0, void *arg1);

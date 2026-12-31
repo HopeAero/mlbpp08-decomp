@@ -4,6 +4,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/model/texture_set.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/name_keyboard.h"
+#include "game/model/mini_man.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/season_setup_and_calendar.h"
 
 #pragma cplusplus on
 class V510D00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -24,7 +31,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 extern void *lbl_1_data_143ED8[];
-extern void *PaletteCopy_Init(void *);
 void MiniMan_AlignPictures(void *arg0);
 void MiniMan_Build(void *arg0, f32 a, f32 b);
 typedef struct {
@@ -37,7 +43,6 @@ typedef struct {
 } Bss_EAD8;
 extern Bss_EAD8 *gMiniMatch;
 extern s32 Match_IsLifeMode(void);
-extern void MiniMan_ShowMark(void *, s32, s32);
 typedef struct {
     u8 *cont;
     u32 idx;
@@ -67,7 +72,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 *gMatch;
 extern int Match_IsSuccessMode(void);
 extern void Picture_Load(void *, s32, s32);
-extern int Team_IsClub(int);
 extern int MiniMan_GetUniformFile(int);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -162,7 +166,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern void Season_GetCalendar(void);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -512,9 +515,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 
 #pragma cplusplus reset
 
-extern u8 Player_GetGloveColor(void *);
-extern u8 Player_GetBatType(void *);
-extern u8 Player_GetSkinColor(void *);
 
 #pragma cplusplus on
 
@@ -577,7 +577,6 @@ extern u8 Player_GetSkinColor(void *);
 #pragma dont_inline off
 typedef struct { s32 a, b, c; } M508078;
 extern "C" M508078 state1438D0, state1438DC;
-extern "C" void CallText_Move(void *, f32, f32);
 extern "C" f32 lbl_1_rodata_35918[8];
 static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_35918[0], y); }
 
@@ -607,11 +606,6 @@ typedef struct { u8 pad0[0x1FE]; u8 x1FE; u8 pad1[0x208 - 0x1FF]; f32 x208; f32 
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void MiniMan_Mirror(u8 *);
-extern "C" void Hud_ShowPlayerIcon(u8 *, u8 *, s32, s32);
-extern "C" void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2);
-extern "C" void fn_1_5108D8(u8 *arg0, f32 a, f32 b);
-extern "C" void MiniMan_SetPos(u8 *arg0, f32 a, f32 b);
 extern "C" void MiniMan_SetVisible(Obj510E48 *arg0, s32 arg1);
 extern "C" void MiniMan_UpdateMark(Obj510E48 *arg0);
 typedef struct { u8 b[0x70]; } R50A8;
@@ -619,11 +613,6 @@ typedef struct { u8 b[0x70]; } R50A8;
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void MiniMan_Mirror(u8 *);
-extern "C" void Hud_ShowPlayerIcon(u8 *, u8 *, s32, s32);
-extern "C" void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2);
-extern "C" void fn_1_5108D8(u8 *arg0, f32 a, f32 b);
-extern "C" void MiniMan_SetPos(u8 *arg0, f32 a, f32 b);
 extern "C" void MiniMan_SetVisible(Obj510E48 *arg0, s32 arg1);
 extern "C" void MiniMan_UpdateMark(Obj510E48 *arg0);
 typedef struct { u8 b[0x70]; } R50AA;
@@ -650,8 +639,6 @@ static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 
 #pragma use_lmw_stmw reset
 
-extern void MiniMan_HideMark(void *);
-extern void MiniMan_ShowMark(void *, s32, s32);
 
 #pragma cplusplus on
 
@@ -710,7 +697,6 @@ u8 *MiniMan_Create(u8 *arg0, s32 arg1, u8 arg2, f32 a, f32 b) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *PaletteCopy_Destroy(void *, s32);
 static inline void rel510518(VCls501FE8 **slot) {
     if (*slot != 0) {
         if (*slot != 0) (*slot)->vf08(1);
@@ -775,7 +761,6 @@ struct V51060C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32
 #pragma dont_inline off
 static inline void Call51060C(void *p) { ((V51060C *)p)->vf10(0); }
 #pragma cplusplus reset
-void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2);
 /* Creates the pictures of a little man: his shadow, the two that make him and the mark. */
 void MiniMan_Build(void *arg0, f32 a, f32 b) {
     void *p;
@@ -999,9 +984,7 @@ extern u8 lbl_1_data_143E90[];
 extern u8 lbl_1_data_143E9C[];
 #pragma use_lmw_stmw on
 extern "C" {
-u8 Player_GetSkinColor(void *);
 s32 Match_GetIconTeam(void *);
-s32 Team_IsAllStar(s32);
 void Picture_SetPalettes(void *, void *);
 s32 LineupPlayer_GetIconClub(void *);
 s32 MiniMan_GetBodyPalette(s32);
@@ -1111,12 +1094,9 @@ struct Club_51048C {
 };
 extern "C" {
 s32 Arrange_GetTeam(s32);
-s32 Team_IsExpansion(s32);
 s32 Season_IsAllStarDay(void);
 u32 Palette_GetFileColor(s32, s32, s32);
 Looks_51048C *LineupPlayer_GetSeasonArrangeRecord(void *);
-void PaletteCopy_SetColor(void *, s32, const Color_51048C &);
-void PaletteCopy_Upload(void *);
 }
 #define SHADE_51048C(part_, step) Color_51048C(Palette_GetFileColor(0x35A, 0x40000420, colors->part[part_] * 16 + (step)))
 #pragma use_lmw_stmw on

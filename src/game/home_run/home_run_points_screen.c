@@ -4,6 +4,11 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/game_root.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/points_screen.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -63,7 +68,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 }
 #pragma cplusplus reset
 
-extern void Screen_SetState(void *, s32);
 /* split prep (CpuField_Reset): */
 void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
@@ -73,7 +77,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void MenuScreen_Init(void *);
 
 #pragma use_lmw_stmw on
 
@@ -85,7 +88,6 @@ extern void MenuScreen_Init(void *);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void PointsScreen_Create(void *);
 extern void *lbl_1_data_125F00[];
 extern void *HomeRunPointsScreen_Create(void *);
 #pragma cplusplus on
@@ -163,55 +165,17 @@ s32 HomeRunPointsScreen_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void PointsScreen_Build(void);
-extern void PointsScreen_EndEnter(void);
-extern void PointsScreen_LoadFiles(void);
-extern void PointsScreen_StartBuild(void);
 extern void PointsScreen_Update(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E1C94(void);
-extern void fn_1_E4D1C(void);
 void *lbl_1_data_125F00[58] = {
     0, 0, (void *)HomeRunPointsScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PointsScreen_LoadFiles,

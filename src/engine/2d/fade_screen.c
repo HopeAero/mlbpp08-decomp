@@ -4,6 +4,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/2d/sprite.h"
+#include "engine/file/depth_clear.h"
+#include "engine/gfx/gfx.h"
 
 
 void EffectNode_SetEffect(void *arg0, s32 arg1) {
@@ -51,7 +54,6 @@ struct Sprite80013418 {
 #pragma cplusplus reset
 
 extern s32 gGraphics;
-s32 Gfx_GetTextures(s32);
 void TexSet_Reset(void);
 void ScreenEffect_Apply(s32);
 void EffectNode_DrawSelf(void *arg0) {
@@ -147,7 +149,6 @@ void FadeScreen_StartUncover(void *arg0) {
 
 extern void *lbl_80146718[];
 void UpdateTask_Create(void *);
-void Sprite_Create(void *);
 void Sprite_Destroy(void *, s32);
 void UpdateTask_Destroy(void *, s32);
 void UpdateTask_OnMessage(void *);
@@ -281,10 +282,6 @@ extern "C" void FadeScreen_Update(u8 *self) {
 #pragma pop
 
 
-extern void Node_EndDraw(void);
-extern void Node_ClearChanged(void);
-extern void Node_UpdateMatrix(void);
-extern void Node_Insert(void);
 extern void Node_Update(void);
 extern void Node_Draw(void);
 extern void UpdateTask_TryCast(void);

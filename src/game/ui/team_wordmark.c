@@ -6,6 +6,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub_team.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf.h"
+#include "game/arrange/logo_letters.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/team_logo.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -92,7 +100,6 @@ typedef struct LabelSprite {
 extern const s32 lbl_1_rodata_1FF50[12];
 /* Loads one of the 12 palettes the label sprites share. */
 static inline void loadLabelPalette(s32 index) {
-    extern void *FileData_LoadPalette(s32, s32);
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
@@ -476,7 +483,6 @@ typedef struct PinchHitRule {
     u8 rating;
 } PinchHitRule;
 /* By the computer's level, three steps each. */
-extern s32 Match_GetFieldingLead(void);
 
 static inline s32 hasFieldersLeft(void) {
     return CpuSub_CountFieldersLeft() != 0;
@@ -794,8 +800,6 @@ static inline u32 isSubstitute(u32 position) {
 
 extern void *fn_1_23ED6C(void *, s32, u8);
 
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -825,9 +829,6 @@ extern void TeamWordmark_Show(u8 *, s32, s32, s32, u8 *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 Team_IsSuccess(s32);
-extern "C" s32 Team_IsMii(s32);
-extern "C" s32 Team_IsMinorLeague(s32);
 
 #pragma cplusplus reset
 
@@ -1101,8 +1102,6 @@ E23F0EC lbl_1_data_63DA8[30] = {
 {4050,0x40000020,0x40002060,0x4000a2a0},
 {4051,0x40000020,0x40002060,0x4000a2a0},
 {4052,0x40000020,0x40002060,0x4000a2a0} };
-extern "C" void Surf_SetTextures(u32 *, u32, u32);
-extern "C" void Surf_SetPalettes(u32 *, u32, u32);
 extern "C" void Surf_SetQuadArea(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 P23F0EC lbl_1_data_63F88[4][5] = {{{48,5},{48,5},{0,5},{0,0},{0,0}},{{86,74},{0,0},{86,0},{0,0},{0,0}},{{115,74},{0,0},{115,0},{0,0},{0,0}},{{0,95},{0,76},{0,21},{0,0},{0,0}}};
 #pragma explicit_zero_data reset
@@ -1120,14 +1119,9 @@ P23F0EC lbl_1_data_63F88[4][5] = {{{48,5},{48,5},{0,5},{0,0},{0,0}},{{86,74},{0,
 #define A790(a, b, c) F(void (*)(void *, s32, void *), Surf_SetPalettes)(a, b, c)
 #define AA84(o, P, d, e) F(void (*)(void *, s32, s32, s32, s32, s32, s32, s32, s32), Surf_SetQuadArea)(o, 0, P[self->dc].x, P[self->dc].y, 0, d, e##_A)
 #define AAA(o, P, b, c, d) F(void (*)(void *, s32, s32, s32, s32, s32, s32, s32, s32), Surf_SetQuadArea)(o, 0, P[self->dc].x, P[self->dc].y, 0, b, c, d, 0)
-extern "C" void *LogoLetters_Create(void *arg0);
-extern "C" void LogoLetters_SetMode(void *arg0, s32 arg1);
 extern "C" void LogoLetters_ShowRecord(void *arg0, void *arg1);
-extern "C" void Surf_SetQuadUv(void*, s32, s16, s16, s16, s16);
 extern "C" void Surf_SetQuadPos(void*, s32, s32, s32);
-extern "C" void *TeamNameText_CreateIn(void *, int, int);
 extern u8 lbl_1_rodata_14CE8[];
-extern "C" void NameText_SetColor(void *arg0, s32 arg1);
 /* Shows the name of a team drawn as a logo, or the letters written for it. */
 extern "C" void TeamWordmark_Show(u8 *self_, s32 id, s32 a2, s32 a3, u8 *a4_) {
     S23F0EC *self = (S23F0EC *)self_;
@@ -1307,7 +1301,6 @@ u32 TeamWordmark_GetFile(int arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

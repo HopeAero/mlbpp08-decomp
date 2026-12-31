@@ -6,6 +6,13 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/success/success_event.h"
+#include "game/success/success_item.h"
+#include "game/success/success_log.h"
+#include "game/success/success_place_steps.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
@@ -17,14 +24,11 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void *SuccessStage_Get(void);
-extern void *Picture_AddEmpty(void *);
 
 extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern int Picture_AddFromImage(int, int, int);
 
-extern void SuccessBlinkWindow_Create(void *);
 extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
@@ -44,7 +48,6 @@ u32 lbl_1_data_5A3A8[4] = {
 u32 lbl_1_data_5A3B8[1] = {
     0x400000C0,
 };
-extern void SuccessFace_SetPlayerPicture(void *, void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 
@@ -120,8 +123,6 @@ extern void Pane_SetRect(void *, void *);
 
 #pragma dont_inline on
 
-extern void SuccessBlinkWindow_Destroy(void*, int);
-
 extern s32 SuccessDataMenu_Get(void);
 extern s32 SuccessDataMenu_IsEntryDone(void);
 extern u32 SuccessAssessmentPage_Slide(void*, int);
@@ -173,8 +174,6 @@ extern void fn_800224D4(void*, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-u8 SuccessEvent_IsFlagSet(s32);
 
 #pragma dont_inline on
 
@@ -232,11 +231,6 @@ extern void *Button_Create(void);
 extern void Button_SetPicture(void *, void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
-
-#pragma cplusplus on
-extern "C" u8 SuccessEvent_IsFlagSet(s32);
-
-#pragma cplusplus reset
 
 extern u32 SuccessAssessmentPage_Slide(void*, int);
 
@@ -390,7 +384,6 @@ extern void* gSuccessLovePage[];
 void* SuccessLovePage_Get(void) { return gSuccessLovePage[0]; }
 
 extern s32 SuccessLovePage_IsFirstGirlKnown(void);
-extern u8 SuccessEvent_IsFlagSet(s32);
 extern void SuccessLovePage_Init(void *);
 extern void *lbl_1_data_5A3C0[];
 extern s32 SuccessLovePage_IsFirstGirlKnown();
@@ -476,8 +469,6 @@ extern "C" void SuccessLovePage_Update(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void SuccessLovePage_Build(void *);
-extern u32 SuccessLovePage_Slide(void *, int);
 /* Builds the love page and starts sliding it in. */
 s32 SuccessLovePage_StartEntry(void *arg0) {
     if (SuccessDataMenu_Get() != 0) {
@@ -598,20 +589,8 @@ extern "C" void SuccessLovePage_DestroyParts(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 
-extern "C" void SuccessBlinkWindow_BlinkCursor(void);
-extern "C" void SuccessBlinkWindow_CreateCursor(void);
-extern "C" void SuccessBlinkWindow_DestroyCursor(void);
 extern "C" void SuccessBlinkWindow_InitBlinks(void);
-extern "C" void SuccessBlinkWindow_IsBlinkOn(void);
-extern "C" void SuccessBlinkWindow_SetBlinkGroup(void);
-extern "C" void SuccessBlinkWindow_SetBlinkOn(void);
-extern "C" void SuccessBlinkWindow_SetState(void);
-extern "C" void SuccessBlinkWindow_StartBlink(void);
-extern "C" void SuccessBlinkWindow_StartSlide(void);
 extern "C" void SuccessBlinkWindow_StopBlink(void);
-extern "C" void SuccessBlinkWindow_UpdateBlinks(void);
-extern "C" void SuccessBlinkWindow_UpdateSlides(void);
-extern "C" void fn_1_1EF9B0(void);
 const f32 lbl_1_rodata_1A158[2] = { 1.0f, 0.0f };
 void *lbl_1_data_5A3C0[22] = {
     0, 0, (void *)SuccessLovePage_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_2147E4, (void *)SuccessLovePage_Update,

@@ -8,37 +8,36 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/order_menu.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 extern const s32 lbl_1_rodata_EBB0[];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 s32 Match_GetGameMode(void);
 s32 Match_GetControlMode(void);
-void LineupMenu_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void ListCursor_Create(void *);
-void LineupMenu_Init(void *);
 void *fn_1_1B450(void *);
 void LineupMenuFlags_SetHeader(void *, s32);
-void LineupMenuFlags_SetTeamBanner(void *, s32);
 void LineupMenuFlags_SetControlTag(void *, s32);
-void OrderMenu_SetMinorsTabVisible(u8 *, u8);
-void *OrderMenu_GetFlags(void *);
 void OrderMenu_SetFielderLocked(void *, s32);
 void OrderMenu_SetPitcherLocked(u8 *, u8);
-void Slide_Destroy(void *, s32);
-void RowNodeList_Destroy(void *, s32);
-void LineupMenu_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void *OrderMenuTab_Destroy(void *, s32);
 void *OrderMenuTab_Create(void *);
 extern void *lbl_1_data_18AF0[];
-void RowNodeList_Create(void *);
-void Slide_Create(void *);
 void OrderMenu_InitFlags(u8 *);
 u32 *Match_GetRules(void);
-void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus on
 class FnF324CDel { public: virtual ~FnF324CDel(); };
 #pragma cplusplus reset
@@ -65,7 +64,6 @@ extern "C" void *Match_GetPlayerRecord(s32, void *);
 extern "C" s32 Match_GetPlayerForm(s32, void *);
 extern "C" UnkF5FE8Sub *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void FormIcon_SetForm(void *, u8);
 #pragma cplusplus reset
 void Screen_AddHelpLabel(void *, s32, s32, s32);
 s32 Match_IsLifeMode(void);
@@ -75,7 +73,6 @@ void Match_SwitchMenuSide(void);
 void MenuScreen_Refresh(void *);
 void fn_1_F63C8(void *arg0);
 extern s16 PlayerPlate_GetHeight(void);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 #pragma cplusplus on
 class UnkF61C0Sub {
 public:
@@ -89,7 +86,6 @@ struct UnkF61C0 {
 };
 #pragma cplusplus reset
 void Match_SetMenuSide(s32);
-void LineupMenu_Release(void *);
 void Screen_SetState(void *, s32);
 
 #pragma dont_inline on
@@ -105,7 +101,6 @@ void Screen_SetState(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void LineupMenu_Update(void *);
 extern "C" s32 Input_GetSidePort(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
@@ -177,7 +172,6 @@ extern "C" void PositionBadge_SetPosition(void *, u8);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void *OrderMenu_Create(void *);
 void __destroy_arr(void *, void *, s32, s32);
 /* Creates the team lineup overview screen. */
 void *OrderMenu_New(void *arg0) {
@@ -341,46 +335,23 @@ extern "C" void LineupMenu_BuildParts(void);
 extern "C" void Screen_GoToNextScene(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14340(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void Screen_UpdateHide(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void Screen_UpdateEnter(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void Screen_StartBuild(void);
 extern "C" void Screen_UpdateLeave(void);
-extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void LineupMenu_UpdateSheet(void);
 extern "C" void Screen_EndSheet(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void fn_1_230DD0(void);
 extern "C" void Screen_UpdateReturn(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void MenuScreen_HideSheet(void);
 extern "C" void Screen_Suspend(void);
 extern "C" void Screen_Resume(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_14344(void);
-extern "C" void Screen_StartSlideIn(void);
 extern "C" void fn_1_1433C(void);
-extern "C" void Screen_IsEnterOver(void);
 extern "C" void fn_1_17308(void);
 extern "C" void fn_1_14338(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void fn_1_14330(void);
-extern "C" void Screen_IsLeaveOver(void);
-extern "C" void Screen_SetNextScene(void);
 extern "C" void fn_1_14320(void);
-extern "C" void fn_1_F68F0(void);
 extern "C" void fn_1_10CA0(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 /* Pictures and layouts of this screen. */
 u32 backPicture_18AD0 = 0x40028CF8;
@@ -392,9 +363,6 @@ static u32 tabPart0 = 0x40028B20;
 static u32 tabPart1 = 0x40028CBC;
 /* Builds the lineup overview screen, help bar, and default Majors tab. */
 extern "C" void OrderMenu_Build(UnkF3BF8 *arg0) {
-    extern void LineupMenu_Build(void *);
-    extern void Screen_AddTitle(void *, s32, s32);
-    extern void Screen_AddPictureGroup(void *, s32, s32, s32);
     extern void OrderMenu_SetTab(void *, s32);
     LineupMenu_Build(arg0);
     arg0->vfF4();
@@ -656,10 +624,8 @@ void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *LineupColumn_New(void *, void *, s32, s32);
 s32 Match_IsDhUsed(void);
-void *Screen_CreateButtonIcon(void *, s32);
 s32 Input_GetButtonPicture(s32, s32);
 s32 Input_IsWiiRemote(s32);
-void *CursorFrame_New(void *, s32);
 u8 OrderMenu_IsPitcherLocked(u8 *);
 u8 OrderMenu_IsFielderLocked(u8 *);
 u8 Match_CountTeamBench(s32);
@@ -672,7 +638,6 @@ s32 SurfBuilder_Build(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Create(s32);
-void ScrollBar_SetPos(void *, f32, f32);
 void *fn_1_10D1C(void *);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 extern u8 lbl_1_bss_8248[];
@@ -872,7 +837,6 @@ s32 Match_GetBenchPlayerIndex(s32, s32);
 s32 Match_GetRelieverIndex(s32, s32);
 s32 Match_GetMinorFielderIndex(s32, s32);
 s32 Match_GetMinorPitcherIndex(s32, s32);
-void ScrollBar_SetCount(void *, s32);
 void OrderMenu_FillReserveRow(UnkF5FE8Obj *arg0, f32 arg1, f32 arg2, void *arg3, void *arg4);
 void OrderMenu_SetTab(u8 *self, int mode);
 }
@@ -1145,48 +1109,25 @@ const f32 lbl_1_rodata_EBF0[4] = { 214.0f, 139.0f, 465.0f, 390.0f };
 
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_WaitFiles(void);
-extern void Screen_StartBuild(void);
-extern void Screen_UpdateEnter(void);
 extern void Screen_UpdateLeave(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
 extern void LineupMenu_UpdateSheet(void);
 extern void Screen_EndSheet(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void Screen_UpdateHide(void);
-extern void fn_1_230DD0(void);
 extern void Screen_UpdateReturn(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void MenuScreen_HideSheet(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_Suspend(void);
 extern void Screen_Resume(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void fn_1_14348(void);
 extern void fn_1_14344(void);
-extern void Screen_StartSlideIn(void);
 extern void fn_1_14340(void);
 extern void fn_1_1433C(void);
-extern void Screen_IsEnterOver(void);
 extern void fn_1_17308(void);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
-extern void Screen_StartSlideOut(void);
 extern void fn_1_14330(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_SetNextScene(void);
 extern void fn_1_14320(void);
 extern void Screen_GoToNextScene(void);
-extern void fn_1_F68F0(void);
 extern void fn_1_10CA0(void);
-extern void MenuScreen_BuildBackground(void);
 extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 
 void *lbl_1_data_18AF0[86] = {

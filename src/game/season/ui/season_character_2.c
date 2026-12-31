@@ -4,6 +4,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/season_character.h"
 void SeasonCharacter_ShowManager(void *);
 void SeasonCharacter_ShowSecretary(void *);
 #pragma cplusplus on
@@ -53,7 +55,6 @@ typedef struct { s32 a, b, c; } Tri53FAD0;
 
 #pragma force_active reset
 extern s32 gSeasonCharacterBlinks[8];
-void SeasonCharacter_ShowShopGirl(void *);
 extern void *gSeasonCharacterFiles[68];
 #pragma cplusplus on
 struct Obj53FD44 {
@@ -72,7 +73,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma cplusplus reset
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void SeasonCharacter_GetPlacePosition(void *, f32 *, s32);
 #pragma cplusplus on
 struct Vec4A16 {
     f32 x, y, z, w;
@@ -86,9 +86,6 @@ struct Vec4A16 {
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 extern s32 gSeasonCharacterPlaces[5];
-extern s32 CharacterEffects_Play(void *, s32);
-extern s32 CharacterEffects_Stop(void *);
-extern s32 CharacterEffects_IsPlaying(void *);
 typedef struct { u8 pad[0x24]; u8 b0 : 1; u8 b1 : 1; u8 flag : 1; u8 rest : 5; } Flag540;
 
 #pragma use_lmw_stmw on
@@ -352,7 +349,6 @@ static inline void copy53A998(Q53A998 *d, Q53A998 *s) { *(I53A998 *)d = *(I53A99
 #pragma cplusplus on
 
 extern "C" {
-extern void *SeasonCharacter_Destroy(void *, s32);
 #pragma use_lmw_stmw off
 #pragma ppc_iro_level 1
 struct V53C224 { s32 a[4]; } __attribute__((aligned(16)));
@@ -444,15 +440,12 @@ static inline void *makeEntry53D4F0(void *entry, u32 id) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" u16 PlayerScoreEntry_GetPlayerId(void *p);
-extern "C" void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1);
 #pragma use_lmw_stmw on
 #define GET(k) PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(buf, k))
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-u16 PlayerScoreEntry_GetPlayerId(void *p);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -632,11 +625,8 @@ static const E53D t430_53D[5] = {
 };
 s32 gSeasonCharacterBlinks[8] = { titles_53D[15], titles_53D[15], titles_53D[15], records_53D[5], records_53D[5], records_53D[5], records_53D[5], totals_53D[5] };
 static s32 d2_53D[5] = { 0x40000030, 0x40000038, 0x40000034, 0x4000003C, 0x40000040 };
-extern "C" void fn_1_53FACC(void);
 static P53D p494_53D = { 0x00000000, 0xFFFFFFFF, (void *)fn_1_53FACC };
-extern "C" void SeasonCharacter_WaitBlink(void *arg0);
 static P53D p4A0_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
-extern "C" void SeasonCharacter_EndBlink(void *arg0);
 static P53D p4AC_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_EndBlink };
 static P53D p4B8_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
 static P53D p4C4_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
@@ -831,8 +821,6 @@ void SeasonCharacter_GetPlacePosition(void *arg0, f32 *arg1, s32 arg2) {
     arg1[2] = v[2];
     arg1[3] = v[3];
 }
-extern void Screen_AttachNodeAt(void);
-extern void SeasonCharacter_Draw(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const s32 gSeasonCharacterFileList[7] = { 3396, 3397, 3398, 3395, 3399, 3401, 0 };

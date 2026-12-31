@@ -1,0 +1,23 @@
+/* Functions of src/engine/model/skin_model.c that other files use. */
+#ifndef ENGINE_MODEL_SKIN_MODEL_H
+#define ENGINE_MODEL_SKIN_MODEL_H
+
+#include "common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 Engine_CreateManagers(void);
+s32 Engine_InitManagers(void);
+s32 Engine_GetModules(void);
+s32 DeferredFree_Init(s32);
+s32 SkinModel_QueryType(s32, void *, s32 *);
+s32 SkinModel_FillDefaults(s32);
+void SkinModel_LoadMatrix(void *);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

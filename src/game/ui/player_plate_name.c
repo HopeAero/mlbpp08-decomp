@@ -5,6 +5,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 class VChild4E23E0 {
@@ -35,8 +37,6 @@ public:
 };
 extern "C" void *Label_Add(void *, s32, s32);
 extern "C" u32 lbl_1_rodata_14CE8;
-extern "C" void Label_SetFont(void *, s32);
-extern "C" void Text_SetLetterSpacing(void *, s32);
 extern "C" f32 lbl_1_rodata_2FB58[4];
 #pragma cplusplus reset
 typedef struct {
@@ -284,7 +284,6 @@ extern "C" void PlayerPlateName_SetText(VSelf4E23E0 *arg0, u16 *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

@@ -4,10 +4,11 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_scenes.h"
+#include "game/season/season_setup_and_calendar.h"
 
 extern void* lbl_1_bss_22AB8[];
-extern void *SeasonSceneQueue_Create(void *);
-extern void *Season_GetCalendar();
 extern void Finance_SetMonthlyItem(void *, s32, s32, s32);
 extern void Finance_SetYearlyItem(void *, s32, s32, s32);
 #pragma optimize_for_size on
@@ -281,8 +282,6 @@ typedef struct {
 } B698D04;
 __declspec(section ".rodata") static T698D04 lbl_1_rodata_42178 = {{-5, 0, 5, 10, 15}};
 __declspec(section ".rodata") static T698D04 lbl_1_rodata_4218C = {{10, 0, -10, -20, -30}};
-s32 fn_1_6058D0(void);
-s32 fn_1_60586C(void);
 
 /* Calculates the points earned for a match using the difficulty adjustment. */
 s32 Finance_CalcMatchPoints(s32 rate, s32 flags_) {

@@ -3,6 +3,8 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/depth_clear.h"
+#include "engine/gfx/render_state.h"
 #pragma cplusplus on
 struct VObj8001C360 {
     virtual void vf08();
@@ -30,7 +32,6 @@ extern const f32 lbl_8031BB58;
 u32 Color_GetBytes(void *c);
 void Color_SetFromBytes(f32 *, u8, u8, u8, u8);
 
-void **RenderState_GetOverlay(void);
 extern u8 gQuadTypeId[8];
 extern void *lbl_80146990[];
 static inline void SetColor8001C224(u8 *arg0, int arg1, void *arg2) {
@@ -323,7 +324,6 @@ extern "C" void Quad_SetDefaultRenderState(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Node_Insert(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

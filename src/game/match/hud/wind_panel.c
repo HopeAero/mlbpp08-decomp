@@ -5,6 +5,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/wind_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 struct VObjC9C88 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -16,7 +18,6 @@ extern void AnimatedSprite_SetData(s32, s32, s32, s32, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern s32 AnimatedSprite_New(s32, void *);
 extern void fn_1_21CC4(s32, f32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 #pragma cplusplus on
@@ -372,7 +373,6 @@ s32 *Keyboard_GetVariantRows(PairCB804 *key_) {
 }
 #pragma function_align reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

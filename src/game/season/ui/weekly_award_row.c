@@ -4,6 +4,15 @@
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/trade.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/season_message_panel.h"
+#include "game/season/ui/weekly_award_row.h"
+#include "game/ui/number_text.h"
 /* the variables, the last one first: that is how the compiler lays them out */
 u32 gPlayerPostseasonStatsFirstId[2];
 u32 gPlayerPostseasonStatsSize;
@@ -89,7 +98,6 @@ extern void Pane_SetPos();
 extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern s32 Pane_SetPosXY();
-void *TeamScoreList_MergeSort(void *, s32, s32, s32);
 #pragma cplusplus on
 class VCls5B9 {
 public:
@@ -134,7 +142,6 @@ typedef struct Obj5C1738 {
 extern void Pane_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_14FD00[];
-extern s32 Random_GetSecondBelow(s32);
 
 typedef struct Unk5C27C8 {
     s32 key;
@@ -187,8 +194,6 @@ public:
     Obj5C2604Base *unk4;
 };
 #pragma cplusplus reset
-void DeclineBase_Create(void *);
-void *DeclineBase_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -268,13 +273,8 @@ public:
 
 #pragma cplusplus reset
 
-void *TeamScoreList_MergeSort(void *, s32, s32, s32);
-
 #pragma dont_inline on
-#pragma cplusplus  on
-extern "C" s32 Player_GetValueByKey(s32, s32);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
@@ -565,11 +565,7 @@ extern "C" {
 void NumberText_SetAlign(void *, s32);
 void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void *MonthIcon_New(void *, s32);
-void *MonthlyAwardDisplay_New(void *);
 void WeeklyAwardRow_SetTwoLines(void *, int);
-void *NumberText_Create(void *, s32, s32);
-void NumberText_SetColor(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void Pane_SetRoot(void *, s32);
 }
@@ -625,11 +621,8 @@ extern "C" void WeeklyAwardRow_Build(Self5C19B8 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 WeeklyAwardDisplay_ShowWinner(...);
 extern "C" s32 Season_GetMonthAt(...);
-extern "C" s32 Season_GetCalendar(...);
 extern "C" s32 Season_GetDayOfMonthAt(...);
-extern "C" s32 WeeklyAward_GetWeek(...);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32); extern "C" void MonthIcon_SetMonth(void *, s32); extern "C" void WeekRange_Clear(void *arg0);
 extern "C" void WeeklyAwardRow_SetTwoLines(void *arg0, int arg1); extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 class C5C1C04 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -788,7 +781,6 @@ void* ModeFormations_GetTable(void) {
     return gModeFormations[0];
 }
 
-void* PlaceRecord_GetTable(void);
 extern void* gPlaceRecords[];
 void* PlaceRecord_GetTable(void) {
     return gPlaceRecords[0];
@@ -798,7 +790,6 @@ void PlaceRecord_SetTable(u32 arg0) {
     gPlaceRecords[0] = (void*)arg0;
 }
 
-void* SeasonUserInfo_GetData(void);
 extern void* gSeasonUserInfo[];
 void* SeasonUserInfo_GetData(void) {
     return gSeasonUserInfo[0];
@@ -830,7 +821,6 @@ void* Season_GetState_5C219C(void) {
     return gSeasonState[0];
 }
 
-void* Postseason_GetData(void);
 extern void* gPostseason[];
 /* Gives the postseason data: who qualified each year and how each series went. */
 void* Postseason_GetData(void) {
@@ -909,7 +899,6 @@ u32 TradeOffer_GetEntry(s32 arg0) {
     return gTradeOffers + gTradeOfferSize[0] * arg0;
 }
 
-void* Contract_GetPlayerData();
 /* Gives a player's contract data: salary, next salary, years left and service time. */
 #pragma pool_data off
 void* Contract_GetPlayerData(u32 arg0) {
@@ -1071,8 +1060,6 @@ void DeclineBase_InitRanking(void *self) {
     PlayerSearch_ExcludeLifePlayer();
 }
 
-extern s32 Player_GetValueByKey(s32, s32);
-extern void Player_SetValueByKey(s32, s32, s32);
 s32 Decline_RollLoss(const Unk5C27C8 *arg0);
 void Decline_LowerWithoutStats(s32 unused, s32 arg1) {
     const Unk5C27C8 *p = gDeclineLosses;
@@ -1119,7 +1106,6 @@ s32 Decline_RollHalfLoss(void *arg0, void *arg1) {
     return 1;
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

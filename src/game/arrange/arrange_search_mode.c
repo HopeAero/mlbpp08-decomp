@@ -3,6 +3,10 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/roster/player_table.h"
+#include "game/save/team_move_menu.h"
+#include "game/season/performance_score.h"
+#include "game/season/ui/season_change_gauge.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -36,7 +40,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 extern const f32 lbl_1_rodata_25EB0;
 extern const f32 lbl_1_rodata_25EB4;
 typedef struct { s32 a, b, c; } Tri2E4E38;
-extern void TeamMoveMenu_ShowCursors(void *);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -360,7 +363,6 @@ extern Tri2E4E38 lbl_1_rodata_256D0; /* non-const: the copy stays after the stat
 #pragma use_lmw_stmw reset
 
 void *Roster_GetTeamSlot(u32 arg0, u32 arg1);
-s32 Roster_GetTeamPlayerIdAt(u8 arg0, s16 arg1);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -487,7 +489,6 @@ static inline O2ED31C *mk2ED31C(void *a, P2ED31C *p) {
 #pragma optimize_for_size reset
 
 extern void *lbl_1_data_74238[];
-extern void GameMode_Create(void*);
 
 Unk8003E330* ArrangeSearchMode_Create(register Unk8003E330* arg0) {
     GameMode_Create(arg0);
@@ -495,7 +496,6 @@ Unk8003E330* ArrangeSearchMode_Create(register Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void GameMode_Destroy(void *, int);
 s32 ArrangeSearchMode_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         GameMode_Destroy((void *)arg0, 0);
@@ -526,7 +526,6 @@ void ArrangeSearchMode_GetDate(void *arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
 }
 
 extern s32 ArrangeSearchMode_GetPlayerTeam(void *, void *);
-extern int PlayerTable_GetRecordTeam(void *);
 s32 ArrangeSearchMode_GetPlayerTeam(void *arg0, void *arg1) {
     return (u8)PlayerTable_GetRecordTeam(arg1);
 }
@@ -537,8 +536,6 @@ s32 ArrangeSearchMode_GetUserTeam(void) {
 
 s32 ArrangeSearchMode_GetUserClub(void) { return 0x92; }
 
-extern s32 Roster_CountTeamPlayers(u8);
-extern s32 Roster_GetTeamPlayerIdAt(u8, s16);
 s32 ArrangeSearchMode_FindSlotIndex(void *arg0, u16 arg1) {
     u8 a = PlayerTable_GetRecordTeam((void *)arg1);
     s32 n = Roster_CountTeamPlayers(a);
@@ -770,10 +767,6 @@ extern "C" void Pane_AddToBox(s32 *box, Layout2EEA08 *layout, f32 sx, f32 sy, s3
 
 extern void Roster_MovePlayerLevel(void);
 extern void GameMode_GetAgeGroup(void);
-extern void GameMode_GetPlayerAge(void);
-extern void GameMode_GetStars(void);
-extern void GameMode_GetPlayerLeague(void);
-extern void GameMode_DressPlayer(void);
 void *lbl_1_data_74238[22] = {
     0, 0, (void *)ArrangeSearchMode_Destroy, (void *)GameMode_GetPlayerAge, (void *)ArrangeSearchMode_GetPackedAge, (void *)ArrangeSearchMode_GetLooseAge, (void *)ArrangeSearchMode_CalcAge,
     (void *)GameMode_GetAgeGroup, (void *)GameMode_GetStars, (void *)ArrangeSearchMode_GetPlayerTeam, (void *)ArrangeSearchMode_GetUserTeam, (void *)ArrangeSearchMode_GetUserClub,

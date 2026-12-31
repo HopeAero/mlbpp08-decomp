@@ -2,28 +2,29 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
-void *SuccessTalk_Get(void);
+#include "engine/system/sound.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_char_make.h"
+#include "game/success/success_event.h"
+#include "game/success/success_faces.h"
+#include "game/success/success_log.h"
+#include "game/success/success_main.h"
+#include "game/success/success_settings.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void SuccessMain_PickOutings(void *);
 extern s16 lbl_1_bss_93EE;
-extern void SuccessMain_UpdateWeekPicture(void *);
-extern void SuccessMap_CenterOn(void *, s32, s32);
 extern void *lbl_1_data_46390[];
-extern void SuccessMain_Init(void *);
 extern u16 gSuccessCommand;
-extern s32 SuccessWipe_GetStep(s8 *);
 struct Flags31B { u8 a : 2; u8 m : 4; u8 d : 1; u8 e : 1; };
 extern u8 lbl_1_bss_BA58[];
-extern void SuccessEvent_MarkPlaces(void);
-extern void SuccessMain_RefreshCommandGauge(void *, s32);
-void *SuccessStage_Get(void);
-extern void SuccessWindow_Create(void *, void *);
 #pragma cplusplus on
 struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int); };
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void SuccessWindow_Destroy(void *, int);
 struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
 extern s32 gSuccessPhase;
 #pragma cplusplus on
@@ -32,11 +33,8 @@ struct V1C2EBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 
 extern u8 *gMatch;
 
-extern s32 SuccessMain_GetMarkedCommand(u8 *);
 
-extern s32 Rand_Range(s32);
 extern u8 lbl_1_bss_BA58[];
-extern u8 SuccessEvent_IsFlagSet(s32);
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -247,7 +245,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma opt_propagation reset
 
-extern void Sound_Post(s32);
 
 #pragma dont_inline on
 
@@ -285,17 +282,10 @@ extern "C" f32 Fade_GetOpacity(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void SuccessMain_BlinkCursor(void);
 extern void* SuccessMain_Destroy(void* arg0, int arg1);
-extern void SuccessMain_DrawCursor(void);
 extern void SuccessMain_ForgetChild(void *arg0, void *arg1);
 extern void SuccessMain_Release(void);
 extern void SuccessMain_Update(void *arg0);
-extern void SuccessWindow_CreateCursor(void);
-extern void SuccessWindow_DestroyCursor(void);
-extern void SuccessWindow_SetState(void);
-extern void SuccessWindow_StartSlide(void);
-extern void SuccessWindow_UpdateSlides(void);
 
 #pragma dont_inline on
 
@@ -346,18 +336,13 @@ extern "C" u8 Player_GetMainPosition(void *);
 
 #pragma opt_propagation reset
 /* Opens the View data screen of Success. */
-void *SuccessDataMenu_Open(void *arg0, void *arg1);
 
-void* SuccessDataMenu_Get(void);
 /* Gives the View data screen, if it is open. */
-void* SuccessDataMenu_Get(void);
 
 extern void fn_800224D4(void*, int);
 
-extern void Sound_Post(s32);
 
 extern void* gSuccessMain[];
-void *SuccessMain_Create(void *);
 extern s32 SuccessStatusPanel_Get();
 M2C_UNK SuccessStatusPanel_Close();
 
@@ -376,7 +361,6 @@ M2C_UNK SuccessStatusPanel_Close();
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void *SuccessStage_Get(void);
 
 /* Sets up the main screen of Success. */
 void *SuccessMain_Create(void *p) {
@@ -428,24 +412,15 @@ extern f32 Fade_GetOpacity(void);
 extern void Fade_SetFrames(s32);
 extern void Fade_StartTo(f32);
 extern void Fade_StartUncover(void);
-extern s32 SuccessStage_IsReady(void *);
-extern void SuccessMap_Show(void *, s32);
-extern void SuccessDate_Show(u8 *);
-extern void SuccessMain_Build(void *);
 extern void SuccessMain_ShowAbilityPlate(void *);
 extern void SuccessMain_StartIntro(void *, u8);
-extern void Success_PlayMusic(void);
 extern const s32 lbl_1_rodata_172E8[];
 extern s32 SuccessMain_StartEntry(void *);
 extern s32 SuccessMain_RunWeek(void *);
 extern s32 SuccessMain_UpdateExit(void *);
-extern void SuccessMap_HideAtExit(void *, s32);
-extern s32 SuccessStage_GetFade(void *);
-extern void SuccessDate_Hide(u8 *);
 extern void SuccessMain_HideAbilityPlate();
 extern void SuccessMain_GoToMatch();
 extern int SuccessMain_Close(void *);
-extern s32 SuccessMain_UpdateParts(void *);
 #pragma cplusplus on
 struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
 struct G1C19D0 {
@@ -469,12 +444,6 @@ struct G1C19D0 {
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 extern "C" s32 SuccessMain_RunIntro(u8 *p);
 extern "C" s32 SuccessMain_RunMenu(u8 *p);
-extern "C" s32 SuccessMain_GetWeekPictureStep(void *arg0);
-extern "C" s32 SuccessEvent_PlayFixed(s32);
-extern "C" s32 Success_PickEvent(s32);
-extern "C" s32 SuccessMain_StartNextWeek(void *arg0);
-extern "C" s32 SuccessMain_SpendCommand(void *arg0);
-extern "C" void SuccessStage_PlayEvent(void *arg0, void *arg1);
 struct V1C1D68 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
 #pragma cplusplus reset
 /* Takes the main screen of Success through its steps. */
@@ -697,15 +666,12 @@ s32 SuccessMain_UpdateExit(void *arg0) {
 extern s32 SuccessStatusPanel_Open(void *);
 extern void SuccessStatusPanel_Show(void);
 extern u8 lbl_1_bss_BA58[232];
-extern void Sound_Post(s32);
-extern void SuccessMain_HideCursor(void *);
 /* Closes the main screen. */
 int SuccessMain_Close(void *arg0) {
     fn_800224D4(arg0, 1);
     return 1;
 }
 
-extern void SuccessMain_DestroyParts(void *);
 /* Lets go of the parts of the main screen. */
 void SuccessMain_Release(void) {
     extern void* gSuccessMain[];
@@ -754,10 +720,7 @@ void SuccessMain_StartIntro(void *arg0, u8 arg1) {
 
 /* Plays the scene that goes before the choice, such as the congratulations at the end. */
 s32 SuccessMain_RunIntro(u8 *p) {
-    void SuccessStage_PlayEvent(void *arg0, void *arg1);
     void* SuccessCongrats_Get(void);
-    void *SuccessTalk_Get(void);
-    void SuccessMain_HideParts(u8 *arg0);
     void *SuccessCongrats_Open(void *arg0, void *arg1, u8 arg2);
     if (*(s8 *)(p + 0x340) == 1) {
         if (*(s8 *)(p + 0x341) == 0) {
@@ -879,7 +842,6 @@ int SuccessMain_GetMenuKind(u8 *arg0) {
 
 /* Lists the eight commands of the main menu and the places to go this week. */
 void SuccessMain_ListCommands(u8 *p) {
-    void SuccessMain_SlideIcons(u8 *arg0, s32 arg1);
     void SuccessMain_InitCommand(void *arg0, void *arg1, s32 arg2);
     s32 i;
     p[0x303] = 0;
@@ -908,7 +870,6 @@ void SuccessMain_ListCommands(u8 *p) {
 void SuccessMain_ListSubcommands(u8 * arg0_) {
     u8 Player_GetMainPosition(void *);
     void * arg0 = (void *)arg0_;
-    void SuccessMain_SlideIcons(u8 *arg0, s32 arg1);
     void SuccessMain_InitCommand(void *arg0, void *arg1, s32 arg2);
     typedef struct { s8 kind; u8 b[11]; } E;
     typedef struct { u8 a[0x198]; E e[8]; E out[22]; u8 c; s8 sel; u8 d[2]; s8 n; } S;
@@ -1065,7 +1026,6 @@ void SuccessMain_InitCommand(void *arg0, void *arg1, s32 arg2)
 /* Adds a place to go to this week's list. */
 void SuccessMain_AddOuting(u8 *arg0, s32 arg1) {
     extern u8 lbl_1_bss_BA58[232];
-    extern s32 SuccessMain_GetCommandPlace(u8 *, s32);
     extern void SuccessMain_InitCommand(void *, void *, s32);
     u8 n;
     u32 mask;
@@ -1108,10 +1068,7 @@ s32 SuccessMain_ReadButtons(struct V1C2EBC *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Sound_Post(s32);
-extern "C" void SuccessMain_ShowCommandName(u8 *);
 extern "C" void SuccessMain_ShowPlaceOnMap(u8 *);
-extern "C" void SuccessMain_DrawInjuryPanel(void *arg0);
 struct Bits1C2CC0 { u8 a : 4; u8 on : 1; u8 b : 3; };
 /* Moves the cursor among the commands. */
 extern "C" void SuccessMain_MoveCursor(V1C2EBC *arg0, s32 arg1) {
@@ -1146,9 +1103,7 @@ extern "C" void SuccessMain_MoveCursor(V1C2EBC *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 extern s32 SuccessMain_CloseSubmenu(u8 *);
-extern void SuccessMain_ShowCommandName(u8 *);
 extern void SuccessMain_ListSubcommands(u8 *);
-extern void SuccessMain_SlideIcons(u8 *, s32);
 
 /* Takes the command under the cursor, or opens its choices. */
 s32 SuccessMain_SelectCommand(struct V1C2EBC *arg0) {
@@ -1206,8 +1161,6 @@ extern "C" s32 SuccessMain_GoBack(V1C2EBC *arg0) {
 #pragma dont_inline reset
 /* Goes back from the choices to the main commands. */
 s32 SuccessMain_CloseSubmenu(u8 *arg0) {
-    extern void Sound_Post(s32);
-    extern void SuccessMain_SlideIcons(u8 *, s32);
     void SuccessMain_ShowPlaceOnMap(u8 *);
     Sound_Post(0x1002);
     arg0[0x40] = arg0[0x301];
@@ -1220,8 +1173,6 @@ s32 SuccessMain_CloseSubmenu(u8 *arg0) {
 /* Moves the map to the place of the marked command. */
 void SuccessMain_ShowPlaceOnMap(u8 *arg0) {
     extern void SuccessMain_MarkMiniMapPlace(u8 *);
-    extern void SuccessMap_CenterOn(void *, s32, s32);
-    s32 SuccessMain_GetMarkedPlace(u8 *);
     if ((s32)arg0[0x300] == 1) {
         SuccessMain_MarkMiniMapPlace(arg0);
     }
@@ -1230,8 +1181,6 @@ void SuccessMain_ShowPlaceOnMap(u8 *arg0) {
 
 /* Gives the place on the map of the marked command. */
 s32 SuccessMain_GetMarkedPlace(u8 *arg0) {
-    extern s32 SuccessMain_GetCommandPlace(u8 *, s32);
-    s32 SuccessMain_GetMarkedCommand(u8 *);
     return SuccessMain_GetCommandPlace(arg0, SuccessMain_GetMarkedCommand(arg0));
 }
 
@@ -1243,14 +1192,6 @@ struct G1C306C {
     u8 kind;
 };
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
-extern "C" s32 SuccessMain_GetCommandPlace(u8 *, s32);
-extern "C" void SuccessMain_HideParts(u8 *arg0);
-extern "C" void SuccessMain_ShowParts(u8 *arg0);
-extern "C" int SuccessStage_GetFaceLayer(void *arg0);
-extern "C" void *SuccessStage_GetScreenLayer(void *arg0);
-extern "C" void SuccessWipe_Start(u8 *arg0, u8 arg1);
-extern "C" void *SuccessTraining_Open(void *arg0);
-extern "C" void *SuccessTraining_Get(void);
 #pragma cplusplus reset
 
 /* Gives the command under the cursor. */
@@ -1266,7 +1207,6 @@ s32 SuccessMain_GetMarkedCommand(u8 *arg0) {
 
 extern u8 lbl_1_data_463D0[16];
 extern void *SuccessBoostMenu_Open(void *, s32);
-extern void *SuccessBoostMenu_Get(void);
 extern void *SuccessItemMenu_Open(void *, s32, s32);
 extern void *SuccessItemMenu_Get(void);
 extern void *SuccessEquipMenu_Open(void *, s32);

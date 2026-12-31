@@ -2,6 +2,8 @@
 /* Functions from 0x8001A740 to 0x8001C1B4, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
+#include "engine/math/mtx.h"
 
 #pragma cplusplus on
 class Node8001B81C {
@@ -194,7 +196,6 @@ extern "C" f32 Pane_GetWorldY(void *arg0) {
 #pragma cplusplus reset
 
 void Pane_SetRotX(Unk8001A740 *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     f32 result;
     u8 flags;
     arg0->rotX = farg0;
@@ -205,7 +206,6 @@ void Pane_SetRotX(Unk8001A740 *arg0, f32 farg0) {
 }
 
 void Pane_SetRotZ(void *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     f32 result;
     u8 flags;
     M2C_FIELD(arg0, f32 *, 0x58) = farg0;
@@ -216,7 +216,6 @@ void Pane_SetRotZ(void *arg0, f32 farg0) {
 }
 
 void Pane_AddRotX(Unk8001A740 *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     f32 result;
     u8 flags;
     result = arg0->rotX + farg0;
@@ -228,7 +227,6 @@ void Pane_AddRotX(Unk8001A740 *arg0, f32 farg0) {
 }
 
 void Pane_AddRotZ(void *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     u8 flags;
     farg0 = M2C_FIELD(arg0, f32 *, 0x58) + farg0;
     M2C_FIELD(arg0, f32 *, 0x58) = farg0;
@@ -907,7 +905,6 @@ public:
     u8 matrix[0x30];
 };
 extern "C" {
-void Mtx_SetIdentity(void *);
 void Mtx_TranslateLocal(void *, void *);
 void Mtx_RotateZYXVec(void *, void *);
 void Mtx_Translate(void *, void *);
@@ -1058,7 +1055,6 @@ extern "C" void Pane_SetScissor(void *arg0) {
 
 
 
-extern void Node_Insert(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);

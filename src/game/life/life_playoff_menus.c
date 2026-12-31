@@ -4,10 +4,22 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
-extern void TeamPlayerStatsMenu_Build(void *);
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_batting_stats_menu.h"
+#include "game/life/life_notice_list.h"
+#include "game/life/life_options_menu.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_player_sheet_menu.h"
+#include "game/life/life_records_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/menu/player_rankings_menu.h"
+#include "game/season/menu/team_player_stats_menu.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 extern void TeamPlayerStatsMenu_Update(void *);
 extern void PlayerRankingsMenu_Release(void *);
-extern void *PlayerRankingsMenu_Create(void *, s32, s32);
 extern void *lbl_1_data_1375E8[];
 
 typedef struct Unk8003E330 {
@@ -19,9 +31,6 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-extern void *LifePanelList_At(void *, s32);
-extern void fn_1_14348(void *);
-extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 extern void fn_1_4CED80(void);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
@@ -33,7 +42,6 @@ typedef struct {
     u16 id;
 } DatedEntry4443C0;
 
-extern void *LifeDayAdvance_New(void *);
 extern void LifeBracket_New(void *);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1] ;
@@ -53,7 +61,6 @@ extern void *lbl_1_data_136300[1] ;
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
@@ -90,7 +97,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma dont_inline reset
 
-extern void *LifeSceneQueue_Get(void);
 #pragma cplusplus on
 #pragma cplusplus reset
 
@@ -156,7 +162,6 @@ extern void *LifeSceneQueue_Get(void);
 
 #pragma dont_inline reset
 
-void *LifeSceneQueue_Get(void);
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -165,7 +170,6 @@ void *LifeSceneQueue_Get(void);
 
 #pragma cplusplus reset
 
-extern void *LifePanelList_At(void *arg0, s32 arg1);
 #pragma push
 #pragma cplusplus on
 class C43F9E4 { public:
@@ -209,7 +213,6 @@ void *LifeTeamStatsMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_1374F0[];
-extern void TeamPlayerStatsMenu_Create(void*);
 /* Starts the statistics list of a team's players, in MLB Life. */
 void* LifeTeamStatsMenu_Create(void* arg0) {
     void* result = arg0;
@@ -218,7 +221,6 @@ void* LifeTeamStatsMenu_Create(void* arg0) {
     return result;
 }
 
-extern void TeamPlayerStatsMenu_Destroy(void*, int);
 /* Deletes the statistics list of a team's players, in MLB Life. */
 void* LifeTeamStatsMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { TeamPlayerStatsMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -240,7 +242,6 @@ void LifeTeamStatsMenu_Update(void *arg0) {
     TeamPlayerStatsMenu_Update(arg0);
 }
 
-extern void TeamPlayerStatsMenu_SetTabMode(void *, int);
 void fn_1_441FA0(void *arg0) {
     TeamPlayerStatsMenu_SetTabMode(arg0, 0);
 }
@@ -263,7 +264,6 @@ void *LifeRankingsMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void PlayerRankingsMenu_Destroy(void*, int);
 /* Deletes the player rankings, in MLB Life. */
 void* LifeRankingsMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { PlayerRankingsMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -274,7 +274,6 @@ void LifeRankingsMenu_Release(void *arg0) {
     PlayerRankingsMenu_Release(arg0);
 }
 
-extern void PlayerRankingsMenu_Build(void *);
 extern void PlayoffDayMenu_Finish(void *, int);
 extern int LifeDay_CheckResults(void *);
 /* Builds the player rankings, in MLB Life when its files are in. */
@@ -391,7 +390,6 @@ void* LifePlayoffOtherDayMenu_Destroy(void* arg0, int arg1) {
 
 extern void PlayoffDayMenu_Release(void *);
 extern void PlayoffDayMenu_RequestFiles(void *);
-extern s32 LifeDay_CheckOtherResults(void *);
 void LifePlayoffOtherDayMenu_Release(void *arg0) { PlayoffDayMenu_Release(arg0); }
 
 /* Asks for the files of the bracket, or leaves when there were no games. */
@@ -459,14 +457,11 @@ void LifePlayoffSkipMenu_NewDayAdvance(void *arg0) { LifeDayAdvance_New(arg0); }
 
 s32 fn_1_4425A4(void) { return 0; }
 
-extern void LifeSceneQueue_AddDayChange(void*);
 /* Notes the screens that close the day. */
 void LifePlayoffSkipMenu_QueueDayChange(void) { LifeSceneQueue_AddDayChange(LifeSceneQueue_Get()); }
 
 void fn_1_4425A0(void) { fn_1_4CED80(); }
 
-extern void LifeDay_MustStopSkipping(void);
-extern void *LifeRecordsMenu_Create(void *);
 s32 fn_1_4425D0(void) { return 0x156; }
 
 /* Tells whether the days of the postseason that go by must stop. */
@@ -481,61 +476,16 @@ void *LifeRecordsMenu_New(void *arg0) {
  return p;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void PlayerRankingsMenu_Refresh(void);
-extern void PlayerRankingsMenu_RefreshFirstThreeRankings(void);
-extern void PlayerRankingsMenu_RequestFiles(void);
-extern void PlayerRankingsMenu_StartEnter(void);
-extern void PlayerRankingsMenu_StartLeave(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void TeamPlayerStatsMenu_Refresh(void);
-extern void TeamPlayerStatsMenu_RequestFiles(void);
-extern void TeamPlayerStatsMenu_StartEnter(void);
-extern void TeamPlayerStatsMenu_StartLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void PlayerRankingsMenu_GetTabStatGroup(void);
-extern void PlayerRankingsMenu_BuildRankingTabs(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
 extern void BracketMenu_Release(void);
 extern void BracketMenu_RequestFiles(void);
 extern void BracketMenu_Build(void);
@@ -553,10 +503,6 @@ extern void PlayoffSkipMenu_StartFades(void);
 extern void PlayoffSkipMenu_StartDay(void);
 extern void PlayoffSkipMenu_StepAdvanceDay(void);
 extern void fn_1_5DE0BC(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_1374F0[62] = {
     0, 0, (void *)LifeTeamStatsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifeTeamStatsMenu_Release, (void *)SeasonScreen_Init,

@@ -11,6 +11,21 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "engine/math/vec.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/team_strength_menu.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/menu/team_grid.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/menu/season_uniform_number_menu.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 struct VObj5A2C0 {
@@ -55,7 +70,6 @@ struct fn_1_59E98_Obj {
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 #pragma cplusplus reset
-extern s32 TeamGrid_GetTeam(void *, s32);
 extern s32 Arrange_IsTeamUsed(s32);
 extern s32 ArrangeTeamsMenu_GetTab(void *);
 extern void ArrangeTeamsMenu_SetStep(void *, s32);
@@ -79,19 +93,14 @@ struct V5813C {
 extern const f32 lbl_1_rodata_3910;
 extern const f32 lbl_1_rodata_3914;
 extern void *Screen_GetLayer(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern u8 lbl_1_data_5558[];
 extern void *Picture_GetData(void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 
 extern const u32 lbl_1_rodata_3870[];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern void LineTypeWindow_Refresh(void *);
 extern void *Picture_ResolveData(s32, void *);
 extern void MenuScreen_Refresh(void *);
-extern s32 Scene_GetCurrent(void *);
 extern s32 Scene_HasCursor(void *, s32);
 extern void *Scene_LoadCursor(void *, s32, s32);
 extern void TeamGrid_SetTeam(void *, void *, s32);
@@ -101,7 +110,6 @@ extern void MenuScreen_Build(void *);
 extern void Screen_AddHelpItem(void *, s32);
 extern void ArrangeTeamsMenu_BuildParts(void *);
 extern s32 FileData_LoadPalette(s32, s32);
-extern void *ButtonIcon_GetKindData(u32);
 extern void Picture_SetPalettes(void *, void *);
 extern const f32 lbl_1_rodata_3918;
 #pragma cplusplus on
@@ -210,7 +218,6 @@ void LineTypeWindow_ShowThunk(void *arg0) {
     LineTypeWindow_Show((u8 *)arg0 - 0xDC);
 }
 
-extern void UniformWindow_GetList(void *);
 /* Same as giving the list of the window, called through the editor's common part. */
 void UniformWindow_GetListThunk(void *arg0) {
     UniformWindow_GetList((u8 *)arg0 - 0xDC);
@@ -259,14 +266,11 @@ void *ArrangeTeamsMenu_New(void *arg0) {
 /* Prepares the screen of the 32 Arrange teams: create or edit, delete and copy. */
 void *ArrangeTeamsMenu_Create(void *arg0) {
     extern void MenuScreen_Create(void *);
-    extern void ListCursor_Create(void *);
     extern void *lbl_1_data_5244[];
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *ArrangeTeamsTab_Create(void *);
     extern void *ArrangeTeamsTab_Destroy(void *, int);
     extern void Arrange_ClearBackups(void);
-    extern void *Scene_GetManager(void);
-    extern s32 Scene_GetPrevious(void *);
     extern void Arrange_ClearChanged(void);
     extern void *ArrangeSave_Get(void);
     extern void fn_1_2E9F4(void *);
@@ -318,7 +322,6 @@ void *ArrangeTeamsTab_Destroy(void *arg0, int arg1) {
 /* Frees the screen of the Arrange teams. */
 void *ArrangeTeamsMenu_Destroy(void *arg0, int arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void ListCursor_Destroy(void *, s32);
     extern void MenuScreen_Destroy(void *, s32);
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0x38E0, -1);
@@ -439,7 +442,6 @@ void ArrangeTeamsMenu_Update(void *arg0) {
     }
 }
 
-extern s32 TeamGrid_IsScrolling(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
@@ -452,10 +454,6 @@ extern s32 Input_IsRightPressed(s32);
 extern void ArrangeTeamsMenu_Accept(void *);
 extern void ArrangeTeamsMenu_Leave(void *);
 extern void ArrangeTeamsMenu_OpenStrength(void *);
-extern void *TeamGrid_MoveLeft(void *);
-extern void *TeamGrid_MoveRight(void *);
-extern void *TeamGrid_MoveUp(void *);
-extern void *TeamGrid_MoveDown(void *);
 extern void ListCursor_MoveLeft(void *);
 extern void ListCursor_MoveRight(void *);
 /* Reads the buttons on the 32 teams: accept, back, strength, moving and changing tab. */
@@ -535,7 +533,6 @@ extern s32 Arrange_IsChanged(void);
 extern void *ArrangeSave_Get(void);
 extern s32 fn_1_2E9EC(void *);
 void ArrangeTeamsMenu_SetStep(void *, s32);
-extern s32 TeamGrid_GetTeam(void *, s32);
 extern u8 *Arrange_GetTeam(u32);
 extern void Arrange_SetEditedSlot(u32);
 extern void Arrange_KeepBackup(void);
@@ -749,8 +746,6 @@ extern "C" void ArrangeTeamsMenu_WaitSave(void *arg0) {
 #pragma cplusplus reset
 
 s32 ArrangeTeamsMenu_GetTab(void *arg0);
-void ButtonIcon_SetBlinking(void *arg0, s32 arg1);
-void ButtonIcon_SetFrame(void *arg0, s32 arg1);
 void ArrangeTeamsTab_SetOpen(void *arg0, s32 arg1);
 void ArrangeTeamsMenu_DrawTitle(void *arg0, s32 arg1);
 void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1);
@@ -763,7 +758,6 @@ public:
     virtual void vf0C();
     virtual void vf10();
 };
-extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -773,11 +767,8 @@ public:
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 struct S589F8 { u8 p0[0x2AC0]; V589F8 m2AC0; u8 p1[0x3510 - 0x2AC4]; V589F8 m3510; u8 p2[0x3800 - 0x3514]; V589F8 m3800; };
 extern "C" {
-extern "C" void TeamGrid_SetCursorInUse(void *, s32);
-extern "C" s32 TeamGrid_GetTeam(void *, s32);
 extern "C" void TeamGrid_SetTeam(void *, void *, s32);
 extern "C" u8 *Arrange_GetTeam(u32);
-extern "C" void ButtonIcon_SetPressed(void *arg0, s32 arg1);
 extern "C" void ArrangeTeamsMenu_DrawAnswerCursor(void *arg0);
 extern "C" void ArrangeTeamsMenu_DrawTabs(u8 *arg0);
 extern "C" void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1);
@@ -962,19 +953,13 @@ extern "C" {
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, u32);
 void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32);
-void TeamGrid_Show(u8 *arg0);
 void ArrangeTeamsMenu_BuildTabs(u8 *self);
-void *Screen_CreateButtonIcon(void *arg0, s32 arg1);
 void Input_GetButtonPicture(void* arg0, void* arg1);
-s32 Input_IsWiiRemote(s32);
 void fn_1_244AE8(void *, s32);
 void fn_1_E5030(void *, s32, s32);
 void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void fn_1_3EAEC(void *, s32);
-void TeamGrid_SetPos(void *, f32, f32);
-void ListCursor_InitLine(void *, s32, s32, s32);
 extern s32 lbl_1_data_5240;
 extern const u32 lbl_1_rodata_3870[];
 #define F(o) (*(f32 *)(tbl + (o)))
@@ -1104,7 +1089,6 @@ extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void *);
 extern void MenuScreen_ShowSheet(void);
 extern void Screen_AreFilesReady(void);
-extern void Screen_AttachNodeAt(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoBack(void);
@@ -1115,7 +1099,6 @@ extern void Screen_Resume(void);
 extern void Screen_RunState(void);
 extern void Screen_SetNextScene(void);
 extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
 extern void Screen_StartSlideIn(void);
 extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
@@ -1125,16 +1108,7 @@ extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void SeasonUniformNumberMenu_Refresh(void);
-extern void SeasonUniformNumberMenu_Release(void);
-extern void SeasonUniformNumberMenu_StartEnter(void);
-extern void SeasonUniformNumberMenu_StartLeave(void);
 extern void SeasonUniformNumberMenu_Update(void);
 extern void TeamListsMenu_BuildLogo(void);
 extern void TeamListsMenu_FillLists(void);
@@ -1162,14 +1136,6 @@ extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
 extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void Pane_Update(void);
 extern s32 Pane_Draw(...);
 extern void Pane_UpdateMatrix(void);
@@ -1244,7 +1210,6 @@ extern "C" void ArrangeTeamsMenu_DrawTitle(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 s32 ArrangeTeamsMenu_GetTab(void *arg0);
 /* Tells which tab is open: edit, delete or copy. */
 s32 ArrangeTeamsMenu_GetTab(void *arg0) {
@@ -1263,7 +1228,6 @@ void *ArrangeTeamsTab_Create(void *arg0) {
 }
 
 extern u8 *Arrange_GetEditedSlot(void);
-extern void Player_SetUniformNumber(void *, u16);
 #pragma cplusplus on
 /* Frees the pictures of a tab. */
 extern "C" void ArrangeTeamsTab_Release(void *arg0) {
@@ -1434,7 +1398,6 @@ extern "C" void DeleteTeamMenu_Update(void *arg0) {
     }
 }
 
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
 /* Goes back to the list of teams. */
 extern "C" int DeleteTeamMenu_SelectOption(void *arg0) {
     ((struct VObjC0 *)arg0)->vfC0((void *)0x1A1, 0);
@@ -1442,7 +1405,6 @@ extern "C" int DeleteTeamMenu_SelectOption(void *arg0) {
 }
 
 extern void *Screen_GetLayer(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 #pragma cplusplus on
 /* Creates the question and its cursor. */
@@ -1491,10 +1453,7 @@ void *UniformNumberMenu_New(void *arg0) {
 
 /* Prepares the uniform number screen with copies of the forty players. */
 void *UniformNumberMenu_Create(void *arg0) {
-    extern void SeasonUniformNumberMenu_Create(void *);
     extern void __construct_array(void *, void *, void *, s32, s32);
-    extern void Player_Create(void *);
-    extern void Player_Destroy(void *, s32);
     SeasonUniformNumberMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_5410);
     __construct_array((u8 *)arg0 + 0x30E4, Player_Create, Player_Destroy, 0xE4, 0x28);
@@ -1504,8 +1463,6 @@ void *UniformNumberMenu_Create(void *arg0) {
 /* Frees the uniform number screen. */
 void *UniformNumberMenu_Destroy(void *arg0, int arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void Player_Destroy(void *, s32);
-    extern void SeasonUniformNumberMenu_Destroy(void *, s32);
     register int deleteFlag = arg1;
     register void *object = arg0;
     if ((s32)object != 0) {
@@ -1544,9 +1501,6 @@ extern "C" void UniformNumberMenu_Init(void *arg0) {
 #pragma cplusplus reset
 /* Asks for the files of the uniform number screen. */
 void UniformNumberMenu_LoadFiles(void *arg0) {
-    extern void SeasonUniformNumberMenu_RequestFiles(void *);
-    void *Scene_GetManager(void);
-    extern void Scene_AddFile(void *, s32);
     SeasonUniformNumberMenu_RequestFiles(arg0);
     Scene_AddFile(Scene_GetManager(), 0x29);
     Scene_AddFile(Scene_GetManager(), 0x689);
@@ -1557,7 +1511,6 @@ void UniformNumberMenu_LoadFiles(void *arg0) {
 
 /* Builds the uniform number screen. */
 void UniformNumberMenu_Build(void *arg0) {
-    extern void SeasonUniformNumberMenu_Build(void *);
     extern void Screen_AddHelpItem(void *, s32);
     SeasonUniformNumberMenu_Build(arg0);
     Screen_AddHelpItem(arg0, 0);
@@ -1801,7 +1754,6 @@ void ButtonIcon_SetFrame(void *arg0, s32 arg1) {
     }
 }
 
-extern void *ButtonIcon_GetKindData(u32);
 #pragma scheduling on
 /* Shows a button picture in its last colours, for when it cannot be used. */
 void ButtonIcon_SetGrey(void *arg0) {

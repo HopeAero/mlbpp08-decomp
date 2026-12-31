@@ -4,6 +4,13 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/injury_scene.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
@@ -124,7 +131,6 @@ extern "C" s32 HomeRunStadiumMenu_SelectOption(VObj3334CC *arg0) {
 }
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 void *HomeRunStadiumMenu_GetChosen(void *arg0) {
     return (u8 *)arg0 + 0x5250 + ListCursor_GetIndex((u8 *)arg0 + 0x5538) * 4;
 }
@@ -150,7 +156,6 @@ void HomeRunMode_FreeMemory(void) {
     }
 }
 
-extern s32 FileData_GetOffset(s32, s32);
 extern s32 gGameData;
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void PlayerTable_SetRecordsFrom5001(void *);
@@ -222,55 +227,16 @@ void InjuryScene_Close(void) {
 
 extern "C" void HomeStadiumMenu_Build(void);
 extern "C" void HomeStadiumMenu_Init(void);
-extern "C" void HomeStadiumMenu_Leave(void);
-extern "C" void HomeStadiumMenu_LoadFiles(void);
-extern "C" void HomeStadiumMenu_Refresh(void);
-extern "C" void HomeStadiumMenu_Release(void);
 extern "C" void HomeStadiumMenu_Start(void);
 extern "C" void HomeStadiumMenu_Update(void);
-extern "C" void HomeStadiumMenu_UpdateScroll(void);
-extern "C" void HomeStadiumMenu_WaitFiles(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 void *lbl_1_data_126278[56] = {
     0, 0, (void *)HomeRunStadiumMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)HomeStadiumMenu_Release, (void *)HomeStadiumMenu_Init, (void *)Screen_AreFilesReady,

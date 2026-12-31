@@ -6,6 +6,16 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/batter_panel.h"
 #include "game/match/match_load.h"
+#include "engine/system/sound.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_congrats.h"
+#include "game/success/success_match.h"
+#include "game/success/success_shop.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_status_panel.h"
+#include "game/success/success_versus.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -16,7 +26,6 @@ extern void *SkillStrip_Refresh(void *, s32);
 extern void SuccessVersus_DrawSituation(void *);
 extern void SuccessVersus_FadeSituation(void *);
 extern s32 SuccessShop_FindGearToEquip(void *);
-extern void SuccessShop_Ask(u8 *, s32);
 extern s32 SuccessEquipList_Open();
 extern s32 SuccessEquipList_Get(void);
 typedef void (*VF214AF8)(void *, int);
@@ -25,18 +34,13 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void *SuccessStage_Get(void);
 extern void Picture_Load(void *, s32, u32);
 extern int Input_IsAcceptPressed(int);
-extern void *Picture_AddEmpty(void *);
-extern void SuccessShop_UpdateScrollBar(void *);
-extern void Sound_Post(int);
 
 extern s32 SuccessItem_Remove(void *, s32, s32);
 extern s32 SuccessItem_FindGearSlot(void *, s32, s32);
 extern void SuccessItem_Equip(void *, s32, s32);
 
-extern u32 SuccessShop_Slide(void*, int);
 #pragma cplusplus on
 class V21E470 {
 public:
@@ -156,8 +160,6 @@ extern void Pane_SetPos(void *, void *);
 extern void Vec_AddSelf(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
-extern s32 fn_1_1CBA60(void);
-extern int FileList_IsLoaded(void *);
 M2C_UNK SuccessVersus_UpdateParts(void *);
 extern u8 *gMatch;
 
@@ -265,7 +267,6 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 extern void fn_800224D4(void*, int);
@@ -280,15 +281,9 @@ extern "C" int Input_IsNextTabPressed(int);
 
 #pragma dont_inline reset
 
-void* SuccessStatusPanel_Get(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void SuccessStatusPanel_Refresh(void *);
-
-#pragma cplusplus reset
 
 #pragma push
 #pragma dont_inline on
@@ -347,8 +342,6 @@ extern "C" {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void FileList_Release(void *);
 
 #pragma dont_inline on
 
@@ -446,10 +439,6 @@ extern int Input_IsLeftPressed(int);
 
 #pragma dont_inline reset
 
-extern void FileList_Load(void*);
-
-extern s32 Fade_IsRunning(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -462,8 +451,6 @@ extern void Layout_LoadPoint(f32 *, void *, void *);
 
 #pragma peephole reset
 #pragma optimization_level reset
-
-extern void SuccessWindow_Destroy(void*, int);
 
 #pragma cplusplus on
 
@@ -520,8 +507,6 @@ extern "C" {
 
 s32 Input_IsHeld(s32, s32);
 
-extern void SuccessVersus_Build(void *);
-
 #pragma dont_inline reset
 
 #pragma cplusplus on
@@ -532,7 +517,6 @@ extern "C" void SuccessVersus_Build(void *a0) {
     extern void Pane_SetRoot(void *, int);
     extern void Picture_Load(void *, s32, u32);
     extern void Pane_SetPosXY(void *, f32, f32);
-    extern void *Picture_AddEmpty(void *);
     extern void SuccessVersus_BuildTitle(void *);
     extern void SuccessVersus_BuildLogos(void *);
     extern void SuccessVersus_BuildVsSign(u8 *);
@@ -1037,7 +1021,6 @@ extern "C" void SuccessVersus_BuildTeams(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void SuccessShop_Build(void *);
 extern void *TeamLogo_CreateFor(void *, void *, int);
 
 #pragma cplusplus on
@@ -1287,7 +1270,6 @@ void *SuccessShop_Open(void *arg0, void *arg1, void *arg2) {
     return gSuccessShop[0];
 }
 
-void* SuccessShop_Get(void);
 extern void* gSuccessShop[];
 /* Gives the shop if it is open. */
 void* SuccessShop_Get(void) { return gSuccessShop[0]; }
@@ -1295,7 +1277,6 @@ void* SuccessShop_Get(void) { return gSuccessShop[0]; }
 #pragma cplusplus on
 /* Prepares the shop and what it has today. */
 extern "C" void *SuccessShop_Create(void *arg0, void *arg1, void *arg2) {
-    extern void SuccessWindow_Create(void *);
     extern void *lbl_1_data_5AE78[];
     extern void SuccessShop_Prepare(void *);
     extern void SuccessShop_Init(void *);
@@ -1366,7 +1347,6 @@ extern "C" void SuccessShop_Update(void *arg0) {
 
 /* Asks for the files of the shop. */
 s32 SuccessShop_LoadFiles(void *arg0) {
-    extern void FileList_Load(void *);
     extern const s32 lbl_1_rodata_1A4B8[];
     FileList_Load(((u8 *)lbl_1_rodata_1A4B8));
     return 1;
@@ -1383,7 +1363,6 @@ int SuccessShop_StartEntry(void *arg0) {
     return 1;
 }
 
-extern s32 SuccessShop_FadeBackground(void*);
 /* Waits until the shop and the shade behind it have finished coming in. */
 int SuccessShop_WaitEntry(void *arg0) {
     if (SuccessShop_Slide(arg0, 0) == 0 && SuccessShop_FadeBackground(arg0) == 0) {
@@ -1395,8 +1374,6 @@ int SuccessShop_WaitEntry(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 SuccessShop_ReadButtons(u8 *arg0);
 extern "C" s32 SuccessShop_UpdateEquipOffer(u8 *arg0);
-extern "C" void SuccessShop_BlinkArrows(void *arg0);
-extern "C" void SuccessShop_UpdateQuestion(u8 *arg0);
 /* One frame of use; on leaving uses up the coupon and offers to put on the new gear. */
 extern "C" int SuccessShop_UpdateUse(void *self) {
     u8 *arg0 = (u8 *)self;
@@ -1452,7 +1429,6 @@ int SuccessShop_Finish(void *arg0) {
 /* Frees what the shop made and its files. */
 void SuccessShop_Release(void *arg0) {
     extern void SuccessShop_DestroyParts(void *);
-    extern void FileList_Release(void *);
     extern const s32 lbl_1_rodata_1A4B8[];
     extern void *gSuccessShop[];
     SuccessShop_DestroyParts(arg0);
@@ -1500,10 +1476,8 @@ s32 SuccessShop_ReadButtons(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SuccessShop_Refresh(void *, s32);
 /* Shows another kind of goods and keeps the cursor in place. */
 extern "C" void SuccessShop_ChangePage(u8 *arg0) {
-    extern void SuccessShop_DrawDescription(void *);
     s8 old;
     Sound_Post(0x1004);
     old = arg0[0x40];
@@ -1531,7 +1505,6 @@ extern "C" void SuccessShop_ChangePage(u8 *arg0) {
 #pragma cplusplus reset
 #pragma function_align 4
 #pragma cplusplus on
-extern "C" void SuccessShop_DrawDescription(void *);
 /* Page of the list: which cells hold something. */
 struct Cell21EAD8 { u8 used, unk1; };
 struct Screen21EAD8 {
@@ -1692,9 +1665,8 @@ extern "C" void SuccessShop_MoveCursor(u8 *self_, s32 dir) {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void SuccessShop_DrawDescription(void *);
 class S21F034 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); };
-extern "C" { void SuccessShop_Reset(void *, s32); void SuccessShop_Pay(void *); s32 SuccessShop_GetEntryItem(void *, s32); s32 SuccessShop_GetEntrySlot(void *, s8); s32 SuccessShop_CheckBuy(void *, s32); s32 SuccessShop_GetBuyPrice(void *, s32); s32 SuccessShop_CheckSell(void *, s32, s32); s32 SuccessShop_GetSellPrice(void *, s32); s32 SuccessItem_AddGearToSlot(void *, s32, s32, s32, s32, s32, s32, s32, s32); s32 SuccessItem_Add(void *, s32); }
+extern "C" { void SuccessShop_Reset(void *, s32);  s32 SuccessShop_GetEntryItem(void *, s32); s32 SuccessShop_GetEntrySlot(void *, s8); s32 SuccessShop_CheckBuy(void *, s32);  s32 SuccessShop_CheckSell(void *, s32, s32);  s32 SuccessItem_AddGearToSlot(void *, s32, s32, s32, s32, s32, s32, s32, s32); s32 SuccessItem_Add(void *, s32); }
 #define W(o) (*(s32 *)(self + (o)))
 #pragma dont_inline on
 /* Buys or sells what is pointed at, undoes, changes between buying and selling, or finishes. */
@@ -1808,10 +1780,8 @@ extern "C" s32 SuccessShop_Select(u8 *self)
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void SuccessShop_DrawDescription(void *);
 /* Takes the cursor to undo or to done. */
 s32 SuccessShop_Cancel(u8 *arg0) {
-    extern void SuccessShop_DrawDescription(void *);
     s8 old;
     Sound_Post(0x1002);
     old = arg0[0x40];
@@ -2066,13 +2036,7 @@ extern "C" void SuccessShop_DestroyParts(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void SuccessShop_DrawCursor(void);
 extern "C" void SuccessWindow_BlinkCursor(void);
-extern "C" void SuccessWindow_CreateCursor(void);
-extern "C" void SuccessWindow_DestroyCursor(void);
-extern "C" void SuccessWindow_SetState(void);
-extern "C" void SuccessWindow_StartSlide(void);
-extern "C" void SuccessWindow_UpdateSlides(void);
 const s32 lbl_1_rodata_1A4B8[2] = { 4339, 0 };
 u32 lbl_1_data_5AE68[2] = { 0x400001d8, 0x400001dc };
 u32 lbl_1_data_5AE70[2] = { 0x400001f8, 0x400001fc };

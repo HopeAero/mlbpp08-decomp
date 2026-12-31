@@ -10,6 +10,9 @@
 #include "game/match/match_load.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "game/match/state/match_state.h"
+#include "game/model/model_files.h"
+#include "game/model/model_set.h"
+#include "game/system/mode_checks_and_memory.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -34,7 +37,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 Match_IsSuccessMode(void);
 extern s32 FileLoader_IsLoaded(void *, s32);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
@@ -50,8 +52,6 @@ struct VObj2F4F00 {
 };
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
-extern void *ModelFiles_Get(void);
-extern void *MotionFiles_Get(void);
 #pragma cplusplus on
 struct ObjVt31F114 { virtual void vf08(int); };
 struct Pm31F530 { };
@@ -169,7 +169,6 @@ extern void *lbl_1_data_122EB0[];
 extern void MatchLoad_CreateSteps(s32 *);
 extern void fn_1_3034DC(int *, int);
 extern u8 *gMatch;
-extern s32 Match_IsHomeRunMode(void);
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
@@ -961,8 +960,6 @@ void MatchLoad_RunModelFiles(u8 *arg0) {
 
 /* Asks for the pieces of the player models; Success has its own. */
 void MatchLoad_RequestModelFiles(u8 *arg0) {
-    extern s32 Match_IsSuccessMode(void);
-    extern void *ModelFiles_Get(void);
     extern void Model_LoadFiles(void *, s32);
     extern void MatchLoad_NextStep(void *);
     if (Match_IsSuccessMode() != 0) {
@@ -978,7 +975,6 @@ void MatchLoad_RequestModelFiles(u8 *arg0) {
 void MatchLoad_WaitModelFiles(u8 *arg0)
 {
     extern int ModelFiles_IsListReady();
-    extern void *ModelFiles_Get();
     extern void MatchLoad_NextStep(void *);
     if (ModelFiles_IsListReady(ModelFiles_Get(), *(s32 *)(arg0 + 0x48)) != 0) {
         MatchLoad_NextStep(arg0 + 0x8BC);
@@ -1081,7 +1077,6 @@ void MatchLoad_WaitEffects(u8 *arg0) {
 
 /* Asks for the files of the match's panels and of both teams' emblems. */
 void MatchLoad_RequestHudFiles(u8 *arg0) {
-    extern s32 Match_IsHomeRunMode(void);
     extern void *Match_GetTeamEmblemFile(s32);
     extern void FileLoader_RequestList(void *, s32);
     extern void MatchLoad_NextStep(void *);

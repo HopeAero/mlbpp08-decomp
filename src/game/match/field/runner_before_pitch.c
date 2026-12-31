@@ -8,6 +8,9 @@
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/system/mode_checks_and_memory.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -24,8 +27,6 @@ typedef struct Pt131EE0 { f32 x, y; } Pt131EE0;
 extern u8 gRunnerBeforePitch;
 extern void Runner_NextStepBeforePitch(void);
 typedef struct S740630 { u8 pad[0x18]; u8 f18; } S740630;
-extern s32 fn_1_18A72C(void);
-extern s8 Player_GetStealingTrait(void *);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -120,13 +121,10 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-extern s32 Rand_Range(s32);
-extern s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
 extern void Sound_PlayForBatter(s32);
-extern s32 Match_CountsForStats(void);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -497,7 +495,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->x1B == 3 && Player_HasWildTrait(gameState->x19FA0);
@@ -514,8 +511,6 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
 
 #pragma dont_inline on
 
@@ -878,7 +873,6 @@ void Runner_StartLeadOff(void) {
     }
 }
 
-extern s32 Practice_IsFielding(void);
 extern s32 Runner_IsLeadOffMotionDone(u32);
 /* The runner waits on the base until the at-bat has got far enough to take his lead. */
 void Runner_WaitLeadOff(void) {
@@ -1032,7 +1026,6 @@ void Runner_FaceNextBeforePitch(void) {
 void Runner_TurnToNextBeforePitch(void) {
     extern s32 CommentaryTask_Get();
     extern void CommentaryTask_CallRunnerGoing(s32);
-    extern s32 Match_CountsForStats(void);
     extern u8 *gMatch;
     extern void Sound_Post(s32);
     extern u8 Runner_TurnBeforePitch(void);

@@ -5,6 +5,9 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/big_text.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -12,7 +15,6 @@ extern const u16 lbl_1_rodata_14CEE;
 extern const u16 lbl_1_rodata_14CF0;
 extern const u16 lbl_1_rodata_14CF2;
 extern const u16 lbl_1_rodata_14CF4;
-extern int Text_GetLength(u8 *, u16 *);
 extern u32 FileData_LoadPalette(int, u32);
 
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
@@ -22,7 +24,6 @@ void Screen_AttachNode(void *, s32);
 struct Rod32_145D8 { s32 w[8]; };
 extern const struct Rod32_145D8 lbl_1_rodata_14C88;
 extern void *lbl_1_data_44F68[];
-extern void *TextBase_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -86,7 +87,6 @@ extern void *lbl_1_data_44F18[];
 extern u8 lbl_1_data_41010[15620];
 extern u8 lbl_1_data_44D14[516];
 extern void *FileData_GetAddress(s32, s32);
-void BigText_SetSize(void *, s32);
 static inline void Clr1B4740(void **pp) {
     *pp = 0;
 }
@@ -114,7 +114,6 @@ void ScreenShade_Fade(f32 *o, s32 a, f32 x, f32 y) {
 }
 
 extern void *BigText_Create(void *, s32);
-extern void *Label_SetFont(void *, s32);
 extern void *TextBase_Create(u8 *);
 #pragma cplusplus on
 struct V1B68B0 {
@@ -424,9 +423,6 @@ extern void *Gfx_GetTextures(void *);
 extern void TexSet_InvalidateAll_80053914(void *, void *);
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus on
-extern "C" void Text_ClearColors(u8 *arg0);
-extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
-extern "C" u8 *Glyph_Unpack(u8 *src, u8 *dst, s32 width, s32 height);
 extern "C" void Image_ConvertToTiles(void *self, u8 *src, u8 *dst, u32 mode);
 /* Writes a whole text. */
 extern "C" void BigText_SetText(fn_1_1B4D8C_cls *arg0, s32 arg1) {
@@ -937,7 +933,6 @@ extern "C" void Image_ConvertToTiles(void *self, u8 *src, u8 *dst, u32 mode) {
     DCStoreRange(dst, 0x2000);
 }
 #pragma pop
-extern "C" void Text_LoadCommonColors(u8 *);
 /* Loads the eight colour sets of the text. */
 extern "C" void BigText_LoadColors(u8 *arg0) {
     struct Rod32_145D8 t;
@@ -1100,10 +1095,7 @@ extern "C" s32 Label_Allocate(void *arg0, s32 n, s16 kind) {
 }
 #pragma pop
 
-extern "C" void Label_SetLetters(void);
 extern "C" void Label_SetText(void);
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Text_Draw(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

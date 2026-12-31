@@ -9,23 +9,25 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/edge_marks.h"
+#include "engine/2d/quad.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/scene/node3d.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/scene.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/player_card.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
 #pragma cplusplus reset
 
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void Quad_Create(void *);
-extern void Node3D_Init(void *);
-extern void Node3D_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_10920[];
 
 extern u8 *gMatch;
 
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
@@ -106,9 +108,7 @@ void *SideChangeWipe_Create(void *arg0, void *arg1) {
 extern "C" void *SideChangeWipe_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
     extern void Pane_Destroy(void *, int);
-    extern void Quad_Destroy(void *, s32);
     extern void Camera_Destroy(void *, s32);
-    extern void Scene_Destroy(void *, s32);
     u8 *self = (u8 *)arg0;
     DtorBAD98 *obj;
     u32 off;
@@ -488,16 +488,10 @@ extern "C" void *TexQuad_New(void *, void *, void *, s32, Color_BB0DC *, Color_B
 extern "C" void TexQuad_SetIgnoreParent(void *, s32);
 extern "C" void TexQuad_SetSize(void *, f32, f32);
 extern "C" void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
-extern "C" f32 Angle_WrapOnce(f32);
 extern "C" void *TexQuad_GetRenderState(void *);
-extern "C" void RenderState_SetBlendMode(void *, s32);
-extern "C" void Node3D_SetIgnoreParent(void *, s32);
 extern "C" void Node3D_SetScale(void *, Color_BB0DC *);
 extern "C" void Quad_SetAngle(u8 *, f32);
 extern "C" void Screen_SetQuadAlpha(u8 *, f32);
-extern "C" s32 Team_IsMii(s32);
-extern "C" s32 Team_IsSuccess(s32);
-extern "C" s32 Team_IsMlb(s32);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
@@ -767,7 +761,6 @@ s32 SideChangeWipe_IsCovering(u8 *arg0) {
     return !(*(f32 *)(arg0 + 0x1024) < 40.0f);
 }
 
-extern void UpdateTask_End_4B1C(void);
 void *lbl_1_data_10920[8] = {
     0, 0, (void *)SideChangeWipe_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SideChangeWipe_Update,
     (void *)UpdateTask_End_4B1C, 0

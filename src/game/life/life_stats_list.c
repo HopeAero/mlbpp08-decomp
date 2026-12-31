@@ -4,7 +4,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
-s32 Life_IsPitcher(void);
+#include "game/edit/form_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_matchups.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_team_role.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/page_scroll_list.h"
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -55,10 +63,8 @@ void UpdateTask_End_4B1C(void *);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -147,7 +153,6 @@ extern "C" void Pane_Destroy(void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern u16 Life_GetPlayerId(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -157,7 +162,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -208,18 +212,10 @@ extern s32 Life_GetPlayerTeam(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Season_GetToday(void);
-#pragma cplusplus reset
-#pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
-extern "C" s32 Life_IsPlayerInMinors(void);
-extern "C" s32 Life_GetPlayerTeam(void);
-extern "C" u16 Life_GetLastPitchDay(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(s32, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
-extern "C" u16 Life_GetPlayerId(void);
 extern "C" V4C7F20 *fn_1_CD824(void);
 #pragma push
 #pragma dont_inline off
@@ -248,11 +244,6 @@ static inline s32 L4C7F20_CountDays(void) {
 }
 
 #pragma pop
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" u16 Life_GetPlayerId(void);
-
 #pragma cplusplus reset
 
 #pragma function_align 4
@@ -454,12 +445,10 @@ extern "C" void LifeStatsKind_Clear(void *);
 extern "C" s32 LifePitchingStatsMenu_GetReturnScene(void);
 extern "C" s32 LifeBattingStatsMenu_GetReturnScene(void);
 extern "C" s32 LifeStatsList_HasSection(void *, s32);
-extern "C" void *ScrollListBase_GetLayerNode(void *, s32);
 extern "C" O4CF040 *LifeStatsTable_New(void *, void *, void *);
 extern "C" u32 LifeStatsTable_GetLineCount(void *);
 extern "C" u32 LifeStatsTable_GetHeight(void *);
 extern "C" void *LifeStatsTable_GetLine(void *, s32, u32);
-extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
 extern "C" void PageScrollList_Init(void *, u8, u32, void *);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
@@ -666,7 +655,6 @@ extern "C" void LifeStatsList_CopyPlace(void *__restrict arg0, s32 arg1) {
 extern "C" {
 s32 LifePitchingStatsMenu_GetReturnScene(void);
 s32 LifeBattingStatsMenu_GetReturnScene(void);
-void *Life_GetRetirementData(void);
 u8 LifeRetirement_GetYearIndex(void *);
 u32 Season_GetLastSeasonIndex(void *);
 s32 Life_FindClubIndex(u8);
@@ -674,13 +662,6 @@ void *LifeStats_GetVersusClub(u32, s32);
 void *LifeStats_GetAllStar(u8);
 void *LifeStats_GetPostseason(u8);
 void *LifeStats_GetWorldSeries(u8);
-s32 LifeStatLine_IsPlayed(void *);
-void LifeStats_FindEasyBatters(void *);
-void LifeStats_FindToughBatters(void *);
-void LifeStats_FindEasyPitchers(void *);
-void LifeStats_FindToughPitchers(void *);
-void IdList_Create(void *);
-void IdList_Destroy(void *, s32);
 s32 fn_1_873A4(void *);
 s32 IdList_Assign(s32 arg0);
 }

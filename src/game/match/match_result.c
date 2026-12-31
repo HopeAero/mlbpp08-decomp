@@ -7,6 +7,14 @@
 #include "engine/2d/pane.h"
 #include "game/match/box_score.h"
 #include "game/match/pitch_plot_result.h"
+#include "game/edit/look_preview.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_setup_scene.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 struct VObj1B12D4 {
@@ -34,8 +42,6 @@ extern void ListCursor_MoveRight(void *);
 extern s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void MatchResult_DrawExtraNumber(u8 *, u8);
 extern "C" void MatchResult_ShowScore(u8 *);
@@ -48,7 +54,6 @@ struct V1B1344Obj {
 #pragma cplusplus reset
 extern u32 FileData_LoadPalette(int, u32);
 
-extern void Screen_SetState(void *, int);
 #pragma cplusplus on
 struct fn_1_1C50C8_child {
     virtual void vf08();
@@ -57,17 +62,9 @@ struct fn_1_1C50C8_child {
 };
 #pragma cplusplus reset
 
-void fn_1_14348(void *);
-s32 Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, s32);
 extern void *ResultScreen_GetTeamSide(void *, s32);
-extern s32 TeamLogo_GetMatchFile(s32, s32);
-extern void *Scene_GetManager(void);
-extern void Scene_SetFiles(void *, void *, s32);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
-extern void Screen_AddTitle(void *, s32, s32);
-extern void MenuScreen_Refresh(void *);
 struct Rod32_145D8 { s32 w[8]; };
 const f32 lbl_1_rodata_145D0[2] = { 0.0f, 1.0f };
 __declspec(section ".rodata") struct Rod32_145D8 lbl_1_rodata_145D8 = {
@@ -127,12 +124,10 @@ public:
     u8 unk2B3C;
 };
 #pragma cplusplus reset
-extern void LineupMenu_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void LineupMenu_Build(void *);
 
 extern void *lbl_1_data_40AE8[];
 extern u8 *Match_GetHomeTeam(void);
@@ -314,8 +309,6 @@ extern "C" s32 TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
 extern "C" s32 TeamLogo_HasBigMark(void *);
 extern "C" s32 Match_GetControlMode(void);
 extern "C" s32 Match_GetGameMode(void);
-extern "C" s32 ControlTag_PickOwner(s32, s32, s32);
-extern "C" void *ControlTag_Create(void *, s32, s32);
 #pragma dont_inline off
 struct Child1B14D4 { u8 data[0x100]; };
 struct Panel1B14D4 {
@@ -569,48 +562,17 @@ const s32 PanelDigits::twoDigitsX;
 const s32 PanelDigits::offsetY;
 #pragma cplusplus reset
 
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 const u8 lbl_1_rodata_1472C[28] = {
     0, 0, 0, 30, 0, 0, 0, 36, 99, 99, 0, 0, 0, 0, 0, 45, 0, 0, 0, 36, 0, 0, 0, 75, 0, 0, 0, 0
 };

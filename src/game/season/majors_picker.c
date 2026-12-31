@@ -2,6 +2,19 @@
 #include "common.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/edit/form_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_talk_call.h"
+#include "game/life/life_team_role.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/day_simulator.h"
+#include "game/season/majors_picker.h"
+#include "game/season/performance_score.h"
+#include "game/season/player_search.h"
+#include "game/season/ui/player_search_result_list.h"
+#include "game/season/ui/weekly_award_row.h"
+#include "game/system/mode_checks_and_memory.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 const s32 sNeed3BFB8[6] = { 1, 1, 1, 2, 5, 10 };
 static const s32 sBonus3BFD0[6] = { 3, 1, 0, -1, -3, 0 };
@@ -66,8 +79,6 @@ extern "C" Unk596670Obj *Season_GetMode(void);
 extern "C" Unk5975BCObj *PlayerFilter_Get(void);
 #pragma cplusplus reset
 
-extern void *PlayerSearchResultList_Create(u8 *);
-extern s32 Match_IsLeagueMode(void);
 extern s32 Season_GetCalendar(void);
 extern s32 Season_IsPostseason(s32);
 extern s32 Season_IsMonth(s32, s32);
@@ -90,19 +101,12 @@ static inline void fn_1_599AA0_inl(u8 *arg0, void *arg1) {
     }
 }
 
-extern void PlayerRanking_Create(void *);
-extern void IdList_Create(void *);
-extern u32 Roster_GetMajorsLimit(void);
 extern void *RosterPlan_GetTeam(void);
 extern u32 RosterPlan_CountPlayers(void *);
-extern void PlayerSearch_ExcludeLifePlayer(void *);
-extern void *RosterPlan_GetShared(void);
 extern s32 RosterPlan_GetImportance(void *, s32);
-extern void MajorsPicker_ChooseMajors(void *);
 extern u32 fn_1_591BB0(void *, u32);
 extern void MajorsPicker_CallUpMissing(void *, s32, s32);
 extern void MajorsPicker_TrySendDown(void *, s32);
-extern int Roster_IsIndexInMajors(void *, u32);
 extern void MajorsPicker_SendDownUntilLimit(void *, void *, void *);
 void *MajorsPicker_Create(u8 *arg0) {
     PlayerRanking_Create(arg0);
@@ -152,16 +156,9 @@ extern "C" void MajorsPicker_ChooseMajors(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 PlayerSearch_DestroyFiltered(...);
-extern "C" s32 Player_SetConditionCounter(...);
 extern "C" s32 PlayerSearch_GetResultId(...);
-extern "C" s32 PlayerSearch_ApplyFiltered(...);
 extern "C" void PlayerSearch_SetPositionFilter(void *list, s32 kind);
-extern "C" s32 PlayerSearch_ClearFilters(...);
 extern "C" void PlayerSearch_FillFromTeam(void *, void *, void *, void *, s32, s32);
-extern "C" s32 Roster_CountMajorsPitchers(...);
-extern "C" s32 Roster_CountFitFielders(...);
-extern "C" s32 PlayerSearch_CreateFiltered(...);
 #pragma use_lmw_stmw on
 class V595E70 {
 public:
@@ -226,7 +223,6 @@ s32 MajorsPicker_IsUnimportant(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void PlayerList_SortByKey(void *list, s32 sort, s32 dir);
 extern "C" void PlayerSearch_SetPositionFilter(void *list, s32 kind);
 extern "C" void MajorsPicker_FillFromTeam(void *list, void *kind, void *arg);
 extern "C" s32 MajorsPicker_ListCallUps(struct Obj596278 *list, s32 mode, u32 count, s32 arg3);
@@ -274,9 +270,7 @@ extern "C" s32 MajorsPicker_CallUp(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void fn_1_86644(void *);
 extern s32 fn_1_873A4(void *);
-extern s32 List_AddPlayerId(void *, u16 *);
 extern s32 PlayerRanking_GetPlayer(void *, s32);
 extern s32 fn_1_591B18(s32);
 s32 fn_1_59161C(s32);
@@ -285,7 +279,6 @@ typedef struct Obj596278 { u8 pad0[0x1ADC]; u8 list[0x10]; } Obj596278;
 extern s32 MajorsPicker_HasStayedEnough(void *, u32);
 extern s32 MajorsPicker_DeservesSendDown(void *, s32);
 extern s32 Roster_IsPlayerInMajors(u16);
-extern u32 PlayerRanking_GetCount(void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 s32 MajorsPicker_ListCallUps(Obj596278 *arg0, s32 arg1, u32 arg2, s32 arg3) {
@@ -433,7 +426,6 @@ extern "C" s32 MajorsPicker_SendDown(void *self, s32 flag, s32 count, void *y);
 extern "C" s32 MajorsPicker_FindPitcherToSendDown(void *self, s32 x, s32 flag);
 extern "C" s32 MajorsPicker_FindFielderToSendDown(void *self, s32 x, s32 flag);
 extern "C" s32 PlayerTable_IsPitcher(...);
-extern "C" s32 PlayerTable_IsFielder(...);
 extern "C" s32 RosterPlan_HasTooManyMajorsPitchers(...);
 extern "C" s32 RosterPlan_HasTooManyMajorsFielders(...);
 #pragma opt_lifetimes off
@@ -483,12 +475,8 @@ extern "C" s32 PlayerScoreList_GetEntry(...);
 extern "C" s32 PlayerScoreEntry_GetPlayerId(...);
 extern "C" s32 PlayerRanking_SetPlayers(...);
 extern "C" s32 PlayerScoreList_GetCount(...);
-extern "C" s32 PlayerScoreList_IsEmpty(...);
 extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
-extern "C" s32 PlayerScoreList_Add(...);
-extern "C" s32 Position_GetNextSubstitute(...);
 extern "C" s32 MajorsPicker_GetSearchPosition(void *arg0, s16 arg1, s32 arg2);
-extern "C" s32 PlayerScoreList_Create(...);
 #pragma use_lmw_stmw on
 class V596990 {
 public:
@@ -786,7 +774,6 @@ extern "C" s32 MajorsPicker_GetSearchPosition(void *arg0, s16 arg1, s32 arg2) {
     return r;
 }
 
-extern "C" void PlayerSearch_ExcludePitcherType(void *, s32);
 extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
 extern "C" void PlayerSearch_SetThrowingHandFilter(void *, s32);
 extern "C" void PlayerSearch_SetPitcherType(void *, s32);
@@ -937,7 +924,6 @@ extern "C" s32 TeamNews_GetLevelMoveCount(s32);
 extern "C" u8 *TeamNews_GetLevelMove(s32, s32);
 extern "C" s32 Season_GetDateOf(s32, s32, s32);
 extern "C" s32 Season_GetToday(void);
-extern "C" s32 League_GetDay(void);
 extern "C" s32 MajorsPicker_HasStayedEnough(void *arg0, u32 arg1) {
     void *list = Season_GetMode()->vf24(arg1);
     u32 n = TeamNews_GetLevelMoveCount((s32)list);
@@ -965,7 +951,6 @@ extern s32 RosterPlan_HasEnoughMajorsPitchers(void *);
 extern s32 RosterPlan_CountExtraMajorsFielders(void *);
 extern s32 RosterPlan_CountExtraMajorsPitchers(void *);
 extern s32 MajorsPicker_SendDown(void *self, s32 flag, s32 count, void *y);
-extern void PlayerSearch_ClearExcludedPlayers(void *);
 #pragma dont_inline on
 u32 MajorsPicker_GetLimit(void *arg0) {
     return Roster_GetMajorsLimit();

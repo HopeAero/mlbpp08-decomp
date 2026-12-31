@@ -10,6 +10,15 @@
 #include "game/match/celebration_cast.h"
 #include "game/match/field_scene.h"
 #include "game/match/recorded_camera.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/model_node.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/ballpark.h"
+#include "game/stadium/stadium.h"
 typedef struct S7535E4 {
     u8 pad0[0x54];
     s32 unk54;
@@ -60,11 +69,9 @@ static inline int Ready7537B4(u8 *p) {
     s32 b = CelebrationCast_Update(p + 0x1ab0);
     return a && b;
 }
-extern void *Ballpark_GetStadium(void);
 extern void CameraDirector_UseCamera(void *, s32);
 
 extern void ModelSet_Destroy(void *, s32);
-extern void fn_80044A08(void *, s32);
 #pragma cplusplus on
 class V77499C {
 public:
@@ -80,7 +87,6 @@ static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf4
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 static inline void Load7535E4(void *obj, s32 a, s32 b) { ModelNode_SetModel(obj, FileData_LoadModel(a, b)); }
 struct VPad74B81C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -95,9 +101,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void *RenderState_Create(void);
-extern void RenderState_SetLighting(void *, int);
-extern void RenderState_SetCulling(void *, int);
 extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
 extern u8 *gMatch;
@@ -321,7 +324,6 @@ extern "C" void *Celebration_Create(void *arg0, void *arg1, void *arg2) {
 extern void *lbl_1_bss_259B8;
 extern void *Celebration_Create(void *, void *, void *);
 extern void FileList_AddFile(void *, s32);
-extern void FileList_SetLoading(void *, s32);
 #pragma cplusplus on
 /* Makes the scene of the celebration. */
 extern "C" void Celebration_Open(void *arg0, void *arg1, void *arg2) {
@@ -374,7 +376,6 @@ typedef struct {
 #pragma ppc_iro_level 1
 /* Waits for the files of the celebration and asks for the look of the winning players. */
 void Celebration_WaitFiles(Self752DE4 *self) {
-    extern s32 FileList_IsLoading(void *);
     extern void *MatchLooks_Get(void);
     extern s32 MatchLooks_IsAllDone(void *);
     extern s32 MatchLooks_IsCelebrationDone(void *);
@@ -438,15 +439,8 @@ void Fade_SetSeconds(f32);
 void Fade_StartTo(f32);
 void Fade_StartUncover(void);
 void Stadium_SetHighView(void *, s32);
-void Stadium_SetCrowdLevel(void *, s32);
-void Stadium_ShowOutside(void *);
-void *CommentaryTask_Get(void);
-void CommentaryTask_StartConditions(void *);
-void CommentaryTask_CallMatchOver(void *);
 void __destroy_arr(void *, void *, s32, s32);
 void Pennant_FreeParts(void *);
-void TextureScroll_Destroy(void);
-void TextureReplace_Destroy(void);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
@@ -567,7 +561,6 @@ void *PictureGroup_New(void *);
 void PictureGroup_Load(void *, s32, s32);
 void PictureGroup_SetParent(void *, void *);
 void PictureGroup_SetPosXYByData(void *, s32, f32, f32, s32);
-void *Scene_GetCamera(void *, s32);
 extern void *gStadium;
 }
 extern Ids7531F4 lbl_1_data_1685B8;
@@ -627,8 +620,6 @@ extern "C" void Celebration_Update(Self7531F4 *self) {
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void Pennant_FreeParts(void *);
-extern "C" void TextureScroll_Destroy(void);
-extern "C" void TextureReplace_Destroy(void);
 /* Ends the celebration and frees the pennant and the actors. */
 extern "C" void Celebration_Release(u8 *arg0) {
     u8 *p;
@@ -674,7 +665,6 @@ void Celebration_Build(u8 *p) {
     *(s32 *)(p + 0x1a10) = 1;
 }
 
-extern void *FileData_LoadModel(s32, s32);
 #pragma push
 #pragma inline_depth(smart)
 #pragma cplusplus on
@@ -886,10 +876,6 @@ u8 *Celebration_Destroy(u8 *arg0, int arg1) {
     return arg0;
 }
 
-extern void TextureScroll_Init(void);
-extern void TextureScroll_Destroy(void);
-extern void TextureReplace_Init(void);
-extern void TextureReplace_Destroy(void);
 /* Makes the pennant of a title. */
 void *Pennant_Create(void *arg0) {
     u8 *p = Memory_New(0x290);
@@ -925,8 +911,8 @@ extern "C" void Pennant_FreeParts(void *arg0) {
 }
 typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
-  void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
-void ModelNode_SetRenderState(void *, void *); void RenderState_SetLighting(void *, int); 
+   void ModelNode_SetModel(void *, void *);
+void ModelNode_SetRenderState(void *, void *);  
 }
 #pragma inline_depth(8)
 static inline void set7541D4(D7541D4 *d, void *a, void *x) { d->magic = 0x4D415443; d->size = 0x10; d->data = a; d->x = x; }

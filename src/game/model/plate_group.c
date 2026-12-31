@@ -4,11 +4,21 @@
 #include "engine/memory.h"
 #include "game/match/hud/runner_boxes.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "engine/math/vec.h"
+#include "engine/system/sound.h"
+#include "game/arrange/strength_chart.h"
+#include "game/edit/looks_editor.h"
+#include "game/model/model.h"
+#include "game/model/model_files.h"
+#include "game/model/model_set.h"
+#include "game/model/plate_group.h"
+#include "game/roster/player_code.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/points_screen.h"
 
 extern s32 PitcherAnim_Start(void *, s32);
 extern void PitcherAnim_Update(void *);
 extern u8 *gMatch;
-extern void *MotionFiles_Get(void);
 extern void *MotionFiles_GetPitchingForm(void *, s32);
 extern void PitcherAnim_SetModel(void *, void *, void *);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
@@ -30,12 +40,6 @@ extern void UmpireAnim_Destroy(void *, s32);
 extern void CatcherAnim_Destroy(void *, s32);
 extern void PitcherAnim_Destroy(void *, s32);
 extern void BatterAnim_Destroy(void *, s32);
-extern void PlateUmpireModel_Destroy(void *, s32);
-extern void PlateCatcherModel_Destroy(void *, s32);
-extern void PlatePitcherModel_Destroy(void *, s32);
-extern void PlateBatterModel_Destroy(void *, s32);
-extern void PlateBatterModel_Create(void *);
-extern void PlatePitcherModel_Create(void *);
 extern void PlateCatcherModel_Create(void *);
 extern void PlateUmpireModel_Create(void *);
 extern void BatterAnim_Create(void *);
@@ -47,7 +51,6 @@ extern s32 BatterAnim_GetMotion(void *);
 extern s32 PlateGroup_GetDeliveryStage();
 extern f32 Anim_GetControllerFrame(void *);
 extern s32 PitcherAnim_GetMotion(void *);
-extern f32 PitcherAnim_GetReleaseFrame(void *);
 extern s32 PitcherAnim_IsFromStretch(void *);
 extern void PitcherAnim_GetForm(void *);
 extern f32 PitchingForm_GetSetReleaseFrame(void);
@@ -55,7 +58,6 @@ extern f32 PitchingForm_GetReleaseFrame(void);
 extern void BatterAnim_GetForm(void *);
 extern u32 BattingForm_GetFlags(void);
 extern void BatterAnim_SetSeeThrough(void *, s32, s32);
-u8 Match_GetBattingPlayer(void);
 typedef struct Unk7730Owner {
     u8 pad[0x7730];
     u8 batterAnim[4];
@@ -66,11 +68,9 @@ f32 PlateGroup_GetSwingHeight(void *arg0);
 f32 PlateGroup_GetSwingSpeed(void *arg0);
 f32 PlateGroup_GetSwingDelay(void *arg0);
 void PlateGroup_StartCatch(u8 *);
-s8 Player_HasShortTemperTrait(void *);
 void PlateGroup_StartPitcherStepOff(u8 *);
 void PlateGroup_StartCatcherThrow(u8 *, s32);
 void PlateGroup_DecideRunnerLook(u8 *);
-s32 Rand_GetUpTo(s32);
 s32 abs(s32);
 u8 Catcher_GetPitchStep(s32);
 u8 Pitch_IsPitchout(void);
@@ -90,13 +90,8 @@ void BatterAnim_SetHomeRunPose(void *, s32);
 s32 BatterAnim_IsBeforeContact(void *);
 s32 BatterAnim_IsContactFrame(void *);
 void Input_StartRumble(s32, s32, s32, s32);
-void Sound_Post(s32);
 s32 PlateGroup_PickHomeRunPose(u8 *);
-s32 Rand_Range(s32);
-s8 Player_HasSprayHitterTrait(void *);
 s8 fn_1_17C240(void *);
-s8 Player_GetBuntTrait(void *);
-u8 fn_1_17C268(void);
 void BatterAnim_SetReach(void *, f32, f32);
 void BatterAnim_SetRate(void *, f32);
 void PlateGroup_StartBunt(Unk7730Owner *arg0);
@@ -109,7 +104,6 @@ void PlateGroup_StartBunt(Unk7730Owner *arg0);
 
 #pragma fp_contract reset
 
-u8 *Look_GetSpecialUniform(s32 arg0, s32 arg1);
 
 /* Builds the group of players around the plate: batter, pitcher, catcher and umpire. */
 void *PlateGroup_Create(void *arg0) {
@@ -162,11 +156,8 @@ s32 MotionFiles_GetUmpireMotions(void *);
 void CatcherAnim_SetModel(void *, void *, s32);
 void UmpireAnim_SetModel(void *, void *, s32);
 void PlateGroup_PlaceCatcher(u8 *);
-void PlateGroup_PlaceBatter(u8 *);
-void PlateGroup_PlacePitcher(u8 *);
 void PlateGroup_PlaceUmpire(u8 *);
 void PlateGroup_StartPitcherWait(u8 *);
-void PlateBatterModel_PlaceBat(void *);
 s32 Bases_CountOccupied(void);
 void PitcherAnim_SetFromStretch(void *, s32);
 void Look_DressForMatch(void *, void *, void *);
@@ -247,8 +238,6 @@ void *PlateGroup_GetPitcherAnim(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void *PlateBatterModel_GetBat(void *);
-void *MotionFiles_Get(void);
 s32 MotionFiles_GetBatterExtra(void *);
 s32 MotionFiles_GetBatterShared(void *);
 s32 MotionFiles_GetBattingForm(void *, s32);
@@ -256,11 +245,9 @@ void BatterAnim_SetModel(void *, void *, s32, s32, s32, void *);
 void PlateGroup_SetBatFade(u8 *);
 void Model_SetPosition(void *, void *);
 void Model_SetRotation(void *, void *);
-void PlateBatterModel_SetSide(void *, s32);
 void Anim_SetMoverMirrored(void *, s32);
 s32 Look_GetBatModel(void *);
 void PlateBatterModel_SetBatType(void *, s32);
-void BatModel_MakeWhole(void *);
 void Anim_SetHeadTurn(void *, void *);
 }
 #define GAME_17B4DC(at) (*(u8 **)(gMatch + (at)))
@@ -295,7 +282,6 @@ extern "C" void PlateGroup_PlaceBatter(u8 *p) {
 #pragma cplusplus on
 extern "C" {
 void PitcherAnim_SetModel(void *, void *, void *);
-void Model_SetSide(void *, s32);
 void Model_SetAccessory1(void *, s32);
 void Model_SetAccessory2(void *, s32);
 s32 AtBatScene_Get(void);
@@ -366,7 +352,6 @@ extern "C" void PlateGroup_PlaceCatcher(u8 *p) {
 
 extern s32 AtBatScene_Get(void);
 extern f32 Field_GetMoundHeight(s32);
-extern void Model_SetSide(void *, s32);
 extern void Anim_SetMoverMirrored(void *, s32);
 extern void Look_DressForMatch(void *, void *, void *);
 extern s32 Look_GetGloveModel(void *);
@@ -384,7 +369,6 @@ extern void *MatchLoad_Get(void);
 extern s32 MatchLoad_GetCrew(void *);
 extern void Model_SetRotation(void *, void *);
 extern void *MatchCrew_GetHomeUmpire(s32);
-extern void Model_SetFace(void *, s32);
 extern void Model_SetUniform(void *, void *);
 #pragma dont_inline on
 /* Puts the umpire behind the catcher, with the umpires' suit and a blank face. */
@@ -404,10 +388,7 @@ void PlateGroup_PlaceUmpire(u8 *arg0) {
 }
 #pragma dont_inline reset
 extern s32 Anim_IsMoverMotionOver(void *);
-extern s8 Player_HasSprayHitterTrait(void *arg0);
 extern s8 fn_1_17C240(void *arg0);
-extern u8 fn_1_17C268(void);
-extern s8 Player_GetBuntTrait(void *arg0);
 extern s32 PlateGroup_IsPitchStarted(u8 *who);
 extern s32 PlateGroup_GetHitSide(u8 *who);
 extern s32 PlateGroup_IsBigHit(u8 *who);
@@ -586,7 +567,6 @@ s8 Player_GetBuntTrait(void *arg0) {
 extern void PitcherAnim_SetDeliveryRate(void *, f32);
 extern s32 PlateGroup_GetReleaseStage(u8 *arg0);
 extern void PlateGroup_StartDelivery(u8 *arg0);
-extern s32 Rand_RangeFromMatch(s32);
 /* One frame of the pitcher: waits between signs, follows the pitch and goes back to waiting when each move ends. */
 s32 fn_1_1801B8(void);
 /* Moves the pitcher for one frame: waits, takes the sign and throws. */
@@ -697,13 +677,9 @@ void PlateGroup_UpdatePitcher(u8 *p) {
     PitcherAnim_Update(p + 0x77D8);
 }
 extern s8 Player_GetCatcherTrait(void *);
-extern s32 Practice_IsPitching(void);
-extern s32 Rand_Range(s32);
 extern s32 CatcherAnim_GetMotion(void *);
 extern BOOL AtBatScene_IsBatterIntroOn(u8 *);
-extern void PlateCatcherModel_OpenMitt(void *);
 extern u32 Engine_GetFrameCount(void);
-extern void PlateCatcherModel_CloseMitt(void *);
 extern void PlateGroup_NotifyCatcher(u8 *, s32);
 extern void CatcherAnim_Update(void *);
 typedef struct Spot4 {
@@ -792,7 +768,6 @@ void PlateGroup_UpdateCatcher(u8 *p) {
     CatcherAnim_Update(p + 0x783C);
 }
 
-u8 Match_GetBattingPlayer(void);
 extern s32 UmpireAnim_GetMotion(void *);
 extern void UmpireAnim_Start(void *, s32);
 extern void UmpireAnim_Update(void *);
@@ -962,7 +937,6 @@ void PlateGroup_PickBatterFace(u8 *p) {
         break;
     }
 }
-extern u8 Player_GetSkinColor(void *);
 extern s32 Look_GetSkinPalette(s32);
 extern void Model_SetSkinColor(void *, s32);
 /* Picks the look on the pitcher's face for what he is doing. */
@@ -1509,12 +1483,8 @@ s32 PlateGroup_IsBatterMotionDone(u8 *arg0) {
     return Anim_IsMoverMotionOver(arg0 + 0x7730);
 }
 extern void LooseBat_SetPosition(void *arg0, void *arg1, f32 x, f32 y, f32 z);
-extern void BatModel_SetState(void *, s32);
-extern void *BatModel_GetBrokenPiece(void *);
-extern void BatModel_UpdateBrokenShadow(u8 *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void Node3D_SetChanged(void *, int);
-extern void *PlateBatterModel_GetBat(void *);
 /* Takes the bat out of the hands: puts it where the play says and turns it to where the batter let go of it. */
 void PlateGroup_ReleaseBat(u8 *p) {
     u8 *bat;
@@ -1621,9 +1591,6 @@ s32 PlateGroup_GetHitSide(u8 *who) {
     return 0;
 }
 
-extern s32 Practice_IsBatting(void);
-extern s32 SuccessMatch_IsSpecialNow(void);
-extern s32 Match_IsHomeRunMode(void);
 extern u8 Player_GetMainPosition(s32);
 extern u8 Player_GetContact(s32);
 /* Whether the batter has just made a powerful, clean and long hit. */
@@ -1923,7 +1890,6 @@ void PlateGroup_StartContact(Unk7730Owner *arg0) {
     PlateBatterModel_PlaceBat(arg0);
 }
 
-extern s32 Rand_Range(s32);
 void BatterAnim_Start(void *arg0, s32 arg1);
 void BatterAnim_Update(void *arg0);
 f32 PlateGroup_GetSwingHeight(void *arg0);
@@ -1975,7 +1941,6 @@ void PlateGroup_StartFoulPain(u8 *arg0) {
 }
 
 extern u32 Injury_CanBatterBeHurt(void);
-extern s32 Rand_Range(s32 n);
 /* Makes the batter react to the pitch that hit him, and decides whether it hurts him. */
 void PlateGroup_StartHitByPitch(void *arg0) {
     u8 *self = arg0;
@@ -2229,7 +2194,6 @@ void PlateGroup_StartPitcherWait(u8 *arg0) {
 #pragma dont_inline reset
 
 extern s32 PlateGroup_PickWindupKind(void *);
-extern void *MotionFiles_Get(void);
 extern void *MotionFiles_GetPitchingForm(void *, s32);
 extern void PitcherAnim_SetModel(void *, void *, void *);
 /* Starts the pitcher's throwing motion. */
@@ -2571,7 +2535,6 @@ extern "C" {
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
 s32 AtBatScene_GetObject(void *, u8);
-void Vec4_Set(void *, f32, f32, f32, f32);
 }
 /* Which of the ten zones of the catcher's reach the pitch goes to; `stance` moves the middle to one side. */
 extern "C" u8 CatcherGlove_PickZone(u8 *p, s32 stance) {
@@ -2861,7 +2824,6 @@ f32 CatcherAnim_GetGloveHeight(void *);
 void CatcherAnim_SetZone(void *, s32);
 void CatcherAnim_SetGloveSide(void *, f32);
 void CatcherAnim_SetGloveHeight(void *, f32);
-f32 Math_GetAbsoluteFloat(f32);
 }
 /* Moves the catcher's glove after the pitch: picks the zone and how far into it, and only starts again if it changed. */
 extern "C" void CatcherGlove_MoveToBall(u8 *p) {
@@ -2935,7 +2897,6 @@ extern "C" void PlateGroup_StartCatch(u8 *p) {
 }
 #pragma cplusplus reset
 
-extern s32 Model_GetSide(u8 *);
 /* Makes a good catcher give a signal before the pitch, by the side of the batter. */
 void PlateGroup_StartCatcherSign(void *arg0) {
     u8 *p = arg0;

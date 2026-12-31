@@ -2,6 +2,14 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/system/scene.h"
+#include "game/menu/ability_plate.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/fireworks.h"
+#include "game/stadium/lamp_glare.h"
+#include "game/stadium/smoke_emitter.h"
+#include "game/stadium/stadium.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -50,7 +58,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 extern u32 __ptmf_null[4];
 
-extern void Stadium_HideUnseenParts(void *);
 extern u8 *gMatch;
 extern s32 Stadium_IsHomeTeamBatting(void *);
 extern s32 Memory_New(s32);
@@ -79,10 +86,6 @@ typedef struct {
     Q6FBA00 trainStarts[2];
 } O6FDBDC;
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void *Scene_GetCamera(void *, s32);
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
@@ -95,8 +98,6 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
 extern void PlayCamera_StartHomeRunThirdBase(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -110,7 +111,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -129,15 +129,6 @@ extern void Stadium_StartSideChange(void *);
 
 extern void Stadium_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
-
-#pragma cplusplus on
-extern "C" s32 Fireworks_Open(s32 arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetArea(void *arg0, f32 *arg1, f32 *arg2);
-extern "C" void Fireworks_SetSize(void *arg0, f32 arg1, f32 arg2);
-extern "C" void Fireworks_SetPace(void *arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetOn(u8 *arg0, s32 arg1);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -538,18 +529,11 @@ s32 MinuteMaidPark_GetHomeRunShow(void *arg0) {
 extern "C" {
 Vec_6FD7D4 Vec_Add(const Vec_6FD7D4 &, const Vec_6FD7D4 &);
 Vec_6FD7D4 *Node3D_GetPosition(void *);
-void *Announcer_Get(void);
 void Announcer_PlayTrainStart(void *);
 void Announcer_PlayTrainEnd(void *);
 void SmokeEmitter_MoveTo(s32, Vec_6FD7D4 *);
 void SmokeEmitter_Stop(void *);
 void MinuteMaidPark_StartTrainSmoke(Stadium_6FD7D4 *);
-s32 Fireworks_Open(s32, s32, s32);
-void Fireworks_SetArea(void *, f32 *, f32 *);
-void Fireworks_SetSize(void *, f32, f32);
-void Fireworks_SetPace(void *, s32, s32);
-void Fireworks_SetOn(u8 *, s32);
-void *Scene_GetCamera(void *, s32);
 void Task_Kill(void *);
 }
 extern Method_6FD7D4 lampsMethod_6FDCE0;
@@ -624,19 +608,8 @@ extern "C" s32 MinuteMaidPark_GetRoofFrame(void *arg0);
 extern "C" void MinuteMaidPark_SetRoofFrame(Stadium_6FD7D4 *self, s32 time);
 extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1);
 extern "C" void MinuteMaidPark_UpdateHomeRunCamera(void *view, s32);
-extern "C" void Stadium_ChangeWind(void);
-extern "C" void Stadium_CreateCrowd(void);
-extern "C" void Stadium_CreateVideoBoard(void);
 extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_SetClosedRoofLights(void);
-extern "C" void Stadium_SetFloodlightsByTime(void);
-extern "C" void Stadium_SetLampGlowByTime(void);
-extern "C" void Stadium_SetPieceDrawMode(void);
-extern "C" void Stadium_SetShadowsByTime(void);
-extern "C" void Stadium_TintBySky(void);
-extern "C" void Stadium_UpdateScoreboard(void);
 extern "C" void Stadium_WaitFiles(void);
-extern "C" void fn_1_6E5ACC(void);
 extern "C" void fn_1_6FED64(void *arg0, s32 arg1);
 extern "C" void fn_1_6FED6C(void *arg0, s32 arg1);
 extern "C" s32 fn_1_6FED74(s32 arg0, s32 arg1);
@@ -776,7 +749,6 @@ extern "C" void MinuteMaidPark_CloseRoof(u8 *arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-extern "C" void LampGlare_Show(void *, s32);
 /* puts the moving parts where they are at a given frame (-1 = at the start, -2 = at the end) */
 extern "C" void MinuteMaidPark_SetRoofFrame(Stadium_6FD7D4 *self, s32 time) {
     Part_6FD7D4 *part;
@@ -842,11 +814,6 @@ struct ColourBase_6FE7E8 { f32 r, g, b, a; };
 typedef ColourBase_6FE7E8 Colour_6FE7E8 __attribute__((aligned(16)));
 struct SmokeSettings_6FE7E8;
 extern "C" {
-void SmokeSettings_Init(SmokeSettings_6FE7E8 *);
-void SmokeSettings_SetHoldTime(SmokeSettings_6FE7E8 *, f32, f32);
-void SmokeSettings_SetFadeOutTime(SmokeSettings_6FE7E8 *, f32, f32);
-void SmokeSettings_SetAngle(SmokeSettings_6FE7E8 *, f32, f32);
-void SmokeSettings_SetSpin(SmokeSettings_6FE7E8 *, f32, f32);
 void SmokeSettings_SetColor(SmokeSettings_6FE7E8 *, Colour_6FE7E8);
 void SmokeSettings_SetPosition(SmokeSettings_6FE7E8 *, Range_6FE7E8, Range_6FE7E8);
 void SmokeSettings_SetVelocity(SmokeSettings_6FE7E8 *, Range_6FE7E8, Range_6FE7E8);

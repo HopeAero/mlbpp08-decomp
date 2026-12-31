@@ -7,6 +7,9 @@
 #include "engine/2d/pane.h"
 #include "game/match/at_bat/at_bat_input.h"
 #include "game/match/hud/lineup_intro_colors.h"
+#include "engine/file/file_data.h"
+#include "game/model/model_files.h"
+#include "game/roster/player_card.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -35,7 +38,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *FileData_LoadPalette(s32, u32);
 extern u8 *gGameState;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -102,11 +104,6 @@ void PitchChart_AttachTo(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, u32);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -522,7 +519,6 @@ extern "C" void FieldingPracticePanel_Update(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-s32 Uniform_FindHomeVariant(s32);
 }
 /* strikeouts and wins shown for the runner: the ones saved with the player, or the ones of his number */
 #pragma dont_inline off
@@ -590,7 +586,6 @@ extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void UpdateTask_End_4B1C(void);
 void *lbl_1_data_9B0C[7] = {
     0, 0, (void *)FieldingPracticePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_934E8,
     (void *)UpdateTask_End_4B1C

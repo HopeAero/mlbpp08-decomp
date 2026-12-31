@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/sound/sound_heap.h"
 
 #define HEAP_MAGIC 0x50414548
 
@@ -14,7 +15,6 @@ typedef struct HeapBlock {
 
 extern void *memset(void *, int, u32);
 extern void __register_global_object(void *, void *, void *);
-extern void SoundHeap_Destroy(s32 arg0);
 
 extern void *lbl_80154188[];
 extern u8 gSoundHeapBuffer[];

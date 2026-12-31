@@ -12,6 +12,14 @@
 #include "game/match/match_setup.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "game/match/walked_in_run_scene.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/life/life_match_teams.h"
+#include "game/model/plate_group.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/system/mode_checks_and_memory.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 
@@ -37,7 +45,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 Match_IsSuccessMode(void);
 extern s32 FileLoader_IsLoaded(void *, s32);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
@@ -132,7 +139,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
 extern void Fade_SetOpacity(f32);
 void MatchState_SetPhase(void *, s32);
@@ -159,7 +165,6 @@ public:
 extern "C" Vt327B3C *PadManager_GetRemote(void *, s32);
 #pragma cplusplus reset
 extern u8 Player_GetBattingSide(void *);
-extern s32 Match_IsPracticeMode(void);
 extern void *AtBatScene_Get(void);
 extern s32 lbl_1_bss_1E138[2];
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
@@ -483,14 +488,10 @@ Step16 lbl_1_data_120780[4] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
 void fn_1_779E0(void *, s32);
-void fn_1_773C(void *, s32);
-void fn_1_7750(void *, s32);
-void Player_SetOrigin(void *, s32);
 void Player_SetSkinColor(void *, s32);
 void Player_SetAccessory1(void *, s32);
 void Player_SetAccessory2(void *, s32);
 void Player_SetBatType(void *, s32);
-void Player_SetUniformNumber(void *, s32);
 void Player_SetBattingSide(void *, s32);
 void PracticeState_SetupSuccessRules(void *);
 #define G2F770C (*(u8 **)&gGameState)
@@ -622,8 +623,6 @@ void PracticeState_RunStates(void *self) {
 }
 
 extern const f32 lbl_1_rodata_25F00;
-void Match_CopyTeamsToLineups(void);
-u32 Player_GetId(void *);
 void SuccessMatch_ClearProgress(void *);
 void MatchState_ResetForStart(void *);
 /* Prepares the two teams, the coaches and the umpires of a practice. */
@@ -922,7 +921,6 @@ void fn_1_2F8464(void) {
 
 /* Puts the music and goes to the practice, or straight to baserunning. */
 void PracticeState_ChooseStart(u8 *arg0) {
-    extern s32 Match_IsSuccessMode(void);
     extern s32 SuccessMatch_GetKind(void);
     extern void PracticeState_SetInnerStep(s32 *, s32);
     extern s8 *gGameState;
@@ -1093,7 +1091,6 @@ void PracticeState_RunPractice(void *self) {
 
 /* Puts the marks of the match in the state of an at-bat. */
 void PracticeState_StartPractice(u8 *arg0) {
-    extern s32 Match_IsSuccessMode(void);
     extern s32 SuccessMatch_GetKind(void);
     extern u8 *gMatch;
     extern void PracticeState_NextStep(void *);
@@ -1210,7 +1207,6 @@ void PracticeState_UpdateBaserunning(u8 *arg0) {
 /* One frame of batting practice. */
 void PracticeState_UpdateBatting(u8 *self) {
     extern void BattingPractice_Update(void);
-    extern s32 Match_IsSuccessMode(void);
     if (gMatch[0x22] == 0) {
         BattingPractice_Update();
     }
@@ -1230,7 +1226,6 @@ void PracticeState_UpdateBatting(u8 *self) {
 /* One frame of pitching practice. */
 void PracticeState_UpdatePitching(u8 *self) {
     extern void PitchingPractice_Update(void);
-    extern s32 Match_IsSuccessMode(void);
     if (gMatch[0x22] == 0) {
         PitchingPractice_Update();
     }
@@ -1726,8 +1721,6 @@ void PracticeState_OpenPauseMenu(u8 *arg0)
 }
 
 #pragma cplusplus on
-extern "C" u8 Match_GetBattingPlayer(void);
-extern "C" s32 fn_1_18A72C(void);
 extern "C" void AtBatScene_HideBuntMark(void *);
 extern "C" void AtBatScene_SwitchBatterSide(void *);
 /* Pause of a practice: waits for the choice and lets a switch hitter change sides. */

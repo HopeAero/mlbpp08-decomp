@@ -2,6 +2,10 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/grid_scroll_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/page_scroll_list.h"
 static u32 s_571C28_0 = 0x40035468;
 static u32 s_571C28_1[3] = { 0x40035364, 0x400353AC, 0x400353F4 };
 static u32 s_571C28_2 = 0x400351A0;
@@ -52,7 +56,6 @@ public:
     virtual void *vf28();
 };
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-extern "C" void *GridScrollList_GetColumnList(void *);
 class Unk571Del {
 public:
     virtual ~Unk571Del();
@@ -65,7 +68,6 @@ extern const s32 rowCounts563880[];
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *GridScrollList_GetColumnList(void *);
 
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -692,7 +694,6 @@ static const s32 s_56EBA4[3] = { 0x40000294, 0x40000324, 0x400002DC };
 
 extern void *TabbedScrollList_Create(void *);
 extern void *lbl_1_data_149ED0[];
-extern void *Node_AddChild(void *);
 extern void TabbedScrollList_Build(void *, void *);
 extern void *ScrollList_New(void *, void *, s32);
 extern void Task_SetParent(void *, void *, s32);
@@ -851,7 +852,6 @@ extern "C" void GridScrollList_SetCursorStill(void *arg0, void *arg1) {
     *(bool *)((u8 *)arg0 + 0x95C) = arg1 == 0;
 }
 #pragma cplusplus reset
-void PitchChart_Detach(void *);
 void Screen_InsertNode_570C0C(void *, void *, s32);
 void Task_SetParent(void *arg0, void *arg1, s32 arg2) {
     PitchChart_Detach(arg0);
@@ -936,12 +936,6 @@ void Screen_InsertNode_570C0C(void *arg0, void *arg1, s32 arg2) {
 
 #pragma cplusplus on
 
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
 extern "C" void ScrollList_IsCursorActive(void);
 extern "C" void ScrollList_IsFocusedObject(void);
 extern "C" void ScrollList_Relayout(void);

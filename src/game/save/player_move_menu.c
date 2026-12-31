@@ -10,6 +10,22 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/pitch_plot_result.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/player_move_menu.h"
+#include "game/save/transfer_window.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/voice_search_menu.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/message_window.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 extern void *memset(void *, int, unsigned long);
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
 
@@ -42,7 +58,6 @@ struct S2D5E28 { u8 pad[0x3770]; E2D5E28 e[2]; };
 #pragma cplusplus reset
 typedef struct S2D5E28 S2D5E28;
 typedef struct { s32 v[6]; } T2D5E28;
-extern s32 Window_IsMoving(void *);
 extern s32 TransferWindow_IsAccepted(void *);
 extern u32 TransferWindow_GetChoice(void *);
 extern void *PlayerMoveMenu_GetBlankPlayer(s32);
@@ -58,7 +73,6 @@ struct S2D5AE4;
 void PlayerMoveMenu_ReadPagePlayers(struct S2D5AE4 *, u8 *, s32, s32);
 extern s32 Input_IsAcceptPressed(s32);
 void PlayerSheet_ShowPlayer(void *, s32);
-extern void fn_1_E4D1C(void *);
 
 extern void *lbl_1_bss_F96C;
 extern void PlayerMoveMenu_SetListState(void *, s32, void *);
@@ -144,7 +158,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *__construct_array(void *, void *, void *, s32, s32);
-extern void Player_Create(void *);
 void *PlayerMovePage_Destroy(void *, int);
 void *PlayerMovePage_Create(void *);
 extern void SavePort_SelectChannel();
@@ -159,21 +172,14 @@ typedef struct Grid2C8 {
     u8 cells[2][200][200];
 } Grid2C8;
 
-extern void MenuScreen_Build(void *);
 extern void PlayerMoveMenu_ShowCursors(void *);
 extern void PlayerMoveMenu_ShowPagePlayers(void *, s32, void *, s32);
 s32 PlayerMoveMenu_GetAction(void *);
 void PlayerMoveMenu_CopyPlayers(void *);
 void PlayerMoveMenu_SwapPlayers(void *);
 void PlayerMoveMenu_DeletePlayers(void *);
-extern s32 TransferWindow_IsYesChosen(void *);
-extern void Player_Destroy(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-extern void MenuScreen_Init(void *);
 
-extern void MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
     if (*pp != 0) {
         if (*pp != 0) {
@@ -230,8 +236,6 @@ struct S2C54CC { u8 pad[0x4860]; N2C54CC n[8]; };
 
 #pragma optimization_level reset
 
-extern void *PlayerMoveMenu_New(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -262,11 +266,6 @@ extern void *PlayerMoveMenu_New(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void MenuScreen_Init(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" s32 Input_GetControllerType(s32);
 extern "C" void SavedPlayersStore_Init(s32 *arg0, void *arg1, s32 arg2);
 #pragma dont_inline on
@@ -278,11 +277,9 @@ extern "C" void SavedPlayersStore_Init(s32 *arg0, void *arg1, s32 arg2);
 
 #pragma cplusplus on
 
-extern "C" void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -599,8 +596,6 @@ extern "C" {
 extern void *lbl_1_data_739EC[];
 void SavedPlayersStore_Destroy(void *, s32);
 void *PlayerMoveList_Destroy(void *, s32);
-void Slide_Destroy(void *, s32);
-void MenuScreen_Destroy(void *, s32);
 }
 /* Destructor: frees every part, then the members from the last to the first. */
 extern "C" void *PlayerMoveMenu_Destroy(void *self, s32 arg1) {
@@ -742,18 +737,11 @@ extern s32 Input_IsGroupRightPressed(s32);
 extern s32 Input_IsGroupLeftPressed(s32);
 extern s32 Input_IsPressed(s32, s32);
 extern void MessageWindow_SetText(void *, void *, s32);
-extern void MessageWindow_Open(void *, s32, s32);
-extern void MessageWindow_SetBoxSize(void *, s32, s32);
-extern void TransferWindow_SetMode(void *, s32);
 extern s32 Input_GetControllerType(s32);
-extern void Screen_AddTitle(void *, s32, s32);
 extern void Screen_AddHelpPicture(void *, s32, s32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
-extern void Screen_AddHelpItem(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Panel_SetPalette(void *, s32);
-extern void *MessageWindow_New(void *, s32, s32);
 extern s32 Input_GetButtonPicture(s32, s32);
 extern void Math_CopyVec4_F118(f32 *, f32 *);
 extern void *PlayerPlate_New(void *, s32);
@@ -762,7 +750,6 @@ extern s16 PlayerPlate_GetHeight(void);
 extern void PageCounter_SetPartPos(void *, s32, f32, f32);
 extern void PageCounter_SetTotal(void *, s32);
 extern void PageCounter_SetColor(void *, s32);
-extern void *PageCounter_New(void *, s32);
 extern void Pane_SetRect(void *, void *);
 }
 /* A picture on the screen. */
@@ -876,7 +863,6 @@ extern f32 PlayerMoveMenu_GetBlockHeight(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void CursorFrame_SetStill(void *, s32);
 extern u8 *PlayerMoveList_GetOtherPage(u8 *);
-extern void PageCounter_SetPage(u8 *, s32);
 extern void PlayerMoveMenu_ShowPagePlayers(void *, s32, void *, s32);
 }
 #pragma cplusplus reset
@@ -1160,7 +1146,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsDataPressed(s32);
-void *fn_1_E4E08(void *);
 }
 extern "C" s32 PlayerMoveMenu_UpdateGrid(void *self_) {
     Screen_2D31F0 *self;
@@ -1695,7 +1680,6 @@ extern "C" void PlayerMoveMenu_BuildPictures(Screen2D21D0 *self) {
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" s32 Screen_CreateButtonIcon(...);
 extern "C" void Layout_LoadPoint(f32 *, s32, s32);
 extern "C" void Math_ClearVec4(f32 *);
 struct V2D4848 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -1720,17 +1704,14 @@ extern "C" void PlayerMoveMenu_BuildArrows(u8 *self) {
 #pragma cplusplus reset
 
 extern void *Screen_GetLayer(void *, s32);
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
-extern void *TransferWindow_New(void *, s32);
 extern void MessageWindow_SetSize(void *, f32, f32);
 extern void *RemoteSavePort_New(void *, s32);
 extern void Math_ClearVec4(f32 *);
 extern void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void PlayerCard_SetPos(void *, f32, f32);
-extern void PlayerCard_SetVisible(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus on
 extern "C" void PlayerMoveMenu_BuildCursors(u8 *arg0) {
@@ -1850,7 +1831,6 @@ struct S2D4EBC { u8 pad[0x3AB0]; L2D4EBC side[2]; };
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void PlayerCard_SetPlayer(void *, void *);
 extern "C" void PlayerCard_SetSideByPosition(void *);
-extern "C" void *fn_1_E4E08(void *);
 extern "C" void *SavedPlayersStore_GetPlayer(void *, s32, s32);
 extern "C" s32 PlayerMoveMenu_GetCursorCell(void *);
 extern "C" s32 PlayerMoveMenu_IsBlankPlayer(void *);
@@ -2011,7 +1991,6 @@ u8 *PlayerMoveList_GetOtherPage(u8 *arg0) {
     return arg0 + ((*(s32 *)(arg0 + 0xC) + 1) % 2) * 0x120 + 0x120;
 }
 
-extern void PageCounter_SetPage(u8 *arg0, s32 arg1);
 extern void PlayerMoveMenu_StartPageSlide(u8 *arg0, s32 arg1, s32 arg2);
 void PlayerMoveMenu_NextPage(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + 0x3750 + arg1 * 0x10C0;
@@ -2030,7 +2009,6 @@ void PlayerMoveMenu_NextPage(u8 *arg0, s32 arg1) {
     PlayerMoveMenu_ShowCursors(arg0);
 }
 
-extern void PageCounter_SetPage(u8 *, s32);
 extern void PlayerMoveMenu_StartPageSlide(u8 *, s32, s32);
 void PlayerMoveMenu_PreviousPage(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + 0x3750 + arg1 * 0x10C0;
@@ -3701,7 +3679,6 @@ extern "C" s32 PlayerMoveMenu_IsBlockOneRole(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-s32 SavePort_IsIdle(void *);
 void PlayerMoveMenu_UpdateRemoteChoice(S2D9A58 *arg0) {
     if (SavePort_IsIdle(arg0->unk1A3B0) != 0) {
         if (Window_IsMoving(M2C_FIELD(arg0, void **, 0x36A8)) == 0) {
@@ -3897,7 +3874,6 @@ void PlayerMoveMenu_StartRemoteRead(S2D9EBC *arg0) {
 }
 
 void PlayerMoveMenu_ReadRemoteKind(S2D9EBC *arg0) {
-    extern s32 SavePort_GetRemoteDataKind(void *);
     extern s32 RemoteSavePort_StartQuietRead(void *, s32, void *, s32);
     if ((u32)SavePort_IsBusy(arg0->unk1A3B0) != 1) {
         if (M2C_FIELD(arg0, s32 *, 0x36B0) == 0xC) {
@@ -4020,7 +3996,6 @@ void PlayerMoveMenu_PackPlayer(void *arg0, void *arg1, void *arg2) {
 
 extern s32 Save_UnpackFields(void *, void *, void *);
 extern void Player_ReadCodeWithStats(void *, void *);
-extern u8 Player_GetOrigin(void *);
 extern void PlayerMoveMenu_SetListState(void *, s32, void *);
 extern s32 PlayerMoveMenu_IsBlankPlayer(void *);
 s32 PlayerMoveMenu_UnpackPlayer(void *arg0, void *arg1, void *arg2) {
@@ -4062,29 +4037,12 @@ extern "C" void PlayerMoveMenu_UpdateNotice(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -4100,12 +4058,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const f32 lbl_1_rodata_25478[4] = { 183.0f, 477.0f, 448.0f, 0.0f };
 void *lbl_1_data_739EC[55] = {
     0, 0, (void *)PlayerMoveMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

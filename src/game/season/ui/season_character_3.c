@@ -1,5 +1,6 @@
 /* Functions from 0x0053B0EC to 0x0053C9DC of ovl_main. */
 #include "common.h"
+#include "game/season/ui/season_character.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -357,19 +358,14 @@ extern "C" void SeasonMovingCharacter_FadeOut(void *arg0) {
 
 
 #pragma cplusplus on
-extern "C" u16 PlayerScoreEntry_GetPlayerId(void *p);
-extern "C" void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1);
 #pragma use_lmw_stmw on
 #define GET(k) PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(buf, k))
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 
-u16 PlayerScoreEntry_GetPlayerId(void *p);
-u16 PlayerScoreEntry_GetPlayerId(void *p);
 
 
-void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1);
 
 
 #pragma cplusplus on

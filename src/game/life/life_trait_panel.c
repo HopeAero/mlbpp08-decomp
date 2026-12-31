@@ -7,6 +7,20 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_options_menu.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_news.h"
+#include "game/life/life_player.h"
+#include "game/life/life_start_days.h"
+#include "game/life/life_stats.h"
+#include "game/life/life_store_panel.h"
+#include "game/life/life_trait_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 class VDel4FB554 { public: virtual void vf08(s32); };
@@ -59,8 +73,6 @@ extern void fn_1_635D68(void *);
 u32 LifeMoveRules_CanBeTraded(u32 *arg0);
 extern s32 Season_GetUserTeam(void);
 extern void *LifeSeason_GetTeamState(void);
-extern u8 LifeSeason_GetTeamMood(void *);
-extern s32 Math_ClampIntInRange(s32, s32, s32);
 s32 Life_IsTeammate(s32 arg0, s32 arg1);
 #pragma cplusplus on
 class VObj4DCEDC {
@@ -173,7 +185,6 @@ typedef struct { u32 pad; u32 a : 4; u32 flag : 1; u32 val : 8; u32 rest : 19; }
 s32 LifeTrade_IsPlayerInTrade(s32);
 extern s32 Player_GetTeam(u16);
 void LifeMoveRules_SetTradedTo(u32 *, s32);
-extern void *SeasonMessage_GetQueue(void);
 #pragma cplusplus on
 class VObj4DC618 {
 public:
@@ -220,9 +231,7 @@ extern s32 Season_GetYearIndex(void);
 extern s32 Season_IsOffSeason(void);
 extern s32 CpuTrade_IsNeededToday(void *);
 extern s32 Trade_FindStar(void *, s32, s32, void *);
-extern void LifeNews_AddHeading(void);
 extern void TradeNotice_SetPlayers(void *, void *, s32);
-extern void *Season_GetCalendar(void);
 #pragma cplusplus on
 struct Cls4DC6E0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
@@ -274,7 +283,6 @@ s32 LifeTrade_IsNeededToday(void *arg0) {
 }
 
 extern void *lbl_1_data_141138[];
-extern void *Panel_Create(void *, s32);
 extern void LifeTextFrame_Build(void *, s32, s32, s32);
 #pragma cplusplus on
 class VObj4DC824 { public:
@@ -317,7 +325,6 @@ extern "C" void *LifeTextFrame_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Panel_Destroy(void *, s32);
 #pragma cplusplus on
 /* Deletes the frame that explains things at the foot of a screen. */
 extern "C" void *LifeTextFrame_Destroy(void *arg0, s32 arg1) {
@@ -344,7 +351,6 @@ void fn_1_4DC9B0(void) {
     Panel_Init();
 }
 #pragma cplusplus on
-extern "C" void Text_SetLineSpacing(void *, s32);
 class V4DC9B4 { public: virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(float x, float y); };
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -389,14 +395,11 @@ extern "C" void LifeTextFrame_Build(void * self_, s32 mode, s32 a, s32 b) {
 #pragma dont_inline reset
 
 extern void Panel_SetOuterWidth(void);
-extern void Text_SetLineSpacing(void *, s32);
 void fn_1_4DCB78(void) {
     Panel_SetOuterWidth();
 }
 
-extern void LifeTextFrame_SetLineCount(void *, s32);
 #pragma cplusplus on
-extern "C" void LifeTextFrame_SetLineCount(void *, s32);
 /* Writes one of the two lines of the frame. */
 extern "C" void LifeTextFrame_SetLine(u8 *arg0, void *arg1, s32 arg2) {
     LifeTextFrame_SetLineCount(arg0, *(s32 *)(arg0 + 0x160));
@@ -528,7 +531,6 @@ int fn_1_4DD068(void) {
 }
 
 u32 LifeMoveRules_CanBeHurt(u32 *arg0);
-extern int SeasonInjury_CanHappen(s32 arg0, s32 arg1);
 /* Does not let the MLB Life player get hurt when the rules of the day forbid it. */
 int LifeInjury_CanHappen(s32 arg0, u32 arg1) {
     if (arg1 == Life_GetPlayerId() && LifeMoveRules_CanBeHurt(LifeSeason_GetMoveRules()) == 0) {
@@ -599,11 +601,8 @@ int LifeInjury_HealsFaster(s32 arg0, u32 arg1) {
     return Life_GetRecoveryDays() != 0;
 }
 
-extern int Life_GetDaysToStart(int);
 extern int Rotation_GetStarter(void *, void *);
 extern int Season_IsSpringTraining(void);
-extern int Life_IsPlayerInMajors(void);
-extern int Life_IsPitcher(void);
 extern int PlayerTable_IsRelieverRole(int);
 extern int PlayerTable_IsCloserRole(int);
 extern int Rotation_GetDaysToStart(void *, int);
@@ -675,7 +674,6 @@ s32 LifeInjury_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void fn_1_493494(void *, int);
 s32 LifeMood_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         fn_1_493494((void *)arg0, 0);
@@ -684,7 +682,6 @@ s32 LifeMood_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void Rotation_Destroy(void *, int);
 /* Deletes the part that decides the starting pitchers in MLB Life. */
 s32 LifeRotation_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -783,14 +780,12 @@ const f32 lbl_1_rodata_2FA90[2] = { 176.0f, 0.0f };
 #pragma opt_common_subs reset
 
 /* Puts the frame over the chosen trait. */
-void LifeTraitPanel_PlaceCursor(u8 *arg0);
 #pragma cplusplus on
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
 
 /* Starts moving the list of traits towards the cursor. */
-extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -886,24 +881,7 @@ extern "C" {
 #pragma cplusplus on
 
 extern "C" void CpuTrade_RunTeam(void);
-extern "C" void Panel_SetSize(void);
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void SeasonInjury_AnnounceHealed(void);
-extern "C" void SeasonInjury_AnnounceListEnd(void);
-extern "C" void SeasonInjury_AnnounceLong(void);
-extern "C" void SeasonInjury_AnnounceVeryLong(void);
-extern "C" void SeasonInjury_IsOn(void);
-extern "C" void SeasonInjury_IsSeasonTime(void);
-extern "C" void SeasonInjury_RollChance(void);
-extern "C" void Panel_SetInnerSize(void);
-extern "C" void Panel_Draw(void);
-extern "C" void Panel_SetInnerWidth(void);
 extern "C" void Panel_SetOuterHeight(void);
-extern "C" void Panel_SetInnerHeight(void);
-extern "C" void Panel_GetInnerPos(void);
-extern "C" void fn_1_39D9DC(void);
-extern "C" void fn_1_60CCE8(void);
-extern "C" void fn_1_60CDCC(void);
 extern "C" void fn_1_6391BC(void);
 extern "C" void fn_1_6391C4(void);
 extern "C" void fn_1_639220(void);

@@ -1,0 +1,18 @@
+/* Functions of src/game/life/life_start_days.c that other files use. */
+#ifndef GAME_LIFE_LIFE_START_DAYS_H
+#define GAME_LIFE_LIFE_START_DAYS_H
+
+#include "common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 Life_GetDaysToStart(s32);
+s32 Life_HasNextStart(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -9,6 +9,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/match_setup.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/mii/mii.h"
+#include "game/quick_play/quick_turn_menu.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
@@ -30,11 +38,9 @@ struct V516A38 {
 extern "C" s32 ProfileTable_GetSideRecord(s32);
 extern "C" s32 ProfileRecord_GetSlot(void);
 extern "C" void ProfileMainMenu_RefreshPrompts(void *);
-extern "C" void *Scene_GetManager(void);
 extern "C" s32 Scene_GetCurrent(void);
 extern "C" s32 Scene_HasCursor(void *, s32);
 extern "C" s32 Scene_LoadCursor(void *, s32, s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void ProfileTable_GetRecord(s32);
 extern "C" s32 ProfileRecord_IsUsed(void);
 extern "C" s32 ProfileTable_GetSelectedRecord(void);
@@ -49,7 +55,6 @@ extern "C" void ListCursor_MoveRight(void *);
 void HelpBox_SetText(void *, s32);
 extern void *ProfileCardList_DestroyLink(void *, int);
 extern s32 ProfileCardList_CountLinks(void *);
-extern void ScrollBar_SetPosition(void *, int, int);
 extern void ProfileMainMenu_PlaceCursor(void *);
 extern int ProfileMainMenu_GetTab(void *);
 typedef struct { s32 v[4]; } Rod16_517CC0;
@@ -109,8 +114,6 @@ struct fn_1_5184C0_obj {
     fn_1_5184C0_cls sub;
 };
 #pragma cplusplus reset
-extern void ListCursor_Create(void *);
-extern void ListCursor_Destroy(void *, s32);
 extern void *memset(void *, int, unsigned long);
 extern void ProfileCardList_FreeLink(void *);
 extern unsigned char lbl_1_data_144580[24];
@@ -120,9 +123,6 @@ extern u8 lbl_1_data_144550[32];
 void *ProfileCardList_Create(void *);
 void *ProfileCardList_CreateItems(void *);
 extern void* gMatchSeasonTotals[];
-void QuickTurnMenu_SetButtonFocus(void *, s32);
-void ListCursor_SetIndex(void *, s32);
-s32 ListCursor_GetIndex(void *);
 s32 SeasonOwnPartPanel_IsUnchanged(void *);
 #pragma cplusplus on
 
@@ -144,7 +144,7 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *v) {
     v[3] = 1.0f;
 }
 struct Q5161F0 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" { void *CursorFrame_New(void *, s32); }
+extern "C" {  }
 #define AL ((void *(*)(s32))SurfBuilder_Create)
 #define DC ((void (*)(void *, s32, u32))SurfBuilder_AddFromFile)
 #define G ((void *(*)(void *, s32))SurfBuilder_Build)
@@ -157,7 +157,6 @@ extern "C" { void *CursorFrame_New(void *, s32); }
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-void ListCursor_InitLine(void *, s32, s32, s32);
 extern u8 *gMatch;
 #pragma dont_inline on
 #pragma cplusplus on
@@ -202,8 +201,6 @@ void Match_FreeSeasonTotals(void) {
     }
 }
 
-extern void MenuScreen_Create(void *);
-extern void Slide_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *ProfileMainTab_Create(void *, int);
 void *ProfileMainTab_Destroy(void *, int);
@@ -413,8 +410,6 @@ void ProfileCardList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 void *ProfileCardList_Destroy(void *, s32);
 void __destroy_arr(void *, void *(*)(void *, int), s32, s32);
-void Slide_Destroy(void *, s32);
-void MenuScreen_Destroy(void *, s32);
 void *ProfileMainMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         ProfileCardList_Destroy((u8 *)arg0 + 0x3850, -1);
@@ -429,14 +424,12 @@ void *ProfileMainMenu_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-void MenuScreen_Init(void *);
 void ProfileMainMenu_Init(void *arg0) {
     MenuScreen_Init(arg0);
 }
 
 #pragma cplusplus on
 extern "C" void ProfileSaveJob_Stop(void);
-extern "C" void fn_1_E4D1C(void *);
 extern "C" void ProfileMainTab_Release(void *);
 extern "C" void ProfileMainMenu_Release(u8 *arg0) {
     u8 *p;
@@ -474,8 +467,6 @@ extern "C" void ProfileMainMenu_Release(u8 *arg0) {
 
 /* packs the page needs (0 ends the list) */
 const u32 packs516DD4[4] = { 0x1F, 0xC5A, 0xC5C, 0 };
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 void Screen_SetState(void *, s32);
 void ProfileMainMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)packs516DD4, 1);
@@ -497,7 +488,6 @@ struct Obj516E1C {
     virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
 };
-extern "C" void MenuScreen_Build(void *);
 extern "C" void ProfileSaveJob_Start(void *);
 extern "C" void ProfileMainMenu_RefreshHelpBar(void *);
 extern "C" void ProfileMainMenu_BuildParts(void *);
@@ -803,15 +793,10 @@ extern "C" void ProfileMainMenu_MoveDown(fn_1_5185DC_obj *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void Screen_AddTitle(void *, s32, u32);
-void ListCursor_InitLine(void *, s32, s32, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
-s32 Input_IsWiiRemote(s32);
 void *Input_GetButtonPicture(s32, s32);
 void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
-void *Screen_CreateButtonIcon(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, s32, s32, s32, s32);
@@ -942,10 +927,7 @@ void *Screen_GetLayer(void *, s32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 s32 Profile_GetText(s32);
-void Screen_ClearHelpBar(void *);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void Screen_FinishHelpBar(void *);
 }
 #pragma dont_inline on
 extern "C" void ProfileMainMenu_PlaceCursor(void *arg0) {
@@ -1031,7 +1013,6 @@ void ScrollBar_Show(void *, s32);
 void ProfileMainTab_SetSelected(fn_1_518790_obj *, s32);
 s32 ProfileTable_GetSideRecord(s32);
 s32 ProfileRecord_GetSlot(void);
-void ScrollBar_SetPosition(void *, int, int);
 void ProfileCard_Show(void *, s32);
 void ProfileCard_SetEmptyMark(void *, s32);
 void ProfileMainMenu_PlaceCursor(void *);

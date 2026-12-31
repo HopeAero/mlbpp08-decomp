@@ -3,6 +3,7 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/save/team_move_menu.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -36,7 +37,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 extern const f32 lbl_1_rodata_25EB0;
 extern const f32 lbl_1_rodata_25EB4;
 typedef struct { s32 a, b, c; } Tri2E4E38;
-extern void TeamMoveMenu_ShowCursors(void *);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();

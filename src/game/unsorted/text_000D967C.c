@@ -18,6 +18,177 @@
 #include "game/match/pitch_result.h"
 #include "game/match/pitch_zone_result.h"
 #include "game/match/state/demo_match.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/initial_menu.h"
+#include "game/arrange/logo_letters.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/strategy_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/arrange/team_mark.h"
+#include "game/arrange/team_strength_menu.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/edit/edit_ability_menu.h"
+#include "game/edit/edit_form_menu.h"
+#include "game/edit/edit_number_menu.h"
+#include "game/edit/edit_trait_menu.h"
+#include "game/edit/player_editor.h"
+#include "game/edit/stats_edit_menu.h"
+#include "game/edit/stats_edit_select_menu.h"
+#include "game/home_run/home_run_menu.h"
+#include "game/home_run/home_run_mode.h"
+#include "game/home_run/home_run_player_menu.h"
+#include "game/home_run/home_run_points_screen.h"
+#include "game/home_run/home_run_record_menu.h"
+#include "game/home_run/home_run_stadium_menu.h"
+#include "game/league/league_flow.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_match_card.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_schedule_menu.h"
+#include "game/league/league_setup_menu.h"
+#include "game/league/league_stats_menu.h"
+#include "game/league/league_tables_menu.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/league/league_team_figures_menu.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_ability_history_menu.h"
+#include "game/life/life_ability_menu.h"
+#include "game/life/life_batting_stats_menu.h"
+#include "game/life/life_calendar_and_name_menus.h"
+#include "game/life/life_career_roll.h"
+#include "game/life/life_career_sheet_menu.h"
+#include "game/life/life_created_player_menu.h"
+#include "game/life/life_day_scenes.h"
+#include "game/life/life_family_menu.h"
+#include "game/life/life_family_name_menu.h"
+#include "game/life/life_goals_menu.h"
+#include "game/life/life_history_menu.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_keep_career_menu.h"
+#include "game/life/life_marriage_menu.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_options_menu.h"
+#include "game/life/life_past_player_menu.h"
+#include "game/life/life_people.h"
+#include "game/life/life_phone_menu.h"
+#include "game/life/life_pitching_stats_menu.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_player_sheet_menu.h"
+#include "game/life/life_playoff_menus.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_profile_menu.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/life/life_save_menu.h"
+#include "game/life/life_shop_menu.h"
+#include "game/life/life_skill_menu.h"
+#include "game/life/life_start_menu.h"
+#include "game/life/life_talk_screen.h"
+#include "game/life/life_talk_stage.h"
+#include "game/life/life_team_select_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/card_player_menu.h"
+#include "game/menu/card_team_menu.h"
+#include "game/menu/control_menu.h"
+#include "game/menu/exhibition_options_menu.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/logo_scene.h"
+#include "game/menu/main_menu.h"
+#include "game/menu/match_options_menu.h"
+#include "game/menu/minor_fielder_menu.h"
+#include "game/menu/minor_pitcher_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/opening_movie_scene.h"
+#include "game/menu/order_menu.h"
+#include "game/menu/remote_guide.h"
+#include "game/menu/rules_menu.h"
+#include "game/menu/shop_cart.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/menu/stadium_select_menu.h"
+#include "game/menu/team_setup_scene.h"
+#include "game/mii/mii.h"
+#include "game/mii/mii_team.h"
+#include "game/practice/practice_batter_menu.h"
+#include "game/practice/practice_course_menu.h"
+#include "game/practice/practice_defense_menu.h"
+#include "game/practice/practice_menu.h"
+#include "game/practice/practice_order_menu.h"
+#include "game/practice/practice_pitcher_menu.h"
+#include "game/practice/practice_pitching_menu.h"
+#include "game/practice/practice_team_menu.h"
+#include "game/profile/profile_batting_menu.h"
+#include "game/profile/profile_fielder_record_menu.h"
+#include "game/profile/profile_main_menu.h"
+#include "game/profile/profile_memorial_menu.h"
+#include "game/profile/profile_records_menu.h"
+#include "game/profile/profile_remote_menu.h"
+#include "game/profile/profile_team_count_menu.h"
+#include "game/profile/profile_win_loss_menu.h"
+#include "game/roster/packed_player.h"
+#include "game/roster/player_table.h"
+#include "game/save/data_menu.h"
+#include "game/save/password_input_menu.h"
+#include "game/save/password_players_menu.h"
+#include "game/save/player_move_menu.h"
+#include "game/save/saved_player_browser.h"
+#include "game/save/team_move_menu.h"
+#include "game/season/day_work.h"
+#include "game/season/menu/career_record_book_menu.h"
+#include "game/season/menu/custom_league_menu.h"
+#include "game/season/menu/draft_menu.h"
+#include "game/season/menu/draft_roster_summary_menu.h"
+#include "game/season/menu/dream_draft_menu.h"
+#include "game/season/menu/expansion_menu.h"
+#include "game/season/menu/free_agent_menu.h"
+#include "game/season/menu/league_records_menu.h"
+#include "game/season/menu/player_rankings_menu.h"
+#include "game/season/menu/renewal_menu.h"
+#include "game/season/menu/season_arrange_save_menu.h"
+#include "game/season/menu/season_awards_menu.h"
+#include "game/season/menu/season_field_view_menu.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_intro.h"
+#include "game/season/menu/season_item_counts_menu.h"
+#include "game/season/menu/season_leaders_menu.h"
+#include "game/season/menu/season_lineup_menus.h"
+#include "game/season/menu/season_match_points_menu.h"
+#include "game/season/menu/season_name_search_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/season_player_edit.h"
+#include "game/season/menu/season_player_edit_select_menu.h"
+#include "game/season/menu/season_roster_move_menu.h"
+#include "game/season/menu/season_roster_news_menu.h"
+#include "game/season/menu/season_setup_menu.h"
+#include "game/season/menu/season_standings_menu.h"
+#include "game/season/menu/season_system_menu.h"
+#include "game/season/menu/season_team_history_menu.h"
+#include "game/season/menu/season_team_stats_menu.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/season/menu/season_uniform_number_menu.h"
+#include "game/season/menu/shared_screens.h"
+#include "game/season/menu/skip_days_menu.h"
+#include "game/season/menu/team_entry_menu.h"
+#include "game/season/menu/team_player_stats_menu.h"
+#include "game/season/menu/trade_player_menu.h"
+#include "game/season/menu/trade_proposal_menu.h"
+#include "game/season/menu/trade_team_menu.h"
+#include "game/season/menu/weekly_awards_menu.h"
+#include "game/season/menu/year_stats_menu.h"
+#include "game/sound/voice_team_menu.h"
+#include "game/success/success.h"
+#include "game/success/success_match.h"
+#include "game/system/file_set.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/credits_build.h"
+#include "game/ui/picture_model.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 const char *lbl_1_data_14D24 = "pawameja3";
 const char *lbl_1_data_14D30 = ".dat";
@@ -38,375 +209,7 @@ extern "C" void fn_1_D967C(void) {
 __declspec(section ".ctors") static void (*const fn_1_D967C_ctor)(void) = fn_1_D967C;
 #pragma cplusplus reset
 
-extern void AbilitySearchMenu_New(void);
-extern void ArrangeExport_New(void);
-extern void ArrangeMenu_New(void);
-extern void ArrangeSearchFilterMenu_New(void);
-extern void ArrangeSearchMenu_New(void);
-extern void ArrangeSearchNameMenu_New(void);
-extern void ArrangeTeamsMenu_New(void);
-extern void BattingOrderMenu_New(void);
-extern void BootScene_New(void);
-extern void CampSiteMenu_New(void);
-extern void CareerRecordBookMenu_New(void);
-extern void CityMenu_New(void);
-extern void ControlMenu_Open(void);
-extern void CustomLeagueMenu_New(void);
-extern void DataMenu_New(void);
-extern void DeleteTeamMenu_New(void);
-extern void DraftMenu_New(void);
-extern void DraftProspectMenu_New(void);
-extern void DraftRosterSummaryMenu_New(void);
-extern void DreamDraftMenu_New(void);
-extern void SeasonTextRoll_New(void);
-extern void EditAbilityMenu_New(void);
-extern void EditFormMenu_New(void);
-extern void EditLooksEditor_New(void);
-extern void EditNameMenu_New(void);
-extern void EditNumberMenu_New(void);
-extern void EditSelectMenu_New(void);
-extern void EditTraitMenu_New(void);
-extern void EditVoiceMenu_New(void);
-extern void ExpansionMenu_New(void);
-extern void FielderMenu_New(void);
-extern void FielderRoleMenu_New(void);
-extern void FielderSelectMenu_New(void);
-extern void FreeAgentMenu_New(void);
-extern void HeadToHeadMenu_New(void);
-extern void HomeRunMenu_New(void);
-extern void HomeRunPlayerMenu_New(void);
-extern void HomeRunRecordMenu_New(void);
-extern void HomeStadiumMenu_New(void);
-extern void IncomingTradeMenu_New(void);
-extern void InitialMenu_New(void);
-extern void LeagueRecordsMenu_New(void);
-extern void LevelsMenu_New(void);
-extern void LifeAbilityMenu_New(void);
-extern void LifeAlbumMenu_New(void);
-extern void LifeBabyNameMenu_New(void);
-extern void LifeBatterStatsMenu_New(void);
-extern void LifeBattingStatsMenu_New(void);
-extern void LifeBracketMenu_New(void);
-extern void LifeCalendarMenu_New(void);
-extern void LifeCareerCheck_New(void);
-extern void LifeCareerRoll_New(void);
-extern void LifeCareerSheetMenu_New(void);
-extern void LifeContactMenu_New(void);
-extern void LifeCreatedPlayerMenu_New(void);
-extern void LifeDayChangeScreen_New(void);
-extern void LifeDayGamesMenu_New(void);
-extern void LifeFadedTalkScreen_New(void);
-extern void LifeFamilyMenu_New(void);
-extern void LifeFamilyNameMenu_New(void);
-extern void LifeGoalsMenu_New(void);
-extern void LifeItemsMenu_New(void);
-extern void LifeKeepCareerMenu_New(void);
-extern void LifeLoadMenu_New(void);
-extern void LifeLooksEditor_New(void);
-extern void LifeMarriageMenu_New(void);
-extern void LifeMatchEnd_New(void);
-extern void LifeMatchResult_New(void);
-extern void LifeMenu_New(void);
-extern void LifeNightTalkScreen_New(void);
-extern void LifeOpeningMovie_New(void);
-extern void LifeOptionsMenu_New(void);
-extern void LifeOrderMenu_New(void);
-extern void LifeOtherDayGamesMenu_New(void);
-extern void LifePasswordMenu_New(void);
-extern void LifePastCheck_New(void);
-extern void LifePastPlayerMenu_New(void);
-extern void LifePhoneMenu_New(void);
-extern void LifePitcherStatsMenu_New(void);
-extern void LifePitchingStatsMenu_New(void);
-extern void LifePlayerSheetMenu_New(void);
-extern void LifePlayoffDayMenu_New(void);
-extern void LifePlayoffOtherDayMenu_New(void);
-extern void LifePlayoffSkipMenu_New(void);
-extern void LifePracticeMenu_New(void);
-extern void LifePreMatchMenu_New(void);
-extern void LifePropertyMenu_New(void);
-extern void LifeRankingsMenu_New(void);
-extern void LifeRealPlayerMenu_New(void);
-extern void LifeRecordBookMenu_New(void);
-extern void LifeReviewScene_New(void);
-extern void LifeSaveMenu_New(void);
-extern void LifeShop_New(void);
-extern void LifeSkillMenu_New(void);
-extern void LifeSkipDaysScreen_New(void);
-extern void LifeStartMenu_New(void);
-extern void LifeTalkScreen_New(void);
-extern void LifeTeamStatsMenu_New(void);
-extern void LifeTitlesMenu_New(void);
-extern void LogoColorMenu_New(void);
-extern void LogoTextMenu_New(void);
-extern void MainMenu_New(void);
-extern void MatchOptionsMenu_New(void);
-extern void MinorFielderMenu_New(void);
-extern void MinorPitcherMenu_New(void);
-extern void NameKeyboard_New(void);
-extern void OfficeMenu_New(void);
-extern void OrderMenu_New(void);
-extern void OriginalTeamMenu_New(void);
-extern void OutgoingTradeMenu_New(void);
-extern void PasswordInputMenu_New(void);
-extern void PasswordPlayersMenu_New(void);
-extern void PitcherMenu_New(void);
-extern void PitcherRoleMenu_New(void);
-extern void PitcherSelectMenu_New(void);
-extern void PlayerEditor_New(void);
-extern void PlayerRankingsMenu_New(void);
-extern void PlayerRankingsMenu_OpenWithPreset(void);
-extern void PracticeBatterMenu_New(void);
-extern void PracticeDefenseMenu_New(void);
-extern void PracticeOptionsMenu_New(void);
-extern void PracticeOrderMenu_New(void);
-extern void PracticePitcherMenu_New(void);
-extern void PracticePitchingMenu_New(void);
-extern void PreMatchMenu_New(void);
-extern void ReleaseMenu_New(void);
-extern void RemoteGuide_Open(void);
-extern void RemoteGuide_OpenForPauser(void);
-extern void RenewalMenu_New(void);
-extern void RoleMenu_New(void);
-extern void SaveLoadMenu_New(void);
-extern void SaveTeamMenu_New(void);
-extern void SearchCategoryMenu_New(void);
-extern void SeasonAlternateSystemMenu_New(void);
-extern void SeasonArrangeExportMenu_New(void);
-extern void SeasonArrangeSaveMenu_New(void);
-extern void SeasonAwardsMenu_New(void);
-extern void SeasonBattingOrderMenu_New(void);
-extern void SeasonBracketBaseMenu_New(void);
-extern void SeasonBracketEntryMenu_New(void);
-extern void SeasonCalendarMenu_New(void);
-extern void SeasonContinueMenu_New(void);
-extern void SeasonCreatedPlayerMenu_New(void);
-extern void SeasonDayMenu_New(void);
-extern void SeasonExpansionChoiceMenu_New(void);
-extern void SeasonExportSlotMenu_New(void);
-extern void SeasonFieldViewMenu_New(void);
-extern void SeasonFielderMenu_New(void);
-extern void SeasonFielderRoleMenu_New(void);
-extern void SeasonFormationMenu_New(void);
-extern void SeasonGrowthReviewMenu_New(void);
-extern void SeasonIntroMovieMenu_New(void);
-extern void SeasonIntro_New(void);
-extern void SeasonItemCountsMenu_New(void);
-extern void SeasonLeadersMenu_New(void);
-extern void SeasonMapMenu_New(void);
-extern void SeasonMatchEntryMenu_New(void);
-extern void SeasonMatchOptionsMenu_New(void);
-extern void SeasonMatchResultMenu_New(void);
-extern void SeasonModeEntryMenu_New(void);
-extern void SeasonOfficeReportMenu_New(void);
-extern void SeasonOptionsMenu_Open(void);
-extern void SeasonOrderMenu_New(void);
-extern void SeasonOriginalTeamMenu_New(void);
-extern void SeasonPitcherMenu_New(void);
-extern void SeasonPitcherRoleMenu_New(void);
-extern void SeasonPlayerEditSelectMenu_New(void);
-extern void SeasonPlayerNameMenu_New(void);
-extern void SeasonPlayerSearchMenu_New(void);
-extern void SeasonPlayerVoiceMenu_New(void);
-extern void SeasonPostGameMenu_New(void);
-extern void SeasonPreMatchMenu_New(void);
-extern void SeasonPreMatchOrderMenu_New(void);
-extern void SeasonReadyMenu_New(void);
-extern void SeasonRecordBookMenu_New(void);
-extern void SeasonRolesMenu_New(void);
-extern void SeasonRosterCheckMenu_New(void);
-extern void SeasonTurnMenu_New(void);
-extern void SeasonRosterNewsMenu_New(void);
-extern void SeasonSecondOrderMenu_New(void);
-extern void SeasonSetupCreatedPlayerMenu_New(void);
-extern void SeasonSetupFinishMenu_New(void);
-extern void SeasonShop_New(void);
-extern void SeasonSigningMenu_New(void);
-extern void SeasonSkipMenu_New(void);
-extern void SeasonStandingsMenu_New(void);
-extern void SeasonStartMenu_New(void);
-extern void SeasonStrategyMenu_New(void);
-extern void SeasonSystemMenu_New(void);
-extern void SeasonTabbedReportMenu_New(void);
-extern void SeasonTeamHistoryMenu_New(void);
-extern void SeasonTeamSetupMenu_New(void);
-extern void SeasonTeamStatsMenu_New(void);
-extern void SeasonTeamVoiceMenu_New(void);
-extern void SeasonTravelMap_New(void);
-extern void SeasonUniformNumberMenu_New(void);
-extern void SecondOrderMenu_New(void);
-extern void StrategyMenu_New(void);
-extern void SuccessFielderMenu_New(void);
-extern void SuccessOrderMenu_New(void);
-extern void SuccessPitcherMenu_New(void);
-extern void SuccessPoints_New(void);
-extern void SuccessPreMatchMenu_New(void);
-extern void Success_NewScene(void);
-extern void TeamEntryMenu_New(void);
-extern void TeamMarkMenu_New(void);
-extern void TeamNameMarkMenu_New(void);
-extern void TeamNameMenu_New(void);
-extern void TeamPlayerStatsMenu_New(void);
-extern void TeamReportsMenu_New(void);
-extern void TeamSetupScene_Create(void);
-extern void TeamStrengthMenu_New(void);
-extern void TradeProposalMenu_New(void);
-extern void UniformEditor_New(void);
-extern void UniformNumberMenu_New(void);
-extern void YearStatsMenu_New(void);
-extern void WiiRemoteMenu_New(void);
-extern void VoiceTeamMenu_NewForSavedPlayers(void);
-extern void VoiceTeamMenu_NewForArrange(void);
-extern void VoiceTeamMenu_NewForLeague(void);
-extern void PracticeRulesMenu_New(void);
-extern void PracticeMenu_New(void);
-extern void PracticeCourseMenu_New(void);
-extern void PracticeTeamMenu_New(void);
-extern void CreditsScreen_New(void);
-extern void PlayerMoveMenu_New(void);
-extern void StatsEditMenu_New(void);
-extern void StatsEditSelectMenu_New(void);
-extern void TeamMoveMenu_New(void);
-extern void DisplayStyleMenu_NewForSave(void);
-extern void DisplayStyleMenu_NewForMatch(void);
-extern void HomeRunPointsScreen_New(void);
-extern void fn_1_337994(void);
-extern void HomeRunStadiumMenu_New(void);
-extern void LeagueSaveScreen_New(void);
-extern void LeagueFielderRoleMenu_New(void);
-extern void LeagueRolesMenu_New(void);
-extern void LeagueBattingOrderMenu_New(void);
-extern void LeagueSecondOrderMenu_New(void);
-extern void LeaguePitcherRoleMenu_New(void);
-extern void LeagueStrategyMenu_New(void);
-extern void LeagueChampionScreen_New(void);
-extern void LeagueLevelsMenu_New(void);
-extern void LeaguePlayerEditSelectMenu_New(void);
-extern void LeagueTeamMenu_New(void);
-extern void LeaguePlayerNameMenu_New(void);
-extern void LeaguePlayerVoiceMenu_New(void);
-extern void LeagueTeamSelectMenu_New(void);
-extern void LeagueUniformNumberMenu_New(void);
-extern void LeagueStartMenu_New(void);
-extern void LeaguePlayoffScreen_New(void);
-extern void LeagueDayEnd_New(void);
-extern void LeagueLoadScreen_New(void);
-extern void LeagueMatchStart_New(void);
-extern void LeagueDataSetup_NewForStart(void);
-extern void LeagueDataSetup_NewForSaved(void);
-extern void LeagueInjuryCheck_New(void);
-extern void LeagueMatchPrepare_New(void);
-extern void LeaguePlayoffStart_New(void);
-extern void LeaguePostGameMenu_New(void);
-extern void LeagueChampionCheck_New(void);
-extern void LeagueInjuryScreen_New(void);
-extern void LeagueInfoMenu_New(void);
-extern void LeagueMainMenu_New(void);
-extern void LeagueOptionsMenu_NewForSetup(void);
-extern void LeagueOptionsMenu_New(void);
-extern void LeagueFielderMenu_New(void);
-extern void LeaguePreMatchMenu_New(void);
-extern void LeagueMatchOptionsMenu_New(void);
-extern void LeaguePitcherMenu_New(void);
-extern void LeagueFormationMenu_New(void);
-extern void LeagueOrderMenu_New(void);
-extern void LeaguePointsScreen_New(void);
-extern void LeaguePlayoffMenu_New(void);
-extern void LeaguePlayoffMenu_NewViewer(void);
-extern void LeagueStatsMenu_New(void);
-extern void LeagueRankingsMenu_New(void);
-extern void LeagueHeadToHeadMenu_New(void);
-extern void LeagueModeStandingsMenu_New(void);
-extern void LeagueTeamStatsMenu_New(void);
-extern void LeagueTeamFiguresMenu_New(void);
-extern void LeagueMatchEnd_New(void);
-extern void LeagueMatchResult_New(void);
-extern void LeagueDayResultMenu_New(void);
-extern void LeagueScheduleMenu_New(void);
-extern void LeagueSetupMenu_NewForSetup(void);
-extern void LeagueSetupMenu_New(void);
-extern void LeagueTeamEntryMenu_New(void);
-extern void LeagueTeamNameMenu_New(void);
-extern void LeagueMatchTeamSelectMenu_New(void);
-extern void LeagueRulesMenu_New(void);
-extern void LeagueStadiumSelectMenu_New(void);
-extern void LifeAbilityHistoryMenu_New(void);
-extern void LifeRumorsMenu_New(void);
-extern void LifeHistoryMenu_New(void);
-extern void LifeProfileMenu_New(void);
-extern void LifeRecordsMenu_New(void);
-extern void LifePlayerNameMenu_New(void);
-extern void LifeTeamSelectMenu_New(void);
-extern void LifeVoiceMenu_New(void);
-extern void LifeCareerStart_New(void);
-extern void LifeDayEnd_New(void);
-extern void LifeDayStart_New(void);
-extern void LifeMatchSetup_New(void);
-extern void CardAlbumMenu_New(void);
-extern void CardPlayerMenu_New(void);
-extern void CardTeamMenu_New(void);
-extern void ProfileMainMenu_New(void);
-extern void ProfileMemorialMenu_New(void);
-extern void ProfilePitchingMenu_New(void);
-extern void ProfileBattingMenu_New(void);
-extern void ProfileFielderRecordMenu_New(void);
-extern void ProfileRecordsMenu_New(void);
-extern void ProfilePitcherRecordMenu_New(void);
-extern void ProfileRemoteMenu_New(void);
-extern void ProfileTeamCountMenu_New(void);
-extern void ProfileWinLossMenu_New(void);
-extern void ProfileNameMenu_New(void);
-extern void SeasonNameSearchMenu_New(void);
-extern void WeeklyAwardsMenu_New(void);
-extern void fn_1_5D9D88(void);
-extern void AllStarVoteMenu_New(void);
-extern void DayEventScreen_New(void);
-extern void LeagueStandingsMenu_New(void);
-extern void SeasonCelebrationScreen_New(void);
-extern void fn_1_64A25C(void);
-extern void SeasonGrowthMenu_New(void);
-extern void RosterEventReviewMenu_New(void);
-extern void SeasonMatchEntryBaseMenu_New(void);
-extern void MonthlyResultsMenu_New(void);
-extern void SeasonSetupOptionsMenu_New(void);
-extern void SeasonStartContinueMenu_New(void);
-extern void SeasonSetupAbilitySearchMenu_New(void);
-extern void SeasonSetupPlayerSearchMenu_New(void);
-extern void SeasonSetupNameSearchMenu_New(void);
-extern void SeasonSetupSearchResultsMenu_New(void);
-extern void SeasonPointsScreen_New(void);
-extern void SeasonSearchResultsMenu_New(void);
-extern void SeasonBracketViewMenu_New(void);
-extern void fn_1_65E55C(void);
-extern void SeasonMatchPointsMenu_New(void);
-extern void fn_1_664484(void);
-extern void TradePlayerMenu_New(void);
-extern void TradeTeamMenu_New(void);
-extern void SeasonGameSummaryMenu_New(void);
-extern void AnnualResultsMenu_New(void);
-extern void ShopMenu_New(void);
-extern void SoundMenu_New(void);
-extern void SoundMenu_NewInMatch(void);
-extern void LogoScene_New(void);
-extern void OpeningMovieScene_New(void);
-extern void fn_1_755F3C(void);
-extern void ExhibitionOptionsMenu_New(void);
-extern void VersusMenu_New(void);
-extern void StadiumSelectMenu_New(void);
 extern void fn_1_75E9FC(void);
-extern void fn_1_D8D34(void);
-extern void fn_1_D8E30(void);
-extern void fn_1_D8F2C(void);
-extern void fn_1_D9028(void);
-extern void fn_1_D9124(void);
-extern void fn_1_D9220(void);
-extern void fn_1_D931C(void);
-extern void fn_1_D93C0(void);
-extern void fn_1_D944C(void);
-extern void fn_1_D94D8(void);
-extern void fn_1_D9564(void);
-extern void fn_1_D95F0(void);
-extern void fn_1_E0D18(void);
 void *gSceneFactories[836] = {
     0, 0, (void *)BootScene_New, 0, (void *)LogoScene_New, 0, (void *)OpeningMovieScene_New, 0, (void *)fn_1_715030, 0,
     (void *)MainMenu_New, 0, (void *)WiiRemoteMenu_New, 0, (void *)VersusMenu_New, 0, (void *)fn_1_75E9FC, 0,
@@ -542,18 +345,8 @@ void *lbl_1_data_15AE4[3] = { 0, 0, (void *)fn_1_D93C0 };
 void *lbl_1_data_15AF0[3] = { 0, 0, (void *)fn_1_D9220 };
 void *lbl_1_data_15AFC[3] = { 0, 0, (void *)fn_1_D931C };
 
-extern void CursorMap_Destroy(void);
-extern void MiiSlot_Destroy(void);
-extern void SceneList_Destroy(void);
 extern void SceneList_DestroyEnd(void);
-extern void Scene_CloseManager(void);
-extern void Scene_DestroyManager(void);
 extern void Scene_DrawManager(void);
-extern void Scene_SetupManagerView(void);
-extern void Scene_UpdateManager(void);
-extern void fn_1_DA150(void);
-extern void fn_1_DAA8C(void);
-extern void fn_1_DAA94(void);
 void *lbl_1_data_15B08[8] = {
     0, 0, (void *)Scene_DestroyManager, (void *)UpdateTask_TryCast, (void *)Scene_DrawManager, (void *)Scene_UpdateManager,
     (void *)Scene_CloseManager, (void *)Scene_SetupManagerView

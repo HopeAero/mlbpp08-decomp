@@ -8,20 +8,27 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
-void *SuccessTalk_Get(void);
+#include "engine/2d/quad.h"
+#include "engine/system/sound.h"
+#include "game/success/success_congrats.h"
+#include "game/success/success_event.h"
+#include "game/success/success_faces.h"
+#include "game/success/success_item.h"
+#include "game/success/success_log.h"
+#include "game/success/success_settings.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 extern s16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93EE;
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern u8 gSuccessTrainingTable[];
 extern s32 SuccessTraining_CalcInjuryRate(s32);
 s32 SuccessTraining_CanGetHurt(void);
-extern void FileList_Load(void *);
-extern void SuccessWindow_AddTitleBar(void *, void *);
 extern u8 lbl_1_bss_BA58[];
-void *SuccessStage_Get(void);
 extern void Task_Kill(s32);
 extern void *gSuccessSettings;
-extern void *SuccessSettings_Create(void *, void *);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void Layout_LoadPoint(void *, s32, s32);
@@ -45,18 +52,12 @@ void *SuccessSettings_OpenSaveQuestion(void *arg0);
 void* SuccessSettings_GetSaveQuestion(void);
 int SuccessSettings_WasSaveCancelled(void);
 
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
-
 extern u8 lbl_1_bss_E850[4];
 extern void *gSuccessCongrats[];
 extern void *Task_Start(void *, void *, s32);
-extern s32 SuccessItem_IsOwned(void *, int);
-extern s32 Rand_Range(s32);
-extern void *SuccessCongrats_Create(void *, void *, u8);
 extern void *PictureGroup_FindPicture(void *, s32, s32);
 extern void *Button_GetPictures(void *);
 extern void StretchFrame_SetPosVector(void *, void *);
-extern void StretchFrame_SetInnerSize(void *, f32, f32);
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
@@ -100,10 +101,6 @@ extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void Quad_Destroy(void *, int);
-
-extern void *Quad_Create(void *);
 
 extern void Quad_SetRect(void *, f32 *);
 extern void Quad_SetCornerColor(void *, s32, f32 *);
@@ -261,7 +258,6 @@ extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-u16 Label_GetWidth(void *arg0);
 #pragma cplusplus on
 struct fn_1_1B8454_font {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -269,7 +265,6 @@ struct fn_1_1B8454_font {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *text);
 };
-extern "C" s32 Text_GetLetterSpacing(void *arg0);
 static inline s32 fn_1_1B8454_width(void *text) {
     return ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text) - Text_GetLetterSpacing(text);
 }
@@ -405,8 +400,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma cplusplus reset
 
-extern void Sound_Post(s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -450,7 +443,6 @@ extern "C" void Button_SetPicture(void *, s32, void *);
 
 #pragma dont_inline reset
 
-extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -504,10 +496,7 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 
 #pragma opt_propagation reset
 
-extern int FileList_IsLoaded(void*);
 extern void fn_800224D4(void*, int);
-
-extern void Sound_Post(s32);
 
 #pragma cplusplus on
 
@@ -547,7 +536,6 @@ struct G1C19D0 {
     u8 unk2C4D;
 };
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
-extern "C" void SuccessStage_PlayEvent(void *arg0, void *arg1);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -561,16 +549,10 @@ extern "C" void SuccessStage_PlayEvent(void *arg0, void *arg1);
 #pragma cplusplus reset
 
 extern u8 lbl_1_bss_BA58[232];
-extern void Sound_Post(s32);
 
 #pragma function_align 4
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_Post(s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -582,9 +564,6 @@ struct G1C306C {
     u8 kind;
 };
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
-extern "C" void *SuccessStage_GetScreenLayer(void *arg0);
-extern "C" void *SuccessTraining_Open(void *arg0);
-extern "C" void *SuccessTraining_Get(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -712,7 +691,6 @@ extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void FileList_Release(void *);
 
 #pragma cplusplus on
 /* Text lists of the window, one per kind, ended by id 0 (.data+0x46990). */
@@ -817,7 +795,6 @@ struct Data46C98 {
     void *unk4B8[6];
     s32 unk4D0;
 };
-void SuccessSettings_DrawValues(u8 *);
 s32 SuccessSettings_IsCursorOptionLocked(void *);
 s32 SuccessSettings_IsVibrationLocked(void *);
 u32 SuccessSettings_GetControllerPicture(void *);
@@ -859,7 +836,6 @@ extern void SuccessSettings_StartExit(void *);
 extern void SuccessSettings_WaitExit(void *);
 /* Closes the settings screen of Success. */
 void *SuccessSettings_Destroy(void *arg0, s32 arg1) {
-    extern void Quad_Destroy(void *, int);
     if (arg0 != 0) {
         gSuccessSettings = 0;
         Quad_Destroy((u8 *)arg0 + 0xA0, -1);
@@ -1089,7 +1065,6 @@ void SuccessSettings_WaitExit(void *arg0)
 #pragma cplusplus on
 struct G1C7894 { u8 pad[0x138]; u8 pad0 : 1; u8 b1 : 1; u8 rest : 6; };
 namespace q1C7894 { extern "C" struct G1C7894 lbl_1_bss_BA58; }
-extern "C" int FileList_IsLoaded(void *);
 extern "C" void SuccessSettings_DestroyParts(void *);
 /* Lets go of the parts and files of the settings screen. */
 extern "C" void SuccessSettings_Release(void) {
@@ -1375,7 +1350,6 @@ void SuccessSettings_FadeShade(u8 *arg0) {
     Node_SetAlpha(arg0 + 0xa0, 0.6f * (*(s16 *)(arg0 + 0x1be) / 256.0f));
 }
 
-extern s32 Text_CountLetters(const u16 *);
 extern void Button_SetPicture(void *, s32, void *);
 void SuccessSettings_DrawHelp(u8 *);
 #pragma dont_inline on
@@ -1569,7 +1543,6 @@ void SuccessSettings_PlaceCursor(void *arg0_) {
 #pragma cplusplus on
 extern "C" u32 SuccessSettings_Select(u8 *, s32);
 extern "C" void SuccessSettings_MoveCursor(u8 *, s32);
-extern "C" void SuccessSettings_DrawValues(u8 *);
 class Gauge1C89A8 {
 public:
     virtual void vf08();
@@ -1836,9 +1809,6 @@ s32 SuccessSettings_RunVoice(u8 *arg0) {
     extern void VoiceMenu_OpenWithDefault(s32, s32, s32);
     extern s32 VoiceMenu_GetVoice(s32);
     extern void Player_SetVoiceKey(void *, s32);
-    extern void SuccessSettings_DrawValues(u8 *);
-    extern void FileList_Release(void *);
-    extern u8 VoiceMenu_IsOpen(void *);
     if (*(s32 *)(arg0 + 0x1A8) == 0) {
         FileList_Load((void *)scenes178A8);
         *(s32 *)(arg0 + 0x1A8) += 1;
@@ -1925,7 +1895,6 @@ void *SuccessTraining_Open(void *arg0) {
     return gSuccessTraining[0];
 }
 
-void* SuccessTraining_Get(void);
 extern void* gSuccessTraining[];
 /* Gives the training session, if there is one. */
 void* SuccessTraining_Get(void) { return gSuccessTraining[0]; }
@@ -1974,10 +1943,8 @@ void SuccessTraining_Update(void *arg0) {
 u32 SuccessTraining_Play(void *arg0) {
     void SuccessTraining_Start(u8 *);
     void SuccessTraining_StartScene(u8 *);
-    void *SuccessStage_GetScreenLayer(void *);
     void *TrainingCards_Open(void *, void *, void *);
     s32 TrainingCards_Get(void);
-    void *SuccessTalk_Get(void);
     u8 *p = (u8 *)arg0;
     if ((s8)p[0x40] == 0) {
         lbl_1_bss_BA58[0x138] |= 0x40;
@@ -2131,7 +2098,6 @@ s32 SuccessTraining_AddBonusPoints(void *, s32, s32, s32);
 s32 SuccessTraining_CalcAilmentLoss(void *, s32, s32, s32);
 void SuccessTraining_UpdateInjuryRate(s32);
 s32 SuccessTraining_RollInjury(void *);
-s32 Rand_Range(s32);
 }
 typedef struct { u8 level : 5; u8 f4 : 1; u8 f2 : 1; u8 f1 : 1; } B1C98EC;
 typedef struct { s8 b0, b1, b2, b3, b4, b5, b6, b7; } E1C98EC;
@@ -2504,7 +2470,6 @@ void SuccessTraining_UpdateInjuryRate(s32 arg0) {
 }
 /* Works out the chance of an injury from how tired the player is. */
 s32 SuccessTraining_CalcInjuryRate(s32 n) {
-    s8 Player_GetInjuryTrait(void *arg0);
     typedef struct { u8 a : 2, b : 1, c : 5; } B;
     s32 v;
     if (*(s16 *)(lbl_1_bss_BA58 + 0xE8) >= 90 || ((B *)&lbl_1_bss_BA58[0x2C2D])->b != 0) {
@@ -2656,7 +2621,6 @@ struct G1CAEFC {
     struct { u32 a : 6; u32 b : 3; u32 c : 3; u32 d : 20; } unk2C30;
 };
 namespace q1CAEFC { extern "C" struct G1CAEFC lbl_1_bss_BA58; }
-extern "C" s32 Rand_Range(s32);
 /* Decides whether training with an injury makes it better or worse. */
 extern "C" void SuccessTraining_RollRecovery(u8 *arg0) {
     s32 chance = 50;

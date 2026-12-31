@@ -6,6 +6,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "engine/math/vec.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/skip_message_window.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -191,7 +194,6 @@ public:
     f32 unk138;
 };
 #pragma cplusplus reset
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -886,10 +888,6 @@ extern "C" s32 WindowBox_StepClosing(Box_10A198 *self) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
-extern void WindowBox_SetInnerHeight(void);
-extern void WindowBox_SetInnerWidth(void);
-extern void WindowBox_SetInnerSize(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 extern void Picture_GetLocalRect(void);

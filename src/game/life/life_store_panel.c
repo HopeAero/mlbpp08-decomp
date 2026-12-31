@@ -9,6 +9,17 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/talk_log.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -47,8 +58,6 @@ public:
 extern void TalkPanel_UpdateOpen(void *);
 extern void InsertPanel_SetStepDone(void *, s32);
 extern void InsertPanel_SetNeedsAccept(void *, int);
-extern void *SeasonMessage_GetQueue(void);
-extern void InsertPanel_Update(void);
 extern s32 LifeText_GetName(s32, s32);
 extern void LifeItemEntry_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -56,7 +65,6 @@ extern void LifeStorePanel_ShowCells(void *);
 extern void LifeStorePanel_ShowName(void *);
 extern void *ListCursor_GetLastVisibleRow(void *);
 extern void ScrollBar_SetPosition(void *, void *, s32);
-extern s32 ListCursor_GetFirstRow(void *);
 
 extern void TalkPanel_Destroy(void *, int);
 extern void *TalkPanel_GetContent(void *);
@@ -104,7 +112,6 @@ extern void ListCursor_Create(void *);
 #pragma dont_inline reset
 
 extern void *TalkLog_Get(void);
-extern s32 TalkLog_IsVisible(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
@@ -282,7 +289,6 @@ extern "C" void *LabelHolder_Destroy(VObjDel44E4D4 **arg0, int arg1);
 #pragma opt_common_subs off
 extern "C" {
 void CursorFrameHolder_Destroy(void *, int);
-void ComposedPictureHolder_Destroy(void *, int);
 void YesNoWindowHolder_Destroy();
 s32 EventPanel_Destroy(s32 arg0, int arg1);
 void *LifeStoreItemList_Destroy(void *arg0, int arg1);
@@ -518,16 +524,16 @@ struct B461614 { f32 a, b, c, d; };
 struct A461614 { u8 pad[0x510]; u8 a510[3][4]; u8 pad51c[0x628 - 0x51C]; u8 a628[21][4]; };
 extern "C" {
 void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void Panel_SetPalette(void *, s32);
-void ComposedPictureHolder_Set(void *, void *); void *ComposedPictureHolder_Get(void *); void *NumberText_Create(void *, s32, s32);
+ void *ComposedPictureHolder_Get(void *); 
 void NumberTextHolder_Set(void *, void *); void *NumberTextHolder_Access(void *); void NumberText_SetAlign(void *, s32); void NumberText_SetSymbol(void *, s32);
 void *Life_GetHouse(void); s32 LifeHouse_GetStorageSize(void *); void NumberText_SetValue(void *, s32, s32, s32); s32 Life_CountHomeItems(void);
 void *Label_Add(void *, s32, u16); u16 *Life_GetHomeItem(s32); void fn_1_71920(void *, void *); void Math_ClearRect(void *);
  void Pane_SetRect(void *, void *); 
 void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, s32); void ListCursor_SetColumns(void *, s32); void ListCursor_SetVisibleColumns(void *, s32);
-void ListCursor_SetVisibleRows(void *, s32); void ListCursor_SetScrollByLine(void *, s32); s32 ListCursor_GetVisibleRows(void *); void *ListCursor_CountRows(void *, s32);
+void ListCursor_SetVisibleRows(void *, s32);   void *ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); void ScrollBar_SetPos(void *, f32, f32);
-void *CursorFrame_New(void *, s32); void CursorFrameHolder_Set(void *, void *); void CursorFrame_SetSize(void *, f32, f32);
-void *YesNoWindow_Add(void *, s32, s32, s32, s32); void YesNoWindowHolder_Set(void *, void *);  void fn_1_4C488(void *, s32);
+ void CursorFrameHolder_Set(void *, void *); void CursorFrame_SetSize(void *, f32, f32);
+void *YesNoWindow_Add(void *, s32, s32, s32, s32); void YesNoWindowHolder_Set(void *, void *);  
 extern const s32 lbl_1_rodata_14CE8;
 }
 #define V(o) ((O461614 *)(o))
@@ -1062,19 +1068,12 @@ extern "C" void LifeItemIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void ComposedPictureHolder_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" {
 u8 (LifeSeason_GetTeamMood)(void *arg0);
   void *TalkPanel_GetContent(void *);
 #pragma fp_contract off
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
 extern void TalkPanel_StepEnter(void);
 extern void TalkPanel_StepLeave(void);
 extern void TalkPanel_StartEnter(void);

@@ -5,6 +5,11 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/ui/number_text.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -19,8 +24,6 @@
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void *FileData_LoadTexture(s32, u32);
-extern void *FileData_LoadPalette(s32, u32);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
 #pragma cplusplus on
 struct VObjB8094Cls {
@@ -31,7 +34,6 @@ struct VObjB8094Cls {
 #pragma cplusplus reset
 extern s32 Match_IsHomeRunMode(void);
 extern s32 Match_IsPracticeMode(void);
-void Surf_SetQuadUv(void*, s32, s16, s16, s16, s16);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -88,10 +90,6 @@ extern void *lbl_1_data_9430[];
 
 #pragma cplusplus on
 /* follows the pitch the player has chosen: big icon, flash and level */
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void *FileData_LoadPalette(s32, u32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -168,7 +166,6 @@ typedef struct {
     u8 underlined;          /* 0x130 */
     u16 width;              /* 0x132 */
 } NameLabel_8930C;
-extern void *Text_GetLanguage(void);
 extern s8 *fn_1_295A28(u8);
 extern void Surf_SetQuadCount(void *, s32);
 extern void Surf_SetQuadX(void *, s32, s32, s16);
@@ -189,7 +186,6 @@ static inline void moveTo_8930C(NameLabel_8930C *self, f32 x, f32 y) {
 #pragma opt_lifetimes off
 extern void *PitchCount_Destroy(void *arg0, int arg1);
 extern void PitchCount_UpdatePlace(u8 *arg0);
-extern void UpdateTask_End_4B1C(void);
 
 /* chooses the name to show and builds one quad per letter */
 void PitchName_Refresh(NameLabel_8930C *self) {
@@ -406,7 +402,6 @@ extern "C" void PitchCount_Show(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 extern void Math_SetFourOnes(f32 *arg0);
 extern s32 SuccessMatch_IsSpecialNow(void);
-extern void *NumberText_Create(void *, s32, s32);
 extern void Color_SetFromInts(f32 *, s32, s32, s32, s32);
 extern void Node_SetColor(void *, void *);
 typedef struct S89B80 {
@@ -423,7 +418,6 @@ typedef struct S89B80 {
 /* Creates the pictures and the three numbers of the panel of the pitches thrown. */
 void PitchCount_Build(void * self_, void * arg1_) {
     void NumberText_SetAlign(void *, s32);
-    void *Text_GetLanguage(void);
     S89B80 * self = (S89B80 *)self_;
     s32 arg1 = (s32)arg1_;
     f32 c[4] __attribute__((aligned(16)));
@@ -481,8 +475,6 @@ void Math_SetFourOnes(f32 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *FileData_LoadTexture(s32, u32);
-extern "C" void *FileData_LoadPalette(s32, u32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 #pragma cplusplus reset
 

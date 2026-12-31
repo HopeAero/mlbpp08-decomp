@@ -9,6 +9,15 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/match_load.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_table.h"
+#include "game/save/team_move_menu.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -41,7 +50,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri2E4E38;
 extern void *Screen_GetLayer(void *, s32);
-extern void TeamMoveMenu_ShowCursors(void *);
 #pragma cplusplus on
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
@@ -130,7 +138,6 @@ extern u32 lbl_1_bss_11EF8[2];
 extern u32 lbl_1_bss_11EC8[3];
 extern u32 lbl_1_bss_11F1C[];
 extern void *gEditSession[];
-extern void Player_ClearAbilities(void *);
 extern s32 Team_GetByListPlace(s32);
 extern void *memset(void *, int, unsigned long);
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
@@ -187,8 +194,6 @@ static inline s32 Ovl1E8Ok(void) {
     return 0;
 }
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 extern int Screen_SetState();
 #pragma cplusplus on
@@ -196,9 +201,6 @@ extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
 
 
-extern "C" void fn_1_E5030(void *, s32, s32);
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
 static inline s32 PageDigits(s32 x) {
     s32 digits = 1;
     digits += (x / 10 >= 1);
@@ -248,7 +250,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, u32, u32);
-extern void MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -257,10 +258,7 @@ extern void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-void MenuScreen_Init(void);
-void fn_1_E4D1C(void);
 
-extern void MenuScreen_Build(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -286,7 +284,6 @@ struct V2E2480 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus reset
@@ -458,7 +455,6 @@ extern void *lbl_1_data_7413C[];
 typedef struct { s32 v[3]; } T_2EB5EC;
 extern void ListCursor_Create(void *);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
-extern void MenuScreen_Create(void *);
 
 int DisplayStyleMenu_Create(void *arg0, u8 arg1) {
     u8 *self = arg0;
@@ -585,9 +581,6 @@ void DisplayStyleMenu_LoadFiles(void *arg0) {
 }
 
 extern void DisplayStyleMenu_BuildParts(void *);
-extern void ButtonIcon_SetBlinking(void *, s32);
-extern void ButtonIcon_SetGrey(void *);
-extern void ButtonIcon_SetFrame(void *, s32);
 extern void DisplayStyle_Reset(void);
 void DisplayStyleMenu_Build(u8 *arg0)
 {
@@ -610,9 +603,7 @@ void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_DidWrap(void *);
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void HelpBox_SetText(void *, void *);
-void *DisplayStyleMenu_GetHelpText(s32);
 }
 struct Slide_2EBA70 { u8 b[0xE0]; };
 struct Label_2EBA70 { u8 b[0x100]; };
@@ -1291,28 +1282,11 @@ void* EditSession_Get(void);
 /* Gives the data of the player being edited, shared by all the screens of the editor. */
 void* EditSession_Get(void) { return gEditSession[0]; }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1327,11 +1301,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_7413C[55] = {
     0, 0, (void *)DisplayStyleMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)DisplayStyleMenu_LoadFiles,

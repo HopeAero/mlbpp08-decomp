@@ -6,17 +6,36 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/league/league_team_menus.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/awards.h"
+#include "game/season/contract.h"
+#include "game/season/day_simulator.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/shared_screens.h"
+#include "game/season/menu/skip_days_menu.h"
+#include "game/season/performance_score.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/season_dates.h"
+#include "game/season/ui/day_games.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_item.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/rotation_badge.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
-s32 AwardScore_CalcRookie(void *arg0, void *arg1);
 extern void Screen_AddTitle(void *, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern void *StandingsTable_New(void *, void *);
-s32 Season_GetUserDivision(void);
-s32 Season_GetUserLeague(void);
 /* Draft class generation (Draft_CreateProspects): what PlayerGenerator_CreatePlayer makes a prospect from. */
 typedef struct DraftGen {
     int a;
@@ -123,10 +142,6 @@ extern void *Screen_GetLayer(void *, int);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
 extern s32 Player_GetTeam(s32);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
-extern void *SeasonScreen_FinishWithSound(void *, int, u32);
 extern void *fn_1_E4D1C(void *);
 extern void fn_1_E4D14(void *, int);
 extern void fn_1_16070(void *, int);
@@ -211,11 +226,6 @@ public:
 typedef struct { s32 a, b, c; } Unk5DD540_vec;
 extern void SkipMessageWindow_SetText(s32, s32);
 extern void Window_StartOpening(s32);
-extern s32 *IntListIter_Get(void **);
-extern int IntList_PopBack(void *);
-extern int IntList_IsEmpty(void *);
-extern void IntList_Last(void *, void *);
-extern s32 fn_1_20F14(void *);
 #pragma cplusplus on
 class Obj5DDF38 {
 public:
@@ -231,7 +241,6 @@ public:
 extern s32 Season_CountTeams(void);
 extern s32 *Draft_GetOrder(void);
 extern void Task_Start(void *, s32, s32);
-extern void *RosterPlan_GetShared(void);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
 extern void RosterPlan_DestroyShared(void);
 #pragma dont_inline on
@@ -256,7 +265,6 @@ extern u16 Contract_GetPastServiceTime(void *);
 /* Pitcher raise percent: sum of the season stat grades, adjusted by
    Contract_CalcTeamRate (mirrored around 100 when the sum is negative), then
    Contract_ScaleByAtBats, bonuses, and the cap curve with rating range +-400. */
-extern s8 Contract_GradeAtBats(void *);
 
 #pragma dont_inline on
 
@@ -338,7 +346,6 @@ struct Obj5C9D58 {
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-extern void *Node_AddChild();
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -355,7 +362,6 @@ extern void *Node_AddChild();
 
 #pragma dont_inline reset
 
-void NumberMap_Destroy(void *, int);
 
 #pragma scheduling off
 
@@ -377,7 +383,6 @@ static inline void refresh5CACD0(void *self) { ((VObj5D1604 *)self)->vf10(); }
 static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter_Get())->vf10(team); }
 #pragma cplusplus reset
 /* The list helpers are only declared, not defined, ahead of this function. */
-extern void FreeAgentMarket_PlanTeamOffers(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -386,7 +391,6 @@ extern void FreeAgentMarket_PlanTeamOffers(void *);
 
 #pragma dont_inline reset
 
-extern int PlayerTable_IsFielder(void *);
 
 #pragma dont_inline on
 
@@ -412,7 +416,6 @@ extern s32 **Season_GetTeamList();
 #pragma use_lmw_stmw reset
 
 extern void *RosterPlan_GetTeam(void);
-extern void *fn_1_5CB9D8(u8 *);
 extern void *fn_1_5CB9E0(Obj5CB9E0 *, Obj5CB9E0 *);
 #pragma use_lmw_stmw on
 
@@ -442,7 +445,6 @@ extern "C" void* RosterPlan_GetTeam(void) ;
 
 #pragma use_lmw_stmw reset
 
-void NumberMap_Create(void *);
 
 #pragma dont_inline on
 
@@ -509,8 +511,6 @@ s32 Season_GetYearIndex(void);
    three groups by the percentages at lbl_1_rodata_3D338, drop one random
    player from 1..3 of the groups, and give the rest the requested salary
    and a CPU contract length (Contract_PickYears). */
-extern u32 ShortBag_GetCount(void *);
-extern void ShortBag_Add(void *, void *);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -521,7 +521,6 @@ extern void ShortBag_Add(void *, void *);
    who become free agents are kept on a list unless the team would fall below
    1 pitcher / 9 position players (ContractRenewal_CanLosePlayer); when the mode says the team
    re-signs him, the salary is applied and the CPU length from Contract_PickYears. */
-extern void ShortBag_Add(void *, void *);
 extern void *PlayerFilter_Get(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -741,7 +740,6 @@ extern "C" u32 Season_GetToday(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 Season_IsRuleDay(s32, s32, u32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -796,7 +794,6 @@ u32 Season_GetToday(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Season_IsRuleDay(s32, s32, u32);
 
 #pragma use_lmw_stmw on
 
@@ -849,8 +846,6 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline reset
 
-extern void *SeasonScreen_Create(void *);
-extern void SeasonScreen_Destroy(void *, int);
 
 #pragma dont_inline on
 
@@ -907,7 +902,6 @@ extern "C" {
 #pragma dont_inline reset
 
 extern void SeasonScreen_Refresh(void *);
-extern void SeasonScreen_UpdateSceneAudio(void *);
 extern s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus on
@@ -920,7 +914,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void SeasonScreen_UpdateSceneAudio(void *);
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsAcceptPressed(s32);
 class Obj5DBED8 {
@@ -934,14 +927,9 @@ extern void *fn_1_14330(void *);
 extern void DayGames_ShowStopMark(void *, s32);
 extern void *StandingsTable_GetList(void *);
 extern void *StandingsTable_GetHeading(void *);
-extern void SeasonScreen_AddListTransition(void *, void *, s32);
-extern void *Screen_GetTransitions(void *);
-extern void SlideGroup_Add(void *, void *);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
 void SeasonScreen_RequestCommonFiles(void *);
 
-void SeasonScreen_FinishPictureBuild(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -956,7 +944,6 @@ extern void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-void *IntList_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -984,9 +971,7 @@ s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline reset
 
-void *IntList_InitBlock(void *);
 
-int IntList_Clear(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1013,7 +998,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *SkipMessageWindow_New(void *, void *, s32, void *);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void Vec_Divide(f32 *, void *, f32);
 extern "C" void DayAdvance_FlushMessages();
@@ -1049,8 +1033,6 @@ extern s32 fn_1_62FAF8(s32);
 
 void *Season_GetChangeFlags(void);
 s32 DayEvents_HasAnyUser(void *);
-void DayEvents_Clear(void *);
-u8 DayEvents_ListUserMessages(void *, u8 *, void *);
 
 #pragma cplusplus on
 extern "C" s32 SkipTarget_IsPassed(void *);
@@ -1288,8 +1270,6 @@ void SkipDaysMenu_StepBegin(void *arg0) {
     *(Unk5DD540_vec *)((char *)arg0 + 0x2B98) = state151B8C;
 }
 
-extern s32 DayGames_IsFromDivision(void *, s32, s32);
-extern s32 DayGames_IsSimulationIdle(void *);
 void SkipDaysMenu_FillStandings(void *);
 void SkipDaysMenu_StepWaitBegin(void *arg0) {
     if (fn_1_62FAF8(*(s32 *)((u8 *)arg0 + 0x2BA8)) == 0) {
@@ -1321,8 +1301,6 @@ extern "C" void DayGames_SetAdvance(void *);
 extern "C" s32 DayAdvance_IsActive(void *);
 extern "C" s32 DayEvents_HasAnyUser(void *);
 extern "C" void *Season_GetChangeFlags(void);
-extern "C" void DayEvents_Clear(void *);
-extern "C" u8 DayEvents_ListUserMessages(void *, u8 *, void *);
 extern "C" void SkipDaysMenu_StepWaitDayAdvance(void *arg0) {
     u8 flag;
     fn_1_6048F0(*(void **)((u8 *)arg0 + 0x2BA4));
@@ -1342,8 +1320,6 @@ extern "C" void SkipDaysMenu_StepWaitDayAdvance(void *arg0) {
 }
 
 #pragma cplusplus reset
-void IntList_Empty(void *);
-void IntList_Add(void *, s32 *);
 /* One line of the message queue: the flag of the state, the message, and whether its count is zero or not one. */
 typedef struct E5DFCFC { s32 id; s32 kind; u8 none; u8 notOne; } E5DFCFC;
 u8 DayEvents_ListUserMessages(void *a0, u8 *flag, void *p) {
@@ -1482,7 +1458,6 @@ s32 SkipTarget_IsPassed(void *);
 s32 fn_1_62DA9C(void *);
 }
 
-extern "C" void SeasonOptions_IsDraftOn(void);
 Unk5DD540_vec lbl_1_data_151C10 = { 0, -1, (s32)SkipDaysMenu_StepFinish };
 Unk5DD540_vec lbl_1_data_151C1C = { 0, -1, (s32)SkipDaysMenu_StepFinish };
 Unk5DD540_vec lbl_1_data_151C28 = { 0, -1, (s32)SkipDaysMenu_StepFinish };
@@ -1677,7 +1652,6 @@ void *Draft_New(void *arg0) {
 extern void *Draft_CreateBoard(void *);
 extern void PlayerGenerator_New(void *, int);
 extern void RosterPlan_CreateShared(void);
-void* Draft_Get(void);
 void* Draft_Get(void) { return gDraft[0]; }
 
 #pragma cplusplus on
@@ -1699,7 +1673,6 @@ void Draft_Kill(void) {
     }
 }
 
-u8 *Draft_GetProspect(u8 *arg0, s32 arg1);
 
 void Draft_Prepare(void *arg0) {
     *(void **)((u8 *)arg0 + 0x35FC) = Draft_CreateBoard(arg0);
@@ -1707,7 +1680,6 @@ void Draft_Prepare(void *arg0) {
     RosterPlan_CreateShared();
 }
 
-extern void Draft_CreateProspects(void *, s32);
 extern void Draft_SplitProspects(void *);
 extern void *PlayerGenerator_Get(void);
 extern s32 PlayerGenerator_IsReady(void *);
@@ -1740,11 +1712,6 @@ void Draft_Start(void *arg0) {
 }
 
 extern void *lbl_1_data_151EB4[];
-extern void Draft_ResetPickInRound(u8 *);
-extern s32 Draft_NextRound(u8 *);
-extern s32 Draft_IsOver(void *);
-extern s32 Draft_PickForTeam(u8 *, s32);
-extern s32 Draft_CommitPick(u8 *, u16, s32);
 #pragma optimize_for_size off
 /* Runs the whole draft without showing it: every team picks in turn until it is over. */
 void Draft_RunAutomatic(u8 *arg0) {
@@ -1800,9 +1767,6 @@ void Draft_SplitProspects(void *arg0) {
     NumberMap_Destroy(a, -1);
 }
 #pragma cplusplus on
-extern "C" void Draft_RemoveProspect(u8 *arg0, s16 arg1);
-extern "C" s32 RosterPlan_GetPitcherCount(void *arg0);
-extern "C" void *RosterPlan_GetFielderCount(void *arg0);
 extern "C" s32 Draft_PickTopByKey(void *arg0, VObj5E0E98 *arg1, s32 arg2);
 extern "C" s32 fn_1_5E0F18(void *arg0, s32 arg1);
 #pragma opt_lifetimes off
@@ -1860,7 +1824,6 @@ extern "C" s32 Draft_PickForTeam(u8 *self, s32 unused) {
 
 #pragma opt_lifetimes reset
 
-extern void Draft_ClearBoard(void *);
 extern void *lbl_1_data_151EE8[];
 void *RosterPlan_GetFielderCount(void *arg0) {
     return *(void **)((u8 *)arg0 + 0x8C);
@@ -1890,7 +1853,6 @@ extern "C" s32 Draft_PickTopByKey(void *arg0, VObj5E0E98 *arg1, s32 arg2) {
 }
 
 extern "C" void *RosterPlan_GetTeam(void);
-extern "C" f32 Team_CalcGamesBehind(void *);
 extern "C" s32 TeamRanking_IsNearTop(void *, s32, void *, s32);
 extern "C" s32 TeamRanking_IsAboveAverage(void *, s32, void *);
 #pragma dont_inline on
@@ -1960,28 +1922,14 @@ extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1992,13 +1940,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_151C68[78] = {
     0, 0, (void *)SkipDaysMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)SkipDaysMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)SkipDaysMenu_RequestFiles,

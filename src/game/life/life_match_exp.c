@@ -3,6 +3,10 @@
 #include "engine/memory.h"
 #include "pair.h"
 #include "game/match/match_setup.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_club_icons.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_player.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -28,7 +32,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -63,10 +66,6 @@ struct fn_1_49E8A0_child {
     virtual void vf08(s32 arg);
 };
 #pragma cplusplus reset
-extern s32 Random_GetBelow();
-extern s32 LifeSeason_GetStartKind(void);
-void *Life_GetPlayerRecord(void);
-u8 Life_GetPlayerAge(void);
 
 #pragma use_lmw_stmw on
 
@@ -231,7 +230,6 @@ static inline void Del49D4FC(fn_1_49E8A0_child **p) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern s32 Life_IsPitcher(void);
 extern void LifeMatchExp_AddPitching(void *);
 extern void LifeMatchExp_AddBatting(void *);
 
@@ -355,19 +353,13 @@ typedef struct Points_49F048 {
     s16 zone[9];        /* 0x90, the nine zones of the plate */
 } Points_49F048;
 extern "C" {
-extern s32 Life_IsPlayerInMajors(void);
 extern s32 LifeGrowth_GetPhase(u8, s32);
-extern s32 LifeSeason_IsSkipping(void);
-extern u8 *Life_GetDayPitching(void);
-extern u8 *Life_GetDayBatting(void);
-extern u8 *Life_GetDayStats(void);
 extern s32 Life_GetGrowthType(void);
 extern s32 Life_GetBatterType(void);
 extern s32 Life_GetPitcherType(void);
 extern void *Life_GetDayExp(void);
 extern void Life_AddEnergy(s8);
 extern s32 Ability_GetLetter(s32, u32);
-extern s32 LifeMatchExp_IsInfieldPlay(u32);
 }
 
 static inline void AddPitch_49F048(Points_49F048 *total, u8 kind, s16 points) { total->pitch[kind] += points; }
@@ -794,7 +786,6 @@ static inline s32 IsRight_49FFA4(u8 play) {
     if (play == 2 || play == 3 || play == 8 || play == 11 || play == 12 || play == 17 || play == 20 || play == 21 || play == 26 || play == 29) return 1;
     return 0;
 }
-extern "C" s32 Life_HasTrait(s32);
 
 /* growth points of a batter after a match */
 #pragma function_align 4

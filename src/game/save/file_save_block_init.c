@@ -1,6 +1,8 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/save/file_save_block.h"
+#include "game/save/save_block.h"
 #pragma cplusplus on
 extern "C" const char *lbl_1_data_6BEC = "PAWAMAJOR3";
 static const char *s1_6BF0 = "pawameja3";
@@ -25,20 +27,11 @@ extern "C" void fn_1_63E10(void) {
 #pragma cplusplus reset
 
 extern void SaveBlock_IsPartEmpty(void);
-extern void fn_1_5FEFC(void);
-extern void SaveBlock_GetData(void);
-extern void FileSaveBlock_Destroy(void);
 extern void FileSaveBlock_Init(void);
 extern void FileSaveBlock_Prepare(void);
-extern void fn_1_63790(void);
 extern void FileSaveBlock_IsHeaderGood(void);
-extern void FileSaveBlock_GetFileLayout(void);
-extern void FileSaveBlock_FillHeader(void);
 extern void FileSaveBlock_UseOwnLayout(void);
-extern void FileSaveBlock_ClearRequest(void);
 extern void FileSaveBlock_Reset(void);
-extern void FileSaveBlock_GetHeader(void);
-extern void FileSaveBlock_GetLayout(void);
 void *lbl_1_data_6C40[26] = {
     0, 0, (void *)FileSaveBlock_Destroy, (void *)FileSaveBlock_Init, (void *)FileSaveBlock_Prepare, (void *)fn_1_5FEFC, (void *)FileSaveBlock_GetLayout, 0,
     (void *)SaveBlock_GetData, (void *)SaveBlock_IsPartEmpty, (void *)fn_1_63790, (void *)FileSaveBlock_IsHeaderGood, (void *)FileSaveBlock_GetHeader,

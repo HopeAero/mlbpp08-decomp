@@ -8,11 +8,17 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_pitching_menu.h"
+#include "game/profile/profile_table.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 void ProfileMemorialMenu_UpdateScroll(void *);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
 struct V52373C { virtual void vf08(int); };
 #pragma cplusplus reset
@@ -38,11 +44,7 @@ struct V518CCC {
 };
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, u32, s32, s32);
-void MenuScreen_Init(void *);
-void fn_1_E4D1C(void *);
 void MenuScreen_Refresh(void *);
-void MenuScreen_Create(void *);
-extern void *ProfileTable_GetSelectedRecord(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
@@ -50,10 +52,7 @@ extern void *lbl_1_data_1445B0[];
 
 /* packs the page needs (0 ends the list) */
 const u32 packs518C28[2] = { 0xD03, 0 };
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 void *ProfileMemorialMenu_Create(void *);
-void *ProfilePitchingMenu_Create(void *);
 s16 *Layout_GetPlace(s32, void *);
 void *ProfileMemorialMenu_New(void *arg0) {
     void *p = Memory_NewInHeap(0x4380, 1);
@@ -150,11 +149,7 @@ void ProfileMemorialMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void MenuScreen_Build(void *);
 void ProfileMemorialMenu_Build(void *arg0) {
-    s32 fn_1_DA32C(void *);
-    void Scene_ShowBackground(void *);
-    extern void MenuScreen_Build(void *);
     void ProfileMemorialMenu_BuildParts(void *);
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
@@ -203,17 +198,10 @@ struct ScrollList {
     u8 up;
 };
 #pragma cplusplus on
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
-extern "C" void ScrollBar_SetPageRows(void *, s32);
-extern "C" void ScrollBar_SetCount(void *, s32);
 extern "C" void ScrollBar_Show(void *, s32);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void ProfileMemorialMenu_BuildRows(void *);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
-extern "C" void fn_1_E5030(void *, s32, s32);
 class O518DB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 typedef struct P518DB4 { s32 id; s32 group; } P518DB4;
 const P518DB4 lbl_1_rodata_36000 = {0x400C27F0, 0xD03};
@@ -276,7 +264,6 @@ typedef struct Page518FF0 {
 } Page518FF0;
 extern "C" void Math_ClearRect(void *);
 extern "C" u16 *ProfileRecord_GetSummaryStats(void *);
-extern "C" void *ProfileTable_GetSelectedRecord(void);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -421,7 +408,6 @@ extern "C" void ProfileMemorialMenu_BuildRows(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 #define LINE_STEPS 11
 /* Moves the list one step, shows only the lines that are in sight and updates the number. */
 extern "C" void ProfileMemorialMenu_UpdateScroll(void *self) {
@@ -485,29 +471,12 @@ void *ProfilePitchingMenu_New(void *arg0) {
     return p;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -524,12 +493,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_1445B0[56] = {
     0, 0, (void *)ProfileMemorialMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)ProfileMemorialMenu_RequestFiles,

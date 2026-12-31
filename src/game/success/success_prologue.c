@@ -6,6 +6,15 @@
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/2d/quad.h"
+#include "engine/system/sound.h"
+#include "game/edit/looks_editor.h"
+#include "game/success/success_event.h"
+#include "game/success/success_item.h"
+#include "game/success/success_love_page.h"
+#include "game/success/success_prologue.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
 
 extern int Input_IsCancelPressed(int);
 #pragma cplusplus on
@@ -20,11 +29,9 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
-extern void *Picture_AddEmpty(void *);
 extern u8 lbl_1_data_5A210[8];
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void* gSuccessAssessmentPage[];
-extern void Sound_Post(int);
 extern void Fade_SetFrames(int);
 extern void Pane_Create(void *);
 
@@ -32,7 +39,6 @@ extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern int Picture_AddFromImage(int, int, int);
 
-extern void SuccessBlinkWindow_Create(void *);
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 
@@ -68,11 +74,8 @@ extern void Quad_SetRect(void *, void *);
 extern f32 *Color_SetAlpha(f32 *, f32);
 extern f32 *Color_Copy(f32 *, f32 *);
 extern f32 *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
-extern u8 Player_GetSkinColor(void *);
 extern u8 lbl_1_bss_BA58[];
 extern void Fade_StartTo(f32);
-extern int FileList_IsLoaded(void *);
-extern void Quad_Destroy(void *, s32);
 extern f32 Fade_GetOpacity(void);
 
 #pragma cplusplus on
@@ -170,12 +173,9 @@ extern void Fade_StartUncover(void);
 
 #pragma dont_inline on
 
-extern void SuccessBlinkWindow_Destroy(void*, int);
 
 extern s32 SuccessDataMenu_Get(void);
 extern s32 SuccessDataMenu_IsEntryDone(void);
-extern u32 SuccessAssessmentPage_Slide(void*, int);
-extern void SuccessAssessmentPage_Build(void *);
 #pragma cplusplus on
 class V1FA7A0 {
 public:
@@ -248,13 +248,11 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
-u8 SuccessEvent_IsFlagSet(s32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void FileList_Release(void *);
 
 #pragma dont_inline on
 
@@ -346,8 +344,6 @@ extern void *lbl_1_data_5A328[];
 extern void* gSuccessPrologue[];
 
 extern void *lbl_1_data_5A30C[];
-extern void SuccessPrologue_ResetFadeIn(void *);
-extern void SuccessPrologue_ResetFadeOut(void *);
 
 /* Sets the fade in back to its start. */
 void SuccessPrologue_ResetFadeIn(void *arg0) {
@@ -429,10 +425,8 @@ void SuccessPrologue_SetState(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1A0) = arg1;
 }
 
-extern void FileList_Load(void*);
 /* Asks for the files of the opening scene. */
 s32 SuccessPrologue_LoadFiles(void *arg0) {
-    extern void FileList_Load(void *);
     extern u8 lbl_1_data_5A210[8];
     FileList_Load(lbl_1_data_5A210);
     return 1;
@@ -686,7 +680,6 @@ void SuccessPrologue_Release(void *arg0) {
     gSuccessPrologue[0] = 0;
 }
 #pragma cplusplus on
-extern "C" s32 Screen_GetHalfHeight(void);
 extern "C" void *SuccessPrologue_CreateButton(void *arg0, void *arg1, void *arg2, void *arg3);
 extern "C" void SuccessPrologue_AddPicture(void *arg0, s32 arg1, s32 arg2, void *arg3);
 extern "C" void Layout_LoadPoint(f32 *, void *, void *);
@@ -993,7 +986,6 @@ void* SuccessAssessmentPage_Get(void);
 void* SuccessAssessmentPage_Get(void) { return gSuccessAssessmentPage[0]; }
 
 #pragma cplusplus on
-extern "C" u8 SuccessEvent_IsFlagSet(s32);
 extern "C" void SuccessAssessmentPage_Init(u8 *);
 extern "C" void *lbl_1_data_5A328[];
 /* Prepares the assessment page. */
@@ -1068,7 +1060,6 @@ s32 SuccessAssessmentPage_StartEntry(void *arg0) {
     return 1;
 }
 
-extern u32 SuccessAssessmentPage_Slide(void*, int);
 /* Waits until the assessment page has finished sliding in. */
 int SuccessAssessmentPage_WaitEntry(void* arg0) {
     return SuccessAssessmentPage_Slide(arg0, 0) == 0;
@@ -1086,7 +1077,6 @@ struct VObj_213DB8 {
     virtual void v7();
     virtual void vf28();
 };
-extern "C" u32 SuccessAssessmentPage_Slide(void*, int);
 /* Waits on the assessment page until it is told to close. */
 extern "C" s32 SuccessAssessmentPage_UpdateUse(u8 *arg0) {
     if (arg0[0x122] != 0) {
@@ -1098,7 +1088,6 @@ extern "C" s32 SuccessAssessmentPage_UpdateUse(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern u32 SuccessAssessmentPage_Slide(void*, int);
 /* Waits until the assessment page has finished sliding out. */
 int SuccessAssessmentPage_WaitExit(void* arg0) {
     return SuccessAssessmentPage_Slide(arg0, 0) == 0;
@@ -1190,20 +1179,8 @@ extern "C" void SuccessAssessmentPage_DestroyParts(char *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void SuccessBlinkWindow_BlinkCursor(void);
-extern "C" void SuccessBlinkWindow_CreateCursor(void);
-extern "C" void SuccessBlinkWindow_DestroyCursor(void);
 extern "C" void SuccessBlinkWindow_InitBlinks(void);
-extern "C" void SuccessBlinkWindow_IsBlinkOn(void);
-extern "C" void SuccessBlinkWindow_SetBlinkGroup(void);
-extern "C" void SuccessBlinkWindow_SetBlinkOn(void);
-extern "C" void SuccessBlinkWindow_SetState(void);
-extern "C" void SuccessBlinkWindow_StartBlink(void);
-extern "C" void SuccessBlinkWindow_StartSlide(void);
 extern "C" void SuccessBlinkWindow_StopBlink(void);
-extern "C" void SuccessBlinkWindow_UpdateBlinks(void);
-extern "C" void SuccessBlinkWindow_UpdateSlides(void);
-extern "C" void fn_1_1EF9B0(void);
 void * lbl_1_data_5A30C[7] = {
     0, 0, (void *)SuccessPrologue_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_212458, (void *)SuccessPrologue_Update,
     (void *)SuccessPrologue_Release

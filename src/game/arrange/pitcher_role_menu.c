@@ -5,11 +5,23 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/message_window.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 extern void Traits_Destroy(void *, s32);
-extern void Slide_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, int);
-extern void MenuScreen_Destroy(void *, int);
 #pragma cplusplus on
 class VObj2373C {
 public:
@@ -44,12 +56,8 @@ typedef struct Obj22B1C {
     s32 active;
     s32 selected;
 } Obj22B1C;
-extern void MenuScreen_Create(void *);
-extern void ListCursor_Create(void *);
 extern s32 lbl_1_data_29E8[];
-extern void* Arrange_GetEditedSlot(void);
 extern s32 PlayerNumberList_GetByte(void *arg0, s32 arg1);
-extern void MenuScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 extern void fn_1_10C98(void *, s32);
 #pragma cplusplus on
@@ -105,7 +113,6 @@ struct VObj08 {
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-extern void *ListCursor_GetIndex(void *);
 #pragma cplusplus on
 class VObj130 {
 public:
@@ -131,12 +138,8 @@ public:
     virtual void v130(int);
 };
 #pragma cplusplus reset
-extern void MenuScreen_Build(void *);
-extern void fn_1_E4D1C(void *);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_SetState(void *, s32);
 extern void *Screen_GetLayer(void *, s32);
-extern void *CursorFrame_New(void *, s32);
 extern void NumberList_FreeLink(void*);
 void NumberList_ClearLinks(void *);
 void NumberList_InitPlace(int *, int);
@@ -144,15 +147,12 @@ extern void *lbl_1_data_29D0[];
 void *NumberList_CreateEnd(void *);
 void NumberList_InitLink(void *);
 extern void *lbl_1_data_29C0[];
-extern void *Arrange_GetHelpText(u32);
 void *NumberList_Create(void *);
 extern void BenchList_Create(void *);
-extern void *KeptOrder_Clear(void *);
 extern void *PitcherRoleMenu_Create(void *);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -162,7 +162,6 @@ public:
     virtual void *vf14();
 };
 #pragma cplusplus reset
-extern void *Screen_CreatePanel(void *, s32);
 /* Starts with no kept batting order. */
 void *KeptOrder_Create(u8 *arg0) {
     BenchList_Create(arg0 + 0x1D);
@@ -196,8 +195,6 @@ void * PitcherRoleMenu_Create(void * self_) {
     void Picture_ClearDescription(s32 *arg0);
     void Math_ClearRect(f32 *arg0);
     void *NumberList_Destroy(void *arg0, int arg1);
-    s32 Player_ClearAbilities();
-    s32 Slide_Create();
     u8 * self = (u8 *)self_;
     S1F910 *o = (S1F910 *)self;
     s32 i;
@@ -404,7 +401,6 @@ typedef struct {
     u8 p6[0x3160 - 0x3110]; O1FF78 *k[40]; O1FF78 *k2[40];
     u8 p7[0x3b10 - 0x32a0]; O1FF78 *m[2];
 } S1FF78;
-extern "C" void fn_1_E4D1C(void *);
 #define D(x) if (x) { delete x; x = 0; }
 /* Frees the parts of the pitcher role screen when it closes. */
 extern "C" void PitcherRoleMenu_Release(S1FF78 *self) {
@@ -423,8 +419,6 @@ extern "C" void PitcherRoleMenu_Release(S1FF78 *self) {
 }
 #pragma pop
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the pitcher role screen. */
 void PitcherRoleMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)screenFiles20228, 1);
@@ -437,13 +431,6 @@ extern "C" int Traits_GetPitcherRole(void *);
 extern "C" void Traits_SetPitcherRole(s32, void *);
 extern "C" void NumberList_AddLink(void *, void *);
 extern "C" s32 NumberList_GetCount(void *);
-extern "C" void ListCursor_SetOrientation(void *arg0, s32 arg1);
-extern "C" void fn_1_8216C(void *arg0, s32 arg1);
-extern "C" void ListCursor_SetCount(void *arg0, s32 arg1);
-extern "C" void ListCursor_SetColumns(void *arg0, s32 arg1);
-extern "C" void ListCursor_SetVisibleColumns(void *arg0, s32 arg1);
-extern "C" void ListCursor_SetVisibleRows(void *arg0, s32 arg1);
-extern "C" void ListCursor_SetIndex(void * s_, s32 idx);
 #pragma use_lmw_stmw on
 
 struct O20270 { u8 d[0xe4]; };
@@ -653,7 +640,6 @@ s32 NumberList_GetCount(void *arg0) {
 /* Draws the pitcher role screen again with its scroll bar. */
 void PitcherRoleMenu_Refresh(void *arg0) {
     void MenuScreen_Refresh(void *);
-    void MessageWindow_Open(void *, s32, s32);
     MenuScreen_Refresh(arg0);
     MessageWindow_Open(M2C_FIELD(arg0, void **, 0x2ac0), 1, 1);
 }
@@ -674,11 +660,10 @@ extern "C" s32 Window_IsMoving(void *);
 extern "C" s32 NumberList_GetCount(void *);
 extern "C" s32 NumberList_GetAt(void *, u32);
 extern "C" void Screen_SetState(void *, s32);
-extern "C" void *ListCursor_GetIndex(void *);
 extern "C" int Player_IsUsed(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" { s32 ListCursor_DidMove(void *); void Screen_Update(void *); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32); void ListCursor_SetIndex(void *, s32); void ListCursor_MoveLeft(void *); void ListCursor_MoveRight(void *); s32 Engine_GetSound(void); void Sound_PlayEffect(s32, s32);  }
+extern "C" { s32 ListCursor_DidMove(void *); void Screen_Update(void *); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32);  void ListCursor_MoveLeft(void *); void ListCursor_MoveRight(void *); s32 Engine_GetSound(void); void Sound_PlayEffect(s32, s32);  }
 class V206FC { public: virtual void vf8(); virtual void vfC(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual s32 vfB8(s32); virtual s32 vfBC(); virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4(); virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124(); virtual void vf128(); virtual void vf12C(); virtual void vf130(s32); virtual void vf134(); virtual void vf138(); virtual void vf13C(); };
 class B206FC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); };
 typedef struct { u8 d[0x18]; } R206FC;
@@ -969,7 +954,6 @@ extern "C" s32 PitcherRoleMenu_SelectOption(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
-extern "C" void PlayerCard_SetVisible(void *, s32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void *PlayerCard_GetNode(void *);
@@ -978,9 +962,7 @@ extern "C" void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" void AnimatedSprite_SetData(s32, s32, s32, s32, s32);
 extern "C" void *AnimatedSprite_New(void *, void *);
-extern "C" void CursorFrame_SetOwnPicture(void *, void *);
 extern "C" void Picture_SetPalettes(void *, void *);
-extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
@@ -996,7 +978,6 @@ struct S2110C { virtual void v8(); virtual void vC(); virtual void v10(); virtua
 typedef struct { u8 p0[0x30d0]; O2110C *a[8]; O2110C *b[8]; u8 p1[0x3160 - 0x3110]; O2110C *c[40]; O2110C *d[40]; u8 p2[0x3bf8 - 0x32a0]; s32 g[40]; } W2110C;
 typedef struct { u8 p[0x3b10]; O2110C *e[2]; } W3B2110C;
 extern "C" {
-void MessageWindow_New(void);
 }
 #pragma fp_contract off
 /* Builds the parts of the pitcher role screen: groups, names, numbers of the rotation, window and card. */
@@ -1272,7 +1253,6 @@ extern "C" void Math_CopyVec4_F118(void *, void *);
 class O21EFC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec21EFC;
 extern "C" {
-s32 ListCursor_GetVisibleRow(void *); s32 ListCursor_GetVisibleColumn(void *);
 void CursorFrame_SetStill(void *, s32);
 s32 Node_IsVisible(void *);
 }
@@ -1371,11 +1351,9 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
     extern void PlayerCard_SetPlayer(void *, void *);
     extern void PlayerCard_SetInjury(void *, u8);
     extern void PlayerCard_SetFilled(void *, s32);
-    extern void PlayerCard_SetVisible(void *, s32);
     extern void SeasonPlayerCard_SetPlayer(void *, void *);
     extern s32 Player_GetConditionData(u16);
     extern u32 Contract_GetYearsWithTeam(u16);
-    extern void *fn_1_E4E08(void *);
     extern void PlayerSheet_ShowPlayerWithYears(void *, void *, u8);
     extern void PlayerSheet_ShowPlayer(void *, void *);
     extern void PlayerSheet_SetInjury(void *, u8);
@@ -1419,7 +1397,6 @@ void PitcherRoleMenu_SetHelp(void *arg0, s32 arg1) {
     }
 }
 
-extern void *ListCursor_GetIndex(void *);
 #pragma cplusplus on
 /* Chooses the help line for the option or the group under the cursor. */
 extern "C" void PitcherRoleMenu_DrawHelp(void *arg0) {
@@ -1494,7 +1471,6 @@ extern "C" void PitcherRoleMenu_DrawGroups(S226A4 *self) {
 #pragma pop
 #pragma cplusplus on
 extern "C" s32 NumberList_GetCount(void *);
-extern "C" s16 PlayerPlate_GetHeight(void);
 struct VObj22930 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int, f32, f32); virtual void vf14();
     virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -2216,29 +2192,12 @@ void *PlayerNumberList_FindByte(void *arg0, s32 a1) {
     return node + index + 12;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -2254,12 +2213,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_2870[4] = { 0, 0, (void *)PlayerNumberList_Destroy, 0 };
 void *lbl_1_data_2880[80] = {
     0, 0, (void *)PitcherRoleMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

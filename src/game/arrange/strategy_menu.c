@@ -7,9 +7,16 @@
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #include "game/match/menu/batter_stats_panel.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, int);
-extern void MenuScreen_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObjC0 {
@@ -30,12 +37,8 @@ struct VObjC0 {
 #pragma cplusplus reset
 s32 StrategyOption_GetValue(void *);
 extern void *lbl_1_data_2A78[];
-extern void MenuScreen_Create(void *);
-extern void ListCursor_Create(void *);
 void *StrategyOption_Create(void *);
 int StrategyOption_Destroy(int, int);
-extern void* Arrange_GetEditedSlot(void);
-extern void MenuScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
 class VObjD0 {
@@ -77,7 +80,6 @@ struct Holder2464C {
     u8 flag;
 };
 #pragma cplusplus reset
-extern void *ListCursor_GetIndex(void *);
 #pragma cplusplus on
 class VObj130 {
 public:
@@ -103,9 +105,6 @@ public:
     virtual void v130(int);
 };
 #pragma cplusplus reset
-extern void MenuScreen_Build(void *);
-extern void fn_1_E4D1C(void *);
-extern void Screen_AddHelpItem(void *, s32);
 extern void StrategyMenu_BuildParts(void *);
 extern void StrategyMenu_LoadSettings(void *);
 extern void Screen_SetState(void *, s32);
@@ -113,11 +112,8 @@ extern void StrategyMenu_BuildButtons(void *);
 extern void StrategyMenu_BuildOptions(void *);
 extern void StrategyMenu_BuildHelp(void *);
 extern void *Screen_GetLayer(void *, s32);
-extern void *CursorFrame_New(void *, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
 extern void Memory_Delete(void*);
 extern const u32 lbl_1_rodata_688[2];
-extern void *Arrange_GetHelpText(u32);
 extern void HelpBox_SetText(void *, void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
@@ -140,7 +136,6 @@ typedef struct Obj2495C {
     u8 items[2][0x100];
     u8 unk2C20[0x100];
 } Obj2495C;
-extern void *Screen_CreatePanel(void *, s32);
 
 #pragma dont_inline on
 
@@ -156,13 +151,10 @@ extern void *Screen_CreatePanel(void *, s32);
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
 #define D(x) if (x) { delete x; x = 0; }
 
 #pragma pop
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 #pragma cplusplus on
 
@@ -247,8 +239,6 @@ int StrategyOption_Destroy(int arg0, int arg1) {
 }
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, int);
-extern void MenuScreen_Destroy(void *, int);
 /* Frees the strategy screen. */
 void *StrategyMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -338,7 +328,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 void Screen_Update(void *);
@@ -425,7 +414,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 void StrategyMenu_KeepSettings(u8 *);
@@ -680,8 +668,6 @@ typedef struct Screen_24ABC {
 } Screen_24ABC;
 #pragma cplusplus on
 extern "C" {
-void Screen_AddPictureGroupAt(void *, s32, s32, s32, f32, f32);
-void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
 void StrategyOption_Set(void *, void *, u32 *, s32, void *);
 }
 #pragma fp_contract off
@@ -825,28 +811,12 @@ void StrategyOption_Draw(void *arg0) {
     Picture_Load(*(void **)((char *)arg0 + 0x10), 0x95A, (*(u32 **)((char *)arg0 + 0xC))[*(s32 *)((char *)arg0 + 8)]);
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -862,12 +832,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 u32 s_captions_24ABC[8] = {
     0x40031c84, 0x40031ccc, 0x40031d14, 0x40031d5c, 0x40031da4, 0x40031dec, 0x40031e34, 0x40031e7c
 };

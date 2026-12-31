@@ -4,11 +4,11 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/2d/quad.h"
+#include "engine/file/disc_queue.h"
+#include "engine/math/math.h"
 
-void Node_Detach(void *);
 extern void Scene_Init(void *, void *);
-extern void Camera_Create(void *);
-extern void Quad_Create(void *);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -158,7 +158,6 @@ struct Group_80062D24 {
 extern "C" u8 SCGetLanguage(void);
 extern "C" u8 SCGetAspectRatio(void); /* SCGetAspectRatio */
 extern "C" void *Engine_GetRootNode(void);
-extern "C" void Node_Attach(void *, void *);
 extern "C" void Camera_SetClearsColor(void *, s32);
 extern "C" void Color_SetFromInts(void *, s32, s32, s32, s32);
 extern "C" void Camera_SetClearColor(void *, void *);
@@ -272,7 +271,6 @@ void OpeningScreen_SetVisible(void *arg0, s32 arg1) {
     }
 }
 
-extern void Quad_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
 extern void Scene_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);

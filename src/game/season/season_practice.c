@@ -5,11 +5,10 @@
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void *SeasonAutoPractice_Get(void);
-extern void SeasonAutoPractice_Open(void);
-extern void SeasonAutoPractice_Close(void);
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_practice_data.h"
+#include "game/season/ui/season_practice_board.h"
 extern s32 SeasonAutoPractice_Choose(void *, s32, s32);
-extern void *Growth_GetValueKey(s32);
 extern s32 Growth_MirrorPitchForLefty(void *, s32);
 extern void *Player_GetValueByKey(void *, s32);
 extern s32 Growth_GetLevelCost(void *, void *);
@@ -18,7 +17,6 @@ extern void *SeasonPracticeManager_GetRecord(void *, u32);
 int GrowthIndexList_Clear(void *arg0);
 extern int GrowthIndexList_FreeBlocks(void *);
 extern s32 SeasonPractice_GetGrowthSetId(void *);
-extern void *SeasonPractice_GetGrowthSet(s32);
 extern void GrowthIndexList_Add(void *, void *);
 typedef struct { u32 a, b, c; } Pmf6BE45C;
 void SeasonPracticeArrow_StepIdle(void);
@@ -53,7 +51,6 @@ class Obj6B67B0 {
 };
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 #pragma cplusplus reset
-extern void *SeasonPracticeManager_Get(void);
 extern void SeasonPracticeManager_SetPractice(void *, u16, s32, u8, u8, s32);
 #pragma cplusplus on
 class VObjB {
@@ -262,7 +259,6 @@ int Friendship_GetLevel(u16, u16);
 
 #pragma dont_inline reset
 
-extern s32 Friendship_GetPoints(s32, s32);
 
 #pragma dont_inline on
 
@@ -494,7 +490,6 @@ void SeasonPractice_ListRaisedValues(void *arg0, void *arg1) {
 
 extern int GrowthIndexList_FreeBlocks(void *);
 extern s32 SeasonPractice_GetGrowthSetId(void *);
-extern void *SeasonPractice_GetGrowthSet(s32);
 extern void GrowthIndexList_Add(void *, void *);
 int GrowthIndexList_Clear(void *arg0) {
     return GrowthIndexList_FreeBlocks(arg0);
@@ -531,7 +526,6 @@ extern void *SeasonPracticeManager_GetRecord(void *, u32);
 
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

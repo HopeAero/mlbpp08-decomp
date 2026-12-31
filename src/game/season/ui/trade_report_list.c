@@ -2,6 +2,14 @@
 #include "common.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/life/life_stats_grid.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/season_message_panel.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/season/ui/team_player_stats_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -19,9 +27,7 @@ extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
 extern void RecordPlayerFace_ShowPlayer(void *, void *);
 extern void MonthIcon_SetMonth(void *, s32);
-extern void SeasonRosterNameRow_ShowEmptyRow(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 #pragma cplusplus on
 struct Row5C04B8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct Info5C04B8 { u8 pad0[0x21]; u8 kind; u8 number; u8 pad23; s32 score; };
@@ -282,8 +288,6 @@ static inline void Show5BBC9C(u8 *self) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void TeamFigureRow_SumPitching();
-void TeamFigureRow_SumBatting();
 typedef void (*F5BEA40)(void *, s32, s32);
 static F5BEA40 d_5BEA40[2] = { (F5BEA40)TeamFigureRow_SumPitching, (F5BEA40)TeamFigureRow_SumBatting };
 #pragma dont_inline on
@@ -354,28 +358,20 @@ typedef struct S_5BFF08 { u8 p0[0xf08]; void *title; void *panel[11]; void *name
 extern void SeasonLayout_GetIntegerBounds();
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118();
-extern void StatsListDisplay_Create();
-extern void StatsListDisplay_ReleaseParts();
 extern void Layout_LoadPoint();
 extern void *Rect_GetHeight();
 extern s32 Rect_GetWidth();
-extern void ColumnWidthList_Add();
 extern void TabbedRowList_SetDisplay();
 extern void TabbedRowList_BuildRows();
 extern void *TabbedRowList_GetPanel();
 extern void *Window_New();
 extern void Window_AddPictureArray();
 extern void *TabbedRowList_GetRow();
-extern void *Node_AddChild();
 extern void *SeasonRosterNameRow_New();
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_AddPicture(void *, s32, s32, s32, s32);
 extern void Window_FlushBatch(void *);
-extern void *MonthIcon_New();
-extern void *NumberText_Create();
 extern void NumberText_SetAlign();
-extern void *SeasonTeamCell_New();
-extern void *TeamName_Create(void *, s32, u8);
 extern void ScrollListBase_ShowPageCounter();
 #pragma dont_inline on
 void TradeReportList_BuildRows(void *arg0, s32 arg1) {

@@ -7,13 +7,22 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/team_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 struct VObj53388 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(f32, f32); };
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 
@@ -173,18 +182,13 @@ typedef struct HomeStadiumScene {
 } HomeStadiumScene;
 
 void MenuScreen_Create(void *);
-void Slide_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 s32 Match_GetGameMode(void);
 u8 *Arrange_GetEditedSlot(void);
-u8 *HomeRunMode_GetSettings(void);
 s32 HomeStadiumMenu_GetClub(void *, s32);
-s32 Save_IsUnlocked(s32);
 s32 Team_GetHomeStadium(s32);
 void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
-void ListCursor_SetVerticalMode(void *, s32);
-void ListCursor_SetHorizontalMode(void *, s32);
 void ListCursor_SetCount(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 void ListCursor_SetVisibleColumns(void *, s32);
@@ -302,7 +306,6 @@ s32 Save_IsFlagSet(u8* arg0, s32 arg1) {
     return arg0[arg1] != 0;
 }
 
-void Slide_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* hypothesis: the target loops keep an offset IV and re-add the base (99.0% with these two
@@ -416,7 +419,6 @@ void HomeStadiumMenu_PlaceList(s32);
 s32 ListCursor_GetVisibleRow(void *);
 s32 ListCursor_GetVisibleColumn(void *);
 s32 ListCursor_GetVisibleRows(void *);
-void ScrollBar_SetPosition(void *, s32, s32);
 void HomeStadiumMenu_DrawDimensions(HomeStadiumScene *);
 #pragma cplusplus on
 struct VObjHsScene {
@@ -526,10 +528,7 @@ s32 Input_IsDownPressed(s32);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_DidWrap(u8 *);
-s32 Match_IsArrangeMode(void);
-s32 Match_IsSeasonMode(void);
 void Match_SetStadium(s32);
-u8 *HomeRunMode_GetCurrentResult(void);
 void HomeStadiumMenu_ScrollList(u8 *);
 #pragma cplusplus on
 #pragma dont_inline on
@@ -682,14 +681,12 @@ f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
 void Pane_SetTreeRect(void *, f32 *);
 void *Button_Create(void *, void *);
 void Button_SetPicture(void *, s32, s32);
-s32 TeamPanel_GetStadiumPicture(s32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
 void ScrollBar_SetPosX(void *, f32);
 void ScrollBar_SetPosY(void *, f32);
 void ScrollBar_Show(void *, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void Pane_SetX(void *, f32);
 void Pane_SetY(void *, f32);
@@ -886,23 +883,12 @@ extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void fn_1_10CA0(void);
@@ -915,12 +901,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 s32 lbl_1_data_4D10[38] = {
     0, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2308,
     2292, 2293, 2294, 2295, 2296, 2297, 2298, 2299, 2300, 2301, 2302, 2303, 2304, 2305, 2306, 2307, 3947, 3948, 4006

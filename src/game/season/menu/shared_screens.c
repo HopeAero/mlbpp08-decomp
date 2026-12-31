@@ -10,6 +10,35 @@
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
 #include "game/match/side_change_scene.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_playoff_menus.h"
+#include "game/life/life_talk_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/batting_record_panel.h"
+#include "game/season/awards.h"
+#include "game/season/condition_pool.h"
+#include "game/season/contract.h"
+#include "game/season/contract_offers.h"
+#include "game/season/day_simulator.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/skip_days_menu.h"
+#include "game/season/season_dates.h"
+#include "game/season/ui/all_star_panel.h"
+#include "game/season/ui/day_games_board.h"
+#include "game/season/ui/drifting_team_mark.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/trade_panel.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_item.h"
+#include "game/ui/accept_prompt.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/rotation_badge.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/talk_log.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -19,7 +48,6 @@ struct Rod8 { void *e[2]; };
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
-s32 AwardScore_CalcRookie(void *arg0, void *arg1);
 #pragma cplusplus on
 class Obj5DC3EC { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
@@ -34,8 +62,6 @@ extern void Pane_SetPos(void *, void *);
 extern void *StandingsHeading_New(void);
 extern void *StandingsTable_New(void *, void *);
 extern void SeasonScreen_RegisterDisplayPicture(void *, void *, s32);
-s32 Season_GetUserDivision(void);
-s32 Season_GetUserLeague(void);
 #pragma cplusplus on
 extern "C" void LeagueStandingsMenu_ShowTabHeading(void *);
 extern "C" void LeagueStandingsMenu_FillTable(void *);
@@ -66,7 +92,6 @@ extern s32 SpeechWindows_MustLeave(void *);
 extern s32 SpeechWindows_IsEmpty(void *);
 extern void MessageQueue_RemoveFirst(void);
 extern void *TalkLog_Get(void);
-extern void TalkLog_ClearWindow(void *);
 extern void TalkLog_SetActive(void *, s32);
 extern void Screen_Update(void *);
 #pragma cplusplus on
@@ -168,7 +193,6 @@ class Cls5E53C8 { public:
     virtual void vf158(); virtual void vf15C(); virtual void vf160();
 };
 #pragma cplusplus reset
-extern s32 Season_CalcOffsetDate(s32, s32);
 s32 PageArrows_GetIndex(void *);
 void StandingsTable_Fill();
 extern s32 Season_IsEventDay(s32, s32, u32);
@@ -230,10 +254,8 @@ static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) {
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
 }
-extern void *Season_GetOptions(void);
 extern void *Screen_GetLayer(void *, int);
 extern void *SeasonPicture_New(void *, void *);
-extern void *Season_GetUserTeam(void);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
 extern s32 Player_GetTeam(s32);
@@ -241,7 +263,6 @@ extern void SeasonPicture_SetKind(void *, void *, void *);
 extern void SeasonPicture_SetVisible(void *, int);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 extern u32 SeasonOptionBits_IsDraftOn(u32 *);
 extern u32 SeasonOptionBits_AreFreeAgentsOn(u32 *);
 extern s32 Season_PickDayEvent(void *);
@@ -380,7 +401,6 @@ extern Unk5DD540_vec lbl_1_data_151738;
 s32 PlayoffSkipMenu_ShowUserResult(void *);
 s32 BracketScreen_IsSecondFadeDone(void *);
 void BracketScreen_SkipSimulation(void *);
-extern s32 fn_1_20F14(void *);
 extern void *Schedule_GetSlot(s32, s32);
 extern s32 Schedule_IsGameState(void *, s32);
 #pragma cplusplus on
@@ -432,7 +452,6 @@ extern u16 Contract_GetPastServiceTime(void *);
 /* Pitcher raise percent: sum of the season stat grades, adjusted by
    Contract_CalcTeamRate (mirrored around 100 when the sum is negative), then
    Contract_ScaleByAtBats, bonuses, and the cap curve with rating range +-400. */
-extern s8 Contract_GradeAtBats(void *);
 
 #pragma dont_inline on
 
@@ -514,7 +533,6 @@ struct Obj5C9D58 {
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-extern void *Node_AddChild();
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -549,12 +567,10 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *PlayerFilter_Get(void);
 static inline void refresh5CACD0(void *self) { ((VObj5D1604 *)self)->vf10(); }
 static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter_Get())->vf10(team); }
 #pragma cplusplus reset
 /* The list helpers are only declared, not defined, ahead of this function. */
-extern void FreeAgentMarket_PlanTeamOffers(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -674,8 +690,6 @@ s32 Season_GetYearIndex(void);
    three groups by the percentages at lbl_1_rodata_3D338, drop one random
    player from 1..3 of the groups, and give the rest the requested salary
    and a CPU contract length (Contract_PickYears). */
-extern u32 ShortBag_GetCount(void *);
-extern void ShortBag_Add(void *, void *);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -686,8 +700,6 @@ extern void ShortBag_Add(void *, void *);
    who become free agents are kept on a list unless the team would fall below
    1 pitcher / 9 position players (ContractRenewal_CanLosePlayer); when the mode says the team
    re-signs him, the salary is applied and the CPU length from Contract_PickYears. */
-extern void ShortBag_Add(void *, void *);
-extern void *PlayerFilter_Get(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -798,7 +810,6 @@ extern "C" s32 Season_IsDayInRange(u32 *, u32);
 
 #pragma cplusplus reset
 
-extern void *PlayerFilter_Get(void);
 
 #pragma dont_inline reset
 
@@ -906,7 +917,6 @@ extern "C" u32 Season_GetToday(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 Season_IsRuleDay(s32, s32, u32);
 extern "C" s32 Schedule_IsGameState(void *, s32);
 
 #pragma dont_inline reset
@@ -964,7 +974,6 @@ s32 Season_IsStartOfMonth(s32 p, s32 arg1, s32 arg2);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Season_IsRuleDay(s32, s32, u32);
 
 #pragma use_lmw_stmw on
 
@@ -1228,9 +1237,8 @@ struct S5DA0F8 {
     virtual s32 vFC();
 };
 extern "C" {
-void WindowHolder_Set(void *, void *); void *WindowHolder_Access(void *); void *Window_New(void *); void Window_AddText(void *, s32, s32, s32, s32);
-void *AllStarHeader_New(void *); void *SeasonHelpArrows_New(void *); void PageArrows_MoveIconsToLayout(void *, s32, void *); void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
-void *DriftingTeamMark_New(void *); void DriftingTeamMark_PlaceMarks(void *, s32, void *); void *AllStarPanel_GetScrollList(void *);
+void WindowHolder_Set(void *, void *); void *WindowHolder_Access(void *);  void Window_AddText(void *, s32, s32, s32, s32);
+ void DriftingTeamMark_PlaceMarks(void *, s32, void *); 
 }
 
 s32 lbl_1_data_150CB0 = 0x40000684;
@@ -1283,7 +1291,6 @@ extern "C" void AllStarVoteMenu_Build(S5DA0F8 *self) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern void *AllStarPanel_New(void *, void *);
 void *AllStarVoteMenu_CreatePanel(void *arg0, void *arg1) {
     return AllStarPanel_New(arg0, arg1);
 }
@@ -1338,8 +1345,6 @@ int AllStarPanelHolder_Get(int *);
 extern "C" void AllStarVoteMenu_ShowVoteStage(Obj5DA610 *arg0, s32 arg1);
 extern "C" void AllStarHeader_ShowLeague(void *, s32);
 extern "C" void *TeamPanelHolder_Get(void *arg0);
-extern "C" void DriftingTeamMark_SetTeam(void *, s32);
-extern "C" void AllStarPanel_SetInputEnabled(void *, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
@@ -1482,7 +1487,6 @@ extern "C" void *AllStarPanelHolder_Destroy(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-extern void *TalkScreenBase_Create(void *);
 extern ScreenCallback lbl_1_data_150E84[];
 int AllStarPanelHolder_Get(int *arg0) {
     return AllStarPanelHolder_Access(arg0);
@@ -1580,7 +1584,6 @@ void *TalkScreen_Create(void *arg0) {
     return arg0;
 }
 
-extern void TalkScreenBase_Destroy(void *, int);
 s32 TalkScreen_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TalkScreenBase_Destroy((void *)arg0, 0);
@@ -1618,7 +1621,6 @@ extern "C" void TalkScreen_Release(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void *TalkLog_GetOrCreate(void *, void *);
-extern "C" void TalkLog_SetWindow(void *, s32);
 extern "C" void MessageQueue_PutNextFirst(void *);
 extern "C" void MessageQueue_SortById(void *);
 extern "C" void TalkScreen_Build(Obj5DAE4C *arg0) {
@@ -1744,20 +1746,10 @@ extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -1780,24 +1772,6 @@ extern void *fn_1_14340(void *);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void fn_1_41D028(void);
-extern void fn_1_41D02C(void);
-extern void fn_1_41D030(void);
-extern void fn_1_41D034(void);
-extern void fn_1_41D03C(void);
-extern void fn_1_41D044(void);
-extern void fn_1_41D048(void);
-extern void fn_1_41D04C(void);
-extern void fn_1_41D050(void);
-extern void fn_1_41D054(void);
-extern void fn_1_41D058(void);
-extern void fn_1_41D05C(void);
-extern void fn_1_41D060(void);
-extern void fn_1_41D064(void);
-extern void fn_1_41D068(void);
-extern void fn_1_41D06C(void);
 extern void SeasonScreen_UpdateSceneAudio(void *);
 extern void SeasonScreen_GetSceneHelpMode(void);
 extern void TalkScreen_FadeIn(void *arg0, void *arg1, f32 arg2);
@@ -1856,11 +1830,6 @@ extern void PlayoffSkipMenu_StepWaitWindowOpen(void *arg0);
 extern void PlayoffSkipMenu_StepShowMessage(void *arg0);
 extern void PlayoffSkipMenu_StepWaitWindowClosed(Unk5DDD88_Obj *arg0);
 extern void PlayoffSkipMenu_StepBeginDay(void *arg0);
-extern void fn_1_5F0FBC(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_3D430[2] = { 0, 0 };
 const s32 lbl_1_rodata_3D438[4] = { 132, 2514, 0, 0 };
 __declspec(section ".rodata") struct Rod8 lbl_1_rodata_3D448 = { { (void*)0x21, (void*)0x25 } };
@@ -1868,11 +1837,6 @@ const s32 lbl_1_rodata_3D450[34] = {
     1, 6, 0, 2, 7, 1, 3, 8, 2, 4, 9, 3, 5, 10, 4, 13, 13, 5, 14, 14, 5, 15, 15, 5, 16, 16, 5, 17, 17, 6, 12, 12, 7,
     0
 };
-extern void fn_1_442318(void);
-extern void fn_1_442320(void);
-extern void fn_1_442324(void);
-extern void fn_1_44232C(void);
-extern void fn_1_4425DC(void);
 extern s32 DayEventScreen_Destroy(s32 arg0, int arg1);
 extern void *DayEventScreen_Release(void *arg0);
 extern void DayEventScreen_RequestFiles(void *arg0);
@@ -1969,32 +1933,26 @@ void TalkScreen_PushInsert(void *arg0) {
     ((void (*)(s32))InsertHost_Push)(M2C_FIELD(arg0, s32 *, 0x2BB0));
 }
 
-void InsertHost_Close(s32);
 void TalkScreen_CloseInsert(void *arg0) {
     InsertHost_Close(M2C_FIELD(arg0, s32 *, 0x2BB0));
 }
 
-void InsertHost_TurnPage(s32);
 void TalkScreen_TurnInsertPage(void *arg0) {
     InsertHost_TurnPage(M2C_FIELD(arg0, s32 *, 0x2BB0));
 }
 
-int InsertHost_IsIdle(s32);
 void TalkScreen_IsInsertIdle(void *arg0) {
     InsertHost_IsIdle(M2C_FIELD(arg0, s32 *, 0x2BB0));
 }
 
-int InsertHost_NeedsAccept(s32);
 void TalkScreen_NeedsInsertAccept(void *arg0) {
     InsertHost_NeedsAccept(M2C_FIELD(arg0, s32 *, 0x2BB0));
 }
 
-int InsertHost_HasMorePages(s32);
 void TalkScreen_HasMoreInsertPages(void *arg0) {
     InsertHost_HasMorePages(M2C_FIELD(arg0, s32 *, 0x2BB0));
 }
 
-void InsertHost_RemoveTopNow(s32);
 void TalkScreen_RemoveInsertNow(void *arg0) {
     InsertHost_RemoveTopNow(M2C_FIELD(arg0, s32 *, 0x2BB0));
 }
@@ -2241,11 +2199,9 @@ public:
     virtual void vfE8(); virtual void vfEC(); virtual u32 vfF0(); virtual void vfF4(int);
 };
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void DayGamesBoard_StartSimulation(void *, u32);
 extern "C" s32 SeasonSceneAudio_TryPlayHomeMusic(void *);
 extern "C" void SeasonScreen_UpdateSceneAudio(void *);
 extern "C" void Screen_Update(void *);
-extern "C" int DayGamesBoard_IsSimulationIdle(void *);
 extern "C" void DayGamesMenu_ShowAcceptHelp(Obj5DBC58 *, int);
 extern "C" s32 Input_IsAcceptPressed(s32);
 class Obj5DBED8 {
@@ -2260,11 +2216,7 @@ extern ScreenCallback lbl_1_data_151358[];
 extern void *StandingsTable_GetList(void *);
 extern void *StandingsTable_GetHeading(void *);
 extern void SeasonScreen_AddListTransition(void *, void *, s32);
-extern void *Screen_GetTransitions(void *);
-extern void SlideGroup_Add(void *, void *);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern void DayGamesBoard_SetDate(void *);
-extern void *SeasonHelpSet_GetCalendarGames(void);
 extern void SeasonScreen_AddConfiguredHelpButtons(void *, void *);
 extern void CalendarBaseMenu_ShowGamesPicture(void *, s32);
 #pragma cplusplus on
@@ -2308,14 +2260,11 @@ void DayGamesMenu_RequestFiles(void *arg0) {
 #pragma cplusplus on
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Screen_AddTitleAt(void *, s32, s32, f32, f32);
-extern "C" void *DayGamesBoard_New(void *, void *, void *, u8);
-extern "C" void *AcceptPrompt_New(void *, void *);
 extern "C" void AcceptPrompt_SetRoot(void *, s32);
 extern "C" void AcceptPrompt_SetDrawPass(void *, s32);
 extern "C" void AcceptPrompt_SetPos(void *, void *);
 extern "C" void DayGamesMenu_Build(void *arg0) {
     extern s32 lbl_1_data_151140[];
-    void AcceptPrompt_SetVisible(void *, int);
     s32 *tbl = lbl_1_data_151140;
     u8 *self = (u8 *)arg0;
     f32 pos[4] __attribute__((aligned(16)));
@@ -2400,7 +2349,6 @@ void DayGamesMenu_SetWaitAccept(void *arg0, u8 arg1) {
 }
 
 extern ScreenCallback lbl_1_data_151254[];
-void AcceptPrompt_SetVisible(void *, int);
 void Screen_FinishHelpBar(void *);
 #pragma cplusplus on
 extern "C" void DayGamesMenu_ShowAcceptHelp(Obj5DBC58 *arg0, int arg1) {
@@ -3097,14 +3045,11 @@ extern "C" void BracketMenu_SetShowWhole(void *, u8);
 extern "C" s32 PlayoffSkipMenu_IsTodayUnplayed(void);
 extern "C" void BracketLines_Hide(void *);
 extern "C" void *fn_1_61A6E8(void *);
-extern "C" void *SkipMessageWindow_New(void *, void *, s32, void *);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void Vec_Divide(f32 *, void *, f32);
 extern "C" void DayAdvance_FlushMessages();
 extern "C" s32 lbl_1_data_1516A8[];
 extern "C" s32 lbl_1_data_1516B0[];
-extern "C" void *PostseasonResultBanner_New(void *arg0, s32 arg1, s32 arg2);
-extern "C" void PostseasonResultBanner_SetNumberShown(u8 *arg0, u8 arg1);
 const s32 lbl_1_rodata_3D4E0[6] = { 2329, 2942, 2945, 2944, 0, 0 };
 const s32 lbl_1_rodata_3D4F8[2] = { 1688, 0 };
 const s32 lbl_1_rodata_3D500[2] = { 1688, 0 };
@@ -3330,7 +3275,6 @@ void PlayoffSkipMenu_StepCheckUserResult(void *arg0) {
 
 extern s32 Schedule_HasTeamGame(void *, s32);
 extern s32 Postseason_GetTeamResult(s32, s32);
-void PostseasonResultBanner_Show(void *arg0);
 s32 PlayoffSkipMenu_ShowUserResult(void *arg0) {
     s32 team = (s32)Season_GetUserTeam();
     s32 id = Season_GetToday();
@@ -3400,7 +3344,6 @@ extern void *lbl_1_data_1517A4[];
 void *Season_GetChangeFlags(void);
 s32 DayEvents_HasAnyUser(void *);
 void DayEvents_Clear(void *);
-u8 DayEvents_ListUserMessages(void *, u8 *, void *);
 void PlayoffSkipMenu_StepCheckEvents(void *arg0) {
     u8 flag;
     if (DayEvents_HasAnyUser(Season_GetChangeFlags()) != 0) {

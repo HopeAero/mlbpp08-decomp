@@ -4,6 +4,11 @@
 #include "game/match/match_load.h"
 #include "game/match/match_queries.h"
 #include "game/match/scene_man.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/model/field_model.h"
+#include "game/roster/player_card.h"
+#include "game/stadium/ballpark.h"
+#include "game/system/mode_checks_and_memory.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -18,7 +23,6 @@ typedef void (Base302304::*BaseFn302304)();
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 Match_IsSuccessMode(void);
 #pragma cplusplus on
 struct VObj2F4F00 {
     virtual void v08();
@@ -32,11 +36,9 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-extern void DressedFieldModel_SetMotion();
 extern f32 *Model_GetPosition(void *);
 extern double atan2(double, double);
 typedef struct { f32 x, y; } Vec2f317408;
-extern void *Ballpark_GetStadium(void);
 extern Vec2f317408 *Stadium_GetDugoutSpot(void *, int);
 struct EntrantList;
 extern void BenchPlayers_SeatTeam(struct EntrantList *, u32);
@@ -199,7 +201,6 @@ extern "C" void *memset(void *, int, unsigned long);
 
 #pragma cplusplus reset
 
-extern void *Player_Create(void *);
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -1373,7 +1374,6 @@ void BenchPlayers_Create(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-extern void Player_Destroy(void);
 extern void __destroy_new_array(void *, void *);
 void *BenchPlayers_Destroy(void *arg0, s32 arg1) {
     s32 i;
@@ -1454,16 +1454,12 @@ typedef struct EntrantList {
 } EntrantList;
 #pragma cplusplus on
 extern "C" {
-void *Ballpark_GetStadium(void);
 EntrantPlace *Stadium_GetBenchSeats(void *, s32);
 s32 Stadium_GetBenchSeatCount(void *, s32);
-void *Player_Create(void *);
-void Player_Destroy(void);
 void *__construct_new_array(void *, void *, void *, u32, s32);
 EntrantSource *MatchCrew_GetBenchPlayer(void *, s32, s32);
 void *BenchPlayers_CopyLook(void *, EntrantLook *, EntrantSource *);
 void Model_SetGloveShape(void *, s32);
-void Look_ApplyPlayer(void *, void *);
 EntrantVec *Vec4_SetFromVec3(EntrantVec *, const f32 *, f32);
 void *Vec_Scale(EntrantVec *, EntrantVec *, f32);
 void Model_SetPosition(void *, void *);

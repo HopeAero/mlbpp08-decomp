@@ -6,6 +6,17 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_scenes.h"
+#include "game/season/ui/roster_panel.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -59,13 +70,11 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void *Node_AddChild(void *);
 extern void *WindowHolder_Access(void *);
 extern void NodeHolder_Set(void *, void *);
 extern void *NodeHolder_Access(void *);
 extern void *NodeHolder_Get(void *);
 extern void NumberTextHolder_Set(void *, void *);
-extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -73,15 +82,10 @@ extern void *PositionBadgeHolder_Destroy(void *, s32);
 extern void SeasonTeamCellHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
-extern void NodeHolder_InitNull(void);
-extern void WindowHolder_InitNull(void);
 extern void PositionBadgeHolder_InitNull(int *);
-void NumberTextHolder_InitNull(void);
 void SeasonTeamCellHolder_Init(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_162B00[];
-extern void Finance_AddTaxCount(void);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
@@ -89,10 +93,8 @@ typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 
 s32 Season_GetUserTeam(void);
-extern s32 Finance_GetMoney(void *);
 
 #pragma cplusplus on
 class VCls40 {
@@ -126,9 +128,6 @@ extern s32 fn_1_107A00(s32, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void NumberText_SetColor(void *, s32);
-
 
 #pragma cplusplus on
 
@@ -191,19 +190,8 @@ extern "C" void *lbl_1_rodata_44560[];  /* stat names, [mode * 6 + n] */
 /* Layout position read from the pack (SeasonLayout_GetPicturePosition / SeasonLayout_GetGridCellPosition). */
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Pos6C4E80;
 
-class Wgt6C4E80 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-
 extern "C" void Window_AddText(void *, s32, void *, s32, void *);
-extern "C" void Window_FlushBatch(void *);
-extern "C" void *PositionBadge_New(void *);
-extern "C" Wgt6C4E80 *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" Wgt6C4E80 *SeasonTeamCell_New(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -220,7 +208,6 @@ extern "C" Wgt6C4E80 *SeasonTeamCell_New(void *, s32, s32);
 
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -233,7 +220,6 @@ extern Entry3B550 gSeasonShopItemPictures[46];
 extern "C" void *NumberTextHolder_Access(void *arg0);
 extern "C" void NumberText_SetValue(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void Window_AddText(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4);
-extern "C" void Window_FlushBatch(void *arg0);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -493,7 +479,6 @@ void RosterPanel_ShowTotals(u8 *arg0) {
     extern s32 Season_GetUserTeam(void);
     extern s32 fn_1_107A00(s32, s32, s32);
     extern void *SeasonTeamCellHolder_Access(u8 *);
-    extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
     extern s32 Roster_GetTeamSize(s32, s32);
     extern s32 PlayerTable_GetMainPosition(s32);
     extern s32 Finance_CalcPayroll(void);
@@ -630,7 +615,6 @@ void Finance_SetEventBonusEarned(s32 n, s32 on) {
 }
 #pragma opt_optimizecontrolflow reset
 
-extern void *fn_1_6CBF68(void);
 s32 Finance_IsEventBonusEarned(s32 arg0) {
     if (0 <= arg0 && arg0 <= 0x13) {
         if ((1 << arg0) & ((u32 *)fn_1_6CBF68())[0x30 / 4]) {
@@ -740,7 +724,6 @@ float TeamHistory_GetArmStrength(void) {
     return 0.1f * v;
 }
 
-void* fn_1_6CBF68(void);
 u32 TeamHistoryEntry_GetFielding(u32 *arg0) { return (arg0[3] >> 14) & 0x1FF; }
 
 float TeamHistory_GetFielding(void) {
@@ -755,7 +738,6 @@ void *Finance_GetLevelBonusState(void *arg0) {
     return (u8 *)fn_1_6CBF68() + (s32)arg0 * 2 + 0xd;
 }
 
-extern void *Finance_GetLevelBonusState(void *);
 void Finance_SetLevelBonusLevel(void *arg0, u8 arg1) {
     ((u8 *)Finance_GetLevelBonusState(arg0))[0] = arg1;
 }
@@ -775,7 +757,6 @@ void Finance_AddTaxCount(void) {
 
 #pragma dont_inline reset
 
-void* fn_1_6CBF68(void);
 extern void *fn_1_6CC6F0(void*);
 /* Tells how many times the team has already paid the luxury tax. */
 s32 Finance_GetTaxCount(void) {
@@ -788,7 +769,6 @@ void *fn_1_6CC6F0(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

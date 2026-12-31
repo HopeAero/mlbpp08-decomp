@@ -8,6 +8,12 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -52,15 +58,10 @@ public:
 extern void *lbl_1_data_1332D8[];
 extern void fn_1_4C05E8(void *);
 extern void LifeInputPanel_KeepChoice(void *);
-extern s32 ListCursor_GetIndex(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern const f64 lbl_1_rodata_29388;
 extern void LifeInputPanel_Build(void *);
 extern void *LifeInputPanel_GetGroup(void *);
-extern void *Screen_CreatePanel(void *, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
-extern void *CursorFrame_New(void *, s32);
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void Picture_Load(void *, s32, void *);
 extern void LifeSchoolPanel_PlaceCursor(void *);
 extern u32 lbl_1_data_133238[4];
@@ -92,8 +93,6 @@ extern void LifeInputPanel_Update(void *);
 extern void LifeInputPanel_Release(void *);
 extern void LifeInputPanel_Destroy(void *, int);
 extern void LifeInputPanel_Create(void *);
-extern void ListCursor_Destroy(void *, int);
-extern void ListCursor_Create(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Picture_Destroy(void *, int);
 extern void *lbl_1_data_133248[];
@@ -110,11 +109,8 @@ typedef struct {
 extern const Data60AB0 lbl_1_rodata_292C0[];
 void *LifeText_GetName(s32, s32);
 void *SurfBuilder_Create(s32);
-void *FileData_GetAddress(s32, s32);
 extern void *lbl_1_data_133350[];
 extern void PitchChart_AttachTo(void *, void *);
-void LifeConditionGauge_Build(void *, void *);
-void *LifeConditionGauge_Create(void *arg0);
 #pragma cplusplus on
 class VObj408C88 {
 public:
@@ -253,7 +249,6 @@ extern "C" void LifeSchoolPanel_KeepChoice(char *arg0);
 extern "C" void LifeSchoolPanel_Open(char *arg0);
 extern "C" void LifeSchoolPanel_ShowCursor(void *arg0);
 extern "C" void LifeSchoolPanel_Update(char *p);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_4093F0(void *arg0);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
@@ -354,7 +349,6 @@ extern "C" void LifeSchoolPanel_ShowCursor(void *arg0) {
 
 extern void LifeInputPanel_Open(void *);
 extern u8 Life_GetSchool(void);
-extern void ListCursor_SetIndex(void *, u8);
 extern void LifeInputPanel_SetState(void *, int);
 /* Opens the panel about where he comes from with what was chosen before. */
 void LifeSchoolPanel_Open(char *arg0) {
@@ -475,7 +469,6 @@ extern "C" void *LifePortraitFrame_Destroy(VObj4094E4Hold *arg0, s32 arg1) {
 extern s32 lbl_1_data_1332B8[2];
 extern s32 lbl_1_data_1332C0[6];
 #pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, s32);
 extern "C" void Picture_SetPalettes(void *, s32 *);
 /* Builds the frame of a portrait in its colour, with or without the name strip. */
 extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2) {

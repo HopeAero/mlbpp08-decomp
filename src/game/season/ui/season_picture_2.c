@@ -7,6 +7,12 @@
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/day_simulator.h"
+#include "game/season/ui/season_picture_2.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/scroll_window.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
 struct VDel5ED620 { virtual ~VDel5ED620(); };
@@ -76,7 +82,6 @@ extern void SeasonPictureTimes_Reverse(void *);
 typedef struct { s32 w[15]; } Blk5EDDCC;
 typedef struct { s32 w[3]; } Vec12_5EDDCC;
 extern void *lbl_1_data_153904[];
-extern void SeasonPictureTitle_SetLeaving(void *, int);
 extern void fn_1_5EBB88(void *);
 #pragma cplusplus on
 class V5EDD34 { public:
@@ -89,7 +94,6 @@ class V5EDD34 { public:
 extern s32 Node_SetDrawPassTree(void *, int);
 extern void fn_1_5EBCA8(void *);
 extern void SeasonPicturePanel_SetKind(void *, void *);
-void SeasonPictureTitle_SetKind(u8 *arg0, s32 arg1);
 extern void SeasonPictureLogo_SetKind(u8 *, u32);
 void SeasonPictureFigure_SetTeam(void *arg0, void *arg1);
 #pragma cplusplus on
@@ -165,8 +169,6 @@ extern "C" void *SeasonPicture_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *SeasonPictureTitle_New(void *context);
-extern "C" void *Node_AddChild();
 struct V5ED744 { virtual ~V5ED744(); };
 struct W5ED744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~W5ED744(); };
 struct C5ED744 { void upd(); };
@@ -306,14 +308,12 @@ extern void SeasonPictureFrame_UpdateLine(void *p);
 extern s32 SeasonPictureFrame_UpdateLights(void *p);
 extern int SeasonPicturePanel_UpdateFade(u8 *p);
 extern int SeasonPictureLogo_UpdateTurn(u8 *p);
-extern int SeasonPictureTitle_UpdateOpen(u8 *p);
 extern int SeasonPictureFigure_UpdateSlide(u8 *p);
 extern s32 SeasonPictureTimes_IsStart(void *p, u32 t);
 extern s32 SeasonPictureTimes_GetLength(void *p);
 extern void SeasonPictureFrame_StartSides(void *p, s32 v);
 extern void SeasonPictureFrame_StartLine(void *p, s32 v);
 extern void SeasonPictureLogo_StartTurn(u8 *p, s32 v);
-extern void SeasonPictureTitle_StartOpen(u8 *p, s32 v);
 extern void SeasonPicturePanel_StartFade(u8 *p, s32 v);
 extern void SeasonPictureFigure_StartSlide(u8 *p, int v);
 extern void SeasonPictureFrame_StartLights(u8 *p, s32 v);
@@ -425,10 +425,8 @@ void PaletteWindowHolder_InitNull(void *arg0) {
     PaletteWindowHolder_Init(arg0, 0);
 }
 
-extern void Memory_DestroyHolder(void *, s32);
 extern void SeasonPictureBack_Destroy(void *, s32);
 extern void SeasonPictureBack_Build(void *);
-extern void *Node_AddChild();
 extern void NodeHolder_Set(void *, void *);
 extern void NodeHolder_Get(void *);
 extern void *PaletteWindow_New(void);
@@ -480,7 +478,6 @@ extern "C" void SeasonPictureFigure_ShowPart(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" s32 SeasonPictureKind_HasFigure(void *, s32);
 extern "C" s32 SeasonPictureColors_Has(s32, s32);
-extern "C" void Window_Clear(void *);
 extern "C" s32 SeasonPictureKind_GetPartPicture(void *, s32, s32);
 extern "C" void Window_AddPicture(void *, u32, s32, s32, s32);
 extern "C" s32 SeasonPictureColors_Get(s32, s32);
@@ -520,7 +517,6 @@ extern "C" void SeasonPictureFigure_DrawPart(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline reset
 
 extern s32 Season_HasArrangeUniform(void *);
-extern void *Season_GetArrangeRecord();
 extern s32 Season_GetClubId(void *);
 typedef struct { u8 unk0, unk1, unk2, unk3, unk4, unk5, unk6, unk7; } Unk5EE3C4;
 extern void SeasonPictureFigure_DrawArrangeUniform(void *, void *);
@@ -567,7 +563,6 @@ void SeasonPictureFigure_DrawArrangeUniform(void *arg0, void *__restrict arg1) {
 #pragma scheduling reset
 extern void SeasonPictureBack_SetLeaving(void *, u8);
 extern s32 Layout_GetWidth(void);
-extern void Screen_AttachNodeAt(void);
 extern void SeasonPictureFigure_SetLeaving(u8 *arg0, s32 arg1);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
@@ -690,18 +685,14 @@ extern "C" void *SeasonPictureTitle_Destroy(Obj5EE900 *arg0, s32 arg1) {
 }
 
 #pragma scheduling on
-extern "C" void SeasonPictureTitle_SetKind(u8 *arg0, s32 arg1);
 
-extern "C" void SeasonPictureTitle_SetLeaving(void *p, int arg1);
 
 #pragma scheduling reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SeasonPictureTitle_StartOpen(u8 *arg0, s32 arg1);
 
 #pragma cplusplus on
-extern "C" int SeasonPictureTitle_UpdateOpen(u8 *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus reset

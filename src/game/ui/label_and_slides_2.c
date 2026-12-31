@@ -5,6 +5,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -42,7 +43,6 @@ extern void *TextBase_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Text_Draw(u8 *arg0);
 extern s32 fn_1_1B7680(void);
 extern s32 fn_1_1B7688(void);

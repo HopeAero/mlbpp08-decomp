@@ -7,6 +7,16 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_school_panel.h"
+#include "game/life/life_start_menu.h"
+#include "game/life/life_stats.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_setup_and_calendar.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -20,8 +30,6 @@ typedef struct { u32 a : 8; u32 b : 4; u32 c : 4; u32 d : 4; u32 rest : 12; } Bi
 typedef struct { u32 pad; u32 a : 16; u32 b : 4; u32 c : 4; u32 d : 4; u32 rest : 4; } Bits4D86;
 typedef struct { u32 pad[2]; u32 hi : 4; u32 b0 : 4; u32 rest : 24; } Bits4D8750;
 typedef struct { u32 pad; u32 rest : 28; u32 low : 4; } Bits4D8708;
-extern void *LifeStats_GetSeason(s32);
-extern s32 Stats_CalcRate(s32, s32);
 static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     u32 a = *(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 22;
     u32 b = (*(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 12) & 0x3FF;
@@ -39,7 +47,6 @@ typedef struct {
     u32 c0 : 8; u32 c8 : 1; u32 c9 : 23;
 } Bits4D84DC;
 typedef struct { u32 pad : 16; u32 a : 4; u32 b : 4; u32 c : 4; u32 d : 4; } NibbleWord;
-s32 Life_IsPitcher(void);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -98,7 +105,6 @@ typedef struct Unk4D8540 {
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -122,7 +128,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 extern s32 Pane_SetPos(void*);
 
-extern s32 Life_IsPlayerInMajors(void);
 
 #pragma dont_inline on
 
@@ -171,7 +176,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern s32 LifeSeason_GetStartKind(void);
 extern void *memset(void *, int, u32);
 extern u16 lbl_1_bss_1DFE0[44];
 extern u16 gNumberText[32];
@@ -180,8 +184,6 @@ extern char lbl_1_data_EC24[];
 extern int sprintf(char *, const char *, ...);
 extern u32 strlen(const char *);
 extern char *strcpy(char *, const char *);
-extern void LifeGoalEntry_GetName(u16 *);
-extern void LifeText_GetName(s32, s32);
 
 extern u16 Life_GetPlayerId(void);
 #pragma dont_inline on
@@ -193,7 +195,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -223,7 +224,6 @@ extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
-extern void *Life_GetPlayerRecord(void);
 extern u8 PackedPlayer_GetRoleAptitude(void *, u8);
 
 #pragma cplusplus on
@@ -318,13 +318,11 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void *Season_GetCalendar(void);
 struct Vec4D0774 {
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
 extern "C" void Life_GetSeasonStat(void *, void *);
-extern "C" void LifeStats_GetTotalUpTo(void *, void *);
 
 #pragma cplusplus reset
 
@@ -402,9 +400,7 @@ typedef struct F4D4F98 { u8 f80 : 1; u8 x : 3; u8 f08 : 1; u8 f04 : 1; u8 f02 : 
 
 #pragma dont_inline reset
 
-void *Season_GetCalendar(void);
 
-void *Season_GetCalendar(void);
 
 #pragma use_lmw_stmw on
 
@@ -1211,7 +1207,6 @@ extern "C" void *LifeGoalLine_Create(void *parent, Entry4D8C90 *entry) {
 #pragma use_lmw_stmw on
 #pragma function_align 4
 #pragma legacy_struct_alignment on
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
@@ -1324,7 +1319,6 @@ void LifeGoalLine_SetPos(u8 *arg0) {
 /* Tells if a team has already won the World Series. */
 s32 Postseason_IsWorldSeriesWon(void) {
     s32 Season_GetEventDate(void *, s32);
-    s32 Postseason_GetWins(s32, s32);
     s32 a = Season_GetEventDate(Season_GetCalendar(), 0xF);
     if ((s32)Season_GetToday() >= a) {
         a = Season_GetEventDate(Season_GetCalendar(), 0x12);
@@ -1385,7 +1379,6 @@ void LifeGoalEntry_SetToday(Unk4D9E20 *arg0) {
 
 void LifeGoal_Check();
 s32 Season_GetEventDate(void *, s32);
-s32 Postseason_GetWins(s32, s32);
 /* Looks each day if the goals of MLB Life were reached. */
 void LifeGoal_CheckAll(void) {
     void LifeGoal_Check();
@@ -1436,7 +1429,6 @@ void LifeGoal_Check(u16 *arg0) {
 
 extern s32 Season_IsEventDay(void *, s32, void *);
 void *Season_GetToday(void);
-extern s32 Life_GetPlayerLeague(void);
 extern s32 Awards_IsWinner(s32, s32, u16);
 /* Looks if a goal about a prize was reached. */
 void LifeGoal_CheckAward(void *arg0) {
@@ -1554,8 +1546,6 @@ void LifeGoal_CheckProgress(void *arg0) {
     s32 TeamHistory_GetLastPennant();
     s32 TeamHistory_GetLastChampionship();
     s32 TeamHistory_GetLastWorldSeries();
-    s32 Life_GetDayBatting();
-    s32 Life_GetDayPitching();
     u16 kind = *(u16 *)((u8 *)arg0 + 4);
     u8 *a = (u8 *)((s32 (*)(void))Life_GetDayPitching)();
     u8 *b = (u8 *)((s32 (*)(void))Life_GetDayBatting)();
@@ -1858,15 +1848,10 @@ s32 LifeGoal_GetTestKind(s32 arg0) {
 }
 #pragma pop
 #pragma dont_inline on
-void *Life_GetPlayerRecord(void);
 s32 Season_GetYearIndex(void);
-s32 LifeSeason_GetStartKind(void);
 int PackedPlayer_GetPopularBatterTrait();
-s32 Life_IsPitcher(void);
-s32 Life_IsPlayerInMajors(void);
 u8 PackedPlayer_GetRoleAptitude(void *, u8);
 void LifeGoal_AddOnce(s32 arg0, s32 arg1);
-void LifeStats_GetTotalUpTo(void *arg0, void *arg1);
 #define G4DAD04(a, b) ((s32 (*)(s32, s16))LifeStats_GetTotalUpTo)(a, b)
 /* Gives the goals of the new year, by where he plays and what he has done. */
 void LifeGoal_SetYearGoals(void) {
@@ -1942,7 +1927,6 @@ void LifeGoal_SetYearGoals(void) {
 }
 #pragma dont_inline reset
 
-extern s32 Life_IsPlayerInMinors(void);
 extern void LifeGoal_AddOnce(s32, s32);
 void LifeGoal_AddMinorsGoal(void) {
     if (Life_IsPlayerInMinors() != 0) {
@@ -1950,7 +1934,6 @@ void LifeGoal_AddMinorsGoal(void) {
     }
 }
 
-extern void LifeText_GetName(s32, s32);
 #pragma push
 #pragma opt_propagation off
 

@@ -5,6 +5,14 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/arrange_roster.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/team_mark_picture.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/ui/team_logo.h"
 
 #pragma cplusplus on
 class Fn24036CDel { public: virtual ~Fn24036CDel(); };
@@ -19,11 +27,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
 };
 #pragma cplusplus reset
-extern void *PlayerListMark_New(void *);
-extern void fn_1_85874(void *, s32);
-extern void PlayerListMark_Show(void *, s32);
-extern void Player_Create(void *);
-extern void Player_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_SetInset(void *, f32);
 extern void TeamLogo_SetPicture(void *, s32, s32);
@@ -175,9 +178,6 @@ extern u8 *Arrange_GetTeam(s32);
 
 
 extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
-extern void TeamLogo_SetTeam(void *, s32);
-extern void *ArrangeTeam_CreatePlayers(void *);
-extern void *fn_1_2CF18(void *, s32);
 
 
 #pragma dont_inline off
@@ -189,9 +189,6 @@ extern void *fn_1_2CF18(void *, s32);
 
 #pragma dont_inline off
 
-extern void *TeamLogo_Create(void *, void *, s32);
-extern s32 TeamLogo_Init(void *);
-extern void TeamLogo_SetTeamAndKind(void *, s32, s32);
 
 
 #pragma dont_inline on
@@ -310,15 +307,6 @@ extern "C" void TeamLogo_SetPicture(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Team_IsMlb(s32);
-extern "C" s32 Team_IsArrange(s32);
-extern "C" s32 Team_IsExpansion(s32);
-extern "C" s32 Team_IsNone(s32);
-extern "C" s32 Team_IsLeagueLogo(s32);
-extern "C" s32 Team_IsSuccess(s32);
-extern "C" s32 Team_IsMii(s32);
-extern "C" s32 Team_IsMinorLeague(s32);
-extern "C" s32 Team_IsPlayerList(s32);
 /* Shows only the drawing of a team logo that suits its team and its kind. */
 extern "C" void TeamLogo_ShowKind(void *arg0) {
     class View {
@@ -399,7 +387,6 @@ extern "C" void TeamLogo_ShowKind(void *arg0) {
 /* Pictures of the id sprite (lbl_1_data_61890): six rows, one per display mode, for each kind of id;
  * the second set is the one used when the sprite's 0xE0 flag is on. */
 typedef struct PictureRef { s32 resource; s32 archive; } PictureRef;
-extern s32 TeamLogo_ShowRecord(void *, u8 *);
 extern void TeamLogo_CreateListDrawing(u8 *);
 extern void *Arrange_BuildWorkTeam(u8, u8, u8, u8, void *);
 
@@ -585,14 +572,6 @@ extern "C" void TeamLogo_LoadPicture(void *arg0) {
 
 /* Changes the team whose logo is shown. */
 void TeamLogo_SetTeam(void *arg0, s32 arg1) {
-    extern s32 Team_IsMlb(s32);
-    extern s32 Team_IsArrange(s32);
-    extern s32 Team_IsExpansion(s32);
-    extern s32 Team_IsLeagueLogo(s32);
-    extern s32 Team_IsPlayerList(s32);
-    extern s32 Team_IsSuccess(s32);
-    extern s32 Team_IsMii(s32);
-    extern s32 Team_IsMinorLeague(s32);
     if (M2C_FIELD(arg0, s32 *, 0x1F0) != 5) {
         if (Team_IsMlb(arg1) || Team_IsArrange(arg1) || Team_IsExpansion(arg1) || Team_IsLeagueLogo(arg1) ||
             Team_IsPlayerList(arg1) || Team_IsSuccess(arg1) || Team_IsMii(arg1) || Team_IsMinorLeague(arg1)) {
@@ -631,12 +610,6 @@ void TeamLogo_SetTeamAndKind(void *arg0, s32 arg1, s32 arg2) {
 #pragma opt_propagation off
 /* Tells which file has the logo of a team. */
 void *TeamLogo_GetFile(s32 id) {
-    extern s32 Team_IsMlb(s32);
-    extern s32 Team_IsMinorLeague(s32);
-    extern s32 Team_IsArrange(s32);
-    extern s32 Team_IsSuccess(s32);
-    extern s32 Team_IsMii(s32);
-    extern void *TeamMarkPicture_GetFile(u8);
 
     if (Team_IsMlb(id)) {
         return (void *)sTeamPictures[2][id].archive;
@@ -668,9 +641,7 @@ extern void fn_1_23E2F0(void *, s32);
 /* Shows the logo of an Arrange team from the data of its look. */
 s32 TeamLogo_ShowRecord(void *arg0, u8 *arg1) {
     extern void TeamMark_ShowRecord(void *, void *);
-    extern void TeamFlag_ShowRecord(void *, void *);
     extern void TeamMarkPicture_SetMark(void *, s32);
-    extern void TeamMarkPicture_SetColor(void *, s32);
     extern void TeamLogo_ShowKind(void *);
     s32 state = M2C_FIELD(arg0, s32 *, 0x1F0);
 
@@ -728,9 +699,7 @@ s32 TeamLogo_ShowRecord(void *arg0, u8 *arg1) {
 /* Shows the logo of a team made in Arrange. */
 s32 TeamLogo_ShowArrangeTeam(void *arg0, void *arg1) {
     extern void TeamMark_ShowTeam(void *, void *);
-    extern void TeamFlag_ShowSlot(void *, void *);
     extern void TeamMarkPicture_SetMark(void *, s32);
-    extern void TeamMarkPicture_SetColor(void *, s32);
     extern void TeamLogo_ShowKind(void *);
     s32 state = M2C_FIELD(arg0, s32 *, 0x1F0);
     u8 *info = (u8 *)arg1 + 0x42;
@@ -808,13 +777,6 @@ void *ArrangeTeam_CreatePlayers(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *TeamFlag_CreateOtherIn(void *);
-extern "C" void *TeamFlag_CreateIn(void *);
-extern "C" void TeamFlag_SetCapColor(void *, u32);
-extern "C" void TeamFlag_SetLetter(void *, s32, u32);
-extern "C" void *TeamMark_CreateOtherIn(void *, s32);
-extern "C" void *TeamMark_CreateIn(void *, s32);
-extern "C" void *TeamMarkPicture_Create(void *, s32);
 /* Creates, the first time it is needed, the icon, the mark or the big picture of an Arrange team inside a logo. */
 extern "C" s32 TeamLogo_CreateArrangeDrawing(void *arg0, s32 arg1) {
     if (arg1 == 0 || arg1 == 3) {
@@ -883,9 +845,7 @@ extern "C" void TeamLogo_CreateListDrawing(u8 *arg0) {
 #pragma cplusplus reset
 
 
-extern void *fn_1_2CF18(void *, s32);
 extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
-extern void TeamLogo_SetTeam(void *, s32);
 
 
 #pragma cplusplus on
@@ -895,7 +855,6 @@ extern void TeamLogo_SetTeam(void *, s32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

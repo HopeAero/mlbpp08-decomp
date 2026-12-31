@@ -10,6 +10,27 @@
 #include "engine/memory.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/game_root.h"
+#include "engine/gfx/camera.h"
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/team_mark_picture.h"
+#include "game/arrange/team_panel.h"
+#include "game/menu/boot_scene.h"
+#include "game/mii/mii.h"
+#include "game/model/model_files.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_logo.h"
+#include "game/ui/team_wordmark.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -19,12 +40,8 @@ public:
     virtual void v38(); virtual void v3C(f32, f32);
 };
 #pragma cplusplus reset
-void LogoTextMenu_SetOnKeyboard(void *, s32);
 void Pane_Destroy(void *, s32);
 void Camera_Destroy(void *, s32);
-void Scene_Destroy(void *, s32);
-void UniformPainter_Destroy(void *, s32);
-void MenuScreen_Init(void *);
 void fn_1_16070(void *, s32);
 void OriginalTeamMenu_SetMode(int *, int);
 void *OriginalTeamMenu_GetModeData(void *);
@@ -33,7 +50,6 @@ void *OriginalTeamBackground_Destroy(void *, s32);
 s32 Screen_GetLayer(void *, s32);
 void Pane_SetRoot(void *, s32);
 void *Picture_AddFromFile(s32, s32, s32, s32);
-void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 class VObj41298 {
 public:
@@ -56,7 +72,6 @@ public:
 };
 extern "C" s32 OriginalTeamMenu_HasClub(void *arg0);
 extern "C" void OriginalTeamMenu_AskAccept(u8 *arg0);
-extern "C" s32 Scene_GetCurrent(void *);
 extern "C" void Scene_SaveCursor(void *, s32, s32);
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -75,25 +90,14 @@ struct VObjC0 {
 #pragma cplusplus reset
 void Screen_SetState(void *, s32);
 void MenuScreen_Refresh(void *);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void ListCursor_SetIndex(void *, s32);
 void TeamPanel_SetName(void *, void *);
-void TeamPanel_SetCity(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void ListCursor_Create(void *);
-void PictureList_Create(void *);
-void Text_Copy(void *, u16 *);
 void __construct_array(void *, void *, void *, s32, s32);
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
 class S41698 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
@@ -155,7 +159,6 @@ void *Screen_CreatePanel(s32, s32);
 void Pane_SetRoot(void *, s32);
 void Pane_SetPosXY(void *, f32, f32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
-s32 TeamPanel_CreateIn(...);
 void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
@@ -164,7 +167,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 #undef F
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 extern void Pane_GetWorldPos(void *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
@@ -191,10 +193,6 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void LogoTextMenu_DeleteLetter(void *);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma opt_optimizecontrolflow off
 extern "C" {
@@ -205,8 +203,6 @@ extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void ListCursor_MoveUp(void *);
 extern "C" void ListCursor_MoveDown(void *);
 
@@ -218,7 +214,6 @@ extern "C" void ListCursor_MoveDown(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
@@ -234,17 +229,6 @@ u8 *Arrange_GetEditedSlot(void);
 #undef OB
 #pragma cplusplus reset
 
-void MenuScreen_Create(void *);
-
-void MenuScreen_Destroy(void *, s32);
-
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-
-#pragma cplusplus reset
-
-void MenuScreen_Build(void *);
-
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
@@ -253,11 +237,8 @@ void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
 void Screen_Update(void *);
 
-s32 ListCursor_GetIndex(void *);
-
 extern u8 *Arrange_GetEditedRecord(void);
 
-extern s32 ListCursor_GetIndex(void *);
 extern void Pane_GetWorldPos(void *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
@@ -268,7 +249,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-void *Arrange_GetHelpText(s32);
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(s32, s32);
 
@@ -281,9 +261,7 @@ extern void *lbl_1_data_4338[];
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" void ModelFiles_CreateMemory(void *, s32, s32);
-extern "C" void *ModelFiles_Get(void);
 extern "C" void Arrange_MarkIfChanged(void);
-extern "C" void UniformPainter_Create(void *);
 extern "C" void OriginalTeamMenu_ClearMode(void *arg0);
 extern "C" void *OriginalTeamBackground_Create(void *arg0);
 #pragma legacy_struct_alignment on
@@ -335,8 +313,6 @@ void OriginalTeamMenu_ClearMode(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void Scene_Init(void *);
-void Camera_Create(void *);
 /* Prepares the camera and the two parts of the picture that slides behind the uniforms. */
 void *OriginalTeamBackground_Create(void *arg0) {
     Scene_Init(arg0);
@@ -396,8 +372,6 @@ void *OriginalTeamMenu_GetModeData(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" s32 ModelFiles_ReleaseList(...);
-extern "C" s32 ModelFiles_ReleaseMemory(...);
-extern "C" s32 ModelFiles_HasMemory(...);
 class D454B8 {
 public:
     virtual ~D454B8();
@@ -483,7 +457,6 @@ typedef struct { s32 v[9]; } Tbl45794;
 __declspec(section ".rodata") static Tbl45794 lbl_1_rodata_2DEC = { { 0x1F, 0x687, 0xBDD, 0x93D, 0x93B, 0x21A, 0x219, 0x84, 0 } };
 /* Asks for the files of the Original Team screen, with the mark and logo of the team. */
 void OriginalTeamMenu_LoadFiles(void *self) {
-    s32 Team_IsExpansion(u8);
     void *list[20] = { 0 };
     Tbl45794 t = lbl_1_rodata_2DEC;
     s32 n = 0;
@@ -507,7 +480,6 @@ void OriginalTeamMenu_LoadFiles(void *self) {
 }
 
 s32 Screen_AreFilesReady(void);
-void *ModelFiles_Get(void);
 s32 ModelFiles_IsListReady(void *, s32);
 void OriginalTeamMenu_BuildParts(void *);
 void *UniformView_GetModel(void *);
@@ -548,11 +520,9 @@ void *UniformView_GetModel(void *arg0) {
 }
 
 void OriginalTeamMenu_DrawCursor(void *);
-void UniformView_Show(void *, s32);
 void fn_1_17308(void *);
 void fn_1_14340(void *);
 void fn_1_14330(void *);
-void *Screen_GetTransitions(void *);
 void SlideGroup_Add(void *, void *);
 void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 #pragma cplusplus on
@@ -706,7 +676,6 @@ extern "C" s32 OriginalTeamMenu_SelectOption(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-s32 Scene_GetCurrent(void *);
 s32 Scene_HasCursor(void *, s32);
 s32 Scene_LoadCursor(void *, s32, s32);
 /* Puts the cursor of Original Team on the option chosen last time. */
@@ -730,7 +699,6 @@ void OriginalTeamMenu_BuildFigures(void *);
 void OriginalTeamMenu_BuildBackground(u8 *);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void *Arrange_GetHelpText(s32);
 void OriginalTeamMenu_DrawTeam(void *);
 }
 /* Creates everything seen on the Original Team screen. */
@@ -810,7 +778,6 @@ extern int OriginalTeamMenu_GetMode(int *);
 extern s32 OriginalTeamMenu_HasClub(void *);
 extern void Pane_SetPos(void *, void *);
 extern void *Pane_GetPos(void *);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 class Spr46330 {
 public:
@@ -845,13 +812,8 @@ extern "C" void OriginalTeamMenu_BuildOptions(void *self) {
     ListCursor_InitLine((u8 *)self + 0x3370, 5, 0, 0);
 }
 #pragma use_lmw_stmw reset
-extern "C" s32 TeamLogo_SetKind(...);
-extern "C" s32 TeamMark_CreateIn(...);
-extern "C" s32 TeamFlag_CreateIn(...);
-extern "C" s32 fn_1_23FD4C(...);
 extern "C" s32 Pane_SetScaleXY(...);
 extern "C" s32 TeamWordmark_CreateIn(...);
-extern "C" s32 TeamPanel_CreateIn(...);
 class M464EC {
 public:
     virtual void v08(); virtual void v0C(); virtual void f10(void *);
@@ -913,11 +875,9 @@ extern "C" void OriginalTeamMenu_BuildTeam(u8 *self) {
 }
 
 #pragma cplusplus on
-extern "C" void TeamPanel_DrawStadiumName(void *, s32);
 extern "C" void TeamWordmark_RefreshArrangeTeam(void *, u8 *);
 extern "C" void TeamMark_ShowRecord(void *, u8 *);
 extern "C" void TeamMark_ShowTeam(void *, u8 *);
-extern "C" void TeamFlag_ShowSlot(void *, u8 *);
 extern "C" void TeamLogo_ShowArrangeTeam(void *, u8 *);
 extern "C" void Pane_AddX(void *, f32);
 /* Shows the edited team's name, city, stadium, emblem and flag on the original team screen. */
@@ -963,7 +923,6 @@ extern "C" void OriginalTeamMenu_DrawCursor(void *arg0) {
 }
 #pragma cplusplus reset
 
-s32 Team_IsExpansion(u8);
 #pragma dont_inline on
 /* Tells whether the last option can be used: the team comes from a club, or it is an expansion team. */
 s32 OriginalTeamMenu_HasClub(void *arg0) {
@@ -1012,20 +971,14 @@ s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
 s32 Layout_GetWidth(void);
 s32 Layout_GetHeight(void);
-void *UniformView_Create(void *);
-void UniformView_Show(void *, s32);
 void *UniformView_GetModel(void *);
 void Model_SetRotation(void *, void *);
 void *fn_1_46D38(void *);
 void Camera_SetEye(void *, void *);
-void Camera_SetOffset(void *, f32, f32);
 void UniformPainter_Load(void *, s32);
 void *Uniform_BuildEdited(void *);
-void *UniformPainter_Get(void);
-void *UniformPainter_GetUniform(void *, s32);
 void Model_SetUniform(void *, void *);
 extern "C" void Math_SetVec4(f32 *arg0, f32 x, f32 y, f32 z);
-void *Uniform_GetClubUniform(s32, s32);
 }
 #define VEC46 ((f32 *(*)(Vec46A68 *, f32, f32, f32))(Math_SetVec4))
 /* Creates the two figures with the home and road uniforms. */
@@ -1099,8 +1052,6 @@ void *fn_1_46D38(void *arg0) {
     return (u8 *)arg0 + 0x140;
 }
 
-s32 Team_IsMlb(u8);
-s32 Team_IsAllStar(u8);
 /* Gives the team back the name, logo and uniform of the club it was made from. */
 void OriginalTeamMenu_ResetToBase(void) {
     u8 *p = Arrange_GetEditedRecord();
@@ -1196,7 +1147,6 @@ extern "C" void OriginalTeamMenu_WaitLeaveAnswer(VObj41298 *arg0) {
 }
 #pragma cplusplus reset
 
-s32 Window_IsMoving(void *);
 s32 YesNoWindow_GetAnswer(void *);
 /* Tells whether a yes or no window is still open. */
 s32 YesNoWindow_IsWaiting(void *arg0) {
@@ -1411,12 +1361,6 @@ extern "C" void TeamMarkMenu_Release(void *self) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoBack(void);
@@ -1427,7 +1371,6 @@ extern void Screen_Resume(void);
 extern void Screen_RunState(void);
 extern void Screen_SetNextScene(void);
 extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
 extern void Screen_StartSlideIn(void);
 extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
@@ -1445,11 +1388,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const u8 lbl_1_rodata_2EB0[16] = { 66, 236, 0, 0, 62, 14, 250, 53, 0, 0, 0, 20, 0, 0, 0, 0 };
 void *lbl_1_data_4338[58] = {
     0, 0, (void *)OriginalTeamMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

@@ -3,6 +3,12 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "game/match/match_load.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
 extern u8 *gAtBat;
 extern void Player_Copy(void *, void *);
 
@@ -25,7 +31,6 @@ typedef struct Unk78838Obj {
     u8 *player;
     Unk78838Inner *condition;
 } Unk78838Obj;
-extern u8 Player_GetRoleAptitude(u8 *, u32);
 
 static inline s32 Unk78838_Side(Unk78838Obj *o) {
     s32 r = -4;
@@ -332,9 +337,6 @@ typedef struct {
 } Bits74960;
 
 s32 Traits_HasPopularBatter(void *);
-s32 Traits_HasPinchHitterRole(void *);
-s32 Traits_HasDefensiveSubRole(void *);
-s32 Traits_HasPinchRunnerRole(void *);
 s32 Traits_GetSwing(void *);
 s32 Traits_HasDefensiveLiability(void *);
 s32 Traits_GetPatience(void *);
@@ -378,7 +380,6 @@ s32 Traits_HasLaserBeam(void *);
 s32 Traits_HasRefined(void *);
 s32 Traits_HasAggressiveFielding(void *);
 s32 Traits_HasSpiderCatch(void *);
-s32 Traits_HasPivotMan(void *);
 s32 Traits_GetDayGame(void *);
 s32 Traits_GetRain(void *);
 s32 Traits_GetNightGame(void *);
@@ -520,7 +521,6 @@ typedef struct Bits75048 {
     u32 c6:2;
 } Bits75048;
 typedef struct Tmp75048 { u8 d[0x14]; } Tmp75048;
-void Player_ClearAbilities(void *);
 void Traits_Destroy(void *, s32);
 void Player_SetPopularBatterTrait(void *arg0, s8 arg1);
 void Player_SetPinchHitterRoleTrait(void *arg0, s8 arg1);
@@ -1363,17 +1363,10 @@ void Player_SetGoodEyeTrait(void *arg0, s32 arg1) {
 s32 Player_HasInvalidData(void *p) {
     u8 fn_1_762E0(u8 *arg0);
     s32 Player_GetMainPosition();
-    s32 Player_GetOrigin();
     u8 fn_1_762D8(u8 *arg0);
-    s32 fn_1_ECBC();
-    s32 Player_GetErrorResistance();
     s32 Player_GetFielding();
-    s32 Player_GetArmStrength();
     s32 Player_GetRunSpeed();
-    s32 Player_GetContact();
     s32 fn_1_16EA4();
-    s32 Player_GetBirthDay();
-    s32 Player_GetBirthMonth();
     if ((u16)((u16 (*)(void *))Player_GetBirthMonth)(p) == 0 || (u16)((u16 (*)(void *))Player_GetBirthMonth)(p) > 0xC) return 1;
     if ((u16)((u16 (*)(void *))Player_GetBirthDay)(p) == 0 || (u16)((u16 (*)(void *))Player_GetBirthDay)(p) > 0x1F) return 1;
     if (((u8 (*)(void *))fn_1_16EA4)(p) == 0) return 1;
@@ -1417,27 +1410,15 @@ u32 Password_IsPlayerInvalid(u8 *p) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-u16 Player_GetId();
-s32 fn_1_ECC4();
 u16 Player_GetUniformNumber();
-s32 Player_GetRecordTeam();
 s32 Player_GetSkinColor();
-s32 Player_GetBatType();
-s32 Player_GetGloveColor();
-s32 Player_GetAccessory1();
-s32 Player_GetAccessory2();
 u16 Player_GetBattingForm();
 u16 Player_GetPitchingForm();
 s32 Player_GetAptitude();
 s32 Player_GetThrowingHand();
 s32 Player_GetBattingSide();
-s32 Player_GetTrajectory();
 s32 Player_GetPower();
 s32 Player_GetPitchSpeed();
-s32 Player_GetControl();
-s32 Player_IsRookie();
-s32 Player_GetBirthYear();
-s32 Player_GetProYears();
 s32 Player_GetPitchType();
 s32 Player_GetPitchLevel();
 s32 Player_GetHairStyle();
@@ -1451,10 +1432,8 @@ s32 Player_GetGlassesColor();
 u32 Player_GetFace();
 s32 Player_IsUsed();
 u16 Player_GetSavedNameLetter();
-void Traits_CopyFromPlayer();
 void Traits_Destroy();
 s32 fn_1_16EA4();
-u8 Player_GetRoleAptitude(u8 *, u32);
 s32 Player_GetMainPosition();
 s32 Player_HasInvalidData(void *p);
 u8 fn_1_762D8(u8 *arg0);
@@ -1485,16 +1464,8 @@ s32 Player_GetZoneAway(s8 *arg0);
 s32 Player_GetZoneDownIn(s8 *arg0);
 s32 Player_GetZoneDown(s8 *arg0);
 s32 Player_GetZoneDownAway(s8 *arg0);
-u8 Player_GetStamina(u8 *);
-s32 Player_GetContact();
 s32 Player_GetRunSpeed();
-s32 Player_GetArmStrength();
 s32 Player_GetFielding();
-s32 Player_GetErrorResistance();
-s32 Player_GetBirthMonth();
-s32 Player_GetBirthDay();
-s32 Player_GetOrigin();
-s32 fn_1_ECBC();
 
 void (Player_WriteCode)(u8 *self, u8 *d)
 {
@@ -1820,7 +1791,6 @@ extern u16 Player_GetHomeRuns(void *);
 extern u16 Player_GetBattingAverage(void *);
 extern u16 Player_GetRunsBattedIn(void *);
 extern u16 Player_GetEarnedRunAverage(void *);
-extern u32 Player_GetVoiceKey(void *);
 extern u8 fn_1_76EDC(u8 *);
 /* Writes a player as a block of bytes to be saved, with last season's numbers and his recorded name. */
 void Player_WriteCodeWithStats(u8 *arg0, u8 *arg1) {
@@ -1851,13 +1821,8 @@ extern void Player_SetLastNameLetter(u8 *, s32, u16);
 extern void Player_SetFirstNameLetter(u8 *, s32, u16);
 extern void Player_SetId(void *, u16);
 extern void fn_1_779E0(void *, u32);
-extern void fn_1_773C(void *, u32);
-extern void fn_1_7750(void *, u8);
-extern void Player_SetOrigin(void *, u32);
 extern void fn_1_779F4(void *, u8);
-extern void Player_SetUniformNumber(void *, u16);
 extern void Player_SetRecordTeam(void *, u32);
-extern void Player_SetLevel(void *, u32);
 extern void Player_SetSkinColor(void *, u32);
 extern void Player_SetBatType(void *, u32);
 extern void Player_SetGloveColor(void *, u32);
@@ -1868,13 +1833,11 @@ extern void Player_SetBattingForm(void *, u16);
 extern void Player_SetPitchingForm(void *, u16);
 extern void fn_1_77A10(void *, u8);
 extern void Player_SetMainPosition(void *, u32);
-extern void Player_SetAptitude(void *, u32, u32);
 extern void Player_SetRoleAptitude(void *, u32, u32);
 extern void Player_SetThrowingHand(void *, u32);
 extern void Player_SetBattingSide(void *, u32);
 extern void Player_SetTrajectory(void *, u32);
 extern void Player_SetContact(void *, u32);
-extern void Player_SetPower(void *, u8);
 extern void Player_SetRunSpeed(void *, u32);
 extern void Player_SetArmStrength(void *, u32);
 extern void Player_SetFielding(void *, u32);
@@ -1904,15 +1867,6 @@ extern void Player_SetOwnPitchSpeedKept(void *, s8);
 extern void Player_SetOwnPitchLateness(void *, s8);
 extern void Player_SetOwnPitchSpeedCut(void *, s8);
 extern void fn_1_77C70(void *, u32, u32);
-extern void Player_SetZoneUpIn(u8 *, s32);
-extern void Player_SetZoneUp(u8 *, s32);
-extern void Player_SetZoneUpAway(u8 *, s32);
-extern void Player_SetZoneIn(u8 *, s32);
-extern void Player_SetZoneMiddle(u8 *, s32);
-extern void Player_SetZoneAway(u8 *, s32);
-extern void Player_SetZoneDownIn(u8 *, s32);
-extern void Player_SetZoneDown(u8 *, s32);
-extern void Player_SetZoneDownAway(u8 *, s32);
 extern void Player_SetHairStyle(void *, u32);
 extern void Player_SetHairColor(void *, u32);
 extern void Player_SetBeard(void *, u32);
@@ -1923,7 +1877,6 @@ extern void Player_SetGlasses(void *, u32);
 extern void Player_SetGlassesColor(void *, u32);
 extern void Player_SetFace(void *, s32);
 extern void Player_SetHomeRuns(void *, u16);
-extern void Player_SetBattingAverage(void *, u32);
 extern void Player_SetRunsBattedIn(void *, u16);
 extern void Player_SetVoiceKey(void *, s32);
 extern void fn_1_77C9C(void *, u32);
@@ -2897,10 +2850,8 @@ void Match_CoolBenchPlayer(Unk78838Obj *arg0) {
 }
 
 #pragma use_lmw_stmw reset
-extern u8 Player_GetStamina(u8 *);
 extern u16 Life_GetPlayerId(void);
 extern u8 Life_GetEnergy(void);
-extern void ModeMatch_Get(void);
 extern u32 Injury_GetLoweredPitcherAbilities(u8);
 typedef struct E78BC8 { u8 p0; u8 idx; u8 flag; u8 p3[3]; } E78BC8;
 typedef struct R78BC8 { u16 id; u8 p2; u8 form; u8 p4[2]; u8 fe; u8 p7[5]; u8 *player; Unk78838Inner *condition; u8 p14[0x18]; } R78BC8;
@@ -3019,7 +2970,6 @@ void Match_ApplyResultToPitcher(s32 kind, s32 n) {
     s8 Player_HasBattlerTrait(void *arg0);
     s8 Player_HasShortTemperTrait(void *arg0);
     s8 Player_GetAfterHitTrait(void *arg0);
-    s32 Player_GetOrigin();
     u8 *p;
     void *q;
     u8 *r;
@@ -3950,7 +3900,6 @@ extern "C" void Screen_RunState(void);
 extern "C" void Screen_SetNextScene(void);
 extern "C" void Screen_ShowMainLayers(void);
 extern "C" void Screen_ShowSheetLayer(void);
-extern "C" void Screen_StartBuild(void);
 extern "C" void Screen_StartSlideIn(void);
 extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
@@ -3972,11 +3921,6 @@ extern "C" void fn_1_17308(void);
 extern "C" void fn_1_230268(void);
 extern "C" void fn_1_2304A0(void);
 extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 extern u8 lbl_1_rodata_4560[];
 extern u8 lbl_1_rodata_464C[];
 extern u8 lbl_1_rodata_4728[];

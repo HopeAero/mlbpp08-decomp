@@ -3,6 +3,17 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/menu/season_player_edit.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_screen.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
 #pragma cplusplus on
 struct Ptmf550B68 {
     u8 pad[0x2B98];
@@ -13,16 +24,13 @@ extern "C" s32 AbilitySearchMenu_IsGradedAbility(s32 arg0, s32 arg1, s32 arg2);
 extern "C" void AbilitySearchMenu_RefreshFilterButtons(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
 extern s32 *lbl_1_data_147224[];
-s32 PlayerSearch_GetMode(void *arg0);
 extern void Math_ClearVec4(void *);
 struct T553D48 { s32 a, b, c; };
 struct TT553D48 { struct T553D48 t[5]; };
 extern void CursorFrame_SetStill(void *, s32);
-extern void *ScrollListBase_GetLayerNode(void *, int);
 extern void ScrollList_SetCursorStill(void *, s32);
 
 extern void ListCursor_InitLine(void *, s32, s32, s32);
@@ -44,31 +52,20 @@ struct VObj55AE30 {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-void *SearchSession_Get(void);
 extern void *PageArrows_GetIndex(void *);
 extern s32 ListCursor_GetIndex(void *);
 void *memcpy(void *, const void *, unsigned long);
 
 void SeasonScreen_Build(void *);
-void Screen_AddTitle(void *, s32, u32);
 
-extern void *Screen_GetTransitions(void *);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 void SeasonScreen_RequestExtraFile(void *, s32);
 
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 typedef struct { f32 v[4]; } V550C40 __attribute__((aligned(16)));
-void SeasonScreen_FinishWithSound(void *, s32, s32);
-void *Text_GetSeasonText(s32, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
@@ -89,7 +86,6 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus on
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -101,7 +97,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsHelpPressed();
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -111,7 +106,6 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void PlayerSearch_ResetAbilityFilterTable(void *);
 extern s32 AbilityPlate_Show(s32, s32, s32, s32, s32);
 extern void Menu_SetButtonDisabled(s32, s32);
 
@@ -673,7 +667,6 @@ typedef struct C554EE8 { u16 v; } C554EE8;
 const C554EE8 none554EE8 = { 0xFFFF };
 /* Highlights the selected ability and displays its explanation. */
 void AbilitySearchMenu_RefreshAbilityCursor(void * self_, s32 flag) {
-    void *Text_GetSeasonText(s32, s32);
     void HelpBox_SetText(void *, s32);
     s32 AbilityPlate_GetNamePicture();
     s32 CursorFrame_FitPicture();
@@ -753,16 +746,12 @@ const f32 lbl_1_rodata_377D4 = 1.0f;
 #pragma function_align 4
 /* Creates the ability tabs, ability list and help display. */
 void AbilitySearchMenu_BuildFilterControls(void *arg0) {
-    void *Screen_GetLayer(void *, s32);
     void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
     void ScrollList_SetCursorStill(void *, s32);
     s32 AbilitySearchMenu_IsGradedAbility(s32, s32, s32);
     void AbilitySearchMenu_RefreshFilterButtons(void *);
     void PlayerSearch_GetAbilityFilters(void *, void *);
     void SeasonLayout_GetPicturePosition(void *, s32, s32);
-    void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
-    void *ScrollListBase_GetLayerNode(void *, int);
-    void *SearchSession_Get(void);
     void Math_ClearVec4(void *);
     void Pane_SetPos(void *, void *);
     void Pane_SetRoot(void *, s32);

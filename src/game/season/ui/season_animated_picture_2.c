@@ -4,6 +4,7 @@
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/roster/pitch_chart.h"
 #pragma cplusplus on
 struct V571C28 { virtual void vf08(int); };
 #pragma cplusplus reset
@@ -399,7 +400,6 @@ extern "C" void *SeasonEnergyBar_Destroy(Unk571AEB *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_Update(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Pane_ClearChanged(void);
 extern "C" void Pane_StartClip(void);

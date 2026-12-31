@@ -7,6 +7,18 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/contract_offers.h"
+#include "game/season/menu/player_search_menu.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/ui/offer_dialog.h"
+#include "game/season/ui/season_trade_state.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/panel.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -61,7 +73,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
 extern void *Node_AddChild(void *);
-extern void *Window_New(void *);
 extern void Window_SetImmediateDraw(void *, s32);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
@@ -73,23 +84,17 @@ extern void *lbl_1_rodata_44590[];
 void OfferDialog_InstallStepMethod(void *, Tri32);
 void SeasonNumberSpinner_SetValueRange(void *, s32, s32);
 void SeasonNumberSpinner_RefreshDigitCursor(void *);
-s32 SeasonNumberSpinner_GetEditResult(void *);
 void OfferDialog_SetStep(u8 *, s32);
 void *CursorFrame_SetStill(void *);
-extern s32 ListCursor_GetIndex(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
-extern void ListCursor_Destroy(void *, s32);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern s32 PlayerTable_GetById(s32);
 
 
-void* SeasonTradeState_Get(void);
 extern void* gSeasonTradeState[];
 extern int memset();
 
-extern void ListCursor_Create(void *);
 
 #pragma dont_inline on
 
@@ -103,7 +108,6 @@ extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus on
 struct Rect6C479C { f32 v[4]; };
@@ -117,7 +121,6 @@ extern "C" f32 Math_GetRectHeight(const Rect6C479C &);
 extern "C" f32 Math_GetRectWidth(const Rect6C479C &);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus reset
-extern void *OfferDialog_Create(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -403,7 +406,6 @@ static void *s6C_titles[2] = { (void *)0x40051568, (void *)0x4005156c };
 static void *s6C_spinNames[2] = { (void *)0x40051588, (void *)0x40051590 };
 static void *s6C_digits[4] = { (void *)0x4005159c, (void *)0x400515a0, (void *)0x400515a4, (void *)0x00000000 };
 #pragma cplusplus on
-extern "C" s32 RosterRow_IsOfferingTeam(void *, s32);
 extern "C" void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern "C" void PositionBadge_SetPosition(void *, u8);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, void *, void *);
@@ -422,7 +424,6 @@ typedef struct { u8 pad[0xfc]; void *stats[2][6]; } U6C4890;
 extern "C" u8 PackedPlayer_GetMainPosition(void);
 #pragma use_lmw_stmw on
 extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 flag);
-extern "C" void UpdateTask_End_4B1C(void);
 void * const lbl_1_rodata_44560[12] = {
     (void *)0x40051520, (void *)0x40051524, (void *)0x40051528, (void *)0x4005152c, (void *)0x40051530,
     (void *)0x40051534, (void *)0x40051548, (void *)0x4005154c, (void *)0x40051550, (void *)0x40051554,
@@ -540,24 +541,19 @@ extern "C" void OfferDialog_FillPlayerInfo(void *self_, void *data_, void *src) 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, void *, s32);
 extern "C" void Window_AddText(void *, s32, void *, s32, void *);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
-extern "C" void Window_FlushBatch(void *);
 extern "C" void *SeasonRosterNameRow_New(void *, s32);
-extern "C" void *PositionBadge_New(void *);
 extern "C" Wgt6C4E80 *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 extern "C" Wgt6C4E80 *Picture_AddEmpty(void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *NumberSpinner_New(void *, void *, s32, s32, s32);
 extern "C" void *NumberSpinner_GetNode(void *);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 extern "C" Wgt6C4E80 *SeasonTeamCell_New(void *, s32, s32);
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -662,15 +658,6 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
 #pragma cplusplus reset
 
 extern "C" u8 PackedPlayer_GetMainPosition(void);
-extern "C" s32 LastSeason_GetAverage(s32);
-extern "C" s32 LastSeason_GetHomeRuns(s32);
-extern "C" s32 LastSeason_GetRunsBattedIn(s32);
-extern "C" s32 LastSeason_GetSteals(s32);
-extern "C" s32 LastSeason_GetWins(s32);
-extern "C" s32 LastSeason_GetLosses(s32);
-extern "C" s32 LastSeason_GetEra(s32);
-extern "C" s32 LastSeason_GetSaves(s32);
-extern "C" s32 LastSeason_GetStrikeouts(s32);
 extern "C" s32 Player_GetLastTitlePlace(s32, s32);
 extern "C" s32 Player_GetTitlePlace(s32, s32);
 extern "C" s32 Player_GetSeasonAverage(s32);
@@ -750,7 +737,6 @@ extern "C" void OfferDialog_ShowPlayer(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 extern void SearchSession_Open(void);
-extern void *SeasonTradeState_Create(void *);
 extern s32 SearchSession_Get(void);
 void SeasonTradeState_Open(void) {
     void *p;

@@ -16,6 +16,11 @@
 #include "game/match/match_plate_appearance.h"
 #include "game/match/match_setup.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/model.h"
+#include "game/sound/commentary_task.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 static u8 s_speedClass[16] = { 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4 };
 /* Factor of the seconds a fielder needs, by speed grade. */
@@ -152,9 +157,6 @@ extern void Ball_StartPlay(s32);
 extern void Runner_InitBatterRun(void);
 extern void PlayCamera_Start(u8 *, u8);
 extern void Defense_CalcMeetingPoints(void);
-extern void *CommentaryTask_Get(void);
-extern void CommentaryTask_CallBunt();
-extern void *Announcer_Get(void);
 extern void fn_1_23483C();
 extern void Runner_InitBatterOffPlate(void);
 extern void Runner_InitPracticeRunner(s32);
@@ -532,7 +534,6 @@ public:
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -660,7 +661,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -1179,7 +1179,6 @@ static inline void fn_1_3D248C_Add2(float add) {
 
 #pragma dont_inline reset
 
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 #pragma opt_optimizecontrolflow off
 static inline u32 Id3D567C(u32 i) {
@@ -2736,7 +2735,6 @@ void Defense_CalcMeetingPoints(void) {
 }
 #pragma fp_contract reset
 #pragma dont_inline reset
-extern void CommentaryTask_CallHit(void *);
 extern void Play_StartOverFence(void);
 extern void Ballpark_SetHomeRunShow(void *p, s32 arg);
 /* A ball in play starts: works out who runs for it. */

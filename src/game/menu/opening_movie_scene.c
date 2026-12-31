@@ -9,7 +9,12 @@
 #include "game/match/celebration_cast.h"
 #include "game/match/game_root.h"
 #include "game/match/recorded_camera.h"
-extern int Screen_SetState();
+#include "engine/gfx/movie.h"
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/edit/looks_editor.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -75,12 +80,7 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-void* Scene_GetManager(void);
-extern s32 Scene_AreFilesLoaded(void*);
-void Scene_SetFiles(void *, void *, s32);
 
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
 
 extern void ***PadManager_GetGcPad(void *, s32);
 extern void *PadManager_GetRemote(void *, s32);
@@ -107,11 +107,6 @@ void *OpeningMovieScene_New(void *arg0) {
 }
 
 void *OpeningMovieScene_Create(void *arg0) {
-    extern void *ScreenBase_Create(void *);
-    extern void Movie_Create(void *);
-    extern void Scene_Init(void *);
-    extern void Camera_Create(void *);
-    extern void MovieView_Create(void *);
     extern void *lbl_1_data_167C2C[];
     ScreenBase_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_167C2C);
@@ -126,8 +121,6 @@ void *OpeningMovieScene_Create(void *arg0) {
 void *OpeningMovieScene_Destroy(void *arg0, s32 arg1) {
     extern void MovieView_Destroy(void *, s32);
     extern void Camera_Destroy(void *, s32);
-    extern void Scene_Destroy(void *, s32);
-    extern void Movie_Destroy(void *, s32);
     extern void ScreenBase_Destroy(void *, s32);
     if (arg0 != NULL) {
         MovieView_Destroy((u8 *)arg0 + 0x440, -1);
@@ -149,16 +142,10 @@ void OpeningMovieScene_LoadFiles(void *arg0) {
 struct Pad7173E4 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual s32 v18(s32); };
 extern "C" {
 void Fade_SetOpacity(f32);
-void *Scene_GetManager(void);
 void Scene_RequestChange(void *, s32);
-void Scene_ShowBackground(void *);
-void Scene_HideBackground(void *);
-s32 fn_1_DA32C(void *);
 void *PadManager_GetRemote(void *, s32);
 void ***PadManager_GetGcPad(void *, s32);
 s32 Movie_InitPlayer(void *);
-void Movie_Release(void *);
-void Movie_SetPlay(void *, s32);
 s32 Movie_IsPlaying(void *);
 void Movie_StopOnError(void *);
 void MovieView_SetMovie(void *, void *);
@@ -167,33 +154,15 @@ void Camera_SetMode(void *, s32);
 }
 extern "C" void *lbl_1_data_167C28;
 extern "C" void ScreenBase_ForgetChild(void);
-extern "C" void ScreenBase_Release(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_OpenSheet(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_StartBuild(void);
 extern "C" void Screen_Suspend(void);
 extern "C" void Screen_WaitFiles(void);
 extern "C" void OpeningMovieScene_AreFilesReady(void);
 extern "C" void OpeningMovieScene_Update(void *self_);
 extern "C" void OpeningMovieScene_UpdateLeave(void *arg0);
-extern "C" void ScreenBase_Init(void);
-extern "C" void ScreenBase_CompilePictures(void);
-extern "C" void ScreenBase_UpdateHide(void);
-extern "C" void ScreenBase_ShowHiddenPage(void);
-extern "C" void ScreenBase_UpdateReturn(void);
-extern "C" void ScreenBase_Build(void);
-extern "C" void ScreenBase_UpdateEnter(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateSheet(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_ShowSheetLayer(void);
-extern "C" void ScreenBase_HideSheetLayer(void);
-extern "C" void ScreenBase_ShowMainLayers(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 extern u8 lbl_1_data_167C18[];
 const s32 lbl_1_rodata_46538[1] = { 0 };
 

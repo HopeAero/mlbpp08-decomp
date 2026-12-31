@@ -1,13 +1,17 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
+#include "game/life/life_debut_scene.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_setup_and_calendar.h"
 typedef struct { s8 gain[11]; s32 key; } Ent4C81E4;
 extern const Ent4C81E4 gLifeBatterPractices[45];
 extern void LifeItemList_Empty(void *);
 extern s32 Life_CountHomeItems(void);
 extern u16 *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
-s32 Life_IsPitcher(void);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -45,7 +49,6 @@ extern const Unk2F238 gLifePitcherPractices[38];
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -128,7 +131,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -138,7 +140,6 @@ extern s32 Life_GetPlayerTeam(void);
 
 #pragma cplusplus reset
 
-void LifeItemList_RemoveAt(void *arg0, s32 arg1);
 extern s32 fn_1_469FD0();
 extern void LifeItemList_Add();
 
@@ -162,8 +163,6 @@ extern void LifeItemList_Add();
 
 #pragma dont_inline reset
 
-extern void *Life_GetPlayerRecord(void);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -184,15 +183,9 @@ extern void *Life_GetPlayerRecord(void);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *Season_GetToday(void);
-#pragma cplusplus reset
 #pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
-extern "C" s32 Life_IsPlayerInMinors(void);
-extern "C" s32 Life_GetPlayerTeam(void);
 extern "C" u16 Life_GetLastPitchDay(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(s32, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
@@ -409,7 +402,6 @@ int LifePractice_TrainAlone(void *arg0, int arg1) {
     Life_AddEnergy((s8)-sum);
     return sum;
 }
-extern void* SeasonMessage_GetQueue(void);
 extern void LifePractice_AddAbilityExp(s16 *arg0, s32 arg1, s16 arg2);
 extern void LifePractice_AddPitchExp(u8 *arg0, u8 arg1, s16 arg2);
 extern s32 Math_GetSmallerU8_4C8A24(s32 a, s32 b);
@@ -555,7 +547,6 @@ int LifePractice_AddOwnGain(int arg0) {
 #pragma opt_lifetimes reset
 
 s32 LifePractice_CanUseItem(s32);
-s32 Life_HasComputer(s32);
 int LifeItem_IsForPractice(void *arg0);
 extern void LifePractice_KeepBestItem(void *, void *);
 /* Lists the training articles that can be used today, at home or in the bag. */

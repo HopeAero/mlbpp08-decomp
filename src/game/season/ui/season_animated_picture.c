@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/ui/season_animated_picture.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -15,9 +16,6 @@ extern "C" void SeasonAnimatedPicture_Finish(u8 *);
 #pragma cplusplus reset
 
 
-void *SeasonHelpSet_Get(s32);
-extern void SeasonAnimatedPicture_UpdateIdle(void *);
-extern void SeasonAnimatedPicture_Update(void *);
 #pragma cplusplus on
 class Unk56AF50 {
 public:

@@ -12,6 +12,14 @@
 #include "engine/2d/pane.h"
 #include "game/match/pitch_zone_result.h"
 #include "game/match/pitching_box_score.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 #pragma cplusplus reset
@@ -138,7 +146,6 @@ void PitchResult_Update(void *);
 extern void PitchResult_Create(void *);
 extern void *lbl_1_data_40108[];
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Scene_GetManager(void);
 extern s32 Scene_GetPrevious(void);
 #pragma dont_inline on
 
@@ -146,13 +153,9 @@ extern s32 Scene_GetPrevious(void);
 
 #pragma cplusplus on
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 #pragma ppc_iro_level 1
 struct Vec1A6BBC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void PitchResult_BuildParts(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
@@ -320,8 +323,6 @@ void *PitchTypeRow_New(void *arg0) {
 extern s32 lbl_1_data_3FF84;
 extern s32 lbl_1_data_3FF88[];
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *PitchMark_New(void *, s32, s32);
 void PitchTypeRow_Build(void *arg0) {
@@ -557,11 +558,9 @@ extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" s32 PitchResult_GetTypePicture(s32);
 extern "C" s32 Input_IsWiiRemote(s32);
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
 extern "C" void ButtonIcon_SetSynced(void *, u8);
 extern "C" s32 Input_GetButtonPicture(s32, s32);
 extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void *PitchMark_New(void *, s32, s32);
@@ -1393,7 +1392,6 @@ extern "C" void PitchPlotResult_SetReplay(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-f32 Math_GetAbsoluteFloat(f32);
 #pragma fp_contract off
 void PitchPlotResult_CalcMarkPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 y) {
     f32 sx;
@@ -1446,8 +1444,6 @@ u16 PitchPlotResult_ClassifyResult(void *arg0, u16 arg1) {
 }
 
 extern void *lbl_1_data_40228[];
-void LineupMenu_Create(void *);
-void LineupMenu_Release(void *);
 void ResultScreenFlags_Init(u8 *);
 void *ResultScreen_Create(void *arg0) {
     LineupMenu_Create(arg0);
@@ -1465,7 +1461,6 @@ void ResultScreenFlags_Init(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void ResultScreen_Init(void *arg0) {
-    extern void LineupMenu_Init(void *);
     extern void fn_1_16070(void *, s32);
     extern void *fn_1_1B450(void *);
     extern void LineupMenuFlags_SetHeader(void *, s32);
@@ -1548,7 +1543,6 @@ void ResultScreen_SetSeasonStats(void *arg0, u8 arg1) {
 
 extern s32 lbl_1_data_40220;
 extern s32 lbl_1_data_40224;
-extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern s32 TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 #pragma cplusplus on
@@ -1590,35 +1584,15 @@ void *PitchingBoxScore_New(void *arg0) {
     return obj;
 }
 
-extern void LineupMenu_Build(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_Update(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_Refresh(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
-extern void Screen_AttachNodeAt(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
@@ -1646,14 +1620,6 @@ extern void PitchResult_MoveUp(void);
 extern void PitchResult_MoveDown(void);
 extern void PitchResult_MoveLeft(void);
 extern void PitchResult_MoveRight(void);
-extern void fn_1_230268(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

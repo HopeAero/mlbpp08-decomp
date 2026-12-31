@@ -2,6 +2,12 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/texture_scroll.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/lamp_glare.h"
+#include "game/stadium/stadium.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -17,7 +23,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern void Stadium_HideUnseenParts(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -33,15 +38,10 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -55,7 +55,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -98,7 +97,6 @@ extern void Stadium_RequestFiles(void *);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -235,14 +233,10 @@ struct T6FFDDC {
 #ifndef VOBJ_CLASSES
 #define VOBJ_CLASSES
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
-extern "C" void Stadium_Update(void *);
 
 #pragma cplusplus reset
 
 extern void StadiumView_SetLight(void *, s32);
-extern void LampGlare_Show(void *, s32);
-extern void Stadium_ShowLampPieces(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -273,7 +267,6 @@ extern void Stadium_ShowLampPieces(void *);
 
 #pragma dont_inline reset
 
-extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -282,7 +275,6 @@ extern void Stadium_HideUnseenParts(void *);
 #ifndef VOBJ_CLASSES
 #define VOBJ_CLASSES
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
 
 #pragma dont_inline on
 
@@ -317,11 +309,6 @@ extern "C" void Stadium_HideUnseenParts(void *);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Stadium_Update(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -460,24 +447,8 @@ s32 fn_1_70F940(s32 arg0, int arg1) {
     return TropicanaField_Destroy(arg0 - 0x40, arg1);
 }
 
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
-extern void fn_1_6E82F4(void);
 const f32 lbl_1_rodata_45E30[6] = { 0.0f, 14.0f, 5.0f, 1.0f, -108.0f, 27.0f };
 void *lbl_1_data_167208[44] = {
     0, 0, (void *)BuschStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

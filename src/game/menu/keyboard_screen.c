@@ -6,6 +6,15 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/math/vec.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 struct VObjCA704 {
@@ -35,9 +44,7 @@ public:
     virtual void *vD0();
 };
 #pragma cplusplus reset
-extern void MenuScreen_Init(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void fn_1_16070(void *, s32);
 
 extern void Screen_AttachNode(void *, s32);
 
@@ -46,14 +53,7 @@ struct DtorC1370 {
     virtual void vf08(s32);
 };
 #pragma cplusplus reset
-extern void *Screen_CreateButtonIcon(void *, s32);
 extern s32 Input_GetButtonPicture(s32, s32);
-extern void KeyboardScreen_CreatePanels(void *, void *, s32);
-extern void KeyboardScreen_PlaceCursorIcons(void *, s32);
-extern void KeyboardScreen_PlaceButtonPictures(void *, s32);
-extern void KeyboardScreen_CreateCursorIcons(void *, void *, s32);
-extern void KeyboardScreen_CreateButtonPictures(void *, void *, s32);
-extern s32 KeyboardScreen_CreateTextField(void *, void *, s32, s32);
 #pragma cplusplus on
 class VObjCACE4 {
 public:
@@ -89,22 +89,14 @@ public:
 
 #pragma dont_inline reset
 
-extern void *Keyboard_Create(void *, s32, s32);
-extern void Keyboard_Build(void *);
-
 #pragma scheduling off
 
 #pragma scheduling reset
-extern void MenuScreen_Create(void *);
-extern void MenuScreen_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_14058[];
 extern s32 fn_1_B84E0(void *);
 extern s32 fn_1_CA468(void *);
 extern void Screen_ForgetChild(void *, void *);
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-#pragma cplusplus reset
 #pragma cplusplus on
 class VObjCA3CC {
 public:
@@ -124,8 +116,6 @@ public:
     virtual void vfD8(); virtual void vfDC(); virtual void vfE0(s32); virtual void vfE4();
 };
 #pragma cplusplus reset
-extern void MenuScreen_Build(void *);
-extern void Screen_SetState(void *, s32);
 extern void *Keyboard_New();
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
@@ -135,18 +125,12 @@ typedef struct { s32 v[2]; } CA648Tbl;
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void Math_CopyVec4_F118(void *, s32);
-extern "C" void Vec_SubtractSelf(void *, void *);
-extern "C" struct MenuWidget *Screen_CreatePanel(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void *TextField_New(s32, s32, s32);
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -654,52 +638,15 @@ void *Keyboard_New(s32 arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_Refresh(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230268(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 void * lbl_1_data_14058[58] = {
     0, 0, (void *)KeyboardScreen_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,
     (void *)Screen_RunState, (void *)KeyboardScreen_Release, (void *)KeyboardScreen_Init,

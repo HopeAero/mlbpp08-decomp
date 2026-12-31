@@ -2,6 +2,15 @@
 #include "common.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/hud/milestone_panel.h"
+#include "engine/math/vec.h"
+#include "game/arrange/strength_chart.h"
+#include "game/life/life_stat_readers.h"
+#include "game/roster/player_code.h"
+#include "game/season/player_generator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/stadium/ballpark.h"
+#include "game/ui/points_screen.h"
 extern s32 CommentaryFacts_WonPlayerOfMonth(void *, u16, u32, u32);
 f32 fn_1_18AC10(void);
 f32 Commentary_GetLandingX(void);
@@ -46,7 +55,6 @@ extern void *gField;
 extern f32 lbl_1_rodata_132B0;
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void Vec_Cross(f32 *, void *, void *);
 s32 fn_1_18CE34(void);
@@ -222,7 +230,6 @@ void fn_1_1954C4();
 static const f32 originCoord[1];
 typedef struct E1871F0 { s32 id; s32 pad; f32 val; } E1871F0;
 void fn_1_1871F0(void *arg0, s32 arg1) {
-    s32 Rand_GetUpTo(s32);
     u8 *self;
     E1871F0 *e = (E1871F0 *)arg1;
     self = arg0;
@@ -1723,7 +1730,6 @@ s32 fn_1_18A97C(void) {
     return (b + a) > -5.0f;
 }
 
-extern f32 Math_GetAbsoluteFloat(f32);
 extern f32 fn_1_18949C(void);
 extern f32 fn_1_18948C(void);
 extern u8 *fn_1_18AA38(u8);
@@ -1807,7 +1813,6 @@ s32 fn_1_18AC80(s32 arg0) {
     return ret;
 }
 
-extern s32 Rand_GetUpTo(s32);
 s32 fn_1_18AD4C(void *arg0) {
     s32 r = 0;
     if (((s32 (*)(void *))fn_1_18CE00)(arg0) && !((s32 (*)(void *))fn_1_18CE90)(arg0) && !((s32 (*)(void *))fn_1_18CF04)(arg0)) {
@@ -1839,8 +1844,6 @@ u32 fn_1_18AF44(void) {
     return gMatch[0x1C];
 }
 
-extern void *Stadium_Get();
-extern s32 Ballpark_GetHomeRunShow(void *);
 s32 fn_1_18AF54(void) {
     s32 var_r31 = 0;
     if (Stadium_Get() != 0) {
@@ -2151,8 +2154,6 @@ int CommentaryFacts_IsLifeMode(void *arg0);
 u16 CommentaryFacts_GetBatterId(void);
 int Player_GetCareerHomeRuns(u16 arg0);
 u16 Life_GetPlayerId(void *arg0);
-s32 Season_GetYearIndex(void);
-int LifeStats_GetHomeRunsUpTo(s16 arg0);
 #pragma dont_inline on
 int fn_1_18BE10(u8 *arg0) {
     int r = 0;
@@ -2170,7 +2171,6 @@ int fn_1_18BE10(u8 *arg0) {
 
 int fn_1_18B2B4(void);
 int Player_GetCareerHits(u16 arg0);
-int LifeStats_GetHitsUpTo(s16 arg0);
 int fn_1_18BED4(u8 *arg0) {
     int r = 0;
     if (CommentaryFacts_IsRegularSeasonGame(Commentary_GetFacts(arg0))) {
@@ -2187,7 +2187,6 @@ int fn_1_18BED4(u8 *arg0) {
 
 int fn_1_18C05C(void);
 int Player_GetCareerRunsBattedIn(u16 arg0);
-int LifeStats_GetRunsBattedInUpTo(s16 arg0);
 int fn_1_18BF98(u8 *arg0) {
     int r = 0;
     if (CommentaryFacts_IsRegularSeasonGame(Commentary_GetFacts(arg0))) {
@@ -2211,7 +2210,6 @@ int fn_1_18C05C(void) {
 
 int fn_1_18B2EC(void);
 int Player_GetCareerDoubles(u16 arg0);
-int LifeStats_GetDoublesUpTo(s16 arg0);
 int fn_1_18C094(u8 *arg0) {
     int r = 0;
     if (CommentaryFacts_IsRegularSeasonGame(Commentary_GetFacts(arg0))) {
@@ -2228,7 +2226,6 @@ int fn_1_18C094(u8 *arg0) {
 
 int fn_1_18B324(void);
 int Player_GetCareerTriples(u16 arg0);
-int LifeStats_GetTriplesUpTo(s16 arg0);
 int fn_1_18C158(u8 *arg0) {
     int r = 0;
     if (CommentaryFacts_IsRegularSeasonGame(Commentary_GetFacts(arg0))) {
@@ -2246,7 +2243,6 @@ int fn_1_18C158(u8 *arg0) {
 extern s32 fn_1_18B118(void);
 unsigned int fn_1_18C2E0(u16 arg0);
 int fn_1_18C314(void);
-int LifeStats_GetBatterStrikeoutsUpTo(s16 arg0);
 int fn_1_18C21C(u8 *arg0) {
     int r = 0;
     if (CommentaryFacts_IsRegularSeasonGame(Commentary_GetFacts(arg0))) {
@@ -2279,7 +2275,6 @@ int fn_1_18C314(void) {
 
 int fn_1_18C410(void);
 int Player_GetCareerSacrificeBunts(u16 arg0);
-int LifeStats_GetSacrificeBuntsUpTo(s16 arg0);
 int fn_1_18C34C(u8 *arg0) {
     int r = 0;
     if (CommentaryFacts_IsRegularSeasonGame(Commentary_GetFacts(arg0))) {
@@ -2323,8 +2318,6 @@ s32 fn_1_18C448(void *arg0) {
 }
 
 s32 fn_1_18C534(void *arg0, s32 arg1) {
-    u8 *Record_GetSeasonBatting(s32, s32);
-    s32 Record_IsActive(u8 *);
     u32 CommentaryFacts_GetHomeRuns(void *, u16);
     s32 CommentaryFacts_GetHits(void *, u16);
     s32 CommentaryFacts_GetRunsBattedIn(void *, u16);
@@ -2398,8 +2391,6 @@ s32 fn_1_18C534(void *arg0, s32 arg1) {
     return ret;
 }
 
-u8 *Record_GetCareerBatting(s32, s32);
-s32 Record_IsActive(u8 *);
 s32 fn_1_18C804(void *arg0, s32 arg1) {
     s32 ret = -1;
     u8 *p;
@@ -3216,7 +3207,6 @@ int fn_1_18E2A8(void *arg0) {
     return fn_1_18E2B0(arg0, 0xd);
 }
 
-extern s32 Season_GetYearIndex(void);
 extern s32 LifeStats_GetSeasonAwards(s32);
 int fn_1_18E314(void *arg0, int arg1);
 int fn_1_18E2B0(void *arg0, int arg1) {

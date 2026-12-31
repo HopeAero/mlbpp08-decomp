@@ -5,6 +5,11 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/render_state.h"
+#include "game/roster/pitch_list.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/number_text.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -40,7 +45,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-extern "C" int Match_IsSuccessMode();
 extern "C" s32 SuccessMatch_GetPracticeCount(void);
 class VCallObj89274 {
 public:
@@ -103,7 +107,6 @@ void PitchChart_AttachTo(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void Node_SetColor(void *, void *);
 
 #pragma cplusplus on
@@ -280,18 +283,9 @@ typedef struct {
     f32 arrowY[9];
 } PitchPanel94440;
 extern "C" {
-void NumberText_SetSpacing(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void *PitchName_New(void *, s32);
 void PitchName_SetPos(void *, f32, f32);
-void PitchName_SetVisible(void *, int);
-void *RenderState_Create(void);
-void RenderState_SetDepthTest(void *, s32);
-void RenderState_SetDepthCompare(void *, s32);
-void RenderState_SetDepthWrite(void *, s32);
-void RenderState_SetLighting(void *, s32);
-void RenderState_SetBlend(void *, s32);
-void RenderState_SetCulling(void *, s32);
 void ModelNode_SetRenderState(void *, void *);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
@@ -480,7 +474,6 @@ void PitchingPracticePanel_RefreshPitchName(void *);
 void PitchingPracticePanel_UpdateTarget(PitchPanel94440 *);
 void Hud_BlinkPitchMark(u8 *);
 }
-extern "C" void UpdateTask_End_4B1C(void);
 s32 pitchPos94440[9] = {
     0x400000ec, 0x400000f0, 0x400000f4, 0x400000f8, 0x400000fc, 0x40000100, 0x40000104, 0x40000108, 0x4000010c
 };
@@ -616,7 +609,6 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
 #pragma cplusplus reset
 
 void PitchName_Refresh(void *);
-void PitchName_SetVisible(void *, int);
 int fn_1_952A4(int arg0) {
     return arg0 & 0xF;
 }

@@ -12,6 +12,22 @@
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/runner_boxes.h"
+#include "engine/2d/quad.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/random.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/arrange/strength_chart.h"
+#include "game/home_run/home_run_stadium_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/main_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/rules_menu.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 class VObjD0 {
@@ -32,26 +48,14 @@ public:
     virtual void *vD0();
 };
 #pragma cplusplus reset
-extern void MenuScreen_Init(void *);
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void Quad_Create(void *);
-extern void Node3D_Init(void *);
-extern void Node3D_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void fn_1_16070(void *, s32);
 
 extern const f32 lbl_1_rodata_BFD4;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; } SlotCC4D0;
 
-extern void Keyboard_ShowPage();
-
 extern s32 ListCursor_GetIndex(void *);
 
-extern void *CursorFrame_New(void *, s32);
-
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 extern void *Surf_Create(s32, void **, s32, void **, s32);
 extern void *Scene_GetManager(void);
 
@@ -86,14 +90,8 @@ extern void *Scene_GetManager(void);
 #pragma scheduling off
 
 #pragma scheduling reset
-extern void MenuScreen_Create(void *);
-extern void MenuScreen_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Screen_ForgetChild(void *, void *);
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-#pragma cplusplus reset
-extern void MenuScreen_Build(void *);
 extern void Screen_SetState(void *, s32);
 extern void Math_ClearVec4(void *);
 #pragma dont_inline on
@@ -819,25 +817,17 @@ void* MainMenu_New(void* arg0) {
 #pragma cplusplus on
 extern "C" {
 extern void *lbl_1_data_1484C[];
-void MenuScreen_Create(void *);
-s32 Random_GetBelow(s32);
 void *ListCursor_Create(void *);
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, s32);
-void Scene_Init(void *);
-void Camera_Create(void *);
-void Node3D_Init(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_ClearDescription(void *);
-void Quad_Create(void *);
 Vec *Math_SetVec4(Vec *, f32, f32, f32);
 Color *Math_SetFourFloats(Color *, f32, f32, f32, f32);
 void *Scene_GetManager(void);
 s32 Scene_LoadCursor(void *, s32, s32);
 void ListCursor_InitGrid(void *, s32, s32, s32, s32);
 s32 Match_GetGameMode(void);
-void GameData_DisconnectTables(void);
-void GameData_ConnectTables(void);
 s32 Scene_GetPrevious(void *);
 void Fade_UncoverFrom(s32, s32, s32, s32);
 f32 Fade_GetOpacity(void);
@@ -961,12 +951,9 @@ struct MenuPart { virtual ~MenuPart(); };
 #define MENU_DELETE_AT(off, field) if (slot->field) { delete (MenuPart *)slot->field; slot = MENU_AT(off); slot->field = 0; }
 #define MENU_DELETE_LAST(off, field) if (slot->field) { delete (MenuPart *)slot->field; MENU_AT(off)->field = 0; }
 extern "C" {
-void Quad_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void Camera_Destroy(void *, s32);
-void Scene_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
-void MenuScreen_Destroy(void *, s32);
 }
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -1050,7 +1037,6 @@ void MainMenu_LoadFiles(MainMenu *self) {
 extern s32 fn_1_DA32C(void *);
 extern void Scene_ShowBackground(void *);
 extern void MainMenu_Build(MainMenu *);
-extern s32 Screen_IsEnterOver(void *);
 /* Starts the music and the background and builds the main menu. */
 void MainMenu_StartBuild(void *arg0) {
     LoadingSign_Show(0);
@@ -1065,7 +1051,6 @@ void MainMenu_StartBuild(void *arg0) {
 
 void MainMenu_FadeInButtons(void *);
 void MainMenu_AnimateButtons(MainMenu *);
-void Screen_UpdateEnter(void *);
 /* One frame of the main menu coming in. */
 void MainMenu_UpdateEnter(void *arg0) {
     MainMenu_AnimateButtons(arg0);
@@ -1099,7 +1084,6 @@ void *PadManager_GetMergedPad(void *, s32);
 RemoteState *PadManager_GetGcPad(void *, s32);
 s32 MergedPad_IsGcPadConnected(void *);
 s32 MergedPad_GetDeviceKind(void *);
-f32 Math_GetAbsoluteFloat(f32);
 void Node3D_SetRotationY(void *, f32);
 f32 fn_1_CF020(Quad *);
 void TexQuad_Show(Quad *, s32);
@@ -1313,8 +1297,6 @@ void MainMenu_UpdateLeave(void *arg0) {
 /* Runs the "attach the controller" dialog, then leaves for the chosen mode. */
 #pragma cplusplus on
 extern "C" void ControllerPrompt_Show(MenuWidget *, s32, s32, s32, s32);
-extern "C" void fn_1_7580E8(s32);
-extern "C" void fn_1_757E9C(s32);
 extern "C" void Input_SetControllerType(s32, s32);
 #pragma opt_common_subs off
 /* Runs the window that explains the controls of the mode chosen; on A it enters the mode. */
@@ -1424,7 +1406,6 @@ s32 MainMenu_IsEnterOver(void *arg0) {
     return 0;
 }
 
-extern s32 Screen_IsLeaveOver(void *);
 /* Tells whether the main menu has finished going out. */
 s32 MainMenu_IsLeaveOver(void *arg0) {
     if (Screen_IsLeaveOver(arg0) && *(f32 *)((u8 *)arg0 + 0x2BDC) >= 1.0f) {
@@ -1443,10 +1424,8 @@ FRect *Math_SetRect(FRect *, f32, f32, f32, f32);
 
 extern "C" {
 void Camera_SetLookAt(void *camera, Vec *eye, Vec *target, Vec *up);
-void Screen_AddHelpItem(MainMenu *, s32);
 void *Screen_GetLayer(MainMenu *, s32);
 void Node3D_SetUniformScale(void *, f32);
-void Node3D_SetIgnoreParent(void *, s32);
 void Node3D_SetRotationZ(void *, f32);
 Node3D *PictureModel_NewFromGroup(void *, s32, s32, f32, f32, s32);
 void Node3D_SetX(void *, f32);
@@ -1454,8 +1433,6 @@ void Node3D_SetY(void *, f32);
 void Node3D_SetZ(void *, f32);
 void Node3D_SetScale(void *, Vec *);
 MenuWidget *Screen_CreatePanel(void *, s32);
-void *FileData_LoadTexture(s32, s32);
-void *FileData_LoadPalette(s32, s32);
 void *Surf_Create(s32, void **, s32, void **, s32);
 MenuWidget *Label_Add(void *, s32, s32);
 u16 *MainMenu_GetHelpText(s32);
@@ -1465,7 +1442,6 @@ void TexQuad_SetTexelRect(Quad *, s32, s32, s32, s32);
 void TexQuad_SetSize(Quad *, f32, f32);
 void *TexQuad_GetRenderState(Quad *);
 void *TexQuad_GetModel(Quad *);
-void RenderState_SetBlend(void *, s32);
 void TexQuad_Show(Quad *, s32);
 void Quad_SetX(Quad *, f32);
 void Quad_SetY(Quad *, f32);
@@ -1473,7 +1449,6 @@ void Quad_SetScaleX(Quad *, f32);
 void Quad_SetScaleY(Quad *, f32);
 void Screen_SetQuadAlpha(Quad *, f32);
 void CursorFrame_SetSize(MenuWidget *, f32, f32);
-void CursorFrame_SetOwnPicture(MenuWidget *, FlashImages *);
 void Quad_SetRect(void *, FRect *);
 void Quad_SetCornerColor(void *, s32, Color *);
 MenuWidget *ControllerPrompt_New(void *);
@@ -1486,7 +1461,6 @@ void Screen_SetQuadTiltX(Quad *, f32);
 void Screen_SetQuadHeight(Quad *, f32);
 void Screen_SetQuadTiltY(Quad *, f32);
 void MainMenu_SortButtons(MainMenu *);
-void Picture_SetPieceArea(void *, s32, s32, s32, s32, s32, s32, s32);
 s32 MainMenu_GetChosenMode(MainMenu *);
 f32 Math_WrapAngle(MainMenu *, f32);
 }
@@ -1783,7 +1757,7 @@ void Screen_SetQuadTiltY(Quad *quad, f32 value) {
 /* Per-frame look of the 12 buttons: the chosen one grows and shows its selected art, the label faces swing,
  * and the shine turns the plate once. */
 #pragma cplusplus on
-extern "C" f32 Math_SinFloat(f32); /* sine */
+ /* sine */
 extern "C" Vec *Node3D_GetScale(void *);
 extern "C" Vec *Node3D_GetRotation(void *);
 #pragma opt_strength_reduction off
@@ -1953,7 +1927,6 @@ extern "C" void MainMenu_FadeOutButtons(void *a0) {
 #pragma cplusplus reset
 /* The gold plate of each button blinks: alpha and turn follow pulsePhase, with a pause of sPulseWait frames. */
 void MainMenu_PulseButtonPlates(MainMenu *self) {
-    extern f32 Math_GetAbsoluteFloat(f32);
     extern void Quad_SetAngle(Quad *, f32);
     s32 i;
     f32 alpha;
@@ -2020,25 +1993,12 @@ f32 Math_WrapAngle(MainMenu *self, f32 x) {
     return x;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
 extern void fn_1_10CA0(void);
@@ -2052,7 +2012,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);

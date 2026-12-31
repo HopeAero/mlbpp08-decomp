@@ -8,8 +8,19 @@
 #include "engine/memory.h"
 #include "game/match/hud/edge_marks.h"
 #include "game/match/hud/replay_wipe.h"
+#include "engine/2d/quad.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/scene/node3d.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/scene.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/system/mode_loader.h"
 extern void Node3D_SetUniformScale(void *, f32);
-extern f32 Angle_WrapOnce(f32);
 extern void Node3D_SetRotationZ(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -38,8 +49,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *FileData_LoadTexture(s32, u32);
-extern void *FileData_LoadPalette(s32, u32);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -97,13 +106,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
-extern "C" f32 Math_SinFloat(f32);
-
-#pragma cplusplus reset
-
-
-#pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -113,12 +115,6 @@ extern "C" f32 Math_SinFloat(f32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadTexture(s32, u32);
-extern "C" void *FileData_LoadPalette(s32, u32);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -169,9 +165,7 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus reset
 
-extern void Node3D_Destroy();
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -205,7 +199,6 @@ extern void Scene_Destroy(void *, s32);
 #pragma cplusplus reset
 #pragma function_align reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" void Node3D_SetX(void *, f32);
@@ -237,10 +230,6 @@ extern "C" void Node3D_SetChanged(void *, s32);
 #pragma optimization_level 1
 
 #pragma optimization_level reset
-
-extern s32 Team_IsMlb(s32);
-extern s32 Team_IsSuccess(s32);
-extern s32 Team_IsMii(s32);
 
 #pragma dont_inline on
 
@@ -288,9 +277,6 @@ extern s32 Team_IsMii(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void *Scene_Init(void *);
-void *Camera_Create(void *);
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -320,7 +306,6 @@ void *Camera_Create(void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma use_lmw_stmw reset
-extern "C" s32 Match_IsSeasonMode(void);
 
 #pragma use_lmw_stmw on
 
@@ -387,16 +372,9 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 
 extern void *SurfBuilder_Build(void *, s32);
 
-#pragma cplusplus on
-extern "C" s32 Match_IsSeasonMode(void);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void UpdateTask_End_4B1C(void);
 
 #pragma schedule off
 #pragma schedule reset
@@ -479,7 +457,6 @@ void UpdateTask_End_4B1C(void);
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma use_lmw_stmw on
 
@@ -496,8 +473,6 @@ void ModeLoader_FreeModule(u8 *arg0);
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
-extern s32 Match_IsSeasonMode(void);
 
 #pragma dont_inline on
 
@@ -534,10 +509,6 @@ extern "C" void *ReplayWipe_New(void *arg0, void *arg1) {
 }
 
 extern "C" void *lbl_1_data_F608[];
-extern "C" void *Scene_Init(void *);
-extern "C" void *Camera_Create(void *);
-extern "C" void Quad_Create(void *);
-extern "C" void Node3D_Init(void *);
 /* Prepares the empty curtain of a replay. */
 extern "C" void *ReplayWipe_Create(void *arg0) {
     u8 *p;
@@ -778,12 +749,10 @@ extern "C" Color_B61B8 *Math_SetVec4(Color_B61B8 *, f32, f32, f32);
 extern "C" Color_B61B8 *Math_SetRect(Color_B61B8 *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, Color_B61B8 *);
 extern "C" void Quad_SetRect(void *, Color_B61B8 *);
-extern "C" void Quad_Destroy(void *, s32);
 extern "C" void Node3D_SetX(void *, f32);
 extern "C" void Node3D_SetY(void *, f32);
 extern "C" void Node3D_SetRotationZ(void *, f32);
 extern "C" void Node3D_SetUniformScale(void *, f32);
-extern "C" f32 Math_SinFloat(f32);
 extern "C" void Quad_SetX(u8 *, f32);
 extern "C" void Quad_SetY(u8 *, f32);
 extern "C" void Quad_SetScaleX(u8 *, f32);
@@ -1060,19 +1029,10 @@ extern "C" void *TexQuad_New(void *, void *, void *, s32, Color_B61B8 *, Color_B
 extern "C" void TexQuad_SetIgnoreParent(void *, s32);
 extern "C" void TexQuad_SetSize(void *, f32, f32);
 extern "C" void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
-extern "C" f32 Angle_WrapOnce(f32);
 extern "C" void *TexQuad_GetRenderState(void *);
-extern "C" void RenderState_SetBlendMode(void *, s32);
-extern "C" void Node3D_SetIgnoreParent(void *, s32);
 extern "C" void Node3D_SetScale(void *, Color_B61B8 *);
 extern "C" void Quad_SetAngle(u8 *, f32);
 extern "C" void Screen_SetQuadAlpha(u8 *, f32);
-extern "C" s32 Match_IsSeasonMode(void);
-extern "C" s32 Team_IsMii(s32);
-extern "C" s32 Team_IsSuccess(s32);
-extern "C" s32 Team_IsMlb(s32);
-extern "C" void *FileData_LoadTexture(s32, u32);
-extern "C" void *FileData_LoadPalette(s32, u32);
 /* builds the presentation of the two teams */
 #pragma push
 #pragma dont_inline on

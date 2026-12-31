@@ -2,6 +2,18 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/model/model_node.h"
+#include "engine/model/shadow.h"
+#include "engine/model/skin_model.h"
+#include "engine/scene/node3d.h"
+#include "game/anim/anim.h"
+#include "game/mii/mii.h"
+#include "game/mii/mii_team.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/character_view.h"
+#include "game/model/piece_textures.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
 s32 lbl_1_data_25FC8[] = {
     0x4002C720, 0x4002C760, 0x4002C7A0, 0x4002C7E0, 0x4002C820, 0x4002C860, 0x4002C8A0
 };
@@ -38,18 +50,11 @@ s32 earringPalettes_26150[] = {
     0x4008F080, 0x4008F0C0, 0x4008F100
 };
 extern void PieceSlot_SetPalette(void *, void *, s32);
-extern void Model_ShowSpecialMask(u8 *, s32);
-extern void Model_SetSpecialHead(u8 *, s32);
-extern void Model_ShowMiiFace(u8 *, s32);
 extern void Model_ShowHairAndBeard(u8 *);
 extern void Model_ShowGlassesAndEarrings(u8 *);
 extern void Model_SetNumberVisible(u8 *, s32);
 extern void Model_SetChestLetterVisible(u8 *, s32);
 extern void Model_SetCapLetterVisible(u8 *, s32);
-extern void Model_ShowBody(u8 *, s32);
-extern void Model_ShowRightHand(u8 *, s32);
-extern void Model_ShowLeftHand(u8 *, s32);
-extern void Model_ShowChestPiece(u8 *, s32);
 extern void Model_ShowFielderHands(u8 *);
 extern void Model_ShowCatcherHands(u8 *);
 void Anim_SetHeadTiltOn(char *, char);
@@ -57,7 +62,6 @@ void Model_ShowEarGuard(u8 *);
 void Model_ShowCatcherHeadgear(u8 *);
 extern void Model_ShowRightEarGuard(void *, s32);
 extern void Model_ShowLeftEarGuard(void *, s32);
-extern void Model_ShowHeadgear(u8 *, s32);
 
 extern void __destroy_arr(void *, void *, int, int);
 int Piece_Destroy(int arg0, int arg1);
@@ -78,9 +82,7 @@ typedef struct Obj16F228 {
 
 extern u8 lbl_1_data_1D95C[12];
 extern void *lbl_1_data_26330[];
-extern void Model_Create(void *);
 extern void *lbl_1_data_265E8[];
-extern void MiiHeadModel_Create(void*);
 extern void *lbl_1_data_26748[];
 extern void *DressedModel_Create(void*);
 void Look_SetMii();
@@ -89,26 +91,21 @@ extern void *lbl_1_data_267A0[];
 extern void *BatModel_Create(void*);
 extern void *lbl_1_data_266E8[24];
 extern void *lbl_1_data_26830[];
-extern void TextureSwap_Create(void*);
 extern void BatModel_Init(u8 *, s32, s32);
 
 extern void *DressedModel_Destroy(void*, int);
 extern u8 lbl_1_data_26178[];
 int Model_AreFacesOn(void);
-extern void Shadow_SetGroundHeight(void *, f32);
-extern void Shadow_Init(void *);
 extern void Node3D_SetLocalMatrix(void *, int);
 extern void Node3D_SetChanged(void *, int);
 extern void ModelNode_Init(void *);
 extern u32 lbl_1_data_26410[14];
 extern void *FileData_LoadPalette(s32, u32);
-extern void TextureSwap_SetPalettes(void *, s32, s32);
 extern void Model_SetSide(void *, s32);
 extern void Model_SetDetail(void *, s32);
 extern void Model_SetShadowMode(void *, s32);
 extern int FieldModel_Init(void *);
 extern void SkinModel_Init(void *);
-extern void PieceTextures_Create(void *);
 extern void *lbl_1_data_265A8[];
 extern void Model_SetDrawStyle(void *, s32);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -180,12 +177,10 @@ extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" void TextureSet_AddHook(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void Screen_AttachNode(void *, s32);
-extern "C" int PieceTextures_Init(u8 *, int, int, int);
 extern "C" VObj16683C *RenderState_Create(void);
 extern "C" void RenderState_SetLighting(void *, int);
 extern "C" void RenderState_SetCulling(void *, int);
 extern "C" void ModelNode_SetShaderMode(void *, int);
-extern "C" void *FileData_LoadModel(s32, s32);
 extern "C" void RenderState_SetBlend(void *, int);
 #pragma cplusplus reset
 extern void *lbl_1_data_266C8[4];
@@ -214,7 +209,6 @@ static inline f32 degToRad169AE4(f32 deg)
 }
 
 typedef struct Vec16FA40 { f32 x, y, z; u8 pad[32]; } Vec16FA40;
-extern int Node3D_IsChanged(void *);
 extern int Node3D_GetScale(void *);
 extern int Node3D_GetRotation(void *);
 extern int Node3D_GetPosition(void *);
@@ -222,9 +216,7 @@ extern Vec16FA40 Mtx_MakeTRS(int, int, int);
 extern int MotionClips_GetFile(void);
 extern int MotionClips_GetEntry(int);
 extern u32 *FileData_GetAddress(int, int);
-extern void Anim_Clear(void *);
 extern void Anim_StartMotion(u8 *arg0, int arg1, int arg2, int arg3, int arg4);
-extern void Anim_SetMotion(void *, int, int, int, int);
 extern void *lbl_1_data_263B8[];
 
 extern void Shadow_SetLightDir(void *);
@@ -234,9 +226,7 @@ extern void Shadow_SetLightDir(void *);
 #pragma dont_inline reset
 
 extern void Shadow_Destroy(void *, int);
-extern void ModelNode_Destroy(void *, int);
 extern void Model_AttachPieces(void *);
-extern void Anim_SetHeadTilt(u8 *, f32);
 
 /* Whether the characters show their own faces, hair and accessories; if not, all have the blank face. */
 int Model_AreFacesOn(void) {
@@ -311,7 +301,6 @@ typedef struct Obj166EB0 {
     Link166EB0 c;
 } Obj166EB0;
 extern u8 lbl_1_data_1D95C[12];
-extern void Model_Destroy(void *, int);
 /* Destroys a character that can be dressed and takes it out of the lists that load its face and uniform. */
 void *DressedModel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -368,39 +357,19 @@ extern void *FieldUmpireModel_Destroy(void *arg0, int arg1);
 extern void* FielderModel_Destroy(void* arg0, int arg1);
 extern void *Look_Destroy(void *arg0, s32 arg1);
 extern void* MiiFaceModel_Destroy(void* arg0, int arg1);
-extern void Model_GetShadowHeight(void);
-extern void Model_IsShadowShown(void);
 extern int Model_IsVisible(void *);
 extern void Model_Refresh(u8 *p);
 extern void Model_SetShadowDirection(void *arg0, s32 arg1);
-extern void Model_SetShadowHeight(void *arg0, f32 arg1);
 extern void Model_SetShadowVisible(void *self, s32 arg1);
-extern void Model_ShowShadow(void);
 extern void *PieceModel_Destroy(void *arg0, s32 arg1);
 extern void *PieceSet_Destroy(void *arg0, int arg1);
 extern void* PlateModel_Destroy(void* arg0, int arg1);
 extern void* RunnerModel_Destroy(void* arg0, int arg1);
-extern void Screen_AttachNodeAt(void);
 extern void* UniformDoll_Destroy(void* arg0, int arg1);
-extern void fn_1_114574(void);
-extern void fn_1_114578(void);
-extern void fn_1_11457C(void);
-extern void fn_1_DD218(void);
-extern void fn_1_DD6A4(void);
-extern void SkinModel_QueryType(void);
-extern void SkinModel_FillDefaults(void);
-extern void SkinModel_LoadMatrix(void);
 extern void Node_Update(void);
-extern void Node3D_QueryType(void);
 extern void Node3D_Update(void);
 extern void Node3D_Draw(void);
-extern void Node3D_CalcMatrix(void);
-extern void Node3D_ClearChanged(void);
-extern void Node3D_LoadMatrix(void);
-extern void ModelNode_QueryType(void);
 extern void ModelNode_FillDefaults(void);
-extern void ModelNode_Draw(void);
-extern void ModelNode_LoadMatrix(void);
 
 /* Gets a character ready to be dressed. */
 int Model_Init(void *p) {
@@ -889,7 +858,6 @@ void Model_SetMii(u8 *arg0) {
 extern int Model_IsShiny(u8 *);
 extern void Model_UpdateBones(u8 *);
 extern void Model_SetSpecialHeadOn(u8 *, s32);
-extern void Model_RefreshShine(u8 *);
 extern void Model_SetMiiFaceOn(u8 *, s32);
 extern void Model_DressPlayer(u8 *arg0);
 extern void Model_LoadFace(u8 *arg0);
@@ -1631,7 +1599,6 @@ void Model_ShowCatcherHands(u8 *p) {
     }
 }
 
-extern void Model_ShowHeadgear(u8 *, s32);
 /* Puts on a catcher the cap or mask he wears. */
 void Model_ShowCatcherHeadgear(u8 *arg0) {
     switch (*(s32 *)(arg0 + 0x1B70)) {
@@ -1678,8 +1645,6 @@ void Model_ShowCatcherHeadgear(u8 *arg0) {
     }
 }
 
-extern void Model_ShowHair(u8 *, s32, s32);
-extern void Model_ShowBeard(u8 *, s32);
 extern void PieceSlot_SetPicture(void *, void *, s32);
 /* The hair and the beard with their colours. The hair has four shapes: free, under a helmet with the ear guard
    on the right or on the left, and under the catcher's mask. */
@@ -1719,9 +1684,6 @@ void Model_ShowHairAndBeard(u8 *p) {
     PieceSlot_SetPicture(p + 0x1F0, (void *)0x686, beardTextures[*(s32 *)(p + 0x1B98)]);
     PieceSlot_SetPalette(p + 0x200, (void *)0x686, beardPalettes[*(s32 *)(p + 0x1B98)]);
 }
-extern void Model_ShowGlasses(u8 *, s32);
-extern void Model_ShowRightEarring(u8 *, s32);
-extern void Model_ShowLeftEarring(u8 *, s32);
 /* The glasses (or eye paint) and the earrings: a batter only shows the one the helmet does not cover. */
 void Model_ShowGlassesAndEarrings(u8 *p) {
     Model_ShowGlasses(p, *(s32 *)(p + 0x1BB0));
@@ -1795,9 +1757,6 @@ void Model_ShowGlassesAndEarrings(u8 *p) {
 extern void *Model_GetLifeCharacter(s32);
 extern s32 Look_GetLifeEyeColorFile(void);
 extern s32 Look_GetLifeEyeColorPicture(s32);
-extern void *Look_GetFaceEntry(s32);
-extern s32 Look_GetEyeColorFile(void);
-extern s32 Look_GetEyeColorPicture(s32);
 extern void PieceSlot_SetPalette(void *, void *, s32);
 /* Loads the picture of a character's face for the present expression, with its skin and eye colours. */
 void Model_LoadFace(u8 *arg0) {
@@ -1961,11 +1920,6 @@ void Model_LoadUniform(u8 *p) {
     }
 }
 
-extern void Model_ShowBody(u8 *, s32);
-extern void Model_ShowRightHand(u8 *, s32);
-extern void Model_ShowLeftHand(u8 *, s32);
-extern void Model_ShowSpecialMask(u8 *, s32);
-extern void Model_ShowChestPiece(u8 *, s32);
 extern void Model_ShowFielderHands(u8 *);
 extern void Model_ShowCatcherHands(u8 *);
 void Anim_SetHeadTiltOn(char *, char);
@@ -3172,7 +3126,6 @@ void PieceSet_SetRightEarringPlace(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void *lbl_1_data_263A8[];
-extern void *FileData_LoadModel(s32, s32);
 extern void Anim_SetWaistUnmirrored(u8 *, int);
 /* Tells in which of the pictures of the left earring its colour goes. */
 void PieceSet_SetLeftEarringPlace(u8 *arg0, s32 arg1, s32 arg2) {
@@ -3322,7 +3275,6 @@ void *FieldBat_Create(void *arg0) {
     return arg0;
 }
 
-extern void TextureSwap_Destroy(void *, int);
 /* Destroys the bat of the plays in the field. */
 void *FieldBat_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -3336,7 +3288,6 @@ void *FieldBat_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *FileData_LoadModel(s32, s32);
 /* Loads the whole bat of the plays in the field. */
 extern "C" int FieldBat_Init(VObj16683C *arg0) {
     VObj16683C *p;
@@ -3616,7 +3567,6 @@ Unk8003E330* MiiFaceModel_Create(Unk8003E330* arg0) {
     return result;
 }
 
-extern void MiiHeadModel_Destroy(void*, int);
 /* Destroys the piece that shows the face of a Mii. */
 void* MiiFaceModel_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { MiiHeadModel_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -3755,7 +3705,6 @@ void CharacterViewModel_SetShadowDirection(void *arg0, s32 arg1) {
 /* Creates one of the loose pieces of a character: head, hand, hair, glasses. */
 void *PieceModel_Create(void *arg0) {
     extern void *lbl_1_data_26688[];
-    extern void PieceTextures_Create(void *);
     ModelNode_Init(arg0);
     M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_26688);
     PieceTextures_Create((u8 *)arg0 + 0x104);

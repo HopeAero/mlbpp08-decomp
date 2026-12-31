@@ -5,28 +5,28 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_pitching_menu.h"
+#include "game/profile/profile_record.h"
+#include "game/profile/profile_table.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 int Screen_SetState();
 /* The files of this page. */
 const s32 gProfilePitchingFiles[4] = { 0x1F, 0x647, 0xD36, 0 };
-void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus on
 class Fn51F124Del { public: virtual ~Fn51F124Del(); };
 #pragma cplusplus reset
 void __destroy_arr(void *, void *, s32, s32);
-void MenuScreen_Destroy(void *, s32);
 extern void NumberText_SetValue(void *, u32, s32, s32);
-void MenuScreen_Init(void *);
-void fn_1_E4D1C(void *);
 void MenuScreen_Refresh(void *);
-void MenuScreen_Create(void *);
-extern void *ProfileTable_GetSelectedRecord(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void *ProfilePitchingMenu_Create(void *);
 extern void *lbl_1_data_1447FC[];
 extern void *lbl_1_data_144690[];
 s16 *Layout_GetPlace(s32, void *);
@@ -35,7 +35,6 @@ s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw reset
 
-extern void MenuScreen_Build(void *);
 
 void *ProfilePitchingMenu_Create(void *arg0) {
     u8 *p = arg0;
@@ -196,19 +195,12 @@ struct SurveyPanel {
     u8 labelsGroup[53][0x100];
     s32 page, group;
 };
-extern "C" s32 fn_1_DA32C(void *);
-extern "C" void Scene_ShowBackground(void *);
-extern "C" void MenuScreen_Build(void *);
 extern "C" void ProfilePitchingMenu_PlaceAt(void *, void *, s32);
 extern "C" void ProfilePitchingMenu_PlaceAtOffset(s32, void *, s32, s32, s32);
 extern "C" void ProfilePitchingMenu_ShowStats(void *);
-extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 #define SURVEY_FILE 0xD36
 #define PLACE(n) Layout_GetPlace(SURVEY_FILE, lbl_1_data_144690[n])
@@ -450,7 +442,6 @@ typedef struct SurveyRow {
     u16 table[5][5];
 } SurveyRow;
 typedef struct SurveyScreen { u8 pad0[0x6D00]; s32 page; s32 group; } SurveyScreen;
-extern void ProfileRecord_GetPitchTypeStats(void);
 static inline void addRow(SurveyRow *sum, const SurveyRow *row) {
     s32 i;
     sum->people += row->people;
@@ -571,28 +562,12 @@ extern "C" void ProfilePitchingMenu_ShowStats(void *self) {
 #pragma use_lmw_stmw reset
 #pragma auto_inline reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -609,12 +584,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_1447FC[55] = {
     0, 0, (void *)ProfilePitchingMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)ProfilePitchingMenu_AreFilesReady, (void *)ProfilePitchingMenu_RequestFiles, (void *)Screen_WaitFiles,

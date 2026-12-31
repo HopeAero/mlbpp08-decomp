@@ -8,6 +8,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/life/life_trait_panel.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 class VDel4FB554 { public: virtual void vf08(s32); };
@@ -110,7 +113,6 @@ extern void Slide_Destroy(void *, s32);
 extern void *fn_1_D8B7C(void *, s32);
 extern void LifeInputPanel_Destroy(void *, s32);
 
-extern void *LifeTraitPanel_Create(void *);
 #pragma cplusplus on
 
 extern void LifeInputPanel_Create(void *);
@@ -248,7 +250,6 @@ public:
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
 };
 extern "C" {
-void ScrollBar_SetPosition(void *, s32, s32);
 void Life_SetLastTrait(s32, u8);
 void LifeInputPanel_SetChanged(void *, s32);
 void LifeInputPanel_SetState(void *, s32);
@@ -373,15 +374,12 @@ void Math_CopyVec4_F118(V4DDFC8 *, const V4DDFC8 *);
 V4DDFC8 Vec_Subtract(const V4DDFC8 *, const V4DDFC8 *);
 void *Picture_AddEmpty(void *);
 void PanelPictureList_Append(void *, void **);
-void *CursorFrame_New(void *, s32);
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void ListCursor_SetOrientation(void *, s32);
 void ListCursor_SetCount(void *, u8);
 void ListCursor_SetColumns(void *, s32);
 void ListCursor_SetVisibleRows(void *, s32);
 void ListCursor_SetScrollByLine(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void ScrollBar_SetPos(void *, f32, f32);
 }
 struct Rect4DDFC8 : V4DDFC8 {
     Rect4DDFC8() {}

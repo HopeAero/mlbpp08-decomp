@@ -9,6 +9,13 @@
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/batter_panel.h"
+#include "engine/2d/fade_screen.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 void *fn_1_ABE4C(void *arg0, int arg1);
 #pragma cplusplus on
 struct VTitleA9D48 {
@@ -126,8 +133,6 @@ void PitchChart_AttachTo(void *, void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -391,11 +396,6 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 void NumberText_SetValue(void *, s32, s32, s32);
 s32 Match_IsLifeMode(void);
 
-#pragma cplusplus on
-extern "C" void *Screen_CreatePanel(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -415,8 +415,6 @@ extern "C" {
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
-s32 Arrange_BuildMatchTeam(u8 *);
-s32 Team_IsArrange(u8);
 }
 
 #pragma cplusplus reset
@@ -447,8 +445,6 @@ extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 Match_IsLifeMode(void);
 extern "C" void SeasonTeamCell_SetMatchTeam(void *, u8 *);
-extern "C" s32 Team_IsArrange(u8);
-extern "C" s32 Arrange_BuildMatchTeam(u8 *);
 
 #pragma use_lmw_stmw on
 
@@ -823,8 +819,6 @@ void ChangeBoard_Update(void *arg0) {
 void fn_1_A9D44(void) {
 }
 
-extern void NumberText_SetAverage(void *, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 extern s32 Player_GetBattingAverage(s32);
 extern s32 Player_GetHomeRuns(s32);
 extern s32 Player_GetRunsBattedIn(s32);
@@ -840,8 +834,6 @@ extern u8 ChangeList_GetOldPosition(u8 *, s32);
 extern u8 fn_1_AB514(u8 *);
 extern s32 Player_GetRunSpeed(s32);
 extern s32 Player_GetSavedNameLetter(s32, s32);
-extern void *PositionBadge_New(void *);
-extern void *Screen_CreateButtonIcon(void *, s32);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void *Math_SetPoint(void *, f32, f32);
 extern void Vec_Subtract(void *, void *, void *);
@@ -1241,7 +1233,6 @@ s32 ChangeList_IsEnteringMarked(u8 *arg0, s32 arg1) {
 
 extern void EffectNode_SetEffect(void *, void *);
 extern void fn_80012774(void *, s32);
-extern void EffectNode_Init(void *);
 extern void fn_80012660(void *);
 extern void fn_800123B0(void *);
 extern void fn_8001258C(void *);
@@ -1277,8 +1268,6 @@ public:
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 Match_IsLifeMode(void);
-extern "C" s32 Team_IsArrange(u8);
-extern "C" s32 Arrange_BuildMatchTeam(u8 *);
 /* Puts the emblem of the team on the board of the changes. */
 extern "C" void ChangeBoard_RefreshTeam(void *arg0) {
     u8 *p = *(u8 **)((char *)arg0 + 0xE0);

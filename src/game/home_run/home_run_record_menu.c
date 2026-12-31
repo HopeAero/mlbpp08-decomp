@@ -12,6 +12,14 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/game_root.h"
 #include "game/match/result_scene.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/home_run/home_run_record_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -19,7 +27,6 @@ extern s32 Input_IsDownPressed(s32);
 extern u32 Node_IsVisible(void *);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern void MenuScreen_Destroy(void *, s32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
@@ -60,9 +67,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 }
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-extern void MenuScreen_Build(void *);
 extern void Screen_SetState(void *, s32);
 s32 HomeRunRecordMenu_ChangeRankingOrder(u8 *arg0);
 s32 HomeRunRecordMenu_ChangeToClubs(u8 *arg0);
@@ -78,16 +82,13 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void MenuScreen_Init(void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -293,11 +294,9 @@ Player_3335B4 *HomeRunMode_GetClubPointsRow(s32);
 u8 *HomeRunMode_GetPlayerData(void);
 void Pane_SetRect(void *, void *);
 void *Screen_GetLayer(void *, s32);
-void *Math_SetRect(void *, f32, f32, f32, f32);
 void NumberText_SetAlign(void *, s32);
 void *NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
-void NumberText_SetSpacing(void *, s32);
 void *PlayerPlate_New(void *, s32);
 void PlayerPlate_SetBack(void *, s32);
 void PlayerPlate_SetName(void *, u16 *);
@@ -317,7 +316,6 @@ void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *);
 void HomeRunRecordMenu_BuildParts(Scene_3335B4 *);
 void HomeRunRecordMenu_MarkOwnRow(Scene_3335B4 *, u8);
 void __construct_array(void *, void *, void *, s32, s32);
-void MenuScreen_Create(void *);
 extern void *lbl_1_data_1260B8[];
 }
 /* Starts the screen of the records. */
@@ -678,7 +676,6 @@ done:
 
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void StretchFrame_SetPos(void *, f32, f32);
 /* Moves the cursor over the four lists of records. */
 s32 HomeRunRecordMenu_MoveCursor(u8 *arg0) {
     u8 moved = 0;
@@ -712,9 +709,6 @@ s32 HomeRunRecordMenu_MoveCursor(u8 *arg0) {
 extern "C" {
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPageRows(void *, s32);
-void ScrollBar_SetPosition(void *, s32, s32);
 void ScrollBar_Show(void *, s32);
 }
 #define BATTERS_3342C4 0 /* the lists */
@@ -807,7 +801,6 @@ extern "C" s32 HomeRunRecordMenu_ReadButtons(Scene_3335B4 *self) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void fn_1_3349F4(void *, f32);
 /* Moves the rows a tenth of the way, shows the ones inside the window and updates the scroll bar. */
 extern "C" void HomeRunRecordMenu_ScrollRows(Scene_3335B4 *self) {
     s32 count;
@@ -1731,14 +1724,10 @@ extern "C" void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *self) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void fn_1_E5030(void *, s32, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void Screen_AddHelpItem(void *, s32);
 void *fn_1_CC724(void *);
 void *StretchFrame_New(void *, s32);
-void StretchFrame_SetInnerSize(void *, f32, f32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void ScrollBar_SetPos(void *, f32, f32);
 }
 /* Makes the two lists, the cursor and the scroll bar. */
 extern "C" void HomeRunRecordMenu_BuildParts(Scene_3335B4 *self) {
@@ -1807,29 +1796,12 @@ extern "C" void HomeRunRecordMenu_MarkOwnRow(Scene_3335B4 *self, u8 row) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1843,12 +1815,6 @@ extern void fn_1_14334(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 void *lbl_1_data_1260B8[56] = {
     0, 0, (void *)HomeRunRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady,

@@ -9,13 +9,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-void LogoTextMenu_SetOnKeyboard(void *, s32);
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/initial_menu.h"
+#include "game/arrange/logo_letters.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
 
-void KeyboardScreen_Build(void *);
 typedef struct { s32 a[4]; } Tbl2D50;
-s32 Screen_GetLayer(void *, s32);
 void *Picture_AddFromFile(s32, s32, s32, s32);
-void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 class V41E48 { public: virtual void v0(); virtual void v1(); virtual void vf10(void *); virtual void v3(); };
 class VObj41298 {
@@ -53,34 +60,20 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-void Screen_SetState(void *, s32);
 void KeyboardScreen_Init(void *);
-void MenuScreen_Refresh(void *);
-void *fn_1_CA6F4(void *);
 void KeyboardScreen_Update(void *);
 s32 Keyboard_IsShowingVariants(void);
 void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void ListCursor_SetIndex(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
-void *fn_1_CA6FC(void *);
 s32 TextField_GetChars(void *);
-s32 TextField_GetCursor(void *);
 void TextField_EraseAt(void *, s32);
 void TextField_CursorLeft(void *);
 void fn_1_E4000(void *, void *);
 void fn_1_CC690(void *, s32);
 void Keyboard_SetLetterSet(void *, s32);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void KeyboardScreen_Create(void *);
-void ListCursor_Create(void *);
-void PictureList_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void KeyboardScreen_Destroy(void *, s32);
 extern void *lbl_1_data_3E48[];
 void PageCounter_SetPage(void *, s32);
 extern void *memcpy(void *, const void *, u32);
@@ -89,10 +82,6 @@ extern void KeyboardScreen_Release(void *);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" s32 KeyboardScreen_CompareText(u16 *a, u16 *b, s32 n);
-extern "C" s32 Keyboard_GoToLastColumn(...);
-extern "C" s32 Keyboard_GoToFirstColumn(...);
 #pragma dont_inline off
 #pragma cplusplus reset
 s32 Input_IsAcceptPressed(s32);
@@ -121,10 +110,8 @@ s32 TextField_TypeChar(void *, s32);
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32);
-s32 Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(s32, s32);
 void Panel_SetPalette(void *, s32);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
 void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
 void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
@@ -134,7 +121,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 #undef F
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 void Keyboard_ShowCursors(void *, s32);
 #pragma cplusplus on
 struct VObj41F54 {
@@ -306,7 +292,6 @@ struct VObjDC {
 };
 extern "C" void LogoTextMenu_UpdateButtons(void *);
 extern "C" void LogoTextMenu_ChangeUnderline(void *, u32);
-extern "C" void LogoTextMenu_DeleteLetter(void *);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsDeletePressed(s32);
@@ -415,8 +400,6 @@ public:
     virtual void vF4();
 };
 extern "C" {
-extern "C" void Screen_SetState(void *, s32);
-extern "C" s32 KeyboardScreen_CompareText(u16 *a, u16 *b, s32 n);
 void (LogoTextMenu_DeleteLetter)(void *arg0);
 void (LogoTextMenu_SetOnKeyboard)(void *arg0, s32 arg1);
 extern "C" s32 Input_IsUpPressed(s32);
@@ -425,12 +408,8 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void ListCursor_MoveUp(void *);
 extern "C" void ListCursor_MoveDown(void *);
-extern "C" void *fn_1_CA6F4(void *);
-extern "C" void *fn_1_CA6FC(void *);
 extern "C" void fn_1_E4000(void *, void *);
 extern "C" s32 TextField_GetChars(void *);
 extern "C" void LogoLetters_SetText(void *, u16 *);
@@ -560,16 +539,10 @@ extern "C" void LogoTextMenu_DeleteLetter(void *arg0) {
 
 #pragma cplusplus reset
 
-void *fn_1_CA6FC(void *);
-void *fn_1_CA6F4(void *);
 s32 TextField_GetChars(void *);
-s32 TextField_GetCursor(void *);
 void fn_1_E4000(void *, void *);
-void LogoText_FromChars(void *, s32);
 void LogoLetters_ShowRecord(void *, void *);
 void LogoLetters_SetLetters(u8 *, u8 *);
-void LogoLetters_SetColor(void *, s32);
-void LogoTextMenu_SetOnKeyboard(void *, s32);
 void *memset(void *, int, unsigned long);
 /* Tells which letter of the text being written the cursor is on. */
 s32 TextField_GetCursor(void *arg0) {
@@ -603,8 +576,6 @@ typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
-void *LogoLetters_Create(void *arg0);
-void LogoLetters_SetMode(void *arg0, s32 arg1);
 void LogoTextMenu_BuildButtons(u8 *arg0);
 u8 *Arrange_GetEditedSlot(void);
 void *PageCounter_New(void *, s32);
@@ -761,7 +732,6 @@ void LogoTextMenu_SetOnKeyboard(void *arg0, s32 arg1) {
     }
 }
 
-void *LogoColorMenu_Create(void *arg0);
 /* Creates the Arrange screen where the colour of the logo is chosen. */
 void *LogoColorMenu_New(void *arg0) {
     void *p = Memory_New(0x3610);
@@ -773,7 +743,6 @@ void *LogoColorMenu_New(void *arg0) {
 }
 
 /* Prepares the logo colour screen, with twelve colours. */
-void *LogoColorMenu_Create(void *arg0);
 
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
@@ -784,7 +753,6 @@ s32 Input_IsCancelPressed(s32);
 void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
 
-s32 ListCursor_GetIndex(void *);
 
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
@@ -792,58 +760,27 @@ void Layout_LoadPoint(void *, s32, s32);
 #pragma dont_inline on
 #pragma fp_contract off
 extern "C" void KeyboardScreen_ReceiveKey(void);
-extern "C" void KeyboardScreen_UpdateKeyboard(void);
 extern "C" void MenuScreen_BuildBackground(void);
 extern "C" void MenuScreen_BuildParts(void);
 extern "C" void MenuScreen_CompilePictures(void);
 extern "C" void MenuScreen_HideSheet(void);
 extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 
 #pragma fp_contract reset
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 
-s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus reset

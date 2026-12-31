@@ -6,6 +6,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/menu/card_album_menu.h"
+#include "game/roster/packed_player.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -62,7 +64,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern void *CardAlbumMenu_Create(void *);
 typedef struct Bits4E59C8 { u32 f0 : 3; u32 f1 : 3; u32 f2 : 3; u32 f3 : 3; u32 f4 : 3; u32 f5 : 3; u32 f6 : 3; u32 f7 : 3; u32 f8 : 3; u32 pad : 5; } Bits4E59C8;
 typedef struct Bits5C { u32 pad : 26; u32 f0 : 3; u32 f1 : 3; } Bits5C;
 typedef struct Bits60 { u32 f0 : 3; u32 f1 : 3; u32 f2 : 3; u32 f3 : 3; u32 f4 : 3; u32 f5 : 3; u32 f6 : 3; u32 f7 : 3; u32 f8 : 3; u32 f9 : 3; u32 pad : 2; } Bits60;
@@ -422,7 +423,6 @@ extern u32 lbl_1_data_1417C0[3];
 #pragma function_align 4
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" u8 Player_PickPositionByRank(u8,u8,u8,u8,u8,u8,u8,u8,u8,u8,u8);
 typedef struct { u8 a, b, c; } E4E56A8;
 const u8 kind4E56A8[10] = { 0, 1, 2, 3, 3, 3, 3, 4, 4, 4 };
 static const u8 table4E56A8[9][9] = {

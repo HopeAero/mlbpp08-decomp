@@ -10,6 +10,15 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/injury_banner.h"
 #include "game/match/hud/inning_break_board.h"
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/arrange/arrange_team.h"
+#include "game/menu/boot_scene.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/team_logo.h"
 void fn_1_A433C(u8 *arg0, u16 arg1);
 #pragma cplusplus on
 struct VTitleA9D48 {
@@ -117,7 +126,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_B620[];
 extern void *lbl_1_data_B5C0[];
 void Screen_DetachNode(void *);
-void Screen_InsertNode(void *, void *, s32);
 void ScorePanel_Build(void *, void *);
 void *ScorePanel_Create(void *);
 extern void *lbl_1_bss_78D8[];
@@ -157,7 +165,6 @@ extern void *lbl_1_data_B650[];
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -363,7 +370,6 @@ static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 
 #pragma optimization_level reset
 
-extern s32 Team_IsMii(s32);
 
 #pragma dont_inline on
 
@@ -457,7 +463,6 @@ void NumberText_SetValue(void *, s32, s32, s32);
 s32 Match_IsLifeMode(void);
 
 #pragma cplusplus on
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" const f32 lbl_1_rodata_9898[];
@@ -592,7 +597,6 @@ struct Screen_A2EE8 {
     virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *);
 };
 extern "C" {
-s32 Font_GetLetterWidth(s32, s32);
 u16 *Text_GetShortenedName(u16 *);
 void *memcpy(void *, const void *, u32);
 }
@@ -624,7 +628,6 @@ static inline u16 Letter_A2EE8(u16 *name, s32 index) {
 extern "C" void FrontLayer_BringToFront(void *arg0);
 extern "C" void *FrontLayer_Destroy(void *arg0, s32 arg1);
 extern "C" void *ScorePanel_Destroy(void *arg0, s32 arg1);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void *fn_1_A3D30(void *arg0, s32 arg1);
 extern "C" void fn_1_A3D88(void);
 extern "C" void fn_1_A3D8C(void);
@@ -916,8 +919,6 @@ void fn_1_A3D88(void) {}
 
 void fn_1_A3D8C(void) { lbl_1_bss_78D0[0] = 0; }
 
-void *Scene_Init(void *);
-void *Camera_Create(void *);
 void Camera_SetClearsDepth(void *, s32);
 void *Fade_Create(void *);
 s32 fn_1_85C1C(void *);
@@ -1118,8 +1119,6 @@ extern "C" void ScorePanel_Hide(void *arg0) {
 #pragma cplusplus reset
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
-int TeamLogo_SetKind();
-int TeamLogo_SetTeam();
 int TeamLogo_ShowArrangeTeam();
 int SeasonTeamLogo_SetMatchTeam();
 #pragma cplusplus on
@@ -1128,8 +1127,6 @@ extern "C" {
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
-s32 Arrange_BuildMatchTeam(u8 *);
-s32 Team_IsArrange(u8);
 }
 typedef struct { u8 pad[0xF0]; void *a[2]; void *b[2]; } S_A4358;
 /* Creates the logos and the numbers of the panel of the score. */

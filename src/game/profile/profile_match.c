@@ -4,6 +4,11 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/anim/anim.h"
+#include "game/menu/boot_scene.h"
+#include "game/profile/profile_table.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/window_box.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -42,10 +47,8 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void *lbl_1_data_1A1F0[];
-extern s32 Team_IsMlb(s32);
 extern u8 *Match_GetSide(s32);
 extern void Anim_SetMoverMirrored(s32 *, s32);
-extern void WindowBox_SetScale(void *, f32, f32);
 extern void Pane_Draw(void *);
 extern void *Picture_Create(void *);
 extern void Screen_AttachNode(void *, s32);
@@ -116,8 +119,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-extern s32 Anim_IsAtEnd(void *, int, int);
-extern f32 Anim_GetFrame(void *, s32, s32);
 extern const f32 lbl_1_rodata_115F0[];
 extern s32 Anim_IsOnFrame(void *, f32);
 #pragma cplusplus on
@@ -189,7 +190,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void *ProfileTable_Create(void *);
 extern void Picture_Destroy(void*, int);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_SetData(void*, s32);
@@ -564,9 +564,6 @@ u8 *ProfileRecord_GetFilteredTotalRecord(u8 *);
 u8 *ProfileRecord_GetFilteredCpuRecord(u8 *);
 u8 *ProfileRecord_GetTeamStats(u8 *, s32);
 /* the table */
-void *ProfileTable_Create(void *);
-void *ProfileTable_GetRecord(s32);
-int ProfileTable_GetSideRecord(s32);
 
 #pragma dont_inline on
 
@@ -1338,7 +1335,6 @@ static s32 idMarkAnim = 0x4000091c;
 static s32 idRow[5] = { 0x4000064c, 0x40000694, 0x400006dc, 0x40000724, 0x4000076c };
 s32 idPrompt[2] = { 0x400af160, 0x400af1a8 };
 extern "C" {
-void *ProfileTable_GetRecord(s32);
 s32 ProfileRecord_IsUsed(void *);
 void *ProfileRecord_GetName(void *);
 void *Profile_GetText(s32);
@@ -1542,7 +1538,6 @@ void Anim_SetMoverControl(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
 
-extern void Anim_SetMirrored(void *, int);
 /* Chooses whether the character moves as a left-hander, with every motion turned around. */
 void Anim_SetMoverMirrored(s32 *arg0, s32 arg1) {
     arg0[2] = arg1;
@@ -1581,7 +1576,6 @@ s32 Anim_IsOnFrame(void *arg0, f32 arg1) {
 
 void Anim_CreateMover(void *arg0);
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const s32 lbl_1_rodata_F430[3][720] = {

@@ -9,6 +9,23 @@
 #include "pair.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_school_panel.h"
+#include "game/life/life_start_menu.h"
+#include "game/life/life_stats.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/ui/season_screen.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -16,8 +33,6 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *);
 extern u8 lbl_1_data_140870[12];
 extern u32 lbl_1_data_14087C[3];
 extern u8 lbl_1_data_140888[12];
-extern void *LifeStats_GetSeason(s32);
-extern s32 Stats_CalcRate(s32, s32);
 static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     u32 a = *(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 22;
     u32 b = (*(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 12) & 0x3FF;
@@ -29,8 +44,6 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     }
     return mode == 3 ? b : 0;
 }
-extern s32 ListCursor_GetIndex(void *);
-extern void ListCursor_SetIndex(void *, int);
 extern void Layout_LoadPoint(void *, void *, void *);
 #pragma cplusplus on
 class Unk4CE03C {
@@ -45,8 +58,6 @@ public:
 };
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
-extern void *Scene_GetManager(void);
-extern void Scene_SetFiles(void *, void *, s32);
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
 void Math_ClearVec4(void *);
@@ -72,7 +83,6 @@ class Obj4DB21C {
 public:
     virtual ~Obj4DB21C();
 };
-extern "C" void fn_1_E4D1C(void *);
 extern "C" s32 Screen_GetLayer(void *, int);
 #pragma cplusplus reset
 
@@ -81,7 +91,6 @@ extern void Pane_Create(void *);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -128,8 +137,6 @@ public:
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
-extern void ListCursor_Destroy(void *, s32);
-extern void ListCursor_Create(void *);
 }
 
 #pragma cplusplus reset
@@ -173,8 +180,6 @@ extern char lbl_1_data_EC24[];
 extern int sprintf(char *, const char *, ...);
 extern u32 strlen(const char *);
 extern char *strcpy(char *, const char *);
-extern void LifeGoalEntry_GetName(u16 *);
-extern void LifeText_GetName(s32, s32);
 
 #pragma dont_inline on
 
@@ -316,9 +321,6 @@ extern "C" void Math_CopyVec4_F118(void *);
 extern "C" void *Picture_AddEmpty(s32);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Life_GetSeasonStat(void *, void *);
-extern "C" void LifeStats_GetTotalUpTo(void *, void *);
-extern "C" void *LifeTextFrame_New(void *, s32, s32, s32);
-extern "C" void LifeTextFrame_SetLineCount(void *, s32);
 
 #pragma cplusplus reset
 
@@ -870,13 +872,10 @@ static inline Line4D8C90 *newLine4D8C90(void) {
 
 #pragma pop
 #pragma dont_inline on
-void LifeStats_GetTotalUpTo(void *arg0, void *arg1);
 #define G4DAD04(a, b) ((s32 (*)(s32, s16))LifeStats_GetTotalUpTo)(a, b)
 
 #pragma dont_inline reset
 
-extern void LifeText_GetName(s32, s32);
-extern void SeasonScreen_Destroy(void *, s32);
 #pragma push
 #pragma opt_propagation off
 
@@ -897,7 +896,6 @@ void *LifeStartMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_141000[];
-extern void *SeasonScreen_Create();
 /* Gives the first menu of MLB Life its starting values. */
 void *LifeStartMenu_Create(u8 *arg0) {
     u8 *end;
@@ -949,14 +947,9 @@ void *LifeStartMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 extern void SeasonScreen_Init(void *);
-extern void *Scene_GetManager(void);
 extern s32 Scene_GetPrevious(void *);
-extern s32 LifeCareerCheck_HasCareer(void);
-extern s32 LifePastCheck_HasPlayers(void);
-extern void Life_ClearNewPlayer(void);
 extern s32 Scene_HasCursor(void *, s32);
 extern void Scene_LoadCursor(void *, s32, s32);
-extern void Scene_SetFiles(void *, void *, s32);
 /* Prepares the first menu of MLB Life by what is saved and by the screen it comes from. */
 void LifeStartMenu_Init(u8 *arg0) {
     s32 id;
@@ -1114,8 +1107,6 @@ struct VObj4DBB4C {
     virtual void vf3C(f32, f32);
 };
 #pragma cplusplus reset
-extern void *LifeTextFrame_New(void *, s32, s32, s32);
-extern void LifeTextFrame_SetLineCount(void *, s32);
 /* Builds the parts of the first menu one by one. */
 void LifeStartMenu_BuildParts(void *arg0) {
     LifeStartMenu_BuildBackground(arg0);
@@ -1128,12 +1119,6 @@ void LifeStartMenu_BuildParts(void *arg0) {
 }
 
 extern void *Picture_AddEmpty(s32);
-extern void ListCursor_SetOrientation(void *, int);
-extern void ListCursor_SetCount(void *, int);
-extern void ListCursor_SetColumns(void *, int);
-extern void SlideGroup_Add(void *, void *);
-extern void SlideGroup_Start(void *, void *, int, int, int, int);
-extern void *Screen_GetTransitions(void *);
 /* Puts the background picture of the first menu. */
 void LifeStartMenu_BuildBackground(void *arg0) {
     *(void **)((u8 *)arg0 + 0x2CD4) = Picture_AddEmpty(Screen_GetLayer(arg0, 1));
@@ -1332,7 +1317,6 @@ void LifeStartMenu_BuildCursor(void *arg0) {
 #pragma cplusplus on
 extern "C" void LifeStartMenu_ShowHelp(u8 *arg0);
 extern "C" void LifeStartMenu_PlaceMark(u8 *arg0);
-extern "C" s32 LifeSeason_SetStartKind(...);
 extern "C" void LifeStartMenu_StartSlide(void *arg0);
 class O4DBD1C { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 class V4DBD1C { public:
@@ -1460,8 +1444,6 @@ void LifeStartMenu_UpdateInput(void * self_) {
 
 #pragma cplusplus on
 extern "C" void SlideGroup_Update(void *);
-extern "C" s32 SlideGroup_IsOver(void *);
-extern "C" void SlideGroup_Clear(void *);
 /* Moves the buttons that come in and then leaves only those of the page. */
 extern "C" void LifeStartMenu_UpdateSlide(void *arg0, u8 arg1) {
     u8 i;
@@ -1528,35 +1510,16 @@ extern "C" void LifeStartMenu_ShowHelp(u8 *arg0) {
 }
 
 #pragma cplusplus reset
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1567,10 +1530,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);

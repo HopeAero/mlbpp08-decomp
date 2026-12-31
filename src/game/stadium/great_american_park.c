@@ -2,6 +2,11 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/smoke_emitter.h"
+#include "game/stadium/stadium.h"
 
 extern void Task_Kill(void *);
 extern void GreatAmericanPark_StartSmoke(void *);
@@ -10,7 +15,6 @@ typedef struct { u32 w0, w1, w2; } W6F6068;
 extern u32 lbl_1_data_165430[3];
 extern u32 __ptmf_null[4];
 
-extern void Stadium_HideUnseenParts(void *);
 extern void *lbl_1_data_165468[];
 extern u8 *gMatch;
 extern s32 Stadium_IsHomeTeamBatting(void *);
@@ -22,9 +26,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
@@ -38,8 +39,6 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
 extern void PlayCamera_StartHomeRunThirdBase(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -56,7 +55,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -204,11 +202,6 @@ struct Player6F63F0 {
     u8 p2[0x83C - 0x826];
     void *effects[2];
 };
-extern "C" void SmokeSettings_Init(void *);
-extern "C" void SmokeSettings_SetHoldTime(void *, f32, f32);
-extern "C" void SmokeSettings_SetFadeOutTime(void *, f32, f32);
-extern "C" void SmokeSettings_SetAngle(void *, f32, f32);
-extern "C" void SmokeSettings_SetSpin(void *, f32, f32);
 extern "C" void SmokeSettings_SetVelocity(void *, Vector6F63F0, Vector6F63F0);
 extern "C" void SmokeSettings_SetAcceleration(void *, Vector6F63F0, Vector6F63F0);
 extern "C" void SmokeSettings_SetSize(void *, Vector6F63F0, Vector6F63F0);
@@ -220,24 +213,10 @@ extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void *SmokeEmitter_New(void *self, void *a, void *p, s32 d);
 extern "C" void ParticleEmitter_SetVisible(s32, s32);
 extern "C" s32 GreatAmericanPark_Destroy(s32 arg0, int arg1);
-extern "C" void Stadium_ChangeWind(void);
-extern "C" void Stadium_CreateCrowd(void);
-extern "C" void Stadium_CreateVideoBoard(void);
 extern "C" void Stadium_RequestFiles(void);
 extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_SetClosedRoofLights(void);
-extern "C" void Stadium_SetFloodlightsByTime(void);
-extern "C" void Stadium_SetLampGlowByTime(void);
-extern "C" void Stadium_SetPieceDrawMode(void);
-extern "C" void Stadium_SetShadowsByTime(void);
 extern "C" void Stadium_SetTimeOfDay(void);
-extern "C" void Stadium_TintBySky(void);
-extern "C" void Stadium_UpdateScoreboard(void);
 extern "C" void Stadium_WaitFiles(void);
-extern "C" void fn_1_537C5C(void);
-extern "C" void fn_1_6E5ACC(void);
-extern "C" void fn_1_6E5CE8(void);
-extern "C" void fn_1_6E5CEC(void);
 extern "C" void fn_1_6F6984(void *arg0, s32 arg1);
 extern "C" void fn_1_6F698C(void *arg0, s32 arg1);
 extern "C" s32 fn_1_6F6994(s32 arg0, s32 arg1);

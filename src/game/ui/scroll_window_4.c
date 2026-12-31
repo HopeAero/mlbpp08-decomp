@@ -2,6 +2,10 @@
 #include "common.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/league/league_team_menus.h"
+#include "game/success/success_game_over.h"
+#include "game/system/file_set.h"
+#include "game/ui/levels_menu.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -72,8 +76,6 @@ extern int ScrollListBase_GetIndex();
 extern void ScrollList_SetIndex(void *, int, int, int);
 int fn_1_54592C();
 int ScrollNodeList_GetSize();
-void *LevelsMenu_Create(void *);
-void LevelsMenu_SetExporting(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -316,7 +318,6 @@ extern "C" void *ScrollList_BuildVisibleRange(void *self_) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern "C" int fn_1_D90A4(void *);
 extern "C" int ScrollRangeList_Append(void *, void *);
 extern "C" void ListCursor_DisableEntry(void *, u16);
 /* Empties the visible-row range list. */
@@ -349,7 +350,6 @@ void ScrollList_Relayout(void *arg0) {
 extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" int ListCursor_GetIndex(void *);
 extern "C" void *ScrollListBase_GetSlide(void *);
-extern "C" void ScrollBar_SetCount(void *, s32);
 extern "C" s32 ScrollListBase_GetTotalLines(void *);
 extern "C" int ScrollListBase_GetIndex(void *);
 extern "C" void ScrollList_SetIndex(void *, int, int, int);

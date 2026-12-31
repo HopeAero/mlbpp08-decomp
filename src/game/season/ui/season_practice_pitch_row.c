@@ -4,13 +4,16 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
-int PitchSlot_Mirror();
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_data_base.h"
+#include "game/season/season_practice_men.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/season_practice_player_card.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
   #pragma cplusplus reset
 extern void *NumberTextHolder_Access(void *);
-extern void Window_ClearDrawLists(void);
-extern void Window_FlushBatch(void);
 #pragma cplusplus on
 class Obj6A041C {
 public:
@@ -18,7 +21,6 @@ public:
 };
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
-extern void *SeasonPracticingPanelHolder_Access(void *);
 extern void *SeasonPracticeArrowHolder_Destroy(void *, int);
 #pragma cplusplus on
 class Obj6A0A98 {
@@ -142,10 +144,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern s32 *SeasonPracticeEntryList_GetEntry(void *);
-void SeasonPracticeEntryList_GetEnd(void *, void *);
-int SeasonPracticeEntryList_AreDifferent(void *, void *);
-
 #pragma cplusplus on
 struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
 #pragma opt_lifetimes off
@@ -159,12 +157,6 @@ struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
-
-#pragma cplusplus reset
-
-void SeasonPracticeMen_SetCount();
 int SeasonPracticeScene_GetMen(char *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -320,9 +312,6 @@ extern "C" void SeasonPracticeArrowHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D
     *arg0 = arg1;
 }
 
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void SeasonPracticePitchRow_Destroy(void);
-extern "C" void SeasonPracticePitchRow_Build(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 u32 lbl_1_data_1605AC = 0x400ec1d4;

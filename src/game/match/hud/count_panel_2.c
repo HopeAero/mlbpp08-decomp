@@ -8,6 +8,7 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/count_panel.h"
 #include "game/match/hud/inning_board.h"
+#include "game/roster/pitch_chart.h"
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern u8 lbl_1_data_40EF8[];
@@ -308,7 +309,6 @@ extern "C" void InningBoard_Update(u8 *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

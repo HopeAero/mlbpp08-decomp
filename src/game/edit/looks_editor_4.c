@@ -7,6 +7,14 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_wordmark.h"
 #pragma cplusplus on
 
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
@@ -14,8 +22,6 @@ struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); v
 void Layout_LoadPoint(void *, s32, s32);
 void *TeamWordmark_CreateIn(void *, s32, s32);
 void TeamWordmark_RefreshArrangeTeam(void *, void *);
-extern s32 TeamWordmark_GetFile(s32);
-void Scene_SetFiles(void *, void *, s32);
 typedef struct { s32 v[9]; } Tbl161D8;
 void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 void MenuScreen_Refresh(void *);
@@ -61,25 +67,18 @@ public:
     virtual void vf118(); virtual s32 vf11C(); virtual s32 vf120();
 };
 #pragma cplusplus reset
-void ScreenBase_UpdateDone(void *);
 extern void *lbl_1_data_2170[];
 extern void *lbl_1_data_2190[];
 extern void *TeamListTab_Destroy(void *, s32);
 void *NodeGroup_Destroy(void *, int);
 extern void *lbl_1_data_2088[];
-void MenuScreen_Create(void *);
-void ListCursor_Create(void *);
 void *TeamListTab_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-s32 ListCursor_GetIndex(void *);
 void Math_ClearVec4(void *);
-void *Scene_GetManager(void);
 void *NodeGroup_Create(void *);
 void *NodeList_Create(void *);
 void *NodeList_InitEnd(void *);
-void fn_1_E4D1C(void *);
 void TeamListTab_Release(void *);
-void MenuScreen_Build(void *);
 extern void *lbl_1_data_2078[];
 void *PlayerList_DestroyBase(void *, int);
 extern void *lbl_1_data_21D0[];
@@ -88,8 +87,6 @@ void *PlayerList_CreateBlock(void *);
 int PlayerList_FreeBlocks(void *);
 void *PlayerList_DestroyBlock(void *, s32);
 extern void *lbl_1_data_21DC[];
-void *Player_Create(void *);
-void *Player_Destroy(void *, int);
 void fn_1_15E10(void *, void *);
 void *NodeList_GetEntry(void *);
 void NodeList_GoNext(void *, void *, int);
@@ -111,7 +108,6 @@ s32 Screen_CreatePanel(s32, s32);
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -162,7 +158,6 @@ void Screen_SetState(void *arg0, s32 arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
 
 void fn_1_1431C(void);
@@ -208,13 +203,6 @@ void fn_1_14348(void);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern int MenuScreen_Init(void *);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void NodeGroup_Add(void *arg0, void *arg1);
 extern void NodeGroup_Clear(s32 arg0);
 extern s32 NodeGroup_GetAt(s32 arg0, int arg1);
@@ -222,22 +210,12 @@ extern void NodeGroup_SetVisible(s32 arg0, s32 arg1);
 extern void *NodeList_Destroy(void *, int);
 extern void *NodeList_DestroyEnd(void *, int);
 extern void *PlayerList_Destroy(register void *arg0, register int arg1);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -245,11 +223,6 @@ extern s32 fn_1_1730C(void *arg0);
 extern int fn_1_1761C(int* arg0);
 extern s32 fn_1_17624(void *arg0);
 extern void *fn_1_1762C(void *arg0);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 
 #pragma dont_inline off
 #pragma dont_inline reset
@@ -428,8 +401,6 @@ extern "C" void NodeList_GoNext(void *arg0, void *arg1, int arg2) {
 
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *TeamListTab_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
-extern void MenuScreen_Destroy(void *, s32);
 void fn_1_16070(void *, s32);
 /* Keeps the present place of a group of parts before going on. */
 void NodeList_KeepPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
@@ -536,12 +507,8 @@ extern "C" void TeamListsMenu_LoadFiles(void *arg0) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void ListCursor_InitLine(void *cursor, s32 rows, s32 cols, s32 wrap);
 extern "C" void TeamListsMenu_BuildLists(u8 *self);
-extern "C" s32 Screen_CreateButtonIcon(...);
 extern "C" s32 Input_GetButtonPicture(...);
-extern "C" s32 Input_IsWiiRemote(...);
 struct O162E8 { virtual void p08(); virtual void p0C(); virtual void p10(); virtual void p14(); virtual void p18(); virtual void p1C(); virtual void p20(); virtual void p24(); virtual void p28(); virtual void p2C(); virtual void p30(); virtual void p34(); virtual void p38(); virtual void m3C(f32, f32); };
 struct S162E8 {
 #define P(o) virtual void p##o();

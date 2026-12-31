@@ -4,6 +4,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -67,7 +76,6 @@ public:
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);
-extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
@@ -76,11 +84,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
 extern void EventPanel_Destroy(void *, int);
 extern void WindowHolder_Destroy();
-extern void WindowHolder_InitNull();
-extern void PlayerRowHolder_Destroy();
-extern void PlayerRowHolder_InitNull();
 extern void *lbl_1_data_152838[];
-extern void EventPanel_LoadFiles();
 void *UnsignedPlayersPanel_Create(void *arg0, int arg1, int arg2);
 void UnsignedPlayersPanel_New(void *arg0, int arg1, int arg2) {
     void *p = Memory_New(0x214);
@@ -131,20 +135,14 @@ __declspec(section ".rodata") static T5E5FFC k10 = { { 0x4000005C, 0x40000060, 0
 __declspec(section ".rodata") static C5E5FFC kc = { { 1, 0, 1 } };
 extern "C" int SeasonMessageExtraList_GetCount(int *arg0);
 extern "C" void *MessageQueue_GetDetails(u8 *arg0);
-extern "C" void SeasonMessage_GetQueue(void);
 extern "C" void *PlayerRowHolder_Get(void *);
 extern "C" void *WindowHolder_Access(void *);
-extern "C" void EventPanel_Build(void *);
-extern "C" void *TalkPanel_GetContent(void *);
-extern "C" void TalkPanel_SetPageCount(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
-extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Get(void *);
-extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerRowHolder_Set(void *, void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern "C" void Pane_SetPos(void *, void *);
@@ -205,9 +203,7 @@ struct Unk5E61F4 {
     u32 a[15];
 };
 #pragma cplusplus reset
-extern void SeasonMessage_GetQueue(void);
 extern void *MessageQueue_GetDetails();
-extern int TalkPanel_GetPage(void *);
 extern void *WindowHolder_Access(void *);
 extern void *SeasonMessageExtraList_GetAt(void *, int);
 extern void *PlayerRowHolder_Get(void *);
@@ -266,21 +262,8 @@ s32 *SeasonMessageExtraList_FindEntry(void *arg0, u32 arg1) {
     return (s32 *)(node + off * 32 + 0xc);
 }
 
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_Update(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_UpdateOpen(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_NeedsAccept(void);
 void *lbl_1_data_152838[24] = {
     0, 0, (void *)UnsignedPlayersPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)UnsignedPlayersPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

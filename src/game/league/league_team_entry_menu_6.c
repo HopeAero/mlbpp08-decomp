@@ -9,13 +9,20 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "engine/2d/quad.h"
+#include "game/league/league_options_menu.h"
+#include "game/menu/display_style_menu.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/award_display.h"
+#include "game/ui/controller_prompt.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
 #pragma cplusplus on
 class Obj399564 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma cplusplus reset
-extern s32 Input_GetControllerType(s32);
 #pragma cplusplus on
 class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
@@ -27,10 +34,8 @@ extern "C" void Player_GetRoleSettings(void *, s32);
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 typedef struct F3A1550 { u32 hi:8; u8 b; } F3A1550;
-void *InjuryRecord_Init(void *);
 void *LevelMoveRecord_Init(void *);
 void *TradeRecord_Init(void *);
-void AwardEntry_InitExtendedEntry(void *arg0);
 extern void *memcpy(void *, const void *, unsigned long);
 void StandingsEntry_Init(F3A1550 *);
 #pragma cplusplus on
@@ -347,7 +352,6 @@ extern "C" int LeagueStartWindow_GetResult(void *);
 #pragma dont_inline reset
 
 extern void *LeagueSave_Get();
-extern void *Node_AddChild(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -751,7 +755,6 @@ void *memset(void *, int, unsigned long);
 extern "C" void *LeagueStartWindow_Create(void *);
 #pragma cplusplus reset
 
-extern void Quad_Create(void *);
 extern void *lbl_1_data_12D618[];
 extern void Input_SetControllerType(s32, s32);
 struct Unk3B48F8 {
@@ -783,7 +786,6 @@ void *LeagueStartWindow_Create(void *arg0) {
 }
 #pragma optimize_for_size reset
 #pragma optimize_for_size reset
-extern void Quad_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -1035,8 +1037,6 @@ void LeagueStartWindow_Open(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *Node_AddChild(void *src);
-extern "C" void *ControllerPrompt_New(void *src);
 extern "C" void Quad_SetRect(void *obj, f32 *rect);
 extern "C" void Quad_SetCornerColor(void *obj, s32 i, f32 *color);
 #pragma optimize_for_size off
@@ -1325,7 +1325,6 @@ void *SeasonFeats_InitLeague(u8 *arg0) {
 }
 
 void *FeatLeader_Init(void *arg0);
-extern void AwardEntry_InitPlayerEntry(void *);
 void *FeatLeaderRow_Init(u8 *arg0) {
     u8 *p = arg0;
     do {
@@ -1489,11 +1488,6 @@ void LeagueSave_ClearData(u8 *arg0) {
 }
 
 extern void PlayerTable_SetMainTable(void *, s32, s32);
-extern void PlayerTable_SetRecordsFrom4001(u32);
-extern void PlayerTable_SetRecordsFrom5001(u32);
-extern void PlayerTable_SetRecordsFrom5321(u32);
-extern void fn_1_2ECB4C(u32);
-extern void PlayerTable_SetRecordsFrom7001(u32);
 extern void Roster_SetTeamTable(u32, u32, u32, u32);
 void Player_SetSeasonStatsTable(u32, u32, u16);
 void TeamRecord_SetTable(u32, u32);
@@ -1674,7 +1668,6 @@ void *lbl_1_data_12D5D0[18] = {
 };
 void * gLeagueSave[2];
 
-extern void UpdateTask_End_4B1C(void);
 void *lbl_1_data_12D618[8] = {
     0, 0, (void *)LeagueStartWindow_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LeagueStartWindow_Update, (void *)UpdateTask_End_4B1C,
     (void *)LeagueStartWindow_Build

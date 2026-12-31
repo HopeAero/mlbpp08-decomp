@@ -1,6 +1,11 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "game/model/model_files.h"
+#include "game/model/model_set.h"
+#include "game/profile/profile_match.h"
+#include "game/ui/window_box.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -40,8 +45,6 @@ static inline void advance115034(S115034 *p) {
         p->count[i] = 0;
     }
 }
-extern void *MotionFiles_Get(void);
-extern void WindowBox_SetScale(void *, f32, f32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -111,11 +114,9 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     return 1;
 }
 extern s32 MotionFiles_IsBattingFormReady(void *, s32);
-extern s32 Anim_IsOnFrame(void *, f32);
 extern void PitchingForm_GetReleaseFrame(void);
 extern s32 PitchingForm_GetNumber(void *);
 extern int Anim_Advance(void *, int, int, int, float);
-extern s32 CharacterView_GetObjectsFile(void);
 #pragma cplusplus on
 struct S115E10Obj { void f(); };
 struct S115E10Ent { void (S115E10Obj::*fn)(); s32 pad; };
@@ -394,7 +395,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern "C" int Random_GetBelow(int);
 
 #pragma cplusplus reset
 #pragma scheduling reset
@@ -697,7 +697,6 @@ static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 
 #pragma dont_inline on
 
 extern void *lbl_1_data_1A5F8[];
-void Anim_CreateMover(void *arg0);
 
 /* Creates the part that moves the character shown alone in a menu, waiting in no pose. */
 void *CharacterViewAnim_Create(void *arg0) {
@@ -736,7 +735,6 @@ void *CharacterViewAnim_Create(void *arg0) {
     return arg0;
 }
 
-void *Anim_DestroyMover(void *arg0, int arg1);
 /* Puts away the part that moves the character shown alone in a menu. */
 void* CharacterViewAnim_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -1245,7 +1243,6 @@ extern "C" void CharacterViewAnim_RunRandomPose(StepRunner_114CA4 *arg0) {
 
 typedef struct Counter116558 { void *unk0; void *anim; u8 pad8[0xC]; struct { u8 pad0[4]; s32 introMotion; } *poseRow; u8 pad18[0x20]; u8 moving; u8 pad39[7]; s32 count[3]; s32 index; } Counter116558;
 typedef struct Counter117290 { void *unk0; void *anim; u8 pad8[0xC]; struct { u8 pad0[0xC]; s32 loopMotion; } *poseRow; u8 pad18[0x18]; s32 turns; u8 pad34[4]; u8 moving; u8 pad39[7]; s32 count[3]; s32 index; } Counter117290;
-extern "C" s32 CharacterView_GetObjectsFile(void);
 /* Starts the way into the pose of random turns. */
 extern "C" void CharacterViewAnim_StartRandomPose(Counter116558 *arg0) {
     s32 i;
@@ -1258,7 +1255,6 @@ extern "C" void CharacterViewAnim_StartRandomPose(Counter116558 *arg0) {
 }
 
 typedef struct Counter116E24 { void *unk0; void *anim; u8 pad8[0xC]; struct { u8 pad0[0x18]; s32 outroMotion; } *poseRow; u8 pad18[0x28]; s32 count[3]; s32 index; } Counter116E24;
-extern "C" s32 CharacterView_GetObjectsFile(void);
 /* Starts the way out of the pose of random turns. */
 extern "C" void CharacterViewAnim_StartRandomPoseOutro(Counter116E24 *arg0) {
     s32 i;

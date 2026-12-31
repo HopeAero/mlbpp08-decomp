@@ -6,6 +6,10 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/number_text.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -21,7 +25,6 @@
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *FileData_LoadPalette(s32, u32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -143,7 +146,6 @@ extern "C" void *PitchList_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern "C" f32 Math_SinFloat(f32);
 extern "C" unsigned int Node_IsVisible(void *);
 extern "C" void PitchList_SetPitcher(void *, void *, bool);
 /* Every frame makes the chosen pitch glow and turns the board round when the view changes. */
@@ -299,7 +301,6 @@ void PitchList_Refresh(void *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" void NumberText_SetColor(void *, s32);
 /* follows the pitch the player has chosen: big icon, flash and level */
 #pragma cplusplus on
 /* follows the pitch the player has chosen: big icon, flash and level */
@@ -361,8 +362,6 @@ extern "C" void PitchList_UpdateChosen(void *arg0) {
 #pragma cplusplus on
 extern "C" void PitchSlot_SetType(u8 *, int);
 extern "C" void PitchSlot_SetLevel(u8 *, int);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void *FileData_LoadPalette(s32, u32);
 /* hangs the parts of the chart from its parent and gives them their images */
 extern "C" void PitchList_Build(void *arg0, void *parent) {
     PitchChart_887A0 *self = (PitchChart_887A0 *)arg0;
@@ -411,7 +410,6 @@ void PitchSlot_SetLevel(u8 *arg0, int arg1) {
 
 #pragma ppc_iro_level 1
 #pragma opt_lifetimes off
-extern void UpdateTask_End_4B1C(void);
 
 #pragma opt_lifetimes reset
 #pragma ppc_iro_level reset
@@ -428,12 +426,6 @@ extern void UpdateTask_End_4B1C(void);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *NumberText_Create(void *, s32, s32);
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, u32);
 #pragma cplusplus reset
 
 #pragma cplusplus on

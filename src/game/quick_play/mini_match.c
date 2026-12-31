@@ -10,6 +10,12 @@
 #include "game/match/match_plate_appearance.h"
 #include "game/match/match_queries.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/model/plate_group.h"
+#include "game/quick_play/quick_play.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
 const f32 lbl_1_rodata_231A8_t[29] = {
     0.0f, 0.0f, -0.2f, 0.5f, 0.5f, 0.3f, 0.5f, 0.7f, 0.5f, 0.6f, 0.5f, 0.4f, 0.0f, 0.0f, 0.0f, -0.3f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, -0.5f, -0.5f, -0.5f, -0.5f, -0.4f, 0.0f, 0.0f, 0.0f
 };
@@ -106,8 +112,6 @@ extern void fn_1_2909D4(void);
 extern void MiniMatch_AimAtNextBase(void);
 extern u8 MiniMatch_IsRunnerCalledBack(void);
 extern void MiniMatch_SendRunnerBack(void);
-extern u8 Match_GetBattingPlayer(void);
-extern u8 fn_1_18A72C(void);
 extern u8 **lbl_1_bss_12068;
 extern u8 *gAtBat;
 extern const f32 lbl_1_rodata_233A0[];
@@ -181,7 +185,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-extern void *Season_GetCalendar(void);
 extern int Season_IsRegularSeason(void *);
 extern int fn_1_3F1650(int, int);
 
@@ -275,18 +278,13 @@ typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 
 #pragma ppc_iro_level reset
 
-s8 Player_GetStealingTrait(void *arg0);
 
-s8 Player_GetFastballLifeTrait(void *arg0);
 
-s8 Player_GetBreakingSpinTrait(void *arg0);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-s8 Player_GetBuntTrait(void *arg0);
 
-s8 Player_HasToughOutTrait(void *arg0);
 
 #pragma dont_inline on
 
@@ -875,13 +873,10 @@ void MiniMatch_CheckInningEnd(void) {
 
 extern void MiniMatch_GoToEnd(void);
 extern void Match_EndBatterTurn(void);
-extern void Match_KeepInningRuns(void);
-extern void QuickPlay_ChangeSides(void);
 extern void MiniMatch_ResetRunners(void);
 extern void MiniMatch_ResetBall(void);
 extern void MiniMatch_PlaceFielders(void);
 extern void fn_1_294F2C(void);
-extern void Match_CloseResults(void);
 /* Small field: closes the half inning and changes sides. */
 void MiniMatch_ChangeSides(void) {
     u8 t;
@@ -907,7 +902,6 @@ void MiniMatch_EndMatch(void) {
     extern u8 *gMatch;
     extern u8 *gMiniMatch;
     extern u8 *gAtBat;
-    extern void Match_CloseResults(void);
     extern void Match_SumErrors(void);
     Match_CloseResults();
     Match_SumErrors();
@@ -1227,7 +1221,6 @@ const u8 odds289560[3][4] = { { 50, 55, 60, 80 }, { 25, 30, 35, 50 }, { 5, 10, 1
 #pragma opt_lifetimes off
 /* Small field: rolls whether the batter lets the pitch go, by balls, strikes and patience. */
 void MiniMatch_RollTakePitch(void) {
-    extern s8 Player_GetPatienceTrait(void *);
     s16 v;
     if (SuccessMatch_IsSpecialNow()) {
         (gAtBat + 0x30000)[0x795A] = 0;
@@ -1254,8 +1247,6 @@ void MiniMatch_RollTakePitch(void) {
 u32 MiniMatch_CorrectSwingChoice(u32 kind) {
     extern s8 Pitch_IsTakenStrike(void);
     extern u8 Player_GetContact(void *);
-    extern s8 Player_GetPatienceTrait(void *);
-    extern s8 Player_GetBuntTrait(void *);
     extern s32 Rand_Range(s32);
     s16 odds;
     Pitch_IsTakenStrike();
@@ -1303,7 +1294,6 @@ u32 MiniMatch_CorrectSwingChoice(u32 kind) {
 void MiniMatch_CalcPitchDifficulty(void) {
     extern s32 Pitch_GetStrength(u8);
     extern s32 Pitch_FindBestBreakingSlot(void);
-    extern s8 Player_GetPitchMixTrait(void *);
     s16 val;
     u8 *g;
     f32 f;
@@ -1366,7 +1356,6 @@ const f32 miss289C30[4] = { 0.0f, 0.01f, 0.02f, 0.03f };
 #pragma fp_contract off
 /* Small field: rolls how near the bat gets to the ball. */
 void MiniMatch_RollContactPoint(void) {
-    extern s8 Player_HasToughOutTrait(void *);
     extern s32 Pitch_GetStrength(u8);
     extern u32 Player_GetTrajectory(void *);
     extern void Bat_CalcCursorTilt(void);
@@ -1475,7 +1464,6 @@ u8 MiniMatch_ResolveSwing(void) {
     extern f32 Math_GetAbsoluteFloat(f32);
     extern s32 Rand_Range(s32);
     extern f32 Pitch_GetHitSpeedBonus(u8, u8);
-    extern s8 Player_GetHeavyBallTrait(void *);
     extern u8 Pitch_GetArrivalStep(s32);
     extern s8 Pitch_IsTakenStrike(void);
     extern u8 Player_GetContact(void *);
@@ -1852,7 +1840,6 @@ const u8 chance28B27C[8] = { 50, 80, 85, 87, 90, 93, 96, 99 };
 u8 MiniMatch_ResolveBunt(void) {
     extern s8 Pitch_IsTakenStrike(void);
     extern u8 Player_GetContact(void *);
-    extern s8 Player_GetBuntTrait(void *);
     extern u8 Player_GetRunSpeed(void *);
     extern s32 Rand_Range(s32);
     extern void Bat_SetHitAngles(f32, f32);
@@ -4849,7 +4836,6 @@ void MiniMatch_ReadButtons(void) {
     int Match_GetBattingTeamNumber(void);
     u8 Match_GetFieldingTeamNumber(void);
     s32 MiniMatch_IsMachineSide(void);
-    u8 Match_GetBattingPlayer(void);
     extern u8 QuickPlay_GetSpeed(void);
     void MiniMatch_PlaceOutfieldNormal(void);
     void MiniMatch_PlaceOutfieldDeep(void);

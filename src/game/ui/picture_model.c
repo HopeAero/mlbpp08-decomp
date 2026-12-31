@@ -4,13 +4,21 @@
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/texture_table.h"
+#include "engine/scene/node3d.h"
+#include "game/menu/wii_remote_menu.h"
+#include "game/mii/mii_team.h"
+#include "game/roster/pitch_chart.h"
+#include "game/sound/commentary.h"
+#include "game/sound/commentary_queue.h"
+#include "game/ui/panel.h"
 extern void ModelNode_Destroy();
 extern void PieceMesh_Destroy();
-extern void Node3D_Destroy();
 extern void *lbl_1_data_3F4D0[];
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
-f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline on
 
@@ -157,9 +165,7 @@ f32 Commentary_GetBallHeight(void);
 
 #pragma optimize_for_size reset
 
-extern u32 fn_1_19263C(u32 arg0);
 
-u8 fn_1_1947C4(s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -268,7 +274,6 @@ struct Sheet_19D0B4 {
 extern "C" {
 void *memset(void *, int, unsigned long);
 u8 *Picture_ResolveData(s32, s32);
-u8 *Panel_GetKindInfo(u32);
 }
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -289,7 +294,6 @@ u8 *Panel_GetKindInfo(u32);
 
 #pragma cplusplus reset
 
-u8 *Panel_GetKindInfo(u32 arg0);
 extern u8 *Picture_ResolveData(s32, s32);
 
 #pragma cplusplus on
@@ -406,7 +410,6 @@ struct Arr19E2DC { V19E2DC v[4]; };
 struct Self19E2DC { void *vt; u8 pad4[0xF0 - 4]; s32 unkF0; void *unkF4; void *unkF8; u16 unkFC, unkFE, unk100; u8 pad102[6]; s32 unk108, unk10C; u8 unk110[0x18]; s32 unk128; u8 pad12C[4]; u8 unk130[0x110]; s32 unk240; u8 pad244[0x250 - 0x244]; Arr19E2DC arr; f32 unk290, unk294; u8 pad298[8]; };
 inline void *operator new(unsigned long, void *p) { return p; }
 extern "C" {
-extern void Node3D_Init(void *);
 extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 extern void *lbl_1_data_3F4D0[];
@@ -524,11 +527,10 @@ extern "C" Self19E5F4 *PictureModel_Destroy(Self19E5F4 *self, s32 arg1) {
 #pragma dont_inline off
 extern "C" {
  void *memset(void *, int, u32);
-void *TextureTable_Create(u16); void TextureTable_SetTextures(void *, void *); void TextureTable_SetPalettes(void *, void *); void PieceMesh_SetPieceCount(void *, u16);
- void Node3D_SetIgnoreParent(void *, s32); void Node3D_SetPosition(void *, void *); void ModelNode_SetShader(void *, void *); void ModelNode_SetTextureSet(void *, void *);
+ void TextureTable_SetTextures(void *, void *); void TextureTable_SetPalettes(void *, void *); void PieceMesh_SetPieceCount(void *, u16);
+  void Node3D_SetPosition(void *, void *); void ModelNode_SetShader(void *, void *); void ModelNode_SetTextureSet(void *, void *);
 void *PieceMesh_GetPiece(void *, s32); void PictureModel_BuildPiece(void *, void *, void *, void *, void *, s32, f32, f32, f32, f32);
-void MeshPiece_AddVertex(void *, void *); void MeshPiece_Build(void *); void Node3D_SetChanged(void *, s32);
-void *RenderState_Create(void); void RenderState_SetDepthWrite(void *, s32); void RenderState_SetDepthCompare(void *, s32); void RenderState_SetDepthTest(void *, s32); void RenderState_SetLighting(void *, s32); void RenderState_SetBlend(void *, s32);
+void MeshPiece_AddVertex(void *, void *);  void Node3D_SetChanged(void *, s32);
 void ModelNode_SetRenderState(void *, void *); void Node3D_SetScale(void *, void *);
 }
 struct V19E748 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -665,9 +667,6 @@ typedef struct { Tex19EDE0 *tex; s32 x4; } Ent19EDE0;
 typedef struct { u8 pad0[0xf0]; s32 xf0; u8 padf4[0x14]; Ent19EDE0 *ent; } Obj19EDE0;
 typedef struct { f32 x, y, z; u8 pad[0x24]; f32 u, v; u8 pad2[8]; } Vtx19EDE0;
 typedef struct { u8 c[0x10]; } Col19EDE0;
-void MeshPiece_SetTexture(void *, s32);
-void MeshPiece_AllocVertices(void *, s32, s32);
-void MeshPiece_Reset(void *);
 void MeshVertex_Init(void *);
 void MeshVertex_SetColor(void *, void *);
 void PictureModel_BuildPiece(void *self, void *tex, void *vtx, void *spr, void *col, s32 idx, f32 x, f32 y, f32 w, f32 h) {
@@ -747,8 +746,6 @@ void PictureModel_BuildPiece(void *self, void *tex, void *vtx, void *spr, void *
 
 extern void Node_SetColorTree(void);
 extern void *ModelNode_GetRenderState(void *);
-extern void RenderState_SetBlendMode(void *, s32);
-extern void *WiiRemoteMenu_Create(void *);
 void PictureModel_SetColor(void) {
     Node_SetColorTree();
 }
@@ -775,15 +772,8 @@ void *WiiRemoteMenu_New(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void fn_1_DD6A4(void);
-extern "C" void Node3D_QueryType(void);
 extern "C" void Node3D_Update(void);
 extern "C" void Node3D_Draw(void);
-extern "C" void Node3D_CalcMatrix(void);
-extern "C" void Node3D_ClearChanged(void);
-extern "C" void Node3D_TurnToCamera(void);
-extern "C" void Node3D_LoadMatrix(void);
 void * lbl_1_data_3F4D0[16] = {
     0, 0, (void *)PictureModel_Destroy, (void *)Node3D_QueryType, (void *)Node_SetVisible, (void *)Node3D_Draw, (void *)Node3D_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Node3D_CalcMatrix, (void *)Node3D_ClearChanged,

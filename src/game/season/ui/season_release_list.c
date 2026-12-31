@@ -6,6 +6,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/life/life_stats_grid.h"
+#include "game/season/menu/season_roster_news_menu.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/offer_dialog.h"
+#include "game/season/ui/team_player_stats_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -58,7 +66,6 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void *Node_AddChild(void *);
 extern void *Window_New(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
@@ -78,7 +85,6 @@ extern void ScrollRangeList_End(void *, void *);
 extern s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
-extern void SeasonRosterNameRow_ShowEmptyRow(void *);
 extern s32 PlayerTable_GetById(s32);
 #pragma cplusplus on
 struct Row6C3E30 {
@@ -146,7 +152,6 @@ public:
     virtual void vf1C(s32, s32, s32);
 };
 #pragma cplusplus reset
-extern void *OfferDialog_Create(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -247,13 +252,10 @@ struct O6C3A14 { s32 m0, m4, m8, mC; u8 m10[0x240]; s32 m250, m254, m258, m25C; 
 struct S6C3A14 { u8 pad[0xEC8]; void *mEC8; void *mECC[10]; void *mEF4[10]; void *mF1C[10]; void *mF44[10][4]; void *mFE4[10]; };
 struct R6C3A14 { u8 pad[0xf44]; void *n[4]; };
 extern "C" void Math_ClearVec4(void *);
-extern "C" void *StatsListDisplay_Create(void *);
-extern "C" void *StatsListDisplay_ReleaseParts(void *, int);
 extern "C" void Layout_LoadPoint(void *, int, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
-extern "C" int ColumnWidthList_Add(void *, f32 *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void TabbedRowList_SetDisplay(void *, void *);
 extern "C" void TabbedRowList_BuildRows(void *, void *);
@@ -262,12 +264,8 @@ extern "C" void *Window_New(void *);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern "C" s32 TabbedRowList_GetRow(void *, u32);
-extern "C" void *Node_AddChild(void *);
 extern "C" void *SeasonRosterNameRow_New(void *, s32);
 extern "C" void Window_AddText(void *, s32, void *, s32, void *);
-struct Wgt6C4E80;
-extern "C" Wgt6C4E80 *Picture_AddEmpty(void *);
-extern "C" Wgt6C4E80 *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void ScrollListBase_ShowPageCounter(u8 *, void *, void *);
 s32 lbl_1_data_162210[6] = { 0x40020948, 0x40020870, 0x400209D8, 0x40020900, 0x40020990, 0x400208B8 };
@@ -449,8 +447,6 @@ extern "C" void TabbedScrollList_IsBusy(void);
 extern "C" void TabbedScrollList_SetEnabled(void);
 extern "C" void TabbedScrollList_ShowHeaderCursor(void);
 extern "C" void fn_1_5449E4(void);
-extern "C" void fn_1_56E9E0(void);
-extern "C" void TabbedRowList_Release(void);
 extern "C" void TabbedRowList_Update(void);
 void *lbl_1_data_162258[86] = {
     0, 0, (void *)ReleaseList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)TabbedRowList_Update, (void *)TabbedRowList_Release,

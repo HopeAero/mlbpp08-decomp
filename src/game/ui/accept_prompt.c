@@ -4,6 +4,9 @@
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "game/roster/player_card.h"
+#include "game/ui/accept_prompt.h"
+#include "game/ui/window_box.h"
 extern double sin(double);
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -43,8 +46,6 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void Pane_SetPosXY();
-extern void AcceptPrompt_SetVisible(void *, s32);
-extern void WindowBox_SetScale(void *, f32, f32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -650,7 +651,6 @@ s32 AcceptPrompt_SetDrawPass(void* arg0) {
     return Node_SetDrawPassTree((u8*)arg0 + 0x40);
 }
 
-extern void UpdateTask_End_4B1C(void);
 void *lbl_1_data_1A078[8] = {
     0, 0, (void *)AcceptPrompt_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)AcceptPrompt_Update, (void *)UpdateTask_End_4B1C, 0
 };

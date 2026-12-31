@@ -6,6 +6,12 @@
 #include "engine/2d/pane.h"
 #include "pair.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/season/ui/row_widgets.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/season/ui/team_player_stats_list.h"
+#include "game/ui/grid_scroll_list.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 extern "C" {
 extern void *Window_New(void *);
@@ -43,7 +49,6 @@ static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
     return flag;
 }
 #pragma cplusplus on
-extern "C" void *PlayerNameCard_New(void *arg0);
 class VObj586D98 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
@@ -72,7 +77,6 @@ public:
 };
 #pragma cplusplus reset
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
-extern void *GridScrollList_GetNode(void *);
 extern unsigned int Node_IsVisible(void *);
 extern void StatsRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);
@@ -83,7 +87,6 @@ extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void *Season_GetMode(void);
 
 typedef struct Unk14BB40 {
     s32 (*unk0)(s32);
@@ -150,7 +153,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-extern "C" void *Season_GetMode(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -287,7 +289,6 @@ static void Unk14BB40_Call4(Unk14BB40 *entry, s32 key, s32 arg1, u8 arg2);
 
 #pragma dont_inline reset
 
-extern void *Season_GetMode(void);
 
 #pragma cplusplus on
 typedef struct Obj585154 Obj585154;
@@ -551,7 +552,6 @@ public:
     virtual void v20(); virtual s32 teamOf(u16 id);
 };
 extern "C" {
-void StatsListDisplay_CreatePositionedList(void *);
 void StatsListDisplay_Destroy(void *, s32);
 void ColumnWidthList_Add(void *, f32 *);
 void NumberTextList_Add(void *, void **);
@@ -568,17 +568,10 @@ void Window_SetImmediateDraw(void *, s32);
 void Window_FlushBatch(void *);
 void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
-void *RankNumber_New(void *);
 void RankNumber_Place(void *, s32, s32);
-void *PlayerNameCard_New(void *);
 void PlayerNameCard_PlaceParts(void *, s32, s32 *);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void ScrollListBase_ShowPageCounter(void *, s32, void *);
-u8 *RankingColumn_Get(s32 i, s32 j);
-void *RankingColumn_GetCount(s32 arg0);
-void *GridScrollList_GetNode(void *);
-void *GridScrollList_GetColumnList(void *);
 unsigned int Node_IsVisible(void *);
 void StatsRowList_Update(void *);
 void StatsRowList_DrawVisibleRows(void *);
@@ -591,15 +584,12 @@ void ScrollRangeListIter_Next(void *);
 s32 NumberTextList_GetSize(void *);
 void **NumberTextList_GetAt(void *, s32);
 void RowWidget_PlaceNumber(void *, s32, void *, s32);
-void RankNumber_SetRank(void *, s32);
-void *Season_GetMode(void);
 void PlayerNameCard_ShowPlayer(u8 *arg0, void *arg1);
 void PlayerNameCard_ShowTeam(u8 *arg0, s32 arg1);
 void PlayerNameCard_ShowEmpty(u8 *arg0);
 u32 StatKind_GetCareerValue(void *, u16);
 u32 StatKind_GetLastSeasonValue(void *, u16);
 u32 StatKind_GetSeasonValue(void *, u16);
-void NumberText_SetColor(void *, s32);
 void Node_SetColor(void *, void *);
 void PlayerRankingList_WriteNumber(void *self, void *obj, s32 kind, u32 x);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -857,12 +847,9 @@ extern "C" void PlayerRankingList_DrawVisibleRows(Page58735C *self) {
 #pragma fp_contract off
 void PlayerRankingList_WriteNumber(void *self, void *obj, s32 kind, u32 x) {
     s32 NumberText_SetFloat();
-    s32 NumberText_SetPercentage();
     s32 NumberText_SetSlugging();
-    s32 NumberText_SetRateToOne();
     s32 NumberText_SetRateToFive();
     s32 NumberText_SetEra();
-    s32 NumberText_SetAverage();
     switch (kind) {
     case 0: NumberText_SetValue(obj, x, 1, 0); break;
     case 1: ((void (*)(void *, u16, s32))NumberText_SetAverage)(obj, x, 0); break;
@@ -936,12 +923,6 @@ extern void TabbedScrollList_GetEvent(void);
 extern void TabbedScrollList_IsBusy(void);
 extern void TabbedScrollList_SetEnabled(void);
 extern void fn_1_5449E4(void);
-extern void GridScrollList_IsSliding(void);
-extern void GridScrollList_ShowHeaderCursor(void);
-extern void GridScrollList_EnterHeader(void);
-extern void GridScrollList_WaitEnterHeader(void);
-extern void GridScrollList_SetPosition(void);
-extern void GridScrollList_SetVisible(void);
 extern void StatsRowList_Release(void);
 void *lbl_1_data_14C608[96] = {
     0, 0, (void *)PlayerRankingList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PlayerRankingList_Update, (void *)StatsRowList_Release,

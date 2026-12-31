@@ -8,27 +8,22 @@
 #include "game/match/at_bat/pitch.h"
 #include "game/match/hud/replay_wipe.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/commentary.h"
+#include "game/sound/commentary_facts.h"
+#include "game/system/mode_checks_and_memory.h"
 struct PlayState;
 extern struct PlayState *gAtBat;
 extern u8 *gMatch;
 extern u8 Player_GetOwnPitchType(void *);
-extern s8 Player_GetOwnPitchDrop(void *);
-extern s8 Player_GetOwnPitchSideBreak(void *);
-extern s32 Player_GetOwnPitchSpeedKept(void *);
-extern s32 Player_GetOwnPitchLateness(void *);
-extern s8 Player_GetOwnPitchSpeedCut(void *);
 extern s32 abs(s32);
-extern s8 Player_GetFastballLifeTrait(void *);
-extern s8 Player_GetBreakingSpinTrait(void *);
 extern u8 Player_GetPitchType(void *, u8);
 extern u32 __cvt_fp2unsigned(f32);
 extern u32 Random_Next(void);
 extern u16 Player_GetPitchingForm(void *);
 extern s32 PitchingForm_GetKind(u16);
-extern f32 Math_Atan2(f32, f32);
-extern f32 Rand_Between(f32, f32);
-extern f32 Math_SinFloat(f32);
-extern f32 Math_Sqrt(f32);
 extern void Math_GetDirVector(u16, f32 *, f32 *);
 extern void Pitch_UpdateArrivalMark(void *);
 extern void AtBatScene_ShowBounceDust(void *);

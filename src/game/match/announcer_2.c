@@ -6,6 +6,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/announcer.h"
+#include "engine/file/file_data.h"
+#include "game/roster/pitch_chart.h"
 extern void *memset(void *, int, u32);
 extern void StretchBar_SetPictures(void *, void *, void *, void *);
 typedef struct {
@@ -56,7 +58,6 @@ typedef struct {
     u8 dirty;
 } Surf2354D4Obj;
 
-extern void *FileData_LoadPalette(s32, s32);
 #pragma cplusplus on
 class VObj22F968 {
 public:
@@ -311,7 +312,6 @@ extern "C" void Pane_Draw(void *);
 #pragma opt_strength_reduction off
 
 #pragma opt_strength_reduction on
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void *StretchBar_Destroy(void *arg0, s32 arg1);
 extern "C" s32 StretchBar_Init(u8 *arg0);
 extern "C" void StretchBar_Draw(u8 *arg0);

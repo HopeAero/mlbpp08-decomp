@@ -5,6 +5,12 @@
 #include "engine/memory.h"
 #include "game/match/match_load.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/model/character_view.h"
+#include "game/model/model.h"
+#include "game/season/season_setup_and_calendar.h"
 #pragma cplusplus on
 struct Obj115034 { int unk0; };
 typedef void (Obj115034::*Fn115034)();
@@ -12,9 +18,7 @@ typedef void (Obj115034::*Fn115034)();
 extern void *lbl_1_data_1DAC8[];
 typedef struct { s32 pad0; s32 f4; s32 pad8; s32 padC; } Row14A844;
 typedef struct { u8 pad[0x80]; s32 f80; u8 pad84[8]; Row14A844 *f8C; s32 f90; } Obj14A844;
-extern void Model_SetFace(void *, s32);
 
-u8 *Look_GetCameramanUniform(void);
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { V3_11AA64 v; s32 pad; V3_11AA64 w; s32 pad2[7]; } Pair_11AA64;
 extern void *lbl_1_data_1D900[];
@@ -31,7 +35,6 @@ static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt 
 #define S23D38_SRC { 0, -1, 0 }
 #define S23D38_DST { S23D38_SRC, 0 }
 extern void *ModelFiles_Get(void);
-extern void Model_SetNumber(void *, s32, s32, s32);
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 typedef struct UnkPal { u8 pad0[4]; Rgba8 *colors; } UnkPal;
 
@@ -41,9 +44,7 @@ typedef struct Obj14A1A8 { u8 pad[0x38]; Link1565BC a; Link1565BC b; } Obj14A1A8
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
 #pragma cplusplus on
-extern "C" void *Look_GetTeamUniform(u32, u8 *);
 #pragma cplusplus reset
-extern "C" s32 Look_GetFaceModel(void *);
 #pragma cplusplus reset
 
 typedef struct Unk1_bss_23118 {
@@ -77,10 +78,7 @@ extern void *lbl_1_data_1D940[];
 
 #pragma scheduling on
 #pragma scheduling off
-extern void *League_GetFirstTeam(void);
-extern void *League_GetSecondTeam(void);
 extern void *Season_GetUserTeam(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 
 #pragma scheduling on
@@ -669,58 +667,41 @@ extern s32 Season_IsAllStarDay(void *);
 #pragma cplusplus reset
 
 #pragma scheduling reset
-void* UniformPainter_Get(void);
 extern void* gUniformPainter[];
 /* Gives the painter of the uniforms made in Arrange. */
-void* UniformPainter_Get(void);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
 typedef struct { u8 r, g, b, a; } Col149DA4;
-void UniformPainter_MakeLetterColors(u8 *arg0, s32 arg1);
-void UniformPainter_MakeNumberColors(u8 *arg0, s32 arg1);
 /* Sets the letter of the cap of one uniform. */
-void UniformPainter_SetInitial(u8 *arg0, s32 arg1, s32 arg2);
 
 /* Paints the colours of one uniform from its choices. */
-void UniformPainter_Paint(void *arg0, s32 arg1);
 
 /* Chooses the colour of the cap of a made-up uniform. */
-void UniformPainter_SetCap(u8 *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the colour of the brim of the cap of a made-up uniform. */
-void UniformPainter_SetBrim(u8 *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the colour of the letter on the cap and the chest of a made-up uniform. */
-void UniformPainter_SetLetterColor(void *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the colour of the sleeves of a made-up uniform. */
-void UniformPainter_SetSleeves(void *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the colour of the shirt of a made-up uniform. */
-void UniformPainter_SetUpper(void *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the colour of the trousers of a made-up uniform. */
-void UniformPainter_SetLower(void *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the colour of the number of a made-up uniform. */
-void UniformPainter_SetNumberColor(void *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the colour of the outline of the number of a made-up uniform. */
-void UniformPainter_SetNumberOutline(u8 *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the colour of the lines of a made-up uniform. */
-void UniformPainter_SetLineColor(u8 *arg0, s32 arg1, s32 arg2);
 
 /* Chooses the kind of lines of a made-up uniform: none, piping or stripes. */
-void UniformPainter_SetLineType(u8 *arg0, s32 arg1, s32 arg2);
 #pragma use_lmw_stmw on
 typedef struct G1485E8 { s32 mode; s32 pad; s32 team[1]; } G1485E8;
 #define G (*(u8 **)gUniformPainter)
 #define GS ((G1485E8 *)*(u8 **)gUniformPainter)
 /* Gives one painted uniform, ready to be put on a player. */
-void *UniformPainter_GetUniform(void *self, s32 i);
 #pragma use_lmw_stmw reset
 extern int PaletteCopy_Upload();
 extern int PaletteCopy_SetColor();
@@ -968,8 +949,6 @@ void *PieceLoader_Create(void *arg0) {
 
 extern s32 ModelFiles_FindFreeFacePair(void *);
 extern void ModelFiles_LoadMenuFace(void *, s32, s16 *);
-extern void Model_LoadFace(u8 *);
-extern void Model_LoadUniform(u8 *);
 extern s32 ModelFiles_IsMenuFaceReady(void *, s16 *);
 extern s32 ModelFiles_IsMenuUniformReady(void *, s16 *);
 
@@ -1002,7 +981,6 @@ static inline void FinishLoad1C09(u8 *data) {
         }
     }
 }
-void* Look_GetFaceEntry(s32 arg0);
 #pragma optimize_for_size on
 /* Puts a character in the queue of those waiting for their face and asks for its file. */
 void PieceLoader_AddFace(u8 *arg0, u8 *arg1) {
@@ -1134,10 +1112,6 @@ void PieceLoader_RunStep(Unk14A2A0 *arg0) {
 void PieceLoader_Release(void) {
 }
 
-extern void* CharacterView_Construct(void*);
-extern void CharacterView_Build(void*);
-extern void CharacterView_FitFrame(void*);
-extern void Model_SetDetail(void*, s32);
 /* The only step of the loader: nothing, the work is done in PieceLoader_Update. */
 void PieceLoader_StepNone(void) {
 }
@@ -1157,13 +1131,10 @@ void PieceLoader_Update(u8 *arg0) {
 #pragma use_lmw_stmw reset
 
 extern u8 *Season_GetArrangeRecord(void);
-extern void *UniformPainter_Get(void);
-extern void *UniformPainter_GetUniform(void *, s32);
 extern void Model_SetUniform(void *, void *);
 extern u8 Player_GetRecordTeam(void *);
 extern s32 Uniform_FindHomeVariant(s32);
 extern void *Uniform_GetClubUniform(s32, s32);
-extern void Look_ApplyPlayer(void *, void *);
 extern s32 lbl_1_data_1D968[];
 /* Takes a character out of the waiting list it was in. */
 void* ModelLink_Destroy(void* arg0, s32 arg1) {
@@ -1400,9 +1371,6 @@ void Look_DressForClub(void *arg0, void *arg1, s32 arg2) {
 
 #pragma dont_inline reset
 
-extern void *UniformPainter_Get(void);
-extern void *UniformPainter_GetUniform(void *, s32);
-extern void Look_ApplyPlayer(void *, void *);
 extern u8 Player_GetBatType(void *);
 extern u32 lbl_1_data_1DA08[];
 extern u32 lbl_1_data_1DA70[];
@@ -1411,10 +1379,7 @@ extern u8 Player_GetGloveColor();
 extern u8 fn_1_76CB4();
 extern void UniformPainter_SetPieces(s32, void *, u8);
 extern void *Arrange_GetSlot(s32);
-extern u8 *League_GetTeamSlot(void *);
-extern void UniformPainter_Paint(void *, s32);
 extern u8 Player_GetBatType();
-extern u8 *League_GetTeamSlot();
 #pragma dont_inline on
 /* Tells which bat model goes with the bat a player uses. */
 u32 Look_GetBatModel(void) {
@@ -1536,17 +1501,9 @@ void UniformPainter_PrepareLeagueTeams(void) {
 #pragma opt_propagation off
 extern void Model_SetAccessory1(void *, s32);
 extern void Model_SetAccessory2(void *, s32);
-extern void Model_SetHairColor(void *, s32);
-extern void Model_SetBeardColor(void *, s32);
-extern void Model_SetGlassesColor(void *, s32);
-extern void Model_SetEarringSide(void *, s32);
-extern void Model_SetEarringColor(void *, s32);
-extern void Model_SetHairStyle(void *, s32);
-extern void Model_SetBeard(void *, s32);
 extern void Model_SetGlasses(void *, s32);
 extern void Model_SetSkinColor(void *, s32);
 extern void Model_SetSpecialCharacter(void *, s32);
-extern int Model_AreFacesOn(void);
 #pragma use_lmw_stmw on
 typedef struct { s32 pad[0x4C]; s32 t130[12]; s32 t160[16]; s32 t1a0[16]; s32 t1e0[4]; s32 t1f0[16]; s32 t230[64]; } T14B2E4;
 /* Gives a character the look written in a player's record: face, hair, beard, glasses, gear and number. */

@@ -6,10 +6,21 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/life/life_trait_panel.h"
+#include "game/profile/profile_match.h"
+#include "game/success/success_game_over.h"
+#include "game/success/success_item.h"
+#include "game/success/success_love_page.h"
+#include "game/success/success_model.h"
+#include "game/success/success_prologue.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
 extern u32 SuccessAbilityList_SetFocus(void *, s32);
 extern void SuccessCharMake_ShowPosition(void *, s32);
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma cplusplus on
 struct VObj1C068C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -17,10 +28,7 @@ struct VObj1C068C {
     virtual void v28();
 };
 #pragma cplusplus reset
-extern void FileList_Load(void *);
 extern u8 lbl_1_bss_BA58[];
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
-void *SuccessStage_Get(void);
 extern void Task_Kill(s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -35,10 +43,8 @@ struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern s32 SuccessCharMake_GetFormGroup(s32, s32);
 extern u16 lbl_1_data_45728[];
 
-void* SuccessEndMenu_Get(void);
 extern const s32 lbl_1_rodata_172B0[];
 extern u32 SuccessDataMenu_Slide(void*, int);
 #pragma cplusplus on
@@ -59,8 +65,6 @@ struct MenuStateObj {
     s8 state;
 };
 #pragma cplusplus reset
-
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
 extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[];
@@ -296,8 +300,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
-extern void Sound_Post(s32);
 
 #pragma dont_inline on
 
@@ -946,7 +948,6 @@ extern "C" void SuccessCharMake_DestroyParts(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1);
 /* Slides the parts of the screen in or out, with the model. */
 extern "C" u32 SuccessCharMake_Slide(void * arg0, s32 mode) {
 
@@ -993,9 +994,7 @@ extern "C" void SuccessCharMake_BuildOptions(void *arg0);
 extern "C" void SuccessCharMake_BuildAnswers(u8 *arg0);
 extern "C" s32 PlayerPlate_New(...);
 extern "C" void SuccessCharMake_AddPlacedPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
-extern "C" s32 SuccessWindow_DrawPictureList(...);
 
-extern "C" void *Picture_AddEmpty(void *arg0);
 /* Creates the drawings of the making of the player. */
 extern "C" void SuccessCharMake_Build(void *arg0) {
     class V {
@@ -1069,7 +1068,6 @@ void SuccessCharMake_AddPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 #pragma dont_inline reset
 
 extern void SuccessCharMake_AddPlacedPicture(u8 *, s32, s32, s16, s16);
-extern void *Picture_AddEmpty(void *);
 extern void SuccessCharMake_DrawAnswerTitles(void *, s32);
 extern void SuccessCharMake_RefreshAnswers(void *);
 #pragma dont_inline on
@@ -1145,10 +1143,8 @@ extern "C" void SuccessCharMake_WriteAnswer(void *arg0, s32 arg1, s32 arg2, s32 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 PlayerPlate_ChooseBack(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 extern "C" u8 Player_GetAptitude(u8 *, s32);
 extern "C" u8 Player_GetMainPosition(void *);
-extern "C" u16 *Player_GetSavedName(void *);
 /* Shows the name and position of the player for the position under the cursor. */
 extern "C" void SuccessCharMake_ShowPosition(void *arg0, s32 arg1) {
     class V {
@@ -1671,7 +1667,6 @@ extern "C" void SuccessCharMake_BuildOptions(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Font_GetLetterWidth(s32, u16);
 extern "C" s32 SuccessCharMake_GetOptionText(void *arg0, s32 arg1);
 /* Writes the answers of the question on the screen. */
 extern "C" void SuccessCharMake_DrawOptions(void *arg0, s32 arg1) {
@@ -2070,7 +2065,6 @@ void* SuccessDataMenu_Get(void) { return gSuccessDataMenu[0]; }
 #pragma cplusplus on
 /* Sets up the View data screen. */
 extern "C" void *SuccessDataMenu_Create(void *arg0, void *arg1) {
-    extern void SuccessBlinkWindow_Create(void *);
     extern void *lbl_1_data_461F8[];
     extern void SuccessDataMenu_Init(void *);
     extern void SuccessDataMenu_OpenPage(void *);
@@ -2096,7 +2090,6 @@ extern "C" void *SuccessDataMenu_Create(void *arg0, void *arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-extern void SuccessBlinkWindow_Destroy(void*, int);
 /* Closes the View data screen. */
 void* SuccessDataMenu_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -2161,7 +2154,6 @@ extern "C" void SuccessDataMenu_Update(MenuStateObj *arg0) {
     }
 }
 #pragma cplusplus reset
-extern int FileList_IsLoaded(void*);
 extern void fn_800224D4(void*, int);
 extern int SuccessDataMenu_ChangePage(void*);
 extern int SuccessDataMenu_ReadButtons(void*);
@@ -2233,7 +2225,6 @@ int SuccessDataMenu_Close(void* arg0) {
 /* Lets go of the parts and files of the View data screen. */
 void SuccessDataMenu_Release(void *arg0) {
     extern void SuccessDataMenu_DestroyParts(void *);
-    extern void FileList_Release(void *);
     SuccessDataMenu_DestroyParts(arg0);
     FileList_Release(((u8 *)lbl_1_rodata_172B0));
     gSuccessDataMenu[0] = 0;
@@ -2250,7 +2241,6 @@ int SuccessDataMenu_ReadButtons(void *arg0) {
     s32 Input_IsLeftPressed(s32);
     s32 SuccessDataMenu_SelectPage(u8 *);
     void SuccessDataMenu_MoveCursor(void *, s32);
-    void Sound_Post(s32);
 
     if (Input_IsAcceptPressed(0)) {
         return SuccessDataMenu_SelectPage((u8 *)arg0);
@@ -2322,7 +2312,6 @@ extern "C" void SuccessDataMenu_MoveCursor(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Sound_Post(s32);
 extern void SuccessDataMenu_PlaceMark(void *, s32);
 /* Opens the page under the cursor. */
 s32 SuccessDataMenu_SelectPage(u8 *arg0) {
@@ -2382,8 +2371,6 @@ int SuccessDataMenu_ChangePage(void *arg0) {
 
 extern void *SuccessAbilityList_Open(void *, void *);
 extern void *SuccessMateList_Open(void *, void *);
-extern void *SuccessAssessmentPage_Open(void *, void *);
-extern void *SuccessLovePage_Open(void *, void *);
 extern s32 SuccessStatusPanel_Get();
 M2C_UNK SuccessStatusPanel_Close();
 /* Opens one of the four pages. */
@@ -2593,15 +2580,10 @@ namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 extern s32 SuccessStatusPanel_Open(void *);
 extern void SuccessStatusPanel_Show(void);
 extern u8 lbl_1_bss_BA58[232];
-extern void Sound_Post(s32);
 
 #pragma function_align 4
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_Post(s32);
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -2625,18 +2607,8 @@ namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 
 const s32 lbl_1_rodata_172B0[6] = { 4270, 4271, 4172, 4171, 0, 0 };
 
-extern void SuccessBlinkWindow_CreateCursor(void);
-extern void SuccessBlinkWindow_DestroyCursor(void);
 extern void SuccessBlinkWindow_InitBlinks(void);
-extern void SuccessBlinkWindow_IsBlinkOn(void);
-extern void SuccessBlinkWindow_SetBlinkGroup(void);
-extern void SuccessBlinkWindow_SetBlinkOn(void);
-extern void SuccessBlinkWindow_SetState(void);
-extern void SuccessBlinkWindow_StartBlink(void);
-extern void SuccessBlinkWindow_StartSlide(void);
 extern void SuccessBlinkWindow_StopBlink(void);
-extern void SuccessBlinkWindow_UpdateBlinks(void);
-extern void SuccessBlinkWindow_UpdateSlides(void);
 extern void SuccessDataMenu_DrawCursor(void);
 extern void SuccessDataMenu_RefreshCursor(void);
 void *lbl_1_data_461F8[22] = {

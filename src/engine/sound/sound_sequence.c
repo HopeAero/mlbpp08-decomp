@@ -1,5 +1,11 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/disc_queue.h"
+#include "engine/sound/sound_director.h"
+#include "engine/sound/sound_engine.h"
+#include "engine/sound/sound_load.h"
+#include "engine/sound/sound_sequence.h"
+#include "engine/sound/sound_voice.h"
 struct VoiceBankDesc;
 extern char gSoundDir[];
 extern char *strcpy(char *, const char *);
@@ -73,7 +79,6 @@ extern s32 WPADControlSpeaker(u32, s32, void*);
 extern void RemoteSpeaker_StartPlay(u32, s32);
 extern void RemoteSpeaker_ResetStream(u32, s32);
 extern void RemoteSpeaker_ClearActive(u32, s32);
-extern void RemoteSpeaker_Pause(void);
 extern void VIWaitForRetrace(void);
 extern void OSCancelAlarm(void*);
 extern u8 gRemoteSpeakerAlarm[];
@@ -145,8 +150,6 @@ s32 SoundSeq_IsCodeValid(void *);
 /* code is where the channel reads its sequence; it moves while the sound plays. */
 typedef struct Obj80030470 { u8 pad0[8]; s32 id; u8 padC[0x18]; u8 *volatile code; } Obj80030470;
 extern u8 gSoundHeapBuffer[];
-extern s32 SoundEngine_GetSoundType(s32);
-s32 Sound_CalcLerp();
 extern s16 gSoundVolumeDb[];
 
 extern s32 gSoundPaused;
@@ -247,7 +250,6 @@ static inline s32 fn_800352B4_busy(s32 id) {
 
 #pragma dont_inline reset
 
-void SoundChannel_SetVolume(s32, s32);
 static inline s32 fn_8002C7CC_get(s32 i) {
     if (i < 0x37) {
         return ((u8 *)gSoundEnvelopes)[i << 5];
@@ -264,13 +266,11 @@ static inline s32 fn_8002C7CC_get(s32 i) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void Sound_SetMasterVolume(s32 arg0);
 
 #pragma dont_inline reset
 
 #pragma optimization_level 2
 #pragma dont_inline on
-void SoundChannel_Release(s32 arg0);
 
 #pragma dont_inline reset
 #pragma optimization_level reset
@@ -341,29 +341,21 @@ static inline s32 valid8002C860(s32 index) {
 }
 #pragma push
 /* Leaves the order that gives a channel its wave, and marks the channel as busy. */
-void SoundChannel_Restart(s32 index);
 
 #pragma pop
 
 #pragma dont_inline on
 
-void SoundEnvelope_SetAttackDecaySustain(s32 index, s32 a, s32 b, s32 c);
 
 s32 SoundEnvelope_SetHoldRelease(s32 index, s32 a, s32 b);
 
-void SoundEnvelope_SetHold(s32 index, s32 value);
 
-void SoundEnvelope_SetRelease(s32 index, s32 b);
 
-void SoundChannel_SetWave(s32 arg0, s32 arg1, s32 arg2);
 
 M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1);
 
-void SoundChannel_SetLowPass(s32 arg0, s32 arg1, s32 arg2);
 
-void SoundFx_RequestAuxEffect(u32 idx, u8 val, u8 *unused);
 
-void SoundFx_RequestChange(u16 x, u8 a, u8 b, u8 c, u8 d);
 
 #pragma dont_inline on
 
@@ -377,16 +369,13 @@ void SoundFx_RequestChange(u16 x, u8 a, u8 b, u8 c, u8 d);
 
 #pragma dont_inline reset
 
-void SoundChannel_SetAuxA(s32 index, s32 value);
 
-void SoundChannel_SetAuxB(s32 index, s32 value);
 
 #pragma dont_inline reset
 
 extern s16 gSoundVolumeDb[];
 
 /* Empty hook: SoundChannel_HandleVoice calls it with (channel, &priority) before clamping the AX voice priority. */
-void fn_8002EE34(s32 index, u32 *prio);
 
 typedef struct {
     s32 unk0;
@@ -568,7 +557,6 @@ void RemoteSpeaker_ResetStream(u32 arg0, s32 arg1) {
     memset((gRemoteSpeakers)[arg0].encodeState, 0, 0x20);
 }
 
-extern void Sound_SetMasterVolume(s32);
 void RemoteSpeaker_ClearActive(u32 arg0, s32 arg1) {
     if (arg0 >= 4) return;
     if (arg1 != 0) return;
@@ -669,14 +657,9 @@ void Sound_UpdateTick(void) {
 }
 
 extern s32 lbl_8031ACA8;
-void SoundDirector_AdjustEffectVolume(void *, s32 *, s32 *);
-s32 Sound_IsSurroundMode(void);
 
-void SoundChannel_SetVolume(s32, s32);
 #pragma dont_inline on
-void SoundChannel_SetPan(s32 index, s32 value);
 
-void SoundChannel_SetSurroundPan(s32 index, s32 value);
 
 #pragma dont_inline reset
 /* What a sequence needs of its channel on every turn. */
@@ -1215,7 +1198,6 @@ void SoundSeq_UpdateSequence(void *arg0) {
     }
 }
 
-extern s32 SoundFile_GetDataSize(s32 arg0);
 s32 SoundSeq_IsCodeValid(void *arg0) {
     Obj80030470 *obj = (Obj80030470 *)arg0;
     u8 *start;
@@ -1687,7 +1669,6 @@ typedef struct DrumKey80030E3C {
     u8 pan;
     u8 unk9[3];
 } DrumKey80030E3C;
-void fn_80027170(void);
 struct SndChannel80030F68;
 struct SndChannel80031104;
 void SoundSeq_SetInstrumentWave(struct SndChannel80030F68 *, s32, s32, s32);
@@ -1794,7 +1775,6 @@ typedef struct DrumKey80030F68 {
     u8 pan;
     u8 unk9[3];
 } DrumKey80030F68;
-void fn_8002716C(void);
 /* Gives a channel a wave of a bank with envelopes; a drum key brings its own. */
 void SoundSeq_SetInstrumentWave(SndChannel80030F68 *p, s32 bank, s32 wave, s32 note) {
     WaveSetup80030F68 setup;
@@ -2085,7 +2065,6 @@ s32 SoundSeq_CmdSetEnvelope(void *arg0, u8 *volatile *arg1) {
     SoundEnvelope_SetAttackDecaySustain(M2C_FIELD(arg0, u16 *, 4), a & 0xFF, (b >> 4) & 0xF, b & 0xF);
     return 0;
 }
-extern void SoundEnvelope_SetHold(s32, s32);
 s32 SoundSeq_CmdSetHold(void *arg0, u8 *volatile *arg1) {
     u8 val = *(*arg1)++;
     SoundEnvelope_SetHold(M2C_FIELD(arg0, u16 *, 4), val);
@@ -2356,7 +2335,6 @@ s32 fn_80031F7C(void *arg0, u8 *volatile *arg1) {
     return 0;
 }
 
-extern void SoundFx_RequestChange(u16, u8, u8, u8, u8);
 
 s32 SoundSeq_CmdRequestFxChange(void *arg0, u8 *volatile *arg1) {
     u8 a, b, c;
@@ -2392,7 +2370,6 @@ s32 SoundSeq_CmdSetAux(void *arg0, u8 *volatile *arg1) {
 s32 SoundSeq_CmdIgnore(void) { return 0; }
 
 extern void fn_80027184(void *, s32 *);
-extern void SoundSeq_PlayFromGroup(void *, s32, s32);
 s32 SoundSeq_CmdPlayRandom(void *arg0, u8 *volatile *arg1) {
     s32 sp8;
     u8 c;
@@ -2780,7 +2757,6 @@ static inline void VoicePath(char *buf, char *name, s32 alt) {
 
 #pragma pop
 
-s32 SoundFile_GetDataSize(s32 arg0);
 
 #pragma auto_inline off
 
@@ -2930,7 +2906,6 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 
 extern s32 gSoundPaused;
 M2C_UNK SoundChannel_SetPitch(s32, u32);
-s32 *DiscQueue_Get(void);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -2989,7 +2964,6 @@ typedef struct KssStream {
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_GetRequestState(s32 *, s32);
     void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);

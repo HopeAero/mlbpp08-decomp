@@ -9,7 +9,25 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
-void SeasonScreen_Create(void *);
+#include "engine/gfx/camera.h"
+#include "engine/math/math.h"
+#include "engine/math/vec.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_player_sheet_menu.h"
+#include "game/life/life_position_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/model/model.h"
+#include "game/roster/player_pack.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/scroll_window.h"
 void LifePlayerSheetMenu_BuildFigures(u8 *);
 void LifePlayerSheetMenu_WaitFigures(u8 *);
 void LifePlayerSheetMenu_ShowFigure(u8 *);
@@ -18,12 +36,9 @@ void fn_1_441B3C();
 void LifePlayerSheetMenu_ReserveFigures(void *);
 void LifePlayerSheetMenu_RequestFigureFiles(void *);
 
-
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 void Screen_SetState(void *, s32);
-extern s32 SlideGroup_IsOver(void *);
-extern void *LifePanelList_At(void *, s32);
 s32 *LifePanelList_GetAt(void *, u32);
 extern void LifeInputPanel_SetPaused(void *, s32);
 #pragma cplusplus on
@@ -63,7 +78,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void SeasonScreen_Destroy(void*, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -76,13 +90,6 @@ extern void *Life_GetNewPlayer(void);
 #define VOBJ445428_DEFINED
 #endif
 
-class V43A200 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(s32); virtual void v30(s32); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
 #pragma cplusplus reset
 void Screen_Update(void *);
 
@@ -90,11 +97,6 @@ void Screen_Update(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-
 #pragma cplusplus reset
 
 extern void *lbl_1_data_1374D4[];
@@ -131,14 +133,12 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 
-
 #pragma cplusplus on
 extern "C" f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -150,20 +150,14 @@ extern "C" f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
 
 #pragma cplusplus on
 
-extern "C" void *Window_New(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" V43A200 *Screen_CreatePanel(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-extern void SeasonScreen_Destroy(void*, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void fn_1_E4D1C(void *);
 
 extern void Screen_Update(void *);
 #pragma cplusplus on
@@ -194,7 +188,6 @@ extern void Screen_Update(void *);
 #pragma cplusplus reset
 
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
-extern s32 Screen_GetPixelWidth(void *);
 #pragma cplusplus on
 #pragma optimization_level 3
 
@@ -228,22 +221,16 @@ extern s32 Screen_GetPixelWidth(void *);
 
 #pragma dont_inline reset
 
-extern void fn_1_E4D1C(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-
-extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 #pragma cplusplus on
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern void Scene_AreFilesLoaded(void*);
 
@@ -367,27 +354,22 @@ Place_43E54C SeasonLayout_GetPicturePosition(s32, s32);
 Place_43E54C Vec_Subtract(const Place_43E54C &, const Place_43E54C &);
 void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
 void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetSymbol(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 extern void LifeInputPanel_SetState(void *, s32);
 void *LifeInputPanel_GetGroup(void *);
-void SlideGroup_Add(void *, void *);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 void *LifePanelList_Append(void *, s32);
 void *SeasonRosterNameRow_New(void *, s32);
 void *PackedPlayer_GetSavedName(void *);
 void PlayerPlate_SetName(void *, void *);
 void PlayerPlate_SetBack(void *, s32);
-void *SeasonTeamCell_New(void *, s32, s32);
 u8 PackedPlayer_GetRecordTeam(void *);
 s32 Life_FindClubIndex(u8);
 void Anim_SetMoverMirrored(void *, s32);
-void MenuBatterModel_SetSide(void *, s32);
 void MenuPitcherAnim_StartDemo(void *);
 u8 PackedPlayer_GetBattingSide(void *);
-void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 void Pane_SetRect(void *, f32 *);
 void Model_SetSkinColor(void *, u8);
 u32 PackedPlayer_GetSkinColor(void *);
@@ -407,14 +389,10 @@ s32 Life_GetLastTrait(s32);
 void MenuBatterAnim_StartDemo(void *);
 void MenuBatterAnim_SetForm(void *, s32, s32);
 void MenuPitcherAnim_SetForm(void *, s32, s32);
-s32 ShopItem_FindByPitchingForm(s32);
-s32 ShopItem_FindByBattingForm(s32);
 void *ShopItem_Get(s32);
 s32 ShopItem_GetNamePicture(s32);
-s32 ShopItem_GetNameIndex(void *);
 u32 LifeInputPanel_GetStep(void *);
 s32 LifeInputPanel_HasChanged(void *);
-void LifeInputPanel_SetChanged(void *, s32);
 u8 PackedPlayer_GetMainPosition(void *);
 void LifePlayerSheetMenu_InitLine(u8 *);
 void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *);
@@ -422,13 +400,8 @@ void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *);
 u32 LifePlayerSheetMenu_GetFormNumber(Scene_43E54C *, s32);
 }
 #pragma cplusplus reset
-void Scene_Init(void *);
-void Camera_Create(void *);
-void AmbientLight_Init(void *);
-void DirectionalLight_Init(void *);
 void DirectionalLight_Destroy(void *, s32);
 void ModelSet_Create(void *);
-void MenuBatterModel_Create(void *);
 void MenuBatterAnim_Create(void *);
 void MenuPitcherAnim_Create(void *);
 void *LifePanelList_Create(void *);
@@ -499,14 +472,12 @@ void *LifePanelList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
-extern void SlideGroup_Destroy(void *, s32);
 extern void MenuPitcherAnim_Destroy(void *, s32);
 extern void MenuBatterAnim_Destroy(void *, s32);
 extern void MenuBatterModel_Destroy(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
 extern void AmbientLight_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
 /* Deletes the sheet where the new player of MLB Life is made, question by question. */
 void *LifePlayerSheetMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -541,7 +512,6 @@ extern s32 ModelFiles_ReleaseList();
 extern s32 MotionFiles_Get();
 extern s32 MotionFiles_HasMemory();
 extern s32 MotionFiles_ReleaseMemory();
-extern void fn_1_E4D1C(void *);
 #pragma push
 #pragma cplusplus on
 class D43E8F4 { public: virtual ~D43E8F4(); };
@@ -881,11 +851,8 @@ extern "C" void LifePlayerSheetMenu_WaitPanelIn(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-extern void *LifePanelList_At(void *arg0, s32 arg1);
 extern void LifeInputPanel_SetState(void *, s32);
 extern void *LifeInputPanel_GetGroup(void *);
-extern void SlideGroup_Add(void *, void *);
-extern void SlideGroup_Reset(void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 #pragma push
 #pragma cplusplus on
@@ -1372,7 +1339,6 @@ void LifePlayerSheetMenu_WaitFigureFiles(u8 *arg0) {
     }
 }
 extern int PackedPlayer_GetEarringSide();
-extern int Model_SetEarringColor();
 extern int PackedPlayer_GetEarringColor();
 extern int Model_SetExpression();
 extern int Camera_SetMode();
@@ -1381,10 +1347,7 @@ extern int Camera_SetTarget();
 extern int Camera_SetUp();
 extern int Camera_SetFov();
 extern int Math_CopyRect();
-extern int Screen_GetPixelHeight();
-extern int Camera_SetOffset();
 extern int Node_SetColor();
-extern int Vec4_Set();
 extern int Vec_NormalizeSelf();
 extern int ModelSet_Init();
 extern int PackedPlayer_SetRecordTeam();
@@ -1392,12 +1355,10 @@ extern int MenuBatterAnim_SetModel();
 extern int MenuPitcherAnim_SetModel();
 extern int Model_SetLoadsOwnFiles();
 s32 Model_SetPosition();
-extern int Math_SetVec4();
 extern int Model_SetFieldRole();
 extern int PackedPlayer_GetUniformNumber();
 extern int Model_SetUniform();
 extern int Uniform_GetClubUniform();
-extern int Model_SetFace();
 extern int PackedPlayer_GetFace();
 extern int Model_SetAccessory1();
 extern int PackedPlayer_GetAccessory1();
@@ -1407,19 +1368,12 @@ extern int MenuBatterModel_SetBatType();
 extern int PackedPlayer_GetBatType();
 extern int Model_SetGloveColor();
 extern int PackedPlayer_GetGloveColor();
-extern int Model_SetHairStyle();
 extern int PackedPlayer_GetHairStyle();
-extern int Model_SetHairColor();
 extern int PackedPlayer_GetHairColor();
-extern int Model_SetBeard();
 extern int PackedPlayer_GetBeard();
-extern int Model_SetBeardColor();
 extern int PackedPlayer_GetBeardColor();
 extern int Model_SetGlasses();
 extern int PackedPlayer_GetGlasses();
-extern int Model_SetGlassesColor();
-extern int PackedPlayer_GetGlassesColor();
-extern int Model_SetEarringSide();
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off
@@ -1711,33 +1665,15 @@ extern "C" void *LifePanelChunk_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1748,14 +1684,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_137390[60] = {
     0, 0, (void *)LifePlayerSheetMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifePlayerSheetMenu_Release, (void *)SeasonScreen_Init,

@@ -9,6 +9,12 @@
 #include "unk8003E330.h"
 #include "pair.h"
 #include "game/match/cpu_sub.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/menu/shop_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/shop_notices.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_logo.h"
 
 extern void *lbl_1_data_1640F4[];
 extern void *ShopCardPool_Get(void);
@@ -38,11 +44,9 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-void *ShopMenu_Create(void *);
 void ShopSubitemRow_DrawMark(void *, s32, s32);
 void ShopItemRow_DrawMark(void *, s32, s32);
 extern void NumberText_SetValue(void *, u32, u32, s32);
-s32 ShopCardPlaceList_GetCount(void *arg0);
 void Pane_Draw(void);
 
 void Screen_AttachNode(void *, s32);
@@ -93,7 +97,6 @@ extern void *ShopWallet_Get(void *);
 #pragma opt_lifetimes reset
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-extern s32 ShopCardPool_CountFielders(void *);
 extern void *ShopCardPool_Get(void);
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
@@ -122,7 +125,6 @@ extern void *ShopCardPool_Get(void);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" s32 ShopRowBase_Destroy(s32 arg0, int arg1);
 extern "C" void *ShopItemRow_Destroy(void *arg0, s32 arg1);
 extern "C" void ShopItemRow_Build(u8 *self);
@@ -141,7 +143,6 @@ extern "C" void Pane_UpdateMatrix(void);
 
 #pragma function_align 4
 
-void *ShopItemRow_Create(void *);
 void Screen_AttachNode(void *, s32);
 #pragma function_align reset
 #pragma cplusplus on
@@ -229,9 +230,7 @@ extern "C" void *ShopItemRow_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 class V6D9854 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
@@ -241,7 +240,7 @@ static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
 #pragma cplusplus reset
 extern s32 lbl_1_data_164028;
 extern s32 lbl_1_data_16402C;
-void Screen_AttachNode();  void TeamLogo_SetKind(); 
+void Screen_AttachNode();   
 void ShopItemRow_Build(u8 *self) {
     s16 *p;
     Screen_AttachNode(self + 0xF0, self);
@@ -280,7 +279,6 @@ void ShopItemRow_Build(u8 *self) {
 #pragma cplusplus on
 extern "C" void ShopItemRow_ClearAmount(void *arg0);
 extern "C" s32 ShopItem_GetKind(void *);
-extern "C" s32 ShopItem_GetPrice(void *arg0);
 extern "C" s32 fn_1_6D9D00(s8 *arg0);
 struct V6D9AD8 {
     virtual void v8();
@@ -363,7 +361,6 @@ s32 ShopItemRow_GetItem(void *arg0) {
 extern s32 ShopItem_GetSubgroup(void *);
 extern s32 ShopCart_IsGroupOwned(void *, s32);
 void ShopItemRow_Refresh(void *self) {
-    void NumberText_SetColor(void *, s32);
     s32 ShopWallet_CanAfford(void *, s32);
     s32 ShopItem_GetKind(void *);
     void *ShopItem_Get(void *);
@@ -372,10 +369,6 @@ void ShopItemRow_Refresh(void *self) {
     void ShopItemRow_ShowSoldMark(void *arg0);
     void ShopItemRow_ClearAmount(void *arg0);
     void ShopItemRow_SetAmount(u8 *arg0, u32 arg1);
-    s32 ShopCardPool_CountPitchers(u8 *arg0);
-    void ShopCart_GetAmount(void);
-    void ShopCart_IsUnavailable(void);
-    void ShopCart_IsOwned(void);
     s32 k;
     void *o = (void *)((s32 (*)())ShopItem_Get)(*(void **)((u8 *)self + 0xDC));
     s32 v;
@@ -417,7 +410,6 @@ void ShopItemRow_Refresh(void *self) {
 #pragma opt_lifetimes reset
 
 void* ShopCart_FindEntry(void);
-extern void ShopCartEntry_IsOwned(void*);
 void ShopCart_IsOwned(void) { ShopCartEntry_IsOwned(ShopCart_FindEntry()); }
 
 void *ShopCart_FindEntry(void) {
@@ -444,7 +436,6 @@ s32 ShopCardPool_CountPitchers(u8 *arg0) {
     return ShopCardPlaceList_GetCount(arg0 + 0x23C);
 }
 
-extern u8 ShopCartEntry_GetAmount(u8 *);
 void ShopCart_GetAmount(void) { ShopCartEntry_GetAmount(ShopCart_FindEntry()); }
 
 u8 ShopCartEntry_GetAmount(u8 *arg0) {
@@ -558,9 +549,7 @@ extern "C" void *ShopSubitemRow_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void ShopSubitemRow_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     s16 *pos;
@@ -662,11 +651,9 @@ int ShopItem_GetId(int* arg0) { return *arg0; }
 extern void *ShopItem_Get(void *);
 extern s32 ShopItem_GetKind(void *);
 extern s32 ShopWallet_CanAfford(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 void ShopSubitemRow_ShowSoldMark(void *);
 void ShopSubitemRow_ShowUnavailableMark(void *);
 void ShopSubitemRow_HideMark(void *);
-s32 ShopItem_GetPrice(void *);
 void ShopSubitemRow_Refresh(void *arg0) {
     s32 v;
     void *p;

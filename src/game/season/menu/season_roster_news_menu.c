@@ -6,6 +6,18 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/mii/mii.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/ui/passing_picture.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -24,7 +36,6 @@ struct T56E710 { s32 a, b, c; };
 struct TT56E710 { struct T56E710 t[5]; };
 void SeasonRosterNewsMenu_InstallStepMethod(void *, void *);
 
-extern void *Scene_GetManager(void);
 extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
@@ -52,11 +63,9 @@ struct VObj562D68 {
 };
 #pragma cplusplus reset
 extern void *Screen_GetLayer();
-extern void *Season_GetUserTeam(void);
 extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_E4D1C(void *);
 extern void SeasonRosterNewsMenu_SetStep(void *, int);
 void SeasonRosterNewsMenu_SetNewsListFocus(char *, void *);
 extern void SeasonRosterNewsMenu_ShowCurrentTab(void *);
@@ -64,15 +73,12 @@ extern void SeasonRosterNewsMenu_BuildNewsLists(void *);
 extern u32 header56E;
 extern void fn_1_14348(void *);
 void SeasonScreen_Build(void *);
-void Screen_AddTitle(void *, s32, s32);
 void SeasonScreen_RequestCommonFiles(void *);
-void Scene_SetFiles(void *, void *, s32);
 void fn_1_230268(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void Math_ClearVec4(void *);
-extern s32 TeamPicker_IsMoving(void *);
 extern s32 SeasonTeamPicker_GetTeam(void *);
 #pragma cplusplus on
 class Unk56093C {
@@ -167,7 +173,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
 #define DEL(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
@@ -201,7 +206,6 @@ extern "C" void fn_1_E4D1C(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_1_E4D1C(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -215,7 +219,6 @@ extern "C" void fn_1_E4D1C(void *);
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 TeamPicker_HandleInput(...);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -315,9 +318,7 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 extern void *lbl_1_data_149B24[];
-extern void *Screen_GetTransitions(void *);
 extern void SlideGroup_Reset(void);
-extern void *ScrollListBase_GetLayerNode(void *, int);
 extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_StartAll(void *, int, int, int, int);
 extern void SlideGroup_Update(void *);
@@ -470,7 +471,6 @@ void SeasonRosterNewsMenu_InstallStepMethod(void *__restrict arg0, void *__restr
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" s32 TabbedScrollList_SetHeaderIndex(...);
-extern "C" s32 TabbedScrollList_GetHeaderIndex(...);
 #pragma dont_inline on
 struct O56E7FC {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -584,10 +584,7 @@ extern "C" void SeasonRosterNewsMenu_FinishTeamChange(u8 *arg0) {
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 struct V56EBA4 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(void *); };
 struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void TeamPicker_SetPos(void *, void *);
-extern "C" void *SeasonTeamPicker_New(void *, void *, s32);
-extern "C" void *TradeReportList_New(void *, void *);
 extern "C" void *InjuryReportList_New(void *, void *);
 extern "C" void *RosterEventList_New(void *, void *, s32);
 extern "C" void ScrollListBase_SetBlockShoulder(void *, s32);
@@ -633,9 +630,7 @@ extern "C" void Math_ClearVec4(void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, void *, s32, s32);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern "C" void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
-extern "C" void SeasonTeamPicker_AddAllTeams(void *);
 extern "C" void SeasonRosterNewsMenu_ShowCurrentTab(void *);
 #pragma cplusplus on
 #pragma ppc_iro_level 1
@@ -784,11 +779,6 @@ void fn_1_56F2D0(void) {
 
 void Math_ClearVec4(void *);
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoBack(void);
@@ -799,7 +789,6 @@ extern void Screen_Resume(void);
 extern void Screen_RunState(void);
 extern void Screen_SetNextScene(void);
 extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
 extern void Screen_StartSlideIn(void);
 extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
@@ -822,13 +811,8 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_34748(void);
 extern void SeasonScreen_UpdateSceneAudio(void);
 extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 u32 header56E = 0x40000228;
 s32 teamPos56E = 0x4000007c;
 s32 listPos56E = 0x40000080;

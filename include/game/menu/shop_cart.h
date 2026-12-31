@@ -1,0 +1,31 @@
+/* Functions of src/game/menu/shop_cart.c and src/game/menu/shop_cart_2.c and src/game/menu/shop_cart_3.c and src/game/menu/shop_cart_4.c that other files use. */
+#ifndef GAME_MENU_SHOP_CART_H
+#define GAME_MENU_SHOP_CART_H
+
+#include "common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void ShopWallet_Free(void);
+void ShopCardPool_Close(void);
+void *ShopCardPool_Get(void);
+void ShopCardPool_Clear(u8 *);
+void ShopCart_Close(void);
+void *ShopCart_Get(void);
+void ShopCart_Buy(void *);
+s32 ShopCart_IsGroupOwned(void *, s32);
+void *ShopCart_GetEntry(void *, s32);
+void SoundOptions_Reset(void);
+void SoundOptions_ApplyLevels(u8 *);
+void SoundOptions_Load(void *);
+void *SoundMenu_New(s32);
+void *SoundMenu_NewInMatch(s32);
+void *SoundMenu_Create(void *, s32);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -1,6 +1,9 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/model/model_node.h"
+#include "game/model/model_set.h"
+#include "game/stadium/ballpark.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -85,7 +88,6 @@ struct V5355C8 {
 #pragma cplusplus reset
 extern void Model_SetRotation(void *, void *);
 extern void Model_SetPosition(void *, void *);
-extern s32 Ballpark_RestoreForReplay(void *, void *);
 extern void *gStadium;
 extern s32 PlateModel_GetMotion(void *, s32, s32);
 extern u8 Model_GetExpression(void *);
@@ -94,7 +96,6 @@ extern void Anim_SetFrame(f32, void *, s32, s32);
 
 typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 extern Ent532 *gMatch;
-extern void *Ballpark_GetStadium(void);
 #pragma cplusplus on
 class VObj537B3C {
 public:
@@ -111,7 +112,6 @@ public:
 };
 #pragma cplusplus reset
 extern u8 **lbl_1_bss_12068;
-extern u8 Ballpark_GetCrowdMood(void *);
 void *memset(void *, int, unsigned long);
 
 #pragma use_lmw_stmw on
@@ -1221,9 +1221,6 @@ extern "C" f32 *Node3D_GetPosition(void *);
 extern "C" f32 *Node3D_GetRotation(void *);
 extern "C" f32 Anim_GetShare(void *);
 extern "C" void *Anim_GetPoseChange(void *);
-extern "C" f32 SwingReach_GetSide(void *);
-extern "C" f32 SwingReach_GetHeight(void *);
-extern "C" f32 SwingReach_GetFrontShare(void *);
 extern "C" f32 SwingReach_GetBackShare(void *);
 extern "C" s32 PlateMotion_IsOwnForm(u16);
 extern "C" s32 PlateMotion_IsFromExtraFile(u16);
@@ -1313,7 +1310,6 @@ extern "C" void Anim_FadeToMotion(void *, s32, s32, f32, s32);
 extern "C" void Anim_FadeToLegsAndTrunk(void *, s32, s32, f32, s32, s32);
 extern "C" s32 Anim_IsMirrored(void *);
 extern "C" void Anim_SetShare(void *, f32);
-extern "C" void PoseChange_SetOn(void *, s32);
 extern "C" void SwingReach_SetAim(void *, s32, f32, f32, f32, f32);
 extern "C" s32 BatterSharedMotions_GetFile(void *);
 extern "C" s32 BatterSharedMotions_GetMotion(void *, s32);
@@ -1511,7 +1507,6 @@ extern "C" void Replay_RestoreCatcherMotion(const Pose_537418 *in, u8 *obj, void
 }
 #pragma pop
 
-extern s32 ModelNode_GetModel(void *);
 extern f32 *Node3D_GetScale(void *);
 #pragma push
 #pragma cplusplus on
@@ -1519,7 +1514,6 @@ extern f32 *Node3D_GetScale(void *);
 #pragma inline_depth(8)
 static inline void Pack_5376AC(s16 *o, f32 v, f32 s) { *o = v * s; }
 extern "C" f32 *Node3D_GetPosition(void *);
-extern "C" s32 ModelNode_GetModel(void *);
 extern "C" f32 *Node3D_GetScale(void *);
 /* Keeps the mark of where the pitch arrives: place, picture, size and whether it is seen. */
 extern "C" void Replay_StorePitchMark(s16 *out, u8 *obj) {

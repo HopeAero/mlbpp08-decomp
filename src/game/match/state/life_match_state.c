@@ -19,6 +19,16 @@
 #include "game/match/state/exhibition_match_state.h"
 #include "game/match/state/league_match_state.h"
 #include "game/match/state/life_match_state.h"
+#include "engine/system/sound.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/life/life_match_teams.h"
+#include "game/life/life_player.h"
+#include "game/menu/ability_plate.h"
+#include "game/roster/batting_record_panel.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_table.h"
+#include "game/season/player_generator.h"
+#include "game/sound/commentary_task.h"
 #pragma dont_reuse_strings on
 u8 lbl_1_data_122ED0[36] = {
     0x0, 0x0, 0x0, 0x84, 0x0, 0x0, 0x2, 0x19, 0x0, 0x0, 0x8, 0x4f,
@@ -67,7 +77,6 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 extern void *MotionFiles_Get(void);
-extern s32 Life_IsPlayerInMinors(void);
 void MatchState_EnterPreparation();
 void MatchState_EnterInjury();
 void MatchState_EnterReplay();
@@ -153,7 +162,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
 void LifeMatchState_SetLevelStep(s32 *, s32, s32);
 extern const s32 lbl_1_rodata_25F78[];
@@ -161,15 +169,10 @@ extern void Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void LifeMatchState_SetStep(s32 *p, s32 val);
 void MatchState_SetPhase(void *, s32);
-extern int Life_IsDebutDay(void);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void QuickPlayScreen_ReleaseFiles(void *);
 extern void Scene_RequestChange(void *, u32);
-extern void *CommentaryTask_Get(void);
-extern void Sound_Post(int);
-extern void *Announcer_Get(void);
 extern void CommentaryTask_AskReset(void *);
-extern void CommentaryTask_StartConditions(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
@@ -179,7 +182,6 @@ s32 Fade_IsRunning(void);
 #pragma cplusplus reset
 extern void QuickPlayScreen_StartLoading(void *);
 extern s32 fn_1_506668(void *);
-extern void CommentaryTask_CallMatchOver(void *);
 extern void Announcer_CallMatchEnd(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
@@ -301,7 +303,6 @@ static inline s32 Digits2E15DC(s32 x) {
 
 #pragma use_lmw_stmw reset
 
-void* LifeDebutScene_Get(void);
 
 #pragma peephole off
 
@@ -566,7 +567,6 @@ void MatchState_EnterPause(void *, s32);
 #pragma optimize_for_size reset
 
 void MatchState_Destroy(void *, s32);
-void Match_CopyTeamsToLineups(void);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
 
@@ -868,9 +868,7 @@ void LifeMatchState_WaitEmblems(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *ModeMatch_Get(void);
 extern "C" s32 MatchTeam_GetSeasonTeam(void *);
-extern "C" s32 Life_IsPlayerInMinors(void);
 extern "C" u8 *gMatch;
 extern "C" s8 *gGameState;
 /* Prepares an MLB Life match and starts it in the field or in quick play; special matches always start in the
@@ -916,7 +914,6 @@ void Season_GetPlayStyle(void) { fn_1_3041E0(fn_1_3041EC()); }
 
 u32 fn_1_3041E0(void *arg0) { return *(u32 *)arg0 >> 30; }
 
-extern void *fn_1_B1990(void);
 extern void MatchState_CreateStadium(void *);
 extern void MatchState_CreateClubData(void *);
 extern void LifeMatchState_NextStep(void *);
@@ -1359,7 +1356,6 @@ void LifeMatchState_StartNewFaces(u8 *arg0)
     LifeMatchState_NextStep(arg0 + 0x3AAC);
 }
 
-extern s32 Life_IsPlayerInMinors(void);
 /* Waits until those heads are loaded (MLB Life). */
 void LifeMatchState_WaitNewFaces(u8 *arg0)
 {
@@ -1789,7 +1785,6 @@ void LifeMatchState_UpdateQuickPlay(u8 *self) {
 
 /* Creates the ballpark, the models and the comments to go from quick play to the field (MLB Life). */
 void LifeMatchState_RecreateField(u8 *arg0) {
-    extern void *Announcer_Get(void);
     extern void Announcer_UpdateMatchSetup(void *);
     extern void Announcer_CallSideChange(void *);
     extern void MatchState_CreateClubData(void *);
@@ -1972,7 +1967,6 @@ s32 Celebration_IsLoaded(u8 *arg0)
     return *(s32 *)(arg0 + 0x1A10) >= 1;
 }
 void LifeMatchState_NextStep(void *arg0);
-s32 Season_GetYearIndex();
 typedef struct { f32 x; f32 y; } V306014;
 V306014 Ballpark_GetDugoutSpot();
 void Fade_UncoverFrom();

@@ -8,6 +8,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/menu/offense_sub_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 u32 *Match_GetRules(void);
 
@@ -68,7 +75,6 @@ u8 fn_1_7DAA8(void *);
 u8 MatchSub_GetBenchCount(void);
 u8 MatchSub_GetBenchRow(u8);
 void OffenseSubMenu_FillRow(void *, s32, u8);
-s32 ScrollBar_SetCount(void *, s32);
 #ifdef __cplusplus
 }
 #endif
@@ -187,9 +193,7 @@ extern void OffenseSubMenu_BuildParts(void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void *OffenseRow_New(void *, void *);
-extern void Screen_AddPicture(void *, s32, u32, s32);
 }
 #pragma cplusplus on
 /* Builds the bench list plus the top panel showing the current batter at the plate. */
@@ -215,7 +219,6 @@ extern "C" void PinchHitterMenu_BuildParts(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *PauseLineup_GetButtonPicture(s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
@@ -487,33 +490,18 @@ void PinchHitterMenu_PrepareSheet(void *arg0) {
 #pragma dont_inline on
 
 extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void OffenseSubMenu_Build(void);
 extern void OffenseSubMenu_GoBack(void);
 extern void OffenseSubMenu_OnLeave(void);
 extern void OffenseSubMenu_Refresh(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
@@ -526,13 +514,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 u32 lbl_1_data_64A68[4] = { 0x400000c4, 0x400000cc, 0x40000828, 0x400007e0 };
 void *lbl_1_data_64A78[74] = {
     0, 0, (void *)PinchHitterMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

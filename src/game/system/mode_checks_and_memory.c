@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_data.h"
+#include "game/system/mode_checks_and_memory.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -9,7 +11,6 @@ extern MSortState I296;
 #define MS_A (I296.a)
 #define MS_B (I296.b)
 extern u8 *gMiniMatch;
-extern void *FileData_GetAddress();
 /* Work area of this module: freed, reallocated and cleared section by section. */
 extern void *Picture_ResolveData(s32, s32);
 extern u8 lbl_1_data_6E3E8[];
@@ -33,8 +34,6 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-int Match_IsSeasonMode(void);
-int Match_IsLeagueMode(void);
 
 #pragma use_lmw_stmw on
 
@@ -254,7 +253,6 @@ void *QuickPlay_PickFigurePicture(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg
     return Picture_ResolveData(0x2A4, table[col + idx * 3]);
 }
 
-s32 Match_IsSuccessMode(void);
 
 #pragma cplusplus on
 
@@ -283,14 +281,10 @@ public:
 #pragma pop
 
 /* Tells whether the game is in Season mode. */
-int Match_IsSeasonMode(void);
 
 /* Tells whether a League match is being played. */
-int Match_IsLeagueMode(void);
 
-s32 Match_IsSuccessMode(void);
 /* Tells whether the game is in Success mode. */
-s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 #pragma dont_inline reset

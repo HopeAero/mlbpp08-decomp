@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/file/disc_queue.h"
+#include "engine/gfx/gfx.h"
+#include "engine/model/shape.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -131,7 +134,6 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 s32 Memory_Free(s32);
 
-extern s32 Heap_AllocFromTail(void *, u32, s32);
 void *memset(void *, int, unsigned long);
 
 extern s32 Engine_GetGraphics(void);
@@ -154,7 +156,6 @@ extern "C" { void WPADControlMotor(s32, s32); }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Node_Attach(void *, void *);
 extern "C" void Sprite_SetImage(void *, void *);
 #pragma push
 #pragma opt_propagation off
@@ -183,7 +184,7 @@ extern "C" s32 DiscErrorScreen_Init(u8 *arg0) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { s32 Engine_GetRootNode(void); void Node_Attach(void *, void *); void Sprite_SetImage(void *, void *); void Node_Detach(void *); void PADControlMotor(s32, s32); }
+extern "C" { s32 Engine_GetRootNode(void);  void Sprite_SetImage(void *, void *);  void PADControlMotor(s32, s32); }
 /* Modes 0 to 4 show a message picture, any other value hides it; a new message stops every rumble motor. */
 extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
     extern u8 lbl_80135DC0[];
@@ -957,10 +958,8 @@ static inline void FreeBuffer_80043AA4(Request_80043AA4 *n) {
 }
 /* Drops one use of a file; with no uses left it frees the request, or cancels it if it is still being read. */
 void FileLoader_Release(s32 arg0, s32 arg1) {
-    void fn_800477A8(void);
     s32 DVDClose(void *);
     void FileLoader_FreeCancelled(void *);
-    s32 Gfx_GetTextures(s32);
     void TexSet_InvalidateBuffer(s32, void *, u32);
     Loader_80043AA4 *p = (Loader_80043AA4 *)arg0;
     u32 id = arg1;
@@ -1090,7 +1089,6 @@ void Gfx_OnBreakPoint(void) {
 }
 
 
-s32 Gfx_GetTextures(s32 arg0);
 
 #pragma dont_inline on
 
@@ -1127,7 +1125,6 @@ static inline void GfxUpdateView(GfxState *__restrict p) {
 
 #pragma use_lmw_stmw reset
 
-void fn_800477A8(void);
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))

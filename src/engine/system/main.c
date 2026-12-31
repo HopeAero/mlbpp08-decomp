@@ -3,11 +3,13 @@
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
+#include "engine/math/vec.h"
+#include "engine/sound/sound_director.h"
 
 
 extern void *lbl_801688B0[];
 extern void *lbl_80168878[];
-extern void DrawList_Add(void *, int);
 extern u32 gCurrentCamera;
 extern u8 *gCurrentScene;
 
@@ -50,7 +52,6 @@ void *AmbientLight_Init(void *arg0) {
     return arg0;
 }
 
-extern void DrawList_Add(void *, int);
 extern u32 gCurrentCamera;
 extern void *lbl_801688B0[];
 extern void *lbl_80168878[];
@@ -82,7 +83,6 @@ void AmbientLight_Draw(u8 *arg0) {
 }
 
 extern void *lbl_80168838[];
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Node_SetColor(void *, f32 *);
 extern const f32 lbl_8031C024, lbl_8031C028;
 void *DirectionalLight_Init(void *arg0) {
@@ -266,10 +266,6 @@ void *ListNode_Destroy(void *arg0, s32 arg1) {
 #pragma opt_propagation reset
 
 
-extern void Node_EndDraw(void);
-extern void Node_ClearChanged(void);
-extern void Node_UpdateMatrix(void);
-extern void Node_Insert(void);
 extern void Node_Update(void);
 extern void Node_DrawSelf(void);
 extern void Node_Draw(void);

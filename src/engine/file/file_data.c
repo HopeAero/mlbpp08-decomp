@@ -2,14 +2,15 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/model_render.h"
+#include "engine/model/shape.h"
+#include "engine/system/tex_set.h"
 
-void *FileData_GetAddress(s32, s32);
-void *FileData_LoadTexture(s32, s32);
-void *FileData_LoadPalette(s32, s32);
 extern void *lbl_80146008[];
 extern void *lbl_80145FF0[];
 
-extern void* TextureSwap_Destroy_8000C71C(void*, s32);
 #pragma cplusplus on
 struct Pad8000CB18 { s32 a, b, c; };
 class VObj8000CB18 : public Pad8000CB18 {
@@ -87,14 +88,9 @@ typedef struct Sprite_800083DC {
 #pragma cplusplus reset
 #pragma pop
 
-extern void TextureSwap_SetPicturePair(void *arg0, s32 arg1, s32 arg2);
-extern void TextureSwap_SetPalettePair(void *arg0, s32 arg1, s32 arg2);
-extern void TextureSwap_Init(void *);
 
 #pragma cplusplus on
 extern "C" {
-void TextureSwap_SetPicturePair(void *, s32, s32);
-void TextureSwap_SetPalettePair(void *, s32, s32);
 }
 #pragma cplusplus reset
 
@@ -134,8 +130,6 @@ static inline void SetTevColor_8000B5D8(s32 reg, Color_8000B5D8 color) {
 }
 extern "C" void *TextureSetHook_Destroy(void *arg0, s32 arg1);
 extern "C" void TextureSwap_ApplyLists(u8 *arg0, u32 *arg1, u32 *arg2);
-extern "C" void TextureSetHook_AfterDraw(void);
-extern "C" void TextureSetHook_AfterLoad(void);
 extern "C" void TextureSetHook_EditLists(void);
 extern "C" void *TextureHook_Remove(void *arg0, s32 arg1);
 extern "C" void fn_8000C964(void);
@@ -145,8 +139,6 @@ extern "C" void fn_8000CC08(void *arg0, u8 *arg1);
 extern "C" void fn_8000D0A0(void *arg0);
 extern "C" void fn_8000D0B4(void);
 extern "C" s32 fn_8000DC70(void);
-extern "C" void ModelRender_BeginPass(void);
-extern "C" void ModelRender_EndPass(void);
 extern "C" void ModelRender_BeginModel(void);
 extern "C" void ModelRender_SetVertexFormat(void);
 extern "C" void ModelRender_EndModel(void);
@@ -155,9 +147,6 @@ extern "C" void ModelRender_DrawModel(void);
 #pragma cplusplus reset
 #pragma pop
 
-void PackFile_Init(void *);
-void PackFile_Destroy(void *, s32);
-s32 PackFile_Open(void *, void *, s32);
 s32 PackFile_FindOffset(void *, s32);
 void *FileLoader_GetBuffer(void *, s32);
 
@@ -411,7 +400,6 @@ void *fn_8000C18C(void *base, void *data) {
 #pragma pop
 
 void *FileData_LoadTexture(s32 arg0, s32 arg1) {
-    void *FileData_GetAddress(s32, s32);
     s32 KeyTable_Find(void *, s32);
     extern const u8 lbl_80129EE0[112];
     extern u8 lbl_80145F80[32];
@@ -969,8 +957,6 @@ void Gfx_ResetTevStages(s32);
 s32 Gfx_AddTevStage(s32);
 s32 Gfx_GetLastTexMap(s32);
 s32 Gfx_GetLastTexCoord(s32);
-s32 Texture_IsBadPalette(void *);
-void TexSet_Reset(void *);
 void TexSet_LoadImage(void *, void *, s32);
 void TexSet_LoadPalette(void *, void *, s32);
 void GXSetBlendMode(s32, s32, s32, s32);
@@ -1024,7 +1010,6 @@ typedef struct DisplayList_8000D57C {
 } DisplayList_8000D57C;
 extern "C" void *Shape_Create(void *, s32);
 extern "C" s32 Shape_CopyUVs(void *);
-extern "C" u32 Shape_GetMeshCount(void *);
 extern "C" void **Shape_GetMesh(void *, u32);
 extern "C" void fn_8000D57C(void *, u8 **, const DisplayList_8000D57C *, void *);
 extern "C" s32 fn_8000D2AC(void *arg0, void *arg1) {

@@ -5,6 +5,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_match_teams.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/pitch_list.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/text_field.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -52,7 +59,6 @@ extern void *TextField_GetSizeKind(void *, s32);
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
 
 extern void *lbl_1_data_161F0[];
-extern void Screen_Create(void *);
 extern void Screen_Destroy(void *, int);
 void MenuScreen_InitMarks(u8 *arg0);
 
@@ -295,19 +301,15 @@ void fn_1_E3D70(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s16 *, 0x17A) = arg1;
 }
 
-void Text_SetLetterSpacing(void *arg0, s32 arg1);
 void fn_1_E3D78(void *arg0, s32 arg1) {
     Text_SetLetterSpacing(M2C_FIELD(arg0, void **, 0x100), arg1);
 }
 
-void Text_SetLineSpacing(void *arg0, s32 arg1);
 void fn_1_E3D80(void *arg0, s32 arg1) {
     Text_SetLineSpacing(M2C_FIELD(arg0, void **, 0x100), arg1);
 }
 typedef struct { u16 a, b; } P_E3D88;
-extern s32 KeyboardText_IsOverLimit(void *);
 extern void KeyboardText_ReplaceChars(void *, s32, s32, u16 *);
-extern void KeyboardText_Append(void *, u16 *);
 __declspec(section ".rodata") static P_E3D88 lbl_1_rodata_E4A8 = { 0, 0xFFFF };
 #pragma legacy_struct_alignment on
 /* Writes a letter in the text box at the cursor. */
@@ -317,7 +319,6 @@ s32 TextField_TypeChar(u8 *self, u16 *str) {
     void KeyboardText_SetText(void *);
     u16 *Text_Append(u16 *dst, u16 *src);
     void *fn_1_E3F60(void *arg0);
-    void *KeyboardText_GetChars(void *);
     s32 Text_Copy();
     s32 flag = 0;
     if (KeyboardText_IsOverLimit(*(void **)(self + 0xE0))) {
@@ -402,7 +403,6 @@ void fn_1_E4000(void *arg0) {
     KeyboardText_SetText(M2C_FIELD(arg0, void **, 0xE0));
 }
 
-extern void *KeyboardText_GetChars(void *);
 /* Gives the letters written in the text box of a keyboard screen. */
 void TextField_GetChars(void *arg0) {
     KeyboardText_GetChars(M2C_FIELD(arg0, void **, 0xE0));
@@ -487,7 +487,6 @@ void TextField_PlaceCursor(void *arg0) {
     Pane_SetX((u8 *)arg0 + 0xF0, (f32)(M2C_FIELD(arg0, s32 *, 0x1F0) * a + 1));
 }
 
-extern void Math_SetFourOnes(f32 *);
 extern u32 Engine_GetFrameCount(void);
 extern void Math_CopyFourFloats(f32 *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
@@ -586,7 +585,6 @@ void *TextField_GetSizeKind(void *arg0, s32 arg1) {
     return lbl_1_data_16168 + arg1 * 16;
 }
 
-extern void *TextField_Create(void *, s32, s32);
 #pragma cplusplus on
 /* Makes the text box of a keyboard screen. */
 extern "C" void *TextField_New(s32 arg0, s32 arg1, s32 arg2) {
@@ -913,49 +911,18 @@ extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_Init(void);
 extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_Refresh(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
 extern void Screen_Update(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_230268(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
 void *lbl_1_data_161F0[56] = {
     0, 0, (void *)MenuScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

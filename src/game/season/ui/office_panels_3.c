@@ -6,6 +6,7 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/roster/pitch_chart.h"
 typedef struct D8008_Node {
     u8 pad0[0x8];
     s32 unk8;
@@ -99,7 +100,6 @@ int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 
 extern void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1);
 extern void *OfficeCalendarActionMap_Destroy(void *arg0, int arg1);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

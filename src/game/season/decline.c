@@ -5,6 +5,15 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_team_role.h"
+#include "game/roster/batting_record_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/ui/weekly_award_row.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void TraitRule_CompareValue(void *, void *, s32, s32);
@@ -20,20 +29,6 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 extern void *lbl_1_data_14FFB0[];
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V3474C_5BB85C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual s32 vf28();
-};
-extern "C" V3474C_5BB85C *Season_GetMode(void);
 #pragma cplusplus reset
 void *AllStarGroupPlayers_InsertTreeEntry();
 extern void __destroy_arr(void *, void *, int, int);
@@ -73,7 +68,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern void *DeclineTraitCheck_GetRules(s32);
 extern void *AllStarGroupMap_Destroy(void *, int);
 extern void *AllStarGroupPlayers_Destroy(void *, int);
-extern s32 Random_GetSecondBelow(s32);
 
 typedef struct Unk5C2E14 {
     s32 unk0;
@@ -116,10 +110,6 @@ typedef struct {
     s32 unk4;
     s32 cmp;
 } D8008_Tree;
-
-
-void DeclineBase_Create(void *);
-void *DeclineBase_Destroy(void *, s32);
 
 void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
@@ -185,7 +175,6 @@ void __construct_array(void *, void *, void *, int, int);
 
 #pragma dont_inline on
 #pragma cplusplus  on
-extern "C" s32 Player_GetValueByKey(s32, s32);
 extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma cplusplus reset
@@ -401,9 +390,6 @@ struct Vec5C19B8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern s32 Player_GetValueByKey(s32, s32);
-extern void Player_SetValueByKey(s32, s32, s32);
-
 extern void *lbl_1_data_14FFA0[4];
 
 void** Decline_Create(void** arg0) {
@@ -472,13 +458,11 @@ void Decline_InitRanking(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void PlayerRanking_FillFromAllTeams(void *, u8);
 extern "C" void PlayerList_FilterByAge(void *, s32, s32);
 extern "C" s32 PlayerRanking_GetPlayer(void *, s32);
 extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 extern "C" void Decline_LowerByStats(void *, u16);
 extern "C" void Decline_RemoveTraits(u16);
-extern "C" void Decline_LowerWithoutStats(s32 unused, s32 arg1);
 #pragma cplusplus on
 const s32 lbl_1_rodata_3CC08[21] = { 35, 40, 0, 41, 42, 1, 42, 43, 2, 43, 45, 3, 45, 50, 4, 50, 55, 5, 55, 100, 6 };
 const s32 lbl_1_rodata_3CC5C[21] = { 35, 42, 0, 42, 44, 1, 44, 45, 2, 45, 47, 3, 47, 50, 4, 50, 55, 5, 55, 100, 6 };
@@ -517,9 +501,7 @@ extern "C" void Decline_RunYear(Obj5C29B0 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-void* Season_GetOptions(void);
 extern u32 SeasonOptionBits_IsImprovementOn(u32 *);
-extern s32 Decline_RollHalfLoss(void *, void *);
 u32 SeasonOptions_IsImprovementOn(void) {
     return SeasonOptionBits_IsImprovementOn(Season_GetOptions());
 }
@@ -549,11 +531,9 @@ int Decline_IsAgeInRange(s32 *arg0, s32 arg1) {
     return result;
 }
 #pragma cplusplus on
-extern "C" s32 Random_GetBelow(...);
 extern "C" s32 Decline_CalcTargetValue(Unk5C2E14 *arg0, s32 arg1, s32 arg2);
 class C5C2B98 { public: virtual void v08(); virtual void v0C(); virtual s32 v10(s32); };
 extern "C" s32 PlayerTable_GetById(s32);
-extern "C" void *PlayerValue_GetMax(); extern "C" void *Math_LimitBottom();
 struct E5C2B98 { s32 x0, x4, x8, xc, x10, x14, x18; u8 x1c, x1d, x1e, x1f; };
 extern struct E5C2B98 lbl_1_data_14FEA0[8] ;
 typedef struct T5C2B98 { s32 v[3]; } T5C2B98;
@@ -1093,7 +1073,6 @@ void AllStarGroupMap_SplitNode(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-extern void Screen_AttachNodeAt(void);
 extern void fn_1_5C5928(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);

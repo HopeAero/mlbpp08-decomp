@@ -5,6 +5,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_generator.h"
+#include "game/season/ui/all_star_panel.h"
 extern u32 lbl_1_data_150338[2];
 extern u32 lbl_1_data_150340[1];
 extern void *Picture_AddFromFile(void *, s32, u32, u32);
@@ -416,8 +419,6 @@ struct VObjE4 {
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-extern void *AllStarHeading_New(void *);
-extern void AllStarHeading_SetPosition(void *, s32);
 
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
@@ -451,7 +452,6 @@ extern "C" void *AllStarHeading_Destroy(VObjE0 *arg0, int arg1) {
 
 #pragma cplusplus on
 extern "C" void Pane_Update(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_UpdateMatrix(void);
 
 extern "C" void *AllStarHeading_New(void *arg0) {
@@ -480,7 +480,6 @@ extern "C" void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
 extern "C" void Window_FlushBatch(void *);
-extern "C" s32 fn_1_605760(void);
 
 extern "C" void AllStarHeading_Build(void *arg0) {
     VClsE0 *new_obj = (VClsE0 *)Window_New();

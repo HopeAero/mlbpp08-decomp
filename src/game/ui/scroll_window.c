@@ -7,8 +7,14 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/award_display.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 extern void *PlayerTable_GetById(u16);
-extern void SeasonRosterNameRow_ShowEmptyRow(void *);
 
 #define HAVE_S549738
 typedef struct S549738 { u16 a; s32 b; u8 c; u8 d; u8 e; } S549738;
@@ -24,11 +30,9 @@ extern void WindowHolder_Destroy(void *, s32);
 extern void PictureHolder_Destroy(void *, s32);
 extern void FormIconHolder_Destroy(void);
 extern void *PlayerRowCellHolder_Destroy(void *, int);
-extern void Memory_DestroyHolder(void);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void WindowHolder_Init(void *, s32);
 extern void CursorFrameHolder_Init(void *, int);
-extern void PictureHolder_InitNull(void);
 extern void *lbl_1_data_1462D0[];
 void NodeHolder_InitNull(void *arg0);
 void PlayerRowCellHolder_InitNull(void *arg0);
@@ -203,13 +207,11 @@ void *RosterScrollList_Destroy(void *arg0, int arg1) {
 extern "C" s32 ScrollListBase_GetRootNode(...);
 extern "C" s32 ScrollListBase_AddRowNode(...);
 extern "C" s32 PictureHolder_Set(...);
-extern "C" s32 Picture_AddEmpty(...);
 extern "C" s32 FormIconHolder_Set(...);
 extern "C" s32 FormIcon_New(...);
 extern "C" s32 SeasonRosterNameRow_New(...);
 extern "C" s32 NodeHolder_Get(...);
 extern "C" s32 NodeHolder_Set(...);
-extern "C" s32 Node_AddChild(...);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" s32 SeasonLayout_GetMarkerHeight(...);
@@ -229,7 +231,6 @@ extern "C" s32 CursorFrameHolder_Get_38AA84(void *);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void ScrollList_InitByIds(void *, s32, void *, s32 *, s32, s32, s32);
 extern "C" void CursorFrameHolder_Set(void *, void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" VCell540D94 *NodeHolder_Access(void *);
 extern "C" VCell540D94 *FormIconHolder_Access(void *);
 extern "C" void PlayerRowCellHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
@@ -246,7 +247,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
 extern "C" void RosterScrollList_Build(u8 *self);
 extern "C" void RosterScrollList_ClearEntries(s32 *arg0);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void ScrollListBase_ClearCustomSteps(void);
 extern "C" void ScrollListBase_Init(void *, void *, s32);
 extern "C" void ScrollListBase_InitClip(void);
@@ -383,7 +383,6 @@ extern "C" void PlayerPlate_SetNumberVisible(void *, bool);
 #pragma cplusplus reset
 extern void PlayerPlate_SetMarkVisible(void *, s32);
 extern void PlayerPlate_SetNumber(void *, s32);
-extern void FormIcon_SetForm(void *, s32);
 extern void *PlayerTable_GetById(u16);
 extern UnkBits_1_328 *Player_GetConditionData(u16);
 u32 Condition_IsMoveLocked(UnkBits_1_328 *);

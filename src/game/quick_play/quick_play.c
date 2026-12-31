@@ -18,6 +18,13 @@
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/menu/ability_plate.h"
+#include "game/quick_play/mini_match.h"
+#include "game/quick_play/quick_play.h"
+#include "game/roster/player_card.h"
+#include "game/season/roster_plan.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_list.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -38,7 +45,6 @@ extern void QuickPlay_SetStep(int);
 typedef u16 Arg743014;
 extern void PitchLog_SetResult(Arg743014);
 extern void Memory_ClearBytes(void *, s32);
-extern s32 fn_1_18A72C(void);
 extern u8 Player_GetPower(void *);
 extern u8 Player_GetContact(void *);
 extern u8 Player_GetRunSpeed(void *);
@@ -97,7 +103,6 @@ extern void *gAtBat[];
 extern void (*gQuickPlayStrikeSwings[])(void);
 extern u8 QuickPlay_RollContact(void);
 extern s32 QuickPlay_IsSoftTosser();
-extern s8 Player_HasToughOutTrait(void *);
 extern void (*gQuickPlayGuessedSwings[])(void);
 extern u8 *gMiniMatch;
 extern u8 QuickPlay_CalcPitchQuality(void);
@@ -135,15 +140,12 @@ extern void QuickPlay_HitBoosted(void);
 extern void QuickPlay_HitWeakest(void);
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s8 Player_HasHitForAvgTrait(void *);
-extern s8 Player_HasOppositeFieldTrait(void *);
 
 #pragma dont_inline on
 
 extern s32 Match_GetBattingPlayer(void);
 extern s8 Player_GetHeavyBallTrait(void *);
 extern void Sound_PlayForBatter(s32);
-extern u8 Player_GetTrajectory(void *);
 void QuickPlay_StartHalfInning(void);
 void QuickPlay_ResetHalfInning(void);
 void QuickPlay_ApplySubstitution(void);
@@ -152,8 +154,6 @@ BOOL QuickPlay_IsUserFielding(void);
 extern void QuickPlay_NextStep(void);
 extern s8 Player_GetBuntTrait(void *);
 extern s8 Player_GetSafePitchTrait(s32);
-extern f32 Math_CosDegrees(f32);
-extern f32 Math_SinDegrees(f32);
 extern u8 Player_GetMainPosition(void *);
 BOOL QuickPlay_IsUserFielding(void);
 #pragma auto_inline off
@@ -498,11 +498,9 @@ void QuickPlay_RunStep(void) {
 }
 #pragma dont_inline reset
 
-extern void QuickPlay_CopyView(void);
 extern void QuickPlay_NextStep(void);
 extern u32 Bases_GetMask(void);
 extern void QuickPlay_MakeSubstitutions(void);
-extern void Match_CloseResults(void);
 
 /* Quick play: gets a half inning ready, with the changes the fielding team wants to make. */
 void QuickPlay_StartHalfInning(void) {
@@ -664,9 +662,6 @@ typedef struct Match71EF50 {
 } Match71EF50;
 #define quickMatch (*(Match71EF50 **)&gMatch)
 
-extern s8 Player_HasPowerHitterTrait(void *);
-extern s8 Player_GetFastballLifeTrait(void *);
-extern s8 Player_HasFirstPitchTrait(void *);
 extern s8 Player_GetPatienceTrait(void *);
 extern s8 Player_GetThrowingTrait(void *);
 extern u8 Player_HasHeadfirstSlideTrait(void *);
@@ -683,9 +678,6 @@ extern s8 Player_GetQuickReleaseTrait(void *);
 extern s8 Player_GetLuckTrait(void *);
 extern s8 Player_HasGyroballTrait(void *);
 extern s32 Pitch_CalcFlightFrames(f32, u8);
-extern s32 Bat_ApplyWeatherToSpeed(f32 *);
-extern s32 QuickPlay_ApplyWeatherToPitch(f32 *);
-extern s32 Bat_ApplyHotZoneToSpeed(f32 *);
 extern u8 Player_GetArmStrength(void *);
 extern void QuickPlay_ProtectOwnPitcher(void);
 extern void QuickPlay_SetPitchQuality(void);
@@ -757,8 +749,6 @@ void QuickPlay_EndMatch(void) {
 void fn_1_71F23C(void) {
 }
 
-extern void Match_KeepInningRuns(void);
-extern void QuickPlay_ChangeSides(void);
 /* Quick play: ends the half inning and changes sides. */
 void QuickPlay_EndHalfInning(void) {
     gMatch[0x84] = gMatch[0];
@@ -929,7 +919,6 @@ void QuickPlay_ChangeSides(void) {
     }
 }
 
-extern void *Announcer_Get(void);
 extern void Announcer_CallOuts(void *);
 /* Quick play: adds an out. */
 void QuickPlay_AddOut(void) {
@@ -1203,7 +1192,6 @@ f32 QuickPlay_GetSlowFastballBonus(u32 arg0) {
 /* Quick play: works out how hard a pitch is to hit, by type, speed, abilities and form of the pitcher. */
 u8 QuickPlay_CalcPitchQuality(void) {
     extern s32 Trait_IsBreakingPitcher(void);
-    extern int Rand_TestPerMille(int);
     extern s8 QuickPlay_GetPitcherFormBonus(void);
     u8 zone = playState->x37854;
     u8 type = Player_GetPitchType(gameState->x19FA0, zone);
@@ -1502,7 +1490,6 @@ u8 QuickPlay_RollMissedPitch(void) {
 
 extern u8 Player_GetControl(s32);
 extern s32 Ability_GetLetter(s32, u32);
-extern int Rand_TestPerMille(int);
 /* Quick play: rolls whether a walk is in fact a batter hit by the pitch, by the pitcher's control. */
 int QuickPlay_RollHitByPitch(void) {
     int ret = 0;
@@ -2441,7 +2428,6 @@ void QuickPlay_ResolveNormalSwing(s32 arg0) {
     s32 QuickPlay_GetBatterFormBonus(void);
     s32 QuickPlay_CalcScoreLuck();
     s32 Player_GetClutchTrait();
-    s32 Player_GetInfieldHitTrait();
     s32 n;
     u8 *s;
     u16 h;
@@ -2513,7 +2499,6 @@ extern s32 QuickPlay_GetOwnTeamLuck(void);
 extern s32 QuickPlay_GetOwnPitcherLuck(void);
 extern s32 QuickPlay_GetBatterFormBonus(void);
 extern s32 QuickPlay_CalcScoreLuck();
-extern s32 Player_HasTwoStrikeWeaknessTrait();
 extern void (*gQuickPlayPowerHits[])(void);
 #define G(o) (*(u8 **)(gMatch + (o)))
 /* Quick play: a power swing that touches the ball: decides how strong the hit is. */
@@ -2605,7 +2590,6 @@ void QuickPlay_ResolveBallInPlay(s32 arg0) {
     }
 }
 #pragma dont_inline reset
-extern s32 Player_GetInfieldHitTrait();
 extern s8 Player_HasSprayHitterTrait(void *);
 extern s8 Player_HasIntimidatingHitterTrait(void *);
 #pragma dont_inline on
@@ -2989,7 +2973,6 @@ void QuickPlay_CopyView(void) {
 #pragma function_align reset
 
 extern s32 Match_IsSeasonMode(void);
-extern u8 Match_GetFieldingTeamNumber(void);
 extern s32 MiniMatch_IsUserSide(u8);
 extern s8 Match_IsSideAutomatic(u8);
 extern u8 QuickPlay_GetSpeed(void);
@@ -3003,7 +2986,6 @@ BOOL QuickPlay_IsUserFielding(void) {
     return 0;
 }
 
-extern u8 Match_GetBattingTeamNumber(void);
 /* In Season's quick play, tells whether the batting team is run by the user, so the machine must not change its
    players. */
 BOOL QuickPlay_IsUserBatting(void) {

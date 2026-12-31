@@ -1,6 +1,10 @@
 /* Fielders and runners during a play: where they look, turn and move, and distance checks. */
 #include "common.h"
 #include "game/match/field/play.h"
+#include "engine/math/mtx.h"
+#include "game/anim/motion.h"
+#include "game/sound/commentary_task.h"
+#include "game/system/mode_checks_and_memory.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -237,11 +241,9 @@ s16 Math_WrapWholeDegrees(s16);
 s16 Math_CenterWholeDegrees(s16);
 void Anim_MirrorDir(s32);
 void Match_GetPlayerHomeRuns(void);
-s32 Match_IsHomeRunMode(void);
 s8 Bases_FindClosePlayRunner(s8);
 s32 Runner_IsInPlay(s32);
 void *Ballpark_GetFieldingDugout(void *);
-s32 Practice_IsBaserunning(void);
 u8 *Play_GetScene(void);
 s32 FieldModel_GetMotion(void *, s32, s32);
 u8 Umpire_FindNearestToBall(void);
@@ -251,21 +253,13 @@ s32 PlayScene_GetGlovePos(void *, Vec *, s32);
 void Vec_DivideSelf(Vec *, f32);
 s32 Fielder_IsCatching(s32);
 s32 Fielder_IsInRunningJump(s32);
-s32 Fielder_IsBackTurnedAtWall(s32);
 s32 Fielder_IsRelayTurn(s32);
-s32 Rand_Range(s32);
-s32 Rand_Get(void);
 Fielder *Defense_GetBaseFielder(void);
 s32 Runner_GetHomeSlideStage(s32);
 s32 Traits_HasGoldGlover(void *);
 s32 Traits_GetReach(void *);
 Vec Vec_Subtract(const Vec &, const Vec &);
-f32 Angle_Wrap(f32);
 void Fielder_ReturnToPosition(s32);
-void *CommentaryTask_Get(void);
-void CommentaryTask_UpdateFielderPick(void *);
-void CommentaryTask_CallHitToOutfield(void *);
-void CommentaryTask_CallBallReached(void *);
 u8 Defense_PickFielderByButton(void);
 void Defense_SwitchToNearest(void);
 void Defense_ShowCursor(s32);

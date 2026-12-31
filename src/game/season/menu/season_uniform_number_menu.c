@@ -9,13 +9,26 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_amount_input.h"
+#include "game/menu/head_to_head_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/menu/season_player_edit_select_menu.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/points_screen.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 extern void *lbl_1_data_146918[];
 extern void *PlayerTable_GetById(u16);
 extern s32 PageArrows_GetIndex(void *);
-extern void SeasonRosterNameRow_ShowEmptyRow(void *);
 
 #define HAVE_S549738
-extern void *Season_GetMode(void);
 #pragma cplusplus on
 class VObj54A704 {
 public:
@@ -39,7 +52,6 @@ public:
 };
 #pragma cplusplus reset
 extern void ListCursor_Destroy(void *, s32);
-extern void SeasonScreen_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw on
@@ -56,12 +68,9 @@ public:
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 #pragma cplusplus reset
 extern void *Screen_GetLayer(void *, s32);
-extern void *SeasonButton_New(void *, s32);
-extern void Menu_SetButtonDisabled(void *, s32);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ListCursor_SetIndex(void *, s32);
 extern int ListCursor_GetIndex(void *);
-int TabbedScrollList_GetHeaderIndex(void *arg0);
 extern void Pane_SetPos(void *, void *);
 extern const f32 lbl_1_rodata_36F68;
 typedef struct L542CA4_Iter { u32 idx; void *list; } L542CA4_Iter;
@@ -169,7 +178,6 @@ static inline void *q5425F8_at(Q542A8C_It *p) {
     return node->items[p->idx & 63];
 }
 
-extern void *HeadToHeadMenu_Create(void *);
 extern int ScrollListBase_GetIndex();
 
 #pragma cplusplus reset
@@ -208,7 +216,6 @@ public:
     virtual void vfF8(); virtual Vec4_548 vfFC(int); virtual void vf100(int, s32); virtual void vf104(int, void *, void *);
     virtual void vf108(void *, void *); virtual void vf10C(); virtual void vf110(); virtual void vf114();
 };
-extern "C" void SeasonScreen_FinishWithSound(void *, int, int);
 extern "C" void Screen_Update(void *);
 #pragma cplusplus on
 struct Ptmf444AF4 {
@@ -221,18 +228,14 @@ typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 typedef struct Unk54CB10Tbl { Unk54CB10 e[3]; } Unk54CB10Tbl;
 void SeasonUniformNumberMenu_InstallEditingStepMethod(void *, Unk54CB10);
 s32 SeasonUniformNumberMenu_GetSelectedRosterIndex(void *);
-void PlayerCard_ShowById(void *, u16);
 extern void fn_1_14348(void);
 
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Window_FlushBatch(void *arg0);
 extern "C" void Window_SetImmediateDraw(void *arg0, u8 arg1);
-extern "C" void *Window_New(void *arg0);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
 #pragma cplusplus reset
@@ -324,7 +327,6 @@ static inline void *L542CA4_Get_542A8C(void *self) {
 
 #pragma use_lmw_stmw reset
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 #pragma cplusplus on
@@ -381,8 +383,6 @@ extern "C" int ListCursor_MoveLeft(void *);
 
 #pragma dont_inline reset
 
-int TabbedScrollList_GetHeaderIndex(void *arg0);
-
 void ScrollList_Init(void *, s32, void *, void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 
@@ -400,7 +400,6 @@ extern "C" void ScrollList_SetCount(u8 *, s32, s32);
 
 #pragma dont_inline on
 
-extern void SeasonScreen_BuildSceneHelp(void *);
 extern void SeasonScreen_Build(void *);
 
 #pragma dont_inline reset
@@ -448,10 +447,6 @@ extern int ListCursor_GetIndex(void *);
 #pragma cplusplus on
 extern "C" void fn_1_17308(void);
 #pragma cplusplus reset
-
-extern "C" void fn_1_230268(void *);
-extern "C" void *Scene_GetManager(void);
-extern "C" void Scene_SetFiles(void *, void *, s32);
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -508,8 +503,6 @@ extern void CursorFrame_SetSizeKind(void *, s32);
 
 extern s32 Roster_CountPlayers(void);
 
-extern void *CursorFrame_New(void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -521,16 +514,10 @@ extern u8 Roster_GetSlotLevel(void *);
 extern void RosterSort_SortIdsByLevel(u16 *, s32, void *);
 
 #pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Menu_IsButtonDisabled(void *arg0);
 extern "C" s32 Input_IsPreviousTabPressed(...);
 extern "C" s32 Input_IsNextTabPressed(...);
 #pragma cplusplus reset
@@ -671,10 +658,7 @@ void SeasonUniformNumberMenu_ShowSelectedPlayerCard(void *arg0) {
     PlayerCard_ShowById(arg0, *(u16 *)((char *)arg0 + 0x2c84 + SeasonUniformNumberMenu_GetSelectedRosterIndex(arg0) * 2));
 }
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 static const struct { s32 file; s32 kind; } screenFiles54C[1] = { { 0xBAD, 0 } };
-void fn_1_230268(void *);
 void SeasonUniformNumberMenu_RequestFiles(void *);
 /* Loads the pictures for changing uniform numbers. */
 void SeasonUniformNumberMenu_RequestFiles(void *arg0) {
@@ -699,7 +683,6 @@ extern "C" void SeasonUniformNumberMenu_Update(Ptmf444AF4 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Season_GetMode(void);
 extern s32 PageArrows_GetIndex(void *);
 extern void SeasonUniformNumberMenu_RefreshRosterNumbers(void *);
 #pragma cplusplus on
@@ -856,13 +839,11 @@ class S54CBD4 { public:
 };
 extern "C" {
 void HelpBox_SetText(void *, void *);
-int TabbedScrollList_GetHeaderIndex(void *);
 void SeasonUniformNumberMenu_SetEditingStep(void *, int);
 s32 SeasonUniformNumberMenu_GetSelectedRosterIndex(void *);
 void SeasonUniformNumberMenu_ResetUniformNumbers(class VtObj_1_54D858 *);
 void SeasonUniformNumberMenu_RefreshRosterNumbers(void *);
 int SeasonUniformNumberMenu_HasPlayersOnTab(u8 *);
-void SeasonScreen_FinishWithSound(void *, int, int);
 void SeasonScreen_OpenHelpOverlay(void *);
 void *Text_GetSeasonText(s32, s32);
 int Input_IsAcceptPressed(int);
@@ -955,7 +936,6 @@ extern "C" void SeasonUniformNumberMenu_HandleRosterInput(u8 *self)
 #pragma fp_contract off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V54CFF8;
 extern "C" void SeasonUniformNumberMenu_ChangeSelectedDigit(u8 *, s32);
-extern "C" f64 Math_SinOfFrame(s32);
 extern "C" void Node_SetColor(void *, void *);
 extern "C" void SeasonUniformNumberMenu_RefreshResetButton(u8 *arg0);
 /* Lets the player change the digits and confirm or cancel the new number. */
@@ -1024,7 +1004,6 @@ void SeasonUniformNumberMenu_ResumeRosterInput(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void SeasonUniformNumberMenu_ShowNumberConflictHelp(void *);
-extern "C" s32 Math_IntPower(s32, s32);
 typedef struct { u32 digits : 22; u32 value : 10; } Number54D39C;
 /* Raises or lowers the highlighted digit and refreshes the uniform number preview. */
 extern "C" void SeasonUniformNumberMenu_ChangeSelectedDigit(u8 *self, s32 up)
@@ -1308,7 +1287,6 @@ void *Picture_AddFromFile(void *, s32, u32, s32);
 void *HelpBox_New(void *, s32, s32);
 s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
-void PageArrows_MoveIconsToLayout(void *, s32, void *);
 void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
@@ -1316,7 +1294,6 @@ void *TabbedScrollList_New(void *, void *);
 void TabbedScrollList_InitHeaderByIds(void *, void *, s32, void *, s32, s32, s32);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
-void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
 void *SeasonRosterNameRow_New(void *, s32);
 void *ScrollListBase_GetLayerNode(void *, s32);
 void ScrollListBase_AddRowNode(void *, void *, s32);
@@ -1524,35 +1501,17 @@ extern "C" void HeadToHeadMenu_New(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_Init(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1563,14 +1522,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_146918[102] = {
     0, 0, (void *)SeasonUniformNumberMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)SeasonUniformNumberMenu_Release, (void *)SeasonScreen_Init,

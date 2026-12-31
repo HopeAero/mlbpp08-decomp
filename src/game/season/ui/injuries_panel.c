@@ -4,6 +4,17 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_store_panel.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -67,7 +78,6 @@ public:
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);
-extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
@@ -77,20 +87,14 @@ extern void EventPanel_Create();
 extern void MonthlyAwardDisplayHolder_InitNull();
 extern void EventPanel_Destroy(void *, int);
 extern void WindowHolder_Destroy();
-extern void WindowHolder_InitNull();
-extern void PlayerRowHolder_Destroy();
-extern void PlayerRowHolder_InitNull();
-extern void LabelHolder_InitNull();
 extern void LabelHolder_Destroy();
 extern void *lbl_1_data_152BA8[];
 void *InjuriesPanel_Create(void *arg0, int arg1, int arg2);
-extern void EventPanel_LoadFiles();
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void SeasonMessage_GetQueue(void);
 extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *PlayerRowHolder_Get(void *);
@@ -222,7 +226,6 @@ struct Scenes5E9714 { s32 a, b, c; };
 __declspec(section ".rodata") static struct Scenes5E9714 scenes_5E9714 = { 0xD99, 0xFA4, 0 };
 void InjuriesPanel_RequestFiles(void* arg0) {
     struct Unk12 { s32 a; s32 b; s32 c; };
-    void EventPanel_LoadFiles();
     struct Scenes5E9714 s = scenes_5E9714;
     EventPanel_LoadFiles(arg0, &s);
 }
@@ -242,21 +245,16 @@ __declspec(section ".rodata") static T5E9754 k18 = { { 0x4000004C, 0x40000050, 0
 __declspec(section ".rodata") static s32 k24 = 0x40000048;
 __declspec(section ".rodata") static C5E9754 kc = { { 1, 0, 1 } };
 extern "C" const s32 lbl_1_rodata_14CE8[];
-extern "C" void EventPanel_Build(void *);
-extern "C" void *TalkPanel_GetContent(void *);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
-extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Get(void *);
-extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerRowHolder_Set(void *, void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" void LabelHolder_Set(void *, void *);
-extern "C" void *LabelHolder_Access(void *);
 extern "C" void *StatText_Get(s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void InjuriesPanel_Build(void *self_) {
@@ -320,22 +318,8 @@ void MonthlyAwardDisplayHolder_InitNull(s32 *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void fn_1_457928(void);
-extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void InsertPanel_Update(void);
-extern "C" void InsertPanel_StepNone(void);
-extern "C" void InsertPanel_StepDone(void);
-extern "C" void InsertPanel_FreeFiles(void);
-extern "C" void InsertPanel_IsStepDone(void);
-extern "C" void fn_1_5E2AC4(void);
 extern "C" void TalkPanel_StepEnter(void);
-extern "C" void TalkPanel_UpdateOpen(void);
-extern "C" void TalkPanel_StepLeave(void);
-extern "C" void TalkPanel_StartEnter(void);
-extern "C" void TalkPanel_StartLeave(void);
 extern "C" void TalkPanel_TurnPage(void);
-extern "C" void TalkPanel_HasMorePages(void);
-extern "C" void TalkPanel_NeedsAccept(void);
 void *lbl_1_data_152BA8[24] = {
     0, 0, (void *)InjuriesPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)InjuriesPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

@@ -6,6 +6,11 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/skip_message_window.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 class Vt570318 {
 public:
@@ -131,7 +136,6 @@ extern void PlayerNameCard_ShowPlayer();
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" {
-void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 }
 #pragma dont_inline on
 
@@ -409,13 +413,10 @@ struct Vec570F48 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct B570F48 { u8 a, b, c; };
 struct S570F48 : public V570F48 { u8 pad[0x148]; s32 x14c; u8 pad150[0x30]; void *x180; void *x184; V570F48 *x188; V570F48 *x18c; };
 extern "C" s32 WindowBox_Init(void *);
-extern "C" void Panel_PlacePieces(void *);
 extern "C" void Vec_Divide(void *, void *, f32);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
-extern "C" void *SeasonTeamCell_New(void *, s32, s32);
 #define INIT570F48(v) (v).x = (v).y = (v).z = 0.0f; (v).w = 1.0f
 /* Adds the Dream Draft window artwork. */
 extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
@@ -501,14 +502,10 @@ extern "C" s32 DreamDraftWindow_ShowOpenedContents(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void DreamDraftWindow_HideDraftContents(u8 *arg0);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void WindowBox_GetLayoutBounds(void);
 extern "C" void WindowBox_SetOuterHeight(void);
 extern "C" void WindowBox_SetOuterWidth(void);
 extern "C" void WindowBox_Update(void);
-extern "C" void WindowBox_SetInnerHeight(void);
-extern "C" void WindowBox_SetInnerWidth(void);
-extern "C" void WindowBox_SetInnerSize(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_GetLocalRect(void);
@@ -525,7 +522,6 @@ extern "C" void DreamDraftWindow_HideDraftContents(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void PlayerNameCard_ShowPlayer(void *);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 void DreamDraftWindow_ShowPickedPlayer(u8 *arg0) {
     PlayerNameCard_ShowPlayer(*(void **)(arg0 + 0x180));
 }

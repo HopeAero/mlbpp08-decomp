@@ -3,6 +3,12 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/success/success_shop.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
 
 /* a picture and the place where it is drawn */
 
@@ -10,7 +16,6 @@ typedef void (*MenuCallback)(void);
 
 #include "item_data.h"
 typedef struct { u8 pad[0xD8]; u8 items[4]; } Items1EE9F0;
-extern void SuccessItem_ShowIcon(void *, s32, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
 extern "C" void SuccessItemMenu_AskDiscard(u8 *);
@@ -22,15 +27,12 @@ public:
     virtual ~Obj1F01B0();
 };
 #pragma cplusplus reset
-extern void Sound_Post(s32);
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 
 extern void *SuccessBlinkWindow_Destroy(void *, int);
 extern MenuCallback lbl_1_data_52A58[];
-extern void *Picture_AddEmpty(void *);
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern void SuccessItemMenu_PlaceMessage(void *);
 extern s32 SuccessStage_Get(void);
 #pragma cplusplus on
@@ -51,7 +53,6 @@ public:
 };
 #pragma cplusplus reset
 extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 #pragma cplusplus on
 class Obj1EBD04 {
 public:
@@ -83,7 +84,6 @@ public:
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern "C" s32 Math_SinFloat(...);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -655,7 +655,6 @@ extern "C" void SuccessItemMenu_RefreshAfterRemoval(u8 *arg0) {
 
 #pragma cplusplus on
 extern u8 lbl_1_data_50628[];
-extern "C" s32 Text_CountLetters(const u16 *entries);
 /* Draws icon, name and description of the item being pointed at. */
 extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
     class V {
@@ -901,7 +900,6 @@ extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Text_CountLetters(const u16 *);
 #pragma opt_propagation off
 /* Shows what the item did, or that it cannot be used now. */
 extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result) {
@@ -1148,14 +1146,8 @@ extern "C" void SuccessBlinkWindow_InitBlinks(L1EFCA8_Obj *arg0) {
     ((u8 *)arg0)[0xE7] = 0;
 }
 
-extern "C" void SuccessBlinkWindow_IsBlinkOn(void);
-extern "C" void SuccessBlinkWindow_SetBlinkGroup(void);
-extern "C" void SuccessBlinkWindow_SetBlinkOn(void);
-extern "C" void SuccessBlinkWindow_StartBlink(void);
 extern "C" void SuccessBlinkWindow_StopBlink(void);
-extern "C" void SuccessBlinkWindow_UpdateBlinks(void);
 extern "C" void fn_1_32EB0(void);
-extern "C" void UpdateTask_End_4B1C(void);
 extern u8 lbl_1_data_506F4[52];
 extern u8 lbl_1_data_50728[64];
 extern u8 lbl_1_data_50768[40];

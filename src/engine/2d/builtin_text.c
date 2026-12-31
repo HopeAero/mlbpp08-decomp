@@ -3,6 +3,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/depth_clear.h"
 #pragma cplusplus on
 struct VObj8001F7DC {
     virtual void vf08();
@@ -342,7 +343,6 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
 }
 #pragma pop
 
-extern void Node_Insert(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

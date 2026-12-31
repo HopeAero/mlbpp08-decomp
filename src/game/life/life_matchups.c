@@ -1,18 +1,20 @@
 /* Functions from 0x004BC808 to 0x004BD2E4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/edit/form_menu.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_matchups.h"
+#include "game/life/life_trait_panel.h"
+#include "game/season/season_setup_and_calendar.h"
 
 extern u8 lbl_1_data_91A8[];
 extern u8 lbl_1_data_91B4[];
 extern u8 lbl_1_bss_1DCC8[];
 extern u8 lbl_1_bss_1DD88[];
 typedef struct S4BCC04 { u16 id; u32 b; u32 c; } S4BCC04;
-void fn_1_86644(void *);
 u32 LifeStats_GetVersusPlayerStat(s32, u32);
 void List_AddPlayerId();
-void *IdList_CreateCopy(void *arg0, void *arg1);
 void *IdList_InitCopy(void *arg0, void *arg1);
 void *IdList_CopyFrom(void *arg0, void *arg1);
-void IdList_InitBlock(void *);
 typedef struct Rank4BC9FC { u16 id; u32 a; u32 b; } Rank4BC9FC;
 extern u8 lbl_1_bss_1DCD8[];
 void LifeMatchup_Clear(void *arg0);
@@ -24,7 +26,6 @@ s32 fn_1_4BC808(s32 arg0) {
     return arg0;
 }
 
-s32 Season_GetClubId(u32);
 /* Turns a club number into its place from 0 to 29. */
 u8 Life_FindClubIndex(s32 arg0) {
     u8 result = 0;
@@ -274,9 +275,7 @@ void *LifeStats_CopyMatchupList(void *arg0, s32 arg1) {
     return IdList_CreateCopy(arg0, base + 0xC0);
 }
 
-extern void LifeData_Get(void);
 extern u8 *LifeData_GetOpenPastPlayer(void);
-extern s32 LifeSeason_GetStartKind(void);
 /* Tells if a number exists for a player who had a career before MLB Life. */
 s32 LifeStats_IsStatKnown(s32 a, s32 b) {
     s32 r = 1;
@@ -330,13 +329,9 @@ void *IdList_InitCopy(void *arg0, void *arg1) {
     return arg0;
 }
 
-void IdList_Clear(void *);
-u32 fn_1_88310(void *);
-void *fn_1_8830C(void *, u32);
 void IdList_Append(void *, void *);
 void *IdList_InitCopy(void *arg0, void *arg1);
 void *IdList_CopyFrom(void *arg0, void *arg1);
-void *IdList_CreateCopy(void *arg0, void *arg1);
 /* Empties a list of player numbers and copies another into it. */
 void *IdList_CopyFrom(void *arg0, void *arg1) {
     u32 i;

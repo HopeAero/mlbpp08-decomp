@@ -7,21 +7,26 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/life/life_stat_readers.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/ui/talk_panel.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern void TalkPanel_UpdateOpen(void *);
 extern void InsertPanel_SetStepDone(void *, s32);
-extern void InsertPanel_Update(void);
 
 extern void *lbl_1_data_13AB40[];
 extern void TalkPanel_Create(void*);
-extern void TalkPanel_Build(void*);
-extern void TalkPanel_Destroy(void *, int);
-extern void *TalkPanel_GetContent(void *);
 extern void *LifeItemIconHolder_Access(void *);
 extern void LifeItemIconHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
 extern void InsertPanel_LoadFiles(void*, void*);
@@ -69,7 +74,6 @@ void LifeItemIconHolder_Init(int *, int);
 #pragma dont_inline on
 #pragma opt_common_subs off
 extern "C" {
-void ComposedPictureHolder_Destroy(void *, int);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -91,7 +95,7 @@ struct O461614 {
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 extern "C" {
-void ComposedPictureHolder_Set(void *, void *); void *ComposedPictureHolder_Get(void *); void fn_1_71920(void *, void *); }
+ void *ComposedPictureHolder_Get(void *); void fn_1_71920(void *, void *); }
 #define V(o) ((O461614 *)(o))
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -218,7 +222,6 @@ void *LifeMoodPanel_Create(void *arg0, void *arg1, void *arg2) {
 }
 #pragma dont_inline reset
 
-extern void ComposedPictureHolder_Destroy(void *, int);
 extern void SeasonTeamCellHolder_Destroy(void *, int);
 /* Deletes the panel with the mood of the team and what it holds. */
 void *LifeMoodPanel_Destroy(void *arg0, int arg1) {
@@ -251,30 +254,17 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual s32 v28();
 };
 extern "C" {
-void *Season_GetMode(void); void *SeasonTeamCellHolder_Access(void *); void SeasonTeamCellHolder_Set(void *, void *); 
-void *LifeSeason_GetTeamState(void); s32 Life_GetPlayerId(void); s32 Life_GetOldTeamMood(void); s32 Roster_IsPlayerInMajors(u16); void *SeasonTeamCell_New(void *, s32, s32);
+ void *SeasonTeamCellHolder_Access(void *); void SeasonTeamCellHolder_Set(void *, void *); 
+   s32 Roster_IsPlayerInMajors(u16); void *SeasonTeamCell_New(void *, s32, s32);
 void SeasonTeamCell_SetTeam(void *, void *, s32, s32); 
 void LifeMoodPanel_PlaceMark(void *p);
 u8 (LifeSeason_GetTeamMood)(void *arg0);
-void TalkPanel_Build(void *);   void *TalkPanel_GetContent(void *);
 #pragma fp_contract off
 extern void LifeMoodPanel_Build(u8 *self);
 extern void LifeMoodPanel_RequestFiles(void *arg0);
 extern void LifeMoodPanel_UpdateOpen(u8 *self);
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
-extern void fn_1_5E2AC4(void);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_NeedsAccept(void);
 
 /* Builds the panel with the mood of the team: logo, line from 0 to 100 and the mark that moves. */
 void LifeMoodPanel_Build(u8 *self) {

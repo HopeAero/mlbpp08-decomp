@@ -3,6 +3,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/system/mode_checks_and_memory.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -38,8 +39,6 @@ struct VObjB8094Cls {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern s32 Match_IsHomeRunMode(void);
-extern s32 Match_IsPracticeMode(void);
 extern s32 MatchLoad_IsInQuickPlay(void);
 extern u32 MatchLoad_Get(void);
 extern u8 *gGameState;
@@ -109,7 +108,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 SuccessMatch_IsSpecialNow(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -187,7 +185,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 
 #pragma cplusplus off
 #pragma function_align 4
-s32 Practice_IsFielding(void);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -278,10 +275,6 @@ typedef struct {
     f32 stepY;
 } ShiftPanel96530;
 extern "C" {
-s32 Match_IsSeasonMode(void);
-s32 Practice_IsFullPitching(void);
-s32 Practice_IsFullBatting(void);
-s32 Practice_IsPitching(void);
 u8 *Defense_GetPresetFormation(void *, s32);
 u8 *Defense_GetCustomFormation(void *, u8, s32);
 }

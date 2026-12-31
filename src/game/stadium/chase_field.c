@@ -5,6 +5,10 @@
 #include "pair.h"
 #include "game/match/field/ball.h"
 #include "game/match/play_camera.h"
+#include "engine/file/file_data.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/lamp_glare.h"
 /* Where each of the six panels starts, and how far it moves in a frame (3000 frames in all). */
 static const f32 slideTable[6][2] = {
     { -790.1264f, -0.26337546f },
@@ -77,7 +81,6 @@ public:
 };
 extern "C" void Stadium_Update(void *);
 #pragma cplusplus reset
-extern void LampGlare_Show(void *, s32);
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
 extern void StadiumView_SetLight(void *, s32);
 extern void Stadium_ShowLampPieces(void *);
@@ -666,7 +669,6 @@ void *Crowd_Create(void *arg0, s32 arg1, s32 arg2) {
 extern void __destroy_new_array(s32, void *);
 extern void Task_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-void *CrowdPiece_Destroy(void *arg0, s32 arg1);
 void *CrowdPicture_Destroy(register void *arg0, register int arg1);
 
 /* delete[] of an array of CrowdPiece_Destroy-destructed objects */
@@ -716,7 +718,6 @@ void *CrowdPicture_Destroy(register void *arg0, register int arg1) {
 }
 
 void *Crowd_Create(void *, s32, s32);
-void Crowd_SetMood(s32, s32);
 #pragma use_lmw_stmw on
 /* Creates the crowd of the stadium. */
 s32 Crowd_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -781,8 +782,6 @@ G6E611C *ModelNode_GetModel(void *);
 V6E611C *TextureSet_Create(void *);
 void ModelNode_SetTextureSet(void *, void *);
 void TextureReplace_SetTarget(void *, u32);
-void *FileData_LoadTexture(s32, s32);
-void *FileData_LoadPalette(s32, u32);
 void TextureSet_AddHook(void *, void *);
 void TextureReplace_SetSource(void *, void *);
 extern u32 lbl_1_data_164AD8[];
@@ -883,7 +882,6 @@ typedef struct { u8 pad0[8]; s32 kind; E6E63B8 e[2]; } I6E63B8;
 typedef struct { u8 pad0[0x38]; I6E63B8 *items; s32 count; s32 type[2]; } S6E63B8;
 extern u8 *lbl_1_data_164AA0[];
 extern s32 lbl_1_data_164AB8[][4];
-extern void *FileData_LoadTexture(s32, s32);
 extern void TextureReplace_SetSource(void *, void *);
 /* Changes the poses of the crowd one frame. */
 void Crowd_Update(void * arg0) {
@@ -934,7 +932,6 @@ extern void Stadium_StartSideChange(void);
 extern void Stadium_TintBySky(void);
 extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
 extern s32 fn_1_6E67EC(s32 arg0, int arg1);
 extern void fn_1_6E82F4(void);
 extern void Task_QueryType(void);

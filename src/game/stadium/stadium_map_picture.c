@@ -4,6 +4,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/menu/name_keyboard.h"
+#include "game/stadium/stadium_map_picture.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -53,7 +55,6 @@ public:
     virtual ~VObj502128();
 };
 #pragma cplusplus reset
-extern void Stadium_SetMapPicture(void *, void *, s32, u8);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -513,7 +514,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma dont_inline off
 typedef struct { s32 a, b, c; } M508078;
 extern "C" M508078 state1438D0, state1438DC;
-extern "C" void CallText_Move(void *, f32, f32);
 extern "C" f32 lbl_1_rodata_35918[8];
 static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_35918[0], y); }
 

@@ -1,14 +1,16 @@
 /* Functions from 0x00063E38 to 0x0006528C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/save/life_save_layout.h"
+#include "game/save/save_block.h"
+#include "game/save/save_states.h"
+#include "game/save/season_save_layout.h"
 
 extern void *lbl_1_bss_7338[];
 extern void *lbl_1_data_6CA8[];
 extern void FileSaveBlock_Create(void *);
 extern void *lbl_1_data_6D18[];
 extern s32 lbl_1_bss_7340[];
-extern void *SeasonSaveLayout_Create(void *);
-extern void *LifeSaveLayout_Create(void *);
 extern void *MainSaveLayout_Create(void *);
 s32 MainSaveLayout_Destroy(s32, int);
 extern void FileSaveBlock_Destroy(void *, s32);
@@ -16,11 +18,8 @@ extern s32 SaveBlock_GetSizeOfSection(void *, s32);
 extern void SaveBlock_CalcChecksum(void *, s32, s32, void *);
 
 extern void *lbl_1_data_6E50[];
-extern void *SaveLayout_Create(void *);
 extern void *memset(void *, int, unsigned long);
 void* MainSaveBlock_Get(void);
-extern void SaveBlock_Create(void *);
-extern void RemoteSaveLayout_Create(void *);
 extern s32 SaveBlock_IsChecksumGood(void *, s32, s32, s32);
 extern void *lbl_1_data_6D90[];
 extern void SaveBlock_BeginRequest(void *);
@@ -418,10 +417,6 @@ extern char *lbl_1_data_6D8C;
 extern s32 lbl_1_bss_7348[];
 extern unsigned long strlen(const char *);
 extern void *memcpy(void *, const void *, unsigned long);
-extern void SaveBlock_Clear(void *);
-extern void *RemoteSaveLayout_GetVersion(void *, s32);
-extern void RemoteSaveLayout_Destroy(void *, s32);
-extern void SaveBlock_Destroy(void *, s32);
 s32 SlotSaveBlock_GetFile(char *arg0) { return *(s32 *)(arg0 + 0x11C); }
 
 s32 SlotSaveBlock_GetOwnLayout(char *arg0) { return *(s32 *)(arg0 + 0x110); }
@@ -506,7 +501,6 @@ void RemoteSaveBlock_Init(void *arg0) {
 void fn_1_64BC8(void) {
 }
 
-extern u32 RemoteSaveLayout_CalcFileSize(void *, u32);
 int RemoteSaveBlock_IsHeaderGood(char *arg0) {
     char *str;
     char *p;
@@ -575,7 +569,6 @@ int RemoteSaveBlock_SetRead(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     return 1;
 }
 
-extern void SaveBlock_ClearRequest(void *);
 void RemoteSaveBlock_ClearRequest(char *arg0) {
     SaveBlock_ClearRequest(arg0);
     memset(arg0 + 0x1C4, 0, 0x10);
@@ -758,11 +751,6 @@ u8 *MainSaveLayout_GetTitle(void) {
 }
 
 extern void SaveBlock_IsPartEmpty(void);
-extern void fn_1_5FEFC(void);
-extern void SaveBlock_Reset(void);
-extern void SaveBlock_GetData(void);
-extern void SaveBlock_Prepare(void);
-extern void SaveLayout_GetHeaderOffset(void);
 extern void FileSaveBlock_Init(void);
 extern void FileSaveBlock_Prepare(void);
 extern void fn_1_63790(void);
