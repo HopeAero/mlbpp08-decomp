@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
 #include "engine/system/task.h"
@@ -21,7 +22,7 @@ extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gField;
 
 static inline s32 fn_1_368894_chk(s32 i) {
-    return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
+    return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
 }
 extern void *gStadium;
 extern void Hud_ShowHitSign(s32 arg0, s32 arg1);
@@ -201,8 +202,8 @@ static inline s32 CatchSpecial368D38(s32 player) {
 #pragma dont_inline reset
 
 static inline void Set1364C_B0(f32 x, f32 y) {
-    M2C_FIELD(gCurrentFielder, f32 *, 0xB0) = x;
-    M2C_FIELD(gCurrentFielder, f32 *, 0xB4) = y;
+    ((FieldFielder *)gCurrentFielder)->diveVx = x;
+    ((FieldFielder *)gCurrentFielder)->diveVz = y;
 }
 
 #pragma dont_inline on
@@ -333,7 +334,7 @@ u8 Play_GetHomeRunKind(void) {
     s32 all;
     u8 flags = 0;
     if (!Match_IsPracticeMode()) {
-        switch (M2C_FIELD(gField, u8 *, 0x114)) {
+        switch (((FieldPlay *)gField)->unk114) {
         case 1:
         case 2:
         case 3:
@@ -368,7 +369,7 @@ u8 Play_GetHomeRunKind(void) {
             flags |= 0x10;
         }
     }
-    switch (M2C_FIELD(gField, u8 *, 0x114)) {
+    switch (((FieldPlay *)gField)->unk114) {
     case 1:
     case 2:
     case 3:
@@ -393,7 +394,7 @@ u8 Play_IsGameEndingHomeRun(void) {
     u8 ends = 0;
     u16 batting = lbl_1_bss_12068[0][0x803];
     u16 fielding = lbl_1_bss_12068[1][0x803];
-    switch (M2C_FIELD(gField, u8 *, 0x114)) {
+    switch (((FieldPlay *)gField)->unk114) {
     case 1:
     case 2:
     case 3:
@@ -442,8 +443,8 @@ static inline s32 foulB377604(f32 x, f32 z) {
     return 0;
 }
 static inline s32 foulC377604(void) {
-    f32 z = M2C_FIELD(gField, f32 *, 0x3214);
-    f32 x = M2C_FIELD(gField, f32 *, 0x3210);
+    f32 z = ((FieldPlay *)gField)->ballZ;
+    f32 x = ((FieldPlay *)gField)->ballX;
     if (z >= -1.7f || -1.7f - z < (f32)__fabs(x)) {
         return 1;
     }
@@ -463,8 +464,8 @@ void Umpire_ShowCallText(s32 call) {
         SIGN377604(3, 40);
         break;
     case 7:
-        if (M2C_FIELD(gField, u8 *, 0x5A) == 0 && !Match_IsHomeRunMode()) {
-            if (M2C_FIELD(gField, f32 *, 0x3214) >= -1.7f || -1.7f - M2C_FIELD(gField, f32 *, 0x3214) < abs377604(M2C_FIELD(gField, f32 *, 0x3210))) {
+        if (((FieldPlay *)gField)->infieldFly == 0 && !Match_IsHomeRunMode()) {
+            if (((FieldPlay *)gField)->ballZ >= -1.7f || -1.7f - ((FieldPlay *)gField)->ballZ < abs377604(((FieldPlay *)gField)->ballX)) {
                 SIGN377604(1, 40);
                 break;
             }
@@ -567,18 +568,18 @@ void Hud_StartScorePanel(void) {
 /* Shows the name of the fielder who goes for the ball or has just taken it. */
 void Hud_UpdateFielderName(void) {
     extern void Hud_SetPlayerName(s32, s32);
-    if (M2C_FIELD(gField, u8 *, 0x3202) != 0) {
-        if (M2C_FIELD(gField, u16 *, 0x20) == 0) {
+    if (((FieldPlay *)gField)->thrown != 0) {
+        if (((FieldPlay *)gField)->unk20 == 0) {
             return;
         }
-        M2C_FIELD(gField, u16 *, 0x20)--;
+        ((FieldPlay *)gField)->unk20--;
     }
-    if (M2C_FIELD(gField, u8 *, 0x3202) != 0 &&
-        M2C_FIELD(gField, u8 *, 0x3204) != M2C_FIELD(gField, u8 *, 0x3208)) {
+    if (((FieldPlay *)gField)->thrown != 0 &&
+        ((FieldPlay *)gField)->chosen != ((FieldPlay *)gField)->holder) {
         return;
     }
-    Hud_SetPlayerName(M2C_FIELD((u8 *)gField + (M2C_FIELD(gField, u8 *, 0x3204) - 1) * 0x150, s32 *, 0x2B4),
-                M2C_FIELD(gField, u8 *, 0x3204));
+    Hud_SetPlayerName(M2C_FIELD((u8 *)gField + (((FieldPlay *)gField)->chosen - 1) * 0x150, s32 *, 0x2B4),
+                ((FieldPlay *)gField)->chosen);
 }
 
 extern void Hud_SetPlayerName(s32, s32);
@@ -633,7 +634,7 @@ void Hud_BlinkHitSign(void) {
 void Hud_StartHitSign(u8 arg0) {
     M2C_FIELD(gField, u8 *, 0xE9) = 0;
     if (arg0 == 1) {
-        M2C_FIELD(gField, u8 *, 0xE9) = M2C_FIELD(gField, u8 *, 0xF4);
+        M2C_FIELD(gField, u8 *, 0xE9) = ((FieldPlay *)gField)->chargedNumber;
     }
     M2C_FIELD(gField, u8 *, 0xE8) = arg0;
     M2C_FIELD(gField, u16 *, 0xEA) = 0x100;

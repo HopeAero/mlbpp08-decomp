@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
 #include "game/match/field/fielder.h"
@@ -38,7 +39,7 @@ extern const f32 lbl_1_rodata_27478;
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
-    return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
+    return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
 }
 extern void *gCurrentFielder;
 extern s32 Math_GetDirTo(f32, f32, f32, f32);
@@ -177,9 +178,9 @@ static inline void tryStart353834(void *owner) {
     u8 *p;
     s32 r;
 
-    M2C_FIELD(gField, u8 *, 0xFD) = 0;
+    ((FieldPlay *)gField)->unkFD = 0;
     r = Ball_GetBaseDistanceLevel(1);
-    if (M2C_FIELD(gCurrentFielder, u8 *, 0xE) > 6 ||
+    if (((FieldFielder *)gCurrentFielder)->number > 6 ||
         (p = (u8 *)gField, M2C_FIELD(p, s8 *, 0x44) != 0) ||
         M2C_FIELD(p, s32 *, 0x11C) == 0 ||
         M2C_FIELD(p, f32 *, 0x2274) > Defense_GetThrowRatioLimit((u8)r)) {
@@ -188,9 +189,9 @@ static inline void tryStart353834(void *owner) {
         }
     } else {
         M2C_FIELD(p, u8 *, 0x44) = 1;
-        M2C_FIELD(gField, u8 *, 0x45) = ((Field36231C *)gField)->index;
-        M2C_FIELD(gField, u8 *, 0xF4) = M2C_FIELD(gCurrentFielder, u8 *, 0xE);
-        M2C_FIELD(gField, u8 *, 0x46) = 0;
+        ((FieldPlay *)gField)->chargedBy = ((Field36231C *)gField)->index;
+        ((FieldPlay *)gField)->chargedNumber = ((FieldFielder *)gCurrentFielder)->number;
+        ((FieldPlay *)gField)->chargedRunner = 0;
         if (owner != 0) {
             ((void (*)(void *))CommentaryTask_CallBobbledBall)(owner);
         }
@@ -214,7 +215,7 @@ static inline WaitTable waitTable(const u8 *frames) {
 }
 
 static inline void setWait(WaitTable waits) {
-    M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
+    ((FieldFielder *)gCurrentFielder)->timer = waits.frames[((FieldFielder *)gCurrentFielder)->fielding];
 }
 
 #pragma dont_inline off
@@ -1196,19 +1197,19 @@ void Fielder_PressCatchButton(void) {
 
 /* Pulls down a fielder who is in the air. */
 void Fielder_ApplyGravity(void) {
-    M2C_FIELD(gCurrentFielder, f32 *, 0x2C) -= 0.0052f;
-    M2C_FIELD(gCurrentFielder, f32 *, 0x20) += M2C_FIELD(gCurrentFielder, f32 *, 0x2C);
+    ((FieldFielder *)gCurrentFielder)->vy -= 0.0052f;
+    ((FieldFielder *)gCurrentFielder)->y += ((FieldFielder *)gCurrentFielder)->vy;
 }
 
 #pragma auto_inline off
 
 static inline s32 tryStart364834(void) {
-    if (M2C_FIELD(gField, s8 *, 0x3205) != 0 && M2C_FIELD(gCurrentFielder, u8 *, 0x41) == 1 &&
-        M2C_FIELD(gCurrentFielder, s8 *, 0x42) == 0 && M2C_FIELD(gField, s32 *, 0x40) != 0 &&
+    if (((FieldPlay *)gField)->throwTarget != 0 && ((FieldFielder *)gCurrentFielder)->going == 1 &&
+        ((FieldFielder *)gCurrentFielder)->job == 0 && M2C_FIELD(gField, s32 *, 0x40) != 0 &&
         ((Field36231C *)gField)->index <= 8) {
-        M2C_FIELD(gCurrentFielder, u16 *, 0x30) = Math_GetDirTo(M2C_FIELD(gCurrentFielder, f32 *, 0x18), M2C_FIELD(gCurrentFielder, f32 *, 0x1C),
-                                                              M2C_FIELD(gField, f32 *, 0x3210), M2C_FIELD(gField, f32 *, 0x3214));
-        Fielder_SetDir(((Field36231C *)gField)->index, M2C_FIELD(gCurrentFielder, u16 *, 0x30));
+        ((FieldFielder *)gCurrentFielder)->goal = Math_GetDirTo(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z,
+                                                              ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ);
+        Fielder_SetDir(((Field36231C *)gField)->index, ((FieldFielder *)gCurrentFielder)->goal);
         Fielder_PlayCatchReadyMotion(((Field36231C *)gField)->index);
         return 1;
     }
@@ -1217,17 +1218,17 @@ static inline s32 tryStart364834(void) {
 
 /* Moves a fielder who is in the air, down and along, until he lands. */
 s32 Fielder_FallWhileMoving(void) {
-    if (0.0f == M2C_FIELD(gCurrentFielder, f32 *, 0x20) && 0.0f == M2C_FIELD(gCurrentFielder, f32 *, 0x2C)) {
+    if (0.0f == ((FieldFielder *)gCurrentFielder)->y && 0.0f == ((FieldFielder *)gCurrentFielder)->vy) {
         return 0;
     }
     Fielder_Move(((Field36231C *)gField)->index);
-    M2C_FIELD(gCurrentFielder, f32 *, 0x2C) -= 0.0052f;
-    M2C_FIELD(gCurrentFielder, f32 *, 0x20) += M2C_FIELD(gCurrentFielder, f32 *, 0x2C);
-    if (M2C_FIELD(gCurrentFielder, f32 *, 0x20) > 0.0f || M2C_FIELD(gCurrentFielder, f32 *, 0x2C) > 0.0f) {
+    ((FieldFielder *)gCurrentFielder)->vy -= 0.0052f;
+    ((FieldFielder *)gCurrentFielder)->y += ((FieldFielder *)gCurrentFielder)->vy;
+    if (((FieldFielder *)gCurrentFielder)->y > 0.0f || ((FieldFielder *)gCurrentFielder)->vy > 0.0f) {
         return 1;
     }
-    M2C_FIELD(gCurrentFielder, f32 *, 0x2C) = 0.0f;
-    M2C_FIELD(gCurrentFielder, f32 *, 0x20) = 0.0f;
+    ((FieldFielder *)gCurrentFielder)->vy = 0.0f;
+    ((FieldFielder *)gCurrentFielder)->y = 0.0f;
     return 0;
 }
 
@@ -1235,16 +1236,16 @@ s32 Fielder_FallWhileMoving(void) {
 
 /* Pulls a fielder down until he touches the ground; tells whether he is still in the air. */
 s32 Fielder_FallToGround(void) {
-    if (0.0f == M2C_FIELD(gCurrentFielder, f32 *, 0x20) && 0.0f == M2C_FIELD(gCurrentFielder, f32 *, 0x2C)) {
+    if (0.0f == ((FieldFielder *)gCurrentFielder)->y && 0.0f == ((FieldFielder *)gCurrentFielder)->vy) {
         return 0;
     }
-    M2C_FIELD(gCurrentFielder, f32 *, 0x2C) -= 0.0052f;
-    M2C_FIELD(gCurrentFielder, f32 *, 0x20) += M2C_FIELD(gCurrentFielder, f32 *, 0x2C);
-    if (M2C_FIELD(gCurrentFielder, f32 *, 0x20) > 0.0f || M2C_FIELD(gCurrentFielder, f32 *, 0x2C) > 0.0f) {
+    ((FieldFielder *)gCurrentFielder)->vy -= 0.0052f;
+    ((FieldFielder *)gCurrentFielder)->y += ((FieldFielder *)gCurrentFielder)->vy;
+    if (((FieldFielder *)gCurrentFielder)->y > 0.0f || ((FieldFielder *)gCurrentFielder)->vy > 0.0f) {
         return 1;
     }
-    M2C_FIELD(gCurrentFielder, f32 *, 0x2C) = 0.0f;
-    M2C_FIELD(gCurrentFielder, f32 *, 0x20) = 0.0f;
+    ((FieldFielder *)gCurrentFielder)->vy = 0.0f;
+    ((FieldFielder *)gCurrentFielder)->y = 0.0f;
     return 0;
 }
 /* Brings down a fielder who had run up the wall; tells whether he is still in the air. */
@@ -1359,8 +1360,8 @@ void Fielder_SetStartFrames(void) {
 #pragma dont_inline on
 /* The fielder starts to run to the base he has to cover. */
 void Fielder_StartRunToBase(s32 arg0) {
-    M2C_FIELD(gCurrentFielder, u16 *, 0x30) = Fielder_GetStickDir(((Field36231C *)gField)->index);
-    M2C_FIELD(gCurrentFielder, u8 *, 0x34) = Math_GetEighth(M2C_FIELD(gCurrentFielder, u16 *, 0x32));
+    ((FieldFielder *)gCurrentFielder)->goal = Fielder_GetStickDir(((Field36231C *)gField)->index);
+    ((FieldFielder *)gCurrentFielder)->dir = Math_GetEighth(((FieldFielder *)gCurrentFielder)->way);
     if ((u16)(arg0 + 0x70) <= 0xE0) {
         Fielder_SetSpeedAhead(((Field36231C *)gField)->index);
     } else {
@@ -1609,8 +1610,8 @@ void Fielder_TurnToGoal(s32 arg0) {
     u16 step;
     u16 turn;
     s32 d;
-    d = Math_GetAngleDifference(M2C_FIELD(gCurrentFielder, u16 *, 0x30), M2C_FIELD(gCurrentFielder, u16 *, 0x32));
-    angle = M2C_FIELD(gCurrentFielder, u16 *, 0x32);
+    d = Math_GetAngleDifference(((FieldFielder *)gCurrentFielder)->goal, ((FieldFielder *)gCurrentFielder)->way);
+    angle = ((FieldFielder *)gCurrentFielder)->way;
     step = arg0;
     if ((s16)d < 0) {
         if (step > -(s16)d) {
@@ -1623,16 +1624,16 @@ void Fielder_TurnToGoal(s32 arg0) {
         }
         Math_AddToAngle(&angle, step);
     }
-    d = Math_GetAngleDifference(angle, M2C_FIELD(gCurrentFielder, u16 *, 0x32));
-    head = M2C_FIELD(gCurrentFielder, u16 *, 0x38);
+    d = Math_GetAngleDifference(angle, ((FieldFielder *)gCurrentFielder)->way);
+    head = ((FieldFielder *)gCurrentFielder)->head;
     if ((s16)d != 0) {
         if ((s16)d < 0) {
             turn = -d;
-            Math_AddToAngle(&M2C_FIELD(gCurrentFielder, u16 *, 0x36), turn);
+            Math_AddToAngle(&((FieldFielder *)gCurrentFielder)->look, turn);
             Math_AddToAngle(&head, turn);
         } else {
             turn = d;
-            Math_SubtractFromAngle(&M2C_FIELD(gCurrentFielder, u16 *, 0x36), turn);
+            Math_SubtractFromAngle(&((FieldFielder *)gCurrentFielder)->look, turn);
             Math_SubtractFromAngle(&head, turn);
         }
     }
@@ -1744,7 +1745,7 @@ void Fielder_FaceThrowTarget(void) {
 
 /* Changes the mark under the chosen fielder when he is on a base. */
 void Fielder_UpdateCursor(void) {
-    if (M2C_FIELD(gCurrentFielder, s8 *, 0x43) > 0) {
+    if (((FieldFielder *)gCurrentFielder)->base > 0) {
         Defense_SetCursorOnBase();
     } else {
         Defense_SetCursorFree();
@@ -1920,24 +1921,24 @@ extern void Math_SetVectorLength(f32, f32, f32, f32 *, f32 *);
 /* Slows down a fielder who slides on the ground after a jump. */
 void Fielder_SlideAfterJump(void) {
     f32 surface = 42.0f;
-    if (0.0f == M2C_FIELD(gCurrentFielder, f32 *, 0x20)) {
-        if (M2C_FIELD(gCurrentFielder, u16 *, 0xA4) == 0x14) {
-            Play_RaiseDust(M2C_FIELD(gCurrentFielder, f32 *, 0x18), M2C_FIELD(gCurrentFielder, f32 *, 0x1C));
-            Math_SetVectorLength(M2C_FIELD(gCurrentFielder, f32 *, 0x24), M2C_FIELD(gCurrentFielder, f32 *, 0x28),
+    if (0.0f == ((FieldFielder *)gCurrentFielder)->y) {
+        if (((FieldFielder *)gCurrentFielder)->wait == 0x14) {
+            Play_RaiseDust(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z);
+            Math_SetVectorLength(((FieldFielder *)gCurrentFielder)->vx, ((FieldFielder *)gCurrentFielder)->vz,
                         0.07f,
-                        &M2C_FIELD(gCurrentFielder, f32 *, 0x24), &M2C_FIELD(gCurrentFielder, f32 *, 0x28));
-        } else if (M2C_FIELD(gCurrentFielder, f32 *, 0x8C) == surface) {
-            M2C_FIELD(gCurrentFielder, f32 *, 0x24) *= 0.9f;
-            M2C_FIELD(gCurrentFielder, f32 *, 0x28) *= 0.9f;
-        } else if (50.0f == M2C_FIELD(gCurrentFielder, f32 *, 0x8C)) {
-            M2C_FIELD(gCurrentFielder, f32 *, 0x24) = 0.0f;
-            M2C_FIELD(gCurrentFielder, f32 *, 0x28) = 0.0f;
+                        &((FieldFielder *)gCurrentFielder)->vx, &((FieldFielder *)gCurrentFielder)->vz);
+        } else if (((FieldFielder *)gCurrentFielder)->motionFrame == surface) {
+            ((FieldFielder *)gCurrentFielder)->vx *= 0.9f;
+            ((FieldFielder *)gCurrentFielder)->vz *= 0.9f;
+        } else if (50.0f == ((FieldFielder *)gCurrentFielder)->motionFrame) {
+            ((FieldFielder *)gCurrentFielder)->vx = 0.0f;
+            ((FieldFielder *)gCurrentFielder)->vz = 0.0f;
         } else {
-            M2C_FIELD(gCurrentFielder, f32 *, 0x24) *= 0.965f;
-            M2C_FIELD(gCurrentFielder, f32 *, 0x28) *= 0.965f;
+            ((FieldFielder *)gCurrentFielder)->vx *= 0.965f;
+            ((FieldFielder *)gCurrentFielder)->vz *= 0.965f;
         }
-        if (M2C_FIELD(gCurrentFielder, u16 *, 0xA4) != 0) {
-            M2C_FIELD(gCurrentFielder, u16 *, 0xA4)--;
+        if (((FieldFielder *)gCurrentFielder)->wait != 0) {
+            ((FieldFielder *)gCurrentFielder)->wait--;
         }
     }
 }

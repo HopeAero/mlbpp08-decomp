@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
 #include "game/match/field/fielder.h"
@@ -27,7 +28,7 @@ extern u8 Math_GetEighth(u16);
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
-    return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
+    return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
 }
 extern u8 lbl_1_data_126AB8[24];
 extern void *gCurrentFielder;
@@ -388,7 +389,7 @@ static inline void tryStart353834(void *owner) {
     u8 *p;
     s32 r;
 
-    M2C_FIELD(gField, u8 *, 0xFD) = 0;
+    ((FieldPlay *)gField)->unkFD = 0;
     r = Ball_GetBaseDistanceLevel(1);
     if (((Fielder_352254 *)gCurrentFielder)->number > 6 ||
         (p = (u8 *)gField, M2C_FIELD(p, s8 *, 0x44) != 0) ||
@@ -399,9 +400,9 @@ static inline void tryStart353834(void *owner) {
         }
     } else {
         M2C_FIELD(p, u8 *, 0x44) = 1;
-        M2C_FIELD(gField, u8 *, 0x45) = ((Play_352254 *)gField)->now;
-        M2C_FIELD(gField, u8 *, 0xF4) = ((Fielder_352254 *)gCurrentFielder)->number;
-        M2C_FIELD(gField, u8 *, 0x46) = 0;
+        ((FieldPlay *)gField)->chargedBy = ((Play_352254 *)gField)->now;
+        ((FieldPlay *)gField)->chargedNumber = ((Fielder_352254 *)gCurrentFielder)->number;
+        ((FieldPlay *)gField)->chargedRunner = 0;
         if (owner != 0) {
             ((void (*)(void *))CommentaryTask_CallBobbledBall)(owner);
         }
@@ -894,7 +895,7 @@ void Fielder_ThrowAfterCatch(void) {
             ((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].step == 2) {
             Fielder_HoldBallStill();
             Fielder_ChangeState(5);
-        } else if (M2C_FIELD(gField, u8 *, 0x26) != 0x15) {
+        } else if (((FieldPlay *)gField)->throwKind26 != 0x15) {
             Fielder_PlayCatchEndMotion((u8)M2C_FIELD(gField, s8 *, 0x31FC));
         }
     }

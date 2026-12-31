@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
 #include "engine/sound/sound.h"
@@ -33,7 +34,7 @@ extern u8 Math_GetEighth(u16);
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
-    return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
+    return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
 }
 extern void *gCurrentFielder;
 extern s16 Math_WrapWholeDegrees(s16);
@@ -164,9 +165,9 @@ static inline void tryStart353834(void *owner) {
     u8 *p;
     s32 r;
 
-    M2C_FIELD(gField, u8 *, 0xFD) = 0;
+    ((FieldPlay *)gField)->unkFD = 0;
     r = Ball_GetBaseDistanceLevel(1);
-    if (M2C_FIELD(gCurrentFielder, u8 *, 0xE) > 6 ||
+    if (((FieldFielder *)gCurrentFielder)->number > 6 ||
         (p = (u8 *)gField, M2C_FIELD(p, s8 *, 0x44) != 0) ||
         M2C_FIELD(p, s32 *, 0x11C) == 0 ||
         M2C_FIELD(p, f32 *, 0x2274) > Defense_GetThrowRatioLimit((u8)r)) {
@@ -175,9 +176,9 @@ static inline void tryStart353834(void *owner) {
         }
     } else {
         M2C_FIELD(p, u8 *, 0x44) = 1;
-        M2C_FIELD(gField, u8 *, 0x45) = ((Field36231C *)gField)->index;
-        M2C_FIELD(gField, u8 *, 0xF4) = M2C_FIELD(gCurrentFielder, u8 *, 0xE);
-        M2C_FIELD(gField, u8 *, 0x46) = 0;
+        ((FieldPlay *)gField)->chargedBy = ((Field36231C *)gField)->index;
+        ((FieldPlay *)gField)->chargedNumber = ((FieldFielder *)gCurrentFielder)->number;
+        ((FieldPlay *)gField)->chargedRunner = 0;
         if (owner != 0) {
             ((void (*)(void *))CommentaryTask_CallBobbledBall)(owner);
         }
@@ -201,7 +202,7 @@ static inline WaitTable waitTable(const u8 *frames) {
 }
 
 static inline void setWait(WaitTable waits) {
-    M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
+    ((FieldFielder *)gCurrentFielder)->timer = waits.frames[((FieldFielder *)gCurrentFielder)->fielding];
 }
 
 #pragma dont_inline off
@@ -350,7 +351,7 @@ static inline u8 Pressed35F24C(void) {
 
 /* One frame of a fielder who stands with the ball. */
 void Fielder_UpdateHoldBall(void) {
-    gHoldBallFuncs[M2C_FIELD(gCurrentFielder, u8 *, 0xD)]();
+    gHoldBallFuncs[((FieldFielder *)gCurrentFielder)->step]();
 }
 
 #pragma auto_inline off
@@ -495,12 +496,12 @@ void Fielder_UpdateFakeThrow(void) {
 void Fielder_UpdateRunWithBall(void) {
     Fielder_FallWhileMoving();
     Fielder_UpdateCursor();
-    if ((M2C_FIELD(gCurrentFielder, u8 *, 0xD) == 4 && M2C_FIELD(gCurrentFielder, u16 *, 0xEE) > 4) || M2C_FIELD(gCurrentFielder, u8 *, 0xD) == 5) {
+    if ((((FieldFielder *)gCurrentFielder)->step == 4 && ((FieldFielder *)gCurrentFielder)->unkEE > 4) || ((FieldFielder *)gCurrentFielder)->step == 5) {
         Fielder_LookAhead();
     } else {
         Fielder_ChooseLook();
     }
-    gRunWithBallFuncs[M2C_FIELD(gCurrentFielder, u8 *, 0xD)]();
+    gRunWithBallFuncs[((FieldFielder *)gCurrentFielder)->step]();
 }
 
 #pragma dont_inline reset
@@ -585,13 +586,13 @@ void fn_1_35FAA4(void) {
 /* The first moments after a catch on the run, before the fielder can do anything else. */
 void Fielder_FinishRunningCatch(void) {
     ((void (*)(void))Fielder_QueueThrow)();
-    if (M2C_FIELD(gCurrentFielder, s8 *, 0x43) > 0) {
+    if (((FieldFielder *)gCurrentFielder)->base > 0) {
         Fielder_TouchBaseWithBall(M2C_FIELD(gCurrentFielder, u8 *, 0x43));
     }
-    if (M2C_FIELD(gCurrentFielder, u16 *, 0x9C) != 0) {
-        M2C_FIELD(gCurrentFielder, u16 *, 0x9C)--;
+    if (((FieldFielder *)gCurrentFielder)->throwWait != 0) {
+        ((FieldFielder *)gCurrentFielder)->throwWait--;
     }
-    if (M2C_FIELD(gCurrentFielder, u16 *, 0x9C) == 0 || M2C_FIELD(gCurrentFielder, u16 *, 0x9C) + 2 <= M2C_FIELD(gCurrentFielder, u16 *, 0x9E)) {
+    if (((FieldFielder *)gCurrentFielder)->throwWait == 0 || ((FieldFielder *)gCurrentFielder)->throwWait + 2 <= ((FieldFielder *)gCurrentFielder)->throwWaitTotal) {
         Fielder_SetStep(4);
     }
     Fielder_Move(((Field36231C *)gField)->index);
@@ -599,13 +600,13 @@ void Fielder_FinishRunningCatch(void) {
 
 /* Shortens a fielder's wait, faster for good fielders. */
 void Fielder_CountDownTimer(u8 arg0) {
-    const u8 *row = pace35FB38[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
-    int n = arg0 + row[M2C_FIELD(gField, u16 *, 2) & 7];
+    const u8 *row = pace35FB38[((FieldFielder *)gCurrentFielder)->fielding];
+    int n = arg0 + row[((FieldPlay *)gField)->time & 7];
     while ((u8)n != 0) {
-        if (M2C_FIELD(gCurrentFielder, u16 *, 0x48) == 0) {
+        if (((FieldFielder *)gCurrentFielder)->timer == 0) {
             return;
         }
-        M2C_FIELD(gCurrentFielder, u16 *, 0x48)--;
+        ((FieldFielder *)gCurrentFielder)->timer--;
         n--;
     }
 }
@@ -1239,10 +1240,10 @@ void Fielder_WaitAfterWall(void) {
 
 /* The fielder waits until he has stopped and then throws. */
 void Fielder_ThrowAfterStop(void) {
-    if (M2C_FIELD(gCurrentFielder, u16 *, 0x48)-- == 0) {
-        M2C_FIELD(gField, u8 *, 0x3205) = M2C_FIELD(gField, u8 *, 0x25);
+    if (((FieldFielder *)gCurrentFielder)->timer-- == 0) {
+        M2C_FIELD(gField, u8 *, 0x3205) = ((FieldPlay *)gField)->askedBase;
         ((void (*)(void))Fielder_StartThrow)();
-        M2C_FIELD(gField, u8 *, 0x24) = M2C_FIELD(gField, u8 *, 0x25);
+        ((FieldPlay *)gField)->thrownTo = ((FieldPlay *)gField)->askedBase;
         M2C_FIELD(gField, u8 *, 0x2A8) = 1;
     }
 }
@@ -1347,10 +1348,10 @@ s32 Fielder_IsThrowOrdered(void) {
     }
     v = M2C_FIELD(gMatch, u32 *, 0xA8) & 0x7E;
     if (v != 0) {
-        M2C_FIELD(gCurrentFielder, u32 *, 0x14C) |= v;
+        ((FieldFielder *)gCurrentFielder)->buttons |= v;
         M2C_FIELD(gMatch, u32 *, 0xA8) = 0;
     }
-    if (M2C_FIELD(gCurrentFielder, u32 *, 0x14C) & 0x7E) {
+    if (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) {
         return 1;
     }
     return 0;
@@ -1638,7 +1639,7 @@ void Fielder_ChooseThrowMotion(void) {
 /* How far the ball is from a base, in six steps. */
 s32 Ball_GetBaseDistanceLevel(u8 arg0) {
     s32 i;
-    f32 v = M2C_FIELD((u8 *)gField + arg0 * 4, f32 *, 0x19C);
+    f32 v = ((FieldPlay *)gField)->toBase[arg0];
     for (i = 0; i < 5; i++) {
         if (v < throwLength362A78[i]) {
             break;
@@ -1742,10 +1743,10 @@ u8 Fielder_GetOrderedBase(void) {
     if (flag != 0) return flag;
     c = M2C_FIELD(gField, u8 *, 0x3207);
     if ((s8)c >= 0) {
-        M2C_FIELD(gField, s8 *, 0x3207) = -1;
+        ((FieldPlay *)gField)->throwTo = -1;
         return c;
     }
-    b = M2C_FIELD(gCurrentFielder, u32 *, 0x14C);
+    b = ((FieldFielder *)gCurrentFielder)->buttons;
     if (b & 2) return 0;
     if (b & 0x20) return 4;
     if (b & 0x10) return 3;
@@ -1758,8 +1759,8 @@ u8 Fielder_GetOrderedBase(void) {
 /* Gets ready again the dust of the steps of a throw. */
 void Fielder_ResetThrowStepDust(s32 arg0) {
     s32 idx;
-    M2C_FIELD(gField, u8 *, 0x1FE) = M2C_FIELD(gField, u8 *, 0x31FE);
-    M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x394) = M2C_FIELD((u8 *)gField + arg0 * 0x150, u16 *, 0x2E2);
+    M2C_FIELD(gField, u8 *, 0x1FE) = ((FieldPlay *)gField)->bounces;
+    M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x394) = ((FieldPlay *)gField)->fielder[arg0].way;
     M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x393) = 0;
     idx = M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x3E6);
     if (idx > 0x24) idx = 0;
