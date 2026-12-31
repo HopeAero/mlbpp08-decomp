@@ -2588,6 +2588,25 @@ void QuickPlay_HitWithoutHelp(void) {
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 #pragma legacy_struct_alignment reset
+
+/* Quick play: the ball is put in play with one point of help. */
+void QuickPlay_HitWithOnePoint(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(1); }
+
+/* Quick play: the ball is put in play with two points of help. */
+void QuickPlay_HitWithTwoPoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(2); }
+
+/* Quick play: the ball is put in play with three points of help. */
+void QuickPlay_HitWithThreePoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(3); }
+
+/* Quick play: the ball is put in play with four points of help. */
+void QuickPlay_HitWithFourPoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(4); }
+
+/* Quick play: the ball is put in play with five points of help. */
+void QuickPlay_HitWithFivePoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(5); }
+
+/* Quick play: the ball is put in play with six points of help. */
+void QuickPlay_HitWithSixPoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(6); }
+
 /* quick play: the runner of first base tries to steal second */
 void QuickPlay_TrySteal(void) {
     if (quickMatch->runner1 != 0 && (u8)QuickPlay_DecideSteal() != 0 && quickPlay->runner[0] != 0 && quickPlay->runner[1] == 0) {
@@ -2688,24 +2707,6 @@ void QuickPlay_TrySteal(void) {
         }
     }
 }
-
-/* Quick play: the ball is put in play with one point of help. */
-void QuickPlay_HitWithOnePoint(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(1); }
-
-/* Quick play: the ball is put in play with two points of help. */
-void QuickPlay_HitWithTwoPoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(2); }
-
-/* Quick play: the ball is put in play with three points of help. */
-void QuickPlay_HitWithThreePoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(3); }
-
-/* Quick play: the ball is put in play with four points of help. */
-void QuickPlay_HitWithFourPoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(4); }
-
-/* Quick play: the ball is put in play with five points of help. */
-void QuickPlay_HitWithFivePoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(5); }
-
-/* Quick play: the ball is put in play with six points of help. */
-void QuickPlay_HitWithSixPoints(void) { extern void QuickPlay_ResolveBallInPlay(s32); QuickPlay_ResolveBallInPlay(6); }
 
 extern void QuickPlay_ClearView(void);
 #pragma legacy_struct_alignment on

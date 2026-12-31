@@ -173,6 +173,24 @@ void *LifeProfileMenu_Destroy(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+
+#pragma cplusplus reset
+
+/* Notes whether the profile was opened from the home menu or from a finished career. */
+void LifeProfileMenu_Init(u8 *arg0) {
+    s32 mode;
+    SeasonScreen_Init(arg0);
+    mode = Scene_GetPrevious(Scene_GetManager());
+    ((LifeProfileMenu *)arg0)->unk2BAB = 0;
+    ((LifeProfileMenu *)arg0)->unk2BAC = 0;
+    if (mode == 0x14F) {
+        ((LifeProfileMenu *)arg0)->unk2BAB = 1;
+    } else if (mode == 0x186) {
+        ((LifeProfileMenu *)arg0)->unk2BAC = 1;
+    }
+}
+
+#pragma cplusplus on
 /* Frees everything the screen with the player's profile built. */
 extern "C" void LifeProfileMenu_Release(u8 *arg0) {
     u8 i;
@@ -198,20 +216,6 @@ extern "C" void LifeProfileMenu_Release(u8 *arg0) {
     fn_1_E4D1C(arg0);
 }
 #pragma cplusplus reset
-
-/* Notes whether the profile was opened from the home menu or from a finished career. */
-void LifeProfileMenu_Init(u8 *arg0) {
-    s32 mode;
-    SeasonScreen_Init(arg0);
-    mode = Scene_GetPrevious(Scene_GetManager());
-    ((LifeProfileMenu *)arg0)->unk2BAB = 0;
-    ((LifeProfileMenu *)arg0)->unk2BAC = 0;
-    if (mode == 0x14F) {
-        ((LifeProfileMenu *)arg0)->unk2BAB = 1;
-    } else if (mode == 0x186) {
-        ((LifeProfileMenu *)arg0)->unk2BAC = 1;
-    }
-}
 
 void SeasonScreen_Build(void *);
 #pragma cplusplus on

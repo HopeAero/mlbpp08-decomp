@@ -75,7 +75,6 @@ static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i];
 
 /* The switch in LifeTalkScreen_ShowSpeaker supplies the 33 case addresses when recovered. */
 
-
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, int);
@@ -104,7 +103,6 @@ s32 Screen_GetLayer(void *, s32);
 
 /* A screen position packed as x in the high half and y in the low half. */
 
-
 #pragma c99 on
 #pragma use_lmw_stmw on
 
@@ -122,7 +120,6 @@ extern "C" {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -552,6 +549,17 @@ extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 typedef struct { u8 pad0[0x2D80]; V41E3C8 line[6]; V41E3C8 digit[6][4]; } Places41E3C8;
+
+#pragma opt_common_subs reset
+#pragma ppc_iro_level reset
+#pragma cplusplus reset
+
+/* Copies a date kept in a few bits. */
+void PackedDate_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
+
+#pragma cplusplus on
+#pragma opt_common_subs off
+#pragma ppc_iro_level 1
 /* reads the places of the pictures of the screen and works out the rows that are not in the file */
 extern "C" void LifeFamilyMenu_CalcPlaces(u8 *self)
 {
@@ -649,12 +657,9 @@ extern "C" void LifeFamilyMenu_CalcPlaces(u8 *self)
         }
     }
 }
-#pragma opt_common_subs reset
 #pragma ppc_iro_level reset
+#pragma opt_common_subs reset
 #pragma cplusplus reset
-
-/* Copies a date kept in a few bits. */
-void PackedDate_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 #pragma scheduling on
 /* Prepares the four choices: the wife's row, the faces, the children's rows and the digits of a date. */

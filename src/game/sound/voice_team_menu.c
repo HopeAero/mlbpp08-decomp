@@ -972,16 +972,20 @@ struct Look2753C4 {
         b9E, b9F, bA0, bA1, bA2, bA3, bA4, bA5, bA6, bA7,
         bA8, bA9, bAA, bAB, bAC, bAD, bAE;
 };
-extern "C" void PackedPlayer_Copy(Look2753C4 *dst, const Look2753C4 *src) {
-    dst->id = src->id;
-    *dst = *src;
-}
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 void* League_GetManagedTeam(void);
 extern void* gLeagueManagedTeam[];
 void* League_GetManagedTeam(void) { return gLeagueManagedTeam[0]; }
+
+#pragma cplusplus on
+extern "C" void PackedPlayer_Copy(Look2753C4 *dst, const Look2753C4 *src) {
+    dst->id = src->id;
+    *dst = *src;
+}
+#pragma cplusplus reset
 
 void VoiceTeamMenu_DiscardVoices(void *arg0) {
 }

@@ -1344,6 +1344,9 @@ void DreamDraftMenu_UpdateOptions(u8 *self) {
 u8 DreamDraftTeam_GetPitcherCount(void* arg0) {
     return *(u8*)((u8*)arg0 + 0x54);
 }
+
+u8 DreamDraftTeam_GetFielderCount(void *arg0) { return *((u8 *)arg0 + 0x55); }
+
 typedef struct { u8 pad[0x402C]; void *a[4]; } S667A08;
 s32 DreamDraftMenu_CanPickPlayer(u8 *p);
 void DreamDraftMenu_SetStep(void *arg0, s32 arg1);
@@ -1456,8 +1459,6 @@ s32 DreamDraftMenu_CanPickPlayer(u8 *p) {
     }
     return ok;
 }
-
-u8 DreamDraftTeam_GetFielderCount(void *arg0) { return *((u8 *)arg0 + 0x55); }
 
 extern void DreamDraftMenu_AssignPlayers(u8 *self);
 /* Waits for a notice to close; when the draft is over hands out the players and leaves. */
@@ -2214,6 +2215,19 @@ void *const  lbl_1_rodata_40890[36] = {
     (void *)DreamDraftMenu_WaitExitAnswer, 0, (void *)0xffffffff, (void *)DreamDraftMenu_WaitContinueAnswer
 };
 
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
+#pragma legacy_struct_alignment reset
+#pragma cplusplus reset
+
+void* DreamDraftMenu_GetUserPicks(void);
+/* Gives what the user's team has picked in the Dream Draft. */
+void* DreamDraftMenu_GetUserPicks(void) { return draftTeams666FDC; }
+
+#pragma cplusplus on
+#pragma legacy_struct_alignment on
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 /* Creates everything seen in the Dream Draft: options, team bars, list, numbers, windows and card. */
 extern "C" void DreamDraftMenu_BuildParts(void *self_) {
     S669520 *self = (S669520 *)self_;
@@ -2360,10 +2374,6 @@ extern "C" void DreamDraftMenu_BuildParts(void *self_) {
 #pragma opt_common_subs reset
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
-
-void* DreamDraftMenu_GetUserPicks(void);
-/* Gives what the user's team has picked in the Dream Draft. */
-void* DreamDraftMenu_GetUserPicks(void) { return draftTeams666FDC; }
 
 /* Creates the last screen before a new season starts: start, created player, Dream Draft and options. */
 void *SeasonReadyMenu_New(void *arg0) {

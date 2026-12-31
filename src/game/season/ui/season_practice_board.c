@@ -1070,7 +1070,7 @@ extern "C" void *SeasonPracticeEntryList_MoveNext(void *arg0) {
 void SeasonPracticeEntryList_InitPlace(int* arg0, int arg1);
 #pragma dont_inline on
 void SeasonPracticeEntryList_GetEnd(void *arg0, void *arg1) { SeasonPracticeEntryList_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
-void SeasonPracticeEntryList_GetFirst(void *arg0, void *arg1) { SeasonPracticeEntryList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+
 #pragma dont_inline reset
 void SeasonPracticeEntryList_InitPlace(int* arg0, int arg1) { *arg0 = arg1; }
 
@@ -1081,6 +1081,11 @@ extern "C" void *SeasonPracticeEntryList_MovePrev(void *arg0) {
     *(void **)arg0 = (*(Obj6A6208 **)arg0)->vf0C();
     return arg0;
 }
+
+#pragma cplusplus reset
+void SeasonPracticeEntryList_GetFirst(void *arg0, void *arg1) { SeasonPracticeEntryList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+#pragma cplusplus on
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -487,16 +487,20 @@ s32 *SeasonPictureList_GetPictureAtPosition(void *arg0) {
 }
 
 void SeasonPictureList_GetEndPosition(void *arg0, void *arg1);
-/* Marks the end of the Season screen’s picture list. */
-void SeasonPictureList_GetEndPosition(void *arg0, void *arg1) {
-    SeasonPictureList_SetPosition(arg0, SeasonPictureList_GetSize(arg1), (s32)arg1);
-}
+
 #pragma dont_inline reset
 
 /* Moves to the next registered picture. */
 void SeasonPictureList_AdvancePosition(s32 *arg0) {
     *arg0 += 1;
 }
+
+#pragma dont_inline on
+/* Marks the end of the Season screen’s picture list. */
+void SeasonPictureList_GetEndPosition(void *arg0, void *arg1) {
+    SeasonPictureList_SetPosition(arg0, SeasonPictureList_GetSize(arg1), (s32)arg1);
+}
+#pragma dont_inline reset
 
 int SeasonPictureList_GetSize(int *arg0) {
     return SeasonScreenSlotStorage_GetCount(arg0);

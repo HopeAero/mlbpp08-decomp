@@ -296,7 +296,8 @@ public:
     virtual void vf08(); virtual void vf0C();
     virtual void unk10(s32);
 };
-
+#pragma cplusplus reset
+#pragma cplusplus on
 struct Unk2593B8Page {
     u8 pad0[0x2B8];
     s32 unk2B8;
@@ -304,7 +305,8 @@ struct Unk2593B8Page {
     s32 unk2C0;
     u8 pad2C4[0x330 - 0x2C4];
 };
-
+#pragma cplusplus reset
+#pragma cplusplus on
 class Unk2593B8 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -339,6 +341,37 @@ public:
     s32 unk3FB4;
     s32 unk3FB8;
 };
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Finishes building the pitchers overview screen, adds help prompts, and fills both teams' pitcher lists. */
+extern "C" void MatchPitchersMenu_Build(Unk2593B8 *arg0) {
+    LineupMenu_Build(arg0);
+    Screen_AddHelpItem(arg0, 1);
+    Screen_AddHelpItem(arg0, 0);
+    Screen_AddHelpItem(arg0, 4);
+    Screen_AddHelpItem(arg0, 3);
+    arg0->vfE4();
+    arg0->vfEC();
+    Screen_SetState(arg0, 5);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 SuccessMatch_GetOccasion(void);
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Refreshes the pitchers overview screen cursors and plays Success music if applicable. */
+extern "C" void MatchPitchersMenu_Refresh(Unk2593B8 *arg0) {
+    MenuScreen_Refresh(arg0);
+    arg0->unkF0();
+    if (Match_GetGameMode() == 4 && SuccessMatch_GetOccasion() != 3) {
+        Sound_PlayMusic(Engine_GetSound(), 0x3C3B, 0);
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
 extern "C" void MatchPitchersMenu_UpdateTopButtons(Unk2593B8 *);
 #pragma cplusplus reset
 
@@ -453,6 +486,86 @@ extern "C" void MatchPitchersMenu_UpdateTopButtons(Unk2593B8 *arg0) {
     }
 }
 
+extern "C" u8 MatchPitchersMenu_GetFocusedRow(void *);
+extern "C" s32 Input_IsDataPressed(void *);
+extern "C" void MatchPitchersMenu_MoveUp(Unk2593B8 *);
+extern "C" void MatchPitchersMenu_MoveDown(Unk2593B8 *);
+extern "C" void MatchPitchersMenu_PressCancel(Unk2593B8 *);
+extern "C" void MatchPitchersMenu_MoveLeft(Unk2593B8 *);
+extern "C" void MatchPitchersMenu_MoveRight(Unk2593B8 *);
+/* Handles directional, cancel, and player-sheet inputs while browsing both teams' pitchers. */
+extern "C" void MatchPitchersMenu_UpdateLists(void *arg) {
+    void *p;
+    Unk2593B8 *arg0 = (Unk2593B8 *)arg;
+    arg0->vfDC();
+    p = Input_GetSidePort();
+    if (Input_IsCancelPressed(p)) {
+        MatchPitchersMenu_PressCancel(arg0);
+    } else if (Input_IsLeftPressed(p)) {
+        MatchPitchersMenu_MoveLeft(arg0);
+    } else if (Input_IsRightPressed(p)) {
+        MatchPitchersMenu_MoveRight(arg0);
+    } else if (Input_IsUpPressed(p)) {
+        MatchPitchersMenu_MoveUp(arg0);
+    } else if (Input_IsDownPressed(p)) {
+        MatchPitchersMenu_MoveDown(arg0);
+    } else if (Input_IsDataPressed(p)) {
+        s32 c = (u8)MatchPitchersMenu_GetFocusedRow(arg0);
+        if (c != 0xFF) {
+            arg0->vf64();
+        } else {
+            Sound_PlayEffect(Engine_GetSound(), 0x1003);
+        }
+    }
+}
+
+#pragma dont_inline on
+/* Moves the cursor up across relievers, warm-up pitchers, and starter in the active team column. */
+extern "C" void MatchPitchersMenu_MoveUp(Unk2593B8 *arg0) {
+    struct Flags { u32 a : 25; u32 b : 1; u32 c : 6; };
+    extern s32 MatchPitchersSide_CanScrollUp(void *);
+    extern void MatchPitchersMenu_ScrollUp(u8 *);
+    extern void *Match_GetRules(void);
+    Unk2593B8Page *page = &arg0->unk3950[MatchPitchersMenu_GetActiveSide(arg0)];
+    if (page->unk2C0 == 0) {
+        arg0->unk35B4 = 0;
+        if (MatchPitchersMenu_GetActiveSide(arg0) == 0) {
+            ListCursor_SetIndex(arg0->unk3548, 0);
+        } else if (!((struct Flags *)Match_GetRules())->b) {
+            ListCursor_SetIndex(arg0->unk3548, 3);
+        } else {
+            ListCursor_SetIndex(arg0->unk3548, 4);
+        }
+        arg0->unkF0();
+        Sound_PlayEffect(Engine_GetSound(), 0x1000);
+    } else if (page->unk2C0 == 1) {
+        if (arg0->unk3FB8 == 0) {
+            page->unk2C0 = 0;
+        } else {
+            arg0->unk3FB8 = 0;
+        }
+        arg0->unkF0();
+        Sound_PlayEffect(Engine_GetSound(), 0x1000);
+    } else if (page->unk2C0 == 2) {
+        if (MatchPitchersSide_CanScrollUp(page) != 0 && arg0->unk35BC == 1) {
+            MatchPitchersMenu_ScrollUp((u8 *)arg0);
+            Sound_PlayEffect(Engine_GetSound(), 0x1000);
+            return;
+        }
+        if (arg0->unk35BC > 0) {
+            arg0->unk35BC--;
+        } else if (arg0->unk3FB0 != 0) {
+            arg0->unk3FB8 = 1;
+            page->unk2C0 = 1;
+        } else {
+            page->unk2C0 = 0;
+        }
+        arg0->unkF0();
+        Sound_PlayEffect(Engine_GetSound(), 0x1000);
+    }
+}
+#pragma dont_inline reset
+
 #pragma cplusplus reset
 
 /* Checks whether a team's pitcher list on the pitchers overview screen is scrolled down. */
@@ -545,110 +658,14 @@ extern "C" void *Match_GetRowPitchingRecord(void *, u8);
 struct Panel_25ACA0;
 struct Pitcher_25ACA0;
 extern "C" void PitcherStatsPanel_Fill(struct Panel_25ACA0 *, const struct Pitcher_25ACA0 *);
-extern "C" u8 MatchPitchersMenu_GetFocusedRow(void *);
+
 extern "C" s32 MatchPitchersMenu_CanLeave(void);
-extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" s32 Input_IsDataPressed(void *);
-extern "C" void MatchPitchersMenu_MoveUp(Unk2593B8 *);
-extern "C" void MatchPitchersMenu_MoveDown(Unk2593B8 *);
-extern "C" void MatchPitchersMenu_PressCancel(Unk2593B8 *);
-extern "C" void MatchPitchersMenu_MoveLeft(Unk2593B8 *);
-extern "C" void MatchPitchersMenu_MoveRight(Unk2593B8 *);
-/* Handles directional, cancel, and player-sheet inputs while browsing both teams' pitchers. */
-extern "C" void MatchPitchersMenu_UpdateLists(void *arg) {
-    void *p;
-    Unk2593B8 *arg0 = (Unk2593B8 *)arg;
-    arg0->vfDC();
-    p = Input_GetSidePort();
-    if (Input_IsCancelPressed(p)) {
-        MatchPitchersMenu_PressCancel(arg0);
-    } else if (Input_IsLeftPressed(p)) {
-        MatchPitchersMenu_MoveLeft(arg0);
-    } else if (Input_IsRightPressed(p)) {
-        MatchPitchersMenu_MoveRight(arg0);
-    } else if (Input_IsUpPressed(p)) {
-        MatchPitchersMenu_MoveUp(arg0);
-    } else if (Input_IsDownPressed(p)) {
-        MatchPitchersMenu_MoveDown(arg0);
-    } else if (Input_IsDataPressed(p)) {
-        s32 c = (u8)MatchPitchersMenu_GetFocusedRow(arg0);
-        if (c != 0xFF) {
-            arg0->vf64();
-        } else {
-            Sound_PlayEffect(Engine_GetSound(), 0x1003);
-        }
-    }
-}
 
 #pragma dont_inline on
 #pragma cplusplus on
-/* Moves the cursor up across relievers, warm-up pitchers, and starter in the active team column. */
-extern "C" void MatchPitchersMenu_MoveUp(Unk2593B8 *arg0) {
-    struct Flags { u32 a : 25; u32 b : 1; u32 c : 6; };
-    extern s32 MatchPitchersSide_CanScrollUp(void *);
-    extern void MatchPitchersMenu_ScrollUp(u8 *);
-    extern void *Match_GetRules(void);
-    Unk2593B8Page *page = &arg0->unk3950[MatchPitchersMenu_GetActiveSide(arg0)];
-    if (page->unk2C0 == 0) {
-        arg0->unk35B4 = 0;
-        if (MatchPitchersMenu_GetActiveSide(arg0) == 0) {
-            ListCursor_SetIndex(arg0->unk3548, 0);
-        } else if (!((struct Flags *)Match_GetRules())->b) {
-            ListCursor_SetIndex(arg0->unk3548, 3);
-        } else {
-            ListCursor_SetIndex(arg0->unk3548, 4);
-        }
-        arg0->unkF0();
-        Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (page->unk2C0 == 1) {
-        if (arg0->unk3FB8 == 0) {
-            page->unk2C0 = 0;
-        } else {
-            arg0->unk3FB8 = 0;
-        }
-        arg0->unkF0();
-        Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (page->unk2C0 == 2) {
-        if (MatchPitchersSide_CanScrollUp(page) != 0 && arg0->unk35BC == 1) {
-            MatchPitchersMenu_ScrollUp((u8 *)arg0);
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            return;
-        }
-        if (arg0->unk35BC > 0) {
-            arg0->unk35BC--;
-        } else if (arg0->unk3FB0 != 0) {
-            arg0->unk3FB8 = 1;
-            page->unk2C0 = 1;
-        } else {
-            page->unk2C0 = 0;
-        }
-        arg0->unkF0();
-        Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    }
-}
+
 #pragma cplusplus reset
 #pragma dont_inline reset
-
-/* Finishes building the pitchers overview screen, adds help prompts, and fills both teams' pitcher lists. */
-extern "C" void MatchPitchersMenu_Build(Unk2593B8 *arg0) {
-    LineupMenu_Build(arg0);
-    Screen_AddHelpItem(arg0, 1);
-    Screen_AddHelpItem(arg0, 0);
-    Screen_AddHelpItem(arg0, 4);
-    Screen_AddHelpItem(arg0, 3);
-    arg0->vfE4();
-    arg0->vfEC();
-    Screen_SetState(arg0, 5);
-}
-
-/* Refreshes the pitchers overview screen cursors and plays Success music if applicable. */
-extern "C" void MatchPitchersMenu_Refresh(Unk2593B8 *arg0) {
-    MenuScreen_Refresh(arg0);
-    arg0->unkF0();
-    if (Match_GetGameMode() == 4 && SuccessMatch_GetOccasion() != 3) {
-        Sound_PlayMusic(Engine_GetSound(), 0x3C3B, 0);
-    }
-}
 
 extern "C" void MatchPitchersMenu_ClampCursor(void *);
 /* Moves cursor focus from the away team's pitcher column to the home team's pitcher column. */

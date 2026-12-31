@@ -1405,6 +1405,17 @@ extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
 }
 extern "C" void Math_SetPoint(f32 *arg0, f32 arg1, f32 arg2);
 extern "C" void Screen_SetNodePos(void *arg0, f32 arg1, f32 arg2);
+
+#pragma cplusplus reset
+
+#pragma inline_depth(smart)
+#undef P
+#undef I
+
+void fn_1_4F524(void *arg0) {}
+
+#pragma cplusplus on
+#pragma inline_depth inline_depth(8)
 /* Creates the panels, the bar of teams, the windows and the cards of a player picking screen. */
 extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -1469,13 +1480,8 @@ extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 0), v30[0], v30[1]);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 1), v20[0], v20[1]);
 }
+#pragma inline_depth reset
 #pragma cplusplus reset
-
-#pragma inline_depth(smart)
-#undef P
-#undef I
-
-void fn_1_4F524(void *arg0) {}
 
 /* Makes a point with two numbers. */
 void Math_SetPoint(f32 *arg0, f32 arg1, f32 arg2) {

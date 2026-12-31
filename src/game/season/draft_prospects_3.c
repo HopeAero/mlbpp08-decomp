@@ -1020,6 +1020,16 @@ s32 ScriptCmd_IsAcceptPressed(void) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" s32 ScriptCmd_IsCallOver(u8 *arg0) {
+    if ((*(Cls5E4600 **)(arg0 + 0x64))->vf15C() == 0) {
+        return 0;
+    }
+    (*(Cls5E4600 **)(arg0 + 0x64))->vf158();
+    return 1;
+}
+#pragma cplusplus reset
+
 int fn_1_5E4664(void) { return 1; }
 
 void fn_1_5E466C(void) {
@@ -1058,13 +1068,7 @@ extern "C" s32 ScriptCmd_WaitInsert(u8 *arg0) {
 s32 fn_1_5E47A4(void) { return 0; }
 
 #pragma cplusplus on
-extern "C" s32 ScriptCmd_IsCallOver(u8 *arg0) {
-    if ((*(Cls5E4600 **)(arg0 + 0x64))->vf15C() == 0) {
-        return 0;
-    }
-    (*(Cls5E4600 **)(arg0 + 0x64))->vf158();
-    return 1;
-}
+
 #pragma cplusplus reset
 
 s32 fn_1_5E47AC(void) { return 0; }
@@ -1217,6 +1221,51 @@ void ScriptCmd_PlayMusic(void *arg0) {
     tbl[2] = *src;
     Sound_PlayMusic(Engine_GetSound(), tbl[idx], 0);
 }
+
+#pragma cplusplus on
+extern "C" void fn_1_5E4C78(u8 *arg0) {
+    s32 idx = Script_GetArg(arg0, 1);
+    (*(VObj5E4C78 **)(arg0 + 0x64))->vf100(idx);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void ScriptCmd_LoadPlace(u8 *arg0) {
+    s32 r = (*(Cls5E4CC0 **)(arg0 + 0x64))->vf170(Script_GetArg(arg0, 1));
+    SpeechFiles_Request(*(void **)(arg0 + 0x68), (u32 *)r);
+    Script_SetWaiting(arg0, 1);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void ScriptCmd_ShowSpeaker(u8 *arg0) {
+    s32 a = Script_GetArg(arg0, 2);
+    s32 b = Script_GetArg(arg0, 1);
+    (*(Cls5E54C4 **)(arg0 + 0x64))->vfF0(b, a);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_1_5E4D84(u8 *arg0) {
+    (*(Cls5E54C4 **)(arg0 + 0x64))->vf138(Script_GetArg(arg0, 1));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_1_5E4DCC(u8 *arg0) {
+    s32 a = Script_GetArg(arg0, 2);
+    s32 b = Script_GetArg(arg0, 1);
+    (*(Cls5E54C4 **)(arg0 + 0x64))->vfF4(b, a);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void ScriptCmd_SetSpeaker(u8 *arg0) {
+    s32 a = Script_GetArg(arg0, 2);
+    s32 b = Script_GetArg(arg0, 1);
+    (*(Cls5E54C4 **)(arg0 + 0x64))->vfF8(b, a);
+}
+#pragma cplusplus reset
 
 void fn_1_5E4E94(void) {
 }
@@ -1622,38 +1671,6 @@ void SpeechWindow_SetScreen(u8 *arg0, s32 arg1) { *(s32 *)(arg0 + 0x64) = arg1; 
 void ScriptChoiceList_At(void *arg0) { CardEntryList_FindEntry(arg0); }
 
 #pragma cplusplus on
-extern "C" void fn_1_5E4C78(u8 *arg0) {
-    s32 idx = Script_GetArg(arg0, 1);
-    (*(VObj5E4C78 **)(arg0 + 0x64))->vf100(idx);
-}
-
-extern "C" void ScriptCmd_LoadPlace(u8 *arg0) {
-    s32 r = (*(Cls5E4CC0 **)(arg0 + 0x64))->vf170(Script_GetArg(arg0, 1));
-    SpeechFiles_Request(*(void **)(arg0 + 0x68), (u32 *)r);
-    Script_SetWaiting(arg0, 1);
-}
-
-extern "C" void ScriptCmd_ShowSpeaker(u8 *arg0) {
-    s32 a = Script_GetArg(arg0, 2);
-    s32 b = Script_GetArg(arg0, 1);
-    (*(Cls5E54C4 **)(arg0 + 0x64))->vfF0(b, a);
-}
-
-extern "C" void fn_1_5E4D84(u8 *arg0) {
-    (*(Cls5E54C4 **)(arg0 + 0x64))->vf138(Script_GetArg(arg0, 1));
-}
-
-extern "C" void fn_1_5E4DCC(u8 *arg0) {
-    s32 a = Script_GetArg(arg0, 2);
-    s32 b = Script_GetArg(arg0, 1);
-    (*(Cls5E54C4 **)(arg0 + 0x64))->vfF4(b, a);
-}
-
-extern "C" void ScriptCmd_SetSpeaker(u8 *arg0) {
-    s32 a = Script_GetArg(arg0, 2);
-    s32 b = Script_GetArg(arg0, 1);
-    (*(Cls5E54C4 **)(arg0 + 0x64))->vfF8(b, a);
-}
 
 #pragma cplusplus reset
 const Tbl5E57A0 lbl_1_rodata_3D8B8 = { { 264, 304 } };

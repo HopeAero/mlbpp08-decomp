@@ -511,16 +511,6 @@ extern "C" void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_44CE0[2] = { 0.0f, 1.0f };
 const u8 lbl_1_rodata_44CE8[4] = { 0, 1, 0, 1 };
 
-extern "C" void ShopCardList_StartScroll(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    f32 v = -Pane_GetY(p + 0x4DB0) - (f32)(*(s16 *)(p + 0x4E9A) * *(s16 *)(p + 0x4FE6));
-    if (v != lbl_1_rodata_44CE0[0]) {
-        ((D9324Obj *)(p + 0x4FF0))->vf28();
-        ((D9324Obj *)(p + 0x4FF0))->vf10(8, lbl_1_rodata_44CE0[0], v);
-        ((D9324Obj *)(p + 0x4FF0))->vf18(p + 0x4DB0);
-        *(u8 *)(p + 0xDC) = 1;
-    }
-}
 #pragma cplusplus reset
 typedef struct {
     s32 key;
@@ -547,6 +537,19 @@ void ShopCardList_ScrollUp(void *arg0) {
     }
     ShopCardList_StartScroll(arg0);
 }
+
+#pragma cplusplus on
+extern "C" void ShopCardList_StartScroll(void *arg0) {
+    u8 *p = (u8 *)arg0;
+    f32 v = -Pane_GetY(p + 0x4DB0) - (f32)(*(s16 *)(p + 0x4E9A) * *(s16 *)(p + 0x4FE6));
+    if (v != lbl_1_rodata_44CE0[0]) {
+        ((D9324Obj *)(p + 0x4FF0))->vf28();
+        ((D9324Obj *)(p + 0x4FF0))->vf10(8, lbl_1_rodata_44CE0[0], v);
+        ((D9324Obj *)(p + 0x4FF0))->vf18(p + 0x4DB0);
+        *(u8 *)(p + 0xDC) = 1;
+    }
+}
+#pragma cplusplus reset
 
 s32 ShopCardList_IsScrolling(void *arg0) {
     return ((ShopCardList *)arg0)->unkDC;
@@ -626,7 +629,6 @@ extern "C" void *ShopItemRow_New(s32 arg0) {
     return obj;
 }
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -653,7 +655,6 @@ static inline void A6D9AD8(void *p, s32 a) { ((V6D9AD8 *)p)->v10(a); }
 
 #pragma cplusplus on
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 

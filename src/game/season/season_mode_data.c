@@ -2182,20 +2182,8 @@ void SeasonRosterWork_End(void) {
 
 extern void *lbl_1_data_156A48[];
 extern void **Calendar_Create(void *);
-/* Prepares the Season calendar with its date tables. */
-Unk8003E330* SeasonCalendar_Create(Unk8003E330* arg0) {
-    Calendar_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_156A48); return arg0;
-}
 
 extern s32 Calendar_Destroy(void *, s32);
-/* Cleans up the Season calendar. */
-s32 SeasonCalendar_Destroy(s32 arg0, int arg1) {
-    if (arg0 != 0) {
-        Calendar_Destroy((void *)arg0, 0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
-    }
-    return arg0;
-}
 
 /* Retrieves the rule for an event defined by the calendar. */
 void* SeasonCalendar_GetRuleDateEntry(s32 arg0) {
@@ -2224,6 +2212,20 @@ void* SeasonCalendar_GetFixedEventEntry(s32 arg0) {
 /* Retrieves a scheduled winter checkpoint. */
 void* SeasonCalendar_GetWinterStopEntry(void* arg0) {
     return ((u8 *)gWinterStops) + (s32)arg0 * 4;
+}
+
+/* Prepares the Season calendar with its date tables. */
+Unk8003E330* SeasonCalendar_Create(Unk8003E330* arg0) {
+    Calendar_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_156A48); return arg0;
+}
+
+/* Cleans up the Season calendar. */
+s32 SeasonCalendar_Destroy(s32 arg0, int arg1) {
+    if (arg0 != 0) {
+        Calendar_Destroy((void *)arg0, 0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
+    }
+    return arg0;
 }
 
 void* SeasonCalendar_GetRuleDate(void* arg0, void* arg1) {

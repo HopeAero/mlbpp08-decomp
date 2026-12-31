@@ -1702,6 +1702,17 @@ Pmf_13DC0C lbl_1_data_1CC28 = { 0, -1, (void (*)())PitcherAnim_EndRosinBag };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the step off steps: does nothing, the last clip stays as it ended. */
+void PitcherAnim_EndStepOff(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw off
 /* The pitcher bends down for the rosin bag: runs the steps of that motion. */
 extern "C" void PitcherAnim_RunRosinBag(StepRun *arg0) {
     SeqStepSt *fn;
@@ -1725,12 +1736,9 @@ extern "C" void PitcherAnim_RunRosinBag(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the step off steps: does nothing, the last clip stays as it ended. */
-void PitcherAnim_EndStepOff(void) {}
 
 /* Starts the motion with which the pitcher bends down for the rosin bag. */
 void PitcherAnim_StartRosinBag(Seq14252C *arg0) {
@@ -1778,6 +1786,17 @@ Pmf_13E0E4 lbl_1_data_1CC88 = { 0, -1, (void (*)())PitcherAnim_EndRegret };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the rosin bag steps: does nothing, the last clip stays as it ended. */
+void PitcherAnim_EndRosinBag(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw off
 /* The pitcher smooths the ground with his foot after letting a batter reach base: runs the steps of that motion. */
 extern "C" void PitcherAnim_RunRegret(StepRun *arg0) {
     SeqStepSt *fn;
@@ -1801,12 +1820,9 @@ extern "C" void PitcherAnim_RunRegret(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the rosin bag steps: does nothing, the last clip stays as it ended. */
-void PitcherAnim_EndRosinBag(void) {}
 
 /* Starts the motion with which the pitcher smooths the ground with his foot after letting a batter reach base. */
 void PitcherAnim_StartRegret(Seq14252C *arg0) {
@@ -1855,6 +1871,17 @@ Pmf_13E5BC lbl_1_data_1CCE8 = { 0, -1, (void (*)())PitcherAnim_EndFidget };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the regret steps: does nothing, the last clip stays as it ended. */
+void PitcherAnim_EndRegret(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw off
 /* The pitcher does a small gesture while he waits: runs the steps of that motion. */
 extern "C" void PitcherAnim_RunFidget(StepRun *arg0) {
     SeqStepSt *fn;
@@ -1878,12 +1905,9 @@ extern "C" void PitcherAnim_RunFidget(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the regret steps: does nothing, the last clip stays as it ended. */
-void PitcherAnim_EndRegret(void) {}
 
 /* Starts the motion with which the pitcher does a small gesture while he waits. */
 void PitcherAnim_StartFidget(Seq14252C *arg0) {
@@ -2255,6 +2279,17 @@ Pmf_13FC40 lbl_1_data_1CFCC = { 0, -1, (void (*)())PitcherAnim_EndPressure };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw on
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the watch hit steps: does nothing, the last clip stays as it ended. */
+void PitcherAnim_EndWatchHit(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The pitcher waits under one of three levels of pressure and recovers from the worst. */
 extern "C" void PitcherAnim_RunPressure(StepRun *arg0) {
     SeqStepSt *fn;
@@ -2287,12 +2322,9 @@ extern "C" void PitcherAnim_RunPressure(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the watch hit steps: does nothing, the last clip stays as it ended. */
-void PitcherAnim_EndWatchHit(void) {}
 
 /* Starts the pose of the level of pressure asked for. */
 void PitcherAnim_StartPressure(Seq1418F4 *arg0) {
@@ -2712,6 +2744,17 @@ Pmf_142B48 lbl_1_data_1D070 = { 0, -1, (void (*)())PitcherAnim_EndRunnerLook };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw on
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the pressure steps: does nothing, the last clip stays as it ended. */
+void PitcherAnim_EndPressure(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The pitcher looks at a runner before throwing. */
 extern "C" void PitcherAnim_RunRunnerLook(StepRun *arg0) {
     SeqStepSt *fn;
@@ -2737,12 +2780,9 @@ extern "C" void PitcherAnim_RunRunnerLook(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the pressure steps: does nothing, the last clip stays as it ended. */
-void PitcherAnim_EndPressure(void) {}
 
 /* Starts turning the head towards the runner on the base chosen. */
 void PitcherAnim_StartRunnerLook(Unk142CC8 *arg0) {
@@ -2826,6 +2866,17 @@ Pmf_143374 lbl_1_data_1D0D0 = { 0, -1, (void (*)())PitcherAnim_EndPickoff };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the runner look steps: does nothing, the last clip stays as it ended. */
+void PitcherAnim_EndRunnerLook(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw off
 /* The pitcher turns and throws to a base: runs the steps of that motion. */
 extern "C" void PitcherAnim_RunPickoff(StepRun *arg0) {
     SeqStepSt *fn;
@@ -2849,12 +2900,9 @@ extern "C" void PitcherAnim_RunPickoff(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the runner look steps: does nothing, the last clip stays as it ended. */
-void PitcherAnim_EndRunnerLook(void) {}
 
 /* Starts the motion with which the pitcher turns and throws to a base. */
 void PitcherAnim_StartPickoff(Unk142CC8 *arg0) {
@@ -2912,6 +2960,17 @@ Pmf_1438B8 lbl_1_data_1D130 = { 0, -1, (void (*)())PitcherAnim_EndWalkDismay };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the pickoff steps: does nothing, the last clip stays as it ended. */
+void PitcherAnim_EndPickoff(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw off
 /* The pitcher regrets having given a walk: runs the steps of that motion. */
 extern "C" void PitcherAnim_RunWalkDismay(StepRun *arg0) {
     SeqStepSt *fn;
@@ -2935,12 +2994,9 @@ extern "C" void PitcherAnim_RunWalkDismay(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the pickoff steps: does nothing, the last clip stays as it ended. */
-void PitcherAnim_EndPickoff(void) {}
 
 typedef struct Unk1446F0 { void *vt; void *anim; void *mirrored; void *model; void *form; u8 pad14[8]; s32 timer; u8 pad20[8]; u8 fromStretch; u8 pad29[7]; s32 count[3]; s32 index; } Unk1446F0;
 

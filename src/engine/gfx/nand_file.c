@@ -32,14 +32,12 @@ extern "C" MethodData lbl_80155F9C;
 
 #pragma cplusplus reset
 
-
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
 extern void* memset(void*, int, u32);
-
 
 #pragma cplusplus on
 #pragma push
@@ -130,7 +128,6 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -243,136 +240,16 @@ s32 NandFile_AllocBuffers(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void NandFile_Update(PtmfHolder *arg0) { (arg0->*(arg0->pmf1A0))(0); }
-extern "C" s32 NandFile_Reset(PtmfHolder *arg0) {
-    void (PtmfHolder::*callback)(s32);
-    s32 busy;
-    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
-    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
-    if (busy != 0) return 0;
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, s8 *, 0x154) = 0;
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    M2C_FIELD(arg0, s32 *, 0x174) = 0;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x180) = 0;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 0xA;
-    M2C_FIELD(arg0, s8 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x158) = 0;
-    callback = *(FadeMethod *)&lbl_80155FD8;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-    return 1;
-}
-
-extern "C" s32 NandFile_StartCheck(PtmfHolder *arg0, s32 arg1, s32 arg2) {
-    void (PtmfHolder::*callback)(s32);
-    s32 busy;
-    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
-    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
-    if (busy != 0) return 0;
-    M2C_FIELD(arg0, s32 *, 0x198) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, s8 *, 0x154) = 0;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    M2C_FIELD(arg0, s32 *, 0x174) = 0;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x180) = 0;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 0xA;
-    M2C_FIELD(arg0, s8 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x19C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    callback = *(FadeMethod *)&lbl_80155FE4;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-    return 1;
-}
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 NandFile_StartRead(PtmfHolder *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
-    void DCFlushRange(void *, u32);
-    void (PtmfHolder::*callback)(s32);
-    s32 busy;
-    if (arg0->fileOpen != 0) busy = 1;
-    else busy = arg0->result == 1;
-    if (busy != 0) return 0;
-    DCFlushRange(arg2, arg3);
-    arg0->permission = 0;
-    arg0->result = 1;
-    arg0->cardFlags = 0;
-    arg0->ioResult = 0;
-    arg0->dataPos = 0;
-    arg0->filePos = 0;
-    arg0->bytesLeft = 0;
-    arg0->waitFrames = 10;
-    arg0->waiting = 0;
-    arg0->requestKind = 4;
-    arg0->path = arg1;
-    arg0->result = 1;
-    arg0->data = (s32)arg2;
-    arg0->size = arg3;
-    arg0->start = arg4;
-    callback = *(FadeMethod *)&lbl_80155FF0;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-    return 1;
-}
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 NandFile_StartWrite(PtmfHolder *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
-    void DCFlushRange(void *, u32);
-    void (PtmfHolder::*callback)(s32);
-    s32 busy;
-    if (arg0->fileOpen != 0) busy = 1;
-    else busy = arg0->result == 1;
-    if (busy != 0) return 0;
-    DCFlushRange(arg2, arg3);
-    arg0->permission = 0;
-    arg0->result = 1;
-    arg0->cardFlags = 0;
-    arg0->ioResult = 0;
-    arg0->dataPos = 0;
-    arg0->filePos = 0;
-    arg0->bytesLeft = 0;
-    arg0->waitFrames = 10;
-    arg0->waiting = 0;
-    arg0->requestKind = 5;
-    arg0->path = arg1;
-    arg0->result = 1;
-    arg0->data = (s32)arg2;
-    arg0->size = arg3;
-    arg0->start = arg4;
-    callback = *(FadeMethod *)&lbl_80155FFC;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-    return 1;
-}
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -533,6 +410,136 @@ extern "C" s32 NandFile_StartDelete(PtmfHolder *arg0, s32 arg1) {
     (arg0->*arg0->pmf1A0)(1);
     return 1;
 }
+
+#pragma use_lmw_stmw reset
+extern "C" s32 NandFile_Reset(PtmfHolder *arg0) {
+    void (PtmfHolder::*callback)(s32);
+    s32 busy;
+    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
+    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
+    if (busy != 0) return 0;
+    M2C_FIELD(arg0, s32 *, 0x150) = 0;
+    M2C_FIELD(arg0, s8 *, 0x154) = 0;
+    M2C_FIELD(arg0, s32 *, 0x164) = 0;
+    M2C_FIELD(arg0, s32 *, 0x160) = 0;
+    M2C_FIELD(arg0, s32 *, 0x174) = 0;
+    M2C_FIELD(arg0, s32 *, 0x178) = 0;
+    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x180) = 0;
+    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x170) = 0;
+    M2C_FIELD(arg0, s32 *, 0x190) = 0xA;
+    M2C_FIELD(arg0, s8 *, 0x194) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x158) = 0;
+    callback = *(FadeMethod *)&lbl_80155FD8;
+    (arg0->*arg0->pmf1A0)(2);
+    arg0->pmf1A0 = callback;
+    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+    (arg0->*arg0->pmf1A0)(1);
+    return 1;
+}
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+extern "C" s32 NandFile_StartCheck(PtmfHolder *arg0, s32 arg1, s32 arg2) {
+    void (PtmfHolder::*callback)(s32);
+    s32 busy;
+    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
+    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
+    if (busy != 0) return 0;
+    M2C_FIELD(arg0, s32 *, 0x198) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x150) = 0;
+    M2C_FIELD(arg0, s8 *, 0x154) = 0;
+    M2C_FIELD(arg0, s32 *, 0x158) = 1;
+    M2C_FIELD(arg0, s32 *, 0x164) = 0;
+    M2C_FIELD(arg0, s32 *, 0x160) = 0;
+    M2C_FIELD(arg0, s32 *, 0x174) = 0;
+    M2C_FIELD(arg0, s32 *, 0x178) = 0;
+    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x180) = 0;
+    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x170) = 0;
+    M2C_FIELD(arg0, s32 *, 0x190) = 0xA;
+    M2C_FIELD(arg0, s8 *, 0x194) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14C) = 1;
+    M2C_FIELD(arg0, s32 *, 0x19C) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x158) = 1;
+    callback = *(FadeMethod *)&lbl_80155FE4;
+    (arg0->*arg0->pmf1A0)(2);
+    arg0->pmf1A0 = callback;
+    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+    (arg0->*arg0->pmf1A0)(1);
+    return 1;
+}
+#pragma use_lmw_stmw on
+
+extern "C" s32 NandFile_StartRead(PtmfHolder *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+    void DCFlushRange(void *, u32);
+    void (PtmfHolder::*callback)(s32);
+    s32 busy;
+    if (arg0->fileOpen != 0) busy = 1;
+    else busy = arg0->result == 1;
+    if (busy != 0) return 0;
+    DCFlushRange(arg2, arg3);
+    arg0->permission = 0;
+    arg0->result = 1;
+    arg0->cardFlags = 0;
+    arg0->ioResult = 0;
+    arg0->dataPos = 0;
+    arg0->filePos = 0;
+    arg0->bytesLeft = 0;
+    arg0->waitFrames = 10;
+    arg0->waiting = 0;
+    arg0->requestKind = 4;
+    arg0->path = arg1;
+    arg0->result = 1;
+    arg0->data = (s32)arg2;
+    arg0->size = arg3;
+    arg0->start = arg4;
+    callback = *(FadeMethod *)&lbl_80155FF0;
+    (arg0->*arg0->pmf1A0)(2);
+    arg0->pmf1A0 = callback;
+    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+    (arg0->*arg0->pmf1A0)(1);
+    return 1;
+}
+
+extern "C" s32 NandFile_StartWrite(PtmfHolder *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+    void DCFlushRange(void *, u32);
+    void (PtmfHolder::*callback)(s32);
+    s32 busy;
+    if (arg0->fileOpen != 0) busy = 1;
+    else busy = arg0->result == 1;
+    if (busy != 0) return 0;
+    DCFlushRange(arg2, arg3);
+    arg0->permission = 0;
+    arg0->result = 1;
+    arg0->cardFlags = 0;
+    arg0->ioResult = 0;
+    arg0->dataPos = 0;
+    arg0->filePos = 0;
+    arg0->bytesLeft = 0;
+    arg0->waitFrames = 10;
+    arg0->waiting = 0;
+    arg0->requestKind = 5;
+    arg0->path = arg1;
+    arg0->result = 1;
+    arg0->data = (s32)arg2;
+    arg0->size = arg3;
+    arg0->start = arg4;
+    callback = *(FadeMethod *)&lbl_80155FFC;
+    (arg0->*arg0->pmf1A0)(2);
+    arg0->pmf1A0 = callback;
+    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+    (arg0->*arg0->pmf1A0)(1);
+    return 1;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

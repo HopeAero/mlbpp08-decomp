@@ -1264,6 +1264,14 @@ void *PlayerOffers_New(void) {
 typedef struct { s32 x0; s32 x4; s32 x8; u16 xC; s32 pad[1]; s32 x14; } P5D3108;
 #pragma use_lmw_stmw on
 #pragma scheduling 7400
+
+#pragma use_lmw_stmw reset
+#pragma scheduling reset
+
+void *OfferRowList_Empty(void *);
+void *PlayerOffers_Clear(void *arg0) { extern void *OfferRowList_Empty(void *); return OfferRowList_Empty((char *)arg0 + 4); }
+
+#pragma scheduling 7400
 s32 PlayerOffers_RateUserOffer(u8 *arg0, void *p, s32 c, s32 flag) {
     s32 v;
     s32 rest;
@@ -1291,11 +1299,7 @@ s32 PlayerOffers_RateUserOffer(u8 *arg0, void *p, s32 c, s32 flag) {
     OfferRowList_Push(arg0 + 4, p);
     return ((P5D3108 *)p)->x0;
 }
-#pragma use_lmw_stmw reset
 #pragma scheduling reset
-
-void *OfferRowList_Empty(void *);
-void *PlayerOffers_Clear(void *arg0) { extern void *OfferRowList_Empty(void *); return OfferRowList_Empty((char *)arg0 + 4); }
 
 void OfferRowList_Push(void *arg0, void *arg1) {
     OfferRowList_Add(arg0, arg1);
@@ -1566,33 +1570,11 @@ void *OfferRowList_CopyFrom(void *arg0, void *arg1) {
 int OfferRowList_GetCount(int* arg0) { return arg0[1]; }
 
 #pragma dont_inline on
-void *OfferRowBlock_Create(void *arg0) {
-    char *p = (char *)arg0 + 0xc;
-    *(void **)arg0 = ((u8 *)lbl_1_data_1508C0);
-    do {
-        RosterRow_Create(p);
-        p += 0x4c;
-    } while (p < (char *)arg0 + 0x4c0c);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
-    return arg0;
-}
+
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *OfferRowBlock_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        Cls5C9B70 *p;
-        *(void **)arg0 = ((u8 *)lbl_1_data_1508C0);
-        p = *(Cls5C9B70 **)((char *)arg0 + 4);
-        if (p != 0) {
-            delete p;
-            *(Cls5C9B70 **)((char *)arg0 + 4) = 0;
-        }
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
+
 class Cls5D3A18 {
 public:
     virtual void vf08(int);
@@ -1628,6 +1610,34 @@ int OfferRowList_AddBlock(void *arg0) {
     *(s32 *)((char *)arg0 + 8) += 1;
     *(s32 *)((char *)arg0 + 0xc) = 0;
     return 1;
+}
+
+#pragma cplusplus reset
+void *OfferRowBlock_Create(void *arg0) {
+    char *p = (char *)arg0 + 0xc;
+    *(void **)arg0 = ((u8 *)lbl_1_data_1508C0);
+    do {
+        RosterRow_Create(p);
+        p += 0x4c;
+    } while (p < (char *)arg0 + 0x4c0c);
+    *(void **)((char *)arg0 + 8) = arg0;
+    *(void **)((char *)arg0 + 4) = arg0;
+    return arg0;
+}
+#pragma cplusplus on
+
+extern "C" void *OfferRowBlock_Destroy(void *arg0, s32 arg1) {
+    if (arg0 != 0) {
+        Cls5C9B70 *p;
+        *(void **)arg0 = ((u8 *)lbl_1_data_1508C0);
+        p = *(Cls5C9B70 **)((char *)arg0 + 4);
+        if (p != 0) {
+            delete p;
+            *(Cls5C9B70 **)((char *)arg0 + 4) = 0;
+        }
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
 }
 
 #pragma cplusplus reset

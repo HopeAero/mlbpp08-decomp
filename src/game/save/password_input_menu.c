@@ -550,26 +550,8 @@ void PasswordInputMenu_Update(u8 *arg0) {
     }
 }
 
-/* Locks the preview sheet and starts saving the decoded password player to storage. */
-void PasswordInputMenu_StartSave(u8 *arg0) {
-    PlayerSheet_SetInputLocked(((PasswordInputMenu *)arg0)->unk3EC4, 1);
-    PlayerSaveList_StartSave(((PasswordInputMenu *)arg0)->unk3A08, (s32)(arg0 + 0x437C));
-    ((PasswordInputMenu *)arg0)->unk2938 = 0xA;
-}
-
 #pragma cplusplus on
-/* Waits for the decoded password player to finish saving and exits on success. */
-extern "C" void PasswordInputMenu_WaitSave(u8 *arg0) {
-    if (PlayerSaveList_IsDone(((PasswordInputMenu *)arg0)->unk3A08) != 0) {
-        if (PlayerSaveList_WasSaved(((PasswordInputMenu *)arg0)->unk3A08) != 0) {
-            ((PasswordInputMenu *)arg0)->unk2938 = 0xD;
-            ((VCls2CC2C4 *)arg0)->vfC0(0x1A1, 0);
-            Screen_SetState(arg0, 7);
-        } else {
-            ((PasswordInputMenu *)arg0)->unk2938 = 8;
-        }
-    }
-}
+
 #pragma cplusplus reset
 typedef struct { u8 p0[0x3fb8]; u16 src[235]; u8 p1[0x4a90 - 0x3fb8 - 470]; u16 dst[235]; } S2CA484;
 #pragma function_align 4
@@ -1106,6 +1088,32 @@ extern "C" void PasswordInputMenu_SlideCardOut(u8 *arg0) {
         break;
     }
 }
+
+#pragma cplusplus reset
+#pragma dont_inline reset
+/* Locks the preview sheet and starts saving the decoded password player to storage. */
+void PasswordInputMenu_StartSave(u8 *arg0) {
+    PlayerSheet_SetInputLocked(((PasswordInputMenu *)arg0)->unk3EC4, 1);
+    PlayerSaveList_StartSave(((PasswordInputMenu *)arg0)->unk3A08, (s32)(arg0 + 0x437C));
+    ((PasswordInputMenu *)arg0)->unk2938 = 0xA;
+}
+#pragma cplusplus on
+#pragma dont_inline on
+
+#pragma dont_inline reset
+/* Waits for the decoded password player to finish saving and exits on success. */
+extern "C" void PasswordInputMenu_WaitSave(u8 *arg0) {
+    if (PlayerSaveList_IsDone(((PasswordInputMenu *)arg0)->unk3A08) != 0) {
+        if (PlayerSaveList_WasSaved(((PasswordInputMenu *)arg0)->unk3A08) != 0) {
+            ((PasswordInputMenu *)arg0)->unk2938 = 0xD;
+            ((VCls2CC2C4 *)arg0)->vfC0(0x1A1, 0);
+            Screen_SetState(arg0, 7);
+        } else {
+            ((PasswordInputMenu *)arg0)->unk2938 = 8;
+        }
+    }
+}
+#pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset

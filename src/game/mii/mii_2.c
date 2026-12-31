@@ -464,6 +464,21 @@ s32 fn_1_DA118(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
+extern u8 lbl_1_bss_81AC[];
+#pragma cplusplus on
+class DA120_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Gives the last scene of the history. */
+extern "C" void *Scene_GetLastOfHistory(u8 *arg0) {
+    DA120_Cls *obj = *(DA120_Cls **)(arg0 + 8);
+    if (obj != (DA120_Cls *)(arg0 + 4)) {
+        return obj->vf14();
+    }
+    return lbl_1_bss_81AC;
+}
+#pragma cplusplus reset
+
 void *fn_1_DA150(void *arg0) {
     return (char *)arg0 + 0xC;
 }
@@ -551,17 +566,8 @@ s32 Scene_LoadCursor(u8 *arg0, int arg1, int arg2) {
     return result;
 }
 
-extern u8 lbl_1_bss_81AC[];
 #pragma cplusplus on
-class DA120_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
-/* Gives the last scene of the history. */
-extern "C" void *Scene_GetLastOfHistory(u8 *arg0) {
-    DA120_Cls *obj = *(DA120_Cls **)(arg0 + 8);
-    if (obj != (DA120_Cls *)(arg0 + 4)) {
-        return obj->vf14();
-    }
-    return lbl_1_bss_81AC;
-}
+
 #pragma cplusplus reset
 /* Tells whether two places of the table of chosen options are not the same. */
 int CursorMap_AreDifferent(void *arg0, void *arg1) {

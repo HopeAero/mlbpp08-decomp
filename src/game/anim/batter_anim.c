@@ -2794,6 +2794,19 @@ Pmf_12C218 lbl_1_data_1B8F8 = { 0, -1, (void (*)())BatterAnim_EndCloseStrike };
 #pragma use_lmw_stmw on
 #pragma pool_data on
 #pragma function_align 4
+
+#pragma function_align reset
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the swing steps: does nothing, the last clip stays as it ended. */
+void BatterAnim_EndSwing(void) {}
+
+#pragma cplusplus on
+#pragma function_align 4
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The batter reacts to a strike he let go: looks at it and gets ready again. */
 extern "C" void BatterAnim_RunCloseStrike(StepRun *arg0) {
     SeqStepSt *fn;
@@ -2823,13 +2836,10 @@ extern "C" void BatterAnim_RunCloseStrike(StepRun *arg0) {
     }
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma function_align reset
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
+#pragma function_align reset
 #pragma cplusplus reset
-
-/* Step after the last one of the swing steps: does nothing, the last clip stays as it ended. */
-void BatterAnim_EndSwing(void) {}
 
 /* Starts the reaction to a strike the batter let go. */
 void BatterAnim_StartCloseStrike(Unk12C53C *arg0) {
@@ -2901,6 +2911,15 @@ Pmf_12CB90 lbl_1_data_1B958 = { 0, -1, (void (*)())BatterAnim_EndRecenter };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+extern "C" void BatterAnim_EndCloseStrike(void) {}
+
+#pragma pool_data on
+#pragma use_lmw_stmw off
 /* The batter places himself again in the middle of his box. */
 extern "C" void BatterAnim_RunRecenter(StepRun *arg0) {
     SeqStepSt *fn;
@@ -2928,11 +2947,8 @@ extern "C" void BatterAnim_RunRecenter(StepRun *arg0) {
     }
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern "C" void BatterAnim_EndCloseStrike(void) {}
+#pragma pool_data reset
 
 /* Starts the motion with which the batter places himself again. */
 extern "C" void BatterAnim_StartRecenter(Unk126CF4 *arg0) {
@@ -2978,6 +2994,15 @@ Pmf_12D1B4 lbl_1_data_1B9F8 = { 0, -1, (void (*)())BatterAnim_EndHitByPitch };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw on
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+extern "C" void BatterAnim_EndRecenter(void) {}
+
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The batter is hit by the pitch, in one of three ways. */
 extern "C" void BatterAnim_RunHitByPitch(StepRun *arg0) {
     SeqStepSt *fn;
@@ -3003,11 +3028,8 @@ extern "C" void BatterAnim_RunHitByPitch(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern "C" void BatterAnim_EndRecenter(void) {}
+#pragma pool_data reset
 
 /* Starts the reaction to the pitch that hit the batter. */
 extern "C" void BatterAnim_StartHitByPitch(Unk126CF4 *arg0) {
@@ -3104,6 +3126,17 @@ Pmf_12DC3C lbl_1_data_1BA98 = { 0, -1, (void (*)())BatterAnim_EndDodge };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw on
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the hit by pitch steps: does nothing, the last clip stays as it ended. */
+void BatterAnim_EndHitByPitch(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The batter gets out of the way of a pitch. */
 extern "C" void BatterAnim_RunDodge(StepRun *arg0) {
     SeqStepSt *fn;
@@ -3129,12 +3162,9 @@ extern "C" void BatterAnim_RunDodge(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the hit by pitch steps: does nothing, the last clip stays as it ended. */
-void BatterAnim_EndHitByPitch(void) {}
 
 /* Starts the way of dodging that suits the pitch. */
 void BatterAnim_StartDodge(Unk12E824 *arg0) {
@@ -3224,6 +3254,17 @@ Pmf_12E6C4 lbl_1_data_1BAF8 = { 0, -1, (void (*)())BatterAnim_EndCalledStrikeout
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the dodge steps: does nothing, the last clip stays as it ended. */
+void BatterAnim_EndDodge(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw off
 /* The batter reacts to being struck out without swinging. */
 extern "C" void BatterAnim_RunCalledStrikeout(StepRun *arg0) {
     SeqStepSt *fn;
@@ -3247,12 +3288,9 @@ extern "C" void BatterAnim_RunCalledStrikeout(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 0);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the dodge steps: does nothing, the last clip stays as it ended. */
-void BatterAnim_EndDodge(void) {}
 
 /* Starts one of the three reactions to being struck out without swinging. */
 void BatterAnim_StartCalledStrikeout(Unk12E824 *arg0) {

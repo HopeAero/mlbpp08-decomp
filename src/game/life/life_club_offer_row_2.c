@@ -21,8 +21,6 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/number_text.h"
 
-
-
 extern void *lbl_1_data_13B098[];
 extern void *LifeClubOfferRow_Create(void *);
 extern s32 lbl_1_data_13B0DC;
@@ -36,33 +34,25 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
+#pragma dont_inline on
 
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-
 
 #pragma cplusplus on
 /* Creates the row with the offer of one club. */
@@ -294,7 +284,6 @@ void LifeClubOfferRow_SetOffer(u8 *self, s32 *a, s32 *b) {
 #pragma opt_propagation reset
 #pragma fp_contract reset
 
-
 /* Copies the club and the promise of an offer. */
 void LifeClubOffer_CopyExtra(s32 *arg0, const s32 *arg1) {
     arg0[0] = arg1[0];
@@ -359,6 +348,26 @@ void *LifeFamilyPanel_Create(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus on
+/* Deletes the empty frame of the family page. */
+extern "C" void *LifeFamilyPanel_Destroy(void *arg0, s32 arg1) {
+    if (arg0 != 0) {
+        Child47D1E8 *obj = *(Child47D1E8 **)((char *)arg0 + 0xDC);
+        *(void **)arg0 = ((u8 *)lbl_1_data_13B0E8);
+        if (obj != 0) {
+            if (obj != 0) obj->vf08(1);
+            *(void **)((char *)arg0 + 0xDC) = 0;
+        }
+        Screen_DetachNode((char *)arg0 + 0x1E0);
+        Picture_Destroy((void *)((s32)arg0 + 0x1E0), -1);
+        Picture_Destroy((char *)arg0 + 0xE0, -1);
+        Pane_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
 void LifeFamilyPanel_BuildPicture(void *);
 void LifeFamilyPanel_BuildFrame(void *);
 /* Builds the empty frame of the family page. */
@@ -388,24 +397,6 @@ extern "C" void LifeFamilyPanel_BuildFrame(void *arg0) {
     M2C_FIELD(arg0, VObj47D2D4 **, 0xDC)->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPos(M2C_FIELD(arg0, void **, 0xDC), a);
     M2C_FIELD(arg0, VObj47D2D4 **, 0xDC)->vf10(1);
-}
-
-/* Deletes the empty frame of the family page. */
-extern "C" void *LifeFamilyPanel_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        Child47D1E8 *obj = *(Child47D1E8 **)((char *)arg0 + 0xDC);
-        *(void **)arg0 = ((u8 *)lbl_1_data_13B0E8);
-        if (obj != 0) {
-            if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xDC) = 0;
-        }
-        Screen_DetachNode((char *)arg0 + 0x1E0);
-        Picture_Destroy((void *)((s32)arg0 + 0x1E0), -1);
-        Picture_Destroy((char *)arg0 + 0xE0, -1);
-        Pane_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
 }
 
 /* Puts the picture of that page over the frame. */

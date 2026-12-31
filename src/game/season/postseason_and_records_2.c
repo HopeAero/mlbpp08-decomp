@@ -1110,16 +1110,7 @@ s32 Team_IsLastInDivision(void *arg0) {
 s32 Standings_CalcMostWins(void *arg0, u8 *arg1) {
     return (s32)TeamRecord_GetWins(arg1) + Team_GetGamesLeft(arg1);
 }
-/* Writes in a mark of the record book who made it: team, name and birthplace. */
-void Record_CopyPlayer(void *arg0, int arg1) {
-    u8 *dst = arg0;
-    void *a;
-    *(void **)dst = Player_GetTeam((void *)arg1);
-    a = PlayerTable_GetById((void *)arg1);
-    memcpy(dst + 4, PlayerTable_GetSavedName((void *)arg1), 0x14);
-    dst[0x28] = PackedPlayer_GetPlateBack(a);
-    dst[0x29] = PackedPlayer_GetOriginIcon(a);
-}
+
 int fn_1_61B1B0(void) {
     return 1;
 }
@@ -1134,6 +1125,17 @@ s32 fn_1_61B1C0(s32 arg0, int arg1) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
+}
+
+/* Writes in a mark of the record book who made it: team, name and birthplace. */
+void Record_CopyPlayer(void *arg0, int arg1) {
+    u8 *dst = arg0;
+    void *a;
+    *(void **)dst = Player_GetTeam((void *)arg1);
+    a = PlayerTable_GetById((void *)arg1);
+    memcpy(dst + 4, PlayerTable_GetSavedName((void *)arg1), 0x14);
+    dst[0x28] = PackedPlayer_GetPlateBack(a);
+    dst[0x29] = PackedPlayer_GetOriginIcon(a);
 }
 
 #pragma dont_inline on
@@ -1674,6 +1676,15 @@ typedef struct E61C194 { u8 unk0[0x26]; u16 unk26; s32 b0 : 16; s32 kind : 4; s3
 #pragma use_lmw_stmw on
 const u32 lbl_1_rodata_3EF88[10] = { 0, 1, 2, 3, 5, 4, 7, 6, 8, 9 };
 __declspec(section ".rodata") static Table61C194_1 lbl_1_rodata_3EFB0 = { {16, 16, 19, 15} };
+
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
+int RecordLinkMapIter_GetNode(int* arg0) {
+    return *arg0;
+}
+
+#pragma dont_inline on
 /* Marks in the record book that a player is without a club, or that he has one again. */
 void Record_SetFreeAgent(void * arg0_, s32 arg1) {
     u32 arg0 = (u32)arg0_;
@@ -1718,12 +1729,8 @@ extern void fn_1_621630(void);
         }
     }
 }
-#pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-int RecordLinkMapIter_GetNode(int* arg0) {
-    return *arg0;
-}
 #pragma opt_lifetimes off
 extern void RecordRankMap_Insert(void *, void *, void *, void *); extern void RecordEntryMap_Insert(void *, void *, void *, void *);      
 extern s32 Memory_Sort(void *, u32, s32, void *); extern void *__construct_new_array(void *, void *, void *, s32, s32);  extern int RecordEntryMapIter_AreDifferent(); extern int RecordRankMap_IsEmpty(); extern void RecordRankMap_End(); extern void RecordEntryMap_End(); extern int RecordEntryMapIter_GetNode(int *); extern int RecordRankMapIter_Equal(void *, void *); extern int RecordRankMapIter_Get(int *);

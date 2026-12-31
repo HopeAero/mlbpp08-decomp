@@ -1435,33 +1435,7 @@ typedef struct {
 #pragma dont_inline off
 static inline int VF20_62DDC4(void *g) { return ((VC62DDC4 *)g)->v20(); }
 #pragma cplusplus reset
-void DayGames_Update(O62DDC4 *o) {
-    void *view = o->c->view;
-    if (o->g->state != 0 && o->g->a60 - o->g->a68 >= o->g->a64) {
-        o->cur = o->cur > o->limit ? o->cur : o->limit;
-        SeasonDatePanel_SetGauge(o->c, o->cur);
-    }
-    if (o->g->state != 4 && VF20_62DDC4(o->g)) {
-        void *p;
-        void *t;
-        s32 d, e;
-        GameScoreLine_ShowNoGame(o->c->view, 0);
-        p = Schedule_GetSlot((void *)Season_GetToday(), o->g->a60 - 1);
-        ScoreLine_SetTeams(view, Schedule_GetGameTeam(p, 0), Schedule_GetGameTeam(p, 1), Schedule_IsDayGame(p));
-        t = o->c->view;
-        ScoreLine_ShowResult(t, (u8)Schedule_GetScore(p, 0), (u8)Schedule_GetScore(p, 1));
-        fn_1_5F605C(o->c->view, 1);
-        fn_1_5F5208(o->c->view, 0);
-        d = Match_GetInning();
-        e = Match_GetHalfInning();
-        o->cur += o->step;
-        o->cur = o->limit > o->cur ? o->cur : o->limit;
-        SeasonDatePanel_SetGauge(o->c, o->cur);
-        if ((u8)d) {
-            GameScoreLine_SetInning(view, (u8)d, (u8)e);
-        }
-    }
-}
+
 #pragma dont_inline reset
 #pragma opt_propagation off
 #pragma dont_inline off
@@ -1525,6 +1499,36 @@ void DayGames_Build(O62DB5C *o, void *arg1) {
 int fn_1_62DDBC(void) {
     return 1;
 }
+
+#pragma dont_inline off
+void DayGames_Update(O62DDC4 *o) {
+    void *view = o->c->view;
+    if (o->g->state != 0 && o->g->a60 - o->g->a68 >= o->g->a64) {
+        o->cur = o->cur > o->limit ? o->cur : o->limit;
+        SeasonDatePanel_SetGauge(o->c, o->cur);
+    }
+    if (o->g->state != 4 && VF20_62DDC4(o->g)) {
+        void *p;
+        void *t;
+        s32 d, e;
+        GameScoreLine_ShowNoGame(o->c->view, 0);
+        p = Schedule_GetSlot((void *)Season_GetToday(), o->g->a60 - 1);
+        ScoreLine_SetTeams(view, Schedule_GetGameTeam(p, 0), Schedule_GetGameTeam(p, 1), Schedule_IsDayGame(p));
+        t = o->c->view;
+        ScoreLine_ShowResult(t, (u8)Schedule_GetScore(p, 0), (u8)Schedule_GetScore(p, 1));
+        fn_1_5F605C(o->c->view, 1);
+        fn_1_5F5208(o->c->view, 0);
+        d = Match_GetInning();
+        e = Match_GetHalfInning();
+        o->cur += o->step;
+        o->cur = o->limit > o->cur ? o->cur : o->limit;
+        SeasonDatePanel_SetGauge(o->c, o->cur);
+        if ((u8)d) {
+            GameScoreLine_SetInning(view, (u8)d, (u8)e);
+        }
+    }
+}
+#pragma dont_inline reset
 
 #pragma cplusplus on
 extern "C" void DayGames_End(u8 *arg0) {

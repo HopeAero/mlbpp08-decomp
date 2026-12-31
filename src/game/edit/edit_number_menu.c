@@ -1103,6 +1103,14 @@ void HelpBox_SetText(void *, void *);
 }
 /* the player presses a button on the uniform number screen: change of list, of number, digit by digit, and the message about it */
 #pragma fp_contract off
+
+#pragma fp_contract reset
+#pragma cplusplus reset
+
+int fn_1_500EE8(void *arg0, void *arg1) { return UsedNumberList_Add(arg0, arg1); }
+
+#pragma cplusplus on
+#pragma fp_contract off
 /* One frame of the number screen: changes the number digit by digit and tells if it is free, in use or retired. */
 extern "C" void EditNumberMenu_Update(void *arg0) {
     NumberScreen_4FF6E8 *self = (NumberScreen_4FF6E8 *)arg0;
@@ -1323,8 +1331,6 @@ extern "C" void EditNumberMenu_Update(void *arg0) {
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
-
-int fn_1_500EE8(void *arg0, void *arg1) { return UsedNumberList_Add(arg0, arg1); }
 
 int fn_1_50188C(int *arg0) { return fn_1_501FE0(arg0); }
 

@@ -882,6 +882,15 @@ void Model_SetUniform(void *, void *);
 extern "C" void Math_SetVec4(f32 *arg0, f32 x, f32 y, f32 z);
 }
 #define VEC46 ((f32 *(*)(Vec46A68 *, f32, f32, f32))(Math_SetVec4))
+
+#pragma cplusplus reset
+#pragma opt_lifetimes reset
+
+/* Tells which of the two expansion teams is being made. */
+int OriginalTeamMenu_GetExpansionNumber(int* arg0) { return arg0[1]; }
+
+#pragma cplusplus on
+#pragma opt_lifetimes off
 /* Creates the two figures with the home and road uniforms. */
 extern "C" void OriginalTeamMenu_BuildFigures(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -925,11 +934,8 @@ extern "C" void OriginalTeamMenu_BuildFigures(void *arg0) {
         Model_SetUniform(UniformView_GetModel(*(void **)(self + 0x3A9C)), Uniform_GetClubUniform(n, 1));
     }
 }
-#pragma cplusplus reset
 #pragma opt_lifetimes reset
-
-/* Tells which of the two expansion teams is being made. */
-int OriginalTeamMenu_GetExpansionNumber(int* arg0) { return arg0[1]; }
+#pragma cplusplus reset
 
 /* Tells how many dots wide the real picture is. */
 s32 Screen_GetPixelWidth(void *arg0) {

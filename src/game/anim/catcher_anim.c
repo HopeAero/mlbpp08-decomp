@@ -1779,6 +1779,10 @@ void CatcherAnim_WaitReach(Unk11BCFC *arg0) {
         }
     }
 }
+
+/* Step after the last one of the reach steps: does nothing, the last clip stays as it ended. */
+void CatcherAnim_EndReach(void) {}
+
 extern s8 lbl_1_bss_8349;
 #pragma cplusplus on
 extern "C" void CatcherAnim_StartCatch(struct Play_1365F8 *);
@@ -2032,9 +2036,6 @@ void CatcherAnim_StartCatch(struct Play_1365F8 *arg0) {
     }
 }
 
-/* Step after the last one of the reach steps: does nothing, the last clip stays as it ended. */
-void CatcherAnim_EndReach(void) {}
-
 /* Waits for the end of the catch. */
 void CatcherAnim_WaitCatch(Unk11BCFC *arg0) {
     s32 i;
@@ -2067,6 +2068,17 @@ Pmf_137C78 lbl_1_data_1C448 = { 0, -1, (void (*)())CatcherAnim_EndGreet };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the catch steps: does nothing, the last clip stays as it ended. */
+void CatcherAnim_EndCatch(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw off
 /* The catcher encourages a pitcher who has not thrown yet, pounding his glove once or twice: runs the steps of
    that motion. */
 extern "C" void CatcherAnim_RunGreet(StepRun *arg0) {
@@ -2091,12 +2103,9 @@ extern "C" void CatcherAnim_RunGreet(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 1);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the catch steps: does nothing, the last clip stays as it ended. */
-void CatcherAnim_EndCatch(void) {}
 
 /* Starts the motion with which the catcher encourages a pitcher who has not thrown yet, pounding his glove once or
    twice. */
@@ -2134,6 +2143,10 @@ void CatcherAnim_WaitGreet(Unk11BCFC *arg0) {
         }
     }
 }
+
+/* Step after the last one of the greet steps: does nothing, the last clip stays as it ended. */
+void CatcherAnim_EndGreet(void) {}
+
 extern s8 lbl_1_bss_834B;
 #pragma cplusplus on
 extern "C" void CatcherAnim_StartGesture(struct Play_1382BC *);
@@ -2232,9 +2245,6 @@ void CatcherAnim_StartGesture(struct Play_1382BC *arg0) {
         arg0->count[i] = 0;
     }
 }
-
-/* Step after the last one of the greet steps: does nothing, the last clip stays as it ended. */
-void CatcherAnim_EndGreet(void) {}
 
 /* Waits for the end of the gesture of the catcher. */
 void CatcherAnim_WaitGesture(Unk11BCFC *arg0) {

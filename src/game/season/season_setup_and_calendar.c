@@ -2815,6 +2815,12 @@ s32 HeadToHead_GetLosses(void* arg0, s32 arg1) {
     return HeadToHead_Get(arg0, arg1)[1];
 }
 
+extern u8* LeagueData_GetHeadToHead(void*, void*, s32);
+/* Gives the wins and losses between two teams. */
+u8* HeadToHead_Get(void* arg0, s32 arg1) {
+    return LeagueData_GetHeadToHead(Season_GetLeagueData(), arg0, arg1);
+}
+
 /* Takes a player off the lists of leaders and of the All-Star Game of both leagues. */
 void AllStar_RemovePlayer(void *arg0) {
     s32 x;
@@ -2973,12 +2979,6 @@ void Draft_SetOrder(s32 *arg0, u32 arg1) {
             dst[i] = 0x2c;
         }
     }
-}
-
-extern u8* LeagueData_GetHeadToHead(void*, void*, s32);
-/* Gives the wins and losses between two teams. */
-u8* HeadToHead_Get(void* arg0, s32 arg1) {
-    return LeagueData_GetHeadToHead(Season_GetLeagueData(), arg0, arg1);
 }
 
 void* Season_GetLeagueData(void);

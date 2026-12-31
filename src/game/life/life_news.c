@@ -130,7 +130,6 @@ s32 Season_GetYearIndex(void);
 s32 Life_GetPlayerId(void);
 s32 Season_IsInPeriod(void *, s32, s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -770,6 +769,18 @@ void *Postseason_GetMvp(void);
 s32 Postseason_IsMvp(u16);
 typedef struct TeamList { void *vtbl; s32 count; s32 nodes; s32 used; void *nodeVtbl; void *next; void *prev; s32 value[64]; } __attribute__((aligned(8))) TeamList;
 #pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+s32 *LifeWildCardBlocks_GetAt(void *, u32);
+int LifeWildCardList_GetCount(int *arg0) { return LifeWildCardBlocks_GetCount(arg0); }
+
+s32 *LifeWildCardList_GetAt(void *arg0, u32 arg1) { return LifeWildCardBlocks_GetAt(arg0, arg1); }
+
+int LifeWildCardBlocks_Clear(void *);
+int LifeWildCardList_Clear(void *arg0) { return LifeWildCardBlocks_Clear(arg0); }
+
+#pragma use_lmw_stmw on
 /* Tells how a postseason series ended and who was its MVP. */
 void LifeNews_TellSeries(RoundNews *news) {
     s32 today;
@@ -830,14 +841,6 @@ void LifeNews_TellSeries(RoundNews *news) {
 }
 #pragma use_lmw_stmw reset
 
-s32 *LifeWildCardBlocks_GetAt(void *, u32);
-int LifeWildCardList_GetCount(int *arg0) { return LifeWildCardBlocks_GetCount(arg0); }
-
-s32 *LifeWildCardList_GetAt(void *arg0, u32 arg1) { return LifeWildCardBlocks_GetAt(arg0, arg1); }
-
-int LifeWildCardBlocks_Clear(void *);
-int LifeWildCardList_Clear(void *arg0) { return LifeWildCardBlocks_Clear(arg0); }
-
 int fn_1_476F4C(void *list) {
     return !TeamIdList_GetCount(list);
 }
@@ -855,6 +858,16 @@ static inline void fn_1_477_push(void *self, s32 v) {
 typedef struct NewsText { u16 id; u8 unk2; u8 colour; } NewsText;
 void fn_1_46499C(NewsText);
 /* The award news: the monthly prizes, the records and the yearly ones the player won. */
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+extern void LifeDivisionWinnerList_PushBack(u8 *, s32 *);
+extern void LifeWildCardList_PushBack(u8 *, s32 *);
+extern s32 *LifeWildCardBlocks_GetAt(void *, u32);
+s32 *fn_1_477DDC(void *, u32);
+s32 *fn_1_476F74(void *list, u32 index) { return fn_1_477DDC(list, index); }
+
 #pragma use_lmw_stmw on
 /* Tells the prizes he won himself and gives their reward: rank points, fans and an article. */
 void LifeNews_TellOwnPrizes(void *arg0) {
@@ -962,12 +975,6 @@ void LifeNews_TellOwnPrizes(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 
-extern void LifeDivisionWinnerList_PushBack(u8 *, s32 *);
-extern void LifeWildCardList_PushBack(u8 *, s32 *);
-extern s32 *LifeWildCardBlocks_GetAt(void *, u32);
-s32 *fn_1_477DDC(void *, u32);
-s32 *fn_1_476F74(void *list, u32 index) { return fn_1_477DDC(list, index); }
-
 void LifeNews_AddDivisionWinner(void *arg0_) {
     s32 arg0 = (s32)arg0_;
     s32 v = arg0;
@@ -986,6 +993,14 @@ void LifeNews_AddWildCard(void *arg0_) {
 s32 Postseason_IsQualifierAt(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
+
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw reset
+
+void LifeWildCardList_PushBack(u8 *a, s32 *b) { LifeWildCardBlocks_PushBack(a, b); }
+
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
 /* What the news say about the player's own team. */
 void LifeNews_TellOwnTeam(void) {
     s32 team;
@@ -1115,10 +1130,8 @@ void LifeNews_TellOwnTeam(void) {
         }
     }
 }
-#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
-
-void LifeWildCardList_PushBack(u8 *a, s32 *b) { LifeWildCardBlocks_PushBack(a, b); }
+#pragma opt_lifetimes reset
 
 int LifeWildCardBlocks_PushBack(void *arg0, const s32 *arg1) {
     *(s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 4 + 0xc) = *arg1;

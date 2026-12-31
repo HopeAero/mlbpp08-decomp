@@ -2039,6 +2039,85 @@ extern "C" void SuccessMain_UpdateCommandGauge(void *arg0) {
         }
     }
 }
+
+#pragma cplusplus reset
+#pragma cplusplus reset
+typedef struct Obj1C5FEC {
+    u8 pad00[0x5C];
+    void *unk5C;
+    u8 pad60[0x16C - 0x60];
+    void *unk16C[2];
+    u8 pad174[0x333 - 0x174];
+    u8 unk333;
+    u8 unk334;
+    u8 unk335;
+    u16 unk336;
+    u8 unk338;
+} Obj1C5FEC;
+#pragma cplusplus on
+#pragma cplusplus on
+/* Creates the small map of the second menu. */
+extern "C" void SuccessMain_BuildMiniMap(Obj1C5FEC *arg0) {
+    void *tmp = (void *)SuccessStage_GetCommandLayer(arg0->unk5C);
+    for (s32 i = 0; i < 2; i++) {
+        arg0->unk16C[i] = (void *)Picture_AddEmpty(tmp);
+    }
+    for (s32 i = 0; i < 2; i++) {
+        ((V1B2C8C *)arg0->unk16C[i])->vf10(1);
+    }
+    arg0->unk333 = 0;
+    arg0->unk336 = 0;
+    arg0->unk335 = 0;
+    arg0->unk334 = 0;
+    arg0->unk338 = 0;
+}
+
+#pragma dont_inline on
+/* Draws the small map with the places to go and marks where something will happen. */
+extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
+    extern s32 Success_GetTeamFaceSet(void *);
+    extern void SuccessMain_AddMiniMapPicture(u8 *, s32, s32, s32);
+    extern s32 SuccessMain_IsPlaceOffered(u8 *, u32);
+    extern s32 SuccessMain_HasPlaceEvent(u8 *, s32);
+    extern s16 *SuccessMain_GetMiniMapPos(void *, s32);
+    extern const f32 lbl_1_rodata_17840;
+    extern u8 *gMatch;
+    VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(arg0 + 0x168);
+    s32 idx;
+    s32 kind;
+    s32 i;
+
+    if (obj != 0) {
+        delete obj;
+        *(VObjDel44E4D4 **)(arg0 + 0x168) = 0;
+    }
+    ((SuccessMain *)arg0)->surfBuilder168 = SurfBuilder_Create(0x40);
+    SuccessMain_AddMiniMapPicture(arg0, 0, 0, 0);
+    for (i = 0; i < 13; i++) {
+        if (SuccessMain_IsPlaceOffered(arg0, i)) {
+            s16 *pos;
+            idx = i;
+            if (i == 12 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
+                idx = 13;
+            }
+            if (idx != 0) {
+                if (SuccessMain_HasPlaceEvent(arg0, idx)) {
+                    kind = 3;
+                } else {
+                    kind = 1;
+                }
+            } else {
+                kind = 4;
+            }
+            pos = SuccessMain_GetMiniMapPos(arg0, idx);
+            SuccessMain_AddMiniMapPicture(arg0, kind, pos[0], pos[1]);
+        }
+    }
+    Picture_SetData(((SuccessMain *)arg0)->unk16C, SurfBuilder_Build(((SuccessMain *)arg0)->surfBuilder168, 1));
+    Pane_SetPosXY(((SuccessMain *)arg0)->unk16C, 0.0f, -54.0f);
+}
+#pragma dont_inline reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -2343,81 +2422,11 @@ s32 SuccessMain_IsEventWaiting(void *arg0, s32 arg1) {
     return 0;
 }
 
-typedef struct Obj1C5FEC {
-    u8 pad00[0x5C];
-    void *unk5C;
-    u8 pad60[0x16C - 0x60];
-    void *unk16C[2];
-    u8 pad174[0x333 - 0x174];
-    u8 unk333;
-    u8 unk334;
-    u8 unk335;
-    u16 unk336;
-    u8 unk338;
-} Obj1C5FEC;
-
 #pragma cplusplus on
-/* Creates the small map of the second menu. */
-extern "C" void SuccessMain_BuildMiniMap(Obj1C5FEC *arg0) {
-    void *tmp = (void *)SuccessStage_GetCommandLayer(arg0->unk5C);
-    for (s32 i = 0; i < 2; i++) {
-        arg0->unk16C[i] = (void *)Picture_AddEmpty(tmp);
-    }
-    for (s32 i = 0; i < 2; i++) {
-        ((V1B2C8C *)arg0->unk16C[i])->vf10(1);
-    }
-    arg0->unk333 = 0;
-    arg0->unk336 = 0;
-    arg0->unk335 = 0;
-    arg0->unk334 = 0;
-    arg0->unk338 = 0;
-}
 
 #pragma cplusplus on
 #pragma dont_inline on
-/* Draws the small map with the places to go and marks where something will happen. */
-extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
-    extern s32 Success_GetTeamFaceSet(void *);
-    extern void SuccessMain_AddMiniMapPicture(u8 *, s32, s32, s32);
-    extern s32 SuccessMain_IsPlaceOffered(u8 *, u32);
-    extern s32 SuccessMain_HasPlaceEvent(u8 *, s32);
-    extern s16 *SuccessMain_GetMiniMapPos(void *, s32);
-    extern const f32 lbl_1_rodata_17840;
-    extern u8 *gMatch;
-    VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(arg0 + 0x168);
-    s32 idx;
-    s32 kind;
-    s32 i;
 
-    if (obj != 0) {
-        delete obj;
-        *(VObjDel44E4D4 **)(arg0 + 0x168) = 0;
-    }
-    ((SuccessMain *)arg0)->surfBuilder168 = SurfBuilder_Create(0x40);
-    SuccessMain_AddMiniMapPicture(arg0, 0, 0, 0);
-    for (i = 0; i < 13; i++) {
-        if (SuccessMain_IsPlaceOffered(arg0, i)) {
-            s16 *pos;
-            idx = i;
-            if (i == 12 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
-                idx = 13;
-            }
-            if (idx != 0) {
-                if (SuccessMain_HasPlaceEvent(arg0, idx)) {
-                    kind = 3;
-                } else {
-                    kind = 1;
-                }
-            } else {
-                kind = 4;
-            }
-            pos = SuccessMain_GetMiniMapPos(arg0, idx);
-            SuccessMain_AddMiniMapPicture(arg0, kind, pos[0], pos[1]);
-        }
-    }
-    Picture_SetData(((SuccessMain *)arg0)->unk16C, SurfBuilder_Build(((SuccessMain *)arg0)->surfBuilder168, 1));
-    Pane_SetPosXY(((SuccessMain *)arg0)->unk16C, 0.0f, -54.0f);
-}
 #pragma dont_inline reset
 #pragma cplusplus reset
 

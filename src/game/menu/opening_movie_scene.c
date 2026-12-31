@@ -42,7 +42,6 @@ static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 
-
 extern void ***PadManager_GetGcPad(void *, s32);
 extern void *PadManager_GetRemote(void *, s32);
 #pragma cplusplus on
@@ -124,6 +123,11 @@ extern "C" void OpeningMovieScene_UpdateLeave(void *arg0);
 extern u8 lbl_1_data_167C18[];
 const s32 lbl_1_rodata_46538[1] = { 0 };
 
+#pragma cplusplus reset
+
+void OpeningMovieScene_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
+
+#pragma cplusplus on
 extern "C" void OpeningMovieScene_Update(void *self_) {
     s32 i;
     Pad7173E4 *a;
@@ -182,8 +186,6 @@ extern "C" void OpeningMovieScene_Update(void *self_) {
     }
 }
 #pragma cplusplus reset
-
-void OpeningMovieScene_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 void OpeningMovieScene_UpdateLeave(void *arg0) {
     Scene_RequestChange(Scene_GetManager(), 4);

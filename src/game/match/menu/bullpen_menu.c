@@ -1872,11 +1872,6 @@ public:
     Unk24A1D4Sub unk4140;
 };
 
-/* Shows or hides the dimmed overlay over the bullpen reset button. */
-extern "C" void BullpenMenu_SetResetEnabled(Unk24A254 *arg0, s32 arg1) {
-    arg0->unk3140.unk10(arg1 == 0);
-}
-
 /* Advances the reliever list scroll animation and reports whether it is still moving. */
 extern "C" s32 BullpenMenu_IsScrolling(Unk24A254 *arg0) {
     if (arg0->unk4140.unk2C()) {
@@ -1886,6 +1881,11 @@ extern "C" s32 BullpenMenu_IsScrolling(Unk24A254 *arg0) {
         return 1;
     }
     return 0;
+}
+
+/* Shows or hides the dimmed overlay over the bullpen reset button. */
+extern "C" void BullpenMenu_SetResetEnabled(Unk24A254 *arg0, s32 arg1) {
+    arg0->unk3140.unk10(arg1 == 0);
 }
 
 /* Checks whether any substitution or bullpen changes have been made since entering the pause menus. */

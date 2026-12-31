@@ -2484,6 +2484,19 @@ void *LeaderBoard_New(void) {
     return gLeaderBoard[0];
 }
 
+#pragma cplusplus on
+/* Throws away the lists of leaders. */
+extern "C" void LeaderBoard_Free(void) {
+    VDel5ED *p = *(VDel5ED **)gLeaderBoard;
+    if (p != 0) {
+        if (p != 0) {
+            p->vf08(1);
+        }
+        gLeaderBoard[0] = 0;
+    }
+}
+#pragma cplusplus reset
+
 void* LeaderBoard_Get(void);
 /* Gives the lists of leaders. */
 void* LeaderBoard_Get(void) { return gLeaderBoard[0]; }
@@ -2530,6 +2543,15 @@ typedef struct {
 } G60BC78;
 
 #pragma dont_inline on
+
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+extern int LeaderList_Clear(void *);
+extern void *LeaderBoard_Create();
+int LeaderList_Reset(void *arg0) { return LeaderList_Clear(arg0); }
+
+#pragma cplusplus on
 /* Works out who leads each league in ten statistics, with those tied. */
 extern "C" void LeaderBoard_Fill(s32 a, s32 b) {
     s32 n;
@@ -2607,12 +2629,7 @@ extern "C" void LeaderBoard_Fill(s32 a, s32 b) {
     }
     PlayerRanking_Destroy(buf, -1);
 }
-#pragma dont_inline reset
 #pragma cplusplus reset
-
-extern int LeaderList_Clear(void *);
-extern void *LeaderBoard_Create();
-int LeaderList_Reset(void *arg0) { return LeaderList_Clear(arg0); }
 
 int LeaderList_Add(void *arg0, void *arg1) {
     return LeaderList_AddEntry(arg0, arg1);
@@ -2850,6 +2867,24 @@ void *LeaderList_GetEntry(void *arg0, void *arg1) {
 
 int LeaderList_ReadCount(int* arg0) { return arg0[1]; }
 
+#pragma cplusplus on
+extern "C" int LeaderList_Clear(void *arg0) {
+    V5F875C *p;
+    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
+    *(s32 *)((char *)arg0 + 0x18) = 0;
+    p = *(V5F875C **)((char *)arg0 + 0x14);
+    if (p != 0) {
+        p->vf08(1);
+    }
+    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
+    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
+    *(s32 *)((char *)arg0 + 4) = 0;
+    *(s32 *)((char *)arg0 + 8) = 1;
+    *(s32 *)((char *)arg0 + 0xc) = 0;
+    return 1;
+}
+#pragma cplusplus reset
+
 int LeaderList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x60c, 1);
     if (node != 0) {
@@ -2951,34 +2986,10 @@ s32 Contract_CalcSalaryByValue(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" int LeaderList_Clear(void *arg0) {
-    V5F875C *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(V5F875C **)((char *)arg0 + 0x14);
-    if (p != 0) {
-        p->vf08(1);
-    }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
-    return 1;
-}
+
 #pragma cplusplus reset
 #pragma cplusplus on
 
-/* Throws away the lists of leaders. */
-extern "C" void LeaderBoard_Free(void) {
-    VDel5ED *p = *(VDel5ED **)gLeaderBoard;
-    if (p != 0) {
-        if (p != 0) {
-            p->vf08(1);
-        }
-        gLeaderBoard[0] = 0;
-    }
-}
 #pragma cplusplus reset
 
 const s32 lbl_1_rodata_3EDFC[1] = { 52 };

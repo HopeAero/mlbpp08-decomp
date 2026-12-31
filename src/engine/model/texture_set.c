@@ -125,7 +125,6 @@ Color_80015DFC Palette_GetColor(const Palette_80015DFC *self, s32 index) {
 }
 #pragma pop
 
-
 void *PaletteCopy_Init(void *arg0) {
     memset(arg0, 0, 8);
     memset((u8 *)arg0 + 8, 0, 8);
@@ -275,7 +274,6 @@ Color_80016264 PaletteCopy_GetColor(const Palette_80016264 *self, s32 index) {
 }
 #pragma pop
 
-
 void PaletteCopy_Upload(void *arg0) {
     DCFlushRange(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, u32 *, 0x24));
     TexSet_InvalidateAll_80053918((void *)Gfx_GetTextures(gGraphics), (u8 *)arg0 + 0x10);
@@ -334,7 +332,6 @@ void *TextureSet_GetPalette(void *arg0, s32 arg1) {
     return object + arg1 * 8;
 }
 
-
 static void Link_DetachPrev(Link80016CDC *arg0);
 
 static inline void Link_DetachPrev(Link80016CDC *arg0) {
@@ -359,45 +356,7 @@ typedef struct Material_800167E0 {
     Slot_800167E0 ownSlots[4];
     Slot_800167E0 ownOtherSlots[4];
 } Material_800167E0;
-s32 TextureSet_SetTextures(void *arg0, s32 arg1) {
-    u32 PairList_Count(void *);
-    Material_800167E0 *self = arg0;
-    Slot_800167E0 *source = (Slot_800167E0 *)arg1;
-    s32 i;
-    u32 count = PairList_Count(source);
 
-    if (self->slots != 0 && count != PairList_Count(self->slots)) {
-        if (self->slots == self->ownSlots) {
-            self->slots = 0;
-        } else if (self->slots != 0) {
-            Memory_DeleteArray(self->slots);
-            self->slots = 0;
-        }
-        self->slotCount = 0;
-    }
-    if (self->slots == 0) {
-        if (count + 1 <= 4) {
-            self->slots = self->ownSlots;
-        } else {
-            self->slots = Memory_NewArray((count + 1) * sizeof(Slot_800167E0));
-        }
-        if (self->slots == 0) {
-            return 0;
-        }
-        memset(self->slots, 0, (count + 1) * sizeof(Slot_800167E0));
-        self->slotCount = count;
-    }
-    {
-    s32 n = self->slotCount;
-    Slot_800167E0 *slot = self->slots;
-    for (; n > 0; n--) {
-        slot->texture = source->texture;
-        slot++;
-        source++;
-    }
-    }
-    return 1;
-}
 /* copies the second texture list into the material; short lists use the room inside the material itself */
 typedef struct Slot_8001698C {
     s32 texture;
@@ -412,45 +371,7 @@ typedef struct Material_8001698C {
     Slot_8001698C ownSlots[4];
     Slot_8001698C ownOtherSlots[4];
 } Material_8001698C;
-s32 TextureSet_SetPalettes(void *arg0, s32 arg1) {
-    u32 PairList_Count2(void *);
-    Material_8001698C *self = arg0;
-    Slot_8001698C *source = (Slot_8001698C *)arg1;
-    s32 i;
-    u32 count = PairList_Count2(source);
 
-    if (self->otherSlots != 0 && count != PairList_Count2(self->otherSlots)) {
-        if (self->otherSlots == self->ownOtherSlots) {
-            self->otherSlots = 0;
-        } else if (self->otherSlots != 0) {
-            Memory_DeleteArray(self->otherSlots);
-            self->otherSlots = 0;
-        }
-        self->otherCount = 0;
-    }
-    if (self->otherSlots == 0) {
-        if (count + 1 <= 4) {
-            self->otherSlots = self->ownOtherSlots;
-        } else {
-            self->otherSlots = Memory_NewArray((count + 1) * sizeof(Slot_8001698C));
-        }
-        if (self->otherSlots == 0) {
-            return 0;
-        }
-        memset(self->otherSlots, 0, (count + 1) * sizeof(Slot_8001698C));
-        self->otherCount = count;
-    }
-    {
-    s32 n = self->otherCount;
-    Slot_8001698C *slot = self->otherSlots;
-    for (; n > 0; n--) {
-        slot->texture = source->texture;
-        slot++;
-        source++;
-    }
-    }
-    return 1;
-}
 #pragma cplusplus on
 extern "C" u8 lbl_80146008[];
 struct Link_80016B38 {
@@ -502,6 +423,191 @@ extern "C" {
     extern u8 lbl_80146008[];
     void *ModelTextures_Destroy(void *, s32);
 }
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma inline_depth(0)
+static inline void Link_SetNext(Link80016CDC *arg0, Link80016CDC *arg1) {
+    if (arg0->next != arg1) {
+        if (arg0->next != NULL) {
+            Link80016CDC *cur = arg0->next;
+            Link_DetachPrev(cur);
+            Link_SetPrev(cur, arg1);
+            Link_SetNext(arg1, cur);
+        }
+        arg0->next = arg1;
+        Link_SetPrev(arg1, arg0);
+    }
+}
+#pragma pop
+/* adds a node at the end of a list; the list becomes its owner */
+typedef struct Node_80016474 {
+    Link80016CDC link;
+    void *vtbl;
+    void *owner;
+} Node_80016474;
+static inline Link80016CDC *Last_80016474(Link80016CDC *link) {
+    while (link->next != NULL) {
+        link = link->next;
+    }
+    return link;
+}
+#pragma push
+#pragma use_lmw_stmw on
+#pragma always_inline on
+#pragma inline_depth(5)
+void TextureSet_AddHook(void *self, Node_80016474 *node) {
+    if (node == NULL) {
+        return;
+    }
+    node->owner = self;
+    Link_SetNext(Last_80016474((Link80016CDC *)((u8 *)self + 0x1C)), &node->link);
+}
+#pragma pop
+
+void TextureSet_RemoveHook(void *arg0, void *arg1) {
+    void *next;
+    void **prev;
+
+    prev = M2C_FIELD(arg1, void ***, 4);
+    next = M2C_FIELD(arg1, void **, 0);
+    M2C_FIELD(arg1, void **, 4) = NULL;
+    M2C_FIELD(arg1, void **, 0) = NULL;
+    if ((s32)prev != 0) {
+        *prev = next;
+    }
+    if ((s32)next != 0) {
+        M2C_FIELD(next, void ***, 4) = prev;
+    }
+    M2C_FIELD(arg1, s32 *, 0xC) = 0;
+}
+
+#pragma cplusplus on
+extern "C" {
+s32 TextureSet_SetTextures(void *, s32);
+s32 TextureSet_SetPalettes(void *, s32);
+void Gfx_SetLinearFilter(void *, s32);
+void TextureSource_Apply(void *);
+void TextureSource_AddImages(void *, s32, s32);
+void ModelTextures_AfterDraw(void *);
+}
+
+extern "C" void TextureSet_Apply(void *arg0, void *arg1) {
+    TextureSource_Apply(arg0);
+    if (M2C_FIELD(arg1, s32 *, 8) != 0) {
+        s32 loaded = TextureSet_SetTextures(arg0, M2C_FIELD(arg1, s32 *, 8)) & 1;
+        bool valid = loaded & TextureSet_SetPalettes(arg0, M2C_FIELD(arg1, s32 *, 0xC));
+        s32 first = M2C_FIELD(arg0, s32 *, 0x2C);
+        s32 second = M2C_FIELD(arg0, s32 *, 0x30);
+        if (valid) {
+            TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+            for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
+                node->vf0C(first, second);
+            }
+            Gfx_SetLinearFilter((void *)gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
+            TexSet_AddImages((void *)Gfx_GetTextures(gGraphics), (void *)first, (void *)second);
+            for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
+                node->vf10(first, second);
+            }
+        } else {
+            TextureSource_AddImages(arg0, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC));
+        }
+    }
+}
+
+extern "C" void TextureSet_AfterDraw(void *arg0) {
+    Node80016780 *node;
+    for (node = *(Node80016780 **)((u8 *)arg0 + 0x1C); node != 0; node = (Node80016780 *)node->next) {
+        node->vf14();
+    }
+    ModelTextures_AfterDraw(arg0);
+}
+
+#pragma cplusplus reset
+s32 TextureSet_SetTextures(void *arg0, s32 arg1) {
+    u32 PairList_Count(void *);
+    Material_800167E0 *self = arg0;
+    Slot_800167E0 *source = (Slot_800167E0 *)arg1;
+    s32 i;
+    u32 count = PairList_Count(source);
+
+    if (self->slots != 0 && count != PairList_Count(self->slots)) {
+        if (self->slots == self->ownSlots) {
+            self->slots = 0;
+        } else if (self->slots != 0) {
+            Memory_DeleteArray(self->slots);
+            self->slots = 0;
+        }
+        self->slotCount = 0;
+    }
+    if (self->slots == 0) {
+        if (count + 1 <= 4) {
+            self->slots = self->ownSlots;
+        } else {
+            self->slots = Memory_NewArray((count + 1) * sizeof(Slot_800167E0));
+        }
+        if (self->slots == 0) {
+            return 0;
+        }
+        memset(self->slots, 0, (count + 1) * sizeof(Slot_800167E0));
+        self->slotCount = count;
+    }
+    {
+    s32 n = self->slotCount;
+    Slot_800167E0 *slot = self->slots;
+    for (; n > 0; n--) {
+        slot->texture = source->texture;
+        slot++;
+        source++;
+    }
+    }
+    return 1;
+}
+#pragma cplusplus on
+
+#pragma cplusplus reset
+s32 TextureSet_SetPalettes(void *arg0, s32 arg1) {
+    u32 PairList_Count2(void *);
+    Material_8001698C *self = arg0;
+    Slot_8001698C *source = (Slot_8001698C *)arg1;
+    s32 i;
+    u32 count = PairList_Count2(source);
+
+    if (self->otherSlots != 0 && count != PairList_Count2(self->otherSlots)) {
+        if (self->otherSlots == self->ownOtherSlots) {
+            self->otherSlots = 0;
+        } else if (self->otherSlots != 0) {
+            Memory_DeleteArray(self->otherSlots);
+            self->otherSlots = 0;
+        }
+        self->otherCount = 0;
+    }
+    if (self->otherSlots == 0) {
+        if (count + 1 <= 4) {
+            self->otherSlots = self->ownOtherSlots;
+        } else {
+            self->otherSlots = Memory_NewArray((count + 1) * sizeof(Slot_8001698C));
+        }
+        if (self->otherSlots == 0) {
+            return 0;
+        }
+        memset(self->otherSlots, 0, (count + 1) * sizeof(Slot_8001698C));
+        self->otherCount = count;
+    }
+    {
+    s32 n = self->otherCount;
+    Slot_8001698C *slot = self->otherSlots;
+    for (; n > 0; n--) {
+        slot->texture = source->texture;
+        slot++;
+        source++;
+    }
+    }
+    return 1;
+}
+#pragma cplusplus on
+
 extern "C" void *TextureSet_Destroy(Material_80016B38 *self, s32 arg1) {
     if (self != 0) {
         self->vtbl = ((u8 *)lbl_801467D8);
@@ -570,112 +676,8 @@ extern "C" void *TextureSet_Destroy(Material_80016B38 *self, s32 arg1) {
     }
     return self;
 }
+
 #pragma cplusplus reset
-
-
-
-#pragma push
-#pragma inline_depth(0)
-static inline void Link_SetNext(Link80016CDC *arg0, Link80016CDC *arg1) {
-    if (arg0->next != arg1) {
-        if (arg0->next != NULL) {
-            Link80016CDC *cur = arg0->next;
-            Link_DetachPrev(cur);
-            Link_SetPrev(cur, arg1);
-            Link_SetNext(arg1, cur);
-        }
-        arg0->next = arg1;
-        Link_SetPrev(arg1, arg0);
-    }
-}
-#pragma pop
-/* adds a node at the end of a list; the list becomes its owner */
-typedef struct Node_80016474 {
-    Link80016CDC link;
-    void *vtbl;
-    void *owner;
-} Node_80016474;
-static inline Link80016CDC *Last_80016474(Link80016CDC *link) {
-    while (link->next != NULL) {
-        link = link->next;
-    }
-    return link;
-}
-#pragma push
-#pragma use_lmw_stmw on
-#pragma always_inline on
-#pragma inline_depth(5)
-void TextureSet_AddHook(void *self, Node_80016474 *node) {
-    if (node == NULL) {
-        return;
-    }
-    node->owner = self;
-    Link_SetNext(Last_80016474((Link80016CDC *)((u8 *)self + 0x1C)), &node->link);
-}
-#pragma pop
-
-
-void TextureSet_RemoveHook(void *arg0, void *arg1) {
-    void *next;
-    void **prev;
-
-    prev = M2C_FIELD(arg1, void ***, 4);
-    next = M2C_FIELD(arg1, void **, 0);
-    M2C_FIELD(arg1, void **, 4) = NULL;
-    M2C_FIELD(arg1, void **, 0) = NULL;
-    if ((s32)prev != 0) {
-        *prev = next;
-    }
-    if ((s32)next != 0) {
-        M2C_FIELD(next, void ***, 4) = prev;
-    }
-    M2C_FIELD(arg1, s32 *, 0xC) = 0;
-}
-
-#pragma cplusplus on
-extern "C" {
-s32 TextureSet_SetTextures(void *, s32);
-s32 TextureSet_SetPalettes(void *, s32);
-void Gfx_SetLinearFilter(void *, s32);
-void TextureSource_Apply(void *);
-void TextureSource_AddImages(void *, s32, s32);
-void ModelTextures_AfterDraw(void *);
-}
-
-extern "C" void TextureSet_Apply(void *arg0, void *arg1) {
-    TextureSource_Apply(arg0);
-    if (M2C_FIELD(arg1, s32 *, 8) != 0) {
-        s32 loaded = TextureSet_SetTextures(arg0, M2C_FIELD(arg1, s32 *, 8)) & 1;
-        bool valid = loaded & TextureSet_SetPalettes(arg0, M2C_FIELD(arg1, s32 *, 0xC));
-        s32 first = M2C_FIELD(arg0, s32 *, 0x2C);
-        s32 second = M2C_FIELD(arg0, s32 *, 0x30);
-        if (valid) {
-            TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
-            for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
-                node->vf0C(first, second);
-            }
-            Gfx_SetLinearFilter((void *)gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
-            TexSet_AddImages((void *)Gfx_GetTextures(gGraphics), (void *)first, (void *)second);
-            for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
-                node->vf10(first, second);
-            }
-        } else {
-            TextureSource_AddImages(arg0, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC));
-        }
-    }
-}
-
-extern "C" void TextureSet_AfterDraw(void *arg0) {
-    Node80016780 *node;
-    for (node = *(Node80016780 **)((u8 *)arg0 + 0x1C); node != 0; node = (Node80016780 *)node->next) {
-        node->vf14();
-    }
-    ModelTextures_AfterDraw(arg0);
-}
-#pragma cplusplus reset
-
-
-
 
 void *lbl_801467D8[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureSet_QueryType, (void *)TextureSet_Destroy, (void *)TextureSet_Apply, (void *)TextureSet_AfterDraw,

@@ -50,7 +50,6 @@ extern s32 Team_GetLeague(void *);
 
 typedef struct O7142C0 { void *vt; u8 pad[0x44]; void *vt48; u8 pad4C[8]; s32 unk54; s32 unk58; } O7142C0;
 
-
 extern u8 *gMatch;
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
@@ -172,7 +171,6 @@ struct B6FFDDC {
     u8 pad[0x110];
     B6FFDDC() { ModelNode_Init(this); }
 };
-
 
 struct T6FFDDC {
     s32 f0;
@@ -502,6 +500,10 @@ int Team_IsMlb(s32 arg0) {
 }
 
 void* Season_GetClubId(void);
+
+/* Tells whether a place of the season is worn by one of the two all-star teams. */
+int Season_IsAllStarPlace(void *arg0) { Team_IsAllStar((int)Season_GetClubId()); }
+
 /* Tells whether a team is one of the two all-star teams. */
 int Team_IsAllStar(int arg0) {
     if (31 <= arg0 && arg0 <= 32) {
@@ -509,8 +511,6 @@ int Team_IsAllStar(int arg0) {
     }
     return 0;
 }
-/* Tells whether a place of the season is worn by one of the two all-star teams. */
-int Season_IsAllStarPlace(void *arg0) { Team_IsAllStar((int)Season_GetClubId()); }
 
 /* Tells if a team was made in Arrange. */
 int Team_IsArrange(int arg0) {

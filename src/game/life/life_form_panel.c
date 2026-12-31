@@ -594,6 +594,24 @@ extern "C" { u32 PanelPictureList_GetSize(void *); void ScrollBar_Show(void *, s
 #define NB(p) (((u32 (*)(void *))LifeFormGroupList_GetCount)(p))
 #define OBJ(off, i) (*PanelPictureList_At((u8 *)self + off, (void *)i))
 #pragma dont_inline on
+
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma ppc_iro_level reset
+
+/* Tells how many forms a group has. */
+s32 LifeFormList_GetCount(void *arg0) {
+    return LifeFormList_ReadCount(arg0);
+}
+
+/* Gives one form of a group. */
+void *LifeFormList_GetAt(void *arg0, u32 arg1) {
+    return LifeFormList_FindEntry(arg0, arg1);
+}
+
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma ppc_iro_level 1
 /* Shows the groups of forms: standard, open, side arm and the like. */
 extern "C" void LifeFormPanel_ShowGroups(void *self)
 {
@@ -662,19 +680,9 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)self + 0x27A0, 0.0f, 0.0f);
     ScrollBar_Show(((LifeFormPanel *)self)->unk2904, 0);
 }
+#pragma ppc_iro_level reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-#pragma ppc_iro_level reset
-
-/* Tells how many forms a group has. */
-s32 LifeFormList_GetCount(void *arg0) {
-    return LifeFormList_ReadCount(arg0);
-}
-
-/* Gives one form of a group. */
-void *LifeFormList_GetAt(void *arg0, u32 arg1) {
-    return LifeFormList_FindEntry(arg0, arg1);
-}
 
 /* Tells how many groups of forms are shown. */
 void LifeFormGroupList_GetCount(void) {

@@ -776,10 +776,13 @@ extern "C" void SeasonMessageList_PopBack(void *arg0) {
 }
 #pragma cplusplus reset
 
-void SeasonMessageListIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
-
 #pragma dont_inline on
 void SeasonMessageList_Begin(void *arg0, void *arg1) { SeasonMessageListIter_Set((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+
+#pragma dont_inline reset
+void SeasonMessageListIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
+#pragma dont_inline on
+
 void SeasonMessageList_End(void *arg0, void *arg1) { SeasonMessageListIter_Set((int *)arg0, (int)((char *)arg1 + 4)); }
 #pragma dont_inline reset
 

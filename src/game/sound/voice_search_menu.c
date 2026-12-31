@@ -998,6 +998,16 @@ extern "C" inline void Math_ClearVec4(void *place) {
 #define NEW_PANEL_27064C(parent, kind) (Node_27064C *)Screen_CreatePanel(parent, kind)
 #pragma ppc_iro_level 1
 #pragma legacy_struct_alignment on
+
+#pragma legacy_struct_alignment reset
+#pragma ppc_iro_level reset
+#pragma cplusplus reset
+
+int VoiceSearchMenu_SelectOption(void) { return 1; }
+
+#pragma cplusplus on
+#pragma legacy_struct_alignment on
+#pragma ppc_iro_level 1
 /* makes every part of the screen */
 extern "C" void VoiceSearchMenu_BuildParts(void *screen) {
     Screen_27064C *self = (Screen_27064C *)screen;
@@ -1063,11 +1073,10 @@ extern "C" void VoiceSearchMenu_BuildParts(void *screen) {
     VoiceSearchMenu_BuildNotFoundMessage((u8 *)self);
     ListCursor_InitLine(self->blink, 2, 1, 0);
 }
-#pragma legacy_struct_alignment reset
 #pragma ppc_iro_level reset
+#pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-int VoiceSearchMenu_SelectOption(void) { return 1; }
 #pragma cplusplus on
 
 /* Shows the recorded name the player has now. */

@@ -1432,6 +1432,13 @@ extern "C" void MatchRoster_SetupTeam(u8 *self, u8 *a, s32 b, s32 c) {
         MatchRoster_SendToMatch(self, a, c, ((V_5F71AC *)self)->m2(a, b, c), 1);
     }
 }
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+int MatchRoster_UsesTodaysStarter(void) { return 1; }
+#pragma use_lmw_stmw reset
+#pragma cplusplus on
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 extern u16 Roster_GetSlotPlayerId();
@@ -1738,8 +1745,6 @@ s32 MatchRoster_FillAllStars(Self5F77A0 *self, u8 *a, s32 c) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-int MatchRoster_UsesTodaysStarter(void) { return 1; }
-
 int MatchEntryIter_NotEqual(void) {
     return !MatchEntryIter_Equal();
 }
@@ -1859,6 +1864,16 @@ extern "C" void *PlayerSlotMap_Destroy(void *, s32);
 
 #pragma dont_inline off
 #pragma auto_inline on
+
+#pragma auto_inline reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+int ByteMap_GetEntryAtPosition(int* arg0) { return *arg0; }
+
+#pragma auto_inline on
+#pragma cplusplus on
+#pragma dont_inline off
 /* Picks who plays a spring training game: fewer minor leaguers as the days go by. */
 extern "C" s32 MatchRoster_FillSpringTeam(void *self, s32 unused, void *team) {
     s32 player;
@@ -1991,11 +2006,9 @@ extern "C" s32 MatchRoster_FillSpringTeam(void *self, s32 unused, void *team) {
     PlayerRanking_Destroy(&sorter, -1);
     return n;
 }
-#pragma auto_inline reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-int ByteMap_GetEntryAtPosition(int* arg0) { return *arg0; }
+#pragma auto_inline reset
 
 int PlayerSlotMap_FindSuccessor(int);
 int *PlayerSlotMap_AdvancePosition(int *arg0) {
@@ -4144,6 +4157,26 @@ void ClubSetup_New(void) {
     lbl_1_bss_20748[0] = p;
 }
 #pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+void* ClubSetup_Get(void);
+void* ClubSetup_Get(void) { return lbl_1_bss_20748[0]; }
+
+#pragma cplusplus on
+#pragma inline_depth (smart)
+extern "C" void ClubSetup_Free(void) {
+    VDel5ED *p = *(VDel5ED **)lbl_1_bss_20748;
+    if (p != 0) {
+        if (p != 0) {
+            p->vf08(1);
+        }
+        lbl_1_bss_20748[0] = 0;
+    }
+}
+
+#pragma cplusplus reset
+#pragma inline_depth inline_depth(smart)
 /* Puts the thirty real clubs in their leagues and divisions and notes the user's team. */
 void Season_SetupClubs(void *arg0) {
     void ClubSetup_Free(void);
@@ -4173,22 +4206,9 @@ void Season_SetupClubs(void *arg0) {
     Season_RebuildDivisions(ClubSetup_Get());
     ClubSetup_Free();
 }
-#pragma use_lmw_stmw reset
-
-void* ClubSetup_Get(void);
-void* ClubSetup_Get(void) { return lbl_1_bss_20748[0]; }
-
+#pragma inline_depth reset
 #pragma cplusplus on
-#pragma inline_depth (smart)
-extern "C" void ClubSetup_Free(void) {
-    VDel5ED *p = *(VDel5ED **)lbl_1_bss_20748;
-    if (p != 0) {
-        if (p != 0) {
-            p->vf08(1);
-        }
-        lbl_1_bss_20748[0] = 0;
-    }
-}
+
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 

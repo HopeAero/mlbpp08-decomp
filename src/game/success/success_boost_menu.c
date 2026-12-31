@@ -3454,16 +3454,6 @@ public:
 };
 #pragma cplusplus reset
 
-/* Destroys the gamble board. */
-void* SuccessGamble_Destroy(void* arg0, int arg1) {
-    if (arg0 != 0) {
-        gSuccessGamble[0] = 0;
-        SuccessBlinkWindow_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
 /* Prepares the gamble board. */
 void *SuccessGamble_Create(void *arg0, s32 arg1) {
     SuccessBlinkWindow_Create(arg0);
@@ -3471,6 +3461,16 @@ void *SuccessGamble_Create(void *arg0, s32 arg1) {
     *(void **)arg0 = ((u8 *)lbl_1_data_599D8);
     SuccessGamble_Init(arg0);
     ((struct Unk21E318 *)arg0)->vf1C(1);
+    return arg0;
+}
+
+/* Destroys the gamble board. */
+void* SuccessGamble_Destroy(void* arg0, int arg1) {
+    if (arg0 != 0) {
+        gSuccessGamble[0] = 0;
+        SuccessBlinkWindow_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
     return arg0;
 }
 

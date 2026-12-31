@@ -1800,98 +1800,7 @@ class Work4A3F {
 };
 inline Work4A3F::Work4A3F() {}
 #pragma function_align 4
-/* Puts everything the MLB Life player has at its starting value. */
-extern "C" void *Life_ClearCareer(void *arg0) {
-    Work4A3F *self = (Work4A3F *)arg0;
-    self->__ct();
-    self->w683C = 0;
-    self->w6840 = 1;
-    self->h2C = 1;
-    self->b8C[0] = 2;
-    self->b8C[3] = 7;
-    for (s32 i = 0; i < 3; i++) self->b6844[i] = 0;
-    self->h00 = 0;
-    for (s32 i = 0; i < 19; i++) self->b04[i] = 0;
-    for (s32 i = 20; i < 27; i++) self->b04[i] = 0;
-    self->b04[19] = 0;
-    self->h28 = 0;
-    self->h2A = 0;
-    self->h32 = 0;
-    self->h2E = 0;
-    self->h34 = 0;
-    self->h36 = 0;
-    self->h3A = 0;
-    self->h3C = 0;
-    self->h30 = 0;
-    self->w44 = 0;
-    self->w48 = 0;
-    self->w4C = 0;
-    self->w50 = 0;
-    self->w54 = 0;
-    self->w58 = 0;
-    self->w5C = 0;
-    self->w60 = 0;
-    self->w64 = 0;
-    self->w70 = 0;
-    self->w74 = 0;
-    self->w78 = 0;
-    self->w68 = 0;
-    self->w6C = 0;
-    self->b8C[1] = 0;
-    self->b8C[2] = 0;
-    self->b8C[4] = 0;
-    self->b8C[5] = 0;
-    self->b8C[6] = 0;
-    self->b8C[7] = 0;
-    self->b8C[8] = 0;
-    self->b8C[9] = 0;
-    self->b8C[10] = 0;
-    self->b8C[11] = 0;
-    self->b8C[12] = 0;
-    self->b8C[13] = 0;
-    self->b8C[14] = 0;
-    self->b8C[15] = 0;
-    self->b8C[16] = 0;
-    self->b8C[17] = 0;
-    self->b8C[18] = 0;
-    self->b8C[19] = 0;
-    self->b8C[20] = 0;
-    self->b8C[21] = 0;
-    self->b8C[22] = 0;
-    self->b8C[23] = 0;
-    self->b8C[24] = 0;
-    self->b8C[25] = 0;
-    self->b8C[26] = 0;
-    self->b8C[27] = 0;
-    self->b8C[28] = 0;
-    self->b8C[29] = 0;
-    self->b8C[30] = 0;
-    self->b8C[31] = 0;
-    self->b8C[32] = 0;
-    self->b8C[33] = 0;
-    self->resultCount = 0;
-    memset(self->results, 0, sizeof(self->results));
-    for (s32 i = 0; i < 6; i++) {
-        self->slots[i].clear();
-    }
-    self->b125A = 0;
-    for (s32 i = 0; i < 13; i++) self->limits[i] = 44;
-    self->moveCount = 0;
-    memset(self->moves, 0, sizeof(self->moves));
-    self->offerCount = 0;
-    memset(self->offers, 0, sizeof(self->offers));
-    self->answerCount = 0;
-    memset(self->answers, 0, sizeof(self->answers));
-    self->dealCount = 0;
-    memset(self->deals, 0, sizeof(self->deals));
-    for (s32 i = 0; i < 9; i++) self->positions[i].clear();
-    for (s32 i = 0; i < 80; i++) self->places[i].clear();
-    for (s32 i = 0; i < 6; i++) self->items[i].clear();
-    for (s32 i = 0; i < 6;) self->dates[i++].clear();
-    memset(self->players, 0, sizeof(self->players));
-    for (s32 i = 0; i < 6; i++) self->flags[i] = 0;
-    return self;
-}
+
 #pragma function_align reset
 #pragma auto_inline reset
 #pragma dont_inline reset
@@ -2058,6 +1967,107 @@ u32 Life_WasInjured(void) { return ((struct { u8 pad[0x68C0]; u32 a : 6; u32 f :
 void fn_1_4A3F1C(u32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 7; u32 f : 1; u32 b : 24; } *)gLifePlayer)->f = arg0; }
 
 u32 fn_1_4A3F34(void) { return ((struct { u8 pad[0x68C0]; u32 a : 7; u32 f : 1; u32 b : 24; } *)gLifePlayer)->f; }
+
+#pragma auto_inline on
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma function_align 4
+/* Puts everything the MLB Life player has at its starting value. */
+extern "C" void *Life_ClearCareer(void *arg0) {
+    Work4A3F *self = (Work4A3F *)arg0;
+    self->__ct();
+    self->w683C = 0;
+    self->w6840 = 1;
+    self->h2C = 1;
+    self->b8C[0] = 2;
+    self->b8C[3] = 7;
+    for (s32 i = 0; i < 3; i++) self->b6844[i] = 0;
+    self->h00 = 0;
+    for (s32 i = 0; i < 19; i++) self->b04[i] = 0;
+    for (s32 i = 20; i < 27; i++) self->b04[i] = 0;
+    self->b04[19] = 0;
+    self->h28 = 0;
+    self->h2A = 0;
+    self->h32 = 0;
+    self->h2E = 0;
+    self->h34 = 0;
+    self->h36 = 0;
+    self->h3A = 0;
+    self->h3C = 0;
+    self->h30 = 0;
+    self->w44 = 0;
+    self->w48 = 0;
+    self->w4C = 0;
+    self->w50 = 0;
+    self->w54 = 0;
+    self->w58 = 0;
+    self->w5C = 0;
+    self->w60 = 0;
+    self->w64 = 0;
+    self->w70 = 0;
+    self->w74 = 0;
+    self->w78 = 0;
+    self->w68 = 0;
+    self->w6C = 0;
+    self->b8C[1] = 0;
+    self->b8C[2] = 0;
+    self->b8C[4] = 0;
+    self->b8C[5] = 0;
+    self->b8C[6] = 0;
+    self->b8C[7] = 0;
+    self->b8C[8] = 0;
+    self->b8C[9] = 0;
+    self->b8C[10] = 0;
+    self->b8C[11] = 0;
+    self->b8C[12] = 0;
+    self->b8C[13] = 0;
+    self->b8C[14] = 0;
+    self->b8C[15] = 0;
+    self->b8C[16] = 0;
+    self->b8C[17] = 0;
+    self->b8C[18] = 0;
+    self->b8C[19] = 0;
+    self->b8C[20] = 0;
+    self->b8C[21] = 0;
+    self->b8C[22] = 0;
+    self->b8C[23] = 0;
+    self->b8C[24] = 0;
+    self->b8C[25] = 0;
+    self->b8C[26] = 0;
+    self->b8C[27] = 0;
+    self->b8C[28] = 0;
+    self->b8C[29] = 0;
+    self->b8C[30] = 0;
+    self->b8C[31] = 0;
+    self->b8C[32] = 0;
+    self->b8C[33] = 0;
+    self->resultCount = 0;
+    memset(self->results, 0, sizeof(self->results));
+    for (s32 i = 0; i < 6; i++) {
+        self->slots[i].clear();
+    }
+    self->b125A = 0;
+    for (s32 i = 0; i < 13; i++) self->limits[i] = 44;
+    self->moveCount = 0;
+    memset(self->moves, 0, sizeof(self->moves));
+    self->offerCount = 0;
+    memset(self->offers, 0, sizeof(self->offers));
+    self->answerCount = 0;
+    memset(self->answers, 0, sizeof(self->answers));
+    self->dealCount = 0;
+    memset(self->deals, 0, sizeof(self->deals));
+    for (s32 i = 0; i < 9; i++) self->positions[i].clear();
+    for (s32 i = 0; i < 80; i++) self->places[i].clear();
+    for (s32 i = 0; i < 6; i++) self->items[i].clear();
+    for (s32 i = 0; i < 6;) self->dates[i++].clear();
+    memset(self->players, 0, sizeof(self->players));
+    for (s32 i = 0; i < 6; i++) self->flags[i] = 0;
+    return self;
+}
+#pragma function_align reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma auto_inline reset
 
 extern void *LifeStats_GetPastCareer(void);
 u32 LifeStats_GetPastCareerStat(s32 arg0) {

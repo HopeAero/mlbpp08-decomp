@@ -24,7 +24,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
 
@@ -550,6 +549,13 @@ extern MatchState *gMatch;
 extern void MatchTeam_LoadFatigue(u8 *);
 extern s32 Player_GetMainPosition(void *);
 static inline MatchTeam *Get5BF31C(s32 i) { return &gMatch->teamData[i]; }
+
+void* Player_GetEnergy();
+extern void Condition_GetEnergyBonus(void*);
+void Player_GetEnergyBonus(s32 arg0) {
+    Condition_GetEnergyBonus(Player_GetEnergy());
+}
+
 void TirednessRules_AddMatchFatigue(void *self) {
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -578,12 +584,6 @@ void TirednessRules_AddMatchFatigue(void *self) {
             }
         }
     }
-}
-
-void* Player_GetEnergy();
-extern void Condition_GetEnergyBonus(void*);
-void Player_GetEnergyBonus(s32 arg0) {
-    Condition_GetEnergyBonus(Player_GetEnergy());
 }
 
 const s32 lbl_1_rodata_3C9D8[30] = {

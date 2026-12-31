@@ -631,14 +631,14 @@ int Model_IsFaceReady(u8 *arg0) {
     return 0;
 }
 
-void fn_1_167454(u8 *arg0, s32 arg1) {
-    arg0[0x1BC7] = arg1;
-}
-
 /* Whether the uniform of a character is in place and none is on its way. */
 int Model_IsUniformReady(u8 *arg0) {
     if (arg0[0x1C0B] != 0 && arg0[0x1C09] == 0) return 1;
     return 0;
+}
+
+void fn_1_167454(u8 *arg0, s32 arg1) {
+    arg0[0x1BC7] = arg1;
 }
 
 extern void Model_SetPiecesVisible(void *, int);

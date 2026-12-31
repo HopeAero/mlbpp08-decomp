@@ -827,6 +827,35 @@ extern "C" void DayWork_EndRegularDay(void *arg0) {
     Contract_AddDaysToAll(arg0, 1);
 }
 
+#pragma cplusplus reset
+#pragma optimize_for_size on
+/* Adds days with the team to every player, and of service to those in the majors. */
+void Contract_AddDaysToAll(void *arg0, s32 arg1) {
+    extern s32 *Season_GetTeamList();
+    extern void *Roster_GetSlot(void *, s32);
+    extern void Contract_AddTeamDays(u16, s32);
+    extern void Contract_AddServiceDays(u16, s32);
+    extern u8 Roster_GetSlotLevel(void *);
+    s32 **p = (s32 * *)Season_GetTeamList();
+    s32 n = Season_CountTeams();
+    s32 i;
+    for (i = 0; i < n; p++, i++) {
+        void *obj = *p;
+        s32 cnt = Roster_CountPlayers(obj);
+        s32 j;
+        for (j = 0; j < cnt; j++) {
+            void *a = Roster_GetSlot(obj, j);
+            u16 id = Roster_GetSlotPlayerId(a);
+            Contract_AddTeamDays(id, arg1);
+            if (Roster_GetSlotLevel(a) == 1) {
+                Contract_AddServiceDays(id, arg1);
+            }
+        }
+    }
+}
+#pragma optimize_for_size reset
+#pragma cplusplus on
+
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -878,30 +907,7 @@ void WeekStats_ClearAll(void);
 void MonthStats_ClearAll(void);
 #pragma optimize_for_size on
 #pragma dont_inline on
-/* Adds days with the team to every player, and of service to those in the majors. */
-void Contract_AddDaysToAll(void *arg0, s32 arg1) {
-    extern s32 *Season_GetTeamList();
-    extern void *Roster_GetSlot(void *, s32);
-    extern void Contract_AddTeamDays(u16, s32);
-    extern void Contract_AddServiceDays(u16, s32);
-    extern u8 Roster_GetSlotLevel(void *);
-    s32 **p = (s32 * *)Season_GetTeamList();
-    s32 n = Season_CountTeams();
-    s32 i;
-    for (i = 0; i < n; p++, i++) {
-        void *obj = *p;
-        s32 cnt = Roster_CountPlayers(obj);
-        s32 j;
-        for (j = 0; j < cnt; j++) {
-            void *a = Roster_GetSlot(obj, j);
-            u16 id = Roster_GetSlotPlayerId(a);
-            Contract_AddTeamDays(id, arg1);
-            if (Roster_GetSlotLevel(a) == 1) {
-                Contract_AddServiceDays(id, arg1);
-            }
-        }
-    }
-}
+
 #pragma dont_inline reset
 #pragma optimize_for_size reset
 #pragma cplusplus on

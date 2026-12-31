@@ -479,6 +479,10 @@ void TeamPlayerScrollList_Update(void *arg0) {
     ScrollList_Update(arg0);
 }
 
+void TeamPlayerScrollList_End(void) {
+    fn_1_547984();
+}
+
 void *RosterIdList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
     fields[0] = (u32)((u8 *)lbl_1_data_14F7F0);
@@ -574,9 +578,6 @@ extern "C" void *PlayerRowHolder_Destroy(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-void TeamPlayerScrollList_End(void) {
-    fn_1_547984();
-}
 int PlayerRowHolder_Get(int *arg0) {
     return PlayerRowHolder_Access(arg0);
 }
@@ -602,6 +603,22 @@ void *RosterIdList_InitBlock(void *arg0) {
     ((RosterIdList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void *RosterIdList_DestroyBlock(void *arg0, s32 arg1) {
+    if (arg0 != 0) {
+        fn_1_4072EC_cls *p;
+        *(void **)arg0 = ((u32 *)lbl_1_data_14F7FC);
+        p = *(fn_1_4072EC_cls **)((char *)arg0 + 4);
+        if (p != 0) {
+            delete p;
+            *(fn_1_4072EC_cls **)((char *)arg0 + 4) = 0;
+        }
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus reset
 
 void *RosterIdList_Get(void *arg0, u32 idx) {
     u32 n = idx / 0x2C;
@@ -633,19 +650,7 @@ extern void *lbl_1_data_14F830[];
 extern void *TeamPicker_Create(void *);
 
 #pragma cplusplus on
-extern "C" void *RosterIdList_DestroyBlock(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        fn_1_4072EC_cls *p;
-        *(void **)arg0 = ((u32 *)lbl_1_data_14F7FC);
-        p = *(fn_1_4072EC_cls **)((char *)arg0 + 4);
-        if (p != 0) {
-            delete p;
-            *(fn_1_4072EC_cls **)((char *)arg0 + 4) = 0;
-        }
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
+
 #pragma cplusplus reset
 void** SeasonTeamPicker_Create(void** arg0) {
     TeamPicker_Create(arg0);

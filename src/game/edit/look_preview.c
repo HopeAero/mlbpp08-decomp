@@ -1405,6 +1405,23 @@ void LeagueRoster_GetSlot(void *arg0, void *arg1, s32 arg2) {
     Roster_GetSlot(arg1, arg2);
 }
 
+#pragma cplusplus on
+class Unk107BB0 {
+public:
+    virtual void vf08();
+    virtual void vf0C();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1C();
+    virtual void vf20();
+};
+#pragma cplusplus reset
+#pragma cplusplus on
+/* Finds the starters of a League team again. */
+extern "C" void LeagueRoster_Refresh(Unk107BB0 *self) { self->vf20(); }
+#pragma cplusplus reset
+
 void* fn_1_107BC0(void* arg0, void* arg1) {
     return PlayerTable_GetById(arg1);
 }
@@ -1430,18 +1447,7 @@ void *RosterList_Create(void *arg0) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-class Unk107BB0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-};
-/* Finds the starters of a League team again. */
-extern "C" void LeagueRoster_Refresh(Unk107BB0 *self) { self->vf20(); }
+
 class Unk107CD4 {
 public:
     virtual void vf08();

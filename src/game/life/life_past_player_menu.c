@@ -401,16 +401,6 @@ extern "C" void LifePastPlayerMenu_BuildOptions(void *arg0) {
     LifeCareerFrameHolder_Get((u8 *)arg0 + 0x2CA0)->vf10(1);
 }
 
-/* Adds the cursor of the eight options. */
-extern "C" void LifePastPlayerMenu_BuildCursor(void *arg0) {
-    VObj417998 *obj = (VObj417998 *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
-    M2C_FIELD(arg0, VObj417998 **, 0x2C90) = obj;
-    Pane_SetRoot(obj, 0);
-    Pane_SetPos(M2C_FIELD(arg0, VObj417998 **, 0x2C90), (u8 *)arg0 + 0x2C10);
-    CursorFrame_SetSize(M2C_FIELD(arg0, VObj417998 **, 0x2C90), 96.0f, 45.0f);
-    M2C_FIELD(arg0, VObj417998 **, 0x2C90)->vf10(1);
-}
-
 class VObj418458 {
 public:
     virtual ~VObj418458();
@@ -449,6 +439,17 @@ extern "C" void LifePastPlayerMenu_BuildHelpText(void *arg0) {
     LifeTextFrame_SetLineCount(((LifePastPlayerMenu *)arg0)->unk2C94, 2);
     M2C_FIELD(arg0, VObj418458 **, 0x2C94)->vf10(1);
 }
+
+/* Adds the cursor of the eight options. */
+extern "C" void LifePastPlayerMenu_BuildCursor(void *arg0) {
+    VObj417998 *obj = (VObj417998 *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
+    M2C_FIELD(arg0, VObj417998 **, 0x2C90) = obj;
+    Pane_SetRoot(obj, 0);
+    Pane_SetPos(M2C_FIELD(arg0, VObj417998 **, 0x2C90), (u8 *)arg0 + 0x2C10);
+    CursorFrame_SetSize(M2C_FIELD(arg0, VObj417998 **, 0x2C90), 96.0f, 45.0f);
+    M2C_FIELD(arg0, VObj417998 **, 0x2C90)->vf10(1);
+}
+
 #pragma cplusplus reset
 
 /* Puts the cursor on the chosen option. */

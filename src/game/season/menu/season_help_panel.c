@@ -364,6 +364,11 @@ void SeasonHelpRowList_Append(void *arg0, void *arg1) {
     SeasonHelpRowList_Push(arg0, arg1);
 }
 
+int SeasonHelpTopicList_Append(void *arg0, int arg1);
+int SeasonHelpTopicList_Add(void *arg0, int arg1) {
+    return SeasonHelpTopicList_Append(arg0, arg1);
+}
+
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void SeasonHelpRow_ResetMark(void *);
@@ -457,10 +462,6 @@ void SeasonHelpRowList_Begin(void *arg0, s32 arg1) {
     SeasonHelpRowIter_Set(arg0, 0, arg1);
 }
 
-void SeasonHelpRowList_End(void *arg0, void *arg1) {
-    SeasonHelpRowIter_Set(arg0, SeasonHelpRowList_GetSize(arg1), (s32)arg1);
-}
-
 void SeasonHelpRowIter_Set(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = arg2;
@@ -479,67 +480,29 @@ void SeasonHelpRowIter_Next(s32 *arg0) {
     *arg0 += 1;
 }
 
+void SeasonHelpRowList_End(void *arg0, void *arg1) {
+    SeasonHelpRowIter_Set(arg0, SeasonHelpRowList_GetSize(arg1), (s32)arg1);
+}
+
 #pragma scheduling off
 void SeasonHelpRowIter_Copy(void *arg0, void *arg1) {
     *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1;
 }
 #pragma scheduling reset
 
-void *SeasonHelpRowList_GetAt(void *arg0, void *arg1) {
-    u32 n = (u32)arg1 >> 6;
-    u32 off = (u32)arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
-    u32 i;
-    for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
-    }
-    return node + off * 4 + 0xc;
-}
-
-int SeasonHelpRowList_GetCount(int* arg0) { return arg0[1]; }
-
 #pragma cplusplus on
-extern "C" int SeasonHelpRowList_Clear(void *arg0) {
-    VObj08 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj08 **)((char *)arg0 + 0x14);
-    if (p != 0) {
-        p->vf08(1);
-    }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
-    return 1;
-}
+
 #pragma cplusplus reset
 
 void *SeasonHelpTopicList_Free(void *, int);
 extern void *lbl_1_data_15EEF4[];
 int SeasonHelpTopicList_Clear(void *);
 void *SeasonHelpTopicList_DestroyBlock(void *, s32);
-void *SeasonHelpTopicList_Free(void *arg0, int arg1) {
-    if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_15EEF4);
-        SeasonHelpTopicList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SeasonHelpTopicList_DestroyBlock((char *)arg0 + 0x10, -1);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
 
 int SeasonHelpTopicList_AddBlock(void *);
 void SeasonHelpTopicList_CopyEntry(s32 *, const s32 *);
-int SeasonHelpTopicList_Append(void *arg0, int arg1);
-void *SeasonHelpTopicList_GetAt();
 
-int SeasonHelpTopicList_Add(void *arg0, int arg1) {
-    return SeasonHelpTopicList_Append(arg0, arg1);
-}
+void *SeasonHelpTopicList_GetAt();
 
 void *SeasonHelpTopicList_At(void *arg0, void *arg1) {
     return SeasonHelpTopicList_GetAt(arg0, arg1);
@@ -739,6 +702,37 @@ int SeasonHelpRowList_Push(s32 *__restrict arg0, s32 *__restrict arg1) {
     return 1;
 }
 
+void *SeasonHelpRowList_GetAt(void *arg0, void *arg1) {
+    u32 n = (u32)arg1 >> 6;
+    u32 off = (u32)arg1 & 0x3F;
+    char *node = (char *)arg0 + 0x10;
+    u32 i;
+    for (i = 0; i < n; i++) {
+        node = *(char **)(node + 4);
+    }
+    return node + off * 4 + 0xc;
+}
+
+int SeasonHelpRowList_GetCount(int* arg0) { return arg0[1]; }
+
+#pragma cplusplus on
+extern "C" int SeasonHelpRowList_Clear(void *arg0) {
+    VObj08 *p;
+    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
+    *(s32 *)((char *)arg0 + 0x18) = 0;
+    p = *(VObj08 **)((char *)arg0 + 0x14);
+    if (p != 0) {
+        p->vf08(1);
+    }
+    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
+    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
+    *(s32 *)((char *)arg0 + 4) = 0;
+    *(s32 *)((char *)arg0 + 8) = 1;
+    *(s32 *)((char *)arg0 + 0xc) = 0;
+    return 1;
+}
+#pragma cplusplus reset
+
 int SeasonHelpRowList_AddBlock(void *arg0) {
     void *node = Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
@@ -764,6 +758,18 @@ void *SeasonHelpTopicList_Init(void *arg0) {
     fields[2] = 1;
     fields[3] = 0;
     SeasonHelpTopicList_InitBlock((char *)arg0 + 0x10);
+    return arg0;
+}
+
+void *SeasonHelpTopicList_Free(void *arg0, int arg1) {
+    if (arg0 != 0) {
+        *(void **)arg0 = ((u8 *)lbl_1_data_15EEF4);
+        SeasonHelpTopicList_Clear(arg0);
+        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
+        *(int *)((char *)arg0 + 0x18) = 0;
+        SeasonHelpTopicList_DestroyBlock((char *)arg0 + 0x10, -1);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
     return arg0;
 }
 

@@ -839,6 +839,12 @@ extern void *lbl_1_data_48130[];
 extern u32 Success_LoadHeroFaces(void *);
 /* the scenes this screen needs in memory */
 const s32 scenes17900[15] = { 0xEF5, 0x1049, 0x103D, 0x109B, 0x7BF, 0xC11, 0xC13, 0x10E5, 0x943, 0x941, 0x10BC, 0x10E8, 0x10F1, 0xEDF, 0 };
+
+void* SuccessStage_Get(void);
+extern void* gSuccessStage[];
+/* Gives the stage of the story. */
+void* SuccessStage_Get(void) { return gSuccessStage[0]; }
+
 /* Sets up the stage: no background, no characters, empty log of 100 messages. */
 void * SuccessStage_Create(void * self_, void * a_) {
     void SuccessStage_Build(void *arg0);
@@ -896,11 +902,6 @@ void * SuccessStage_Create(void * self_, void * a_) {
     }
     return self;
 }
-
-void* SuccessStage_Get(void);
-extern void* gSuccessStage[];
-/* Gives the stage of the story. */
-void* SuccessStage_Get(void) { return gSuccessStage[0]; }
 
 void* SuccessBackground_Get(void);
 extern void* lbl_1_bss_BA40[];

@@ -385,16 +385,6 @@ extern void* gSuccessPlaceMenu[];
 /* Gives the menu of places if it is open. */
 void* SuccessPlaceMenu_Get(void) { return gSuccessPlaceMenu[0]; }
 
-/* Destroys the menu of places. */
-void* SuccessPlaceMenu_Destroy(void* arg0, int arg1) {
-    if (arg0 != 0) {
-        gSuccessPlaceMenu[0] = 0;
-        SuccessWindow_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
 #pragma cplusplus on
 /* Prepares the menu of places. */
 extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
@@ -414,6 +404,19 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
     ((V21558C *)arg0)->vf1C(1);
     return arg0;
 }
+
+#pragma cplusplus reset
+/* Destroys the menu of places. */
+void* SuccessPlaceMenu_Destroy(void* arg0, int arg1) {
+    if (arg0 != 0) {
+        gSuccessPlaceMenu[0] = 0;
+        SuccessWindow_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus on
+
 #pragma cplusplus reset
 
 /* Notes that a task of the menu of places is gone. */

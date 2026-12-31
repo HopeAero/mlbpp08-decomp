@@ -563,6 +563,13 @@ void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 s32 fn_1_3EAEC(void *, s32);
 }
 typedef struct Layers_2A9B54 { s32 of[2]; } Layers_2A9B54;
+
+#pragma cplusplus reset
+
+void PracticeTeamMenu_Refresh(void) {}
+void PracticeTeamMenu_StartLeave(void) {}
+
+#pragma cplusplus on
 /* makes the parts of the team choice: one or two logos, the grid of teams and the frames */
 extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
     TeamChoice_2A90D0 *self = (TeamChoice_2A90D0 *)arg0;
@@ -609,9 +616,6 @@ extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
     }
 }
 #pragma cplusplus reset
-
-void PracticeTeamMenu_Refresh(void) {}
-void PracticeTeamMenu_StartLeave(void) {}
 
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);

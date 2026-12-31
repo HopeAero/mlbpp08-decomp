@@ -308,6 +308,16 @@ extern "C" void PitchResult_ShowPitcher(void *);
 
 static inline void s2_1A71B4(u8 *d, u8 a, u8 b) { d[1] = b; d[0] = a; }
 #pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+int PitchTypeLabel_GetPicture(int* arg0) { return *arg0; }
+
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
 extern "C" void PitchZoneResult_ShowPitcher(u8 *self, s32 idx) {
     s32 vb;
     u8 *h;
@@ -389,8 +399,6 @@ extern "C" void PitchZoneResult_ShowPitcher(u8 *self, s32 idx) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-int PitchTypeLabel_GetPicture(int* arg0) { return *arg0; }
 
 #pragma dont_inline on
 void *PitchZoneResult_GetZoneNumber(void *arg0, u8 *arg1, u8 arg2) {

@@ -3264,102 +3264,19 @@ int TodayParkList_IsEmpty(void) {
 extern void *lbl_1_data_155148[];
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *BracketLine_Destroy(void *arg0, int arg1) {
-    long off;
-    u32 i;
-    register u8 *self = (u8 *)arg0;
-    if (arg0) {
-        *(void **)self = ((u8 *)lbl_1_data_155148);
-        for (i = 0, off = 0; i < 3; i++, off += 4) {
-            VObj610A34 *q = *(VObj610A34 **)(self + off + 0xDC);
-            if (q) {
-                if (q) {
-                    q->vf08(1);
-                }
-                *(VObj610A34 **)(self + (u32)off + 0xDC) = 0;
-            }
-        }
-        Pane_Destroy(arg0, 0);
-        if (0 < arg1) Memory_Delete(arg0);
-    }
-    return arg0;
-}
+
 #pragma use_lmw_stmw reset
-extern "C" void *BracketLine_New(void *arg0) {
-    void *p = Memory_New(0x100);
-    if (p != 0) {
-        Pane_Create(p);
-        *(void **)p = ((u8 *)lbl_1_data_155148);
-        *(s32 *)((u8 *)p + 0xE8) = 0;
-        *(s32 *)((u8 *)p + 0xEC) = 0;
-        *(s32 *)((u8 *)p + 0xF0) = 2;
-        *(s32 *)((u8 *)p + 0xF4) = 0x2C;
-        *(s32 *)((u8 *)p + 0xDC) = 0;
-        *(s32 *)((u8 *)p + 0xE0) = 0;
-        *(s32 *)((u8 *)p + 0xE4) = 0;
-    }
-    if (p != 0) {
-        Screen_AttachNode(p, arg0);
-        ((VObj624D54 *)p)->vf3C();
-    }
-    return p;
-}
+
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void BracketLine_Build(u8 *arg0) {
-    u8 *p = arg0;
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        VObj625740 *o = (VObj625740 *)BracketSegment_New(arg0);
-        *(VObj625740 **)(p + 0xDC) = o;
-        Pane_SetRoot(o, 0);
-        o->vf10(0);
-        p += 4;
-    }
-}
 
 #pragma dont_inline on
-extern "C" void BracketLine_SetVisible(void *arg0, s32 arg1) {
-    VObj625740 **p = (VObj625740 **)arg0;
-    s32 i;
-    for (i = 0; i < 3; i++, p++) {
-        p[0xDC / 4]->vf10(arg1);
-    }
-}
+
 #pragma dont_inline reset
 
-/* Gives a path of the bracket its series and side, and the team it belongs to. */
-void BracketLine_SetSide(void *arg0, s32 arg1, s32 arg2) {
-    s32 v;
-    BracketSegment_PlaceFirst(*(void **)((u8 *)arg0 + 0xDC));
-    BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE0), arg1, arg2);
-    if (arg1 == 0 || arg1 == 2) {
-        v = 1;
-    } else {
-        v = 0;
-    }
-    if ((u32)arg1 <= 1) {
-        BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE4), 4, v);
-    } else {
-        BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE4), 5, v);
-    }
-    *(s32 *)((u8 *)arg0 + 0xF4) = Postseason_GetSeriesTeam((void *)arg1, arg2);
-}
-
 #pragma dont_inline on
-extern "C" void BracketLine_SetLit(void *arg0, s32 arg1) {
-    u8 *p = (u8 *)arg0;
-    s32 i;
-    for (i = 0; i < 3; i++, p += 4) {
-        fn_1_5CA524(*(void **)(p + 0xDC), (void *)arg1);
-    }
-}
 
-extern "C" void BracketLine_SetStretches(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + 0xEC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xF0) = arg2;
-}
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -3617,6 +3534,134 @@ void BracketLines_BlinkWinner(void *arg0, s32 arg1) {
 done:
     BracketLine_SetLit(((void **)arg0)[0xE + idx], 1);
 }
+
+#pragma cplusplus on
+#pragma scheduling reset
+#pragma use_lmw_stmw on
+extern "C" void *BracketLine_Destroy(void *arg0, int arg1) {
+    long off;
+    u32 i;
+    register u8 *self = (u8 *)arg0;
+    if (arg0) {
+        *(void **)self = ((u8 *)lbl_1_data_155148);
+        for (i = 0, off = 0; i < 3; i++, off += 4) {
+            VObj610A34 *q = *(VObj610A34 **)(self + off + 0xDC);
+            if (q) {
+                if (q) {
+                    q->vf08(1);
+                }
+                *(VObj610A34 **)(self + (u32)off + 0xDC) = 0;
+            }
+        }
+        Pane_Destroy(arg0, 0);
+        if (0 < arg1) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+#pragma scheduling on
+
+#pragma cplusplus on
+#pragma scheduling reset
+extern "C" void *BracketLine_New(void *arg0) {
+    void *p = Memory_New(0x100);
+    if (p != 0) {
+        Pane_Create(p);
+        *(void **)p = ((u8 *)lbl_1_data_155148);
+        *(s32 *)((u8 *)p + 0xE8) = 0;
+        *(s32 *)((u8 *)p + 0xEC) = 0;
+        *(s32 *)((u8 *)p + 0xF0) = 2;
+        *(s32 *)((u8 *)p + 0xF4) = 0x2C;
+        *(s32 *)((u8 *)p + 0xDC) = 0;
+        *(s32 *)((u8 *)p + 0xE0) = 0;
+        *(s32 *)((u8 *)p + 0xE4) = 0;
+    }
+    if (p != 0) {
+        Screen_AttachNode(p, arg0);
+        ((VObj624D54 *)p)->vf3C();
+    }
+    return p;
+}
+#pragma cplusplus reset
+#pragma scheduling on
+
+#pragma cplusplus on
+#pragma scheduling reset
+extern "C" void BracketLine_Build(u8 *arg0) {
+    u8 *p = arg0;
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        VObj625740 *o = (VObj625740 *)BracketSegment_New(arg0);
+        *(VObj625740 **)(p + 0xDC) = o;
+        Pane_SetRoot(o, 0);
+        o->vf10(0);
+        p += 4;
+    }
+}
+#pragma cplusplus reset
+#pragma scheduling on
+
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma scheduling reset
+extern "C" void BracketLine_SetVisible(void *arg0, s32 arg1) {
+    VObj625740 **p = (VObj625740 **)arg0;
+    s32 i;
+    for (i = 0; i < 3; i++, p++) {
+        p[0xDC / 4]->vf10(arg1);
+    }
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma scheduling on
+
+#pragma cplusplus on
+#pragma scheduling reset
+/* Gives a path of the bracket its series and side, and the team it belongs to. */
+void BracketLine_SetSide(void *arg0, s32 arg1, s32 arg2) {
+    s32 v;
+    BracketSegment_PlaceFirst(*(void **)((u8 *)arg0 + 0xDC));
+    BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE0), arg1, arg2);
+    if (arg1 == 0 || arg1 == 2) {
+        v = 1;
+    } else {
+        v = 0;
+    }
+    if ((u32)arg1 <= 1) {
+        BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE4), 4, v);
+    } else {
+        BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE4), 5, v);
+    }
+    *(s32 *)((u8 *)arg0 + 0xF4) = Postseason_GetSeriesTeam((void *)arg1, arg2);
+}
+#pragma cplusplus reset
+#pragma scheduling on
+
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma scheduling reset
+extern "C" void BracketLine_SetLit(void *arg0, s32 arg1) {
+    u8 *p = (u8 *)arg0;
+    s32 i;
+    for (i = 0; i < 3; i++, p += 4) {
+        fn_1_5CA524(*(void **)(p + 0xDC), (void *)arg1);
+    }
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma scheduling on
+
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma scheduling reset
+extern "C" void BracketLine_SetStretches(void *arg0, s32 arg1, s32 arg2) {
+    *(s32 *)((u8 *)arg0 + 0xEC) = arg1;
+    *(s32 *)((u8 *)arg0 + 0xF0) = arg2;
+}
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma scheduling on
 
 #pragma scheduling reset
 

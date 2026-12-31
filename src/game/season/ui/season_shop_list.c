@@ -326,7 +326,6 @@ extern "C" void Window_AddText(void *arg0, s32 arg1, void *arg2, s32 arg3, void 
 
 extern Entry3B550 gSeasonShopItemPictures[];
 
-
 void *SeasonShopList_Create(void *arg0) {
     extern void *TabbedScrollList_Create(void *);
     extern void CursorFrameHolder_Init(void *, s32);
@@ -1076,41 +1075,7 @@ typedef struct {
     u8 b3[5];
     u8 v8, v9, vA, vB, vC, vD, vE, vF, v10, v11, v12;
 } F6C7F38_e;
-void SeasonStatsKeeper_AddCareerPitching(s32 unused, void *self, void *f_, s32 k) {
-    F6C7F38_e *f = (F6C7F38_e *)f_;
-    s32 a;
-    s32 b;
-    u32 c;
-    a = ModeMatch_HasWinner(ModeMatch_Get());
-    b = fn_1_268A50(ModeMatch_Get());
-    c = ModeMatch_GetPlayerFlags(ModeMatch_Get(), self);
-    if (a) {
-        if (f->f8) Player_AddCareerWins(self, 1);
-        if (f->f4) Player_AddCareerLosses(self, 1);
-        if (c & 0x10) Player_AddCareerPitchingGames(self, 1);
-    }
-    if (b && a) {
-        if (f->f2) Player_AddCareerCompleteGames(self, 1);
-        if (f->f1) Player_AddCareerShutouts(self, 1);
-    }
-    if (a && f->g80) Player_AddCareerSaves(self, 1);
-    Player_AddCareerOuts(self, f->v8);
-    Player_AddCareerHitsAllowed(self, f->vC);
-    Player_AddCareerRunsAllowed(self, f->vB);
-    Player_AddCareerEarnedRuns(self, f->vA);
-    Player_AddCareerHomeRunsAllowed(self, f->vF);
-    Player_AddCareerHitBatters((s32)self, f->v12);
-    Player_AddCareerWalksAllowed((s32)self, f->v11);
-    Player_AddCareerStrikeouts((s32)self, f->v10);
-    if (f->f8 && f->f2 && !f->vB && !f->vC) {
-        if (!k) {
-            Record_AddCareerFeatPitcher(self, 15);
-            Record_AddCareerFeatPitcher(self, 16);
-        } else {
-            Record_AddCareerFeatPitcher(self, 16);
-        }
-    }
-}
+
 #pragma use_lmw_stmw reset
 
 #pragma opt_lifetimes reset
@@ -1199,6 +1164,44 @@ void CareerStats_AddAtBats(unsigned int *, int);
 void Player_AddCareerAtBats(void *arg0, int arg1) { int p=Player_GetCareerStats(arg0); CareerStats_AddAtBats((unsigned int *)(p+0x1c),arg1); }
 
 void CareerStats_AddAtBats(unsigned int *arg0, int arg1) { struct { unsigned int a:14; unsigned int b:17; unsigned int c:1; } *p = (void *)(arg0 + 6); p->b = Math_LimitTop(p->b + arg1, 99999); }
+
+#pragma opt_lifetimes off
+void SeasonStatsKeeper_AddCareerPitching(s32 unused, void *self, void *f_, s32 k) {
+    F6C7F38_e *f = (F6C7F38_e *)f_;
+    s32 a;
+    s32 b;
+    u32 c;
+    a = ModeMatch_HasWinner(ModeMatch_Get());
+    b = fn_1_268A50(ModeMatch_Get());
+    c = ModeMatch_GetPlayerFlags(ModeMatch_Get(), self);
+    if (a) {
+        if (f->f8) Player_AddCareerWins(self, 1);
+        if (f->f4) Player_AddCareerLosses(self, 1);
+        if (c & 0x10) Player_AddCareerPitchingGames(self, 1);
+    }
+    if (b && a) {
+        if (f->f2) Player_AddCareerCompleteGames(self, 1);
+        if (f->f1) Player_AddCareerShutouts(self, 1);
+    }
+    if (a && f->g80) Player_AddCareerSaves(self, 1);
+    Player_AddCareerOuts(self, f->v8);
+    Player_AddCareerHitsAllowed(self, f->vC);
+    Player_AddCareerRunsAllowed(self, f->vB);
+    Player_AddCareerEarnedRuns(self, f->vA);
+    Player_AddCareerHomeRunsAllowed(self, f->vF);
+    Player_AddCareerHitBatters((s32)self, f->v12);
+    Player_AddCareerWalksAllowed((s32)self, f->v11);
+    Player_AddCareerStrikeouts((s32)self, f->v10);
+    if (f->f8 && f->f2 && !f->vB && !f->vC) {
+        if (!k) {
+            Record_AddCareerFeatPitcher(self, 15);
+            Record_AddCareerFeatPitcher(self, 16);
+        } else {
+            Record_AddCareerFeatPitcher(self, 16);
+        }
+    }
+}
+#pragma opt_lifetimes reset
 
 extern void CareerPitching_AddWins(void*, int);
 extern void CareerPitching_AddLosses(void*, int);

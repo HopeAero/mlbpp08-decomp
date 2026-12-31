@@ -287,7 +287,6 @@ extern void Hud_HideHitSign(void*);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -493,7 +492,6 @@ static inline void Set1364C_B0(f32 x, f32 y) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #define STEER_OR(a) \
     { \
@@ -4602,6 +4600,16 @@ void PlayScene_SetFastRunMotion(void *arg0, s32 arg1) {
     }
 }
 #pragma function_align 4
+
+#pragma function_align reset
+
+/* The fielder with the ball runs fast. */
+void PlayScene_SetHolderFastRunMotion(void *arg0, s32 arg1) { PlayScene_KeepHolderMotion(arg0, arg1, 0x177); }
+
+/* The outfielder climbs a wall that is not one of the high ones. */
+void PlayScene_SetClimbWallMotion(void *arg0, s32 arg1) { PlayScene_SetFielderMotion(arg0, arg1, 0x235); }
+
+#pragma function_align 4
 /* Starts a short throw and sets its pace. */
 void PlayScene_StartShortThrow(void *arg0, s32 arg1) {
     u8 i;
@@ -4623,12 +4631,6 @@ void PlayScene_StartShortThrow(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
-
-/* The fielder with the ball runs fast. */
-void PlayScene_SetHolderFastRunMotion(void *arg0, s32 arg1) { PlayScene_KeepHolderMotion(arg0, arg1, 0x177); }
-
-/* The outfielder climbs a wall that is not one of the high ones. */
-void PlayScene_SetClimbWallMotion(void *arg0, s32 arg1) { PlayScene_SetFielderMotion(arg0, arg1, 0x235); }
 
 /* Starts a short toss and sets its pace. */
 void PlayScene_StartShortToss(void *arg0, s32 arg1) {

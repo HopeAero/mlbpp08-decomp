@@ -980,6 +980,19 @@ extern void SeasonShopItem_AddDaysLeft(u8 *arg0, s32 arg1);
 extern void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus on
 class V6B0B28 { public: virtual O6B0B28 *v08(s32, s32); };
+
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma function_align reset
+
+void* SeasonShopItem_GetInfo();
+int SeasonShopItemInfo_GetKind(int* arg0);
+int SeasonShopItem_GetKind() { return SeasonShopItemInfo_GetKind(SeasonShopItem_GetInfo()); }
+
+int SeasonShopItemInfo_GetKind(int* arg0) { return *arg0; }
+
+#pragma cplusplus on
+#pragma function_align 4
 extern "C" s32 SeasonShopItem_SpendDay(void) {
     s32 ret = 0;
     s32 i;
@@ -1010,15 +1023,8 @@ extern "C" s32 SeasonShopItem_SpendDay(void) {
     }
     return ret;
 }
-#pragma cplusplus reset
-#pragma cplusplus reset
 #pragma function_align reset
-
-void* SeasonShopItem_GetInfo();
-int SeasonShopItemInfo_GetKind(int* arg0);
-int SeasonShopItem_GetKind() { return SeasonShopItemInfo_GetKind(SeasonShopItem_GetInfo()); }
-
-int SeasonShopItemInfo_GetKind(int* arg0) { return *arg0; }
+#pragma cplusplus reset
 
 int SeasonShopItem_GetLevel(int arg0) { return SeasonShopItemInfo_GetLevel(SeasonShopItem_GetInfo()); }
 
@@ -1381,6 +1387,11 @@ extern s32 PackedPlayer_GetBattingForm(void *);
 extern s32 PackedPlayer_GetPitchingForm(void *);
 extern void SeasonPracticeMen_SetPitchingForm(void *, u8, u16);
 #pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+void fn_1_6B1870(void) {}
+
 void SeasonPracticeScene_ShowPlayer(u8 *self, u8 idx, s32 id, s32 kind, u16 val) {
     void *p;
     SeasonModel_ShowPlayer(SeasonPracticeModelHolder_Access(self + idx * 4 + 0x19F0), (void *)id, kind);
@@ -1410,9 +1421,6 @@ void SeasonPracticeScene_ShowPlayer(u8 *self, u8 idx, s32 id, s32 kind, u16 val)
         break;
     }
 }
-#pragma use_lmw_stmw reset
-
-void fn_1_6B1870(void) {}
 
 void fn_1_6B19E4(void) {}
 

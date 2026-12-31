@@ -270,6 +270,19 @@ class Obj460F3C {
 public:
     virtual ~Obj460F3C();
 };
+
+#pragma cplusplus reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+#pragma opt_common_subs reset
+
+/* Tells if two places of the list of articles stored at home are different. */
+int LifeStoreItemListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
+
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma opt_common_subs off
+#pragma use_lmw_stmw on
 /* Deletes the panel that shows an article received and the storage of the house and what it holds. */
 extern "C" void *LifeStorePanel_Destroy(u8 *self, s32 flag) {
     if (self != 0) {
@@ -311,13 +324,10 @@ extern "C" void *LifeStorePanel_Destroy(u8 *self, s32 flag) {
     }
     return self;
 }
-#pragma cplusplus reset
-#pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
-
-/* Tells if two places of the list of articles stored at home are different. */
-int LifeStoreItemListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
+#pragma dont_inline reset
+#pragma cplusplus reset
 
 /* Creates the panel that shows an article received and the storage of the house. */
 void *LifeStorePanel_New(void *arg0, void *arg1, void *arg2) {

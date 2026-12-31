@@ -325,11 +325,6 @@ extern "C" s32 SeasonPlayerSearchMenu_OpenSearchResults(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-/* Keeps the current filters while the player leaves the search screen. */
-void SeasonPlayerSearchMenu_SaveFilterCriteria(void *arg0, void *arg1) {
-    memcpy((u8 *)arg0 + 0x5E0, arg1, 0xD8);
-}
-
 #pragma cplusplus on
 /* Opens name input for the player search. */
 extern "C" void SeasonPlayerSearchMenu_OpenNameFilter(void *arg0) {
@@ -337,6 +332,14 @@ extern "C" void SeasonPlayerSearchMenu_OpenNameFilter(void *arg0) {
     Screen_SetState(arg0, 7);
     SeasonPlayerSearchMenu_SaveFilterCriteria(SearchSession_Get(), (u8 *)arg0 + 0x2C80);
 }
+
+#pragma cplusplus reset
+/* Keeps the current filters while the player leaves the search screen. */
+void SeasonPlayerSearchMenu_SaveFilterCriteria(void *arg0, void *arg1) {
+    memcpy((u8 *)arg0 + 0x5E0, arg1, 0xD8);
+}
+#pragma cplusplus on
+
 /* Opens the special ability filters for the player search. */
 extern "C" void SeasonPlayerSearchMenu_OpenAbilityFilters(void *arg0) {
     ((VObj55AF30 *)arg0)->vC0(0x12A, 0);

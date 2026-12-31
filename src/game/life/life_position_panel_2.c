@@ -671,6 +671,18 @@ void Life_ForgetContact(void *arg0, u32 arg1) {
 }
 
 #pragma dont_inline reset
+extern void Season_SetupPlayerTables(u32 *);
+#pragma dont_inline on
+#pragma dont_inline reset
+/* Makes the whole game use the players of MLB Life. */
+void LifePlayerTables_Connect(u32 *arg0) {
+    Season_SetupPlayerTables(arg0);
+    PlayerTable_SetRecordsFrom9001(arg0[1]);
+    Roster_SetTableFromTeam65(0);
+}
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void *PlayerTables_Destroy(void *, s32);
 /* Deletes the tables of players of MLB Life and what it holds. */
@@ -753,14 +765,6 @@ extern void* LifeNews_AddDivisionWinner(void*);
 /* Notes a club that won its division, to tell it in the news of the day. */
 void* LifeClinchNews_NoteDivisionWinner(void* arg0, void* arg1) {
     return LifeNews_AddDivisionWinner(arg1);
-}
-
-extern void Season_SetupPlayerTables(u32 *);
-/* Makes the whole game use the players of MLB Life. */
-void LifePlayerTables_Connect(u32 *arg0) {
-    Season_SetupPlayerTables(arg0);
-    PlayerTable_SetRecordsFrom9001(arg0[1]);
-    Roster_SetTableFromTeam65(0);
 }
 
 void fn_1_4C090C(void) {
@@ -891,6 +895,20 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 
+#pragma cplusplus reset
+#pragma optimization_level reset
+
+void LifeInputPanel_Open(void *);
+u8 PackedPlayer_GetMainPosition(void *);
+void fn_1_4C05E8(void *);
+
+#pragma cplusplus on
+#pragma dont_inline on
+/* Runs one frame of the panel of the position. */
+extern "C" void LifePositionPanel_RunStep(Unk4C0398 *self) { LifeInputPanel_Update(self); }
+
+#pragma dont_inline reset
+#pragma optimization_level 3
 /* Builds the panel of the nine positions. */
 extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {
     extern s32 lbl_1_data_13E788[];
@@ -933,17 +951,9 @@ extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {
     self->pb40->vf10(0);
     LifePositionPanel_PlaceCursor((u8 *)self);
 }
-#pragma cplusplus reset
 #pragma optimization_level reset
-
-void LifeInputPanel_Open(void *);
-u8 PackedPlayer_GetMainPosition(void *);
-void fn_1_4C05E8(void *);
-
-#pragma cplusplus on
 #pragma dont_inline on
-/* Runs one frame of the panel of the position. */
-extern "C" void LifePositionPanel_RunStep(Unk4C0398 *self) { LifeInputPanel_Update(self); }
+
 /* Hides or shows the frame over the chosen position. */
 extern "C" void LifePositionPanel_HideCursor(char *arg0) {
     (*(Unk4C0398 **)(arg0 + 0xB40))->vf10();

@@ -1167,6 +1167,11 @@ extern s32 LifeSettings_GetPitchMark(void *);
 extern s32 fn_1_4D8750(void *);
 extern s32 Season_GetStopDate(s32, s32);
 
+extern void LifeSettings_ApplyToMatch(void);
+void LifeMatchSetup_ApplySettings() {
+    LifeSettings_ApplyToMatch();
+}
+
 void LifeSettings_ApplyToMatch(void)
 {
     s32 v = (s32)LifeSeason_GetSettings();
@@ -1225,11 +1230,6 @@ void LifeSettings_ApplyToMatch(void)
         q->b[0xa] = LifeSettings_GetCpuPitchingLevel((void *)v);
         q->b[8] = LifeSettings_GetCpuBattingLevel((void *)v);
     }
-}
-
-extern void LifeSettings_ApplyToMatch(void);
-void LifeMatchSetup_ApplySettings() {
-    LifeSettings_ApplyToMatch();
 }
 
 int Math_GetSmallerInt_4886B0(int a, int b);

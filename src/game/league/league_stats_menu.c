@@ -1073,6 +1073,19 @@ static inline s32 ok_3A1F50(M_3A1F50 *m) {
     return *m->id == 0xFFFF ? 0 : ((I_3A1F50 *)m->id)->x51 != 0;
 }
 #pragma function_align 4
+
+#pragma function_align reset
+#pragma inline_depth(smart)
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+void* LeagueTeamBests_GetTable(void);
+void* LeagueTeamBests_GetTable(void) { return gLeagueTeamBests[0]; }
+
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma function_align 4
+#pragma inline_depth inline_depth(8)
 extern "C" void League_UpdateTeamBests(void *a, void *b) {
     T_3A1F50 *x;
     T_3A1F50 *y;
@@ -1160,13 +1173,10 @@ extern "C" void League_UpdateTeamBests(void *a, void *b) {
         }
     }
 }
+#pragma inline_depth reset
 #pragma function_align reset
-#pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-void* LeagueTeamBests_GetTable(void);
-void* LeagueTeamBests_GetTable(void) { return gLeagueTeamBests[0]; }
 
 Unk8003E330* LeagueStatsMenu_Create(Unk8003E330* arg0) {
     fn_1_CD830(arg0, 1);

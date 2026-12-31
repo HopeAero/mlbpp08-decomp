@@ -1544,6 +1544,34 @@ extern "C" void DraftProspectMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
     (*(VObj625740 **)(arg0 + 0x37F0))->vf10(1);
 }
+
+#pragma dont_inline off
+class ChartShape644 { public: virtual void vf08(); virtual void vf0C(); virtual void show(int); char pad[0x10C]; };
+#pragma dont_inline reset
+#pragma dont_inline off
+class DraftScreen644 {
+public:
+    char pad[0x2D30]; ChartShape644 shapes[10];
+    ChartShape644 *shape(s32 side, s32 border) { return &shapes[side * 2 + border]; }
+};
+#pragma dont_inline reset
+#pragma dont_inline off
+extern "C" void fn_1_17308(void *);
+#pragma dont_inline reset
+#pragma dont_inline off
+extern "C" void DraftProspectMenu_StartLeave(u8 *arg0) {
+
+    DraftScreen644 *self = (DraftScreen644 *)arg0;
+    s32 i;
+    fn_1_17308(arg0);
+    (*(VObj625740 **)(arg0 + 0x37F0))->vf10(0);
+    for (i = 0; i < 5; i++) {
+        self->shape(i, 0)->show(0);
+        self->shape(i, 1)->show(0);
+    }
+}
+#pragma dont_inline reset
+
 #pragma cplusplus reset
 
 /* Loads the resources for the draft prospect selection screen. */
@@ -1599,25 +1627,9 @@ void DraftProspectMenu_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) 
 #pragma cplusplus on
 #pragma dont_inline off
 /* The five-sided ability chart: every side is two flat-coloured shapes, the filled wedge and its border. */
-class ChartShape644 { public: virtual void vf08(); virtual void vf0C(); virtual void show(int); char pad[0x10C]; };
-class DraftScreen644 {
-public:
-    char pad[0x2D30]; ChartShape644 shapes[10];
-    ChartShape644 *shape(s32 side, s32 border) { return &shapes[side * 2 + border]; }
-};
-/* Starts closing the prospect picker and hides its controls. */
-extern "C" void fn_1_17308(void *);
-extern "C" void DraftProspectMenu_StartLeave(u8 *arg0) {
 
-    DraftScreen644 *self = (DraftScreen644 *)arg0;
-    s32 i;
-    fn_1_17308(arg0);
-    (*(VObj625740 **)(arg0 + 0x37F0))->vf10(0);
-    for (i = 0; i < 5; i++) {
-        self->shape(i, 0)->show(0);
-        self->shape(i, 1)->show(0);
-    }
-}
+/* Starts closing the prospect picker and hides its controls. */
+
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma dont_inline reset

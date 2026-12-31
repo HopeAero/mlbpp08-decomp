@@ -755,40 +755,8 @@ int ConditionListPtr_Get(int* arg0) { return *arg0; }
 extern void *lbl_1_data_14B88C[];
 void *ConditionList_Create(void *);
 void *ConditionListNode_InitSentinel(void *);
-void *ConditionList_Create(void *arg0) {
-    *(void **)arg0 = ((unsigned int *)lbl_1_data_14B88C);
-    ConditionListNode_InitSentinel((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
-    return arg0;
-}
-
-void *ConditionList_Destroy(void *arg0, int arg1) {
-    if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_1_data_14B88C);
-        ConditionList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        ConditionListNode_Destroy((s32)((char *)arg0 + 4), -1);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
 
 void *ConditionListNode_Create(void *arg0, const Unk57E45CEntry arg1);
-void ConditionList_PushBack(int arg0, const Unk57E45CEntry *arg1) {
-    void *value;
-    unsigned int n;
-    value = (void *)Memory_NewInHeap(0x14, 1);
-    if (value != 0) {
-        value = ConditionListNode_Create(value, *arg1);
-    }
-    *(void **)((char *)value + 4) = *(void **)(arg0 + 8);
-    *(void **)((char *)value + 8) = (void *)(arg0 + 4);
-    *(void **)((char *)*(void **)(arg0 + 8) + 8) = value;
-    n = *(unsigned int *)(arg0 + 0x18);
-    *(void **)(arg0 + 8) = value;
-    *(unsigned int *)(arg0 + 0x18) = n + 1;
-}
 
 #pragma dont_inline on
 int ConditionListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
@@ -806,6 +774,47 @@ extern "C" void *ConditionListIter_Next(void *arg0) {
 extern "C" void *ConditionListIter_GetValuePtr(void *arg0) {
     return (*(EC8BCObj **)arg0)->vf14();
 }
+
+#pragma cplusplus reset
+void *ConditionList_Create(void *arg0) {
+    *(void **)arg0 = ((unsigned int *)lbl_1_data_14B88C);
+    ConditionListNode_InitSentinel((char *)arg0 + 4);
+    *(int *)((char *)arg0 + 0x18) = 0;
+    return arg0;
+}
+#pragma cplusplus on
+
+#pragma cplusplus reset
+void *ConditionList_Destroy(void *arg0, int arg1) {
+    if (arg0 != 0) {
+        *(void **)arg0 = ((unsigned int *)lbl_1_data_14B88C);
+        ConditionList_Clear(arg0);
+        *(int *)((char *)arg0 + 8) = 0;
+        *(int *)((char *)arg0 + 0xc) = 0;
+        ConditionListNode_Destroy((s32)((char *)arg0 + 4), -1);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus on
+
+#pragma cplusplus reset
+void ConditionList_PushBack(int arg0, const Unk57E45CEntry *arg1) {
+    void *value;
+    unsigned int n;
+    value = (void *)Memory_NewInHeap(0x14, 1);
+    if (value != 0) {
+        value = ConditionListNode_Create(value, *arg1);
+    }
+    *(void **)((char *)value + 4) = *(void **)(arg0 + 8);
+    *(void **)((char *)value + 8) = (void *)(arg0 + 4);
+    *(void **)((char *)*(void **)(arg0 + 8) + 8) = value;
+    n = *(unsigned int *)(arg0 + 0x18);
+    *(void **)(arg0 + 8) = value;
+    *(unsigned int *)(arg0 + 0x18) = n + 1;
+}
+#pragma cplusplus on
+
 #pragma cplusplus reset
 
 void ConditionList_Clear(void *);
@@ -3127,6 +3136,17 @@ void *AbilitySet_InsertTreeEntry(D8008_Tree *tree, s32 *key, s32 *value)
     tree->unk4++;
     return node;
 }
+
+void AbilitySet_FreeTreeBranch(D8008_Tree *tree, D8008_Node *node);
+void AbilitySet_ClearTree(void *arg0) {
+    D8008_Tree *tree = (D8008_Tree *)arg0;
+    if (tree->root != 0) {
+        AbilitySet_FreeTreeBranch(tree, tree->root);
+        tree->root = 0;
+        tree->unk4 = 0;
+    }
+}
+
 #pragma use_lmw_stmw reset
 D8008_Node *AbilitySet_FindFirstTreeEntry(D8008_Tree *);
 D8008_Node *AbilitySet_FindFirstTreeEntry(D8008_Tree *tree)
@@ -3237,15 +3257,6 @@ void AbilitySet_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node)
 }
 
 extern void AbilityScore_Init(void *);
-void AbilitySet_FreeTreeBranch(D8008_Tree *tree, D8008_Node *node);
-void AbilitySet_ClearTree(void *arg0) {
-    D8008_Tree *tree = (D8008_Tree *)arg0;
-    if (tree->root != 0) {
-        AbilitySet_FreeTreeBranch(tree, tree->root);
-        tree->root = 0;
-        tree->unk4 = 0;
-    }
-}
 
 void AbilitySet_FreeTreeBranch(D8008_Tree *tree, D8008_Node *node)
 {

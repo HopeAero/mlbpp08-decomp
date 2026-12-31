@@ -458,6 +458,15 @@ void *LeagueRecordsMenu_Destroy(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+/* Initializes the league records display. */
+extern "C" void LeagueRecordsMenu_Init(V551CCC *arg0) {
+    SeasonScreen_Init(arg0);
+    fn_1_16070(arg0->vfD0(), 0);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus on
 /* Clears the controls from the league records display. */
 extern "C" void LeagueRecordsMenu_Release(Screen558 *self)
@@ -665,11 +674,7 @@ void LeagueRecordsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict
 }
 
 #pragma cplusplus on
-/* Initializes the league records display. */
-extern "C" void LeagueRecordsMenu_Init(V551CCC *arg0) {
-    SeasonScreen_Init(arg0);
-    fn_1_16070(arg0->vfD0(), 0);
-}
+
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 Node_IsVisible(void *);

@@ -1024,6 +1024,21 @@ s32 MatchDisplayCounter_Destroy(s32 arg0, int arg1) {
 }
 
 extern void *MatchDisplayCounter_Init(void *);
+extern void *MatchDisplayCounter_Init(void *);
+#pragma cplusplus on
+/* Allocates and starts a match display counter. */
+extern "C" V578A *MatchDisplayCounter_Create(void) {
+    V578A *p = (V578A *)Memory_New(0x2C);
+    if (p != 0) {
+        p = (V578A *)MatchDisplayCounter_Init(p);
+    }
+    if (p != 0) {
+        p->vf1c();
+    }
+    return p;
+}
+#pragma cplusplus reset
+
 extern void TimedValue_Start(void *, f32, f32, f32);
 void fn_1_57B45C(void) {
 }
@@ -1039,19 +1054,8 @@ void MatchDisplayCounter_SetNumberText(void *arg0, void *arg1_) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 
-extern void *MatchDisplayCounter_Init(void *);
 #pragma cplusplus on
-/* Allocates and starts a match display counter. */
-extern "C" V578A *MatchDisplayCounter_Create(void) {
-    V578A *p = (V578A *)Memory_New(0x2C);
-    if (p != 0) {
-        p = (V578A *)MatchDisplayCounter_Init(p);
-    }
-    if (p != 0) {
-        p->vf1c();
-    }
-    return p;
-}
+
 #pragma cplusplus reset
 
 extern s32 PlayerPlate_ShowPackedPlayer(u8 *);

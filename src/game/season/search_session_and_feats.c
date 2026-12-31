@@ -1572,6 +1572,51 @@ extern "C" void GameModeParts_Create(Obj5A3DEC *arg0) {
     b->unk0 = arg0->vf2C();
     b->unk8 = 1;
 }
+
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+extern "C" void GameModeParts_Destroy(void) {
+    Bss1EC28 *b = &gGameModeParts;
+    if (b->obj != 0) {
+        delete b->obj;
+        b->obj = 0;
+    }
+    b->unk0 = 0;
+    b->unk8 = 0;
+}
+#pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
+
+#pragma cplusplus reset
+#pragma opt_lifetimes off
+u32 Random_GetBelow_8005F600(u32 arg0);
+#pragma opt_lifetimes reset
+#pragma cplusplus on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+extern "C" void Random_SkipSome(void) {
+    u32 n = Random_Next() & 0x7F;
+    u32 i;
+    for (i = 0; i < n; i++) {
+        Random_GetBelow_8005F600(1);
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
+
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+extern "C" int Roster_GetTablePlace(int arg0) {
+    int r;
+    if (arg0 < 30) return arg0 + 1;
+    if (arg0 < 32) return arg0 + 35;
+    r = 146;
+    if (arg0 == 32) r = 0;
+    return r;
+}
+#pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
+
 #pragma cplusplus reset
 
 void EarnedPoints_Clear(void) {
@@ -2274,7 +2319,7 @@ int SeasonStats_HasBattingFeat(unsigned int *arg0, int arg1) {
 }
 
 void SeasonStats_SetBattingFeat(void *arg0, s32 arg1, s32 arg2);
-u32 Random_GetBelow_8005F600(u32 arg0);
+
 void Player_SetBattingFeat(void *arg0, s32 arg1, s32 arg2) {
     SeasonStats_SetBattingFeat((char *)Player_GetSeasonStatsById() + 0x40, arg1, arg2);
 }
@@ -2563,32 +2608,6 @@ void *IdList_Get_5A60C0(void *arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void GameModeParts_Destroy(void) {
-    Bss1EC28 *b = &gGameModeParts;
-    if (b->obj != 0) {
-        delete b->obj;
-        b->obj = 0;
-    }
-    b->unk0 = 0;
-    b->unk8 = 0;
-}
-
-extern "C" void Random_SkipSome(void) {
-    u32 n = Random_Next() & 0x7F;
-    u32 i;
-    for (i = 0; i < n; i++) {
-        Random_GetBelow_8005F600(1);
-    }
-}
-
-extern "C" int Roster_GetTablePlace(int arg0) {
-    int r;
-    if (arg0 < 30) return arg0 + 1;
-    if (arg0 < 32) return arg0 + 35;
-    r = 146;
-    if (arg0 == 32) r = 0;
-    return r;
-}
 
 #pragma cplusplus reset
 #pragma opt_lifetimes reset

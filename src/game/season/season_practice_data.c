@@ -1420,84 +1420,19 @@ void SeasonPracticeGroupMap_Insert(void *arg0, void *arg1, void *arg2, void *arg
     SeasonPracticeGroupMap_SetPosition(arg0, (int)SeasonPracticeGroupTree_Insert((char *)arg1 + 4, arg2, arg3));
 }
 
-s32 SeasonPracticeRecordMap_GetCount(void *arg0) {
-    return SeasonPracticeRecordTree_GetCount((char *)arg0 + 4);
-}
-
-void SeasonPracticeRecordMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3) {
-    SeasonPracticeRecordMap_SetPosition((int *)arg0, (int)SeasonPracticeRecordTree_Insert((char *)arg1 + 4, arg2, arg3));
-}
-
 void SeasonPracticeRecordMap_RemoveAt(u8 *, int *);
 void SeasonPracticeRecordTree_Remove(void *, int);
-void SeasonPracticeRecordMap_RemoveAt(u8 *arg0, int *arg1)
-{
-    SeasonPracticeRecordTree_Remove(arg0 + 4, SeasonPracticeRecordMap_GetNode(arg1));
-}
-
-void SeasonPracticeRecordMap_Remove(void *arg0, void *arg1) {
-    int it;
-    int end;
-    s32 tmp;
-    SeasonPracticeRecordMap_Find(&it, arg0, arg1);
-    SeasonPracticeRecordMap_GetEnd(&end, arg0);
-    if (SeasonPracticeRecordMap_ArePositionsDifferent(&it, &end)) {
-        SeasonPracticeRecordMap_RemoveAt((u8 *)arg0, (int *)SeasonPracticeRecordMap_CopyPosition(&tmp, (s32 *)&it));
-    }
-}
 
 extern void *lbl_1_data_160908[];
 void *SeasonPracticeFreeList_Init(void *);
 void SeasonPracticeFreeList_InitBlock(void *);
-void *SeasonPracticeFreeList_Init(void *arg0) {
-    u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)((u8 *)lbl_1_data_160908);
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    SeasonPracticeFreeList_InitBlock((char *)arg0 + 0x10);
-    return arg0;
-}
 
 int SeasonPracticeFreeList_FreeBlocks(void *);
 void *SeasonPracticeFreeList_DestroyBlock(void *, s32);
 void SeasonPracticeGroupMap_SetPosition(int *, int);
 s32 SeasonPracticeGroupTree_Destroy(s32 arg0, int arg1);
-void *SeasonPracticeFreeList_Free(void *arg0, int arg1) {
-    if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_1_data_160908);
-        SeasonPracticeFreeList_FreeBlocks(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SeasonPracticeFreeList_DestroyBlock((char *)arg0 + 0x10, -1);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-int SeasonPracticeFreeList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
-    s32 n;
-    s32 t;
-    ((s32 *)arg0[6])[arg0[3] + 3] = *arg1;
-    n = arg0[3];
-    t = arg0[1];
-    arg0[3] = n + 1;
-    arg0[1] = t + 1;
-    if (arg0[3] >= 0x40) {
-        SeasonPracticeFreeList_AddBlock(arg0);
-    }
-    return 1;
-}
 
 int SeasonPracticeFreeList_DropLastBlock(void *);
-int SeasonPracticeFreeList_DropLast(void *arg0) {
-    s32 *p = (s32 *)arg0;
-    p[1]--;
-    if (--p[3] < 0) {
-        SeasonPracticeFreeList_DropLastBlock(arg0);
-    }
-    return 1;
-}
 
 void SeasonPracticeGroupMap_SetPosition(int *, int);
 void SeasonPracticeGroupTree_Clear(void *);
@@ -1531,6 +1466,30 @@ void *SeasonPracticeRecordMap_Destroy(void *arg0, int arg1) {
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
+}
+
+s32 SeasonPracticeRecordMap_GetCount(void *arg0) {
+    return SeasonPracticeRecordTree_GetCount((char *)arg0 + 4);
+}
+
+void SeasonPracticeRecordMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3) {
+    SeasonPracticeRecordMap_SetPosition((int *)arg0, (int)SeasonPracticeRecordTree_Insert((char *)arg1 + 4, arg2, arg3));
+}
+
+void SeasonPracticeRecordMap_RemoveAt(u8 *arg0, int *arg1)
+{
+    SeasonPracticeRecordTree_Remove(arg0 + 4, SeasonPracticeRecordMap_GetNode(arg1));
+}
+
+void SeasonPracticeRecordMap_Remove(void *arg0, void *arg1) {
+    int it;
+    int end;
+    s32 tmp;
+    SeasonPracticeRecordMap_Find(&it, arg0, arg1);
+    SeasonPracticeRecordMap_GetEnd(&end, arg0);
+    if (SeasonPracticeRecordMap_ArePositionsDifferent(&it, &end)) {
+        SeasonPracticeRecordMap_RemoveAt((u8 *)arg0, (int *)SeasonPracticeRecordMap_CopyPosition(&tmp, (s32 *)&it));
+    }
 }
 
 extern void SeasonPracticeRecordTree_Clear(void *);
@@ -1567,6 +1526,51 @@ int SeasonPracticeRecordTree_FindSuccessor(int arg0) {
         }
     }
     return (int)next;
+}
+
+void *SeasonPracticeFreeList_Init(void *arg0) {
+    u32 *fields = (u32 *)arg0;
+    fields[0] = (u32)((u8 *)lbl_1_data_160908);
+    fields[1] = 0;
+    fields[2] = 1;
+    fields[3] = 0;
+    SeasonPracticeFreeList_InitBlock((char *)arg0 + 0x10);
+    return arg0;
+}
+
+void *SeasonPracticeFreeList_Free(void *arg0, int arg1) {
+    if (arg0 != 0) {
+        *(void **)arg0 = ((u8 *)lbl_1_data_160908);
+        SeasonPracticeFreeList_FreeBlocks(arg0);
+        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
+        *(int *)((char *)arg0 + 0x18) = 0;
+        SeasonPracticeFreeList_DestroyBlock((char *)arg0 + 0x10, -1);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+
+int SeasonPracticeFreeList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
+    s32 n;
+    s32 t;
+    ((s32 *)arg0[6])[arg0[3] + 3] = *arg1;
+    n = arg0[3];
+    t = arg0[1];
+    arg0[3] = n + 1;
+    arg0[1] = t + 1;
+    if (arg0[3] >= 0x40) {
+        SeasonPracticeFreeList_AddBlock(arg0);
+    }
+    return 1;
+}
+
+int SeasonPracticeFreeList_DropLast(void *arg0) {
+    s32 *p = (s32 *)arg0;
+    p[1]--;
+    if (--p[3] < 0) {
+        SeasonPracticeFreeList_DropLastBlock(arg0);
+    }
+    return 1;
 }
 
 s32 *SeasonPracticeFreeList_GetAt(void *, u32);

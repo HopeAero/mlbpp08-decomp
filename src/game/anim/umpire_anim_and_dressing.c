@@ -916,6 +916,17 @@ static Pmf_145A20 s_145A20_src4 = { 0, -1, (void (*)())UmpireAnim_EndBall };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw on
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the strike steps: does nothing, the last clip stays as it ended. */
+void UmpireAnim_EndStrike(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The umpire calls a ball: the gesture, a wait of one second and back to his place. */
 extern "C" void UmpireAnim_RunBall(StepRun *arg0) {
     SeqStepSt *fn;
@@ -941,12 +952,9 @@ extern "C" void UmpireAnim_RunBall(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 1);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the strike steps: does nothing, the last clip stays as it ended. */
-void UmpireAnim_EndStrike(void) {}
 
 /* Starts the umpire's gesture for a ball. */
 void UmpireAnim_StartBall(Unk145BA0 *arg0) {
@@ -1018,6 +1026,17 @@ static Pmf_1461FC s_1461FC_src4 = { 0, -1, (void (*)())UmpireAnim_EndHitByPitch 
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw on
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the ball steps: does nothing, the last clip stays as it ended. */
+void UmpireAnim_EndBall(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The umpire sends the batter hit by the pitch to first: the gesture, a wait and back. */
 extern "C" void UmpireAnim_RunHitByPitch(StepRun *arg0) {
     SeqStepSt *fn;
@@ -1043,12 +1062,9 @@ extern "C" void UmpireAnim_RunHitByPitch(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 1);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the ball steps: does nothing, the last clip stays as it ended. */
-void UmpireAnim_EndBall(void) {}
 
 /* Starts the umpire's gesture for a batter hit by the pitch. */
 void UmpireAnim_StartHitByPitch(Unk145BA0 *arg0) {
@@ -1118,6 +1134,17 @@ static Pmf_1469D8 s_1469D8_src3 = { 0, -1, (void (*)())UmpireAnim_EndCloseBall }
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw on
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the hit by pitch steps: does nothing, the last clip stays as it ended. */
+void UmpireAnim_EndHitByPitch(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The umpire reacts to a ball that just missed the zone: waits half a second and shows it. */
 extern "C" void UmpireAnim_RunCloseBall(StepRun *arg0) {
     SeqStepSt *fn;
@@ -1142,12 +1169,9 @@ extern "C" void UmpireAnim_RunCloseBall(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 1);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the hit by pitch steps: does nothing, the last clip stays as it ended. */
-void UmpireAnim_EndHitByPitch(void) {}
 
 /* Keeps the umpire still for half a second before he shows a close ball. */
 void UmpireAnim_HoldCloseBall(Fn1476D4S *p) {
@@ -1201,6 +1225,17 @@ static Pmf_146FA4 s_146FA4_src3 = { 0, -1, (void (*)())UmpireAnim_EndLastStrike 
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw on
 #pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+/* Step after the last one of the close ball steps: does nothing, the last clip stays as it ended. */
+void UmpireAnim_EndCloseBall(void) {}
+
+#pragma cplusplus on
+#pragma pool_data on
+#pragma use_lmw_stmw on
 /* The umpire calls the strikeout that ends the half inning, with a longer wait and a bigger gesture. */
 extern "C" void UmpireAnim_RunLastStrike(StepRun *arg0) {
     SeqStepSt *fn;
@@ -1225,12 +1260,9 @@ extern "C" void UmpireAnim_RunLastStrike(StepRun *arg0) {
     arg0->level--;
     Anim_UpdateBlend(arg0->anim, 1);
 }
-#pragma pool_data reset
 #pragma use_lmw_stmw reset
+#pragma pool_data reset
 #pragma cplusplus reset
-
-/* Step after the last one of the close ball steps: does nothing, the last clip stays as it ended. */
-void UmpireAnim_EndCloseBall(void) {}
 
 /* Keeps the umpire still before he calls the strikeout that ends the half inning. */
 void UmpireAnim_HoldLastStrike(Fn1476D4S *p) {
@@ -1832,7 +1864,6 @@ Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 en
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
