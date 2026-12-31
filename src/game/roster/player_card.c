@@ -1,5 +1,7 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/packed_player_data.h"
+#include "game/roster/player_traits.h"
 #include "game/roster/player.h"
 #include "game/roster/types.h"
 #include "engine/sound/sound.h"
@@ -13,167 +15,6 @@
 #include "game/screen.h"
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
-
-
-typedef struct UnkBits_1_A38 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 pad : 3;
-    s32 versusLeftyBatter : 2;
-    u32 rest : 27;
-} UnkBits_1_A38;
-
-typedef struct UnkBits_1_E24 {
-    u32 unk0;
-    u32 unk4;
-    u32 pad : 4;
-    s32 nightGame : 2;
-    u32 rest : 26;
-} UnkBits_1_E24;
-
-typedef struct UnkBits_1_DFC {
-    u32 unk0;
-    u32 unk4;
-    s32 dayGame : 2;
-    u32 rest : 30;
-} UnkBits_1_DFC;
-
-typedef struct UnkBits_1_E34 {
-    u32 unk0;
-    u32 unk4;
-    u32 pad : 4;
-    s32 nightGame : 2;
-    u32 rest : 26;
-} UnkBits_1_E34;
-
-typedef struct UnkBits_1_958 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 14;
-    s32 afterHit : 2;
-    s32 pinchPitching : 2;
-    u32 unk8_18 : 14;
-} UnkBits_1_958;
-
-typedef struct UnkBits_1_88 {
-    u32 unk0;
-    u32 unk4_0 : 13;
-    s32 teamMorale : 2;
-    u32 unk4_15 : 3;
-    s32 consistency : 2;
-    u32 unk4_20 : 5;
-    u32 tableSetter : 1;
-    u32 unk4_26 : 6;
-} UnkBits_1_88;
-
-typedef struct UnkBits_1_6A8 {
-    u32 unk0_0 : 7;
-    s32 patience : 2;
-    u32 unk0_9 : 23;
-    u32 unk4;
-    u32 unk8_0 : 21;
-    s32 heavyBall : 2;
-    u32 unk8_23 : 9;
-    u32 wild : 1;
-    s32 pitcherConsistency : 2;
-    u32 unkC_3 : 3;
-    s32 safePitch : 2;
-    u32 unkC_8 : 24;
-} UnkBits_1_6A8;
-
-typedef struct UnkBits_1_428 {
-    u32 unk0;
-    u32 unk4_0 : 2;
-    s32 baseRunning : 2;
-    u32 unk4_4 : 3;
-    s32 throwing : 2;
-    u32 unk4_9 : 17;
-    u32 breakup : 1;
-    u32 unk4_27 : 5;
-} UnkBits_1_428;
-
-typedef struct UnkBits_1_8E0 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 25;
-    u32 gyroball : 1;
-    u32 unk8_26 : 6;
-    u32 unkC_0 : 11;
-    u32 naturalCut : 1;
-    u32 unkC_12 : 4;
-    s32 fastballLife : 2;
-    u32 unkC_18 : 14;
-} UnkBits_1_8E0;
-
-typedef struct UnkBits_1_AA4 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 29;
-    u32 pickoff : 1;
-    u32 unk8_30 : 2;
-    u32 wild : 1;
-    u32 unkC_1 : 14;
-    u32 lowPitch : 1;
-    u32 fastballLife : 2;
-    u32 sameDelivery : 1;
-    u32 drK : 1;
-    u32 unkC_20 : 12;
-} UnkBits_1_AA4;
-
-typedef struct UnkBits_1_BA4 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 12;
-    u32 battler : 1;
-    u32 unk8_13 : 6;
-    u32 slowStarter : 1;
-    u32 unk8_20 : 11;
-    u32 shortTemper : 1;
-    u32 unkC_0 : 5;
-    u32 intimidatingPitcher : 1;
-    u32 safePitch : 2;
-    u32 pokerFace : 1;
-    u32 unkC_9 : 23;
-} UnkBits_1_BA4;
-
-typedef struct UnkBits_1_C44 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 9;
-    u32 popularPitcher : 1;
-    s32 pitchMix : 2;
-    u32 battler : 1;
-    u32 quickTempo : 1;
-    u32 unk8_14 : 5;
-    u32 slowStarter : 1;
-    u32 poorCloser : 1;
-    u32 unk8_21 : 7;
-    u32 strongFinisher : 1;
-    u32 unk8_29 : 3;
-} UnkBits_1_C44;
-
-typedef struct UnkBits_1_CB0 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 10;
-    s32 pitchMix : 2;
-    u32 unk8_12 : 18;
-    u32 reflexes : 1;
-    u32 shortTemper : 1;
-} UnkBits_1_CB0;
-
-typedef struct UnkBits_1_D44 {
-    u32 unk0;
-    u32 unk4;
-    s32 dayGame : 2;
-    u32 unk8_2 : 7;
-    u32 popularPitcher : 1;
-    u32 unk8_10 : 22;
-    u32 unkC_0 : 26;
-    u32 pitcherRole : 4;
-    u32 unkC_30 : 2;
-} UnkBits_1_D44;
 
 u8 Player_GetMainPosition(s32 arg0);
 void Pane_SetRoot(void *arg0, s32 arg1);
@@ -189,168 +30,6 @@ typedef struct UnkBits_1_B44 {
     u32 unk0_13 : 19;
 } UnkBits_1_B44;
 
-typedef struct UnkBits_1_538 {
-    u32 unk0_0 : 12;
-    u32 goldGlover : 1;
-    u32 unk0_13 : 19;
-} UnkBits_1_538;
-
-typedef struct UnkBits_1_510 {
-    u32 unk0;
-    u32 unk4_0 : 27;
-    u32 laserBeam : 1;
-    u32 unk4_28 : 4;
-} UnkBits_1_510;
-
-typedef struct UnkBits_1_300 {
-    u32 unk0_0 : 26;
-    u32 firstPitch : 1;
-    u32 unk0_27 : 5;
-} UnkBits_1_300;
-
-typedef struct UnkBits_1_378 {
-    u32 unk0_0 : 22;
-    u32 basesLoaded : 2;
-    u32 unk0_24 : 8;
-} UnkBits_1_378;
-
-typedef struct UnkBits_1_2B0 {
-    u32 unk0_0 : 24;
-    u32 pinchHitter : 1;
-    u32 twoStrikeWeakness : 1;
-    u32 unk0_26 : 6;
-} UnkBits_1_2B0;
-
-typedef struct UnkBits_1_210 {
-    u32 unk0_0 : 15;
-    u32 sprayHitter : 1;
-    u32 unk0_16 : 16;
-    u32 unk4;
-    u32 unk8_0 : 6;
-    u32 infieldHit : 2;
-    u32 unk8_8 : 24;
-} UnkBits_1_210;
-
-typedef struct UnkBits_1_460 {
-    u32 unk0;
-    u32 tackle : 1;
-    u32 unk4_1 : 3;
-    u32 headfirstSlide : 2;
-    u32 unk4_6 : 26;
-} UnkBits_1_460;
-
-typedef struct UnkBits_1_790 {
-    u32 unk0;
-    u32 unk4_0 : 6;
-    u32 ownManner : 1;
-    u32 unk4_7 : 25;
-    u32 unk8_0 : 26;
-    s32 recovery : 2;
-    u32 unk8_28 : 4;
-} UnkBits_1_790;
-
-typedef struct UnkBits_1_ED8 {
-    u32 unk0;
-    u32 unk4_0 : 16;
-    s32 injury : 2;
-    u32 unk4_18 : 14;
-} UnkBits_1_ED8;
-
-typedef struct UnkBits_1_E6C {
-    u32 unk0;
-    u32 unk4;
-    u32 dayGame : 2;
-    s32 rain : 2;
-    u32 unk8_4 : 28;
-} UnkBits_1_E6C;
-
-typedef struct UnkBits_1_6E0 {
-    u32 unk0;
-    u32 tackle : 1;
-    u32 aggressiveRunning : 1;
-    u32 unk4_2 : 8;
-    s32 stealTactic : 2;
-    u32 unk4_12 : 20;
-} UnkBits_1_6E0;
-
-typedef struct UnkBits_1_740 {
-    u32 popularBatter : 1;
-    u32 unk0_1 : 26;
-    u32 trashTalk : 1;
-    u32 unk0_28 : 4;
-    u32 unk4_0 : 9;
-    u32 blocker : 1;
-    u32 unk4_10 : 19;
-    u32 aggressiveFielding : 1;
-    u32 unk4_30 : 2;
-} UnkBits_1_740;
-
-typedef struct UnkBits_1_560 {
-    u32 unk0;
-    u32 unk4_0 : 22;
-    u32 errorProne : 1;
-    u32 unk4_23 : 7;
-    u32 spiderCatch : 1;
-    u32 pivotMan : 1;
-} UnkBits_1_560;
-
-typedef struct UnkBits_1_A48 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 18;
-    u32 poorSetPosition : 1;
-    u32 unk8_19 : 10;
-    u32 pickoff : 1;
-    u32 unk8_30 : 2;
-    u32 unkC_0 : 3;
-    s32 versusLeftyBatter : 2;
-    u32 unkC_5 : 27;
-} UnkBits_1_A48;
-
-typedef struct UnkBits_1_120 {
-    u32 unk0_0 : 13;
-    u32 rallyHitter : 1;
-    u32 unk0_14 : 18;
-    u32 unk4_0 : 15;
-    u32 moodMaker : 1;
-    u32 unk4_16 : 16;
-} UnkBits_1_120;
-
-typedef struct UnkBits_1_170 {
-    u32 unk0_0 : 9;
-    u32 hotHitter : 1;
-    u32 backToBack : 1;
-    u32 unk0_11 : 21;
-} UnkBits_1_170;
-
-typedef struct UnkBits_1_1C0 {
-    u32 unk0_0 : 11;
-    u32 toughOut : 1;
-    u32 unk0_12 : 20;
-} UnkBits_1_1C0;
-
-typedef struct UnkBits_1_260 {
-    u32 unk0_0 : 18;
-    u32 hitForAvg : 1;
-    u32 powerHitter : 1;
-    u32 unk0_20 : 12;
-} UnkBits_1_260;
-
-typedef struct UnkBits_1_1E8 {
-    u32 unk0_0 : 14;
-    u32 oppositeField : 1;
-    u32 unk0_15 : 17;
-} UnkBits_1_1E8;
-
-typedef struct UnkBits_1_3A0 {
-    u32 unk0;
-    u32 unk4_0 : 12;
-    u32 intimidatingHitter : 1;
-    u32 unk4_13 : 15;
-    u32 refined : 1;
-    u32 unk4_29 : 3;
-} UnkBits_1_3A0;
-
 typedef struct UnkBits_1_1804_Entry {
     u8 kind : 5;
     u8 level : 3;
@@ -360,107 +39,6 @@ typedef struct UnkBits_1_1804 {
     u8 unk0[0xa8];
     UnkBits_1_1804_Entry pitches[13]; /* by slot 1-12 */
 } UnkBits_1_1804;
-
-typedef struct SBits_1_98 {
-    u32 pad[1];
-    u32 a : 18;
-    s32 consistency : 2;
-    u32 b : 12;
-} SBits_1_98;
-
-typedef struct SBits_1_F8 {
-    u32 pad[1];
-    u32 a : 13;
-    s32 teamMorale : 2;
-    u32 b : 17;
-} SBits_1_F8;
-
-typedef struct SBits_1_400 {
-    u32 a : 30;
-    s32 stealing : 2;
-} SBits_1_400;
-
-typedef struct SBits_1_438 {
-    u32 pad[1];
-    u32 a : 2;
-    s32 baseRunning : 2;
-    u32 b : 28;
-} SBits_1_438;
-
-typedef struct SBits_1_4E8 {
-    u32 pad[1];
-    u32 a : 7;
-    s32 throwing : 2;
-    u32 b : 23;
-} SBits_1_4E8;
-
-typedef struct SBits_1_610 {
-    u32 pad[1];
-    u32 a : 20;
-    s32 reach : 2;
-    u32 b : 10;
-} SBits_1_610;
-
-typedef struct SBits_1_648 {
-    u32 pad[1];
-    u32 a : 23;
-    s32 buntTactic : 2;
-    u32 b : 7;
-} SBits_1_648;
-
-typedef struct SBits_1_680 {
-    u32 a : 4;
-    s32 swing : 2;
-    u32 b : 26;
-} SBits_1_680;
-
-typedef struct SBits_1_6B8 {
-    u32 a : 7;
-    s32 patience : 2;
-    u32 b : 23;
-} SBits_1_6B8;
-
-typedef struct SBits_1_800 {
-    u32 pad[3];
-    u32 a : 1;
-    s32 pitcherConsistency : 2;
-    u32 b : 29;
-} SBits_1_800;
-
-typedef struct SBits_1_838 {
-    u32 pad[2];
-    u32 a : 21;
-    s32 heavyBall : 2;
-    u32 b : 9;
-} SBits_1_838;
-
-typedef struct SBits_1_870 {
-    u32 pad[3];
-    u32 a : 6;
-    s32 safePitch : 2;
-    u32 b : 24;
-} SBits_1_870;
-
-typedef struct SBits_1_8A8 {
-    u32 pad[3];
-    u32 a : 13;
-    s32 breakingSpin : 2;
-    u32 b : 17;
-} SBits_1_8A8;
-
-typedef struct SBits_1_9D8 {
-    u32 pad[2];
-    u32 a : 23;
-    s32 luck : 2;
-    u32 b : 7;
-} SBits_1_9D8;
-
-typedef struct SBits_1_A10 {
-    u32 pad[3];
-    u32 a : 9;
-    s32 quickRelease : 2;
-    u32 b : 21;
-} SBits_1_A10;
 
 #pragma cplusplus on
 struct VObjAE8 {
@@ -749,12 +327,12 @@ int Traits_Destroy(int arg0, int arg1) {
 }
 
 /* Tells how much the condition changes what the player does. */
-s32 Traits_GetConsistency(UnkBits_1_88 *p) {
+s32 Traits_GetConsistency(PlayerTraits *p) {
     return p->consistency;
 }
 
 /* Sets how much the condition changes what the player does. */
-void Traits_SetConsistency(SBits_1_98 *arg0, s32 arg1) {
+void Traits_SetConsistency(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -765,12 +343,12 @@ void Traits_SetConsistency(SBits_1_98 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player is good at getting on base. */
-s32 Traits_HasTableSetter(UnkBits_1_88 *p) {
+s32 Traits_HasTableSetter(PlayerTraits *p) {
     return p->tableSetter;
 }
 
 /* Sets whether the player is good at getting on base. */
-void Traits_SetTableSetter(UnkBits_1_88 *p, u32 v) {
+void Traits_SetTableSetter(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -778,12 +356,12 @@ void Traits_SetTableSetter(UnkBits_1_88 *p, u32 v) {
 }
 
 /* Tells whether the player lifts or lowers the morale of the team. */
-s32 Traits_GetTeamMorale(UnkBits_1_88 *p) {
+s32 Traits_GetTeamMorale(PlayerTraits *p) {
     return p->teamMorale;
 }
 
 /* Sets whether the player lifts or lowers the morale of the team. */
-void Traits_SetTeamMorale(SBits_1_F8 *arg0, s32 arg1) {
+void Traits_SetTeamMorale(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -794,12 +372,12 @@ void Traits_SetTeamMorale(SBits_1_F8 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player's batting changes the mood of the team. */
-s32 Traits_HasMoodMaker(UnkBits_1_120 *p) {
+s32 Traits_HasMoodMaker(PlayerTraits *p) {
     return p->moodMaker;
 }
 
 /* Sets whether the player's batting changes the mood of the team. */
-void Traits_SetMoodMaker(UnkBits_1_120 *p, u32 v) {
+void Traits_SetMoodMaker(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -807,12 +385,12 @@ void Traits_SetMoodMaker(UnkBits_1_120 *p, u32 v) {
 }
 
 /* Tells whether the player hits well when his team is losing. */
-s32 Traits_HasRallyHitter(UnkBits_1_120 *p) {
+s32 Traits_HasRallyHitter(PlayerTraits *p) {
     return p->rallyHitter;
 }
 
 /* Sets whether the player hits well when his team is losing. */
-void Traits_SetRallyHitter(UnkBits_1_120 *p, u32 v) {
+void Traits_SetRallyHitter(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -820,12 +398,12 @@ void Traits_SetRallyHitter(UnkBits_1_120 *p, u32 v) {
 }
 
 /* Tells whether the player heats up with each hit. */
-u32 Traits_HasHotHitter(UnkBits_1_170 *arg0) {
+u32 Traits_HasHotHitter(PlayerTraits *arg0) {
     return arg0->hotHitter;
 }
 
 /* Sets whether the player heats up with each hit. */
-void Traits_SetHotHitter(UnkBits_1_170 *arg0, u32 arg1) {
+void Traits_SetHotHitter(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -833,12 +411,12 @@ void Traits_SetHotHitter(UnkBits_1_170 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player hits well after the previous batter got a hit. */
-u32 Traits_HasBackToBack(UnkBits_1_170 *arg0) {
+u32 Traits_HasBackToBack(PlayerTraits *arg0) {
     return arg0->backToBack;
 }
 
 /* Sets whether the player hits well after the previous batter got a hit. */
-void Traits_SetBackToBack(UnkBits_1_170 *arg0, u32 arg1) {
+void Traits_SetBackToBack(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -846,12 +424,12 @@ void Traits_SetBackToBack(UnkBits_1_170 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player has excellent bat control. */
-u32 Traits_HasToughOut(UnkBits_1_1C0 *p) {
+u32 Traits_HasToughOut(PlayerTraits *p) {
     return p->toughOut;
 }
 
 /* Sets whether the player has excellent bat control. */
-void Traits_SetToughOut(UnkBits_1_1C0 *p, u32 v) {
+void Traits_SetToughOut(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -859,12 +437,12 @@ void Traits_SetToughOut(UnkBits_1_1C0 *p, u32 v) {
 }
 
 /* Tells whether the player is good at hitting to the opposite field. */
-u32 Traits_HasOppositeField(UnkBits_1_1E8 *p) {
+u32 Traits_HasOppositeField(PlayerTraits *p) {
     return p->oppositeField;
 }
 
 /* Sets whether the player is good at hitting to the opposite field. */
-void Traits_SetOppositeField(UnkBits_1_1E8 *p, u32 v) {
+void Traits_SetOppositeField(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -872,12 +450,12 @@ void Traits_SetOppositeField(UnkBits_1_1E8 *p, u32 v) {
 }
 
 /* Tells whether the player hits well to all fields. */
-u32 Traits_HasSprayHitter(UnkBits_1_210* arg0) {
+u32 Traits_HasSprayHitter(PlayerTraits *arg0) {
     return arg0->sprayHitter;
 }
 
 /* Sets whether the player hits well to all fields. */
-void Traits_SetSprayHitter(UnkBits_1_210* arg0, u32 arg1) {
+void Traits_SetSprayHitter(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -885,12 +463,12 @@ void Traits_SetSprayHitter(UnkBits_1_210* arg0, u32 arg1) {
 }
 
 /* Tells how fast the player leaves home plate: normal, fast or very fast. */
-s32 Traits_GetInfieldHit(UnkBits_1_210* arg0) {
+s32 Traits_GetInfieldHit(PlayerTraits *arg0) {
     return arg0->infieldHit;
 }
 
 /* Sets how fast the player leaves home plate: normal, fast or very fast. */
-void Traits_SetInfieldHit(UnkBits_1_210* arg0, u32 arg1) {
+void Traits_SetInfieldHit(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
@@ -898,12 +476,12 @@ void Traits_SetInfieldHit(UnkBits_1_210* arg0, u32 arg1) {
 }
 
 /* Tells whether the player gets many hits. */
-u32 Traits_HasHitForAvg(UnkBits_1_260 *p) {
+u32 Traits_HasHitForAvg(PlayerTraits *p) {
     return p->hitForAvg;
 }
 
 /* Sets whether the player gets many hits. */
-void Traits_SetHitForAvg(UnkBits_1_260 *p, u32 v) {
+void Traits_SetHitForAvg(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -911,12 +489,12 @@ void Traits_SetHitForAvg(UnkBits_1_260 *p, u32 v) {
 }
 
 /* Tells whether the player gets many home runs. */
-u32 Traits_HasPowerHitter(UnkBits_1_260 *p) {
+u32 Traits_HasPowerHitter(PlayerTraits *p) {
     return p->powerHitter;
 }
 
 /* Sets whether the player gets many home runs. */
-void Traits_SetPowerHitter(UnkBits_1_260 *p, u32 v) {
+void Traits_SetPowerHitter(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -924,12 +502,12 @@ void Traits_SetPowerHitter(UnkBits_1_260 *p, u32 v) {
 }
 
 /* Tells whether the player is a good pinch hitter. */
-s32 Traits_HasPinchHitter(UnkBits_1_2B0* arg0) {
+s32 Traits_HasPinchHitter(PlayerTraits *arg0) {
     return arg0->pinchHitter;
 }
 
 /* Sets whether the player is a good pinch hitter. */
-void Traits_SetPinchHitter(UnkBits_1_2B0* arg0, u32 arg1) {
+void Traits_SetPinchHitter(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -937,12 +515,12 @@ void Traits_SetPinchHitter(UnkBits_1_2B0* arg0, u32 arg1) {
 }
 
 /* Tells whether the player bats poorly with two strikes. */
-u32 Traits_HasTwoStrikeWeakness(UnkBits_1_2B0* arg0) {
+u32 Traits_HasTwoStrikeWeakness(PlayerTraits *arg0) {
     return arg0->twoStrikeWeakness;
 }
 
 /* Sets whether the player bats poorly with two strikes. */
-void Traits_SetTwoStrikeWeakness(UnkBits_1_2B0* arg0, u32 arg1) {
+void Traits_SetTwoStrikeWeakness(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -950,33 +528,25 @@ void Traits_SetTwoStrikeWeakness(UnkBits_1_2B0* arg0, u32 arg1) {
 }
 
 /* Tells whether the player is good against the first pitch. */
-s32 Traits_HasFirstPitch(UnkBits_1_300* arg0) {
+s32 Traits_HasFirstPitch(PlayerTraits *arg0) {
     return arg0->firstPitch;
 }
 
 /* Sets whether the player is good against the first pitch. */
-void Traits_SetFirstPitch(UnkBits_1_300* arg0, u32 arg1) {
+void Traits_SetFirstPitch(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
     arg0->firstPitch = arg1;
 }
 
-typedef struct UnkBits_1_328 {
-    u32 unk0_0 : 16;
-    u32 walkOff : 2;
-    u32 unk0_18 : 2;
-    u32 bunt : 2;
-    u32 unk0_22 : 10;
-} UnkBits_1_328;
-
 /* Tells how well the player bunts: normal, good or great. */
-s32 Traits_GetBunt(UnkBits_1_328 *arg0) {
+s32 Traits_GetBunt(PlayerTraits *arg0) {
     return arg0->bunt;
 }
 
 /* Sets how well the player bunts: normal, good or great. */
-void Traits_SetBunt(UnkBits_1_328 *arg0, u32 arg1) {
+void Traits_SetBunt(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
@@ -984,12 +554,12 @@ void Traits_SetBunt(UnkBits_1_328 *arg0, u32 arg1) {
 }
 
 /* Tells how the player hits when he can end the game. */
-s32 Traits_GetWalkOff(UnkBits_1_328 *arg0) {
+s32 Traits_GetWalkOff(PlayerTraits *arg0) {
     return arg0->walkOff;
 }
 
 /* Sets how the player hits when he can end the game. */
-void Traits_SetWalkOff(UnkBits_1_328 *arg0, u32 arg1) {
+void Traits_SetWalkOff(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 3) {
         arg1 = 3;
     }
@@ -997,12 +567,12 @@ void Traits_SetWalkOff(UnkBits_1_328 *arg0, u32 arg1) {
 }
 
 /* Tells how the player hits with the bases loaded. */
-s32 Traits_GetBasesLoaded(UnkBits_1_378* arg0) {
+s32 Traits_GetBasesLoaded(PlayerTraits *arg0) {
     return arg0->basesLoaded;
 }
 
 /* Sets how the player hits with the bases loaded. */
-void Traits_SetBasesLoaded(UnkBits_1_378* arg0, u32 arg1) {
+void Traits_SetBasesLoaded(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 3) {
         arg1 = 3;
     }
@@ -1010,12 +580,12 @@ void Traits_SetBasesLoaded(UnkBits_1_378* arg0, u32 arg1) {
 }
 
 /* Tells whether the player is a smart hitter with a great swing. */
-s32 Traits_HasRefined(UnkBits_1_3A0 *arg0) {
+s32 Traits_HasRefined(PlayerTraits *arg0) {
     return arg0->refined;
 }
 
 /* Sets whether the player is a smart hitter with a great swing. */
-void Traits_SetRefined(UnkBits_1_3A0 *arg0, u32 arg1) {
+void Traits_SetRefined(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1023,12 +593,12 @@ void Traits_SetRefined(UnkBits_1_3A0 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player makes pitchers nervous. */
-u32 Traits_HasIntimidatingHitter(UnkBits_1_3A0 *arg0) {
+u32 Traits_HasIntimidatingHitter(PlayerTraits *arg0) {
     return arg0->intimidatingHitter;
 }
 
 /* Sets whether the player makes pitchers nervous. */
-void Traits_SetIntimidatingHitter(UnkBits_1_3A0 *arg0, u32 arg1) {
+void Traits_SetIntimidatingHitter(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1036,12 +606,12 @@ void Traits_SetIntimidatingHitter(UnkBits_1_3A0 *arg0, u32 arg1) {
 }
 
 /* Tells how good the player is at stealing bases. */
-s32 Traits_GetStealing(SBits_1_400 *arg0) {
+s32 Traits_GetStealing(PlayerTraits *arg0) {
     return arg0->stealing;
 }
 
 /* Sets how good the player is at stealing bases. */
-void Traits_SetStealing(SBits_1_400 *arg0, s32 arg1) {
+void Traits_SetStealing(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1052,12 +622,12 @@ void Traits_SetStealing(SBits_1_400 *arg0, s32 arg1) {
 }
 
 /* Tells how good the player is at running the bases. */
-s32 Traits_GetBaseRunning(UnkBits_1_428 *p) {
+s32 Traits_GetBaseRunning(PlayerTraits *p) {
     return p->baseRunning;
 }
 
 /* Sets how good the player is at running the bases. */
-void Traits_SetBaseRunning(SBits_1_438 *arg0, s32 arg1) {
+void Traits_SetBaseRunning(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1068,12 +638,12 @@ void Traits_SetBaseRunning(SBits_1_438 *arg0, s32 arg1) {
 }
 
 /* Tells on which bases the player slides headfirst: first base, the others, or both. */
-s32 Traits_GetHeadfirstSlide(UnkBits_1_460 *arg0) {
+s32 Traits_GetHeadfirstSlide(PlayerTraits *arg0) {
     return arg0->headfirstSlide;
 }
 
 /* Sets on which bases the player slides headfirst: first base, the others, or both. */
-void Traits_SetHeadfirstSlide(UnkBits_1_460 *arg0, u32 arg1) {
+void Traits_SetHeadfirstSlide(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 3) {
         arg1 = 3;
     }
@@ -1081,12 +651,12 @@ void Traits_SetHeadfirstSlide(UnkBits_1_460 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player runs into the catcher to score. */
-s32 Traits_HasTackle(UnkBits_1_460 *arg0) {
+s32 Traits_HasTackle(PlayerTraits *arg0) {
     return arg0->tackle;
 }
 
 /* Sets whether the player runs into the catcher to score. */
-void Traits_SetTackle(UnkBits_1_460 *arg0, u32 arg1) {
+void Traits_SetTackle(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1094,12 +664,12 @@ void Traits_SetTackle(UnkBits_1_460 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player breaks up double plays. */
-s32 Traits_HasBreakup(UnkBits_1_428 *p) {
+s32 Traits_HasBreakup(PlayerTraits *p) {
     return p->breakup;
 }
 
 /* Sets whether the player breaks up double plays. */
-void Traits_SetBreakup(UnkBits_1_428 *p, u32 v) {
+void Traits_SetBreakup(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -1107,12 +677,12 @@ void Traits_SetBreakup(UnkBits_1_428 *p, u32 v) {
 }
 
 /* Tells how accurate the player's throws are. */
-s32 Traits_GetThrowing(UnkBits_1_428 *p) {
+s32 Traits_GetThrowing(PlayerTraits *p) {
     return p->throwing;
 }
 
 /* Sets how accurate the player's throws are. */
-void Traits_SetThrowing(SBits_1_4E8 *arg0, s32 arg1) {
+void Traits_SetThrowing(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1123,12 +693,12 @@ void Traits_SetThrowing(SBits_1_4E8 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player throws low and fast from the outfield. */
-s32 Traits_HasLaserBeam(UnkBits_1_510* arg0) {
+s32 Traits_HasLaserBeam(PlayerTraits *arg0) {
     return arg0->laserBeam;
 }
 
 /* Sets whether the player throws low and fast from the outfield. */
-void Traits_SetLaserBeam(UnkBits_1_510* arg0, u32 arg1) {
+void Traits_SetLaserBeam(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1136,12 +706,12 @@ void Traits_SetLaserBeam(UnkBits_1_510* arg0, u32 arg1) {
 }
 
 /* Tells whether the player is a top class fielder. */
-s32 Traits_HasGoldGlover(UnkBits_1_538* arg0) {
+s32 Traits_HasGoldGlover(PlayerTraits *arg0) {
     return arg0->goldGlover;
 }
 
 /* Sets whether the player is a top class fielder. */
-void Traits_SetGoldGlover(UnkBits_1_538* arg0, u32 arg1) {
+void Traits_SetGoldGlover(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1149,12 +719,12 @@ void Traits_SetGoldGlover(UnkBits_1_538* arg0, u32 arg1) {
 }
 
 /* Tells whether the player can climb the outfield wall. */
-u32 Traits_HasSpiderCatch(UnkBits_1_560 *arg0) {
+u32 Traits_HasSpiderCatch(PlayerTraits *arg0) {
     return arg0->spiderCatch;
 }
 
 /* Sets whether the player can climb the outfield wall. */
-void Traits_SetSpiderCatch(UnkBits_1_560 *arg0, u32 arg1) {
+void Traits_SetSpiderCatch(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1162,12 +732,12 @@ void Traits_SetSpiderCatch(UnkBits_1_560 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player makes errors under pressure. */
-s32 Traits_HasErrorProne(UnkBits_1_560 *arg0) {
+s32 Traits_HasErrorProne(PlayerTraits *arg0) {
     return arg0->errorProne;
 }
 
 /* Sets whether the player makes errors under pressure. */
-void Traits_SetErrorProne(UnkBits_1_560 *arg0, u32 arg1) {
+void Traits_SetErrorProne(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1175,12 +745,12 @@ void Traits_SetErrorProne(UnkBits_1_560 *arg0, u32 arg1) {
 }
 
 /* Tells whether the catcher protects the plate well. */
-s32 Traits_HasBlocker(UnkBits_1_740 *arg0) {
+s32 Traits_HasBlocker(PlayerTraits *arg0) {
     return arg0->blocker;
 }
 
 /* Sets whether the catcher protects the plate well. */
-void Traits_SetBlocker(UnkBits_1_740 *arg0, u32 arg1) {
+void Traits_SetBlocker(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1188,12 +758,12 @@ void Traits_SetBlocker(UnkBits_1_740 *arg0, u32 arg1) {
 }
 
 /* Tells whether the catcher unsettles hitters with his comments. */
-s32 Traits_HasTrashTalk(UnkBits_1_740 *arg0) {
+s32 Traits_HasTrashTalk(PlayerTraits *arg0) {
     return arg0->trashTalk;
 }
 
 /* Sets whether the catcher unsettles hitters with his comments. */
-void Traits_SetTrashTalk(UnkBits_1_740 *arg0, u32 arg1) {
+void Traits_SetTrashTalk(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1201,12 +771,12 @@ void Traits_SetTrashTalk(UnkBits_1_740 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player reaches farther or less far than normal for a ball; the game never shows it. */
-s32 Traits_GetReach(SBits_1_610 *arg0) {
+s32 Traits_GetReach(PlayerTraits *arg0) {
     return arg0->reach;
 }
 
 /* Sets whether the player reaches farther or less far than normal for a ball; the game never shows it. */
-void Traits_SetReach(SBits_1_610 *arg0, s32 arg1) {
+void Traits_SetReach(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1217,12 +787,12 @@ void Traits_SetReach(SBits_1_610 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player bunts to advance runners or never does. */
-s32 Traits_GetBuntTactic(SBits_1_648 *arg0) {
+s32 Traits_GetBuntTactic(PlayerTraits *arg0) {
     return arg0->buntTactic;
 }
 
 /* Sets whether the player bunts to advance runners or never does. */
-void Traits_SetBuntTactic(SBits_1_648 *arg0, s32 arg1) {
+void Traits_SetBuntTactic(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1233,12 +803,12 @@ void Traits_SetBuntTactic(SBits_1_648 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player often swings for power or for contact. */
-s32 Traits_GetSwing(SBits_1_680 *arg0) {
+s32 Traits_GetSwing(PlayerTraits *arg0) {
     return arg0->swing;
 }
 
 /* Sets whether the player often swings for power or for contact. */
-void Traits_SetSwing(SBits_1_680 *arg0, s32 arg1) {
+void Traits_SetSwing(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1249,12 +819,12 @@ void Traits_SetSwing(SBits_1_680 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player swings from the first pitch or waits for his pitch. */
-s32 Traits_GetPatience(UnkBits_1_6A8 *arg0) {
+s32 Traits_GetPatience(PlayerTraits *arg0) {
     return arg0->patience;
 }
 
 /* Sets whether the player swings from the first pitch or waits for his pitch. */
-void Traits_SetPatience(SBits_1_6B8 *arg0, s32 arg1) {
+void Traits_SetPatience(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1265,12 +835,12 @@ void Traits_SetPatience(SBits_1_6B8 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player steals often or seldom. */
-s32 Traits_GetStealTactic(UnkBits_1_6E0 *arg0) {
+s32 Traits_GetStealTactic(PlayerTraits *arg0) {
     return arg0->stealTactic;
 }
 
 /* Sets whether the player steals often or seldom. */
-void Traits_SetStealTactic(UnkBits_1_6E0 *arg0, s32 arg1) {
+void Traits_SetStealTactic(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1281,12 +851,12 @@ void Traits_SetStealTactic(UnkBits_1_6E0 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player runs the bases aggressively. */
-s32 Traits_HasAggressiveRunning(UnkBits_1_6E0 *arg0) {
+s32 Traits_HasAggressiveRunning(PlayerTraits *arg0) {
     return arg0->aggressiveRunning;
 }
 
 /* Sets whether the player runs the bases aggressively. */
-void Traits_SetAggressiveRunning(UnkBits_1_6E0 *arg0, u32 arg1) {
+void Traits_SetAggressiveRunning(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1294,12 +864,12 @@ void Traits_SetAggressiveRunning(UnkBits_1_6E0 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player fields aggressively. */
-s32 Traits_HasAggressiveFielding(UnkBits_1_740 *arg0) {
+s32 Traits_HasAggressiveFielding(PlayerTraits *arg0) {
     return arg0->aggressiveFielding;
 }
 
 /* Sets whether the player fields aggressively. */
-void Traits_SetAggressiveFielding(UnkBits_1_740 *arg0, u32 arg1) {
+void Traits_SetAggressiveFielding(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1307,12 +877,12 @@ void Traits_SetAggressiveFielding(UnkBits_1_740 *arg0, u32 arg1) {
 }
 
 /* Tells whether a player who does not pitch is a favourite of the fans. */
-s32 Traits_HasPopularBatter(UnkBits_1_740 *arg0) {
+s32 Traits_HasPopularBatter(PlayerTraits *arg0) {
     return arg0->popularBatter;
 }
 
 /* Sets whether a player who does not pitch is a favourite of the fans. */
-void Traits_SetPopularBatter(UnkBits_1_740 *arg0, u32 arg1) {
+void Traits_SetPopularBatter(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1320,12 +890,12 @@ void Traits_SetPopularBatter(UnkBits_1_740 *arg0, u32 arg1) {
 }
 
 /* Tells whether the player has his own way of standing and walking off, instead of a random one. */
-s32 Traits_HasOwnManner(UnkBits_1_790 *arg0) {
+s32 Traits_HasOwnManner(PlayerTraits *arg0) {
     return arg0->ownManner;
 }
 
 /* Sets whether the player has his own way of standing and walking off, instead of a random one. */
-void Traits_SetOwnManner(UnkBits_1_790 *arg0, u32 arg1) {
+void Traits_SetOwnManner(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1333,12 +903,12 @@ void Traits_SetOwnManner(UnkBits_1_790 *arg0, u32 arg1) {
 }
 
 /* Tells how fast the pitcher recovers from being tired. */
-s32 Traits_GetRecovery(UnkBits_1_790 *arg0) {
+s32 Traits_GetRecovery(PlayerTraits *arg0) {
     return arg0->recovery;
 }
 
 /* Sets how fast the pitcher recovers from being tired. */
-void Traits_SetRecovery(UnkBits_1_790 *arg0, s32 arg1) {
+void Traits_SetRecovery(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1349,12 +919,12 @@ void Traits_SetRecovery(UnkBits_1_790 *arg0, s32 arg1) {
 }
 
 /* Tells how much the condition changes what the pitcher does. */
-s32 Traits_GetPitcherConsistency(UnkBits_1_6A8 *arg0) {
+s32 Traits_GetPitcherConsistency(PlayerTraits *arg0) {
     return arg0->pitcherConsistency;
 }
 
 /* Sets how much the condition changes what the pitcher does. */
-void Traits_SetPitcherConsistency(SBits_1_800 *arg0, s32 arg1) {
+void Traits_SetPitcherConsistency(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1365,12 +935,12 @@ void Traits_SetPitcherConsistency(SBits_1_800 *arg0, s32 arg1) {
 }
 
 /* Tells whether a pitcher throws a heavy ball, hard to hit far, or a light one. */
-s32 Traits_GetHeavyBall(UnkBits_1_6A8 *arg0) {
+s32 Traits_GetHeavyBall(PlayerTraits *arg0) {
     return arg0->heavyBall;
 }
 
 /* Sets whether a pitcher throws a heavy ball, hard to hit far, or a light one. */
-void Traits_SetHeavyBall(SBits_1_838 *arg0, s32 arg1) {
+void Traits_SetHeavyBall(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1381,12 +951,12 @@ void Traits_SetHeavyBall(SBits_1_838 *arg0, s32 arg1) {
 }
 
 /* Tells whether a badly thrown pitch tends to miss the middle or go right there. */
-s32 Traits_GetSafePitch(UnkBits_1_6A8 *arg0) {
+s32 Traits_GetSafePitch(PlayerTraits *arg0) {
     return arg0->safePitch;
 }
 
 /* Sets whether a badly thrown pitch tends to miss the middle or go right there. */
-void Traits_SetSafePitch(SBits_1_870 *arg0, s32 arg1) {
+void Traits_SetSafePitch(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1397,12 +967,12 @@ void Traits_SetSafePitch(SBits_1_870 *arg0, s32 arg1) {
 }
 
 /* Tells how much spin the pitcher's breaking balls have. */
-s32 Traits_GetBreakingSpin(SBits_1_8A8 *arg0) {
+s32 Traits_GetBreakingSpin(PlayerTraits *arg0) {
     return arg0->breakingSpin;
 }
 
 /* Sets how much spin the pitcher's breaking balls have. */
-void Traits_SetBreakingSpin(SBits_1_8A8 *arg0, s32 arg1) {
+void Traits_SetBreakingSpin(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1413,12 +983,12 @@ void Traits_SetBreakingSpin(SBits_1_8A8 *arg0, s32 arg1) {
 }
 
 /* Tells how much life the pitcher's fastball has. */
-s32 Traits_GetFastballLife(UnkBits_1_8E0 *p) {
+s32 Traits_GetFastballLife(PlayerTraits *p) {
     return p->fastballLife;
 }
 
 /* Sets how much life the pitcher's fastball has. */
-void Traits_SetFastballLife(UnkBits_1_8E0 *p, s32 v) {
+void Traits_SetFastballLife(PlayerTraits *p, s32 v) {
     if (v < -1) {
         v = -1;
     }
@@ -1429,12 +999,12 @@ void Traits_SetFastballLife(UnkBits_1_8E0 *p, s32 v) {
 }
 
 /* Tells whether the pitcher's ball spins like a gyroscope. */
-s32 Traits_HasGyroball(UnkBits_1_8E0 *p) {
+s32 Traits_HasGyroball(PlayerTraits *p) {
     return p->gyroball;
 }
 
 /* Sets whether the pitcher's ball spins like a gyroscope. */
-void Traits_SetGyroball(UnkBits_1_8E0 *p, u32 v) {
+void Traits_SetGyroball(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -1442,12 +1012,12 @@ void Traits_SetGyroball(UnkBits_1_8E0 *p, u32 v) {
 }
 
 /* Tells whether the pitcher's fastball sometimes turns inside or outside. */
-s32 Traits_HasNaturalCut(UnkBits_1_8E0 *p) {
+s32 Traits_HasNaturalCut(PlayerTraits *p) {
     return p->naturalCut;
 }
 
 /* Sets whether the pitcher's fastball sometimes turns inside or outside. */
-void Traits_SetNaturalCut(UnkBits_1_8E0 *p, u32 v) {
+void Traits_SetNaturalCut(PlayerTraits *p, u32 v) {
     if (v > 1) {
         v = 1;
     }
@@ -1455,24 +1025,24 @@ void Traits_SetNaturalCut(UnkBits_1_8E0 *p, u32 v) {
 }
 
 /* Tells how the pitcher does with runners in scoring position. */
-s32 Traits_GetPinchPitching(UnkBits_1_958 *o) { return o->pinchPitching; }
+s32 Traits_GetPinchPitching(PlayerTraits *o) { return o->pinchPitching; }
 
 /* Sets how the pitcher does with runners in scoring position. */
-void Traits_SetPinchPitching(UnkBits_1_958 *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->pinchPitching = v; }
+void Traits_SetPinchPitching(PlayerTraits *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->pinchPitching = v; }
 
 /* Tells how the player pitches after giving up a hit. */
-s32 Traits_GetAfterHit(UnkBits_1_958 *o) { return o->afterHit; }
+s32 Traits_GetAfterHit(PlayerTraits *o) { return o->afterHit; }
 
 /* Sets how the player pitches after giving up a hit. */
-void Traits_SetAfterHit(UnkBits_1_958 *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->afterHit = v; }
+void Traits_SetAfterHit(PlayerTraits *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->afterHit = v; }
 
 /* Tells whether the pitcher tends to win or to lose games by luck. */
-s32 Traits_GetLuck(SBits_1_9D8 *arg0) {
+s32 Traits_GetLuck(PlayerTraits *arg0) {
     return arg0->luck;
 }
 
 /* Sets whether the pitcher tends to win or to lose games by luck. */
-void Traits_SetLuck(SBits_1_9D8 *arg0, s32 arg1) {
+void Traits_SetLuck(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1483,12 +1053,12 @@ void Traits_SetLuck(SBits_1_9D8 *arg0, s32 arg1) {
 }
 
 /* Tells how quick the pitcher delivers with runners on. */
-s32 Traits_GetQuickRelease(SBits_1_A10 *arg0) {
+s32 Traits_GetQuickRelease(PlayerTraits *arg0) {
     return arg0->quickRelease;
 }
 
 /* Sets how quick the pitcher delivers with runners on. */
-void Traits_SetQuickRelease(SBits_1_A10 *arg0, s32 arg1) {
+void Traits_SetQuickRelease(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1499,10 +1069,10 @@ void Traits_SetQuickRelease(SBits_1_A10 *arg0, s32 arg1) {
 }
 
 /* Tells how the pitcher does against left-handed batters. */
-s32 Traits_GetVersusLeftyBatter(UnkBits_1_A38 *o) { return o->versusLeftyBatter; }
+s32 Traits_GetVersusLeftyBatter(PlayerTraits *o) { return o->versusLeftyBatter; }
 
 /* Sets how the pitcher does against left-handed batters. */
-void Traits_SetVersusLeftyBatter(UnkBits_1_A48 *arg0, s32 arg1) {
+void Traits_SetVersusLeftyBatter(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1513,12 +1083,12 @@ void Traits_SetVersusLeftyBatter(UnkBits_1_A48 *arg0, s32 arg1) {
 }
 
 /* Tells whether the pitcher does badly with runners on base. */
-s32 Traits_HasPoorSetPosition(UnkBits_1_A48 *arg0) {
+s32 Traits_HasPoorSetPosition(PlayerTraits *arg0) {
     return arg0->poorSetPosition;
 }
 
 /* Sets whether the pitcher does badly with runners on base. */
-void Traits_SetPoorSetPosition(UnkBits_1_A48 *arg0, u32 arg1) {
+void Traits_SetPoorSetPosition(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1526,36 +1096,36 @@ void Traits_SetPoorSetPosition(UnkBits_1_A48 *arg0, u32 arg1) {
 }
 
 /* Tells whether a pitcher is good at throwing to the bases. */
-s32 Traits_HasPickoff(UnkBits_1_A48 *arg0) {
+s32 Traits_HasPickoff(PlayerTraits *arg0) {
     return arg0->pickoff;
 }
 
 /* Sets whether a pitcher is good at throwing to the bases. */
-void Traits_SetPickoff(UnkBits_1_AA4 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->pickoff = arg1; }
+void Traits_SetPickoff(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->pickoff = arg1; }
 
 /* Tells whether the pitcher's motion hides what he throws. */
-s32 Traits_HasSameDelivery(UnkBits_1_AA4 *arg0) { return arg0->sameDelivery; }
+s32 Traits_HasSameDelivery(PlayerTraits *arg0) { return arg0->sameDelivery; }
 
 /* Sets whether the pitcher's motion hides what he throws. */
-void Traits_SetSameDelivery(UnkBits_1_AA4 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->sameDelivery = arg1; }
+void Traits_SetSameDelivery(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->sameDelivery = arg1; }
 
 /* Tells whether the pitcher controls low pitches well. */
-s32 Traits_HasLowPitch(UnkBits_1_AA4 *arg0) { return arg0->lowPitch; }
+s32 Traits_HasLowPitch(PlayerTraits *arg0) { return arg0->lowPitch; }
 
 /* Sets whether the pitcher controls low pitches well. */
-void Traits_SetLowPitch(UnkBits_1_AA4 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->lowPitch = arg1; }
+void Traits_SetLowPitch(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->lowPitch = arg1; }
 
 /* Tells whether the pitcher does well with two strikes. */
-s32 Traits_HasDrK(UnkBits_1_AA4 *arg0) { return arg0->drK; }
+s32 Traits_HasDrK(PlayerTraits *arg0) { return arg0->drK; }
 
 /* Sets whether the pitcher does well with two strikes. */
-void Traits_SetDrK(UnkBits_1_AA4 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->drK = arg1; }
+void Traits_SetDrK(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->drK = arg1; }
 
 /* Tells whether the pitcher walks many batters. */
-s32 Traits_HasWild(UnkBits_1_AA4 *arg0) { return arg0->wild; }
+s32 Traits_HasWild(PlayerTraits *arg0) { return arg0->wild; }
 
 /* Sets whether the pitcher walks many batters. */
-void Traits_SetWild(UnkBits_1_B44* arg0, u32 arg1) {
+void Traits_SetWild(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1563,12 +1133,12 @@ void Traits_SetWild(UnkBits_1_B44* arg0, u32 arg1) {
 }
 
 /* Tells whether the pitcher relaxes too much against weak batters. */
-s32 Traits_HasCareless(UnkBits_1_B44* arg0) {
+s32 Traits_HasCareless(PlayerTraits *arg0) {
     return arg0->careless;
 }
 
 /* Sets whether the pitcher relaxes too much against weak batters. */
-void Traits_SetCareless(UnkBits_1_B44* arg0, u32 arg1) {
+void Traits_SetCareless(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -1581,78 +1151,78 @@ s32 Traits_HasPokerFace(UnkBits_1_B44* arg0) {
 }
 
 /* Sets whether the player shows no tiredness or feelings. */
-void Traits_SetPokerFace(UnkBits_1_BA4 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->pokerFace = arg1; }
+void Traits_SetPokerFace(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->pokerFace = arg1; }
 
 /* Tells whether the pitcher makes batters nervous. */
-s32 Traits_HasIntimidatingPitcher(UnkBits_1_BA4 *arg0) { return arg0->intimidatingPitcher; }
+s32 Traits_HasIntimidatingPitcher(PlayerTraits *arg0) { return arg0->intimidatingPitcher; }
 
 /* Sets whether the pitcher makes batters nervous. */
-void Traits_SetIntimidatingPitcher(UnkBits_1_BA4 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->intimidatingPitcher = arg1; }
+void Traits_SetIntimidatingPitcher(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->intimidatingPitcher = arg1; }
 
 /* Tells whether the player pitches full of fighting spirit. */
-u32 Traits_HasBattler(UnkBits_1_BA4 *arg0) { return arg0->battler; }
+u32 Traits_HasBattler(PlayerTraits *arg0) { return arg0->battler; }
 
 /* Sets whether the player pitches full of fighting spirit. */
-void Traits_SetBattler(UnkBits_1_BA4 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->battler = arg1; }
+void Traits_SetBattler(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->battler = arg1; }
 
 /* Tells whether the player loses his cool when he is hit. */
-s32 Traits_HasShortTemper(UnkBits_1_BA4 *arg0) { return arg0->shortTemper; }
+s32 Traits_HasShortTemper(PlayerTraits *arg0) { return arg0->shortTemper; }
 
 /* Sets whether the player loses his cool when he is hit. */
-void Traits_SetShortTemper(UnkBits_1_BA4 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->shortTemper = arg1; }
+void Traits_SetShortTemper(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->shortTemper = arg1; }
 
 /* Tells whether the pitcher is slow at getting going. */
-u32 Traits_HasSlowStarter(UnkBits_1_BA4 *arg0) { return arg0->slowStarter; }
+u32 Traits_HasSlowStarter(PlayerTraits *arg0) { return arg0->slowStarter; }
 
 /* Sets whether the pitcher is slow at getting going. */
-void Traits_SetSlowStarter(UnkBits_1_C44 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->slowStarter = arg1; }
+void Traits_SetSlowStarter(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->slowStarter = arg1; }
 
 /* Tells whether the pitcher does well in the late innings. */
-s32 Traits_HasStrongFinisher(UnkBits_1_C44 *arg0) { return arg0->strongFinisher; }
+s32 Traits_HasStrongFinisher(PlayerTraits *arg0) { return arg0->strongFinisher; }
 
 /* Sets whether the pitcher does well in the late innings. */
-void Traits_SetStrongFinisher(UnkBits_1_C44 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->strongFinisher = arg1; }
+void Traits_SetStrongFinisher(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->strongFinisher = arg1; }
 
 /* Tells whether the pitcher does badly when closing out a game. */
-s32 Traits_HasPoorCloser(UnkBits_1_C44 *arg0) { return arg0->poorCloser; }
+s32 Traits_HasPoorCloser(PlayerTraits *arg0) { return arg0->poorCloser; }
 
 /* Sets whether the pitcher does badly when closing out a game. */
-void Traits_SetPoorCloser(UnkBits_1_C44 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->poorCloser = arg1; }
+void Traits_SetPoorCloser(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->poorCloser = arg1; }
 
 /* Tells whether the pitcher fields well the balls hit back to him. */
-s32 Traits_HasReflexes(UnkBits_1_CB0 *arg0) { return arg0->reflexes; }
+s32 Traits_HasReflexes(PlayerTraits *arg0) { return arg0->reflexes; }
 
 /* Sets whether the pitcher fields well the balls hit back to him. */
-void Traits_SetReflexes(UnkBits_1_CB0 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->reflexes = arg1; }
+void Traits_SetReflexes(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->reflexes = arg1; }
 
 /* Tells whether the pitcher throws mostly fastballs or mostly breaking balls. */
-s32 Traits_GetPitchMix(UnkBits_1_CB0 *arg0) { return arg0->pitchMix; }
+s32 Traits_GetPitchMix(PlayerTraits *arg0) { return arg0->pitchMix; }
 
 /* Sets whether the pitcher throws mostly fastballs or mostly breaking balls. */
-void Traits_SetPitchMix(UnkBits_1_C44 *arg0, s32 arg1) { if (arg1 < -1) arg1 = -1; if (arg1 > 1) arg1 = 1; arg0->pitchMix = arg1; }
+void Traits_SetPitchMix(PlayerTraits *arg0, s32 arg1) { if (arg1 < -1) arg1 = -1; if (arg1 > 1) arg1 = 1; arg0->pitchMix = arg1; }
 
 /* Tells whether the pitcher works at a quick tempo. */
-s32 Traits_HasQuickTempo(UnkBits_1_C44 *arg0) { return arg0->quickTempo; }
+s32 Traits_HasQuickTempo(PlayerTraits *arg0) { return arg0->quickTempo; }
 
 /* Sets whether the pitcher works at a quick tempo. */
-void Traits_SetQuickTempo(UnkBits_1_C44 *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->quickTempo = arg1; }
+void Traits_SetQuickTempo(PlayerTraits *arg0, u32 arg1) { if (arg1 > 1) arg1 = 1; arg0->quickTempo = arg1; }
 
 /* Tells whether the pitcher is a favourite of the fans. */
-s32 Traits_HasPopularPitcher(UnkBits_1_C44 *arg0) { return arg0->popularPitcher; }
+s32 Traits_HasPopularPitcher(PlayerTraits *arg0) { return arg0->popularPitcher; }
 
 /* Sets whether the pitcher is a favourite of the fans. */
-void Traits_SetPopularPitcher(UnkBits_1_D44 *p, u32 v) {
+void Traits_SetPopularPitcher(PlayerTraits *p, u32 v) {
     if (v > 1) v = 1;
     p->popularPitcher = v;
 }
 
 /* Tells the usual job of a pitcher: starter, reliever, closer and so on. */
-u32 Traits_GetPitcherRole(UnkBits_1_D44 *p) {
+u32 Traits_GetPitcherRole(PlayerTraits *p) {
     return p->pitcherRole;
 }
 
 /* Sets the usual job of a pitcher: starter, reliever, closer and so on. */
-void Traits_SetPitcherRole(UnkBits_1_D44 *p, void *v_) {
+void Traits_SetPitcherRole(PlayerTraits *p, void *v_) {
     u32 v = (u32)v_;
     if (v > 7) v = 7;
     p->pitcherRole = v;
@@ -1673,8 +1243,8 @@ void Traits_SetPivotMan(u32 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player is good at catching barehanded. */
-s32 Traits_HasBarehand(u32 *arg0) {
-    return (*arg0 >> 3) & 1;
+s32 Traits_HasBarehand(PlayerTraits *arg0) {
+    return arg0->barehand;
 }
 
 /* Sets whether the player is good at catching barehanded. */
@@ -1687,26 +1257,26 @@ void Traits_SetBarehand(u32 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player is better or worse in day games. */
-s32 Traits_GetDayGame(UnkBits_1_D44 *p) {
+s32 Traits_GetDayGame(PlayerTraits *p) {
     return p->dayGame;
 }
 
 /* Sets whether the player is better or worse in day games. */
-void Traits_SetDayGame(UnkBits_1_DFC *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->dayGame = v; }
+void Traits_SetDayGame(PlayerTraits *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->dayGame = v; }
 
 /* Tells whether the player is better or worse in night games. */
-s32 Traits_GetNightGame(UnkBits_1_E24 *o) { return o->nightGame; }
+s32 Traits_GetNightGame(PlayerTraits *o) { return o->nightGame; }
 
 /* Sets whether the player is better or worse in night games. */
-void Traits_SetNightGame(UnkBits_1_E34 *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->nightGame = v; }
+void Traits_SetNightGame(PlayerTraits *o, s32 v) { if (v < -1) v = -1; if (v > 1) v = 1; o->nightGame = v; }
 
 /* Tells whether the player is better or worse in the rain. */
-s32 Traits_GetRain(UnkBits_1_E6C *arg0) {
+s32 Traits_GetRain(PlayerTraits *arg0) {
     return arg0->rain;
 }
 
 /* Sets whether the player is better or worse in the rain. */
-void Traits_SetRain(UnkBits_1_E6C *arg0, s32 arg1) {
+void Traits_SetRain(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1717,8 +1287,8 @@ void Traits_SetRain(UnkBits_1_E6C *arg0, s32 arg1) {
 }
 
 /* Tells whether the player often pulls the ball. */
-s32 Traits_HasPullHitter(u32 *arg0) {
-    return (*arg0 >> 2) & 1;
+s32 Traits_HasPullHitter(PlayerTraits *arg0) {
+    return arg0->pullHitter;
 }
 
 /* Sets whether the player often pulls the ball. */
@@ -1731,12 +1301,12 @@ void Traits_SetPullHitter(u32 *arg0, s32 arg1) {
 }
 
 /* Gives how easily the player gets hurt. */
-s32 Traits_GetInjury(UnkBits_1_ED8 *arg0) {
+s32 Traits_GetInjury(PlayerTraits *arg0) {
     return arg0->injury;
 }
 
 /* Gives how easily the player gets hurt. */
-void Traits_SetInjury(UnkBits_1_ED8 *arg0, s32 arg1) {
+void Traits_SetInjury(PlayerTraits *arg0, s32 arg1) {
     if (arg1 < -1) {
         arg1 = -1;
     }
@@ -1747,8 +1317,8 @@ void Traits_SetInjury(UnkBits_1_ED8 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player is used as a pinch hitter. */
-u32 Traits_HasPinchHitterRole(u32 *arg0) {
-    return (*arg0 >> 30) & 1;
+u32 Traits_HasPinchHitterRole(PlayerTraits *arg0) {
+    return arg0->pinchHitterRole;
 }
 
 /* Sets whether the player is used as a pinch hitter. */
@@ -1761,8 +1331,8 @@ void Traits_SetPinchHitterRole(u32 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player is used as a defensive replacement. */
-u32 Traits_HasDefensiveSubRole(u32 *arg0) {
-    return (*arg0 >> 29) & 1;
+u32 Traits_HasDefensiveSubRole(PlayerTraits *arg0) {
+    return arg0->defensiveSubRole;
 }
 
 /* Sets whether the player is used as a defensive replacement. */
@@ -1775,8 +1345,8 @@ void Traits_SetDefensiveSubRole(u32 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player is used as a pinch runner. */
-u32 Traits_HasPinchRunnerRole(u32 *arg0) {
-    return (*arg0 >> 28) & 1;
+u32 Traits_HasPinchRunnerRole(PlayerTraits *arg0) {
+    return arg0->pinchRunnerRole;
 }
 
 /* Sets whether the player is used as a pinch runner. */
@@ -1789,8 +1359,8 @@ void Traits_SetPinchRunnerRole(u32 *arg0, s32 arg1) {
 }
 
 /* Tells whether the player is a liability on defense. */
-s32 Traits_HasDefensiveLiability(u32 *arg0) {
-    return (*arg0 >> 25) & 1;
+s32 Traits_HasDefensiveLiability(PlayerTraits *arg0) {
+    return arg0->defensiveLiability;
 }
 
 /* Sets whether the player is a liability on defense. */
@@ -1802,21 +1372,13 @@ void Traits_SetDefensiveLiability(u32 *arg0, s32 arg1) {
     }
 }
 
-typedef struct UnkBits_1_FD0 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 8;
-    u32 goodEye : 1;
-    u32 unk8_9 : 23;
-} UnkBits_1_FD0;
-
 /* Tells whether the player tells balls from strikes well. */
-u32 Traits_HasGoodEye(UnkBits_1_FD0 *arg0) {
+u32 Traits_HasGoodEye(PlayerTraits *arg0) {
     return arg0->goodEye;
 }
 
 /* Sets whether the player tells balls from strikes well. */
-void Traits_SetGoodEye(UnkBits_1_FD0 *arg0, u32 arg1) {
+void Traits_SetGoodEye(PlayerTraits *arg0, u32 arg1) {
     if (arg1 > 1) {
         arg1 = 1;
     }
@@ -3393,8 +2955,8 @@ u8 Player_IsRookie(void *arg0) {
 }
 #pragma dont_inline reset
 
-u8 PackedPlayer_GetProYears(void *);
-s8 PackedPlayer_IsRookie(void *);
+u8 PackedPlayer_GetProYears(PackedPlayer *);
+s8 PackedPlayer_IsRookie(PackedPlayer *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 /* Unpacks a stored player and shows him on the card with his contract. */
@@ -3413,13 +2975,13 @@ void PlayerCard_SetPackedPlayerWithContract(u8 *arg0, void *arg1, void *arg2, u3
 #pragma use_lmw_stmw reset
 #pragma dont_inline on
 /* Reads how many years a player has been a professional from his stored record. */
-u8 PackedPlayer_GetProYears(void *arg0) {
-    return (*(u32 *)((u8 *)arg0 + 0x84) >> 17) & 0x3F;
+u8 PackedPlayer_GetProYears(PackedPlayer *arg0) {
+    return arg0->proYears;
 }
 
 /* Tells whether a stored player is a rookie. */
-s8 PackedPlayer_IsRookie(void *p) {
-    return (*(u32 *)((u8 *)p + 0x80) >> 18) & 1;
+s8 PackedPlayer_IsRookie(PackedPlayer *p) {
+    return p->rookie;
 }
 #pragma dont_inline reset
 
