@@ -6,6 +6,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12];
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -275,7 +277,6 @@ static s32 panelIds298F54[] = {
 extern "C" void Math_ClearVec4(void *);
 extern "C" u32 FileData_LoadPalette(int, u32);
 extern "C" void Quad_SetRect(void *, void *);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 static u8 order298F54[2][6] = {
     {1, 2, 5, 4, 3, 0}, {1, 2, 5, 4, 3, 0}
@@ -431,7 +432,6 @@ extern void Player_Unpack(void *dst, int srcAddr);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4_2B917C;
 extern "C" {
 extern void Screen_Build(void *);
-extern void *GameRoot_GetScreenLayer(void);
 extern void CreditsScreen_BuildLights(u8 *, s32);
 extern void Camera_SetLookAt(void *, void *, void *, void *);
 extern void CreditsScreen_LoadTimeline(u8 *);

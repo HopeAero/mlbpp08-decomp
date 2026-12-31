@@ -9,7 +9,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
+#include "game/match/announcer.h"
+#include "game/match/field/play_calls.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -202,7 +203,6 @@ void *CursorFrame_New(void *, s32);
 extern s32 lbl_1_bss_12060;
 extern s32 lbl_1_bss_12064;
 
-void *Play_GetScene(void);
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
@@ -521,7 +521,6 @@ void* League_GetSaveData(void);
 #pragma pop
 #pragma cplusplus reset
 
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma dont_inline on

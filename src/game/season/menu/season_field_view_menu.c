@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/edge_marks.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -916,7 +917,6 @@ extern void Ballpark_RequestFile(void *, int, int);
 extern void *SeasonPracticeUniform_New(void *);
 extern void SeasonPracticeUniform_StartLoading(void);
 extern void *Stadium_Get(void);
-extern int fn_1_9D474(void *);
 extern int SeasonPracticeUniform_IsIdle(void *);
 extern void Screen_WaitFiles(void *);
 /* Clears the practice selection flags when the screen opens. */

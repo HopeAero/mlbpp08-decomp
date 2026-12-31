@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
+#include "game/match/field/ball.h"
+#include "game/match/play_camera.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -270,7 +272,6 @@ struct T6FFDDC {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Ball_SetGravityScale(f32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -826,13 +827,6 @@ void *fn_1_703860(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);
 extern void Stadium_CreateVideoBoard(void);

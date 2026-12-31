@@ -7,6 +7,12 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/count_panel.h"
+#include "game/match/hud/inning_break_board.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/match/menu/pitching_sub_menu.h"
 extern const s32 gMatchLineupMenuFiles[13];
 /* Graphics archives of the in-match lineup screen, ended by 0. */
 const s32 gMatchLineupMenuFiles[13] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x64C, 0x689, 0xD5, 0x219, 0x29F, 0x7BF, 0x463, 0 };
@@ -364,8 +370,6 @@ void MatchLineupMenu_LoadFiles(void *arg0) {
 }
 
 void Screen_StartBuild(void);
-s32 LoadingSign_IsMade(void);
-void LoadingSign_Show(s32);
 /* Starts building the lineup overview screen and hides the loading icon. */
 void MatchLineupMenu_StartBuild(void) {
     Screen_StartBuild();
@@ -420,7 +424,6 @@ extern "C" void MatchLineupMenu_Update(Unk25C8AC *arg0) {
     }
 }
 
-extern "C" void MatchSub_FadeIfLeaving(void *);
 /* Starts a screen fade when exiting the lineup overview screen back to the match. */
 extern "C" void MatchLineupMenu_OnLeave(Unk25C8AC *arg0) {
     MatchSub_FadeIfLeaving(arg0->vfC4());
@@ -562,7 +565,6 @@ extern "C" s32 MatchLineupSide_CanScrollUp(void *arg0);
 extern "C" s32 MatchLineupSide_CanScrollDown(void *arg0);
 extern "C" s32 MatchLineupMenu_GetActiveSide(Unk25C8AC *arg0);
 extern "C" void MatchLineupMenu_ScrollUp(Unk25C8AC *arg0);
-extern "C" s32 ScrollBar_GetCount(void *);
 extern "C" void ScrollBar_SetPosition(void *obj, s32 n, s32 flag);
 extern "C" s16 PlayerPlate_GetHeight(void);
 }
@@ -905,7 +907,6 @@ extern "C" s32 MatchLineupMenu_GetActiveSide(Unk25C8AC *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 MatchSub_IsFielding(void);
 extern "C" s32 MatchLineupMenu_CanEditSubs(void);
 /* Routes a center tab choice on the lineup overview screen to the match or another pause screen. */
 extern "C" s32 MatchLineupMenu_SelectOption(Unk25C8AC *arg0, s32 arg1) {
@@ -993,18 +994,11 @@ public:
     virtual void f18();
     virtual void f1C(s32 a);
 };
-extern "C" s32 CountPanel_SetTime(...);
 extern "C" s32 Match_EstimateLength(...);
-extern "C" s32 CountPanel_SetOuts(...);
-extern "C" s32 CountPanel_SetBalls(...);
-extern "C" s32 CountPanel_SetStrikes(...);
 extern "C" s32 CountPanel_Add(...);
-extern "C" s32 fn_1_A52D0(...);
 extern "C" s32 fn_1_1B332C(...);
-extern "C" s32 InningBoard_AddFlatLogos(...);
 extern "C" s32 Screen_AddPictureAt(...);
 extern "C" s32 Match_GetBattingSide(...);
-extern "C" s32 BatterStatsPanel_New(...);
 extern "C" s32 Screen_CreateButtonIcon(...);
 extern "C" s32 Screen_GetLayer(...);
 extern "C" s32 CursorFrame_New(...);
@@ -1490,13 +1484,6 @@ extern "C" void MatchLineupMenu_UpdateScroll(void *arg0) {
 
 /* Validates all match substitutions and commits the active pitcher before leaving the lineup overview. */
 s32 MatchLineupMenu_CanLeave(void) {
-    extern s32 MatchSub_ValidateBatter(void);
-    extern s32 MatchSub_ValidateRunners(void);
-    extern s32 MatchSub_ValidatePitcher(void);
-    extern s32 MatchSub_ValidateFielders(void);
-    extern s32 MatchSub_IsFielding(void);
-    extern void MatchSub_ApplyFieldingPitcher(void);
-    extern void MatchSub_ApplyBattingPitcher(void);
     if (MatchSub_ValidateBatter() && MatchSub_ValidateRunners() && MatchSub_ValidatePitcher() && MatchSub_ValidateFielders()) {
         if (MatchSub_IsFielding()) {
             MatchSub_ApplyFieldingPitcher();

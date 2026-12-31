@@ -3,7 +3,23 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "FCE6CWidget.h"
-void AtBat_NotifyPitcher(void *arg0);
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/at_bat/before_pitch.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/at_bat/pitch_controls.h"
+#include "game/match/at_bat/pitch_flight.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/defense_formation.h"
+#include "game/match/field/fielder.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -16,25 +32,13 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 extern u8 Player_GetOwnPitchType(void *);
 extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchType(void *, u8);
-extern void *AtBatScene_Get(void);
-extern void AtBatScene_HideBatter(void *);
-extern void Batter_ResetModel(void);
-extern void AtBatScene_ShowBatter(void *);
-extern void AtBatScene_RefreshBatterPanel(void *);
-extern void AtBatScene_RefreshPitcherPanel(void *);
-extern void Pitcher_ResetOnMound(void);
 extern s32 fn_1_18A72C(void);
-extern void Defense_PlaceFielders(void);
 extern s32 Match_IsPracticeMode(void);
 extern s32 SuccessMatch_IsChallenge(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -74,10 +78,7 @@ extern u8 *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
-extern u8 Batter_IsSwingDone(void);
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
-extern void AtBat_SetState(s32);
 extern u8 Math_ClampInt(s32, s32, s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
@@ -107,30 +108,14 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s32 Match_GetBattingDeficit(void);
 
 #pragma dont_inline on
 
 extern u8 fn_1_17C268(void);
-extern f32 Math_ClampFloat(f32, f32, f32);
-extern void Bat_HideCursor();
 s32 Match_IsHomeRunMode(void);
 extern void Sound_PlayForBatter(s32);
-extern s8 Pitch_IsTakenStrike(void);
-extern s32 Pitch_GetStrength(s32);
-extern void Batter_UpdateSmallSteps(void);
-void AtBat_NotifyBatter(void *arg0);
-u8 Batter_IsDodging(void);
-void Batter_StartGameSwing(void);
-void Batter_StartPracticeSwing(void);
-u8 Batter_IsBuntPullBackDone(void);
 extern s32 Match_CountsForStats(void);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
-void SuccessMatch_MarkOwnCharge(u8 *arg0, s32 arg1);
-void AtBatScene_HideBuntMark(u8 *);
 extern u8 Player_GetMainPosition(void *);
-void Ball_KeepStart(void);
 extern u8 fn_1_762E0(void *);
 extern u8 Player_GetOrigin(void *);
 #pragma auto_inline off
@@ -358,7 +343,6 @@ typedef struct PitchAim {
 
 #pragma dont_inline reset
 
-extern void Batter_SetStandingSide(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -389,14 +373,9 @@ typedef struct { f32 v[5]; } CursorReach;
 
 #pragma function_align 4
 
-extern u8 Batter_IsSwingDone(void);
-
 #pragma function_align reset
 #pragma opt_propagation off
 
-extern u8 Batter_IsReturnDone(void);
-
-void AtBat_NotifyBatter(void *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -407,12 +386,8 @@ void AtBat_NotifyBatter(void *arg0);
 
 #pragma opt_propagation reset
 
-extern u8 Batter_IsBuntRaised(void);
-
 #pragma fp_contract off
 /* Aiming a bunt: the bat angle and height follow the stick; the button up ends the bunt. */
-
-u8 Batter_IsBuntPullBackDone(void);
 
 /* Ready stance while the pitch is on its way: swing, show bunt or keep moving the cursor. */
 
@@ -452,7 +427,6 @@ static inline s32 count_foul(void) {
 
 /* Which of the nine parts of the strike zone the pitch crosses, 0xFF outside of it. */
 
-extern s8 Pitch_IsTakenStrike(void);
 #pragma inline_depth(0)
 #pragma fp_contract off
 /* Power by timing (columns, early to late) for each reaction of the batter. */
@@ -489,14 +463,11 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 extern void *Announcer_Get(void);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -539,10 +510,6 @@ static inline BOOL throwsStrike(s32 speed) {
 extern s32 Match_IsSuccessMode();
 extern s32 Rand_Range();
 
-s32 Bases_CountOccupied(void);
-
-extern void Match_LogResult(void *, void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -576,7 +543,6 @@ extern void Match_LogResult(void *, void *);
 
 #pragma pop
 
-
 #pragma ppc_iro_level 0
 #pragma opt_common_subs off
 
@@ -596,7 +562,6 @@ extern void Match_LogResult(void *, void *);
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
-extern void Batter_HideAtPlate(void);
 extern void AtBatScene_HideBall(void *);
 #pragma optimize_for_size on
 
@@ -618,9 +583,6 @@ extern void AtBatScene_HideBall(void *);
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes reset
-
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
 
 #pragma opt_optimizecontrolflow off
 
@@ -780,10 +742,6 @@ extern "C" s8 Pitch_IsTakenStrike(void) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-extern void Voice_CallStrike(void);
-extern void Hud_ShowCall(s32 arg0);
-extern void AtBat_LogPitch(u8 arg0);
-extern void AtBat_NotifyUmpire(void *arg0);
 extern void Ballpark_UpdateScoreboard(void *, s32);
 extern u8 Player_GetPitchLevel(void *, u8);
 
@@ -873,8 +831,6 @@ extern f32 Math_GetPointDistance(f32, f32, f32, f32);
 extern s32 Match_IsFullMatch(void);
 extern u8 Player_GetPositionFit(void *, u32);
 extern void Input_StartRumble(s32, s32, s32, s32);
-extern u8 Defense_GetPadPort(void);
-extern s32 Bases_CountOccupied(void);
 /* Rolls whether a pitch gets past the catcher, as a wild pitch or a passed ball. */
 u8 Catcher_RollMissedPitch(void) {
     s32 chance;
@@ -940,8 +896,6 @@ u8 Catcher_RollMissedPitch(void) {
 #pragma opt_common_subs reset
 #pragma fp_contract reset
 #pragma fp_contract off
-extern void Bat_MarkOffer(void);
-extern void SuccessMatch_CountCornerStrike(void);
 /* what happens with the pitch once it reaches the plate */
 void AtBat_CallPitch(void) {
     f32 minX = Pitch_GetZoneLeft();
@@ -1017,16 +971,9 @@ void AtBat_CallPitch(void) {
 }
 #pragma fp_contract reset
 #pragma fp_contract off
-extern void SuccessMatch_MarkOwnCharge(u8 *, s32);
 extern void AtBatScene_HideBall(void *);
-extern void Pitch_HideMarks(void *);
 extern void CommentaryTask_CallHitByPitch(s32);
 extern u8 Bases_HasScoringRunner(void);
-extern void Hud_ShowCall(s32);
-extern void AtBat_LogPitch(u8);
-extern void AtBat_NotifyBatter(void *);
-extern void AtBat_NotifyUmpire(void *);
-extern void Match_LogResult(void *, void *);
 extern s32 CommentaryTask_Get();
 extern void *Announcer_Get(void);
 extern void Announcer_CallForcedRun(void *);
@@ -1144,7 +1091,6 @@ void Pitcher_CalcPressure(void) {
     }
 }
 #pragma fp_contract off
-extern s32 Pitch_GetStaminaCost(u32, u32);
 extern s32 Trait_IsPoorCloserActive(void);
 extern s32 Trait_IsPoorSetPositionActive(void);
 extern s8 Trait_GetVersusLefty(void);
@@ -1309,7 +1255,6 @@ s32 Pitch_FindBestBreakingSlot(void) {
     return best;
 }
 
-extern void Batter_PlaceInBox(void);
 /* Puts the batter to the right or left of the plate by the side he bats from. */
 void Batter_SetStandingSide(void) {
     if (gMatch[0x18] == 0) {
@@ -1331,7 +1276,6 @@ void Batter_PlaceInBox(void) {
     *(u8 *)(((s32 *)gAtBat)[0] + 0x3768F) = 0;
     *(u8 *)(((s32 *)gAtBat)[0] + 0x37690) = 0;
 }
-extern u8 fn_1_735A4C(void);
 /* small steps of the batter in the box */
 void Batter_UpdateSmallSteps(void) {
     s32 moved = (AT_BAT->batterX - AT_BAT->lastX) / 0.1f;
@@ -1409,7 +1353,6 @@ void BattingPractice_PlacePlayers(void) {
 
 /* Closes the scene of the at-bat, if there is one. */
 void AtBat_CloseScene(void) {
-    void *AtBatScene_Get(void);
     void AtBatScene_Close(void *);
     if (AtBatScene_Get() != 0) {
         AtBatScene_Close(AtBatScene_Get());
@@ -1418,8 +1361,6 @@ void AtBat_CloseScene(void) {
 
 /* Tells the batter on screen what has happened so that he moves for it. */
 void AtBat_NotifyBatter(void *arg0) {
-    void *AtBatScene_Get(void);
-    M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_NotifyBatter();
     if (AtBatScene_Get() != 0) {
         PlateGroup_NotifyBatter(AtBatScene_GetPlateGroup(AtBatScene_Get()), arg0);
@@ -1428,16 +1369,12 @@ void AtBat_NotifyBatter(void *arg0) {
 
 /* Tells whether the batter is dodging a pitch that comes at him. */
 u8 Batter_IsDodging(void) {
-    void *AtBatScene_Get(void);
-    M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_IsBatterDodging();
     return PlateGroup_IsBatterDodging(AtBatScene_GetPlateGroup(AtBatScene_Get()));
 }
 
 /* Starts the movement of a swing at the pitch in the air. */
 void Batter_StartGameSwing(void) {
-    void *AtBatScene_Get(void);
-    M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_NotifyBatter();
     *((u8 *)gAtBat[0] + 0x375D4) = 9;
     PlateGroup_NotifyBatter(AtBatScene_GetPlateGroup(AtBatScene_Get()), 2);
@@ -1445,8 +1382,6 @@ void Batter_StartGameSwing(void) {
 
 /* Starts the movement of a practice swing, before the pitch. */
 void Batter_StartPracticeSwing(void) {
-    void *AtBatScene_Get(void);
-    M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_NotifyBatter();
     *((u8 *)gAtBat[0] + 0x375D4) = 8;
     PlateGroup_NotifyBatter(AtBatScene_GetPlateGroup(AtBatScene_Get()), 2);
@@ -1454,8 +1389,6 @@ void Batter_StartPracticeSwing(void) {
 
 /* Tells whether the movement of the swing is over. */
 u8 Batter_IsSwingDone(void) {
-    void *AtBatScene_Get(void);
-    M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_IsMotionOver();
     if (BatterAnim_IsMotionOver(PlateGroup_GetBatterAnim(AtBatScene_GetPlateGroup(AtBatScene_Get())), 5)) {
@@ -1466,8 +1399,6 @@ u8 Batter_IsSwingDone(void) {
 
 /* Tells whether the batter has finished going back to his stance after a swing. */
 u8 Batter_IsReturnDone(void) {
-    void *AtBatScene_Get(void);
-    M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_IsMotionOver();
     if (BatterAnim_IsMotionOver(PlateGroup_GetBatterAnim(AtBatScene_GetPlateGroup(AtBatScene_Get())), 0xF)) {
@@ -1478,8 +1409,6 @@ u8 Batter_IsReturnDone(void) {
 
 /* Tells whether the bat is already in place for the bunt. */
 u8 Batter_IsBuntRaised(void) {
-    void *AtBatScene_Get(void);
-    M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_IsMotionOver();
     if (BatterAnim_IsMotionOver(PlateGroup_GetBatterAnim(AtBatScene_GetPlateGroup(AtBatScene_Get())), 0x28)) {
@@ -1490,8 +1419,6 @@ u8 Batter_IsBuntRaised(void) {
 
 /* Tells whether the batter has finished taking the bat back from a bunt. */
 u8 Batter_IsBuntPullBackDone(void) {
-    void *AtBatScene_Get(void);
-    M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_GetMotion();
     M2C_UNK Anim_IsMoverMotionOver();

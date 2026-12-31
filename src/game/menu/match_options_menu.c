@@ -8,6 +8,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/match_load.h"
 void MatchOptions_CopyBlock();
 #pragma cplusplus on
 struct VEAD8C {
@@ -82,7 +84,6 @@ struct E78E4_Obj {
 #pragma cplusplus reset
 extern void PictureList_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-void LoadingSign_Show(s32);
 extern void *lbl_1_data_169AC[];
 extern void *PictureOption_Create(void *, s32);
 extern void Screen_SetState(void *, int);
@@ -703,11 +704,9 @@ void MatchOptionsMenu_LoadFiles(void *arg0) {
 #pragma dont_inline reset
 s32 Match_GetGameMode(void);
 void Screen_StartBuild(void);
-s32 LoadingSign_IsMade(void);
 void MenuScreen_Refresh(void *);
 void fn_1_17308(void *);
 void *MatchOptionsMenu_GetSidePane(void *, s32);
-s32 MatchLoad_Get(void);
 void Fade_CoverWith(s32, s32, s32, s32);
 #pragma cplusplus on
 class E81C4_Cls { public:

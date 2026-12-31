@@ -1,6 +1,8 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/play_camera.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -49,7 +51,6 @@ extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-extern void *Play_GetScene(void);
 extern void PlayScene_HideBall(void *);
 extern void PlayScene_HideBallShadow(void *);
 extern u32 lbl_1_data_166B4C[3];
@@ -702,13 +703,6 @@ s32 fn_1_706404(s32 arg0, s32 arg1) {
     return PncPark_Destroy(arg0 - 0x40, arg1);
 }
 
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void Stadium_CreateCrowd(void);
 extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);

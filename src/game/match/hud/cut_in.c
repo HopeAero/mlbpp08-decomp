@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/game_root.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -542,7 +543,6 @@ void Camera_SetFov(void *, f32);
 s32 Practice_IsBatting(void);
 void Camera_SetChanged(void *, s32);
 void Camera_SetClearsDepth(void *, s32);
-void *GameRoot_GetWorldLayer(void);
 void *Scene_Init(void *);
 s32 *FileData_GetAddress(s32, s32);
 void *Camera_Create(void *);

@@ -5,6 +5,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
 #pragma cplusplus on
 class Vt570318 {
 public:
@@ -505,7 +506,6 @@ extern "C" void WindowBox_GetLayoutBounds(void);
 extern "C" void WindowBox_SetOuterHeight(void);
 extern "C" void WindowBox_SetOuterWidth(void);
 extern "C" void WindowBox_Update(void);
-extern "C" void Window_SetSize(void);
 extern "C" void WindowBox_SetInnerHeight(void);
 extern "C" void WindowBox_SetInnerWidth(void);
 extern "C" void WindowBox_SetInnerSize(void);

@@ -5,6 +5,10 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/batting_box_score.h"
+#include "game/match/box_score.h"
+#include "game/match/pitch_plot_result.h"
+#include "game/match/pitch_result.h"
 #pragma cplusplus on
 struct Obj2 {
     virtual void vf08();
@@ -17,7 +21,6 @@ extern void *lbl_1_data_40690[];
 extern unsigned char lbl_1_data_3F988[24];
 void *TableRowList_CreateEnd(void *);
 extern void *lbl_1_data_40550[];
-void *BoxScore_Create(void *);
 void *NodeGroup_Create(void *);
 void *NodeGroup_Destroy(void *, int);
 void Fader_Create(void);
@@ -25,14 +28,10 @@ void Fader_Destroy(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void *TableRowList_Destroy(void *, int);
-void BoxScore_Destroy(void *, int);
-void TableRowList_InitLink(void *);
 extern void *lbl_1_data_40670[];
 void *TableRowList_Create(void *);
 void *TableRowList_CreateItems(void *);
-void BoxScore_Release(void *);
 void BoxScore_Update(void *);
-void BoxScore_PlaceTable(void *);
 #pragma cplusplus on
 class V1AC7DC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Obj1AC92C {
@@ -248,8 +247,6 @@ void *BoxScoreTable_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-void BoxScore_Init(void *);
-void *ResultScreen_GetFlags(void *);
 void ResultScreenFlags_SetTeamCell(void *, s32);
 void BoxScoreTable_Init(void *arg0) {
     BoxScore_Init(arg0);
@@ -324,7 +321,6 @@ s32 BoxScoreTable_SwitchTeam(void) { return 0; }
 
 extern s32 lbl_1_data_4054C;
 #pragma cplusplus on
-extern "C" void BoxScore_BuildColumns(void *);
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" inline void Math_ClearVec4(f32 *);
@@ -528,8 +524,6 @@ extern "C" void TableRowList_ShowAll(s32 arg0, s32 arg1) {
 extern void BoxScore_Accept(void);
 extern void BoxScore_Build(void);
 extern void BoxScore_Cancel(void);
-extern void BoxScore_PlaceTableForExit(void);
-extern void BoxScore_Refresh(void);
 extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
@@ -565,10 +559,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void TableRowList_Add(void);
-extern void BoxScore_OnNextTab(void);
-extern void BoxScore_OnPreviousTab(void);
-extern void ResultScreen_BuildParts(void);
 extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);

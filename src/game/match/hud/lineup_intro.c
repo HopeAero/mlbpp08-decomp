@@ -5,6 +5,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
@@ -432,7 +433,6 @@ void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
 struct MenuWidget;
 struct MenuWidget *Screen_CreatePanel(void *, s32);
-void *TeamCell_CreateOtherIn(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(s32, s32, s32, s32);

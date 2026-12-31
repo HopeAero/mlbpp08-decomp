@@ -3,13 +3,13 @@
 #include "game/screen.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-extern void CelebrationActor_HideShadow(void *);
 #pragma cplusplus on
 extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void *FileData_LoadModel(s32, s32);
@@ -81,7 +81,6 @@ extern void ModelNode_SetRenderState(void *, void *);
 
 #pragma dont_inline on
 
-extern void CelebrationActor_HideShadow(void *);
 
 #pragma dont_inline reset
 
@@ -272,7 +271,6 @@ extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void *RenderState_Create(void);
 extern "C" void RenderState_SetLighting(void *, int);
 extern "C" void RenderState_SetCulling(void *, int);
-extern "C" void CelebrationActor_Update(void *arg0);
 
 /* Dresses an actor for his part: helmet, mask or cap, or the one covered by a special piece. */
 extern "C" void CelebrationActor_SetPart(Model755400 *self, s32 mode, s32 loop, s32 active) {

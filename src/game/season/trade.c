@@ -5,6 +5,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/celebration.h"
+#include "game/match/state/life_match_state.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -6018,15 +6020,8 @@ void SeasonCelebration_StepOpen(void *arg0) {
     }
 }
 
-extern void *Celebration_Get(void);
 extern void Schedule_FindRival(u32, void *, s32 *, s32 *);
 extern void MatchRoster_MeasureTeams(void *, s32);
-extern void Celebration_SetTeam(void *, void *);
-extern void fn_1_306200(void *, s32);
-extern void Celebration_SetTitle(void *, s32);
-extern void fn_1_306210(void *, s32);
-extern void Celebration_SetLastPitcher(void *, s32);
-extern void fn_1_306208(void *, s32);
 extern void Ballpark_IsReady(void *, s32);
 /* Prepares the celebration of the user's title in its stadium. */
 void SeasonCelebration_Setup(void *arg0) {
@@ -6053,9 +6048,6 @@ void SeasonCelebration_Setup(void *arg0) {
 
 /* When everything is loaded, starts the celebration. */
 void SeasonCelebration_StepStart(void *arg0) {
-    void *Celebration_Get(void);
-    s32 Celebration_IsLoaded();
-    void Celebration_Start();
     void SeasonCelebration_SetStep(void *, s32);
     if (Celebration_IsLoaded(Celebration_Get()) != 0) {
         Celebration_Start(Celebration_Get());
@@ -6068,7 +6060,6 @@ void SeasonCelebration_StepWait(void) {
 
 /* Tells whether the celebration has ended. */
 s32 SeasonCelebration_IsOver(void *arg0) {
-    void *Celebration_Get(void);
     s32 FieldScene_IsOver();
     if (M2C_FIELD(arg0, s32 *, 0x38) != 3) {
         return 0;

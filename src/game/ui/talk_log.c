@@ -6,10 +6,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
 typedef struct { s32 w[29]; } Blob27E8F4;
 void *TalkLogList_CreateLink(void *, void *);

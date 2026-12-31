@@ -7,6 +7,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/menu/offense_sub_menu.h"
 
 u32 *Match_GetRules(void);
 
@@ -79,13 +80,9 @@ static inline void fn_1_254354_set(void *arg0, s32 arg1) {
     Picture_SetData(arg0, arg1);
 }
 
-extern void OffenseSubMenu_Destroy(void*, int);
-void OffenseSubMenu_Create(void *);
 void *OffenseSubMenu_Init(void);
 void *Match_GetBattingTeam(void *);
 void MatchSub_BuildBenchList(void *, s32);
-void OffenseSubMenu_Release(void *);
-s32 OffenseSubMenu_CanScrollDown(void *);
 void *PinchHitterMenu_Create(void *);
 /* Creates the in-match pinch hitter selection screen. */
 void *PinchHitterMenu_New(void *arg0) {
@@ -161,7 +158,6 @@ extern "C" void PinchHitterMenu_EnterFromBottom(VObj251F60 *arg0) {
     }
 }
 
-extern "C" s32 OffenseSubMenu_CanScrollUp(void *);
 /* Moves focus from the top tabs to the top visible bench player on the pinch hitter screen. */
 extern "C" void PinchHitterMenu_EnterFromTop(VObj251F60 *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x32D4) > 0) {
@@ -223,7 +219,6 @@ extern "C" void *PauseLineup_GetButtonPicture(s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
-extern "C" void OffenseSubMenu_SetResetEnabled(void *, int);
 extern "C" s32 MatchSub_HasPinchHitter();
 /* Builds the top navigation tabs for the pinch hitter screen. */
 extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
@@ -320,7 +315,6 @@ extern "C" void PinchHitterMenu_FillLists(void *arg0) {
 #pragma cplusplus reset
 
 void MatchSub_UndoPinchHitter(void *);
-void OffenseSubMenu_SetResetEnabled(void *, int);
 void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 /* Undoes a pending pinch-hitter substitution and resets the bench scroll position. */
@@ -477,7 +471,6 @@ u8 MatchSub_GetBenchRow(u8);
 void *Match_GetRowPlayer(void *, u8);
 s32 Match_GetGameMode(void);
 s32 Contract_GetYearsWithTeam(u16);
-void OffenseSubMenu_ShowSheetForPlayer(void *, void *, int);
 /* Loads the highlighted bench player into the full player sheet overlay. */
 void PinchHitterMenu_PrepareSheet(void *arg0) {
     void *p;
@@ -504,11 +497,8 @@ extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
 extern void OffenseSubMenu_Build(void);
 extern void OffenseSubMenu_GoBack(void);
-extern void OffenseSubMenu_LoadFiles(void);
 extern void OffenseSubMenu_OnLeave(void);
 extern void OffenseSubMenu_Refresh(void);
-extern void OffenseSubMenu_StartBuild(void);
-extern void OffenseSubMenu_Update(void);
 extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
@@ -537,8 +527,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_230DD0(void);
-extern void fn_1_250FD0(void);
-extern void fn_1_250FD4(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);

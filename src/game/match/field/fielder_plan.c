@@ -1,7 +1,12 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
+#include "game/match/announcer.h"
+#include "game/match/field/fielder.h"
+#include "game/match/field/fielder_plan.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play.h"
+#include "game/match/field/umpire.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -100,7 +105,6 @@ extern "C" {
 #pragma cplusplus reset
 extern void Vec_Add(void *, void *, void *);
 extern void Vec_Scale(void *, f32, void *);
-s32 Math_GetDirTo(f32 x1, f32 y1, f32 x2, f32 y2);
 
 extern f32 lbl_1_rodata_28DD8[];
 extern const f32 lbl_1_rodata_28DDC[];
@@ -112,9 +116,6 @@ extern f32 lbl_1_data_12D9B0;
 extern f32 lbl_1_data_12D9B4;
 extern u8 *gCurrentFielder;
 extern u8 *gMatch;
-extern f32 Math_GetDistance(f32, f32, f32, f32);
-extern void Defense_PrepareForHit(void);
-extern void Defense_GiveBuntOrders(void);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -526,7 +527,6 @@ extern "C" { }
 #pragma pop
 #pragma cplusplus reset
 
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on
@@ -1020,8 +1020,6 @@ extern void *gStadium;
 extern void *Ballpark_GetFieldingDugout(void *);
 void Defense_SetBallChaser(s32);
 void Fielder_SetOrder(u8, void *);
-void Fielder_ReturnToPosition(u8);
-void Umpire_SendToBases(void);
 
 extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
@@ -2450,7 +2448,6 @@ void Fielder_GoToRelaySpot(void) {
 }
 #pragma fp_contract reset
 void Fielder_TargetHomePosition(Fielder_3B7A7C *);
-s8 Defense_FindTrappedRunner(void);
 /* The cut-off man while an infielder has the ball: he picks the runner to watch and stands in the throw's way. */
 /* On which side of his base the runner to watch is: 1 before it, 2 past it, 0 when nobody leads. */
 static inline u8 runnerSide_3BA570(void) {
@@ -2691,7 +2688,6 @@ extern void Math_GetStickForDir(u16, s16 *, s16 *);
 extern u8 Fielder_IsAtGoal(u32);
 extern u8 Fielder_IsNearGoal(u32);
 extern s32 Practice_IsFielding(void);
-extern s16 Bases_GetRunnerFlags(void);
 
 static inline void slow_3BB728(Fielder_3B7A7C *man, f32 rate) {
     man->stickX = man->stickX * rate;

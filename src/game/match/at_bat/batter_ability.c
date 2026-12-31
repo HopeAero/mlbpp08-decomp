@@ -1,5 +1,10 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/at_bat/batter_ability.h"
+#include "game/match/match_queries.h"
+#include "game/match/state/exhibition_match_state.h"
 
 extern s32 Math_ClampBetween(s32, s32, s32);
 extern u8 *gAtBat;
@@ -320,8 +325,6 @@ typedef struct Team265E0C {
 #define MATCH_265E0C(type, off) (*(type *)(gMatch + (off)))
 #define ADD_POWER_265E0C(n) (AT_BAT_265E0C->batPower = Math_ClampToU16(AT_BAT_265E0C->batPower + (n)))
 #define ADD_CONTACT_265E0C(n) (AT_BAT_265E0C->batContact = Math_ClampToU8(AT_BAT_265E0C->batContact + (n)))
-extern u8 Math_ClampToU8(s32);
-extern u16 Math_ClampToU16(s32);
 extern u8 Player_GetContact(void *);
 extern u8 Player_GetPower(void *);
 extern s8 Player_GetConsistencyTrait(void *);
@@ -337,17 +340,12 @@ extern s8 Player_HasPinchHitterTrait(void *);
 extern s8 Player_HasTwoStrikeWeaknessTrait(void *);
 extern s8 Player_HasFirstPitchTrait(void *);
 extern s8 Player_HasIntimidatingPitcherTrait(void *);
-extern u8 Match_IsStarterPitching(void);
-extern s32 Match_GetBattingDeficit(void);
 extern s8 Player_HasToughOutTrait(void *);
 extern s8 Player_HasHotHitterTrait(void *);
 extern s8 Player_HasBackToBackTrait(void *);
 extern s8 Player_HasRallyHitterTrait(void *);
-extern s32 Trait_CalcBattingMorale(void);
 extern u8 Player_GetWalkOffTrait(void *);
-extern s32 Bases_CountOccupied(void);
 extern u8 Player_GetBasesLoadedTrait(void *);
-extern void AtBat_ClearPitchList(void);
 extern void SuccessMatch_MarkOwnCharge(void *, s32);
 
 #pragma push

@@ -7,6 +7,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 void *SuccessTalk_Get(void);
 extern s16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93EE;
@@ -1112,7 +1113,6 @@ extern "C" void *Button_Create(void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void *Color_Copy(void *, void *);
 extern "C" void *Color_SetAlpha(void *, f32);
 extern "C" s32 SuccessSettings_Slide(u8 *);

@@ -9,6 +9,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/cpu_sub.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -849,7 +850,6 @@ void fn_1_10C98(void *, s32);
 void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *CursorFrame_New(void *, s32);
-void *TeamCell_Create(void *, s32, s32);
 void *PlayerPlate_New(void *, s32);
 void *PositionBadge_New(void *);
 void *NumberText_CreateWithStyle(void *, void *, s32);

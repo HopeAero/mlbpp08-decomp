@@ -8,12 +8,14 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/announcer.h"
+#include "game/match/field/play_scene.h"
+#include "game/match/game_root.h"
 
 typedef void (*ScreenCallback)(void);
 
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -355,7 +357,6 @@ s32 LeagueAutoPress_Stop(void *);
 void League_StopSkip(s32);
 void LeagueAutoPress_Update(void *);
 void LeagueChampionScreen_UpdateInput(void *);
-void LoadingSign_Show(s32);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
 void LeagueChampionScreen_BuildPicture(void *);
@@ -466,7 +467,6 @@ loop:
 }
 #pragma pop
 
-extern void Fielder_RaiseFootDust(s32, s32);
 void Fielder_RunStepDust(u8 *arg0, s32 arg1) {
     u8 *p = gField + arg1 * 0x150;
     s32 one = 1;

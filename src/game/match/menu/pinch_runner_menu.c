@@ -7,6 +7,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/menu/offense_sub_menu.h"
+#include "game/match/menu/pitching_sub_menu.h"
 
 void LineupPick_Set(void *, s32, s32);
 void LineupPick_Clear(void *);
@@ -85,17 +87,12 @@ static inline void fn_1_254354_set(void *arg0, s32 arg1) {
     Picture_SetData(arg0, arg1);
 }
 
-extern void OffenseSubMenu_Destroy(void*, int);
-void OffenseSubMenu_Create(void *);
 void *OffenseSubMenu_Init(void);
 void *Match_GetBattingTeam(void *);
 void MatchSub_BuildBenchList(void *, s32);
-void OffenseSubMenu_Release(void *);
-s32 OffenseSubMenu_CanScrollDown(void *);
 
 #pragma cplusplus on
 
-extern "C" s32 OffenseSubMenu_CanScrollUp(void *);
 
 extern "C" s32 OffenseSubMenu_SelectOption(VObj251F60 *);
 
@@ -113,7 +110,6 @@ extern "C" void *PauseLineup_GetButtonPicture(s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
-extern "C" void OffenseSubMenu_SetResetEnabled(void *, int);
 
 #pragma cplusplus reset
 
@@ -135,7 +131,6 @@ s32 MatchSub_HasRunnerOnBase(s32);
 u8 MatchSub_GetRunnerRow(s32);
 void PinchRunnerMenu_FillBaseSlot(void *, void *, void *);
 
-void OffenseSubMenu_SetResetEnabled(void *, int);
 void ListCursor_SetIndex(void *, s32);
 void PinchRunnerPick_Set(void *, s32);
 void PinchRunnerPick_Clear(void *);
@@ -168,7 +163,6 @@ u8 MatchSub_GetBenchRow(u8);
 void *Match_GetRowPlayer(void *, u8);
 s32 Match_GetGameMode(void);
 s32 Contract_GetYearsWithTeam(u16);
-void OffenseSubMenu_ShowSheetForPlayer(void *, void *, int);
 
 #pragma dont_inline on
 
@@ -992,7 +986,6 @@ void PitchingSubMenu_Update(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 PitchingSubMenu_CountVisibleRelievers(void *);
 /* Moves focus from the top tabs to the bottom of the reliever list or warm-up slots. */
 extern "C" void PitchingSubMenu_EnterFromBottom(VObj251F60 *arg0) {
     s32 n;
@@ -1058,7 +1051,6 @@ extern "C" s32 PitchingSubMenu_SelectOption(VObj251F60 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_1_14348(void *);
-extern "C" s32 PitchingSubMenu_IsForcedChange(void *);
 /* Jumps cursor focus straight into the reliever list when forced into a pitching change. */
 extern "C" void PitchingSubMenu_AfterEnter(VObj251F60 *arg0) {
     fn_1_14348(arg0);
@@ -1088,11 +1080,8 @@ extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void OffenseSubMenu_Build(void);
 extern "C" void OffenseSubMenu_GoBack(void);
-extern "C" void OffenseSubMenu_LoadFiles(void);
 extern "C" void OffenseSubMenu_OnLeave(void);
 extern "C" void OffenseSubMenu_Refresh(void);
-extern "C" void OffenseSubMenu_StartBuild(void);
-extern "C" void OffenseSubMenu_Update(void);
 extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);

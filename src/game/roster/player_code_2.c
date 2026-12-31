@@ -7,6 +7,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/match_load.h"
 typedef struct Ent4F58 { u16 *str; s32 val; } Ent4F58;
 typedef struct Rec860C4 { u8 pad0[4]; u8 a[0x14]; u8 b[0x1C]; s32 v; } Rec860C4;
 extern u8 *gAtBat;
@@ -80,7 +82,6 @@ extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern const f32 lbl_1_rodata_4810[];
 extern u8 *gMatch;
-extern u32 MatchLoad_Get(void);
 extern u8 *Lineup_GetRow(u8, u16);
 extern u16 *Lineup_GetPlayer(u8, s32);
 extern void *Match_MakeDisplayPlayer(u8 *, u8);
@@ -1861,7 +1862,6 @@ void *fn_1_80510(void *arg0, u32 idx) {
     return fn_1_81CC4(arg0, idx);
 }
 #pragma cplusplus on
-extern "C" s32 Player_GetOtherPosition(...);
 typedef struct E80514 { u8 pad[0xE4]; } E80514;
 typedef struct I80514 { u8 a[3]; u8 b[3]; s32 ca; s32 cb; s32 x10[2]; s32 va; s32 vb; bool f[5]; } I80514;
 #pragma use_lmw_stmw on

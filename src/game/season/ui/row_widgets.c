@@ -4,6 +4,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/pitch_result.h"
 
 extern void SeasonLayout_GetPicturePosition();
 extern s32 Pane_SetPos();
@@ -30,7 +31,6 @@ extern s32 Standings_GetRowPlace(void *);
 extern void *StandingsRow_GetTeam(void *);
 extern s32 TeamRecord_GetWins(void *);
 extern void *StretchBar_New();
-extern void StretchBar_SetAxis(void *, int);
 float CellBox_GetWidth(u8 *);
 extern void SeasonAnimatedPicture_UpdateIdle(void *);
 extern void SeasonAnimatedPicture_Update(void *);
@@ -770,12 +770,10 @@ void CellBox_SetWidth(u8 *arg0, float arg1) {
 #pragma pop
 extern void *SeasonAnimatedPicture_BuildDefault(void *);
 extern void *SeasonAnimatedPicture_GetPicture(void *);
-extern void StretchBar_SetAxis(void *, int);
 float CellBox_GetWidth(u8 *arg0) {
     return *(float *)(arg0 + 0xe4);
 }
 
-extern void StretchBar_GetSurface(s32);
 void CellBox_GetImage(u8 *arg0) {
     StretchBar_GetSurface(*(s32 *)(arg0 + 0xdc));
 }

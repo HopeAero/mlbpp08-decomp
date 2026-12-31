@@ -9,6 +9,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/pitch_plot_result.h"
 extern void *memset(void *, int, unsigned long);
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
 
@@ -1693,7 +1694,6 @@ extern "C" void PlayerMoveMenu_BuildPictures(Screen2D21D0 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 ButtonIcon_SetSynced(...);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" s32 Screen_CreateButtonIcon(...);
 extern "C" void Layout_LoadPoint(f32 *, s32, s32);

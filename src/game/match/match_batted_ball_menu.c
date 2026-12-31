@@ -9,6 +9,11 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/match_batted_ball_menu.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_queries.h"
+#include "game/match/pitch_plot_result.h"
+#include "game/match/pitch_result.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -253,8 +258,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-extern void Replay_RateHighlight(void *, u32);
-extern u8 Match_IsOver(void);
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -325,7 +328,6 @@ static inline f32 fn_1_533A20_Lerp(f32 a, f32 b, f32 t) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 typedef struct { u8 x0; u8 x1; u8 x2; u8 pad[0x19EED]; u8 *p[2]; } G53899C;
-extern s32 Match_GetBattingDeficit(void);
 #pragma ppc_iro_level 1
 void Replay_RateHighlight(void *arg0, u32 arg1) {
     G53899C *g = *(G53899C **)&gMatch;
@@ -468,7 +470,6 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
 }
 #pragma ppc_iro_level reset
 
-extern void ResultScreen_Create(void *);
 extern void *lbl_1_data_1458B8[];
 extern s32 Scene_GetPrevious(void);
 
@@ -516,7 +517,6 @@ void *MatchBattedBallMenu_Create(void *arg0) {
 }
 
 void *MatchBattedBallMenu_Destroy(void *arg0, s32 arg1) {
-    extern void ResultScreen_Destroy(void *, int);
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0x2C20, -1);
         Pane_Destroy((u8 *)arg0 + 0x2B40, -1);
@@ -538,8 +538,6 @@ void *MatchBattedBallMenu_New(void *arg0) {
     return p;
 }
 
-void ResultScreen_Init(void *);
-void *ResultScreen_GetFlags(void *);
 void ResultScreenFlags_SetTeamCell(void *, s32);
 void MatchBattedBallMenu_Init(void *arg0) {
     ResultScreen_Init(arg0);
@@ -547,7 +545,6 @@ void MatchBattedBallMenu_Init(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void ResultScreen_Release(void *);
 extern "C" void MatchBattedBallMenu_Release(u8 *arg0) {
     Dtor53F298 *p;
     s32 i;
@@ -1163,7 +1160,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void ResultScreen_BuildParts(void);
 extern "C" void fn_1_230DD0(void);
 extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateHelpOverlay(void);

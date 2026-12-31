@@ -10,6 +10,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/state/exhibition_match_state.h"
 
 struct T4EC000Table { u32 w[31]; };
 struct T4EC000Args { u32 w[13]; };
@@ -752,16 +755,6 @@ extern "C" void Roster_SetFreeAgentTable(void *, s32);
 extern "C" s32 CardPlayerMenu_GetLeague(u8 *);
 extern "C" void Lineup_InitRequest(void *);
 extern "C" void fn_1_3FE010(s32, u8, void *);
-extern "C" u8 Lineup_GetStarterCount(s32);
-extern "C" u8 Lineup_GetFirstStarter(s32);
-extern "C" u8 Lineup_GetBenchCount(s32);
-extern "C" u8 Lineup_GetFirstBench(s32);
-extern "C" u8 Lineup_GetRelieverCount(s32);
-extern "C" u8 Lineup_GetFirstReliever(s32);
-extern "C" u8 Lineup_GetMinorFielderCount(s32);
-extern "C" u8 Lineup_GetFirstMinorFielder(s32);
-extern "C" u8 Lineup_GetMinorPitcherCount(s32);
-extern "C" u8 Lineup_GetFirstMinorPitcher(s32);
 extern "C" s32 CardPlayerMenu_GetPlayer(void *, s16);
 extern "C" u16 Player_GetId(void *);
 extern "C" s32 CardCollection_FindPlayer(u32, u16);
@@ -770,10 +763,6 @@ extern "C" void fn_1_8216C(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void ListCursor_SetColumns(void *, s32);
 extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void fn_1_C7D24(void *, s32);
-extern "C" void fn_1_C7D2C(void *, s32);
-extern "C" void fn_1_C7D34(void *, s32);
-extern "C" void fn_1_C7D3C(void *, s32);
 extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *);
 /* how the team is prepared before it is shown */
 struct TeamSetup_4EC10C { u8 ownTeam; u8 unk1; u8 mode; u8 full; };
@@ -1055,7 +1044,6 @@ typedef struct { f32 x, y, z, w; } Point_4ECCC8 __attribute__((aligned(16)));
 extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(s32, s32);
-extern "C" void *TeamCell_Create(void *, s32, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
 extern "C" void TeamWordmark_SetTeam(void *, void *);
 extern "C" void *NumberText_Create(void *, s32, s32);

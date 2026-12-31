@@ -8,6 +8,8 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/side_change_scene.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -1615,8 +1617,6 @@ extern "C" void TalkScreen_Release(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *GameRoot_GetFrontLayer(void);
-extern "C" void *fn_1_2AB800(void);
 extern "C" void *TalkLog_GetOrCreate(void *, void *);
 extern "C" void TalkLog_SetWindow(void *, s32);
 extern "C" void MessageQueue_PutNextFirst(void *);

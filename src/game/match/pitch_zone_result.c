@@ -7,6 +7,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/batting_box_score.h"
+#include "game/match/pitch_plot_result.h"
+#include "game/match/pitch_result.h"
+#include "game/match/pitch_zone_result.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
@@ -18,8 +22,6 @@ struct VObj1AAB3C { virtual ~VObj1AAB3C(); };
 struct VObj1A7BD8 { virtual void v00(); virtual void v04(); virtual void v08(s32); virtual void v10(s32); };
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus reset
-u8 PitchResult_GetPitcherRow(void *arg0, s32 arg1);
-s32 PitchResult_GetChosenResult(void *arg0);
 #pragma cplusplus on
 struct Obj7FC4 {
     virtual void vf08();
@@ -74,18 +76,10 @@ static inline void SetPosFC(void *p, f32 x, f32 y) {
     M2C_FIELD(p, f32 *, 0xFC) = x;
     M2C_FIELD(p, f32 *, 0x100) = y;
 }
-extern void PitchResult_Init(void *);
-extern void PitchResult_SwitchTeam(void);
 extern void Match_SwitchMenuSide(void);
 extern void PitchTypeCounter_Release(void *);
-extern void PitchResult_Release(void *);
 
 extern void __destroy_arr(void *, void *, int, int);
-extern void NumberPaneList_Destroy(void *, int);
-extern void PitchResult_Destroy(void *, int);
-void PitchResult_Update(void *);
-extern void PitchResult_Create(void *);
-extern void NumberPaneList_Create(void *);
 extern void *lbl_1_data_3FE08[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Scene_GetManager(void);
@@ -220,7 +214,6 @@ int PitchZoneResult_SwitchTeam(void *arg0) {
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void *PitchResult_GetPartsPane(void *arg0);
 extern u32 lbl_1_data_3FDF8[];
 extern u32 lbl_1_data_3FDF0[];
 #pragma ppc_iro_level 1
@@ -275,7 +268,6 @@ void *PitchResult_GetPartsPane(void *arg0) {
     return (char *)arg0 + 0x2B40;
 }
 #pragma cplusplus on
-extern "C" s32 PitchResult_GetPitcherCount(void *);
 extern "C" int PitchTypeLabel_GetPicture(int* arg0);
 extern "C" void PitchTypeCounter_SetVisible(void *arg0);
 extern "C" void *PitchZoneResult_GetCounter(void *arg0, int arg1);
@@ -676,21 +668,10 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void PitchResult_LoadFiles(void);
 extern void PitchResult_Build(void);
-extern void PitchResult_PlaceParts(void);
-extern void PitchResult_Refresh(void);
 extern void PitchResult_UpdateButtons(void);
-extern void PitchResult_OnPreviousTab(void);
-extern void PitchResult_OnNextTab(void);
-extern void PitchResult_PlacePartsForExit(void);
 extern void PitchResult_Accept(void);
 extern void PitchResult_Cancel(void);
-extern void PitchResult_MoveUp(void);
-extern void PitchResult_MoveDown(void);
-extern void PitchResult_MoveLeft(void);
-extern void PitchResult_MoveRight(void);
-extern void ResultScreen_BuildParts(void);
 extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);

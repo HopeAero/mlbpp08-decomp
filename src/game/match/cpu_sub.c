@@ -1,5 +1,8 @@
 /* Functions from 0x00239B10 to 0x0023A6FC of ovl_main. */
 #include "common.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/cpu_sub_fielders.h"
+#include "game/match/cpu_sub_team.h"
 
 extern u32 Bases_GetMask(void);
 /* How well each kind of pitcher (row) does each pitching job (column). */
@@ -8,8 +11,6 @@ extern const u8 lbl_1_rodata_1EF90[];
 extern u8 *gGameState;
 extern u32 Traits_GetPitcherRole(void *);
 extern s32 CpuSub_IsPitcherOverworked(void *);
-extern s32 CpuSub_HasRelieversLeft(void);
-s32 CpuSub_HasPitchersLeft(void);
 extern u8 *gMatch;
 
 typedef struct Unk2375Inner {
@@ -35,17 +36,7 @@ typedef struct Unk236EEntry {
 } Unk236EEntry;
 
 typedef s32 (*SubstituteCondition)(void);
-void *CpuSub_GetTeam(void);
-s32 CpuSub_FindIndexAtPosition(u32 arg0);
-u8 *CpuSub_GetEntry(s32 arg0);
-u8 *CpuSub_GetEntryAtPosition(s32 arg0);
-void *CpuSub_GetPlayerAtPosition(int arg0);
 void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0);
-void CpuSub_ReplacePlayer(s32 arg0, s32 arg1, s32 arg2);
-void *CpuSub_GetOpposingBatter(void);
-s32 CpuSub_CountPitchersLeft(void);
-u32 CpuSub_GetBullpenCount(void);
-u32 CpuSub_GetBullpenStart(void);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];
@@ -64,7 +55,6 @@ typedef struct Unk2375Outer {
 } Unk2375Outer;
 
 extern Unk2375Outer *gAtBat;
-extern u8 *CpuSub_GetEntry(s32);
 
 #pragma auto_inline off
 
@@ -139,8 +129,6 @@ s32 Match_GetBattingLead(void);
 #pragma dont_inline reset
 
 extern u8 *gMatch;
-void *CpuSub_GetPlayerAtPosition(int arg0);
-extern s32 CpuSub_FindIndexAtPosition(u32);
 
 extern s32 Match_GetBattingLead(void);
 
@@ -322,7 +310,6 @@ static inline s32 needsRealPitcher(void) {
 }
 
 /* CpuSub_HasPitchersLeft. */
-s32 CpuSub_CountPitchersLeft(void);
 static inline s32 hasPitchersLeft(void) {
     if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
         return 0;
@@ -351,7 +338,6 @@ static inline s32 hasPitchersLeft(void) {
 
 #pragma push
 #pragma inline_depth(0)
-extern u8 *CpuSub_GetEntryAtPosition(s32);
 
 #pragma pop
 
@@ -366,7 +352,6 @@ extern u8 *CpuSub_GetEntryAtPosition(s32);
 #pragma dont_inline on
 
 extern s32 CpuSub_PickReliever(u32, s32);
-extern s32 CpuSub_RearrangeDefence(void);
 #pragma push
 #pragma auto_inline off
 #pragma dont_inline off
@@ -554,7 +539,6 @@ s32 CpuSub_RateReliever(void *info, u32 job, s32 current) {
 #pragma pop
 
 #pragma dont_inline reset
-s32 CpuSub_HasPitchersLeft(void);
 #pragma dont_inline on
 /* Tells whether the team can still change its pitcher. */
 s32 CpuSub_HasPitchersLeft(void) {
@@ -771,7 +755,6 @@ s32 fn_1_23A64C(void) {
 
 #pragma dont_inline on
 
-extern void CpuSub_PickPitcher(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset

@@ -5,6 +5,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/hud/lineup_intro_colors.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -464,7 +466,6 @@ extern "C" void Hud_BuildFieldingPracticePanel(void *arg0) {
 #pragma inline_depth(8)
 extern "C" {
 u8 *Picture_GetData(void *);
-s32 Input_IsStickChosen(u32);
 void FieldingPracticePanel_UpdateRunners(void *);
 }
 static inline f32 rad93D04(f32 deg) { return 3.1415927f * deg / 180.0f; }
@@ -522,8 +523,6 @@ extern "C" void FieldingPracticePanel_Update(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 s32 Uniform_FindHomeVariant(s32);
-s32 Team_GetMarkerCapColor(s32, u8);
-s32 Team_GetMarkerShirtColor(s32, u8);
 }
 /* strikeouts and wins shown for the runner: the ones saved with the player, or the ones of his number */
 #pragma dont_inline off

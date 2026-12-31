@@ -6,6 +6,7 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "game/match/menu/batter_stats_panel.h"
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, int);
 extern void MenuScreen_Destroy(void *, int);
@@ -122,7 +123,6 @@ extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *HelpBox_New(void *, s32, s32);
 extern void HelpBox_SetLines(void *, s32);
-extern void HelpBox_SetTextY(void *, s32);
 extern void HelpBox_SetLineSpacing(void *, s32);
 #pragma cplusplus on
 class VObj2495C {

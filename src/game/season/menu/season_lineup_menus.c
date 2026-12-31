@@ -6,6 +6,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/box_score.h"
+#include "game/match/game_summary.h"
+#include "game/match/match_result.h"
+#include "game/match/pitch_plot_result.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -1118,16 +1122,8 @@ extern void MatchOptionsMenu_StartLeave(void);
 extern void MatchOptionsMenu_Update(void);
 extern void MatchOptionsMenu_UpdateInput(void);
 extern void MatchOptionsMenu_UpdateRowLocks(void);
-extern void MatchResult_Accept(void);
 extern void MatchResult_Build(void);
-extern void MatchResult_BuildCursor(void);
-extern void MatchResult_BuildParts(void);
-extern void MatchResult_BuildTeams(void);
-extern void MatchResult_Cancel(void);
-extern void MatchResult_HideCursor(void);
-extern void MatchResult_PlaceCursor(void);
 extern void MatchResult_Refresh(void);
-extern void MatchResult_Update(void);
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
 extern void MenuScreen_CompilePictures(void);
@@ -1365,16 +1361,9 @@ extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
-extern void ResultScreen_BuildParts(void);
-extern void GameSummary_StartBuild(void);
 extern void GameSummary_Build(void);
-extern void GameSummary_Update(void);
-extern void GameSummary_StartLeave(void);
-extern void GameSummary_OnEntered(void);
 extern void GameSummary_Accept(void);
 extern void GameSummary_Cancel(void);
-extern void GameSummary_BuildParts(void);
-extern void GameSummary_BuildTeamLogos(void);
 extern void fn_1_1F650(void);
 extern void fn_1_2304A0(void);
 extern void fn_1_230DD0(void);
@@ -4656,7 +4645,6 @@ void *SeasonGameSummaryMenu_New(void *arg0) {
 }
 
 extern MenuCallback lbl_1_data_15D0A8[];
-extern void GameSummary_Create(void*);
 void* SeasonGameSummaryMenu_Create(void* arg0) {
     register void* result = arg0;
     GameSummary_Create(result);
@@ -4664,12 +4652,10 @@ void* SeasonGameSummaryMenu_Create(void* arg0) {
     return result;
 }
 
-extern void GameSummary_Destroy(void*, int);
 void* SeasonGameSummaryMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { GameSummary_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-void GameSummary_LoadFiles(void *);
 void SeasonGameSummaryMenu_LoadFiles(void *arg0) {
     extern struct Unk16 lbl_1_rodata_40C80;
     struct Unk16 s = lbl_1_rodata_40C80;
@@ -4735,17 +4721,14 @@ void *SeasonMatchResultMenu_New(void *arg0) {
 }
 
 extern MenuCallback lbl_1_data_15D1A0[];
-extern void MatchResult_Create(void*);
 /* Prepares the Season match results. */
 Unk8003E330* SeasonMatchResultMenu_Create(Unk8003E330* arg0) { MatchResult_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_15D1A0); return arg0; }
 
-extern void MatchResult_Destroy(void*, int);
 /* Cleans up the Season match results screen when it closes. */
 void* SeasonMatchResultMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { MatchResult_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-void MatchResult_LoadLogos(void *);
 /* Loads the resources for the Season match results. */
 void SeasonMatchResultMenu_RequestFiles(void *arg0) {
     extern struct Unk16 lbl_1_rodata_40C90;
@@ -4754,8 +4737,6 @@ void SeasonMatchResultMenu_RequestFiles(void *arg0) {
     fn_1_DA864(Scene_GetManager(), &s);
 }
 
-extern void MatchResult_Init(void *);
-extern void MatchResult_Release(void *);
 Unk8003E330* SeasonMatchResultMenu_Create(Unk8003E330* arg0);
 /* Initializes the Season match results. */
 void SeasonMatchResultMenu_Init(void *arg0) { MatchResult_Init(arg0); }

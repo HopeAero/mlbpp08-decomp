@@ -3,6 +3,20 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/decision.h"
+#include "game/match/field/defense_formation.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 void AtBat_NotifyPitcher(void *arg0);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
@@ -13,24 +27,14 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern void *AtBatScene_Get(void);
-extern void AtBatScene_RefreshPitcherPanel(void *);
-extern void Pitcher_ResetOnMound(void);
 extern s32 fn_1_18A72C(void);
-extern void Defense_PlaceFielders(void);
 extern void FieldingPractice_InitHit(void);
-extern void Input_ReadAtBat(void);
-extern void Bases_UpdateBeforePitch(void);
 extern void Defense_UpdateBeforePitch(void);
 extern void (*gFieldingPracticeStates[])(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -70,8 +74,6 @@ extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
 extern void *gAtBat[];
-extern void AtBat_SetState(s32);
-extern void AtBat_NextState(void);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -104,14 +106,8 @@ extern s32 Match_IsSuccessMode(void);
 #pragma dont_inline on
 
 extern void Sound_PlayForBatter(s32);
-extern void Bat_PickBuntKind(void);
-void AtBat_NotifyBatter(void *arg0);
 extern f32 Math_CosDegrees(f32);
 extern f32 Math_SinDegrees(f32);
-void HitForecast_Resolve(void);
-extern void HitForecast_PredictLanding(void);
-void Sound_PlayBatHit(s32);
-void Ball_KeepStart(void);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -445,8 +441,6 @@ static inline s32 count_foul(void) {
 
 #pragma dont_inline reset
 
-extern void Bases_RefreshRunnerMarks(void);
-
 static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
     return batters[side] * (s32)sizeof(Rec71F0FC);
 }
@@ -459,12 +453,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -547,7 +538,6 @@ extern s32 Rand_Range();
 
 #define P725844 (*(u8 **)gAtBat + 0x30000)
 
-
 #pragma ppc_iro_level 0
 #pragma opt_common_subs off
 
@@ -568,12 +558,8 @@ extern s32 Rand_Range();
 
 #pragma dont_inline reset
 
-extern u8 Screen_IsFadeOver(void);
-extern void AtBat_NextState(void);
-
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
-extern void Pitch_UpdateAfterPlate(void);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -606,17 +592,8 @@ void FieldingPractice_Start(void) {
 /* Gets the next ball of fielding practice ready, with the count, the outs and the batter as new. */
 void FieldingPractice_PrepareHit(void) {
     extern void Defense_LoadCustomFormations();
-    extern void Match_RefreshFielders();
-    extern void AtBat_RestoreCamera();
     extern void AtBat_CenterCursors();
-    extern void Batter_PlaceInBox();
-    extern void AtBatScene_DressFielders();
-    extern void Pitcher_ResetOnMound();
-    extern void Defense_PlaceFielders();
-    extern void Bases_RefreshRunnerMarks();
     extern void AtBat_NotifyPitcher();
-    extern void AtBatScene_RefreshPitcherPanel();
-    extern void AtBatScene_RefreshFormation();
     extern s32 Player_GetPitchingForm();
     Defense_LoadCustomFormations();
     Match_RefreshFielders();
@@ -652,11 +629,8 @@ void FieldingPractice_PrepareHit(void) {
 /* Fielding practice: the user puts runners on the bases, sets the hit and has it hit or bunted. */
 void FieldingPractice_UpdateReady(void) {
     extern f32 Fade_GetOpacity(void);
-    extern void Screen_StartFadeIn(s32);
-    extern u8 Screen_IsFadeOver(void);
     extern void FieldingPractice_AdjustHit(void);
     extern void Bases_MoveRunner(s32, s32);
-    extern void Bases_RemoveRunner(s32);
     s32 mode;
     u32 mask;
     u32 f;
@@ -748,10 +722,6 @@ done:
 void FieldingPractice_UpdateToss(void) {
     extern f32 Math_CosDegrees(f32);
     extern f32 Math_SinDegrees(f32);
-    extern void Ball_KeepStart(void);
-    extern void Sound_PlayBatHit(s32);
-    extern void HitForecast_PredictLanding(void);
-    extern void HitForecast_Resolve(void);
     f32 v;
 
     if (P727310[0x756A] < 0xB) {
@@ -794,7 +764,6 @@ const f32 lbl_1_rodata_471A8[2] = { 3.1415927f, 180.0f };
 
 /* Fielding practice: follows the ball off the bat for a moment and hands it to the play. */
 void FieldingPractice_UpdateHit(void) {
-    extern void Pitch_UpdateAfterPlate(void);
     extern void AtBatScene_FollowHit(void *);
     Pitch_UpdateAfterPlate();
     if (playState->x375F0 < -0.97395736f) {
@@ -828,8 +797,6 @@ void FieldingPractice_InitHit(void) {
 #pragma dont_inline on
 #pragma opt_loop_invariants off
 extern u8 *gGameState;
-int Input_IsStickChosen();
-int Defense_ReadFormationButtons();
 s32 Rand_Range(s32);
 #define P gMatch
 #define G (*(u8 **)gAtBat + 0x30000)
@@ -983,8 +950,6 @@ void FieldingPractice_AdjustHit(void) {
 }
 #pragma dont_inline reset
 #pragma dont_inline reset
-
-extern void AtBat_RestoreCamera(void);
 
 const u8 lbl_1_rodata_471B8[8] = { 2, 0, 0, 0, 0, 0, 0, 0 };
 void (*gFieldingPracticeStates[6])(void) = {

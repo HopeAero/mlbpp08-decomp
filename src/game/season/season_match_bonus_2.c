@@ -4,6 +4,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/cpu_sub.h"
 #ifdef __cplusplus
 #else
 #endif
@@ -1698,7 +1699,6 @@ void *SeasonTeamSetupList_Assign(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern s32 Team_GetOverallRank(s32);
 void SeasonSetup_RestoreArrangeTeams(u8 *arg0, s32 arg1, void *arg2);
 void SeasonSetup_WriteTeamEntry(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma dont_inline on

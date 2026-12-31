@@ -3,6 +3,9 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/decision.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -90,7 +93,6 @@ struct PmfWrap302040 {
 };
 #pragma pop
 #pragma cplusplus reset
-s32 Match_GetBattingDeficit(void);
 #pragma cplusplus on
 extern "C" void *ModelNode_Init(void *obj);
 static inline void *NewModel315FE8(void) {
@@ -329,7 +331,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma use_lmw_stmw reset
 
 extern s32 Fade_IsRunning();
-extern void Match_EndBatterTurn();
 
 #pragma use_lmw_stmw on
 
@@ -556,7 +557,6 @@ extern "C" s32 fn_1_18A72C(void);
 
 #pragma pool_data reset
 
-extern void Match_RefreshFielders(void);
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -933,7 +933,6 @@ static inline void SetResB31A354(ResObj31A354 *self, u32 i, void *res) {
 
 #pragma cplusplus reset
 
-extern void Announcer_CallSituation(void);
 
 #pragma dont_inline on
 
@@ -1070,7 +1069,6 @@ static inline void Init3241D4(void) {
 /* Asks the user for the new pitcher. */
 void SideChange_AskPitcher(void) {
     extern u8 lbl_1_bss_12010;
-    extern void Announcer_CallSituation(void);
     (*(u16 *)(gMatch + 0x34))--;
     if (*(u16 *)(gMatch + 0x34) == 0xA) {
         Announcer_CallSituation();
@@ -1119,12 +1117,10 @@ void SideChange_ChooseAtBatStart(void) {
     lbl_1_bss_12010 = 1;
 }
 #pragma dont_inline reset
-void Decision_UpdateReliefWin(void); void Match_AssignSides(void); void AtBat_SetView(void); void Match_StartTiebreak(void); void CommentaryTask_ResetSide(void *); void Announcer_CallSideChange(void *);
+   void Match_StartTiebreak(void); void CommentaryTask_ResetSide(void *); void Announcer_CallSideChange(void *);
 /* Changes sides: notes the runs, moves the inning on and gives each team its new role. */
 void Match_ChangeSides(void) {
     void Match_ApplyPlaySettings(void);
-    void Bases_Clear(void);
-    void Match_ResetCount(void);
     extern u8 **lbl_1_bss_12068;
     s32 i;
     Decision_UpdateReliefWin();
@@ -1195,7 +1191,6 @@ void Match_SumErrors(void) {
 
 extern void Match_CloseResults(void);
 extern void QuickPlay_CopyView(void);
-extern void Decision_Finish(void);
 extern void Match_NoteWinner(void);
 extern void Match_SumErrors(void);
 extern void Match_PlayEndCheer(void);
@@ -1329,7 +1324,7 @@ void Match_PlayEndCheer(void) {
 typedef struct E324BC8 { s32 p; u8 v; u8 f; u8 pad[2]; } E324BC8;
 typedef struct { u8 pad[0x37CCC]; E324BC8 e[4]; } G324BC8;
 #define B gAtBat
-s32 Lineup_GetPreviousSpot(s32); void Bases_RefreshRunners(void); void SuccessMatch_MarkOwnCharge(void *, s32);
+s32 Lineup_GetPreviousSpot(s32);  void SuccessMatch_MarkOwnCharge(void *, s32);
 /* Extra innings with the tiebreak rule: the bases start loaded and with one out. */
 void Match_StartTiebreak(void) {
     s32 a;

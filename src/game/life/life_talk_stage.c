@@ -7,6 +7,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/pitch_plot_result.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -472,7 +473,6 @@ extern void GameSummary_Init(void);
 extern s32 Season_GetUserTeam(void);
 extern s32 Season_IsRegularSeason(s32);
 extern s32 Season_IsAllStarDay(s32);
-extern void ResultScreen_SetSeasonStats(void *, s32);
 extern void Schedule_FindRival(s32, s32, s32 *, s32 *);
 extern s32 HeadToHead_GetWins(s32, s32);
 extern s32 HeadToHead_GetLosses(s32, s32);
@@ -774,7 +774,6 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void ResultScreen_BuildParts(void);
 extern "C" void GameSummary_Release(void);
 extern "C" void GameSummary_StartBuild(void);
 extern "C" void GameSummary_Build(void);

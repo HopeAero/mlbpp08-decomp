@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
+#include "game/match/field/ball.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/field/play_result.h"
+#include "game/match/field/runner.h"
+#include "game/match/state/exhibition_match_state.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -310,7 +317,6 @@ f64 atan2(f64, f64);
 f64 sqrt(f64);
 s16 Math_WrapWholeDegrees(s16);
 s32 Match_IsHomeRunMode(void);
-u8 *Play_GetScene(void);
 s32 Rand_Range(s32);
 s32 Rand_Get(void);
 s32 Traits_HasGoldGlover(void *);
@@ -320,30 +326,15 @@ extern "C" {
 extern f32 gLowHitPushX;
 extern f32 gLowHitPushZ;
 f32 Math_GetLengthOfPair(f32, f32);
-s32 Math_GetVectorDir(f32, f32);
-f32 Math_GetDistance(f32, f32, f32, f32);
-f32 Math_GetAbsolute(f32);
 void Math_GetDirVector(u32, f32 *, f32 *);
-s32 Ball_HasReachedBase(u8);
 s8 Traits_HasPowerHitter(void *);
-s16 Bases_GetRunnerFlags(void);
 void CommentaryTask_UpdateBall(void *); void CommentaryTask_CallMissedBall(void *); void CommentaryTask_SetBigMoment(void *); void CommentaryTask_CallFairBall(void *); void CommentaryTask_CallBounce(void *);
 void CommentaryTask_UpdateFlyingBall(void *); void CommentaryTask_UpdateRollingBall(void *); void CommentaryTask_CallOverthrow(void *, s32);
-void Umpire_ShowCallText(s32);
 void Ballpark_SetCrowdMood(void *, s32);
 void Play_RaiseDust(f32, f32);
-void Play_SettleHitBases(void);
 void Play_RecordError(u8);
-void Ball_Hide(void);
-void Hud_StartFielderName(void);
-void Ball_Show(void);
-void Runner_SetBatterOut(void);
-void fn_1_3FB1D8(void);
-void Ball_LaunchFromBat(u8);
 void Ball_EscapeFromCatcher(void);
 void Ball_HandleOverthrow(void);
-void Ball_DropOffGlove(void);
-s32 Bases_FindRunnerGoingTo(u8);
 void Ball_MoveInField(void);
 void Ball_MoveInStands(s32);
 void Ball_TouchGround(void);
@@ -353,7 +344,6 @@ void Ball_JudgeFairOrFoul(void);
 void Ball_CallFoul(void);
 void Ball_NoteUntouchedFly(void);
 void Ball_PredictNextFrames(void);
-s32 Trait_IsOppositeFieldActive(void);
 void Ballpark_EndHighView(void *);
 void Ballpark_UpdateScoreboard(void *, s32);
 void CommentaryTask_CallFoulBall(void *);
@@ -384,11 +374,8 @@ void CommentaryTask_CallWallOnBounce(void *);
 void Ball_LeaveField(u32);
 s32 abs(s32);
 void Play_MoveBallToHand(void);
-void Ball_AimAtBase(u8, u8, f32, f32);
-void Ball_AimAtPoint(u8, f32, f32, f32);
 u8 Pitch_GetFinalStep(s32);
 u8 Bat_GetHitSector(void);
-s32 Trait_IsSprayHitterActive(void);
 void Ball_CalcHitCurve(void);
 extern Probe gBallProbe;
 extern void *gStadiumMesh;
@@ -402,11 +389,9 @@ f32 Ball_GetThrowSpeedLoss(void);
 void Ball_LeaveHand(void);
 s32 Traits_GetThrowing(void *);
 s32 Traits_HasLaserBeam(void *);
-s32 Defense_IsOutfielder(s32);
 void Fielder_ShowTroubleMark(u8);
 extern f32 gBasePositions[][2];
 extern f32 gLegSpeeds[];
-f32 Math_GetDistanceSquared(f32, f32, f32, f32);
 }
 static const f32 throwSpeed[16] = {115.0f, 118.0f, 120.5f, 121.5f, 122.5f, 123.5f, 124.5f, 125.5f, 126.5f, 127.0f, 127.5f, 128.0f, 128.5f, 129.0f, 129.5f, 130.0f};
 static const f32 throwSpeedLong[16] = {122.0f, 123.5f, 123.9f, 124.3f, 124.8f, 125.2f, 125.7f, 126.1f, 126.9f, 127.3f, 127.8f, 128.2f, 128.7f, 129.1f, 129.6f, 130.0f};

@@ -5,6 +5,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/hud/pitcher_panel.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -108,7 +110,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 void PitchChart_AttachTo(void *, void *);
-extern void StepState_Set(void *, s32);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
@@ -174,8 +175,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern s32 fn_1_8B58C(void *);
-extern void StepState_GoToNextPart(s32 *);
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -518,7 +517,6 @@ extern void *PitcherPanel_Create(void *, void *, void *);
 struct MatchPanel_A5978;
 extern "C" void PitcherPanel_Build(MatchPanel_A5978 *);
 #pragma cplusplus reset
-extern void PitcherPanel_SetVisible(void *, s32);
 
 /* Creates the panel of the pitcher: name, form, earned run average and strikeouts. */
 void *PitcherPanel_New(void *arg0, void *arg1) {
@@ -571,7 +569,6 @@ typedef struct {
     u8 x780;
 } SA5A0C;
 extern void *lbl_1_data_B698[];
-void StepState_Create(void *);
 
 /* Prepares the empty panel of the pitcher, still or sliding as the option of the match says. */
 void *PitcherPanel_Create(void *self_, void *a, void *b) {
@@ -844,7 +841,6 @@ extern "C" void PitcherPanel_UpdatePaused(void *arg0) {
 #pragma cplusplus reset
 extern "C" void PlayerPlate_SetForm(void *, s32);
 extern "C" void FormIcon_SetPicture(void *, u8);
-extern "C" void PitcherPanel_SetVisible(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma push
 #pragma opt_optimizecontrolflow off

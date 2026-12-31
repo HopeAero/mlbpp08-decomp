@@ -1,6 +1,14 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/defense_formation.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 u8 fn_1_73594C(void);
 void AtBat_NotifyPitcher(void *arg0);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
@@ -13,8 +21,6 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern u8 Batter_IsRecentering(void);
-extern s32 Math_GetDirTo(f32, f32, f32, f32);
-extern void *AtBatScene_Get(void);
 extern s32 fn_1_18A72C(void);
 extern void Fielder_UpdateBeforePitch(s32);
 extern void Defense_UpdateBeforePitch(void);
@@ -22,10 +28,6 @@ extern void Defense_UpdateBeforePitch(void);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -66,7 +68,6 @@ extern u8 *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -95,7 +96,6 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s32 Match_GetBattingDeficit(void);
 
 #pragma dont_inline on
 
@@ -455,12 +455,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -662,7 +659,6 @@ M2C_UNK AtBatScene_GetPlateGroup();
 /* Turns the head of the batter to follow the ball he has hit. */
 void Batter_TurnHead(f32 arg0, f32 arg1) {
     void *Math_SetVec4(f32 *, f32, f32, f32);
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     void *PlateGroup_GetBatter();
     void *fn_1_B9BD0(void *);
@@ -675,7 +671,6 @@ void Batter_TurnHead(f32 arg0, f32 arg1) {
 }
 
 u8 fn_1_73594C(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_GetMotion();
@@ -686,7 +681,6 @@ u8 fn_1_73594C(void) {
 }
 
 u8 fn_1_735994(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_GetMotion();
@@ -700,7 +694,6 @@ u8 fn_1_735994(void) {
 }
 
 u8 fn_1_735A00(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_GetMotion();
@@ -711,7 +704,6 @@ u8 fn_1_735A00(void) {
 }
 
 u8 fn_1_735A4C(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_GetMotion();
@@ -726,7 +718,6 @@ u8 fn_1_735A4C(void) {
 
 /* Tells whether the batter is stepping back to the middle of the box. */
 u8 Batter_IsRecentering(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_GetMotion();
@@ -737,7 +728,6 @@ u8 Batter_IsRecentering(void) {
 }
 
 u8 fn_1_735B04(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_IsMotionOver();
@@ -748,14 +738,12 @@ u8 fn_1_735B04(void) {
 }
 
 s32 fn_1_735B4C(void) {
-    void *AtBatScene_Get(void);
     AtBatScene_Get();
     return 0;
 }
 
 /* Tells whether the batter has been hurt by the pitch that hit him. */
 u8 Batter_IsHurtByPitch(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_IsBatterHurt();
     if (AtBatScene_Get() == 0) {
@@ -769,7 +757,6 @@ void Batter_GetMotionState(void) {
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_GetMotion();
-    void *AtBatScene_Get(void);
     AtBatScene_Get();
     AtBatScene_GetPlateGroup();
     PlateGroup_GetBatterAnim();
@@ -780,7 +767,6 @@ void fn_1_735BDC(void) {
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetBatterAnim();
     M2C_UNK BatterAnim_GetMotion();
-    void *AtBatScene_Get(void);
     AtBatScene_Get();
     AtBatScene_GetPlateGroup();
     PlateGroup_GetBatterAnim();
@@ -789,7 +775,6 @@ void fn_1_735BDC(void) {
 
 /* Makes the batter let go of the bat. */
 void Batter_ReleaseBat(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_ReleaseBat();
     AtBatScene_Get();
@@ -799,7 +784,6 @@ void Batter_ReleaseBat(void) {
 
 /* Tells whether the pitcher is in his motion and has not let the ball go yet. */
 u8 Pitcher_IsInDelivery(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_IsPitchStarted();
     return PlateGroup_IsPitchStarted(AtBatScene_GetPlateGroup(AtBatScene_Get()));
@@ -807,7 +791,6 @@ u8 Pitcher_IsInDelivery(void) {
 
 /* Tells whether the pitcher is waiting, throwing or doing something else. */
 u8 Pitcher_GetDeliveryStage(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetDeliveryStage();
     return PlateGroup_GetDeliveryStage(AtBatScene_GetPlateGroup(AtBatScene_Get()));
@@ -816,7 +799,6 @@ u8 Pitcher_GetDeliveryStage(void) {
 M2C_UNK PlateGroup_GetPitcherAnim();
 /* Gives what the motion of the pitcher is doing. */
 s32 Pitcher_GetMotionState(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetPitcherAnim();
     M2C_UNK PitcherAnim_GetMotion();
@@ -827,7 +809,6 @@ s32 Pitcher_GetMotionState(void) {
 }
 
 int fn_1_735CCC(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetPitcherAnim();
     M2C_UNK PitcherAnim_GetMotion();
@@ -836,7 +817,6 @@ int fn_1_735CCC(void) {
 
 /* Makes the pitch start from the pitcher's hand. */
 void Pitch_SetStartAtHand(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     extern void Math_ClearVec4(BatVec *);
     extern void Math_CopyVec4_F118(BatVec *, BatVec *);
@@ -917,12 +897,10 @@ void Pitcher_GetBallHandPos(BatVec *out, void *obj) {
 
 /* Tells whether the pitcher is at the frame of letting the ball go, or past it. */
 u8 Pitcher_GetReleaseStage(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetReleaseStage();
     return PlateGroup_GetReleaseStage(AtBatScene_GetPlateGroup(AtBatScene_Get()));
 }
-void *AtBatScene_Get(void);
 extern f32 Anim_GetControllerFrame(void *arg0);
 /* Tells whether the pitcher's throw to a base has got to the moment the ball leaves. */
 u8 Pitcher_HasReachedPickoffFrame(void) {
@@ -953,7 +931,6 @@ u8 Pitcher_HasReachedPickoffFrame(void) {
 
 #pragma dont_inline on
 int fn_1_7360A8(void *arg0) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetPitcherAnim();
     M2C_UNK PitcherAnim_GetMotion();
@@ -965,7 +942,6 @@ int fn_1_7360A8(void *arg0) {
 
 /* Tells whether the pitcher is not, or no longer, stepping off. */
 int Pitcher_IsNotSteppingOff(void *arg0) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetPitcherAnim();
     M2C_UNK PitcherAnim_GetMotion();
@@ -979,7 +955,6 @@ int Pitcher_IsNotSteppingOff(void *arg0) {
 #pragma dont_inline on
 /* Tells the pitcher and catcher on screen what has happened so that they move for it. */
 void AtBat_NotifyPitcher(void *arg0) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_NotifyPitcher();
     if (AtBatScene_Get() != 0) {
@@ -1017,7 +992,6 @@ void AtBat_NotifyPitcherOfResult(void) {
 
 /* Tells the pitcher on screen to start his throwing motion. */
 void AtBat_StartDelivery(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_NotifyPitcher();
     if (AtBatScene_Get() != 0) {
@@ -1026,7 +1000,6 @@ void AtBat_StartDelivery(void) {
 }
 
 u8 fn_1_7362E0(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetPitcherAnim();
     M2C_UNK PitcherAnim_GetMotion();
@@ -1037,7 +1010,6 @@ u8 fn_1_7362E0(void) {
 }
 
 u8 fn_1_73632C(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetPitcherAnim();
     M2C_UNK PitcherAnim_GetMotion();
@@ -1048,7 +1020,6 @@ u8 fn_1_73632C(void) {
 }
 
 u8 fn_1_736378(void) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetPitcherAnim();
     M2C_UNK PitcherAnim_GetMotion();
@@ -1072,7 +1043,6 @@ void fn_1_736410(void) {
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_GetCatcher();
     M2C_UNK PlateCatcherModel_CloseMitt();
-    void *AtBatScene_Get(void);
     AtBatScene_Get();
     AtBatScene_GetPlateGroup();
     PlateGroup_GetCatcher();
@@ -1081,7 +1051,6 @@ void fn_1_736410(void) {
 
 /* Tells the catcher on screen what to do. */
 void AtBat_NotifyCatcher(void *arg0) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_NotifyCatcher();
     if (AtBatScene_Get() != 0) {
@@ -1091,7 +1060,6 @@ void AtBat_NotifyCatcher(void *arg0) {
 
 /* Tells the umpire on screen which call to make. */
 void AtBat_NotifyUmpire(void *arg0) {
-    void *AtBatScene_Get(void);
     M2C_UNK AtBatScene_GetPlateGroup();
     M2C_UNK PlateGroup_NotifyUmpire();
     if (AtBatScene_Get() != 0) {
@@ -1116,11 +1084,6 @@ void Fielder_UpdateBeforePitch(s32 arg0) {
     gFielderPrePitchStates[*(u8 *)(((s32 *)gAtBat)[0] + 0x30000 + arg0 * 0x24 + 0x79BC)]();
 }
 
-extern void Fielder_SetStateBeforePitch(s32);
-extern s32 Fielder_HasFormationChanged(s32);
-extern u8 Fielder_IsMotionDoneBeforePitch(s32);
-extern void Fielder_SetStepBeforePitch(s32);
-extern void Fielder_NextStepBeforePitch(void);
 void Fielder_StartBeforePitch(void *arg0);
 /* A fielder starts to wait for the pitch. */
 void Fielder_StartBeforePitch(void *arg0) {
@@ -1141,9 +1104,6 @@ void Fielder_UpdateIdleBeforePitch(void) {
 
 /* A fielder takes his waiting pose and sets how long until he makes some gesture. */
 void Fielder_StartIdleBeforePitch(void) {
-    extern void Fielder_PlayMotionBeforePitch(s32, s32);
-    extern void Fielder_SetStepBeforePitch(s32);
-    extern void Fielder_NextStepBeforePitch(void);
     extern s32 Rand_RangeFromMatch(s32);
     u8 *p = (u8 *)gAtBat[0];
     u32 idx = p[0x375D5];
@@ -1162,7 +1122,6 @@ void Fielder_StartIdleBeforePitch(void) {
 #define P ((u8 *)gAtBat[0] + 0x30000)
 /* After a while, the waiting fielder makes some gesture. */
 void Fielder_PlayIdleGesture(void) {
-    void Fielder_PlayMotionBeforePitch(s32, s32);
     (*(s32 *)(P + P[0x75d5] * 0x24 + 0x79c4))--;
     if (*(s32 *)(P + P[0x75d5] * 0x24 + 0x79c4) == 0) {
         s32 x = Random_GetBelow_8005F600(5);
@@ -1208,7 +1167,6 @@ void Fielder_UpdateReadyBeforePitch(void) {
     }
 }
 
-extern void Fielder_PlayMotionBeforePitch(s32, s32);
 /* Puts a fielder in his ready crouch. */
 void Fielder_SetReadyBeforePitch(void) {
     Fielder_PlayMotionBeforePitch(*((u8 *)gAtBat[0] + 0x375D5), 0x14);
@@ -1219,7 +1177,6 @@ void fn_1_736894(void) {
 }
 
 extern void (*gFielderShiftSteps[])(void);
-extern u8 Fielder_TurnBeforePitch(void *);
 /* A fielder walks to his new place when the formation changes. */
 void Fielder_UpdateShiftMove(void) {
     u8 *p = (u8 *)gAtBat[0] + 0x30000;
@@ -1230,10 +1187,6 @@ void Fielder_UpdateShiftMove(void) {
     }
 }
 
-f32 Defense_GetFormationPlace(u8, s32, s32);
-u8 Defense_GetInfieldFormation(void);
-u8 Defense_GetOutfieldFormation(void);
-void Fielder_NextStepBeforePitch(void);
 /* A fielder turns to where the new formation wants him. */
 void Fielder_StartShiftMove(void) {
     u8 *p;
@@ -1280,7 +1233,6 @@ void Fielder_StartShiftRun(void) {
     Fielder_NextStepBeforePitch();
 }
 
-extern void fn_1_736D98(void);
 void (*gFielderPrePitchStates[6])(void) = {
     (void (*)(void))Fielder_StartBeforePitch, (void (*)(void))Fielder_UpdateIdleBeforePitch,
     (void (*)(void))Fielder_UpdateReadyBeforePitch, (void (*)(void))Fielder_UpdateShiftMove,

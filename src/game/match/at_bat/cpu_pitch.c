@@ -1,6 +1,20 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/cpu_bat.h"
+#include "game/match/at_bat/cpu_pitch.h"
+#include "game/match/at_bat/cpu_pitch_slot.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/at_bat/pitch_delivery.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/cpu_steal.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -16,9 +30,7 @@ extern void CpuPitch_PlanPitch(void);
 extern void CpuPitch_PrepareWait(void);
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 extern void (*gCpuStealSteps[])(void);
-extern u8 CpuRun_DecideSteal(void);
 extern u8 Player_GetPitchType(void *, u8);
-extern void *AtBatScene_Get(void);
 extern s32 fn_1_18A72C(void);
 extern s32 Rand_GetUpTo(s32);
 extern u8 Player_GetPower(void *);
@@ -29,10 +41,6 @@ extern s8 Player_GetStealingTrait(void *);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -74,7 +82,6 @@ extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
 extern u8 **lbl_1_bss_12068;
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
 extern u8 *fn_1_18DDE8(void *, u32);
 extern u8 CpuPitch_PickSlotByStrength(s32);
 
@@ -105,18 +112,12 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s32 Match_GetBattingDeficit(void);
 
 #pragma dont_inline on
 
 extern s32 Match_GetBattingPlayer(void);
-extern s32 Rand_TestChance(f32);
 s32 Match_IsHomeRunMode(void);
 extern void Sound_PlayForBatter(s32);
-extern void CpuRun_UpdateStealPlan(void);
-extern s32 Pitch_GetStrength(s32);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
 extern s8 Player_GetBuntTrait(void *);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
@@ -366,7 +367,6 @@ static inline s32 bat_input(void) {
 }
 #pragma fp_contract off
 
-extern void CpuRun_UpdateStealPlan(void);
 /* How far the cursor may be from the pitch for the help to act, by its level. Not const: the copy is made after the registers are saved. */
 typedef struct { f32 v[5]; } CursorReach;
 
@@ -464,12 +464,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -589,9 +586,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma opt_lifetimes reset
 
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
-
 #pragma opt_optimizecontrolflow off
 
 #pragma opt_optimizecontrolflow reset
@@ -647,7 +641,6 @@ void CpuPitch_PickEasyTarget(void) {
 }
 #pragma opt_common_subs reset
 extern s8 Player_HasQuickTempoTrait(void *);
-extern s32 CpuPitch_PickPickoffBase(void);
 static inline s32 runnerInScoring_72E328(u8 *p) {
     s32 ret = 1;
     s32 low = p[0x37770] || p[0x37771];
@@ -768,7 +761,6 @@ u8 CpuPitch_TestPickoffChance(s8 arg0) {
     return Rand_TestChance(v / 100.0f);
 }
 extern s8 Player_GetBuntTacticTrait(void *);
-extern u32 Bases_GetOccupiedMask(void);
 const f32 pickoffSkip_47510[5] = { 0.95f, 0.8f, 0.5f, 0.2f, 0.0f };
 const s8 pickoffFirst_47524[3][4] = { { 2, 1, 0, -2 }, { 1, 0, 1, -1 }, { 1, 2, 2, 3 } };
 const s8 pickoffSteal_47530[3][4] = { { 3, 2, 1, -1 }, { 0, 1, 2, 0 }, { 2, 3, 3, 4 } };
@@ -866,7 +858,6 @@ void CpuPitch_PickDecoySpot(void) {
 #pragma opt_common_subs reset
 
 extern s32 Practice_IsSingleSkill(void);
-extern void CpuPitch_PickTarget(void);
 extern void CpuPitch_PickDecoySpot(void);
 /* Gives the machine's pitch its type and its target. */
 void CpuPitch_ChoosePitch(void) {
@@ -886,8 +877,6 @@ void CpuPitch_ChoosePitch(void) {
     *(s32 *)(((u8 **)gAtBat)[0] + 0x37800) = 4;
 }
 
-extern f32 Pitch_GetSlotBreakX(s32);
-extern f32 Pitch_GetSlotBreakY(s32);
 extern void CpuPitch_PickSpot(void);
 /* Presses the stick for the machine to take the aim to a point; tells whether it still has to move. */
 s32 CpuPitch_MoveAimTo(f32 x, f32 y) {
@@ -2059,16 +2048,12 @@ void CpuPitch_PickEasyTarget(void);
 u8 CpuPitch_TryIntentionalWalk(void);
 u8 CpuPitch_TryPitchout(void);
 u8 CpuPitch_TrySqueezePitchout(void);
-void CpuPitch_LoadSlotWeights(void);
 void fn_1_731940(void);
 void CpuPitch_VaryFastball(void);
 void CpuPitch_AvoidRecentPitches(void);
 void CpuPitch_PickZones(void);
-void CpuPitch_BalanceFastballs(void);
-void CpuPitch_PickSlotByWeight(void);
 void CpuPitch_PickReleaseQuality(void);
 void fn_1_73264C(void);
-void CpuRun_AbandonSteal(void);
 
 void fn_1_731B58(Rgba8 *__restrict dst, const Rgba8 *__restrict src) {
     dst->r = src->r;
@@ -2371,7 +2356,6 @@ void CpuPitch_PickZones(void) {
 #pragma use_lmw_stmw on
 /* Picks at random one of the pitcher's breaking pitches with at least a given strength. */
 u8 CpuPitch_PickSlotByStrength(s32 arg0) {
-    extern s32 Pitch_GetStrength(s32);
     u8 result = 0;
     u8 base = Rand_Range(11);
     u8 cand;
@@ -2601,7 +2585,6 @@ u8 CpuPitch_TrySqueezePitchout(void) {
 /* Decides whether the machine walks the batter on purpose. */
 u8 CpuPitch_TryIntentionalWalk(void) {
     extern s32 abs(s32);
-    extern u32 Bases_GetOccupiedMask(void);
     s32 ret = 0;
     u8 bases;
     s16 diff;
@@ -2694,7 +2677,6 @@ f32 CpuPitch_GetAimError(u8 arg0) {
 }
 
 extern void (*gCpuStealSteps[])(void);
-extern u8 CpuRun_DecideSteal(void);
 extern u8 Player_GetPitchType(void *, u8);
 /* One frame of the machine's plan for stealing a base during the at-bat. */
 void CpuRun_UpdateStealPlan(void) {

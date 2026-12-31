@@ -7,6 +7,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/hud/notice_card.h"
+#include "game/match/hud/pitcher_panel.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -1343,8 +1345,6 @@ typedef struct {
     void *pitcher;
 } Match_513AD0;
 extern void *lbl_1_bss_12068;
-s32 QuickPlay_IsAtOnce(void);
-void PitcherPanel_ShowPlayerName(void *, s32);
 void PitcherPanel_SetData(void *, s32, void *, u8, u16, u8, u8, u8);
 void *MatchLoad_Get(void);
 s32 MatchLoad_IsOnField(void *);

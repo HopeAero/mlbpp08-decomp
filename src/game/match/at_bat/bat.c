@@ -2,16 +2,36 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/at_bat/batter_ability.h"
+#include "game/match/at_bat/before_pitch.h"
+#include "game/match/at_bat/cpu_bat.h"
+#include "game/match/at_bat/cpu_pitch.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/at_bat/pitch_controls.h"
+#include "game/match/at_bat/pitch_delivery.h"
+#include "game/match/at_bat/pitch_flight.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/remote_shake.h"
+#include "game/match/state/exhibition_match_state.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern u8 Batter_IsRecentering(void);
 extern u8 Player_GetOwnPitchType(void *);
 extern void Stats_AddOne(void *);
-extern void *AtBatScene_Get(void);
 extern s32 fn_1_18A72C(void);
 extern s32 Match_IsPracticeMode(void);
 extern s32 SuccessMatch_IsSpecialNow(void);
@@ -20,15 +40,10 @@ extern u8 Player_GetPower(void *);
 extern u8 Player_GetContact(void *);
 
 extern void (*gBatterStatesAfterCall[])(void);
-extern u8 Math_ClampToU8(s32);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -71,11 +86,7 @@ extern s32 Pitch_GetZoneRow(f32);
 extern s32 Pitch_GetZoneColumn(s32, f32);
 extern f32 lbl_1_rodata_466F4;
 extern u8 *gGameState;
-extern u8 Batter_IsSwingDone(void);
 extern void Batter_PickSwingFinish(void);
-extern void *RemoteShake_Get(void);
-extern void RemoteShake_CountStrong(void *, u8, s32);
-extern void RemoteShake_CountWeak(void *, u8, s32);
 extern void *gAtBat[];
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
@@ -113,86 +124,39 @@ extern void *PadManager_GetMergedPad(void *, s32);
 extern u8 fn_1_17C268(void);
 extern s32 Match_GetBattingPlayer(void);
 extern s8 Player_GetHeavyBallTrait(s32);
-extern s32 Rand_TestChance(f32);
-extern f32 Math_ClampFloat(f32, f32, f32);
-extern void Bat_HideCursor();
-extern void Bat_RefreshCursor(void *);
-extern void Bat_SetContactCursor(void *);
 extern f32 Math_AtanDegrees(f32);
 extern s32 Match_GetFieldingLead(void);
 s32 Match_IsHomeRunMode(void);
 extern s32 Match_IsBattingDrill(void);
-extern s32 Trait_IsPowerHitterActive(void);
-extern s32 Trait_IsContactHitterActive(void);
-extern s32 Trait_IsGrandSlamActive(void);
-extern s32 Trait_IsWalkOffHomeRunActive(void);
-extern s32 Trait_IsRefinedActive(void);
-extern s32 LifeMatch_IsOwnRunnerOn(void);
-extern void Input_StartSwingRumble(u8, f32, f32);
 extern void Sound_PlayForBatter(s32);
 extern f32 Math_GetAbsoluteFloat(f32);
 extern u8 Player_GetTrajectory(void *);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void Math_CopyPoint(void *, void *);
 void Bat_EaseCursorSize(void);
-void Bat_CalcCursorTilt(void);
-void Bat_RefreshAim(void);
 void Bat_ScaleCursorStep(f32 *dx, f32 *dy);
-extern void Bat_MoveCursor(void);
 int Input_GetCrossBits(int arg0);
 s32 Bat_AimAutomatically(s32 follow);
-extern void *Batter_Update(void);
 void Batter_UpdateReady(void);
 void Batter_ReturnToReady(void);
 s32 Bat_IsSqueeze(void);
-extern void Bat_PickBuntKind(void);
 void Batter_UpdateBunt(void);
 s32 Math_ClampInteger(s32 arg0, s32 arg1, s32 arg2);
-void Bat_StartRunAfterBunt(void);
 void Batter_UpdateRecenter(void);
 void Batter_RecenterNow(void);
 s32 Batter_CanBluffBunt(void);
 void Batter_UpdateBluffBunt(void);
-s32 Bat_CheckFoulTip(void);
-void Bat_CountSwing(void);
-void Bat_CountPitchSeen(void);
-u8 Bat_HasSwung(void);
 extern void Bat_RollPowerSwingAngle(f32 *, f32 *, f32);
 f32 Bat_RollQuickSwingAngle(f32 angle, f32 offset);
-f32 Bat_RollQuickPlayAngle(f32 angle, f32 height, f32 gap, f32 reach);
 extern f32 Bat_AddPitchPull(f32);
 extern void Bat_SteerToFielders(f32 *, f32 *, f32 *, f32);
 extern void Bat_SteerToGaps(f32 *, f32 *, f32 *);
 extern s32 Bat_RollCatchUpHelp(void);
-extern void Bat_SetHitAngles(f32, f32);
-s32 Pitch_GetArrivalStep(s32 arg0);
 extern s32 Pitch_GetZonePart(void);
 s32 Bat_ResolveSwing(void);
-s32 Bat_ResolveContact(void);
 extern s32 Bat_ResolveBunt(void);
-void AtBat_ClearPitchList(void);
 void Bat_UpdateCalm(void);
 extern void Bat_TogglePowerSwing(void);
 extern s32 Bat_RollBreak(f32);
-extern void CpuBat_Update(void);
-s32 CpuBat_SteerCursor(f32 x, f32 y);
-extern void CpuRun_UpdateStealPlan(void);
-extern s8 Pitch_IsTakenStrike(void);
-extern s32 Pitch_GetStrength(s32);
-extern void Batter_UpdateSmallSteps(void);
-void AtBat_NotifyBatter(void *arg0);
-u8 Batter_IsDodging(void);
-void Batter_StartGameSwing(void);
-void Batter_StartPracticeSwing(void);
-u8 Batter_IsBuntPullBackDone(void);
-extern u8 Pitcher_GetDeliveryStage(void);
-int Bat_CanBreak(s32 kind);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
-void SuccessMatch_MarkOwnCharge(u8 *arg0, s32 arg1);
-void AtBatScene_ShowBuntMark(u8 *);
-void AtBatScene_HideBuntMark(u8 *);
-void AtBatScene_TiltBuntMark(void *);
 extern s32 AtBatScene_IsMatchupRecordShown(void *);
 extern u8 Player_GetBatType(void *);
 extern f32 Math_Sqrt(f32);
@@ -205,36 +169,15 @@ extern void *(*gBatterStates[])(void);
 extern s8 Player_GetBuntTrait(void *);
 extern s8 Player_GetSafePitchTrait(s32);
 extern f32 Pitch_GetHitSpeedBonus(u8, u8);
-extern f32 Math_Square(f32);
 extern void Bat_SetCursorColor(void *, s32);
 extern f32 Math_CosDegrees(f32);
 extern f32 Math_SinDegrees(f32);
 extern f32 Rand_AroundZero(f32);
-extern s32 Trait_IsToughOutActive(void);
-extern s32 Trait_IsSprayHitterActive(void);
-extern s32 Trait_IsOppositeFieldActive(void);
-extern s32 Trait_CalcRunSupport(void);
-extern s32 Trait_IsLostWinActive(void);
-extern s32 Trait_IsBattlerActive(void);
-extern s32 Trait_IsFreeSwingerActive(void);
-extern s32 Trait_IsPullHitter(void);
-extern s32 Trait_IsTimeOfDayActive(s32);
-extern s32 Trait_IsRainActive(s32);
 extern s32 Trait_IsHotZone(u8, s32);
 extern u8 Player_GetMainPosition(void *);
-s32 Pitch_GetInsideOutside(void);
 s32 Bat_IsZoneMemoryKept(void);
-void Math_AddToCounter(u8 *, s32);
 extern void Math_CountDown(u8 *);
-void Batter_ReleaseBat(void);
-s32 Bat_CheckFoulOffBody(void);
-void OwnPlayer_NoteBrokenBat(void);
-void HitForecast_Resolve(void);
-extern void HitForecast_PredictLanding(void);
-void Sound_PlayBatHit(s32);
-void Ball_KeepStart(void);
 extern void Bat_NoteCursorColor(s32);
-extern void Bat_ShowBreakMark(void);
 extern u8 fn_1_762E0(void *);
 extern u8 Player_GetOrigin(void *);
 #pragma auto_inline off
@@ -502,8 +445,6 @@ void Bat_CalcCursorTilt(void) {
 }
 #pragma dont_inline reset
 
-void Bat_CalcCursorTilt(void);
-extern void Batter_SetStandingSide(void);
 #pragma dont_inline on
 /* Brings the tilt of the bat and the side of the plate up to date after the cursor moves. */
 void Bat_RefreshAim(void) {
@@ -797,7 +738,6 @@ void Batter_UpdateAfterCall(void) {
     gBatterStatesAfterCall[*(s32 *)((u8 *)gAtBat[0] + 0x37654)]();
 }
 
-extern void Bat_MoveCursor(void);
 #pragma function_align 4
 /* The batter waits in his stance: moves the cursor, swings, squares to bunt, changes to a power swing or takes his
    place in the middle. */
@@ -975,7 +915,6 @@ void Batter_WaitButtonRelease(void) {
     }
 }
 
-extern u8 Batter_IsReturnDone(void);
 /* Waits for the batter to finish going back to his stance. */
 void Batter_WaitReturnMotion(void) {
     if (Batter_IsReturnDone()) {
@@ -983,7 +922,6 @@ void Batter_WaitReturnMotion(void) {
     }
 }
 
-u8 Pitcher_IsInDelivery(void);
 #pragma dont_inline on
 /* Puts the batter back in his stance, ready to bat. */
 void Batter_ReturnToReady(void) {
@@ -1048,8 +986,6 @@ void Bat_StartDragBuntRun(void) {
 }
 
 extern void Bat_TogglePowerSwing(void);
-extern void Bat_PickBuntKind(void);
-extern u8 Batter_IsBuntRaised(void);
 /* The batter squares round to bunt until the bat is in place. */
 void Batter_UpdateBuntRaise(void) {
     if ((*(u32 *)((u8 *)gAtBat[0] + 0x377DC) & 0x40) && *((u8 *)gAtBat[0] + 0x37686) != 3) {
@@ -1374,7 +1310,6 @@ void Bat_MarkOffer(void) {
     gMatch[0x4D] = 1;
 }
 
-u8 Bat_HasSwung(void);
 static inline s32 count_foul(void) {
     playState->swingMarks = 2;
     playState->zone = 0;
@@ -2003,14 +1938,12 @@ s32 Bat_IsZoneMemoryKept(void) {
 
 extern s32 Pitch_GetZonePart(void);
 extern s32 Bat_RollBreak(f32);
-void Math_AddToCounter(u8 *, s32);
 extern void Math_CountDown(u8 *);
 extern f32 Bat_AddPitchPull(f32);
 extern void Bat_RollPowerSwingAngle(f32 *, f32 *, f32);
 extern void Bat_SteerToFielders(f32 *, f32 *, f32 *, f32);
 extern s32 Bat_RollCatchUpHelp(void);
 extern void Bat_SteerToGaps(f32 *, f32 *, f32 *);
-extern void Bat_SetHitAngles(f32, f32);
 #pragma inline_depth(0)
 #pragma fp_contract off
 /* Power by timing (columns, early to late) for each reaction of the batter. */
@@ -2026,12 +1959,10 @@ const f32 battedSpin_46A00[4] = {
 };
 /* The swing: timing, contact point and power decide speed, angle and direction of the ball. */
 s32 Bat_ResolveSwing(void) {
-    extern f32 Math_Square(f32);
     extern void Sound_PlayForBatter(s32);
     extern u8 Player_GetMainPosition(void *);
     extern f32 Rand_AroundZero(f32);
     extern s32 Match_IsHomeRunMode(void);
-    extern void *AtBatScene_Get(void);
     f32 speed, direction, angle;
     s32 row, col, zone, side;
     s32 kind;

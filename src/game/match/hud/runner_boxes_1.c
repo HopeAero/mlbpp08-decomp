@@ -4,6 +4,9 @@
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/hud/runner_boxes.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -513,7 +516,6 @@ extern const f32 lbl_1_rodata_9B1C;
 
 #pragma opt_optimizecontrolflow reset
 
-extern void RunnerBoxes_Build(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
@@ -550,11 +552,11 @@ struct Scene_B92C8 {
 };
 extern "C" {
 extern u8 *gMatch; extern s32 lbl_1_bss_12068; extern u8 *gAtBat;
-void *Math_SetFourFloats(void *, f32, f32, f32, f32); void *Math_SetVec4(void *, f32, f32, f32); void Node_SetColor(void *, void *); void Vec_NormalizeSelf(void *); void Camera_SetMode(void *, s32); void Camera_SetClearsDepth(void *, s32);
+ void *Math_SetVec4(void *, f32, f32, f32); void Node_SetColor(void *, void *); void Vec_NormalizeSelf(void *); void Camera_SetMode(void *, s32); void Camera_SetClearsDepth(void *, s32);
 void Math_CopyVec4_F118(void *, void *); s32 Match_GetStadium(void); void ModelSet_Init(void *, void *, s32); void RunnerModel_Init(void *, void *); void Model_SetDetail(void *, s32); void Look_DressForMatch(void *, s32, s32); void RunnerModel_SetSide(void *, s32);
 void FieldModel_StartMotion(void *, s32, s32, s32); void Anim_UpdateBlend(void *, s32); void PlayerPlate_SetBackVisible(void *, s32); s32 Input_GetControllerType(s32); void RunnerBoxes_PlaceCameras(u8 *); void RunnerBoxes_PlaceRunners(u8 *); void RunnerBoxes_Refresh(u8 *);
 void Screen_AttachNode(void *, s32); void RunnerBoxes_PlaceWindows(struct ObjBA958 *);
-void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *); s32 Practice_IsFielding(void); void Math_CopyFourFloats(f32 *__restrict, f32 *__restrict); void fn_1_B9B98(void *, s16, s16, s16, s16); void fn_1_B9BB8(void *, s32, s32); void *fn_1_B9BC8(void *); void *fn_1_B9BD0(void *); s32 fn_1_79B98(...);
+void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *); s32 Practice_IsFielding(void); void Math_CopyFourFloats(f32 *__restrict, f32 *__restrict); void fn_1_B9B98(void *, s16, s16, s16, s16); void fn_1_B9BB8(void *, s32, s32);   s32 fn_1_79B98(...);
 }
 TexRec_B92C8 stadiumTex_B92C8[42] = {
     { 0, 0, 0 },
@@ -832,8 +834,6 @@ void Math_CopyFourFloats(f32 *__restrict arg0, f32 *__restrict arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_1_79B98(...);
 extern "C" void Anim_CopyBones(void *dst, void *src);
-extern "C" void *AtBatScene_Get(void);
-extern "C" void *AtBatScene_GetRunnerModel(void *arg0, s32 arg1);
 extern "C" void Model_SetRotation(void *model, void *rot);
 extern "C" void fn_1_751650(u8 team, void *out);
 extern "C" void Model_SetPosition(void *model, void *pos);
@@ -968,7 +968,6 @@ extern void Runner_GetModelPos(u8 team, void *out);
 extern void Model_SetPosition(void *model, void *pos);
 extern void fn_1_751650(u8 team, void *out);
 extern void Model_SetRotation(void *model, void *rot);
-extern void *AtBatScene_Get(void);
 extern void Anim_CopyBones(void *dst, void *src);
 #pragma push
 #pragma use_lmw_stmw on

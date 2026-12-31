@@ -1,6 +1,7 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/pitch_controls.h"
 
 extern u8 *gAtBat;
 extern u8 *gGameState;
@@ -112,7 +113,6 @@ extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern u8 Injury_GetLoweredPitcherAbilities(u32);
-extern f32 Math_ClampFloat(f32, f32, f32);
 extern s32 Math_ClampInt(s32, s32, s32);
 
 /* speed, control and pitch levels of the pitcher for this batter: his ratings, lowered by runs, pitches and fatigue */

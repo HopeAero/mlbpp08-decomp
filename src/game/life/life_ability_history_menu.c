@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 /* The background. */
 u32 titleText_133F90 = 0x400002AC;
 /* The three tabs. */
@@ -392,7 +393,6 @@ extern "C" {
     void Panel_SetPalette(void *, s32);
     void *Picture_AddFromFile(void *, s32, s32, s32);
     u8 PackedPlayer_GetPitchSpeed(void *);
-    void *TeamCell_Create(void *, s32, s32);
     void NumberText_SetAlign(void *, s32);
     u8 PackedPlayer_GetRecordTeam(void *);
     u16 PackedPlayer_GetUniformNumber(void *);

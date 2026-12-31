@@ -5,6 +5,7 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/hud/runner_boxes.h"
 
 typedef struct Vec6B472C { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6B472C;
 /* One of the four people of the scene, with the ball and the trail that belong to him. */
@@ -50,7 +51,6 @@ extern void SeasonPracticeMan_Update(Scene6B34F4 *, int);
 extern void SeasonPracticeMen_StartMotion(void *, void *, int);
 extern void MenuBatterAnim_SetModel(void *, void *);
 extern void MenuPitcherAnim_SetModel(void *, void *);
-extern void *fn_1_B9BD0(void *);
 extern int SeasonPracticeMotion_GetData(int);
 extern void Anim_StartMotion(void *, int, int, int, int);
 extern void Anim_UpdateBlend(void *, int);

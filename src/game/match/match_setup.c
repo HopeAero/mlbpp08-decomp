@@ -7,6 +7,13 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/pitch_delivery.h"
+#include "game/match/field_scene.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/result_scene.h"
+#include "game/match/walked_in_run_scene.h"
 extern s32 Lineup_IsRealPitcherIn(u8 *);
 
 typedef struct { u8 a[13]; u8 m[4][9]; u8 b[14]; } Clr32C940;
@@ -142,8 +149,6 @@ extern "C" Vt327B3C *PadManager_GetRemote(void *, s32);
 #pragma cplusplus reset
 extern u8 Player_GetBattingSide(void *);
 extern s32 Match_IsPracticeMode(void);
-extern void *AtBatScene_Get(void);
-void *Input_GetPad(s32);
 void Match_SetEndPlace(void);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
@@ -435,16 +440,8 @@ extern u8 Injury_IsBatterInjured(void);
 #pragma pool_data reset
 
 extern void ResultScene_Release(void *arg0);
-extern void FieldScene_RunState(void);
 extern void FieldScene_CreateNodes(void);
-extern void FieldScene_CreateCamera(void);
-extern void FieldScene_CreateLights(void);
-extern void FieldScene_WaitFiles(void);
 extern void FieldScene_UpdateLeave(void);
-extern void ResultScene_Update(void);
-extern void ResultScene_RequestFiles(void);
-extern void ResultScene_Build(void);
-extern void ResultScene_Destroy(void);
 u32 lbl_1_bss_12028[12];
 void * lbl_1_bss_12078[2];
 u8 lbl_1_bss_12080;
@@ -887,7 +884,6 @@ extern s32 Bases_CountScoringAtPitch(void);
 
 #pragma use_lmw_stmw reset
 
-extern void FieldScene_Release(void *);
 extern s32 Rand_Range(s32);
 
 #pragma cplusplus on
@@ -1563,8 +1559,6 @@ typedef struct { u8 p[0x2B8]; u8 a[2]; } S328E9C;
 /* Keeps the buttons and sticks of the two controllers for the match. */
 void Input_KeepPads(void) {
     extern void Buttons_Get();
-    extern void Input_IsStickChosen();
-    extern s32 RemoteShake_Get();
     extern void RemoteShake_Detect();
     u32 i;
     s32 j;
@@ -2030,8 +2024,6 @@ void AtBat_ClearAll(void) {
 }
 extern void Injury_ClearNotice(void);
 extern void CpuSub_SetStep(s32);
-void Match_ApplyPlaySettings(void);
-extern s32 RemoteShake_Get();
 extern u8 *lbl_1_bss_12060;
 extern void Memory_ClearBytes(void *, u32);
 extern s32 lbl_1_bss_12070[2];
@@ -2223,7 +2215,6 @@ s32 Lineup_GetNextSpot(s32);
 void Stats_AddOne(u8 *);
 void Match_RefreshBatter(void);
 void Match_ChangeWeather(void);
-void Match_ApplyPlaySettings(void);
 void CpuSub_SetStep(s32);
 void Ballpark_UpdateScoreboard(void *, s32);
 /* Brings up the next batter: order, count, rain and wind. */
@@ -2245,7 +2236,6 @@ void Match_NextBatter(void) {
     Ballpark_UpdateScoreboard(Stadium_Get(), 0);
 }
 
-extern void AtBat_SetState(s32);
 extern void Match_NextBatter(void);
 void Match_KeepBatter(void);
 void Match_EndBatterTurn(void);
@@ -2926,8 +2916,6 @@ void Match_ResumeFromPause(void) {
     extern s32 Match_IsSuccessMode(void);
     extern s32 Practice_IsSingleSkill(void);
     extern s32 Match_IsFullMatch(void);
-    extern void *AtBatScene_Get(void);
-    extern void AtBatScene_HideCall(void *);
     extern void AtBatScene_HideSkillStrip(void *);
     extern void AtBatScene_HidePitchCount(void *);
     extern s8 *gGameState;
@@ -2978,16 +2966,9 @@ void Match_ResumeFromPause(void) {
     gMatch[0x3CA] = 0;
 }
 
-extern void AtBatScene_HidePitchName(void *);
-extern void AtBatScene_ClearPitchHint(void *);
-extern void Hud_ShowCall(s32);
 extern s32 Practice_IsSingleSkill(void);
 extern s32 Match_IsFullMatch(void);
-extern void AtBatScene_RefreshPitcherPanel(void *);
-extern void AtBatScene_RefreshBatterPanel(void *);
-extern void AtBatScene_RefreshSkillStrip(void *);
 extern void AtBatScene_ShowPitchCount(void *);
-extern void AtBatScene_ShowRunnerPanels(void *);
 /* Hides the panels and stops what is running when the pause opens. */
 void Match_PrepareForPause(void) {
     if (Match_IsPracticeMode() != 0 && *(u16 *)(gGameState + 0x138) != 3 && AtBatScene_Get() != 0) {
@@ -3022,7 +3003,6 @@ void Match_PrepareForPause(void) {
 }
 /* Reads the pause button of both controllers and notes who paused. */
 void Match_ReadPauseButton(void) {
-    extern void *Input_GetPad(s32);
     extern void Match_PrepareForPause(void);
     u32 pad0;
     u32 pad1;

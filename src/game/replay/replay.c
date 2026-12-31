@@ -8,6 +8,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/pitch_controls.h"
+#include "game/match/effect.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/field/play_scene.h"
+#include "game/match/hud/cut_in.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_setup.h"
+#include "game/match/side_change_scene.h"
+#include "game/match/state/match_state.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -82,7 +96,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 }
 #pragma cplusplus reset
 extern u8 *gField;
-extern u8 Play_GetHomeRunKind(void);
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern void Replay_WriteInningText(void *, s32, u8, u8, u16 *);
@@ -91,7 +104,6 @@ extern void Math_CopyVec4_F118(void *, void *);
 extern void *FileData_GetAddress(s32, s32);
 extern void *AmbientLight_Init(void *);
 extern void *DirectionalLight_Init(void *);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetColor(void *, void *);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Vec_NormalizeSelf(void *);
@@ -111,8 +123,6 @@ extern void Model_SetPosition(void *, void *);
 typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 typedef struct { u8 pad0[0x48]; u8 *p48; u8 pad1[0x1CC - 0x4C]; s32 idx; u8 sub[1]; } Obj5324;
 extern Ent532 *gMatch;
-extern void *MatchState_GetCutIns(void);
-extern void CutIn_SetKind(void *, s32);
 extern void *Ballpark_GetStadium(void);
 extern void Stadium_SetHomeRunShow(void *, s32);
 extern void ReplayWipe_Start(void *);
@@ -239,7 +249,6 @@ extern void Camera_SaveProjection(void *);
 
 #pragma cplusplus on
 
-extern "C" s32 CutIn_IsAsked(void *);
 extern "C" void Replay_StartClosing(u8 *, u8);
 
 #pragma cplusplus reset
@@ -370,12 +379,10 @@ struct Score_52CE5C { f32 a; s32 b; };
 extern "C" {
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
-void Camera_ProjectToScreen(void *, void *);
 s32 Model_GetPosition(void *);
 extern void *gAtBat;
 void *Memory_Clear(void *, u32);
 void Replay_StoreMatchState(void *);
-void *AtBatScene_GetPlateGroup(void *);
 void *PlateGroup_GetBatter(void *);
 void *PlateGroup_GetPitcher(void *);
 void *PlateGroup_GetCatcher(void *);
@@ -385,14 +392,12 @@ void Replay_StorePitcherLook(void *, void *);
 void Replay_StoreBatterLook(void *, void *);
 void Replay_StoreCatcherLook(void *, void *);
 void Replay_StoreFielderLook(void *, s32);
-void *AtBatScene_GetRunnerModel(void *, s32);
 void Replay_StoreRunnerLook(void *, void *, s32);
 void Replay_StoreBaseUmpireLook(void *, void *);
 void Replay_StorePlateUmpireLook(void *, void *);
 u16 Player_GetPitchingForm(void *);
 u16 Player_GetBattingForm(void *);
 f32 Field_GetMoundHeight(void *);
-void *AtBatScene_Get(void);
 void *Stadium_Get(void);
 void *MatchLoad_Get(void);
 void *MatchLoad_GetCrew(void *);
@@ -824,12 +829,8 @@ struct Play_52D6C0 {
 };
 extern "C" {
 extern u8 *gGameState;
-u8 Injury_FindInTeams(void);
-u8 Injury_FindOnField(void);
 s32 Random_GetBelowSafe(s32);
-void *fn_1_2AB800(void);
 void *GameRoot_GetFrontLayer(void *);
-void *ReplayWipe_New(void *, void *);
 f64 Math_GetAbsoluteDouble(s32);
 }
 static inline s32 level_52D6C0(void) {
@@ -1005,10 +1006,7 @@ void Replay_Update(void *arg0) {
     }
 }
 
-void *AtBatScene_Get(void);
-void *Play_GetScene(void);
 void Replay_StartHitPart(void *);
-s32 CutIn_IsAsked(void *);
 void Replay_RecordPitch(void *);
 void Replay_RecordHit(void *);
 s32 PlayScene_HasUpdated(void *);
@@ -1270,7 +1268,6 @@ void Replay_StartPlayback(u8 *self, s32 a, u8 b) {
 typedef struct Replay_52C8A4 Replay_52C8A4;
 void Replay_ChangeToHitPart(Replay_52C8A4 *self);
 void Replay_UpdateSteps(u8 *);
-s32 Screen_IsFadeOver(void);
 u8 *Input_GetPad(s32);
 void *PadManager_GetRemote(void *, s32);
 s32 ReplayWipe_IsCovering(void *);
@@ -1394,7 +1391,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) V52EACC;
 #define AT_52EACC ((f32 (*)(f32, f32))Math_Atan2)
 /* Makes the plate umpire and the catcher of a replay look at the ball. */
 void Replay_TurnMenBehindPlate(u8 *self) {
-    void *fn_1_B9BD0(void *);
     s32 Anim_SetHeadTurn();
     s32 Math_Atan2();
     s32 Math_GetDistance();
@@ -1566,7 +1562,6 @@ u16 fn_1_52F4D0(u16 *);
 void Replay_RestoreHitFielder(void *, void *);
 void Replay_RestoreFielderMotion(void *, void *);
 void Anim_UpdateBlend(void *, s32);
-void *fn_1_B9BD0(void *);
 void Replay_GetManPlace(void *, void *);
 void Replay_RestoreHitRunner(void *, void *);
 void Replay_RestoreRunnerMotion(void *, void *);
@@ -1576,7 +1571,6 @@ void Replay_RestoreHitUmpire(void *, void *);
 void Replay_RestoreUmpireMotion(void *, void *);
 s32 Node_IsVisible(void *);
 void FieldBat_SetVisible(void *, s32);
-void Effect_StartSplash(void *, f32, f32, f32);
 }
 #define KEYB_52EFFC ((KeyB_52EC84 *)((u8 *)lbl_1_bss_1E828))
 #define TICKB_52EFFC (*(TickB_52EC84 **)&lbl_1_bss_1E9B0)
@@ -2173,8 +2167,6 @@ void RenderState_SetDepthCompare(void *, s32);
 void RenderState_SetBlend(void *, s32);
 void RenderState_SetBlendMode(void *, s32);
 s32 fn_1_530B00(u8 *, s32);
-void *Effect_NewSet(void *);
-void Effect_SetParent(void *, void *);
 void *Ballpark_GetNode(void *);
 }
 static inline Model_52C8A4 *newRunner_5305A0(void) {
@@ -2310,7 +2302,6 @@ s32 fn_1_530B00(u8 *arg0, s32 arg1) {
 
 /* Moves the bodies of a replay one frame and puts the ball in the hand of who holds it. */
 void Replay_UpdateMotions(u8 *arg0) {
-    extern void *fn_1_B9BD0(void *);
     extern void Anim_UpdateBlend(void *, s32);
     extern void PlateBatterModel_PlaceBat(void *);
     extern void fn_1_2BDF98(void *);
@@ -2618,7 +2609,6 @@ void Math_SwapShorts(u16 *arg0, u16 *arg1) {
 
 extern void *memcpy(void *, const void *, unsigned long);
 extern void Replay_RateHighlight(u8 *, u8);
-extern u8 Match_IsOver(void);
 extern s8 Replay_FindHighlightPlace(u8 *);
 #pragma dont_inline on
 /* Keeps the play just recorded among the three best of the match, if it is good enough. */

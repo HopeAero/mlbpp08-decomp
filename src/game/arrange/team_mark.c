@@ -8,6 +8,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -212,8 +213,6 @@ void TeamMark_BuildInitial(u8 *arg0) {
     Pane_SetPos(*(void **)(arg0 + 0x4EC), v);
 }
 
-extern void *TeamLogo_CreateOtherIn(void *);
-extern void *TeamLogo_CreateIn(void *);
 extern void TeamLogo_SetKind(void *, s32);
 /* Creates the place of the MLB logo in the icon of a team. */
 void TeamMark_BuildLogo(u8 *arg0) {

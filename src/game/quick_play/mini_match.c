@@ -3,6 +3,13 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/pitch_controls.h"
+#include "game/match/decision.h"
+#include "game/match/hud/match_title.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_queries.h"
+#include "game/match/state/exhibition_match_state.h"
 const f32 lbl_1_rodata_231A8_t[29] = {
     0.0f, 0.0f, -0.2f, 0.5f, 0.5f, 0.3f, 0.5f, 0.7f, 0.5f, 0.6f, 0.5f, 0.4f, 0.0f, 0.0f, 0.0f, -0.3f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, -0.5f, -0.5f, -0.5f, -0.5f, -0.4f, 0.0f, 0.0f, 0.0f
 };
@@ -157,7 +164,6 @@ int Match_IsLeagueMode(void);
 int QuickPlay_IsShown(void);
 void MiniMatch_ShowCall(int, int);
 void Math_SinFloat(void);
-extern f32 Math_CosFloat(f32);
 void MiniMatch_AddFielderMark(int, int);
 void MiniMatch_SetBatterHurtPose(void);
 void MiniMatch_AnimateRunner(int);
@@ -168,7 +174,6 @@ extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern f32 MiniMatch_GetPitchSideBreak(void);
 extern u8 Player_GetThrowingHand(void *);
 extern s8 Player_GetOwnPitchSideBreak(void *);
-extern f32 Math_ClampFloat(f32, f32, f32);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -178,7 +183,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 }
 extern void *Season_GetCalendar(void);
 extern int Season_IsRegularSeason(void *);
-extern int fn_1_C4044(void);
 extern int fn_1_3F1650(int, int);
 
 extern void (*lbl_1_data_6E368[10])(void);
@@ -857,7 +861,6 @@ void MiniMatch_CheckInningEnd(void) {
     extern u8 *gMiniMatch;
     extern u8 Injury_GetPostponedRole(void);
     extern u8 Injury_GetNewRole(void);
-    extern u8 Match_IsOver(void);
     extern void MiniMatch_GoToInjuries(void);
     extern void MiniMatch_GoToEnd(void);
     if (Injury_GetPostponedRole() || Injury_GetNewRole()) {
@@ -870,10 +873,8 @@ void MiniMatch_CheckInningEnd(void) {
     }
 }
 
-extern u8 Match_IsOver(void);
 extern void MiniMatch_GoToEnd(void);
 extern void Match_EndBatterTurn(void);
-extern void Decision_UpdateReliefWin(void);
 extern void Match_KeepInningRuns(void);
 extern void QuickPlay_ChangeSides(void);
 extern void MiniMatch_ResetRunners(void);
@@ -1004,9 +1005,6 @@ typedef struct { Sl288C9C s[41]; } Si288C9C;
 /* Small field: chooses the pitch and its place, with a pitchout, a walk or a wild one, and counts it. */
 void MiniMatch_ThrowPitch(void) {
     extern void QuickPlay_ChoosePitch(void);
-    extern void Pitch_CountThrown(void);
-    extern void PitchLog_AddQuickPitch(void);
-    extern void Pitch_CountInGrid(void *);
     extern f32 MiniMatch_GetBatterX(void);
     extern f32 MiniMatch_ConvertFieldXToPlate(f32);
     extern f32 MiniMatch_ConvertFieldYToPlate(f32);
@@ -1086,8 +1084,6 @@ void MiniMatch_LoadPlayers(void) {
 
 /* Makes the hit a little harder or softer if the batter is good or bad in the rain, by day or by night. */
 s32 Bat_ApplyWeatherToSpeed(f32 *arg0) {
-    extern s32 Trait_IsRainActive(s32);
-    extern s32 Trait_IsTimeOfDayActive(s32);
     s32 r = 0;
     if (Trait_IsRainActive(1)) {
         r = 1;
@@ -1108,8 +1104,6 @@ s32 Bat_ApplyWeatherToSpeed(f32 *arg0) {
 
 /* Small field: moves the limit of the batter's timing error by his rain and day or night abilities. */
 s32 MiniMatch_ApplyWeatherToTiming(s16 *arg0) {
-    s32 Trait_IsRainActive(s32);
-    s32 Trait_IsTimeOfDayActive(s32);
     s32 ret = 0;
     if (Trait_IsRainActive(1) != 0) {
         *arg0 += 6;
@@ -1131,8 +1125,6 @@ s32 MiniMatch_ApplyWeatherToTiming(s16 *arg0) {
 /* Quick play: changes by one km/h the pitch speed used for the hit, by the batter's rain and day or night
    abilities. */
 s32 QuickPlay_ApplyWeatherToPitch(f32 *arg0) {
-    extern s32 Trait_IsRainActive(s32);
-    extern s32 Trait_IsTimeOfDayActive(s32);
     s32 r = 0;
     if (Trait_IsRainActive(1)) {
         r = 1;
@@ -1471,7 +1463,6 @@ f32 Math_CosDegrees(f32 arg0);
 f32 Math_SinDegrees(f32 arg0);
 s32 Bat_ApplyWeatherToSpeed(f32 *arg0);
 s32 Bat_ApplyHotZoneToSpeed(f32 *arg0);
-s32 Trait_IsToughOutActive(void);
 extern u8 *lbl_1_bss_1205C;
 /* GUESSED helper: with this ability the swing may start two steps later and still touch the ball */
 static inline s16 swingEnd28A118(s16 v) { if (Trait_IsToughOutActive() && lbl_1_bss_1205C[0x1A] == 2) v += 2; return v; }
@@ -1482,18 +1473,6 @@ u8 MiniMatch_ResolveSwing(void) {
     extern u8 Player_GetOrigin(void *);
     extern f32 Math_Sqrt(f32);
     extern f32 Math_GetAbsoluteFloat(f32);
-    extern s32 Trait_IsToughOutActive(void);
-    extern s32 Trait_IsPowerHitterActive(void);
-    extern s32 Trait_IsGrandSlamActive(void);
-    extern s32 Trait_IsWalkOffHomeRunActive(void);
-    extern s32 Trait_IsSprayHitterActive(void);
-    extern s32 Trait_CalcRunSupport(void);
-    extern s32 Trait_IsLostWinActive(void);
-    extern s32 Trait_IsContactHitterActive(void);
-    extern s32 Trait_IsOppositeFieldActive(void);
-    extern s32 Trait_IsRefinedActive(void);
-    extern s32 Trait_IsPullHitter(void);
-    extern s32 Match_GetBattingDeficit(void);
     extern s32 Rand_Range(s32);
     extern f32 Pitch_GetHitSpeedBonus(u8, u8);
     extern s8 Player_GetHeavyBallTrait(void *);
@@ -1502,12 +1481,8 @@ u8 MiniMatch_ResolveSwing(void) {
     extern u8 Player_GetContact(void *);
     extern f32 Bat_AddPitchPull(f32);
     extern f32 Bat_RollQuickSwingAngle(f32, f32);
-    extern void Sound_PlayBatHit(s32);
     extern void Bat_SetHitAngles(f32, f32);
     extern u8 Bat_CanFoulOffBody(f32, f32, f32);
-    extern void Ball_KeepStart(void);
-    extern void HitForecast_PredictLanding(void);
-    extern void HitForecast_Resolve(void);
     extern u8 *lbl_1_bss_1205C;
     f32 speed;
     f32 t;
@@ -1881,9 +1856,6 @@ u8 MiniMatch_ResolveBunt(void) {
     extern u8 Player_GetRunSpeed(void *);
     extern s32 Rand_Range(s32);
     extern void Bat_SetHitAngles(f32, f32);
-    extern void Sound_PlayBatHit(s32);
-    extern void Ball_KeepStart(void);
-    extern void HitForecast_PredictLanding(void);
     s16 skill;
     s32 good;
     f32 speed;
@@ -3121,7 +3093,6 @@ void MiniMatch_SteerFielder(void *arg0) {
     *(s16 *)(p + 0x10) = Math_GetDistance(*(f32 *)(p + 8), *(f32 *)(p + 0xC), 0.0f, 0.0f);
 }
 
-extern s32 Match_GetBattingDeficit();
 extern s32 CpuRun_DecideSteal();
 /* Small field: the machine decides a steal; with two outs and a full count the forced runners always go. */
 int MiniMatch_DecideSteal(void) {

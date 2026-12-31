@@ -2,6 +2,22 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/batting_box_score.h"
+#include "game/match/box_score.h"
+#include "game/match/game_summary.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/match_batted_ball_menu.h"
+#include "game/match/menu/bullpen_menu.h"
+#include "game/match/menu/match_lineup_menu.h"
+#include "game/match/menu/match_pitchers_menu.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/match/menu/offense_row.h"
+#include "game/match/menu/pinch_hitter_menu.h"
+#include "game/match/menu/pinch_runner_menu.h"
+#include "game/match/pitch_plot_result.h"
+#include "game/match/pitch_result.h"
+#include "game/match/pitch_zone_result.h"
+#include "game/match/state/demo_match.h"
 #pragma cplusplus on
 const char *lbl_1_data_14D24 = "pawameja3";
 const char *lbl_1_data_14D30 = ".dat";
@@ -31,7 +47,6 @@ extern void ArrangeSearchNameMenu_New(void);
 extern void ArrangeTeamsMenu_New(void);
 extern void BattingOrderMenu_New(void);
 extern void BootScene_New(void);
-extern void BullpenMenu_New(void);
 extern void CampSiteMenu_New(void);
 extern void CareerRecordBookMenu_New(void);
 extern void CityMenu_New(void);
@@ -56,9 +71,6 @@ extern void ExpansionMenu_New(void);
 extern void FielderMenu_New(void);
 extern void FielderRoleMenu_New(void);
 extern void FielderSelectMenu_New(void);
-extern void FieldingSubMenu_New(void);
-extern void FormationMenu_New(void);
-extern void FormationMenu_NewInMatch(void);
 extern void FreeAgentMenu_New(void);
 extern void HeadToHeadMenu_New(void);
 extern void HomeRunMenu_New(void);
@@ -128,10 +140,7 @@ extern void LifeTitlesMenu_New(void);
 extern void LogoColorMenu_New(void);
 extern void LogoTextMenu_New(void);
 extern void MainMenu_New(void);
-extern void MatchLineupMenu_New(void);
 extern void MatchOptionsMenu_New(void);
-extern void MatchPitchersMenu_New(void);
-extern void MatchResult_Open(void);
 extern void MinorFielderMenu_New(void);
 extern void MinorPitcherMenu_New(void);
 extern void NameKeyboard_New(void);
@@ -141,12 +150,9 @@ extern void OriginalTeamMenu_New(void);
 extern void OutgoingTradeMenu_New(void);
 extern void PasswordInputMenu_New(void);
 extern void PasswordPlayersMenu_New(void);
-extern void PinchHitterMenu_New(void);
-extern void PinchRunnerMenu_New(void);
 extern void PitcherMenu_New(void);
 extern void PitcherRoleMenu_New(void);
 extern void PitcherSelectMenu_New(void);
-extern void PitchingSubMenu_New(void);
 extern void PlayerEditor_New(void);
 extern void PlayerRankingsMenu_New(void);
 extern void PlayerRankingsMenu_OpenWithPreset(void);
@@ -249,13 +255,6 @@ extern void UniformEditor_New(void);
 extern void UniformNumberMenu_New(void);
 extern void YearStatsMenu_New(void);
 extern void WiiRemoteMenu_New(void);
-extern void BattingBoxScore_New(void);
-extern void ProfileMatchSave_New(void);
-extern void PitchZoneResult_New(void);
-extern void PitchPlotResult_New(void);
-extern void PitchingBoxScore_New(void);
-extern void GameSummary_New(void);
-extern void MatchSubReturn_New(void);
 extern void VoiceTeamMenu_NewForSavedPlayers(void);
 extern void VoiceTeamMenu_NewForArrange(void);
 extern void VoiceTeamMenu_NewForLeague(void);
@@ -357,7 +356,6 @@ extern void ProfileRemoteMenu_New(void);
 extern void ProfileTeamCountMenu_New(void);
 extern void ProfileWinLossMenu_New(void);
 extern void ProfileNameMenu_New(void);
-extern void MatchBattedBallMenu_New(void);
 extern void SeasonNameSearchMenu_New(void);
 extern void WeeklyAwardsMenu_New(void);
 extern void fn_1_5D9D88(void);
@@ -390,7 +388,6 @@ extern void ShopMenu_New(void);
 extern void SoundMenu_New(void);
 extern void SoundMenu_NewInMatch(void);
 extern void LogoScene_New(void);
-extern void fn_1_715030(void);
 extern void OpeningMovieScene_New(void);
 extern void fn_1_755F3C(void);
 extern void ExhibitionOptionsMenu_New(void);

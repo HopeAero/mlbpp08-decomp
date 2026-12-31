@@ -3,6 +3,13 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -12,18 +19,12 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-void AtBat_LeaveForState(u8 arg0);
 extern void Memory_ClearBytes(void *, s32);
 extern s32 fn_1_18A72C(void);
-extern void Input_ReadAtBat(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -64,9 +65,6 @@ extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
 extern u8 **lbl_1_bss_12068;
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
-extern void AtBat_SetState(s32);
-extern void AtBat_NextState(void);
 extern u8 gMem1Heap[];
 extern void AtBat_ClearMemory(void);
 
@@ -104,9 +102,6 @@ extern void *PadManager_GetRemote(void *, s32);
 #pragma dont_inline on
 
 extern void Sound_PlayForBatter(s32);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
-void SuccessMatch_MarkOwnCharge(u8 *arg0, s32 arg1);
 extern void Vec_ScaleSelf(void *, f32);
 extern void Vec_AddSelf(void *, void *);
 #pragma auto_inline off
@@ -454,12 +449,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -552,15 +544,11 @@ extern s32 Rand_Range();
 
 #pragma dont_inline reset
 
-extern void AtBat_NextState(void);
-
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
-extern void AtBat_RestoreCamera(void);
 
 #pragma opt_propagation off
 
@@ -578,9 +566,6 @@ extern void AtBat_RestoreCamera(void);
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes reset
-
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
 
 #pragma opt_optimizecontrolflow off
 
@@ -709,8 +694,6 @@ inline void Call738174(void *o) { ((V738174 *)o)->vf10(0); }
 
 #undef P
 #pragma pop
-
-void AtBat_LeaveForNext(void);
 
 #pragma dont_inline reset
 
@@ -995,7 +978,6 @@ struct Dev748934 {
 extern "C" {
     extern u8 *gMatch;
     extern u8 *gGameState;
-    void Input_KeepPads(void);
     void Memory_ClearBytes(void *, s32);
     u32 Input_ReadHeldButtons(s32);
     s32 Practice_IsPitching(void);
@@ -1407,7 +1389,6 @@ void AtBat_LeaveForState(u8 arg0) {
     }
 }
 
-void AtBat_ResetCamera();
 /* If the camera had moved for the batter who came up, puts it back. */
 void AtBat_RestoreCamera(void) {
     u8 *p = gAtBat[0];

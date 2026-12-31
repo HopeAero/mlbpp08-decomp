@@ -1,5 +1,7 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/hud/milestone_panel.h"
 extern s32 CommentaryFacts_WonPlayerOfMonth(void *, u16, u32, u32);
 f32 fn_1_18AC10(void);
 f32 Commentary_GetLandingX(void);
@@ -34,7 +36,6 @@ extern f32 fn_1_189BB8(int);
 extern f32 fn_1_18AB04(u8);
 extern f32 fn_1_18AB1C(u8);
 extern f32 Commentary_CalcAngle(s32, f32, f32);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void *fn_1_1923E8(void *);
 extern u32 fn_1_192414(void *);
 extern s32 Commentary_IsBottomHalf(void);
@@ -2262,7 +2263,6 @@ int fn_1_18C21C(u8 *arg0) {
 
 #pragma dont_inline reset
 
-void* Player_GetCareerStats(void);
 unsigned int fn_1_18C308(void* arg0);
 unsigned int fn_1_18C2E0(u16 arg0) { return fn_1_18C308((char*)Player_GetCareerStats() + 0x1c); }
 
@@ -5120,7 +5120,6 @@ u32 fn_1_1919C0(void) { return (gAtBat[0x37715] >> 1) & 1; }
 
 u32 fn_1_1919D8(void) { return (gAtBat[0x37715] >> 5) & 1; }
 
-void* Player_GetSeasonStatsById(void);
 unsigned int fn_1_191A18(unsigned int* arg0);
 unsigned int fn_1_1919F0(void) { return fn_1_191A18((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 

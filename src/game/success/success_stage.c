@@ -6,6 +6,8 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -803,11 +805,6 @@ extern "C" int FileList_IsLoaded(void *);
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-#pragma cplusplus on
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1117,7 +1114,6 @@ void SuccessStage_ForgetChild(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" int FileList_IsLoaded(void *);
 extern "C" s32 FileLoader_IsBusy(void *);
-extern "C" void LoadingSign_Show(s32);
 extern "C" s32 SuccessMap_Update(u8 *, s32);
 extern "C" s32 SuccessDate_Update(void *);
 extern "C" void SuccessLog_Update(u8 *);

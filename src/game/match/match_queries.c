@@ -1,6 +1,11 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -15,10 +20,6 @@ extern s32 fn_1_18A72C(void);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -59,7 +60,6 @@ extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
 extern u8 **lbl_1_bss_12068;
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
 extern s8 Traits_HasPickoff(void *);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
@@ -89,15 +89,12 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s32 Match_GetBattingDeficit(void);
 
 #pragma dont_inline on
 
 s32 Match_IsHomeRunMode(void);
 extern void Sound_PlayForBatter(s32);
 extern s32 Match_CountsForStats(void);
-void Sound_PlayBatHit(s32);
-void Ball_KeepStart(void);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -425,8 +422,6 @@ static const f32 pitchPull[29] = {
 
 /* Which of the nine parts of the strike zone the pitch crosses, 0xFF outside of it. */
 
-void Sound_PlayBatHit(s32);
-void Ball_KeepStart(void);
 #pragma inline_depth(0)
 #pragma fp_contract off
 /* Power by timing (columns, early to late) for each reaction of the batter. */
@@ -474,12 +469,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -501,8 +493,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
@@ -661,8 +651,6 @@ static inline s32 startForcedRunners(void) {
 
 #pragma pop
 
-extern void Voice_CallStrike(void);
-
 /* The match state's input history (seen from gAtBat[0]). */
 typedef struct Hist735098 {
     u8 pad0[0x37587];
@@ -742,9 +730,6 @@ inline void Call738174(void *o) { ((V738174 *)o)->vf10(0); }
 
 #pragma dont_inline reset
 
-extern void Decision_Reset(void);
-extern void Match_NoteStarters(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -801,8 +786,6 @@ static inline s32 Count73E6E8(void) {
 #undef GG
 #undef MAIN
 #pragma function_align reset
-
-extern u8 Match_IsStarterPitching(void);
 
 #pragma opt_strength_reduction off
 

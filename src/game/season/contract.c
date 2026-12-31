@@ -5,6 +5,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_stats.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -529,7 +530,6 @@ s32 Contract_HasBigRaiseAt3Years(void *arg0) {
 }
 
 extern u32 lbl_1_data_150428[];
-extern s32 Math_LimitTop(s32, s32);
 /* Keeps down the salary of a player who has not yet been three years in the majors. */
 void Contract_LimitYoungSalary(void *arg0, u32 arg1, u32 *arg2) {
     u16 id = Contract_GetServiceTime(arg0);
@@ -891,7 +891,6 @@ s32 Player_GetSeasonWins(u16);
 extern u32 LastSeason_GetLosses(s32 arg0);
 u32 Player_GetSeasonLosses(u16);
 extern u32 LastSeason_GetEra(u32 arg0);
-void *Player_GetSeasonEra(void *);
 extern int fn_1_60E4F8(s32 arg0);
 extern u32 fn_1_60E5EC(s32 arg0);
 extern u32 fn_1_60E73C(s32 arg0);

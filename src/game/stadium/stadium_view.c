@@ -5,6 +5,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/game_root.h"
+#include "game/match/play_camera.h"
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
@@ -266,7 +268,6 @@ extern "C" {
 void *MatchLoad_Get(void);
 void *Scene_Init(void *);
 void *MatchLoad_GetLayer(void *, s32);
-void *GameRoot_GetWorldLayer(void);
 void *DirectionalLight_Init(void *);
 void *AmbientLight_Init(void *);
 void *Camera_Create(void *);
@@ -619,14 +620,7 @@ extern "C" void StadiumView_SetTimeOfDay(Stage_6EBFAC *self, s32 kind, s32 table
 }
 #pragma cplusplus reset
 
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
 extern void PlayCamera_StartHomeRunTrot(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void PlayCamera_UpdateHomeRunTrot(void);
 void *lbl_1_data_165020[12] = {
     0, 0, (void *)StadiumView_Destroy, (void *)PlayCamera_StartInjuryView, (void *)PlayCamera_StartBaserunningView,

@@ -6,6 +6,10 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/hud/score_card.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/scene_man.h"
+#include "game/match/walked_in_run_scene.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -335,8 +339,6 @@ void Match_SelectPlayerRecord(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 extern void Match_SelectPlayerRecord(void *, s32);
-extern void SceneMan_Destroy(void *, int);
-extern void ScoreCard_FreeParts(void *);
 extern void *gScoreCard[];
 extern void FileList_AddFile(void *, int);
 void fn_1_4E282C(void *arg0, void *arg1, s32 arg2) {
@@ -440,7 +442,6 @@ extern void SceneMan_Dress(void *, s32, void *, void *);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern T4E2A48 *Ballpark_GetBattingOnDeckSpot(void *);
 extern void SceneMan_Update(void *);
-extern void RecordedCamera_Start(void *, s32);
 extern void *BatModel_Create(void *);
 extern void BatModel_Attach(void *, s32, s32, s32);
 static inline u8 G4E2A48(u8 *p) { return p[0x57]; }
@@ -544,7 +545,6 @@ struct Self4E2F18 { u8 pad00[0x38]; s32 state; u8 pad3C[0x54 - 0x3C]; void *unk5
 static inline void Cp4E2F18(V4E2F18 *d, const V4E2F18 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
 extern "C" {
 extern void FieldScene_Update(void);
-extern s32 RecordedCamera_Advance(void *);
 extern void *Scene_GetCamera(void *, s32);
 extern void RecordedCamera_Apply(void *, void *);
 extern void Camera_SaveProjection(void *);
@@ -618,7 +618,6 @@ extern "C" void WalkedInRunScene_Update(Self4E2F18 *self) {
 #pragma function_align reset
 
 extern void *FileData_GetAddress(int, void *);
-extern void RecordedCamera_Destroy(void *, int);
 extern void *lbl_1_data_141600;
 extern void *lbl_1_data_141618[4];
 extern void *lbl_1_data_141628[4];
@@ -814,8 +813,4 @@ s32 fn_1_4E3630(u32 arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-s32 fn_1_4E3468(u32);
-s32 fn_1_4E3500(u32);
-s32 fn_1_4E3598(u32);
-s32 fn_1_4E3630(u32);
 }

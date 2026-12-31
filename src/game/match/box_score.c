@@ -7,6 +7,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/batting_box_score.h"
+#include "game/match/box_score.h"
+#include "game/match/pitch_plot_result.h"
+#include "game/match/pitch_result.h"
 
 /* No function reads these numbers. */
 const s32 lbl_1_rodata_145A0[3] = { 359, 5, 59 };
@@ -34,14 +38,11 @@ extern void ListCursor_Destroy(void *, int);
 void *ResultSide_Destroy(void *, s32);
 void *ResultSide_Create(void *);
 void *ResultNumber_Create(void *);
-extern void ResultScreen_Destroy(void *, int);
 
 
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, s32);
-extern void ResultScreen_Init(void *);
-extern void ResultScreen_Release(void *);
 extern void MenuScreen_Refresh(void *);
 #pragma cplusplus on
 class Obj1B0E9C {
@@ -99,7 +100,6 @@ extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsMinusPressed_7A500(s32);
 extern void LineupMenu_Build(void *);
 extern void *TableSlide_Destroy(void *, s32);
-extern void ResultScreen_Create(void *);
 extern void *TableSlide_Create(void *);
 extern void *lbl_1_data_409B0[];
 /* Sets up the base of the screens with the players' numbers after a match. */
@@ -273,7 +273,6 @@ void BoxScore_BuildColumns(void *arg0) {
     }
 }
 
-extern void *MatchResult_Create(void *);
 /* Opens the screen with the final score after a match. */
 void *MatchResult_Open(void *arg0) {
     void *p = Memory_New(0x3300);
@@ -446,9 +445,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void BoxScore_OnNextTab(void);
-extern void BoxScore_OnPreviousTab(void);
-extern void ResultScreen_BuildParts(void);
 extern void fn_1_230268(void);
 extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);

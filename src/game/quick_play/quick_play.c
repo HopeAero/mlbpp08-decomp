@@ -1,6 +1,23 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/at_bat/batter_ability.h"
+#include "game/match/at_bat/cpu_pitch.h"
+#include "game/match/at_bat/pitch_delivery.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/decision.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/state/exhibition_match_state.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -13,22 +30,15 @@ typedef struct LineupTeam { u8 pad0[7]; LineupSlot slots[40]; u8 padF7; LineupPl
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern void Bases_RefreshRunners(void);
 extern u8 Player_GetFielding(void *);
 s8 Player_HasPickoffTrait(void *arg0);
 extern u8 Player_GetPitchType(void *, u8);
-extern u8 Match_IsOver(void);
 extern void Stats_AddOne(void *);
 extern void QuickPlay_SetStep(int);
 typedef u16 Arg743014;
 extern void PitchLog_SetResult(Arg743014);
 extern void Memory_ClearBytes(void *, s32);
-extern void Match_NoteWinner(void);
-extern void Decision_Finish(void);
-extern void Match_SumErrors(void);
-extern void Match_PickHeroes(void);
 extern s32 fn_1_18A72C(void);
-extern void *Pitch_RollDelivery(void);
 extern u8 Player_GetPower(void *);
 extern u8 Player_GetContact(void *);
 extern u8 Player_GetRunSpeed(void *);
@@ -40,10 +50,6 @@ extern s32 (*gQuickPlaySteps[])(void);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -88,7 +94,6 @@ extern void Lineup_BringInPinchHitter(u32, u32);
 extern void (*gQuickPlaySubstitutions[])(void);
 extern u8 **lbl_1_bss_12068;
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
 extern void (*gQuickPlayStrikeSwings[])(void);
 extern u8 QuickPlay_RollContact(void);
 extern s32 QuickPlay_IsSoftTosser();
@@ -130,50 +135,27 @@ extern void QuickPlay_HitBoosted(void);
 extern void QuickPlay_HitWeakest(void);
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s32 Match_GetBattingDeficit(void);
 extern s8 Player_HasHitForAvgTrait(void *);
 extern s8 Player_HasOppositeFieldTrait(void *);
-extern s32 Bases_CountAtPitch(void);
 
 #pragma dont_inline on
 
 extern s32 Match_GetBattingPlayer(void);
 extern s8 Player_GetHeavyBallTrait(void *);
-extern void CpuSub_UpdatePitcher(void);
-extern s32 Trait_IsPowerHitterActive(void);
 extern void Sound_PlayForBatter(s32);
 extern u8 Player_GetTrajectory(void *);
-f32 Bat_RollQuickPlayAngle(f32 angle, f32 height, f32 gap, f32 reach);
-extern void Bat_SetHitAngles(f32, f32);
 void QuickPlay_StartHalfInning(void);
 void QuickPlay_ResetHalfInning(void);
 void QuickPlay_ApplySubstitution(void);
 extern void QuickPlay_ClearView(void);
 BOOL QuickPlay_IsUserFielding(void);
 extern void QuickPlay_NextStep(void);
-extern s8 Pitch_IsTakenStrike(void);
-extern s32 Pitch_GetStrength(s32);
-extern void AtBat_ResetPitcherSide(void);
-void AtBat_SetUpStartingPitcher(void);
-void *fn_1_73BEB4(void);
-extern void AtBat_RegisterPitcher(void);
-extern void Decision_CheckStarterWin(void);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
-void SuccessMatch_MarkOwnCharge(u8 *arg0, s32 arg1);
 extern s8 Player_GetBuntTrait(void *);
 extern s8 Player_GetSafePitchTrait(s32);
 extern f32 Math_CosDegrees(f32);
 extern f32 Math_SinDegrees(f32);
-extern s32 Trait_IsSprayHitterActive(void);
-extern s32 Trait_IsBattlerActive(void);
-extern s32 Trait_IsPullHitter(void);
 extern u8 Player_GetMainPosition(void *);
-void Math_AddToCounter(u8 *, s32);
 BOOL QuickPlay_IsUserFielding(void);
-void HitForecast_Resolve(void);
-extern void HitForecast_PredictLanding(void);
-void Ball_KeepStart(void);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -483,7 +465,6 @@ static inline s32 count_foul(void) {
 
 /* Which of the nine parts of the strike zone the pitch crosses, 0xFF outside of it. */
 
-extern void Bat_SetHitAngles(f32, f32);
 #pragma inline_depth(0)
 #pragma fp_contract off
 /* Power by timing (columns, early to late) for each reaction of the batter. */
@@ -517,12 +498,9 @@ void QuickPlay_RunStep(void) {
 }
 #pragma dont_inline reset
 
-extern void Bases_RefreshRunnerMarks(void);
-extern void AtBat_RefreshForPitch(void);
 extern void QuickPlay_CopyView(void);
 extern void QuickPlay_NextStep(void);
 extern u32 Bases_GetMask(void);
-extern void AtBat_ClearPlans(void);
 extern void QuickPlay_MakeSubstitutions(void);
 extern void Match_CloseResults(void);
 
@@ -577,9 +555,6 @@ void QuickPlay_PreparePitch(void) {
     gMatch[0x20] = Bases_GetMask();
 }
 
-void Pitch_CountThrown(void);
-void PitchLog_AddQuickPitch(void);
-void Pitch_CountInGrid(void *);
 void QuickPlay_RollPitch(void);
 static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
     return batters[side] * (s32)sizeof(Rec71F0FC);
@@ -711,16 +686,11 @@ extern s32 Pitch_CalcFlightFrames(f32, u8);
 extern s32 Bat_ApplyWeatherToSpeed(f32 *);
 extern s32 QuickPlay_ApplyWeatherToPitch(f32 *);
 extern s32 Bat_ApplyHotZoneToSpeed(f32 *);
-extern void SuccessMatch_LimitQuickScore(void);
 extern u8 Player_GetArmStrength(void *);
-extern void Bat_SetHitAngles(f32 turn, f32 lift);
 extern void QuickPlay_ProtectOwnPitcher(void);
 extern void QuickPlay_SetPitchQuality(void);
 extern void QuickPlay_NextStep(void);
 extern void QuickPlay_ApplyHitResult(void);
-extern void CpuPitch_PrepareQuickPlay(void);
-extern void CpuPitch_PickTarget(void);
-extern void Bases_RemoveRunner(u8);
 extern s32 abs(s32);
 
 #pragma ppc_iro_level 1
@@ -787,7 +757,6 @@ void QuickPlay_EndMatch(void) {
 void fn_1_71F23C(void) {
 }
 
-extern void Decision_UpdateReliefWin(void);
 extern void Match_KeepInningRuns(void);
 extern void QuickPlay_ChangeSides(void);
 /* Quick play: ends the half inning and changes sides. */
@@ -803,11 +772,6 @@ void QuickPlay_EndHalfInning(void) {
     QuickPlay_SetStep(0);
 }
 
-extern void Batter_CalcPowerAndContact(void);
-extern void CpuSub_UpdateFielders(void);
-extern void CpuSub_UpdatePinchHitter(void);
-extern void CpuSub_UpdatePinchRunner(void);
-extern s32 SuccessMatch_IsOwnPlayerBatting(void);
 BOOL QuickPlay_IsUserBatting(void);
 /* Quick play: before each batter the machine makes its changes: pitcher, fielders, pinch hitter and pinch runners. */
 void QuickPlay_MakeSubstitutions(void) {
@@ -909,15 +873,6 @@ void QuickPlay_CheckHalfInningEnd(void) {
     }
 }
 
-extern void Match_AssignSides(void);
-extern void Match_RefreshFielders(void);
-extern void Bases_Clear(void);
-extern void Match_ApplyPlaySettings(void);
-extern void Match_ResetCount(void);
-extern void Match_NoteWinner(void);
-extern void Decision_Finish(void);
-extern void Match_SumErrors(void);
-extern void Match_PickHeroes(void);
 /* Quick play: sets which team bats, empties the bases and puts balls, strikes and outs at zero. */
 void QuickPlay_ResetHalfInning(void) {
     Match_AssignSides();
@@ -974,12 +929,8 @@ void QuickPlay_ChangeSides(void) {
     }
 }
 
-extern void SuccessMatch_ChangeOwnOutCount(s32, s32);
-extern void SuccessMatch_CountOwnOut(void);
-extern void Pitcher_CountOut(void);
 extern void *Announcer_Get(void);
 extern void Announcer_CallOuts(void *);
-extern void Match_NextBatter(void);
 /* Quick play: adds an out. */
 void QuickPlay_AddOut(void) {
     gMatch[0x1C]++;
@@ -1063,7 +1014,6 @@ void QuickPlay_SendPinchHitter(void) {
 #pragma dont_inline reset
 extern s32 Lineup_FindSlot(u32, u8 *);
 extern void Lineup_BringInPinchRunner(u32, u32);
-extern void Lineup_AddAppearance(u8, u8, u8);
 /* Quick play: a pinch runner comes in for a runner on base. */
 void QuickPlay_SendPinchRunner(void) {
     s32 idx = gMatch[0x50] * 0x18;
@@ -1250,14 +1200,6 @@ f32 QuickPlay_GetSlowFastballBonus(u32 arg0) {
     return f;
 }
 
-extern s32 Trait_IsGoodBreakActive(void);
-extern s32 Trait_IsPoorBreakActive(void);
-extern s32 Trait_IsFastballPitcher(void);
-extern s32 Trait_IsGoodFastballActive(void);
-extern s32 Trait_IsPoorFastballActive(void);
-extern int Trait_IsGyroballActive(void);
-extern int Trait_IsDrKActive(void);
-extern int Trait_IsIntimidatingPitcherActive(void);
 /* Quick play: works out how hard a pitch is to hit, by type, speed, abilities and form of the pitcher. */
 u8 QuickPlay_CalcPitchQuality(void) {
     extern s32 Trait_IsBreakingPitcher(void);
@@ -1336,7 +1278,6 @@ static inline BOOL throwsStrike(s32 speed) {
 /* Quick play: keeps how hard the pitch is to hit; a mistake pitch is worth nothing. */
 void QuickPlay_SetPitchQuality(void) {
     u8 res;
-    void *Pitch_RollDelivery(void);
     Pitch_RollDelivery();
     if ((*((u8 *)gAtBat[0] + 0x37715) & 0x20) != 0) {
         res = 0;
@@ -1497,8 +1438,6 @@ void QuickPlay_ResolveGuessedSwing(void) {
 void QuickPlay_WalkBatter(void);
 u8 QuickPlay_RollMissedPitch(void);
 void QuickPlay_TrySteal(void);
-s32 Bases_CountOccupied(void);
-void Bases_AdvanceRunners(void);
 /* Adds a ball to the count in a quickly played at-bat. */
 void QuickPlay_AddBall(void) {
     *((u8 *)gAtBat[0] + 0x37CC4) = 0x8B;
@@ -1596,9 +1535,6 @@ int QuickPlay_RollHitByPitch(void) {
 
 /* Quick play: gives the batter first base, by four balls or by a hit by pitch. */
 void QuickPlay_WalkBatter(void) {
-    extern s32 Bases_CountOccupied(void);
-    extern void Match_LogResult(void *, void *);
-    extern void Bases_AdvanceForced(void);
 
     gameState->x1B = 0;
     gameState->x1A = 0;
@@ -1638,7 +1574,6 @@ s32 QuickPlay_RollSwingingStrike(void) {
 
 /* Adds a strike to the count in a quickly played at-bat. */
 void QuickPlay_AddStrike(void) {
-    extern void Match_LogResult(void *, void *);
 
     gameState->x1A++;
     *((u8 *)gAtBat[0] + 0x37CC4) = 0x8C;
@@ -1904,12 +1839,9 @@ static f32 DegToRad_721538(f32 angle) {
 
 /* Quick play: carries out the result of the hit: single, double, triple, home run, out, error or foul. */
 void QuickPlay_ApplyHitResult(void) {
-    extern s32 Bases_CountOccupied(void);
     extern void QuickPlay_CountHomeRunKind(void);
     extern void QuickPlay_ResolveGroundOut(void);
     extern void QuickPlay_ResolveFlyOut(void);
-    extern void Match_LogResult(void *, void *);
-    extern void Bases_AdvanceEverybody(void);
     extern void QuickPlay_ResolveSingle(s32);
     extern void QuickPlay_ResolveDouble(s32);
     extern void QuickPlay_ResolveTriple(void);
@@ -1984,10 +1916,7 @@ void QuickPlay_ApplyHitResult(void) {
     }
 }
 
-extern void Match_LogResult(void *, void *);
-extern void Bases_AdvanceRunner(u8, u8);
 extern void PitchLog_SetResult(Arg743014);
-extern void Bases_AdvanceEverybody(void);
 extern void QuickPlay_ResolveSingle(s32);
 extern void QuickPlay_ResolveDouble(s32);
 extern void QuickPlay_NextBatter(void);
@@ -2191,12 +2120,9 @@ s32 QuickPlay_RollScoreFromSecond(void) {
 
 /* Quick play: the runners move one base with a hit, some of them two. */
 void QuickPlay_ResolveSingle(s32 arg0) {
-    extern s32 Bases_CountScoringAtPitch(void);
-    extern s32 Bases_CountAtPitch(void);
     extern u8 Match_IsPinchHitterAtBat(void);
     extern u8 Player_GetThrowingHand(s32);
     extern void Bases_ScoreRunner(s32);
-    extern void Bases_RemoveRunner(u8);
 
     if (*((u8 *)gAtBat[0] + 0x37772) != 0) {
         if (gMatch[0] < gMatch[1] && (u8)QuickPlay_RollScoreFromSecond()) {
@@ -2515,9 +2441,6 @@ void QuickPlay_ResolveNormalSwing(s32 arg0) {
     s32 QuickPlay_GetBatterFormBonus(void);
     s32 QuickPlay_CalcScoreLuck();
     s32 Player_GetClutchTrait();
-    s32 Bases_HasScoringPosition();
-    s32 Trait_IsSlapHitter();
-    s32 Trait_IsSlugger();
     s32 Player_GetInfieldHitTrait();
     s32 n;
     u8 *s;
@@ -2590,8 +2513,6 @@ extern s32 QuickPlay_GetOwnTeamLuck(void);
 extern s32 QuickPlay_GetOwnPitcherLuck(void);
 extern s32 QuickPlay_GetBatterFormBonus(void);
 extern s32 QuickPlay_CalcScoreLuck();
-extern s32 Bases_HasScoringPosition();
-extern s32 Trait_IsSlapHitter();
 extern s32 Player_HasTwoStrikeWeaknessTrait();
 extern void (*gQuickPlayPowerHits[])(void);
 #define G(o) (*(u8 **)(gMatch + (o)))
@@ -2685,7 +2606,6 @@ void QuickPlay_ResolveBallInPlay(s32 arg0) {
 }
 #pragma dont_inline reset
 extern s32 Player_GetInfieldHitTrait();
-extern s32 Trait_IsSlugger();
 extern s8 Player_HasSprayHitterTrait(void *);
 extern s8 Player_HasIntimidatingHitterTrait(void *);
 #pragma dont_inline on
@@ -2874,11 +2794,9 @@ extern void QuickPlay_ClearView(void);
 /* Quick play: the batter bunts to move the runners, well or badly. */
 u8 QuickPlay_TryBunt(void) {
 
-    extern s32 Bases_CountOccupied(void);
     extern u8 CpuBat_ChooseBunt(void);
     extern s8 Player_GetBuntTrait(void *);
     extern s32 Rand_Range(s32);
-    extern void Bases_AdvanceRunners(void);
     extern void QuickPlay_AddOut(void);
     extern void QuickPlay_CreditPutout(u32);
     extern void QuickPlay_CreditAssist(u32);
@@ -2975,9 +2893,6 @@ void QuickPlay_CountHomeRunKind(void) {
     extern u8 **lbl_1_bss_12068;
     extern u8 Player_GetThrowingHand(s32);
     extern void Stats_AddOne(void *);
-    extern s32 Bases_CountScoringAtPitch(void);
-    extern s32 Bases_CountOccupied(void);
-    extern s32 Match_GetBattingDeficit(void);
     typedef struct { u8 a : 2; u8 b : 1; u8 c : 5; } F723C0C;
     if (Player_GetThrowingHand(*(s32 *)(gMatch + 0x19FA0)) == 1) {
         Stats_AddOne(*(u8 **)(gMatch + 0x19F18) + 0x27);

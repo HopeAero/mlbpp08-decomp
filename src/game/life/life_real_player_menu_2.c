@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -801,8 +802,6 @@ extern "C" void LifeAlbumMenu_BuildCursor(void *self) {
 
 extern s32 ListCursor_GetIndex(void *);
 extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_C7D24(void *, s32);
-extern void fn_1_C7D2C(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);

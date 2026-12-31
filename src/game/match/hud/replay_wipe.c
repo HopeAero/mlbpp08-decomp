@@ -6,6 +6,8 @@
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/replay_wipe.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern f32 Angle_WrapOnce(f32);
 extern void Node3D_SetRotationZ(void *, f32);
@@ -786,7 +788,6 @@ extern "C" void Quad_SetX(u8 *, f32);
 extern "C" void Quad_SetY(u8 *, f32);
 extern "C" void Quad_SetScaleX(u8 *, f32);
 extern "C" void Quad_SetScaleY(u8 *, f32);
-extern "C" f32 Math_CosFloat(f32);
 extern "C" f32 ReplayWipe_GetProgress(void *, f32, f32);
 #pragma push
 #pragma dont_inline off
@@ -1070,7 +1071,6 @@ extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Team_IsMii(s32);
 extern "C" s32 Team_IsSuccess(s32);
 extern "C" s32 Team_IsMlb(s32);
-extern "C" s32 fn_1_9CE74(void *);
 extern "C" void *FileData_LoadTexture(s32, u32);
 extern "C" void *FileData_LoadPalette(s32, u32);
 /* builds the presentation of the two teams */

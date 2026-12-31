@@ -3,6 +3,7 @@
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/strike_zone.h"
 
 #pragma cplusplus on
 class VObj231524 {
@@ -626,7 +627,6 @@ extern "C" void MeshPiece_SetTexture(void *, s32);
 extern "C" void MeshPiece_AllocVertices(void *, s32, s32);
 extern "C" void *NullTextures_Get(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
-extern "C" void fn_1_235EE4(void *);
 #pragma cplusplus on
 extern "C" void fn_1_235D00(u8 *arg0) {
     f32 backColor[4] __attribute__((aligned(16)));

@@ -5,6 +5,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 #define L57B958_DEFINED
 typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L57B958_Ptmf;
 typedef struct L57B958_Tbl { L57B958_Ptmf e[2]; } L57B958_Tbl;
@@ -105,7 +106,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Math_SetFourFloats(void *out, f32 r, f32 g, f32 b, f32 a);
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -343,7 +343,6 @@ void SeasonNumberSpinner_StartEditing(void *arg0) {
     SeasonNumberSpinner_SetStep(arg0, 1);
 }
 
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 f64 Math_SinOfFrame(s32 arg0);
 extern void Node_SetColor(void *, void *);
 extern int ListCursor_GetIndex(void *);

@@ -2,15 +2,13 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/recorded_camera.h"
 typedef struct V4_7556B4 { f32 x, y, z, w; } V4_7556B4;
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -53,7 +51,6 @@ extern void *gAtBat[];
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
-
 
 #pragma dont_inline on
 
@@ -267,10 +264,8 @@ struct Self7531F4 {
     void (Self7531F4::*f1B38)();
 };
 extern "C" {
-s32 RecordedCamera_Advance(void *);
 void RecordedCamera_Apply(void *, void *);
 void CameraDirector_UseCamera(void *, s32);
-s32 CelebrationCast_Update(void *);
 void *Scene_GetCamera(void *, s32);
 extern void *gStadium;
 }

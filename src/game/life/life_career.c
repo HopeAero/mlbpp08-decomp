@@ -1,6 +1,7 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
+#include "game/match/match_setup.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -497,7 +498,6 @@ s32 Life_JudgePitching(void) {
 }
 
 u8 *Life_GetDayBatting(void);
-extern u16 Stats_CalcAverage(u32, u32);
 s32 Life_GetSeasonStat(s32, s16);
 /* Says if the batter of MLB Life had a good or a bad match, for his form. */
 s32 Life_JudgeBatting(void) {

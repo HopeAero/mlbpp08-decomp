@@ -5,6 +5,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -101,7 +102,6 @@ extern void PostseasonResultBanner_SetStatus(void *, s32);
 extern void PostseasonResultBanner_SetStep(void *, s32);
 void *Season_GetMode(void);
 extern s32 Season_IsEventDay(s32, s32, u32);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
 static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) {

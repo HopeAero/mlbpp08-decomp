@@ -9,6 +9,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -100,7 +103,6 @@ static inline void ClearWork_29509C(void) {
 #pragma pop
 extern void MenuScreen_Build(void *);
 extern void *Scene_GetManager(void);
-extern void LoadingSign_Show(s32);
 extern u8 *gGameState;
 extern s32 Engine_GetPad(void);
 #pragma cplusplus on
@@ -1066,12 +1068,10 @@ extern "C" void SlideGroup_Add(void *, void *);
 extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" void *Engine_GetRootNode(void);
 extern "C" void Quad_SetRect(void *, void *);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" void *ControllerPrompt_New(void *);
 extern "C" s32 Input_GetControllerType(s32);
 extern "C" s32 Match_GetTeam(s32);
-extern "C" void *TeamCell_Create(void *, s32, s32);
 extern "C" s32 Team_IsArrange(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 typedef Layout298F54 Layout298F54A __attribute__((aligned(16)));

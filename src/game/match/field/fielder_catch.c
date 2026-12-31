@@ -1,16 +1,16 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-s8 Bases_FindClosePlayRunner(s8);
+#include "game/match/field/fielder.h"
+#include "game/match/field/fielder_catch.h"
+#include "game/match/field/fielder_motion.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play_calls.h"
 extern f64 cos(f64);
-s32 Fielder_IsBallOnGloveSide(s32 arg0);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern s32 Fielder_GetRunMotion(s32);
 extern void StadiumMesh_MovePlayer();
 extern void *gStadiumMesh;
-extern u8 Math_GetEighthTo(f32, f32, f32, f32);
 extern u8 Anim_MirrorDir(u8);
-extern s32 Bases_HasRunnerInPlay(void);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
@@ -21,15 +21,9 @@ extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
-extern void *Play_GetScene(void);
-extern s32 Fielder_IsCatching(s32);
-extern void Fielder_PlayCatchMotion(s32, s32, s32);
 extern void *gCurrentFielder;
-extern u32 Math_GetDirTo(f32, f32, f32, f32);
 extern void Fielder_SetDir(u8, u16);
 extern s16 Math_WrapWholeDegrees(s16);
-extern s32 Fielder_GetBallAngle(s32);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
@@ -38,7 +32,6 @@ static inline s32 fn_1_339F08_noFlags(void) {
     }
     return 0;
 }
-extern void Fielder_UpdateSpeedLevel(u8);
 s32 Fielder_GetMotion(s32);
 static inline s32 fn_1_368984_check(void) {
     u8 *p = gField;
@@ -94,7 +87,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-s32 Fielder_GetRunPace(s32);
 
 #pragma dont_inline on
 
@@ -110,7 +102,6 @@ s32 Fielder_GetRunPace(s32);
 
 #pragma dont_inline on
 
-extern s32 Fielder_GetRunMotion(s32);
 
 #pragma dont_inline reset
 
@@ -161,7 +152,6 @@ extern void CommentaryTask_CallBobbledBall(void);
 
 static inline void tryStart353834(void *owner) {
     s32 Ball_GetBaseDistanceLevel(u8);
-    extern f32 Defense_GetThrowRatioLimit();
     extern void CommentaryTask_CallMisplay(void *);
     u8 *p;
     s32 r;
@@ -209,7 +199,6 @@ static inline void setWait(WaitTable waits) {
     M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
 }
 
-extern f32 Defense_GetThrowRatioLimit();
 
 #pragma dont_inline off
 
@@ -227,7 +216,6 @@ extern f32 Defense_GetThrowRatioLimit();
 
 #pragma ppc_iro_level reset
 
-s32 Fielder_CheckNoRunnerLeft(s32);
 
 #pragma ppc_iro_level 0
 #pragma optimization_level 3
@@ -243,7 +231,6 @@ static inline s16 allRunnerFlags(void) {
 
 /* Fielder_HasTagPlay for the current side and its base field. */
 static inline s32 checkCurrentSide(void) {
-    s32 Fielder_HasTagPlay(s32, s8);
     u8 *p = (u8 *)gField;
     return Fielder_HasTagPlay(p[0x31FC], M2C_FIELD(p + p[0x31FC] * 0x150, s8 *, 0x2F3));
 }
@@ -619,7 +606,6 @@ s32 Fielder_GetRunPace(s32 arg0) {
     return v < 6 ? 4 : 5;
 }
 extern s32 abs(s32);
-extern s32 Defense_IsInfielder(s32);
 extern s32 Catcher_HasJustCaught(s32);
 /* the ball comes hard at that player while he is still in the same step: he can take it as it comes */
 static inline s32 near367764(s32 player) {
@@ -809,7 +795,6 @@ s32 Fielder_GetBallAngle(s32 arg0) {
 
 /* Tells whether the fielder is picking up a slow ball with his bare hand. */
 s32 Fielder_IsBarehandCatch(u32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     
     s32 off;
@@ -850,7 +835,6 @@ static inline u8 fn_1_367188_chk(s32 v) {
 }
 /* Tells whether the fielder is making a catch while running. */
 s32 Fielder_IsRunningCatch(s32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern u32 gCatchMotions[];
     s32 off;
@@ -902,7 +886,6 @@ s32 Fielder_IsRunningCatch(s32 arg0) {
 }
 /* Tells whether the fielder is catching with his back to the infield. */
 s32 Fielder_IsBackTurnedCatch(s32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern u32 gCatchMotions[];
     s32 off;
@@ -940,7 +923,6 @@ s32 Fielder_IsBackTurnedCatch(s32 arg0) {
     return 0;
 }
 
-s8 Bases_FindClosePlayRunner(s8);
 extern u32 gCatchMotions[];
 /* Tells whether the relay man is catching the throw or turning with it. */
 s32 Fielder_IsRelayCatch(u32 arg0) {
@@ -1002,7 +984,6 @@ s32 Fielder_IsRelayTurn(u32 arg0) {
 
 /* Tells whether the fielder is making a stretched catch at first base. */
 s32 Fielder_IsBaseCatch(u32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern u32 gCatchMotions[];
     s32 off;
@@ -1037,7 +1018,6 @@ s32 Fielder_IsBaseCatch(u32 arg0) {
 
 /* Tells whether the fielder at first is scooping a throw that bounced. */
 s32 Fielder_IsBounceCatchAtBase(u32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     s32 off;
     u32 r;
@@ -1068,7 +1048,6 @@ s32 Fielder_IsBounceCatchAtBase(u32 arg0) {
 
 /* Tells whether the fielder at first is scooping a very low throw that bounced. */
 s32 Fielder_IsLowBounceCatchAtBase(u32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     s32 off;
     u32 r;
@@ -1185,7 +1164,6 @@ static inline s32 CatchSpecial368D38(u32 player) {
 #pragma function_align 4
 /* Tells whether the fielder is making any catching movement. */
 s32 Fielder_IsCatching(s32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern u32 gCatchMotions[];
     s32 off;
@@ -1242,7 +1220,6 @@ s32 Fielder_FindCatchPoint(s32 player, f32 *px, f32 *pz, f32 *py) {
     return 0;
 }
 
-extern u8 Fielder_ShouldStretch(s32);
 extern s32 Fielder_FindCatchPoint(s32, f32 *, f32 *, f32 *);
 extern f64 cos(f64);
 extern f64 sin(f64);
@@ -1338,7 +1315,6 @@ void Fielder_PlayCatchMotion(s32 player, s32 mode, s32 arg2) {
     extern s32 Pitcher_IsInFallingCatch(s32);
     extern s32 Fielder_IsInRelayMotion(s32);
     extern s32 abs(s32);
-    extern s32 Fielder_IsCatching(s32);
     extern s32 Fielder_IsRunningCatch(s32);
     extern f32 Anim_GetFrame(void *, s32, s32);
     extern f32 Motion_GetLastFrame(s32);

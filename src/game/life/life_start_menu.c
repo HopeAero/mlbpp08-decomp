@@ -7,6 +7,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pause_menu.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -45,7 +47,6 @@ static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 extern void *Scene_GetManager(void);
 extern void Scene_SetFiles(void *, void *, s32);
-void LoadingSign_Show(s32);
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
 void Math_ClearVec4(void *);
@@ -1057,7 +1058,6 @@ void LifeStartMenu_LoadFiles(void *arg0) {
 }
 
 void Screen_StartBuild(void);
-s32 LoadingSign_IsMade(void);
 /* Starts building the first menu and takes the loading sign away. */
 void LifeStartMenu_StartBuild(void) {
     Screen_StartBuild();
@@ -1129,8 +1129,6 @@ void LifeStartMenu_BuildParts(void *arg0) {
 
 extern void *Picture_AddEmpty(s32);
 extern void ListCursor_SetOrientation(void *, int);
-extern void fn_1_C7D24(void *, int);
-extern void fn_1_C7D2C(void *, int);
 extern void ListCursor_SetCount(void *, int);
 extern void ListCursor_SetColumns(void *, int);
 extern void SlideGroup_Add(void *, void *);

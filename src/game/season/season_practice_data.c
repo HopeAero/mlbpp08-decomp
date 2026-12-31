@@ -6,6 +6,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/hud/pause_stats.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -836,7 +837,6 @@ s32 *SeasonPractice_GetInfo(s32 arg0) {
 
 extern void *Growth_FindRecord(void);
 extern u8 *SeasonPracticeRecord_FindFriend(void *, s32);
-int Math_LimitTop(int a, int b);
 s32 Friendship_GetPoints(s32 arg0, s32 arg1) {
     return SeasonPracticeRecord_FindFriend(Growth_FindRecord(), arg1)[2];
 }

@@ -5,6 +5,9 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/match_task.h"
+#include "game/match/recorded_camera.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -30,10 +33,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
-#pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
     s32 b = CelebrationCast_Update(p + 0x1ab0);
@@ -42,7 +41,6 @@ static inline int Ready7537B4(u8 *p) {
 
 s32 MatchLoad_Open(s32, void *, s32);
 void Scene_RequestChange(void *, s32);
-void *MatchTask_New(void *, int, u32);
 #pragma cplusplus on
 class V77499C {
 public:
@@ -102,7 +100,6 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -135,7 +132,6 @@ void* Scene_GetManager(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
@@ -202,7 +198,6 @@ s32 ProfileRecord_GetSlot(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct PtmfHolder714A14;

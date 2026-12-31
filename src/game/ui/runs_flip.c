@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/field/play_scene.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -631,7 +632,6 @@ void *RunsFlip_IsVisible(u8 *arg0) {
     return r;
 }
 #pragma cplusplus on
-extern "C" void Math_SplitTwoDigits(u32 number, u16 *tens, u16 *ones);
 extern "C" f32 Math_SinFloat(f32 angle);
 extern "C" void Picture_SetFlipX(void *, s32);
 /* the pictures of the digits 0 to 9 */

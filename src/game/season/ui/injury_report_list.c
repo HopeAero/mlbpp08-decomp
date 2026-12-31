@@ -4,11 +4,11 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/pitch_result.h"
 
 extern void SeasonHelpArrows_Create(void *);
 extern void SeasonHelpArrows_Destroy(void *, s32);
 extern void *StretchBar_New(void *);
-extern void StretchBar_SetAxis(void *, s32);
 extern void StretchBar_LoadPictures(void *, s32, s32, s32, s32);
 extern void SeasonHelp_SetControllerButton(void *);
 void *InjuryReportList_Create(void *arg0);

@@ -1,6 +1,7 @@
 /* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/play_camera.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -365,13 +366,6 @@ extern int FileData_LoadTexture();
 extern int FileData_LoadPalette();
 extern void TextureReplace_SetSource(void *, void *);
 
-extern "C" void PlayCamera_LimitBehindHome(void);
-extern "C" void PlayCamera_StartBaserunningView(void);
-extern "C" void PlayCamera_StartHighView(void);
-extern "C" void PlayCamera_StartHomeRunMode(void);
-extern "C" void PlayCamera_StartInjuryView(void);
-extern "C" void PlayCamera_StartTelevisionView(void);
-extern "C" void PlayCamera_StartTurningView(void);
 extern "C" void Stadium_ChangeWind(void);
 extern "C" void Stadium_CreateCrowd(void);
 extern "C" void Stadium_CreateVideoBoard(void);
@@ -586,13 +580,6 @@ void *fn_1_704D10(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 typedef struct { f32 r, g, b, a; } V704F10 __attribute__((aligned(16)));
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);
 extern void Stadium_CreateVideoBoard(void);

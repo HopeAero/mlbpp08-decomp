@@ -10,6 +10,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/recorded_camera.h"
 extern int Screen_SetState(void *, s32);
 extern void MainSavePort_StartWrite();
 extern int SavePort_IsBusy();
@@ -34,10 +36,6 @@ extern "C" s32 ListCursor_GetFirstRow(void *);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -123,7 +121,6 @@ extern s32 Match_IsSeasonMode(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 

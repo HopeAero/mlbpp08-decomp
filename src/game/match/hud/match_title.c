@@ -8,6 +8,9 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/match_title.h"
+#include "game/match/hud/runner_boxes.h"
 
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
@@ -880,7 +883,6 @@ void MatchTitle_BuildName(u8 *self) {
     void fn_1_C2A38(void *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s16 arg8, s32 arg9);
     u16 fn_1_C2A30(void *arg0);
     u16 fn_1_C2A28(void *arg0);
-    void *fn_1_B9BC8(void *);
     extern s32 lbl_1_bss_79E4;
     s32 i;
     s16 a;
@@ -927,7 +929,6 @@ public:
 };
 extern "C" VC2AA8 *ModeMatch_Get(void);
 extern "C" s32 MatchTeam_GetSeasonTeam(s32);
-extern "C" void *fn_1_B9BC8(void *);
 extern "C" void fn_1_C2A38(void *, u8, u8, s32, s32, s32, s32, s32, s16, s32);
 /* Creates the number of the game of a playoff series, from 2 to 7. */
 extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
@@ -966,7 +967,6 @@ void MatchTitle_BuildDay(u8 *self) {
     extern void *FileData_LoadTexture(s32, s32);
     extern void *FileData_LoadPalette(s32, s32);
     extern void *Surf_Create(s32, void **, s32, void **, s32);
-    extern void *fn_1_B9BC8(void *);
     s16 *pos;
     u8 n;
 
@@ -990,7 +990,6 @@ void MatchTitle_BuildDay(u8 *self) {
 #pragma dont_inline on
 /* Creates the number of the day of a League, with two digits. */
 void MatchTitle_BuildLongDay(u8 *self) {
-    void *fn_1_B9BC8(void *);
     u8 League_GetHeadToHeadGameNumber(void);
     u32 n;
     s16 *pos;
@@ -1022,7 +1021,6 @@ void MatchTitle_BuildLongDay(u8 *self) {
 extern "C" Color_C1F0C *Math_SetFourFloats(Color_C1F0C *, f32, f32, f32, f32);
 extern "C" void Camera_SetMode(void *, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
-extern "C" void *TeamLogo_CreateOtherIn(void *);
 extern "C" void TeamLogo_SetKind(void *, s32);
 extern "C" s32 TeamLogo_HasBigMark(void *);
 extern "C" void TeamLogo_SetTeam(void *, s32);
@@ -1166,7 +1164,6 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
 /* Creates the name of the stadium of the title. */
 void MatchTitle_BuildStadium(u8 *self) {
     void fn_1_C3BF4(void* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
-    void *fn_1_B9BC8(void *);
     s32 fn_1_B9B98();
     extern s32 lbl_1_data_10B78[][4];
     s16 a;
@@ -1220,7 +1217,6 @@ void MatchTitle_RequestFiles(void) {
     extern s32 FileSet_New(void);
     extern void Scene_UpdateFileSet(s32, const char *, s32);
     extern int FileSet_Add(s32, const char *);
-    extern s32 MatchTitle_GetKind(void);
     if (lbl_1_bss_79E0 == 0) {
         lbl_1_bss_79E0 = FileSet_New();
         Scene_UpdateFileSet(lbl_1_bss_79E0, (const char *)commonFile_C1758, 0);
@@ -1258,7 +1254,6 @@ struct Calendar_C3DE4 {
 };
 extern "C" s32 League_IsOpeningMatch(void);
 extern "C" u8 League_GetHeadToHeadGameNumber(void);
-extern "C" s32 fn_1_C4044(void);
 /* Tells which title goes with the match: spring, playoffs, All-Star, a day of the League or a plain one. */
 extern "C" s32 MatchTitle_GetKind(void) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {

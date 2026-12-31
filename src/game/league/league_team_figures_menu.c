@@ -8,7 +8,12 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
+#include "game/match/announcer.h"
+#include "game/match/game_root.h"
+#include "game/match/game_summary.h"
+#include "game/match/hud/match_title.h"
+#include "game/match/match_result.h"
+#include "game/match/pitch_plot_result.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -199,7 +204,6 @@ class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 extern void fn_1_16070(void *, s32);
-extern int fn_1_C4044(void);
 extern void SeasonScreen_Init(void *);
 int ModeMatch_HasWinner(void *arg0);
 #pragma cplusplus on
@@ -278,7 +282,6 @@ s32 LeagueAutoPress_IsCancelled(void *);
 s32 LeagueAutoPress_Stop(void *);
 void League_StopSkip(s32);
 void LeagueAutoPress_Update(void *);
-void LoadingSign_Show(s32);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
 s32 League_IsSkipping(void);
@@ -595,7 +598,6 @@ extern "C" void *ModeMatch_Get(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void LoadingSign_Show(s32);
 extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus reset
@@ -761,7 +763,6 @@ extern s32 League_CountHeadToHeadGames(u8, u8);
 #pragma pop
 #pragma cplusplus reset
 
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on
@@ -1536,7 +1537,6 @@ void *TeamFigureStore_GetAt(void *arg0, u32 arg1) {
 }
 
 extern void *lbl_1_data_12BF98[];
-extern void GameSummary_Create(void *);
 void *LeagueMatchEnd_Create(S3A68AC *arg0) {
     GameSummary_Create(arg0);
     LeagueAutoPress_Create(&arg0->vt2, 0);
@@ -1545,7 +1545,6 @@ void *LeagueMatchEnd_Create(S3A68AC *arg0) {
     return arg0;
 }
 
-extern void GameSummary_Destroy(void *, s32);
 void *LeagueMatchEnd_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         LeagueAutoPress_Destroy((int)((u8 *)arg0 + 0x2E94), 0);
@@ -1564,9 +1563,6 @@ void *LeagueMatchEnd_New(void *arg0) {
     return p;
 }
 
-extern void GameSummary_Init(void *);
-extern void ResultScreen_SetSeasonStats(void *, u8);
-extern void GameSummary_SetHeadToHead(void *, s32, s32, s32, s32);
 extern void fn_1_3A6ADC(void *, s32);
 #pragma dont_inline on
 void LeagueMatchEnd_Init(void *arg0) {
@@ -1611,7 +1607,6 @@ void LeagueMatchEnd_Release(void) {
 }
 
 extern void GameSummary_Build(void *);
-extern void GameSummary_Update(void *);
 void LeagueMatchEnd_Build(u8 *arg0) {
     GameSummary_Build(arg0);
     LoadingSign_Show(0);
@@ -1726,7 +1721,6 @@ void LeagueMatchResult_Build(u8 *arg0) {
     }
 }
 
-void MatchResult_Update(u8 *);
 void LeagueMatchResult_Update(u8 *arg0) {
     if (LeagueAutoPress_IsOn(arg0 + 0x32F8) != 0) {
         if (LeagueAutoPress_IsCancelled(arg0 + 0x32F8) != 0) {
@@ -1888,14 +1882,6 @@ void LeagueDayResultMenu_DestroyThunk(u8 *arg0) {
 extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MatchResult_Accept(void);
-extern void MatchResult_BuildCursor(void);
-extern void MatchResult_BuildParts(void);
-extern void MatchResult_BuildTeams(void);
-extern void MatchResult_Cancel(void);
-extern void MatchResult_HideCursor(void);
-extern void MatchResult_LoadLogos(void);
-extern void MatchResult_PlaceCursor(void);
 extern void MatchResult_Refresh(void);
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -1938,16 +1924,9 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void ResultScreen_BuildParts(void);
-extern void GameSummary_LoadFiles(void);
-extern void GameSummary_StartBuild(void);
 extern void GameSummary_Refresh(void);
-extern void GameSummary_StartLeave(void);
-extern void GameSummary_OnEntered(void);
 extern void GameSummary_Accept(void);
 extern void GameSummary_Cancel(void);
-extern void GameSummary_BuildParts(void);
-extern void GameSummary_BuildTeamLogos(void);
 extern void fn_1_230DD0(void);
 extern void fn_1_34748(void);
 extern void LeagueMainMenu_RequestFiles(void);

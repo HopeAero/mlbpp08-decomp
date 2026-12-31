@@ -9,6 +9,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/recorded_camera.h"
 extern void *Match_GetCustomOptions(s32);
 extern void *Match_GetCpuCustomOptions(void);
 extern int Screen_SetState();
@@ -42,10 +45,6 @@ extern void fn_1_DA8C8(void);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -154,7 +153,6 @@ extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline reset
 
-
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline on
@@ -192,7 +190,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma inline_depth(0)
 
@@ -274,7 +271,6 @@ struct PtmfHolder714A14 {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -1088,7 +1084,6 @@ extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 extern "C" void Picture_SetPieceArea(void *, s32, s32, s32, s32, s32, s32, s32);
-extern "C" void *fn_1_B9BC8(void *);
 extern "C" void *Screen_CreateButtonIcon(s32, s32);
 extern "C" void *NumberText_Create(s32, s32, s32);
 extern "C" void NumberText_SetColor(void *, s32);

@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern s32 lbl_1_data_48150[3][2];
 extern void SuccessWindow_AddTitleBar(void *, void *);
@@ -43,8 +44,6 @@ extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -64,7 +63,6 @@ typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA6
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -364,9 +362,7 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma use_lmw_stmw reset
 
-
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
-
 
 #pragma opt_propagation off
 
@@ -379,7 +375,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern void Sound_Post(s32);
 
@@ -482,7 +477,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 #pragma opt_propagation reset
 
 extern void Sound_Post(s32);
-
 
 #pragma cplusplus on
 
@@ -769,11 +763,6 @@ namespace q1C7894 { extern "C" struct G1C7894 lbl_1_bss_BA58; }
 
 #pragma cplusplus reset
 #pragma opt_propagation reset
-
-#pragma cplusplus on
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 

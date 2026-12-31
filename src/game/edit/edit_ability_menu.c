@@ -9,6 +9,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -3966,7 +3967,6 @@ extern "C" void *EditNumberPanel_Destroy(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma fp_contract off
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern f64 Math_SinOfFrame(s32);
 extern void Node_SetColor(void *, void *);
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) Color_4FA044;

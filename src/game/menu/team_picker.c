@@ -7,6 +7,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/cpu_sub_team.h"
 #pragma cplusplus on
 class V2412A8 {
 public:
@@ -245,15 +247,6 @@ typedef struct Unk236EEntry {
 
 /* Tests of the substitution rules, and the helpers that read the two teams' lists. */
 typedef int (*ReliefCondition)(void);
-void *CpuSub_GetTeam(void);
-u8 *CpuSub_GetEntry(s32 arg0);
-void *CpuSub_GetPlayerAtPosition(int arg0);
-void *CpuSub_GetPlayer(s32 arg0);
-s32 CpuSub_FindRunnerIndex(s32 arg0);
-u32 CpuSub_GetWarmingPitcher(s32 arg0);
-void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1);
-s32 CpuSub_CountFieldersLeft(void);
-s32 CpuSub_CountPitchersLeft(void);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];
@@ -280,7 +273,6 @@ typedef struct Unk23B248Side {
 } Unk23B248Side;
 
 extern Unk2375Outer *gAtBat;
-extern u8 *CpuSub_GetEntry(s32);
 
 typedef struct Unk24356C {
     u32 unk0;
@@ -480,7 +472,6 @@ typedef struct ReliefRule {
 } ReliefRule;
 
 /* Either of the two pitchers waiting to come in has been chosen. */
-u32 CpuSub_GetWarmingPitcher(s32 arg0);
 static inline s32 hasRelieverWaiting(void) {
     u32 first = CpuSub_GetWarmingPitcher(0);
     u32 second = CpuSub_GetWarmingPitcher(1);
@@ -492,8 +483,6 @@ static inline s32 hasRelieverWaiting(void) {
 }
 
 /* Drops a waiting pitcher who is too tired. */
-void *CpuSub_GetPlayer(s32 arg0);
-void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1);
 static inline s32 dropTiredReliever(u32 slot) {
     s32 tired = 0;
     u32 id = CpuSub_GetWarmingPitcher(slot);
@@ -577,7 +566,6 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 #pragma pop
 
 extern u8 *gMatch;
-void *CpuSub_GetPlayerAtPosition(int arg0);
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
 typedef struct FielderChangeRule {
@@ -639,7 +627,6 @@ static inline s32 needsRealPitcher(void) {
 }
 
 /* CpuSub_HasPitchersLeft. */
-s32 CpuSub_CountPitchersLeft(void);
 static inline s32 hasPitchersLeft(void) {
     if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
         return 0;
@@ -921,10 +908,7 @@ static inline u32 isSubstitute(u32 position) {
 
 #pragma push
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" void *TeamLogo_CreateFor(void *, s32, s32);
 
-#pragma cplusplus reset
 #pragma pop
 
 extern void TeamLogo_SetTeam(void *, s32);

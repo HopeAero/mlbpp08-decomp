@@ -1,6 +1,17 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/pitch_flight.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/decision.h"
+#include "game/match/field/defense_formation.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -10,20 +21,11 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern void Umpire_PlaceBeforePitch(void);
-extern void Bases_PlaceRunnersBeforePitch(void);
-extern void Bases_RefreshRunners(void);
-extern void *AtBatScene_Get(void);
 extern s32 fn_1_18A72C(void);
-extern void Defense_PlaceFielders(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -64,7 +66,6 @@ extern u8 *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -96,14 +97,7 @@ extern s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
-extern void CpuSub_UpdatePitcher(void);
-extern void Bat_HideCursor();
 extern void Sound_PlayForBatter(s32);
-extern void AtBat_ResetPitcherSide(void);
-void AtBat_SetUpStartingPitcher(void);
-void *fn_1_73BEB4(void);
-extern void Decision_CheckStarterWin(void);
-void AtBatScene_HideBuntMark(u8 *);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -466,8 +460,6 @@ static const u8 batBreakRate[13] = { 0, 105, 104, 103, 102, 101, 100 };
 
 #pragma dont_inline reset
 
-extern void AtBat_ClearPlans(void);
-
 static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
     return batters[side] * (s32)sizeof(Rec71F0FC);
 }
@@ -480,12 +472,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -585,10 +574,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
-extern void AtBat_ResetCounters(void);
-extern void AtBat_ResetPitcherSide(void);
-void *fn_1_73BEB4(void);
 
 #pragma opt_propagation off
 
@@ -862,13 +847,11 @@ void fn_1_737F54(void) {
 #define P ((u8 *)gAtBat[0] + 0x30000)
 /* Gets the half inning ready before its first batter: fielders, the pitcher and his warm-up if he is new. */
 void AtBat_StartHalfInning(void) {
-    void AtBat_ResetCamera();
     void AtBat_StartWarmUp(void);
     void AtBat_LeaveForNext(void);
     void Defense_LoadCustomFormations();
     void CommentaryTask_ClearBigMoment();
     s32 CommentaryTask_Get();
-    void AtBatScene_HideCall();
     s32 f;
     u32 m;
     P[0x75d0] = 0;
@@ -912,7 +895,6 @@ void AtBat_StartHalfInning(void) {
 /* Lets the machine change its pitcher and sets up the first batter of the half inning. */
 void AtBat_StartInningBatter(void) {
     extern s32 Match_HasInnings(void);
-    extern void CpuSub_UpdatePitcher(void);
     extern void CpuSub_SetStep(s32);
     extern void AtBat_ResetForBatter(void);
     extern void AtBat_LeaveForNext(void);

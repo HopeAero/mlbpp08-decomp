@@ -6,6 +6,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/count_panel.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -656,7 +657,6 @@ extern "C" int Roster_IsNumberFree(void *arg0, u16 arg1) {
 }
 
 extern "C" u16 PlayerTable_GetUniformNumber(u16);
-extern "C" s32 Team_CountRetiredNumbers(s32);
 extern "C" void Team_GetRetiredNumbers(s32, u32 *);
 extern "C" void Roster_CollectUsedNumbers(void *arg0, void *arg1) {
     s32 team = (s32)arg0;

@@ -5,6 +5,12 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/lineup_sort.h"
+#include "game/match/match_setup.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/match/state/league_match_state.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -128,15 +134,12 @@ extern void Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
-extern u32 QuickPlay_GetAskedScreen(u8 *);
 extern void QuickPlayScreen_ReleaseFiles(void *);
-extern void MatchSub_SaveBackup(void);
 extern void Scene_RequestChange(void *, u32);
 extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_AskReset(void *);
 extern void CommentaryTask_StartConditions(void *);
 extern void MatchState_ResetForReturn(void *);
-extern void Match_RequestHudFiles();
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
@@ -553,9 +556,7 @@ void *LeagueMatchState_Create(s32 arg0) {
 extern u8 lbl_1_bss_1EC3C;
 void MatchState_Destroy(void *, s32);
 void Match_CopyTeamsToLineups(void);
-void MatchCrew_Generate(s32);
 s32 fn_1_CD270(void);
-void MatchState_SetPlayedWhole(u8);
 void LeagueMatchState_SetStep(void *, s32);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
@@ -1434,9 +1435,6 @@ void LeagueMatchState_WaitQuickPlayLoad(u8 *arg0) {
     }
 }
 
-extern s32 QuickPlay_IsScreenOver(void *);
-extern s32 QuickPlay_WantsField(void *);
-extern s32 QuickPlay_WantsScreen(u8 *);
 void fn_1_3013CC(void) {
 }
 
@@ -1517,8 +1515,6 @@ u32 QuickPlay_GetAskedScreen(u8 *arg0) {
 }
 
 extern s32 Scene_IsMatchBack();
-extern void Match_RefreshFielders(void);
-extern void LineupChange_Resolve(void *);
 extern void LeagueMatchState_SetStep(void *, s32);
 /* Back from that screen applies the changes and opens quick play again (League). */
 void LeagueMatchState_WaitScreen(void *arg0) {

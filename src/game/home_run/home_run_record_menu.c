@@ -9,6 +9,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/game_root.h"
+#include "game/match/result_scene.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -288,7 +291,6 @@ Player_3335B4 *HomeRunMode_GetPointsRow(s32);
 Player_3335B4 *HomeRunMode_GetClubRow(s32);
 Player_3335B4 *HomeRunMode_GetClubPointsRow(s32);
 u8 *HomeRunMode_GetPlayerData(void);
-s32 HomeRunMode_GetTeamPicture(s32);
 void Pane_SetRect(void *, void *);
 void *Screen_GetLayer(void *, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -300,7 +302,6 @@ void *PlayerPlate_New(void *, s32);
 void PlayerPlate_SetBack(void *, s32);
 void PlayerPlate_SetName(void *, u16 *);
 void PlayerPlate_SetForm(void *, s32);
-void *TeamCell_Create(void *, s32, s32);
 s32 HomeRunRecordMenu_MoveCursor(u8 *);
 s32 HomeRunRecordMenu_ReadButtons(Scene_3335B4 *);
 void HomeRunRecordMenu_ScrollRows(Scene_3335B4 *);
@@ -1767,7 +1768,6 @@ extern "C" void HomeRunRecordMenu_BuildParts(Scene_3335B4 *self) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Screen_MoveNode(void *, void *, s32);
 /* Puts the mark on the row of the player's own entry. */
 extern "C" void HomeRunRecordMenu_MarkOwnRow(Scene_3335B4 *self, u8 row) {
     for (u8 i = 0; i < 2; i++) {

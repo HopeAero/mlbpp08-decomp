@@ -8,6 +8,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/recorded_camera.h"
 #pragma cplusplus on
 struct V716F34 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
 #pragma cplusplus reset
@@ -24,10 +28,6 @@ struct VDelObj75CB {
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -63,7 +63,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 
@@ -95,8 +94,6 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 void* Scene_GetManager(void);
 extern s32 Scene_AreFilesLoaded(void*);
 void Scene_SetFiles(void *, void *, s32);
-extern void StepState_Create(void *);
-extern void StepState_Set(void *, s32);
 
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
@@ -185,8 +182,6 @@ void *ScreenBase_Create(void *);
 void Scene_Init(void *);
 void Camera_Create(void *);
 void Node3D_Init(void *);
-void StepState_Create(void *);
-void StepState_Set(void *, s32);
 void Quad_Create(void *);
 void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
@@ -597,7 +592,6 @@ void Node3D_SetY(void *, f32);
 void PictureModel_UseSecondBlend(void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Quad_SetRect(void *, void *);
-void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void Quad_SetCornerColor(void *, s32, void *);
 Node_7150A0 *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);

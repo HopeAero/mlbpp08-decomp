@@ -4,6 +4,12 @@
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "game/match/field_scene.h"
+#include "game/match/game_root.h"
+#include "game/match/match_load.h"
+#include "game/match/match_queries.h"
+#include "game/match/side_change_scene.h"
+#include "game/match/walked_in_run_scene.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -19,7 +25,6 @@ struct VDel316608 { virtual ~VDel316608(); };
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 MatchLoad_Get();
 #pragma cplusplus on
 struct VObj2F4F00 {
     virtual void v08();
@@ -35,7 +40,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern f32 Fade_GetOpacity(void);
 extern double atan2(double, double);
-extern void FieldScene_RequestFiles(void *);
 #pragma cplusplus on
 struct Pm31F530 { };
 class Cam3232C4;
@@ -125,7 +129,6 @@ s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-void *Input_GetPad(s32);
 #pragma cplusplus on
 struct VObj322D68 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -924,7 +927,6 @@ static inline u32 IsUsed314B64(const Slot314B64 *slot) {
 #pragma pop
 
 #pragma function_align 4
-void Lineup_AddAppearance(u8, u8, u8);
 #define H314F98 ((u8 *)gGameState)
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -1137,7 +1139,6 @@ static inline f32 Value315A04(Self315A04 *self, Entry315A04 *entry, s32 channel,
 #pragma fp_contract on
 #pragma function_align reset
 
-extern void FieldScene_Release(void *);
 
 extern void *FileList_New();
 extern void ModelSet_Create(void *);
@@ -1254,7 +1255,6 @@ extern "C" void FieldScene_Release(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 MatchLoad_GetLayer(s32, s32);
 extern "C" void *Scene_Init(void *);
-extern "C" void *GameRoot_GetScreenLayer(void);
 extern "C" s32 FieldScene_CreateNodes(u8 *arg0, s32 arg1) {
     void *p;
     s32 i;
@@ -1445,7 +1445,6 @@ void FieldScene_Build(u8 *arg0) {
 
 void FieldScene_Update(u8 *arg0) {
     extern s8 *gGameState;
-    void *Input_GetPad(s32);
     if (*(s32 *)(arg0 + 0x38) == 5) {
         if (arg0[0x1A08] != 0) {
             *(s32 *)(arg0 + 0x38) = 6;
@@ -1471,7 +1470,6 @@ extern "C" void FieldScene_UpdateLeave(VObj322D68 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void FieldScene_Destroy(void);
 void *lbl_1_data_1254D0[16] = {
     0, 0, (void *)FieldScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
     (void *)FieldScene_Release, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights, (void *)FieldScene_Build,

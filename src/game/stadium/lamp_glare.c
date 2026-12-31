@@ -4,6 +4,8 @@
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
+#include "game/match/camera_planes.h"
+#include "game/match/play_camera.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -49,7 +51,6 @@ extern void Memory_Delete(void *);
 extern void ModelNode_Destroy(void *, s32);
 void PieceMesh_Destroy(void *, s32);
 void Task_Destroy(void *, s32);
-extern void fn_1_755788(void *, s32);
 #pragma cplusplus on
 struct Glare_700A5C;
 extern "C" Glare_700A5C *LampGlare_Create(Glare_700A5C *, s32, s32, s32, s32);
@@ -358,7 +359,6 @@ struct Glare_700A5C {
 };
 extern "C" {
 void Task_Init(void *);
-void *fn_1_7556B4(void *);
 void *FileData_GetAddress(s32, s32);
 extern void *lbl_1_data_165CF8[];
 void PieceMesh_Init(void *);
@@ -554,7 +554,6 @@ void Camera_GetProjection(void *, f32 *);
 void Camera_GetViewport(void *, f32 *);
 void fn_1_7557C8(void *, u8);
 s32 fn_1_755CA0(void *, const Vec_700A5C *, f32);
-s32 PlayCamera_IsHighView(void *);
 void *Ballpark_GetStadium(void);
 f32 *Camera_GetEye(void *);
 void *Plane_MakeFromPoints(void *, const Vec_700A5C *, const Vec_700A5C *, const Vec_700A5C *);

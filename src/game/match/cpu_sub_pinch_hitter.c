@@ -1,6 +1,10 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/cpu_sub_fielders.h"
+#include "game/match/cpu_sub_pinch_hitter.h"
+#include "game/match/cpu_sub_team.h"
 
 extern u32 Traits_HasPinchHitterRole(u32 *);
 extern u32 Traits_HasToughOut(void *);
@@ -20,13 +24,9 @@ extern u32 Bases_GetMask(void);
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern s32 CpuSub_HasRelieversLeft(void);
 extern s32 CpuSub_HasStrongerTeammate(void);
 extern u32 CpuSub_GetBestReserveContact(void);
 extern u32 CpuSub_GetBestReservePower(void);
-extern s32 CpuSub_HasBackupForPosition(u32, u32);
-extern u8 *CpuSub_GetBatterEntry(void);
-s32 CpuSub_HasPitchersLeft(void);
 extern u8 *gMatch;
 extern void *lbl_1_bss_E970[12];
 
@@ -176,25 +176,7 @@ typedef struct Unk236EEntry {
 /* Tests of the substitution rules, and the helpers that read the two teams' lists. */
 typedef int (*ReliefCondition)(void);
 typedef s32 (*SubstituteCondition)(void);
-void *CpuSub_GetTeam(void);
-u8 *CpuSub_GetEntry(s32 arg0);
-void *CpuSub_GetPlayerAtPosition(int arg0);
-void *CpuSub_GetPlayer(s32 arg0);
 void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0);
-s32 CpuSub_FindBatterIndex(void);
-void *CpuSub_GetBatter(void);
-u32 CpuSub_GetWarmingPitcher(s32 arg0);
-void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1);
-void CpuSub_ReplacePlayer(s32 arg0, s32 arg1, s32 arg2);
-void *CpuSub_GetOpponentAtPosition(u32 arg0);
-s32 CpuSub_CountFieldersLeft(void);
-s32 CpuSub_CountPitchersLeft(void);
-u32 CpuSub_GetStarterCount(void);
-u32 CpuSub_GetStarterStart(void);
-u32 CpuSub_GetBenchCount(void);
-u32 CpuSub_GetBenchStart(void);
-s32 CpuSub_GetReserveCount(void);
-u32 CpuSub_GetReserveStart(void);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];
@@ -221,8 +203,6 @@ typedef struct Unk23B248Side {
 } Unk23B248Side;
 
 extern Unk2375Outer *gAtBat;
-extern u8 *CpuSub_GetEntry(s32);
-extern void CpuSub_ConsiderPinchHitter(void);
 
 #pragma auto_inline off
 
@@ -377,7 +357,6 @@ typedef struct ReliefRule {
 } ReliefRule;
 
 /* Either of the two pitchers waiting to come in has been chosen. */
-u32 CpuSub_GetWarmingPitcher(s32 arg0);
 static inline s32 hasRelieverWaiting(void) {
     u32 first = CpuSub_GetWarmingPitcher(0);
     u32 second = CpuSub_GetWarmingPitcher(1);
@@ -389,8 +368,6 @@ static inline s32 hasRelieverWaiting(void) {
 }
 
 /* Drops a waiting pitcher who is too tired. */
-void *CpuSub_GetPlayer(s32 arg0);
-void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1);
 static inline s32 dropTiredReliever(u32 slot) {
     s32 tired = 0;
     u32 id = CpuSub_GetWarmingPitcher(slot);
@@ -474,8 +451,6 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 #pragma pop
 
 extern u8 *gMatch;
-void *CpuSub_GetPlayerAtPosition(int arg0);
-extern s32 CpuSub_WillBatAgain(s32);
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
 typedef struct FielderChangeRule {
@@ -565,7 +540,6 @@ static inline s32 needsRealPitcher(void) {
 }
 
 /* CpuSub_HasPitchersLeft. */
-s32 CpuSub_CountPitchersLeft(void);
 static inline s32 hasPitchersLeft(void) {
     if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
         return 0;

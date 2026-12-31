@@ -9,6 +9,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
 void *memset(void *, int, u32);
 extern u8 Player_GetPositionGroups(void *);
 
@@ -233,8 +234,6 @@ extern void ListCursor_SetOrientation(void *, s32);
 extern void fn_1_8216C(void *, s32);
 extern void ListCursor_SetVerticalMode(void *, s32);
 extern void ListCursor_SetHorizontalMode(void *, s32);
-extern void fn_1_C7D24(void *, s32);
-extern void fn_1_C7D2C(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
 typedef struct { s32 a, b; } Pair2CD444;
 typedef struct {

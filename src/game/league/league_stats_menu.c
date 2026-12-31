@@ -7,6 +7,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/hud/match_title.h"
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -61,7 +62,6 @@ extern void fn_1_14348(void *);
 #pragma cplusplus on
 class Obj3A2758 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern int fn_1_C4044(void);
 extern void SeasonScreen_Init(void *);
 extern void *gStandingsCalc[];
 #pragma cplusplus on

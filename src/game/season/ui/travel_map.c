@@ -7,6 +7,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/hud/runner_boxes.h"
 
 typedef struct {
     void *pad[2];
@@ -229,8 +231,6 @@ extern void Screen_SetQuadAlpha(void *, f32);
 extern void Node3D_SetY(void *, f32);
 extern void TexQuad_SetIgnoreParent(void *, s32);
 extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_C7D24(void *, s32);
-extern void fn_1_C7D2C(void *, s32);
 extern void ListCursor_SetScrollByLine(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
@@ -243,7 +243,6 @@ void Surf_SetQuadTexture(void *, int, u8);
 extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadCount(void *, s32);
-extern void *fn_1_B9BC8(void *);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern void ScrollBar_SetPos(void *, f32, f32);
 extern void *CursorFrame_New(void *, s32);

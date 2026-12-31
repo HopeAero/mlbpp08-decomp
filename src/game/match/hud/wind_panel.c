@@ -4,14 +4,13 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/wind_panel.h"
 
 #pragma cplusplus on
 struct VObjC9C88 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma cplusplus reset
 
-void *WindPanel_Create(u8 *arg0, s32 arg1);
 extern void Screen_AttachNode(void *, s32);
-extern void WindPanel_Build(void *);
 extern s32 lbl_1_data_13F00[];
 extern void AnimatedSprite_SetData(s32, s32, s32, s32, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
@@ -64,7 +63,6 @@ extern s32 PictureGroup_New(s32);
 extern void PictureGroup_SetParent(s32, void *);
 extern void PictureGroup_SetRoot(s32, s32);
 #pragma scheduling reset
-extern void WindPanel_Build(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 

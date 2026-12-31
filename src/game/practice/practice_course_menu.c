@@ -5,6 +5,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/state/exhibition_match_state.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -287,7 +289,6 @@ extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" s32 Match_GetTeam(s32);
-extern "C" void *TeamCell_Create(void *, s32, s32);
 extern "C" s32 Team_IsArrange(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 static u8 order298F54[2][6] = {
@@ -412,7 +413,6 @@ public:
 };
 extern "C" void Player_Copy(void *, s32);
 extern "C" void *ZoneGrid_New(void *, void *, s32, f32, f32);
-extern "C" void *Lineup_FindPlayerByPosition(s32, s32);
 extern "C" void MenuScreen_BuildBackground(void);
 extern "C" void MenuScreen_BuildParts(void);
 extern "C" void MenuScreen_CompilePictures(void);

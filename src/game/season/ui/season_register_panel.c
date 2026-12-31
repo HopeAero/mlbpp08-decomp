@@ -7,6 +7,7 @@
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/match/cpu_sub.h"
 /* kinds of the two marks and ids of the points of the page */
 const s32 cursorKinds6C10D4[2] = {2, 3};
 s32 frameIds6C10D4[2] = {0x400000D4, 0x400000D8};
@@ -538,7 +539,6 @@ void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 void *PositionBoard_CreateIn(void *);
 void *SeasonTeamCell_New(void *, s32, s32);
 void SeasonTeamCell_PlaceAt(void *, void *);
-void *TeamLogo_CreateIn(void *);
 void Vec_Add(void *, void *, void *);
 void TeamLogo_SetKind(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);

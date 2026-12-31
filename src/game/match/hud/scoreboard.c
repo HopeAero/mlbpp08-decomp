@@ -4,7 +4,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-void fn_1_A4334(void *arg0, s16 arg1);
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/injury_banner.h"
+#include "game/match/hud/scoreboard.h"
 void fn_1_A433C(u8 *arg0, u16 arg1);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -454,15 +456,12 @@ extern void NumberText_SetColor(void *, s32);
 /* Steps of this scene; the first call fills in their member pointers. */
 void ModeLoader_FreeModule(u8 *arg0);
 
-extern void *Scoreboard_Create(void *, void *, void *, void *);
-extern void Scoreboard_Build(void *);
 #pragma cplusplus on
 class VDelAE368 {
 public:
     virtual ~VDelAE368();
 };
 extern "C" void *lbl_1_data_D930[];
-extern "C" void Scoreboard_FreeWindPanel(u8 *arg0);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
@@ -1036,8 +1035,6 @@ extern "C" void Scoreboard_SetVisible(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void *TeamLogo_CreateOtherIn(void *);
-void *TeamLogo_CreateOtherFor(void *, s32, s32);
 void TeamLogo_SetKind(void *, s32);
 void TeamLogo_SetTeam(void *, s32);
 void TeamLogo_ShowArrangeTeam(void *, s32);

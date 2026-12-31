@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 extern void SuccessEndMenu_ShowName(void *);
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
@@ -687,7 +688,6 @@ extern "C" u32 SuccessEndMenu_Slide(void *p_, int mode) {
 
 #pragma cplusplus on
 extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
-extern "C" void *TeamLogo_CreateFor(void *, s32, s32);
 extern "C" void SuccessEndMenu_AddPicture(u8 *, s32, s32, s32, s32);
 extern "C" void SuccessEndMenu_ReplacePicture(u8 *, s32, s32, s32, s32);
 extern "C" void SuccessEndMenu_ShowHelp(u8 *);

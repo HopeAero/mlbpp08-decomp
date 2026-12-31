@@ -8,6 +8,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/edge_marks.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
@@ -497,7 +498,6 @@ extern "C" void Screen_SetQuadAlpha(u8 *, f32);
 extern "C" s32 Team_IsMii(s32);
 extern "C" s32 Team_IsSuccess(s32);
 extern "C" s32 Team_IsMlb(s32);
-extern "C" s32 fn_1_9CE74(void *);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on

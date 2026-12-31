@@ -3,9 +3,9 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/state/match_state.h"
 #pragma dont_reuse_strings on
-void MatchState_RequestBallpark(void);
-s32 MatchState_GetPhase(void *arg0);
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -120,10 +120,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 void Uniform_BuildForMatch(void);
-void MatchState_SetBallparkTime(void);
-void MatchState_SetPhase(void *, s32);
-extern void MatchState_ChooseAfterMatch(void *);
-extern void Match_RequestHudFiles();
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -259,7 +255,6 @@ static inline s32 Digits2E15DC(s32 x) {
 
 #pragma opt_propagation reset
 
-void* MatchState_GetCutIns(void);
 
 #pragma use_lmw_stmw on
 
@@ -350,9 +345,7 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma dont_inline reset
 
-void MatchState_Update(void *);
 
-void MatchState_Release(void *);
 
 #pragma use_lmw_stmw on
 
@@ -370,7 +363,6 @@ s32 Scene_AreFilesLoaded(void);
 
 #pragma dont_inline reset
 
-void MatchState_SetFileLists(void *, const void *, const void *);
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -449,7 +441,6 @@ void *DemoMatchState_Create(s32 arg0) {
 /* Takes apart the demo match. */
 void *DemoMatchState_Destroy(u8 *arg0, s32 arg1) {
     extern int DemoMatchState_DestroySteps(int, int);
-    extern void MatchState_Destroy(void *, s32);
     if (arg0 != 0) {
         DemoMatchState_DestroySteps((int)(arg0 + 0x3AA8), -1);
         MatchState_Destroy(arg0, 0);
@@ -465,8 +456,6 @@ void DemoMatchState_Update(void *arg0) {
     MatchState_Update(arg0);
 }
 
-void MatchState_ReleaseStadium(void *);
-void MatchState_ReleaseCommentary(void *);
 #pragma dont_inline on
 /* Lets go of everything the demo match used. */
 void DemoMatchState_Release(void *arg0) {
@@ -558,9 +547,6 @@ void DemoMatchState_RunField(void *self) {
 #pragma use_lmw_stmw reset
 /* Creates the ballpark, the models and the comments of the demo match. */
 void DemoMatchState_CreateField(u8 *arg0) {
-    void MatchState_CreateStadium(void *);
-    void MatchState_CreateCommentary(void *);
-    void MatchState_ResetForStart(void *);
     void DemoMatchState_NextStep(void *);
     MatchState_CreateStadium(arg0);
     MatchState_CreateCommentary(arg0);
@@ -738,7 +724,6 @@ void DemoMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 DemoMatchState_IsInnerOver(void *arg0, s32 arg1);
 void DemoMatchState_NextStep(void *arg0);
 
-extern void fn_1_2F0CA4(void);
 s32 lbl_1_data_121434[1] = { 0 };
 s32 lbl_1_data_121438[1] = { 0 };
 s32 lbl_1_data_12143C[1] = { 0 };
@@ -893,7 +878,6 @@ void DemoMatchState_StartIntro(u8 *arg0)
 /* Waits until the opening scene ends (demo). */
 void DemoMatchState_WaitIntro(u8 *arg0) {
     int MatchState_IsIntroOver();
-    s32 MatchState_GetPhase(void *);
     void DemoMatchState_SetLevelStep(s32 *, s32, s32);
     void DemoMatchState_NextStep(void *);
     if (MatchState_IsIntroOver(arg0) != 0) {
@@ -1005,7 +989,6 @@ void DemoMatchState_RunPlay(u8 *arg0) {
 
 void DemoMatchState_SetStep(s32 *p, s32 val);
 void DemoMatchState_SetLevelStep(s32 *, s32, s32);
-void MatchState_EnterPause(void *, s32);
 void fn_1_2FBBF0(u8 *arg0) {
     DemoMatchState_NextStep(arg0 + 0x3AA8);
 }

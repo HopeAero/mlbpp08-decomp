@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/score_card.h"
 extern void ScoreCard_SetOldScore(void *, u16, u16);
 extern void ScoreCard_SetNewScore(void *, u16, u16);
 extern void Node3D_SetUniformScale(void *, f32);
@@ -65,7 +66,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gMatch;
-extern void *ScoreCard_Create(void *);
 extern void *gScoreCard[2];
 extern void __destroy_arr(void *, void *, s32, s32);
 
@@ -114,7 +114,6 @@ extern "C" void *FileData_LoadPalette(s32, u32);
 
 #pragma cplusplus reset
 
-extern void ScoreCard_FreeParts(void *);
 extern void FileLoader_Release(void *, s32);
 
 #pragma cplusplus on

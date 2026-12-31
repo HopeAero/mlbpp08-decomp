@@ -8,6 +8,7 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 extern void *lbl_1_data_146918[];
 extern void *PlayerTable_GetById(u16);
 extern s32 PageArrows_GetIndex(void *);
@@ -954,7 +955,6 @@ extern "C" void SeasonUniformNumberMenu_HandleRosterInput(u8 *self)
 #pragma fp_contract off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V54CFF8;
 extern "C" void SeasonUniformNumberMenu_ChangeSelectedDigit(u8 *, s32);
-extern "C" void *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 extern "C" f64 Math_SinOfFrame(s32);
 extern "C" void Node_SetColor(void *, void *);
 extern "C" void SeasonUniformNumberMenu_RefreshResetButton(u8 *arg0);

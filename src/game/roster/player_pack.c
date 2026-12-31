@@ -7,6 +7,10 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/match/state/exhibition_match_state.h"
 /* Packs this screen loads (0 ends the list). */
 
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -125,12 +129,8 @@ typedef struct Bits74l { u8 pad[0x74]; u32 pad0 : 18; s32 a : 2; u32 rest : 12; 
 typedef struct Bits7Cf { u8 pad[0x7C]; u32 pad0 : 2; s32 a : 2; u32 rest : 28; } Bits7Cf;
 typedef struct Bits7Cg { u8 pad[0x7C]; u32 pad0 : 4; s32 a : 2; u32 rest : 26; } Bits7Cg;
 extern u8 fn_1_2B8F7C(void *);
-extern u8 Lineup_GetFirstReliever(u8);
 typedef struct W7Cs6 { u8 pad[0x7c]; u32 pad0 : 6; s32 a : 2; u32 rest : 24; } W7Cs6;
 typedef struct W80s7 { u8 pad[0x80]; u32 pad0 : 7; s32 a : 2; u32 rest : 23; } W80s7;
-extern void *AtBatScene_Get(void);
-extern void AtBatScene_ShowCall(void *, s32);
-extern void MatchSub_SaveBackup(void);
 extern void CommentaryTask_NoteMenBeforeChange(void *);
 typedef struct W78 { u8 pad[0x78]; s32 pad0 : 2; s32 a : 2; s32 rest : 28; } W78;
 typedef struct W74c { u8 pad[0x74]; u32 pad0 : 28; u32 a : 1; u32 rest : 3; } W74c;
@@ -3549,13 +3549,9 @@ void fn_1_2B8734(void) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #define G6 (*(u16 *)(gGameState + 6))
-int CpuSub_UpdatePinchHitter();
 #pragma ppc_iro_level 0
 static inline void h2B87F4(u16 g, s32 a) { if (g == 0 && a) { } else switch (g) { case 0: break; } }
 s32 fn_1_2B87F4(void) {
-    void CpuSub_UpdatePinchRunner(void);
-    void CpuSub_UpdateFielders(void);
-    void CpuSub_UpdatePitcher(void);
     void CpuSub_SetStep(s32);
     u8 m = gMatch[0x89];
     s32 a = !!(s8)gGameState[0x2d];
@@ -3655,11 +3651,7 @@ void CpuSub_ApplyChanges(void) {
     extern void MatchSub_SaveTeamEntries(void *);
     extern void MatchSub_ApplyPitchingChange(u8, u8);
     extern void MatchSub_ApplyPinchHitter(u8);
-    extern void MatchSub_MarkPinchHitter(void);
     extern void MatchSub_ApplyPinchRunner(u8, u8);
-    extern void MatchSub_MarkPinchRunners(void);
-    extern void MatchSub_ApplyFieldingSub(u8, u8);
-    extern void MatchSub_SwapFieldingPositions(u8, u8);
     extern void CpuSub_SetStep(s32);
     extern void MatchLoad_GetCrew(void);
     extern void MatchCrew_RefillBench(void);
@@ -3706,8 +3698,6 @@ void CpuSub_ApplyChanges(void) {
 
 extern s32 MatchSub_CheckPitcherEligible(void);
 extern s32 MatchSub_CheckFieldersEligible(void);
-extern void CpuSub_UpdatePitcher(void);
-extern void CpuSub_UpdateFielders(void);
 s32 CpuSub_ReviewDefence(void) {
     gMatch[0x4E] = 0;
     gMatch[0x89] = 0;
@@ -3737,7 +3727,6 @@ s32 CpuSub_ReviewDefence(void) {
 }
 
 extern s32 MatchSub_CheckRunnersEligible(void);
-extern void CpuSub_UpdatePinchRunner(void);
 s32 CpuSub_ReviewRunners(void) {
     gMatch[0x4E] = 0;
     gMatch[0x89] = 0;
@@ -3823,9 +3812,7 @@ u8 fn_1_2B8F7C(void *arg0) {
 #pragma dont_inline reset
 
 extern u8 fn_1_2B8F7C(void *);
-extern u8 Lineup_GetRelieverCount(u8);
 extern u8 Lineup_GetFirstSubstitute(u8);
-extern u8 Lineup_GetSubstituteCount(u8);
 u16 fn_1_2B8F9C(int arg0) {
     void *p;
     if (arg0 == 0) {

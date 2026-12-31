@@ -10,6 +10,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 
 #pragma cplusplus on
 struct VObj5A2C0 {
@@ -970,7 +971,6 @@ s32 Input_IsWiiRemote(s32);
 void fn_1_244AE8(void *, s32);
 void fn_1_E5030(void *, s32, s32);
 void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
-void *TeamCell_Create(void *, s32, s32);
 void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void fn_1_3EAEC(void *, s32);
 void TeamGrid_SetPos(void *, f32, f32);

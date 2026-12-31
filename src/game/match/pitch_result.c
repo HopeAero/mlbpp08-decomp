@@ -7,6 +7,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/announcer.h"
+#include "game/match/batting_box_score.h"
+#include "game/match/pitch_plot_result.h"
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 void fn_1_14348(void *);
@@ -111,13 +114,11 @@ public:
 #pragma cplusplus reset
 void *TableCellList_GetEntry(void *);
 void TableCellList_MoveNext(void *, void *, int);
-void *NumberPaneList_Destroy(void *, s32);
 void *TableCellList_Destroy(void *, s32);
 #pragma cplusplus on
 struct V1A47AC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
 void Picture_Destroy(void *, s32);
-void StretchBar_Layout(void *);
 
 extern void *TableCellList_DestroyLink(void*, int);
 extern void TableCellList_FreeLink(void*);
@@ -339,7 +340,6 @@ void *TableRow_New(void *arg0) {
 
 void *PitchResultColumn_Create(void *);
 void Picture_Create(void *);
-void NumberPaneList_Create(void *);
 extern void *lbl_1_data_3FAD4[];
 void *TableRow_Create(void *arg0) {
     Pane_Create(arg0);
@@ -521,11 +521,8 @@ void TableRow_AttachPicture(void *arg0) {
     Pane_SetRoot(&self[0xE0], 0);
 }
 
-void *StretchBar_New(void *);
 void StretchBar_SetAxis(void *, s32);
 s32 TableRow_GetCellPicture(s32, s32, s32);
-void StretchBar_LoadPictures(void *, s32, s32, s32, s32);
-void StretchBar_SetWidth(void *, f32);
 s32 StretchBar_GetSurface(s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -673,7 +670,6 @@ void *TableCellList_DestroyLink(void *arg0, int arg1) {
 }
 
 extern void *lbl_1_data_3FC18[];
-extern void ResultScreen_Create(void *);
 extern void CursorList_Create(void *);
 extern void NodeGroup_Create(void *);
 extern void ListCursor_Create(void *);
@@ -746,7 +742,6 @@ void *PitchResult_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void ResultScreen_Init(void *);
 void *ResultScreen_GetFlags(void *);
 void ResultScreenFlags_SetTeamCell(u8 *, u8);
 void PitchResult_Init(void *arg0) {
@@ -759,7 +754,6 @@ void ResultScreenFlags_SetTeamCell(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 void *ResultScreen_GetFlags(void *arg0) { return (u8 *)arg0 + 0x2B35; }
 
 #pragma cplusplus on
-extern "C" void ResultScreen_Release(void *);
 extern "C" void PitchResult_Release(void *arg0) {
     u8 *p;
     s32 i;
@@ -1587,7 +1581,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void ResultScreen_BuildParts(void);
 extern void fn_1_230268(void);
 extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);

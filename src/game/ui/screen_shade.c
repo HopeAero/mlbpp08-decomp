@@ -4,6 +4,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/inning_board.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -168,7 +169,6 @@ void ScreenShade_Update(void *arg0) {
     Pane_Draw(p);
 }
 
-extern void ScreenShade_Destroy(void);
 extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);

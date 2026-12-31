@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/hud/milestone_panel.h"
 #pragma pack(push, 2)
 #pragma pack(pop)
 #pragma pack(push, 2)
@@ -445,7 +446,6 @@ s32 LeagueBests_GetValue(s32 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 s32 Player_GetSeasonOps(void) {
-    void *Player_GetSeasonStatsById(void);
     s32 SeasonStats_CalcOps(void *);
     return SeasonStats_CalcOps((char *)Player_GetSeasonStatsById() + 0x40);
 }
@@ -461,7 +461,6 @@ extern s32 fn_1_BE5D4(void *);
 extern s32 SeasonStats_GetSacrificeFlies(void *);
 extern s32 SeasonStats_GetAtBats(void *);
 extern void *Stats_CalcRate(s32, s32);
-extern void* Player_GetSeasonStatsById(void);
 s32 SeasonStats_CalcOps(void *arg0) {
     extern s32 SeasonStats_CalcSlugging(void *);
     s32 temp = SeasonStats_CalcSlugging(arg0);

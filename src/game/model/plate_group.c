@@ -2,6 +2,8 @@
    what each one does every frame, their hands and the catcher's glove. The constants follow the order of this file. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/state/exhibition_match_state.h"
 
 extern s32 PitcherAnim_Start(void *, s32);
 extern void PitcherAnim_Update(void *);
@@ -16,7 +18,6 @@ extern void Anim_SetMoverMirrored(void *, s32);
 extern void Look_DressForMatch(void *, void *, void *);
 extern s32 Look_GetGloveModel(void *);
 extern void Model_SetGloveColor(void *, s32);
-extern void *fn_1_B9BD0(void *);
 extern void Anim_SetHeadTurn(void *, void *);
 static inline void wrap19(f32 *p, f32 *c) {
     if (*p > c[3]) {
@@ -65,7 +66,6 @@ f32 PlateGroup_GetSwingHeight(void *arg0);
 f32 PlateGroup_GetSwingSpeed(void *arg0);
 f32 PlateGroup_GetSwingDelay(void *arg0);
 void PlateGroup_StartCatch(u8 *);
-s32 Trait_HasPokerFace(void);
 s8 Player_HasShortTemperTrait(void *);
 void PlateGroup_StartPitcherStepOff(u8 *);
 void PlateGroup_StartCatcherThrow(u8 *, s32);
@@ -261,7 +261,6 @@ void Anim_SetMoverMirrored(void *, s32);
 s32 Look_GetBatModel(void *);
 void PlateBatterModel_SetBatType(void *, s32);
 void BatModel_MakeWhole(void *);
-void *fn_1_B9BD0(void *);
 void Anim_SetHeadTurn(void *, void *);
 }
 #define GAME_17B4DC(at) (*(u8 **)(gMatch + (at)))
@@ -372,7 +371,6 @@ extern void Anim_SetMoverMirrored(void *, s32);
 extern void Look_DressForMatch(void *, void *, void *);
 extern s32 Look_GetGloveModel(void *);
 extern void Model_SetGloveColor(void *, s32);
-extern void *fn_1_B9BD0(void *);
 extern void Anim_SetHeadTurn(void *, void *);
 extern void Model_SetAccessory1(void *, s32);
 extern void Model_SetAccessory2(void *, s32);
@@ -589,7 +587,6 @@ extern void PitcherAnim_SetDeliveryRate(void *, f32);
 extern s32 PlateGroup_GetReleaseStage(u8 *arg0);
 extern void PlateGroup_StartDelivery(u8 *arg0);
 extern s32 Rand_RangeFromMatch(s32);
-extern s32 Trait_IsPitchHidden(void);
 /* One frame of the pitcher: waits between signs, follows the pitch and goes back to waiting when each move ends. */
 s32 fn_1_1801B8(void);
 /* Moves the pitcher for one frame: waits, takes the sign and throws. */
@@ -2204,7 +2201,6 @@ extern void Pitcher_CalcPressure(void *);
 #pragma dont_inline on
 /* Puts the pitcher in his waiting pose: calm, under one of three levels of pressure or tired. */
 void PlateGroup_StartPitcherWait(u8 *arg0) {
-    s32 Trait_HasPokerFace(void);
     void PlateGroup_StartPitcherTired(u8 *);
     Pitcher_CalcPressure(arg0);
     if (*(u8 *)(*(u8 **)(gMatch + 0x19FAC) + 0x19) == 0 || Trait_HasPokerFace() != 0) {
@@ -2319,7 +2315,6 @@ void PlateGroup_StartPickoffToSecond(u8 *arg0) {
     }
 }
 
-extern s32 Trait_IsBattlerActive(void);
 /* Makes the pitcher throw to the base on his arm side: third for a right-hander, first for a left-hander. */
 void PlateGroup_StartPickoffArmSide(u8 *arg0) {
     if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0x20) {

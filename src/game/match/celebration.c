@@ -7,6 +7,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field_scene.h"
+#include "game/match/recorded_camera.h"
 typedef struct S7535E4 {
     u8 pad0[0x54];
     s32 unk54;
@@ -48,17 +51,10 @@ extern void FieldScene_Create(void *, void *);
 extern void RecordedCamera_Create(void *);
 extern void *lbl_1_data_1685D8[];
 extern void *lbl_1_data_168518[];
-extern void CelebrationCast_Create(void *, void *);
 extern void FieldScene_Build(void *);
 extern void FieldScene_CreateNodes(void *, int);
 extern void RecordedCamera_Load(void *, s32, s32);
 extern void ModelSet_Init(void *, void *, s32);
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
-#pragma cplusplus reset
-extern void RecordedCamera_Start(void *, s32);
-extern void CelebrationCast_SetShot(void *, s32);
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
     s32 b = CelebrationCast_Update(p + 0x1ab0);
@@ -67,7 +63,6 @@ static inline int Ready7537B4(u8 *p) {
 extern void *Ballpark_GetStadium(void);
 extern void CameraDirector_UseCamera(void *, s32);
 
-extern void RecordedCamera_Destroy(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
 extern void fn_80044A08(void *, s32);
 #pragma cplusplus on
@@ -111,8 +106,6 @@ extern void *gAtBat[];
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -145,7 +138,6 @@ static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
@@ -212,7 +204,6 @@ extern int Fade_IsRunning();
 #pragma dont_inline reset
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-
 
 #pragma cplusplus on
 struct PtmfHolder714A14;
@@ -329,7 +320,6 @@ extern "C" void *Celebration_Create(void *arg0, void *arg1, void *arg2) {
 #pragma cplusplus reset
 extern void *lbl_1_bss_259B8;
 extern void *Celebration_Create(void *, void *, void *);
-extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
 extern void FileList_SetLoading(void *, s32);
 #pragma cplusplus on
@@ -426,7 +416,6 @@ void Celebration_WaitFiles(Self752DE4 *self) {
 }
 #pragma pop
 
-extern void CelebrationCast_SetTeam(void *, s32);
 /* Tells the celebration which team has won. */
 void Celebration_SetTeam(u8 *arg0, u8 *arg1) {
     *(s32 *)(arg0 + 0x1B14) = arg1[1];
@@ -567,14 +556,10 @@ struct Self7531F4 {
     void (Self7531F4::*f1B38)();
 };
 extern "C" {
-s32 RecordedCamera_Advance(void *);
 void RecordedCamera_Apply(void *, void *);
-void RecordedCamera_Start(void *, s32);
 void CameraDirector_UseCamera(void *, s32);
 struct S7535E4;
 void Celebration_BuildPennant(struct S7535E4 *);
-void CelebrationCast_SetShot(void *, s32);
-s32 CelebrationCast_Update(void *);
 f32 Fade_GetOpacity(void);
 void Fade_StartUncover(void);
 void Layout_LoadPoint(void *, s32, s32);
@@ -640,10 +625,8 @@ extern "C" void Celebration_Update(Self7531F4 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void FieldScene_Release(void *);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void Pennant_FreeParts(void *);
-extern "C" void CelebrationCast_Free(void *);
 extern "C" void TextureScroll_Destroy(void);
 extern "C" void TextureReplace_Destroy(void);
 /* Ends the celebration and frees the pennant and the actors. */
@@ -695,7 +678,6 @@ extern void *FileData_LoadModel(s32, s32);
 #pragma push
 #pragma inline_depth(smart)
 #pragma cplusplus on
-extern "C" void Pennant_SetTitle(void *, s32, s32, s32);
 extern "C" void *Pennant_Create(void *arg0);
 /* Makes the pennant with the team, the title and the year. */
 extern "C" void Celebration_BuildPennant(S7535E4 *arg0) {
@@ -908,7 +890,6 @@ extern void TextureScroll_Init(void);
 extern void TextureScroll_Destroy(void);
 extern void TextureReplace_Init(void);
 extern void TextureReplace_Destroy(void);
-extern void Pennant_Build(void *, void *);
 /* Makes the pennant of a title. */
 void *Pennant_Create(void *arg0) {
     u8 *p = Memory_New(0x290);
@@ -950,9 +931,6 @@ void ModelNode_SetRenderState(void *, void *); void RenderState_SetLighting(void
 #pragma inline_depth(8)
 static inline void set7541D4(D7541D4 *d, void *a, void *x) { d->magic = 0x4D415443; d->size = 0x10; d->data = a; d->x = x; }
 
-extern "C" void FieldScene_RunState(void);
-extern "C" void FieldScene_CreateCamera(void);
-extern "C" void FieldScene_CreateLights(void);
 extern "C" void FieldScene_UpdateLeave(void);
 void *lbl_1_data_168518[40] = {
     0, (void *)0xffffffff, (void *)fn_1_753544, 0, (void *)0xffffffff, (void *)fn_1_753544, 0, (void *)0xffffffff,

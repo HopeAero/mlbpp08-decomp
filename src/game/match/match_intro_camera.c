@@ -1,6 +1,8 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/match_intro_camera.h"
+#include "game/match/recorded_camera.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -639,7 +641,6 @@ extern "C" void *gStadium;
 
 #pragma cplusplus reset
 
-extern s32 RecordedCamera_Advance(void *);
 
 #pragma use_lmw_stmw reset
 
@@ -655,15 +656,10 @@ extern s32 RecordedCamera_Advance(void *);
 
 #pragma cplusplus reset
 
-void *MatchIntroCamera_Create(u8 *arg0);
 
-extern s32 MatchIntroCamera_Update(void *, void *);
 
-extern void MatchIntroCamera_StartSecondView(void *);
 
-extern void MatchIntroCamera_StartLineupView(void *);
 
-void *MatchIntroCamera_StartMoundView(void *);
 
 extern void *Vec_AddSelf(void *, void *);
 #pragma dont_inline on
@@ -674,10 +670,6 @@ extern void *MatchIntroCamera_Destroy(void *, int);
 
 void RecordedCamera_Create(f32 *p);
 void RecordedCamera_Load(u8 *self, void *arg1, void *arg2);
-s32 RecordedCamera_Start(void *arg0, s32 arg1);
-s32 RecordedCamera_Refresh(void *arg0);
-s32 RecordedCamera_Advance(void *arg0);
-s32 RecordedCamera_GetLength(void *arg0);
 
 void *MatchIntroCamera_Create(u8 *arg0) {
     f32 *p = (f32 *)arg0;
@@ -692,7 +684,6 @@ void *MatchIntroCamera_Create(u8 *arg0) {
     return arg0;
 }
 
-void *RecordedCamera_Destroy(void *, int);
 void *MatchIntroCamera_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         RecordedCamera_Destroy(arg0, -1);

@@ -5,6 +5,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "game/match/hud/count_panel.h"
 u32 lbl_1_data_40EC8[4] = {
     0x40000068, 0x4000006C, 0x40000070, 0x40000074,
 };
@@ -404,8 +405,6 @@ void StepTask_Release(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void InningBoard_Destroy(void);
-extern "C" void InningBoard_Update(void);
 extern "C" void StepTask_Resume(Obj1B0E9C *arg0);
 extern "C" void StepTask_Suspend(B4054Cls *arg0);
 extern "C" void StepTask_Update(B4054Cls *self);

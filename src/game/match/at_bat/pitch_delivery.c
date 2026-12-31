@@ -1,10 +1,15 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/at_bat/pitch_controls.h"
+#include "game/match/at_bat/pitch_delivery.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/match/menu/batter_stats_panel.h"
 
 extern u8 Player_GetOwnPitchType(void *);
 extern u8 *gAtBat;
-extern void *AtBatScene_Get(void);
-extern u16 Pitch_GetSlotStrength(s32);
 extern u8 *gMatch;
 
 #pragma cplusplus on
@@ -26,7 +31,6 @@ extern "C" u32 Random_Next(void);
 
 #pragma cplusplus reset
 
-void* RemoteShake_Get(void);
 extern void* gRemoteShake[];
 
 #pragma dont_inline on
@@ -84,7 +88,6 @@ void* RemoteShake_Get(void) { return gRemoteShake[0]; }
 
 extern s32 Player_HasGyroballTrait(void *);
 extern s32 Player_HasNaturalCutTrait(void *);
-extern s32 Rand_TestChance(f32);
 extern void Pitch_RollArrivalPoint(void);
 extern void Pitcher_SpendStamina(void);
 void Pitch_RollDelivery(void) {
@@ -112,7 +115,6 @@ void Pitch_RollDelivery(void) {
 #pragma fp_contract off
 #define PITCH_F32(off) (*(f32 *)(gAtBat + (off)))
 #define PITCHER (*(void **)(gMatch + 0x19FA0))
-extern f32 Math_ClampFloat(f32, f32, f32);
 extern u8 Player_GetPitchSpeed(void *);
 extern s8 Player_HasShortTemperTrait(void *);
 extern u8 fn_1_762E0(void *);
@@ -124,7 +126,6 @@ extern s8 Trait_CalcSlowStart(void);
 extern s8 Trait_GetVersusLefty(void);
 extern s8 Trait_IsCarelessActive(void);
 extern s32 Rand_GetUpTo(s32);
-extern s32 Pitch_GetSpeedCut(u32);
 /* guess: a second copy of Rand_TestChance that nobody calls; its constants are in the original file */
 static s32 rollChance(f32 chance) {
     u32 limit;
@@ -175,7 +176,6 @@ f32 Pitch_CalcSpeed(u8 kind) {
 }
 #pragma fp_contract reset
 
-extern f32 Pitch_CalcSpeed(u8);
 void Pitch_SetSpeed(void) {
     *(f32 *)(gAtBat + 0x376F4) = Pitch_CalcSpeed(gAtBat[0x37711]);
 }
@@ -186,9 +186,7 @@ extern s8 Player_HasLowPitchTrait(void *);
 extern s8 Player_HasWildTrait(void *);
 extern f32 Math_GetAbsoluteFloat(f32);
 extern f32 Math_Sqrt(f32);
-extern f32 Math_CosFloat(f32);
 extern f32 Math_SinFloat(f32);
-extern f32 Math_Square(f32);
 void Pitch_ScatterTarget(f32 control) {
     f32 miss;
     f32 spread = 0.0f;
@@ -318,8 +316,6 @@ extern s32 Trait_IsLostWinActive(void);
 extern s32 Pitcher_IsFielderPitching(void);
 extern s32 Rand_Range(s32);
 extern s32 Rand_Get(void);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
 extern void Pitch_InitArrivalMark(void *);
 extern f32 Pitch_CalcControlChance(void);
 void Pitch_RollArrivalPoint(void) {

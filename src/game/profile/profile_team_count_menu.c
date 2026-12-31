@@ -8,6 +8,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -345,7 +346,6 @@ void ProfileTeamCountMenu_CopyEntry(void *arg0, const u8 *arg1) {
 #pragma dont_inline on
 int FileData_LoadPalette();
 int Picture_SetPalettes();
-int TeamCell_Create();
 int NumberText_SetAlign();
 int NumberText_Create();
 int NumberText_CreateWithStyle();

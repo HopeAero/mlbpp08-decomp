@@ -9,6 +9,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/menu/match_sub_menu.h"
 
 extern void Slide_Create(void *);
 #pragma cplusplus on
@@ -104,7 +106,6 @@ extern void BullpenMenu_FillRelieverList(void *);
 extern void BullpenMenu_BuildWarmupPanel(void *);
 extern void BullpenMenu_FillWarmupSlots(void *);
 extern void BullpenMenu_UpdateDirtyFlag(void *);
-extern void *GameRoot_GetFrontLayer(void);
 extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
@@ -630,9 +631,6 @@ extern "C" void *Scene_GetManager(void);
 extern "C" void Scene_SetFiles(void *, void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void Screen_StartBuild(void);
-extern "C" s32 LoadingSign_IsMade(void);
-extern "C" void LoadingSign_Show(s32);
-extern "C" void *BullpenStage_New(void *);
 extern "C" void LineupMenu_Build(void *);
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
@@ -730,7 +728,6 @@ extern "C" void LineupMenu_Update(void *);
 extern "C" void BullpenMenu_UpdateTopButtons(void *);
 extern "C" void BullpenMenu_UpdateRelieverList(void *);
 extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *);
-extern "C" void MatchSub_FadeIfLeaving(void *);
 
 /* Requests the graphics archive needed by the bullpen warm-up screen. */
 extern "C" void BullpenMenu_LoadFiles(void *arg0) {
@@ -828,7 +825,6 @@ public:
     virtual void vf44(void *);
 };
 
-extern "C" void MatchSub_UndoBullpenAndSubs(void);
 
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void MenuScreen_Refresh(void *);
@@ -1285,7 +1281,6 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-s32 MatchSub_IsFielding(void);
 /* Undoes unsaved bullpen warm-up changes and rebuilds the reliever and warm-up displays. */
 void BullpenMenu_ResetChanges(u8 *arg0) {
     extern void BullpenMenu_SetResetEnabled(void *, s32);
@@ -1485,7 +1480,6 @@ extern "C" s32 BullpenMenu_SelectOption(Unk248778 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" s32 MatchSub_IsFielding(void);
 
 /* Validates substitutions and returns from the bullpen screen to the match. */
 extern "C" s32 BullpenMenu_GoBack(Unk248778 *arg0) {
@@ -1722,7 +1716,6 @@ extern "C" void BullpenMenu_BuildRelieverList(void *arg0) {
     ListCursor_SetScrollByLine(self->listCursor, 1);
 }
 extern "C" {
-void *GameRoot_GetFrontLayer(void);
 void BullpenStage_Build(void *, void *, void *);
 void BullpenMenu_BuildStatsPanel(u8 *, void *);
 void BullpenMenu_FillStatsPanel(u8 *);
@@ -1911,7 +1904,6 @@ extern "C" s32 FormIcon_GetFrame(...);
 extern "C" s32 FormIcon_SetFrame(...);
 extern "C" s32 FormIcon_SetForm(...);
 extern "C" s32 FormIcon_GetPicture(...);
-extern "C" void BullpenStage_SetPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" s32 WarmUpGauge_SetValue(...);
 extern "C" s32 PlayerPlate_SetForm(...);
 extern "C" s32 PlayerPlate_SetBack(...);
@@ -2013,13 +2005,6 @@ extern "C" void BullpenMenu_ScrollRelieverList(S24A0B4 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern "C" s32 MatchSub_ValidateBatter(void);
-extern "C" s32 MatchSub_ValidateRunners(void);
-extern "C" s32 MatchSub_ValidatePitcher(void);
-extern "C" s32 MatchSub_ValidateFielders(void);
-extern "C" s32 MatchSub_IsFielding(void);
-extern "C" void MatchSub_ApplyFieldingPitcher(void);
-extern "C" void MatchSub_ApplyBattingPitcher(void);
 class Unk24A1D4Sub {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -2055,7 +2040,6 @@ extern "C" s32 BullpenMenu_IsScrolling(Unk24A254 *arg0) {
     return 0;
 }
 
-extern "C" int MatchSub_CheckExtraValid(void);
 /* Checks whether any substitution or bullpen changes have been made since entering the pause menus. */
 extern "C" s32 BullpenMenu_HasChanges(void *arg0) {
     if (Match_GetChangeState()[0xA5] != 0 || Match_GetChangeState()[0xA6] != 0) {

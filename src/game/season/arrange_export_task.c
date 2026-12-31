@@ -8,6 +8,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/cpu_sub.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
@@ -465,10 +466,6 @@ void *SeasonSetup_Get(void);
 P6CCB80 *SeasonSetup_FindTeamEntryByCode(void *, s32);
 void NumberText_SetFloat(void *, s32, s32, s32, f32);
 int SeasonTeamDetails_GetRankMark(void *, int);
-extern s32 Team_GetOverallRank(s32);
-extern s32 Team_GetBattingRank(s32);
-extern s32 Team_GetPitchingRank(s32);
-extern s32 Team_GetFieldingRank(s32);
 void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
     s32 arr[4];
     Fn6CCB80 fns[4] = {(Fn6CCB80)Team_GetOverallRank, (Fn6CCB80)Team_GetBattingRank, (Fn6CCB80)Team_GetPitchingRank, (Fn6CCB80)Team_GetFieldingRank};

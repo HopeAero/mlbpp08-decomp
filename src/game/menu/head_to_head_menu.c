@@ -4,6 +4,7 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "game/match/hud/pitching_practice_panel.h"
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
@@ -460,7 +461,6 @@ typedef struct { u8 b[0x10]; } __attribute__((aligned(16))) B54CBD4;
 #pragma cplusplus on
 #pragma fp_contract off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V54CFF8;
-extern "C" void *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 extern "C" void Node_SetColor(void *, void *);
 
 #pragma cplusplus reset
@@ -694,7 +694,6 @@ void HeadToHeadMenu_StartEnter(void) {
 }
 
 void *HeadToHeadMenu_Create(void *);
-void *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 void Node_SetColor(void *, void *);
 /* Refreshes the head-to-head standings screen after it appears. */
 void HeadToHeadMenu_Refresh(void *arg0) {

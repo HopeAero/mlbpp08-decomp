@@ -4,6 +4,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/recorded_camera.h"
 extern void *Match_GetCustomOptions(s32);
 extern void *Match_GetCpuCustomOptions(void);
 extern s32 Match_GetControlMode(void);
@@ -34,10 +36,6 @@ struct VObjC0 {
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);

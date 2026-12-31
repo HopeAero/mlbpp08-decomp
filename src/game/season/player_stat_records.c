@@ -3,6 +3,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/hud/milestone_panel.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -158,7 +159,6 @@ extern s32 gPlayerPostseasonStatsSize;
 s32 *RowWidgetList_GetAt();
 extern u8 *gPlayerPostseasonStats;
 
-void* Player_GetSeasonStatsById(void);
 unsigned int fn_1_5AC2E0(unsigned int* arg0);
 extern unsigned int SeasonPitching_GetWalks(void*);
 extern void SeasonPitching_AddWins(void*, s32);
@@ -907,7 +907,6 @@ void Player_SetSeasonLongestSaveStreak(s32 arg0, s32 arg1) {
 void SeasonPitching_SetLongestSaveStreak(void *arg0, s32 arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)((u32 *)arg0 + 11); p->b = Math_LimitTop(arg1, 999); }
 
 unsigned int Player_AddSeasonFieldingGames(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_AddGames(unsigned int* arg0, int arg1);
     return SeasonFielding_AddGames((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }
@@ -915,7 +914,6 @@ unsigned int Player_AddSeasonFieldingGames(void *arg0, int arg1) {
 unsigned int SeasonFielding_AddGames(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)arg0; p->a = Math_LimitTop(p->a + arg1, 999); }
 
 unsigned int Player_AddSeasonOutsInField(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_AddOuts(unsigned int* arg0, int arg1);
     return SeasonFielding_AddOuts((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }
@@ -923,7 +921,6 @@ unsigned int Player_AddSeasonOutsInField(void *arg0, int arg1) {
 unsigned int SeasonFielding_AddOuts(unsigned int *arg0, int arg1) { struct { unsigned int a:17; unsigned int b:15; } *p = (void *)(arg0 + 3); p->a = Math_LimitTop(p->a + arg1, 29997); }
 
 unsigned int Player_AddSeasonFieldStarts(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_AddStarts(unsigned int* arg0, int arg1);
     return SeasonFielding_AddStarts((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }
@@ -931,7 +928,6 @@ unsigned int Player_AddSeasonFieldStarts(void *arg0, int arg1) {
 unsigned int SeasonFielding_AddStarts(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = (void *)(arg0 + 2); p->b = Math_LimitTop(p->b + arg1, 999); }
 
 unsigned int Player_AddSeasonPutouts(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_AddPutouts(unsigned int* arg0, int arg1);
     return SeasonFielding_AddPutouts((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }
@@ -939,7 +935,6 @@ unsigned int Player_AddSeasonPutouts(void *arg0, int arg1) {
 unsigned int SeasonFielding_AddPutouts(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)(arg0 + 1); p->b = Math_LimitTop(p->b + arg1, 999); }
 
 unsigned int Player_AddSeasonAssists(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_AddAssists(unsigned int* arg0, int arg1);
     return SeasonFielding_AddAssists((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }
@@ -947,7 +942,6 @@ unsigned int Player_AddSeasonAssists(void *arg0, int arg1) {
 unsigned int SeasonFielding_AddAssists(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = (void *)(arg0 + 1); p->b = Math_LimitTop(p->b + arg1, 999); }
 
 unsigned int Player_AddSeasonErrors(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_AddErrors(unsigned int* arg0, int arg1);
     return SeasonFielding_AddErrors((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }
@@ -1007,7 +1001,6 @@ void SeasonFielding_AddGamesAtPosition(void *arg0, u32 arg1, s32 arg2) {
 }
 
 unsigned int Player_AddSeasonFieldingDoublePlays(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_AddDoublePlays(unsigned int* arg0, int arg1);
     return SeasonFielding_AddDoublePlays((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }
@@ -1015,7 +1008,6 @@ unsigned int Player_AddSeasonFieldingDoublePlays(void *arg0, int arg1) {
 unsigned int SeasonFielding_AddDoublePlays(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)(arg0 + 2); p->b = Math_LimitTop(p->b + arg1, 999); }
 
 unsigned int Player_AddSeasonPassedBalls(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_AddPassedBalls(unsigned int* arg0, int arg1);
     return SeasonFielding_AddPassedBalls((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }
@@ -3045,7 +3037,6 @@ extern "C" void Player_GetCareerHits(void);
 extern "C" void Player_GetCareerHomeRuns(void);
 extern "C" void Player_GetCareerRunsBattedIn(void);
 extern "C" void Player_GetCareerSacrificeBunts(void);
-extern "C" void Player_GetCareerStrikeouts(void);
 extern "C" void Player_GetCareerTriples(void);
 extern "C" void Player_GetSeasonAtBats(void);
 extern "C" void WeekStats_GetAtBats(void);

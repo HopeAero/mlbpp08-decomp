@@ -1,6 +1,8 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/match_end_camera.h"
+#include "game/match/recorded_camera.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -28,7 +30,6 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-extern void *MatchEndCamera_Destroy(void *, s32);
 #pragma cplusplus on
 struct Pm31F530 { };
 class Cam3232C4;
@@ -103,7 +104,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern s32 RecordedCamera_SetFrame(void *, s32, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -989,7 +989,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V31C858;
 
 #pragma cplusplus reset
 
-extern s32 RecordedCamera_Advance(void *);
 
 void RecordedCamera_Create(f32 *p);
 

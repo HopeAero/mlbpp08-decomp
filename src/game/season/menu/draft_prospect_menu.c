@@ -8,6 +8,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -2385,7 +2386,6 @@ s32 fn_1_6464F8(u8 *arg0, s32 arg1) {
 /* from text_0064650C */
 #pragma cplusplus on
 /* Start-up values of the ability chart's colours and centre. */
-extern "C" void *Math_SetFourFloats(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 extern "C" void Math_SetPoint(void *arg0, f32 arg1, f32 arg2);
 /* Sets the colors used for the prospect ability chart. */
 extern "C" void DraftProspectMenu_InitChartColors(void) {

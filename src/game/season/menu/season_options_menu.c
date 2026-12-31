@@ -8,6 +8,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -3091,7 +3092,6 @@ extern "C" s32 lbl_1_data_158774;
 extern "C" void *Quad_Create(void *);
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *GrowthReviewQuadHolder_Get(void *);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Color_Copy(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, int, void *);
 extern "C" void Quad_SetRect(void *, void *);

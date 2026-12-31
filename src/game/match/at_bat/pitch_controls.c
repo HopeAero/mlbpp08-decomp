@@ -1,15 +1,18 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/system/engine.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/pitch_controls.h"
+#include "game/match/at_bat/pitch_delivery.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/remote_shake.h"
 
 extern u8 *gAtBat;
 extern const f32 lbl_1_rodata_211C8[];
 extern const u32 lbl_1_rodata_212D0[];
-extern void *AtBatScene_Get(void);
 extern f32 PitcherAnim_GetReleaseFrame(void *);
 extern void *PlateGroup_GetPitcherAnim(void *);
 extern f32 Anim_GetControllerFrame(void *);
-void *AtBatScene_GetPlateGroup(void *);
 extern u8 *gGameState;
 extern u8 *gMatch;
 
@@ -29,7 +32,6 @@ typedef void (P25E::*P25EFn)(int);
 
 #pragma cplusplus reset
 
-void* RemoteShake_Get(void);
 
 #pragma dont_inline on
 
@@ -55,8 +57,6 @@ void* RemoteShake_Get(void);
 
 extern u32 Player_GetPitchType(void *, u8);
 void Pitch_SelectSlot(u32 buttons);
-void Pitch_SelectFastball(void);
-extern s32 fn_1_952A4();
 #pragma dont_inline on
 #pragma fp_contract off
 
@@ -231,7 +231,6 @@ static inline s32 Mode260E2C(void) {
 #pragma opt_generateconditionalassignments off
 #pragma opt_lifetimes off
 void Pitch_MoveTarget(void) {
-    f32 Math_ClampFloat(f32 arg0, f32 arg1, f32 arg2);
     s32 dir;
     s32 mode;
     f32 x;
@@ -538,8 +537,6 @@ void Pitch_UpdateWindupControls(void) {
 #pragma opt_optimizecontrolflow reset
 
 extern void Pitch_UpdateLateRelease(void);
-extern void RemoteShake_CountStrong(void *, u8, s32);
-extern void RemoteShake_CountWeak(void *, u8, s32);
 extern void Sound_PlayForBatter(s32);
 const f32 lbl_1_rodata_212C0[4] = { 0.060000002f, 0.6f, 0.5f, 1.0f };
 const u32 lbl_1_rodata_212D0[8] = {

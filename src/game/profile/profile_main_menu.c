@@ -8,6 +8,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/match_setup.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
@@ -157,8 +158,6 @@ extern "C" { void *CursorFrame_New(void *, s32); }
 #pragma cplusplus reset
 
 void ListCursor_InitLine(void *, s32, s32, s32);
-void Match_Start(void);
-void Match_RefreshFielders(void);
 extern u8 *gMatch;
 #pragma dont_inline on
 #pragma cplusplus on

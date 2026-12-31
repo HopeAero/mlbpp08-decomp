@@ -7,6 +7,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/milestone_panel.h"
+#include "game/match/hud/pause_stats.h"
 
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
@@ -14,7 +16,6 @@ extern void NumberText_SetAlign(void *, s32);
 
 extern void PitchChart_AttachTo(void *, void *);
 
-void* Player_GetSeasonStatsById(void);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 
@@ -620,7 +621,6 @@ extern "C" unsigned int Player_GetSeasonSteals(void);
 extern "C" void Player_GetSeasonWins(void);
 extern "C" void Player_GetSeasonLosses(void);
 extern "C" void Player_GetSeasonSaves(void);
-extern "C" void Player_GetSeasonEra(void);
 #define RECORD_C097C(fn) ((u32 (*)(u16))fn)
 #define ATMOST_C097C(value, top) ((value) > (top) ? (top) : (value))
 #pragma ppc_iro_level 1

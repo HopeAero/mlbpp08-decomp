@@ -4,6 +4,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -455,7 +456,6 @@ extern "C" void LifeCareerCard_BuildProfile(void *arg0) {
     ((VObj40C098 *)(p + 0x770))->v10(0);
 }
 
-extern "C" void *TeamCell_Create(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void TeamCellHolder_Set(void *, void *);
 #pragma cplusplus reset

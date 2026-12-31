@@ -4,8 +4,13 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
-void MatchState_RequestBallpark(void);
-s32 MatchState_GetPhase(void *arg0);
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/remote_shake.h"
+#include "game/match/state/match_state.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -47,14 +52,9 @@ typedef void (Cls302040::*Pmf302040)();
 #pragma cplusplus reset
 void ExhibitionMatchState_SetStep(s32 *, s32);
 s8 Traits_GetLuck(u8 *);
-s32 Match_GetBattingDeficit(void);
 s32 Traits_GetWalkOff(u8 *);
 void ExhibitionMatchState_SetLevelStep(s32 *, s32, s32);
 void Uniform_BuildForMatch(void);
-void MatchState_SetBallparkTime(void);
-void MatchState_SetPhase(void *, s32);
-extern void MatchState_ChooseAfterMatch(void *);
-extern void Match_RequestHudFiles();
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 class Vt327B3C {
@@ -178,7 +178,6 @@ void *Scene_GetManager(void);
 
 #pragma opt_propagation reset
 
-void* MatchState_GetCutIns(void);
 
 extern s8 *gGameState;
 
@@ -288,9 +287,7 @@ extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 
 #pragma dont_inline reset
 
-void MatchState_Update(void *);
 
-void MatchState_Release(void *);
 
 #pragma use_lmw_stmw on
 
@@ -308,7 +305,6 @@ s32 Scene_AreFilesLoaded(void);
 
 #pragma dont_inline reset
 
-void MatchState_SetFileLists(void *, const void *, const void *);
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -317,7 +313,6 @@ void MatchState_SetFileLists(void *, const void *, const void *);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-void Defense_PrepareFormations(void);
 
 #pragma pool_data on
 
@@ -352,8 +347,6 @@ extern u8 *gAtBat;
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-void MatchState_ReleaseStadium(void *);
-void MatchState_ReleaseCommentary(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -378,7 +371,6 @@ void MatchState_ReleaseCommentary(void *);
 
 #pragma pool_data reset
 
-void MatchState_EnterPause(void *, s32);
 
 #pragma dont_inline on
 
@@ -446,11 +438,8 @@ void MatchState_EnterPause(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-void MatchState_Destroy(void *, s32);
 void Match_CopyTeamsToLineups(void);
 void MatchCrew_Generate(s32);
-void MatchState_CreateCommentary(void *);
-void MatchState_ResetForStart(void *);
 
 #pragma dont_inline on
 
@@ -530,7 +519,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma use_lmw_stmw reset
 
-extern void MatchState_CreateStadium(void *);
 
 #pragma use_lmw_stmw on
 
@@ -647,7 +635,6 @@ void *ExhibitionMatchState_Create(s32 arg0) {
 /* Takes apart an exhibition match. */
 void *ExhibitionMatchState_Destroy(u8 *arg0, s32 arg1) {
     extern int ExhibitionMatchState_DestroySteps(int, int);
-    extern void MatchState_Destroy(void *, s32);
     if (arg0 != 0) {
         ExhibitionMatchState_DestroySteps((int)(arg0 + 0x3AA8), -1);
         MatchState_Destroy(arg0, 0);
@@ -766,9 +753,6 @@ extern "C" void ExhibitionMatchState_RunField(u8 *arg0) {
 #pragma pop
 /* Creates the ballpark, the models and the comments of an exhibition match. */
 void ExhibitionMatchState_CreateField(u8 *arg0) {
-    extern void MatchState_CreateCommentary(void *);
-    extern void MatchState_ResetForStart(void *);
-    extern void Defense_PrepareFormations(void);
     extern void ExhibitionMatchState_NextStep(void *);
     MatchState_CreateStadium(arg0);
     MatchState_CreateCommentary(arg0);
@@ -931,7 +915,6 @@ extern "C" void ExhibitionMatchState_WaitLastFiles(u8 *arg0);
 extern "C" void ExhibitionMatchState_RunSpareLoad(u8 *arg0);
 #pragma dont_reuse_strings on
 
-extern "C" void fn_1_2F0CA4(void);
 static StepEF d30C7E8[7] = { { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" } };
 #pragma dont_reuse_strings reset
 static PmfEF s0_30C7E8 = { 0, -1, (void (*)())ExhibitionMatchState_RequestPanels };
@@ -1752,7 +1735,6 @@ int Trait_IsWalkOffHomeRunActive(void) {
 }
 #pragma ppc_iro_level reset
 
-extern s32 Bases_CountScoringAtPitch(void);
 /* A hit would end the match and the batter is good at that. */
 s32 Trait_IsWalkOffHitActive(void) {
     if ((Traits_GetWalkOff(*(u8 **)(gMatch + 0x19F10) + 0x7C) & 1) && gMatch[0x19F0B] < 4) {
@@ -1847,7 +1829,6 @@ s32 Trait_IsBreakingPitcher(void) {
 
 #pragma dont_inline off
 #pragma dont_inline off
-extern u8 Match_IsStarterPitching(void);
 /* From the seventh inning on, ahead by two runs at most, and nobody warming up. */
 static inline s32 closeLead30E790(void) {
     s32 late, small, lead, ok;
@@ -2134,7 +2115,6 @@ int Trait_IsDrKActive(void) {
 /* The pitcher gets worse when a close match is about to end. */
 s32 Trait_IsPoorCloserActive(void) {
     extern s8 Traits_HasPoorCloser(void *);
-    extern u8 Match_IsStarterPitching(void);
     if (Traits_HasPoorCloser(*(u8 **)(gMatch + 0x19FA0) + 0x7C) != 0) {
         s32 v = Match_GetBattingDeficit();
         if (0 <= v && v <= 2) {
@@ -2165,9 +2145,7 @@ s32 Trait_IsPoorSetPositionActive(void) {
 #pragma always_inline on
 #pragma dont_inline off
 #pragma inline_depth(8)
-int Bases_CountOccupied();
 int Traits_HasIntimidatingHitter();
-extern s32 Match_GetBattingDeficit(void);
 extern s8 Traits_HasBattler(u8 *);
 extern u8 *gAtBat;
 extern u8 **lbl_1_bss_12068;
@@ -2215,7 +2193,6 @@ s32 Trait_IsIntimidatingHitterNear(void) {
 
 extern u8 *gMatch;
 extern s8 Traits_HasStrongFinisher(void *);
-extern u8 Match_IsStarterPitching(void);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
@@ -2433,10 +2410,6 @@ void Input_DecodeRunners(void *arg0)
     *(u32 *)(gField + 0x288) = f;
 }
 extern u8 *gField;
-extern void RemoteShake_CountStrong(u8 *, u8, s32);
-extern void RemoteShake_CountWeak(u8 *, u8, s32);
-extern s32 RemoteShake_GetWeakCount(u8 *, u8, s32);
-extern s32 RemoteShake_GetStrongCount(u8 *, u8, s32);
 extern u8 *gRemoteShake[];
 /* With the Wii Remote alone, shaking it hurries the runners. */
 void Input_DecodeRunnersRemote(void *self, s32 idx) {
@@ -2645,10 +2618,6 @@ void Input_DecodeFielding(void *__restrict s_) {
 extern const f32 lbl_1_rodata_25FC0[];
 #pragma cplusplus on
 extern "C" void Pad_GetAcceleration(f32 *, void *, s32);
-extern "C" s32 RemoteShake_GetStrongCount(u8 *arg0, u8 arg1, s32 arg2);
-extern "C" s32 RemoteShake_GetWeakCount(u8 *arg0, u8 arg1, s32 arg2);
-extern "C" void RemoteShake_CountStrong(u8 *arg0, u8 arg1, s32 arg2);
-extern "C" void RemoteShake_CountWeak(u8 *arg0, u8 arg1, s32 arg2);
 /* With the Wii Remote alone, tilting it with the cross chooses the base and shaking it hurries the fielder. */
 extern "C" void Input_DecodeFieldingRemote(void *arg0) {
     f32 stick[4] __attribute__((aligned(16)));
@@ -2700,10 +2669,6 @@ extern "C" void Input_DecodeFieldingRemote(void *arg0) {
 #pragma cplusplus reset
 
 extern void Pad_GetAcceleration(f32 *, void *, s32);
-extern s32 RemoteShake_GetStrongCount(u8 *arg0, u8 arg1, s32 arg2);
-extern s32 RemoteShake_GetWeakCount(u8 *arg0, u8 arg1, s32 arg2);
-extern void RemoteShake_CountStrong(u8 *arg0, u8 arg1, s32 arg2);
-extern void RemoteShake_CountWeak(u8 *arg0, u8 arg1, s32 arg2);
 #pragma dont_inline off
 /* Turns the buttons and stick of the Wii Remote with Nunchuk into orders to the fielder. */
 void Input_DecodeFieldingNunchuk(void *__restrict arg0)

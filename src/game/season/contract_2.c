@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_stats.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -151,7 +152,6 @@ int Contract_GetSeasonsTo6Years(void *arg0);
 #pragma function_align 4
 #pragma function_align reset
 
-extern s32 Math_LimitTop(s32, s32);
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give

@@ -5,6 +5,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -374,7 +375,6 @@ void* SeasonArrangeExportMenu_Destroy(void* arg0, int arg1) {
 }
 
 extern void ArrangeExport_BuildStep(void *);
-extern void LoadingSign_Show(void *);
 #pragma cplusplus on
 struct VObj661D18;
 extern "C" int ArrangeExport_SelectOption(VObj661D18 *);

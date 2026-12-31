@@ -5,6 +5,8 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -249,7 +251,6 @@ extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern void *ArrangeExport_Destroy(void*, int);
 
 extern void ArrangeExport_BuildStep(void *);
-extern void LoadingSign_Show(void *);
 #pragma cplusplus on
 struct VObj661D18;
 extern "C" int ArrangeExport_SelectOption(VObj661D18 *);
@@ -363,7 +364,6 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void Screen_AddTitle(void *, s32, u32);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *Season_GetUserTeam(void);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);

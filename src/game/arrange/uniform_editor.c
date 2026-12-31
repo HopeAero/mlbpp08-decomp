@@ -10,6 +10,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/menu/batter_stats_panel.h"
 
 #pragma cplusplus on
 struct VObj56B50 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); char pad[0xFC]; };
@@ -1663,7 +1665,6 @@ extern "C" void UniformEditor_BuildParts(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *GameRoot_GetScreenLayer(void);
 /* Creates the picture that slides behind the figures. */
 extern "C" void UniformEditor_BuildBackground(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x41D0, GameRoot_GetScreenLayer());
@@ -1946,7 +1947,6 @@ extern s32 UniformEditor_GetRow(void *);
 extern s32 UniformEditor_IsLineTypeRow(void *);
 extern s32 UniformEditor_IsRowActive(u8 *, s32);
 extern s32 Arrange_GetHelpText(s32);
-extern void HelpBox_SetTextY(void *, s32);
 extern void HelpBox_SetText(void *, s32);
 typedef struct Table56920_1 { s32 v[12]; } Table56920_1;
 __declspec(section ".rodata") static Table56920_1 lbl_1_rodata_3710 = { {22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33} };
@@ -2213,7 +2213,6 @@ typedef struct Screen56EAC {
 #pragma inline_depth(8)
 extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" s32 Screen_GetPixelHeight(void *);
-extern "C" void *GameRoot_GetScreenLayer(void);
 extern "C" void *UniformView_Create(void *);
 extern "C" void UniformView_Show(void *, s32);
 extern "C" f32 *Math_SetVec4(f32 *, f32, f32, f32);

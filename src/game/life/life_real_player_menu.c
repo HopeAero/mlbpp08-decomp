@@ -8,6 +8,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/state/exhibition_match_state.h"
 typedef struct { u8 a; u8 b; } Pair29E20;
 extern void *lbl_1_data_134328[];
 void Player_Create(void *);
@@ -22,13 +24,6 @@ struct VObj415024 {
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
 extern "C" void fn_1_E4D1C(void *);
-struct VObj4129D4 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-};
 class Obj2C44 {
 public:
     virtual ~Obj2C44();
@@ -649,7 +644,6 @@ int LifeRealPlayerMenu_ReadTeamButtons(char *p)
 }
 #pragma cplusplus on
 extern "C" void LifeRealPlayerMenu_DrawMinorsLine(void * self_, s32 cell);
-extern "C" u8 Lineup_GetFirstMinorFielder(s32);
 extern "C" void Match_LoadClubPlayers(s32, s32);
 #pragma fp_contract off
 struct C414D4C {
@@ -766,7 +760,6 @@ static const f32 kZero414710[1] = { 0.0f };
 
 #pragma cplusplus on
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" VObj4129D4 *TeamCell_Create(void *, s32, s32);
 extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void SeasonTeamPicker_SetTeam(void *, s32);

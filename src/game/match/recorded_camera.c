@@ -1,6 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/match_queries.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -1041,7 +1042,6 @@ static inline u32 IsUsed314B64(const Slot314B64 *slot) {
 #pragma pop
 
 #pragma function_align 4
-void Lineup_AddAppearance(u8, u8, u8);
 #define H314F98 ((u8 *)gGameState)
 #pragma inline_depth(8)
 #pragma dont_inline off

@@ -6,6 +6,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/lineup_intro_colors.h"
+#include "game/match/match_setup.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -354,13 +356,10 @@ struct Field_8A728 {
     u8 pad0[0x2230];
     Runner_8A728 runners[4];
 };
-extern "C" int Team_GetMarkerCapColor(int, u8);
-extern "C" int Team_GetMarkerShirtColor(int, u8);
 extern "C" int Uniform_FindHomeVariant(int);
 extern "C" int Practice_IsFielding(void);
 extern "C" int Practice_IsFullBatting(void);
 extern "C" int Team_HasOwnUniform(void *);
-extern "C" int Practice_GetUniformClash(void);
 extern "C" int Team_IsMii(u8);
 #define FIELD_8A728 gField
 #define MATCH_8A728 gMatch

@@ -3,6 +3,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/game_root.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -85,7 +86,6 @@ extern void MenuScreen_Init(void *);
 #pragma cplusplus reset
 
 extern void PointsScreen_Create(void *);
-extern void LoadingSign_Show(s32);
 extern void *lbl_1_data_125F00[];
 extern void *HomeRunPointsScreen_Create(void *);
 #pragma cplusplus on

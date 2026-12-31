@@ -1,14 +1,15 @@
 /* Functions from 0x0023A6FC to 0x0023BFB4 of ovl_main. */
 #include "common.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/cpu_sub_fielders.h"
+#include "game/match/cpu_sub_pinch_hitter.h"
+#include "game/match/cpu_sub_team.h"
 
 extern u32 Traits_HasPinchHitterRole(u32 *);
 extern u32 Traits_HasDefensiveSubRole(u32 *);
 extern u32 Traits_HasPinchRunnerRole(u32 *);
 extern u32 Bases_GetMask(void);
 extern const u8 lbl_1_rodata_1EF90[];
-extern s32 CpuSub_HasRelieversLeft(void);
-extern s32 CpuSub_HasBackupForPosition(u32, u32);
-s32 CpuSub_HasPitchersLeft(void);
 extern u8 *gMatch;
 
 typedef struct Unk2375Inner {
@@ -33,16 +34,8 @@ typedef struct Unk236EEntry {
     u8 unk5;
 } Unk236EEntry;
 
-void *CpuSub_GetTeam(void);
-u8 *CpuSub_GetEntry(s32 arg0);
 void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0);
-s32 CpuSub_FindRunnerIndex(s32 arg0);
 Unk236EEntry *CpuSub_GetRunnerEntry(s32 arg0);
-void *CpuSub_GetRunner(s32 arg0);
-void CpuSub_ReplacePlayer(s32 arg0, s32 arg1, s32 arg2);
-s32 CpuSub_CountFieldersLeft(void);
-u32 CpuSub_GetBenchCount(void);
-u32 CpuSub_GetBenchStart(void);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];
@@ -69,9 +62,6 @@ typedef struct Unk23B248Side {
 } Unk23B248Side;
 
 extern Unk2375Outer *gAtBat;
-extern u8 *CpuSub_GetEntry(s32);
-extern void CpuSub_SetUpTeam(s32);
-extern void CpuSub_ConsiderPinchHitter(void);
 extern s32 CpuSub_OrderPinchHitter(void);
 extern void CpuSub_PickPinchRunners(void);
 extern s32 CpuSub_OrderPinchRunner(void);
@@ -203,7 +193,6 @@ typedef struct MatchPlayerInfo {
 #pragma use_lmw_stmw on
 
 /* Goes through the rules of the machine to decide whether to change the pitcher, and who comes in. */
-void CpuSub_PickPitcher(void);
 #pragma pop
 
 #pragma push
@@ -225,16 +214,13 @@ extern const u8 lbl_1_rodata_1EF90[]; extern u8 *gMatch;
 #pragma pop
 
 #pragma dont_inline reset
-s32 CpuSub_HasPitchersLeft(void);
 #pragma dont_inline on
 /* Tells whether the team can still change its pitcher. */
-s32 CpuSub_HasPitchersLeft(void);
 
 #pragma push
 #pragma inline_depth(0)
 #pragma dont_inline on
 /* Tells whether a real reliever is left in the bullpen. */
-s32 CpuSub_HasRelieversLeft(void);
 #pragma pop
 
 #pragma dont_inline reset
@@ -557,9 +543,7 @@ s32 CpuSub_CanRunForPitcher(s32 arg0) {
     return 1;
 }
 
-extern void CpuSub_PickPitcher(void);
 extern s32 CpuSub_OrderPitcher(void);
-extern void CpuSub_PickFielders(void);
 extern s32 CpuSub_OrderFielders(void);
 #pragma dont_inline on
 /* Tells whether a runner is a pitcher with no strength left and there is another one to pitch. */
@@ -679,7 +663,6 @@ void CpuSub_UpdateFielders(void) {
     }
 }
 
-extern void CpuSub_PickWarmUps(void);
 #pragma opt_propagation off
 void CpuSub_UpdateWarmUps(s32 arg0) {
     s32 ret = 0;

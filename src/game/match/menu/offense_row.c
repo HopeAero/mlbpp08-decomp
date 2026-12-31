@@ -8,6 +8,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/menu/match_sub_menu.h"
 
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 
@@ -54,11 +56,6 @@ struct Obj250090 {
     virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
     virtual void vfB8(int);
 };
-extern "C" void MatchSub_MarkPinchHitter(void);
-extern "C" void MatchSub_MarkPinchRunners(void);
-extern "C" void MatchSub_ClearUnchangedDefenseFlag(void);
-extern "C" void Match_ApplyPlaySettings(void);
-extern "C" void MatchSub_PlayConfirmChime(void);
 extern "C" void *Scene_GetManager(void);
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 SuccessMatch_GetOccasion(void);

@@ -1,7 +1,10 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
+#include "game/match/announcer.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play_calls.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -92,7 +95,6 @@ extern const f32 lbl_1_rodata_28F40[];
 typedef struct Ent3FB { u8 a : 5; u8 b : 3; } Ent3FB;
 typedef struct Obj3FB { u8 pad0[0x90]; u8 f90; u8 pad91[0x17]; Ent3FB ent[1]; } Obj3FB;
 extern void Math_ClearVec4(void *);
-s32 Math_GetDirTo(f32 x1, f32 y1, f32 x2, f32 y2);
 
 extern f32 lbl_1_rodata_28DD8[];
 extern const f32 lbl_1_rodata_28DDC[];
@@ -102,8 +104,6 @@ static inline u8 conv_28DD8(u32 x) {
 extern void Player_PickPositionByRank(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 extern u8 *gField;
 extern u8 *gMatch;
-extern f32 Math_GetDistance(f32, f32, f32, f32);
-extern void Bat_StartLoose(void);
 
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
@@ -145,7 +145,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-void *Play_GetScene(void);
 extern float gArmThrowPace[];
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -442,7 +441,6 @@ void* League_GetSaveData(void);
 #pragma pop
 #pragma cplusplus reset
 
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma dont_inline on
@@ -1096,7 +1094,6 @@ void Bat_StartLoose(void) {
     F(0x302C) = Rand_Range(0x167);
 }
 #pragma fp_contract off
-f32 Math_GetDistance(f32, f32, f32, f32);
 void Math_GetDirVector(u16, f32 *, f32 *);
 void Fielder_ShowTroubleMark(u8);
 void Fielder_PlayHitByBatMotion(u8);

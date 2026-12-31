@@ -6,6 +6,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/field/play_scene.h"
+#include "game/match/match_heroes_and_sides.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -692,7 +694,6 @@ struct Screen_A73FC {
     virtual void vf38(); virtual void vf3C(f32, f32); virtual void vf40(u16 *); virtual void vf44(void *);
 };
 extern "C" {
-void Match_PickAllStarMvp(void);
 void FeatBanner_WriteSentence(void *, u32, s32);
 }
 /* 0 or 1; any other number counts as 0 */
@@ -1245,7 +1246,6 @@ void FeatBanner_Build(void *arg0) {
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-extern void Math_SplitTwoDigits(u32, u16 *, u16 *);
 extern s32 Font_GetLetterWidth(s32, s32);
 extern const u16 lbl_1_rodata_14CF2;
 /* a sentence is made of up to six parts: nothing, a fixed text or the number */

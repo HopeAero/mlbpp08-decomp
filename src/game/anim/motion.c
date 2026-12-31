@@ -1,8 +1,10 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
+#include "game/match/announcer.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play_calls.h"
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -109,7 +111,6 @@ static inline u8 conv_28DD8(u32 x) {
 }
 extern u8 *gField;
 extern u8 *gMatch;
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -180,7 +181,6 @@ typedef struct Unk3DD330 {
 } Unk3DD330;
 /* member-function state constants {0, -1, func} of PlayTask_Create */
 extern Unk3DD330 lbl_1_data_131CD4;
-void *Play_GetScene(void);
 static const float gArmThrowPace[16] = { 0.7f, 0.8f, 0.83f, 0.86f, 0.89f, 0.91f, 0.94f, 0.97f, 1.0f, 1.03f, 1.06f, 1.09f, 1.12f, 1.15f, 1.18f, 1.21f };
 void Anim_Advance(void *, int, int, int, float);
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -525,7 +525,6 @@ extern "C" { }
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on
@@ -1266,7 +1265,6 @@ void fn_1_3BC1D8(void) {}
 
 extern unsigned char *gField;
 
-void *Play_GetScene(void);
 void Anim_Advance(void *, int, int, int, float);
 void Motion_AdvanceThrowPhases(float, float, float, float);
 void Motion_AdvanceThrow(float);
@@ -2442,7 +2440,6 @@ void fn_1_3C05A0(void) {}
 
 /* The fielder is in the air, reaching for a ball on the side of his throwing hand. */
 void Motion_UpdateJumpArmSide(void) {
-    void *Play_GetScene(void);
     void Anim_Advance(void *, int, int, int, float);
     void FieldModel_StartMotion(void *, int, int, int);
     s32 Fielder_GetFramesToLand(s32);
@@ -4262,7 +4259,6 @@ void Motion_UpdateRunnerSprint(void) {
 /* The fielder walks. */
 void Motion_UpdateWalk(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4274,7 +4270,6 @@ void Motion_UpdateWalk(void) {
 /* The fielder walks fast. */
 void Motion_UpdateFastWalk(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4286,7 +4281,6 @@ void Motion_UpdateFastWalk(void) {
 /* The fielder jogs. */
 void Motion_UpdateJog(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4298,7 +4292,6 @@ void Motion_UpdateJog(void) {
 /* The fielder runs. */
 void Motion_UpdateRun(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4310,7 +4303,6 @@ void Motion_UpdateRun(void) {
 /* The fielder runs fast. */
 void Motion_UpdateFastRun(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4322,7 +4314,6 @@ void Motion_UpdateFastRun(void) {
 /* The fielder runs at full speed. */
 void Motion_UpdateSprint(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4573,7 +4564,6 @@ void fn_1_3C7CB8(void) {
 /* The fielder walks with the ball in his raised hand, ready to tag. */
 void Motion_UpdateWalkReadyToTag(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4585,7 +4575,6 @@ void Motion_UpdateWalkReadyToTag(void) {
 /* The fielder walks fast with the ball in his raised hand, ready to tag. */
 void Motion_UpdateFastWalkReadyToTag(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4597,7 +4586,6 @@ void Motion_UpdateFastWalkReadyToTag(void) {
 /* The fielder jogs with the ball in his raised hand, ready to tag. */
 void Motion_UpdateJogReadyToTag(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4609,7 +4597,6 @@ void Motion_UpdateJogReadyToTag(void) {
 /* The fielder runs with the ball in his raised hand, ready to tag. */
 void Motion_UpdateRunReadyToTag(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4621,7 +4608,6 @@ void Motion_UpdateRunReadyToTag(void) {
 /* The fielder runs fast with the ball in his raised hand, ready to tag. */
 void Motion_UpdateFastRunReadyToTag(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -4633,7 +4619,6 @@ void Motion_UpdateFastRunReadyToTag(void) {
 /* The fielder runs at full speed with the ball in his raised hand, ready to tag. */
 void Motion_UpdateSprintReadyToTag(void) {
     extern unsigned char *gField;
-    void *Play_GetScene(void);
     void PlayScene_AdvanceFielderRun(void *, u8, s32);
     unsigned char *p;
     if (Play_GetScene() != 0) {
@@ -7056,7 +7041,6 @@ void Motion_UpdatePitchFinishReady(void) {
 }
 
 static inline void *fn_1_3D248C_Player(int i) {
-    void *Play_GetScene(void);
     return ((void **)((unsigned char *)Play_GetScene() + 0xf0))[i];
 }
 
@@ -7123,7 +7107,6 @@ void Motion_UpdatePitcherLowCatchBehindReady() {}
 void Motion_UpdatePitcherLowCatchBehind(void) {
     extern unsigned char *gField;
     int Bases_HasRunnerInPlay(void);
-    void *Play_GetScene(void);
     void Anim_Advance(void *, int, int, int, float);
     void FieldModel_StartMotion(void *, int, int, int);
     int v;
@@ -7550,7 +7533,6 @@ void Motion_UpdateRunnerRoundBaseEnd(void) {
 
 /* Tells whether a fielder or an umpire is making a given movement. */
 int Fielder_IsDoingMotion(void *a0, int arg1) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     u32 arg0 = (u32)a0;
     s32 off;
@@ -7670,7 +7652,6 @@ s32 Fielder_IsInBackTurnedJump(u32 arg0) {
 
 /* Tells whether the fielder is getting up after being run over. */
 s32 Fielder_IsRisingAfterCrash(u32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     s32 off;
     u32 r;
@@ -7920,7 +7901,6 @@ s32 Fielder_IsInLowBounceStretch(u32 arg0) {
 
 /* Tells whether the pitcher is ducking under the catcher's throw to second. */
 s32 Pitcher_IsDucking(u32 arg0) {
-    extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     s32 off;
     u32 r;
@@ -8067,7 +8047,6 @@ s32 Fielder_IsRisingFromDive(u32 arg0) {
 typedef struct S3D5338 { u8 pad[0xE0]; void *a[4]; void *b[13]; } S3D5338;
 /* Tells whether the fielder is throwing himself for the ball in any way. */
 s32 Fielder_IsInDiveMotion(u8 n) {
-    extern void *Play_GetScene(void);
     s32 v;
     s32 k;
     if (Play_GetScene() == 0) return 0;

@@ -8,6 +8,8 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/game_root.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -763,7 +765,6 @@ extern "C" void OriginalTeamMenu_BuildParts(void *arg0) {
 }
 #pragma cplusplus reset
 
-void *GameRoot_GetScreenLayer(void);
 #pragma cplusplus on
 /* Creates the picture that slides behind the uniforms. */
 extern "C" void OriginalTeamMenu_BuildBackground(u8 *arg0) {
@@ -845,7 +846,6 @@ extern "C" void OriginalTeamMenu_BuildOptions(void *self) {
 }
 #pragma use_lmw_stmw reset
 extern "C" s32 TeamLogo_SetKind(...);
-extern "C" s32 TeamLogo_CreateIn(...);
 extern "C" s32 TeamMark_CreateIn(...);
 extern "C" s32 TeamFlag_CreateIn(...);
 extern "C" s32 fn_1_23FD4C(...);
@@ -1012,7 +1012,6 @@ s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
 s32 Layout_GetWidth(void);
 s32 Layout_GetHeight(void);
-void *GameRoot_GetScreenLayer(void);
 void *UniformView_Create(void *);
 void UniformView_Show(void *, s32);
 void *UniformView_GetModel(void *);

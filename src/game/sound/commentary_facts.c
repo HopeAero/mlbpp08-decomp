@@ -1,6 +1,7 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/field/fielder_speed_and_look.h"
 /* voice line of each name: with and without the pause */
 const u32 voiceLinesA[298] = {
     0x0, 0x682A, 0x682B, 0x682C, 0x682D, 0x682E, 0x682F, 0x6830, 0x6831, 0x6832, 0x6833, 0x6834,
@@ -73,7 +74,6 @@ extern f32 fn_1_189AF0(int);
 extern f32 fn_1_189A8C(int);
 extern f32 Commentary_CalcAngle(s32, f32, f32);
 extern f32 Math_Atan2(f32, f32);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void *fn_1_1923E8(void *);
 extern s32 Commentary_IsBottomHalf(void);
 extern s32 fn_1_19883C(void *);
@@ -1258,7 +1258,6 @@ s32 Commentary_GetNotedDistance(u8 *arg0, s8 arg1, u8 arg2) {
 static f32 mix_1984D4(f32 first, f32 second) {
     return (first * 0.3f + second * 0.7f) / 27.0f;
 }
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 f32 Commentary_GetBaseDistance(void) {
     return Math_GetDistance(0.0f, 0.0f, 19.4f, -19.4f);
 }

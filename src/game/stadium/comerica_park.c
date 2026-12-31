@@ -1,6 +1,8 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/field/ball.h"
+#include "game/match/play_camera.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -37,7 +39,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 extern s32 Task_Start(s32, s32, s32);
 extern void Stadium_Create(void *, s32);
-extern void Ball_SetBounceScale(f32, f32);
 extern void Stadium_Build();
 extern void *Fountains_Open(void *, void *, void *, void *);
 extern void Stadium_Destroy(void *, int);
@@ -464,13 +465,6 @@ void Fountains_Build(void * self_, void * n_, void * src_, void * objs_, void * 
 
 extern void TextureScroll_SetSpeed(void *, f32, f32);
 
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);
 extern void Stadium_CreateVideoBoard(void);

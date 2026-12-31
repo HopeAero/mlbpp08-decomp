@@ -5,6 +5,12 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/scene_man.h"
+#include "game/match/side_change_camera.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -71,7 +77,6 @@ extern s32 CommentaryTask_GetFramesLeft(void *);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 extern void SideChangeScene_StopSounds(void *);
 extern void *Scene_GetCamera(void *, s32);
-extern void SideChangeCamera_Apply(void *, void *);
 extern void *Stadium_Get(void);
 extern void CameraDirector_UseCamera(void *, void *);
 extern void FieldScene_RequestFiles(void *);
@@ -97,7 +102,6 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-void *fn_1_B9BD0(void *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -345,7 +349,6 @@ void SideChangeScene_Close(void) {
 extern void *lbl_1_data_6F248[];
 void FieldScene_Create(void *);
 void Math_ClearVec4(void *);
-void SideChangeCamera_Create(u8 *arg0);
 /* the vector's constructor from the shared header; the linker keeps the copy at Math_ClearVec4 */
 static void initVec4_2A9F34(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
@@ -403,7 +406,6 @@ void *FieldScene_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void SceneMan_Destroy(void *, s32);
 extern "C" void FieldScene_Release(void *);
 extern "C" void *lbl_1_bss_EAF8[];
 /* Frees the men and the bat of the scene of the change of sides. */
@@ -446,18 +448,14 @@ extern s32 Stadium_SetCrowdLevel();
 extern void Stadium_ShowOutside(void *);
 extern void *Ballpark_GetFieldingDugout(void *);
 extern void *Ballpark_GetBattingDugout(void *);
-extern void *Replay_Get(void);
 extern void Replay_CloseSign(void *);
 extern s32 Rand_Range(s32);
 extern void *Ballpark_SetCrowdMood(void *, s32);
 extern void SideChangeCamera_StartHomeStands(void *);
 extern void SideChangeCamera_SetShot(void *, s32);
 extern void SideChangeCamera_StartRecorded(void *);
-extern s32 RecordedCamera_GetLength(void *);
 extern void SideChangeCamera_StartMound(void *, f32 *);
 extern s32 SideChangeCamera_StartFollow(void *, s32, f32 *, f32);
-extern void SideChangeCamera_SetRandomShot(void *);
-extern void SideChangeCamera_SetNextShot(void *);
 extern void *ModelDetail_Create(void *);
 extern void ModelDetail_SetCamera(void *, s32);
 extern void ModelDetail_SetOn(void *, s32);
@@ -1128,7 +1126,6 @@ extern void *Announcer_Get(void);
 extern void Announcer_ForgetBatter(void *);
 extern s32 fn_1_234828(void *);
 extern void Announcer_CallHalfInning(void *);
-extern void Announcer_CallSituation(void);
 extern void Announcer_OpenSideChange(void *);
 
 /* Moves the camera of the change of sides and shows the stadium with it. */
@@ -1174,7 +1171,6 @@ void SideChangeScene_StopSounds(void *arg0) {
 extern s32 Fade_IsRunning(void);
 extern void fn_80044A08(void *, s32);
 extern void *InningBreakBoard_New(void *, s32);
-extern void *SideChangeCamera_Destroy(void *, s32);
 extern void *FieldScene_Destroy(void *, s32);
 #pragma cplusplus on
 /* When the picture is dark, the scene of the change of sides is over. */

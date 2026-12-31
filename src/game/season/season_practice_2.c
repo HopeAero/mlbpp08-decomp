@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/match/hud/pause_stats.h"
 extern void *SeasonAutoPractice_Get(void);
 extern void SeasonAutoPractice_Open(void);
 extern void SeasonAutoPractice_Close(void);
@@ -11,7 +12,6 @@ extern s32 SeasonAutoPractice_Choose(void *, s32, s32);
 extern void *SeasonPracticeManager_GetRecord(void *, u32);
 typedef struct { s32 id; s32 val; } Pair6BE8C0;
 typedef struct { Pair6BE8C0 e[3]; } Tbl6BE8C0;
-extern u32 Math_LimitTop(s32, s32);
 extern void *lbl_1_data_161E30[];
 extern void ListCursor_Create(void *);
 extern s32 ListCursor_GetIndex(void *);

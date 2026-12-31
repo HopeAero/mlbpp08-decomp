@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/hud/pause_stats.h"
 void fn_1_2E0D8(void *arg0, s32 arg1, u8 arg2);
 extern void *PlayerScoreList_Add();
 extern void *lbl_1_data_14C818[];
@@ -464,7 +465,6 @@ void PlayerList_FilterByAge(u8 *arg0, s32 arg1, s32 arg2) {
     RangeFilter_SetPair(arg0 + 0x1590, arg1, arg2, 1);
 }
 
-int Math_LimitTop(int a, int b);
 int Math_GetLargerInt_588CF8(int a, int b);
 int Math_ClampIntInRange_588CC0(int lo, int hi, int v) {
     return Math_GetLargerInt_588CF8(Math_LimitTop(v, hi), lo);

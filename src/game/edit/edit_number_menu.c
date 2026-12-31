@@ -9,6 +9,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/hud/count_panel.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -750,7 +752,6 @@ u16 PackedPlayer_GetUniformNumber(void *);
 u8 Roster_GetSlotLevel(void *);
 int fn_1_500EE4(void *);
 int fn_1_500EE8(void *, void *);
-s32 Team_CountRetiredNumbers(s32);
 void Team_GetRetiredNumbers(s32, s32 *);
 void *CursorFrame_New(void *, s32);
 void *NumberText_Create(void *, s32, s32);
@@ -1099,7 +1100,6 @@ void EditNumberMenu_CheckNumber(u8 *, u32);
 int fn_1_50188C(int *);
 s32 *fn_1_501890(void *, u32);
 void Player_SetUniformNumber(void *, u16);
-void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 f64 Math_SinOfFrame(s32);
 void Node_SetColor(void *, void *);
 void *Text_GetSeasonText(s32, s32);

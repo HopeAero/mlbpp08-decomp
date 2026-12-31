@@ -4,7 +4,23 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
-extern void Replay_Get(void);
+#include "game/match/at_bat/strike_zone.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/effect.h"
+#include "game/match/field/play_scene.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/hud/milestone_panel.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/hud/pause_stats.h"
+#include "game/match/hud/pitch_hint.h"
+#include "game/match/hud/pitcher_panel.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/hud/remote_panel.h"
+#include "game/match/hud/replay_overlay.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/recorded_camera.h"
 void *AtBatScene_ShowMatchupRecord(s32 *arg0);
 extern u8 Player_GetOwnPitchType(void *);
 int Runner_IsInReadyPose(u32 arg0);
@@ -41,10 +57,6 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void ModelSet_Init(void *, void *, s32);
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
-#pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
     s32 b = CelebrationCast_Update(p + 0x1ab0);
@@ -97,13 +109,10 @@ extern s32 AtBatScene_SetLights(void *);
 extern void AtBatScene_ScaleModel(void *, void *, f32);
 extern void AtBatScene_PlaceModel(void *, void *, f32, f32, f32);
 extern void Node3D_SetChanged(void *, s32);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetColor(void *, void *);
 extern f32 Field_GetMoundHeight(void);
 extern void *MatchLoad_GetCrew(void *);
-extern void *Effect_NewSet(void *);
 extern void *Ballpark_GetNode(void *);
-extern void Effect_SetParent(void *, void *);
 extern void PlateGroup_Init(void *, void *);
 extern void PlateGroup_PlacePitcher(void);
 extern void *PlateGroup_GetPitcher(void *);
@@ -138,32 +147,23 @@ extern void *RenderState_GetUnlit(void);
 extern void *RenderState_GetBlendedDepthWrite(void);
 extern void *lbl_1_data_1684CC[];
 extern s32 Ballpark_GetLightSet(void *);
-extern void *HomeRunPanel_New(void *);
-extern void *BatterPanel_New(void *, void *);
 extern void *PitchName_New(void *, int);
 extern void PitchName_SetPos(void *, f32, f32);
 extern void *PitchSpeed_New(void *);
 extern void *AtBatScene_HidePitchSpeed(void *);
-extern u8 SuccessMatch_IsPractice(void);
 extern void *Scoreboard_New(void *, void *, int);
 extern void *WindPanel_New(void *, void *);
 extern void WindPanel_SetWind(void *, u8, u8);
 extern s32 Pane_SetPosXY(void *);
 extern void *BattingPracticePanel_New(void *, void *, void *);
-extern void *PitcherPanel_New(void *, void *);
 extern void *PitchList_New(void *, void *);
 extern void *ShiftPanel_New(void *, void *);
 extern void *FieldingPracticePanel_New(void *, void *, void *);
 extern void *PlayerPlate_New(void *, int);
 extern void PlayerPlate_SetBackVisible(void *, int);
 extern void *RunnerBoxes_New(void *, void *, void *, void *, void *);
-extern void *PitchingPracticePanel_New(void *, void *, void *);
 extern void *PitchCount_New(void *, void *);
-extern void *SkillStrip_New(void *);
 extern s32 Input_GetControllerType(s32);
-extern void *PitchHint_New(void *, void *);
-extern s32 PauseStats_IsAllowed(void);
-extern void *PauseStats_New(void *, void *);
 extern void *MilestonePanel_New(void *, void *);
 extern void *CheerTask_New(void *, void *, int);
 extern s32 Match_IsLifeMode(void);
@@ -173,17 +173,14 @@ extern s32 Season_IsRegularSeason(void *);
 extern s32 Season_IsAllStarDay(void *);
 extern s32 Match_IsExhibitionMode(void);
 extern void *BullpenPanel_New(void *, void *);
-extern void *RemotePanel_New(void *, void *);
 extern void *CallText_Create(void *, void *);
 extern void CallText_SetPos(void *, f32, f32);
 extern void CallText_Show(void *, s32);
 extern void AtBatScene_HideByMode(void *);
 void Task_Kill(s32);
 extern void *Task_Start(void *, void *, s32);
-void BatterPanel_SetVisible(void *, void *);
 extern void *SkillStrip_Refresh(void *, s32);
 extern void PitcherPanel_SetData(void *, s32, void *, s32, u16, u16, s32, s32);
-extern void PitcherPanel_SetVisible(void *, s32);
 extern u8 *gMatch;
 typedef struct RunnerSlot { u8 id; u8 pad1[7]; void *player; u8 padC[0xC]; } RunnerSlot;
 static inline RunnerSlot *getRunnerSlot(s32 i) {
@@ -236,7 +233,6 @@ extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
 extern void UpdateTask_Create(void *);
 extern void UpdateTask_Destroy(void *, s32);
-
 
 #pragma dont_inline on
 
@@ -354,7 +350,6 @@ extern void *gField;
 extern void *Math_SetVec4(f32 *, f32, f32, f32);
 extern f32 Math_Atan2(f32, f32);
 extern void Model_SetRotation(void *, void *);
-extern void *fn_1_B9BD0(void *);
 
 extern u16 Runner_GetMotionBeforePitch(int);
 #pragma opt_strength_reduction off
@@ -433,11 +428,9 @@ extern void FielderModel_Destroy(void);
 extern void FieldUmpireModel_Create(void);
 extern void FieldUmpireModel_Destroy(void);
 extern void *Scene_Init(void *);
-extern void *GameRoot_GetScreenLayer(void);
 extern void *Camera_Create(void *);
 extern void Camera_SetClearsDepth(void *, s32);
 extern void Camera_SetNearPlane(void *, f32);
-extern void Camera_SetFarPlane(void *, f32);
 void fn_1_749F8C(void *, f32, f32, f32, f32);
 
 /* Makes all the characters seen in a match: plate group, fielders, runners and coaches. */
@@ -588,7 +581,6 @@ struct Self_749FD4 {
     Obj_749FD4 *mF8[4];
 };
 extern "C" void BenchPlayers_Destroy(void *, s32);
-extern "C" void fn_1_235A30(void *, s32);
 /* Frees everything the scene of the at-bat has made: ball, marks, panels, lights and camera. */
 extern "C" void AtBatScene_Release(u8 *self) {
     s32 i;
@@ -1109,13 +1101,10 @@ void AtBatScene_WaitStadium(u8 *arg0) {
 extern s32 Engine_GetPad(void);
 extern void **PadManager_GetGcPad(s32, s32);
 extern void **PadManager_GetRemote(s32, s32);
-extern void Replay_Get(void);
 extern void Replay_CloseSign(void);
 extern f32 Fade_GetOpacity(void);
-extern void Screen_StartFadeIn(s32);
 extern s32 Practice_IsFullBatting(void);
 extern s32 Practice_IsFullPitching(void);
-extern void MilestonePanel_SetVisible(void *, s32);
 extern void MilestonePanel_Refresh(void *);
 /* Moves the whole scene of the at-bat for one frame: players, ball, camera and panels. */
 void AtBatScene_Update(u8 *arg0) {
@@ -1138,7 +1127,6 @@ void AtBatScene_Update(u8 *arg0) {
     extern s32 FieldModel_GetMotion(void *, s32, s32);
     extern s32 PlateGroup_GetCatcher();
     extern void *PlateGroup_GetUmpire(void *);
-    extern void fn_1_BA4C4(void *, s32);
     extern void AtBatScene_UpdateIntroCamera(u8 *);
     extern void Model_SetShadowMode(void *, int);
     extern int AtBatScene_IsPitcherReacting(void *);
@@ -1565,10 +1553,8 @@ typedef struct {
     u8 pad23DA0[0x23EE8 - 0x23DA0];
     void *m23EE8;
 } Self_74C7D0;
-extern void fn_1_235C4C(void *, s32);
 extern s32 PlateGroup_GetCatcher(void *);
 extern void *PlateGroup_GetUmpire(void *);
-extern void fn_1_BA4C4(void *, s32);
 /* Hides the players and marks that do not belong to the mode: fielders in batting practice, batter in pitching
    practice and so on. */
 void AtBatScene_HideByMode(void *arg0) {
@@ -2053,7 +2039,6 @@ void AtBatScene_DressFielders(void *arg0) {
     extern void Model_SetGloveColor(void *, void *);
     extern u8 Player_GetThrowingHand(void *);
     extern void Model_SetSide(void *, s32);
-    extern void *fn_1_B9BD0(void *);
     extern void Anim_SetMirrored(void *, int);
     struct G74DE74 { u8 pad[0x19FA0]; void *e[9][6]; };
     u8 *obj = (u8 *)arg0 + 0xEB60;
@@ -3036,7 +3021,6 @@ void AtBatScene_RefreshSkillStrip(void *arg0) {
     }
 }
 
-extern void *SkillStrip_SetVisible(void *, s32);
 /* Hides the strip with the abilities that count now. */
 void AtBatScene_HideSkillStrip(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0x154);
@@ -3975,14 +3959,12 @@ void Hud_ShowPitchHint(void) { AtBatScene_ShowPitchHint(AtBatScene_Get()); }
 
 /* Leaves the hint of the pitch to be chosen again. */
 void AtBatScene_ClearPitchHint(void *arg0) {
-    void PitchHint_FadeOut(void *);
     void *p = *(void **)((u8 *)arg0 + 0x164);
     if (p != 0) {
         PitchHint_FadeOut(p);
     }
 }
 
-extern void PitchHint_FadeOut(void *);
 extern void PitchHint_SetVisible(void *, s32);
 extern void RemotePanel_ShowSwingTiming(void *);
 /* Hides the hint of the pitch that may come. */

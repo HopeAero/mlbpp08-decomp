@@ -3,6 +3,11 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/box_score.h"
+#include "game/match/box_score_table.h"
+#include "game/match/match_setup.h"
+#include "game/match/pitch_plot_result.h"
+#include "game/match/pitch_result.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
@@ -135,7 +140,6 @@ public:
 extern "C" {
 extern u32 lbl_1_data_3F780;
 extern u32 lbl_1_data_3F784;
-extern void BoxScoreTable_BuildFrame(void *);
 extern void Screen_AddPicture(void *, s32, u32, s32);
 extern s32 PlayerRowList_Create(s32);
 extern void Match_ListBattersByOrder(s32, void *, s32);
@@ -147,9 +151,7 @@ extern s32 BoxScore_GetScrollBar(u8 *, s32);
 extern void Pane_SetRect(void *, void *);
 inline void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
-extern void *TableRow_New(void *);
 extern s16 PlayerPlate_GetWidth(void);
-extern void TableRow_AddCell(void *, s32, f32, f32, f32);
 extern void TableRow_BuildPicture(void *);
 extern void TableRow_AddNumber(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, u32, u32);
@@ -160,14 +162,12 @@ extern void *BattingBoxScore_CreateStat(Obj1A283C *, void *, u8 *, s32, s32, f32
 extern void *BattingBoxScore_CreateTotal(Obj1A283C *, void *, u8 *, s32, f32, f32);
 extern void *Match_GetSide(s32);
 extern u16 *Match_GetPlayerSeasonBatting(void *, s32);
-extern u16 Stats_CalcAverage(u32, u32);
 extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 extern u8 *Match_GetBattingStats(s32, u8);
 extern void *ModeMatch_Get(void);
 extern s32 Roster_SumSeasonAtBats(s32);
 extern s32 Roster_SumSeasonHits(s32);
 extern s32 Roster_SumSeasonHomeRuns(s32);
-extern void *BoxScoreTable_CreateDashes(void *, void *, f32, f32);
 }
 
 #pragma dont_inline on
@@ -406,8 +406,6 @@ extern "C" void *BattingBoxScore_CreateAverage(s32, s32, f32, f32, f32);
 extern "C" void BoxScore_Accept(void);
 extern "C" void BoxScore_Build(void);
 extern "C" void BoxScore_Cancel(void);
-extern "C" void BoxScore_PlaceTableForExit(void);
-extern "C" void BoxScore_Refresh(void);
 extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
@@ -468,10 +466,7 @@ extern "C" void* TableRowList_DestroyEnd(void* arg0, int arg1);
 extern "C" int TableRowList_GetPrevLink(int* arg0);
 extern "C" s32 TableRowList_GetNextLink(void *arg0);
 extern "C" void *TableRowList_GetLinkValue(void *arg0);
-extern "C" void ResultScreen_BuildParts(void);
-extern "C" void BoxScoreTable_LoadFiles(void);
 extern "C" void BoxScoreTable_PlaceTable(void);
-extern "C" void BoxScoreTable_UpdateScroll(void);
 extern "C" void BoxScoreTable_ScrollUp(void);
 extern "C" void BoxScoreTable_ScrollDown(void);
 extern "C" void BoxScoreTable_ScrollRight(void);

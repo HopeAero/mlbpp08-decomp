@@ -6,6 +6,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/hud/milestone_panel.h"
+#include "game/match/match_setup.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
@@ -23,10 +26,8 @@ extern u8 *gMatch;
 
 extern void *Screen_CreateButtonIcon(void *, s32);
 extern s32 Input_GetButtonPicture(s32, s32);
-extern void StepState_Set(void *, s32);
 extern s32 Input_GetControllerType(s32);
 
-void* Player_GetSeasonStatsById(void);
 extern u32 SeasonPitching_GetLosses(void*);
 extern u32 SeasonPitching_GetWins(void*);
 unsigned int SeasonStats_CalcAverage(unsigned int* arg0);
@@ -62,8 +63,6 @@ void *PauseStats_New(void *arg0, void *arg1) {
     return p;
 }
 #pragma function_align 4
-extern void StepState_Create(void *);
-extern void StepState_Set(void *, s32);
 /* panel with the season numbers of the batter or the pitcher, with pages that slide sideways */
 #pragma cplusplus on
 struct Part_BCCAC { virtual void vf08(); virtual void vf0C(); virtual void show(s32 visible); };
@@ -133,7 +132,6 @@ extern s32 *pagesHere_BCCAC[8] ;
 extern s32 *pagesOther_BCCAC[8] ;
 extern s32 pageNames_BCCAC[20] ;
 extern "C" void *lbl_1_data_10AF8[];
-extern "C" void StepState_Create(void *);
 extern "C" s32 Season_GetCalendar(void);
 extern "C" s32 Season_IsAllStarDay(s32);
 extern "C" s32 Season_IsWorldSeriesTime(s32);
@@ -356,7 +354,6 @@ public:
     virtual void v15(s32 a);
 };
 extern "C" void FormIcon_SetPicture(void *, u8);
-extern "C" void StepState_Set(void *, s32);
 extern "C" void PauseStats_RefreshBatter(void *);
 extern "C" void PauseStats_RefreshPitcher(void *);
 extern "C" void PauseStats_UpdatePlace(void *);
@@ -665,7 +662,6 @@ extern "C" u16 Match_GetPlayerAtBats(void *, u8);
 extern "C" u16 Match_GetPlayerHits(void *, u8);
 extern "C" u16 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
-extern "C" u16 Stats_CalcAverage(u32, u32);
 extern "C" u32 Player_GetSeasonHits(u16);
 extern "C" u32 Player_GetSeasonHomeRuns(u16);
 extern "C" u32 Player_GetSeasonRunsBattedIn(u16);

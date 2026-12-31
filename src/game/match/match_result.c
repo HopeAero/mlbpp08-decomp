@@ -5,6 +5,8 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "game/match/box_score.h"
+#include "game/match/pitch_plot_result.h"
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 struct VObj1B12D4 {
@@ -570,9 +572,6 @@ const s32 PanelDigits::offsetY;
 extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MatchResult_Destroy(void);
-extern "C" void MatchResult_Init(void);
-extern "C" void MatchResult_Release(void);
 extern "C" void MenuScreen_BuildBackground(void);
 extern "C" void MenuScreen_CompilePictures(void);
 extern "C" void MenuScreen_HideSheet(void);
@@ -605,7 +604,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void ResultScreen_BuildParts(void);
 extern "C" void fn_1_230DD0(void);
 extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateHelpOverlay(void);

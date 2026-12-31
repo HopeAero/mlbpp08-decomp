@@ -8,6 +8,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 void *Life_GetPlayerRecord(void);
 typedef struct Grid43BEB0 {
     u8 pad0[0x2BA4];
@@ -804,7 +805,6 @@ void LifeCreatedPlayerMenu_OnLeave(u8 *arg0) {
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void TeamPicker_SetTeam(void *, s32);
 extern "C" void TeamPicker_SetPos(void *, void *);
-extern "C" void *TeamLogo_CreateFor(void *, s32, s32);
 extern "C" void Match_LoadClubPlayers(s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *StretchFrame_New(void *, s32);

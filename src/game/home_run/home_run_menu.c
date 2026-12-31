@@ -8,7 +8,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void *HomeRunMenu_GetText(s32 arg0);
+#include "game/match/hud/replay_overlay.h"
+#include "game/match/match_setup.h"
+#include "game/match/result_scene.h"
 extern int fn_1_32EEF0(u8 c);
 extern int fn_1_32EEA0(u8 c);
 extern u8* gHomeRunMode[];
@@ -1099,7 +1101,6 @@ static inline u8 *GetTableEntry328CA4(u8 *table, s32 index) {
 
 #pragma pop
 
-extern void Match_FillSlot(u8 *dst, u8 *src, u8 idx);
 
 /* Fills a slot from the team member at batting-order position `order`. */
 static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
@@ -1112,7 +1113,6 @@ static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
 
 #pragma pop
 extern u8 Player_GetRecordTeam(void *);
-extern void Match_FillSlot(u8 *dst, u8 *src, u8 idx);
 
 extern s32 Match_IsLeagueMode(void);
 extern void *Season_GetCalendar(void);
@@ -1670,8 +1670,6 @@ void HomeRunMode_StartTry(void) {
     extern u8 *gHomeRunMode[];
     extern s8 *gGameState;
     extern u8 *gAtBat;
-    extern u8 *HomeRunMode_GetRankingEntry(s32);
-    extern u8 *HomeRunMode_GetRanking(void);
     extern void DisplayStyle_Reset(void);
     u8 v; u8 on;
     Flags32EF98 *f;
@@ -1716,7 +1714,6 @@ typedef struct { u8 d[0xB0]; } Big32F0E8;
 typedef struct { u32 a; u32 b; } Small32F0E8;
 typedef struct { u8 x0; u8 x1; u16 a[10]; u8 x16; u8 pad17; u16 x18; u8 x1a; u8 x1b; u8 pad1c[4]; s32 x20; u8 x24; } Info32F0E8;
 extern u8 *HomeRunMode_GetCurrentResult(void);
-extern u8 *HomeRunMode_GetRankingEntry(s32);
 extern u8 *HomeRunMode_GetSettings(void);
 extern u8 Player_GetRecordTeam(void *);
 extern void Player_Pack(void *, void *);
@@ -1881,7 +1878,6 @@ void *HomeRunMenu_New(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" u8 *HomeRunMode_GetSettings(void);
-extern "C" u8 *HomeRunMode_GetRankingEntry(s32);
 extern "C" s32 Scene_GetPrevious(...);
 extern "C" s32 MenuScreen_Create(...);
 extern "C" u8 lbl_1_data_125D30[];
@@ -2120,8 +2116,6 @@ u8 *HomeRunMode_GetPlayerData(void);
 u8 *HomeRunMode_GetPointsRow(s32);
 u8 *HomeRunMode_GetClubRow(s32);
 u8 *HomeRunMode_GetClubPointsRow(s32);
-u8 *HomeRunMode_GetRankingEntry(s32);
-u8 *HomeRunMode_GetRanking(void);
 s32 YesNoWindow_IsWaiting(void *);
 s32 YesNoWindow_ReadAnswer(void *);
 void HomeRunSave_Pack(void);
@@ -2390,7 +2384,6 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
 #pragma cplusplus reset
 
 extern "C" u8 *HomeRunMode_GetSettings(void);
-extern "C" u8 *HomeRunMode_GetRanking(void);
 extern "C" int Node_IsVisible(void *);
 /* Darkens the options that cannot be used: save without changes and erase without records. */
 extern "C" void HomeRunMenu_ShadeOptions(u8 *arg0) {

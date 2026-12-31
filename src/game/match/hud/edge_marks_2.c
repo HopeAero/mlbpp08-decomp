@@ -7,6 +7,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/pitch_history.h"
+#include "game/match/menu/match_sub_menu.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -50,8 +53,6 @@ public:
 #pragma cplusplus reset
 extern void PositionBadge_SetPosition(void *, void *);
 extern void *PitchHistory_Create(void *, s32);
-extern void PitchHistory_Build(void *);
-extern void MatchSub_SaveBackup(void);
 extern u8 *gMatch;
 extern u8 *gGameState;
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -752,7 +753,6 @@ void Match_PrepareMenuData(void) {
     Match_SetMenuTeam(1);
     MatchSub_SaveBackup();
 }
-void CpuSub_UpdatePitcher(void);
 void *CommentaryTask_Get(void);
 void CommentaryTask_NoteMenBeforeChange(void *);
 void Match_SetMenuTeam(int);
@@ -936,9 +936,6 @@ extern "C" void *PitchHistory_Destroy(void *arg0, int arg1) {
 extern "C" int Input_IsGroupRightPressed_7A150();
 extern "C" int Input_IsGroupLeftPressed_7A1F0();
 extern "C" int Match_GetPausePad();
-extern "C" void PitchHistory_Collect(u8 *);
-extern "C" void PitchHistory_ShowTurn(u8 *, s32);
-extern "C" void PitchHistory_RefreshZones(u8 *);
 extern u8 *gMatch;
 extern u8 *gGameState;
 #pragma push
