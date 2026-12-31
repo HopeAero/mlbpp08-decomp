@@ -4,6 +4,8 @@
 #include "unk8003E330.h"
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/movie.h"
+#include "engine/gfx/render_state.h"
+#include "engine/movie/thp_player.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -123,8 +125,6 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 s32 Memory_Free(s32);
 void Gfx_WaitDrawDone(s32);
 
-s32 THPPlayer_Play(void);
-s32 THPPlayer_Stop();
 
 extern u32 OSGetTick(void);
 
@@ -140,8 +140,7 @@ extern void Memory_Delete(void*);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void Node_Update(void);
-extern "C" void Node_Draw(void);
+extern "C" void Node_Update(void *);
 extern "C" s32 MovieView_Destroy(s32 arg0, int arg1);
 extern "C" void MovieView_Draw(void *arg0);
 
@@ -214,7 +213,7 @@ u32 Color_GetBytes(void *);
 #pragma ppc_iro_level 1
 #pragma fp_contract off
 
-void Gfx_ResetState(GfxState *p);
+void Gfx_ResetState(void *);
 #pragma pop
 
 #pragma push
@@ -533,9 +532,8 @@ void Movie_SetPlay(void *arg0, s32 arg1) {
     }
 }
 
-s32 THPPlayer_GetState();
 
-s32 Movie_IsPlaying(void) {
+s32 Movie_IsPlaying(void *arg0) {
     return (THPPlayer_GetState() - 2) == 0;
 }
 
@@ -547,8 +545,7 @@ s32 Movie_IsAnyPlaying(void) {
     return 0;
 }
 
-void Movie_StopOnError(void) {
-    M2C_UNK THPPlayer_Stop();
+void Movie_StopOnError(void *arg0) {
     if (THPPlayer_GetState() == 5) {
         THPPlayer_Stop();
     }
@@ -577,10 +574,6 @@ void MovieView_SetMovie(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
 }
 
-M2C_UNK THPPlayer_Play();
-void RenderState_Use(s32);
-void THPPlayer_DrawCurrentFrame(void *, s32, s32, s32, s32);
-void THPPlayer_EndDraw(void);
 #pragma dont_inline on
 void MovieView_Draw(void *arg0) {
     s32 saved;
@@ -615,7 +608,7 @@ s32 Movie_UpdateLoad(void *arg0, void *arg1) {
     s32 THPPlayer_UpdateReadComponents(void);
     s32 THPPlayer_EndOpen(s32);
     s32 Memory_Free(s32);
-    int Heap_Alloc();
+    void *Heap_Alloc(void *, s32, s32);
     u32 OSGetTick(void);
     Movie_80051240 *p = arg0;
 

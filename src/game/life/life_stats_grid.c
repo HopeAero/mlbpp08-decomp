@@ -19,6 +19,9 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_ability_history_menu.h"
+#include "game/life/life_contact_plate.h"
+#include "game/system/file_set.h"
 
 const D7CF0_Pair lbl_1_rodata_2F750[30] = {
     { 2, 0x40000AC8 }, { 3, 0x40000B10 }, { 5, 0x40000BA0 },
@@ -59,14 +62,14 @@ s32 s_table4D0774_headsB_13F148[6] = {
 };
 s32 s_table4D0774_headsC_13F160[2] = { 0x400739CC, 0x400739D0 };
 s32 s_table4D0774_style_13F168 = 1;
-extern void NumberTextList_Create(void *);
-extern void PlayerNumberList_Create(void *);
+extern void *NumberTextList_Create(void *);
+extern void *PlayerNumberList_Create(void *);
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
 #pragma cplusplus reset
 extern void *LifeStatsIconList_Create(void *);
 extern void *LifeStatsClubList_Create(void *);
-extern void *LifeStats_GetSeason(s32);
+extern u8 *LifeStats_GetSeason(s32);
 extern s32 Stats_CalcRate(s32, s32);
 static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     u32 a = *(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 22;
@@ -207,7 +210,7 @@ extern "C" void fn_1_32EB0(void *);
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 void LifeStatsIconListIter_Set(void *, s32, s32);
 s32 *LifeStatsIconList_FindEntry(void *, u32);
 void UpdateTask_End_4B1C(void *);
@@ -265,7 +268,7 @@ void LifeStatLine_AddEarnedRuns(void *, int);
 
 #pragma dont_inline reset
 
-void Pane_Destroy(void *, s32);
+void *Pane_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -288,9 +291,9 @@ extern s32 Pane_SetPos(void*);
 
 extern s32 Pane_GetPos(void*);
 
-extern s32 Pane_GetX(void*);
+extern f32 Pane_GetX(void *);
 
-extern s32 Pane_GetY(void*);
+extern f32 Pane_GetY(void *);
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, s32);
@@ -337,7 +340,7 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
+extern "C" void *Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -448,7 +451,7 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Create(void *);
+extern "C" void *Pane_Create(void *);
 
 #pragma cplusplus reset
 
@@ -569,9 +572,8 @@ void *LifeStatsClubList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
-extern void PlayerNumberList_Destroy(void *, s32);
-extern void fn_1_D8B7C(void *, s32);
-extern void NumberTextList_Destroy(void *, s32);
+extern void *PlayerNumberList_Destroy(void *, s32);
+extern void *NumberTextList_Destroy(void *, s32);
 /* Deletes the grid with the numbers of a table of statistics and what it holds. */
 void *LifeStatsGrid_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -597,13 +599,13 @@ extern "C" s32 *LifeStatsIconListIter_GetValue(void *arg0);
 extern "C" void LifeStatsIconListIter_Copy(s32 *arg0, const s32 *arg1);
 extern "C" void LifeStatsIconList_GetBegin(void *arg0, u32 arg1);
 extern "C" void LifeStatsIconListIter_InitNull(void *arg0);
-extern "C" s32 NumberTextIter_NotEqual(...);
-extern "C" s32 NumberTextList_End(...);
-extern "C" s32 NumberTextIter_Next(...);
-extern "C" s32 NumberTextIter_Get(...);
-extern "C" s32 NumberTextIter_Copy(...);
-extern "C" s32 NumberTextList_Begin(...);
-extern "C" s32 NumberTextIter_Clear(...);
+extern "C" s32 NumberTextIter_NotEqual(void);
+extern "C" void NumberTextList_End(void *, void *);
+extern "C" void NumberTextIter_Next(s32 *);
+extern "C" void *NumberTextIter_Get(void *);
+extern "C" void NumberTextIter_Copy(s32 *, const s32 *);
+extern "C" void NumberTextList_Begin(void *, u32);
+extern "C" void NumberTextIter_Clear(void *);
 class Obj4D00F4 { public: virtual ~Obj4D00F4(); };
 typedef struct { u32 a, b; } It4D00F4;
 #define D4D00F4(p) (*(Obj4D00F4 **)(p))
@@ -781,7 +783,7 @@ int LifeStatsGrid_GetLineCount(void *arg0) {
 }
 
 /* Gives one line of the table to move it with the others: the headings or a row. */
-void *LifeStatsGrid_GetLine(void *arg0, int arg1, int arg2) {
+void *LifeStatsGrid_GetLine(void *arg0, int arg1, u32 arg2) {
     void *p;
     if (arg2 == 0) {
         p = *(void **)((char *)arg0 + 0x120 + arg1 * 4);
@@ -813,8 +815,7 @@ extern "C" int LifeStatsGrid_IsMoving(void *arg0) {
 extern "C" s32 LifePitchingStatsMenu_GetReturnScene(void);
 extern "C" s32 LifeBattingStatsMenu_GetReturnScene(void);
 extern "C" s32 Season_GetLastSeasonIndex(void *);
-extern "C" void *Life_GetRetirementData(void);
-extern "C" u8 LifeRetirement_GetYearIndex(void *);
+extern "C" u8 *Life_GetRetirementData(void);
 extern "C" void LifeStatsGrid_FillClubs(void *, s16);
 extern "C" void LifeStatsGrid_FillYears(void *, s16);
 extern "C" s32 LifeStatsGrid_CountRows(void *);
@@ -862,7 +863,6 @@ struct Table4D0774 {
     u8 pad98C[0xC];
     Unk4D1F98 params;
 };
-extern "C" s32 LifeStatsGrid_GetColumnCount(s32);
 extern "C" void *ScrollStepList_Create(void *);
 extern "C" void *TableLayout_Create(u8 *);
 extern "C" void *ScrollStepList_Add(void *, void *);
@@ -883,7 +883,7 @@ extern "C" void PageScrollList_SetWrapFade(void *, int);
 extern "C" void *ScrollStepList_GetPoint(void *, void *);
 extern "C" int ColumnWidthList_Add(void *, f32 *);
 extern "C" void ColumnStyleList_Add(void *);
-extern "C" u8 *LifeStatsCells_New(void *, Layout4D0774 *);
+extern "C" u8 *LifeStatsCells_New(void *, void *);
 extern "C" void ScrollListBase_AddRowNode(void *, void *, int);
 extern "C" void *Math_SetPoint(void *, f32, f32);
 extern "C" void PageScrollList_SetClipRect(void *, void *);
@@ -892,7 +892,7 @@ extern "C" VCls1C_4CC *ScrollList_New(void *, void *, int);
 extern "C" void ScrollListBase_SetCullAxes(void *, int);
 extern "C" void ColumnWidthList_ClearAll(void *);
 extern "C" void ColumnStyleList_ClearAll(void *);
-extern "C" void ColumnWidthList_GetAt(void *, u32);
+extern "C" void ColumnWidthList_GetAt(void *, s32);
 extern "C" void Pane_SetClipping(void *, int);
 extern "C" Obj4CD330 *CursorFrame_New(void *, int);
 extern "C" void CursorFrame_SetKind(void *, int);
@@ -930,7 +930,6 @@ extern "C" void RowWidget_PlaceNumber(void *, u32, void *, u8);
 extern "C" void LifeStatsGrid_ShowVisibleCells(void *);
 extern "C" void LifeStatsGrid_ShowColumnHelp(void *);
 extern "C" void *TableLayout_Destroy(void *, int);
-extern "C" void fn_1_D8C84(void *, int);
 
 typedef int (*AppendWidth4D0774)(void *, const f32 &);
 typedef f32 *(*ColumnWidth4D0774)(void *, u32);
@@ -1348,7 +1347,7 @@ void *ColumnWidthList_Create(void *arg0) {
 
 void *ColumnWidthList_DestroyBase(void *, int);
 /* Deletes the list with the widths of the columns. */
-void *ColumnWidthList_Destroy(register void *arg0, register int arg1) {
+void *ColumnWidthList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ColumnWidthList_DestroyBase(arg0, -1);
         if (arg1 > 0) {
@@ -1425,7 +1424,7 @@ void ColumnStyleList_ClearAll(void *arg0) {
 }
 
 /* Gives one entry of the list with the widths of the columns. */
-void ColumnWidthList_GetAt(void *arg0, u32 arg1) {
+void ColumnWidthList_GetAt(void *arg0, s32 arg1) {
     ColumnWidthList_FindEntry(arg0, arg1);
 }
 
@@ -1571,7 +1570,7 @@ extern void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1);
 extern void ScrollListBase_GetClipRect(void *arg0);
 extern s32 PageScrollList_CalcScrollDistance(void *arg0, s32 arg1);
 extern int NumberTextList_GetSize(void *arg0);
-extern void *PanelPictureList_At(void *arg0, void *arg1);
+extern void **PanelPictureList_At(void *, void *);
 /* Shows only the numbers that are in view and hides the others, to save work. */
 extern "C" void LifeStatsGrid_ShowVisibleCells(void *self_) {
     S4D2130 *self = (S4D2130 *)self_;

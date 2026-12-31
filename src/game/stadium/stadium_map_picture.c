@@ -6,6 +6,7 @@
 #include "unk8003E330.h"
 #include "game/menu/name_keyboard.h"
 #include "game/stadium/stadium_map_picture.h"
+#include "engine/2d/picture_group.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -57,8 +58,6 @@ public:
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {

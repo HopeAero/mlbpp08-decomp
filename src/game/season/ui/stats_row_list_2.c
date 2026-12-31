@@ -14,6 +14,8 @@
 #include "game/season/ui/season_spin_effect.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/uniform_editor.h"
 struct Rod12 { u32 a, b, c; };
 struct Pair8 { s32 a, b; };
 struct Rod16 { u32 a, b, c, d; };
@@ -158,13 +160,12 @@ struct VObj5B0018_Self {
     virtual void vf38();
     virtual s32 vf3C();
 };
-extern "C" void GridScrollList_GetNode(void *);
+extern "C" void *GridScrollList_GetNode(void *);
 extern "C" VObj5B0018_Self *GridScrollList_GetColumnList(void *);
 extern "C" void GridScrollList_Update(void *);
 extern "C" f32 *ColumnWidthList_GetAt(void *, s32);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void *Pane_GetPos(void *);
-extern "C" void Math_CopyPoint(void *, void *);
 extern "C" s32 StatsRowList_GetRowWidget(void *, u32, u32);
 extern "C" void Pane_SetX(void *, f32);
 extern "C" s32 ScrollListBase_GetIndex(void *);
@@ -216,7 +217,7 @@ extern "C" void StatsRowList_Update(VObj5B0018_Self *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 *RowWidgetList_Get(void *arg0, u32 arg1);
-extern "C" void fn_1_5451E8();
+extern "C" void fn_1_5451E8(void *);
 class V5B021C { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { s32 a, b; } T5B021C;
 #pragma use_lmw_stmw on
@@ -290,7 +291,7 @@ void *StatsListDisplay_CopyPositioned(void *arg0, void *arg1) {
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" {  void ScrollList_Init(void);  void Math_ClearRect(void); void GridScrollList_Build(void);  void RowWidget_AddCells(void); void RowWidget_Flush(void);  void CellStrip_AddCellsFrom(void);   void ScrollListBase_SetClipRect(void); void ScrollListBase_AddScrollBar(void); void ScrollListBase_AddRowNode(void); void ScrollNodeList_Push(void); void ScrollListBase_GetRootNode(void); void ScrollListBase_GetBackNode(void); void ScrollListBase_GetScrollBarNode(void);  void CursorFrame_SetSizeKind(void); void CursorFrame_SetKind(void); void CursorFrame_SetHeight(void); void Pane_SetPos(void); void Pane_AddX(void); void Pane_SetRoot(void);  }
+extern "C" {  void ScrollList_Init(void);   void GridScrollList_Build(void *, void *);  void RowWidget_AddCells(void); void RowWidget_Flush(void *, s32);  void CellStrip_AddCellsFrom(void);   void ScrollListBase_SetClipRect(void); void ScrollListBase_AddScrollBar(void *, void *); void ScrollListBase_AddRowNode(void *, void *, s32); void ScrollNodeList_Push(void); void ScrollListBase_GetRootNode(void *); void ScrollListBase_GetBackNode(void *); void *ScrollListBase_GetScrollBarNode(void *);  void CursorFrame_SetSizeKind(void *, s32); void CursorFrame_SetKind(void *, s32); void CursorFrame_SetHeight(void *, f32); void Pane_SetPos(void *, void *); void Pane_AddX(void *, f32); void Pane_SetRoot(void *, s32);  }
 struct Q5B0470 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct I5B0470 { s32 a; s32 b; f32 v; u8 pad[0x14]; };
 class V5B0470 { public: virtual void v0(); virtual void v1(); virtual void v2(s32 n); virtual void v3(); virtual void v4(); virtual void v5(Q5B0470 *q); };
@@ -697,7 +698,7 @@ void SeasonSlideEffect_StepIdle(void) {
 }
 
 extern void SeasonAnimatedPicture_Update(void *);
-extern void *SeasonAnimatedPicture_GetFader(void *);
+extern s32 SeasonAnimatedPicture_GetFader(void *);
 extern s32 SeasonSlideEffect_GetSlide(void *);
 extern void *SeasonAnimatedPicture_GetTimer(void *);
 extern s32 __cvt_fp2unsigned(f32);
@@ -775,15 +776,15 @@ void SeasonSlideEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, (*(s32 *)lbl_1_data_14F3D0), lbl_1_data_14F3D8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
 
-extern void SeasonAnimatedPicture_Draw(void);
-extern void SeasonSpinEffect_Update(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern void SeasonAnimatedPicture_Draw(void *);
+extern void SeasonSpinEffect_Update(void *);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 void *lbl_1_data_14F348[3] = { 0, 0, (void *)CellStripList_DestroyBase };
 void *lbl_1_data_14F354[3] = { 0, 0, (void *)CellStripList_DestroyBlock };
 u32 lbl_1_data_14F360[2] = { 0x40000634, 0 };

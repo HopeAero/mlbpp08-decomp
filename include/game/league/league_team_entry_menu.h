@@ -102,6 +102,15 @@ void SavedConditions_SetTable(u32, u32);
 void SavedTeams_SetTable(u32, u32);
 void ModeFormations_SetTable(u32);
 void SeasonFeats_SetTable(u32);
+void Condition_SetListDays(void *, s32);
+u32 Condition_GetListDays(void *);
+void *Lineup_GetClubOrderRow(void *, s32, u16);
+void LineupRow_Copy(void *, void *);
+void LeagueTeamBests_SetMostHits(s32, void *);
+void LeagueTeamBests_SetMostHomeRuns(s32, void *);
+void LeagueTeamBests_SetMostRuns(s32, void *);
+void LeagueTeamBests_SetMostRunsAllowed(s32, void *);
+void LeagueTeamBests_SetMostDoublePlays(s32, void *);
 
 #ifdef __cplusplus
 }

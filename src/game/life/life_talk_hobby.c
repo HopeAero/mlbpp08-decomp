@@ -13,6 +13,7 @@
 #include "game/life/life_talk_hobby.h"
 #include "game/life/life_talk_match.h"
 #include "game/life/life_talk_stage.h"
+#include "game/season/season_dates.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2BB28[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2BB2C[] = { 416, 450, 0xFFFF };
@@ -67,8 +68,7 @@ extern void LifeTalk_PlayChessAlone(void);
 extern s32 Life_GetSkillLevel(s32);
 
 void *Season_GetCalendar(void);
-s32 Season_GetMonth(void);
-s32 Season_GetDayOfMonth(void);
+s32 Season_GetMonth(void *);
 
 #pragma dont_inline on
 
@@ -150,9 +150,8 @@ void Life_AddMoney(s32);
 
 u32 PackedPlayer_GetProYears(void *);
 void *fn_1_483C3C(void *, u16);
-void LifeContact_AddPlayer(u16, u8);
 s32 Life_GetSpouse(void);
-s32 Life_IsDating(s32);
+u32 Life_IsDating(s32);
 void fn_1_4A3AA8(s32);
 s32 LifeContact_GetKind(void *);
 u32 *LifePerson_GetBirthDate(u16);
@@ -184,7 +183,6 @@ s32 Player_GetTeam(u16);
 
 #pragma use_lmw_stmw reset
 
-s32 Season_IsPeriodEnd(void *, s32, s32);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
@@ -193,11 +191,7 @@ s32 Season_IsPeriodEnd(void *, s32, s32);
 
 extern s32 Life_CountCars(void);
 extern u8 *Life_GetCar(s32);
-extern s32 LifeHobby_DriveCar(void *, s32);
-extern u32 LifeCar_GetTripCost(s32);
-extern s32 LifeHobby_GoFishing(void *, s32);
-extern u32 LifeHobby_PlayVideoGame(void *, s32);
-extern s32 LifeHobby_PlayGolf(void *, s32);
+extern u8 LifeCar_GetTripCost(s32);
 extern s32 Schedule_IsNightGame(void *);
 extern void Life_SetMatchGuest(s32);
 #pragma use_lmw_stmw on
@@ -205,7 +199,7 @@ extern void Life_SetMatchGuest(s32);
 extern s32 Roster_GetTeamSize(void);
 extern s32 Season_IsPeriodStart(void *, s32, s32);
 extern u16 *Life_GetEquippedItem(u8);
-extern u32 Life_CountHomeItems(void);
+extern s32 Life_CountHomeItems(void);
 extern u16 *Life_GetHomeItem(s32);
 extern s32 Life_GetAgent(void);
 /* Tells what the agent says in the weeks of free agency. */
@@ -959,8 +953,7 @@ void LifeTalk_StartHobbyAlone(void) {
 
 /* Practises golf alone and tells it. */
 void LifeTalk_PlayGolfAlone(void) {
-    extern u16 *LifeChoiceList_GetChosenItem(s32);
-    extern s32 LifeHobby_PlayGolf(void *, s32);
+    extern void *LifeChoiceList_GetChosenItem(s32);
     u16 *p = LifeChoiceList_GetChosenItem(4);
     u16 id = *p;
     s32 a = Life_GetSkillLevel(0);
@@ -1001,7 +994,7 @@ void LifeTalk_PlayGolfAlone(void) {
 
 /* Plays darts alone and tells it. */
 void LifeTalk_PlayDartsAlone(void) {
-    extern u16 *LifeChoiceList_GetChosenItem(s32);
+    extern void *LifeChoiceList_GetChosenItem(s32);
     extern s32 LifeHobby_PlayDarts(u16 *, s32);
     u16 *p = LifeChoiceList_GetChosenItem(5);
     u16 id = *p;
@@ -1031,8 +1024,7 @@ void LifeTalk_PlayDartsAlone(void) {
     LifeTalk_QueueStory(0xcd, 0);
 }
 s32 LifeText_GetName(s32, s32);
-s32 LifeHobby_GoFishing(void *, s32);
-u16 *LifeChoiceList_GetChosenItem(s32);
+void *LifeChoiceList_GetChosenItem(s32);
 void Life_AddMoney(s32);
 s32 Life_GetSkillLevel(s32);
 /* Goes fishing alone and tells it. */
@@ -1078,8 +1070,7 @@ void LifeTalk_GoFishingAlone(void) {
     LifeTalk_SetText(0, LifeText_FormatDollars(0x1F4));
     LifeTalk_QueueStory(0xCD, 0);
 }
-u32 LifeCar_GetTripCost(s32);
-s32 LifeHobby_DriveCar(void *, s32);
+u8 LifeCar_GetTripCost(s32);
 s32 Season_IsInPeriod(void *, s32, s32);
 s32 Season_GetToday(void);
 void *Season_GetCalendar(void);
@@ -1120,7 +1111,7 @@ void LifeTalk_DriveAlone(void) {
 
 /* Listens to a CD and tells it. */
 void LifeTalk_ListenMusicAlone(void) {
-    extern u16 *LifeChoiceList_GetChosenItem(s32);
+    extern void *LifeChoiceList_GetChosenItem(s32);
     extern s32 LifeHobby_ListenToMusic(u16 *, s32);
     u16 *p = LifeChoiceList_GetChosenItem(8);
     u16 id = *p;
@@ -1148,8 +1139,7 @@ void LifeTalk_ListenMusicAlone(void) {
 
 /* Plays a video game and tells it. */
 void LifeTalk_PlayGameAlone(void) {
-    extern u16 *LifeChoiceList_GetChosenItem(s32);
-    extern u32 LifeHobby_PlayVideoGame(void *, s32);
+    extern void *LifeChoiceList_GetChosenItem(s32);
     u16 *p = LifeChoiceList_GetChosenItem(9);
     s32 id = *p;
     s32 a = Life_GetSkillLevel(3);
@@ -1181,7 +1171,7 @@ void LifeTalk_PlayGameAlone(void) {
 
 /* Reads a book and tells it. */
 void LifeTalk_ReadBookAlone(void) {
-    extern u16 *LifeChoiceList_GetChosenItem(s32);
+    extern void *LifeChoiceList_GetChosenItem(s32);
     extern s32 LifeHobby_ReadBook(u16 *, s32);
     u16 *p = LifeChoiceList_GetChosenItem(10);
     s32 id = *p;

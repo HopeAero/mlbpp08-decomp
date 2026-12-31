@@ -5,6 +5,7 @@
 #include "game/life/life_matchups.h"
 #include "game/life/life_trait_panel.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/ui/number_text.h"
 
 extern u8 lbl_1_data_91A8[];
 extern u8 lbl_1_data_91B4[];
@@ -27,7 +28,7 @@ s32 fn_1_4BC808(s32 arg0) {
 }
 
 /* Turns a club number into its place from 0 to 29. */
-u8 Life_FindClubIndex(s32 arg0) {
+s32 Life_FindClubIndex(u8 arg0) {
     u8 result = 0;
     u32 i;
     for (i = 0; i <= 0x1D; i++) {
@@ -43,13 +44,8 @@ static inline f32 Pos4BC89C(u32 v) { f32 x = 0.1f * (f32)(v % 3); return (f32)(v
 /* Writes a number in a table of statistics in the right format: average, ERA, innings or percentage. */
 s32 LifeStatsTable_WriteNumber(void *obj, u32 kind, u32 v) {
     s32 NumberText_SetFloat();
-    s32 NumberText_SetPercentage();
-    s32 NumberText_SetSlugging();
-    s32 NumberText_SetRateToOne();
-    s32 NumberText_SetRateToFive();
-    s32 NumberText_SetEra();
-    s32 NumberText_SetAverage();
-    s32 NumberText_SetValue();
+    void NumberText_SetEra(void *, u16, s32);
+    void NumberText_SetValue(void *, s32, s32, s32);
     switch (kind) {
     case 0:
         ((void (*)(void *, u32, s32, s32))NumberText_SetValue)(obj, v, 1, 0);
@@ -329,7 +325,7 @@ void *IdList_InitCopy(void *arg0, void *arg1) {
     return arg0;
 }
 
-void IdList_Append(void *, void *);
+s32 IdList_Append(void *, void *);
 void *IdList_InitCopy(void *arg0, void *arg1);
 void *IdList_CopyFrom(void *arg0, void *arg1);
 /* Empties a list of player numbers and copies another into it. */

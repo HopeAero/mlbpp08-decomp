@@ -11,6 +11,8 @@ extern "C" {
 void TradeReportList_BuildRows(void *, s32);
 void TradeReportList_ClearReportEntries(void *);
 u16 TradeReportList_GetSelectedPlayer(void *);
+void TradeReportList_AppendReportEntry(void *, void *, s32);
+void TradeReportList_DrawVisibleRows(void *);
 
 #ifdef __cplusplus
 }

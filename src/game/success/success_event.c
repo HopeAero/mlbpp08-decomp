@@ -20,13 +20,17 @@
 #include "game/success/training_cards.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_versus.h"
 
 typedef void (*ScreenCallback)(void);
 
 #include "item_data.h"
 extern s32 SuccessMain_GetWeekPictureStep(void);
 extern void *PadManager_GetMergedPad(void *, s32);
-extern s32 SuccessStreaks_Set(void *, s32, s32);
+extern void SuccessStreaks_Set(void *, s32, s32);
 extern s32 SuccessParam_GetAbility(void *arg0, s32 arg1);
 extern s32 SuccessStreaks_IsOpening(void *);
 extern s32 SuccessFaces_AreLoading(void *);
@@ -530,9 +534,9 @@ extern "C" void SuccessTalk_DestroyParts(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void SuccessTalk_HideCursor(void *arg0);
-extern "C" s32 SuccessStage_GetWindowLayer(...);
-extern "C" s32 SuccessStage_GetMessageLayer(...);
-extern "C" s32 SuccessStage_GetFaceLayer(...);
+extern "C" void *SuccessStage_GetWindowLayer(void *);
+extern "C" s32 SuccessStage_GetMessageLayer(void *);
+extern "C" s32 SuccessStage_GetFaceLayer(void *);
 #pragma use_lmw_stmw on
 /* Builds the conversation window: box, tails, four lines and ten choices. */
 extern "C" void SuccessTalk_Build(void *arg0) {
@@ -698,7 +702,7 @@ extern "C" void SuccessTalk_ShowCursor(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     (*(Obj1F0AD8 **)(obj + 0x14C))->vf10(0);
     ((Obj1EF804 *)obj)->vf24();
 }
-extern "C" void Picture_SetAlpha(void *arg0, u8 arg1);
+extern "C" void Picture_SetAlpha(void *, s32);
 #pragma fp_contract off
 /* Makes the waiting mark or the choice mark throb. */
 extern "C" void SuccessTalk_UpdateCursor(void *arg0) {
@@ -819,7 +823,7 @@ extern "C" void SuccessTalk_AddSpeaker(u8 *arg0, u32 arg1) {
     }
 }
 
-extern "C" u32 SuccessFaces_GetPlaceOfEntry(void *, s32);
+extern "C" s32 SuccessFaces_GetPlaceOfEntry(void *, s32);
 /* Points the box to everybody on stage. */
 extern "C" void SuccessTalk_AddAllSpeakers(u8 *arg0) {
     s32 i;
@@ -1084,8 +1088,8 @@ extern "C" s32 SuccessTalk_AddLetter(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-extern "C" void SuccessBlinkWindow_InitBlinks(void);
-extern "C" void SuccessBlinkWindow_StopBlink(void);
+extern "C" void SuccessBlinkWindow_InitBlinks(void *);
+extern "C" void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
 extern "C" void SuccessEvent_AutoBoost(void);
 extern "C" void SuccessEvent_CanBenSpy(void);
 extern "C" void SuccessEvent_CanDoctorNotice(void);
@@ -1853,13 +1857,13 @@ extern "C" s32 SuccessTalk_UpdateChoices(void *arg0, u16 btn, s32 cur) {
 }
 #pragma cplusplus reset
 
-extern void SuccessFaces_Show(void *, u16, s32, s32, s32, s32);
+extern void SuccessFaces_Show(void *, s32, s32, s32, s32, s32);
 /* Tells how many choices there are. */
 s32 SuccessTalk_GetChoiceCount(s8 *arg0) {
     return arg0[0x8b4];
 }
 #pragma cplusplus on
-extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
+extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 #pragma fp_contract off
 /* Draws the box and the texts of the choices under the conversation. */
 extern "C" void SuccessTalk_DrawChoices(void *arg0) {
@@ -2063,9 +2067,7 @@ extern "C" void Player_SetRunSpeed(u8 *, u8);
 extern "C" void Player_SetArmStrength(u8 *, u8);
 extern "C" void Player_SetFielding(u8 *, u8);
 extern "C" void Player_SetErrorResistance(u8 *, u8);
-extern "C" void Player_SetControl(u8 *, u8);
-extern "C" void Player_SetStamina(u8 *, u8);
-extern "C" s32 Player_GetFielding(u8 *);
+extern "C" u8 Player_GetFielding(void *);
 extern "C" f32 SuccessParam_GetTopSpeed(void *, u8 *);
 extern "C" void SuccessParam_SetTopSpeed(void *, u8 *, f32);
 extern "C" s32 SuccessParam_ScaleByMotivation(void *, s32);
@@ -3294,7 +3296,6 @@ void *SuccessScript_Destroy(u8 *arg0, s32 arg1) {
 
 /* Notes that the script it had started has ended. */
 void SuccessScript_ForgetChild(u8 *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         void *cur = ((void *(*)(void))Task_GetCaller)();
@@ -3312,7 +3313,6 @@ void SuccessScript_Update(u8 *arg0) {
     extern s32 Success_RunEventScript(u8 *);
     extern void SuccessTalk_DrawLines(u8 *);
     extern void SuccessTalk_ClearAfterScene(u8 *, s32);
-    extern void fn_800224D4(void *, int);
     extern u8 lbl_1_bss_BA58[];
     struct Flags45 { u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; };
     struct Flags45 *f = (struct Flags45 *)(arg0 + 0x45);
@@ -4515,7 +4515,6 @@ public:
 
 /* Notes that the script of the conversation has ended. */
 extern "C" void SuccessTalk_ForgetChild(void *arg0, void *arg1) {
-    extern long fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0xF0)) {
@@ -4600,7 +4599,6 @@ s32 SuccessTalk_StartFinish(void) {
 
 /* Ends the task of the conversation. */
 s32 SuccessTalk_Finish(void *arg0) {
-    extern void fn_800224D4(void*, int);
     fn_800224D4(arg0, 1);
     return 1;
 }
@@ -4688,7 +4686,6 @@ void SuccessEvent_OpenShop(void) {
     extern u8* gMatch;
     extern void *lbl_1_bss_9530;
     void *SuccessShop_Open(void*, void*, s32);
-    s32 SuccessShop_Get(void);
     if (lbl_1_bss_93E2 == 0) {
         u8* p;
         ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 1;
@@ -4960,7 +4957,7 @@ void SuccessEvent_ShowOrderBoard(void) {
 extern s16 lbl_1_bss_93F2;
 void SuccessMatchReview_Destroy(void*, s32);
 void* SuccessAutoBoost_Create(void*);
-void SuccessAutoBoost_Run(void*);
+s32 SuccessAutoBoost_Run(void *);
 void SuccessAutoBoost_Destroy(void*, s32);
 /* Works out what the player earned in the match for the scene that follows. */
 void SuccessEvent_ReviewMatch(void) {
@@ -7106,7 +7103,6 @@ void *SuccessResume_Destroy(void *arg0, int arg1) {
 #pragma cplusplus on
 /* Notes that the status panel it had opened is gone. */
 extern "C" void SuccessResume_ForgetChild(void *arg0, void *arg1) {
-    extern long fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0xF0)) {
@@ -7193,7 +7189,6 @@ int SuccessResume_WaitExit(void* arg0) {
     return SuccessResume_Slide(arg0, 0) == 0;
 }
 
-extern void fn_800224D4(void*, int);
 /* Ends the task of the screen of the story in progress. */
 int SuccessResume_Finish(void *arg0) {
     fn_800224D4(arg0, 1);
@@ -7343,7 +7338,7 @@ void SuccessResume_Init(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 SuccessStatusPanel_Hide(...);
+extern "C" void SuccessStatusPanel_Hide(void *);
 /* Deletes the windows, gauge and date of the screen. */
 extern "C" void SuccessResume_DestroyParts(void *arg0) {
     class V {
@@ -7911,7 +7906,6 @@ void SuccessFaceFiles_Release(void *arg0) {
 }
 
 void fn_1_1E5668(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();

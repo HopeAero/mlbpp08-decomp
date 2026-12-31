@@ -15,6 +15,10 @@
 #include "game/success/success_prologue.h"
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/wind_panel.h"
+#include "game/ui/batter_grade_row.h"
 
 extern int Input_IsCancelPressed(int);
 #pragma cplusplus on
@@ -33,11 +37,11 @@ extern u8 lbl_1_data_5A210[8];
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void* gSuccessAssessmentPage[];
 extern void Fade_SetFrames(int);
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 
-extern int SurfBuilder_Create(int);
+extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(int, int, int);
-extern int Picture_AddFromImage(int, int, int);
+extern void *Picture_AddFromImage(void *, void *, s16 *);
 
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
@@ -69,13 +73,13 @@ u32 lbl_1_data_5A280[4][6] = {
     0x40011C14, 0x40011CB0, 0x40011D4C, 0x40011DE8, 0x40011E84, 0x40011F20,
 };
 extern s32 Layout_GetWidth(void);
-extern void Quad_SetCornerColor(void *, s32, f32 *);
+extern void Quad_SetCornerColor(void *, s32, void *);
 extern void Quad_SetRect(void *, void *);
 extern f32 *Color_SetAlpha(f32 *, f32);
-extern f32 *Color_Copy(f32 *, f32 *);
+extern void Color_Copy(f32 *, f32 *);
 extern f32 *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 extern u8 lbl_1_bss_BA58[];
-extern void Fade_StartTo(f32);
+extern s32 Fade_StartTo(f32);
 extern f32 Fade_GetOpacity(void);
 
 #pragma cplusplus on
@@ -139,7 +143,7 @@ extern void Pane_SetClipping(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Fade_StartUncover(void);
+extern s32 Fade_StartUncover(void);
 
 #pragma dont_inline reset
 
@@ -174,7 +178,7 @@ extern void Fade_StartUncover(void);
 #pragma dont_inline on
 
 
-extern s32 SuccessDataMenu_Get(void);
+extern void *SuccessDataMenu_Get(void);
 extern s32 SuccessDataMenu_IsEntryDone(void);
 #pragma cplusplus on
 class V1FA7A0 {
@@ -184,7 +188,6 @@ public:
 
 #pragma cplusplus reset
 
-extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
@@ -376,7 +379,6 @@ s32 SuccessPrologue_StepFadeOut(void *);
 s32 SuccessPrologue_Finish(void *);
 
 void fn_1_212458(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
@@ -453,7 +455,7 @@ extern "C" void SuccessPrologue_StartWait(u8 *arg0, s32 arg1);
 extern "C" s32 SuccessPrologue_UpdateFadeIn(u8 *arg0);
 extern "C" void SuccessPrologue_EndWait(u8 *arg0);
 extern "C" s32 SuccessPrologue_UpdateWait(u8 *arg0, u32 arg1);
-extern "C" s32 Input_IsFinishPressed(...);
+extern "C" void Input_IsFinishPressed(void *);
 extern "C" s32 Fade_IsRunning(void);
 /* Shows the pages one after another; accept hurries and cancel skips it all. */
 extern "C" s32 SuccessPrologue_UpdatePages(void *arg0) {
@@ -641,7 +643,7 @@ void SuccessPrologue_StartWait(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void Fade_StartCover(void);
+extern s32 Fade_StartCover(void);
 extern s32 Fade_IsRunning(void);
 extern void SuccessPrologue_DestroyParts(void *);
 
@@ -683,7 +685,6 @@ void SuccessPrologue_Release(void *arg0) {
 extern "C" void *SuccessPrologue_CreateButton(void *arg0, void *arg1, void *arg2, void *arg3);
 extern "C" void SuccessPrologue_AddPicture(void *arg0, s32 arg1, s32 arg2, void *arg3);
 extern "C" void Layout_LoadPoint(f32 *, void *, void *);
-extern "C" void Math_ClearVec4(f32 *);
 #pragma fp_contract off
 /* Builds the four pages of the opening scene, with the player's skin colour. */
 extern "C" void SuccessPrologue_Build(void *arg0) {
@@ -799,8 +800,6 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
 extern s32 Layout_GetHeight(void);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Button_Create(void);
-extern void Button_SetPicture(void *, void *, void *);
-extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 /* Gives half the height of the screen. */
 s32 Screen_GetHalfHeight(void) {
@@ -1012,7 +1011,6 @@ void* SuccessAssessmentPage_Destroy(void* arg0, int arg1) {
 }
 
 void fn_1_213BB8(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
@@ -1179,8 +1177,8 @@ extern "C" void SuccessAssessmentPage_DestroyParts(char *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void SuccessBlinkWindow_InitBlinks(void);
-extern "C" void SuccessBlinkWindow_StopBlink(void);
+extern "C" void SuccessBlinkWindow_InitBlinks(void *);
+extern "C" void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
 void * lbl_1_data_5A30C[7] = {
     0, 0, (void *)SuccessPrologue_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_212458, (void *)SuccessPrologue_Update,
     (void *)SuccessPrologue_Release

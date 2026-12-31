@@ -14,6 +14,8 @@ void *SeasonArrangeSaveMenu_New(void *);
 void SeasonArrangeSaveMenu_Release(void *);
 void SeasonArrangeSaveMenu_RequestFiles(void *);
 s32 fn_1_64071C(u8 *);
+void SeasonArrangeSaveMenu_Build(void *);
+void SeasonArrangeSaveMenu_Update(void *);
 
 #ifdef __cplusplus
 }

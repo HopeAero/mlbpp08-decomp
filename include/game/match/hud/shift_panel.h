@@ -10,6 +10,8 @@ extern "C" {
 
 void *ShiftPanel_New(void *, void *);
 void ShiftPanel_RefreshNames(void *);
+void ShiftPanel_UpdateHelp(void *);
+void ShiftPanel_SetVisible(void *, s32);
 
 #ifdef __cplusplus
 }

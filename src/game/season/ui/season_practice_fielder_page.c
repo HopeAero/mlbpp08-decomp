@@ -45,8 +45,8 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     }
     return 0;
 }
-extern void PictureHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *NumberTextHolder_Access(void *);
 extern void Window_ClearDrawLists(void);
@@ -61,7 +61,7 @@ public:
 };
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
-extern void NumberTextHolder_Destroy(void);
+extern void *NumberTextHolder_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj6A0A98 {
 public:
@@ -233,7 +233,7 @@ extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
 
 #pragma cplusplus reset
 
-int SeasonPracticeScene_GetMen(char *);
+s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
@@ -288,13 +288,13 @@ extern "C" Unk6A8774 *SeasonPracticeArrowHolder_Access(void *);
 extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
-extern "C" void *Window_SetImmediateDraw(void *, s32);
+extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void NumberTextHolder_Set(void *, void *);
 extern "C" void *NumberTextHolder_Access(void *);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
-extern "C" void SeasonPracticeArrowHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
+extern "C" void SeasonPracticeArrowHolder_Set(void *, void *);
 
 #pragma cplusplus reset
 
@@ -435,7 +435,7 @@ extern "C" void *PictureHolder_Access(void *);
 
 extern void SeasonPracticeGradeHolder_Init(int *, int);
 extern void *SeasonPracticeGradeHolder_Destroy(void *, int);
-extern void SeasonPracticePage_Create(void *);
+extern void *SeasonPracticePage_Create(void *);
 extern void *lbl_1_data_160A20[];
 void SeasonPracticeGradeHolder_InitNull(void *);
 void SeasonPracticeArrowHolder_InitNull(void *);
@@ -695,7 +695,7 @@ extern f32 lbl_1_data_160AB0[];
 extern void NumberTextHolder_Set(void *, void *);
 void SeasonPracticeRoomPanel_SetFull(u8 *arg0, s32 arg1);
 extern void WindowHolder_Set(void *, void *);
-extern void *Window_SetImmediateDraw(void *, s32);
+extern void Window_SetImmediateDraw(void *, s32);
 
 void *SeasonPracticeRoomPanel_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -751,9 +751,9 @@ void SeasonPracticeRoomPanel_SetFull(u8 *arg0, s32 arg1) {
     Window_FlushBatch();
 }
 
-extern void Screen_AttachNodeAt(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void *Screen_AttachNodeAt(void *, void *, s32);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_160A20[34] = {
     0, 0, (void *)SeasonPracticeFielderPage_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

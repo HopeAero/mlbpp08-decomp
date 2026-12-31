@@ -32,6 +32,8 @@
 #include "game/season/ui/team_player_stats_list.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct V63F218 { virtual void vf08(s32, s32); };
 #pragma cplusplus reset
@@ -88,7 +90,7 @@ struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidate
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
 extern void *lbl_1_data_156980[];
-extern void Season_SetToday(u32);
+extern void Season_SetToday(s32);
 extern s32 Season_AdvanceDay(void *);
 extern u32 fn_1_107A00(s32, s32, s32);
 struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
@@ -190,16 +192,14 @@ extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern s32 Season_GetEventDate(void *, s32);
-extern void Math_ClearVec4(void *);
 extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void *SeasonModeData_GetClubDefaults(void *);
 extern u8 *fn_1_63F638(void *);
 extern void ModeData_CopyToGame(void *);
 extern void SeasonModeData_CopySourcePlayerRecords(void *);
-extern u16 Player_GetSourceId();
+extern s32 Player_GetSourceId(u16);
 extern void Season_ListTeamsAndFree(void *, void *);
 extern s32 ModeData_GetPlayerIndex(void *, u16);
 extern s32 ModeData_GetSourceIndex(void *, u16);
@@ -318,9 +318,9 @@ public:
 };
 #pragma cplusplus reset
 extern void Window_AddPictureArray(void *, int, void *, int, int, int);
-extern void *Window_New();
+extern void *Window_New(void *);
 extern void *lbl_1_data_156AD0[];
-extern void ModeData_Create(void*);
+extern void **ModeData_Create(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -466,7 +466,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 #pragma opt_loop_invariants off
 
 extern void *TeamIdList_Destroy(void *, int);
-extern void *TeamIdListIter_Next(void *);
+extern void TeamIdListIter_Next(void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
 
 #pragma opt_loop_invariants reset
@@ -2054,14 +2054,11 @@ typedef struct {
     s32 x250, x254, x258;
     Vec63E528 x260;
 } Obj63E528;
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void Layout_LoadPoint(void *, s32, u32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void StatsListAttachment_Add(void *, s32 *);
-extern "C" void TabbedRowList_SetDisplay(void *, void *);
+extern "C" void *TabbedRowList_SetDisplay(void *, void *);
 extern "C" void TabbedRowList_BuildRows(void *, s32);
 extern "C" void *TabbedRowList_GetPanel(void *);
 extern "C" void *TabbedRowList_GetRow(void *, s32);
@@ -2253,14 +2250,14 @@ extern "C" void RenewalPlayerList_SetSalaryFigures(VCls58 *arg0, int arg1, int a
 #pragma cplusplus reset
 
 extern void *lbl_1_data_156A00[];
-extern void fn_1_544330(void*);
+extern void *fn_1_544330(void *);
 Unk8003E330* SeasonTeamFilter_Init(register Unk8003E330* arg0) {
     fn_1_544330(arg0);
     arg0->unk0 = ((u8 *)lbl_1_data_156A00);
     return arg0;
 }
 
-extern void fn_1_5443BC(void *, int);
+extern void *fn_1_5443BC(void *, s32);
 s32 SeasonTeamFilter_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         fn_1_5443BC((void *)arg0, 0);
@@ -2276,7 +2273,7 @@ s32 SeasonTeamFilter_IsOpponent(void *unused, void *arg1) {
 }
 
 extern void *lbl_1_data_156A20[];
-extern void RosterWork_Create(void*);
+extern void *RosterWork_Create(void *);
 /* Initializes the specialized calendar used by the season travel day advance. */
 void* SeasonRosterWork_Create(register void* arg0) {
     register void* result = arg0;
@@ -2285,7 +2282,7 @@ void* SeasonRosterWork_Create(register void* arg0) {
     return result;
 }
 
-extern void RosterWork_Destroy(void *, int);
+extern u8 *RosterWork_Destroy(void *, s32);
 /* Destroys the travel calendar through the base calendar destructor. */
 s32 SeasonRosterWork_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -2322,7 +2319,7 @@ void SeasonRosterWork_End(void) {
 }
 
 extern void *lbl_1_data_156A48[];
-extern void Calendar_Create(void*);
+extern void **Calendar_Create(void *);
 /* Prepares the Season calendar with its date tables. */
 Unk8003E330* SeasonCalendar_Create(Unk8003E330* arg0) {
     Calendar_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_156A48); return arg0;
@@ -2588,7 +2585,7 @@ void SeasonCalendar_FinishDayWithNotices(int arg0, int arg1) {
     }
 }
 
-extern void DayWork_Destroy(void *, int);
+extern void *DayWork_Destroy(void *, s32);
 /* Releases the Season day-processing object. */
 s32 DayWork_DestroySeasonDayWork(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -2742,7 +2739,7 @@ void SeasonModeData_CopyArrangeClubDefaults(void *arg0) {
     extern void *TeamIdList_Destroy(void *, int);
     extern void TeamIdList_Add(void *, void *);
     extern void TeamIdListIter_Assign(void *, void *);
-    extern void *TeamIdListIter_Next(void *);
+    extern void TeamIdListIter_Next(void *);
     extern s32 TeamIdListIter_AreDifferent(void *, void *);
     extern void *memcpy(void *, const void *, unsigned long);
     u8 active[0x120];
@@ -2785,37 +2782,37 @@ u8 *fn_1_63FCFC(void *arg0, s32 arg1) {
 extern "C" void RenewalPlayerList_SetRenewalChoice(VCls58 *, int, u8);
 #pragma cplusplus reset
 
-extern void DayWork_ClosePeriods(void);
-extern void DayWork_ProcessDay(void);
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_IsSliding(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void TabbedScrollList_EnterHeader(void);
-extern void TabbedScrollList_GetEvent(void);
-extern void TabbedScrollList_IsBusy(void);
-extern void TabbedScrollList_SetEnabled(void);
-extern void TabbedScrollList_ShowHeaderCursor(void);
-extern void fn_1_5449E4(void);
-extern void TabbedRowList_Update(void);
+extern void *DayWork_ClosePeriods(void *, s32);
+extern void DayWork_ProcessDay(void *);
+extern void ScrollListBase_ClearCustomSteps(void *);
+extern void ScrollListBase_Init(u8 *, void *, s32);
+extern void ScrollListBase_InitClip(u8 *, s32);
+extern u8 ScrollListBase_IsActive(void *);
+extern void ScrollListBase_SetPosition(void *, void *);
+extern void ScrollListBase_SetVisible(void *, void *);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern s32 ScrollList_IsSliding(void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
+extern void TabbedScrollList_EnterHeader(void *);
+extern s32 TabbedScrollList_GetEvent(void *);
+extern s32 TabbedScrollList_IsBusy(void *);
+extern void TabbedScrollList_SetEnabled(void *, s32);
+extern void TabbedScrollList_ShowHeaderCursor(u8 *);
+extern void fn_1_5449E4(void *);
+extern void TabbedRowList_Update(void *);
 extern void RosterWork_CreateTrade(void);
-extern void RosterWork_StartDay(void);
+extern void RosterWork_StartDay(void *);
 extern void fn_1_5D4AFC(void);
-extern void DayWork_SetPostseason(void);
-extern void DayWork_EndSpringDay(void);
+extern void DayWork_SetPostseason(void *, s32);
+extern void DayWork_EndSpringDay(void *);
 extern void fn_1_5D8FBC(void);
 extern void fn_1_5D91DC(void);
-extern void ModeData_CopyPlayerContract(void);
-extern void fn_1_5D9854(void);
+extern void ModeData_CopyPlayerContract(void *, u16, void *);
+extern void fn_1_5D9854(void *, void *, void *);
 const u8 lbl_1_rodata_3F610[16] = { 0, 0, 0, 0, 63, 128, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0 };
 const s32 gSeasonRuleDates[36] = {
     6, 2, 2, 7, 3, 2, 4, 2, 0, 7, 3, 0, 5, 2, 0, 6, 3, 0, 5, 1, 0, 6, 2, 0, 6, 1, 3, 6, 1, 4, 9, 1, 3, 9, 1, 4

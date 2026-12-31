@@ -21,6 +21,13 @@
 #include "game/menu/ability_plate.h"
 #include "game/model/model.h"
 #include "game/sound/commentary_task.h"
+#include "game/anim/anim.h"
+#include "game/match/field/fielder_throw.h"
+#include "game/match/field/fielder_with_ball.h"
+#include "game/match/play_camera.h"
+#include "game/quick_play/mini_match.h"
+#include "game/roster/player_card.h"
+#include "game/stadium/collision_geometry.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 static u8 s_speedClass[16] = { 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4 };
 /* Factor of the seconds a fielder needs, by speed grade. */
@@ -150,16 +157,15 @@ extern u8 *gCurrentFielder;
 extern u8 *gMatch;
 extern u8 *gCurrentRunner;
 extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
-u8 Anim_MirrorDir(s32);
+u8 Anim_MirrorDir(u8);
 extern f32 gBasePositions[][2];
 extern void Bases_ScoreRunner(u8);
 extern void Ball_StartPlay(s32);
 extern void Runner_InitBatterRun(void);
-extern void PlayCamera_Start(u8 *, u8);
 extern void Defense_CalcMeetingPoints(void);
 extern void fn_1_23483C();
 extern void Runner_InitBatterOffPlate(void);
-extern void Runner_InitPracticeRunner(s32);
+extern void Runner_InitPracticeRunner(u8);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -200,7 +206,6 @@ extern s32 Play_TrySkipHomeRun(void);
 extern void Hud_StartRunsCard(void);
 extern void Announcer_CallRunsCard(void *);
 extern u8 *Ballpark_GetStadium(void);
-extern void PlayCamera_Update(void *);
 extern void Bases_Update(void);
 extern void Play_UpdateCallText(void);
 #pragma cplusplus on
@@ -1080,7 +1085,7 @@ extern void *gStadium;
 extern void *Ballpark_GetFieldingDugout(void *);
 extern const f32 lbl_1_rodata_28834;
 
-extern u8 Math_GetEighth();
+extern u8 Math_GetEighth(u16);
 
 extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
@@ -1118,7 +1123,7 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     return best;
 }
 typedef struct V3B820C { f32 x, y, z, w; } __attribute__((aligned(16))) V3B820C;
-void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); void Line_FindNearestPoint(void *, void *, void *, void *);
+void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); 
 extern const f32 lbl_1_rodata_28850;
 static inline void Set3B820C(V3B820C *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline f32 Dist3B820C(V3B820C *to, V3B820C *zero, f32 *p, V3B820C *a, V3B820C *d) {
@@ -1163,7 +1168,6 @@ static inline void *fn_1_3D248C_Player(int i) {
 }
 
 static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
-    void Anim_SetShare(void *, float);
     Anim_SetShare((unsigned char *)fn_1_3D248C_Player(i) + 0x250, *(float *)(w + i * 0x150 + 0x3d0));
 }
 
@@ -1542,7 +1546,7 @@ void HomeRun_StartPlay(void) {
 }
 #pragma pop
 
-int Match_IsHomeRunMode();
+s32 Match_IsHomeRunMode(void);
 /* Follows the ball in Home Run mode until it is a home run, a foul or stays in the field. */
 void HomeRun_UpdateFlight(void) {
     void Play_StartOverFence(void);
@@ -2796,9 +2800,7 @@ void Play_StartSteal(void) {
     extern void Runner_AwardNextBase(u8);
     extern void Runner_InitBatterRun(void);
     extern void Runner_InitBatterAtPlate(void);
-    extern void PlayCamera_Start(u8 *, u8);
     extern u8 *Ballpark_GetStadium(void);
-    extern void PlayCamera_Update(void *);
     u32 i;
     *(s8 *)(gField + 0x56) = -1;
     Ball_StartPlay(0);
@@ -2835,11 +2837,8 @@ void Play_StartSteal(void) {
 void Play_StartPickoff(void) {
     extern void Pitcher_PlayPickoffMotion(u8);
     extern void Ball_StartPlay(s32);
-    extern void Fielder_ThrowToOrderedBase(void);
-    extern void Fielder_LetBallGo(void);
     extern void Defense_GivePickoffOrders(void);
     extern void Runner_InitBatterAtPlate(void);
-    extern void PlayCamera_Start(u8 *, u8);
     extern u8 *Ballpark_GetStadium(void);
     extern u8 *gAtBat;
     s32 i;
@@ -2884,7 +2883,6 @@ void Play_StartWildPitch(void) {
     extern void Runner_AwardNextBase(u8);
     extern void Runner_InitBatterRun(void);
     extern void Runner_InitBatterAtPlate(void);
-    extern void PlayCamera_Start(u8 *, u8);
     extern u8 *Ballpark_GetStadium(void);
     u32 i;
     *(s8 *)(gField + 0x56) = -1;
@@ -3267,7 +3265,6 @@ void Play_UpdateLive(void) {
 /* Closes a play and writes its result in the statistics. */
 void Play_RecordResult(void) {
     void Play_ResolveResult(void);
-    extern s32 Traits_HasMoodMaker(void *);
     extern void CommentaryTask_CallPlayResult(void *);
     extern u8 Play_CreditRunsBattedIn(void);
     extern void Match_NoteDecidingHit(void);
@@ -3463,7 +3460,6 @@ void Play_UpdateOverFence(void) {
 }
 void Bases_Update(void);
 void Play_UpdateCallText(void);
-void PlayCamera_Update(void *);
 #pragma dont_inline off
 #pragma auto_inline on
 /* His number in the batting order: the one of the change if there is one, or the one of the list. */
@@ -3584,7 +3580,6 @@ void Play_WaitOverFence(void) {
 }
 
 extern u8 *Input_GetPad(s32 idx);
-extern s32 PlayCamera_IsRunning(void *p);
 extern int QuickPlay_IsActive(void);
 extern void CommentaryTask_StopHomeRunCall(void *p);
 extern void Play_ScoreGroundRuleDouble();
@@ -3666,7 +3661,6 @@ void Play_FinishHomeRunTrot(void) {
     extern void *gStadium;
     extern const f32 lbl_1_rodata_289FC;
     extern s32 Play_TrySkipHomeRun(void);
-    extern s32 PlayCamera_IsRunning(void *);
     extern void Ballpark_SetHomeRunShow(void *, s32);
     extern void Runner_StartWalkOff(s32);
     extern void Play_ScoreGroundRuleDouble(void);
@@ -4031,7 +4025,7 @@ void PlayScene_ShowCursor(void *, s32);
 void PlayScene_PlaceCursor(void *, void *, s32);
 
 /* Gives the mirrored version of a direction or catch motion, for those who throw with the other hand. */
-u8 Anim_MirrorDir(s32 arg0) {
+u8 Anim_MirrorDir(u8 arg0) {
     return gMirroredDirs[arg0];
 }
 
@@ -4134,7 +4128,6 @@ void Defense_ShowHelperCursor(void *arg0) {
 }
 
 int QuickPlay_IsActive(void);
-void MiniMatch_ShowBall(int);
 void PlayScene_ShowBallShadow(void *);
 void PlayScene_HideBallShadow(void *);
 void PlayScene_HideBall(void *);

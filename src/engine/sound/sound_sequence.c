@@ -6,6 +6,7 @@
 #include "engine/sound/sound_load.h"
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_voice.h"
+#include "engine/sound/kss_stream.h"
 struct VoiceBankDesc;
 extern char gSoundDir[];
 extern char *strcpy(char *, const char *);
@@ -208,7 +209,7 @@ static inline void fn_80034DFC_set(u32 index, s32 value) {
 }
 /* Buffered amount of commentator stream `index`, 0 when it isn't valid (same body as KssStream_GetQueuedCount). */
 static inline s32 CommentStream_Buffered(s32 index) {
-    extern s32 Ring_GetDistance(s32 *, s32 *, s32);
+    extern s32 Ring_GetDistance(void *, void *, s32);
     extern void* gKssStreams[4];
     struct S {
         u8 pad0[0x824];
@@ -347,7 +348,6 @@ static inline s32 valid8002C860(s32 index) {
 #pragma dont_inline on
 
 
-s32 SoundEnvelope_SetHoldRelease(s32 index, s32 a, s32 b);
 
 
 
@@ -1938,7 +1938,6 @@ s32 SoundSeq_CmdSkipThree(void *arg0, u8 *volatile *code) {
     return 0;
 }
 extern void SoundSeq_SetWave(void *, u8, s32);
-extern void fn_80027198(void *, s32 *);
 s32 SoundSeq_CmdSetTempo(void *arg0, u8 *volatile *arg1) {
     s32 sp8;
     sp8 = *(*arg1)++;
@@ -1988,7 +1987,6 @@ s32 SoundSeq_CmdSetWave(void *arg0, u8 *volatile *arg1) {
     SoundSeq_SetWave(arg0, *(*arg1)++, 0);
     return 0;
 }
-extern void fn_8002719C(void *, s32 *);
 s32 SoundSeq_CmdSetVolume(void *arg0, u8 *volatile *arg1) {
     s32 sp8;
     sp8 = *(*arg1)++;
@@ -2106,7 +2104,6 @@ s32 fn_80031A40(void *arg0, u8 *volatile *code) {
     (*code)++;
     return 0;
 }
-extern void fn_80027180(void *, u8, u8, u8, u8);
 s32 fn_80031A68(void *arg0, u8 *volatile *arg1) {
     u8 a, b, c;
     a = *(*arg1)++;
@@ -2115,7 +2112,6 @@ s32 fn_80031A68(void *arg0, u8 *volatile *arg1) {
     fn_80027180(arg0, a, b, c, a);
     return 0;
 }
-extern void fn_8002717C(void *, u8, u8, u8, u8);
 s32 fn_80031AB8(void *arg0, u8 *volatile *arg1) {
     u8 a, b, c;
     a = *(*arg1)++;
@@ -2369,7 +2365,6 @@ s32 SoundSeq_CmdSetAux(void *arg0, u8 *volatile *arg1) {
 #pragma dont_inline reset
 s32 SoundSeq_CmdIgnore(void) { return 0; }
 
-extern void fn_80027184(void *, s32 *);
 s32 SoundSeq_CmdPlayRandom(void *arg0, u8 *volatile *arg1) {
     s32 sp8;
     u8 c;
@@ -2390,7 +2385,6 @@ typedef struct SndChannel8003214C {
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
-s32 fn_80027190(void *, u16 **, s32 *, s32 *, s32);
 #pragma push
 /* Command 250: starts another sound. */
 s32 SoundSeq_CmdPlaySound(SndChannel8003214C *p, u8 *volatile *code) {
@@ -2434,7 +2428,6 @@ typedef struct SndChannel80032248 {
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
-s32 fn_80027190(void *, u16 **, s32 *, s32 *, s32);
 #pragma push
 /* Command 251: stops another sound, fading it out. */
 s32 SoundSeq_CmdStopSound(SndChannel80032248 *p, u8 *volatile *code) {
@@ -2484,7 +2477,6 @@ typedef struct SndChannel80032380 {
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
-s32 fn_80027190(void *, u16 **, s32 *, s32 *, s32);
 #pragma push
 /* Command 252: slides the pitch of another sound. */
 s32 SoundSeq_CmdSlideSoundPitch(SndChannel80032380 *p, u8 *volatile *code) {
@@ -2528,7 +2520,6 @@ typedef struct SndChannel800324B0 {
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
-s32 fn_80027190(void *, u16 **, s32 *, s32 *, s32);
 #pragma push
 /* Command 253: slides the volume of another sound. */
 s32 SoundSeq_CmdSlideSoundVolume(SndChannel800324B0 *p, u8 *volatile *code) {
@@ -2572,7 +2563,6 @@ typedef struct SndChannel800325E0 {
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
-s32 fn_80027190(void *, u16 **, s32 *, s32 *, s32);
 #pragma push
 /* Command 254: slides the pan of another sound. */
 s32 SoundSeq_CmdSlideSoundPan(SndChannel800325E0 *p, u8 *volatile *code) {
@@ -2917,10 +2907,9 @@ M2C_UNK SoundChannel_SetPitch(s32, u32);
 
 #pragma pop
 
-M2C_UNK SoundEnvelope_SetHoldRelease(s32, M2C_UNK, M2C_UNK);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
-s32 Ring_GetDistance(s32 *, s32 *, s32);
+s32 Ring_GetDistance(void *, void *, s32);
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -2935,7 +2924,6 @@ s32 Ring_GetDistance(s32 *, s32 *, s32);
 /* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
    still merged into this one. */
 
-M2C_UNK KssStream_QueuePhraseWithEntry(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 typedef struct KssStreamBlk { u8 data[0x800]; s32 a; s32 b; } KssStreamBlk;
 typedef struct KssStream {
@@ -2964,8 +2952,6 @@ typedef struct KssStream {
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    s32 DiscQueue_GetRequestState(s32 *, s32);
-    void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
     if (DiscQueue_GetRequestState(DiscQueue_Get(), s->indexRead) != 0) return 1;
     DiscQueue_CancelHandle(DiscQueue_Get(), &s->indexRead);

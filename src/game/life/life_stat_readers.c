@@ -14,6 +14,9 @@
 #include "game/season/all_star_data.h"
 #include "game/season/player_stat_records.h"
 #include "game/season/roster_plan.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_people.h"
+#include "game/roster/player_pack.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -102,7 +105,7 @@ typedef struct Tbl4AF540 { s32 v[6]; } Tbl4AF540;
 extern const Tbl4AF540 gLifeDraftStartFans;
 extern s32 Life_GetPlayerTeam(void);
 extern void *PackedPlayer_GetUniformNumber(void);
-extern void Life_AddCareerClub();
+extern void Life_AddCareerClub(u32);
 extern void Life_PickStaffLooks(void);
 extern void Life_SetTeamMood(s32 a, s32 b);
 extern void Life_PickTeamTheme(void);
@@ -365,7 +368,7 @@ u8 *Life_GetDayBatting(void);
 extern u32 *LifeStats_GetPastCareer(void);
 
 
-extern s32 Life_CalcYearTax(void);
+extern u32 Life_CalcYearTax(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -386,7 +389,6 @@ extern s32 Season_IsInPeriod(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void LifeMove_AskCallUp(void *, s32);
 extern void Life_JoinNewTeam(void);
 
 #pragma use_lmw_stmw on
@@ -536,7 +538,6 @@ void Life_StartCareer(void *arg0) {
 }
 
 extern s32 *Life_GetFamilyMember(s32);
-extern void LifeContact_AddPerson(s32, s32, s32, s32);
 extern void Life_SetSpouse(s32);
 extern u8 Life_GetDraftRound(void);
 extern void Life_AddDraftToHistory(s32, s32, u16);
@@ -575,10 +576,6 @@ void Life_NoteDraft(void) {
 
 extern void LifeItemEntry_Create(void *);
 extern void LifeItemEntry_Clear(void *);
-extern u32 PackedPlayer_GetBatType(void *);
-extern u32 PackedPlayer_GetGloveColor(void *);
-extern u32 PackedPlayer_GetAccessory2(void *);
-extern u32 PackedPlayer_GetAccessory1(void *);
 extern void Life_GiveItem(s32);
 /* Gives the new player of MLB Life his first bat, glove, spikes and wristbands. */
 void Life_GiveStartGear(void) {
@@ -3720,9 +3717,9 @@ u32 LifeStats_GetVersusPlayerHomeRuns(void) {
 
 extern u8 gLifeOldTeamState[36];
 extern void TeamStaffLook_Copy(void *a, s32 b);
-extern void PlayerNumberList_Create(void *a);
+extern void *PlayerNumberList_Create(void *);
 extern u8 *PlayerNumberList_GetAt(void *a, s32 b);
-extern void PlayerNumberList_Destroy(void *a, s32 b);
+extern void *PlayerNumberList_Destroy(void *, s32);
 extern void PlayerNumberList_RemoveAt();
 
 u32 LifeStats_GetVersusPlayerRunsBattedIn(void) {
@@ -4123,7 +4120,7 @@ u8 *Life_GetOldTeamState(void) {
 typedef struct { u8 pad0[0x33]; u8 a : 2, on : 1, b : 5; } F4B8AB8;
 typedef struct { u16 id; u8 pad2[0x12]; F4B8AB8 *player; u8 pad18[0x2C - 0x18]; } E4B8AB8;
 /* Raises or lowers the mood of the team after a match, by how it was won or lost. */
-void Life_UpdateTeamMood(u8 *self, u8 *other)
+void Life_UpdateTeamMood(u8 *self, u8 *other, void *arg2)
 {
     s32 Life_CountLossStreak(void);
     s32 Life_CountWinStreak(void);

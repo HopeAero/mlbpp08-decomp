@@ -19,11 +19,13 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct Ptmf655A20 {
@@ -33,7 +35,7 @@ struct Ptmf655A20 {
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
@@ -41,13 +43,12 @@ extern void Screen_SetState(void *, int);
 class Obj64996C { public: virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9(); virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void vC0(s32, s32); };
 #pragma cplusplus reset
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-void ListCursor_Destroy(void *, int);
+void *ListCursor_Destroy(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern s32 ListCursor_DidWrap(void *list);
 struct T56E710 { s32 a, b, c; };
 struct TT56E710 { struct T56E710 t[5]; };
 extern void SeasonSystemMenu_InstallStepMethod(void *, void *);
@@ -154,8 +155,8 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 void ListCursor_InitLine(void *, int, int, int);
 
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
@@ -296,13 +297,11 @@ void *Screen_GetLayer(void *, int);
 #pragma dont_inline reset
 
 
-void ListCursor_Destroy(void *, int);
-void ListCursor_Create(void *);
+void *ListCursor_Destroy(void *, s32);
+void *ListCursor_Create(void *);
 void *SeasonSaveReader_Get(void);
 void SeasonScreen_Build(void *);
 void SeasonSaveReader_StartCheck(void *, int);
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, int, int);
 void Screen_AddTitleAt(void *, f32, f32, int, int);
 void ListCursor_InitLine(void *, int, int, int);
 void SeasonSaveReader_Create(void *, int, int);
@@ -314,7 +313,7 @@ extern void SeasonSaveCard_Show(void *, s32, s32);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
-void SeasonSaveReader_Forget();
+void SeasonSaveReader_Forget(void);
 
 #pragma dont_inline reset
 
@@ -432,8 +431,6 @@ extern void *Screen_GetLayer(void *, int);
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, int, int);
 
 #pragma cplusplus reset
 
@@ -450,7 +447,7 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 
 #pragma dont_inline reset
 
-extern void SeasonSaveReader_Forget(void*);
+extern void SeasonSaveReader_Forget(void);
 
 extern int SeasonSaveReader_IsOpen(void);
 
@@ -478,9 +475,9 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void fn_1_14340(void *);
+extern void fn_1_14340(void);
 
-extern void fn_1_14330(void *);
+extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -869,7 +866,7 @@ void SeasonSystemMenu_WaitSlotInfo(void *self) {
     }
 }
 
-extern void SeasonSaveReader_StartSave(void *, s32);
+extern void SeasonSaveReader_StartSave(u8 *, s32);
 void SeasonSystemMenu_HandleSlotList(u8 *arg0) {
     s32 idx;
     if (SeasonSaveReader_MustReload(SeasonSaveReader_Get()) != 0) {
@@ -993,18 +990,18 @@ extern "C" void SeasonSystemMenu_RefreshSystemCursor(void *self, int arg1) {
 struct V6635A8 { s32 a[4]; } __attribute__((aligned(16)));
 struct O6635A8 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(f32); virtual void v44(f32); };
 struct S6635A8 { u8 pad[0x2C14]; void *m2C14; void *m2C18; O6635A8 *m2C1C[3]; O6635A8 *m2C28[3]; s32 m2C34; };
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);

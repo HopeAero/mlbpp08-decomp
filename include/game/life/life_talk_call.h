@@ -21,6 +21,8 @@ void LifeItemList_InitBlock(void *);
 void *LifeTalkComputerCall_New(void *);
 void *LifeClubOffersPanel_Destroy(void *, s32);
 void *LifeClubOffersPanel_New(void *, s32, s32);
+s32 IdList_Append(void *, void *);
+void *LifeItemList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

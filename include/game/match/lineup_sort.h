@@ -11,6 +11,7 @@ extern "C" {
 void **LineupChange_Create(void **);
 s32 LineupChange_Destroy(s32, s32);
 void LineupChange_Resolve(void *);
+void Lineup_Sort(u8 *, u8 *, s32, s32);
 
 #ifdef __cplusplus
 }

@@ -80,6 +80,8 @@ void fn_1_1EF9B0(void);
 void SuccessBlinkWindow_DestroyCursor(u8 *);
 void SuccessBlinkWindow_StartSlide(u8 *, s32, s16, s16, s16);
 s32 SuccessBlinkWindow_UpdateSlides(void *);
+void *SuccessEquipMenu_Open(void *, void *);
+void *SuccessItemMenu_Create(void *, void *, s32);
 
 #ifdef __cplusplus
 }

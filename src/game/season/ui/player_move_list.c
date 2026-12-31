@@ -13,10 +13,23 @@
 #include "game/season/team_growth_sources.h"
 #include "game/season/team_score_list.h"
 #include "game/season/ui/award_display.h"
-#include "game/season/ui/player_move_list.h"
 #include "game/season/ui/season_team_cell.h"
 #include "game/season/ui/team_player_stats_list.h"
 #include "game/season/ui/weekly_award_row.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void DreamDraftPool_Free(void);
+void DreamDraftPool_New(void);
+void DreamDraftPool_RemovePlayer(u32);
+void *PlayerMoveList_New(void *, void *);
+void *fn_1_686708(void *, void *, void *);
+#ifdef __cplusplus
+}
+#endif
 extern s32 PlayerTable_IsFielder(void);
 extern void PlayerSearch_RemoveCandidate(void *, u32);
 extern u8 *gDreamDraftPool;
@@ -25,10 +38,8 @@ extern u32 DreamDraftPool_PickFielder(u32);
 extern u32 DreamDraftPool_PickPitcher(u32);
 extern int DreamDraftPool_IsFielderNeed(int);
 extern const u32 gDreamDraftNeeds[];
-extern void *TabbedRowList_Create(void *);
 extern void *lbl_1_data_15E0F4[];
 extern void *fn_1_6854F8(void *);
-extern void PlayerSearch_SetPositionFilter(void *, u32);
 extern void *PlayerSearch_GetResultList(void *);
 extern u32 PlayerRanking_GetPlayer(void *, s32);
 #pragma cplusplus on
@@ -58,7 +69,6 @@ public:
     virtual void vf3C(void *, void *);
 };
 extern "C" void PlayerSearch_SetPitcherType(void *, s32);
-extern "C" void PlayerSearch_SetThrowingHandFilter(void *, s32);
 #pragma cplusplus reset
 
 extern void *memset(void *, int, unsigned long);
@@ -129,7 +139,6 @@ void *fn_1_6854F8(void *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 class D685590 { public: virtual ~D685590(); };
-extern "C" void TabbedRowList_Destroy(void *, s32);
 extern "C" void *fn_1_685590(void *s, s32 arg1) {
     u8 *self = (u8 *)s;
     if (s != 0) {
@@ -180,8 +189,7 @@ extern "C" void *fn_1_685590(void *s, s32 arg1) {
 #pragma cplusplus reset
 #pragma opt_common_subs reset
 #pragma cplusplus on
-extern "C" s32 Pane_SetPos(...);
-extern "C" s32 Math_ClearVec4(...);
+extern "C" void Pane_SetPos(void *, void *);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) B685738;
 struct O685738 {
     s32 a, b, c, d;
@@ -210,12 +218,10 @@ u32 lbl_1_data_15E0E0[2] = { 0x400083AC, 0x400083B0 };
 u32 lbl_1_data_15E0E8[3] = { 0x40018758, 0x40018754, 0x4001875C };
 extern const u32 lbl_1_rodata_41490[6] ;
 extern "C" {
-void Layout_LoadPoint(void *, s32, u32);
 void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
 void *Rect_GetHeight(void *);
 s32 Rect_GetWidth(void *);
-void Math_CopyVec4_F118(void *, void *);
-void TabbedRowList_SetDisplay(void *, void *);
+void *TabbedRowList_SetDisplay(void *, void *);
 void TabbedRowList_BuildRows(void *, s32);
 void *TabbedRowList_GetPanel(void *);
 void *Window_New(void *);
@@ -227,26 +233,26 @@ void SeasonLayout_GetPicturePosition(void *, s32, u32);
 void Window_AddPicture(void *, s32, u32, s32, s32);
 void ScrollListBase_ShowPageCounter(void *, s32, void *);
 }
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_IsSliding(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void TabbedScrollList_EnterHeader(void);
-extern "C" void TabbedScrollList_GetEvent(void);
-extern "C" void TabbedScrollList_IsBusy(void);
-extern "C" void TabbedScrollList_SetEnabled(void);
-extern "C" void TabbedScrollList_ShowHeaderCursor(void);
-extern "C" void fn_1_5449E4(void);
-extern "C" void TabbedRowList_Update(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" s32 ScrollList_IsSliding(void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" void TabbedScrollList_EnterHeader(void *);
+extern "C" s32 TabbedScrollList_GetEvent(void *);
+extern "C" s32 TabbedScrollList_IsBusy(void *);
+extern "C" void TabbedScrollList_SetEnabled(void *, s32);
+extern "C" void TabbedScrollList_ShowHeaderCursor(u8 *);
+extern "C" void fn_1_5449E4(void *);
+extern "C" void TabbedRowList_Update(void *);
 extern "C" void PlayerMoveList_Build(void *self_, s32 arg1);
 extern "C" void PlayerMoveList_DrawVisibleRows(Obj685AD4 *arg0);
 extern "C" u16 PlayerMoveList_GetSelectedPlayer(u8 *arg0);
@@ -378,7 +384,7 @@ u16 PlayerMoveList_GetSelectedPlayer(u8 *arg0) {
     return 0;
 }
 
-void PlayerMoveList_AppendMove(u8 *arg0, u16 arg1, s32 arg2) {
+void PlayerMoveList_AppendMove(u8 *arg0, s32 arg1, s32 arg2) {
     *(u16 *)(arg0 + *(s32 *)(arg0 + 0xE14) * 2 + 0xE18) = arg1;
     *(s32 *)(arg0 + *(s32 *)(arg0 + 0xE14) * 4 + 0x1258) = arg2;
     (*(s32 *)(arg0 + 0xE14))++;
@@ -442,7 +448,7 @@ void *DreamDraftPool_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-u32 DreamDraftPool_PickForRound(s32 arg0, u32 arg1) {
+s32 DreamDraftPool_PickForRound(s32 arg0, s32 arg1) {
     if (arg0 == (s32)Season_GetUserTeam()) {
         arg1 = DreamDraftPool_PickBestNeeded();
     } else if ((s32)arg1 < 0x18) {
@@ -459,7 +465,7 @@ u32 DreamDraftPool_PickForRound(s32 arg0, u32 arg1) {
     return arg1;
 }
 
-u32 DreamDraftPool_PickForShortRound(s32 arg0, u32 arg1) {
+s32 DreamDraftPool_PickForShortRound(s32 arg0, s32 arg1) {
     if (arg0 == (s32)Season_GetUserTeam()) {
         arg1 = DreamDraftPool_PickBestNeeded();
     } else if ((s32)arg1 < 10) {
@@ -487,10 +493,9 @@ void DreamDraftPool_RemovePlayer(u32 arg0) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-void PlayerSearch_SetPositionFilter(void *, u32);
 void *PlayerSearch_GetResultList(void *);
 u32 PlayerRanking_GetPlayer(void *, s32);
-s32 RosterPlan_CountStarterPitchers(void *);
+s32 RosterPlan_CountStarterPitchers(s32 *);
 s32 Draft_NeedsBatter(void);
 void RosterPlan_FilterNeededFielders(void *, void *);
 void RosterPlan_AddCoveredKinds(void *, void *);

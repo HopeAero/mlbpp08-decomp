@@ -9,7 +9,6 @@
 #include "engine/2d/pane.h"
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/edit/looks_editor.h"
-#include "game/life/life_batting_stats_menu.h"
 #include "game/life/life_day_plan.h"
 #include "game/life/life_pitching_stats_menu.h"
 #include "game/life/life_player.h"
@@ -23,16 +22,28 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LifeBattingStatsMenu_Create(void *);
+void *LifeBattingStatsMenu_GetReturnScene(void);
+void *LifeContactMenu_Create(void *);
+void *LifeContactMenu_New(s32);
+void *LifeDayGamesMenu_New(s32);
+s32 LifeDay_CheckOtherResults(void *);
+void *LifeOtherDayGamesMenu_New(s32);
+#ifdef __cplusplus
+}
+#endif
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void *CursorFrame_New(s32, s32);
-extern void Math_ClearVec4(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-void Math_ClearVec4(void *);
 extern void Task_Start(void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonScreen_Build(void *);
@@ -104,16 +115,16 @@ extern void LifeBattingStatsMenu_OnLeave(u8 *arg0);
 extern void LifeBattingStatsMenu_Release(u8 *arg0);
 extern void LifeBattingStatsMenu_RequestFiles(void *arg0);
 extern void LifeBattingStatsMenu_Update(u8 *self);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 
 #pragma pop
 
@@ -349,7 +360,6 @@ const s32 lbl_1_rodata_2A238[4] = { 3943, 4004, 4279, 0 };
 
 /* Builds the batting statistics: buttons above and the table by years. */
 void LifeBattingStatsMenu_Build(void * self_) {
-    void Pane_SetRoot(void *, s32);
     u8 * self = (u8 *)self_;
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
     extern void Vec_Subtract(void *, void *, void *);
@@ -501,8 +511,8 @@ void *LifeDayGamesMenu_New(s32 arg0) {
     return p;
 }
 
-extern s32 Life_PlanToday(u8 *);
-extern s32 LifePlan_IsSplit(u8 *);
+extern s32 Life_PlanToday(void *);
+extern s32 LifePlan_IsSplit(void *);
 #pragma cplusplus on
 class VObj62B6A4 { public:
     virtual s32 vf08(s32);
@@ -562,7 +572,6 @@ s32 fn_1_4273F0(void *arg0) {
     return *(s32*)((u8*)arg0 + 0x2BA8);
 }
 
-extern void DayGamesMenu_Update(void *);
 void LifeDayGamesMenu_Update(void *arg0) {
     DayGamesMenu_Update(arg0);
 }
@@ -653,7 +662,6 @@ extern "C" void LifeOtherDayGamesMenu_RequestFiles(Obj427380 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void DayGamesMenu_SetWaitAccept(void *, s32);
 /* Builds the screen with the games of a day the player's team does not play when its files are in. */
 void LifeOtherDayGamesMenu_BuildStep(void *arg0) {
     DayGamesMenu_Build(arg0);
@@ -683,7 +691,6 @@ void *LifeContactMenu_New(s32 arg0) {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
 #pragma ppc_iro_level 0
@@ -719,7 +726,6 @@ void *lbl_1_data_135508[60] = {
 u32 lbl_1_bss_1D5B0[2];
 void * lbl_1_bss_1D5A8[2];
 
-extern void DayGamesMenu_Refresh(void);
 void *lbl_1_data_1355F8[62] = {
     0, 0, (void *)LifeDayGamesMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifeDayGamesMenu_Release, (void *)SeasonScreen_Init,

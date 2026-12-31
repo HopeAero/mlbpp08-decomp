@@ -24,6 +24,7 @@ void SuccessMap_CenterOn(void *, s32, s32);
 void SuccessDate_Show(u8 *);
 void SuccessDate_Hide(u8 *);
 void SuccessDate_Draw(void *, s32);
+void SuccessDate_SetHeight(void *, s32, s32);
 
 #ifdef __cplusplus
 }

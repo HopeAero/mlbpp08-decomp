@@ -3,7 +3,53 @@
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
 #include "game/anim/pitcher_anim.h"
-#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/anim/anim.h"
+#include "game/model/model.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void UmpireAnim_EndBall(void);
+void UmpireAnim_EndCloseBall(void);
+void UmpireAnim_EndFoul(void);
+void UmpireAnim_EndHitByPitch(void);
+void UmpireAnim_EndHomeRun(void);
+void UmpireAnim_EndLastStrike(void);
+void UmpireAnim_EndReady(void);
+void UmpireAnim_EndStrike(void);
+s32 UmpireAnim_GetMotion(void *);
+void UmpireAnim_LoopReady(void *);
+void UmpireAnim_RunNone(void);
+void UmpireAnim_StartBallReturn(s32 *);
+void UmpireAnim_StartCloseBall(s32 *);
+void UmpireAnim_StartFoul(s32 *);
+void UmpireAnim_StartHitByPitchReturn(s32 *);
+void UmpireAnim_StartHomeRun(s32 *);
+void UmpireAnim_StartLastStrike(s32 *);
+void UmpireAnim_StartReady(s32 *);
+void UmpireAnim_StartStrike(s32 *);
+void UmpireAnim_StartStrikeReturn(s32 *);
+void *UniformPainter_Create(void *);
+void *UniformPainter_Destroy(void *, s32);
+void *UniformPainter_Get(void);
+void *UniformPainter_GetUniform(void *, s32);
+void UniformPainter_MakeLetterColors(u8 *, s32);
+void UniformPainter_MakeNumberColors(u8 *, s32);
+void UniformPainter_Paint(void *, s32);
+void UniformPainter_SetBrim(u8 *, s32, s32);
+void UniformPainter_SetCap(u8 *, s32, s32);
+void UniformPainter_SetInitial(u8 *, s32, s32);
+void UniformPainter_SetLetterColor(void *, s32, s32);
+void UniformPainter_SetLineColor(u8 *, s32, s32);
+void UniformPainter_SetLineType(u8 *, s32, s32);
+void UniformPainter_SetLower(void *, s32, s32);
+void UniformPainter_SetNumberColor(void *, s32, s32);
+void UniformPainter_SetNumberOutline(u8 *, s32, s32);
+void UniformPainter_SetSleeves(void *, s32, s32);
+void UniformPainter_SetUpper(void *, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 typedef struct { char pad[0x24]; int arr[3]; int idx; } Fn144BE8S;
 #pragma cplusplus on
@@ -38,17 +84,15 @@ typedef struct { u8 pad0[0x20]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; vo
 #define S23D38_SRC { 0, -1, 0 }
 #define S23D38_DST { S23D38_SRC, 0 }
 typedef struct { char pad[0x14]; int motion; int nextMotion; int timer; int pad2; int arr[3]; int idx; } Fn1476D4S;
-extern int Anim_Advance(void *, int, int, int, float);
+extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 extern s32 UmpireMotions_GetMotion(void *, s32);
 extern s32 UmpireMotions_GetFile(void *);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
-extern void PlateModel_NoteMotion(void *, s32, s32, s32, s32);
 typedef struct Counter3B { void *unk0; void *anim; u8 pad8[0x14]; s32 timer; u8 pad20[4]; s32 count[3]; s32 index; } Counter3B;
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 typedef struct UnkPal { u8 pad0[4]; Rgba8 *colors; } UnkPal;
 typedef struct Unk145BA0 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; s32 motion; s32 nextMotion; u8 pad1C[8]; s32 count[3]; s32 index; } Unk145BA0;
 
-extern void Anim_UpdateBlend(void *, s32);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -565,7 +609,7 @@ extern void *lbl_1_data_1D820[];
 
 #pragma scheduling 750
 /* Starts the umpire's gesture for a call. */
-s32 UmpireAnim_Start(struct Unk1449EC *arg0, u32 arg1) {
+s32 UmpireAnim_Start(struct Unk1449EC *arg0, s32 arg1) {
     switch (arg1) {
     case 0: arg0->state = 1; arg0->sub = 0; break;
     case 1: arg0->state = 2; arg0->sub = 0; break;
@@ -1436,8 +1480,8 @@ void* UniformPainter_Get(void) { return gUniformPainter[0]; }
 
 /* Prepares the painter of made-up uniforms, with room for 64 of them and no colour chosen. */
 void *UniformPainter_Create(void *arg0) {
-    extern void PaletteCopy_Init(void);
-    extern void PaletteCopy_Destroy(void);
+    extern void *PaletteCopy_Init(void *);
+    extern void *PaletteCopy_Destroy(void *, s32);
     s32 i;
     u8 *p = (u8 *)arg0;
     *(s32 *)(p + 4) = 0;
@@ -1465,7 +1509,7 @@ void *UniformPainter_Create(void *arg0) {
 
 /* Destroys the painter of the uniforms made in Arrange. */
 void *UniformPainter_Destroy(void *arg0, s32 arg1) {
-    extern void PaletteCopy_Destroy(void);
+    extern void *PaletteCopy_Destroy(void *, s32);
     if (arg0 != 0) {
         gUniformPainter[0] = 0;
         __destroy_arr((u8 *)arg0 + 0x1F08, PaletteCopy_Destroy, 0x28, 0x40);
@@ -1602,14 +1646,14 @@ void *UniformPainter_GetUniform(void *self, s32 i) {
     return d;
 }
 #pragma use_lmw_stmw reset
-extern int PaletteCopy_Upload();
+extern void PaletteCopy_Upload(void *);
 extern int PaletteCopy_GetColor();
-extern int PaletteCopy_SetColor();
+extern void PaletteCopy_SetColor(void *, s32, const u8 *);
 Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 end);
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
 #pragma inline_depth(8)
-void Math_CopyColor(Rgba8 *__restrict dst, const Rgba8 *__restrict src);
+void Math_CopyColor(void *, void *);
 Rgba8 UniformPainter_GetLightTone(UnkPal *p, s32 i);
 Rgba8 UniformPainter_GetMiddleTone(UnkPal *p, s32 i);
 Rgba8 UniformPainter_GetDarkTone(UnkPal *p, s32 i);
@@ -1780,7 +1824,7 @@ void UniformPainter_PaintBody(u8 *self, s32 idx) {
 #pragma legacy_struct_alignment reset
 
 /* Copies a colour. */
-void Math_CopyColor(Rgba8 *__restrict dst, const Rgba8 *__restrict src);
+void Math_CopyColor(void *, void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off

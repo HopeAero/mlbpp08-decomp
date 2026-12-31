@@ -22,6 +22,9 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/screen_shade.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/big_text.h"
+#include "game/ui/text_window.h"
 
 extern void *lbl_1_data_141874[];
 struct T4E671C { u32 w[15]; };
@@ -119,8 +122,6 @@ extern void *lbl_1_bss_1343C;
 typedef struct Tbl2FC78 { s32 v[30]; } Tbl2FC78;
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -155,7 +156,7 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -383,7 +384,7 @@ void *CardEntryList_Create(void *arg0) {
 }
 
 void *CardEntryList_DestroyBase(void *, int);
-void *CardEntryList_Destroy(register void *arg0, register int arg1) {
+void *CardEntryList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         CardEntryList_DestroyBase(arg0, -1);
         if (arg1 > 0) {
@@ -393,7 +394,7 @@ void *CardEntryList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
-void PlayerPointerList_FreeBlocks(void *);
+s32 PlayerPointerList_FreeBlocks(void *);
 void *CardAlbumMenu_Create(void *);
 void CardEntryList_Clear(void *arg0) {
     CardEntryList_FreeBlocks(arg0);
@@ -404,7 +405,7 @@ void fn_1_4E62E0(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void PlayerPointerList_Destroy(void *p, s32 flag);
+extern "C" void *PlayerPointerList_Destroy(void *, s32);
 #pragma cplusplus on
 /* a figure and its month and day, as a date or a place in a table */
 struct Dated_4E62E4 { s16 value; s8 month; s8 day; };
@@ -898,7 +899,7 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -1077,7 +1078,6 @@ extern "C" s32 Scene_LoadCursor(void *, s32, s32);
 extern "C" void *Lineup_GetPlayerInRow(s32, s16);
 extern "C" void *CardEntryList_Add(void *, u32);
 extern "C" void PlayerPointerList_Add(void *, void *);
-extern "C" s32 Label_GetLetterHeight(void *);
 extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma dont_inline on
 /* builds the album: two cards, two pages of 22 lines and the arrows, and the list of the players with a card */
@@ -1333,7 +1333,6 @@ s32 fn_1_4E89C8(s32 arg0) {
     return arg0 + 0x30;
 }
 
-extern void ScreenShade_Fade(void *, s32, f32, f32);
 void CardCollection_AddState(void *arg0, void *arg1, u8 arg2) {
     u8 *p = ((u8 *(*)(void *, void *))CardCollection_FindState)(arg0, arg1);
     if (p != 0) {
@@ -1643,18 +1642,18 @@ extern "C" void *CardEntryList_DestroyBlock(void *arg0, s32 arg1) {
 
 extern u8 gCardStates[1232];
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

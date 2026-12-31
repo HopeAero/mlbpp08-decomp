@@ -44,20 +44,15 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
+extern void *Stadium_Create(void *, s32);
 extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
+extern void *Stadium_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-extern void PlayCamera_UsePlace(void *, s32);
 extern f32 PlayCamera_GetDistance(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
 extern void Memory_DeleteArray(void *);
 extern void Stadium_Release(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
@@ -71,7 +66,7 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Fountains_Build(void *, void *, void *, void *, void *);
 extern const f32 lbl_1_rodata_455C8[];
 extern const f32 lbl_1_rodata_455C4;
-extern void *Memory_NewArray(s32);
+extern void *Memory_NewArray(u32);
 
 #pragma function_align 4
 
@@ -82,7 +77,7 @@ extern void Stadium_SetFieldView(void *);
 extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
-extern void Fountains_UpdateRun();
+extern void Fountains_UpdateRun(s32);
 extern void Fountains_UpdateStop();
 #pragma dont_inline on
 
@@ -374,8 +369,8 @@ void *Fountains_Open(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" s32 ModelNode_SetTextureSet(...);
-extern "C" s32 TextureSet_AddHook(...);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
+extern "C" void TextureSet_AddHook(void *, void *);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -461,19 +456,19 @@ void Fountains_Build(void * self_, void * n_, void * src_, void * objs_, void * 
 #pragma dont_inline reset
 
 
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
-extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_SetTimeOfDay(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
-extern void Stadium_WaitFiles(void);
+extern void Stadium_ChangeWind(u8 *, s32);
+extern void Stadium_CreateCrowd(u8 *);
+extern void Stadium_CreateVideoBoard(u8 *);
+extern s32 Stadium_RunStep(void *, s32 *);
+extern void Stadium_SetClosedRoofLights(u8 *);
+extern void Stadium_SetFloodlightsByTime(u8 *, s32, s32, s32);
+extern void Stadium_SetLampGlowByTime(void *, s32, s32, s32);
+extern void Stadium_SetPieceDrawMode(u8 *, void *, u32);
+extern void Stadium_SetShadowsByTime(void *, s32, s32, s32);
+extern void Stadium_SetTimeOfDay(void *, s32, s32, void *);
+extern void Stadium_TintBySky(u8 *, s32, s32, u8 *);
+extern void Stadium_UpdateScoreboard(void *, s32, s32);
+extern void Stadium_WaitFiles(void *);
 extern void fn_1_6E82F4(void);
 const f32 lbl_1_rodata_455B8[3] = { 0.0f, 13.0f, 5.0f };
 const f32 lbl_1_rodata_455C4 = 1.0f;

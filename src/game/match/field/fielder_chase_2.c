@@ -15,9 +15,7 @@ extern u8 Math_GetEighth(u16);
 
 extern void *gField;
 extern void *gCurrentFielder;
-extern void Fielder_SetDir(u8, u16);
 extern void *gMatch;
-extern void Fielder_SetSpeedAhead(u8);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -351,7 +349,6 @@ typedef struct Mover_35AFDC {
 /* An outfielder jumps against a high wall, higher if he is a great athlete. */
 #pragma auto_inline reset
 extern u16 Fielder_GetStickDir(u8);
-extern void Fielder_SetSpeedAhead(u8);
 
 #pragma always_inline on
 #pragma cplusplus on
@@ -403,7 +400,6 @@ extern s32 Math_GetAngleDifference(u16, u16);
 
 #pragma dont_inline reset
 
-extern void Fielder_SetDir(u8, u16);
 extern void Fielder_RunPastBall(void);
 extern void Fielder_BobbleOnTheRun(void);
 /* The run back to the place of the fielder: the wall or the end of the time stops it. */
@@ -604,7 +600,6 @@ static inline u8 Pressed35F24C(void) {
 }
 /* One frame of a fielder right after tagging a runner; he can throw at once. */
 void Fielder_UpdateAfterTag(void) {
-    void Math_AddToAngle(u16 *, u16);
     u16 ang = *(u16 *)((u8 *)gCurrentFielder + 0x32);
     if ((u8)Fielder_TagNearbyRunners() == 0) {
         if (((u8 *)gCurrentFielder)[0xD] == 1) {

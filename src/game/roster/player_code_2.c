@@ -19,6 +19,10 @@
 #include "game/roster/player_sheet.h"
 #include "game/season/contract_offers.h"
 #include "game/ui/number_text.h"
+#include "engine/gfx/file_loader.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/season/ui/season_change_gauge.h"
 typedef struct Ent4F58 { u16 *str; s32 val; } Ent4F58;
 typedef struct Rec860C4 { u8 pad0[4]; u8 a[0x14]; u8 b[0x1C]; s32 v; } Rec860C4;
 extern u8 *gAtBat;
@@ -31,10 +35,9 @@ extern u16 *fn_1_81720(u16 *);
 extern void RosterSort_SwapIds(u16 *, u16 *);
 extern s32 ListCursor_GetFirstLineEntry(void *, s32);
 extern s32 ListCursor_GetLastLineEntry(void *, s32);
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 extern const u8 lbl_1_rodata_4800[];
 extern int FileLoader_Request(void *, int);
-extern int FileLoader_IsLoaded(void *, int);
 extern void FileLoader_Release(void *, int);
 extern void *lbl_1_data_9010[];
 extern s32 lbl_1_data_8F00[];
@@ -88,7 +91,6 @@ extern void NumberText_SetAlign(void *, s32);
 extern const f32 lbl_1_rodata_4810[];
 extern u8 *gMatch;
 extern u8 *Lineup_GetRow(u8, u16);
-extern u16 *Lineup_GetPlayer(u8, s32);
 extern void *Match_MakeDisplayPlayer(u8 *, u8);
 void * lbl_1_bss_7538;
 void * gFade;
@@ -254,7 +256,7 @@ typedef struct {
 } Bits74960;
 
 /* Gathers all the special abilities of a player in one block of bits. */
-void Player_PackTraits(void *self, Bits74960 *b);
+void Player_PackTraits(void *, void *);
 void Traits_Destroy(void *, s32);
 
 #pragma dont_inline on
@@ -268,30 +270,27 @@ u8 fn_1_762E0(u8 *arg0);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-u16 Player_GetUniformNumber();
-s32 Player_GetSkinColor();
-u16 Player_GetBattingForm();
-u16 Player_GetPitchingForm();
-s32 Player_GetAptitude();
-s32 Player_GetThrowingHand();
-s32 Player_GetBattingSide();
-s32 Player_GetPower();
-s32 Player_GetPitchSpeed();
+u16 Player_GetUniformNumber(void *);
+u8 Player_GetSkinColor(void *);
+u8 Player_GetAptitude(void *, s32);
+u8 Player_GetThrowingHand(void *);
+u8 Player_GetBattingSide(void *);
+u8 Player_GetPower(void *);
+u8 Player_GetPitchSpeed(void *);
 s32 Player_GetPitchType();
-s32 Player_GetPitchLevel();
-s32 Player_GetHairStyle();
-s32 Player_GetHairColor();
-s32 Player_GetBeard();
-s32 Player_GetBeardColor();
-s32 Player_GetEarringSide();
-s32 Player_GetEarringColor();
-s32 Player_GetGlasses();
-s32 Player_GetGlassesColor();
+u32 Player_GetHairStyle(void *);
+u32 Player_GetHairColor(void *);
+u32 Player_GetBeard(void *);
+u32 Player_GetBeardColor(void *);
+u32 Player_GetEarringSide(void *);
+u32 Player_GetEarringColor(void *);
+u32 Player_GetGlasses(void *);
+u32 Player_GetGlassesColor(void *);
 u32 Player_GetFace();
-s32 Player_IsUsed();
-u16 Player_GetSavedNameLetter();
+s32 Player_IsUsed(void *);
+u16 Player_GetSavedNameLetter(void *, s32);
 void Traits_Destroy();
-s32 fn_1_16EA4();
+u8 fn_1_16EA4(void *);
 s32 Player_GetMainPosition();
 s32 Player_HasInvalidData(void *p);
 u8 fn_1_762D8(u8 *arg0);
@@ -302,11 +301,11 @@ unsigned char fn_1_76CAC(unsigned char *arg0);
 unsigned char fn_1_76CB4(unsigned char *arg0);
 unsigned char fn_1_76CBC(unsigned char *arg0);
 signed char Player_GetVersusLeftyTrait(unsigned char *arg0);
-s8 Player_GetClutchTrait(u8 *arg0);
-s8 Player_GetCatcherTrait(u8 *arg0);
+s8 Player_GetClutchTrait(void *);
+s8 Player_GetCatcherTrait(void *);
 u8 fn_1_76CF8(u8 *arg0);
 u8 Player_GetOwnPitchNameLetter(u8 *arg0, s32 arg1);
-u8 Player_GetOwnPitchType(u8 *arg0);
+u8 Player_GetOwnPitchType(void *);
 s8 Player_GetOwnPitchDrop(u8 *arg0);
 s8 Player_GetOwnPitchSideBreak(u8 *arg0);
 s8 Player_GetOwnPitchSpeedKept(u8 *arg0);
@@ -322,8 +321,8 @@ s32 Player_GetZoneAway(s8 *arg0);
 s32 Player_GetZoneDownIn(s8 *arg0);
 s32 Player_GetZoneDown(s8 *arg0);
 s32 Player_GetZoneDownAway(s8 *arg0);
-s32 Player_GetRunSpeed();
-s32 Player_GetFielding();
+u8 Player_GetRunSpeed(void *);
+u8 Player_GetFielding(void *);
 
 void (Player_WriteCode)(u8 *self, u8 *d)
 {
@@ -493,17 +492,17 @@ unsigned char fn_1_76CBC(unsigned char *arg0);
 signed char Player_GetVersusLeftyTrait(unsigned char *arg0);
 
 /* Tells how the player does in the clutch. */
-s8 Player_GetClutchTrait(u8 *arg0);
+s8 Player_GetClutchTrait(void *);
 
 /* Tells how good a catcher is at helping his pitcher. */
-s8 Player_GetCatcherTrait(u8 *arg0);
+s8 Player_GetCatcherTrait(void *);
 
 u8 fn_1_76CF8(u8 *arg0);
 
 /* Gives one letter of the name of a pitcher's own pitch. */
 u8 Player_GetOwnPitchNameLetter(u8 *arg0, s32 arg1);
 
-u8 Player_GetOwnPitchType(u8 *arg0);
+u8 Player_GetOwnPitchType(void *);
 
 /* Tells how far a pitcher's own pitch drops. */
 s8 Player_GetOwnPitchDrop(u8 *arg0);
@@ -596,12 +595,12 @@ extern "C" void NamePool_Update(void *arg0);
 extern "C" void *NumberMap_Destroy(void *, int);
 extern "C" void *PlayerListMark_Destroy(void *arg0, s32 arg1);
 extern "C" void *RosterRowBlock_Destroy(void *, s32);
-extern "C" void *RosterRowList_Destroy(register void *arg0, register int arg1);
+extern "C" void *RosterRowList_Destroy(void *, s32);
 extern "C" void *RosterRowList_Free(void *, int);
-extern "C" void fn_1_32EB0(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void fn_1_32EB0(void *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 extern const u16 lbl_1_rodata_4828[2];
 extern const u8 lbl_1_rodata_482C[4];
@@ -931,7 +930,6 @@ typedef struct Rec7DDD8 {
 } Rec7DDD8;
 s8 guard7DDD8; static u32 chain7DDD8[3]; static Rec7DDD8 lbl_1_bss_7430;
 extern "C" void __register_global_object(void *, void *, void *);
-extern "C" void Player_SetSavedName(void *, void *);
 static inline u8 *ById7DDD8(u8 *team, u8 id)
 {
     s32 act = MatchLoad_Get() != 0;
@@ -1099,7 +1097,7 @@ u8 *Match_GetPitchingStats(s32 arg0, s32 arg1) {
 }
 
 /* Gives what a batter has done in the match, by side and place in the roster. */
-u8 *Match_GetBattingStats(s32 arg0, s32 arg1) {
+u8 *Match_GetBattingStats(s32 arg0, u8 arg1) {
     return gMatch + 0xC1B0 + arg0 * 0xE10 + arg1 * 0x5A;
 }
 /* what each batter of a team did: totals and six kinds of count, for every kind of pitch */
@@ -1307,7 +1305,7 @@ u32 Input_GetControllerType(s32 arg0) {
 }
 
 /* Notes what kind of controller a player is using. */
-void Input_SetControllerType(s32 arg0, s8 arg1) {
+void Input_SetControllerType(s32 arg0, s32 arg1) {
     gGameState[arg0 + 0x2B8] = arg1;
 }
 
@@ -1321,7 +1319,6 @@ s32 RosterSort_IsPositionAfter(void *arg0, void *arg1) {
     return PackedPlayer_GetMainPosition(PlayerTable_GetById(arg0)) > PackedPlayer_GetMainPosition(PlayerTable_GetById(arg1));
 }
 
-extern void *Roster_GetPlayerSlot(void *);
 u8 Roster_GetSlotLevel(UnkBits_1_328 *arg0);
 
 /* When sorting a list of players, tells whether the first one is of a lower level than the second. */
@@ -1500,7 +1497,7 @@ u8 RosterSort_GetPositionGroups(u32 a, u32 b, u32 c) {
 #pragma optimize_for_size reset
 
 extern void *fn_1_81CC4(void *, u32);
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 extern const u8 lbl_1_rodata_4800[];
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -2135,7 +2132,7 @@ void RosterSort_SortTeam(s32 n, R80D58 *players, s32 *ids)
 
 #pragma use_lmw_stmw on
 /* Sorts a list of player numbers: pitchers and fielders of the majors first, then those of the minors. */
-void RosterSort_SortIdsByLevel(u16 *arr, s32 n) {
+void RosterSort_SortIdsByLevel(u16 *arr, s32 n, void *arg2) {
     void RosterSort_SortIds(u16 *arr, s32 n, s32 (*cmp)(u16, u16));
     u16 *p = arr;
     s32 a = 0;
@@ -2198,7 +2195,7 @@ u16 *fn_1_81720(u16 *p) {
 
 #pragma use_lmw_stmw on
 /* Sorts a list of player numbers: first the pitchers, then the fielders by position. */
-void RosterSort_SortIdsByPosition(u16 *arg0, s32 arg1) {
+void RosterSort_SortIdsByPosition(u16 *arg0, s32 arg1, s32 arg2) {
     u16 *p = arg0;
     s32 i;
     s32 a = 0;
@@ -2220,7 +2217,7 @@ void RosterSort_SortIdsByPosition(u16 *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 void *RosterRowList_Free(void *, int);
 /* Puts away a list of rows of players. */
-void *RosterRowList_Destroy(register void *arg0, register int arg1) {
+void *RosterRowList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         RosterRowList_Free(arg0, -1);
         if (arg1 > 0) {
@@ -2235,7 +2232,7 @@ int fn_1_81B80(void *arg0) {
 }
 
 extern void *lbl_1_data_8EC0[];
-int fn_1_81B84(void *arg0) {
+int fn_1_81B84(void *arg0, void *arg1) {
     return RosterRowList_Add(arg0);
 }
 
@@ -2837,7 +2834,6 @@ s32 ListCursor_GetRowOf(void *arg0, s32 arg1);
 s32 ListCursor_CountRows(void *arg0, s32 arg1);
 s32 ListCursor_GetCurrentColumnBottom(void *arg0);
 s32 ListCursor_GetRow(void *arg0);
-int ListCursor_DidWrap();
 /* Moves the cursor of a list up. */
 s32 ListCursor_MoveUp(L82848 *s) {
     s32 next = ListCursor_FindUp(s);
@@ -2999,7 +2995,6 @@ s32 ListCursor_CountColumns(void *arg0, s32 arg1);
 s32 ListCursor_CountRows(void *arg0, s32 arg1);
 s32 ListCursor_GetCurrentRowEnd(void *arg0);
 s32 ListCursor_GetColumn(void *arg0);
-int ListCursor_DidWrap();
 /* Moves the cursor of a list to the left. */
 s32 ListCursor_MoveLeft(L82D64 *s) {
     s32 next = ListCursor_FindLeft(s);
@@ -3157,7 +3152,7 @@ u8 ListCursor_IsAtTop(u8 *arg0) {
 
 extern s32 ListCursor_FindDown(void *);
 /* Tells whether going down from the present entry would leave the list or go round it. */
-u8 ListCursor_IsAtBottom(u8 *arg0) {
+s32 ListCursor_IsAtBottom(u8 *arg0) {
     u8 saved = arg0[0x30];
     u8 r;
     ListCursor_FindDown(arg0);
@@ -3189,7 +3184,7 @@ u8 ListCursor_IsAtRight(u8 *arg0) {
 }
 
 /* Puts the cursor on a column and a row of the part of the list that is seen. */
-void ListCursor_SetVisiblePlace(void *arg0, s32 arg1, s32 arg2) {
+void ListCursor_SetVisiblePlace(void *arg0, u8 arg1, u8 arg2) {
     s32 a = arg1 + ListCursor_GetFirstColumn(arg0);
     s32 b = arg2 + ListCursor_GetFirstRow(arg0);
     ListCursor_SetIndex(arg0, ListCursor_GetIndexAt(arg0, a, b));
@@ -4396,7 +4391,7 @@ extern s32 FadeScreen_GetOpacity(void *);
 extern s32 FadeScreen_SetSeconds(void *);
 extern s32 FadeScreen_StartTo(void *);
 /* Sets how much the curtain covers the picture at once. */
-s32 Fade_SetOpacity(void) {
+s32 Fade_SetOpacity(f32 arg0) {
     return FadeScreen_SetOpacity(gFade);
 }
 
@@ -4412,12 +4407,12 @@ s32 Fade_SetFrames(void *arg0) {
 }
 
 /* Sets how many seconds the curtain takes. */
-s32 Fade_SetSeconds(void) {
+s32 Fade_SetSeconds(f32 arg0) {
     return FadeScreen_SetSeconds(gFade);
 }
 
 /* Starts to move the curtain towards a given opacity. */
-s32 Fade_StartTo(void) {
+s32 Fade_StartTo(f32 arg0) {
     return FadeScreen_StartTo(gFade);
 }
 
@@ -4531,7 +4526,6 @@ void NamePool_Update(void *arg0) {
 }
 
 extern int FileLoader_Request(void *, int);
-extern int FileLoader_IsLoaded(void *, int);
 extern void FileLoader_Release(void *, int);
 extern void *lbl_1_data_9010[];
 /* Frees the file with the lists of made-up names. */
@@ -4541,7 +4535,7 @@ void NamePool_Release(void) {
 
 #pragma use_lmw_stmw on
 /* Takes a first name, a surname and their recorded voice from a list of made-up names. */
-s32 NamePool_GetName(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4, s32 *arg5) {
+s32 NamePool_GetName(void *arg0, s32 arg1, u32 arg2, void *arg3, void *arg4, s32 *arg5) {
     Rec860C4 *recs;
     if (*(s32 *)((u8 *)arg0 + 0x38) != 2) {
         return -1;

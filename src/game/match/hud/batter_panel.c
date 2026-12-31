@@ -13,6 +13,7 @@
 #include "game/roster/player_code.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_trait_panel.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -37,7 +38,7 @@ struct V8B250Obj {
 #pragma cplusplus reset
 extern s32 Match_IsPracticeMode(void);
 extern s32 MatchLoad_IsInQuickPlay(void);
-extern u32 MatchLoad_Get(void);
+extern s32 MatchLoad_Get();
 extern int fn_1_8B374(int *);
 extern void BatterPanel_UpdateHidden(void *);
 extern void BatterPanel_UpdateSlideIn(void *);
@@ -57,7 +58,7 @@ class VCallObjA9020 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" int Match_IsSuccessMode();
+extern "C" s32 Match_IsSuccessMode(void);
 class VCallObjA3C48 {
 public:
     virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
@@ -507,7 +508,6 @@ extern "C" s32 MatchLoad_IsOnField(u32);
 extern "C" u16 Match_GetPlayerAverage(void *, u8);
 extern "C" u16 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
-extern "C" void PlayerPlate_SetForm(void *, s32);
 static inline u32 atMost_8B810(u32 value, u32 limit) {
     return value > limit ? limit : value;
 }

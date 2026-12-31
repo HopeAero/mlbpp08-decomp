@@ -47,9 +47,9 @@ extern void Text_Draw(u8 *arg0);
 extern s32 fn_1_1B7680(void);
 extern s32 fn_1_1B7688(void);
 extern s32 fn_1_1B7690(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 extern void Picture_GetLocalRect(void);
 s32 gTextCount;
 

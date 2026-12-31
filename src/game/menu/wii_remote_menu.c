@@ -21,9 +21,14 @@
 #include "game/season/ui/travel_map.h"
 #include "game/sound/commentary_queue.h"
 #include "game/ui/number_text.h"
+#include "engine/gfx/camera.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/menu/main_menu.h"
+#include "game/roster/player_code.h"
+#include "game/ui/batter_grade_row.h"
 
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 
 extern void Sound_PlayEffect(s32, s32);
 
@@ -254,8 +259,8 @@ extern void Screen_SetState(void *, s32);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Picture_Destroy();
-extern void Picture_Create();
+extern void *Picture_Destroy(void *, s32);
+extern void *Picture_Create(void *);
 
 #pragma optimization_level 4
 #pragma opt_optimizecontrolflow off
@@ -360,8 +365,6 @@ struct ModeScreen_19F254 {
 extern "C" {
 void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *);
 void WiiRemoteMenu_AnimateCards(ModeScreen_19F254 *);
-void Math_ClearVec4(void *);
-void Math_CopyVec4_F118(void *, void *);
 extern u8 *gGameState;
 }
 #define VEC_19F254(x, y, z) (((void *(*)(const NewVec_19F254 &, f32, f32, f32))Math_SetVec4)(NewVec_19F254(), x, y, z))
@@ -390,7 +393,6 @@ const u32 lbl_1_rodata_13E80[2] = { 0xB3, 0 };
 
 extern "C" {
 void __construct_array(void *, void *, void *, s32, s32);
-void Picture_ClearDescription(void *);
 extern void *lbl_1_data_3F5E4[];
 }
 #define NEWPICTURE_19F254 ((void (*)(void *))Picture_Create)
@@ -533,14 +535,12 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 void Scene_SaveCursor(void *, s32, s32);
-void Match_SetGameMode(s8);
 Spot_19F254 *Layout_GetPlace(s32, u32);
 void HelpBox_SetText(void *, void *);
 void WiiRemoteMenu_SortCards(u8 *);
 f32 WiiRemoteMenu_WrapAngle(f32);
 void Node3D_SetRotationY(void *, f32);
 void Screen_SetQuadAlpha(void *, f32);
-f32 fn_1_CF020(void *);
 void TexQuad_Show(void *, s32);
 void WiiRemoteMenu_PulseCardPlates(ModeScreen_19F254 *, void *);
 void Sound_PlayEffect(s32, s32);
@@ -709,35 +709,21 @@ s32 WiiRemoteMenu_IsLeaveOver(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-s32 Engine_GetRootNode(void);
-void Camera_SetLookAt(void *, void *, void *, void *);
+void *Engine_GetRootNode(void);
 void Screen_AddHelpButton(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void Picture_SetData(void *, void *);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 s32 FileData_LoadTexture(s32, s32);
 s32 FileData_LoadPalette(s32, s32);
 void Node3D_SetScale(void *, void *);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
-void Node3D_SetZ(void *, f32);
 void TexQuad_SetIgnoreParent(void *, s32);
 void TexQuad_SetSize(void *, f32, f32);
 void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 void *TexQuad_GetRenderState(void *);
 void *TexQuad_GetModel(void *);
-u16 fn_1_D0824(void *);
-u16 fn_1_D082C(void *);
-u16 MainMenu_GetRectRight(void *);
-u16 MainMenu_GetRectBottom(void *);
-void Quad_SetX(void *, f32);
-void Quad_SetY(void *, f32);
-void Quad_SetScaleX(void *, f32);
-void Quad_SetScaleY(void *, f32);
-void Screen_SetQuadTiltX(void *, f32);
-void Screen_SetQuadHeight(void *, f32);
-void Screen_SetQuadTiltY(void *, f32);
 Window_19F254 *CursorFrame_New(void *, s32);
 void CursorFrame_SetOwnPicture(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
@@ -1055,7 +1041,6 @@ extern "C" void WiiRemoteMenu_FadeOutCards(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Quad_SetAngle(void *, f32);
 /* The light behind each card: it goes round once, waits, and starts again; the other card's stops at the end of its turn. */
 extern "C" void WiiRemoteMenu_PulseCardPlates(ModeScreen_19F254 *self, void *unused) {
     s32 i;
@@ -1135,19 +1120,19 @@ void *WiiRemoteMenu_Destroy(u8 *arg0, int arg1) {
     return arg0;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

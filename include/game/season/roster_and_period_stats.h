@@ -150,6 +150,22 @@ s32 Postseason_GetSeriesTeam(void *, s32);
 s32 Postseason_GetSeriesTeamOfYear(u8, s32, s32);
 void Postseason_StoreMvp(void *);
 void *Postseason_GetMvp(void);
+void *SeasonInjury_Create(void *);
+void Season_MarkPlayed(void *);
+void MonthStats_Clear(s32);
+void Leaders_GiveTitles(void *, void *);
+void *SeasonMode_Create(void *);
+void PlayerTables_NoteExisting(void *);
+void Roster_DeleteLostPlayers(void *);
+void BracketLines_Build(void *, void *);
+void BracketLines_ShowWon(void *);
+void BracketPiece_GetPictureData(void *);
+void *Postseason_GetSeriesOfYear(u8, s32);
+u32 MonthStats_GetWins(u16);
+u32 MonthStats_GetLosses(u16);
+u32 MonthStats_GetSaves(u16);
+u32 MonthStats_GetStrikeouts(u16);
+s32 Postseason_IsMvp(u16);
 
 #ifdef __cplusplus
 }

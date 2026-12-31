@@ -6,7 +6,6 @@
 #include "game/match/field/runner.h"
 #include "game/match/field_scene.h"
 #include "game/match/hud/injury_banner.h"
-#include "game/match/injury_scene.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/scene_man.h"
 #include "engine/math/mtx.h"
@@ -15,14 +14,24 @@
 #include "game/model/model.h"
 #include "game/sound/commentary_task.h"
 #include "game/stadium/stadium.h"
+#include "engine/gfx/camera.h"
+#include "game/match/field/play_scene.h"
+#include "game/model/model_set.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *InjuryScene_Create(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
 extern void FileList_AddFile(void *, s32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
-extern void ModelSet_Destroy(void *, int);
-extern u8 *Ballpark_GetStadium(void *);
+extern void *Ballpark_GetStadium(void);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern void *MatchLoad_Get(void);
 extern void *MatchLoad_GetCrew(void *);
@@ -306,7 +315,7 @@ extern s32 FieldScene_CreateNodes(void *, s32);
 extern void Stadium_SetHighView(void *, s32);
 extern void Ballpark_SetFieldView(void *, s32);
 extern void RecordedCamera_Load(void *, s32, s32);
-extern void ModelSet_Init(void *, void *, s32);
+extern s32 ModelSet_Init(void *, void *, void *);
 extern void *SceneMan_Create(void *);
 extern s32 SceneMan_CreateModel(void *, void *, s32);
 extern void SceneMan_SetVisible(void *, s32);
@@ -373,11 +382,10 @@ void InjuryScene_ShowInjury(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern void SceneMan_StartMotion(void *, s32, s32, f32);
 extern s32 SceneMan_SetupMember(void *, s32, void *, s32);
 extern Vec4_339BD4 *FieldScene_GetSpot(s32);
-extern void SceneMan_SetPosition(void *, Vec4_339BD4 *, s32);
-extern void SceneMan_FacePlace(void *, Vec4_339BD4 *);
+extern void SceneMan_SetPosition(void *, void *, s32);
+extern void SceneMan_FacePlace(void *, void *);
 extern u8 *Scene_GetCamera(void *, s32);
 extern void PlayCamera_GetPlace(void *, void *, s32);
-extern void Camera_SetChanged(void *, s32);
 
 static inline void setVec_33A010(Vec4_339BD4 *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;
@@ -428,7 +436,6 @@ void InjuryScene_ShowWholeField(void *arg0) {
 }
 extern u8 lbl_1_bss_1344C;
 extern void SceneMan_Dress(void *, s32, void *, void *);
-extern void Model_SetCatcherGear(void *, s32);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern void SceneMan_Update(void *);
 extern void CommentaryTask_CallInjury(void *, void *);
@@ -662,7 +669,6 @@ void InjuryScene_FindSpot(Scene_339BD4 *self, u8 *player, Team_339BD4 *team) {
     }
 }
 #pragma function_align reset
-extern void InjuryBanner_ShowResult(void *, void *, s32, void *);
 extern f32 *Ballpark_GetBattingDugout(void *);
 extern f32 *Ballpark_GetFieldingDugout(void *);
 extern void BenchPlayers_Build(void *, void *, void *, s32, s32);
@@ -836,7 +842,7 @@ void InjuryScene_FindNearestMen(Scene_339BD4 *self) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void *Plane_MakeFromPoints(Vec4_339BD4 *, const Point_33AB18 &, const Point_33AB18 &, const Point_33AB18 &);
-extern "C" f32 Plane_GetDistance(Vec4_339BD4 *, Vec4_339BD4 *);
+extern "C" f32 Plane_GetDistance(void *, void *);
 extern "C" f64 atan2(f64, f64);
 static inline void clearVec_33B39C(Vec4_339BD4 *v) {
     v->x = v->y = v->z = 0.0f;
@@ -906,8 +912,7 @@ void InjuryScene_StartLeaving(u8 *arg0) {
     *(s32 *)(arg0 + 0x38) = 6;
 }
 extern void RecordedCamera_Apply(void *, void *);
-extern void Camera_SaveProjection(void *);
-extern void SceneMan_WalkTo(void *, Vec4_339BD4 *, s32, s32);
+extern void SceneMan_WalkTo(void *, void *, s32, s32);
 #pragma cplusplus on
 /* One frame of the scene: states 1 and 2 are the entrance, 4 is the player who leaves. */
 #pragma fp_contract off
@@ -989,7 +994,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1) {
     *arg0 = *arg1;
 }
 
-extern void FieldScene_UpdateLeave(void);
 const f32 lbl_1_rodata_26B6C[3] = { 135.0f, 0.6f, 0.0f };
 void *lbl_1_data_126384[15] = {
     0, 0, (void *)InjuryScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState, (void *)InjuryScene_Release,

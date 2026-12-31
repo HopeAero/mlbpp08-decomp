@@ -20,6 +20,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/league/league_match_card.h"
+#include "game/ui/batter_grade_row.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -142,7 +144,6 @@ struct VObjC0 {
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern s32 Input_GetControllerType(s32);
-extern void Math_ClearVec4(void *);
 extern void Picture_SetPalettes(void *, void *);
 extern void Slide_SetForgetsAtEnd(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
@@ -169,7 +170,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 }
 #pragma pop
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 void LeagueScheduleMenu_SlideDayFast(void *arg0, s32 arg1);
 void LeagueScheduleMenu_SetCursor(u8 *arg0, s32 arg1, s32 arg2);
 void LeagueScheduleMenu_SetFocus(u8 *arg0, s32 arg1);
@@ -193,7 +194,7 @@ class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_12C638[12];
-void *LeagueScheduleRowList_Destroy(void *, int);
+void *LeagueScheduleRowList_Destroy(void *, s32);
 void *LeagueScheduleMenu_Create(void *);
 extern u8 lbl_1_data_12C548[240];
 #pragma cplusplus on
@@ -234,7 +235,6 @@ struct VCls39890C {
     virtual void vf3C();
     virtual void vf40();
 };
-extern "C" VCls39890C *LeagueScheduleMatchCard_New(VCls39890C *);
 struct Obj38DEEC {
     char pad[0x2ba4];
     void (Obj38DEEC::*pmf)();
@@ -247,7 +247,7 @@ static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void fn_1_CD830(void *, s32);
+extern void *fn_1_CD830(void *, s32);
 typedef struct { s32 f00, f04, f08, f0C, f10, f14, f18; } Unk3ABC14;
 #pragma cplusplus on
 struct VCls396C50P {
@@ -752,7 +752,7 @@ extern void NumberText_SetValue(s32, s32, s32, s32);
 #pragma fp_contract reset
 
 #pragma cplusplus on
-extern "C" { void fn_1_CD830(void *, s32);  void Slide_SetForgetsAtEnd(void *, s32); }
+extern "C" { void *fn_1_CD830(void *, s32);  void Slide_SetForgetsAtEnd(void *, s32); }
 
 #pragma cplusplus reset
 
@@ -869,7 +869,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
 extern "C" {
-extern void Math_ClearVec4(void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
@@ -1071,7 +1070,6 @@ extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetValue(s32, s32, s32, s32);
-extern "C" void Math_ClearVec4(void *);
 
 struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline on
@@ -1321,7 +1319,7 @@ void *LeagueScheduleRowList_Create(void *arg0) {
 
 #pragma cplusplus reset
 
-void *LeagueScheduleRowList_Destroy(register void *arg0, register int arg1) {
+void *LeagueScheduleRowList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         LeagueScheduleRowStore_Destroy(arg0, -1);
         if (arg1 > 0) {
@@ -1554,8 +1552,8 @@ void LeagueScheduleMenu_SetFocus(u8 *arg0, s32 arg1) {
 class C3A8;
 extern "C" s32 fn_1_7AB70(s32);
 extern "C" s32 fn_1_7AC04(s32);
-extern "C" s32 fn_1_7AC98(s32);
-extern "C" s32 fn_1_7AD3C(s32);
+extern "C" s32 fn_1_7AC98(void *);
+extern "C" s32 fn_1_7AD3C(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void LeagueScheduleMenu_GoToNextDay(void *);
 extern "C" void LeagueScheduleMenu_GoToPreviousDay(void *);
@@ -1777,9 +1775,9 @@ extern "C" void LeagueScheduleMenu_PressCancel(u8 *arg0) {
     }
 }
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_12C398[34] = {
     0, 0, (void *)LeagueScheduleRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

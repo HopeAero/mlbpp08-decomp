@@ -26,6 +26,11 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/lineup_sort.h"
+#include "game/roster/player_pack.h"
+#include "game/season/roster_plan.h"
+#include "game/sound/voice_team_menu.h"
+#include "game/ui/batter_grade_row.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -125,7 +130,6 @@ extern void *Picture_ResolveData(void *, void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeTypePanel_Create(void *);
 extern void *LifeInputPanel_Create(void *);
-extern void Math_ClearVec4(void *);
 extern void *LifeInputPanel_Destroy(void *, s32);
 extern void *lbl_1_data_1323B8[];
 extern void fn_1_3FE010();
@@ -222,7 +226,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 void *Roster_GetSlot(void *, s32);
 void *PlayerTable_GetById(s32);
 s32 Roster_CountPlayers(void);
-extern void Match_SetOptions(s32, void *);
 typedef struct Unk8003E330 {
  void* unk0;
  s32 unk4;
@@ -349,7 +352,6 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline on
 
-extern void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline reset
 
@@ -810,7 +812,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma use_lmw_stmw reset
 
-extern void Team_GetTactics();
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -823,7 +824,6 @@ typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
 #pragma use_lmw_stmw on
 
-void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -1358,7 +1358,7 @@ void PictureOption_SetChoice(void *arg0, s32 arg1) {
 }
 
 /* Creates an option whose value is shown with a picture and hangs it on the screen. */
-void *PictureOption_New(void *arg0, s32 arg1) {
+void *PictureOption_New(void *arg0, void *arg1) {
     u8 *p = (u8 *)Memory_NewInHeap(0x220, 1);
     if (p != 0) {
         OptionNode_CreateFromTable(p, 3, (s32 *)arg1);
@@ -1416,11 +1416,10 @@ typedef struct { u16 id; u16 v : 4; u16 r : 12; } P3FE010;
 extern u16 Roster_GetTeamPlayerIdAt(void *, s16);
 extern K3FE010 *Roster_GetTeamSlot(void *, s16);
 extern P3FE010 *Lineup_GetSlot(void *, u16, u8, s32);
-extern void Lineup_RollConditions(u8 *, u8 *, s32, u8 *);
+extern void Lineup_RollConditions(u8 *, u8 *, u32, u8 *);
 extern void Lineup_BuildAuto(u8 *, u8 *, s32, u8 *);
 extern void Match_ClearTeamPlayers(s32);
 extern void Match_FillTeamPlayers(u8 *, u8 *, s32, s32, s32, u8 *);
-extern void Lineup_Sort(u8 *, u8 *, s32, s32);
 extern void Lineup_SetTeam(s32, u8 *, u8 *, s32);
 void fn_1_3FE010(idx, team, c) s32 idx; void *team; u8 *c; {
     E3FE010 list[44];
@@ -1598,7 +1597,7 @@ void Match_BuildTeamFromList(s32 idx, s32 a, s32 b, u8 *c) {
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" { void Lineup_Sort(u8 *, u8 *, s32, s32); void Lineup_SetTeam(s32, u8 *, u8 *, s32); }
+extern "C" {  void Lineup_SetTeam(s32, u8 *, u8 *, s32); }
 struct Rec3FE444 {
     u16 name[9]; u16 h12; u16 b[13]; u16 h2E; u16 c[13]; u16 h4A, h4C;
     u8 b4E, b4F, b50, b51; u16 h52; u8 b54, b55, b56, b57, b58, b59, b5A, b5B; u16 h5C, h5E;
@@ -2047,11 +2046,11 @@ extern "C" void OptionList_Select(LHead3FF *list, s32 key) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_132348[];
-extern void LifeMatchRoster_Create(void*);
+extern void *LifeMatchRoster_Create(void *);
 /* Starts the object that prepares the matches of MLB Life. */
 void** LifeMatch_Create(void** arg0) { LifeMatchRoster_Create(arg0); *arg0 = ((u8 *)lbl_1_data_132348); return arg0; }
 
-extern void LifeMatchRoster_Destroy(void *, int);
+extern void *LifeMatchRoster_Destroy(void *, s32);
 /* Deletes the object that prepares the matches of MLB Life. */
 s32 LifeMatch_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -2100,7 +2099,7 @@ typedef struct { u8 p[0x14C]; u32 a : 15; u32 busy : 1; u32 mode : 3; u32 b : 13
 typedef struct { u8 p0[4]; C3FF5FC chr[39]; u8 p1[0x1B84 - 4 - 39 * 0xB0]; E3FF5FC e[40]; u8 p2[4]; void *maker; K3FF5FC look[40]; } S3FF5FC;
 extern s32 fn_1_107A00(void *, u32, s32); extern u8 Roster_GetSlotLevel(void *); extern s32 LifeRoster_CanPlayerTakePart(u16); extern u16 Life_GetPlayerId(void); 
   extern void PlayerTable_IsPitcher(u16); extern u16 Player_GetSourceId(u16); extern s32 Life_GetWantedOrder(void); 
-extern void Roster_SetSlotPitcherRole(void *, s32); extern void PackedPlayer_Copy(void *, void *); extern void PackedPlayer_SetId(void *, u16); extern s32 PackedPlayer_GetRecordTeam(void *); extern void Life_CreateSubstitute(); extern void LifeSubstituteInfo_Clear(void *); extern void PackedPlayer_SetRecordTeam(s32, u8);
+extern void Roster_SetSlotPitcherRole(void *, s32);  extern void PackedPlayer_SetId(void *, u16);  extern void Life_CreateSubstitute(); extern void LifeSubstituteInfo_Clear(void *); extern void PackedPlayer_SetRecordTeam(s32, u8);
 #define conv_3FF5FC ((u8 (*)(S3FF5FC *, u8))fn_1_3FF5F4)
 #define calc_3FF5FC ((u32 (*)(S3FF5FC *, u32))fn_1_3FF5F4)
 #define G3 ((G3FF5FC *)gGameState)
@@ -2194,7 +2193,7 @@ s32 LifeMatch_BuildMinorsTeam(S3FF5FC *self, u8 *pitcher, void *src) {
     return count;
 }
 #pragma use_lmw_stmw reset
-extern void Season_FindTodaysGame(); extern void Team_CopyTactics(void *, s32); extern void *SeasonOptions_GetControls(void);
+extern void Season_FindTodaysGame(void *, s32 *, s32 *, s32 *, s32 *, s32 *); extern void Team_CopyTactics(void *, s32); extern u8 *SeasonOptions_GetControls(void);
 #pragma legacy_struct_alignment on
 typedef struct { u8 b[25]; } Name3FFA0C;
 typedef union { u8 b[0x24]; s32 align; } Info3FFA0C;
@@ -2443,7 +2442,7 @@ void LifePlayerGenerator_Release(void *arg0) {
     UpdateTask_End_4B1C(arg0);
 }
 
-extern void PlayerGenerator_New(void *, int);
+extern void *PlayerGenerator_New(void *, s32);
 /* Starts loading the data of the maker of invented players. */
 void LifePlayerGenerator_Load(void *arg0) {
     PlayerGenerator_New(arg0, 1);
@@ -2607,18 +2606,16 @@ virtual void vf3c(f32, f32);
 class VB4004A0 { public: virtual void vf08(); virtual void vf0c(); virtual void vf10(s32); };
 struct Obj4004A0 { u8 pad0[0x134]; VA4004A0 *p134; u8 pad138[8]; u8 sub[0x100]; u8 s[4][0x100]; VB4004A0 *pb40; u8 sub_b44[0x6C]; f32 x[2]; f32 y0[2]; u32 w; u32 h; };
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" u32 __cvt_fp2unsigned(f32);
-extern "C" void MatchOptionItem_GetChoiceCount(void);
-extern "C" void MatchRoster_FillAllStars(void);
-extern "C" void MatchRoster_FillSpringTeam(void);
-extern "C" void MatchRoster_SetupTeam(void);
-extern "C" void fn_1_32EB0(void);
-extern "C" void fn_1_5F7124(void);
-extern "C" void MatchRoster_UsesTodaysStarter(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" s32 MatchRoster_FillAllStars(void *, u8 *, s32);
+extern "C" s32 MatchRoster_FillSpringTeam(void *, s32, void *);
+extern "C" void MatchRoster_SetupTeam(u8 *, u8 *, s32, s32);
+extern "C" void fn_1_32EB0(void *);
+extern "C" s32 fn_1_5F7124(void);
+extern "C" s32 MatchRoster_UsesTodaysStarter(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const s32 lbl_1_rodata_28FD0[12] = { 0, 8, 3, 2, 2, 2, 2, 2, 2, 2, 0, 0 };
 
 /* Builds the panel of the player's type: frame, title, four choices in two columns and cursor. */
@@ -2696,7 +2693,7 @@ public:
 void LifeTypePanel_Open(u8 *arg0) {
     extern void LifeInputPanel_Open(void *);
     extern void LifeTypePanel_ShowChoices(u8 *);
-    extern void Life_GetNewPlayer();
+    extern u8 *Life_GetNewPlayer(void);
     extern u8 PackedPlayer_GetMainPosition();
     extern u8 Life_GetPitcherType(void);
     extern u8 Life_GetBatterType(void);
@@ -2761,7 +2758,6 @@ void fn_1_4009D4(void)
 /* Puts the cursor on the chosen type of player. */
 void LifeTypePanel_PlaceCursor(u8 *arg0)
 {
-    extern void Pane_SetPosXY(void *, f32, f32);
     f32 x = *(f32 *)(arg0 + 0x6B4) + (f32)(*(u32 *)(arg0 + 0x6C4) * ListCursor_GetRow(arg0 + 0x644));
     f32 y = *(f32 *)(arg0 + 0x6B0) + (f32)(*(u32 *)(arg0 + 0x6C0) * ListCursor_GetColumn(arg0 + 0x644));
     Pane_SetPosXY(*(void **)(arg0 + 0x640), y, x);
@@ -2771,7 +2767,7 @@ void LifeTypePanel_PlaceCursor(u8 *arg0)
 void LifeTypePanel_SetType(u8 *arg0)
 {
     extern void LifeInputPanel_KeepChoice(void);
-    extern void Life_GetNewPlayer(void);
+    extern u8 *Life_GetNewPlayer(void);
     extern u8 PackedPlayer_GetMainPosition(void);
     extern void Life_SetPitcherType(void);
     extern void Life_SetBatterType(void);
@@ -2791,7 +2787,7 @@ void LifeTypePanel_ShowChoices(u8 *arg0)
 {
     extern s32 lbl_1_data_132398[4];
     extern s32 lbl_1_data_1323A8[4];
-    extern void Life_GetNewPlayer(void);
+    extern u8 *Life_GetNewPlayer(void);
     extern u8 PackedPlayer_GetMainPosition(void);
     s32 *tabA = lbl_1_data_132398;
     s32 *tabB = lbl_1_data_1323A8;
@@ -2855,21 +2851,21 @@ void *lbl_1_data_132378[8] = {
 s32 lbl_1_data_132398[4] = { 0x400d4fa4, 0x400d4ecc, 0x400d4f14, 0x400d4f5c };
 s32 lbl_1_data_1323A8[4] = { 0x400d4d7c, 0x400d4dc4, 0x400d4e0c, 0x400d4e54 };
 
-extern void LifeInputPanel_GetPoint(void);
-extern void LifeInputPanel_GetX(void);
-extern void LifeInputPanel_GetY(void);
-extern void LifeInputPanel_IsAccepted(void);
-extern void LifeInputPanel_IsCancelled(void);
-extern void LifeInputPanel_IsVisible(void);
-extern void LifeInputPanel_NextStep(void);
-extern void LifeInputPanel_PreviousStep(void);
-extern void LifeInputPanel_RunState(void);
-extern void LifeInputPanel_SetAccepted(void);
-extern void LifeInputPanel_SetCancelled(void);
-extern void LifeInputPanel_SetLevel(void);
-extern void LifeInputPanel_SetPoint(void);
-extern void LifeInputPanel_SetPos(void);
-extern void LifeInputPanel_SetVisible(void);
+extern s32 LifeInputPanel_GetPoint(void *);
+extern s32 LifeInputPanel_GetX(void *);
+extern s32 LifeInputPanel_GetY(void *);
+extern u8 LifeInputPanel_IsAccepted(u8 *);
+extern u8 LifeInputPanel_IsCancelled(u8 *);
+extern s32 LifeInputPanel_IsVisible(void *);
+extern void LifeInputPanel_NextStep(u8 *);
+extern void LifeInputPanel_PreviousStep(u8 *);
+extern void LifeInputPanel_RunState(void *);
+extern void LifeInputPanel_SetAccepted(u8 *, u8);
+extern void LifeInputPanel_SetCancelled(u8 *, u8);
+extern s32 LifeInputPanel_SetLevel(void *);
+extern s32 LifeInputPanel_SetPoint(void *);
+extern s32 LifeInputPanel_SetPos(void *);
+extern void LifeInputPanel_SetVisible(void *, s32);
 void *lbl_1_data_1323B8[28] = {
     0, 0, (void *)LifeTypePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeTypePanel_RunStep,
     (void *)LifeTypePanel_Release, (void *)LifeInputPanel_SetLevel, (void *)LifeInputPanel_SetVisible,

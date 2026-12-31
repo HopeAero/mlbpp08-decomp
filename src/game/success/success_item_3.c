@@ -5,11 +5,38 @@
 #include "engine/2d/pane.h"
 #include "engine/system/sound.h"
 #include "game/success/success_auto_boost.h"
-#include "game/success/success_item.h"
 #include "game/success/success_log.h"
 #include "game/success/success_window.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void SuccessItemMenu_AskDiscard(u8 *);
+void SuccessItemMenu_BuildDiscardWindow(u8 *);
+void SuccessItemMenu_BuildMessage(u8 *);
+void SuccessItemMenu_DrawCursor(u8 *);
+void SuccessItemMenu_DrawDescription(void *);
+void SuccessItemMenu_Refresh(void *);
+void SuccessItemMenu_ShowMessage(void *, s32);
+u32 SuccessItemMenu_Slide(void *, s32);
+void SuccessItemMenu_StartIconJump(void *);
+void SuccessItemMenu_UpdateDiscard(void *);
+void SuccessItemMenu_UpdateIconJump(void *);
+void SuccessItemMenu_UpdateMessage(void *);
+s32 SuccessItem_Add(void *, s32);
+s32 SuccessItem_CanAdd(void *, s32);
+s32 SuccessItem_CountBag(void *);
+s32 SuccessItem_CountInBag(void *, s32);
+s32 SuccessItem_IsPresent(void *, s32);
+void SuccessItem_RemoveBagPlace(void *, s32);
+s32 SuccessItem_RemoveFromBag(void *, s32);
+s32 SuccessItem_TestUse(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 /* a picture and the place where it is drawn */
 
@@ -151,7 +178,7 @@ extern void *SurfBuilder_Create(s32);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_BlinkCursor(void);
+extern "C" void SuccessWindow_BlinkCursor(void *);
 
 #pragma cplusplus reset
 
@@ -275,7 +302,6 @@ extern u8 lbl_1_bss_E850[];
 
 #pragma dont_inline reset
 
-extern void fn_800224D4(void*, int);
 
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
@@ -475,7 +501,6 @@ void* SuccessItemMenu_Destroy(void* arg0, int arg1) {
 
 /* Notes that a text of the bag screen is gone. */
 void SuccessItemMenu_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {

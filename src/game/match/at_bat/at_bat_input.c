@@ -14,6 +14,7 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/ui/glyph_text.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -23,7 +24,6 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern void Memory_ClearBytes(void *, s32);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -975,7 +975,6 @@ struct Dev748934 {
 extern "C" {
     extern u8 *gMatch;
     extern u8 *gGameState;
-    void Memory_ClearBytes(void *, s32);
     double atan2(double, double);
     void Vec_ScaleSelf(void *, f32);
     void Vec_AddSelf(void *, void *);

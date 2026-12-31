@@ -44,6 +44,18 @@ void FreeAgentMap_Begin(s32 *, void *);
 void FreeAgentMap_End(s32 *, void *);
 void FreeAgentMap_Find(s32 *, void *, void *);
 void *FreeAgentTree_Find(void *, void *);
+void ContractRenewalTask_Start(void *);
+void TodayParksPanel_Step(void *);
+s32 TodayParksPanel_IsFadeDone(void *);
+void BracketSegment_StartDraw(void *, s32);
+s32 BracketSegment_Update(void *);
+void fn_1_5CA524(void *, void *);
+void FreeAgentMarket_LoadRows(void *, void *, void *);
+void FreeAgentMarket_ListRows(void *, void *);
+void fn_1_5CAC44(void *, void *);
+void FreeAgentMarket_MakeOffers(void *);
+void *fn_1_5CB9E0(void *, void *);
+void *TodayParkList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

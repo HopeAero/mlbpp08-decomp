@@ -18,6 +18,7 @@ void *LifeOtherDayGamesMenu_New(s32);
 s32 LifeDay_CheckOtherResults(void *);
 void *LifeContactMenu_New(s32);
 void *LifeContactMenu_Create(void *);
+s32 LifeDay_CheckResults(void *);
 
 #ifdef __cplusplus
 }

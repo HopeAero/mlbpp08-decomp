@@ -15,11 +15,13 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/team_wordmark.h"
+#include "engine/2d/picture_group.h"
+#include "game/roster/player_list_sort.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
-void Layout_LoadPoint(void *, s32, s32);
 void *TeamWordmark_CreateIn(void *, s32, s32);
 void TeamWordmark_RefreshArrangeTeam(void *, void *);
 typedef struct { s32 v[9]; } Tbl161D8;
@@ -74,7 +76,6 @@ void *NodeGroup_Destroy(void *, int);
 extern void *lbl_1_data_2088[];
 void *TeamListTab_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void Math_ClearVec4(void *);
 void *NodeGroup_Create(void *);
 void *NodeList_Create(void *);
 void *NodeList_InitEnd(void *);
@@ -97,10 +98,9 @@ void NodeList_Add(void *, void *);
 s32 Screen_GetLayer(void *, s32);
 u8 Arrange_CountPlayers(void);
 u8 *Arrange_GetEditedSlot(void);
-void *Arrange_GetEditedPlayer(int);
+u8 *Arrange_GetEditedPlayer(s32);
 u8 fn_1_16EA4(void *);
 int fn_1_16EAC();
-void PlayerList_SortByOrder(void *, int);
 s32 fn_1_17634(void *);
 void Screen_AttachNode(void *, s32);
 
@@ -209,16 +209,16 @@ extern s32 NodeGroup_GetAt(s32 arg0, int arg1);
 extern void NodeGroup_SetVisible(s32 arg0, s32 arg1);
 extern void *NodeList_Destroy(void *, int);
 extern void *NodeList_DestroyEnd(void *, int);
-extern void *PlayerList_Destroy(register void *arg0, register int arg1);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void *PlayerList_Destroy(void *, s32);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern s32 fn_1_1730C(void *arg0);
 extern int fn_1_1761C(int* arg0);
 extern s32 fn_1_17624(void *arg0);
@@ -508,7 +508,7 @@ extern "C" void TeamListsMenu_LoadFiles(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void TeamListsMenu_BuildLists(u8 *self);
-extern "C" s32 Input_GetButtonPicture(...);
+extern "C" void Input_GetButtonPicture(void *, void *);
 struct O162E8 { virtual void p08(); virtual void p0C(); virtual void p10(); virtual void p14(); virtual void p18(); virtual void p1C(); virtual void p20(); virtual void p24(); virtual void p28(); virtual void p2C(); virtual void p30(); virtual void p34(); virtual void p38(); virtual void m3C(f32, f32); };
 struct S162E8 {
 #define P(o) virtual void p##o();
@@ -591,7 +591,7 @@ extern "C" void TeamListsMenu_Refresh(Obj1F318 *arg0) {
 void MenuScreen_Refresh(void *arg0) {
 }
 
-void fn_1_16660(void) {
+void fn_1_16660(void *arg0) {
     Screen_Update();
 }
 
@@ -632,7 +632,7 @@ void TeamListsMenu_BuildLogo(void *arg0) {
     M2C_FIELD(arg0, void **, 0x3304) = TeamCell_CreateForMatch((u8 *)arg0 + 0x2940, Arrange_GetEditedSlot()[1] + 0x21, 0, 2, pos2[0], pos2[1]);
 }
 #pragma cplusplus on
-extern "C" void *PlayerList_Destroy(register void *arg0, register int arg1);
+extern "C" void *PlayerList_Destroy(void *, s32);
 extern "C" int fn_1_16CE8(void *arg0, int arg1);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" int fn_1_16DF4(int *arg0);
@@ -734,7 +734,7 @@ extern void *lbl_1_data_21A0[];
 void NodeList_InitLink(void *);
 void *NodeList_CreateEntry(void *, void *);
 /* Frees a list of players. */
-void *PlayerList_Destroy(register void *arg0, register int arg1) {
+void *PlayerList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         PlayerList_DestroyBase(arg0, -1);
         if (arg1 > 0) {

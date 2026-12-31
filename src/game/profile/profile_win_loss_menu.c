@@ -17,6 +17,9 @@
 #include "game/profile/profile_table.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class Fn525AC0Del { public: virtual ~Fn525AC0Del(); };
 struct SeqOwner41D334 { u8 pad0; };
@@ -34,7 +37,6 @@ typedef struct Record52A088 {
     s32 kindA[2];    /* +0x18 */
     s32 index[2];    /* +0x20 */
 } Record52A088;
-extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus on
 class Tgt53BA2C {
@@ -97,7 +99,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma cplusplus reset
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void Math_ClearVec4(void *);
 extern s32 ProfileRecord_IsUsed(void *);
 #pragma cplusplus on
 struct Vec4A16 {
@@ -133,7 +134,7 @@ void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma dont_inline on
 int NumberText_SetAlign();
-int NumberText_SetValue();
+void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s32); };
 #define VC(o) ((O525424 *)(o))->f10(1)
@@ -288,7 +289,7 @@ struct S525DCC {
     O525DCC obj[7];
     void *p[7][5];
 };
-/*V*/extern "C" void Math_ClearRect(void *);
+/*V*/
 extern "C" u16 *ProfileRecord_GetTotalRecord(void *);
 extern "C" u16 *ProfileRecord_GetCpuRecord(void *);
 extern "C" u16 *ProfileRecord_GetFilteredTotalRecord(void *);
@@ -480,16 +481,16 @@ void *ProfileNameMenu_New(void *arg0) {
     return p;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 s32 gProfileWinLossFiles[2] = { 3369, 0 };
 void *lbl_1_data_145250[56] = {
     0, 0, (void *)ProfileWinLossMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

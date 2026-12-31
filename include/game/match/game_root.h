@@ -20,6 +20,8 @@ s32 LoadingSign_IsMade(void);
 void Screen_MoveNode(void *, void *, s32);
 void fn_1_B8EA0(void *);
 void fn_1_B8EB8(void);
+s32 fn_1_B84E0(void *);
+void *RunnerBoxes_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

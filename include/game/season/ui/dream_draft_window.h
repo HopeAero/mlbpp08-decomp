@@ -19,6 +19,9 @@ void SeasonAnimatedPicture_BuildDefault(void *);
 void SeasonAnimatedPicture_Build(void *, s32, s32, s32);
 void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 void *SeasonAnimatedPicture_GetLayoutId(void *);
+void TimedValue_Create(void *);
+void TimedValue_StartTimer(void *, f32);
+void TimedValue_Start(void *, f32, f32, f32);
 
 #ifdef __cplusplus
 }

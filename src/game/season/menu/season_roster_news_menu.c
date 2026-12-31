@@ -18,6 +18,8 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -62,7 +64,7 @@ struct VObj562D68 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *Screen_GetLayer();
+extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
@@ -78,7 +80,6 @@ void fn_1_230268(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void Math_ClearVec4(void *);
 extern s32 SeasonTeamPicker_GetTeam(void *);
 #pragma cplusplus on
 class Unk56093C {
@@ -101,12 +102,12 @@ public:
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
-extern void SeasonScreen_Destroy(void *, int);
+extern void *SeasonScreen_Destroy(void *, s32);
 
 #pragma cplusplus on
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsHelpPressed(void);
-extern "C" void PlayerCard_ShowById(void *, u16);
+extern "C" s32 PlayerCard_ShowById(void *, u16);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 
 #pragma cplusplus reset
@@ -470,7 +471,6 @@ void SeasonRosterNewsMenu_InstallStepMethod(void *__restrict arg0, void *__restr
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" s32 TabbedScrollList_SetHeaderIndex(...);
 #pragma dont_inline on
 struct O56E7FC {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -587,7 +587,6 @@ struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" void *InjuryReportList_New(void *, void *);
 extern "C" void *RosterEventList_New(void *, void *, s32);
-extern "C" void ScrollListBase_SetBlockShoulder(void *, s32);
 extern s32 teamPos56E;
 extern s32 listPos56E;
 struct S56EBA4 { u8 pad[0x2BAC]; void *bac[3]; V56EBA4 *bb8[3]; V56EBA4 *bc4[3]; void *bd0; };
@@ -626,8 +625,6 @@ extern "C" void SeasonRosterNewsMenu_BuildNewsLists(void *self_) {
 
 #pragma cplusplus on
 extern "C" void SeasonRosterNewsMenu_PlaceTabPicture(u8 *, s32, s32);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void SeasonLayout_GetIntegerBounds(void *, void *, s32, s32);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
@@ -638,7 +635,6 @@ struct V56ED8C { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct R56ED8C { s32 v[4]; } __attribute__((aligned(16)));
 struct S56ED8C { u8 pad[0x2BAC]; void *bac[3]; void *bb8[3]; void *bc4[3]; };
 extern "C" void SeasonRosterNewsMenu_PlaceTabPicture(u8 *, s32, s32);
-extern "C" void SeasonLayout_GetIntegerBounds(void *, void *, s32, s32);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void SeasonRosterNewsMenu_ShowCurrentTab(void *);
 #pragma dont_inline on
@@ -769,7 +765,6 @@ extern "C" void SeasonRosterNewsMenu_FillEventList(u8 *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void SeasonLayout_GetIntegerBounds();
 s32 Rect_GetWidth(void *);
 void fn_1_56F2CC(void) {
 }
@@ -777,34 +772,33 @@ void fn_1_56F2CC(void) {
 void fn_1_56F2D0(void) {
 }
 
-void Math_ClearVec4(void *);
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern s32 Screen_GoBack(void *);
+extern void Screen_GoToNextScene(void *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_StartSlideIn(u8 *);
+extern void Screen_StartSlideOut(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateEnter(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern s32 SeasonScreen_AreFilesReady(void *);
+extern void SeasonScreen_BuildSceneHelp(void *);
+extern void SeasonScreen_FinishPictureBuild(u8 *);
+extern s32 SeasonScreen_HasSceneHelpMode(void);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void SeasonScreen_UpdateLeave(u8 *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

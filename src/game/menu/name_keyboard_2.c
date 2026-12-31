@@ -13,6 +13,11 @@
 #include "game/menu/ability_plate.h"
 #include "game/mii/mii.h"
 #include "game/ui/number_text.h"
+#include "engine/file/disc_queue.h"
+#include "engine/gfx/camera.h"
+#include "game/arrange/arrange_search_mode.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 class VObjC0_22 {
@@ -92,7 +97,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern s32 fn_1_B84E0(void *);
 extern void ScreenBase_Release(void *);
 extern void ScreenBase_Init(void);
 typedef struct L5B898_Obj { void *vtbl; int list[8]; } L5B898_Obj;
@@ -128,7 +132,6 @@ extern void SlideGroup_Add(void *, void *);
 extern s32 Screen_GetSlideEdge(const s32 *);
 int fn_1_230680(int *);
 
-extern void NumberText_ClearBox(void *);
 
 #pragma dont_inline on
 
@@ -251,37 +254,37 @@ extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern void Screen_AreFilesReady(void);
 extern void Screen_Build(u8 *arg0);
 extern void *Screen_Destroy(u8 *arg0, s32 arg1);
-extern void Screen_EndSheet(void);
+extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(struct VObj230204 *arg0, void *arg1);
 extern int Screen_GoBack(void *arg0);
 extern void Screen_GoToNextScene(struct VObj230B18 *arg0);
 extern void Screen_HideSheetLayer(u8 *arg0);
 extern s32 Screen_IsEnterOver(u8 *arg0);
 extern s32 Screen_IsLeaveOver(u8 *arg0);
-extern void Screen_OpenSheet(void);
+extern void Screen_OpenSheet(void *);
 extern void Screen_Release(u8 *arg0);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
 extern void Screen_SetNextScene(void *arg0, s32 arg1, s32 arg2);
 extern void Screen_ShowMainLayers(u8 *arg0);
 extern void Screen_ShowSheetLayer(u8 *arg0);
-extern void Screen_StartBuild(void);
+extern void Screen_StartBuild(void *);
 extern void Screen_StartSlideIn(u8 *arg0);
 extern void Screen_StartSlideOut(void *self);
-extern void Screen_Suspend(void);
-extern void Screen_Update(void);
+extern void Screen_Suspend(void *);
+extern void Screen_Update(void *);
 extern void Screen_UpdateEnter(void *arg0);
 extern void Screen_UpdateHide(void *arg0);
 extern void Screen_UpdateLeave(struct VObj22E1A8 *arg0);
 extern void Screen_UpdateReturn(struct VObj22E1A8 *arg0);
 extern void Screen_UpdateSheet(struct VObj230B18 *arg0);
-extern void Screen_WaitFiles(void);
+extern void Screen_WaitFiles(void *);
 extern void fn_1_2301C8(void);
 extern void fn_1_230268(void *arg0);
 extern void fn_1_2304A0(void *arg0);
 extern void fn_1_230DD0(void *arg0);
 extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
@@ -296,7 +299,7 @@ static const f32 s_1B7C0[1] = { -1.0f };
 static const f32 s_1B7C4[1] = { 1.0f };
 static const f32 s_1B7C8[2] = { 0.67334968f, 0.0f };
 extern void *lbl_1_data_60410[];
-extern void ScreenBase_Create(void *);
+extern void *ScreenBase_Create(void *);
 extern void Camera_Destroy(void *, s32);
 extern void *SlideGroup_Create(L5B898_Obj *);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -338,8 +341,8 @@ void *Screen_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void Fader_Destroy(void *, s32);
-extern "C" void ScreenBase_Destroy(void *, s32);
+extern "C" void *Fader_Destroy(void *, s32);
+extern "C" void *ScreenBase_Destroy(void *, s32);
 extern "C" void *SlideGroup_Destroy(void *, int);
 #pragma use_lmw_stmw on
 /* Puts away a screen with its layers, cameras and pictures. */
@@ -404,12 +407,11 @@ void fn_1_230268(void *arg0) {
 void Screen_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 /* Empty base step of every frame of a menu screen. */
-void Screen_Update(void) {
+void Screen_Update(void *arg0) {
 }
 
 #pragma cplusplus on
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
-extern "C" void Camera_SetLookAt(void *, void *, void *, void *);
 extern "C" void Camera_SetFov(void *, f32);
 /* Builds what every screen has: cameras and fourteen layers, still hidden. */
 extern "C" void Screen_Build(u8 *arg0) {
@@ -625,7 +627,6 @@ extern "C" s32 Screen_RunEnter(void *self) {
 
 void SlideGroup_Update(s32 self);
 void SlideGroup_Clear(void *self);
-void Scene_RequestChange(void *, s32);
 void Scene_RequestReplace(void *, s32);
 void Scene_RequestNoHistory(void *, s32);
 #pragma cplusplus on
@@ -790,7 +791,6 @@ extern "C" void Screen_UpdateReturn(VObj22E1A8 *arg0) {
 
 extern s32 Screen_RunLeave();
 extern void *Screen_GetPictureList(void *, s32);
-extern void SurfBuilder_AddSurf(void *, s32);
 extern void SurfBuilder_AddSurfAt(void *, s32, s16, s16);
 /* One frame of a screen going out of view without being closed. */
 void Screen_UpdateHide(void *arg0) {
@@ -1026,10 +1026,8 @@ extern "C" void SlidePieces_MoveNext(void *arg0, void *arg1, s32 arg2) {
 void SlidePieces_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 extern s32 SlideGroup_HasPiece();
-extern void Pane_MeasureTreeBox(void *, void *);
 extern void SlideGroup_AddWithBox(void *, void *, void *);
 extern void SlideGroup_InitPiece(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void SlideGroup_FindClippedParts(void *);
 /* Adds a piece to the group, with the room it takes on the screen. */
 void SlideGroup_Add(void *arg0, void *arg1) {
@@ -1044,7 +1042,7 @@ void SlideGroup_Add(void *arg0, void *arg1) {
 }
 
 struct Unk231790;
-extern void SlideGroup_CopyBox(struct Unk231790 *, struct Unk231790 *);
+extern void SlideGroup_CopyBox(void *, void *);
 extern void *SlideGroup_CreatePiece(void *);
 extern void SlidePieces_Add(void *, void *);
 extern s32 SlideGroup_HasPiece();
@@ -1077,7 +1075,7 @@ typedef struct Unk231790 {
 } Unk231790;
 
 /* Copies a rectangle. */
-void SlideGroup_CopyBox(Unk231790 *__restrict arg0, Unk231790 *__restrict arg1);
+void SlideGroup_CopyBox(void *, void *);
 
 #pragma dont_inline on
 

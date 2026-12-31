@@ -20,6 +20,8 @@
 #include "game/season/player_stat_records.h"
 #include "game/season/postseason_and_records.h"
 #include "game/sound/commentary_task.h"
+#include "game/match/hud/intro_card.h"
+#include "game/season/ui/season_character.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -84,7 +86,6 @@ unsigned int Player_GetTeamGamesPlayed(void* arg0);
 u32 Player_GetSeasonDoublePlays(void *);
 u32 Player_GetSeasonWalks(void *);
 u32 Player_GetSeasonBatterStrikeouts(void *);
-u32 Player_GetSeasonSteals(void *);
 u8 Contract_LimitGrade(u8, u8, u8);
 u32 Player_GetSeasonDoubles(void *);
 s32 Contract_LimitSignedGrade(s32, s32, s32);
@@ -172,10 +173,9 @@ public:
 #pragma cplusplus reset
 
 extern void AskingSalaryBase_Destroy(void *, int);
-extern void AskingSalaryBase_Init(void *);
 extern void *lbl_1_data_1504B0[];
-extern s32 Season_CountTeams(void);
-extern void TeamIdList_Add(void *, s32 *);
+extern s32 Season_CountTeams();
+extern void TeamIdList_Add(void *, void *);
 extern void TeamIdListIter_Assign(void *, void *);
 extern void ContractRenewal_New(void);
 extern void *ContractRenewal_Get(void);
@@ -873,23 +873,23 @@ u8 Contract_GradeStrikeouts(u32 arg0, u32 arg1);
 #define D0 ((s16)lbl_1_data_150420)
 #define D1 ((s16)lbl_1_data_150424)
 extern u32 LastSeason_GetStarts(s32 arg0);
-u32 Player_GetSeasonGamesStarted(u16);
+void Player_GetSeasonGamesStarted(void);
 unsigned int Player_GetSeasonOuts(void* arg0);
 extern u32 LastSeason_GetWins(s32 arg0);
-s32 Player_GetSeasonWins(u16);
+void Player_GetSeasonWins(u16);
 extern u32 LastSeason_GetLosses(s32 arg0);
-u32 Player_GetSeasonLosses(u16);
+void Player_GetSeasonLosses(u16);
 extern u32 LastSeason_GetEra(u32 arg0);
 extern int fn_1_60E4F8(s32 arg0);
 extern u32 fn_1_60E5EC(s32 arg0);
 extern u32 fn_1_60E73C(s32 arg0);
 extern u32 LastSeason_GetStrikeoutsPerNine(s32 arg0);
-extern void Player_GetSeasonStrikeouts(void);
+extern void Player_GetSeasonStrikeouts(u16);
 u8 fn_1_5C8E08(void);
 u8 fn_1_5C8E3C(void);
 s32 fn_1_5C8DE4(void);
 extern u32 LastSeason_GetSaves(s32 arg0);
-u32 Player_GetSeasonSaves(u16);
+void Player_GetSeasonSaves(u16);
 s16 Contract_ScaleByInnings(void *arg0, s32 arg1);
 s32 Contract_CalcTeamRate(void *arg0, s16 arg1);
 s32 Contract_GradeDecrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
@@ -1003,7 +1003,7 @@ s16 Contract_ScaleByGames(u16 arg0, s32 arg1);
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
 #define D1 ((s16)lbl_1_data_150424)
-s32 LastSeason_GetGamesPitched();
+u32 LastSeason_GetGamesPitched(s32);
 #pragma use_lmw_stmw on
 s32 Contract_CalcRelieverScore(void *self) {
     s32 v;
@@ -1382,7 +1382,6 @@ extern void *lbl_1_data_1504C0[];
 extern void *lbl_1_data_150500[];
 extern void *TodayParkStore_Create(void *);
 void *TodayParkList_Create(void *);
-extern void Fader_SetForgetsAtEnd(void *, s32);
 extern void *TodayParkPicture_New(void *);
 void *TodayParksPanel_Create(void *arg0) {
     Pane_Create(arg0);
@@ -1402,7 +1401,7 @@ void *TodayParkList_Create(void *arg0) {
 }
 
 void *TodayParkStore_Destroy(void *, int);
-void *TodayParkList_Destroy(register void *arg0, register int arg1) {
+void *TodayParkList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         TodayParkStore_Destroy(arg0, -1);
         if (arg1 > 0) {
@@ -1737,9 +1736,9 @@ void * lbl_1_bss_20688[2];
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_150398[3] = { 0, (void *)0xffffffff, (void *)fn_1_5C6E90 };
 void *lbl_1_data_1503A4[3] = { 0, (void *)0xffffffff, (void *)ContractRenewalTask_NextTeam };
 void *lbl_1_data_1503B0[3] = { 0, (void *)0xffffffff, (void *)ContractRenewalTask_CalcAskingSalaries };

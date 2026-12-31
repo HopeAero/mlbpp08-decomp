@@ -14,6 +14,7 @@
 #include "game/ui/form_icon.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "game/life/life_trait_panel.h"
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
@@ -25,10 +26,10 @@ extern "C" int ScrollListBase_GetCount(void *);
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 void *ScrollList_Destroy(void *, s32);
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
-extern void PictureHolder_Destroy(void *, s32);
-extern void FormIconHolder_Destroy(void);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
+extern void *FormIconHolder_Destroy(void *, s32);
 extern void *PlayerRowCellHolder_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void WindowHolder_Init(void *, s32);
@@ -58,30 +59,6 @@ class VtObj547988 { public: virtual void vf08(); virtual void vf0C(); virtual vo
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ScrollList_Build(void *);
 extern void Pane_SetPos(void *, void *);
-#pragma cplusplus on
-class Unk546C10 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual int vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(void *, int);
-};
-#pragma cplusplus reset
 
 typedef struct UnkBits_1_328 {
     u32 unk0_0 : 16;
@@ -99,7 +76,7 @@ extern int ScrollListBase_GetCount(void *);
 extern int ScrollListBase_GetIndex();
 extern void ScrollList_SetIndex(void *, int, int, int);
 void PlayerRowCellHolder_Init(int *arg0, int arg1);
-extern void FormIconHolder_Init(void *, int);
+extern void FormIconHolder_Init(s32 *, s32);
 int fn_1_54592C();
 int ScrollNodeList_GetSize();
 #pragma cplusplus on
@@ -204,25 +181,25 @@ void *RosterScrollList_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" s32 ScrollListBase_GetRootNode(...);
-extern "C" s32 ScrollListBase_AddRowNode(...);
-extern "C" s32 PictureHolder_Set(...);
-extern "C" s32 FormIconHolder_Set(...);
+extern "C" void ScrollListBase_GetRootNode(void *);
+extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
+extern "C" void PictureHolder_Set(void *, void *);
+extern "C" void FormIconHolder_Set(void *, void *);
 extern "C" s32 FormIcon_New(...);
-extern "C" s32 SeasonRosterNameRow_New(...);
+extern "C" void *SeasonRosterNameRow_New(void *, void *);
 extern "C" s32 NodeHolder_Get(...);
-extern "C" s32 NodeHolder_Set(...);
+extern "C" void NodeHolder_Set(void *, void *);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
-extern "C" s32 SeasonLayout_GetMarkerHeight(...);
+extern "C" s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 extern "C" void Window_FlushBatch(void *arg0);
-extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
-extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e);
-extern "C" void Window_SetImmediateDraw(void *arg0, u8 arg1);
+extern "C" void Window_AddPicture(void *, void *, u32, void *, u32);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
+extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" s32 WindowHolder_Access(...);
-extern "C" s32 WindowHolder_Set(...);
+extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *Window_New(void *arg0);
-extern "C" s32 ScrollListBase_GetBackNode(...);
+extern "C" void ScrollListBase_GetBackNode(void *);
 class VCell540D94;
 class VObjDel44E4D4;
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
@@ -247,19 +224,19 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
 extern "C" void RosterScrollList_Build(u8 *self);
 extern "C" void RosterScrollList_ClearEntries(s32 *arg0);
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void *, void *, s32);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
 extern "C" int ScrollList_GetMovedFlag(void *arg0);
 extern "C" int ScrollList_IsCursorActive(const void *arg0);
-extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 extern "C" int ScrollList_IsSliding(void *arg0);
 extern "C" void ScrollList_Relayout(void *arg0);
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
-extern "C" void ScrollList_SetInputActive(Unk546C10 *arg0, void *arg1);
+extern "C" void ScrollList_SetInputActive(void *, void *);
 extern "C" void ScrollList_SetPageCurrent(void *arg0, u8 *arg1);
 extern "C" void ScrollList_SetPageTotal(s32 arg0, s32 arg1);
 extern "C" void *Window_Destroy(void *self, s32 flag);
@@ -269,9 +246,9 @@ extern "C" void fn_1_546FE4(void *arg0);
 extern "C" void fn_1_547984(void);
 extern "C" void fn_1_D8B24(void);
 extern "C" void fn_1_D8BD4(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const s32 lbl_1_rodata_36F20[4] = { 0x40000f14, 0x40000ea8, 0x40001214, 0x40001280 };
 const u32 lbl_1_rodata_36F30[2] = { 0x400012ec, 0x40001334 };
 const u32 lbl_1_rodata_36F38[2] = { 0x40001698, 0x400016e0 };
@@ -382,7 +359,6 @@ extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" void PlayerPlate_SetNumberVisible(void *, bool);
 #pragma cplusplus reset
 extern void PlayerPlate_SetMarkVisible(void *, s32);
-extern void PlayerPlate_SetNumber(void *, s32);
 extern void *PlayerTable_GetById(u16);
 extern UnkBits_1_328 *Player_GetConditionData(u16);
 u32 Condition_IsMoveLocked(UnkBits_1_328 *);
@@ -812,7 +788,7 @@ extern "C" void Window_ClearDrawLists(void *self_) {
 #pragma dont_inline reset
 
 /* Adds a framed background panel sized from a pair of layout coordinates. */
-extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 
@@ -830,18 +806,17 @@ extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e);
 
 #pragma use_lmw_stmw on
 /* Adds a picture, with its place, to a window made of several pictures. */
-void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
+void Window_AddPicture(void *, void *, u32, void *, u32);
 
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
 
 /* Switches a window between batching graphics together and drawing each one right away. */
-void Window_SetImmediateDraw(void *arg0, u8 arg1);
+void Window_SetImmediateDraw(void *, s32);
 
 /* Finishes a batch of pictures and labels in a window so they render together. */
 void Window_FlushBatch(void *arg0);
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -850,7 +825,6 @@ void Window_FlushBatch(void *arg0);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -973,7 +947,7 @@ extern "C" int ScrollList_IsSliding(void *arg0);
 
 #pragma cplusplus on
 /* Turns scrolling list input and its cursor highlight on or off. */
-extern "C" void ScrollList_SetInputActive(Unk546C10 *arg0, void *arg1);
+extern "C" void ScrollList_SetInputActive(void *, void *);
 
 /* Shows or hides the list cursor, toggles its blinking, and updates the scroll bar arrows. */
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
@@ -1008,7 +982,7 @@ void fn_1_547984(void);
 
 #pragma cplusplus on
 /* Checks whether a given UI object is the currently focused part of the list. */
-extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 #pragma cplusplus reset
 /* Checks whether the list highlight moved on the current frame. */
 int ScrollList_GetMovedFlag(void *arg0);

@@ -17,6 +17,9 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/season/ui/season_own_part_panel.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
@@ -41,15 +44,15 @@ extern "C" void ProfileMainMenu_RefreshPrompts(void *);
 extern "C" s32 Scene_GetCurrent(void);
 extern "C" s32 Scene_HasCursor(void *, s32);
 extern "C" s32 Scene_LoadCursor(void *, s32, s32);
-extern "C" void ProfileTable_GetRecord(s32);
+extern "C" void *ProfileTable_GetRecord(s32);
 extern "C" s32 ProfileRecord_IsUsed(void);
-extern "C" s32 ProfileTable_GetSelectedRecord(void);
+extern "C" void *ProfileTable_GetSelectedRecord(void);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_MoveLeft(void *);
-extern "C" void ListCursor_MoveRight(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
+extern "C" s32 ListCursor_MoveRight(void *);
 #pragma cplusplus reset
 
 void HelpBox_SetText(void *, s32);
@@ -123,7 +126,6 @@ extern u8 lbl_1_data_144550[32];
 void *ProfileCardList_Create(void *);
 void *ProfileCardList_CreateItems(void *);
 extern void* gMatchSeasonTotals[];
-s32 SeasonOwnPartPanel_IsUnchanged(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -136,9 +138,7 @@ s32 SeasonOwnPartPanel_IsUnchanged(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void HelpBox_SetLines(void *, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
-extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
     v[3] = 1.0f;
@@ -488,7 +488,7 @@ struct Obj516E1C {
     virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
 };
-extern "C" void ProfileSaveJob_Start(void *);
+extern "C" void *ProfileSaveJob_Start(void *);
 extern "C" void ProfileMainMenu_RefreshHelpBar(void *);
 extern "C" void ProfileMainMenu_BuildParts(void *);
 extern "C" void ProfileMainMenu_InitCursor(void *);
@@ -866,9 +866,9 @@ extern "C" void ProfileMainMenu_BuildParts(void *page) {
 s32 Scene_GetCurrent(void);
 s32 Scene_HasCursor(void *, s32);
 s32 Scene_LoadCursor(void *, s32, s32);
-void ProfileTable_GetRecord(s32);
+void *ProfileTable_GetRecord(s32);
 s32 ProfileRecord_IsUsed(void);
-s32 ProfileTable_GetSelectedRecord(void);
+void *ProfileTable_GetSelectedRecord(void);
 extern "C" void ProfileMainMenu_InitCursor(void *p) {
     s32 a;
     s32 i;
@@ -922,10 +922,8 @@ extern "C" void ProfileMainMenu_RefreshPrompts(void *p) {
 
 extern "C" {
 void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(f32 *, s32, u32);
 void *Screen_GetLayer(void *, s32);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 s32 Profile_GetText(s32);
 void Screen_AddHelpButton(void *, s32, s32);
 }
@@ -1072,9 +1070,9 @@ extern "C" void ProfileMainMenu_RefreshTab(void *page) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 ProfileCard_Create(...);
+extern "C" void *ProfileCard_Create(s32);
 extern u8 lbl_1_bss_1E778[];
-extern "C" s32 Pane_SetRect(...);
+extern "C" void Pane_SetRect(void *, void *);
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 class O518180 { public: virtual void v08(); virtual void v0C(); virtual void add(void *p); };

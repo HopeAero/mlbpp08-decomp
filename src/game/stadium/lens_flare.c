@@ -12,6 +12,7 @@
 #include "game/stadium/chase_field.h"
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/stadium.h"
+#include "engine/math/mtx.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -53,9 +54,7 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-void PieceMesh_Destroy(void *, s32);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
+void *PieceMesh_Destroy(void *, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -70,8 +69,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -106,7 +103,7 @@ extern void Stadium_RequestFiles(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" s32 ModelNode_SetTextureSet(...);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -134,8 +131,8 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
-extern void ModelNode_Init(void *);
+extern void *PieceMesh_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -181,7 +178,6 @@ static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
@@ -195,7 +191,6 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -360,7 +355,7 @@ static inline void Show6FFEC0(Self6FFEC0 *self, s32 on) {
 extern "C" {
 extern void TextureTable_SetTextures(void *, void *);
 extern void TextureTable_SetPalettes(void *, void *);
-extern void PieceMesh_SetPieceCount(void *, s32);
+extern s32 PieceMesh_SetPieceCount(void *, s32);
 extern void Node3D_SetPosition(void *, const V6FFEC0 &);
 extern void ModelNode_SetShader(void *, void *);
 extern void *PieceMesh_GetPiece(void *, s32);
@@ -374,7 +369,7 @@ extern void ModelNode_SetRenderState(void *, void *);
 extern void MeshVertex_Init(void *);
 extern O6FFEC0 *NullTextures_Get(void);
 extern S6FFEC0 *Engine_GetGraphics(void);
-extern void MeshPiece_AddVertex(void *, void *);
+extern s32 MeshPiece_AddVertex(void *, void *);
 extern void *memset(void *, int, unsigned long);
 }
 /* Makes the squares of the rings and the veil of light, still hidden. */
@@ -530,12 +525,11 @@ static inline f32 absf7004E8(f32 x) { return (f32)abs7004E8(x); }
 static inline f32 Wrap7004E8(f32 a) { while (a < -3.1415927f) a += 6.2831855f; while (a > 3.1415927f) a -= 6.2831855f; return a; }
 extern "C" {
 extern V7004E8 Vec_Subtract(V7004E8 *, V7004E8 *);
-extern f32 Vec_GetLength(V7004E8 *);
+extern f32 Vec_GetLength(void *);
 extern V7004E8 Vec_Scale(const V7004E8 &, f32);
 extern V7004E8 Vec_Add(const V7004E8 &, const V7004E8 &);
 extern V7004E8 Vec_Divide(const V7004E8 &, f32);
 extern void Node_SetColor(void *, const V7004E8 &);
-extern void Mtx_MakeRotationZ(M7004E8 *, f32);
 extern V7004E8 Mtx_MultVec4(M7004E8 *, V7004E8 *);
 extern V7004E8 *Vec_NormalizeSelf(V7004E8 *);
 extern void Vec_ScaleSelf(V7004E8 *, f32);
@@ -609,8 +603,6 @@ extern "C" void LensFlare_Place(Self7004E8 *self, const V7004E8 *pos) {
 #pragma function_align reset
 #pragma fp_contract reset
 
-extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_WaitFiles(void);
 void *lbl_1_data_165C48[44] = {
     0, 0, (void *)DodgerStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_6FFD28, (void *)PlayCamera_StartInjuryView,

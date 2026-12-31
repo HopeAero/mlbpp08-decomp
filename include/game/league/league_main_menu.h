@@ -28,6 +28,9 @@ void LeagueMatchCard_BuildLayers(void *);
 void LeagueMainMatchCard_Build(void *);
 void LeagueMainMatchCard_SetMatch(void *, u8 *);
 s32 League_CountHeadToHeadGames(u8, u8);
+void LeagueMatchCard_SetMatch(void *, void *);
+void *LeagueMainMatchCard_Destroy(void *, s32);
+void *LeagueMainMatchCard_New(void *);
 
 #ifdef __cplusplus
 }

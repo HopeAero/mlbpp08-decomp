@@ -22,6 +22,9 @@
 #include "game/success/success_game_over.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -107,7 +110,6 @@ s32 Input_IsDownPressed(s32);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
 void *Screen_CreatePanel(s32, s32);
 void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
@@ -164,7 +166,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
 #define OB(o) (*(C431E4 **)(p + (o)))
 
@@ -186,10 +187,7 @@ void Screen_Update(void *);
 
 
 
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void *HelpBox_New(s32, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void HelpBox_SetText(void *, void *);
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(s32, s32);
@@ -725,8 +723,7 @@ extern "C" void TeamMarkMenu_Refresh(void *self) {
 }
 #pragma cplusplus reset
 
-extern void TeamMarkPicture_SetMark(void *, s32);
-extern void TeamMark_SetMark(void *, s32);
+extern void TeamMark_SetMark(void *, u32);
 extern void TeamMark_SetColor(void *, s32);
 #pragma cplusplus on
 class O488F0 { public: virtual void a(); virtual void b(); virtual void Show(s32 on); };
@@ -815,17 +812,16 @@ void TeamMarkMenu_BuildHelp(void *arg0) {
     HelpBox_SetLines(M2C_FIELD(arg0, void **, 0x2A34), 1);
     HelpBox_SetText(M2C_FIELD(arg0, void **, 0x2A34), Arrange_GetHelpText(0x15));
 }
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void TeamMarkMenu_Init(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 const f32 lbl_1_rodata_2FD0[12] = {
     486.0f, 294.0f, 466.0f, 48.0f, 224.0f, 284.0f, 50.0f, 512.0f, 350.0f, 1.0f, 2.0f, 0.0f
 };

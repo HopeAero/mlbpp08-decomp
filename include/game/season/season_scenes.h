@@ -34,6 +34,11 @@ void Finance_AddExpense(s32, s32);
 void Finance_AddIncome(s32, s32);
 s32 Finance_SetFundsAndRefreshLedger(s32);
 void Finance_GetYearPayroll(s32);
+s32 SeasonSceneQueue_PopScene(void *);
+void SeasonSceneQueue_QueuePointsThenTarget(void *, void *);
+void SeasonSceneQueue_QueueOfficeFollowUp(void *, void *);
+void *FinanceDisplay_New(void *, void *);
+void SeasonMessage_MarkDisplayed(s32, s32);
 
 #ifdef __cplusplus
 }

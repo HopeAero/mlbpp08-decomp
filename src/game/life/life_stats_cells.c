@@ -7,12 +7,22 @@
 #include "pair.h"
 #include "game/life/life_player.h"
 #include "game/life/life_position_panel.h"
-#include "game/life/life_stats_cells.h"
 #include "game/life/life_stats_panel.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/player_stat_records.h"
 #include "game/season/ui/row_widgets.h"
 #include "game/ui/label_and_slides.h"
+#include "game/arrange/pitcher_role_menu.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LifeStatsCells_GetHeader(void *);
+void *LifeStatsCells_GetRow(void *, u8);
+void *fn_1_4D7970(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -286,9 +296,7 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Math_ClearRect(void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Math_CopyVec4(void *, void *);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     Unk4D1F98 *p = (Unk4D1F98 *)arg0;
@@ -947,9 +955,9 @@ extern "C" void *LifeStatsPanel_New(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_140818[16] = {
     0, 0, (void *)LifeStatsCells_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

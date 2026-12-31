@@ -22,6 +22,9 @@
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/league/league_options_menu.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -35,7 +38,7 @@ struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void NumberText_SetEra(void *, s32, s32);
+extern void NumberText_SetEra(void *, u16, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
@@ -87,7 +90,6 @@ void SeasonScreen_RequestCommonFiles(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
@@ -423,20 +425,20 @@ extern const f32 lbl_1_rodata_37C9C[];
 }
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -481,25 +483,17 @@ extern "C" void SeasonLeadersMenu_UpdateLeaderSlide(u8 *self) {
 
 extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8]; s32 rest[8]; } lbl_1_data_148238;
 extern void PlayerRanking_FillFromTeam(void *, s32);
-extern void Math_CopyPoint(void *, void *);
 extern u32 Leaders_GetCount(s32, s32);
 extern void Leaders_GetPlayer(void *, s32, s32, s32);
-extern void AwardEntry_CopyPlayerEntry(void *, void *);
-extern s32 PlayerRanking_GetFirstScore(void *);
-extern s32 PlayerRanking_GetRank(void *, s32);
 extern u16 PlayerRanking_GetPlayer(void *, s32);
 extern void PlayerNameCard_ShowRecord(void *, void *);
-extern void PlayerNameCard_ShowPlayer();
+extern void PlayerNameCard_ShowPlayer(void *, void *);
 extern void Vec_AddSelf(void *, void *);
 void *SeasonLeadersMenu_InitLeaderEntries(void *);
 #pragma cplusplus on
 extern void PlayerRanking_FillFromTeam(void *, s32);
-extern void Math_CopyPoint(void *, void *);
 extern u32 Leaders_GetCount(s32, s32);
 extern void Leaders_GetPlayer(void *, s32, s32, s32);
-extern void AwardEntry_CopyPlayerEntry(void *, void *);
-extern s32 PlayerRanking_GetFirstScore(void *);
-extern s32 PlayerRanking_GetRank(void *, s32);
 extern u16 PlayerRanking_GetPlayer(void *, s32);
 extern void PlayerNameCard_ShowRecord(void *, void *);
 extern void Vec_AddSelf(void *, void *);
@@ -669,15 +663,12 @@ extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" void *LeagueTeamPicker_New(void *, void *, s32);
-extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" void LeagueTeamPicker_AddTeam(void *, s32);
 extern "C" s32 League_GetTeamCount(void);
-extern "C" void TeamPicker_SetIndex(void *, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, s32 *);
 extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern "C" void SeasonLayout_GetPictureBoundsByPair(void *, s32, s32 *);
-extern "C" void *PageScrollList_New(void *, void *, s32);
+extern "C" void *PageScrollList_New(void *, void *, void *);
 extern "C" void PageScrollList_Init(void *, s32, s32, void *);
 extern "C" void PageScrollList_SetClipRect(void *, void *);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);

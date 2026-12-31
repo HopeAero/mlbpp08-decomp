@@ -18,6 +18,8 @@ void *PitchCount_New(void *, void *);
 void PitchCount_Show(void *, s32);
 void Math_SetFourOnes(f32 *);
 void PitchSpeed_SetVisible(void *, s32);
+void Hud_DrawPitchSpeed(void *);
+void PitchSpeed_SetPos(void *, f32, f32);
 
 #ifdef __cplusplus
 }

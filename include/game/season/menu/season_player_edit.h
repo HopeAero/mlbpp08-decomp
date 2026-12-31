@@ -22,6 +22,7 @@ void AbilitySearchMenu_Release(u8 *);
 void AbilitySearchMenu_StartEnter(void *);
 void AbilitySearchMenu_Refresh(void *);
 void AbilitySearchMenu_StartLeave(void *);
+void SeasonPlayerEdit_SetPlayerNames(void *, u16, void *, void *, void *);
 
 #ifdef __cplusplus
 }

@@ -22,6 +22,10 @@ void Match_PrepareMenuData(void);
 void Match_OpenChangeScreen(void);
 void *PitchHistory_Destroy(void *, s32);
 void PitchHistory_Update(u8 *);
+void EdgeMarks_Update(void *);
+void EdgeMarks_Project(void *, void *, f32, f32);
+void EdgeMarks_Hide(void *);
+void Scene_RequestChange(void *, s32);
 
 #ifdef __cplusplus
 }

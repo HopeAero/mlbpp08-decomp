@@ -7,6 +7,8 @@
 #include "game/menu/card_collection.h"
 #include "game/save/saved_player_browser.h"
 #include "game/season/ui/shop_notices.h"
+#include "engine/2d/palette_anim.h"
+#include "game/menu/shop_menu.h"
 
 void fn_1_6E0D08(void *, s32);
 void SaveJob_SetSection(void *, s32);
@@ -157,7 +159,6 @@ static inline s32 Get6D5E38(void *arg0) {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6DAA8C;
 /* builds the parts of the menu and sets every pointer and counter to its first value */
 
-void *CardList_Destroy(void *, int);
 
 void *ShopRowList_DestroyBase(void *, int);
 
@@ -500,7 +501,7 @@ void *ExtrasSave_Create(void *arg0) {
     return arg0;
 }
 
-extern void SaveJob_Destroy(void *, int);
+extern void *SaveJob_Destroy(void *, s32);
 extern void *ExtrasSave_Create(void *);
 s32 ExtrasSave_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -525,7 +526,6 @@ void *ExtrasSave_Start(void *arg0) {
 }
 
 void *ExtrasSave_Get(void);
-extern void fn_800224D4(void *, s32);
 extern void SaveJob_Release(void *);
 extern void *ExtrasSave_Create(void *);
 extern void Save_UnpackUnlockedExtras(void *);

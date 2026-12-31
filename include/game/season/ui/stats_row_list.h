@@ -13,6 +13,10 @@ void *CellStripList_DestroyBase(void *, s32);
 s32 *CellStripList_FindEntry(void *, u32);
 void *SeasonOtherSpinEffect_New(void *);
 void *SeasonSlideEffect_New(void *);
+void StatsRowList_Update(void *);
+void StatsRowList_DrawVisibleRows(void *);
+void *StatsRowList_SetDisplay(void *, void *);
+void StatsRowList_BuildColumns(void *, void *);
 
 #ifdef __cplusplus
 }

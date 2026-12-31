@@ -10,12 +10,48 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
 #include "game/roster/player_ranking.h"
-#include "game/season/condition_and_rotation.h"
 #include "game/season/injuries_and_player_worth.h"
 #include "game/season/player_stat_records.h"
 #include "game/season/search_session_and_feats.h"
 #include "game/season/team_score_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/player_search.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void LineupFiller_Delete(void);
+void *LineupFiller_Get(void);
+void *LineupFiller_New(void);
+void MatchTeam_LoadFatigue(u8 *);
+void MatchTeam_StoreFatigue(u8 *);
+s32 Match_GetFirstScoringTeam(void);
+s32 Match_GetGoAheadTeam(void);
+s32 Match_GetOvertakenTeam(void);
+s32 Match_IsExtraInnings(void);
+s32 Match_IsWalkOff(void);
+void ModeMatch_AddPlayerFlags(u8 *, u16, u16);
+void *ModeMatch_Destroy(void *, s32);
+u16 ModeMatch_GetPlayerFlags(u8 *, u16);
+s32 ModeMatch_IsOwnClub(void);
+void *ModeMatch_RefreshTeamCards(void *, void *);
+void ModeMatch_Reset(void *);
+void ModeMatch_SetSeasonStatsOff(void *, s32);
+s32 ModeMatch_ShowsMilestones(void);
+void ModeMatch_StoreResult(void *, void *, void *, s32);
+void *PaletteWindow_New(void *);
+s32 Player_GetCondition(u16);
+s32 Roster_SumSeasonAtBats(s32);
+s32 Roster_SumSeasonHits(s32);
+s32 Roster_SumSeasonHomeRuns(s32);
+void Rotation_AdvanceTurn(void *);
+void *Season_WriteRegularSeasonCards(void *);
+void Text_GetSeasonText(s32, s32);
+u8 fn_1_57CC60(void *);
+s32 fn_1_57D4D8(u16);
+#ifdef __cplusplus
+}
+#endif
 /* Which of the numbers of a player go in the columns. */
 typedef struct Q57C96C_Node { u32 pad0; struct Q57C96C_Node *next; u32 pad8; void *items[1]; } Q57C96C_Node;
 typedef struct Q57C96C_It { u32 idx; u8 *cont; } Q57C96C_It;
@@ -91,9 +127,9 @@ extern void *LineupFiller_Destroy(void *arg0, s32 arg1);
 extern s32 PaletteWindow_Destroy(s32 arg0, int arg1);
 extern void PaletteWindow_OnAttach(void *arg0);
 extern int ModeMatch_DestroyBase(int arg0, int arg1);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_14B650[4] = { 0, 0, (void *)LineupFiller_Destroy, 0 };
 void *lbl_1_data_14B660[16] = {
     0, 0, (void *)PaletteWindow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
@@ -164,7 +200,6 @@ extern "C" void LineupFiller_Delete(void) {
 
 #pragma cplusplus on
 extern "C" void PlayerSearch_FillFromTeam(void *, void *, s32, u8, u8, u8);
-extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
 extern "C" void LineupFiller_ExcludeSavedLineup(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" u16 LineupFiller_PickSubstitute(u8 *arg0, void *arg1, u32 arg2);
 extern "C" void LineupFiller_ReplaceInjured(u8 *arg0, void *arg1, void *arg2) {
@@ -474,7 +509,6 @@ extern "C" {
 void *InjuryRules_Get(void);
 void *TirednessRules_Get(void);
 Season57CF80 *ConditionRules_Get(void);
-void TirednessRules_TakeMatchEnergy(void *, void *);
 s32 ModeMatch_HasWinner(void *);
 void fn_1_57D1C0(u8 *arg0);
 void fn_1_57D1CC(u8 *arg0);
@@ -572,7 +606,7 @@ s32 Match_GetOvertakenTeam(void) {
     return MatchTeam_GetSeasonTeam(gMatch + idx * 0x89C + 0x6D8);
 }
 
-s32 fn_1_57D320(void) { return 0; }
+u8 fn_1_57D320(void *arg0, s32 arg1) { return 0; }
 
 u8 Injury_GetLoweredBatterAbilities(u32 flags) {
     u8 mask = 0;
@@ -619,7 +653,7 @@ extern s32 Player_GetSeasonHomeRuns();
 extern u16 Player_GetSeasonAverage();
 extern u16 Player_GetSeasonEra();
 extern void PackedPlayer_SetHomeRuns(void *, u16);
-extern u8 PackedPlayer_GetMainPosition();
+extern u8 PackedPlayer_GetMainPosition(void *);
 extern s32 Roster_CountPlayers();
 extern void Roster_GetSlot(s32, s32);
 extern u16 Roster_GetSlotPlayerId();

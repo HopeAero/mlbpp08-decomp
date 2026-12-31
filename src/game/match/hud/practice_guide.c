@@ -142,7 +142,7 @@ static s32 tG91BE4[5][3] = {{66,69,72}, {66,69,73}, {67,70,74}, {68,71,75}, {68,
 
 void *PracticeGuide_GetPictureById(s32 arg0);
 /* Gives the picture of one page of the explanation of a practice, for the controller in use. */
-void *PracticeGuide_GetPicture(s32 type, u16 k, s32 c) {
+void *PracticeGuide_GetPicture(u16 type, u16 k, s32 c) {
     s32 id = 0x4D;
     switch (type) {
     case 0:
@@ -250,7 +250,7 @@ void *lbl_1_data_98B0[78] = {
     (void *)lbl_1_rodata_92F0, 0
 };   // size 312 but this is 308
 /* Tells how many pages the explanation of a practice has. */
-int PracticeGuide_GetPageCount(int arg0) {
+u16 PracticeGuide_GetPageCount(u16 arg0) {
     int r = 0;
     switch (arg0) {
     case 0: r = 7; break;

@@ -89,7 +89,7 @@ void *LeaderSnapshot_GetOrCreate(void) {
 }
 
 /* Clears the current league leaders snapshot. */
-void LeaderSnapshot_Close(void) {
+void LeaderSnapshot_Close(void *arg0) {
     if (LeaderSnapshot_Get() != 0) {
         if (lbl_1_bss_1EA40[0] != 0) {
             LeaderSnapshot_Destroy(lbl_1_bss_1EA40[0], 1);
@@ -245,7 +245,6 @@ void LeaderSnapshot_SetRankedValue(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 a
 }
 
 extern u16 PlayerRanking_GetPlayer(void *, s32);
-extern s32 PlayerRanking_GetScore(void *, s32);
 #pragma dont_inline on
 /* Keeps the first five players and values after ranking a statistic. */
 void LeaderSnapshot_StoreTopFive(void *arg0, s32 arg1, s32 arg2) {
@@ -410,12 +409,11 @@ extern "C" void *SeasonHelpArrows_New(void *arg0) {
     return p;
 }
 
-extern "C" void IconHolder_Set(void *, void *);
 extern "C" const s32 lbl_1_rodata_3A5A8[];
 extern "C" void PageArrows_MoveLeft(void);
 extern "C" void PageArrows_MoveRight(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const Tbl3A570 lbl_1_rodata_3A570 = { { 35, 49, 33, 6, 15, 7, 14, 28, 11, 3 } };
 const u32 lbl_1_rodata_3A598[2][2] = { { 4, 5 }, { 6, 7 } };
 const s32 lbl_1_rodata_3A5A8[8] = { -8, 8, -9, 9, -9, -1, -8, 8 };

@@ -18,6 +18,10 @@ void Panel_SetInnerHeight(void *, f32);
 void Panel_GetInnerPos(u8 *, void *);
 void Panel_PlacePieces(void *);
 u8 *Panel_GetKindInfo(u32);
+void Panel_GetCenter(void *, void *);
+void Panel_SetOuterHeight(void *, f32);
+void Panel_SetOpacity(void *, f32);
+void Panel_CalcTextBounds(void *, void *, void *, s32, s32, s32, s32);
 
 #ifdef __cplusplus
 }

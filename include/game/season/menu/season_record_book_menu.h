@@ -18,6 +18,9 @@ void SeasonRecordBookMenu_Build(void *);
 void SeasonRecordBookMenu_UpdateHide(void *);
 void SeasonRecordBookMenu_ShowHiddenPage(void *);
 void SeasonRecordBookMenu_UpdateReturn(void *);
+void SeasonRecordBookMenu_Init(void *);
+void SeasonRecordBookMenu_Release(void *);
+void SeasonRecordBookMenu_Update(void *);
 
 #ifdef __cplusplus
 }

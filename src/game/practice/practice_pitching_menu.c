@@ -18,7 +18,6 @@
 #include "game/menu/team_setup_scene.h"
 #include "game/mii/mii.h"
 #include "game/practice/practice_batter_menu.h"
-#include "game/practice/practice_pitching_menu.h"
 #include "game/roster/player_card.h"
 #include "game/season/ui/travel_map.h"
 #include "game/success/success_game_over.h"
@@ -26,6 +25,15 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *PracticeOptionsMenu_New(void *);
+void *PracticePitchingMenu_Create(void *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -82,7 +90,7 @@ struct ObjA8F60 {
     u8 pad[0x2A20 - 4];
     VObjA8F60 *obj;
 };
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -105,7 +113,7 @@ extern void ListCursor_SetIndex(void *, s32);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern void *lbl_1_data_6EB50[];
 void MatchOptionsMenu_Init(void *);
-void *Match_GetPracticeOptions(int);
+s8 *Match_GetPracticeOptions(s32);
 void MatchOptions_CopyBlock(void *, void *);
 void Match_SetOptions(int, void *);
 void Match_SetOptionPreset(int, int);
@@ -441,7 +449,7 @@ static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 #pragma cplusplus reset
 
 
-void Screen_UpdateLeave(void);
+void Screen_UpdateLeave(void *);
 u8 *Match_GetPracticeSettings(void);
 
 extern void CursorFrame_SetStill(void *, s32);
@@ -465,12 +473,12 @@ extern "C" void ListCursor_SetScrollByLine(void *, s32);
 extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
-extern "C" void ScrollBar_SetPosX(void *, f32);
-extern "C" void ScrollBar_SetPosY(void *, f32);
+extern "C" f32 ScrollBar_SetPosX(void *, f32);
+extern "C" f32 ScrollBar_SetPosY(void *, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
@@ -487,8 +495,8 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_MoveRight(void *);
-extern "C" void ListCursor_MoveLeft(void *);
+extern "C" s32 ListCursor_MoveRight(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);
 
 #pragma cplusplus reset
@@ -503,18 +511,18 @@ extern "C" {
 extern u8 lbl_1_data_6E970[];
 extern u8 lbl_1_data_6E970[];
 void __construct_array(void *, void *, void *, s32, s32);
-void ListCursor_Create(void *);
+void *ListCursor_Create(void *);
 void Player_Copy(void *, s32);
 void RosterSort_SortTeam(s32, void *, s32 *);
 s32 Scene_GetPrevious(void *);
 s32 Scene_GetCurrent(void *);
 s32 Scene_LoadCursor(void *, s32, s32);
-void SlideGroup_Create(void *);
+void *SlideGroup_Create(void *);
 void Lineup_InitRequest(void *);
 s32 Match_GetTeam(s32);
 void fn_1_3FE010(s32, u8, void *);
 u8 Player_GetMainPosition(void *);
-void *Lineup_GetRow(s32, s16);
+u8 *Lineup_GetRow(s32, s16);
 void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
 void ListCursor_SetCount(void *, s32);
@@ -752,7 +760,7 @@ const u32 packs29E54C[11] = { 0x1F, 0x647, 0x495, 0x687, 0xBDD, 0x134, 0x689, 0x
 #pragma cplusplus on
 extern "C" {
 extern void *lbl_1_data_6EA74[];
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 s32 Match_GetTeam(s32);
 void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
@@ -927,7 +935,7 @@ extern void *lbl_1_data_6EA74[];
 /* Cleans up the pitching practice selection screen and all of its UI parts. */
 extern "C" void *PracticePitchingMenu_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void ListCursor_Destroy(void *, s32);
+    extern void *ListCursor_Destroy(void *, s32);
     u8 *self = (u8 *)arg0;
     u32 off;
     s32 i;
@@ -1034,7 +1042,7 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 void PracticePitchingMenu_StartGridScroll(void *, f32);
@@ -1050,7 +1058,7 @@ void *Lineup_GetPlayerInRow(s32, s16);
 s32 Match_GetUniformKind(s32);
 void fn_1_77A10(void *, u8);
 u8 *Match_GetPracticeSettings(void);
-int Screen_SetState(void *, s32);
+void Screen_SetState(void *, s32);
 s32 Player_IsUsed(void *);
 void PlayerSheet_ShowPlayer(void *, void *);
 }
@@ -1222,15 +1230,15 @@ void *Math_SetRect(void *, f32, f32, f32, f32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPosX(void *, f32);
-void ScrollBar_SetPosY(void *, f32);
+f32 ScrollBar_SetPosX(void *, f32);
+f32 ScrollBar_SetPosY(void *, f32);
 void ScrollBar_Show(void *, s32);
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 void *PlayerCard_GetNode(void *);
 s32 ListCursor_GetFirstRow(void *);
 s32 ListCursor_GetVisibleRows(void *);
 s32 PracticePitchingMenu_GetPlayerData(void *, s16);
-void PlayerCard_SetPos(void *, f32, f32);
+void *PlayerCard_SetPos(void *, f32, f32);
 void PlayerCard_SetSide(void *, s32);
 void PlayerCard_SetPlayer(void *, s32);
 void *FormIcon_New(void *, void *);
@@ -1573,25 +1581,25 @@ int PracticeOptionsMenu_HasChanges(char* arg0) {
     }
     return memcmp(arg0 + 0x31B1, Match_GetPracticeOptions(1), 0x19) != 0;
 }
-extern void MatchOptionsMenu_Build(void);
-extern void MatchOptionsMenu_Refresh(void);
-extern void MatchOptionsMenu_StartLeave(void);
-extern void MatchOptionsMenu_Update(void);
-extern void MatchOptionsMenu_UpdateInput(void);
-extern void MatchOptionsMenu_UpdateRowLocks(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void MatchOptionsMenu_Build(void *);
+extern void MatchOptionsMenu_Refresh(void *);
+extern void MatchOptionsMenu_StartLeave(void *);
+extern void MatchOptionsMenu_Update(void *);
+extern void MatchOptionsMenu_UpdateInput(void *);
+extern void MatchOptionsMenu_UpdateRowLocks(void *, s32);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

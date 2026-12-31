@@ -14,7 +14,6 @@
 #include "game/arrange/arrange_team.h"
 #include "game/arrange/original_team_menu.h"
 #include "game/home_run/home_run_menu.h"
-#include "game/home_run/home_run_player_menu.h"
 #include "game/menu/boot_scene.h"
 #include "game/menu/keyboard.h"
 #include "game/menu/name_keyboard.h"
@@ -27,6 +26,24 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/team_logo.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/match/injury_scene.h"
+#include "game/menu/ability_plate.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *HomeRunPlayerMenu_Create(void *);
+void *HomeRunPlayerMenu_Destroy(void *, s32);
+void *HomeRunPlayerMenu_New(void *);
+void HomeRunPlayerMenu_ReadPlayer(void *, s32, u32, s32);
+void HomeRunPlayerMenu_ShowCursor(u8 *);
+void fn_1_331920(void);
+void fn_1_332670(u8 *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct Grid331E1C {
     u8 pad0[0x2940];
     s32 col;
@@ -42,16 +59,14 @@ extern u32 Node_IsVisible(void *);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *memset(void *, int, u32);
-extern void *Lineup_GetPlayerInRow(s32, s32);
+extern void *Lineup_GetPlayerInRow(s32, s16);
 extern void Player_Copy(void *, s32);
 extern void *lbl_1_data_125E10[];
 #pragma cplusplus on
 struct VObjDel3311A0 { virtual ~VObjDel3311A0(); };
 #pragma cplusplus reset
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -75,7 +90,6 @@ public:
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
@@ -109,7 +123,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 extern void Screen_SetState(void *, s32);
 extern void PlayerCard_SetInputLocked(void *, u8);
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 /* Creates the screen that chooses the batter of Home Run mode. */
 void *HomeRunPlayerMenu_New(void *arg0) {
@@ -127,9 +140,7 @@ void *HomeRunPlayerMenu_New(void *arg0) {
 /* Starts the screen that chooses the batter. */
 void *HomeRunPlayerMenu_Create(void *arg0) {
     extern void *lbl_1_data_125E10[];
-    extern u8 *HomeRunMode_GetSettings(void);
     extern s32 Team_GetByListPlace(s32);
-    extern s32 Team_GetHomeStadium(s32);
     u8 *p = (u8 *)arg0;
     u8 v;
     MenuScreen_Create(arg0);
@@ -341,7 +352,7 @@ s32 Team_GetByListPlace(s32);
 void Screen_Update(void *);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 void PlayerCard_SetPlayer(void *, void *);
 u16 Player_GetSavedNameLetter(void *, s32);
 s32 Player_IsUsed(void *);
@@ -356,15 +367,15 @@ void Screen_AddHelpButtonPicture(void *, s32, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void TeamPicker_SetTeam(void *, s32);
-void TeamPicker_SetPos(void *, f32 *);
+void TeamPicker_SetPos(void *, void *);
 void *PlayerPlate_New(void *, s32);
 void *StretchFrame_New(void *, s32);
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 void *PlayerCard_GetNode(void *);
-void PlayerCard_SetPos(void *, f32, f32);
+void *PlayerCard_SetPos(void *, f32, f32);
 void *TeamPicker_CreateIn(void *, void *, s32);
 void TeamPicker_AddTeam(void *, s32, s32, s32);
-void TeamPicker_Add(void *, s32, s32, s32, s32, s32, s32);
+void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
 }
 #pragma cplusplus reset
 void fn_1_331398(void *arg0) {
@@ -656,9 +667,9 @@ s32 HomeRunPlayerMenu_MoveCursor(Grid331E1C *self) {
 }
 #pragma use_lmw_stmw reset
 extern int Input_IsTeamRightPressed(int);
-extern int Input_IsGroupRightPressed(int);
+extern s32 Input_IsGroupRightPressed(void *);
 extern int Input_IsTeamLeftPressed(int);
-extern int Input_IsGroupLeftPressed(int);
+extern s32 Input_IsGroupLeftPressed(void *);
 extern int TeamPicker_StartForward(int);
 extern int TeamPicker_StartNextGroup(int);
 extern int TeamPicker_StartBack(int);
@@ -1028,19 +1039,19 @@ extern "C" void fn_1_33332C(VObj33332C *arg0) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

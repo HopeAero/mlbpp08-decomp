@@ -22,6 +22,15 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_ability_history_menu.h"
+#include "game/life/life_goal.h"
+#include "game/life/life_news.h"
+#include "game/life/life_player_box.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/roster/player_code.h"
+#include "game/ui/batter_grade_row.h"
 extern void LifeTalkScreen_Update(void);
 extern u8 lbl_1_bss_1D580[8];
 extern s32 lbl_1_bss_1D550[12];
@@ -41,7 +50,7 @@ void Screen_SetState(void *, s32);
 #pragma cplusplus on
 struct V43F95C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(s32); };
 #pragma cplusplus reset
-extern void fn_1_14348(void *);
+extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
@@ -75,8 +84,7 @@ public:
 #pragma cplusplus reset
 void Pane_SetPos(void *, void *);
 
-extern void *Life_GetRetirementData(void);
-extern u8 LifeRetirement_GetYearIndex(void *);
+extern u8 *Life_GetRetirementData(void);
 extern s32 Season_GetYearIndex(void);
 extern void LifeCareerSheetMenu_BuildStep(void *);
 extern void *Screen_GetLayer(void *, s32);
@@ -129,7 +137,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
-void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline on
 
@@ -170,10 +177,9 @@ void LifeGoalsMenu_RequestFiles(void *arg0) {
 /* Builds the screen with the goals of each year when its files are in. */
 void LifeGoalsMenu_BuildStep(u8 *arg0) {
     extern void LifeCareerSheetMenu_BuildStep(void *);
-    extern void *Life_GetRetirementData(void);
-    extern u8 LifeRetirement_GetYearIndex(void *);
+    extern u8 *Life_GetRetirementData(void);
     extern s32 Season_GetYearIndex(void);
-    extern s16 Life_GetGoalCount(void);
+    extern u16 Life_GetGoalCount(void);
     extern void LifeGoalsMenu_Build(void *);
     LifeCareerSheetMenu_BuildStep(arg0);
     if (Scene_GetCurrent(Scene_GetManager()) == 0x18B) {
@@ -273,24 +279,19 @@ extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
 extern "C" V43F95C *SeasonHelpArrows_New(void *);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
+extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
 extern "C" void SeasonHelpArrows_SetButtonPair(void *, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" V43A200 *Screen_CreatePanel(void *, s32);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 extern "C" s32 ScrollListBase_GetIndex(void *);
-extern "C" void *LifeGoalLine_GetText(void *);
 extern "C" V43A200 *ScrollList_New(void *, void *, s32);
 extern "C" void *ScrollListBase_GetRootNode(void *);
 extern "C" void CursorFrame_SetSizeVector(void *, V16S_43A200 *);
 extern "C" u32 *Life_GetGoalEntry(s32);
-extern "C" void *LifeGoalLine_Create(void *, void *);
-extern "C" void LifeGoalLine_SetPos(void *, void *);
 extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
-extern "C" void Math_ClearRect(void *);
 extern "C" void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void ScrollListBase_SetClipRect(void *, void *, s32);
@@ -533,17 +534,15 @@ extern void *lbl_1_data_1366EC[];
 extern void *lbl_1_data_1366F8[];
 extern void *lbl_1_data_136704[];
 extern void *lbl_1_data_136710[];
-extern void LifeNightfall_Start(void *);
 extern void Screen_Update(void *);
 extern s32 Life_PopNextScene(void *);
-extern void Scene_RequestChange(void *, s32);
 #pragma cplusplus on
 struct Obj43AD20 {
     u8 pad[0x2B98];
     s32 (Obj43AD20::*pmf)();
 };
 #pragma cplusplus reset
-extern void Life_PlanToday(void *);
+extern s32 Life_PlanToday(void *);
 extern s32 LifePlan_IsSplit(void *);
 /* Builds the screen where the day goes by when its files are in. */
 void LifeDayChangeScreen_BuildStep(u8 *arg0) {
@@ -607,16 +606,15 @@ void *LifeDayChangeScreen_IsNightBusy(void *arg0) { return LifeNightfall_IsBusy(
 void *DayAdvance_IsActive(void *);
 void LifeTalkScreen_BuildStep(void *);
 void LifeStatus_GetKept(void *);
-void LifePlayerBox_SetValues(void *, void *);
 /* Tells whether the step to the next day is still going on. */
 void *LifeDayChangeScreen_IsDayBusy(void *arg0) { return DayAdvance_IsActive(*(void **)((u8 *)arg0 + 0x2BA4)); }
 
 extern void *lbl_1_data_136818[];
-extern void LifeTalkScreen_Create(void*);
+extern void *LifeTalkScreen_Create(void *);
 /* Starts the talks that come after the day goes by. */
 Unk8003E330* LifeNightTalkScreen_Create(Unk8003E330* arg0) { LifeTalkScreen_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_136818); return arg0; }
 
-extern void LifeTalkScreen_Destroy(void*, int);
+extern void *LifeTalkScreen_Destroy(void *, s32);
 /* Deletes the talks that come after the day goes by. */
 void* LifeNightTalkScreen_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { LifeTalkScreen_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -635,7 +633,6 @@ void *LifeNightTalkScreen_New(void *arg0) {
     return p;
 }
 #pragma dont_inline reset
-void LifeNews_TellOwnPrizes(void *);
 /* Prepares the first data of the talks that come after the day goes by. */
 void LifeNightTalkScreen_Init(void *arg0) {
     LifeNews_TellOwnPrizes(arg0);
@@ -735,47 +732,47 @@ void LifeFadedTalkScreen_RequestFiles(void) {
 }
 extern void LifeFadedTalkScreen_BuildStep(void *arg0);
 extern void LifeFadedTalkScreen_Update(void);
-extern void LifeTalkScreen_AddMessage(void);
-extern void LifeTalkScreen_GetPlaceFile(void);
-extern void LifeTalkScreen_GoToNextScene(void);
-extern void LifeTalkScreen_OnLeave(void);
-extern void LifeTalkScreen_RunFrame(void);
-extern void LifeTalkScreen_SetPlace(void);
-extern void LifeTalkScreen_SetSpeaker(void);
-extern void LifeTalkScreen_ShowSpeaker(void);
-extern void LifeTalkScreen_StartBuild(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void *LifeTalkScreen_AddMessage(void *);
+extern s32 *LifeTalkScreen_GetPlaceFile(void *, s32);
+extern void LifeTalkScreen_GoToNextScene(void *);
+extern void LifeTalkScreen_OnLeave(u8 *);
+extern void LifeTalkScreen_RunFrame(u8 *);
+extern void LifeTalkScreen_SetPlace(u8 *, s32);
+extern void LifeTalkScreen_SetSpeaker(void *, s32);
+extern void LifeTalkScreen_ShowSpeaker(u8 *, s32, s32);
+extern void LifeTalkScreen_StartBuild(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void LifeTalkScreen_CreateCalls(void);
-extern void LifeTalkScreen_CreateInserts(void);
-extern void fn_1_41AF28(void);
-extern void fn_1_41B4B8(void);
+extern void LifeTalkScreen_CreateCalls(void *);
+extern void LifeTalkScreen_CreateInserts(void *);
+extern void *fn_1_41AF28(void *);
+extern s32 fn_1_41B4B8(void);
 extern void fn_1_41C318(void);
-extern void fn_1_41C348(void);
+extern void fn_1_41C348(void *, s32);
 extern void fn_1_41C888(void);
 extern void fn_1_41D028(void);
 extern void fn_1_41D02C(void);
 extern void fn_1_41D030(void);
-extern void fn_1_41D034(void);
-extern void fn_1_41D03C(void);
+extern s32 fn_1_41D034(void);
+extern s32 fn_1_41D03C(void);
 extern void fn_1_41D044(void);
 extern void fn_1_41D048(void);
 extern void fn_1_41D04C(void);
@@ -787,10 +784,10 @@ extern void fn_1_41D060(void);
 extern void fn_1_41D064(void);
 extern void fn_1_41D068(void);
 extern void fn_1_41D06C(void);
-extern void TalkScreen_StepShowMessage(void);
-extern void TalkScreen_StepWaitMessage(void);
-extern void TalkScreen_StepNextMessage(void);
-extern void TalkScreen_StepRepeat(void);
+extern s32 TalkScreen_StepShowMessage(void *);
+extern s32 TalkScreen_StepWaitMessage(void *);
+extern s32 TalkScreen_StepNextMessage(void *);
+extern s32 TalkScreen_StepRepeat(void *);
 const s32 lbl_1_rodata_2A940[2] = { 0, 0 };
 const s32 lbl_1_rodata_2A948[2] = { 0, 0 };
 const s32 lbl_1_rodata_2A950[1] = { 0 };
@@ -799,9 +796,6 @@ const s32 lbl_1_rodata_2A950[1] = { 0 };
 void LifeFadedTalkScreen_BuildStep(void *arg0) {
     extern f32 lbl_1_rodata_2A954;
     extern f32 lbl_1_rodata_2A958;
-    extern s32 fn_1_85C1C(s32);
-    extern s32 Fade_SetColorVector(void *);
-    extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
     f32 v[4] __attribute__((aligned(16)));
     LifeTalkScreen_BuildStep(arg0);
     fn_1_85C1C(*(s32 *)((u8 *)arg0 + 0x2B98));

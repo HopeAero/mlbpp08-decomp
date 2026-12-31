@@ -8,9 +8,20 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/match/hud/replay_overlay.h"
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+u8 *HomeRunMode_GetRanking(void);
+u8 *HomeRunMode_GetRankingEntry(s32);
+void HomeRunMode_Restart(void);
+void *HomeRunPanel_New(void *);
+void *ReplayOverlay_Create(void *, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -781,9 +792,9 @@ void HomeRunPanel_Build(void *self_) {
     SurfBuilder_AddFromFile(self->x400, 0x5A8, 0x4000033C);
 }
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const f64 lbl_1_rodata_9810[1] = { 4503601774854144.0 };
 void *lbl_1_data_AA14[7] = {
     0, 0, (void *)ReplayOverlay_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)ReplayOverlay_Update,

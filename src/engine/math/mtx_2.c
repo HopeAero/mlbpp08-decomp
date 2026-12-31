@@ -1,6 +1,16 @@
 /* Functions from 0x8005F984 to 0x80060A40. */
 #include "common.h"
-#include "engine/math/mtx.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Mtx_GetRotation(void *, void *);
+void *Mtx_MakeFromDir(void *, f32, f32, f32);
+void *Mtx_SetIdentity(void *);
+void Vec_NormalizeXYZ(f32 *, f32 *, f32 *);
+#ifdef __cplusplus
+}
+#endif
 
 
 typedef struct Mtx34 {
@@ -43,7 +53,7 @@ void Mtx_MultVec(f32 *arg0, void *arg1, void *arg2, f32 arg3) {
     PSMTXMultVec(arg1, arg2, arg0, arg3);
 }
 
-void Mtx_Set(f32 *arg0, f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11, f32 m12, f32 m13, f32 m20, f32 m21, f32 m22, f32 m23) {
+void Mtx_Set(f32 *arg0, f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11, f32 m12, f32 m13, f32 m20, f32 m21, f32 m22, f32 m23, f32 arg13, f32 arg14, f32 arg15, f32 arg16) {
     arg0[0] = m00;
     arg0[1] = m01;
     arg0[2] = m02;

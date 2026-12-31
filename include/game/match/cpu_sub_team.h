@@ -37,6 +37,8 @@ u32 CpuSub_GetBullpenStart(void);
 s32 CpuSub_GetReserveCount(void);
 u32 CpuSub_GetReserveStart(void);
 void CpuSub_PickWarmUps(void);
+void *CpuSub_GetEntryPlayer(void *);
+void *CpuSub_GetRunnerEntry(s32);
 
 #ifdef __cplusplus
 }

@@ -17,6 +17,8 @@ s32 LifeEquipment_RollBatBreak(void);
 s32 LifeEquipment_RollGloveBreak(void);
 s32 LifeEquipment_RollSpikesBreak(void);
 void *LifeCommandBar_New(void *, void *);
+void LifeItemIcon_SetOwnItem(void *, void *);
+void LifeItem_Copy(void *, void *);
 
 #ifdef __cplusplus
 }

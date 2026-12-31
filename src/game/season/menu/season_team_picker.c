@@ -27,8 +27,8 @@ extern void TeamPicker_StepBack(void *, void *, int);
 extern s32 Input_IsTeamRightPressed(s32);
 extern s32 Input_GetControllerType(s32);
 extern s32 Input_IsTeamLeftPressed(s32);
-extern s32 Input_IsGroupRightPressed(s32);
-extern s32 Input_IsGroupLeftPressed(s32);
+extern s32 Input_IsGroupRightPressed(void *);
+extern s32 Input_IsGroupLeftPressed(void *);
 extern void TeamPicker_StartForward(void *);
 extern void TeamPicker_StartBack(void *);
 extern void TeamPicker_StartNextGroup(void *);
@@ -47,7 +47,7 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 #pragma cplusplus reset
-extern void Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 void *SeasonTeamPicker_GetLogoPane(void *);
 extern void TeamPicker_GetLogoPos(void *, int);
 extern void TeamPicker_GetEndPlace(void *, void *);
@@ -68,7 +68,7 @@ struct V5BB068 {
 };
 struct U5BB068 { u8 pad[0x38]; s32 f38[2]; u8 pad2[0x658 - 0x40]; s32 f658[2]; };
 extern "C" int TeamPicker_IsOtherPlace(void *, void *);
-extern "C" void TeamPicker_GoNextPlace(void *);
+extern "C" void TeamPicker_GoNextPlace(s32 *);
 extern "C" void TeamPicker_DrawStrips(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -89,7 +89,7 @@ extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 extern int Match_IsLeagueMode(void);
 void *SeasonTeamWordmark_Create(void *, void *, void *, void *);
-extern void fn_1_23EFAC(void *, int);
+extern void *fn_1_23EFAC(void *, s32);
 extern void *lbl_1_data_14F740[];
 extern void __destroy_arr(void *, void *, int, int);
 extern void PlayerNameCard_PlaceParts(void *, void *, void *);
@@ -168,7 +168,7 @@ public:
 #pragma cplusplus reset
 
 s32 ScrollListBase_GetIndex(u8 *);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 
 extern void *lbl_1_data_14F7F0[];
 void *RosterIdList_Init(void *);
@@ -191,8 +191,8 @@ s32 Match_IsLifeMode(void);
 extern void *Season_GetShownTeam(void *, s32, s32);
 s32 MatchTeam_GetSeasonTeam(s32);
 void TeamWordmark_ShowSeasonTeam(void *, s32, s32);
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void ScrollList_Destroy(void *, s32);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *ScrollList_Destroy(void *, s32);
 extern void *fn_1_23ED6C(void *, void *, void *);
 #pragma cplusplus on
 class VCls5BA {
@@ -267,7 +267,7 @@ void TeamWordmark_ShowMatchTeam(void *arg0, s32 arg1) {
 
 extern s32 Season_IsArrangePlace(void *);
 extern s32 fn_1_9CFF0(void);
-extern s32 TeamWordmark_GetFile(s32);
+extern u32 TeamWordmark_GetFile(s32);
 extern s32 TeamWordmark_GetLeagueFile(void *);
 s32 TeamWordmark_GetSeasonFile(void *arg0, s32 arg1) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
@@ -394,7 +394,7 @@ extern "C" void *TeamPlayerScrollList_New(void *arg0, void *arg1, void *arg2) {
 
 #pragma cplusplus on
 extern "C" {
-void *Window_New(void);
+void *Window_New(void *);
 void WindowHolder_Set(void *, void *);
 void ScrollList_Build(void *, void *);
 void PlayerRowHolder_Set(int *, void *);
@@ -658,7 +658,7 @@ void *SeasonTeamPicker_New(void *arg0, void *arg1, s32 arg2) {
 }
 
 extern void *lbl_1_data_14F830[];
-extern void TeamPicker_Create(void*);
+extern void *TeamPicker_Create(void *);
 #pragma cplusplus on
 struct fn_1_4072EC_cls {
     virtual ~fn_1_4072EC_cls();
@@ -686,7 +686,7 @@ void** SeasonTeamPicker_Create(void** arg0) {
     return arg0;
 }
 
-extern void TeamPicker_Destroy(void *, int);
+extern void *TeamPicker_Destroy(void *, s32);
 s32 SeasonTeamPicker_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TeamPicker_Destroy((void *)arg0, 0);
@@ -695,13 +695,13 @@ s32 SeasonTeamPicker_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 void SeasonTeamPicker_AddToLeague(void *arg0, s32 arg1, s32 arg2);
-extern int Team_IsLeagueLogo();
-extern int Team_IsAllStar();
-extern int TeamPicker_GetGroup();
+extern s32 Team_IsLeagueLogo(s32);
+extern s32 Team_IsAllStar(s32);
+extern s32 TeamPicker_GetGroup(s32, s32, s32);
 void Team_IsArrange(void *);
-extern int Team_IsClubOrExpansion();
-extern int Team_IsFreePlayerPage();
-extern int Team_IsNone();
+extern s32 Team_IsClubOrExpansion(s32);
+extern s32 Team_IsFreePlayerPage(s32);
+extern s32 Team_IsNone(s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void SeasonTeamPicker_AddTeam(void *self, int mode, s32 kind, u32 id) {
@@ -896,7 +896,7 @@ s32 SeasonTeamPicker_GetPreviousTeam(Unk5BB3D0 *arg0) {
     return *(s32 *)((u8 *)TeamPicker_GetEntry(local20) + 0x14);
 }
 
-extern u32 TeamPicker_CountToNextGroup(void *);
+extern s32 TeamPicker_CountToNextGroup(void *);
 s32 SeasonTeamPicker_GetNextGroupTeam(u8 *arg0) {
     s32 local20[2];
     s32 local18[2];
@@ -942,44 +942,44 @@ s32 SeasonTeamPicker_GetPreviousGroupTeam(u8 *arg0) {
 
 extern s32 Team_IsInLeague(s32, s32);
 extern s32 Team_IsInDivision(s32, s32, s32);
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_GetMovedFlag(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_IsSliding(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetInputActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void TeamPicker_BuildBackground(void);
-extern void TeamPicker_BuildFrame(void);
-extern void TeamPicker_BuildGroupButtons(void);
-extern void TeamPicker_BuildLogoBacks(void);
-extern void TeamPicker_BuildStrips(void);
-extern void TeamPicker_BuildTeamButtons(void);
-extern void TeamPicker_FreeBackground(void);
-extern void TeamPicker_FreeFrame(void);
-extern void TeamPicker_FreeGroupButtons(void);
-extern void TeamPicker_FreeLogoBacks(void);
-extern void TeamPicker_FreeLogos(void);
-extern void TeamPicker_FreeStrips(void);
-extern void TeamPicker_FreeTeamButtons(void);
-extern void TeamPicker_GoBack(void);
-extern void TeamPicker_GoForward(void);
-extern void TeamPicker_Init(void);
-extern void TeamPicker_Release(void);
-extern void TeamPicker_Update(void);
-extern void fn_1_54566C(void);
-extern void fn_1_546FE4(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void ScrollListBase_ClearCustomSteps(void *);
+extern void ScrollListBase_Init(u8 *, void *, s32);
+extern void ScrollListBase_InitClip(u8 *, s32);
+extern u8 ScrollListBase_IsActive(void *);
+extern void ScrollListBase_SetPosition(void *, void *);
+extern void ScrollListBase_SetVisible(void *, void *);
+extern s32 ScrollList_GetMovedFlag(void *);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern s32 ScrollList_IsSliding(void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern void ScrollList_SetInputActive(void *, void *);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
+extern void TeamPicker_BuildBackground(u8 *);
+extern void TeamPicker_BuildFrame(void *);
+extern void TeamPicker_BuildGroupButtons(u8 *, s32);
+extern void TeamPicker_BuildLogoBacks(u8 *);
+extern void TeamPicker_BuildStrips(u8 *);
+extern void TeamPicker_BuildTeamButtons(u8 *);
+extern void TeamPicker_FreeBackground(u8 *);
+extern void TeamPicker_FreeFrame(void *);
+extern void TeamPicker_FreeGroupButtons(u8 *);
+extern void TeamPicker_FreeLogoBacks(u8 *);
+extern void TeamPicker_FreeLogos(void *);
+extern void TeamPicker_FreeStrips(u8 *);
+extern void TeamPicker_FreeTeamButtons(u8 *);
+extern void TeamPicker_GoBack(void *);
+extern void TeamPicker_GoForward(void *);
+extern s32 TeamPicker_Init(void *, s32, u32);
+extern void TeamPicker_Release(void *);
+extern void TeamPicker_Update(void *);
+extern void fn_1_54566C(void *);
+extern void fn_1_546FE4(void *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_14F740[16] = {
     0, 0, (void *)SeasonTeamWordmark_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -19,6 +19,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/screen_shade.h"
+#include "game/life/life_player_data.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/ui/big_text.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 typedef struct T577C04 { s32 a, b; } T577C04;
@@ -35,7 +39,6 @@ extern "C" V57AC84 *Season_GetMode(void);
 extern void *PlayerTable_GetById(void *);
 extern s32 SeasonScreen_HasQueuedSeasonScene(void *);
 extern void *SeasonModeTask_Get(void);
-extern s32 LifeMode_IsBusy(void *);
 extern s32 Screen_AreFilesReady(void *);
 extern void Math_CopyFourFloats(void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
@@ -339,9 +342,6 @@ s32 SeasonScreen_HasQueuedSeasonScene(void *arg0) {
 extern s32 Roster_FindPlayer(void *, s32);
 extern void *Roster_GetSlot(void *, s32);
 extern s32 Contract_GetYearsWithTeam(u16);
-extern void PlayerSheet_SetPlayer(void *, void *, void *, s32);
-extern void PlayerSheet_ShowPackedPlayer(void *, void *, void *);
-extern void *Player_GetConditionData(u16);
 extern u8 Condition_GetInjury(void);
 extern void PlayerSheet_SetInjury(void *, u8);
 #pragma use_lmw_stmw on
@@ -653,12 +653,12 @@ extern "C" void SeasonScreen_GoBack(VObj577 *arg0) {
 }
 #pragma cplusplus reset
 /* Requests the common season files used by menu loaders. */
-void SeasonScreen_RequestCommonFiles(void) {
+void SeasonScreen_RequestCommonFiles(void *arg0) {
     fn_1_DA864(Scene_GetManager(), SeasonScreen_GetCommonFileList());
 }
 
 /* Requests the secondary file set used by roster and draft menus. */
-void SeasonScreen_RequestRosterFiles(void) {
+void SeasonScreen_RequestRosterFiles(void *arg0) {
     fn_1_DA864(Scene_GetManager(), SeasonScreen_GetRosterFileList());
 }
 
@@ -708,7 +708,6 @@ void SeasonScreen_GetSceneHelpMode(void) {
 
 #pragma cplusplus on
 extern "C" f32 lbl_1_data_14AFC0;
-extern "C" void ScreenShade_Fade(void *p, s32 n, f32 a, f32 b);
 extern "C" s32 SeasonHelpWindow_GetNode(void *p);
 extern "C" void SeasonHelpWindow_ShowTopic(void *p, s32 n);
 extern "C" void *Screen_GetFader(void *p);
@@ -743,7 +742,6 @@ extern "C" void SeasonScreen_OpenHelpOverlay(u8 *arg0) {
 #pragma cplusplus reset
 
 extern f32 lbl_1_data_14AFC0;
-extern void ScreenShade_Fade(void *, s32, f32, f32);
 extern s32 SeasonHelpWindow_GetNode(void *);
 #pragma cplusplus on
 struct V577EF8 {
@@ -1049,27 +1047,27 @@ const s32 lbl_1_rodata_3A828[4] = { 1671, 3037, 537, 0 };
 const s32 lbl_1_rodata_3A838[4] = { 308, 1673, 0, 0 };
 const s32 lbl_1_rodata_3A848[6] = { 3399, 3401, 1700, 2665, 3397, 0 };
 
-extern void Screen_ForgetChild(void);
-extern void Screen_RunState(void);
-extern void fn_1_230268(void);
-extern void Screen_WaitFiles(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_Update(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_UpdateHide(void);
-extern void fn_1_230DD0(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_Suspend(void);
-extern void Screen_Resume(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_GoBack(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_GoToNextScene(void);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_RunState(void *);
+extern void fn_1_230268(void *);
+extern void Screen_WaitFiles(void *);
+extern void Screen_UpdateEnter(void *);
+extern void Screen_Update(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_UpdateHide(void *);
+extern void fn_1_230DD0(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_Suspend(void *);
+extern void Screen_Resume(void *);
+extern void Screen_StartSlideIn(u8 *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern void Screen_StartSlideOut(void *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern s32 Screen_GoBack(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_GoToNextScene(void *);
 extern void fn_1_34748(void);
 f32 lbl_1_data_14AFC0 = 0.65f;   // size 8 but this is 4
 void *lbl_1_data_14AFC8[60] = {

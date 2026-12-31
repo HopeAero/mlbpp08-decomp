@@ -11,6 +11,7 @@
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
 #include "game/system/quat.h"
+#include "engine/gfx/file_loader.h"
 typedef struct Unk1326CC {
     void *vt; s32 pad4; s32 pad8; s32 unkC; s32 unk10; s32 unk14; f32 frontShare; f32 backShare;
     s32 unk20; s32 unk24; s32 unk28; u8 unk2C; u8 pad2D[3];
@@ -26,11 +27,7 @@ extern void Vec_AddSelf(void *, void *);
 extern void Model_TurnLimbs(void *);
 typedef f32 Vec177C88[4] __attribute__((aligned(16)));
 extern f32 lbl_802B59B0[];
-extern void Quat_Create(void *);
 extern void Quat_Destroy(void *, s32);
-extern void Quat_Multiply(void *, void *, void *);
-extern void Quat_Invert(void *);
-extern void Quat_FromAxisAngle(void *, void *, f32);
 extern void Vec_Scale(void *, void *, f32);
 extern f32 Vec_Dot2(void *, void *);
 extern void Vec_Add(void *, void *, void *);
@@ -88,7 +85,6 @@ static inline void rotateRoot177C88(u8 *joint, f32 *rot) {
 
 extern void SwingReach_BendLegs(void *);
 extern void SwingReach_PlaceNextBone(void *, void *, void *, void *);
-extern void Quat_MultiplyBy(void *, void *);
 extern u32 lbl_1_bss_8F00[];
 extern void *lbl_1_data_26D80[];
 
@@ -98,8 +94,6 @@ extern void *lbl_1_data_26D80[];
 #pragma dont_inline reset
 
 
-void PieceSet_Create(void *);
-void ModelStates_Create(void *);
 typedef struct Resource176488 {
     void *vt;
     s32 id;
@@ -154,9 +148,7 @@ static s32 resourcesC19_176488[16] = {
     0x40028814, 0x4002C834, 0x400313D4, 0x40036714,
     0x4003C114, 0x40041554, 0x40046F94, 0x4004C314,
 };
-extern s32 FileLoader_IsLoaded(void *, u32);
 extern void *lbl_1_data_26D38[];
-extern void ModelStates_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj1761D0 {
 public:
@@ -217,8 +209,6 @@ extern "C" void *ModelSet_Destroy(u8 *arg0, s32 arg1)
     return arg0;
 }
 
-extern "C" s32 UniformCanvas_Init(void *);
-extern "C" void ModelStates_Init(void *);
 extern void ModelSet_LoadPieces(void *);
 extern void ModelSet_SetPieceVariants(void *);
 /* Loads everything the characters of a scene share: painter, layers of drawing and every piece whose file is in
@@ -1057,7 +1047,7 @@ void SwingReach_PlaceNextBone(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 
 
-extern void Node_Update(void);
+extern void Node_Update(void *);
 void *lbl_1_data_26D38[14] = {
     0, 0, (void *)ModelSet_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)ModelSet_Draw,
     (void *)Node_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)fn_1_11457C,

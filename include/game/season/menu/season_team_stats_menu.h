@@ -15,6 +15,8 @@ void SeasonTeamStatsMenu_Refresh(void *);
 void SeasonTeamStatsMenu_StartLeave(void *);
 void SeasonTeamStatsMenu_RequestFiles(void *);
 void SeasonTeamStatsMenu_Build(void *);
+void SeasonTeamStatsMenu_Release(void *);
+void SeasonTeamStatsMenu_Update(void *);
 
 #ifdef __cplusplus
 }

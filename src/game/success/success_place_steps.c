@@ -4,6 +4,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/wind_panel.h"
+#include "game/ui/batter_grade_row.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -201,8 +203,6 @@ extern void Pane_SetRect(void *, void *);
 #pragma dont_inline reset
 
 extern void *Button_Create(void);
-extern void Button_SetPicture(void *, void *, void *);
-extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 
 #pragma cplusplus on

@@ -24,6 +24,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/panel.h"
+#include "game/ui/batter_grade_row.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -82,7 +83,7 @@ public:
 #pragma cplusplus reset
 void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
-void TabbedScrollList_InitHeader(void *, s32, void *, void *, s32, s32, s32);
+void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
 void ScrollList_Build(void *);
 extern void TabbedScrollList_UpdateHeaderPos(void *);
 extern void Pane_SetPos(void *, void *);
@@ -249,16 +250,16 @@ struct Vec4_548 {
 
 #pragma cplusplus on
 extern "C" void Window_FlushBatch(void *arg0);
-extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
+extern "C" void Window_AddPicture(void *, void *, u32, void *, u32);
 extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e);
-extern "C" void Window_SetImmediateDraw(void *arg0, u8 arg1);
+extern "C" void Window_SetImmediateDraw(void *, s32);
 
-extern "C" void Input_IsDownPressed(void);
-extern "C" void Input_IsLeftPressed(void);
-extern "C" void Input_IsRightPressed(void);
-extern "C" void Input_IsUpPressed(void);
+extern "C" void Input_IsDownPressed(void *);
+extern "C" void Input_IsLeftPressed(void *);
+extern "C" void Input_IsRightPressed(void *);
+extern "C" void Input_IsUpPressed(void *);
 extern "C" int ScrollList_IsCursorActive(const void *arg0);
-extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 extern "C" int ScrollList_IsSliding(void *arg0);
 extern "C" void ScrollList_Relayout(void *arg0);
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
@@ -284,9 +285,9 @@ extern "C" void fn_1_5449E4(void *arg0);
 extern "C" void fn_1_5451E8(void *arg0);
 extern "C" void fn_1_54566C(void *);
 extern "C" void fn_1_547984(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus reset
 
@@ -432,7 +433,7 @@ void WindowPanelList_Push(s32 *arg0, const s32 *arg1) {
 
 #pragma use_lmw_stmw on
 /* Adds several layout pictures to a window in one call. */
-void Window_AddPictureArray(void *arg0, void *arg1, s32 *arg2, u32 arg3, void *arg4, s32 *arg5) {
+void Window_AddPictureArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *arg4, s32 *arg5) {
     void *obj;
     u32 i;
     s32 *q;
@@ -472,7 +473,7 @@ void Window_AddPlacedPicture(void *arg0, void *arg1, s32 arg2, s32 arg3, void *a
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-extern void SurfBuilder_AddFromFileAt(void *, void *, void *, void *, void *);
+extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern void Window_CommitDrawList(void *, void *);
 static inline void *Q543E2C_At(const Q542A8C_It *it) {
     u32 i;
@@ -517,7 +518,7 @@ static inline void *L542CA4_Get_542A8C(void *self) {
     return L542CA4_Back_542A8C(self);
 }
 /* Adds a layout picture to a window at explicit screen coordinates. */
-void Window_AddPictureAtXY(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+void Window_AddPictureAtXY(void *arg0, void *arg1, s32 arg2, s16 arg3, s16 arg4) {
     void *obj;
     if (M2C_FIELD(arg0, u8 *, 0x43D) != 0) {
         obj = L542CA4_Back_542A8C(arg0);
@@ -531,7 +532,7 @@ void Window_AddPictureAtXY(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
 
 #pragma use_lmw_stmw on
 /* Adds a picture, with its place, to a window made of several pictures. */
-void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
+void Window_AddPicture(void *arg0, void *arg1, u32 arg2, void *arg3, u32 arg4) {
     void *obj;
     if (M2C_FIELD(arg0, u8 *, 0x43D) != 0) {
         obj = L542CA4_Back(arg0);
@@ -562,7 +563,7 @@ void Window_AddImageAtXY(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern void SurfBuilder_AddGroupAtPlace(void *, void *, s32, void *, s32);
 extern void SurfBuilder_AddGroup(void *, void *, s32);
 /* Adds several graphic text labels to a window in one call. */
-void Window_AddTextArray(void *arg0, void *arg1, s32 *arg2, u32 arg3, void *arg4, s32 *arg5) {
+void Window_AddTextArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *arg4, s32 *arg5) {
     void *obj;
     u32 i;
     s32 *q;
@@ -585,7 +586,7 @@ void Window_AddTextArray(void *arg0, void *arg1, s32 *arg2, u32 arg3, void *arg4
 
 extern void SurfBuilder_AddGroupAt(void *, void *, s32, s32, s32);
 /* Adds a graphic text label to a window at explicit screen coordinates. */
-void Window_AddTextAtXY(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+void Window_AddTextAtXY(void *arg0, void *arg1, s32 arg2, s16 arg3, s16 arg4) {
     void *obj;
     if (M2C_FIELD(arg0, u8 *, 0x43D) != 0) {
         obj = L542CA4_Back(arg0);
@@ -765,7 +766,7 @@ void WindowDrawListIter_InitLast(s32 *arg0, s32 *arg1) {
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 /* Switches a window between batching graphics together and drawing each one right away. */
-void Window_SetImmediateDraw(void *arg0, u8 arg1) {
+void Window_SetImmediateDraw(void *arg0, s32 arg1) {
     *(u8 *)((char *)arg0 + 0x43c) = arg1;
 }
 
@@ -800,7 +801,7 @@ void Window_SetPanelColor(u8 *self, void *arg1) {
 }
 
 extern void *lbl_1_data_146420[];
-extern void NumberTextHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Access(void *);
 extern void NumberText_SetAlign(void *, s32);
@@ -902,10 +903,9 @@ void ScrollPageCounter_SetColor(void *arg0, s32 arg1) {
     }
 }
 
-extern void Rotation_Refresh(void *, void *);
 extern void TeamRoles_FixLineups(void *);
 extern void RosterPlan_LoadTeam(void *, void *, int);
-extern void TeamRoles_ApplyPlan();
+extern void TeamRoles_ApplyPlan(void);
 /* Fills a parameter block used to calculate how likely a trade is to succeed. */
 void Trade_InitChanceParams(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     arg0[0] = arg1;
@@ -947,7 +947,7 @@ void* fn_1_5443BC(void* arg0, int arg1) {
 
 #pragma dont_inline on
 /* Rebuilds selected parts of a team's roster, lineup, or rotation. */
-void Roster_RefreshTeam(u32 arg0, void *arg1) {
+void Roster_RefreshTeam(s32 arg0, void *arg1) {
     if (arg0 & 1) {
         Rotation_Refresh(fn_1_CD824(), arg1);
     }
@@ -1007,7 +1007,6 @@ s32 Roster_CheckValidity(void *arg0) {
     return flags;
 }
 
-extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_1464D8[];
 s32 Roster_CheckValidity(void *arg0);
 s32 Roster_HasViolation(void *arg0, s32 arg1);
@@ -1082,7 +1081,7 @@ void TabbedScrollList_Build(Obj5447E4 *self) {
 }
 
 /* Sets up the tab bar of a scrolling list using layout coordinates. */
-void TabbedScrollList_InitHeaderByIds(void *arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6) {
+void TabbedScrollList_InitHeaderByIds(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     SeasonLayout_GetPictureSpanByPair(b, arg2, arg3);
@@ -1091,13 +1090,12 @@ void TabbedScrollList_InitHeaderByIds(void *arg0, s32 arg1, void *arg2, s32 *arg
 }
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void ScrollList_SetWrapTop(u8 *, int);
 extern "C" void ScrollList_SetWrapBottom(u8 *, int);
 extern "C" void TabbedScrollList_EnterList(void *);
 #pragma use_lmw_stmw on
 /* Configures the tab bar's position, spacing, item count, cursor graphic, and starting focus. */
-extern "C" void TabbedScrollList_InitHeader(void *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6) {
+extern "C" void TabbedScrollList_InitHeader(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6) {
     u8 *p = (u8 *)arg0;
     Math_CopyVec4_F118(p + 0x8D0, arg2);
     Math_CopyVec4_F118(p + 0x8C0, arg3);
@@ -1126,7 +1124,7 @@ extern "C" void TabbedScrollList_InitHeader(void *arg0, s32 arg1, void *arg2, vo
 extern void fn_1_54566C(void *);
 extern unsigned int Node_IsVisible(void *);
 extern s32 TabbedScrollList_HasHeader(void *arg0);
-void TabbedScrollList_InitHeader(void *, s32, void *, void *, s32, s32, s32);
+void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
 void ScrollList_Build(void *);
 void fn_1_5449E4(void *arg0) {
     fn_1_54566C(arg0);
@@ -1443,7 +1441,7 @@ void fn_1_547984(void);
 
 #pragma cplusplus on
 /* Checks whether a given UI object is the currently focused part of the list. */
-extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 #pragma cplusplus reset
 
 /* Checks whether the list's slide animation finished on this frame. */

@@ -15,6 +15,10 @@
 #include "game/season/ui/season_team_cell.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/weekly_award_row.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -36,13 +40,10 @@ extern u8 lbl_1_data_15F150[];
 extern void Window_SetImmediateDraw(void *, s32);
 void OfficeHeader_GetStatusPicturePosition(f32 *);
 extern void Window_AddPictureAtXY(void *, u32, u32, s16, s16);
-extern void Math_CopyVec4_F118(f32 *, f32 *);
-void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(void *, s32, s32);
 extern s32 Season_CalcWeekday(void *, s32, s32, s32);
 extern f32 Math_MinFloat(f32, f32);
 void OfficeHeader_UpdateFundsCount(u8 *arg0);
-extern s32 Pane_SetPos(void *);
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class VObj692554 {
 public:
@@ -188,18 +189,13 @@ s32 OfficeHeader_Build(void *self_) {
     extern void OfficeHeader_GetTeamNamePosition(f32 *);
     extern void OfficeHeader_GetTeamNamePosition_69235C(f32 *);
     extern void OfficeHeader_GetEmblemPosition(f32 *);
-    extern void Pane_SetRoot(void *, s32);
     extern void NumberText_SetAlign(void *, s32);
     extern void Window_AddPictureAtXY(void *, u32, u32, s16, s16);
     extern void Window_SetImmediateDraw(void *, s32);
-    extern void Math_ClearVec4(f32 *);
-    extern void Math_CopyVec4_F118(f32 *, f32 *);
     extern u32 lbl_1_data_15F148[2];
     extern void Window_AddTextArray(void *, u32, void *, s32, s32, s32);
     extern void SeasonTeamCell_PlaceAt(void *, void *);
-    extern void *TeamName_Create(void *, s32, s32);
     extern s32 Season_GetUserClubId(void);
-    extern void *WeekdayPicture_New(void *, s32);
     extern void fn_1_A433C(void *, s32);
     B691690 v0;
     B691690 v1;
@@ -350,7 +346,6 @@ void OfficeHeader_RefreshStatusPicture(u8 *arg0) {
 
 /* Displays the weekday, year, month and day in the office header. */
 void OfficeHeader_DrawDate(u8 *arg0) {
-    extern void WeekdayPicture_ShowDay(void *, s32);
     f32 pos[2] __attribute__((aligned(16)));
     s32 n;
 
@@ -636,9 +631,9 @@ extern "C" void *OfficeActions_New(void *arg0, int arg1) {
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15F17C[33] = {
     0, 0, (void *)OfficeHeader_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

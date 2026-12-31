@@ -22,6 +22,14 @@ s32 *File_DestroyRequest(s32 *, s32);
 s32 FilePool_Destroy(s32, s32);
 void FilePool_FreeMemory(void *);
 void FilePool_IsReady(u8 *, s32);
+void File_InitRequest(void *);
+void File_ReleaseRequest(void *);
+void File_IsRequestReady(void *);
+void *FilePool_Create(void *);
+s32 FilePool_CreateMemory(void *, s32, s32);
+void FilePool_Load(void *, void *, s32);
+s32 File_HasRequest(void *);
+s32 fn_1_E35F8(void *);
 
 #ifdef __cplusplus
 }

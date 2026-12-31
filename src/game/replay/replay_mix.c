@@ -4,6 +4,7 @@
 #include "engine/model/model_node.h"
 #include "game/model/model_set.h"
 #include "game/stadium/ballpark.h"
+#include "game/mii/mii_teams.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -89,7 +90,7 @@ struct V5355C8 {
 extern void Model_SetRotation(void *, void *);
 extern void Model_SetPosition(void *, void *);
 extern void *gStadium;
-extern s32 PlateModel_GetMotion(void *, s32, s32);
+extern u16 PlateModel_GetMotion(void *, s32, s32);
 extern u8 Model_GetExpression(void *);
 extern void FieldModel_StartMotion(void *, s32, s32, s32);
 extern void Anim_SetFrame(f32, void *, s32, s32);
@@ -394,7 +395,7 @@ extern s32 PitchingForm_GetMotion(void *, u16);
 extern s32 PitchingForm_GetFile(void *);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 extern void PlateModel_NoteMotion(void *, s32, u16, s32, s32);
-extern void Model_SetExpression(void *, u8);
+extern void Model_SetExpression(void *, s32);
 /* Gives the pitcher the motion and the expression of the recording. */
 void Replay_RestorePitcherMotion(u16 *__restrict arg0, u8 *arg1, void *arg2)
 {
@@ -485,7 +486,7 @@ struct Vec4_533C34 {
 static inline f32 Unpack100_533C34(s16 v) { return v / 100.0f; }
 extern "C" void Anim_SetHeadTurn(void *, void *);
 extern "C" void Model_SetPosition(void *, void *);
-extern "C" void Model_SetExpression(void *, u8);
+extern "C" void Model_SetExpression(void *, s32);
 #pragma ppc_iro_level 0
 /* Puts the batter where the recording says, with his expression and his look. */
 extern "C" void Replay_RestoreBatterPlace(const s16 *in, u8 *obj) {
@@ -1221,7 +1222,6 @@ extern "C" f32 *Node3D_GetPosition(void *);
 extern "C" f32 *Node3D_GetRotation(void *);
 extern "C" f32 Anim_GetShare(void *);
 extern "C" void *Anim_GetPoseChange(void *);
-extern "C" f32 SwingReach_GetBackShare(void *);
 extern "C" s32 PlateMotion_IsOwnForm(u16);
 extern "C" s32 PlateMotion_IsFromExtraFile(u16);
 extern "C" void *PlateBatterModel_GetBat(void *);
@@ -1570,7 +1570,6 @@ void Replay_StoreRunnerMotion(s16 *arg0, u8 *arg1) {
 #pragma inline_depth(8)
 extern "C" s32 Motion_IsNeverMirrored(u16);
 extern "C" void Anim_SetMirrored(void *, int);
-extern "C" void Model_SetScale(void *, void *);
 /* Gives a runner the motion of the recording; the arrivals of a home run always begin at the plate and are never
    turned around. */
 extern "C" void Replay_RestoreRunnerMotion(const u16 *in, u8 *obj) {
@@ -1607,7 +1606,7 @@ extern "C" void Replay_RestoreRunnerMotion(const u16 *in, u8 *obj) {
 /* Notes in the recording that the bat has broken. */
 void Replay_StoreBrokenBat(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 
-void fn_1_537B38(void) {
+void fn_1_537B38(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
@@ -1812,7 +1811,7 @@ struct Vec4_538278 {
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetRotation(void *, void *);
 /* Dresses the next batter of the replay and puts him in his place. */
-extern "C" void Replay_RestoreOnDeckLook(u8 *data, u8 *obj) {
+extern "C" void Replay_RestoreOnDeckLook(u8 *data, u8 *obj, void *arg2) {
     const s16 *in = (const s16 *)(data + 0x54);
     Model_ApplyLook(obj, data);
     if (*(s32 *)(data + 4) == 0) {

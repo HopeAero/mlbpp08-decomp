@@ -13,6 +13,7 @@ void *Popup_Get(void);
 s32 Popup_Open(void *, s32, s32, s32, s32);
 void Popup_Close(void *);
 void Popup_DrawProgress(u8 *, s32);
+void Popup_WriteCodeNumber(void *, s32);
 
 #ifdef __cplusplus
 }

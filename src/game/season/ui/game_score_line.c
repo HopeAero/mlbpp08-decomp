@@ -14,6 +14,9 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "engine/2d/picture_group.h"
+#include "game/roster/packed_player.h"
+#include "game/ui/batter_grade_row.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -67,8 +70,8 @@ static inline void SetPlayerPos(PlayerPos5C *player, u8 pos) {
     }
     player->pos = pos;
 }
-extern void PackedPlayer_SetAptitude(void *, u8, u8); /* set the level at a position */
-extern void PackedPlayer_SetRoleAptitude(void *, u8, u8); /* set a pitcher role's level: 0..2 */
+ /* set the level at a position */
+ /* set a pitcher role's level: 0..2 */
 extern const s32 gMadeUpPositions[10][10]; /* [main position][position] */
 extern const s32 lbl_1_rodata_3DFF8[2];
 extern u8 lbl_1_data_15498C[12], lbl_1_data_154998[12], lbl_1_data_1549A4[12], lbl_1_data_154980[12], lbl_1_data_1549B0[12];
@@ -121,7 +124,6 @@ public:
 
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Layout_LoadPoint(void *, s32, s32);
 
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
@@ -210,7 +212,6 @@ static inline void Call5F59EC(VObj5F59EC *o) {
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 struct V5ED744 { virtual ~V5ED744(); };
@@ -752,9 +753,9 @@ extern "C" void GameScoreLine_Reset(u8 *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_153EB8[34] = {
     0, 0, (void *)GameScoreLine_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

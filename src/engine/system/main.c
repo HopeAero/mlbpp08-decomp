@@ -83,7 +83,7 @@ void AmbientLight_Draw(u8 *arg0) {
 }
 
 extern void *lbl_80168838[];
-extern void Node_SetColor(void *, f32 *);
+extern void Node_SetColor(void *, void *);
 extern const f32 lbl_8031C024, lbl_8031C028;
 void *DirectionalLight_Init(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
@@ -137,9 +137,9 @@ extern "C" void DirectionalLight_AddToDrawList(VObj8005E150 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Vec_Scale(f32 *, void *, f32);
-extern void Vec_Subtract(f32 *, void *, f32 *);
-extern void Mtx_MultVec4(f32 *, void *, f32 *);
+extern void Vec_Scale(void *, void *, f32);
+extern void Vec_Subtract(void *, void *, void *);
+extern void Mtx_MultVec4(f32 *, void *, void *);
 extern void Gfx_SetLight(void *, s32, f32 *, void *);
 #pragma optimization_level 3
 #pragma opt_optimizecontrolflow off
@@ -266,9 +266,7 @@ void *ListNode_Destroy(void *arg0, s32 arg1) {
 #pragma opt_propagation reset
 
 
-extern void Node_Update(void);
-extern void Node_DrawSelf(void);
-extern void Node_Draw(void);
+extern void Node_Update(void *);
 void *lbl_80168800[14] = {
     0, 0, (void *)LightSlots_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,

@@ -24,6 +24,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/model/model_set.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class VDel437404 {
 public:
@@ -35,7 +37,6 @@ public:
 void Screen_SetState(void *, s32);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
-extern void CharacterViews_LoadFiles(void *);
 extern void LifeProfileMenu_BuildParts(void *);
 extern void SeasonScreen_Init(void *);
 extern s32 Scene_GetPrevious(void *);
@@ -76,13 +77,12 @@ struct D890C_Holder { D6A40_Del *object; };
 
 extern void *LifeProfileMenu_Create(void *);
 extern void *lbl_1_data_136388[];
-extern void Slide_Create(void *);
+extern void *Slide_Create(void *);
 extern void LifeProfileSheetHolder_Init(int *, int);
 extern void LifeProfileFrameHolder_Init(int *, int);
 extern void *LifeProfileSheetHolder_Destroy(void *, int);
 extern void *LifeProfileFrameHolder_Destroy(void *, int);
-extern void Slide_Destroy(void *, s32);
-extern void Math_ClearVec4(void *);
+extern void *Slide_Destroy(void *, s32);
 extern void LifeCareerSheetMenu_Destroy(void*, int);
 extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
@@ -346,7 +346,6 @@ extern "C" void LifeProfileMenu_Update(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-void Math_CopyVec4_F118(void *, void *);
 /* Works out where the four buttons of the profile go. */
 void LifeProfileMenu_CalcPlaces(void *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
@@ -904,20 +903,20 @@ extern "C" void LifeGoalsMenu_OnLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

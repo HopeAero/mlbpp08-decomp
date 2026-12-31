@@ -21,6 +21,9 @@ void FrameBudget_Measure(void *);
 s32 FrameBudget_IsSpent(void *);
 s32 Season_IsFirstDayOf(u32 *, u32);
 s32 Season_IsLastDayOf(u32 *, u32);
+u8 *RosterWork_Destroy(void *, s32);
+void RosterWork_StartDay(void *);
+void RosterWork_ResetProgress(void *);
 
 #ifdef __cplusplus
 }

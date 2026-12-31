@@ -9,7 +9,7 @@
 #include "game/system/mode_checks_and_memory.h"
 
 extern void Layout_LoadPoint(f32 *, void *, void *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class V228A_A { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 class V228A_D { public: virtual void vf08(s32); };
@@ -151,13 +151,12 @@ extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 class Trophy3D { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" {
-extern void *SurfBuilder_Create(u32);
+extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetPaletteOffset(void *, u8);
 extern void Layout_LoadPoint(f32 *, void *, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Vec_Subtract(void *, void *, void *);
+extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 }
 s32 trophyArchives[4] = { 0x1017, 0x10B6, 0, 0 };
@@ -276,8 +275,7 @@ extern "C" void TrainingCard_TurnFaceDown(void *arg0) {
 #pragma cplusplus on
 extern "C" void SurfBuilder_Clear(void *);
 extern "C" void TrainingCard_ShowSuccess(u8 *arg0) {
-    extern void Vec_Subtract(f32 *, void *, void *);
-    extern void Picture_SetPaletteOffset(void *, u8);
+    extern void Vec_Subtract(void *, void *, void *);
     extern void SurfBuilder_Clear(void *);
     extern void SurfBuilder_AddGroup(int, int, int);
     extern void *SurfBuilder_Build(void *, s32);
@@ -472,9 +470,9 @@ s32 TrainingCard_IsSuccessShown(s32 arg0) {
 }
 #pragma dont_inline reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_5FAF0[16] = {
     0, 0, (void *)TrainingCard_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

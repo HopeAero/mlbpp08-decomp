@@ -11,6 +11,8 @@ extern "C" {
 void *SeasonPracticeGroupRow_Destroy(void *, s32);
 void SeasonPracticeGroupRow_SetGroupVisible(void *, s32);
 void *SeasonPracticingPanel_Destroy(void *, s32);
+void *SeasonPracticeGroupRow_Create(void *);
+void SeasonPracticeGroupRow_Build(void *);
 
 #ifdef __cplusplus
 }

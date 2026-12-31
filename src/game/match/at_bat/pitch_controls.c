@@ -7,11 +7,16 @@
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/remote_shake.h"
 #include "game/model/plate_group.h"
+#include "game/anim/pitcher_anim.h"
+#include "game/arrange/strength_chart.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/profile/profile_match.h"
+#include "game/success/success_ability_learn.h"
+#include "game/ui/points_screen.h"
 
 extern u8 *gAtBat;
 extern const f32 lbl_1_rodata_211C8[];
 extern const u32 lbl_1_rodata_212D0[];
-extern f32 Anim_GetControllerFrame(void *);
 extern u8 *gGameState;
 extern u8 *gMatch;
 
@@ -64,10 +69,8 @@ void Pitch_SelectSlot(u32 buttons);
 static const u32 masks260868[4] = { 0, 0x100, 0x200, 0x400 };
 #pragma use_lmw_stmw on
 /* Reads whether the pitcher is told to throw to a base with a runner, and to which one. */
-void Pitch_ReadPickoffOrder(void) {
+void Pitch_ReadPickoffOrder(void *arg0) {
     void AtBat_NotifyPitcher(s32);
-    s32 Player_HasPickoffTrait(void *);
-    u8 Rand_GetUpTo(s32);
     u32 pad;
     s32 k;
 
@@ -358,7 +361,6 @@ void Pitch_ChargeRelease(void) {
 }
 #pragma fp_contract off
 void Pitch_ReadReleaseTiming(void) {
-    s32 Math_GetAbsoluteFloat();
     const f32 *c = lbl_1_rodata_211C8;
     void *obj = AtBatScene_GetPlateGroup(AtBatScene_Get());
     f32 t = PitcherAnim_GetReleaseFrame(obj);
@@ -385,7 +387,6 @@ void Pitch_ReadReleaseTiming(void) {
 #pragma fp_contract reset
 #pragma fp_contract off
 void Pitch_UpdateLateRelease(void) {
-    s32 Math_GetAbsoluteFloat();
     const f32 *c = lbl_1_rodata_211C8;
     void *obj = AtBatScene_GetPlateGroup(AtBatScene_Get());
     f32 t = PitcherAnim_GetReleaseFrame(obj);
@@ -448,12 +449,10 @@ typedef struct V261794 { f32 v[4]; } __attribute__((aligned(16))) V261794;
 extern void Vec_AddSelf(void *, void *);
 void Pitch_UpdateWindupControls(void) {
     void Pitch_MoveTarget(void);
-    s32 Vec_GetLength();
+    f32 Vec_GetLength(void *);
     s32 Vec_ScaleSelf();
-    s32 Math_CopyPoint();
     s32 PadManager_GetRemote();
     s32 Sound_PlayForPitcher();
-    s32 PitcherAnim_GetMotion();
     const f32 *c = lbl_1_rodata_211C8;
     s32 s = ((s32 (*)(void *))PitcherAnim_GetMotion)(PlateGroup_GetPitcherAnim(AtBatScene_GetPlateGroup(AtBatScene_Get())));
     s32 idx = (gMatch[2] ^ gMatch[3]) ^ 1;

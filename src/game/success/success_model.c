@@ -24,6 +24,8 @@
 #include "game/success/success_model.h"
 #include "game/success/success_status_panel.h"
 #include "game/success/success_versus.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
 extern void SuccessModel_ReadLooks(u8 *);
 extern void SuccessModel_RunLoading(void *);
 extern void SuccessModel_Build(u8 *);
@@ -75,7 +77,7 @@ struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void SuccessWindow_Destroy(void *, int);
+extern void *SuccessWindow_Destroy(void *, s32);
 extern s32 gSuccessPhase;
 extern void __construct_array(void *, void *, void *, s32, s32);
 
@@ -326,9 +328,9 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma cplusplus on
 
-extern "C" void Player_SetFace(u8 *, s32);
+extern "C" void Player_SetFace(void *, s32);
 extern "C" void Player_SetBatType(u8 *, s32);
-extern "C" void Player_SetRecordTeam(u8 *, s32);
+extern "C" void Player_SetRecordTeam(void *, u8);
 
 #pragma cplusplus reset
 
@@ -379,7 +381,6 @@ extern "C" void Player_SetRecordTeam(u8 *, s32);
 #pragma cplusplus reset
 
 extern int FileList_IsLoaded(void*);
-extern void fn_800224D4(void*, int);
 
 #pragma cplusplus on
 
@@ -596,9 +597,9 @@ struct Blink1CE170 {
 
 extern void *lbl_1_data_48CAC[];
 extern s32 DirectionalLight_Destroy(s32, int);
-extern void ModelSet_Create(void *);
-extern void MenuBatterAnim_Create(void *);
-extern void MenuPitcherAnim_Create(void *);
+extern void *ModelSet_Create(void *);
+extern void *MenuBatterAnim_Create(void *);
+extern void *MenuPitcherAnim_Create(void *);
 
 #pragma push
 #pragma opt_propagation off
@@ -645,8 +646,8 @@ void *SuccessModel_Create(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 #pragma pop
 extern void *MenuPitcherAnim_Destroy(void *, int);
 extern void *MenuBatterAnim_Destroy(void *, int);
-extern void *MenuBatterModel_Destroy(u8 *, int);
-extern void ModelSet_Destroy(void *, s32);
+extern void *MenuBatterModel_Destroy(void *, s32);
+extern void *ModelSet_Destroy(void *, s32);
 extern s32 DirectionalLight_Destroy(s32, int);
 extern s32 AmbientLight_Destroy(s32, int);
 extern s32 Camera_Destroy(s32, int);
@@ -708,12 +709,12 @@ extern "C" void SuccessModel_Update(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *ModelFiles_Get();
+extern void *ModelFiles_Get(void);
 extern void *ModelFiles_HasMemory(void *);
-extern void ModelFiles_ReleaseMemory(void *);
+extern void ModelFiles_ReleaseMemory(u8 *);
 extern void ModelFiles_ReleaseList(void *, s32);
 extern void *MotionFiles_HasMemory(void *);
-extern void MotionFiles_ReleaseMemory(void *);
+extern void MotionFiles_ReleaseMemory(u8 *);
 extern void *MotionFiles_Get(void);
 /* Lets go of the files of the model. */
 void SuccessModel_Release(void) {
@@ -726,8 +727,8 @@ void SuccessModel_Release(void) {
     }
 }
 
-extern void ModelFiles_CreateMemory();
-extern void MotionFiles_CreateMemory();
+extern s32 ModelFiles_CreateMemory(void *, s32, s32);
+extern s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
 /* Takes the looks of the player and corrects the ones out of range. */
 void SuccessModel_ReadLooks(u8 *arg0) {
     s32 i;
@@ -892,13 +893,13 @@ void SuccessModel_EndLoading(Fn1D2270S *p) {
 #pragma dont_inline off
 #pragma cplusplus on
 extern "C" void Camera_SetMode(void *, s32);
-extern "C" void Camera_SetEye(void *, f32 *);
+extern "C" void Camera_SetEye(void *, void *);
 extern "C" void Camera_SetTarget(void *, f32 *);
 extern "C" void Camera_SetUp(void *, f32 *);
 extern "C" void Camera_SetFov(void *, f32);
-extern "C" void Node_SetColor(void *, f32 *);
+extern "C" void Node_SetColor(void *, void *);
 extern "C" void Vec_NormalizeSelf(void *);
-extern "C" void ModelSet_Init(void *, void *, s32);
+extern "C" s32 ModelSet_Init(void *, void *, void *);
 extern "C" void Model_SetLoadsOwnFiles(void *, s32);
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetFieldRole(void *, s32);
@@ -1372,7 +1373,6 @@ void *BlinkPicture_Destroy(void *arg0, s32 arg1) {
 }
 
 void fn_1_1D3754(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     fn_1_B84E0(arg1);
     UpdateTask_OnMessage(arg0, arg1);
 }
@@ -1389,7 +1389,7 @@ extern "C" void BlinkPicture_Release(fn_1_1D379C_cls2 *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Picture_LoadKeepTextures(...);
+extern "C" void Picture_LoadKeepTextures(void *, s32, s32);
 /* Changes from one picture to the other every so many frames. */
 extern "C" void BlinkPicture_Update(void *arg0) {
     class V {
@@ -1514,7 +1514,6 @@ void *SuccessEndMenu_Destroy(void *arg0, int arg1) {
 
 /* Forgets a screen it opened when that one closes. */
 void SuccessEndMenu_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
@@ -1643,7 +1642,6 @@ int SuccessEndMenu_WaitExit(void* arg0) {
 
 /* Closes the last menu and goes on to the next phase. */
 s32 SuccessEndMenu_Close(void *arg0) {
-    extern void fn_800224D4(void *, int);
     extern s32 gSuccessPhase;
     fn_800224D4(arg0, 1);
     gSuccessPhase = 0xD;
@@ -1986,12 +1984,12 @@ void SuccessEndMenu_ChangeBirthday(s8 *arg0, s8 arg1) {
 }
 
 #pragma ppc_iro_level 0
-extern void SuccessWindow_BlinkCursor(void);
-extern void SuccessWindow_CreateCursor(void);
-extern void SuccessWindow_DestroyCursor(void);
-extern void SuccessWindow_SetState(void);
-extern void SuccessWindow_StartSlide(void);
-extern void SuccessWindow_UpdateSlides(void);
+extern void SuccessWindow_BlinkCursor(void *);
+extern void SuccessWindow_CreateCursor(void *, void *, u8);
+extern void SuccessWindow_DestroyCursor(u8 *);
+extern void SuccessWindow_SetState(void *, u8);
+extern void SuccessWindow_StartSlide(u8 *, s32, s16, s16, s16);
+extern s32 SuccessWindow_UpdateSlides(void *);
 void *lbl_1_data_48CAC[7] = {
     0, 0, (void *)SuccessModel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SuccessModel_Update,
     (void *)SuccessModel_Release
@@ -2072,7 +2070,7 @@ void SuccessEndMenu_ChangeMajorYears(void *arg0, s32 dir) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" s32 Player_SetId(...);
+extern "C" void Player_SetId(void *, void *);
 extern u8 lbl_1_bss_E854[];
 /* Opens the marked option, or ends and writes the profile in the player. */
 extern "C" s32 SuccessEndMenu_Select(void *arg0) {
@@ -2149,7 +2147,7 @@ void SuccessEndMenu_RunOption(void *arg0) {
     s32 SuccessEndMenu_ChooseItemKind(u8 *arg0);
     s32 SuccessEndMenu_RunLooks(u8 *p);
     s32 SuccessShop_Open();
-    s32 SuccessBoostMenu_Open();
+    void *SuccessBoostMenu_Open(void *, void *);
     typedef struct { u8 a[0x40]; s8 x40; u8 b[0x1B]; void *x5C; u8 c[0xA8]; s8 x108, x109; s32 x10C, x110, x114, x118, x11C; u8 d[0x34]; s8 x154, x155, x156, x157, x158; } S;
     s32 busy = 1;
     S *p = (S *)arg0;

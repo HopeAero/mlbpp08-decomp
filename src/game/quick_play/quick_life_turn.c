@@ -20,6 +20,8 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -87,8 +89,6 @@ class VCls501FE8 { public: virtual void vf08(s32); };
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -420,7 +420,6 @@ void Picture_SetData(void *, s32);
 
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 #pragma inline_depth (8)
@@ -590,8 +589,6 @@ static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_359
 #pragma cplusplus on
 extern "C" void *QuickLifeTurn_New(void *obj);
 extern "C" void QuickLifeTurn_Refresh(void *);
-extern "C" void Math_ClearVec4(void *pos);
-extern "C" void Layout_LoadPoint(void *pos, s32 id, s32 flags);
 
 #pragma cplusplus reset
 
@@ -1211,9 +1208,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void Math_ClearVec4(void *);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void QuickLifeTurn_Build(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
@@ -1271,9 +1266,9 @@ void MiniMan_GetCapPalette(int arg0) {
     FileData_GetAddress(MiniMan_GetUniformFile(arg0), gMiniManCapPalettes[arg0 - 1]);
 }
 typedef struct { u8 pad[0x894]; u8 *p894; } O513904;
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_1440B0[16] = {
     0, 0, (void *)QuickLifeTurn_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
@@ -1342,7 +1337,7 @@ typedef struct {
 extern void *lbl_1_bss_12068;
 void PitcherPanel_SetData(void *, s32, void *, u8, u16, u8, u8, u8);
 void *MatchLoad_Get(void);
-s32 MatchLoad_IsOnField(void *);
+void *MatchLoad_IsOnField(s32 *);
 u16 Match_GetPlayerEra(void *, s32);
 #pragma use_lmw_stmw on
 /* shows the player at bat in the panel, with the marks of his nine positions */

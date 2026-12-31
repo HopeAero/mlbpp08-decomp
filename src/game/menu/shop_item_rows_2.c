@@ -46,8 +46,8 @@ public:
 #pragma cplusplus reset
 void ShopSubitemRow_DrawMark(void *, s32, s32);
 void ShopItemRow_DrawMark(void *, s32, s32);
-extern void NumberText_SetValue(void *, u32, u32, s32);
-void Pane_Draw(void);
+extern void NumberText_SetValue(void *, s32, s32, s32);
+void Pane_Draw(void *);
 
 void Screen_AttachNode(void *, s32);
 
@@ -136,8 +136,8 @@ extern "C" void ShopSubitemRow_Build(void *arg0);
 extern "C" void ShopSubitemRow_SetItem(u8 *self, s32 arg1);
 extern "C" void ShopSubitemRow_Refresh(void *arg0);
 extern "C" s32 ShopSubitemRow_GetItem(void *arg0);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus reset
 

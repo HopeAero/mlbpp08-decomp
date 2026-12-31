@@ -1,7 +1,17 @@
 /* Functions from 0x007114D8 to 0x00713520 of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
-#include "game/ui/text_picture.h"
+#include "game/ui/big_text.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 Team_GetMlbLeague(s32);
+void *fn_1_71327C(void *, s32);
+s32 fn_1_7132E8(s32);
+#ifdef __cplusplus
+}
+#endif
 
 extern s32 Match_GetGameMode_6D3988(void);
 extern s32 Team_GetLeague(s32);
@@ -352,8 +362,6 @@ extern s32 TextPicture_DrawTextIn16Tones(struct TextImage711110 *, s32, s32, s32
 /* the sheet cell the letter reader fills: 26 x 32, two pixels in a byte */
 extern u32 lbl_1_bss_25788[];
 extern u32 __cvt_fp2unsigned(f32); /* f32 to u32, from the compiler library */
-extern s32 Glyph_Find(s32, s32);
-extern void Glyph_Unpack(s32, void *, s32, s32);
 static inline s32 textLength711110(u16 *text) {
     s32 n = 0;
     if (text != 0) {
@@ -1031,7 +1039,7 @@ s32 Team_GetMlbLeague(s32 arg0) {
 
 void * lbl_1_data_1675A8[4] = { 0, 0, (void *)fn_1_71311C, (void *)fn_1_713184 };
 /* Tells the city of a club, as the number the Original Team screen uses. */
-s32 Team_GetCity(u32 arg0) {
+u8 Team_GetCity(u8 arg0) {
     switch (arg0) {
     case 3:
     case 17: return 0x10;

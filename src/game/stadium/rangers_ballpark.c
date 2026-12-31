@@ -22,7 +22,6 @@ extern u32 lbl_1_data_167368[3];
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Stadium_IsHomeTeamBatting(void *);
 extern s32 Memory_New(s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
@@ -37,13 +36,8 @@ typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; 
 extern Unk13648 *gField;
 extern u32 lbl_1_data_167374[3];
 typedef struct { u32 x, y, z; } Vec3u_6F61B0;
-extern void PlayCamera_UsePlace(void *, s32);
 extern f32 PlayCamera_GetDistance(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -57,8 +51,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -100,7 +92,7 @@ extern void FileList_AddFile(void *, s32);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -479,9 +471,6 @@ void *fn_1_710030(void *arg0, s32 arg1) {
     return (void *)RangersBallpark_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
 }
 
-extern void Stadium_RunStep(void);
-extern void Stadium_SetTimeOfDay(void);
-extern void Stadium_WaitFiles(void);
 const u8 lbl_1_rodata_45E78[8] = { 0, 3, 0, 0, 0, 0, 0, 0 };
 u32 lbl_1_data_167368[3] = { 0, 36, 0 };
 u32 lbl_1_data_167374[3] = { 0, 44, 0 };

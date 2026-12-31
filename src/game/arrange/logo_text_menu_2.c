@@ -22,6 +22,9 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -81,8 +84,8 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 
 #pragma dont_inline reset
 
@@ -99,7 +102,6 @@ void ListCursor_MoveDown(void *);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
 void *Screen_CreatePanel(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
@@ -136,8 +138,8 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_MoveUp(void *);
-extern "C" void ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 }
 #pragma opt_optimizecontrolflow reset
 
@@ -147,14 +149,11 @@ extern "C" void ListCursor_MoveDown(void *);
 
 #pragma cplusplus reset
 
-void LogoLetters_ShowRecord(void *, void *);
-void LogoLetters_SetLetters(u8 *, u8 *);
 
 #pragma cplusplus on
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
 u8 *Arrange_GetEditedSlot(void);
 #define OB(o) (*(C431E4 **)(p + (o)))
@@ -297,8 +296,8 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 void Screen_Update(void *);
 #pragma cplusplus on
 class Obj43E68 {
@@ -384,23 +383,21 @@ void LogoColorMenu_BuildPanels(u8 *arg0);
 void ColorNumberLabel_SetNumber(void *, s32);
 typedef __attribute__((aligned(16))) struct { f32 x, y, z, w; } V44098;
 typedef struct Obj44098 { u8 pad[0x29d0]; u8 spr[12][0x100]; void *arr[12]; } Obj44098;
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 int ColorNumberLabel_Create();
 #pragma cplusplus on
 class O44098 { public: virtual void m0(); virtual void m1(); virtual void m2(s32); };
 #pragma dont_inline on
 #pragma fp_contract off
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
 const s32 lbl_1_rodata_2D60[8] = { 31, 1671, 3037, 2363, 537, 538, 2379, 0 };
 
 /* Creates the logo, the mark and the twelve colours, six per line, with the cursor on the present one. */
@@ -531,7 +528,6 @@ s32 LogoColorMenu_GetColor(void *arg0) {
 }
 
 void *HelpBox_New(s32, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void HelpBox_SetText(void *, void *);
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(s32, s32);

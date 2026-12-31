@@ -25,6 +25,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/ui/batter_grade_row.h"
 /* kinds of the two marks and ids of the points of the page */
 const s32 cursorKinds6C10D4[2] = {2, 3};
 s32 frameIds6C10D4[2] = {0x400000D4, 0x400000D8};
@@ -36,7 +38,6 @@ s32 nextRow6C10D4 = 0x400000E8;
 s32 markPos6C10D4[2] = {0x400000F0, 0x400000F4};
 s32 logoPos6C10D4 = 0x400000EC;
 extern void Pane_SetPos(void *, void *);
-extern void Math_CopyVec4_F118(void *, f32 *);
 #pragma cplusplus on
 extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     f32 *v = (f32 *)arg;
@@ -82,9 +83,9 @@ static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
 extern void Pane_SetPosXY(void *, f32, f32);
-extern void Math_SetPoint(f32 *, f32, f32);
+extern void Math_SetPoint(void *, f32, f32);
 extern void Pane_SetRoot(void *, int);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -356,7 +357,6 @@ typedef struct V6BC874 { f32 v[4]; } __attribute__((aligned(16))) V6BC874;
 
 #pragma global_optimizer reset
 #pragma fp_contract reset
-extern void Math_ClearVec4(void *);
 
 #pragma opt_common_subs off
 
@@ -510,8 +510,7 @@ void *SeasonRegisterPanel_Destroy(void *arg0, s32 arg1) {
 #pragma fp_contract off
 #pragma opt_common_subs off
 extern "C" {
-void fn_1_6BFD10(void *);
-void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 void SeasonTeamCell_PlaceAt(void *, void *);
 void Vec_Add(void *, void *, void *);
 void TeamLogo_SetKind(void *, s32);
@@ -519,7 +518,6 @@ void CursorFrame_SetSizeKind(void *, s32);
 void Pane_SetClipping(void *, s32);
 s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
-void Math_ClearRect(void *);
 void Pane_SetRect(void *, void *);
 void Slide_SetForgetsAtEnd(void *, s32);
 void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
@@ -645,7 +643,7 @@ void SeasonRegisterPanel_MoveCard(void *arg0, f32 a, f32 b) {
 
 void SeasonRegisterPanel_CountPosition(void *, u8, int);
 void CursorFrame_SetStill(void *);
-void SeasonRegisterPanel_MoveClipRect(void *arg0) {
+void SeasonRegisterPanel_MoveClipRect(void *arg0, f32 arg1, f32 arg2) {
     Pane_MoveRect(*(void **)((u8 *)arg0 + 0x2CCC));
 }
 
@@ -653,7 +651,7 @@ void SeasonRegisterPanel_MoveClipRect(void *arg0) {
 struct V6C16FC { virtual void vf08(); virtual void vf0C(); virtual void vf10(void *); };
 struct Obj6C16FC { char pad[0x2D68]; V6C16FC *m2D68; };
 #pragma cplusplus reset
-void SeasonRegisterPanel_AddPlayer(void *arg0, void *arg1) {
+void SeasonRegisterPanel_AddPlayer(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     ((void (*)(void *))SeasonRegisterRoster_AddShown)((u8 *)arg0 + 0x2938);
     SeasonRegisterPanel_CountPosition(arg0, Player_GetMainPosition(arg1), 1);
 }
@@ -692,7 +690,7 @@ s32 SeasonRegisterEntry_IsMarked(u8 *arg0) {
     return arg0[0xEC];
 }
 
-s32 SeasonRegisterPanel_GetSelected(u8 *arg0) {
+u32 SeasonRegisterPanel_GetSelected(u8 *arg0) {
     SeasonRegisterPanel_FindSelected(arg0);
     return *(s32 *)(arg0 + 0x2C48);
 }
@@ -753,11 +751,11 @@ void SeasonRegisterPanel_CountPosition(void *arg0, u8 arg1, int arg2) {
 }
 
 extern void TeamLogo_SetTeam(void *);
-u16 SeasonRegisterPanel_GetPitcherCount(u8 *arg0) {
+s32 SeasonRegisterPanel_GetPitcherCount(u8 *arg0) {
     return *(u16 *)(arg0 + 0x2D40);
 }
 
-u16 SeasonRegisterPanel_GetFielderCount(u8 *arg0) {
+s32 SeasonRegisterPanel_GetFielderCount(u8 *arg0) {
     return *(u16 *)(arg0 + 0x2D42);
 }
 
@@ -882,7 +880,7 @@ void fn_1_6C2030(u8 *arg0, u8 arg1) {
     }
 }
 
-u16 SeasonRegisterPanel_GetRoomLeft(u8 *arg0) {
+s32 SeasonRegisterPanel_GetRoomLeft(u8 *arg0) {
     return *(u16 *)(arg0 + 0x2D58);
 }
 
@@ -979,7 +977,7 @@ int fn_1_6C2418(void *arg0, void *arg1) {
     return *(s32 *)arg0 == *(s32 *)arg1;
 }
 
-void fn_1_6C2430(void) {
+void fn_1_6C2430(void *arg0) {
 }
 #pragma cplusplus on
 class V6C2434 { public:
@@ -992,9 +990,9 @@ struct S6C2434 { u8 p0[0x2c5c]; u8 sub[0x2cd4 - 0x2c5c]; void *o2cd4; V6C2434 *o
 extern "C" {
 extern "C" int SlideGroup_IsOver(void *); void SlideGroup_Update(void *); void SeasonRegisterPanel_SetCardVisible(u8 *, s32); void Pane_SetPosXY(void *, f32, f32);
  void SeasonRegisterPanel_FinishPlacing(u8 *); void SeasonRegisterPanel_HideCard(u8 *); int CursorFrame_IsBlinking(void *);
- int Input_IsLeftPressed(int); void ListCursor_MoveLeft(void *); s32 ListCursor_GetPageMove(u8 *); void SeasonRegisterPanel_StartPreviousPage(u8 *);
-extern "C" int Input_IsRightPressed(int); void ListCursor_MoveRight(void *); void SeasonRegisterPanel_StartNextPage(u8 *); int Input_IsDownPressed(int); void ListCursor_MoveDown(void *);
-extern "C" int Input_IsUpPressed(int); void ListCursor_MoveUp(void *); void SeasonRegisterPanel_PlaceCursor(void *); void SeasonRegisterPanel_RefreshCard(u8 *);
+ int Input_IsLeftPressed(int); s32 ListCursor_MoveLeft(void *); s32 ListCursor_GetPageMove(u8 *); void SeasonRegisterPanel_StartPreviousPage(u8 *);
+extern "C" int Input_IsRightPressed(int); s32 ListCursor_MoveRight(void *); void SeasonRegisterPanel_StartNextPage(u8 *); int Input_IsDownPressed(int); s32 ListCursor_MoveDown(void *);
+extern "C" int Input_IsUpPressed(int); s32 ListCursor_MoveUp(void *); void SeasonRegisterPanel_PlaceCursor(void *); void SeasonRegisterPanel_RefreshCard(u8 *);
 }
 extern "C" void SeasonRegisterPanel_UpdateInput(void * self_) {
     S6C2434 * self = (S6C2434 *)self_;
@@ -1169,27 +1167,27 @@ void SeasonRegisterPanel_Update(void *arg0) {
 }
 #pragma cplusplus reset
 extern void Screen_AreFilesReady(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_230268(void);
-extern void fn_1_230DD0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern s32 Screen_GoBack(void *);
+extern void Screen_GoToNextScene(void *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_StartSlideIn(u8 *);
+extern void Screen_StartSlideOut(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateEnter(void *);
+extern void Screen_UpdateHide(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void fn_1_230268(void *);
+extern void fn_1_230DD0(void *);
 extern void fn_1_6C2B94(void);
 void *lbl_1_data_161F00[94] = {
     0, 0, (void *)SeasonRegisterPanel_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

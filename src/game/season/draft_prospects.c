@@ -39,7 +39,7 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
 typedef struct { s32 a; s32 b; } Unk5E30Entry;
-extern s32 Season_GetCalendar(void);
+extern void *Season_GetCalendar(void);
 #pragma cplusplus on
 struct Obj5DAE4C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -121,8 +121,8 @@ typedef struct Unk3DD330 {
     s32 unk8;
 } Unk3DD330;
 
-extern s32 Season_CountTeams(void);
-extern void TeamIdList_Add(void *, s32 *);
+extern s32 Season_CountTeams();
+extern void TeamIdList_Add(void *, void *);
 extern void Task_Start(void *, s32, s32);
 extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
@@ -134,7 +134,7 @@ public:
 };
 #pragma cplusplus reset
 void UpdateTask_End_4B1C(void *);
-extern void *TeamIdListIter_Next(void *);
+extern void TeamIdListIter_Next(void *);
 extern int TeamIdListIter_AreDifferent(void *, void *);
 #pragma dont_inline on
 
@@ -266,7 +266,7 @@ extern s32 Roster_GetTeamSize(s32, s32);
 
 #pragma dont_inline reset
 #pragma dont_inline on
-extern u32 fn_1_873A4(void *);
+extern s32 fn_1_873A4(void *);
 
 #pragma dont_inline reset
 
@@ -731,7 +731,7 @@ public:
 };
 typedef void (Cls5E00F0::*Fn5E00F0)();
 extern "C" {
-s32 Season_GetCalendar(void);
+void *Season_GetCalendar(void);
 }
 
 #pragma cplusplus reset
@@ -1352,7 +1352,7 @@ void LevelTask_StepSum(u8 *arg0) {
     }
 }
 #pragma scheduling off
-u8 LevelTask_IsBusy(u8 *arg0) {
+s32 LevelTask_IsBusy(u8 *arg0) {
     return arg0[0xF4];
 }
 
@@ -1508,7 +1508,7 @@ void fn_1_5E2AC4(void) {
 
 s32 fn_1_5E2AC8(void) { return 0; }
 
-void InsertPanel_SetStepDone(u8 *arg0, u8 arg1) {
+void InsertPanel_SetStepDone(u8 *arg0, s32 arg1) {
     *(u8 *)(arg0 + 0x16C) = arg1;
 }
 
@@ -1520,7 +1520,7 @@ s32 InsertPanel_GetPlace(char *arg0) {
     return *(s32 *)(arg0 + 0x168);
 }
 
-void InsertPanel_SetNeedsAccept(u8 *arg0, u8 arg1) {
+void InsertPanel_SetNeedsAccept(u8 *arg0, s32 arg1) {
     *(u8 *)(arg0 + 0x16D) = arg1;
 }
 

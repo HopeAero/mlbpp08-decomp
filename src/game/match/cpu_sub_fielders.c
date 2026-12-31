@@ -7,6 +7,7 @@
 #include "game/match/lineup_rating.h"
 #include "game/roster/player_card.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/file/file_data.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -87,7 +88,6 @@ typedef struct LabelSprite {
 extern const s32 lbl_1_rodata_1FF50[12];
 /* Loads one of the 12 palettes the label sprites share. */
 static inline void loadLabelPalette(s32 index) {
-    extern void *FileData_LoadPalette(s32, s32);
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
@@ -161,7 +161,6 @@ typedef struct Unk236EEntry {
 /* Tests of the substitution rules, and the helpers that read the two teams' lists. */
 typedef int (*ReliefCondition)(void);
 typedef s32 (*SubstituteCondition)(void);
-void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];

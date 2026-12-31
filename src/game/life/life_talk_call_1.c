@@ -14,6 +14,8 @@
 #include "game/life/life_team_role.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/draft_picks_panel.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_people.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -46,27 +48,22 @@ public:
 extern void fn_1_5E7784(void *);
 extern u8 *MessageQueue_GetDetails(void *);
 extern u16 *LifeText_FormatDollars(u32);
-extern void LifeContact_AddPerson(s32, s32, s32, s32);
 extern void *fn_1_483C3C(void *, u16);
-extern void LifeContact_AddPlayer(u16, s32);
 extern void LifeItemEntry_Create(void *);
-extern void LifeItemEntry_Copy(void *, void *);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
 void LifeTalkFriendCall_SetNumber(void *, s32);
 void Life_AddEnergy(s32);
-int LifeContact_GetKind(int *);
+s32 LifeContact_GetKind(void *);
 BOOL LifeContact_HasTaught(void *);
 u16 *LifeText_GetName(s32, s32);
-void Life_AddFatigue(s32);
+void Life_AddFatigue(s8);
 void Life_StartDating(s32);
 void Life_AddMoney(s32);
 u16 Life_GetSponsorGearCount(void);
-u32 Life_GetMoney(void);
+s32 Life_GetMoney(void);
 void Life_AddSponsorGearCount(s32);
 void *PlayerTable_GetById(u16);
 u32 PackedPlayer_GetProYears(void);
-s32 LifeGrowth_LearnFromPlayer(void *, u8);
-s32 LifeGrowth_LearnPitchesFromPlayer(void *, u8);
 void Life_SetDebutPlanned(s32);
 s32 Life_GetDebutDay(void);
 u32 Season_GetMonthAt(void *, u16);
@@ -76,8 +73,8 @@ u8 Life_GetFatigue(void);
 void Life_SetWantedOrder(s32);
 s32 Life_GetGrowthType(void);
 u8 LifeGrowth_GetPhase(u8, s32);
-s32 fn_1_4A3EB0(void);
-void fn_1_4A3E98(s32);
+u32 fn_1_4A3EB0(void);
+void fn_1_4A3E98(u32);
 s32 Life_GetSkillLevel(s32);
 
 /* u16 strings every screen TU of this class carries at the head of its .rodata */
@@ -102,7 +99,7 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 
 extern void *lbl_1_data_13A7A0[];
-extern Unk8003E330* TalkCall_Create(void*);
+extern void *TalkCall_Create(void *);
 #pragma dont_inline on
 Unk8003E330* LifeTalkFriendCall_Create(Unk8003E330* arg0) {
     void* table;

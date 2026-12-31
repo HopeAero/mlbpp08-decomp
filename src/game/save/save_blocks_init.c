@@ -20,8 +20,6 @@ extern "C" void fn_1_6528C(void) {
 __declspec(section ".ctors") static void (*const fn_1_6528C_ctor)(void) = fn_1_6528C;
 #pragma cplusplus reset
 
-extern void FileSaveLayout_GetSpaceNeeded(void);
-extern void MainSaveLayout_BuildPath(void);
 char lbl_1_data_6ED8[5] = "%s%s";
 void *lbl_1_data_6EE0[14] = {
     0, 0, (void *)MainSaveLayout_Destroy, (void *)MainSaveLayout_GetSection, (void *)MainSaveLayout_GetKind, (void *)MainSaveLayout_GetSectionCount, (void *)MainSaveLayout_GetFileCount,

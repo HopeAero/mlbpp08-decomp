@@ -12,6 +12,8 @@
 #include "game/season/message_queue.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/text_window.h"
+#include "game/season/player_generator.h"
+#include "game/ui/talk_log.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -69,8 +71,6 @@ class Cls5E53C8 { public:
 };
 #pragma cplusplus reset
 extern s32 Script_GetArg(void *, s32);
-extern void TextWindow_SetWaiting(void *, int);
-extern void TextWindow_SetSpeed(void *, int);
 extern void TextWindow_SetWaitMarkEnabled(void *, int);
 extern void Script_SkipCommand(void *);
 extern void Script_SetWaiting(void *, int);
@@ -158,14 +158,11 @@ typedef struct ScriptCommand {
     s32 id;
 } ScriptCommand;
 extern ScriptCommand gScriptCommands[];
-extern void Script_ReadCommand(void *);
+extern s32 Script_ReadCommand(void *);
 void Script_SkipCommand(void *arg0);
 extern void Script_Update(void);
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 extern void fn_1_5E69E0(void *);
-#pragma cplusplus on
-extern "C" void Season_SetToday(s32);
-#pragma cplusplus reset
 #pragma cplusplus on
 class Cls5E4670 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
@@ -235,17 +232,14 @@ class Cls5E4CC0 { public:
 };
 extern "C" s32 SpeechFiles_AreLoaded(void *);
 extern "C" void SpeechFiles_Request(void *, s32);
-extern "C" void SpeechFiles_FreeOldest(void *);
 extern "C" void Script_Destroy(void *, s32);
-extern "C" void CardEntryList_Destroy(void *, s32);
+extern "C" void *CardEntryList_Destroy(void *, s32);
 class Cls5E4A04 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
     virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual int vf38();
 };
 #pragma cplusplus reset
-
-typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 
 #pragma cplusplus on
 class Obj5D3D7C;
@@ -634,7 +628,6 @@ public:
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 #pragma dont_inline on
 
@@ -668,7 +661,6 @@ public:
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -753,7 +745,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -968,16 +959,16 @@ typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 
 #pragma dont_inline reset
 
-void ScriptCmd_GetRun(fn_1_1B812C_vec *arg0, fn_1_1B812C_vec *arg1);
+void ScriptCmd_GetRun(void *, void *);
 
-void ScriptCmd_GetCheck(fn_1_1B812C_vec *arg0, void *arg1);
+void ScriptCmd_GetCheck(void *, void *);
 
  int ScriptCmd_GetArgCount(void *p);
 
-void ScriptCompare_GetTest(fn_1_1B812C_vec *arg0, fn_1_1B812C_vec *arg1);
+void ScriptCompare_GetTest(void *, void *);
 
 extern void *Script_Create(void *);
-extern void CardEntryList_Create(void *);
+extern void *CardEntryList_Create(void *);
 extern void *lbl_1_data_1527F0[];
 extern void *lbl_1_data_152790[];
 void *SpeechWindow_Create(void *arg0) {
@@ -1061,8 +1052,8 @@ void Script_SkipCommand(void *arg0) {
     Script_Advance(arg0, ScriptCmd_GetArgCount(&gScriptCommands[Script_GetCommand(arg0)]) + 1);
 }
 
-extern void Script_ReadCommand(void *);
-extern "C" void ScriptCmd_GetRun(fn_1_1B812C_vec *, fn_1_1B812C_vec *);
+extern s32 Script_ReadCommand(void *);
+extern "C" void ScriptCmd_GetRun(void *, void *);
 extern "C" void fn_1_5E44A8(u8 *arg0) {
     (*(Cls5E53C8 **)(arg0 + 0x64))->vf144();
 }
@@ -1171,14 +1162,12 @@ extern "C" s32 ScriptCmd_IsPlaceLoaded(u8 *arg0) {
     return 1;
 }
 
-extern "C" s32 CardEntryList_Clear(...);
+extern "C" void CardEntryList_Clear(void *);
 #pragma cplusplus reset
 #pragma dont_inline on
 s32 ScriptCmd_UpdateChoice(u8 *self) {
-    s32 ListCursor_MoveDown();
-    s32 ListCursor_MoveUp();
-    s32 TalkLog_IsVisible();
-    s32 Input_IsRepeating();
+    s32 ListCursor_MoveDown(void *);
+    s32 ListCursor_MoveUp(void *);
     s32 TextWindow_ShowChoiceBar();
     void ScriptChoiceList_GetJump(void *arg0);
     void Script_Jump(void *, s32);
@@ -1500,9 +1489,9 @@ class Cls5E57A0 { public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 fn_1_5E6D10(...);
-extern "C" s32 CardEntryList_Add(...);
-extern "C" s32 Script_GetPosition(...);
+extern "C" void fn_1_5E6D10(void *, u8);
+extern "C" void *CardEntryList_Add(void *, u32);
+extern "C" s32 Script_GetPosition(void *);
 struct O5E5594 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); };
 #pragma dont_inline on
 extern "C" void ScriptCmd_AddChoice(u8 *self) {
@@ -1560,9 +1549,7 @@ extern "C" void ScriptCmd_LeaveScreen(u8 *arg0) {
     Script_SetLeaving(arg0, 1);
 }
 
-extern "C" void Season_SetYearIndex(s32);
-extern "C" void Travel_MoveTeam(void *, void *);
-extern "C" u32 Season_GetEventDate(Obj5D64D4 *arg0, s32 arg1);
+extern "C" s32 Season_GetEventDate(void *, s32);
 extern "C" void fn_1_5E5814(void *arg0) {
     void *v;
     if (Script_GetArg(arg0, 1) == 0) {

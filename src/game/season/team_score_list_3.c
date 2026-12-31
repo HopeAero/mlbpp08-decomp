@@ -37,7 +37,6 @@ typedef struct Unk5C15B0 {
     u32 absence : 4;
     u32 unk8_4 : 28;
 } Unk5C15B0;
-extern void Condition_AddEnergy(Unk5C15B0 *, s32);
 extern s32 SeasonTuning_GetValue(s32, s32);
 
 extern __declspec(section ".data") u32 gTeamNews;
@@ -272,9 +271,9 @@ void TeamFigureRow_SumBatting();
 typedef void (*F5BEA40)(void *, s32, s32);
 typedef struct Q5BEA40 { s32 flag; s32 val; } Q5BEA40;
 extern F5BEA40 lbl_1_data_14FAB0[2] ;
-s32 TeamFigureList_GetRow();
-s32 StandingsRow_GetTeam();
-s32 TeamFigureRow_Init();
+void *TeamFigureList_GetRow(void *, u32);
+s32 StandingsRow_GetTeam(void *);
+void *TeamFigureRow_Init(void *);
 void TeamFigureList_Clear(void);
 #pragma dont_inline on
 void TeamFigureList_Fill(u8 *a, s32 n, void *c, s32 d) {
@@ -420,8 +419,7 @@ extern void ConditionMap_GetEnd(void *, void *);
 extern int ConditionMap_ArePositionsDifferent(void *, void *);
 extern int ConditionMap_GetEntryAtPosition(int *);
 extern int *ConditionMap_AdvancePosition(int *);
-extern void ConditionMap_Destroy(void *, s32);
-void Condition_SetEnergy(Unk5C15B0 *arg0, s32 arg1);
+extern void *ConditionMap_Destroy(void *, s32);
 void TirednessRules_RefillAllEnergy(void) {
     int a[4];
     int b;
@@ -602,7 +600,7 @@ void TirednessRules_AddMatchFatigue(void *self) {
 
 void* Player_GetEnergy();
 extern void Condition_GetEnergyBonus(void*);
-void Player_GetEnergyBonus(void) {
+void Player_GetEnergyBonus(s32 arg0) {
     Condition_GetEnergyBonus(Player_GetEnergy());
 }
 

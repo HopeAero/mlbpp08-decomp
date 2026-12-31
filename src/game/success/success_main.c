@@ -20,6 +20,7 @@
 #include "game/success/success_window.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
 extern const f32 lbl_1_rodata_17840;
 extern void SuccessMain_UpdateFigure(void *);
 extern void SuccessMain_UpdateWaitingSign(void *);
@@ -59,7 +60,6 @@ extern u8 lbl_1_bss_BA58[];
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void Picture_SetAlpha(void *, s32);
-extern void Picture_SetPaletteOffset(void *, s32);
 extern void *gSuccessSettings;
 #pragma cplusplus on
 struct V1BF694 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
@@ -74,8 +74,7 @@ struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
 extern u32 FileData_LoadPalette(int, u32);
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
-extern s32 Layout_CopyPoint(f32 *, s16 *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 
 extern u8 *gMatch;
 #pragma cplusplus on
@@ -278,14 +277,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
-typedef struct {
-    fn_1_1B8064_pmf pmf;
-    u8 ret;
-    u8 restore;
-    u8 pad[6];
-} fn_1_1B8064_entry;
 /* Copies the entry's handler to out; the caller passes the id too, but it isn't used. */
-extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 id);
 #pragma scheduling once
 #pragma dont_inline off
 
@@ -2466,7 +2458,6 @@ extern "C" void SuccessMain_BuildMiniMap(Obj1C5FEC *arg0) {
 #pragma dont_inline on
 /* Draws the small map with the places to go and marks where something will happen. */
 extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
-    extern void Pane_SetPosXY(void *, f32, f32);
     extern s32 Success_GetTeamFaceSet(void *);
     extern void SuccessMain_AddMiniMapPicture(u8 *, s32, s32, s32);
     extern s32 SuccessMain_IsPlaceOffered(u8 *, u32);
@@ -2525,7 +2516,6 @@ extern "C" void SuccessMain_BuildInjuryPanel(u8 *arg0) {
 #pragma opt_propagation off
 /* Shows the level of the marked practice and the chance of an injury. */
 extern "C" void SuccessMain_DrawInjuryPanel(void *p) {
-    extern void Pane_SetPosXY(void *, f32, f32);
     extern void SuccessTraining_UpdateInjuryRate(s32);
     extern void SuccessMain_AddInjuryPicture(u8 *, s32, s32, s32, s32);
     extern const f32 lbl_1_rodata_17840;

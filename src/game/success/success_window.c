@@ -14,6 +14,8 @@
 #include "game/roster/player_sheet.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/gfx/file_loader.h"
 extern void Picture_Load(void *, s32, s32);
 extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void *lbl_1_data_52AB0[];
@@ -95,7 +97,7 @@ extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern "C" void Picture_SetAlpha(void *arg0, u8 arg1);
+extern "C" void Picture_SetAlpha(void *, s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -248,7 +250,6 @@ extern void FileList_Load(void*);
 
 extern int FileList_IsLoaded(void *);
 
-extern void fn_800224D4(void*, int);
 
 extern void FileList_Release(void *);
 
@@ -695,7 +696,6 @@ void FileList_Load(void *arg0)
 
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern void FileLoader_Request(void *, void *);
-extern int FileLoader_AreLoaded(void*, void*);
 /* Tells whether every file of a list has arrived. */
 int FileList_IsLoaded(void *arg0) { return FileLoader_AreLoaded(Engine_GetFiles(), arg0); }
 
@@ -736,7 +736,7 @@ extern void Picture_SetData(void *, s32);
 extern u8 *Picture_GetData(void *);
 #pragma optimize_for_size on
 /* Sets how see-through a whole picture is. */
-void Picture_SetAlpha(void *arg0, u8 arg1) {
+void Picture_SetAlpha(void *arg0, s32 arg1) {
     u8 *p;
     s32 off;
     s32 i;
@@ -751,7 +751,7 @@ void Picture_SetAlpha(void *arg0, u8 arg1) {
 }
 #pragma optimize_for_size reset
 void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1);
-extern void Pane_SetRect(void *, f32 *);
+extern void Pane_SetRect(void *, void *);
 
 extern void* SuccessPage_Destroy(void* arg0, int arg1);
 #pragma cplusplus on
@@ -768,7 +768,7 @@ extern void fn_1_1F16F8(void);
 extern void fn_1_1F16FC(void);
 extern int fn_1_1F1700(void);
 extern void fn_1_1F1708(void);
-extern void fn_1_32EB0(void);
+extern void fn_1_32EB0(void *);
 
 const f32 lbl_1_rodata_18480[2] = { 176.0f, -0.0f };
 
@@ -803,7 +803,7 @@ extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern const f32 lbl_1_rodata_18490;
 extern void Quad_SetRect(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
-extern void *Color_Copy(void *, void *);
+extern void Color_Copy(f32 *, f32 *);
 extern void *Color_SetAlpha(void *, f32);
 
 const f32 lbl_1_rodata_18490 = 0.0f;
@@ -1115,7 +1115,7 @@ void SuccessMates_ListFreeNames(void *arg0, s32 start, s32 end) {
 }
 
 extern u16 SuccessMates_EncodeNumber(u32);
-extern u16 Player_GetUniformNumber(u8 *);
+extern u16 Player_GetUniformNumber(void *);
 /* Lists the shirt numbers from 10 to 59 no team mate wears. */
 void SuccessMates_ListFreeNumbers(void *arg0) {
     u8 sp28[0x18];
@@ -1157,7 +1157,7 @@ u16 SuccessMates_EncodeNumber(u32 arg0) {
     return 0;
 }
 
-extern s32 Player_IsUsed(u8 *);
+extern s32 Player_IsUsed(void *);
 /* Lists the shirt numbers from 10 to 59 nobody in the rival team wears. */
 void SuccessMatch_ListFreeNumbers(void *arg0, u8 *arg1, s32 arg2) {
     u8 sp28[0x18];

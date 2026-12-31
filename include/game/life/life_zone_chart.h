@@ -14,6 +14,9 @@ u8 LifeAgent_GetOfferRate(s32, s32);
 u8 *LifeOffer_Get(void);
 void Contract_MakeLifeRenewalOffer(void);
 void *Contract_MakeLifeFreeAgentOffer(u32, u32);
+void *LifeZoneChart_New(void *, void *, void *);
+void LifeZoneChart_SetPlayer(void *, void *);
+void LifeZoneChart_SetPos(void *, void *);
 
 #ifdef __cplusplus
 }

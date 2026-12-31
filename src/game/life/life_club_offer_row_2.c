@@ -11,6 +11,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/contract_offers.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/roster/player_code.h"
 
 
 
@@ -134,7 +136,7 @@ extern "C" void *LifeClubOfferRow_Destroy(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 SeasonLayout_GetPicturePosition(...);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma ppc_iro_level 0
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V47CC1C;
 #pragma dont_inline off
@@ -230,9 +232,8 @@ extern "C" void LifeClubOfferRow_Build(void *arg0) {
 #pragma fp_contract off
 extern void NumberText_SetValue(void *, s32, s32, s32);
 void LifeClubOffer_CopyExtra(s32 *arg0, const s32 *arg1);
-void RosterRow_Copy();
-void NumberText_SetWithCommas();
-void SeasonTeamCell_SetTeam();
+void NumberText_SetWithCommas(u8 *, s32, s32);
+void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 s32 LifeText_GetName();
 #pragma cplusplus on
 class Obj47CEFC {
@@ -258,9 +259,9 @@ static inline void vB47CEFC(void *p, s32 a) { ((Obj47CEFC *)p)->f40(a); }
 #pragma cplusplus reset
 #pragma opt_propagation off
 extern void *LifeFamilyPanel_Destroy(void *arg0, s32 arg1);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 /* Writes the offer of one club in its row. */
 void LifeClubOfferRow_SetOffer(u8 *self, s32 *a, s32 *b) {
@@ -374,8 +375,7 @@ void LifeFamilyPanel_Build(void *arg0) {
 
 extern s32 lbl_1_data_13B0D8;
 extern s32 lbl_1_data_13B0E0[2];
-extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class VObj47D2D4 {
 public:

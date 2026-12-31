@@ -17,6 +17,7 @@ void *PanelPictureIter_Get(void *);
 void PanelPictureIter_Next(s32 *);
 void PanelPictureList_End(void *, void *);
 s32 PanelPictureList_GetSize(s32 *);
+void *ChangeArrow_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

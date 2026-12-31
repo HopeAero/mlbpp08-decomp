@@ -13,6 +13,7 @@ void fn_1_5F5194(void *, s32);
 void fn_1_5F51A8(u8 *, s32);
 void GameScoreLine_ShowInningBox(u8 *, s32);
 void GameScoreLine_SetInning(void *, s32, s32);
+void GameScoreLine_Reset(void *, s32);
 
 #ifdef __cplusplus
 }

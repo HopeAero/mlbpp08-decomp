@@ -39,6 +39,10 @@ s32 Match_Allocate(void);
 void Match_Free(void);
 void *ResultScene_Open(void *);
 void ResultScene_Close(void);
+s32 Team_HasOwnUniform(u8 *);
+void SuccessMatch_ClearProgress(void *);
+u32 Injury_CanBatterBeHurt(void);
+u8 Player_GetSubPositionGrade(void *);
 
 #ifdef __cplusplus
 }

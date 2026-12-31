@@ -10,6 +10,7 @@ extern "C" {
 
 void *PitchHint_New(void *, void *);
 void PitchHint_FadeOut(void *);
+void PitchHint_SetVisible(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -14,6 +14,7 @@ void Play_EstimateHitBases(void);
 void Fielder_NoteGreatPlayInning(s32);
 void Play_RecordWaitingRuns(void);
 void Runner_MarkUnearnedRun(u8);
+void Fielder_RollInjury(u8, s32);
 
 #ifdef __cplusplus
 }

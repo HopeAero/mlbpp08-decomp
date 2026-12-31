@@ -567,11 +567,11 @@ s32 SeasonChangeGauge_HasWrapped(u8 *arg0) {
     return ret;
 }
 
-u8 SeasonChangeGauge_HasWrappedUp(u8 *arg0) {
+s32 SeasonChangeGauge_HasWrappedUp(u8 *arg0) {
     return arg0[0x148];
 }
 
-u8 SeasonChangeGauge_HasWrappedDown(u8 *arg0) {
+s32 SeasonChangeGauge_HasWrappedDown(u8 *arg0) {
     return arg0[0x149];
 }
 
@@ -583,8 +583,8 @@ void SeasonChangeGauge_Resume(u8 *arg0) {
     arg0[0x14A] = 1;
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_14CB40[16] = {
     0, 0, (void *)SeasonChangeGauge_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonChangeGauge_Update, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

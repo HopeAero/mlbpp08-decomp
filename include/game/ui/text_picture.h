@@ -20,6 +20,17 @@ s32 TextPicture_SetSize(void *, u32, u32);
 void *fn_1_71327C(void *, s32);
 s32 fn_1_7132E8(s32);
 s32 Team_GetMlbLeague(s32);
+void *TextPicture_Destroy(void *, s32);
+void TextPicture_SetGlyphSize(void *, s32, s32);
+void TextPicture_SetFormat(void *, s32);
+s32 TextPicture_DrawTextIn256Tones(void *, s32, s32, s32, u16, u16 *);
+s32 TextPicture_DrawTextIn16Tones(void *, s32, s32, s32, u16, u16 *);
+void *TextPicture_GetTexture(void *);
+void *TextPicture_MakePalette(void *, s32, s32, s32 *);
+s32 TextPicture_AllocBuffers(void *, u32);
+void fn_1_713200(void *);
+s32 TextPicture_DrawText(void *, u16, u16, u16, u16, u16 *);
+u8 Team_GetCity(u8);
 
 #ifdef __cplusplus
 }

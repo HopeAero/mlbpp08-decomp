@@ -22,8 +22,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
-extern "C" void Screen_Update();
+extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 class V557C4CA { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -40,8 +42,6 @@ extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void ScrollListBase_SetBlockShoulder(void *, s32);
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
-extern void TeamPicker_SetInactive(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
 extern void *lbl_1_data_1476B4[];
@@ -76,8 +76,8 @@ extern s32 ScrollListBase_GetIndex(void);
 
 void SeasonScreen_Build(void *);
 
-extern void ListCursor_Destroy(void *, s32);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Create(void *);
 void *memset(void *, int, unsigned long);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
@@ -86,8 +86,6 @@ extern void PlayerRankingsMenu_FillRankedPlayers(void *);
 extern void PlayerRankingsMenu_SetRankingFocus(void *, s32);
 extern s32 RankingColumn_GetCount(s32);
 extern u8 *RankingColumn_Get(s32, s32);
-extern s32 PlayerRanking_GetLastScore(void *);
-extern s32 PlayerRanking_GetFirstScore(void *);
 extern void RankingColumn_SetBestAndWorst(s32, s32, s32, s32);
 extern s32 SeasonTeamPicker_GetTeam(void *);
 extern void PlayerRankingsMenu_ApplyTeamSelection(void *, s32);
@@ -125,7 +123,7 @@ void SeasonScreen_RequestExtraFile(void *, s32);
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 typedef struct { f32 v[4]; } V550C40 __attribute__((aligned(16)));
-void *SeasonMessagePanel_SetMessageText(u8 *, void *);
+void *SeasonMessagePanel_SetMessageText(void *, void *);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 
@@ -244,10 +242,9 @@ extern "C" s32 Input_IsDeletePressed(s32);
 
 #pragma cplusplus on
 extern "C" {
- int ScrollList_IsBusy(void *); 
 s32 Input_IsDeletePressed(s32);  
-int Input_IsDataPressed(s32);  s32 Input_IsHelpPressed(); void SeasonScreen_OpenHelpOverlay(void *);
-s32 Input_IsAcceptPressed(s32);  void TabbedScrollList_SetHeaderIndex(void *, int);
+s32 Input_IsDataPressed(void *);  s32 Input_IsHelpPressed(); void SeasonScreen_OpenHelpOverlay(void *);
+s32 Input_IsAcceptPressed(s32);  
 s32 Input_IsCancelPressed(s32); 
 }
 
@@ -437,7 +434,7 @@ void PlayerRankingsMenu_InstallStepMethod(void *__restrict arg0, void *__restric
     ((s32 *)((u8 *)arg0 + 0x2B98))[2] = ((s32 *)arg1)[2];
 }
 #pragma cplusplus on
-extern "C" s32 Input_IsMinusPressed_7A508(...);
+extern "C" void Input_IsMinusPressed_7A508(void *);
 extern "C" void PlayerRankingsMenu_RefreshStatisticHelp(V557B48 *arg0);
 class V556FB4 { public: virtual void m0(); virtual void m1(); virtual void m2(s32); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual s32 m12(); virtual void m13(); virtual void m14(); virtual void m15(); virtual void m16(); virtual s32 m17(); virtual void m18(); virtual void m19(); virtual void m20(); virtual void m21(); virtual void m22(); virtual s32 m23(); };
 struct S556FB4 { u8 pad[0x4730]; V556FB4 *a[3]; };
@@ -551,8 +548,6 @@ void PlayerRankingsMenu_UpdateRankingSlide(void *arg0) {
     }
 }
 
-void SeasonMessagePanel_StartClose(void *);
-void SeasonMessagePanel_StartOpen(void *);
 void PlayerRankingsMenu_SetStep(void *, s32);
 #pragma cplusplus on
 /* Opens or hides the ranking help panel. */
@@ -696,8 +691,7 @@ void PlayerRankingsMenu_SetRankingFocus(void *arg0, s32 arg1) {
     TeamPicker_SetInactive(*(void **)((u8 *)arg0 + 0x4724), arg1);
 }
 extern s32 PlayerRanking_GetPlayer();
-extern s32 PlayerRanking_GetRank();
-extern void ScrollList_SetCount();
+extern void ScrollList_SetCount(void *, s32, s32);
 #pragma push
 #pragma cplusplus on
 class C5579BC { public:
@@ -792,7 +786,7 @@ void PlayerRankingsMenu_FillRankedPlayers(void * self_) {
 }
 #pragma pop
 
-extern void *SeasonMessagePanel_SetMessageText(u8 *, void *);
+extern void *SeasonMessagePanel_SetMessageText(void *, void *);
 extern void HelpBox_SetText(void *, s32);
 #pragma cplusplus on
 /* Shows guidance for the selected ranking statistic. */
@@ -880,17 +874,13 @@ void *PresetPlayerRankingsMenu_Create(void *arg0) {
 extern "C" {
 void *Screen_GetLayer(void *, s32);
 void LeagueTeamPicker_AddTeam(void *, s32);
-void TeamPicker_SetPos(void *, void *);
-void TeamPicker_SetIndex(void *, s32);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 s32 Rect_GetWidth(void *);
 void *LeagueTeamPicker_New(void *, void *, s32);
 void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
 void PlayerRankingsMenu_SetStep(void *, s32);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 void SeasonMessagePanel_SetCharacter(void *, s32);
-void PlayerRanking_SetTieBreakByPosition(void *, s32);
 s32 SeasonTeamPicker_GetTeam(void *);
 s32 League_GetTeamCount(void);
 void PlayerRankingsMenu_SwitchRankingCategory(void *, s32);
@@ -914,20 +904,20 @@ public:
 extern "C" void PlayerRankingsMenu_RefreshLastTwoRankings(void *arg0);
 extern "C" void PresetPlayerRankingsMenu_Build(void *arg0);
 extern "C" s32 PresetPlayerRankingsMenu_Destroy(s32 arg0, int arg1);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

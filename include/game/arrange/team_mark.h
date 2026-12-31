@@ -26,6 +26,8 @@ void TeamNameMarkMenu_Update(void *);
 void fn_1_4C058(void *);
 s32 TeamNameMarkMenu_SelectOption(void *, s32);
 void TeamNameMarkMenu_LoadCursor(void *);
+void TeamNameMarkMenu_Init(void *);
+void TeamNameMarkMenu_RefreshStep(void *);
 
 #ifdef __cplusplus
 }

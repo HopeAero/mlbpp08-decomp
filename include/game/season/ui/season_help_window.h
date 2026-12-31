@@ -10,6 +10,10 @@ extern "C" {
 
 void SeasonHelpWindow_ShowTopic(u8 *, s32);
 void *NodeHolder_Access_5C1280(void *);
+s32 SeasonHelpWindow_GetNode(void *);
+void SeasonHelpWindow_SetVisible(void *, s32);
+void *HelpTextWindow_New(void *, void *);
+void *LifeHelpTextWindow_New(void *, void *);
 
 #ifdef __cplusplus
 }

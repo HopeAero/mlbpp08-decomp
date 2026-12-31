@@ -13,6 +13,8 @@
 #include "engine/math/vec.h"
 #include "game/roster/player_card.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/quick_play/mini_match.h"
+#include "game/ui/batter_grade_row.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -39,9 +41,8 @@ struct VObj2F4F00 {
 };
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
-extern void Node3D_SetPosition(void *, f32 *);
+extern void Node3D_SetPosition(void *, void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-extern void Math_ClearVec4(f32 *);
 #pragma cplusplus on
 class V31A444 { public: virtual void vf08(int); };
 #pragma cplusplus reset
@@ -928,7 +929,6 @@ extern void *gField;
 extern u8 lbl_1_bss_11FF8[8];
 extern f32 *FlipSprite_GetWork(void *);
 extern f32 *FlipSprite_GetModelNode(void *);
-extern void FlipSprite_Show(void *, s32);
 void Effect_SetPlace(s32 unused, f32 *out, f32 x, f32 y, f32 z);
 extern void ModelNode_SetRenderState(void *, void *);
 extern f32 lbl_1_data_125658[16];
@@ -1650,7 +1650,7 @@ void Effect_RaiseHeadSlideDust(void *arg0, s32 index) {
 #pragma fp_contract reset
 
 extern void Effect_StartDustAt(void *, s32, f32, f32, f32, f32, f32, f32);
-extern void Angle_WrapVec3(f32 *);
+extern void Angle_WrapVec3(void *);
 extern void Node3D_SetChanged(void *, s32);
 /* Raises the dust of a player who brakes. */
 void Effect_RaiseStopDust(void *arg0, f32 arg1, f32 arg2) {
@@ -1905,7 +1905,6 @@ extern "C" void Effect_ShowRunnerHurt(void *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus reset
-extern void Math_CopyVec4_F118(f32 *, f32 *);
 /* Raises a big cloud where a ball hit out of the field falls and disappears. */
 void Effect_StartSplash(void *arg0, f32 x, f32 y, f32 z) {
     extern void Node3D_SetUniformScale(void *, f32);
@@ -2049,7 +2048,6 @@ typedef struct {
 #pragma cplusplus on
 /* Turns and swings the mark of pressure over the pitcher, and ends it when the pressure is gone. */
 extern "C" s32 Effect_SwingPressure(void *arg0) {
-    extern f32 Math_CosDegrees(f32);
     extern int AtBatScene_IsPitcherReacting(void *);
     extern u16 lbl_1_bss_11FEC[];
     f32 *spin = FlipSprite_GetWork(arg0);
@@ -2087,7 +2085,6 @@ extern "C" s32 Effect_SwingPressure(void *arg0) {
 #pragma cplusplus on
 /* The same for the strongest mark of pressure, slower and wider. */
 extern "C" s32 Effect_SwingHeavyPressure(void *arg0) {
-    extern f32 Math_CosDegrees(f32);
     extern int AtBatScene_IsPitcherReacting(void *);
     extern u16 lbl_1_bss_11FEC[];
     f32 *spin = FlipSprite_GetWork(arg0);
@@ -2384,7 +2381,7 @@ s32 Math_WrapWholeDegrees(s32 angle) {
 }
 #pragma cplusplus on
 /* Brings an angle in whole degrees back to between -180 and 179. */
-extern "C" s16 Math_CenterWholeDegrees(s32 angle) {
+extern "C" s16 Math_CenterWholeDegrees(s16 angle) {
     s16 v;
     do {
         v = angle;
@@ -2395,7 +2392,7 @@ extern "C" s16 Math_CenterWholeDegrees(s32 angle) {
 
 #pragma cplusplus reset
 
-extern void fn_1_32EB0(void);
+extern void fn_1_32EB0(void *);
 
 f32 lbl_1_data_125658[16] = {
     0.0f, 1.0f, 0.7f, 0.7f, 1.0f, 0.0f, 0.7f, -0.7f, 0.0f, -1.0f, -0.7f, -0.7f, -1.0f, 0.0f, -0.7f, 0.7f

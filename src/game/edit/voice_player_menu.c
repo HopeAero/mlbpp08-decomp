@@ -23,6 +23,9 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -345,7 +348,6 @@ struct VObj270154b {
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
 };
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -355,7 +357,6 @@ extern "C" void VoicePreview_Play(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 
 #pragma opt_loop_invariants off
 #pragma legacy_struct_alignment on
@@ -367,12 +368,6 @@ extern "C" void VoicePreview_Play(void *, s32);
 #pragma opt_loop_invariants reset
 
 #pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
-
-#pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -399,27 +394,20 @@ extern "C" void Layout_LoadPoint(void *, s32, s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 
-
 #pragma cplusplus on
 extern "C" {
-void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
+  void *Screen_GetLayer(void *, s32);
 void Panel_SetPalette(void *, s32);  
 void *Label_Add(void *, void *, void *); 
 extern const s32 lbl_1_rodata_14CE8;
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 }
 
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
-
-void VoicePreview_Play();
-
+void VoicePreview_Play(void *, s32);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-
 
 void CursorFrame_SetStill(s32, s32);
 
@@ -435,7 +423,6 @@ struct O275804 {
     virtual void vf38(); virtual void vf3C(f32, f32); virtual void vf40(const void *);
 };
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32); 
 void *Label_Add(void *, void *, void *); 
 void VoiceMenu_New(void *, void *);
 }
@@ -448,7 +435,6 @@ void VoiceMenu_New(void *, void *);
 
 #pragma cplusplus on
 extern "C" {
-extern void Math_CopyVec4_F118(void *, void *);
 }
 
 #pragma cplusplus reset
@@ -474,7 +460,6 @@ extern void Math_CopyVec4_F118(void *, void *);
 #pragma scheduling reset
 void *VoicePlayerMenu_Create(void *, void *, void *, void *);
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -1216,10 +1201,6 @@ void VoicePreview_Reset(void *arg0) {
 
 extern const s32 lbl_1_rodata_22170[];
 extern const s32 lbl_1_rodata_22178[];
-extern s32 Voice_GetExcitedName(s32);
-extern s32 Voice_GetMainName(s32);
-extern s32 Voice_GetColorName(s32);
-extern s32 Voice_GetNameVariant(s32, s32);
 #pragma push
 #pragma dont_inline off
 static inline s32 convert278DC8(s32 kind, s32 val) {
@@ -1259,7 +1240,7 @@ s32 VoicePreview_GetSound(void *arg0, s32 val) {
 }
 #pragma pop
 
-void VoicePreview_Play(void* arg0) {
+void VoicePreview_Play(void* arg0, s32 arg1) {
     s32 VoicePreview_GetSound();
     s32 r = VoicePreview_GetSound(arg0);
     if (r != 0) {
@@ -1293,18 +1274,18 @@ void VoiceMenu_RestorePhrases(void) {
     }
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

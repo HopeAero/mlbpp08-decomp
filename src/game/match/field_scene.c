@@ -4,7 +4,6 @@
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
-#include "game/match/field_scene.h"
 #include "game/match/game_root.h"
 #include "game/match/match_load.h"
 #include "game/match/match_queries.h"
@@ -14,6 +13,22 @@
 #include "engine/math/vec.h"
 #include "engine/system/main.h"
 #include "engine/system/scene.h"
+#include "engine/gfx/camera.h"
+#include "game/model/model_set.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 FieldScene_CreateCamera(void *, void *);
+s32 FieldScene_CreateLights(u8 *, void *);
+void FieldScene_Release(void *);
+void FieldScene_RequestFiles(void *);
+void FieldScene_RunState(void *);
+void FieldScene_Update(u8 *);
+void FieldScene_WaitFiles(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -343,8 +358,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -363,7 +376,6 @@ extern s32 Fade_IsRunning();
 
 #pragma dont_inline reset
 
-s32 Fade_IsRunning(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -406,7 +418,7 @@ s32 Fade_IsRunning(void);
 
 #pragma pool_data reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 
 s32 MatchLooks_IsAllDone(void);
@@ -1065,7 +1077,6 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
 #pragma inline_depth(smart)
 
 extern void *FileData_GetAddress(void *, void *);
-extern void Camera_SetChanged(void *, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1143,9 +1154,7 @@ static inline f32 Value315A04(Self315A04 *self, Entry315A04 *entry, s32 channel,
 #pragma fp_contract on
 #pragma function_align reset
 
-
 extern void *FileList_New();
-extern void ModelSet_Create(void *);
 extern void *lbl_1_data_1254D0[];
 
 #pragma cplusplus on
@@ -1307,8 +1316,6 @@ extern "C" s32 FieldScene_CreateNodes(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1] = y; v[2] = z; v[3] = w; return v; }
-extern "C" void Camera_SetLookAt(void *, f32 *, f32 *, f32 *);
-extern "C" void Camera_SetClearsDepth(void *, s32);
 #pragma dont_inline off
 #pragma inline_depth(smart)
 typedef struct {

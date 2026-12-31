@@ -18,6 +18,7 @@ void *LeagueMatchEnd_New(void *);
 void fn_1_3A6ADC(void *, s32);
 void *LeagueMatchResult_New(void *);
 void *LeagueDayResultMenu_New(void *);
+void *TeamFigureList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

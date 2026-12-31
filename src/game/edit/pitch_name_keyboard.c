@@ -10,12 +10,35 @@
 #include "game/match/hud/pitching_practice_panel.h"
 #include "engine/2d/quad.h"
 #include "engine/system/sound.h"
-#include "game/edit/pitch_name_keyboard.h"
 #include "game/menu/name_keyboard.h"
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/game_root.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void BlinkPicture_Hide(void *);
+void *BlinkPicture_New(void *, void *, void *, void *, void *, void *, void *, f32, f32);
+void BlinkPicture_Show(u8 *);
+void Color_Copy(f32 *, f32 *);
+void Color_SetAlpha(void *, f32);
+void *LineupMenu_GetButtonPicture(s32);
+void *PageCounter_New(void *, s32);
+void PageCounter_SetPage(u8 *, s32);
+void *PauseLineup_GetButtonPicture(s32);
+void fn_1_FFA40(void);
+void fn_1_FFA44(void);
+void fn_1_FFA48(void);
+void fn_1_FFA4C(void);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -59,7 +82,7 @@ extern u32 gFrameCount;
 extern void Pane_Draw(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 extern void FileLoader_Request(void *, s32);
 extern void *lbl_1_data_196A0[];
 extern void Screen_AttachNode(void *, s32);
@@ -198,9 +221,9 @@ struct SeqVecRef {
 #pragma cplusplus reset
 class VObjFFCA4 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(s32); };
 #pragma cplusplus reset
-extern s32 Pane_SetRoot(void *);
-extern void Picture_Destroy(void*, int);
-extern void Pane_Destroy(void*, int);
+extern void Pane_SetRoot(void *, s32);
+extern void *Picture_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 extern void Picture_Load(void*, s32, s32);
 
 typedef struct Unk1_bss_23118 {
@@ -307,7 +330,6 @@ extern "C" void *PitchNameKeyboard_Create(void * arg0, void *__restrict arg1, s3
 
 /* Clears cursor references when a blinking cursor child of the pitch-name keyboard closes. */
 void PitchNameKeyboard_OnChildEvent(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
@@ -333,8 +355,8 @@ void PitchNameKeyboard_OnChildEvent(void *arg0, void *arg1) {
 
 /* Destroys the pitch-name popup keyboard and frees its UI parts. */
 void *PitchNameKeyboard_Destroy(void *arg0, int arg1) {
-    extern void Pane_Destroy(void *, int);
-    extern void Picture_Destroy(void *, int);
+    extern void *Pane_Destroy(void *, s32);
+    extern void *Picture_Destroy(void *, s32);
     extern void __destroy_arr(void *, void *, s32, s32);
     if (arg0 != 0) {
         SlideGroup_Destroy((u8 *)arg0 + 0x560, -1);
@@ -582,10 +604,8 @@ typedef struct SFF258 SFF258;
 struct ObjFEB80 { virtual ~ObjFEB80(); };
 struct SelfFEB80 { u8 pad0[0x468]; ObjFEB80 *obj; s32 state; u8 pad470[0x10]; u8 f480[0xE0]; u8 f560[0x44]; u8 f5a4; };
 extern "C" {
-s32 FileLoader_IsLoaded(void *, s32);
 void PitchNameKeyboard_Build(u8 *);
 void SlideGroup_Update(void *);
-void fn_800224D4(void *, int);
 void PitchNameKeyboard_HandleConfirm(u8 *);
 void PitchNameKeyboard_HandleKeys(ObjFEE08 *);
 void PitchNameKeyboard_UpdateCursors(SFF258 *);
@@ -760,7 +780,6 @@ struct SFF258 {
 };
 extern "C" void BlinkPicture_SetFrame(u8 *, s32);
 extern "C" void BlinkPicture_SetPos(u8 *, f32, f32);
-extern "C" void Math_ClearVec4(void *);
 /* Positions and shows or hides the blinking cursors and arrows of the pitch-name keyboard. */
 extern "C" void PitchNameKeyboard_UpdateCursors(SFF258 *self)
 {
@@ -942,7 +961,6 @@ typedef struct BssFF8E0 {
     u8 pad[0x2A36];
     u16 name[10];
 } BssFF8E0;
-extern void fn_800224D4(void *, int);
 s32 PitchNameKeyboard_IsReady(void *p);
 s32 PitchNameKeyboard_IsDone(void *p);
 char *PitchNameKeyboard_GetText(char *p);
@@ -1095,7 +1113,7 @@ extern "C" void PageCounter_Build(u8 *arg0, s32 arg1) {
 #pragma scheduling reset
 
 /* Positions one of the three parts of a page counter widget. */
-void PageCounter_SetPartPos(u8 *arg0, s32 arg1) {
+void PageCounter_SetPartPos(u8 *arg0, s32 arg1, f32 arg2, f32 arg3) {
     Pane_SetPosXY(*(void **)(arg0 + arg1 * 4 + 0xDC));
 }
 
@@ -1160,7 +1178,7 @@ extern "C" void *AnimatedSprite_Destroy(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 /* Assigns the picture and animation data played by an animated picture widget. */
-void AnimatedSprite_SetData(u8 *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
+void AnimatedSprite_SetData(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Picture_Load(*(void **)(arg0 + 0xDC), arg1, arg2);
     PaletteAnim_Load(*(void **)(arg0 + 0xE0), arg3, arg4);
     PaletteAnim_SetPicture(*(void **)(arg0 + 0xE0), *(void **)(arg0 + 0xDC));
@@ -1204,7 +1222,7 @@ void *AnimatedSprite_New(void *arg0, s32 arg1) {
 
 #pragma scheduling on
 /* Creates a task that cycles a picture through a list of color palettes. */
-void *PaletteCycler_New(void *arg0, u8 arg1) {
+void *PaletteCycler_New(void *arg0, s32 arg1) {
     Obj1FFF20 *p = (Obj1FFF20 *)Memory_NewInHeap(0x4C, 1);
     if (p != 0) {
         UpdateTask_Create(p);
@@ -1259,16 +1277,13 @@ void PaletteCycler_SetPalette(u8 *arg0, s32 arg1, s32 arg2) {
     ((s32 *)*(void **)(arg0 + 0x48))[(u8)arg1] = arg2;
 }
 
-extern void StepTask_Resume(void);
-extern void StepTask_Suspend(void);
-extern void fn_1_1B3FF8(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 u32 lbl_1_data_19558[13] = {
     0x400003a4, 0x40000314, 0x400003ec, 0x4000035c, 0x40000434, 0x40000554, 0x4000059c, 0x4000047c, 0x4000050c,
     0x400004c4, 0x400002cc, 0x400005e4, 0x4000050c

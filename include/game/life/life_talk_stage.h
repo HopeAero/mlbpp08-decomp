@@ -26,6 +26,9 @@ void *LifeDraftNews_New(void *);
 void *LifeTalkContractCall_New(void *, s32 *);
 s32 LifeTalkCall_GetNumber(s32 *, s32);
 s32 LifeOffer_KeepSigned(s32);
+void LifeVoiceMenu_Build(void *);
+void LifeVoiceMenu_Update(void *);
+void *LifeTalkInserts_New(void *, void *, void *);
 
 #ifdef __cplusplus
 }

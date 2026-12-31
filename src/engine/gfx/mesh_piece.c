@@ -23,9 +23,6 @@ extern void Memory_Delete(void *);
 
 extern void Memory_Delete(void *);
 extern void Memory_DeleteArray(void *);
-extern void DisplayListBuffer_Create(void *);
-extern void DisplayListBuffer_Release(void *);
-extern void DisplayListBuffer_Destroy(void *, s32);
 extern void *lbl_801468F0[];
 
 
@@ -143,7 +140,6 @@ union Fifo_80018E58 {
 extern "C" {
 void *DisplayListBuffer_GetWriteCursor(void *);
 void DisplayListBuffer_EndWrite(void *, void *);
-void DisplayListBuffer_Flush(void *);
 u32 Color_GetBytes(Vec4_80018E58 *);
 void GXBegin(s32, s32, s32);
 void GXBeginDisplayList(void *, u32);

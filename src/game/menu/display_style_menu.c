@@ -18,6 +18,11 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/save/save_jobs.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -195,7 +200,7 @@ static inline s32 Ovl1E8Ok(void) {
 }
 
 
-extern int Screen_SetState();
+extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -228,7 +233,6 @@ extern void Screen_RunState(void *);
 
 #pragma cplusplus on
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" s32 SavePort_IsBusy(void *);
 
 #pragma fp_contract off
 
@@ -248,7 +252,7 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus reset
 
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, u32, u32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -453,7 +457,7 @@ s32 lbl_1_data_74124[3] = { 8, 7, 10 };
 s32 *help_2EB5EC[3] = { lbl_1_data_74108, lbl_1_data_74118, lbl_1_data_74124 };
 extern void *lbl_1_data_7413C[];
 typedef struct { s32 v[3]; } T_2EB5EC;
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 
 int DisplayStyleMenu_Create(void *arg0, u8 arg1) {
@@ -602,7 +606,6 @@ s32 Node_IsVisible(void *);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
-s32 ListCursor_DidWrap(void *);
 void HelpBox_SetText(void *, void *);
 }
 struct Slide_2EBA70 { u8 b[0xE0]; };
@@ -735,7 +738,6 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
 #pragma cplusplus reset
 
 void DisplayStyleMenu_UpdateSaving(u8 *self) {
-    s32 MainSavePort_StartWrite();
     extern s8 *gGameState;
     switch (*(s32 *)(self + 0x365c)) {
     case 0:
@@ -780,7 +782,6 @@ extern "C" void DisplayStyleMenu_StartLeave(u8 *arg0) {
 #pragma cplusplus reset
 
 void DisplayStyleMenu_PlayLeaveChime(void) {
-    M2C_UNK MatchSub_PlayConfirmChime();
     if (MatchLoad_Get() != 0) {
         MatchSub_PlayConfirmChime();
     }
@@ -794,12 +795,9 @@ extern "C" {
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetHeight(void *, s32);
-void HelpBox_SetLineSpacing(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);
-void CursorFrame_AddWidth(void *, f32);
-void CursorFrame_AddHeight(void *, f32);
 s32 Match_GetGameMode(void);
-u8 *Match_GetPracticeSettings(void);
+s8 *Match_GetPracticeSettings(void);
 s32 fn_1_83590(void *);
 s32 fn_1_83598(void *);
 void ButtonIcon_SetDisabled(void *, s32);
@@ -1265,7 +1263,7 @@ void GameData_Restore(void *arg0) {
 
 #pragma function_align 4
 /* Tells whether the player being edited differs from the original one of the game. */
-s32 EditSession_IsEdited(u8 *arg0) {
+u8 EditSession_IsEdited(u8 *arg0) {
     s32 i;
     u8 *a = arg0 + 0x24;
     u8 *b = arg0 + 0x1EC;
@@ -1282,19 +1280,19 @@ void* EditSession_Get(void);
 /* Gives the data of the player being edited, shared by all the screens of the editor. */
 void* EditSession_Get(void) { return gEditSession[0]; }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);

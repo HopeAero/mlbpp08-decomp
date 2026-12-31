@@ -3,8 +3,34 @@
 #include "engine/file/disc_queue.h"
 #include "engine/sound/sound_director.h"
 #include "engine/sound/sound_heap.h"
-#include "engine/sound/sound_load.h"
 #include "engine/sound/sound_voice.h"
+#include "engine/sound/kss_stream.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void SoundBank_ForgetWaveBanks(void);
+void SoundBank_FreeAllSamples(void);
+s32 SoundBank_GetWaveAddress(s32, s32);
+s32 SoundBank_GetWaveBankData(s32);
+s32 SoundBank_GetWaveBankSize(s32);
+void SoundFile_FindAll(void);
+s32 SoundFile_GetDataSize(s32);
+s32 SoundFile_GetDir(void);
+s32 SoundFile_GetStreamEntry(s32);
+s32 SoundFile_GetStreamFlags(s32);
+s32 SoundFile_GetStreamOffset(s32);
+s32 SoundFile_GetVoiceEntry(s32);
+s32 SoundFile_GetVoiceFlags(s32);
+s32 SoundFile_GetVoiceOffset(s32);
+s32 SoundLoad_IsBusy(void);
+void SoundLoad_LoadResident(s32);
+void SoundLoad_RequestMode(s32, s32);
+s32 SoundLoad_RequestSampleBank(s32, s32);
+s32 SoundLoad_RequestWaveBank(s32, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 struct VoiceBankDesc;
 extern char gSoundDir[];
 extern char *strcpy(char *, const char *);
@@ -74,7 +100,7 @@ static inline void fn_80034DFC_set(u32 index, s32 value) {
 }
 /* Buffered amount of commentator stream `index`, 0 when it isn't valid (same body as KssStream_GetQueuedCount). */
 static inline s32 CommentStream_Buffered(s32 index) {
-    extern s32 Ring_GetDistance(s32 *, s32 *, s32);
+    extern s32 Ring_GetDistance(void *, void *, s32);
     extern void* gKssStreams[4];
     struct S {
         u8 pad0[0x824];
@@ -304,7 +330,7 @@ void SoundLoad_Init(void) {
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-void SoundLoad_Update(void) {
+void SoundLoad_Update(s32 arg0) {
     extern s32 gSoundDirIndex;
     extern s32 gSampleBankLoadTail;
     extern s32 gSampleBankLoadHead;
@@ -627,9 +653,7 @@ void SoundLoad_LoadResident(s32 mode) {
         u8 pad34[0x1048 - 0x34];
         VoiceSeqEntry ents[0xB4];
     } VoiceSeqHeader;
-    s32 DiscQueue_CreateRequest(s32 *);
     s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
-    s32 DiscQueue_GetRequestState(s32 *, s32);
     void DiscQueue_CancelRequest(s32 *, s32);
     void SoundEngine_WaitTick(s32);
     void *SoundWork_GetTail(s32);
@@ -874,9 +898,7 @@ void SoundLoad_LoadVoiceHeaders(s32 folder) {
         s32 extOffset;
         s32 unk98;
     } VoiceBankHeader;
-    s32 DiscQueue_CreateRequest(s32 *);
     s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
-    s32 DiscQueue_GetRequestState(s32 *, s32);
     void DiscQueue_CancelRequest(s32 *, s32);
     void SoundEngine_WaitTick(s32);
     void *SoundWork_Alloc(s32);
@@ -1035,10 +1057,6 @@ static inline void SndPath(char *path, char *name, s32 folder) {
     }
     strcpy(path + strlen(path), name);
 }
-void fn_8002729C(void *);
-s32 DiscQueue_CreateRequest(s32 *);
-s32 DiscQueue_GetRequestState(s32 *, s32);
-void DiscQueue_CancelHandle(s32 *, void *);
 s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 
 #pragma push
@@ -1484,7 +1502,6 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 }
 
 extern s32 gSoundPaused;
-s32 DiscQueue_CreateRequest(s32 *);
 s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 
 #pragma push
@@ -1497,7 +1514,7 @@ s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32
 
 #pragma pop
 
-s32 Ring_GetDistance(s32 *, s32 *, s32);
+s32 Ring_GetDistance(void *, void *, s32);
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1512,7 +1529,6 @@ s32 Ring_GetDistance(s32 *, s32 *, s32);
 /* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
    still merged into this one. */
 
-M2C_UNK KssStream_QueuePhraseWithEntry(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 typedef struct KssStreamBlk { u8 data[0x800]; s32 a; s32 b; } KssStreamBlk;
 typedef struct KssStream {
@@ -1541,8 +1557,6 @@ typedef struct KssStream {
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    s32 DiscQueue_GetRequestState(s32 *, s32);
-    void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
     if (DiscQueue_GetRequestState(DiscQueue_Get(), s->indexRead) != 0) return 1;
     DiscQueue_CancelHandle(DiscQueue_Get(), &s->indexRead);

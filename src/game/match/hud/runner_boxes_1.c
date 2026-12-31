@@ -13,6 +13,11 @@
 #include "game/roster/player_card.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/system/mode_loader.h"
+#include "game/anim/anim.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_trait_panel.h"
+#include "game/match/game_root.h"
+#include "game/ui/batter_grade_row.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -71,7 +76,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern s32 Input_GetControllerType(s32);
+extern u32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 
 #pragma cplusplus on
@@ -358,7 +363,6 @@ extern "C" void *PlayerPlate_New(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Math_CopyVec4_F118(void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 
 #pragma dont_inline on
@@ -551,10 +555,10 @@ struct Scene_B92C8 {
 extern "C" {
 extern u8 *gMatch; extern s32 lbl_1_bss_12068; extern u8 *gAtBat;
  void *Math_SetVec4(void *, f32, f32, f32); void Node_SetColor(void *, void *); void Vec_NormalizeSelf(void *); void Camera_SetMode(void *, s32); void Camera_SetClearsDepth(void *, s32);
-void Math_CopyVec4_F118(void *, void *); s32 Match_GetStadium(void); void ModelSet_Init(void *, void *, s32); void RunnerModel_Init(void *, void *);  void Look_DressForMatch(void *, s32, s32); 
- void Anim_UpdateBlend(void *, s32); void PlayerPlate_SetBackVisible(void *, s32); s32 Input_GetControllerType(s32); void RunnerBoxes_PlaceCameras(u8 *); void RunnerBoxes_PlaceRunners(u8 *); void RunnerBoxes_Refresh(u8 *);
+ s32 Match_GetStadium(void); void ModelSet_Init(void *, void *, s32);   void Look_DressForMatch(void *, s32, s32); 
+   u32 Input_GetControllerType(s32); void RunnerBoxes_PlaceCameras(u8 *); void RunnerBoxes_PlaceRunners(u8 *); void RunnerBoxes_Refresh(u8 *);
 void Screen_AttachNode(void *, s32); void RunnerBoxes_PlaceWindows(struct ObjBA958 *);
-void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *);  void Math_CopyFourFloats(f32 *__restrict, f32 *__restrict); void fn_1_B9B98(void *, s16, s16, s16, s16); void fn_1_B9BB8(void *, s32, s32);   s32 fn_1_79B98(...);
+void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *);  void Math_CopyFourFloats(f32 *__restrict, f32 *__restrict); void fn_1_B9B98(void *, s16, s16, s16, s16); void fn_1_B9BB8(void *, s32, s32);   s32 fn_1_79B98(s32);
 }
 TexRec_B92C8 stadiumTex_B92C8[42] = {
     { 0, 0, 0 },
@@ -809,7 +813,6 @@ void fn_1_B9B98(void* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     Surf_SetQuadUv(arg0, 0, arg1, arg2, arg3, arg4);
 }
 
-void Surf_SetQuadPos(void*, s32, s32, s32);
 void fn_1_B9BB8(void* arg0, s32 arg1, s32 arg2) {
     Surf_SetQuadPos(arg0, 0, arg1, arg2);
 }
@@ -830,13 +833,11 @@ void Math_CopyFourFloats(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[3] = arg1[3];
 }
 #pragma cplusplus on
-extern "C" s32 fn_1_79B98(...);
-extern "C" void Anim_CopyBones(void *dst, void *src);
+extern "C" s32 fn_1_79B98(s32);
 extern "C" void Model_SetRotation(void *model, void *rot);
 extern "C" void fn_1_751650(u8 team, void *out);
 extern "C" void Model_SetPosition(void *model, void *pos);
 extern "C" void Runner_GetModelPos(u8 team, void *out);
-extern "C" void Math_ClearVec4(void *);
 extern "C" void RunnerBoxes_HideNames(u8 *arg0);
 #pragma dont_inline on
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) VB9BFC;
@@ -959,12 +960,10 @@ extern "C" void RunnerBoxes_Refresh(u8 *self) {
 #undef GAME
 #undef SCENE
 
-extern void Math_ClearVec4(void *);
 extern void Runner_GetModelPos(u8 team, void *out);
 extern void Model_SetPosition(void *model, void *pos);
 extern void fn_1_751650(u8 team, void *out);
 extern void Model_SetRotation(void *model, void *rot);
-extern void Anim_CopyBones(void *dst, void *src);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -1095,8 +1094,7 @@ extern "C" void RunnerBoxes_SetBoxVisible(ObjBA5D0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern "C" void Math_ClearRect(f32 *);
-extern "C" void Pane_SetRect(void *, f32 *);
+extern "C" void Pane_SetRect(void *, void *);
 struct ElemBA958 {
     u8 pad[0xE0];
 };
@@ -1111,7 +1109,6 @@ static V_BA67C lightFrom_BA67C[3];
 static V_BA67C lightTo_BA67C[3];
 static f32 cardSize_BA67C[2];
 extern void *gGraphics;
-extern "C" void Math_ClearVec4(void *);
 extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" s32 Screen_GetPixelHeight(void *);
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
@@ -1201,7 +1198,6 @@ extern "C" void RunnerBoxes_PlaceWindows(ObjBA958 *arg0) {
 
 #pragma cplusplus reset
 
-extern "C" void RunnerBoxes_Destroy(void);
 const f32 lbl_1_rodata_9B48[14] = {
     114.753685f, 34.07157f, -78.57531f, -262.0f, -114.753685f, 184.74706f, 0.20556f, -204.32664f, -408.0f,
     -184.74706f, 94.0f, 64.0f, 79.0f, 50.0f

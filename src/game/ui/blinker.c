@@ -6,6 +6,7 @@
 #include "engine/scene/node3d.h"
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/ui/picture_model.h"
+#include "engine/2d/palette_anim.h"
 extern void *lbl_1_data_6380[];
 typedef struct L5BCC0_Obj { s32 unk0; s16 unk4; s16 unk6; u8 unk8; u8 unk9; u8 unkA; u8 unkB; } L5BCC0_Obj;
 extern void Blinker_ApplyEntry(void *, void *);
@@ -205,7 +206,6 @@ extern "C" void *MenuBackground_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma optimize_for_size reset
-extern void fn_800224D4(void *, int);
 void MenuBackground_Finish(void *arg0) {
     fn_800224D4(arg0, 1);
 }

@@ -2,11 +2,12 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "engine/sound/sound_director.h"
+#include "game/season/performance_score.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 extern s32 lbl_1_data_150420;
 extern s32 lbl_1_data_150424;
@@ -263,7 +264,6 @@ extern s32 lbl_1_data_150424;
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #define W(i) ((s32 (*)(void *, s32))LeagueBests_GetValue)(self, i)
 #define A ((u32 (*)(s32, s32, u32, s32))PerformanceScore_CalcPoints)
 #define B ((u32 (*)(s32, s32, u32, s32))PerformanceScore_CalcPointsLowerBetter)
@@ -286,7 +286,7 @@ u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 
 #pragma dont_inline reset
 
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 
 #pragma dont_inline on

@@ -33,7 +33,7 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern void TextPicture_Destroy(void *, s32);
+extern void *TextPicture_Destroy(void *, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -84,7 +84,7 @@ extern void *memset(void *, int, u32);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;

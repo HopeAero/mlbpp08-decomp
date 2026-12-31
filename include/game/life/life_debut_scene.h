@@ -17,6 +17,7 @@ void fn_1_4C3618(void);
 void fn_1_4C376C(void *);
 u32 LifeRest_Apply(void *);
 void LifeItemList_RemoveAt(void *, s32);
+void *fn_1_4C3338(void *, s32);
 
 #ifdef __cplusplus
 }

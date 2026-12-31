@@ -16,6 +16,17 @@ s32 SavePort_RequestFiles(void);
 s32 SavePort_AreFilesLoaded(void);
 void SavePort_LeaveFirstJob(void);
 void SavePort_LeaveWork(void);
+void SavePort_Update(void *);
+void SavePort_Close(void *);
+s32 SavePort_GetResult(void *);
+s32 SavePort_SelectChannel(void *, s32);
+s32 SavePort_TryFirstJob(void *);
+void SavePort_DropJob(void *);
+s32 SavePort_StartJob(void *, void *);
+void SavePort_LaunchJob(void *);
+void SavePort_Start(void *);
+void SavePort_UpdateHomeMenu(void *);
+void SavePort_BindWindow(void *);
 
 #ifdef __cplusplus
 }

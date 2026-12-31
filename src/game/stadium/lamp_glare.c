@@ -12,6 +12,9 @@
 #include "game/stadium/ballpark.h"
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/lens_flare.h"
+#include "engine/math/math.h"
+#include "game/stadium/collision_geometry.h"
+#include "game/stadium/stadium.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -32,7 +35,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
     }
 }
 #pragma cplusplus reset
-extern void Stadium_GetViewPlane(f32 *, void *, s32);
 
 extern s32 Memory_New(s32);
 #pragma cplusplus on
@@ -42,7 +44,6 @@ struct FieldVec {
     FieldVec(const FieldVec &v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
-extern void LensFlare_Place(void *, void *);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
     p[1] = a;
@@ -51,8 +52,8 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
-void PieceMesh_Destroy(void *, s32);
-void Task_Destroy(void *, s32);
+void *PieceMesh_Destroy(void *, s32);
+void *Task_Destroy(void *, s32);
 #pragma cplusplus on
 struct Glare_700A5C;
 extern "C" Glare_700A5C *LampGlare_Create(Glare_700A5C *, s32, s32, s32, s32);
@@ -108,7 +109,7 @@ extern void *memset(void *, int, u32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" s32 ModelNode_SetTextureSet(...);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -136,8 +137,8 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
-extern void ModelNode_Init(void *);
+extern void *PieceMesh_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -362,8 +363,8 @@ extern "C" {
 void Task_Init(void *);
 void *FileData_GetAddress(s32, s32);
 extern void *lbl_1_data_165CF8[];
-void PieceMesh_Init(void *);
-void ModelNode_Init(void *);
+void *PieceMesh_Init(void *);
+void *ModelNode_Init(void *);
 }
 static inline s32 screenWidth_700A5C() { return ((Screen_700A5C *)Engine_GetGraphics())->width; }
 static inline s32 screenHeight_700A5C() { return ((Screen_700A5C *)Engine_GetGraphics())->height; }
@@ -463,7 +464,7 @@ s32 FileData_LoadPalette(s32, s32);
 Shared_700A5C *TextureTable_Create(s32);
 void TextureTable_SetTextures(void *, void *);
 void TextureTable_SetPalettes(void *, void *);
-void PieceMesh_SetPieceCount(void *, s32);
+s32 PieceMesh_SetPieceCount(void *, s32);
 void Node3D_SetPosition(void *, const Vec_700A5C &);
 void ModelNode_SetShader(void *, void *);
 Shared_700A5C *RenderState_Create(void);
@@ -547,18 +548,13 @@ extern "C" s32 LampGlare_Build(Glare_700A5C *self) {
 #pragma function_align 4
 #pragma fp_contract off
 extern "C" {
-void Camera_GetProjection(void *, f32 *);
-void Camera_GetViewport(void *, f32 *);
-void fn_1_7557C8(void *, u8);
-s32 fn_1_755CA0(void *, const Vec_700A5C *, f32);
 f32 *Camera_GetEye(void *);
-void *Plane_MakeFromPoints(void *, const Vec_700A5C *, const Vec_700A5C *, const Vec_700A5C *);
 void Gfx_Project(f32, f32, f32, void *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void Mtx_RotateZYXVec(Mtx_700A5C *, const Vec_700A5C &);
-void Mtx_ScaleColumnsXYZ(Mtx_700A5C *, f32, f32, f32);
-void Mtx_RotateZ(Mtx_700A5C *, f32);
+void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
+f32 *Mtx_RotateZ(void *, f32);
 Mtx_700A5C Mtx_Concat3(const Mtx_700A5C &, const Mtx_700A5C &);
-void MeshPiece_AddVertex(void *, void *);
+s32 MeshPiece_AddVertex(void *, void *);
 f32 Vec_GetLength(const Vec_700A5C &);
 }
 extern "C" {
@@ -745,7 +741,7 @@ s32 Ballpark_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void Task_QueryType(void);
+extern s32 Task_QueryType(s32, void *, s32 *);
 void *lbl_1_data_165CF8[8] = {
     0, 0, (void *)LampGlare_Destroy, (void *)Task_QueryType, (void *)LampGlare_RunStep, (void *)LampGlare_Build,
     (void *)LampGlare_Update, (void *)LampGlare_Release

@@ -65,7 +65,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus reset
 
 extern void Pane_SetPos(void *, void *);
-extern void TeamCell_Init(void *, s32, s32, s32);
 extern void *lbl_1_data_14F698[];
 
 void *SeasonTeamCell_Create(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
@@ -262,10 +261,8 @@ extern "C" void SeasonTeamCell_ShowTeamWithNumber(Obj5B962C *arg0, s32 arg1, s32
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern void TeamCell_SetTeam(void);
-extern void TeamCell_ShowBackground(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_14F698[26] = {
     0, 0, (void *)SeasonTeamCell_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

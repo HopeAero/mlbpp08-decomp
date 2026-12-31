@@ -94,7 +94,6 @@ s32 Sound_Init(void) {
     return 1;
 }
 
-void SoundEngine_PostChange(s32, s32, s16, s32);
 void KssStream_FindQueuedPhrase(s32);
 
 void Sound_Post(s32 arg0) {
@@ -113,7 +112,7 @@ void Sound_FindQueuedPhrase(s32 arg0) {
     KssStream_FindQueuedPhrase(arg0);
 }
 
-void Sound_GetQueuedCount(void) {
+void Sound_GetQueuedCount(s32 arg0) {
     KssStream_GetQueuedCount();
 }
 
@@ -123,7 +122,7 @@ void fn_800618FC(void) {
 
 s32 fn_80061908(void) { return 0; }
 
-void fn_80061910(void) {
+void fn_80061910(s32 arg0) {
 
 }
 

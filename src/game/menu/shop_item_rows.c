@@ -18,6 +18,7 @@
 #include "game/season/draft_prospects.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
+#include "game/match/hud/zone_grid.h"
 extern void *lbl_1_data_163870[];
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -35,7 +36,7 @@ static inline void Free_6E0C6C(void *p) {
     if (p != 0) Memory_Delete(p);
 }
 #pragma cplusplus reset
-void Pane_Draw(void);
+void Pane_Draw(void *);
 #pragma cplusplus on
 class D9134Obj {
 public:
@@ -173,7 +174,7 @@ void *ShopCardList_Create(void *arg0) {
 }
 
 extern void __destroy_arr(void *, void *, int, int);
-extern void PlayerList_Destroy(void *, int);
+extern void *PlayerList_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void *ShopCardList_Destroy(void *arg0, s32 arg1) {
     s32 off;
@@ -232,7 +233,6 @@ void *ShopCardList_New(s32 arg0) {
 }
 #pragma cplusplus on
 extern "C" int ShopNotices_GetScreen(int *);
-extern "C" void fn_1_71920(void *, s16 *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *TeamPicker_CreateIn(s32, void *, s32);
 extern "C" void *Math_SetPoint(void *, f32, f32);
@@ -388,8 +388,8 @@ typedef struct S6D8E18 {
     O6D8E18 *b[40];
 } S6D8E18;
 void PositionBadge_SetPosition(void *, u8);  s32 fn_1_16DF4(); void fn_1_16EAC();  
-void ScrollBar_SetCount(); void Player_Unpack(); void *PlayerTable_GetById(); s32 Player_GetMainPosition(); s32 IdListIter_NotEqual(); void IdList_Begin();
-u16 *IdListIter_Get(); void IdListIter_Next(); void IdList_End();   s32 fn_1_873A4();
+void ScrollBar_SetCount(); void Player_Unpack(void *, void *); void *PlayerTable_GetById(); s32 Player_GetMainPosition(); s32 IdListIter_NotEqual(); void IdList_Begin();
+u16 *IdListIter_Get(); void IdListIter_Next(void *); void IdList_End(void *, void *);   s32 fn_1_873A4(void *);
 void ShopCardList_ShowTeam(S6D8E18 *self) {
     s32 n;
     u8 *list;
@@ -485,8 +485,8 @@ void ShopCardList_ScrollDown(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_44CE0[2] = { 0.0f, 1.0f };
 const u8 lbl_1_rodata_44CE8[4] = { 0, 1, 0, 1 };
 

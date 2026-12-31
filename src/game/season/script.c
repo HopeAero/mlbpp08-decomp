@@ -18,6 +18,7 @@
 #include "game/season/ui/team_player_info_list.h"
 #include "game/season/ui/unsigned_players_panel.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -51,17 +52,9 @@ s32 Season_IsStartOfMonth(void *, s32, void *);
 s32 Season_IsPeriodEnd(void *, s32, void *);
 s32 Season_IsOffsetDay(void *, s32, void *);
 s32 Season_GetYearIndex(void);
-void LevelTask_Start(void *);
 void *Contract_CreateRenewalTask(void *);
 void ContractRenewalTask_Start(void *);
-void Leaders_GiveTitles(void *, s32);
-void Decline_RunYear(void *);
-void AllStar_CountVotes(void *, s32);
-void *AllStarPicker_Create(void *);
 s32 AllStarPicker_Destroy(void *, s32);
-void AllStar_CountFinalVotes(void *, s32);
-void *AllStarPicker_Init(void *);
-void AllStar_PickTeams(void *);
 #pragma cplusplus on
 struct VObjDel5EBDCC { virtual ~VObjDel5EBDCC(); };
 class Ptr5EBDCC {
@@ -97,8 +90,6 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" int fn_1_621B04(void *);
-extern "C" int LevelTask_IsBusy(void *);
 extern "C" int ContractRenewalTask_IsRunning(void *);
 typedef struct { s32 a, b; } R5E6A90;
 #pragma cplusplus on
@@ -155,7 +146,7 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
 extern void EventPanel_Destroy(void *, int);
-extern void WindowHolder_Destroy();
+extern void *WindowHolder_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -241,8 +232,6 @@ __declspec(section ".rodata") static P5E6534 k8 = { 0x40000040, 0x40000044 };
 __declspec(section ".rodata") static T5E6534 k10 = { { 0x40000048, 0x4000004C, 0x40000050 } };
 __declspec(section ".rodata") static C5E6534 kc = { { 1, 0, 1 } };
 extern "C" int SeasonMessageExtraList_GetCount(int *arg0);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 extern "C" void WindowHolder_Set(void *, void *);
@@ -352,7 +341,7 @@ s32 Script_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-void fn_1_5E6984(void) {}
+void fn_1_5E6984(void *arg0) {}
 
 #pragma cplusplus on
 extern "C" void Script_Update(Obj5E6988 *arg0) {
@@ -361,7 +350,7 @@ extern "C" void Script_Update(Obj5E6988 *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_1_5E69E0(void) {}
+void fn_1_5E69E0(void *arg0) {}
 
 #pragma cplusplus on
 extern "C" int Script_Open(Obj5E69E4 *arg0, int arg1, int arg2) {
@@ -451,7 +440,7 @@ s32 Script_GetArg(W5E6C74 *arg0, s32 arg1) {
     return arg0->unk40[arg0->unk4C + arg1];
 }
 
-void Script_SetWaiting(void *arg0, u8 arg1) {
+void Script_SetWaiting(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x60) = arg1;
 }
 
@@ -517,11 +506,11 @@ s32 Script_GetCalledMessage(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x38);
 }
 
-void Script_SetCalling(u8 *arg0, u8 arg1) {
+void Script_SetCalling(u8 *arg0, s32 arg1) {
     arg0[0x62] = arg1;
 }
 
-void Script_SetLeaving(u8 *arg0, u8 arg1) {
+void Script_SetLeaving(u8 *arg0, s32 arg1) {
     arg0[0x63] = arg1;
 }
 
@@ -633,7 +622,7 @@ extern "C" s32 DayTasks_IsBusy(const u8 *arg0) {
 
 #pragma cplusplus reset
 extern void Season_GetPreviousDay(void *, void *);
-void Season_GetYesterday(void) {
+void Season_GetYesterday(void *arg0) {
     Season_GetPreviousDay(Season_GetCalendar(), Season_GetToday());
 }
 
@@ -642,8 +631,8 @@ void *Season_GetTomorrow(void) {
     return Season_GetNextDay(Season_GetCalendar(), Season_GetToday());
 }
 
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 const s32 lbl_1_rodata_3D910[2] = { 0, 0 };
 const s32 lbl_1_rodata_3D918[11] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12 };
 const s32 lbl_1_rodata_3D944[5] = { 13, 14, 15, 16, 17 };

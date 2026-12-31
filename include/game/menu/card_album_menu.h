@@ -17,6 +17,7 @@ u8 CardCollection_GetState(s32, u32);
 u8 *CardCollection_FindState(s32, u32);
 void *CardEntryList_Add(void *, u32);
 s32 *CardEntryList_FindEntry(void *, u32);
+void *CardEntryList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

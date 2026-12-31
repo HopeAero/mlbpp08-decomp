@@ -22,6 +22,10 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/match/hud/cut_in.h"
+#include "game/match/state/match_state.h"
+#include "game/roster/player_card.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -32,7 +36,6 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern void *Pitch_RollDelivery(void);
-extern void Pitch_InitFlight(void *);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -548,19 +551,17 @@ const u8 abilityBits725448[13] = { 0, 0x0A, 0x1B, 0x33, 0x63, 0xA3, 0xBB, 0x12 }
 void BattingPractice_Start(void) {
     void BattingPractice_ClearResults(void);
     s32 AtBat_ResetPitch();
-    s32 Player_GetBattingSide();
-    s32 Player_GetThrowingHand();
-    s32 Player_SetPitcherRole();
-    s32 Player_SetOwnPitchType();
+    u8 Player_GetBattingSide(void *);
+    u8 Player_GetThrowingHand(void *);
+    void Player_SetOwnPitchType(void *, u32);
     s32 Player_SetPitchSlot();
-    s32 Player_SetStamina();
-    s32 Player_SetControl();
-    s32 Player_SetPitchSpeed();
+    void Player_SetStamina(void *, u8);
+    void Player_SetControl(void *, u8);
+    void Player_SetPitchSpeed(void *, u8);
     s32 Player_SetPitchingForm();
     s32 Player_SetThrowingHand();
-    s32 Player_SetGloveColor();
-    s32 Player_SetSkinColor();
-    s32 Player_SetUniformNumber();
+    void Player_SetGloveColor(void *, u32);
+    void Player_SetSkinColor(void *, u32);
     ((void (*)(void))AtBat_ResetCamera)();
     if (((s32 (*)(void))Match_IsPracticeMode)() != 0 && *(s8 *)(gGameState + 0x13A) != 1) {
         void *team = *(void **)(gMatch + 0x19FA0);
@@ -611,7 +612,6 @@ void BattingPractice_Start(void) {
 }
 #pragma use_lmw_stmw reset
 #define G725660 (*(u8 **)gAtBat + 0x30000)
-extern u16 Player_GetPitchingForm(void *arg0);
 /* Gets the next pitch of batting practice ready. */
 void BattingPractice_PreparePitch(void) {
     *(f32 *)(G725660 + 0x75FC) = 0.0f;
@@ -852,10 +852,7 @@ void BattingPractice_BeginHit(void) {
 #define P ((u8 *)gAtBat[0] + 0x30000)
 /* Batting practice: follows the hit for a moment and then gives its points. */
 void BattingPractice_UpdateHit(void) {
-    void AtBatScene_HideBall(void *);
     void BattingPractice_ScoreHit(void);
-    void *MatchState_GetCutIns(void);
-    void CutIn_SetKind(void *, s32);
     ((s32 (*)())Pitch_UpdateAfterPlate)();
     if (P[0x756a]++ > 0x24 || *(f32 *)(P + 0x75f0) > 30.0f) {
         if (AtBatScene_Get() != 0) {
@@ -886,7 +883,6 @@ void BattingPractice_UpdateHit(void) {
 void BattingPractice_UpdateAfterPitch(void) {
     s32 AtBat_NotifyPitcherOfResult();
     s32 AtBatScene_ShowPitchSpeed();
-    void AtBatScene_HideBall(void *);
     extern u8 lbl_1_bss_BA58[];
     extern void Hud_ShowPitchName(f32 a, f32 b);
     extern void Hud_ShowPitchHint(void);
@@ -1016,7 +1012,6 @@ void BattingPractice_Leave(void) {
     }
 }
 
-extern void AtBatScene_HideBall(void *);
 #pragma optimize_for_size on
 /* Batting practice: the batter fouled the ball off his own body; waits and goes on with the next pitch. */
 void BattingPractice_UpdateSelfHit(void) {

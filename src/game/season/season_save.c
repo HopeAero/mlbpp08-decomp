@@ -25,6 +25,10 @@
 #include "game/season/ui/trade_panel.h"
 #include "game/season/ui/weekly_award_row.h"
 #include "game/ui/scroll_window.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/roster/packed_player.h"
+#include "game/save/save_jobs.h"
+#include "game/save/save_port.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -69,9 +73,9 @@ typedef struct PlayerPos5C {
     u32 pos : 4;
     u32 pad5C_6 : 6;
 } PlayerPos5C;
-extern void FreeAgents_ListUserPlayers(void);
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void FreeAgents_ListUserPlayers(u8 *);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 extern void WeeklyAwardPanel_Build(void *arg0);
 extern void WeeklyAwardPanel_RequestFiles(void* arg0);
 extern void* WinterFreeAgents_Destroy(void* arg0, int arg1);
@@ -104,8 +108,8 @@ static inline void SetPlayerPos(PlayerPos5C *player, u8 pos) {
     }
     player->pos = pos;
 }
-extern void PackedPlayer_SetAptitude(void *, u8, u8); /* set the level at a position */
-extern void PackedPlayer_SetRoleAptitude(void *, u8, u8); /* set a pitcher role's level: 0..2 */
+ /* set the level at a position */
+ /* set a pitcher role's level: 0..2 */
 extern const s32 gMadeUpPositions[10][10]; /* [main position][position] */
 extern const s32 lbl_1_rodata_3DFF8[2];
 #pragma cplusplus on
@@ -151,7 +155,7 @@ typedef struct Tree5F2330 {
     Node5F2330 *root;
     s32 unk4;
 } Tree5F2330;
-extern Node5F2330 *FreeAgentTree_Find(void *, void *);
+extern void *FreeAgentTree_Find(void *, void *);
 extern Node5F2538 *MarketTree_GetPrevious(Node5F2538 *);
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
@@ -182,10 +186,10 @@ public:
 };
 #pragma cplusplus reset
 extern s32 gFreeAgentLastDayRounds;
-extern void RosterFiller_New();
-extern void RosterFiller_Get();
+extern void RosterFiller_New(void);
+extern void *RosterFiller_Get(void);
 extern void RosterFiller_Complete();
-extern void RosterFiller_Free();
+extern void RosterFiller_Free(void);
 void* fn_1_5F3A6C(u8* arg0);
 extern s32 gSeasonSaveLastSlot[];
 extern void SeasonSaveReader_SetStep(void *, s32);
@@ -213,8 +217,6 @@ typedef struct Unk5F3978 {
     u32 unk104_3 : 29;
 } Unk5F3978;
 void *SeasonSaveBlock_Init(u8 *arg0);
-extern s32 SavePort_GetResult(void *);
-extern s32 SavePort_IsBusy(void *);
 extern void SlotSavePort_StartRead(void *, s32, s32, void *);
 extern void SlotSavePort_StartWrite(void *, s32, s32, void *);
 extern void *Season_GetCalendar(void);
@@ -269,7 +271,7 @@ extern void *memset(void *, int, unsigned long);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void SlotTree_Remove(void *, int);
 extern void fn_1_5F32F0(void *, void *, void *);
-extern s32 Season_IsEventDay(void *, s32, s32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 
 extern s32 Season_GetUserTeam();
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -471,7 +473,7 @@ extern "C" void Window_AddText(void *, u32, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *SeasonMessage_GetQueue();
+extern void *SeasonMessage_GetQueue(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -587,13 +589,10 @@ struct Page5F1124 {
     V5F1124 *marks;     /* 0x1A0 */
 };
 extern "C" {
-void Window_AddPanelByPair(void *, s32, void *, s32, s32);
-void WeeklyAwardRow_SetTitlePosXY(void *, f32, f32);
-void WeeklyAwardRow_ShowWeek(void *, s32);
-void WeeklyAwardRow_SetWinnerPos(void *, void *, s32, s32);
+void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 void Window_AddText(void *, u32, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
-s32 WeeklyAward_GetLastWeek();
+s32 WeeklyAward_GetLastWeek(void);
 }
 static inline void mark5F1124(void *marks, const s32 &cell, s32 i, s32 j) {
     f32 at[4] __attribute__((aligned(16)));
@@ -650,7 +649,7 @@ void *WinterFreeAgents_Init(void *arg0) {
     return arg0;
 }
 
-extern void FreeAgents_Destroy(void*, int);
+extern void *FreeAgents_Destroy(void *, s32);
 void* WinterFreeAgents_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { FreeAgents_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -672,17 +671,17 @@ extern s32 Roster_CountFielders(s32);
 extern s32 Roster_CountPitchers(s32);
 extern int FreeAgentMapIter_AreDifferent(void *, void *);
 extern int FreeAgentMapIter_GetNode(void *);
-extern s32 *FreeAgentMapIter_Next(void *);
+extern s32 *FreeAgentMapIter_Next(s32 *);
 extern void FreeAgentMap_Insert();
 extern void FreeAgentMap_Clear(void *);
-extern void FreeAgentMap_Begin(void *, void *);
+extern void FreeAgentMap_Begin(s32 *, void *);
 extern void FreeAgentMap_End(int *, void *);
 extern void FreeAgentMap_Find(s32 *, void *, void *);
 extern s32 RosterRow_HasNewTeam(void *);
 extern void RosterRow_SetOfferingTeam(void *, s32, s32);
 extern s32 RosterRow_IsOfferingTeam(void *, s32);
 extern s32 RosterRow_CountOfferingTeams(void *);
-extern void PlayerOffers_RateUserOffer(void *, void *, s32, s32);
+extern s32 PlayerOffers_RateUserOffer(void *, void *, s32, s32);
 extern void PlayerOffers_AddTeamOffer(void *, void *, s32);
 extern s32 PlayerOffers_PickOffer(void *);
 extern void *PlayerIdList_GetEntry(void *arg0);
@@ -833,14 +832,14 @@ void *PlayerIdList_GetEntry(void *arg0) {
     return RosterIdList_Get(field, value);
 }
 
-extern void OfferRowList_Create();
+extern void *OfferRowList_Create(void *);
 extern void RosterRow_CreateCopy();
-extern void OfferRowList_Push();
+extern void OfferRowList_Push(void *, void *);
 extern void OfferRowList_Begin();
 extern void MarketMap_Remove();
 extern void WinterFreeAgents_ApplySignings(void *);
 extern void OfferRowList_Destroy();
-extern s32 FreeAgentMap_GetCount();
+extern s32 FreeAgentMap_GetCount(void *);
 
 s32 *fn_1_5F1938(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
 
@@ -848,7 +847,7 @@ void PlayerIdList_MoveNext(s32 *arg0) {
     *arg0 += 1;
 }
 
-extern s32 fn_1_5CA5D0();
+extern s32 fn_1_5CA5D0(void *);
 void PlayerIdList_GetEnd(void *, void *);
 void PlayerIdList_GetEnd(void *arg0, void *arg1) {
     PlayerIdList_SetPlace(arg0, fn_1_5CA5D0(arg1), (s32)arg1);
@@ -1004,7 +1003,7 @@ extern "C" void WinterFreeAgents_ApplySignings(void *self) {
 
 void fn_1_5F1ED8(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
-extern void PlayerScoreList_Destroy(void *, s32);
+extern void *PlayerScoreList_Destroy(void *, s32);
 extern void *PlayerScoreEntry_Init(void *, u16, s32);
 extern void PlayerRanking_SetPlayers(void *, void *);
 extern u16 PlayerRanking_GetPlayer(void *, s32);
@@ -1340,7 +1339,6 @@ public:
 };
 extern "C" Obj62B680 *Roster_GetManager(void);
 #endif
-extern "C" int Roster_FillEmptySlot(Obj62B680 *, int, void *);
 extern "C" void PlayerMover_Forget(void *, int);
 extern "C" int PlayerMover_ReadSlot(void *arg0, u16 arg1, void *arg2);
 extern "C" void PlayerMover_AfterMove(void *arg0, u16 arg1, int arg2) {
@@ -1790,7 +1788,7 @@ void* SeasonSaveReader_Get(void) { return gSeasonSaveReader[0]; }
 
 extern void *lbl_1_data_153E48[];
 void SeasonSaveSummary_Clear(Unk5F36E4 *arg0);
-void LifeSaveSummary_Clear(void *);
+void *LifeSaveSummary_Clear(void *);
 void SeasonSaveReader_ClearSummaries(u8 *arg0);
 int SeasonSaveReader_IsOpen(void) {
     return gSeasonSaveReader[0] != 0;
@@ -2041,7 +2039,7 @@ void *SeasonData_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-void LifeData_ClearCareer(void *);
+void *LifeData_ClearCareer(void *);
 void *SeasonSaveBlock_Destroy(void *, int);
 void *LifeSaveBlock_Destroy(void *, int);
 
@@ -2116,8 +2114,6 @@ typedef struct Unk5F3E24_Entry {
 typedef struct Unk5F3E24_Table { Unk5F3E24_Entry e[14]; } Unk5F3E24_Table;
 extern void *const gSeasonSaveReaderSteps[];
 extern void SeasonSaveReader_CopyStep(void *, Unk5F3E24_Entry *);
-extern void SlotSavePort_StartFilesCheck(void *);
-extern s32 SlotSavePort_HasAnyFile(void *);
 extern void SeasonSaveReader_UpdateSlotStates();
 
 u8 *SeasonSaveReader_GetSeasonSummary(u8 *arg0, s32 arg1) {
@@ -2189,7 +2185,6 @@ void SeasonSaveReader_StepEndCheck(u8 *arg0) {
 }
 
 extern void SeasonSaveReader_SetStep(void *, s32);
-extern void SlotSavePort_StartSummaryRead(void *, void *, void *, void *, s32);
 void SeasonSaveReader_ClearSummaries(u8 *arg0);
 void SeasonSaveReader_StepBeginSummaries(u8 *arg0) {
     arg0[0x50] = 0;

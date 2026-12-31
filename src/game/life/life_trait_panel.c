@@ -15,12 +15,26 @@
 #include "game/life/life_start_days.h"
 #include "game/life/life_stats.h"
 #include "game/life/life_store_panel.h"
-#include "game/life/life_trait_panel.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/roster_and_period_stats.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
+#include "game/season/condition.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LifeGauge_New(void *, void *);
+void LifeRest_EndOwnEarly(void);
+void *LifeTextFrame_New(void *, s32, s32, s32);
+void LifeTextFrame_SetLineCount(void *, s32);
+void LifeTrade_NoteTrade(s32, s32);
+void LifeTraitPanel_PlaceCursor(u8 *);
+void LifeTraitPanel_StartScroll(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 class VDel4FB554 { public: virtual void vf08(s32); };
@@ -64,7 +78,7 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 extern void CpuTrade_Destroy(void *, int);
 extern void *lbl_1_data_1410F0[];
-extern void CpuTrade_Create(void *);
+extern void *CpuTrade_Create(void *);
 extern void CpuTrade_Set(void *, void *);
 extern u16 Life_GetPlayerId(void);
 extern u32 *LifeSeason_GetMoveRules(void);
@@ -169,7 +183,7 @@ int fn_1_4DC5C4(void) {
 
 void LifeMoveRules_SetOffered(u32 *arg0);
 /* Notes that some club has put the MLB Life player in a trade. */
-void LifeTrade_NoteOffer(s32 arg0, s32 arg1, u32 arg2) {
+void LifeTrade_NoteOffer(s32 arg0, void *arg1, s32 arg2) {
     u32 id = Life_GetPlayerId();
     if (id == arg2) {
         LifeMoveRules_SetOffered(LifeSeason_GetMoveRules());
@@ -475,7 +489,7 @@ void LifeTextFrame_SetLineSpacing(u8 *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 /* Shows or hides one of the lines of the frame. */
-extern "C" void LifeTextFrame_ShowLine(C4DCEDC *arg0, s32 arg1, s32 arg2) {
+extern "C" void LifeTextFrame_ShowLine(C4DCEDC *arg0, void *arg1, s32 arg2) {
     switch (arg2) {
     default:
         return;
@@ -544,7 +558,7 @@ u32 LifeMoveRules_CanBeHurt(u32 *arg0) {
     return (*arg0 >> 28) & 1;
 }
 
-extern u8 Life_GetFatigue(void);
+extern s32 Life_GetFatigue(void);
 extern u8 Life_GetInjuryGuardDays(s32);
 extern u32 fn_1_4A3A68(void);
 /* Changes the chance of getting hurt: more with fatigue, less with the multi-vitamin. */
@@ -605,7 +619,7 @@ extern int Rotation_GetStarter(void *, void *);
 extern int Season_IsSpringTraining(void);
 extern int PlayerTable_IsRelieverRole(int);
 extern int PlayerTable_IsCloserRole(int);
-extern int Rotation_GetDaysToStart(void *, int);
+extern s32 Rotation_GetDaysToStart(void *, u32);
 /* Tells who starts: the MLB Life pitcher if it is his turn. */
 int LifeRotation_GetStarter(void *arg0, void *arg1) {
     int r = ((int (*)(void))Life_GetPlayerId)();
@@ -639,9 +653,7 @@ void LifeRest_EndOwnEarly(void) {
 
 extern s32 Season_GetToday(void);
 extern u16 Life_GetDebutDay(void);
-extern s32 Condition_GetFatigue(void *);
 extern s32 Life_IsDebutPlanned(void);
-extern void Condition_LowerFatigue(void *, s32);
 /* Ends the rest of the MLB Life pitcher before a match he has to play. */
 void LifeRest_EndEarly(u16 arg0, void *arg1) {
     s32 b;
@@ -881,14 +893,13 @@ extern "C" {
 #pragma cplusplus on
 
 extern "C" void CpuTrade_RunTeam(void);
-extern "C" void Panel_SetOuterHeight(void);
-extern "C" void fn_1_6391BC(void);
-extern "C" void fn_1_6391C4(void);
-extern "C" void fn_1_639220(void);
-extern "C" void fn_1_6392A8(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" u32 fn_1_6391BC(void *, u8 *);
+extern "C" u32 fn_1_6391C4(void);
+extern "C" void fn_1_639220(void *, void *, u8 *, u8 *);
+extern "C" void fn_1_6392A8(s32, s32, s32, s32);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 void *lbl_1_data_1410F0[12] = {
     0, 0, (void *)LifeTrade_Destroy, (void *)fn_1_4DC5C4, (void *)fn_1_4DC6D8, (void *)LifeTrade_NewsOfTrade,

@@ -20,6 +20,13 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/edit/look_preview.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/match/hud/wind_panel.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/batter_grade_row.h"
 extern void Traits_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -139,7 +146,7 @@ public:
 };
 #pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 extern void NumberList_FreeLink(void*);
 void NumberList_ClearLinks(void *);
 void NumberList_InitPlace(int *, int);
@@ -150,7 +157,6 @@ extern void *lbl_1_data_29C0[];
 void *NumberList_Create(void *);
 extern void BenchList_Create(void *);
 extern void *PitcherRoleMenu_Create(void *);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -425,9 +431,9 @@ void PitcherRoleMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 #pragma cplusplus on
-extern "C" void Traits_CopyFromPlayer(void *, void *);
+extern "C" void *Traits_CopyFromPlayer(void *, void *);
 extern "C" void Traits_Assign(void *, void *);
-extern "C" int Traits_GetPitcherRole(void *);
+extern "C" u32 Traits_GetPitcherRole(void *);
 extern "C" void Traits_SetPitcherRole(s32, void *);
 extern "C" void NumberList_AddLink(void *, void *);
 extern "C" s32 NumberList_GetCount(void *);
@@ -663,7 +669,7 @@ extern "C" void Screen_SetState(void *, s32);
 extern "C" int Player_IsUsed(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" { s32 ListCursor_DidMove(void *); void Screen_Update(void *); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32);  void ListCursor_MoveLeft(void *); void ListCursor_MoveRight(void *); s32 Engine_GetSound(void); void Sound_PlayEffect(s32, s32);  }
+extern "C" { s32 ListCursor_DidMove(void *); void Screen_Update(void *); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(void *);  s32 ListCursor_MoveLeft(void *); s32 ListCursor_MoveRight(void *); s32 Engine_GetSound(void); void Sound_PlayEffect(s32, s32);  }
 class V206FC { public: virtual void vf8(); virtual void vfC(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual s32 vfB8(s32); virtual s32 vfBC(); virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4(); virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124(); virtual void vf128(); virtual void vf12C(); virtual void vf130(s32); virtual void vf134(); virtual void vf138(); virtual void vf13C(); };
 class B206FC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); };
 typedef struct { u8 d[0x18]; } R206FC;
@@ -955,18 +961,16 @@ extern "C" s32 PitcherRoleMenu_SelectOption(void *arg0) {
 #pragma cplusplus on
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void PlayerCard_SetSide(void *, s32);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
-extern "C" void *PlayerCard_GetNode(void *);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
+extern "C" s32 PlayerCard_GetNode(void *);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
 extern "C" s32 Match_IsSeasonMode(void);
-extern "C" void AnimatedSprite_SetData(s32, s32, s32, s32, s32);
 extern "C" void *AnimatedSprite_New(void *, void *);
 extern "C" void Picture_SetPalettes(void *, void *);
-extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
+extern "C" void *PlayerPlate_New(void *, void *);
+extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" void Button_SetPicture(void *, s32, u32);
 extern "C" void *Button_Create(void *, void *);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void MessageWindow_SetText(void *, void *, s32);
@@ -1246,7 +1250,6 @@ typedef struct S223C8 {
     u8 tab[8][0x18]; s32 state; s32 cur; s32 x41C0; u32 x41C4;
 } S223C8;
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma fp_contract off
@@ -1351,10 +1354,7 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
     extern void PlayerCard_SetPlayer(void *, void *);
     extern void PlayerCard_SetInjury(void *, u8);
     extern void PlayerCard_SetFilled(void *, s32);
-    extern void SeasonPlayerCard_SetPlayer(void *, void *);
-    extern s32 Player_GetConditionData(u16);
     extern u32 Contract_GetYearsWithTeam(u16);
-    extern void PlayerSheet_ShowPlayerWithYears(void *, void *, u8);
     extern void PlayerSheet_ShowPlayer(void *, void *);
     extern void PlayerSheet_SetInjury(void *, u8);
     s32 v, k;
@@ -1631,7 +1631,7 @@ extern "C" void NumberList_ClearLinks(void *);
 extern "C" void NumberList_AddLink(void *, void *);
 extern "C" s32 NumberList_GetCount(void *);
 extern "C" void Traits_Destroy(void *, s32);
-extern "C" int Traits_GetPitcherRole(void *);
+extern "C" u32 Traits_GetPitcherRole(void *);
 extern "C" void Traits_SetPitcherRole(s32, void *);
 /* Reads again the roles and the order of the starters from the team. */
 extern "C" void PitcherRoleMenu_LoadRoles(V22F44 *obj) {
@@ -1697,7 +1697,7 @@ extern "C" void Player_SetTraits(void *, void *);
 extern "C" u8 fn_1_16EA4(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Traits_Copy(void *, void *);
+extern "C" void *Traits_Copy(void *, void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma opt_dead_assignments off
@@ -1833,7 +1833,7 @@ extern "C" void PitcherRoleMenu_KeepRoles(u8 *me) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-int Traits_GetPitcherRole(void *);
+u32 Traits_GetPitcherRole(void *);
 /* Tells the usual job of a pitcher: starter, reliever, closer and so on. */
 u8 Player_GetPitcherRole(void *arg0) {
     return Traits_GetPitcherRole((char *)arg0 + 0x7C);
@@ -1873,7 +1873,7 @@ extern "C" void NumberList_AddLink(void *, void *);
 extern "C" s32 NumberList_GetCount(void *);
 extern "C" s32 NumberList_GetAt(void *, u32);
 extern "C" void PitcherRoleMenu_RemoveStarter(void *, s32);
-extern "C" int Traits_GetPitcherRole(void *);
+extern "C" u32 Traits_GetPitcherRole(void *);
 extern "C" void Traits_SetPitcherRole(s32, void *);
 /* Puts the picked pitcher in the role and place chosen, and orders the groups again. */
 extern "C" void PitcherRoleMenu_DropPitcher(S23420 *self) {
@@ -1944,7 +1944,6 @@ u8 *PitcherRoleMenu_GetPlayers(void) {
 s32 PitcherRoleMenu_GetPlayerCount(void) { return 0x28; }
 
 #pragma cplusplus on
-extern "C" void Roster_ListStarters(void *, u8, void *);
 extern "C" void *PlayerNumberList_Create(void *);
 extern "C" void *PlayerNumberList_Destroy(void *, int);
 extern "C" int PlayerNumberList_GetCount(int *);
@@ -2192,19 +2191,19 @@ void *PlayerNumberList_FindByte(void *arg0, s32 a1) {
     return node + index + 12;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -2212,7 +2211,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_2870[4] = { 0, 0, (void *)PlayerNumberList_Destroy, 0 };
 void *lbl_1_data_2880[80] = {
     0, 0, (void *)PitcherRoleMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

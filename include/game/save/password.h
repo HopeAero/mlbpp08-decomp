@@ -14,6 +14,11 @@ s32 Password_Decode(void *);
 void *PasswordGrid_New(void *);
 void PasswordGrid_Clear(u8 *);
 void *StaminaBar_New(void *);
+void Password_Reset(void *);
+void Password_SetText(void *, void *);
+void Password_CopyPlayerOut(void *, void *);
+void StaminaBar_SetFatigue(u8 *, s32);
+void StaminaBar_SetPercent(void *, u8);
 
 #ifdef __cplusplus
 }

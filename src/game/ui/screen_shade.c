@@ -85,8 +85,8 @@ extern "C" void *ScreenShade_Add(void *arg0) {
 }
 
 #pragma cplusplus reset
-extern void Quad_SetRect(void *, f32 *);
-extern void Quad_SetCornerColor(void *, s32, f32 *);
+extern void Quad_SetRect(void *, void *);
+extern void Quad_SetCornerColor(void *, s32, void *);
 /* Makes the sheet as big as the screen and half black. */
 void ScreenShade_Reset(f32 *o) {
     f32 a[4] __attribute__((aligned(16)));
@@ -169,9 +169,8 @@ void ScreenShade_Update(void *arg0) {
     Pane_Draw(p);
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Quad_GetLocalRect(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_40FD0[16] = {
     0, 0, (void *)ScreenShade_Destroy, (void *)Quad_TryCast, (void *)Node_SetVisible, (void *)ScreenShade_Update,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

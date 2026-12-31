@@ -17,6 +17,8 @@ void SuccessStatusPanel_Refresh(void *);
 void SuccessStatusPanel_SetView(void *, s32);
 void SuccessStatusPanel_DrawPlate(u8 *, s32, s32, s32);
 void SuccessStatusPanel_DrawSymbol(u8 *, s32, s32, s16, s16, s32);
+void SuccessStatusPanel_SetHeight(u8 *, s32);
+void SuccessStatusPanel_ShowAtOnce(u8 *);
 
 #ifdef __cplusplus
 }

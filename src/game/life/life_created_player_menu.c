@@ -29,6 +29,9 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/team_logo.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/save/password.h"
+#include "game/ui/batter_grade_row.h"
 void *Life_GetPlayerRecord(void);
 typedef struct Grid43BEB0 {
     u8 pad0[0x2BA4];
@@ -43,14 +46,13 @@ s32 PlayerTable_GetById(s32);
 s32 Roster_GetSlot(s32, s32);
 extern void Player_Unpack(void *, void *);
 void Player_ReadRosterEntry(void *, s32);
-void *Lineup_GetPlayerInRow(s32, s32);
+void *Lineup_GetPlayerInRow(s32, s16);
 void Player_Copy(void *, s32);
 void PlayerCard_SetInputLocked(void *, s32);
 s32 Input_IsTeamRightPressed(s32);
 s32 Input_IsTeamLeftPressed(s32);
 void TeamPicker_StartForward(void *);
 void TeamPicker_StartBack(void *);
-s32 TeamPicker_GetPreviousTeam(void *);
 s32 fn_1_DA32C(void *);
 void Scene_ShowBackground(void *);
 void LifeCreatedPlayerMenu_BuildParts(void *);
@@ -111,7 +113,7 @@ const s8 lbl_1_rodata_2A9D0[10][5] = {
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 void Screen_SetState(void *, s32);
-extern void fn_1_14348(void *);
+extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 #pragma cplusplus on
 struct Ptmf444AF4 {
@@ -161,13 +163,10 @@ struct D6A40_Del { virtual ~D6A40_Del(); };
 struct D890C_Holder { D6A40_Del *object; };
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 extern void *Screen_GetLayer(void *, s32);
 extern void *TeamPicker_CreateIn(void *, void *, int);
-extern void TeamPicker_Add(void *, int, int, int, int, int, int);
 extern void *LifePasswordMenu_Create(u8 *);
 extern void PasswordGridHolder_Init(int *, int);
-extern void YesNoWindowHolder_Init(void *, int);
 extern void *lbl_1_data_136C78[];
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1] ;
@@ -440,7 +439,7 @@ void LifeCreatedPlayerMenu_RequestFiles(void *arg0) {
 extern s32 Match_GetLoadedPlayer(s32);
 extern s32 Match_IsLoadedPlayerUsed(s32);
 extern s32 Input_IsFinishPressed(s32);
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 s32 LifeCreatedPlayerMenu_ReadTeamButtons(u8 *);
 /* Builds the screen where a created player is chosen to start MLB Life with him when its files are in. */
 void LifeCreatedPlayerMenu_BuildStep(u8 *arg0) {
@@ -787,13 +786,12 @@ void LifeCreatedPlayerMenu_OnLeave(u8 *arg0) {
 #pragma fp_contract off
 #pragma opt_common_subs off
 extern "C" void TeamPicker_SetTeam(void *, s32);
-extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" void Match_LoadClubPlayers(s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
 #pragma ppc_iro_level 1
@@ -945,16 +943,13 @@ void LifePasswordMenu_RequestFiles(void *arg0) {
 
 /* Builds the screen that shows the password of the MLB Life player when its files are in. */
 void LifePasswordMenu_BuildStep(void *arg0) {
-    extern void *PasswordGrid_New(void *);
     extern void PasswordGridHolder_Set(void *, void *);
     extern void *PasswordGridHolder_Get(void *);
     extern void *Life_GetPlayerRecord(void);
     extern void *Life_GetPlayerSlot(void);
-    extern void Player_UnpackWithRosterEntry(void *, void *, void *);
     extern void fn_1_779E0(void *, u32);
     extern void PasswordGrid_ShowPlayer(void *, void *);
     extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-    extern void fn_1_4C488(void *, s32);
     extern void *LifeText_Get(s32, s32);
     extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
     extern void LifePasswordMenu_SetState(void *, s32);
@@ -1099,20 +1094,20 @@ void *LifePitcherStatsMenu_New(void *arg0) {
     return p;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

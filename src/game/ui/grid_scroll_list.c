@@ -3,9 +3,26 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "game/roster/pitch_chart.h"
-#include "game/ui/grid_scroll_list.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/page_scroll_list.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void GridScrollList_Build(void *, void *);
+void *GridScrollList_Create(void *);
+void GridScrollList_EnterHeader(void *);
+void *GridScrollList_GetColumnList(void *);
+void *GridScrollList_GetNode(void *);
+void GridScrollList_IsSliding(void *);
+void GridScrollList_Release(void *);
+void GridScrollList_SetPosition(void *, void *);
+void GridScrollList_SetVisible(void *);
+void GridScrollList_ShowHeaderCursor(void *);
+void GridScrollList_WaitEnterHeader(void *);
+#ifdef __cplusplus
+}
+#endif
 static u32 s_571C28_0 = 0x40035468;
 static u32 s_571C28_1[3] = { 0x40035364, 0x400353AC, 0x400353F4 };
 static u32 s_571C28_2 = 0x400351A0;
@@ -732,13 +749,13 @@ public:
     virtual ~Vt5709D0();
 };
 
-extern "C" void ScrollList_IsSliding(void *);
+extern "C" s32 ScrollList_IsSliding(void *);
 extern "C" void TabbedScrollList_ShowHeaderCursor(void *);
 extern "C" void TabbedScrollList_EnterHeader(void *);
-extern "C" void ScrollList_ResetToTop(void *, s32);
+extern "C" s32 ScrollList_ResetToTop(void *, s32);
 extern "C" void fn_1_547984(void *);
 #pragma cplusplus reset
-extern void TabbedScrollList_Destroy(void *, int);
+extern void *TabbedScrollList_Destroy(void *, s32);
 extern void TabbedScrollList_WaitEnterHeader(void *);
 extern void ScrollList_SetCursorStill(void *, s32);
 s32 GridScrollList_Destroy(s32 arg0, int arg1) {
@@ -936,17 +953,17 @@ void Screen_InsertNode_570C0C(void *arg0, void *arg1, s32 arg2) {
 
 #pragma cplusplus on
 
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void TabbedScrollList_GetEvent(void);
-extern "C" void TabbedScrollList_IsBusy(void);
-extern "C" void TabbedScrollList_SetEnabled(void);
-extern "C" void fn_1_5449E4(void);
-extern "C" void fn_1_5451E8(void);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" s32 TabbedScrollList_GetEvent(void *);
+extern "C" s32 TabbedScrollList_IsBusy(void *);
+extern "C" void TabbedScrollList_SetEnabled(void *, s32);
+extern "C" void fn_1_5449E4(void *);
+extern "C" void fn_1_5451E8(void *);
 void *lbl_1_data_149ED0[32] = {
     0, 0, (void *)GridScrollList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)GridScrollList_Update, (void *)GridScrollList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

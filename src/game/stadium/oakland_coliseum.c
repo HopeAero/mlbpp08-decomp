@@ -40,8 +40,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -55,8 +53,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -118,7 +114,7 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -164,7 +160,6 @@ static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
@@ -178,7 +173,6 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -350,8 +344,6 @@ void *fn_1_704150(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 void *lbl_1_data_1663A8[44] = {
     0, 0, (void *)OaklandColiseum_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_704150, (void *)PlayCamera_StartInjuryView,

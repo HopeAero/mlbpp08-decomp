@@ -32,7 +32,7 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 /* The switch table and five sequence labels share the data pool with the
  * callbacks. The switch in LifeMenu_Choose will supply the table once recovered. */
 
-void* SeasonScreen_Init(void);
+void SeasonScreen_Init(void *);
 
 #pragma optimize_for_size on
 
@@ -110,7 +110,7 @@ void LifeCareerSheetMenu_BuildStep(void *arg0) {
     Screen_AddTitleAt(arg0, 0x1052, lbl_1_data_135DF8[*(s32 *)((u8 *)arg0 + 0x2B98)], v[0], v[1]);
     Screen_SetState(arg0, 5);
 }
-void Pane_SetPos();
+void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class Obj4362D8 {
 public:
@@ -243,19 +243,19 @@ class V436504 { public: virtual void v08(); virtual void v0C(); virtual void v10
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec436504;
 typedef struct { u8 pad[0x2b9c]; V436504 *arr[4]; } Obj436504;
 extern "C" void LifeCareerSheetMenu_Destroy(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -271,7 +271,6 @@ extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {
     extern V436504 *Picture_AddFromFile(void *, s32, s32, s32);
     extern V436504 *CursorFrame_New(void *, s32);
     extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-    extern void Pane_AddX(void *, f32);
     Vec436504 v;
     s32 width;
     s32 ofs;

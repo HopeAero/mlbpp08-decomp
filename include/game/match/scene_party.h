@@ -12,6 +12,7 @@ void *SceneParty_Destroy(void *, s32);
 s32 SceneParty_Update(u8 *);
 void *MatchIntro_New(void *, void *);
 void MatchIntro_Delete(void);
+s32 SceneParty_StartPart(void *, s32);
 
 #ifdef __cplusplus
 }

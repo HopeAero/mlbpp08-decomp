@@ -8,6 +8,7 @@
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
 #include "game/system/quat.h"
+#include "game/model/model.h"
 
 extern void *gMotionClips[];
 
@@ -61,7 +62,6 @@ static inline void Release83A8(Sub83A8 *p) {
 }
 extern void *lbl_1_data_25858[];
 extern void *lbl_1_data_25890[];
-int Look_GetBodyShirtPlace(char *);
 extern Bss156A0C gShirtImage;
 
 typedef struct {
@@ -77,9 +77,7 @@ extern s32 lbl_1_bss_8A2C;
 extern const f32 lbl_8031BDE8;
 extern f32 lbl_1_bss_83C8[4];
 extern f32 lbl_1_bss_83D8[4];
-int Look_GetHeadGearPlace(void *);
 void *Gfx_GetTextures(s32);
-void TexSet_LoadPalette(void *, void *, s32);
 void TexSet_LoadImage(void *, void *, s32);
 void TexSet_InvalidateAll_80053914(void *, void *);
 u8 Gfx_GetAlphaUpdate(s32);
@@ -236,12 +234,6 @@ void Gfx_SetProjection(s32, void *);
 void fn_80046030(s32, void *);
 void fn_80045DF8(s32, void *);
 void Gfx_SetViewport(s32, void *);
-s32 Look_IsNumberVisible(void *);
-s32 Look_IsChestLetterVisible(void *);
-s32 Look_IsCapLetterVisible(void *);
-s32 Look_GetCapFrontPlace(void *);
-s32 Look_GetHelmetFrontPlace(void *);
-s32 Look_GetHeadShirtPlace(void *);
 void UniformCanvas_PaintShirtBase(void *);
 void UniformPainter_PaintNumber(void *);
 void UniformCanvas_PaintCapBase(void *);
@@ -336,7 +328,7 @@ extern "C" void *UniformCanvas_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Gets the memory the uniforms are painted on: one buffer to work and two for the results. */
-extern "C" s32 UniformCanvas_Init(void) {
+extern "C" s32 UniformCanvas_Init(void *arg0) {
     fn_1_1795E8();
     if (sPainters == 0) {
         sCanvas = Heap_Alloc(gMem1Heap, 0x10000, 0x20);
@@ -510,7 +502,7 @@ extern "C" void UniformPainter_PaintShirt(Painter156C98 *p, Entry157A5C *picture
 }
 #pragma cplusplus reset
 
-void fn_1_157384(void *arg0) {
+void fn_1_157384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma cplusplus on
 static inline void putPicture(Painter156C98 *p, s32 i, Target156C98 *x) {
@@ -648,11 +640,11 @@ extern "C" void UniformPainter_PaintCap(Painter156C98 *p, Entry157A5C *pictures,
 }
 #pragma cplusplus reset
 
-void fn_1_157A58(void *arg0) {
+void fn_1_157A58(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma cplusplus on
 /* Leaves the picture of another place where the uniform goes. */
-extern "C" void UniformPainter_UseShirtPicture(void *arg0, s32 arg1, s32 arg2, char *arg3) {
+extern "C" void UniformPainter_UseShirtPicture(void *arg0, void *arg1, void *arg2, char *arg3) {
     Painter156C98 *p = (Painter156C98 *)arg0;
     p->who = (u8 *)arg3;
     p->pictures = (Entry157A5C *)arg1;
@@ -879,8 +871,7 @@ void UniformCanvas_Reset(void *arg0)
     M2C_FIELD(arg0, s32 *, 0x1FC) = -1;
 }
 
-extern void Node_Update(void);
-extern void Node_Draw(void);
+extern void Node_Update(void *);
 const f32 lbl_1_rodata_12D0C[43] = {
     64.0f, 32.0f, 36.0f, 47.0f, 44.0f, 59.0f, 4.0f, 28.0f, 12.0f, 40.0f, 37.0f, 49.0f, 42.0f, 54.0f, 2.0f, 10.0f,
     38.0f, 46.0f, 52.0f, 20.0f, 18.0f, 60.0f, 26.0f, 62.0f, 48.0f, 16.0f, 14.0f, 50.0f, 22.0f, 8.0f, 56.0f, 88.0f,

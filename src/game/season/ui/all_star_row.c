@@ -37,9 +37,9 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 #pragma cplusplus reset
-extern void Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern void NumberTextHolder_Init(void *, s32);
-extern void NumberTextHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void *PlaceNumberHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void *lbl_1_data_150098[];
@@ -103,8 +103,8 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 extern void NodeHolder_Init(void *, s32);
 extern void PictureHolder_Init(void *, s32);
-extern void PictureHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 
 void PlayerRowHolder_Init(int *, int);
 void *PlayerRowHolder_Destroy(void *, int);
@@ -127,7 +127,7 @@ void WindowHolder_Init(void *, int);
 #pragma cplusplus on
 extern "C" {
 void WindowHolder_Set(void *, void *);
-void PlayerRowHolder_Set(int *, void *);
+void PlayerRowHolder_Set(void *, void *);
 }
 
 #pragma cplusplus on
@@ -508,7 +508,7 @@ void Window_SetImmediateDraw(void *, s32);
 void PlayerNameCard_ShowRecordWithPosition(void *, void *);
 void PlayerNameCard_ShowRecord(void *, void *);
 void RankNumber_Place(void *, s32, s32);
-void NumberText_SetEra(void *, s32, s32);
+void NumberText_SetEra(void *, u16, s32);
 s32 PlaceNumberHolder_Access(s32 *);
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
 void PlaceNumberHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
@@ -710,8 +710,8 @@ static inline void VClsE0_call3C(void *o) { ((VClsE0 *)o)->vf3C(); }
 static inline void VCls5B9_del(void *o) { ((VCls5B9 *)o)->vf08(1); }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_150098[34] = {
     0, 0, (void *)AllStarRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -3,7 +3,18 @@
 #include "engine/2d/picture.h"
 #include "engine/file/file_data.h"
 #include "game/profile/profile_match.h"
-#include "game/ui/label_and_slides.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *Label_SetFont(void *, s32);
+s32 Label_SetLetters(u8 *, u16 *, s32);
+void Text_ClearColors(u8 *);
+s32 Text_GetLength(u8 *, u16 *);
+u32 Text_UseColor(u8 *, s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset

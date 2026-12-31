@@ -20,6 +20,9 @@
 #include "game/ui/stretch_frame.h"
 #include "game/ui/team_logo.h"
 #include "game/ui/text_picture.h"
+#include "engine/2d/picture_group.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class V2412A8 {
 public:
@@ -89,12 +92,10 @@ class V2423Del { public: virtual ~V2423Del(); };
 struct Rod28_242E { s32 v[7]; };
 extern u8 *gMatch;
 extern struct Rod28_242E lbl_1_rodata_202E4;
-extern void Math_ClearVec4(void *);
 extern void TeamPicker_GetLogoPos(void *, int);
 extern f32 TeamPicker_GetLogoGap(void);
 extern void TeamPicker_GetLeftGroupPos(void *);
 extern void TeamPicker_GetRightGroupPos(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void TeamPicker_MovePlace(void *, void *, s32);
 extern void TeamPicker_DrawStrips(void *);
 extern void TeamPicker_GoPreviousPlace(s32 *);
@@ -120,7 +121,6 @@ extern void *StretchFrame_New(void *, s32);
 extern void StretchFrame_SetSize(void *, f32, f32);
 extern void fn_1_CC7C0(void *, s32);
 extern void fn_1_243070(void *);
-extern void StretchFrame_SetPosVector(void *, void *);
 void fn_1_242BF4(u8 *arg0, u8 arg1);
 void TeamPicker_SetFrameColor(u8 *arg0, s32 arg1);
 #pragma cplusplus on
@@ -1267,7 +1267,7 @@ extern "C" void TeamPicker_Release(Fn24036CObj *arg0) {
 #pragma cplusplus reset
 
 /* Adds a team to a bar: its number, its group, the colour of its logo and the colour of its strip. */
-void TeamPicker_Add(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, void *arg6) {
+void TeamPicker_Add(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void *arg6) {
     u8 *self = arg0;
     Unk240458 info;
     s32 local8[2];
@@ -1285,7 +1285,7 @@ void TeamPicker_Add(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5,
 
 extern int PickerTeamList_Add(void *, void *);
 extern s32 LeagueTeam_GetTeamId(void *);
-void TeamPicker_Add(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, void *arg6);
+void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
 int fn_1_2404C4(void *arg0, void *arg1) {
     return PickerTeamList_Add(arg0, arg1);
 }
@@ -1389,7 +1389,7 @@ done:;
 
 #pragma cplusplus on
 /* Shows or hides a bar of teams. */
-extern "C" void *TeamPicker_Show(void *arg0) {
+extern "C" void *TeamPicker_Show(void *arg0, s32 arg1) {
     V24D870 *p = *(V24D870 **)((u8 *)arg0 + 0x67c);
     if (p == 0) {
         return p;
@@ -1399,7 +1399,7 @@ extern "C" void *TeamPicker_Show(void *arg0) {
 #pragma cplusplus reset
 
 /* Puts a bar of teams at a place of the screen. */
-void TeamPicker_SetPos(void *arg0) {
+void TeamPicker_SetPos(void *arg0, void *arg1) {
     void *p = *(void **)((u8 *)arg0 + 0x67C);
     if (p == NULL) {
         return;
@@ -1861,12 +1861,12 @@ float TeamPicker_GetLarger(float a, float b) {
     return a > b ? a : b;
 }
 
-void fn_1_2419D8(void *arg0, u8 arg1);
+void fn_1_2419D8(void *, s32);
 void fn_1_2419CC(void *arg0) {
     fn_1_2419D8((u8 *)arg0 + 0x710, 1);
 }
 
-void fn_1_2419D8(void *arg0, u8 arg1) {
+void fn_1_2419D8(void *arg0, s32 arg1) {
     *((u8 *)arg0 + 0x2D) = arg1;
 }
 
@@ -2569,7 +2569,6 @@ void TeamPicker_GetLeftStripOffset(void *arg0) {
     Vec_Subtract(arg0, a, b);
 }
 
-extern void Math_ClearRect(void *);
 /* Tells which part of the screen the logos of a bar can be seen in. */
 void TeamPicker_GetWindow(f32 *arg0) {
     f32 a[4] __attribute__((aligned(16)));

@@ -14,6 +14,7 @@ s32 AllStarRow_ShowCandidate(s32, void *, s32, s32, s32);
 void PlaceNumberHolder_Init(s32 *, s32);
 void *PlaceNumberHolder_Destroy(void *, s32);
 s32 PlaceNumberHolder_Access(s32 *);
+void PlaceNumberHolder_Set(void *, void *);
 
 #ifdef __cplusplus
 }

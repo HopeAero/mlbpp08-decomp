@@ -14,6 +14,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/screen_shade.h"
+#include "game/arrange/uniform_editor.h"
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -219,26 +220,26 @@ extern void LoadingSign_Show(s32);
 extern void Screen_SetState(void *, int);
 #define CALL41A004(s) ((V41A004 *)(s))->vC0(0x198, 0)
 extern "C" void LifeCareerRoll_Update(S41A004 *self);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_Init(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void MenuScreen_BuildBackground(void *);
+extern "C" void MenuScreen_BuildParts(void *);
+extern "C" void MenuScreen_HideSheet(void *);
+extern "C" void MenuScreen_OpenSheet(void *);
+extern "C" void MenuScreen_ShowSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_Init(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -419,7 +420,6 @@ extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
 
 void *Screen_GetLayer(void *, s32);
 void SeasonLayout_GetPicturePosition(f32 *, s32, u32);
-void Math_CopyPoint(void *, void *);
 /* Tells whether a fact of the history takes one line or more. */
 u8 LifeHistoryLine_GetLineCount(u8 *arg0) {
     return arg0[0x1E8];

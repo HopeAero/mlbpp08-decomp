@@ -25,6 +25,9 @@
 #include "game/season/ui/travel_map.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/roster/player_table.h"
 void *memset(void *, int, u32);
 extern u8 Player_GetPositionGroups(void *);
 
@@ -39,7 +42,7 @@ struct VSub2D0964 {
 struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
 #pragma cplusplus reset
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
 typedef struct { u8 pad0[0x10]; s8 guard; u8 pad1[3]; u8 reg[0xc]; u8 obj[0xe4]; } S2D2208;
 extern S2D2208 lbl_1_bss_F868;
@@ -97,8 +100,8 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void MenuScreen_Init(void *);
 void *DataMenu_GetText(s32 arg0);
 
-extern void ListCursor_Destroy(void *);
-extern void MenuScreen_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
+extern void *MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
     if (*pp != 0) {
         if (*pp != 0) {
@@ -116,7 +119,7 @@ static inline void del2C4F78(VDelObj2C4F78 **pp) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern u16 ListCursor_GetIndex(void *);
+extern s32 ListCursor_GetIndex(void *);
 
 extern void Screen_Update(void *);
 extern u8 *gMatch;
@@ -223,9 +226,9 @@ u8 *PasswordPlayersMenu_New(void *arg0) {
 extern void *lbl_1_data_73870[];
 extern void ListCursor_SetIndex(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
-extern void MenuScreen_Create(void *);
-extern void SavedPlayersStore_Create(void *);
-extern void ListCursor_Create(void *);
+extern void *MenuScreen_Create(void *);
+extern void *SavedPlayersStore_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void ListCursor_SetOrientation(void *, s32);
 extern void fn_1_8216C(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
@@ -354,9 +357,9 @@ void *PasswordPlayersMenu_Create(void *arg0) {
 class D2CD834 { public: virtual ~D2CD834(); };
 extern "C" {
 extern void *lbl_1_data_73870[];
-void SavedPlayersStore_Destroy(void *, s32);
-void ListCursor_Destroy(void *);
-void MenuScreen_Destroy(void *, s32);
+void *SavedPlayersStore_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
+void *MenuScreen_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 /* Destroys the saved custom players browser and password display screen. */
 void *PasswordPlayersMenu_Destroy(u8 *self, s32 flag) {
@@ -589,7 +592,6 @@ void *PlayerPlate_New(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, f32, s32, s32, s32);
 void *fn_1_10D1C(void *);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void HelpBox_SetText(void *, void *);
 void *DataMenu_GetText(s32);
 void PlayerSheet_ShowPlayer(void *, s32);
@@ -813,7 +815,7 @@ void PasswordPlayersMenu_SortByPosition(struct S2D1618 *self);
 void Popup_Get(void *);
 s32 fn_1_B8908(void);
 s32 ListCursor_GetCount(void *);
-u16 ListCursor_GetIndex(void *);
+s32 ListCursor_GetIndex(void *);
 s32 ListCursor_GetColumn(void *);
 void ListCursor_SetIndex(void *, s32);
 void PasswordPlayersMenu_RefreshPlates(u8 *);
@@ -824,8 +826,8 @@ void PasswordPlayersMenu_SortByIndex(u8 *);
 
 u8 CheatCode_IsTriggered(void *, s32);
 s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32);
-s32 Input_IsMinusPressed(s32); s32 Input_IsGroupRightPressed(s32); s32 Input_IsGroupLeftPressed(s32);
-void ListCursor_MoveRight(void *); void ListCursor_MoveLeft(void *); void ListCursor_MoveUp(void *); void ListCursor_MoveDown(void *); void ListCursor_GetPreviousIndex(void *);
+s32 Input_IsMinusPressed(s32); s32 Input_IsGroupRightPressed(void *); s32 Input_IsGroupLeftPressed(void *);
+s32 ListCursor_MoveRight(void *); s32 ListCursor_MoveLeft(void *); s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); s32 ListCursor_GetPreviousIndex(void *);
 s32 ListCursor_IsAtBottom(void *);
 void Screen_SetState(void *, s32);
 }
@@ -1325,7 +1327,7 @@ extern "C" void PasswordPlayersMenu_SlideAbilityHelpOut(u8 *arg0) {
     }
 }
 #pragma dont_inline reset
-extern "C" s32 PasswordGrid_ShowPlayer(...);
+extern "C" void PasswordGrid_ShowPlayer(void *, void *);
 struct V2D010C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 /* Shows the password of the chosen player. */
 extern "C" void PasswordPlayersMenu_ShowPassword(u8 *self) {
@@ -1532,7 +1534,6 @@ extern "C" void PasswordPlayersMenu_UpdateLoad(u8 *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 extern "C" u16 Player_GetSavedNameLetter(void *, s32);
-extern "C" void Player_SetSavedName(u8 *arg0, u16 *arg1);
 #pragma use_lmw_stmw on
 #pragma opt_loop_invariants off
 typedef struct { u16 id; u16 pad; s32 a; s32 b; s32 c; s32 d; } B2D084C;
@@ -1692,7 +1693,6 @@ extern const u16 lbl_1_rodata_14CF4;
 /* Loads all valid custom players from save slot zero, sorts them, and refreshes the grid and detail card. */
 void PasswordPlayersMenu_LoadSavedPlayers(u8 *obj) {
     void PasswordPlayersMenu_SortByIndex(u8 *);
-    void Pane_SetY(void *, f32);
     s32 ListCursor_GetCount(void *);
     void ListCursor_SetCount(void *, s32);
     s32 ListCursor_GetColumn(void *);
@@ -1765,8 +1765,6 @@ void PasswordPlayersMenu_ClearList(u8 *arg0) {
 /* Loads all players from an MLB team into the list for the hidden MLB browsing mode. */
 void PasswordPlayersMenu_LoadTeamPlayers(u8 *arg0) {
     extern s32 TeamList_GetTeam(s32);
-    extern s32 Roster_CountTeamPlayers(u8);
-    extern s32 Roster_GetTeamPlayerIdAt(u8, s16);
     extern void *PlayerTable_GetById(u16);
     extern void *Roster_GetTeamSlot(u8, s16);
     extern void Player_Unpack(void *, void *);
@@ -1877,7 +1875,7 @@ typedef struct S2D1618 { u8 pad[0x25288]; Pair2D arr[200]; } S2D1618;
 void PasswordPlayersMenu_SortByPosition(struct S2D1618 *self) {
     u32 PasswordPlayersMenu_GetPositionOrder(void *unused, void *item);
     void Memory_SwapBytes(u8 *arg0, u8 *arg1);
-    s32 Player_GetUniformNumber();
+    u16 Player_GetUniformNumber(void *);
     s32 fn_1_32BF90();
     s32 Player_GetMainPosition();
 
@@ -2037,26 +2035,26 @@ u32 PasswordPlayersMenu_GetPositionOrder(void *unused, void *item) {
 
 #pragma dont_inline on
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

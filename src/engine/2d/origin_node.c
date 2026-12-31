@@ -74,8 +74,7 @@ extern "C" void OriginNode_Draw(VObj8001CF04 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Node_Update(void);
-extern void Node_DrawSelf(void);
+extern void Node_Update(void *);
 void *lbl_80146A10[14] = {
     0, 0, (void *)OriginNode_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)OriginNode_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,

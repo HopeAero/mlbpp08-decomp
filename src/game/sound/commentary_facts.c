@@ -7,6 +7,7 @@
 #include "game/sound/commentary_queue.h"
 #include "game/sound/commentary_task.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/hud/line_score.h"
 /* voice line of each name: with and without the pause */
 const u32 voiceLinesA[298] = {
     0x0, 0x682A, 0x682B, 0x682C, 0x682D, 0x682E, 0x682F, 0x6830, 0x6831, 0x6832, 0x6833, 0x6834,
@@ -309,7 +310,6 @@ u32 Commentary_GetPreviousBatterResult(void);
 u32 Commentary_GetOutfieldHitZone(void *);
 u8 Commentary_GetTeamInningRuns(void *, s32, s32);
 s32 Commentary_CountHitsInRow(void);
-u32 CommentaryFacts_GetHomeRuns(void *, u16);
 s32 Commentary_GetHomeRunRuns(s32, u32);
 s32 Commentary_CountHomeRunsToCenter(void *);
 s32 Commentary_CountHomeRunsToLeft(void *);
@@ -1958,7 +1958,6 @@ u8 Commentary_GetMissingCycleHit(void * unused0) {
 }
 
 extern int CommentaryFacts_IsFirstYearPlayer(void *, s32);
-extern int CommentaryFacts_GetPlateAppearances(void *, u16);
 s32 Commentary_IsBatterDebut(void *arg0) {
     s32 p;
     u16 c;
@@ -2102,7 +2101,6 @@ u32 Commentary_GetHomeRunHittersCode(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 
-extern u16 CommentaryFacts_GetMemberId(void *, void *);
 #pragma use_lmw_stmw on
 s32 Commentary_CountHittersOfTens(u8 *arg0, u8 *arg1, u32 arg2) {
     u8 *p = arg1 + 0xF8;
@@ -2269,7 +2267,6 @@ s32 Commentary_GetNicknameLine(s32 unused, s32 arg1) {
     return lbl_1_rodata_13D6C[idx];
 }
 
-void *LineScore_Create(void *, s32, s32, s32, f32, f32);
 #pragma cplusplus on
 class Obj19B128Cls {
 public:

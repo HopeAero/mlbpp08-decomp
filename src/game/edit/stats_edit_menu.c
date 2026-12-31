@@ -21,6 +21,11 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/roster/player_card.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
 
 /* Screen object of this file (0xB1D0 bytes, vtable lbl_1_data_73B34). */
 typedef struct Screen2DA73C {
@@ -329,20 +334,20 @@ extern "C" void StatsEditMenu_EditAverage(void *);
 extern "C" void StatsEditMenu_EditHomeRuns(void *);
 extern "C" void StatsEditMenu_EditRunsBattedIn(void *);
 extern "C" void StatsEditMenu_EditEarnedRunAverage(void *);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -945,8 +950,6 @@ extern "C" void StatsEditMenu_ShowStats(void *arg0) {
 
 #pragma cplusplus reset
 
-void Player_SetRunsBattedIn(void *, u16);
-void Player_SetHomeRuns(void *, u16);
 u8 Player_GetMainPosition(void *);
 void Node_SetColor(void *, void *);
 #pragma cplusplus on
@@ -987,7 +990,6 @@ extern "C" void *PlayerCard_GetNode(s32);
 extern "C" void PlayerCard_SetPlayer(s32, void *);
 extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
-extern "C" void HelpBox_SetLines(void *, s32);
 #pragma fp_contract off
 extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     Screen2DA73C *self = (Screen2DA73C *)arg0;
@@ -1388,7 +1390,6 @@ void StatsEditMenu_MakeBattingStats(void *arg0) {
 /* Makes up last season's earned run average from the pitcher's abilities. */
 void StatsEditMenu_MakeEarnedRunAverage(void *arg0) {
     extern u8 Player_GetPitchSpeed(void *);
-    extern u8 Player_GetPitchLevel(void *, u8);
     extern s32 Ability_GetLetter(s32, u8);
     extern s32 rand(void);
     extern f32 StatsEditMenu_RateGoodTraits(void *);
@@ -1441,25 +1442,6 @@ void StatsEditMenu_MakeEarnedRunAverage(void *arg0) {
 #pragma fp_contract reset
 /* Share of the good pitching abilities the player has, from 0 to 100. */
 f32 StatsEditMenu_RateGoodTraits(void *arg0) {
-    extern s8 Player_HasQuickTempoTrait(void *);
-    extern s8 Player_GetPinchPitchingTrait(void *);
-    extern s8 Player_GetLuckTrait(void *);
-    extern s8 Player_GetHeavyBallTrait(void *);
-    extern s8 Player_GetRecoveryTrait(void *);
-    extern s8 Player_HasPickoffTrait(void *);
-    extern s8 Player_HasReflexesTrait(void *);
-    extern s8 Player_GetConsistencyTrait(void *);
-    extern s8 Player_GetVersusLeftyBatterTrait(void *);
-    extern s8 Player_HasIntimidatingPitcherTrait(void *);
-    extern s8 Player_HasGyroballTrait(void *);
-    extern s8 Player_HasStrongFinisherTrait(void *);
-    extern s8 Player_GetSafePitchTrait(void *);
-    extern s8 Player_GetQuickReleaseTrait(void *);
-    extern s8 Player_GetBreakingSpinTrait(void *);
-    extern s8 Player_HasLowPitchTrait(void *);
-    extern s8 Player_GetFastballLifeTrait(void *);
-    extern s8 Player_HasSameDeliveryTrait(void *);
-    extern s8 Player_HasDrKTrait(void *);
     Screen2DA73C *self = arg0;
     s32 count = 0;
     s32 total = 19;
@@ -1530,22 +1512,6 @@ f32 StatsEditMenu_RateGoodTraits(void *arg0) {
 }
 /* Share of the bad pitching abilities the player has, from 0 to 100. */
 f32 StatsEditMenu_RateBadTraits(void *arg0) {
-    extern s8 Player_GetPinchPitchingTrait(void *);
-    extern s8 Player_HasPoorSetPositionTrait(void *);
-    extern s8 Player_HasPoorCloserTrait(void *);
-    extern s8 Player_GetHeavyBallTrait(void *);
-    extern s8 Player_GetLuckTrait(void *);
-    extern s8 Player_GetRecoveryTrait(void *);
-    extern s8 Player_HasWildTrait(void *);
-    extern s8 Player_GetConsistencyTrait(void *);
-    extern s8 Player_GetVersusLeftyBatterTrait(void *);
-    extern s8 Player_HasSlowStarterTrait(void *);
-    extern s8 Player_GetSafePitchTrait(void *);
-    extern s8 Player_HasNaturalCutTrait(void *);
-    extern s8 Player_GetQuickReleaseTrait(void *);
-    extern s8 Player_HasCarelessTrait(void *);
-    extern s8 Player_GetBreakingSpinTrait(void *);
-    extern s8 Player_GetFastballLifeTrait(void *);
     Screen2DA73C *self = arg0;
     s32 count = 0;
     s32 total = 16;

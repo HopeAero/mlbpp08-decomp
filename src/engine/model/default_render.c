@@ -2,10 +2,12 @@
 #include "common.h"
 #include "unk8003E330.h"
 #include "engine/model/projected_shadow_shader.h"
+#include "engine/file/disc_queue.h"
+#include "engine/system/task.h"
 
 extern void **gCurrentModelRender;
 extern void *lbl_8031AFC4;
-extern void ModelRender_Init(void*);
+extern void *ModelRender_Init(void *);
 extern void *lbl_80168A08[];
 extern u8 gDefaultRenderTypeTag[4];
 int ModelRender_QueryType(int, void*, int*);
@@ -76,16 +78,9 @@ void *DefaultRender_Destroy(void *arg0, s32 arg1) {
 }
 
 
-extern void RefObject_Release(void);
-extern void ModelRender_BeginPass(void);
-extern void ModelRender_EndPass(void);
-extern void ModelRender_BeginModel(void);
-extern void ModelRender_SetVertexFormat(void);
-extern void ModelRender_SetSurface(void);
+extern void ModelRender_BeginPass(s32, s32);
+extern void ModelRender_EndPass(void *);
 extern void ModelRender_SetTexture(void);
-extern void ModelRender_LoadMatrixList(void);
-extern void ModelRender_EndModel(void);
-extern void ModelRender_DrawModel(void);
 void *lbl_80168A08[16] = {
     0, 0, (void *)RefObject_Release, (void *)DefaultRender_QueryType, (void *)DefaultRender_Destroy, (void *)fn_8000E184, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)DefaultRender_DrawPass, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,

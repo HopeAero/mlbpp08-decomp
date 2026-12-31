@@ -79,6 +79,16 @@ void PlayerRanking_SetScore(u8 *, s32, s32);
 void PlayerRanking_IsQualified(void);
 s32 PlayerRanking_GetRankedCount(void *);
 s32 PlayerRanking_GetCount(void *);
+void PlayerSearch_AddConditions(void *);
+void PlayerSearch_RequirePlayedPosition(void *, s32);
+void SearchCondition_InitWithValues(void *, void *, s32, s32);
+void *SearchCondition_InitWithData(void *, void *, void *);
+s32 PlayerRanking_GetScore(void *, s32);
+s32 PlayerRanking_GetRank(void *, s32);
+s32 PlayerRanking_GetFirstScore(void *);
+s32 PlayerRanking_GetLastScore(void *);
+void fn_1_58BFB0(void *, s32);
+void PlayerRanking_SetTieBreakByPosition(void *, s32);
 
 #ifdef __cplusplus
 }

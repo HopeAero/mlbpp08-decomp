@@ -20,6 +20,9 @@
 #include "game/sound/commentary.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/menu/boot_scene.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct {
     void *number;
     void *name;
@@ -58,7 +61,6 @@ extern void *lbl_1_data_612E0[];
 s32 LineupColumnRow_Destroy(s32 arg0, int arg1);
 
 void Pane_Draw(void *);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
 
@@ -122,7 +124,6 @@ extern "C" s32 Match_IsLifeMode(void);
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 
 #pragma cplusplus reset
@@ -374,7 +375,7 @@ typedef struct {
 extern Unk234340 *SoundDirector_GetMatchSetup(void);
 extern void SoundDirector_SetMatchSetup(Unk234340 *);
 extern Unk2340D4 *SoundDirector_GetSituation(void);
-extern void SoundDirector_SetSituation(Unk2340D4 *);
+extern void SoundDirector_SetSituation(void *);
 extern u32 Match_GetBattingPlayer(void);
 extern Unk23483C *gMatch;
 extern u8 *gGameState;
@@ -382,7 +383,6 @@ extern u8 *gAtBat;
 extern u8 Match_IsPinchHitterAtBat(void);
 extern void Announcer_IntroduceBatter(void *, void *);
 extern s32 Match_IsLifeMode(void);
-extern s32 Team_GetVoiceNumber(void *);
 extern u32 Rand_StepMatchSeed(void);
 s32 Announcer_IsDayGame();
 s32 Announcer_IsAllStarGame();
@@ -695,7 +695,7 @@ void Announcer_UpdateSituation(s32 arg0) {
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-void Announcer_UpdateMatchSetup(void) {
+void Announcer_UpdateMatchSetup(void *arg0) {
     Unk234340 state = *SoundDirector_GetMatchSetup();
     Unk23483C *game = gMatch;
     u8 **teams = lbl_1_bss_12068;
@@ -735,7 +735,6 @@ void Announcer_UpdateMatchSetup(void) {
     SoundDirector_SetMatchSetup(&state);
 }
 
-extern s32 Voice_GetColorName(u32);
 s32 Announcer_GetNameVoice(s32 arg0, void *arg1) {
     return Voice_GetColorName(Player_GetVoiceKey(arg1));
 }
@@ -807,7 +806,7 @@ s32 Announcer_GetPositionVoice(s32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_1_234828(void) { return 0; }
+s32 fn_1_234828(void *arg0) { return 0; }
 
 void Announcer_ForgetBatter(s32 *arg0) {
     *arg0 = 0;
@@ -1021,8 +1020,8 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void *FormIcon_New(void *, s32);
 extern "C" s32 lbl_1_data_612D8[];
 extern "C" void LineupColumn_Build(List234E14 *list, s32 type, s32 wide, s32 extra);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 extern "C" void LineupColumn_Build(List234E14 *list, s32 type, s32 wide, s32 extra) {
     f32 numberPos[4] __attribute__((aligned(16)));

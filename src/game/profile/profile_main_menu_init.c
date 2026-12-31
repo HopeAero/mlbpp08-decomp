@@ -36,17 +36,16 @@ void ProfileMainMenu_InitStatics(void) {
 }
 __declspec(section ".ctors") static void (*const fn_1_51891C_ctor)(void) = ProfileMainMenu_InitStatics;
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void ProfileMainMenu_Build(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 void *lbl_1_data_144470[56] = {
     0, 0, (void *)ProfileMainMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfileMainMenu_Release, (void *)ProfileMainMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfileMainMenu_RequestFiles,

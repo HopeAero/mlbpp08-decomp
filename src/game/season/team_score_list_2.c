@@ -214,7 +214,7 @@ s32 TeamFigure_IsBest(void *arg0) {
     return (*(u32 *)arg0 >> 1) & 1;
 }
 
-u32 TeamFigure_IsWorst(u32 *arg0) {
+s32 TeamFigure_IsWorst(u32 *arg0) {
     return (*arg0 >> 2) & 1;
 }
 

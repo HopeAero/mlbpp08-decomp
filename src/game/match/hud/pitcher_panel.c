@@ -14,6 +14,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_trait_panel.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -60,8 +61,8 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern s32 MatchLoad_IsInQuickPlay(void);
-extern u32 MatchLoad_Get(void);
-extern int fn_1_8B374(int *);
+extern s32 MatchLoad_Get();
+extern s32 fn_1_8B374(void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -154,7 +155,7 @@ extern void SlideGroup_Update(void *);
 
 #pragma cplusplus reset
 
-s32 *StepState_Destroy(s32 *, s32);
+s32 *StepState_Destroy(void *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
@@ -218,7 +219,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 
-extern void PlayerPlate_SetForm(void *, s32);
 
 #pragma cplusplus on
 #pragma function_align 4
@@ -833,7 +833,6 @@ extern "C" void PitcherPanel_UpdatePaused(void *arg0) {
     }
 }
 #pragma cplusplus reset
-extern "C" void PlayerPlate_SetForm(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma push
 #pragma opt_optimizecontrolflow off
@@ -842,7 +841,7 @@ extern "C" s32 MatchLoad_IsOnField(u32);
 extern "C" u16 Match_GetPlayerEra(void *, u8);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 /* Fills the pitcher's panel with name, form, earned run average and strikeouts of the match. */
-extern "C" void PitcherPanel_SetData(u8 *self, u8 a, u16 *arr, u8 b, u16 c, u16 d, u8 e, u8 f) {
+extern "C" void PitcherPanel_SetData(u8 *self, s32 a, u16 *arr, s32 b, u16 c, u16 d, s32 e, s32 f) {
     s32 i;
     VA6578 *o;
     self[0x508] = a;

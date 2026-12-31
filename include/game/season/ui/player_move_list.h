@@ -13,6 +13,7 @@ void DreamDraftPool_New(void);
 void DreamDraftPool_Free(void);
 void DreamDraftPool_RemovePlayer(u32);
 void *fn_1_686708(void *, void *, void *);
+void PlayerMoveList_AppendMove(void *, s32, s32);
 
 #ifdef __cplusplus
 }

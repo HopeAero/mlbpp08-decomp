@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/life/life_day_plan.h"
+#include "game/life/life_school_panel.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -22,7 +23,7 @@ struct It483 {
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void *Life_GetDayExp(void *);
+extern void *Life_GetDayExp(void);
 
 /* packed date: year since 1900, then the month */
 typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
@@ -47,10 +48,10 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 
-extern void Life_PlanToday(void *);
+extern s32 Life_PlanToday(void *);
 extern s32 LifePlan_IsSplit(void *);
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
+extern u16 Life_GetHistoryCount(void);
+extern void *Life_GetHistoryEntry(s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -215,7 +216,7 @@ extern s32 LifePlan_GetAct(void *, s32);
 #pragma dont_inline reset
 
 extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
+extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -276,7 +277,7 @@ extern u32 lbl_1_data_13A84C[];
 s32 Life_IsAtHome(void);
 s32 Life_HasItem(s32, s32, s32);
 u8 *Life_GetCar(s32);
-void Life_PlanToday(void *);
+s32 Life_PlanToday(void *);
 s32 LifePlan_IsSplit(void *);
 s32 LifePlan_GetAct(void *, s32);
 void LifeHobby_ListGolfClubs(struct L490130 *, s32);
@@ -623,7 +624,7 @@ u8 *LifeHobby_PlayDartsTogether(void *arg0, s32 arg1) {
 #pragma pop
 typedef struct { u16 x0; u8 x2; u8 x3; } P48F8AC;
 extern s32 lbl_1_rodata_2C818[][2];
-int Life_GetPlayerRecord();
+void *Life_GetPlayerRecord(void);
 int Life_RemoveThisItem();
 
 #pragma dont_inline off
@@ -769,9 +770,9 @@ extern u8 Life_GetEnergy(void);
 extern u8 Life_GetMood(void);
 extern void Life_AddMood(s32);
 extern u8 Life_GetRecoveryDays(void);
-extern void Life_AddRecoveryDays(s32);
+extern void Life_AddRecoveryDays(s8);
 extern u8 Life_GetInjuryGuardDays(s32);
-extern void Life_AddInjuryGuardDays(s32, s32);
+extern void Life_AddInjuryGuardDays(s32, s8);
 extern u8 Life_GetPracticeBonusDays(s32);
 extern void Life_AddPracticeBonusDays(s32, s32);
 static inline s32 atMost_48EFD4(s32 value, s32 limit) { return value > limit ? limit : value; }
@@ -1028,7 +1029,7 @@ extern u16 gLifeHobbies[];
 #pragma optimization_level 3
 #pragma opt_common_subs off
 /* Plays a video game: experience by its kind, more video game skill, 10 energy less. */
-s32 LifeHobby_PlayVideoGame(P48F8AC *p, s32 m) {
+u32 LifeHobby_PlayVideoGame(P48F8AC *p, s32 m) {
     void Life_AddEnergy(s32);
     s32 Life_AddSkillExp(s32, s16);
     void Life_AddPracticeBonusDays(s32, s32);
@@ -1219,10 +1220,9 @@ s32 LifeHobby_PlayChess(s32 arg0) {
 
 #pragma use_lmw_stmw on
 /* Goes for a drive: the car changes the mood, costs money and may break down for good. */
-s32 LifeHobby_DriveCar(u8 *arg0) {
+s32 LifeHobby_DriveCar(u8 *arg0, s32 arg1) {
     extern s8 LifeCar_GetMoodGain(int);
     extern s8 LifeCar_GetSecondMoodGain(int);
-    extern u8 LifeCar_GetTripCost(int);
     extern u8 LifeCar_GetBreakRate(int);
     extern void Life_AddMood(s32);
     extern void Life_AddSecondMood(s32);
@@ -1290,7 +1290,7 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 }
@@ -1593,7 +1593,7 @@ struct L490900 {
     Node490900 *last;
 };
 extern "C" {
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 extern s32 Life_HasItem(s32, s32, s32);

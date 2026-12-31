@@ -24,6 +24,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/arrange/arrange_search_mode.h"
 extern void Vec_Add(void *, void *, void *);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
@@ -35,7 +36,7 @@ class Obj3B3F { public: virtual void v08(); virtual void v0C(); virtual void v10
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 typedef struct Ent3B3668 { u8 a; u32 b; u32 c; u8 d; u8 e; } Ent3B3668;
 extern int LeagueTeam_GetGamesPlayed(void *);
 extern int LeagueTeam_GetWins(void *);
@@ -521,7 +522,7 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-s32 Rect_GetHeight(s32 *arg0);
+s32 Rect_GetHeight(void *);
 
 #pragma cplusplus on
 
@@ -752,20 +753,15 @@ extern void LeagueTeamCards_ShowCursor(void *, s32);
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void TeamSelectMenu_Build(void);
-extern void TeamSelectMenu_SlideFiguresIn(void);
-extern void TeamSelectMenu_SlideFiguresOut(void);
-extern void TeamSelectMenu_StoreTeams(void);
-extern void TeamSelectMenu_UpdateStep(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern void *LeagueMatchCardList_Destroy(register void *arg0, register int arg1);
 extern void *LeagueMatchList_Destroy(void *arg0, s32 arg1);
 extern void LeagueMatchList_Build(void *arg0);
@@ -783,12 +779,9 @@ extern s32 LeagueMatchTeamSelectMenu_Destroy(s32 arg0, int arg1);
 extern s32 LeagueMatchTeamSelectMenu_DestroyThunk(s32 arg0, int arg1);
 extern s32 LeagueRulesMenu_Destroy(s32 arg0, int arg1);
 extern s32 LeagueStadiumSelectMenu_Destroy(s32 arg0, int arg1);
-extern void fn_1_75709C(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-
-s32 Pane_SetPos(void *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus on
 extern "C" void *LeagueTeamCard_New(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -833,7 +826,7 @@ extern u32 lbl_1_data_12D1F8[6];
 extern void Vec_Add(void *, void *, void *);
 
 void LeagueTeamCards_SetIndex(void *arg0, s32 arg1) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     f32 q[4] __attribute__((aligned(16)));
     f32 r[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -854,7 +847,7 @@ void LeagueTeamCards_SetIndex(void *arg0, s32 arg1) {
 }
 
 s32 LeagueTeamCards_MoveLeft(void *arg0) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     f32 q[4] __attribute__((aligned(16)));
     f32 r[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -885,7 +878,7 @@ s32 LeagueTeamCards_MoveLeft(void *arg0) {
 }
 
 s32 LeagueTeamCards_MoveRight(void *arg0) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     f32 q[4] __attribute__((aligned(16)));
     f32 r[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -927,7 +920,7 @@ void LeagueTeamCards_SetCursorStill(u8 *arg0, s32 arg1) {
 
 extern u32 lbl_1_data_12D1F8[];
 void LeagueTeamCards_BuildCards(u8 *arg0) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     u8 buf[16] __attribute__((aligned(16)));
     u8 *q;
     u32 *t;
@@ -1180,8 +1173,6 @@ void LeagueMatchList_BuildParts(void *);
 extern s32 lbl_1_data_12D268[4];
 extern int LeagueMatchCardList_GetCount(int *);
 extern void LeagueMatchCardList_Add(void *, void *);
-extern void NumberText_ClearBox(void *);
-extern void Pane_MeasureTreeBox(void *, void *);
 int LeagueMatchCardStore_GetCount(int *);
 s32 LeagueMatchList_GetKind(void *);
 extern s32 lbl_1_data_12D258[2];
@@ -1189,7 +1180,7 @@ extern s32 lbl_1_data_12D260[2];
 void LeagueMatchList_Build(void *arg0) { LeagueMatchList_BuildParts(arg0); }
 
 void LeagueMatchList_SetKind(void *arg0, s32 arg1) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
     M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
     Picture_Load(M2C_FIELD(arg0, void **, 0xE4), 0x945, lbl_1_data_12D258[LeagueMatchList_GetKind(arg0)]);
@@ -1385,7 +1376,6 @@ s32 LeagueMood_Destroy(s32 arg0, int arg1) {
 }
 
 extern void *lbl_1_data_12D328[];
-extern void TeamSelectMenu_Create(void *);
 void *LeagueMatchTeamSelectMenu_Create(void *arg0) {
     TeamSelectMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_12D328);
@@ -1393,7 +1383,6 @@ void *LeagueMatchTeamSelectMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void TeamSelectMenu_Destroy(void *, int);
 s32 LeagueMatchTeamSelectMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TeamSelectMenu_Destroy((void *)arg0, 0);

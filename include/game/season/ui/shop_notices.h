@@ -29,6 +29,7 @@ void ShopNotices_Close(void);
 void *ShopNotices_Get(void);
 s32 ShopNotices_Update(u8 *);
 s32 ShopNotices_HasPending(void *);
+void ShopNotices_Queue(u8 *, void *, void *);
 
 #ifdef __cplusplus
 }

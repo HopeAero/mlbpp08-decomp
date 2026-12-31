@@ -22,6 +22,7 @@
 #include "game/league/league_match_card.h"
 #include "game/menu/boot_scene.h"
 #include "game/ui/team_logo.h"
+#include "game/match/hud/replay_wipe.h"
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
@@ -428,12 +429,7 @@ typedef struct Color_C1F0C { f32 r, g, b, a; } __attribute__((aligned(16))) Colo
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" Color_C1F0C *Math_SetVec4(Color_C1F0C *, f32, f32, f32);
-extern "C" void Node3D_SetScale(void *, Color_C1F0C *);
-extern "C" void Quad_SetX(void *, f32);
-extern "C" void Quad_SetY(void *, f32);
-extern "C" void Quad_SetScaleX(void *, f32);
-extern "C" void Quad_SetScaleY(void *, f32);
-extern "C" void Quad_SetAngle(void *, f32);
+extern "C" void Node3D_SetScale(void *, void *);
 extern "C" void Screen_SetQuadAlpha(void *, f32);
 extern "C" f32 MatchTitle_GetProgress(void *arg0, f32 a, f32 b);
 /* moves the screen one frame: it waits for the start, everything comes in, and it fades out when it is told to close */
@@ -1018,9 +1014,7 @@ void MatchTitle_BuildLongDay(u8 *self) {
 extern "C" Color_C1F0C *Math_SetFourFloats(Color_C1F0C *, f32, f32, f32, f32);
 extern "C" void Camera_SetMode(void *, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
-extern "C" s32 TeamLogo_HasBigMark(void *);
 extern "C" void TeamLogo_ShowArrangeTeam(void *, s32);
-extern "C" void TeamLogo_ShowDefaultMark(void *, s32, s32);
 extern "C" void TeamWordmark_RefreshArrangeTeam(void *, s32);
 extern "C" void SeasonTeamLogo_SetMatchTeam(void *, u8 *);
 extern "C" void TeamWordmark_ShowMatchTeam(void *, u8 *);

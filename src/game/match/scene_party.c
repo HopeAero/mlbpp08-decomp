@@ -5,11 +5,21 @@
 #include "game/match/match_intro.h"
 #include "game/match/match_load.h"
 #include "game/match/scene_man.h"
-#include "game/match/scene_party.h"
 #include "engine/gfx/random.h"
 #include "game/model/field_model.h"
 #include "game/model/model.h"
 #include "game/model/model_set.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void MatchIntro_Delete(void);
+void *MatchIntro_New(void *, void *);
+void *SceneParty_Destroy(void *, s32);
+s32 SceneParty_Update(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -1372,7 +1382,6 @@ static inline void Has31FE6C(u8 kind, u16 code, s32 *flag) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma optimize_for_size off
-extern "C" void Model_SetCatcherGear(void *, s32);
 extern "C" void Model_SetGloveShape(void *, s32);
 extern "C" void BatModel_SetType(void *, u8);
 #pragma ppc_iro_level 1

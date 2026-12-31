@@ -75,13 +75,13 @@ void NumberMap_Erase(void *, void *);
 s32 *NumberMapIter_Copy_58A2B8(s32 *, s32 *);
 int NumberTree_GetNextNode(int);
 typedef struct { s32 w[0xB]; } Unk589D00Out;
-void *SearchCondition_InitWithData();
+void *SearchCondition_InitWithData(void *, void *, void *);
 void NumberMap_EraseAt(u8 *, int *);
-extern void *PlayerScoreList_GetEntry();
+extern void *PlayerScoreList_GetEntry(u8 *, u32);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_14C868[];
 void SearchCondition_Init(u32 *);
-void SearchCondition_InitWithValues();
+void SearchCondition_InitWithValues(void *, void *, s32, s32);
 #pragma cplusplus on
 class Vt593Dtor {
 public:
@@ -106,7 +106,7 @@ extern void *lbl_1_data_14C838[];
 extern u16 PlayerScoreEntry_GetPlayerId(void *);
 extern void *lbl_1_data_14C850[];
 void *SearchConditionList_Init(void *);
-void PlayerScoreList_Destroy(void *, int);
+void *PlayerScoreList_Destroy(void *, s32);
 
 typedef struct D8008_Node {
     u8 pad0[8];
@@ -127,7 +127,7 @@ struct V58C344 { virtual void vf08(); virtual void vf0C(); virtual void *vf10();
 extern void *PlayerSearch_Destroy(void*, int);
 extern void PlayerSearch_RunConditions(void *);
 extern void *TeamMap_Destroy(void *, int);
-void *ClubIdList_DestroyOuter(void *, int);
+void *ClubIdList_DestroyOuter(void *, s32);
 extern void *TeamIdList_Destroy(void *, int);
 #pragma dont_inline on
 void SeasonFeats_Clear(void) {
@@ -387,7 +387,7 @@ void* PlayerSearch_DestroyFiltered(void* arg0, int arg1) {
  if (arg0 != 0) { PlayerSearch_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 #pragma use_lmw_stmw on
-extern void GradeFilter_SetPair();
+extern void GradeFilter_SetPair(void *, s32, s32, u8);
 void PlayerSearch_ClearFilters(u8 *self) {
     void PlayerSearch_ResetFilters(void *arg0);
     void fn_1_2E53C(void *, s32, u8);
@@ -1361,7 +1361,7 @@ void *ClubIdList_Create(void *arg0) {
 }
 
 void *ClubIdList_Destroy(void *, int);
-void *ClubIdList_DestroyOuter(register void *arg0, register int arg1) {
+void *ClubIdList_DestroyOuter(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ClubIdList_Destroy(arg0, -1);
         if (arg1 > 0) {
@@ -1386,7 +1386,7 @@ void *PlayerSearch_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void PlayerSearch_CollectPlayers(void);
+extern void PlayerSearch_CollectPlayers(u8 *);
 void *lbl_1_data_14C818[8] = {
     0, 0, (void *)PlayerSearch_ApplyFiltered, (void *)PlayerSearch_ClearFilters, (void *)PlayerSearch_DestroyFiltered, (void *)PlayerSearch_AddFilterConditions, (void *)PlayerSearch_CollectPlayers,
     (void *)PlayerSearch_Reset

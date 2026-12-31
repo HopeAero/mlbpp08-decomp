@@ -14,6 +14,13 @@ void GameMode_DressPlayer(void);
 void *SeasonChangeGauge_New(void *, s32);
 void SeasonChangeGauge_Pause(u8 *);
 void SeasonChangeGauge_Resume(u8 *);
+void *Roster_GetPlayerSlot(void *);
+void SeasonChangeGauge_StartChange(void *);
+s32 SeasonChangeGauge_IsIdle(void *);
+void SeasonChangeGauge_FinishChange(void *);
+s32 SeasonChangeGauge_HasWrapped(void *);
+s32 SeasonChangeGauge_HasWrappedUp(void *);
+s32 SeasonChangeGauge_HasWrappedDown(void *);
 
 #ifdef __cplusplus
 }

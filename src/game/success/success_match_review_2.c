@@ -6,9 +6,18 @@
 #include "engine/system/sound.h"
 #include "game/roster/player_code.h"
 #include "game/success/success_item.h"
-#include "game/success/success_match_review.h"
 #include "game/success/success_versus.h"
 #include "game/success/success_window.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *SuccessVersus_Create(void *, s32, s32, s32, s32, s32, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -121,7 +130,6 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 #pragma dont_inline on
 
 
-extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
@@ -237,8 +245,8 @@ extern int Input_IsAcceptPressed(int);
 
 #pragma dont_inline on
 
-extern void SuccessBlinkWindow_InitBlinks(void);
-extern void SuccessBlinkWindow_StopBlink(void);
+extern void SuccessBlinkWindow_InitBlinks(void *);
+extern void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
 extern void* SuccessVersus_Destroy(void* arg0, int arg1);
 extern void SuccessVersus_Release(void *arg0);
 extern void SuccessVersus_Update(void *arg0);
@@ -317,7 +325,6 @@ void* SuccessVersus_Destroy(void* arg0, int arg1) {
 }
 
 void fn_1_21B754(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();

@@ -15,6 +15,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class Vt570318 {
 public:
@@ -61,7 +62,6 @@ void SeasonScreen_RequestCommonFiles(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 class Unk571Del {
@@ -384,7 +384,6 @@ struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus reset
@@ -399,7 +398,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 void Math_SetPoint(void *, f32, f32);
 
-void Math_ClearVec4(void *);
 
 #pragma dont_inline on
 
@@ -537,8 +535,7 @@ struct Vec570460 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct S570460 { u8 pad[0x2B98]; void *b98; V570460 *b9c; void *ba0[25]; };
 
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
-extern "C" void *PageScrollList_New(void *, void *, s32);
-extern "C" void *WeeklyAwardRow_GetSize(void *);
+extern "C" void *PageScrollList_New(void *, void *, void *);
 extern "C" void PageScrollList_Init(void *, s32, s32, void *);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
@@ -590,7 +587,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void WeeklyAwardRow_ShowWeek(void *, s32);
 #pragma cplusplus on
 extern "C" void WeeklyAwardsMenu_Update(void *arg0) {
     Screen_Update(arg0);
@@ -614,15 +610,15 @@ void WeeklyAwardsMenu_FillWeeks(void *arg0) {
     }
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 void * lbl_1_data_149D68[90] = {
     0, 0, (void *)WeeklyAwardsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)WeeklyAwardsMenu_Release, (void *)WeeklyAwardsMenu_Init, (void *)SeasonScreen_AreFilesReady, (void *)WeeklyAwardsMenu_RequestFiles,

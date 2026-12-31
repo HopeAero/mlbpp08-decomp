@@ -45,6 +45,21 @@ void TeamPicker_FreeGroupButtons(u8 *);
 void TeamPicker_BuildFrame(void *);
 void TeamPicker_FreeFrame(void *);
 void TeamPicker_GetLogoPos(void *, s32);
+s32 TeamPicker_Init(void *, s32, u32);
+void TeamPicker_Update(void *);
+void TeamPicker_Release(void *);
+void TeamPicker_SetIndex(void *, s32);
+s32 TeamPicker_GetPreviousTeam(void *);
+s32 TeamPicker_GetNextGroupTeam(void *);
+s32 TeamPicker_GetPreviousGroupTeam(void *);
+void TeamPicker_GoBack(void *);
+void TeamPicker_DrawLogos(void *);
+void TeamPicker_SetInactive(void *, s32);
+void TeamPicker_FreeLogos(void *);
+void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
+void *TeamPicker_Show(void *, s32);
+void TeamPicker_SetPos(void *, void *);
+void fn_1_2419D8(void *, s32);
 
 #ifdef __cplusplus
 }

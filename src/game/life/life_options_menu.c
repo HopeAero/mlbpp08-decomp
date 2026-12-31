@@ -42,7 +42,7 @@ struct V44E874 {
 u32 *LifeSkipDaysScreen_Create(u32 *arg0);
 extern s32 Life_PopNextScene(void *);
 extern void *lbl_1_data_138628[];
-extern void SkipDaysMenu_Create(void*);
+extern void *SkipDaysMenu_Create(void *);
 
 /* Creates the screen where the days go by without the player. */
 void *LifeSkipDaysScreen_New(void *arg0) {
@@ -62,7 +62,7 @@ u32* LifeSkipDaysScreen_Create(u32* arg0) {
     return arg0;
 }
 
-extern void SkipDaysMenu_Destroy(void *, int);
+extern void *SkipDaysMenu_Destroy(void *, s32);
 /* Deletes the screen where the days go by without the player. */
 s32 LifeSkipDaysScreen_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -133,23 +133,23 @@ s32 LifeSkipDaysScreen_MustStop(void) {
     return LifeDay_MustStopSkipping();
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_Init(void *);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SkipDaysMenu_RequestFiles(void);
-extern void SkipDaysMenu_Build(void);
-extern void SkipDaysMenu_StartEnter(void);
-extern void SkipDaysMenu_StartLeave(void);
-extern void SkipDaysMenu_Refresh(void);
-extern void SkipDaysMenu_Update(void);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void SkipDaysMenu_RequestFiles(void *);
+extern void SkipDaysMenu_Build(u8 *);
+extern void SkipDaysMenu_StartEnter(void *);
+extern void SkipDaysMenu_StartLeave(void *);
+extern void SkipDaysMenu_Refresh(void *);
+extern void SkipDaysMenu_Update(void *);
 void *lbl_1_data_138628[68] = {
     0, 0, (void *)LifeSkipDaysScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifeSkipDaysScreen_Release, (void *)SeasonScreen_Init,

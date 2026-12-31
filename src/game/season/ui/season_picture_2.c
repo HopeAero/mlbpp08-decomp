@@ -13,6 +13,7 @@
 #include "game/season/ui/season_picture_2.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
 struct VDel5ED620 { virtual ~VDel5ED620(); };
@@ -20,7 +21,7 @@ struct Mem5ED620 { VDel5ED620 *p; };
 struct Obj5ED620 { char pad0[0x58]; Mem5ED620 m_58; Mem5ED620 m_5C; Mem5ED620 m_60; Mem5ED620 m_64; };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void TimedValueHolder_Destroy(void *, s32);
+extern void *TimedValueHolder_Destroy(void *, s32);
 extern void *SeasonPictureFrame_Destroy(void *, s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -113,7 +114,7 @@ struct Obj5EE900 { char pad[0xDC]; PtrDC5EE900 m_DC; PtrE05EE900 m_E0; };
 extern void Pane_SetRoot(void *, s32);
 extern void *TimedValue_New(void);
 extern void *TimedValueHolder_Access(void *);
-extern void SeasonPictureBack_UpdateSlide(void *);
+extern s32 SeasonPictureBack_UpdateSlide(void *);
 extern void SeasonPictureBack_StartSlide(void *);
 extern f32 TimedValue_GetCurrentValue(void);
 extern void NodeHolder_Access(void *);
@@ -131,9 +132,8 @@ typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 
 extern void *PaletteWindowHolder_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void SeasonPictureBack_Create(void *);
+extern void *SeasonPictureBack_Create(void *);
 extern void NodeHolder_Init(void *, s32);
-extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_153930[];
 void PaletteWindowHolder_Init(int *, int);
 void TimedValueHolder_Init(int *, int);
@@ -188,7 +188,7 @@ typedef struct {
     u8 x88, x89, x8A;
 } S5ED744;
 extern "C" void *lbl_1_data_153910[];
-extern "C" void SeasonPictureFrame_Create(void *);
+extern "C" void *SeasonPictureFrame_Create(void *);
 extern "C" void *SeasonPicturePanel_New(void *);
 extern "C" void *fn_1_5EB4CC(void *);
 extern "C" void fn_1_5EB884(void *, void *);
@@ -260,7 +260,7 @@ extern "C" void SeasonPicture_Update(Obj5ED9A0 *arg0) {
 void SeasonPicture_End(void) { fn_1_5EBA70(); }
 
 #pragma cplusplus on
-extern "C" void SeasonPicture_SetVisible(u8 *arg0) {
+extern "C" void SeasonPicture_SetVisible(u8 *arg0, s32 arg1) {
     (*(Obj5ED9EC **)(arg0 + 0x58))->vf10();
 }
 #pragma cplusplus reset
@@ -425,7 +425,7 @@ void PaletteWindowHolder_InitNull(void *arg0) {
     PaletteWindowHolder_Init(arg0, 0);
 }
 
-extern void SeasonPictureBack_Destroy(void *, s32);
+extern void *SeasonPictureBack_Destroy(void *, s32);
 extern void SeasonPictureBack_Build(void *);
 extern void NodeHolder_Set(void *, void *);
 extern void NodeHolder_Get(void *);
@@ -478,11 +478,11 @@ extern "C" void SeasonPictureFigure_ShowPart(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" s32 SeasonPictureKind_HasFigure(void *, s32);
 extern "C" s32 SeasonPictureColors_Has(s32, s32);
-extern "C" s32 SeasonPictureKind_GetPartPicture(void *, s32, s32);
+extern "C" u32 SeasonPictureKind_GetPartPicture(void *, s32, s32);
 extern "C" void Window_AddPicture(void *, u32, s32, s32, s32);
 extern "C" s32 SeasonPictureColors_Get(s32, s32);
 extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
-extern "C" s32 fn_1_5EC94C(void *, s32);
+extern "C" u32 fn_1_5EC94C(void *, s32);
 extern "C" void Window_AddText(void *, u32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw on
@@ -516,7 +516,6 @@ extern "C" void SeasonPictureFigure_DrawPart(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma dont_inline reset
 
-extern s32 Season_HasArrangeUniform(void *);
 extern s32 Season_GetClubId(void *);
 typedef struct { u8 unk0, unk1, unk2, unk3, unk4, unk5, unk6, unk7; } Unk5EE3C4;
 extern void SeasonPictureFigure_DrawArrangeUniform(void *, void *);
@@ -564,17 +563,17 @@ void SeasonPictureFigure_DrawArrangeUniform(void *arg0, void *__restrict arg1) {
 extern void SeasonPictureBack_SetLeaving(void *, u8);
 extern s32 Layout_GetWidth(void);
 extern void SeasonPictureFigure_SetLeaving(u8 *arg0, s32 arg1);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern void Node_SetVisible(void *, s32);
+extern void Node_DrawEntry(void *);
+extern void Node_DrawChildren(void *);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 
 void SeasonPictureFigure_SetLeaving(u8 *arg0, s32 arg1) {
     f32 v;
@@ -671,7 +670,7 @@ extern "C" void TimedValueHolder_Set(void *arg0, void *arg1) {
     *(void **)arg0 = arg1;
 }
 
-extern "C" void Pane_Destroy(void *, s32);
+extern "C" void *Pane_Destroy(void *, s32);
 extern "C" void *SeasonPictureTitle_Destroy(Obj5EE900 *arg0, s32 arg1) {
     if (arg0 != 0) {
         arg0->m_E0.~PtrE05EE900();

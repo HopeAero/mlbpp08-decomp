@@ -13,6 +13,8 @@
 #include "game/season/player_generator.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_ability_history_menu.h"
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -56,7 +58,7 @@ extern "C" s32 *LifeStatsSectionList_FindEntry(void *, u32);
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 extern void *lbl_1_data_13F064[];
 void *LifeStatsSectionList_Init(void *);
 void UpdateTask_End_4B1C(void *);
@@ -70,7 +72,7 @@ void UpdateTask_End_4B1C(void *);
 
 #pragma dont_inline reset
 
-void Pane_Destroy(void *, s32);
+void *Pane_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -140,7 +142,7 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
+extern "C" void *Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -322,7 +324,7 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Create(void *);
+extern "C" void *Pane_Create(void *);
 
 #pragma cplusplus reset
 
@@ -354,9 +356,9 @@ extern "C" void *LifeStatsList_New(void *arg0, s32 arg1, s32 arg2) {
 /* Gives the long list with all the tables of statistics its starting values. */
 void *LifeStatsList_Create(void *arg0) {
     extern void *lbl_1_data_13F030[];
-    extern void Pane_Create(void *);
+    extern void *Pane_Create(void *);
     extern void *LifeStatsSectionList_Create(void *);
-    extern void Vec2_InitZero(void *);
+    extern void *Vec2_InitZero(void *);
     UpdateTask_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_13F030);
     Pane_Create((u8 *)arg0 + 0x40);
@@ -440,7 +442,7 @@ struct R4CF040 { virtual void v08(); virtual void v0C(); virtual void v10(); vir
 struct V4CF040 { f32 v[4]; } __attribute__((aligned(16)));
 struct P4CF040 { s32 x0; s32 x4; };
 struct S4CF040 { u8 pad[0x240]; R4CF040 *x240; R4CF040 *x244; u32 x248; };
-extern "C" void *PageScrollList_New(void *, void *, s32);
+extern "C" void *PageScrollList_New(void *, void *, void *);
 extern "C" void LifeStatsKind_Clear(void *);
 extern "C" s32 LifePitchingStatsMenu_GetReturnScene(void);
 extern "C" s32 LifeBattingStatsMenu_GetReturnScene(void);
@@ -453,8 +455,6 @@ extern "C" void PageScrollList_Init(void *, u8, u32, void *);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void PageScrollList_SetWrapFade(void *, s32);
-extern "C" void Math_ClearRect(void *);
 extern "C" s32 Layout_GetWidth(void);
 extern "C" void PageScrollList_SetClipRect(void *, void *);
 extern "C" void PageScrollList_UpdateVisibleRows(void *, f32);
@@ -655,13 +655,9 @@ extern "C" void LifeStatsList_CopyPlace(void *__restrict arg0, s32 arg1) {
 extern "C" {
 s32 LifePitchingStatsMenu_GetReturnScene(void);
 s32 LifeBattingStatsMenu_GetReturnScene(void);
-u8 LifeRetirement_GetYearIndex(void *);
-u32 Season_GetLastSeasonIndex(void *);
+s32 Season_GetLastSeasonIndex(void *);
 s32 Life_FindClubIndex(u8);
 void *LifeStats_GetVersusClub(u32, s32);
-void *LifeStats_GetAllStar(u8);
-void *LifeStats_GetPostseason(u8);
-void *LifeStats_GetWorldSeries(u8);
 s32 fn_1_873A4(void *);
 s32 IdList_Assign(s32 arg0);
 }

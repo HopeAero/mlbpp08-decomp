@@ -18,6 +18,9 @@ void LifeAbilityPlate_PauseGauge(void *);
 void LifeAbilityPlate_ResumeGauge(void *);
 s32 LifeAbilityPlate_IsGaugeDone(void *);
 void *fn_1_4CED80(void *);
+void LifeAbilityPlate_ShowPitch(void *, u8, u8, s32, s32);
+void LifeAbilityPlate_ShowGauge(void *, u8);
+void LifeAbilityPlate_SetGaugeChange(void *, s32, f32, f32);
 
 #ifdef __cplusplus
 }

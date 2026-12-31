@@ -4,6 +4,7 @@
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #include "engine/gfx/render_state.h"
+#include "engine/2d/picture.h"
 #define L57B958_DEFINED
 
 
@@ -106,7 +107,6 @@ static inline BOOL List576CD8_IsEnd(List576CD8 *list, u32 i) {
     return end;
 }
 
-extern void Picture_SetRenderState(void *, void *);
 
 
 #pragma cplusplus on

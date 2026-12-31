@@ -29,13 +29,16 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/batter_grade_row.h"
 extern const s32 gMatchLineupMenuFiles[13];
 /* Graphics archives of the in-match lineup screen, ended by 0. */
 const s32 gMatchLineupMenuFiles[13] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x64C, 0x689, 0xD5, 0x219, 0x29F, 0x7BF, 0x463, 0 };
 
 extern void *lbl_1_data_65218[];
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void *MatchLineupSide_Create(u8 *);
 extern void *MatchLineupSide_Destroy(void *, s32);
 
@@ -271,7 +274,7 @@ void MatchLineupOrderSlot_Init(void *arg0) {
 }
 
 void __destroy_arr(void *, void *, s32, s32);
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 /* Destroys one team's lineup column on the in-match lineup overview screen. */
 void *MatchLineupSide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -803,8 +806,6 @@ extern "C" void InningBoard_Show(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 /* Positions the cursor frame and switches between the inning scoreboard and batter stats panel. */
 extern "C" void MatchLineupMenu_DrawCursor(Self25C908 *self_) {
     u8 *self = (u8 *)self_;
@@ -847,12 +848,11 @@ extern "C" void MatchLineupMenu_DrawCursor(Self25C908 *self_) {
 
 struct Unk25CB44Rec { u16 unk0; u8 pad2[4]; u8 unk6; };
 
-extern "C" void *Match_GetSide(s32);
+extern "C" u8 *Match_GetSide(s32);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
 extern "C" Unk25CB44Rec *Match_GetRowPlayer(void *, u8);
 extern "C" void *Match_GetRowBattingRecord(void *, u8);
 extern "C" s32 Contract_GetYearsWithTeam(u16);
-extern "C" void PlayerSheet_ShowPlayerWithYears(void *, void *, u8);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" void PlayerSheet_SetInjury(void *, u8);
 extern "C" u8 MatchLineupMenu_GetFocusedRow(Unk25C8AC *arg0);
@@ -961,11 +961,11 @@ public:
 #pragma cplusplus on
 extern "C" void MatchLineupMenu_FillRow(void *arg0, s32 arg1, Unk25DB90Obj *arg2, void *arg3, s32 arg4);
 extern "C" {
-void PositionBadge_SetPosition(void *, s32);
+void PositionBadge_SetPosition(void *, u8);
 s32 MatchLineupSide_GetTotalCount(void *arg0);
 void MatchLineupMenu_CollectSidePlayers(void *, s32);
-void *Match_GetSide(s32);
-s32 Match_GetStarterCount(s32);
+u8 *Match_GetSide(s32);
+u8 Match_GetStarterCount(s32);
 s32 Match_GetRowPosition(void *, s32);
 }
 class Obj25DA14 {
@@ -983,10 +983,9 @@ public:
     virtual void f18();
     virtual void f1C(s32 a);
 };
-extern "C" s32 Match_EstimateLength(...);
-extern "C" s32 CountPanel_Add(...);
-extern "C" s32 fn_1_1B332C(...);
-extern "C" s32 Match_GetBattingSide(...);
+extern "C" s32 Match_EstimateLength(void);
+extern "C" void fn_1_1B332C(void *, s32);
+extern "C" u8 Match_GetBattingSide(void);
 extern "C" void MatchLineupMenu_BuildSideLists(u8 *);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -1001,7 +1000,6 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
 extern "C" u8 gMatch[];
 struct Vec25CE88 { f32 x, y, z, w; } __attribute__((aligned(16)));
 class V25CE88 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-extern "C" void Layout_LoadPoint(void *, s32, u32);
 /* Builds center tabs, both team lineup lists, batter stats panel, inning scoreboard, and BSO count panel. */
 extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
     u8 *self = (u8 *)arg0;
@@ -1065,7 +1063,6 @@ extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-extern "C" void Math_ClearVec4(void *);
 extern u8 *gGameState;
 struct Vec25D1B8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Pr25D1B8 { u32 v[2]; };
@@ -1078,7 +1075,6 @@ public:
     virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
-extern "C" void Layout_LoadPoint(void *, s32, u32);
 extern "C" void ListCursor_InitLine(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void fn_1_82174(void *arg0, s32 arg1);
 extern "C" void ListCursor_DisableEntry(void *arg0, s16 arg1);
@@ -1172,7 +1168,7 @@ struct Pr25D5D4 { void *a; void *b; };
 struct Side25D5D4 { u8 p0[0xE0]; u8 e0[0xE0]; u8 c1c0[0xE0]; W25D5D4 *x2a0; void *x2a4; u8 p2[0xC]; V25D5D4 list; Pr25D5D4 pr[10]; };
 struct Self25D5D4 { u8 p0[0x3660]; struct { u8 b[0x370]; } side[2]; };
 extern "C" void NumberText_SetSymbol(void *arg0, s32 arg1);
-extern "C" void NumberText_SetValue(void *arg0, u32 arg1, u32 arg2, s32 arg3);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void *PlayerRow_New(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void *ScrollBar_Add(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7, f32 arg8);
 /* Builds both teams' scrollable lineup panels with batting-order numbers, position badges, 40 rows, and scrollbar. */
@@ -1301,7 +1297,7 @@ extern "C" void MatchLineupMenu_FillLists(u8 *self) {
 
 #include "FCE6CWidget.h"
 
-extern "C" void *Match_GetSide(s32);
+extern "C" u8 *Match_GetSide(s32);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
 extern "C" u8 Match_GetRowForm(void *, void *);
 extern "C" Unk25DB90Sub *PlayerRow_GetPlate(void *);
@@ -1328,7 +1324,7 @@ extern "C" void MatchLineupMenu_FillRow(void *arg0, s32 arg1, Unk25DB90Obj *arg2
 typedef struct { u8 id; u8 flag; } Slot25DC44;
 typedef struct { u8 pad0[0x2AC]; s32 first; s32 rest; u8 pad2B4[0x1C]; Slot25DC44 list[0x50]; } Team25DC44;
 typedef struct { u8 pad0[0x3660]; Team25DC44 e[2]; } Base25DC44;
-s32 Match_GetStarterCount(s32);
+u8 Match_GetStarterCount(s32);
 s32 Match_GetBenchCount(s32);
 s32 Match_GetRelieverCount(s32);
 s32 Match_GetSideBenchRow(s32, s32);
@@ -1472,20 +1468,20 @@ s32 MatchLineupMenu_CanLeave(void) {
     return 0;
 }
 
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
 extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);

@@ -14,6 +14,9 @@
 #include "game/life/life_talk_day.h"
 #include "game/roster/player_card.h"
 #include "game/season/roster_and_period_stats.h"
+#include "game/roster/player_pack.h"
+#include "game/roster/player_ranking.h"
+#include "game/sound/commentary.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2B5B8[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2B5BC[] = { 416, 450, 0xFFFF };
@@ -276,7 +279,7 @@ typedef struct { u16 code[40]; } __attribute__((aligned(8))) Text464AD4;
 typedef struct { u16 d[10]; } Digits464AD4;
 extern "C" Digits464AD4 lbl_1_rodata_2B5F8;
 /* writes a number of up to three digits as 16-bit game text; the low ten bits are the number and the two above say how many digits */
-extern "C" void LifeTalk_SetUniformNumber(s32 pos, s32 value) {
+extern "C" void LifeTalk_SetUniformNumber(s32 pos, u16 value) {
     Text464AD4 text = { { 0 } };
     Digits464AD4 digits = lbl_1_rodata_2B5F8;
     s32 width = (value >> 10) & 3;
@@ -599,14 +602,7 @@ void LifeTalk_TellYearsInRow(s32 id, u32 *__restrict entry) {
 
 /* Looks for the place of the player in a table of leaders and who is next to him. */
 s32 LifeTalk_IsHomeRunLeader(s32 arg0, s32 arg1) {
-    extern void PlayerRanking_Create(void *);
-    extern void PlayerRanking_Destroy(void *, s32);
-    extern void PlayerRanking_FillFromLeague(void *, s32);
-    extern void PlayerRanking_SortByStat(void *, s32, s32, s32);
-    extern s32 PlayerRanking_GetScore(void *, s32);
     extern u16 PlayerRanking_GetPlayer(void *, s32);
-    extern s32 PlayerRanking_GetRank(void *, s32);
-    extern s32 PlayerRanking_GetRankedCount(void *);
     extern void Leaders_GetPlayer(void *, s32, s32, s32);
     u8 sorter[0x1AE0];
     u16 stats[16];
@@ -640,14 +636,7 @@ s32 LifeTalk_IsHomeRunLeader(s32 arg0, s32 arg1) {
 }
 
 s32 LifeTalk_IsWinsLeader(s32 arg0, s32 arg1) {
-    extern void PlayerRanking_Create(void *);
-    extern void PlayerRanking_Destroy(void *, s32);
-    extern void PlayerRanking_FillFromLeague(void *, s32);
-    extern void PlayerRanking_SortByStat(void *, s32, s32, s32);
-    extern s32 PlayerRanking_GetScore(void *, s32);
     extern u16 PlayerRanking_GetPlayer(void *, s32);
-    extern s32 PlayerRanking_GetRank(void *, s32);
-    extern s32 PlayerRanking_GetRankedCount(void *);
     extern void Leaders_GetPlayer(void *, s32, s32, s32);
     u8 sorter[0x1AE0];
     u16 stats[16];
@@ -736,7 +725,6 @@ void LifeTalk_QueueStory(s32, s32);
 void LifeTalk_QueueUnderTitle(s32, s32, s32);
 void LifeTalk_SetNumber(s32, u32);
 s32 fn_1_46583C(void);
-u32 Player_GetSeasonHittingStreak(u16);
 s32 Team_IsFirstGame(void *, s32);
 s32 Season_IsInPeriod(void *, s32, s32);
 u32 LifeTalk_GetTeamRuns(void);
@@ -777,7 +765,6 @@ s32 Life_IsPlayerImportant(void);
 u8 PackedPlayer_GetMainPosition(void *);
 u8 *LifeSeason_GetDifficultyRecord(void);
 s32 LifeSeason_HasNoOakley(void);
-void fn_1_4A3EC4(s32);
 s32 LifeSeason_GetOakley(void);
 s32 Roster_IsPlayerInMajors(u16);
 
@@ -1650,10 +1637,9 @@ u32 LifeDayFlags_IsTeamMoodLowered(u32 *arg0) {
 #pragma opt_optimizecontrolflow off
 /* Tells the trip with the team by plane or bus, and how tired he got. */
 void LifeTalk_TellTrip(void) {
-    s32 Life_HasItem();
-    s32 PackedPlayer_GetRecordTeam();
+    s32 Life_HasItem(s32, s32, s32);
     s32 Life_TravelWithTeam();
-    s32 Life_GetPlayerTeam();
+    s32 Life_GetPlayerTeam(void);
     s32 Travel_GetFromTo();
     s32 b;
     s32 a;
@@ -1706,7 +1692,6 @@ void LifeTalk_TellTrip(void) {
 }
 #pragma opt_optimizecontrolflow reset
 
-void *LifeItemList_Destroy(void *, int);
 s32 Life_IsAtHome(void);
 void LifeTalk_QueueLine(s32, s32);
 s32 fn_1_469FD0(void *);
@@ -1740,7 +1725,7 @@ extern const T469FD4 lbl_1_rodata_2B8FC;
 void LifeTalk_PracticeWithTeam(s32 x) {
     s32 Life_ArePitchesAtLimit();
     s32 LifePractice_GetDrillAbility();
-    s32 Life_IsAbilityAtLimit();
+    s32 Life_IsAbilityAtLimit(s32);
     if (x == 0) {
         LifeTalk_QueueLine(0x42, 0);
         LifeTalk_QueueStory(0xcc, 0);

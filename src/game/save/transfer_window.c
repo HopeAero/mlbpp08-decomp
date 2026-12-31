@@ -13,6 +13,8 @@
 #include "game/roster/player_code.h"
 #include "game/save/team_move_menu.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct { u32 v[2]; } Pair2E6280;
 typedef struct { u32 v[3]; } Triple2E62F4;
 
@@ -49,8 +51,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 typedef struct { s32 a, b, c; } Tri2E4E38;
 void TransferPanel_SetBlockSize(u8 *arg0, u16 arg1, u16 arg2);
 extern void TransferPanel_ShowAllPlates(void *);
-extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void PlayerPlate_SetMarkVisible(void *, s32);
 extern int Player_IsUsed(void *);
 void *TransferPanel_GetPlate(u8 *arg0, u16 arg1);
@@ -266,8 +266,6 @@ public:
 #pragma ppc_iro_level 1
 #pragma fp_contract off
 struct V2E2480 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(f32 *);
-extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 
 #pragma fp_contract reset
 #pragma ppc_iro_level reset
@@ -836,7 +834,7 @@ void *TransferWindow_Create(u8 *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void MessageWindow_Destroy(void *, s32);
+extern "C" void *MessageWindow_Destroy(void *, s32);
 #pragma opt_common_subs off
 extern "C" void *TransferWindow_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -1332,7 +1330,7 @@ void TransferWindow_PlaceRemoteCursor(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void TransferWindow_ShowPlayer(u8 *arg0, s32 arg1, void *arg2, u16 arg3) {
+extern "C" void TransferWindow_ShowPlayer(u8 *arg0, s32 arg1, void *arg2, u8 arg3) {
     if (arg2 == 0 || Player_IsUsed(arg2) == 0) {
         ((V2E81DC *)TransferPanel_GetPlate(*(u8 **)(arg0 + arg1 * 4 + 0x1C3C), arg3))->vf4C(0, 0x11, 6);
     } else {
@@ -1376,7 +1374,7 @@ void TransferPanel_SetPlainBlanks(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x828) = arg1;
 }
 
-void fn_1_2E8328(void) {
+void fn_1_2E8328(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void TransferWindow_SetTeamTitle(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1450,7 +1448,7 @@ u16 TransferWindow_GetChoice(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void TransferWindow_OpenYesNo(u8 *arg0) {
+extern "C" void TransferWindow_OpenYesNo(u8 *arg0, s32 arg1, s32 arg2) {
     MessageWindow_Open(arg0);
     *(s32 *)(arg0 + 0x1C24) = 0;
     ((V3186A8 *)(arg0 + 0x550))->vf10(1);
@@ -1459,7 +1457,7 @@ extern "C" void TransferWindow_OpenYesNo(u8 *arg0) {
     TransferWindow_PlaceCursor(arg0);
 }
 
-extern "C" void TransferWindow_OpenRemoteChoice(u8 *arg0) {
+extern "C" void TransferWindow_OpenRemoteChoice(u8 *arg0, s32 arg1, s32 arg2) {
     MessageWindow_Open(arg0);
     *(s32 *)(arg0 + 0x1C24) = 1;
     ((V3186A8 *)(arg0 + 0x550))->vf10(0);
@@ -1531,7 +1529,7 @@ extern "C" void TransferWindow_ShowOverwriteQuestion(u8 *arg0, int arg1) {
     }
 }
 
-extern "C" s32 Input_IsPressed(s32, s32);
+extern "C" s32 Input_IsPressed(void *, s32);
 extern "C" void TransferWindow_UpdateRemoteInput(void *arg0) {
     if (Input_IsPressed(0, 2) != 0) {
         if (++*(s32 *)((char *)arg0 + 0x1C18) > 1) {
@@ -1558,11 +1556,10 @@ extern "C" void TransferWindow_UpdateRemoteInput(void *arg0) {
 
 #pragma cplusplus reset
 
-u8 TransferWindow_IsAccepted(u8 *arg0) {
+s32 TransferWindow_IsAccepted(u8 *arg0) {
     return arg0[0x1C38];
 }
 void TransferWindow_UpdateYesNoInput(void * self_) {
-    s32 Input_IsReleased();
     u8 * self = (u8 *)self_;
     if (*(s32 *)(self + 0x1c20) == 1) {
         if (Input_IsPressed(0, 2)) {
@@ -1621,13 +1618,13 @@ extern "C" void *TransferWindow_New(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void MessageWindow_CenterContent(void);
-extern void MessageWindow_Cleanup(void);
-extern void MessageWindow_Measure(void);
-extern void MessageWindow_Update(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void MessageWindow_CenterContent(u8 *);
+extern void MessageWindow_Cleanup(void *);
+extern void MessageWindow_Measure(u8 *);
+extern void MessageWindow_Update(u8 *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const u8 lbl_1_rodata_25850[12] = { 0, 223, 1, 16, 1, 8, 1, 8, 1, 20, 255, 255 };
 const u32 lbl_1_rodata_2585C[5] = { 0x400337fc, 0x40033844, 0x4003388c, 0x400338d4, 0x4003391c };
 void *lbl_1_data_73FA0[16] = {

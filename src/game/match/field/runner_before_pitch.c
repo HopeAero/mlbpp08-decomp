@@ -11,6 +11,7 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/system/sound.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -674,8 +675,6 @@ typedef struct Hist735098 {
 #undef P
 #pragma pop
 
-extern void Math_SubtractFromAngle(u16 *, s32);
-extern void Math_AddToAngle(u16 *, s32);
 
 #pragma dont_inline on
 
@@ -1027,7 +1026,6 @@ void Runner_TurnToNextBeforePitch(void) {
     extern s32 CommentaryTask_Get();
     extern void CommentaryTask_CallRunnerGoing(s32);
     extern u8 *gMatch;
-    extern void Sound_Post(s32);
     extern u8 Runner_TurnBeforePitch(void);
 
     (*(u8 *)(((s32 *)gAtBat)[0] + 0x37782 + gRunnerBeforePitch))++;
@@ -1081,7 +1079,6 @@ typedef struct { u8 a; u8 state; u8 pad[0x26]; } Row7402B8;
 #define G (*(G7402B8 **)gAtBat)
 /* The runner runs towards the next base while the pitch goes; stops with ball four or three outs. */
 void Runner_RunWithPitch(void) {
-    void Sound_Post(s32);
     void CommentaryTask_CallRunnerGoing(s32);
     s32 CommentaryTask_Get();
     if ((G->mode == 0x17 && (gRunnerBeforePitch != 1 || G->state[0] != 0)) || G->mode == 0x29) {

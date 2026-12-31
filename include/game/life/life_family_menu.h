@@ -11,6 +11,7 @@ extern "C" {
 void *LifeFamilyMenu_New(void *);
 s32 NamePool_IsReady(void *);
 void PackedDate_Copy(s32 *, s32 *);
+void PackedDate_CopyFrom(void *, void *);
 
 #ifdef __cplusplus
 }

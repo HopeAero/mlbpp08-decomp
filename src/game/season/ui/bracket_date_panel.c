@@ -10,6 +10,7 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/season_message_panel.h"
 #include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -571,9 +572,7 @@ u32 lbl_1_data_155214 = 0x40008458;
 u32 count_6138 = 0x400084bc;
 extern "C" void BracketDatePanel_Build(void *arg0) {
     extern void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
-    extern void *NumberText_Create(void *, s32, s32);
     extern void NumberText_SetAlign(void *, s32);
-    extern void NumberText_SetSpacing(void *, s32);
     void **o;
     s32 *q;
     u32 i;
@@ -610,7 +609,7 @@ extern "C" void BracketDatePanel_Build(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void BracketDatePanel_ShowValue(void *arg0) {
+extern "C" void BracketDatePanel_ShowValue(void *arg0, s32 arg1) {
     ((VObj624D54 *)*(void **)((u8 *)arg0 + 0xEC))->vf10();
 }
 #pragma cplusplus reset
@@ -633,9 +632,9 @@ extern "C" void BracketDatePanel_ShowStopMark(s32 arg0) {
     (*(VObj625740 **)(arg0 + 0xF4))->vf10(1);
 }
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_155220[34] = {
     0, 0, (void *)BracketDatePanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

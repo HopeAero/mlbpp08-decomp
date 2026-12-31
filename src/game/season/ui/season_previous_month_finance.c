@@ -19,6 +19,8 @@
 #include "game/season/ui/talk_panel.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -48,7 +50,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -122,8 +123,8 @@ typedef struct AbilityReview {
 
 extern void *lbl_1_data_15DDD0[];
 extern void *FinanceDisplayHolder_Destroy(void *, int);
-extern void NumberTextHolder_Destroy(void *, int);
-extern void WindowHolder_Destroy(void *, int);
+extern void *NumberTextHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void EventPanel_Destroy(void *, int);
 extern void EventPanel_Create(void *);
@@ -213,7 +214,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetSymbol(void *, s32);
@@ -359,7 +359,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline reset
 
 
-void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -458,7 +457,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -989,11 +987,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1538,8 +1536,8 @@ s32 SeasonNoticeRule_DependsOnOption(s32 arg0, u32 arg1) {
 #pragma cplusplus on
 #pragma function_align 4
 
-extern "C" void TalkPanel_TurnPage(void);
-extern "C" void TalkPanel_StepEnter(void);
+extern "C" void TalkPanel_TurnPage(void *);
+extern "C" void TalkPanel_StepEnter(void *);
 void *lbl_1_data_15DDD0[26] = {
     0, 0, (void *)SeasonPreviousMonthFinance_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)SeasonPreviousMonthFinance_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave, (void
@@ -1549,5 +1547,5 @@ void *lbl_1_data_15DDD0[26] = {
 };
 
 #pragma cplusplus reset
-extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_StepEnter(void);
+extern void TalkPanel_TurnPage(void *);
+extern void TalkPanel_StepEnter(void *);

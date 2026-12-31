@@ -25,6 +25,12 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/gfx/camera.h"
+#include "engine/gfx/home_menu.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/menu/main_menu.h"
+#include "game/save/save_port.h"
 
 typedef struct {
     void *pad[2];
@@ -45,7 +51,6 @@ static inline void D890C_Delete(D890C_Object *obj) {
     }
 }
 
-extern void fn_800224E4(void *, s32);
 extern s32 MainSavePort_New(void *, s32);
 extern void *lbl_1_data_14B80[];
 extern void *lbl_1_data_14C38[];
@@ -187,9 +192,8 @@ extern s32 ListCursor_GetFirstRow(void *);
 extern void Node3D_SetChanged(void *, s32);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Camera_SetEye(void *, void *);
-extern void Camera_SetTarget(void *, void *);
+extern void Camera_SetTarget(void *, f32 *);
 extern unsigned int Node_IsVisible(void *);
-void Screen_SetQuadTiltX(void *, f32);
 extern void TexQuad_Show(void *, s32);
 typedef struct __attribute__((aligned(16))) {
     f32 r, g, b, a;
@@ -229,15 +233,8 @@ typedef struct {
     void *cursorFrame;
 } D3B24_State;
 extern void *TexQuad_New(void *, void *, void *, s32, D3B24_Color *, D3B24_Color *, D3B24_Color *, D3B24_Color *);
-extern void Camera_SetLookAt(void *, f32 *, f32 *, f32 *);
 extern void TexQuad_SetSize(void *, f32, f32);
 extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
-extern void Quad_SetX(void *, f32);
-extern void Quad_SetY(void *, f32);
-extern void Quad_SetScaleX(void *, f32);
-extern void Quad_SetScaleY(void *, f32);
-extern f32 fn_1_CF020(void *);
-extern void Screen_SetQuadHeight(void *, f32);
 extern u32 lbl_1_data_14AA0[39];
 extern void TexQuad_SetMode(void *, s32);
 extern void Screen_SetQuadAlpha(void *, f32);
@@ -348,8 +345,8 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsDeletePressed(s32);
 extern void *Engine_GetSound(void);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 void TravelMap_PickNextTrip(DayMap *);
 f32 Quad_GetScaleX(void *);
 void TravelMap_UpdateMark(DayMap *);
@@ -920,7 +917,7 @@ void TravelMap_ShowPlace(DayMap *p, s32 day, s32 scroll) {
 }
 
 /* Starts the map with a trip between two places. */
-void TravelMap_ShowTrip(DayMap *p, s32 from, s32 to, u8 loop) {
+void TravelMap_ShowTrip(DayMap *p, s32 from, s32 to, s32 loop) {
     p->selected[0] = from;
     p->selected[1] = to;
     p->loopTrips = loop;
@@ -933,7 +930,7 @@ void TravelMap_ShowTrip(DayMap *p, s32 from, s32 to, u8 loop) {
 
 #pragma cplusplus on
 /* Shows or hides three small pictures that turn over the map. */
-extern "C" void TravelMap_ShowTurningDigits(u8 *arg0, unsigned int arg1) {
+extern "C" void TravelMap_ShowTurningDigits(u8 *arg0, s32 arg1) {
     s32 i;
     if (arg1 != Node_IsVisible(arg0 + 0xB20)) {
         *(f32 *)(arg0 + 0x11F0) = 0.0f;
@@ -1922,7 +1919,6 @@ extern "C" void SaveJob_Close(D5DE0_Obj *arg0) {
 extern "C" void SaveJob_PackBuffer(void) {
 }
 
-extern "C" s32 SavePort_GetResult(void *);
 /* Waits until the writing ends and notes whether it went well. */
 extern "C" void SaveJob_WaitWrite(D5DE0_Obj *arg0) {
     switch (SavePort_GetResult(*(void **)((u8 *)arg0 + 0x38))) {
@@ -1988,8 +1984,6 @@ typedef struct {
 } D6280_Obj;
 
 extern u8 lbl_1_bss_7328[];
-extern "C" s32 SavePort_SelectChannel(void *, s32);
-extern "C" int MainSavePort_StartCheck(void *);
 
 /* Opens the saved game to look at its two copies. */
 extern "C" BOOL SaveJob_OpenForCheck(D5DE0_Obj *arg0) {
@@ -2140,7 +2134,6 @@ void ScreenBase_Release(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void HomeMenu_SetBlocked(s32);
 extern "C" void ScreenBase_ForgetChild(D67CC_Obj *arg0, void *arg1);
 extern "C" void Screen_EndSheet(D67CC_Obj *arg0);
 extern "C" void Screen_OpenSheet(D67CC_Obj *arg0);

@@ -37,6 +37,18 @@ void ScreenBase_HideSheetLayer(void);
 void ScreenBase_ShowMainLayers(void);
 void ScreenBase_OnSuspend(void);
 void ScreenBase_OnResume(void);
+void SaveJob_Update(void *);
+void SaveJob_StartWrite(void *, s32);
+void SaveJob_Write(void *);
+void SaveJob_StartRead(void *, s32);
+void SaveJob_Read(void *);
+void SaveJob_StartCheck(void *);
+void SaveJob_Close(void *);
+s32 SaveJob_UpdateCheck(void *);
+void SaveJob_CancelCheck(void *);
+void SaveJob_ResumeCheck(void *);
+void *ScreenBase_Destroy(void *, s32);
+void ScreenBase_ForgetChild(void *, void *);
 
 #ifdef __cplusplus
 }

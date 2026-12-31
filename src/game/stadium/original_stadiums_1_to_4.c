@@ -19,8 +19,6 @@ struct FieldVec {
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 
 #pragma function_align 4
 
@@ -28,8 +26,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -100,17 +96,12 @@ extern void Stadium_RequestFiles(void *);
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -234,8 +225,6 @@ s32 fn_1_704244(s32 arg0, int arg1) {
 #pragma dont_inline reset
 #pragma dont_inline on
 
-extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_WaitFiles(void);
 void *lbl_1_data_166458[44] = {
     0, 0, (void *)Org01Stadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_704244, (void *)PlayCamera_StartInjuryView,
@@ -253,10 +242,8 @@ void *lbl_1_data_166458[44] = {
 };
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" {
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 }
 #pragma cplusplus reset
 
@@ -268,8 +255,6 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 
 #pragma dont_inline on
 typedef struct { f32 r, g, b, a; } V704F10 __attribute__((aligned(16)));
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 
 #pragma dont_inline reset
 

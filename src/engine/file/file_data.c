@@ -7,6 +7,8 @@
 #include "engine/model/model_render.h"
 #include "engine/model/shape.h"
 #include "engine/system/tex_set.h"
+#include "engine/file/disc_queue.h"
+#include "engine/math/math.h"
 
 extern void *lbl_80146008[];
 extern void *lbl_80145FF0[];
@@ -16,16 +18,6 @@ struct Pad8000CB18 { s32 a, b, c; };
 class VObj8000CB18 : public Pad8000CB18 {
 public:
     virtual void vf08(s32);
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct RefCounted80008134 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual ~RefCounted80008134();
-    u8 unk4;
-    s32 unk8;
 };
 #pragma cplusplus reset
 
@@ -44,10 +36,6 @@ struct Sprite_800083DC;
 
 #pragma always_inline reset
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void RefObject_Release(RefCounted80008134 *obj);
-#pragma cplusplus reset
 
 #pragma scheduling reset
 
@@ -88,7 +76,6 @@ typedef struct Sprite_800083DC {
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma cplusplus on
 extern "C" {
 }
@@ -103,7 +90,7 @@ extern "C" {
 struct Color_8000B5D8 { u8 r, g, b, a; };
 extern "C" {
 void fn_800451D8(s32);
-f32 *Gfx_GetTevColor(s32);
+s32 Gfx_GetTevColor(s32);
 u8 Gfx_GetZUpdate(s32);
 void Gfx_SetZCompLoc(s32, u8);
 void Gfx_SetBlendMode(s32, s32, s32, s32, s32);
@@ -140,9 +127,9 @@ extern "C" void fn_8000D0A0(void *arg0);
 extern "C" void fn_8000D0B4(void);
 extern "C" s32 fn_8000DC70(void);
 extern "C" void ModelRender_BeginModel(void);
-extern "C" void ModelRender_SetVertexFormat(void);
+extern "C" void ModelRender_SetVertexFormat(void *, u32);
 extern "C" void ModelRender_EndModel(void);
-extern "C" void ModelRender_DrawModel(void);
+extern "C" void ModelRender_DrawModel(void *, void *);
 
 #pragma cplusplus reset
 #pragma pop
@@ -338,7 +325,7 @@ void *FileData_LoadMaterials(s32 file, s32 offset) {
 }
 #pragma pop
 
-void *FileData_LoadMotion(s32 arg0, s32 arg1) {
+void *FileData_LoadMotion(s32 arg0, u32 arg1) {
     void *p = FileData_GetAddress(arg0, arg1);
     if (p != 0) {
         M2C_FIELD(p, s32 *, 0x10) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x10));
@@ -605,7 +592,7 @@ void *TextureHook_Remove(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void DefaultRender_Init(void*);
+void *DefaultRender_Init(void *);
 extern void *lbl_80146018[];
 void* AdditiveShader_Create(void) {
     void* result = Memory_New(0x28);
@@ -703,14 +690,12 @@ extern "C" s32 AdditiveShader_SetModel(void *arg0, void *arg1) {
 #pragma pop
 #pragma cplusplus reset
 
-extern void DefaultRender_Destroy(void *, s32);
+extern void *DefaultRender_Destroy(void *, s32);
 extern u8 gModelRenderSurfaceLighting;
 extern s32 gGraphics;
 extern f32 lbl_80236600[4];
 extern f32 lbl_802B5940[4];
 extern void ModelRender_SetSurface(void *, void *);
-extern void Math_MultiplyVec4InPlace(f32 *, f32 *);
-extern void Math_MultiplyVec4(f32 *, f32 *, f32 *);
 extern void Gfx_SetTevColor(s32, f32 *);
 #pragma cplusplus on
 #pragma push
@@ -832,7 +817,7 @@ void Gfx_SetTextureWrap(s32, s32, s32);
 s32 Gfx_GetTextureWrapS(s32);
 s32 Gfx_GetTextureWrapT(s32);
 void Gfx_SetZUpdate(s32, u8);
-void ModelRender_DrawMesh(void *, Mesh_8000CD0C *);
+void ModelRender_DrawMesh(void *, void *);
 void GXSetTexCoordScaleManually(s32, s32, s32, s32);
 void GXSetTexCoordBias(s32, s32, s32);
 }
@@ -958,7 +943,6 @@ s32 Gfx_AddTevStage(s32);
 s32 Gfx_GetLastTexMap(s32);
 s32 Gfx_GetLastTexCoord(s32);
 void TexSet_LoadImage(void *, void *, s32);
-void TexSet_LoadPalette(void *, void *, s32);
 void GXSetBlendMode(s32, s32, s32, s32);
 }
 extern "C" void fn_8000D0B8(void *arg0) {
@@ -1009,7 +993,6 @@ typedef struct DisplayList_8000D57C {
     u8 *data;
 } DisplayList_8000D57C;
 extern "C" void *Shape_Create(void *, s32);
-extern "C" s32 Shape_CopyUVs(void *);
 extern "C" void **Shape_GetMesh(void *, u32);
 extern "C" void fn_8000D57C(void *, u8 **, const DisplayList_8000D57C *, void *);
 extern "C" s32 fn_8000D2AC(void *arg0, void *arg1) {

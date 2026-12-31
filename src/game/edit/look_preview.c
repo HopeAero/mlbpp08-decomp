@@ -18,6 +18,10 @@
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
+#include "game/anim/anim.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/menu/minor_fielder_menu.h"
+#include "game/roster/player_sheet.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -69,10 +73,9 @@ static inline void advance115034(S115034 *p) {
 }
 extern void *lbl_1_data_19B20[];
 extern void DirectionalLight_Destroy(void *);
-extern void BatModel_Create(void *);
-extern void ModelSet_Create(void *);
-extern void MenuBatterModel_Create(void *);
-extern void *MenuPitcherAnim_Create(s32 *);
+extern void *BatModel_Create(void *);
+extern void *ModelSet_Create(void *);
+extern void *MenuBatterModel_Create(void *);
 /* where each view looks at: x turn, y turn, z, and how far it swings */
 const f32 views_EED0[11][4] = {
     { 7.0f, 140.0f, 0.0f, 180.0f },
@@ -94,12 +97,12 @@ extern void MotionFiles_ReleaseMemory(void);
 extern void *ModelFiles_HasMemory(void);
 extern void ModelFiles_ReleaseMemory(void);
 extern void ModelFiles_ReleaseList(void *, int);
-extern void MenuBatterModel_Destroy(void *, int);
-extern void BatModel_Destroy(void *, int);
+extern void *MenuBatterModel_Destroy(void *, s32);
+extern void *BatModel_Destroy(void *, s32);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
-extern void ModelSet_Destroy(void *, int);
-extern void Anim_SetMoverMirrored(s32 *, s32);
+extern void *ModelSet_Destroy(void *, s32);
+extern void Anim_SetMoverMirrored(void *, s32);
 extern void MenuBatterModel_SetSide(void *, s32);
 extern void Model_SetFace(void *, s32);
 extern u16 Roster_GetTeamPlayerIdAt(u8, s32);
@@ -204,7 +207,6 @@ static inline void S115E10_call(S115E10 *p) {
 #pragma cplusplus reset
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 
-extern void Anim_UpdateBlend(void *, s32);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -620,7 +622,7 @@ extern "C" void *LookPreview_Destroy(void *arg0, s32 arg1) {
 }
 
 extern "C" void Camera_SetMode(void *, s32);
-extern "C" void Camera_SetEye(void *, f32 *);
+extern "C" void Camera_SetEye(void *, void *);
 extern "C" void Camera_SetTarget(void *, f32 *);
 extern "C" void Camera_SetUp(void *, f32 *);
 extern "C" void Camera_SetFov(void *, f32);
@@ -692,29 +694,29 @@ public:
     virtual void f54();
     virtual void f58(void*);
 };
-extern "C" int Node_SetColor(void *, void *);
+extern "C" void Node_SetColor(void *, void *);
 extern "C" int Vec_NormalizeSelf(void *);
-extern "C" int ModelSet_Init(void *, void *, s32);
-extern "C" int Model_SetFieldRole(void *, s32);
-extern "C" int Model_SetLoadsOwnFiles(void *, s32);
-extern "C" int Model_SetPosition(void *, void *);
+extern "C" s32 ModelSet_Init(void *, void *, void *);
+extern "C" void Model_SetFieldRole(void *, s32);
+extern "C" void Model_SetLoadsOwnFiles(void *, s32);
+extern "C" void Model_SetPosition(void *, void *);
 extern "C" int Model_AreFacesOn(void);
-extern "C" int Model_SetExpression(void *, s32);
-extern "C" int Model_SetSkinColor(void *, s32);
+extern "C" void Model_SetExpression(void *, s32);
+extern "C" void Model_SetSkinColor(void *, s32);
 extern "C" int Uniform_GetClubUniform(u32, s32);
 extern "C" int Look_GetSpecialUniform(u32, s32);
 extern "C" int Model_SetSpecialCharacter(void *, s32);
-extern "C" int Model_SetGloveColor(void *, s32);
-extern "C" int Model_SetAccessory1(void *, s32);
-extern "C" int Model_SetAccessory2(void *, s32);
-extern "C" int Model_SetGlassesColor(void *, s32);
-extern "C" int Model_SetEarringColor(void *, s32);
-extern "C" int Model_SetHairColor(void *, s32);
-extern "C" int Model_SetBeardColor(void *, s32);
-extern "C" int Model_SetEarringSide(void *, s32);
-extern "C" int Model_SetHairStyle(void *, s32);
-extern "C" int Model_SetBeard(void *, s32);
-extern "C" int Model_SetGlasses(void *, s32);
+extern "C" void Model_SetGloveColor(void *, s32);
+extern "C" void Model_SetAccessory1(void *, s32);
+extern "C" void Model_SetAccessory2(void *, s32);
+extern "C" void Model_SetGlassesColor(void *, s32);
+extern "C" void Model_SetEarringColor(void *, s32);
+extern "C" void Model_SetHairColor(void *, s32);
+extern "C" void Model_SetBeardColor(void *, s32);
+extern "C" void Model_SetEarringSide(void *, s32);
+extern "C" void Model_SetHairStyle(void *, s32);
+extern "C" void Model_SetBeard(void *, s32);
+extern "C" void Model_SetGlasses(void *, s32);
 extern "C" int Model_SetUniform(void *, s32);
 #define P(o) (*(u8 **)(self + (o)))
 #define S32(o) (*(s32 *)(self + (o)))
@@ -867,8 +869,6 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
 extern "C" s32 Model_IsFaceSet(void *);
 extern "C" s32 Model_IsUniformSet(void *);
 extern "C" void LookPreview_PlaceHeldBat(u8 *);
-extern "C" void MenuBatterAnim_Update(Unk11AA64 *);
-extern "C" void MenuPitcherAnim_Update(Unk11E548 *);
 /* Waits until the player's face, uniform and form are loaded and then shows him. */
 extern "C" void LookPreview_WaitReady(u8 *arg0) {
     if (Model_IsFaceSet(*(void **)(arg0 + 0x6AC0)) != 0 && Model_IsUniformSet(*(void **)(arg0 + 0x6AC0)) != 0) {
@@ -901,11 +901,8 @@ struct Mtx1069A0 { f32 m[3][4]; };
 struct V3_1069A0 { f32 x, y, z; };
 extern "C" {
 u8 *Engine_GetGraphics(void);
-void Pane_SetRect(void *, V4_1069A0 *);
-void Mtx_SetTranslationXYZ(Mtx1069A0 *, f32, f32, f32);
-void Mtx_RotateXYZVec(Mtx1069A0 *, V4_1069A0 *);
-void Mtx_GetTranslation(V4_1069A0 *, Mtx1069A0 *);
-void Camera_SetEye(void *, f32 *);
+void Pane_SetRect(void *, void *);
+void Camera_SetEye(void *, void *);
 void Camera_SetTarget(void *, f32 *);
 }
 /* Turns the camera round the player, brings it to the part being chosen and moves his form on. */
@@ -999,8 +996,8 @@ extern "C" void LookPreview_UpdateView(u8 *self) {
 }
 #pragma cplusplus reset
 
-extern "C" void ModelFiles_CreateMemory(void *, s32, s32);
-extern "C" void MotionFiles_CreateMemory(void *, s32, s32, s32);
+extern "C" s32 ModelFiles_CreateMemory(void *, s32, s32);
+extern "C" s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
 extern "C" void Model_LoadFiles(void *, s32);
 extern "C" s32 ModelFiles_IsListReady(void *, s32);
 extern "C" void LookPreview_BuildModel(u8 *);
@@ -1045,8 +1042,6 @@ extern "C" void LookPreview_Update(u8 *arg0) {
 typedef struct V106EF4 { f32 x, y, z, w; } V106EF4;
 /* Puts the centre of the window of the player on a point of the page. */
 extern "C" void LookPreview_SetCenter(u8 *self, s32 x, s32 y) {
-    f32 Pane_GetWorldY(void *);
-    f32 Pane_GetWorldX(void *);
     s32 Camera_GetScissor();
     V106EF4 v;
     v.x = 0.0f;
@@ -1095,7 +1090,7 @@ extern "C" void LookPreview_ShowPart(u8 *arg0, s32 arg1) {
 }
 
 /* Chooses the bat the player shows in his hand. */
-extern "C" void LookPreview_SetHeldBat(u8 *arg0, u8 arg1) {
+extern "C" void LookPreview_SetHeldBat(u8 *arg0, s32 arg1) {
     arg0[0x6BCC] = 1;
     arg0[0x6BCD] = arg1;
 }
@@ -1108,9 +1103,7 @@ void BatModel_SetSide(void *, s32);
 void BatModel_SetType(void *, u8);
 void BatModel_SetTransform(void *, void *);
 Mtx1069A0 Model_GetBoneTransform(void *, s32);
-void Mtx_MakeRotationX(Mtx1069A0 *, f32);
 Mtx1069A0 Mtx_Concat3(const Mtx1069A0 *, const Mtx1069A0 *);
-void Mtx_SetTranslation(Mtx1069A0 *, const V4_1069A0 *);
 }
 /* Puts the bat in the hand of the player who is standing. */
 extern "C" void LookPreview_PlaceHeldBat(u8 *self) {
@@ -1146,7 +1139,7 @@ extern "C" void LookPreview_PlaceHeldBat(u8 *self) {
 #pragma cplusplus reset
 
 /* Shows a batting form on the player of the window. */
-extern "C" void LookPreview_ShowBattingForm(u8 *arg0, s32 arg1) {
+extern "C" void LookPreview_ShowBattingForm(u8 *arg0, u32 arg1) {
     void *p = *(void **)(arg0 + 0x6AC0);
     if (p != 0) {
         MenuBatterAnim_SetModel(arg0 + 0x6AC4, p);
@@ -1168,7 +1161,7 @@ extern "C" void LookPreview_ShowBattingForm(u8 *arg0, s32 arg1) {
 
 #pragma optimize_for_size on
 /* Shows a pitching form on the player of the window. */
-extern "C" void LookPreview_ShowPitchingForm(u8 *arg0, s32 arg1) {
+extern "C" void LookPreview_ShowPitchingForm(u8 *arg0, u32 arg1) {
     void *p = *(void **)(arg0 + 0x6AC0);
     if (p != 0) {
         MenuPitcherAnim_SetModel(arg0 + 0x6B2C, p);
@@ -1193,7 +1186,7 @@ extern "C" void LookPreview_SetFace(u8 *arg0, s32 arg1) {
 }
 
 /* Changes the number of the player of the window. */
-extern "C" void LookPreview_SetNumber(u8 *arg0, s32 arg1) {
+extern "C" void LookPreview_SetNumber(u8 *arg0, u16 arg1) {
     s32 ones = arg1 & 0x3FF;
     s32 h = arg1 >> 10;
     s32 hund = (ones / 100) % 10;
@@ -1392,7 +1385,7 @@ void** LeagueRoster_Create(void** arg0) {
 void* LeagueRoster_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { RosterList_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
-void fn_1_107AB8(void *arg0) {
+void fn_1_107AB8(void *arg0, void *arg1) {
     void RosterList_Fill(void *);
     RosterList_Fill(arg0);
 }
@@ -1569,13 +1562,8 @@ u8 *RosterList_GetRotationCount(u8 *arg0) {
 }
 #pragma use_lmw_stmw on
 /* Makes the list of the starting pitchers of a team; if it has none, takes its best pitcher. */
-void Roster_ListStarters(u8 *base, u32 count, void *obj) {
-    s32 Player_GetStamina();
-    s32 PlayerNumberList_GetCount();
-    s32 PlayerNumberList_Add();
-    s32 Player_GetPitcherRole();
+void Roster_ListStarters(u8 *base, u8 count, void *obj) {
     s32 Player_GetMainPosition();
-    s32 PlayerNumberList_ClearAll();
     u8 cnt;
     u8 sel;
     ((void (*)(void *))PlayerNumberList_ClearAll)(obj);
@@ -1607,8 +1595,8 @@ void fn_1_107F84(void) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 const s32 lbl_1_rodata_EFD8[2] = { 52, 0 };
 void *lbl_1_data_19B20[16] = {

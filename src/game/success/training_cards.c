@@ -18,14 +18,19 @@
 #include "game/success/training_card.h"
 #include "game/success/training_cards.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/math/vec.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/wind_panel.h"
+#include "game/success/success_match.h"
+#include "game/ui/batter_grade_row.h"
 #pragma merge_float_consts on
 
 const volatile s16 lbl_1_rodata_1ABF8 = 8;
 const volatile s16 lbl_1_rodata_1ABFA = 8;
 
-extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 extern s32 lbl_1_bss_BA40[];
 void SuccessBackground_ReleaseSlot(void *, u8);
 
@@ -54,7 +59,6 @@ extern void *lbl_1_data_5FEE0[];
 extern s32 lbl_1_data_5FD58[];
 extern s32 lbl_1_bss_BA38[];
 void *TrainingCards_Create(void *, void *, void *);
-extern void fn_800224D4(void *, s32);
 extern void TrainingCards_SetFailureSignVisible(u8 *, s32);
 extern void TrainingCards_PulseFailureSign(u8 *);
 extern s32 PadManager_IsMotorEnabled(void);
@@ -119,12 +123,12 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 
 #pragma cplusplus on
 extern "C" {
-extern void *SurfBuilder_Create(u32);
+extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Layout_LoadPoint(f32 *, void *, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Vec_Subtract(void *, void *, void *);
+extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 }
 
@@ -386,7 +390,6 @@ void* TrainingCards_Destroy(void* arg0, int arg1) {
 }
 
 void TrainingCards_ForgetChild(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
@@ -733,7 +736,7 @@ void TrainingCards_Release(void) {
 typedef struct { u8 pad : 6; u8 silver : 1; u8 gold : 1; } Flags_228110;
 extern "C" const volatile s16 lbl_1_rodata_1ABF8;
 extern "C" const volatile s16 lbl_1_rodata_1ABFA;
-extern "C" void *Picture_AddFromImage(void *, void *, s32);
+extern "C" void *Picture_AddFromImage(void *, void *, s16 *);
 extern "C" s32 Screen_GetHalfWidth(void);
 extern "C" void *TrainingCards_CreateButton(void *, void *, void *, void *);
 extern "C" void TrainingCards_AddPicture(void *, s32, s32, void *);
@@ -747,7 +750,7 @@ extern "C" f32 TrainingCards_MeasureGauge(void *);
 extern "C" s32 TrainingCards_HasBonus(u8 *);
 extern "C" void TrainingCards_LoadPalette(void *, s32 *, s32);
 extern "C" u8 Player_GetMainPosition(void *);
-extern "C" void *SurfBuilder_Create(u32);
+extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
@@ -954,8 +957,6 @@ extern "C" void TrainingCards_UpdateBonusSign(u8 *self) {
 #pragma cplusplus reset
 
 extern void *Button_Create(void);
-extern void Button_SetPicture(void *, void *, void *);
-extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 void *TrainingCards_CreateButton(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 v[2] __attribute__((aligned(16)));
@@ -1073,7 +1074,7 @@ extern "C" void TrainingCards_SetNumbersVisible(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 extern "C" void TrainingCards_LoadPalette(void *, s32 *, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void *SurfBuilder_Create(u32);
+extern "C" void *SurfBuilder_Create(s32);
 extern "C" void TrainingCards_DrawPoints(Scene_227468 *self, u8 num, s32 idx) {
     s32 n;
     u8 hundreds;
@@ -1224,7 +1225,7 @@ extern "C" void TrainingCards_CreateCards(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 void TrainingCards_FinishCards(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     u8 *p;
@@ -1618,9 +1619,7 @@ void TrainingCards_PlayResultSound(u8 *arg0) {
     }
 }
 
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Math_CopyVec4_F118(void *, f32 *);
-extern void Vec_Divide(f32 *, void *, f32);
+extern void Vec_Subtract(void *, void *, void *);
 
 void TrainingCards_CalcLastCardPath(u8 *arg0) {
     f32 v1[4] __attribute__((aligned(16)));
@@ -1670,7 +1669,6 @@ f32 Math_DegreesToRadians(f32 arg0) {
 
 void TrainingCards_RefreshStatus(void) {
     M2C_UNK SuccessStatusPanel_Refresh();
-    s32 SuccessStatusPanel_Get();
     if (SuccessStatusPanel_Get() != 0) {
         SuccessStatusPanel_Refresh();
     }
@@ -1928,7 +1926,6 @@ s32 SuccessBackground_Request(void *arg0, s32 arg1, u8 arg2) {
     return 0;
 }
 
-extern s32 FileLoader_IsLoaded(void *, s32);
 void SuccessBackground_CheckLoaded(u8 *arg0) {
     if (arg0[0x44] != 0) {
         s32 v0 = *(s32 *)(arg0 + 0x3C);

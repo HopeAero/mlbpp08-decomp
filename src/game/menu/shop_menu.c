@@ -20,7 +20,6 @@
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/menu/card_team_menu.h"
 #include "game/menu/shop_item_rows.h"
-#include "game/menu/shop_menu.h"
 #include "game/menu/shop_menu_lists.h"
 #include "game/model/model.h"
 #include "game/profile/profile_match.h"
@@ -34,6 +33,27 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/text_window.h"
+#include "engine/math/math.h"
+#include "engine/system/main.h"
+#include "game/anim/anim.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/hud/zone_grid.h"
+#include "game/menu/shop_card_throw.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/credits_screen.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void CardList_Clear(void *);
+void *CardList_Create(void *);
+void ShopCardDraw_Clear(void *);
+void *ShopMenu_Create(void *);
+#ifdef __cplusplus
+}
+#endif
 extern void MenuPitcherAnim_Update(void *);
 extern void MenuBatterAnim_Update(void *);
 extern void ShopMenu_BuildParts(void *menu);
@@ -154,7 +174,7 @@ public:
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_1644EC[];
-extern void NumberText_SetValue(void *, u32, u32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 class D9324Obj {
 public:
@@ -179,7 +199,6 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 extern void *ShopNotices_Get(void);
 extern void *TextWindow_New(s32, void *, s32, s32, s32);
 extern void fn_1_2809D8(void *, s32);
@@ -423,15 +442,11 @@ void * ShopMenu_Create(void * self_) {
     void *ShopCardDraw_Create(void *arg0);
     Menu6DAA8C * self = (Menu6DAA8C *)self_;
     extern void *GlyphText_Create(void *);
-    extern void *Camera_Create(void *);
-    extern void *AmbientLight_Init(void *);
-    extern void DirectionalLight_Init(void);
     extern void DirectionalLight_Destroy(void);
     extern void *ModelSet_Create(void *);
     extern void *MenuBatterAnim_Create(void *);
     extern void *MenuPitcherAnim_Create(void *);
     extern void *Math_SetVec4(void *, f32, f32, f32);
-    extern void Math_CopyVec4_F118(void *, void *);
     extern void *lbl_1_data_164410[];
     Vec6DAA8C start;
     MenuScreen_Create(self);
@@ -531,7 +546,7 @@ void *CardList_Create(void *arg0) {
     return arg0;
 }
 
-void *CardList_Destroy(register void *arg0, register int arg1) {
+void *CardList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         CardList_DestroyBase(arg0, -1);
         if (arg1 > 0) {
@@ -552,7 +567,7 @@ void CardList_Clear(void *arg0) {
     CardList_FreeBlocks(arg0);
 }
 
-void *CardList_Destroy(void *, int);
+void *CardList_Destroy(void *, s32);
 void *ShopCardDraw_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         CardList_Destroy(arg0, -1);
@@ -659,7 +674,7 @@ void *ModelSet_Destroy(void *, s32);
 void DirectionalLight_Destroy(void);
 void *AmbientLight_Destroy(void *, s32);
 void *Camera_Destroy(void *, s32);
-void GlyphText_Destroy(void *, s32);
+void *GlyphText_Destroy(void *, s32);
 }
 /* deletes the parts made by the menu, then takes down its own members; frees the menu when mode is above 0 */
 extern "C" void *ShopMenu_Destroy(Menu6DAEEC *self, s32 mode) {
@@ -936,19 +951,18 @@ void Screen_Update(void *);
 void TextWindow_SetVisible(void *, s32);
 s32 YesNoWindow_IsWaiting(void *);
 s32 YesNoWindow_ReadAnswer(void *);
-void CursorFrame_SetStill(void *, u8);
-s32 ShopCardThrow_Update(void *);
-s32 ShopItem_GetSubgroup(s32);
+void CursorFrame_SetStill(void *, s32);
+s32 ShopItem_GetSubgroup(u32);
 void ShopMenu_PlaceCursor(struct Menu6DDAC4 *);
 void ShopMenu_RefreshButtons(struct Menu6DE180 *);
 void ShopMenu_RefreshTalk(struct Menu6DED84 *);
 void ShopWallet_Save(void *);
-s32 Input_IsHeld(s32, s32);
-s32 Input_IsPressed(s32, s32);
+s32 Input_IsHeld(void *, s32);
+s32 Input_IsPressed(void *, s32);
 f32 Input_GetAxis(s32, s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 }
 /* one frame of the menu: scrolling, opening and closing, then the buttons and the two sticks */
 extern "C" void ShopMenu_Update(Menu6DB78C *self) {
@@ -1396,7 +1410,7 @@ void ShopMenu_SetCategory(u8 *arg0, u32 arg1);
 void ShopMenu_ShowVisibleRows(u8 *arg0);
 void ShopMenu_RefreshPoints(u8 *arg0);
 void ShopMenu_RefreshDoubles(u8 *arg0);
-void NumberText_SetValue(void *, u32, u32, s32);
+void NumberText_SetValue(void *, s32, s32, s32);
 void Screen_AddPicture(void *, s32, s32, s32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 void *Screen_GetLayer(void *, s32);
@@ -1406,7 +1420,6 @@ void SeasonCharacter_SetKindAndFace(void *, s32, s32);
 void SeasonCharacter_ResetPosition(void *);
 void TextWindow_SetWaitMarkEnabled(void *, s32);
 void GlyphText_SetNumber(void *, s32);
-void *Math_ClearRect(void *);
 Part6DC450 *Screen_CreatePanel(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void ScrollBar_SetPos(void *, f32, f32);
@@ -1416,7 +1429,6 @@ void *ShopCardThrow_New(void *);
 void ShopMenu_PlaceCursor(struct Menu6DDAC4 *);
 void ShopMenu_RefreshButtons(struct Menu6DE180 *);
 void ShopMenu_RefreshTalk(struct Menu6DED84 *);
-void fn_1_71920(void *, s16 *);
 void CursorFrame_SetSize(void *, f32, f32);
 s16 *Picture_ResolveData(s32, s32);
 }
@@ -1725,7 +1737,7 @@ extern "C" void ShopMenu_FillItems(u8 *arg0, s32 arg1) {
     ShopMenu_RefreshRows(arg0);
 }
 #pragma cplusplus reset
-extern int ShopRowList_Append();
+extern s32 ShopRowList_Append(void *, void *);
 void ShopRowList_Add(void *arg0, void *item) {
     ShopRowList_Append(arg0, item);
 }
@@ -1901,7 +1913,7 @@ struct Menu6DDAC4 {
     u8 pad298C[0x38A0 - 0x298C];
     Mark6DDAC4 *mark[3];
 };
-extern "C" void CursorFrame_SetStill(void *, u8);
+extern "C" void CursorFrame_SetStill(void *, s32);
 /* puts the cursor mark of the list in use on its row and hides the others */
 extern "C" void ShopMenu_PlaceCursor(Menu6DDAC4 *self) {
     for (s32 i = 0; i < 3; i++) {
@@ -2093,7 +2105,7 @@ struct Menu6DE180 {
     u8 pad33D8[0x38A0 - 0x33D8];
     Part6DE180 *mark[3];
 };
-extern "C" void CursorFrame_SetStill(void *, u8);
+extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void ButtonIcon_SetKind(void *, s32);
 /* shows the hand, the arrows and the marks that go with the list in use */
 extern "C" void ShopMenu_RefreshButtons(Menu6DE180 *self) {
@@ -2424,8 +2436,8 @@ struct Menu6DED84 {
     u8 pad2F04[8];
     u8 greeted;
 };
-extern "C" void GlyphText_CreateFromNumber(void *, s32);
-extern "C" void GlyphText_Destroy(void *, s32);
+extern "C" void *GlyphText_CreateFromNumber(void *, s32);
+extern "C" void *GlyphText_Destroy(void *, s32);
 extern "C" void GlyphText_SetString(void *, s32);
 extern "C" u16 *GlyphText_GetString(void *);
 extern "C" void SeasonCharacter_SetFace(void *, s32);
@@ -2678,13 +2690,10 @@ void ShopMenu_UpdateModels(void *arg0) {
 /* changes what the player model does when the step changes: 3 throws, 2 stands in uniform, 1 waits */
 void ShopMenu_ResetPreview(u8 *self) {
     extern void Model_SetFieldRole(void *, s32);
-    extern void *fn_1_B9BD0(void *);
     extern void Anim_StartMotion(void *, s32, s32, s32, s32);
-    extern void Anim_UpdateBlend(void *, s32);
-    extern void *Look_GetSpecialUniform(s32, s32);
+    extern u8 *Look_GetSpecialUniform(s32, s32);
     extern void Model_SetUniform(void *, void *);
     extern void MenuBatterModel_SetBatType(void *, s32);
-    extern void Anim_Clear(void *);
     extern void MenuBatterAnim_SetForm(void *, void *, s32);
     extern void MenuBatterAnim_StartDemo(void *);
     extern void MenuPitcherAnim_StartDemo(void *);
@@ -2811,8 +2820,8 @@ void Model_SetUniform(void *, void *);
 void Model_SetLoadsOwnFiles(void *, s32);
 void Model_SetFieldRole(void *, s32);
 void MenuBatterModel_SetBatType(void *, s32);
-void ModelSet_Init(void *, void *, s32);
-void *Look_GetSpecialUniform(s32, s32);
+s32 ModelSet_Init(void *, void *, void *);
+u8 *Look_GetSpecialUniform(s32, s32);
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
 void *Math_SetVec4(void *, f32, f32, f32);
@@ -2992,9 +3001,7 @@ s32 MenuBatterAnim_IsDemoOver(void *);
 void MenuPitcherAnim_Update(void *);
 s32 MenuPitcherAnim_IsDemoOver(void *);
 void Model_SetRotation(void *, void *);
-void *Uniform_GetClubUniform(s32, s32);
-void *fn_1_2BDF98(void *);
-void *Math_CopyPoint(void *, void *);
+u8 *Uniform_GetClubUniform(s32, s32);
 void ShopMenu_ResetPreview(u8 *self);
 void Mtx_MultVec(void *, void *, void *);
 void *Mtx_MakeRotationY(void *, f32);
@@ -3126,27 +3133,27 @@ void *ShopNoticeValue_Clone(void *arg0) {
 }
 
 extern void Screen_AreFilesReady(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_StartSlideIn(u8 *);
+extern void Screen_StartSlideOut(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateEnter(void *);
+extern void Screen_UpdateHide(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -3154,8 +3161,8 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ShopNoticeValue_GetData(void);
+extern void fn_1_230DD0(void *);
+extern s32 ShopNoticeValue_GetData(s32);
 void *lbl_1_data_1643E8[5] = { 0, 0, (void *)ShopNoticeValue_GetData, (void *)ShopNoticeValue_GetSize, (void *)ShopNoticeValue_Clone };
 #pragma explicit_zero_data on
 s32 lbl_1_data_1643FC[5] = { 0 };

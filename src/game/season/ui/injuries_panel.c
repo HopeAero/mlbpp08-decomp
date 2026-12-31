@@ -15,6 +15,7 @@
 #include "game/season/ui/talk_panel.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -86,8 +87,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
 extern void MonthlyAwardDisplayHolder_InitNull();
 extern void EventPanel_Destroy(void *, int);
-extern void WindowHolder_Destroy();
-extern void LabelHolder_Destroy();
+extern void *WindowHolder_Destroy(void *, s32);
 extern void *lbl_1_data_152BA8[];
 void *InjuriesPanel_Create(void *arg0, int arg1, int arg2);
 
@@ -245,8 +245,6 @@ __declspec(section ".rodata") static T5E9754 k18 = { { 0x4000004C, 0x40000050, 0
 __declspec(section ".rodata") static s32 k24 = 0x40000048;
 __declspec(section ".rodata") static C5E9754 kc = { { 1, 0, 1 } };
 extern "C" const s32 lbl_1_rodata_14CE8[];
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 extern "C" void WindowHolder_Set(void *, void *);
@@ -254,7 +252,6 @@ extern "C" void *WindowHolder_Get(void *);
 extern "C" void PlayerRowHolder_Set(void *, void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern "C" void *Label_Add(void *, s32, u16);
-extern "C" void LabelHolder_Set(void *, void *);
 extern "C" void *StatText_Get(s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void InjuriesPanel_Build(void *self_) {
@@ -318,8 +315,8 @@ void MonthlyAwardDisplayHolder_InitNull(s32 *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void TalkPanel_StepEnter(void);
-extern "C" void TalkPanel_TurnPage(void);
+extern "C" void TalkPanel_StepEnter(void *);
+extern "C" void TalkPanel_TurnPage(void *);
 void *lbl_1_data_152BA8[24] = {
     0, 0, (void *)InjuriesPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)InjuriesPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

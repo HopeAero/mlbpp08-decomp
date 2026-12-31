@@ -27,14 +27,15 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/life/life_items_menu.h"
+#include "game/ui/batter_grade_row.h"
 
 extern u16 *LifeText_FormatDollars(u32);
 extern void LifeItemEntry_Create(void *);
-extern void LifeItemEntry_Copy(void *, void *);
 typedef struct Unk2B200 { u32 unk0; u32 unk4; } Unk2B200;
 extern int LifeClubOfferRowList_ReadCount(int *);
 extern int LifeClubOfferRowList_Append();
-extern void InsertPanel_LoadFiles(void *, Unk2B200 *);
+extern void InsertPanel_LoadFiles(void *, void *);
 extern void *LifeClubOfferRowList_FindEntry(void *, void *);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
 void *LifeClubOfferRowList_Init(void *);
@@ -87,22 +88,21 @@ struct M45DF60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 struct O45DF60 { s32 a, b, c; };
 extern "C" {
 void LifeClubOffersPanel_PlaceCursor(struct Obj45F50C *);
-void ScrollBar_Add(void);
-void ListCursor_SetVisibleRows(void);
-void ListCursor_InitLine(void);
+void *ScrollBar_Add(void *, void *, void *, void *, void *, void *, void *, void *, f32);
+void ListCursor_SetVisibleRows(void *, s32);
+void ListCursor_InitLine(void *, s32, s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
-void Season_IsPeriodStart(void);
+s32 Season_IsPeriodStart(void *, s32, s32);
 int LifeClubOfferRowList_Add(int *);
 void LifeClubOfferRow_SetOffer(void *, s32, s32);
 s32 fn_1_45E8A0(void *);
 s32 fn_1_45E898(void *);
 void fn_1_45E880(s32 *);
-void RosterRow_CreateCopy(void);
+void RosterRow_CreateCopy(void *, void *);
 s32 LifeClubOfferRowList_GetCount(int *);
 struct Obj45F50C;
 extern u32 lbl_1_data_13A880[3];
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Math_CopyVec4_F118(void *arg0, void *arg1);
 extern s32 lbl_1_data_13A888;
 }
 #define PT(o) (*(void **)(self + o))
@@ -662,7 +662,6 @@ u32 lbl_1_data_13A8A8[4] = { 0x40009038, 0x4000903C, 0x40009040, 0x40009044 };
 extern "C" {
     void SeasonLayout_GetPicturePosition(void *, s32, s32);
     void Picture_Load(void *, s32, void *);
-    void Math_CopyVec4_F118(void *, void *);
 }
 #pragma cplusplus reset
 
@@ -699,7 +698,7 @@ struct ScrollMove {
     virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28();
 };
-extern "C" void *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
 #pragma cplusplus reset
 
@@ -953,10 +952,10 @@ u8 *LifeDay_GetFlags(void) {
 extern void LifeClubOfferRowList_Destroy(void);
 extern void InsertPanel_StepNone(void);
 extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
+extern void InsertPanel_FreeFiles(u8 *);
 extern void fn_1_5E2AC4(void);
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 void *lbl_1_data_13A8B8[24] = {
     0, 0, (void *)LifeClubOffersPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,
     (void *)LifeClubOffersPanel_Update, (void *)LifeClubOffersPanel_Finish, (void *)LifeClubOffersPanel_Build,

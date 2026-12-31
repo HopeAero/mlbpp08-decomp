@@ -20,6 +20,9 @@ u16 AllStar_GetMvpId(void);
 void AskingSalaryBase_Open(void);
 void AskingSalaryBase_Close(void);
 s32 AskingSalary_CalcPerformanceRate(void *, void *);
+void AllStar_CountLeaguePlayers(void *);
+void AllStar_StoreVoteCandidate(void *, s32, void *, void *, void *);
+void **AskingSalaryBase_Init(void *);
 
 #ifdef __cplusplus
 }

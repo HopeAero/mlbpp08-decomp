@@ -8,11 +8,11 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/season_practice_data.h"
 #include "game/season/ui/season_practice_board.h"
+#include "game/season/expansion_roster_lists.h"
 extern s32 SeasonAutoPractice_Choose(void *, s32, s32);
 extern s32 Growth_MirrorPitchForLefty(void *, s32);
 extern void *Player_GetValueByKey(void *, s32);
 extern s32 Growth_GetLevelCost(void *, void *);
-extern void Growth_SetValue(void *, s32, s32);
 extern void *SeasonPracticeManager_GetRecord(void *, u32);
 int GrowthIndexList_Clear(void *arg0);
 extern int GrowthIndexList_FreeBlocks(void *);
@@ -42,7 +42,7 @@ extern void Pane_SetY(void *, f32);
 extern void Pane_SetScaleY(void *, f32);
 extern void Pane_AddScaleY(void *, f32);
 extern f32 Pane_GetScaleY(void *);
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -70,7 +70,7 @@ public:
 #pragma cplusplus reset
 extern void Pane_SetRoot(void *, int);
 
-extern void Pane_Destroy(void *, int);
+extern void *Pane_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -125,7 +125,7 @@ extern "C" void SeasonPracticeArrow_Start(VObjB *);
 
 #pragma dont_inline reset
 
-extern void Pane_Create(void*);
+extern void *Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -526,13 +526,13 @@ extern void *SeasonPracticeManager_GetRecord(void *, u32);
 
 #pragma cplusplus reset
 
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 void *lbl_1_data_161DB8[16] = {
     0, 0, (void *)SeasonPracticeArrow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonPracticeArrow_Update, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

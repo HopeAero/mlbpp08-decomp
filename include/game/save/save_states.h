@@ -17,6 +17,10 @@ void *SaveStates_Destroy(void *, s32);
 void SaveStates_Set(void *, s32, s32, s32);
 s32 SaveStates_Get(void *, s32, s32);
 void *WindowCloseStep_Create(void *);
+void *SaveStates_Create(void *);
+void SaveStates_Reset(void *, s32);
+s32 SaveStates_IsAnyGood(void *, s32);
+s32 SaveStates_FindMissingKinds(void *, u32);
 
 #ifdef __cplusplus
 }

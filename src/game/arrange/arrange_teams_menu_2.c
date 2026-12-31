@@ -6,10 +6,10 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/file/disc_queue.h"
 
 typedef void (*MenuCallback)(void);
 
-extern void SurfBuilder_AddSurf(void *, s32);
 
 
 extern u8 lbl_1_data_5B88[];
@@ -98,9 +98,9 @@ void TeamGrid_Show(u8 *arg0);
 
 #pragma use_lmw_stmw on
 extern void *QuickPlayResult_Destroy(void *arg0, s32 arg1);
-extern void Pane_Update(void);
-extern s32 Pane_Draw(...);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 #pragma use_lmw_stmw reset
 
@@ -130,7 +130,7 @@ extern void Pane_UpdateMatrix(void);
 
 
 #pragma cplusplus on
-extern "C" s32 Pane_Draw(...);
+extern "C" void Pane_Draw(void *);
 
 
 #pragma cplusplus reset
@@ -227,7 +227,7 @@ void QuickPlayResult_ShowResult(S5ADE8 *p, u8 n, s32 m) {
 #pragma use_lmw_stmw reset
 
 /* Gives the word for the result of a turn at bat, such as single or double. */
-u8 *Text_GetPlateResultWord(int arg0) {
+u8 *Text_GetPlateResultWord(u8 arg0) {
     return ((u8 (*)[14])lbl_1_data_5B88)[arg0];
 }
 

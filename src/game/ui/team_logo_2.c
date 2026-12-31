@@ -50,7 +50,7 @@ typedef struct TextSprite {
     s32 height;
     u8 fixedLength;
 } TextSprite;
-extern void TextBase_Destroy(void *, s32);
+extern void *TextBase_Destroy(void *, s32);
 
 #pragma auto_inline off
 
@@ -200,7 +200,7 @@ struct Fn23C1CCObj {
 
 #pragma dont_inline reset
 extern s32 Text_GetLength(void *, u16 *);
-extern void TextBase_Destroy(void *, s32);
+extern void *TextBase_Destroy(void *, s32);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -525,11 +525,11 @@ extern "C" void *TeamWordmark_CreateIn(void *arg0, s32 arg1, u8 arg2) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern "C" void Text_Draw(void);
-extern "C" void fn_1_1B7688(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Text_Draw(u8 *);
+extern "C" s32 fn_1_1B7688(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 void *lbl_1_data_63850[18] = {
     0, 0, (void *)NameText_Destroy, (void *)Picture_TryCast, (void *)fn_1_4D364, (void *)Pane_Draw,

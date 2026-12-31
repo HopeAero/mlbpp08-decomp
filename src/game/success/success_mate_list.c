@@ -11,8 +11,11 @@
 #include "game/success/success_mate_row.h"
 #include "game/success/success_stage.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/match/game_root.h"
 
-extern s32 SurfBuilder_Clear();
+extern void SurfBuilder_Clear(void *);
 #pragma cplusplus on
 struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
 #pragma cplusplus reset
@@ -146,7 +149,6 @@ int SuccessMateList_IsScrollDone(void *arg0);
 #pragma dont_inline on
 /* Runs the list of team mates through its steps. */
 void SuccessMateList_Update(void *arg0) {
-    extern void fn_800224D4(void *, int);
     switch (*(s32 *)((u8 *)arg0 + 0x158)) {
     case 1:
         if (fn_1_1F46B8()) {
@@ -189,7 +191,6 @@ int fn_1_1F46C0(void) { return 1; }
 #pragma cplusplus on
 /* Builds the list of team mates: title, five rows and arrows. */
 extern "C" int SuccessMateList_Build(void *arg0) {
-    extern void Pane_SetRoot(void *, s32);
     extern void *SuccessMateRow_New(void *, s32, void *, void *);
     extern void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
     extern void *SuccessMateList_CreateArrow(s32, s32, s32, s32, s32, s32, s32, f32, f32);
@@ -290,7 +291,6 @@ void *SuccessMateList_CreateArrow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
 #pragma use_lmw_stmw reset
 /* Shows the arrows of the list, if there are any. */
 s32 SuccessMateList_ShowArrows(u8 *arg0) {
-    extern void BlinkPicture_Show(void *);
     if (*(void **)(arg0 + 0x130) != 0) {
         BlinkPicture_Show(*(void **)(arg0 + 0x130));
     }
@@ -348,7 +348,6 @@ void SuccessMateList_PreviousPage(u8 *arg0) {
 void SuccessMateList_UpdateScrollBar(void *arg0) {
     extern void *Math_SetRect(void *, f32, f32, f32, f32);
     extern void Pane_SetRect(void *, void *);
-    extern void Pane_SetClipping(void *, s32);
     u8 *p = arg0;
     f32 buf[4];
     f32 scale;
@@ -362,7 +361,7 @@ void SuccessMateList_UpdateScrollBar(void *arg0) {
 }
 #pragma fp_contract reset
 #pragma cplusplus on
-extern "C" s32 SuccessTabButtons_Remove(...);
+extern "C" void SuccessTabButtons_Remove(void *, s32);
 /* Frees what the list of team mates made. */
 extern "C" void SuccessMateList_Release(void *arg0) {
     class V {
@@ -682,7 +681,6 @@ extern "C" void SuccessMateList_Sort(void *arg0, s32 arg1) {
 
 /* Notes that an arrow of the list is gone. */
 void SuccessMateList_ForgetChild(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x138)) {

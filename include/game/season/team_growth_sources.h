@@ -20,6 +20,14 @@ s32 GrowthResult_Destroy(s32, s32);
 s32 GrowthResult_IsRaise(void *);
 s32 GrowthResult_HasSucceeded(void *);
 s32 Growth_GetLevelCost(void *, s32);
+void BackupMatchRoster_SetupToday(void *, s32);
+void *TeamGrowthBase_Create(void *);
+void *TeamGrowthBase_Destroy(void *, s32);
+s32 GrowthIndexList_GetSize(void *);
+void GrowthResult_Create(void *);
+s32 TeamGrowth_HasSource(void *, s32);
+void GrowthIndexList_Add(void *, void *);
+s32 Growth_ConvertPoints(s32, void *, void *, s32 *, s32 *, s32 *);
 
 #ifdef __cplusplus
 }

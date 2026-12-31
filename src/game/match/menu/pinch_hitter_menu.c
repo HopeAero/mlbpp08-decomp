@@ -15,6 +15,9 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/offense_row.h"
+#include "game/ui/batter_grade_row.h"
 
 u32 *Match_GetRules(void);
 
@@ -189,11 +192,7 @@ extern "C" s32 PinchHitterMenu_SelectOption(VObj251F60 *arg0, s32 arg1) {
 
 extern "C" {
 extern u32 lbl_1_data_64A68[4];
-extern void OffenseSubMenu_BuildParts(void *);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
-extern void *OffenseRow_New(void *, void *);
 }
 #pragma cplusplus on
 /* Builds the bench list plus the top panel showing the current batter at the plate. */
@@ -335,7 +334,6 @@ extern "C" void PinchHitterMenu_ResetChanges(VObj251F60 *arg0) {
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma dont_inline on
 extern "C" __declspec(weak) void Math_ClearVec4(void *p) { f32 *v = (f32 *)p; v[0] = v[1] = v[2] = 0.0f; v[3] = 1.0f; }
 #pragma dont_inline reset
@@ -373,7 +371,6 @@ extern "C" void PinchHitterMenu_DrawCursor(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void OffenseSubMenu_ScrollUp(void *);
 #pragma cplusplus on
 /* Moves the cursor up through the pinch-hit bench list or back to the top tabs. */
 extern "C" void PinchHitterMenu_MoveUp(VObj251F60 *arg0) {
@@ -395,7 +392,6 @@ extern "C" void PinchHitterMenu_MoveUp(VObj251F60 *arg0) {
     }
 }
 
-extern "C" void OffenseSubMenu_ScrollDown(void *);
 /* Moves the cursor down through the pinch-hit bench list or wraps to the top tabs. */
 extern "C" void PinchHitterMenu_MoveDown(VObj251F60 *arg0) {
     s32 old = M2C_FIELD(arg0, s32 *, 0x32D0);
@@ -489,24 +485,20 @@ void PinchHitterMenu_PrepareSheet(void *arg0) {
 
 #pragma dont_inline on
 
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void OffenseSubMenu_Build(void);
-extern void OffenseSubMenu_GoBack(void);
-extern void OffenseSubMenu_OnLeave(void);
-extern void OffenseSubMenu_Refresh(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

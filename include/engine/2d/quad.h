@@ -13,6 +13,8 @@ void *Quad_Create(void *);
 void *Quad_Destroy(void *, s32);
 void Quad_Draw(void *);
 void Quad_SetDefaultRenderState(void *);
+void Quad_GetLocalRect(void *, void *);
+void Quad_GetCornerColor(void *, void *, s32);
 
 #ifdef __cplusplus
 }

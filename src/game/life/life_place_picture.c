@@ -164,8 +164,8 @@ void *LifePlacePicture_GetFile(s32 arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13CA60[16] = {
     0, 0, (void *)LifePlacePicture_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

@@ -15,8 +15,21 @@
 #include "game/season/message_queue.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/dream_draft_window.h"
-#include "game/season/ui/rating_display_base.h"
 #include "game/ui/label_and_slides.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *GrowthSource_Create(void *);
+void *GrowthSource_Destroy(void *, s32);
+void *GrowthValues_Clear(void *);
+void RatingDisplayBase_SetBackground(u8 *, s32);
+void RatingDisplayBase_SetPosXY(void *, f32, f32);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct Node_682 {
     u8 pad[0x148];
@@ -54,7 +67,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -241,7 +253,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -382,7 +393,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
@@ -482,7 +492,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -1010,11 +1019,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1428,7 +1437,6 @@ extern "C" void *RatingDisplayBase_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern "C" void Picture_SetRenderState(void *, void *);
 extern "C" void RatingDisplayBase_Build(Obj681168 *self, void *arg1) {
     f32 pos[4] __attribute__((aligned(16)));
     V681168Node *first;
@@ -1628,14 +1636,14 @@ void *GrowthSource_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void GrowthSource_RemovePlayer(void *arg0, s16 arg1) {
+void GrowthSource_RemovePlayer(void *arg0, u16 arg1) {
     s16 v = arg1;
     GrowthValuesMap_Remove((char *)arg0 + 4, &v);
 }
 
 void *GrowthValuesTree_Insert(void *, void *, void *);
 void GrowthValuesMap_Remove(void *, void *);
-void GrowthSource_AddPlayer(void *arg0, s16 arg1, void *arg2) {
+void GrowthSource_AddPlayer(void *arg0, u16 arg1, void *arg2) {
     s16 v = arg1;
     u8 out[4];
     GrowthValuesMap_Insert(out, (u8 *)arg0 + 4, &v, arg2);
@@ -2048,8 +2056,8 @@ Node_682 *GrowthValuesTree_GetPrevious(Node_682 *node)
     return p;
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15DF30[10] = {
     0, (void *)0xffffffff, (void *)fn_1_6813F0, 0, (void *)0xffffffff, (void *)RatingDisplayBase_StepGlowOut, 0, (void *)0xffffffff,
     (void *)RatingDisplayBase_StepPulse, 0

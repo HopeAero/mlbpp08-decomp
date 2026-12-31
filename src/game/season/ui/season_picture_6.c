@@ -11,9 +11,21 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/season/ui/dream_draft_window.h"
-#include "game/season/ui/season_picture.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/scroll_window.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *SeasonPictureLights_Destroy(u8 *, s32);
+void *SeasonPictureLights_New(void *);
+void SeasonPictureLights_SetPlace(void *, s32);
+void fn_1_5ED0E4(s32);
+void fn_1_5ED0E8(s32, s32);
+s32 fn_1_5ED0EC(s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -66,7 +78,7 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void PictureHolder_Destroy();
+extern void *PictureHolder_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -178,7 +190,7 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-s32 ComposedPictureHolder_Get(void *);
+void *ComposedPictureHolder_Get(void *);
 }
 #pragma cplusplus reset
 
@@ -213,7 +225,6 @@ extern s32 lbl_1_data_152CD0[];
 #pragma cplusplus on
 
 extern u32 lbl_1_data_1537D8[2];
-extern "C" void Picture_SetRenderState(void *, void *);
 struct Obj5ECE70 {
     u8 pad0[0xDC];
     Obj5ED3 *icons[10];  /* 0xDC */
@@ -277,9 +288,9 @@ extern "C" s32 lbl_1_data_1537E0[];
 extern "C" void *Picture_GetData(void *);
 static inline f32 Scale5ECFE0(f32 v, f32 s) { return v * s; }
 #pragma fp_contract off
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 extern "C" void SeasonPictureLights_SetPlace(void *p, s32 arg1) {
     u8 *arg0 = (u8 *)p;

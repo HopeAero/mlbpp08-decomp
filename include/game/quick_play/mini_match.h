@@ -47,6 +47,12 @@ u8 Injury_GetPostponedRole(void);
 u8 MiniMatch_GetNextNotice(void);
 void MiniMatch_RemoveNotice(void);
 void MiniMatch_HideMen(void);
+void MiniMatch_SetManMovement(void *, u32);
+void Injury_ClearPostponed(u8);
+void MiniMatch_ShowBall(s32);
+void MiniMatch_PlayMovement(s32, s32, s32);
+void MiniMatch_ShowUmpireCall(u8, s32);
+void MiniMatch_ShowHitCall(s32);
 
 #ifdef __cplusplus
 }

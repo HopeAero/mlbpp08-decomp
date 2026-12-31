@@ -24,6 +24,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/menu/fielder_menu.h"
 
 extern u8 *gGameState;
 
@@ -54,7 +56,7 @@ s32 fn_1_1CBA60(void);
 s32 fn_1_1CBA58(void);
 void *MatchPitchersMenu_Create(void *);
 void __destroy_arr(void *, void *, s32, s32);
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 /* Checks whether the player is allowed to jump from the pitchers overview into substitution screens. */
 s32 MatchPitchersMenu_CanEditSubs(void) {
     if (Match_IsExhibitionMode() != 0 || Match_IsLeagueMode() != 0) {
@@ -89,7 +91,7 @@ void *MatchPitchersMenu_Create(void *arg0) {
     void *MatchPitchersSide_Create(u8 *);
     void *MatchPitchersSide_Destroy(u8 *, s32);
     void __construct_array(void *, void *, void *, s32, s32);
-    void ListCursor_Create(void *);
+    void *ListCursor_Create(void *);
     extern void *lbl_1_data_64F98[];
     u8 *p = (u8 *)arg0;
     LineupMenu_Create(arg0);
@@ -133,7 +135,6 @@ void *PitcherStatsPanel_Create(u8 *arg0) {
 
 /* Initializes one team's pitcher column on the in-match pitchers overview screen. */
 void* MatchPitchersSide_Create(u8* arg0) {
-    extern void RowNodeList_Create(void*);
     extern void* MatchPitchersEntry_Init(u8*);
     u8* p;
     Pane_Create(arg0);
@@ -178,7 +179,6 @@ void* PitcherStatsPanel_Destroy(u8* arg0, s32 arg1) {
 
 /* Destroys one team's pitcher column on the in-match pitchers overview screen. */
 void* MatchPitchersSide_Destroy(u8* arg0, s32 arg1) {
-    extern void RowNodeList_Destroy(void*, s32);
     if (arg0 != 0) {
         RowNodeList_Destroy(arg0 + 0x2C4, -1);
         Pane_Destroy(arg0 + 0x1C0, -1);
@@ -526,7 +526,7 @@ s32 MatchPitchersSide_CanScrollDown(u8* arg0, s32 arg1) {
 #pragma opt_propagation reset
 #pragma cplusplus on
 
-extern "C" void *Match_GetSide(s32);
+extern "C" u8 *Match_GetSide(s32);
 extern "C" void *Match_GetRowPitchingRecord(void *, u8);
 struct Panel_25ACA0;
 struct Pitcher_25ACA0;
@@ -973,23 +973,23 @@ u32 L259414_panel = 0x40000164;
 u32 L259414_panelText = 0x400001A4;
 extern u32 L259414_leftHand;
 
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
 extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0);
 extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0);
 extern "C" void MatchPitchersMenu_FillLists(void *arg0);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" s32 fn_1_14320(void *);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -998,7 +998,7 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
 extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
+extern "C" void ScreenBase_UpdateHelpOverlay(void *);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
@@ -1016,8 +1016,6 @@ extern "C" void MatchPitchersMenu_BuildSideLists(void *);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" Unk2593B8Sub *CursorFrame_New(void *, s32);
 extern "C" void Math_ClearVec4(f32 *);
-extern "C" void Layout_LoadPoint(f32 *, s32, u32);
-extern "C" void *LineupMenu_GetCardSlot(void *, s32);
 #pragma dont_inline on
 /* Builds all panels, team banners, pitching stats box, dual pitcher lists, and cursor for the pitchers overview. */
 extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
@@ -1336,7 +1334,7 @@ u8 Match_FindPitcherRow(s32);
 void PlayerPlate_SetName(void *, u16 *);
 void PlayerPlate_SetBack(void *, s32);
 void PlayerPlate_SetForm(void *, s32);
-u8 Match_CountTeamRelievers(void *);
+u8 Match_CountTeamRelievers(u8 *);
 u8 Match_GetRelieverRow(u8 *, u8);
 u8 Match_GetRowMark(u8 *, u16);
 void MatchPitchersMenu_CollectSideRelievers(u8 *, s32);
@@ -1426,14 +1424,14 @@ extern "C" void MatchPitchersMenu_FillRow(void *arg0, s32 arg1, Unk2593B8Sub *ar
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-void *Match_GetSide(s32);
+u8 *Match_GetSide(s32);
 u8 *Match_GetLineupGroups(s32);
 u8 Match_FindPitcherRow(s32);
 u8 Match_GetStarterCount(s32);
 u8 Match_GetRelieverRow(u8 *, u8);
 s32 Match_GetRowPlayerRecord(u8 *, u16);
 u8 Player_GetMainPosition(s32);
-u8 Match_GetRowPosition(u8 *, u16);
+u8 Match_GetRowPosition(void *, u8);
 u8 Match_GetRowMark(u8 *, u16);
 void *Match_GetRowPitchingRecord(void *, u8);
 void MatchPitchersEntry_Read(u8 *arg0, u8 *__restrict arg1);

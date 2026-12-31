@@ -41,6 +41,21 @@ s32 OptionsRow_NextValue(void *);
 s32 OptionsRow_PreviousValue(void *);
 void OptionsRow_SetLockIndicator(void *, s32);
 void *OptionsMenu_CountChoices(void *);
+void FinanceDisplay_ShowMonthlyReports(void *, s32, s32);
+void FinanceDisplay_ShowYearlyReports(void *, s32);
+void MonthTitle_Show(void *, s32);
+s32 Finance_CalcMonthProfit(void *);
+s32 Finance_CalcYearProfit(void *);
+void SeasonSetup_LoadSavedTeamList(void *);
+void SeasonSetup_SaveWorkingTeamList(void *);
+void *SeasonSetup_GetShownTeam(void *, void *);
+void *SeasonSetup_FindTeamEntryByCode(void *, s32);
+void *SeasonSetup_GetUserTeamEntry(void *);
+void Season_PlaceTeams(void *);
+void OptionRow_SetOption(void *, s32, void *, s32);
+void OptionRow_SetValue(void *, void *);
+void SeasonSetup_GetTeam(void *, s32);
+void PostMatchIncome_RecordGameEarnings(void *, s32, s32, u8);
 
 #ifdef __cplusplus
 }

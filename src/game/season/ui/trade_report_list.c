@@ -10,6 +10,9 @@
 #include "game/season/ui/team_player_stats_list.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/batter_grade_row.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -56,7 +59,7 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 #pragma cplusplus reset
-extern void Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class VCls5BAB {
 public:
@@ -75,7 +78,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-extern void Math_ClearVec4(void *);
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -112,7 +114,7 @@ s32 ScrollListBase_GetIndex(u8 *);
 
 #pragma cplusplus on
 extern "C" {
-void *Window_New(void);
+void *Window_New(void *);
 }
 
 #pragma cplusplus on
@@ -186,7 +188,6 @@ public:
     virtual void vf40(s32);
 };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec5BBC9C;
-extern "C" void Math_ClearVec4(void *);
 
 static inline void Show5BBC9C(u8 *self) {
     (*(VObj5BBC9C **)(self + 0xE8))->vf10(1);
@@ -355,16 +356,12 @@ __declspec(section ".rodata") static Tt100_5BFF08 lbl_1_rodata_3CB20 = {{0x40020
 typedef struct V_5BFF08 { f32 x, y, z, w; } __attribute__((aligned(16))) V_5BFF08;
 typedef struct O_5BFF08 { s32 a, b, c, d; u8 x10[0x250 - 0x10]; void *x250, *x254, *x258; V_5BFF08 x260; } O_5BFF08;
 typedef struct S_5BFF08 { u8 p0[0xf08]; void *title; void *panel[11]; void *name[11]; void *picture[11]; void *mark[22]; void *star[22]; void *face[11]; void *number[11]; } S_5BFF08;
-extern void SeasonLayout_GetIntegerBounds();
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118();
-extern void Layout_LoadPoint();
 extern void *Rect_GetHeight();
-extern s32 Rect_GetWidth();
-extern void TabbedRowList_SetDisplay();
+extern s32 Rect_GetWidth(void *);
+extern void *TabbedRowList_SetDisplay(void *, void *);
 extern void TabbedRowList_BuildRows();
 extern void *TabbedRowList_GetPanel();
-extern void *Window_New();
+extern void *Window_New(void *);
 extern void Window_AddPictureArray();
 extern void *TabbedRowList_GetRow();
 extern void *SeasonRosterNameRow_New();
@@ -485,7 +482,7 @@ u16 TradeReportList_GetSelectedPlayer(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void TeamName_ShowTeam(u8 *arg0, s32 arg1);
+extern "C" void TeamName_ShowTeam(void *, s32);
 #pragma use_lmw_stmw on
 extern "C" void TradeReportList_DrawVisibleRows(Obj5C04B8 *arg0) {
     s32 it[2];

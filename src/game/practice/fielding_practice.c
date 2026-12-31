@@ -21,6 +21,7 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/at_bat.h"
 void AtBat_NotifyPitcher(void *arg0);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
@@ -588,7 +589,6 @@ void FieldingPractice_Start(void) {
 /* Gets the next ball of fielding practice ready, with the count, the outs and the batter as new. */
 void FieldingPractice_PrepareHit(void) {
     extern void Defense_LoadCustomFormations();
-    extern void AtBat_CenterCursors();
     extern void AtBat_NotifyPitcher();
     extern s32 Player_GetPitchingForm();
     Defense_LoadCustomFormations();

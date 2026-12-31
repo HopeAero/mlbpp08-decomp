@@ -4,7 +4,6 @@
 #include "game/season/condition_and_rotation.h"
 #include "game/season/condition_pool.h"
 
-extern void ConditionPool_Destroy(void *, s32);
 extern void __register_global_object(void *, void *, void *);
 #pragma cplusplus on
 static u8 lbl_1_bss_1EDC0[16];

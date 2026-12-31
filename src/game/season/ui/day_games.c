@@ -13,6 +13,8 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/calendar_month.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/ui/game_score_line.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -125,7 +127,6 @@ typedef struct L643_Ent { s32 a, b, c, d, e, f, g, h, i; } L643_Ent;
 typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]; } L643_Obj;
 extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
-extern void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus on
 class L62EB20_Obj {
 public:
@@ -620,7 +621,6 @@ static inline void H6158DC(void *p) { ((U6158DC *)p)->vf10(1); }
 
 #pragma dont_inline reset
 
-extern void GameScoreLine_Reset(void *, s32);
 
 #pragma inline_depth(0)
 
@@ -1688,7 +1688,7 @@ int DayGames_IsFromDivision(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-void DayGames_ShowStopMark(void *arg0) {
+void DayGames_ShowStopMark(void *arg0, s32 arg1) {
     extern void SeasonDatePanel_ShowStopMark(s32);
     SeasonDatePanel_ShowStopMark(*(s32 *)((u8 *)arg0 + 0x3C));
 }

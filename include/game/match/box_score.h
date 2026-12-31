@@ -21,6 +21,10 @@ void *MatchResult_Create(void *);
 void *MatchResult_Destroy(void *, s32);
 void MatchResult_Init(void *);
 void MatchResult_Release(u8 *);
+void BoxScore_Build(void *);
+void BoxScore_Update(void *);
+void BoxScore_Accept(void *);
+void BoxScore_Cancel(void *);
 
 #ifdef __cplusplus
 }

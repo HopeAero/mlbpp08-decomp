@@ -16,6 +16,13 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
+#include "game/arrange/strength_chart.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/field/play.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/walked_in_run_scene.h"
+#include "game/roster/player_card.h"
+#include "game/season/ui/travel_map.h"
 const f32 lbl_1_rodata_231A8_t[29] = {
     0.0f, 0.0f, -0.2f, 0.5f, 0.5f, 0.3f, 0.5f, 0.7f, 0.5f, 0.6f, 0.5f, 0.4f, 0.0f, 0.0f, 0.0f, -0.3f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, -0.5f, -0.5f, -0.5f, -0.5f, -0.4f, 0.0f, 0.0f, 0.0f
 };
@@ -86,7 +93,7 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern void *Picture_ResolveData(s32, s32);
+extern void *Picture_ResolveData(s32, u32);
 typedef struct S288274Sub { u8 pad[1]; u8 b1; } S288274Sub;
 typedef struct S288274 { u8 pad0[2]; u8 b2; u8 pad1[9]; u8 timer; u8 pad2[0x19F]; S288274Sub *p1ac; s32 v1b0; } S288274;
 void MiniMatch_CalcBounceSpeed(void);
@@ -167,7 +174,7 @@ int Match_IsSeasonMode(void);
 int Match_IsLeagueMode(void);
 int QuickPlay_IsShown(void);
 void MiniMatch_ShowCall(int, int);
-void Math_SinFloat(void);
+f32 Math_SinFloat(f32);
 void MiniMatch_AddFielderMark(int, int);
 void MiniMatch_SetBatterHurtPose(void);
 void MiniMatch_AnimateRunner(int);
@@ -177,7 +184,7 @@ extern f32 Math_GetAbsolute(f32);
 extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern f32 MiniMatch_GetPitchSideBreak(void);
 extern u8 Player_GetThrowingHand(void *);
-extern s8 Player_GetOwnPitchSideBreak(void *);
+extern s8 Player_GetOwnPitchSideBreak(u8 *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -246,7 +253,7 @@ void MiniMatch_SetManMovement(Unk28FA58Elem *, u32);
 
 #pragma dont_inline on
 
-s32 Match_IsLifeMode();
+s32 Match_IsLifeMode(void *);
 
 #pragma dont_inline reset
 
@@ -472,9 +479,8 @@ typedef struct Field287938 {
 #define FD287938 ((Field287938 *)gField)
 /* Small field: runs the real play for one frame and copies fielders, runners and ball to the small men. */
 void MiniMatch_UpdatePlay(void) {
-    extern void Play_Update(void);
     extern void MiniMatch_UpdateMarks(void);
-    extern u8 Math_GetEighth(u32);
+    extern u8 Math_GetEighth(u16);
     extern f32 MiniMatch_GetThrowFrame(u8);
     extern void MiniMatch_HoldRunners(void);
     extern s32 Match_CheckEndState(void);
@@ -835,7 +841,7 @@ void MiniMatch_UpdateInjuries(void) {
 }
 typedef struct Slot28884C { u8 a; u8 hi : 5; u8 x : 1; u8 lo : 2; u8 b[4]; } Slot28884C;
 /* Takes from a line-up the marks of the injured players left for later. */
-void Injury_ClearPostponed(s32 side) {
+void Injury_ClearPostponed(u8 side) {
     u8 *match;
     u8 *team;
     u8 i;
@@ -902,7 +908,6 @@ void MiniMatch_EndMatch(void) {
     extern u8 *gMatch;
     extern u8 *gMiniMatch;
     extern u8 *gAtBat;
-    extern void Match_SumErrors(void);
     Match_CloseResults();
     Match_SumErrors();
     gMatch[0x84] = 0xFF;
@@ -917,7 +922,6 @@ void fn_1_288AD4(void) {
 /* Small field: the match is over; goes to the closing. */
 void MiniMatch_GoToEnd(void) {
     extern u8 *gMiniMatch;
-    extern void Match_SumErrors(void);
     gMiniMatch[1] = 0xd;
     Match_SumErrors();
 }
@@ -1140,7 +1144,6 @@ s32 QuickPlay_ApplyWeatherToPitch(f32 *arg0) {
 /* Makes the hit a little harder or softer if the pitch is in a zone where the batter is good or bad. */
 s32 Bat_ApplyHotZoneToSpeed(f32 *arg0) {
     extern u8 Pitch_GetZonePart(void);
-    extern s32 Trait_IsHotZone(u8, s32);
     u8 t = Pitch_GetZonePart();
     s32 r = 0;
     if (Trait_IsHotZone(t, 1)) {
@@ -1245,8 +1248,7 @@ void MiniMatch_RollTakePitch(void) {
 #pragma opt_lifetimes reset
 /* Small field: a good contact hitter lays off balls and goes for strikes. */
 u32 MiniMatch_CorrectSwingChoice(u32 kind) {
-    extern s8 Pitch_IsTakenStrike(void);
-    extern u8 Player_GetContact(void *);
+    extern u8 Player_GetContact(u8 *);
     extern s32 Rand_Range(s32);
     s16 odds;
     Pitch_IsTakenStrike();
@@ -1292,8 +1294,6 @@ u32 MiniMatch_CorrectSwingChoice(u32 kind) {
 
 /* Small field: works out how hard the pitch is to time, from its speed and the pitcher's abilities. */
 void MiniMatch_CalcPitchDifficulty(void) {
-    extern s32 Pitch_GetStrength(u8);
-    extern s32 Pitch_FindBestBreakingSlot(void);
     s16 val;
     u8 *g;
     f32 f;
@@ -1356,8 +1356,6 @@ const f32 miss289C30[4] = { 0.0f, 0.01f, 0.02f, 0.03f };
 #pragma fp_contract off
 /* Small field: rolls how near the bat gets to the ball. */
 void MiniMatch_RollContactPoint(void) {
-    extern s32 Pitch_GetStrength(u8);
-    extern u32 Player_GetTrajectory(void *);
     extern void Bat_CalcCursorTilt(void);
     f32 dx;
     f32 dy;
@@ -1460,13 +1458,10 @@ static inline s16 swingEnd28A118(s16 v) { if (Trait_IsToughOutActive() && lbl_1_
 /* Small field: works out what a swing does: miss, or speed, height and direction of the hit. */
 u8 MiniMatch_ResolveSwing(void) {
     extern u8 Player_GetOrigin(void *);
-    extern f32 Math_Sqrt(f32);
-    extern f32 Math_GetAbsoluteFloat(f32);
     extern s32 Rand_Range(s32);
     extern f32 Pitch_GetHitSpeedBonus(u8, u8);
     extern u8 Pitch_GetArrivalStep(s32);
-    extern s8 Pitch_IsTakenStrike(void);
-    extern u8 Player_GetContact(void *);
+    extern u8 Player_GetContact(u8 *);
     extern f32 Bat_AddPitchPull(f32);
     extern f32 Bat_RollQuickSwingAngle(f32, f32);
     extern void Bat_SetHitAngles(f32, f32);
@@ -1838,8 +1833,7 @@ f32 Math_SinDegrees(f32 arg0) {
 const u8 chance28B27C[8] = { 50, 80, 85, 87, 90, 93, 96, 99 };
 /* Small field: works out a bunt: missed, good or bad, and where it goes. */
 u8 MiniMatch_ResolveBunt(void) {
-    extern s8 Pitch_IsTakenStrike(void);
-    extern u8 Player_GetContact(void *);
+    extern u8 Player_GetContact(u8 *);
     extern u8 Player_GetRunSpeed(void *);
     extern s32 Rand_Range(s32);
     extern void Bat_SetHitAngles(f32, f32);
@@ -2417,7 +2411,7 @@ void MiniMatch_MoveHitBall(void) {
 }
 
 /* Small field: shows or hides the ball. */
-void MiniMatch_ShowBall(s8 arg0) {
+void MiniMatch_ShowBall(s32 arg0) {
     gMiniMatch[0x1FE] = arg0;
 }
 
@@ -2610,7 +2604,6 @@ void MiniMatch_SetPitcherShakenPose(void) {
 }
 /* Small field: starts the windup, by the pitcher's kind of delivery and whether there are runners. */
 void MiniMatch_SetPitcherWindupPose(void) {
-    extern u16 Player_GetPitchingForm(void *);
     extern s32 PitchingForm_GetKind(u16);
     s32 r = PitchingForm_GetKind(Player_GetPitchingForm(*(void **)(gMatch + 0x19FA0)));
     *(u16 *)(gMiniMatch + 0x4F6) = 0;
@@ -4536,7 +4529,7 @@ void (*lbl_1_data_6E3D0[5])(void) = {
 u8 lbl_1_data_6E3E8[8] = { 0, 7, 6, 5, 4, 3, 2, 1 };
 
 /* starts one movement for a runner (side not 0) or a fielder */
-void MiniMatch_PlayMovement(s32 side, s32 i, u32 what) {
+void MiniMatch_PlayMovement(s32 side, s32 i, s32 what) {
     switch (what) {
     case 1:
         if (side != 0) {
@@ -4736,7 +4729,6 @@ const f32 lbl_1_rodata_234A0[1] = { 1.3f };
 #pragma fp_contract off
 /* Small field: turns metres of the field into a place on the picture, with the height and the shadow. */
 void MiniMatch_FieldToScreen(f32 *outX, f32 *outY, f32 *groundY, f32 x, f32 y, f32 z) {
-    extern f32 Math_Sqrt(f32);
     if (Math_GetAbsolute(x) <= 19.4f) {
         *outX = 256.0f + 94.0f * x / Math_GetAbsolute(19.4f);
     } else if (x > 19.4f) {
@@ -4828,7 +4820,6 @@ u8 Match_IsSideAutomatic(s32 arg0) {
 /* what the two controllers ask for while the ball is not in play: pause, the pitch, the steal and where the fielders stand */
 void MiniMatch_ReadButtons(void) {
     extern u8 *gGameState;
-    extern void *Input_GetPad(s32);
     extern void Input_ClearPressed(s32, s32);
     extern void Input_ClearPressedButtons(s32, s32);
     extern void Input_ClearHeldButtons(s32, s32);
@@ -5114,7 +5105,7 @@ void MiniMatch_ShowCall(int arg0, int arg1) {
 }
 
 /* Small field: puts up the call the umpire makes. */
-void MiniMatch_ShowUmpireCall(u32 arg0, int arg1) {
+void MiniMatch_ShowUmpireCall(u8 arg0, int arg1) {
     if (arg0 <= 7 && QuickPlay_IsActive()) {
         MiniMatch_ShowCall(voice_293318[arg0], arg1);
     }
@@ -5143,7 +5134,7 @@ void MiniMatch_ShowHomeRunCall(void) {
 }
 
 /* Small field: puts up single, double or triple. */
-void MiniMatch_ShowHitCall(u32 arg0) {
+void MiniMatch_ShowHitCall(s32 arg0) {
     int idx;
     if (Match_IsSeasonMode() == 0 && Match_IsLeagueMode() == 0) return;
     if (QuickPlay_IsShown() == 0) return;
@@ -5168,7 +5159,6 @@ typedef struct Cards2934D4 {
 } Cards2934D4;
 /* Small field: shows the pitcher and the fielders of the at-bat while the player has control. */
 void MiniMatch_ShowAtBatFielders(void) {
-    extern u16 Player_GetPitchingForm(void *);
     extern s32 PitchingForm_GetKind(u16);
     void MiniMatch_PlaceFielders(void);
     u8 i;

@@ -16,13 +16,13 @@
 #include "game/success/success_settings.h"
 #include "game/success/training_cards.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
 void *SuccessTalk_Get(void);
 extern void SuccessFaces_Show(void *, s32, s32, s32, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern void Picture_SetAlpha(void *, s32);
 extern u8 lbl_1_data_4B3F0[];
 extern u8 lbl_1_data_4B2F8[];
-extern void Picture_SetPaletteOffset(void *, s32);
 int SuccessFaces_GetSkinPalette(void *);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
@@ -39,8 +39,7 @@ struct Flags138 { u8 pad : 2; u8 b2 : 1; u8 rest : 5; };
 struct Flags2C2D { u8 pad : 1; u8 b : 2; u8 rest : 5; };
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
-extern s32 Layout_CopyPoint(f32 *, s16 *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 
 extern u8 *gMatch;
 
@@ -214,14 +213,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
-typedef struct {
-    fn_1_1B8064_pmf pmf;
-    u8 ret;
-    u8 restore;
-    u8 pad[6];
-} fn_1_1B8064_entry;
 /* Copies the entry's handler to out; the caller passes the id too, but it isn't used. */
-extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 id);
 #pragma scheduling once
 #pragma dont_inline off
 
@@ -1048,7 +1040,6 @@ void SuccessStreaks_Update(u8 * arg0_) {
 #pragma opt_propagation reset
 
 #pragma cplusplus on
-extern "C" u8 Picture_GetPaletteOffset(void *);
 /* Draws one of the two parts of the coloured streaks. */
 extern "C" void SuccessStreaks_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     V1B2C8C *p = *(V1B2C8C **)(arg0 + arg1 * 4 + 0x64);
@@ -1080,7 +1071,7 @@ int SuccessStreaks_IsOpening(u8 *arg0) {
 
 void SuccessFaces_ClearEntry(u8 *arg0, u8 *arg1);
 /* Takes a character off the stage. */
-void SuccessFaces_Remove(u8 *arg0, int arg1) {
+void SuccessFaces_Remove(u8 *arg0, u16 arg1) {
     int i;
     u8 *p;
     for (i = 0, p = arg0 + 0x11A; i < 4; i++, p += 0x14) {
@@ -1104,7 +1095,7 @@ extern s32 SuccessFaceFiles_GetAt(void *arg0, s32 arg1);
 extern s32 SuccessFaces_IsNeeded(u8 *arg0, s32 arg1, s32 arg2);
 extern void SuccessFaces_Hide(u8 *arg0, s32 arg1);
 extern void SuccessFaceFiles_Unload(void *arg0, s32 arg1);
-extern void SuccessFaceFiles_Load(void *arg0, s32 arg1);
+extern s32 SuccessFaceFiles_Load(void *, s32);
 #pragma use_lmw_stmw on
 /* Loads the file of a character, freeing the one of another that is not needed. */
 void SuccessFaces_Load(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1200,11 +1191,11 @@ void SuccessFaces_Clear(u8 *arg0, s32 arg1) {
 }
 
 /* Sets which character takes one of the four open parts of a scene. */
-void SuccessFaces_SetStandIn(u8 *arg0, s32 arg1, u8 arg2) {
+void SuccessFaces_SetStandIn(u8 *arg0, u32 arg1, s32 arg2) {
     *(u8 *)(arg0 + arg1 + 0x1C7) = arg2;
 }
 
-void fn_1_1CFD60(u8 *arg0, s32 arg1, u8 arg2) {
+void fn_1_1CFD60(u8 *arg0, s32 arg1, s32 arg2) {
     arg0[arg1 + 0x1CB] = arg2;
 }
 
@@ -1592,7 +1583,7 @@ s32 SuccessFaces_Find(u8 *arg0, s32 arg1) {
 }
 
 /* Tells in which place of the stage a character is. */
-s32 SuccessFaces_GetPlaceOf(u8 *arg0, s32 arg1) {
+u32 SuccessFaces_GetPlaceOf(u8 *arg0, u16 arg1) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -1628,7 +1619,7 @@ s32 SuccessFaces_GetAtPlace(u8 *arg0, s32 arg1) {
     return -1;
 }
 /* Tells whether some character is still moving. */
-s32 SuccessFaces_AreMoving(u8 *arg0) {
+u32 SuccessFaces_AreMoving(u8 *arg0) {
     u8 *slot = arg0 + 0x11A;
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -1641,7 +1632,7 @@ s32 SuccessFaces_AreMoving(u8 *arg0) {
 }
 
 /* Sends a character to another height. */
-void SuccessFaces_MoveVertically(u8 *arg0, s32 arg1, s32 arg2) {
+void SuccessFaces_MoveVertically(u8 *arg0, u16 arg1, s32 arg2) {
     s32 idx = SuccessFaces_Find(arg0, arg1);
     if (idx != -1) {
         s32 v = 0x140 - arg2;
@@ -1673,7 +1664,7 @@ void SuccessFaces_MoveVertically(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Sets in how many frames a character gets to his place. */
-void SuccessFaces_SetSpeed(u8 *arg0, s32 arg1, s32 arg2) {
+void SuccessFaces_SetSpeed(u8 *arg0, u16 arg1, s32 arg2) {
     s32 idx = SuccessFaces_Find(arg0, arg1);
     if (idx != -1) {
         arg2 += 6;
@@ -1687,7 +1678,7 @@ void SuccessFaces_SetSpeed(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Starts the little sign of feeling next to a character. */
-void SuccessMark_Start(u8 *arg0, s32 arg1, s32 arg2) {
+void SuccessMark_Start(u8 *arg0, s32 arg1, u16 arg2) {
     u8 t = arg1 - 0x10000 + 0xEF4;
     arg0[0x1D0] = (s8)t % 7;
     arg0[0x1D1] = (SuccessFaces_GetPlaceOf(arg0, arg2) - 1) & 3;

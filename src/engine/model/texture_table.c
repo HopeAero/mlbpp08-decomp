@@ -1,6 +1,8 @@
 /* Functions from 0x80017768 to 0x80017C48, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/model/shadow.h"
+#include "engine/file/disc_queue.h"
+#include "engine/gfx/gfx.h"
 
 #pragma cplusplus on
 struct Obj80017768 {
@@ -8,7 +10,7 @@ struct Obj80017768 {
 };
 extern "C" {
     s32 TextureTable_Alloc(void *, s32);
-    void *Memory_New(s32);
+    void *Memory_New(u32);
     void TextureSource_Init(void *);
     extern void *lbl_80146810[];
 }
@@ -51,10 +53,9 @@ int TextureTable_QueryType(int arg0, void *arg1, int *arg2) {
 }
 
 void fn_80017850(void *arg0) {
-    M2C_UNK Gfx_GetTextures(s32);
     M2C_UNK TexSet_Reset();
     M2C_UNK TextureSource_Apply();
-    M2C_UNK TextureSource_AddImages(void *, s32, s32);
+    void TextureSource_AddImages(void *, s32, s32);
     extern s32 gGraphics;
     TextureSource_Apply();
     Gfx_GetTextures(gGraphics);
@@ -214,11 +215,10 @@ s32 TextureTable_Alloc(void *arg0, s32 arg1) {
 }
 
 
-extern void RefObject_Release(void);
-extern void TextureSource_AfterDraw(void);
-extern void TextureSource_SetLinearFilter(void);
-extern void fn_8005F444(void);
-extern void fn_8005F454(void);
+extern void TextureSource_AfterDraw(void *);
+extern void TextureSource_SetLinearFilter(void *, s32);
+extern void fn_8005F444(void *, s32);
+extern void fn_8005F454(void *, f32);
 void *lbl_80146810[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureTable_QueryType, (void *)TextureTable_Destroy, (void *)fn_80017850, (void *)TextureSource_AfterDraw,
     (void *)TextureTable_GetCount, (void *)TextureTable_GetTexture, (void *)TextureTable_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,

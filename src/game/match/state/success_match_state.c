@@ -19,6 +19,7 @@
 #include "game/life/life_match_teams.h"
 #include "game/sound/commentary_task.h"
 #include "game/success/success_match_review.h"
+#include "game/quick_play/quick_play_screen.h"
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
 
@@ -87,7 +88,6 @@ static inline void Set2F8534(V16D *d, V12D v) {
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
 typedef struct { V12D v; s32 d; } V16E;
-extern void QuickPlayScreen_StartBuilding(void *);
 static inline void V16D_set(V16D *d, const V12D *s) {
     d->a = s->a;
     d->b = s->b;
@@ -135,13 +135,10 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 void MatchState_SetBallparkTime(void);
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
-extern void QuickPlayScreen_ReleaseFiles(void *);
-extern void Scene_RequestChange(void *, u32);
-extern void CommentaryTask_AskReset(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
@@ -150,8 +147,6 @@ s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void QuickPlayScreen_StartLoading(void *);
-extern s32 fn_1_506668(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
 extern __declspec(section ".data") u32 lbl_1_bss_11F14;
@@ -375,8 +370,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -403,7 +396,6 @@ static V12D s_2F63B4_src5;
 
 #pragma dont_inline reset
 
-s32 Fade_IsRunning(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -452,12 +444,11 @@ void MatchState_SetFileLists(void *, const void *, const void *);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 
 s32 MatchLooks_IsAllDone(void);
@@ -618,7 +609,7 @@ void MatchState_EnterPause(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-void MatchState_Destroy(void *, s32);
+void *MatchState_Destroy(void *, s32);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
 
@@ -657,7 +648,6 @@ extern void MatchState_EnterHandOver(void *, s32);
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 extern s32 Scene_IsMatchBack();
 
@@ -765,7 +755,7 @@ extern void MatchState_CreateStadium(void *);
 
 #pragma use_lmw_stmw reset
 
-void Ballpark_Show(void *, s32);
+s32 Ballpark_Show(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1039,7 +1029,7 @@ void SuccessMatchState_CreateBallpark(u8 *arg0) {
 /* Waits until the ballpark is ready (Success). */
 void SuccessMatchState_WaitBallpark(u8 *arg0)
 {
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     if (MatchState_IsBallparkLoaded() != 0) {
         Ballpark_Show(Stadium_Get(), 0);
         SuccessMatchState_NextStep(arg0 + 0x3AC4);
@@ -1072,7 +1062,6 @@ void SuccessMatchState_WaitEmblems(u8 *arg0) {
     }
 }
 
-extern void SuccessMatch_ClearProgress(void *);
 extern s32 fn_1_1CBA58(void);
 /* Prepares a Success match, finds your player in the team and chooses between the field and quick play. */
 void SuccessMatchState_ChooseStart(u8 *arg0) {
@@ -1290,7 +1279,7 @@ void SuccessMatchState_RequestLastFiles(u8 *arg0) {
 
 /* Waits until the last files of a Success match are loaded. */
 void SuccessMatchState_WaitLastFiles(u8 *arg0) {
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     extern void SuccessMatchState_NextStep(void *);
     if (MatchState_IsLoadOver() != 0) {
         Ballpark_Show(Stadium_Get(), 1);
@@ -1561,7 +1550,7 @@ void SuccessMatchState_StartNewFaces(u8 *arg0) {
 
 /* Waits until those heads are loaded (Success). */
 void SuccessMatchState_WaitNewFaces(u8 *arg0) {
-    extern void MatchLooks_Get(void);
+    extern void *MatchLooks_Get(void);
     extern s32 MatchLooks_IsAllDone(void);
     extern s32 SuccessMatch_GetOccasion(void);
     extern void SuccessMatchState_NextStep(void *);
@@ -2006,7 +1995,6 @@ void SuccessMatchState_OpenVersus(u8 *arg0) {
 
 /* Waits until that screen is still; after playing in the field it goes straight to quick play. */
 void SuccessMatchState_WaitVersus(u8 *arg0) {
-    extern s32 SuccessVersus_IsBusy(void *);
     extern void SuccessMatchState_SetStep(void *, s32);
     extern void SuccessMatchState_NextStep(void *);
     if (SuccessVersus_IsBusy(*(void **)(arg0 + 0x3AAC)) == 0) {
@@ -2029,8 +2017,6 @@ void fn_1_30B35C(u8 *arg0) {
     SuccessMatchState_NextStep(arg0 + 0x3AC4);
 }
 
-extern s32 SuccessVersus_IsBusy(void *);
-extern void QuickPlayScreen_StartBuilding(void *);
 void fn_1_30B364(void) {
 }
 extern s8 lbl_1_bss_11FC2;
@@ -2098,7 +2084,6 @@ void SuccessMatchState_RunQuickPlayGame(u8 *arg0) {
 
 /* Starts quick play in Success with its music. */
 void SuccessMatchState_StartQuickPlayGame(u8 *arg0) {
-    extern void QuickPlayScreen_StartBuilding(void *);
     extern void SuccessMatchState_NextStep(void *);
     QuickPlayScreen_StartBuilding(*(void **)(arg0 + 0x3AA8));
     Sound_PlayMusic(Engine_GetSound(), 0x3C3B, 0);

@@ -24,6 +24,7 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "game/ui/points_screen.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 extern void *lbl_1_data_146918[];
 extern void *PlayerTable_GetById(u16);
 extern s32 PageArrows_GetIndex(void *);
@@ -51,7 +52,7 @@ public:
     virtual void vf48(void *);
 };
 #pragma cplusplus reset
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw on
@@ -233,7 +234,7 @@ extern void fn_1_14348(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Window_SetImmediateDraw(void *arg0, u8 arg1);
+extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
@@ -343,8 +344,7 @@ extern void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Math_ClearVec4(void *);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -352,7 +352,6 @@ extern void ListCursor_Create(void *);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -387,7 +386,7 @@ void ScrollList_Init(void *, s32, void *, void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void ScrollList_SetCount(u8 *, s32, s32);
+extern "C" void ScrollList_SetCount(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -445,7 +444,7 @@ extern int ListCursor_GetIndex(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void fn_1_17308(void);
+extern "C" void fn_1_17308(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -465,7 +464,7 @@ extern "C" int ListCursor_MoveLeft(void *);
 extern "C" int ListCursor_MoveRight(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
 
-extern "C" int Input_IsDataPressed(int);
+extern "C" s32 Input_IsDataPressed(void *);
 
 #pragma cplusplus reset
 
@@ -518,8 +517,8 @@ extern void RosterSort_SortIdsByLevel(u16 *, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 Input_IsPreviousTabPressed(...);
-extern "C" s32 Input_IsNextTabPressed(...);
+extern "C" void Input_IsPreviousTabPressed(void *);
+extern "C" void Input_IsNextTabPressed(void *);
 #pragma cplusplus reset
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -848,14 +847,13 @@ void SeasonScreen_OpenHelpOverlay(void *);
 void *Text_GetSeasonText(s32, s32);
 int Input_IsAcceptPressed(int);
 int Input_IsCancelPressed(int);
-int Input_IsDataPressed(int);
+s32 Input_IsDataPressed(void *);
 int Input_IsHelpPressed(void);
 void ListCursor_SetIndex(void *, s32);
-void NumberText_SetUniformNumber(void *, u16, s32);
 void Pane_SetPos(void *, void *);
 }
 typedef struct { u8 b[0x10]; } __attribute__((aligned(16))) B54CBD4;
-extern "C" void ScrollList_SetCursorStill(void *arg0);
+extern "C" void ScrollList_SetCursorStill(void *, s32);
 /* Lets the player browse the roster, inspect a player card, and start editing a uniform number. */
 extern "C" void SeasonUniformNumberMenu_HandleRosterInput(u8 *self)
 {
@@ -1298,7 +1296,7 @@ void *SeasonRosterNameRow_New(void *, s32);
 void *ScrollListBase_GetLayerNode(void *, s32);
 void ScrollListBase_AddRowNode(void *, void *, s32);
 void *TabPanel_New(void *, s32, s32);
-void TabPanel_SetTabPictures(void *, s32, void *, s32);
+void TabPanel_SetTabPictures(void *, s32, s32 *, s32);
 void fn_1_A433C(void *, s32);
 }
 typedef struct { f32 x, y, z, w; } Point54DC __attribute__((aligned(16)));
@@ -1501,21 +1499,21 @@ extern "C" void HeadToHeadMenu_New(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_Init(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_Init(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

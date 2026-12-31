@@ -23,6 +23,13 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_list.h"
 #include "game/success/success_settings.h"
+#include "game/arrange/arrange_search_mode.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/field/play.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/glyph_text.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -82,7 +89,7 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern void *Picture_ResolveData(s32, s32);
+extern void *Picture_ResolveData(s32, u32);
 extern void MessageWindow_Create(void *);
 extern void *lbl_1_data_6DCE0[];
 #pragma cplusplus on
@@ -100,7 +107,7 @@ public:
     Del28276C *m_55C;
     Del28276C *m_560;
 };
-extern "C" void MessageWindow_Destroy(void *, s32);
+extern "C" void *MessageWindow_Destroy(void *, s32);
 #pragma cplusplus reset
 extern void *Vec_AddSelf(void *, void *);
 extern u8 **lbl_1_bss_12068;
@@ -110,9 +117,9 @@ extern "C" {
 }
 #pragma cplusplus reset
 s32 Player_GetNightGameTrait();
-extern void PlayerTable_HasCarelessTrait(void);
-extern void PlayerTable_HasNaturalCutTrait(void);
-extern void PlayerTable_HasGyroballTrait(void);
+extern s32 PlayerTable_HasCarelessTrait(void);
+extern s32 PlayerTable_HasNaturalCutTrait(void);
+extern s32 PlayerTable_HasGyroballTrait(void);
 
 extern void (*lbl_1_data_6E28C[])(void);
 
@@ -151,7 +158,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 }
 extern void (*lbl_1_data_6E280[])(void);
 
-void MiniMatch_SetManMovement(Unk28FA58Elem *, u32);
 
 void Player_HasBarehandTrait(void *arg0, void *arg1);
 void Player_HasPivotManTrait(void *arg0, void *arg1);
@@ -430,7 +436,7 @@ void YesNoWindow_SetText(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
 
 void MessageWindow_Open(void *);
 /* Opens the window with its first answer pointed at. */
-void YesNoWindow_Open(void *arg0) {
+void YesNoWindow_Open(void *arg0, s32 arg1, s32 arg2) {
     void *p;
     MessageWindow_Open(arg0);
     M2C_FIELD(arg0, u8 *, 0x582) = M2C_FIELD(arg0, u8 *, 0x583);
@@ -454,7 +460,6 @@ void YesNoWindow_OpenQuietly(void *arg0) {
 #define MAX282C0C(a, b) ((a) > (b) ? (a) : (b))
 /* Works out the size of the window with the two answers under the question. */
 void YesNoWindow_Measure(u8 *p) {
-    void Pane_MeasureTreeBox(s32 *, void *);
     extern void MessageWindow_Measure(u8 *);
     s32 v[4];
     MessageWindow_Measure(p);
@@ -469,8 +474,7 @@ void YesNoWindow_Measure(u8 *p) {
 }
 #pragma ppc_iro_level reset
 
-extern void MessageWindow_CenterContent(void *);
-extern void Pane_MeasureTreeBox(s32 *, void *);
+extern void MessageWindow_CenterContent(u8 *);
 #pragma fp_contract off
 /* the library's abs */
 static inline s32 abs282D3C(s32 n) { s32 mask = n >> 31; return (mask ^ n) - mask; }
@@ -578,8 +582,7 @@ void YesNoWindow_Cancel(void *arg0) {
 #pragma cplusplus on
 class V282FD8 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(void *); };
 typedef struct { s32 l, t, r, b; } R282FD8;
-extern "C" void *Picture_ResolveData(s32, s32);
-extern "C" void Pane_MeasureOwnBox(R282FD8 *, void *);
+extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void *Label_Add(void *, s32, s32);
 typedef struct { u16 v[4]; } W282FD8;
 /* the two pictures of the first kind of cursor, and the characters of the second */
@@ -681,7 +684,6 @@ extern "C" void YesNoWindow_BuildAnswers(void *arg0)
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-s8 Player_GetSubPositionGrade(void *arg0);
 s8 Player_GetClutchTrait(void *arg0);
 
 /* Tells what was answered: 1 yes, 0 no. */
@@ -1298,7 +1300,7 @@ void Ability_HasPivotMan(void *arg0, void *arg1) {
     Player_HasPivotManTrait(arg0, arg1);
 }
 
-unsigned char Player_HasHeadfirstSlideTrait(void *arg0);
+u8 Player_HasHeadfirstSlideTrait(void *);
 /* Tells whether a player of the match slides headfirst to beat a close play. */
 int Ability_HasHeadfirstSlide(void *arg0) {
     return Player_HasHeadfirstSlideTrait(arg0) != 0;
@@ -1696,49 +1698,41 @@ int fn_1_284D1C(void *arg0) {
 
 /* Tells whether a player of the match starts games. */
 int Ability_HasStarterRole(void *arg0) {
-    extern u8 Player_GetPitcherRole(void *);
     return Player_GetPitcherRole(arg0) == 0;
 }
 
 /* Tells whether a player of the match starts now and then and relieves. */
 int Ability_HasSwingmanRole(void *arg0) {
-    extern u8 Player_GetPitcherRole(void *);
     return Player_GetPitcherRole(arg0) == 1;
 }
 
 /* Tells whether a player of the match relieves starters who leave early. */
 int Ability_HasLongReliefRole(void *arg0) {
-    extern u8 Player_GetPitcherRole(void *);
     return Player_GetPitcherRole(arg0) == 2;
 }
 
 /* Tells whether a player of the match comes in when the team is tied or losing. */
 int Ability_HasMiddleReliefRole(void *arg0) {
-    extern u8 Player_GetPitcherRole(void *);
     return Player_GetPitcherRole(arg0) == 3;
 }
 
 /* Tells whether a player of the match comes in to face left-handers. */
 int Ability_HasLeftySpecialistRole(void *arg0) {
-    extern u8 Player_GetPitcherRole(void *);
     return Player_GetPitcherRole(arg0) == 4;
 }
 
 /* Tells whether a player of the match pitches when the game is out of reach. */
 int Ability_HasMopUpRole(void *arg0) {
-    extern u8 Player_GetPitcherRole(void *);
     return Player_GetPitcherRole(arg0) == 5;
 }
 
 /* Tells whether a player of the match pitches when the team is barely ahead or tied. */
 int Ability_HasSetupRole(void *arg0) {
-    extern u8 Player_GetPitcherRole(void *);
     return Player_GetPitcherRole(arg0) == 6;
 }
 
 /* Tells whether a player of the match closes the games. */
 int Ability_HasCloserRole(void *arg0) {
-    extern u8 Player_GetPitcherRole(void *);
     return Player_GetPitcherRole(arg0) == 7;
 }
 
@@ -2196,10 +2190,10 @@ void Ability_HasPowerHitterById(void *arg0) { PlayerTable_HasPowerHitterTrait(ar
 /* Tells whether a player given by his number hits well to all fields. */
 void Ability_HasSprayHitterById(void *arg0) { PlayerTable_HasSprayHitterTrait(arg0); }
 
-void PlayerTable_HasOppositeFieldTrait(void);
-void PlayerTable_HasHotHitterTrait(void);
-void PlayerTable_HasToughOutTrait(void);
-void PlayerTable_HasBackToBackTrait(void);
+s32 PlayerTable_HasOppositeFieldTrait(void);
+s32 PlayerTable_HasHotHitterTrait(void);
+s32 PlayerTable_HasToughOutTrait(void);
+s32 PlayerTable_HasBackToBackTrait(void);
 /* Tells whether a player given by his number is good at hitting to the opposite field. */
 void Ability_HasOppositeFieldById(void) { PlayerTable_HasOppositeFieldTrait(); }
 
@@ -2234,17 +2228,17 @@ int Ability_HasGreatInfieldHitterById(void *arg0) {
 /* Tells whether a player given by his number hits well if the previous batter got a hit. */
 void Ability_HasBackToBackById(void) { PlayerTable_HasBackToBackTrait(); }
 
-void PlayerTable_HasFirstPitchTrait();
-void PlayerTable_HasTwoStrikeWeaknessTrait();
-void PlayerTable_HasRallyHitterTrait();
-void PlayerTable_HasPinchHitterTrait();
+s32 PlayerTable_HasFirstPitchTrait(void);
+s32 PlayerTable_HasTwoStrikeWeaknessTrait(void);
+s32 PlayerTable_HasRallyHitterTrait(void);
+s32 PlayerTable_HasPinchHitterTrait(void);
 /* Tells whether a player given by his number is good against the first pitch. */
 void Ability_HasFirstPitchById() { PlayerTable_HasFirstPitchTrait(); }
 
-extern void PlayerTable_HasTableSetterTrait();
-extern void PlayerTable_HasIntimidatingHitterTrait();
-extern void PlayerTable_HasPullHitterTrait();
-extern void PlayerTable_HasRefinedTrait();
+extern s32 PlayerTable_HasTableSetterTrait(void);
+extern s32 PlayerTable_HasIntimidatingHitterTrait(void);
+extern u32 PlayerTable_HasPullHitterTrait(void);
+extern u32 PlayerTable_HasRefinedTrait(void);
 /* Tells whether a player given by his number is good at getting on base. */
 void Ability_HasTableSetterById() { PlayerTable_HasTableSetterTrait(); }
 
@@ -2278,19 +2272,19 @@ void Ability_HasPullHitterById() { PlayerTable_HasPullHitterTrait(); }
 /* Tells whether a player given by his number is a smart hitter with a great swing. */
 void Ability_HasRefinedById() { PlayerTable_HasRefinedTrait(); }
 
-void PlayerTable_HasGoldGloverTrait(void);
-void PlayerTable_HasSpiderCatchTrait(void);
-void PlayerTable_HasErrorProneTrait(void);
-void PlayerTable_HasLaserBeamTrait(void);
+s32 PlayerTable_HasGoldGloverTrait(void);
+s32 PlayerTable_HasSpiderCatchTrait(void);
+s32 PlayerTable_HasErrorProneTrait(void);
+s32 PlayerTable_HasLaserBeamTrait(void);
 /* Tells whether a player given by his number is a top class fielder. */
 void Ability_HasGoldGloverById(void) {
     PlayerTable_HasGoldGloverTrait();
 }
 
-void PlayerTable_HasBarehandTrait(void);
-void PlayerTable_HasPivotManTrait(void);
-void PlayerTable_HasTackleTrait(void);
-void PlayerTable_HasBreakupTrait(void);
+u32 PlayerTable_HasBarehandTrait(void);
+u32 PlayerTable_HasPivotManTrait(void);
+s32 PlayerTable_HasTackleTrait(void);
+s32 PlayerTable_HasBreakupTrait(void);
 /* Tells whether a player given by his number is good at catching barehanded. */
 void Ability_HasBarehandById(void) { PlayerTable_HasBarehandTrait(); }
 
@@ -2324,10 +2318,10 @@ void Ability_HasTackleById(void) { PlayerTable_HasTackleTrait(); }
 /* Tells whether a player given by his number breaks up double plays. */
 void Ability_HasBreakupById(void) { PlayerTable_HasBreakupTrait(); }
 
-void PlayerTable_HasTrashTalkTrait(void);
-void PlayerTable_HasBlockerTrait(void);
-void PlayerTable_HasStrongFinisherTrait(void);
-void PlayerTable_HasSlowStarterTrait(void);
+u32 PlayerTable_HasTrashTalkTrait(void);
+s32 PlayerTable_HasBlockerTrait(void);
+s32 PlayerTable_HasStrongFinisherTrait(void);
+s32 PlayerTable_HasSlowStarterTrait(void);
 /* Tells whether a player given by his number unsettles hitters with his comments. */
 void Ability_HasTrashTalkById(void) {
     PlayerTable_HasTrashTalkTrait();
@@ -2402,19 +2396,19 @@ void Ability_HasSlowStarterById(void) {
     PlayerTable_HasSlowStarterTrait();
 }
 
-void PlayerTable_HasDrKTrait(void);
-void PlayerTable_HasSameDeliveryTrait(void);
-void PlayerTable_HasReflexesTrait(void);
-void PlayerTable_HasShortTemperTrait(void);
+s32 PlayerTable_HasDrKTrait(void);
+s32 PlayerTable_HasSameDeliveryTrait(void);
+s32 PlayerTable_HasReflexesTrait(void);
+s32 PlayerTable_HasShortTemperTrait(void);
 /* Tells whether a player given by his number pitches well with two strikes. */
 void Ability_HasDrKById(void) {
     PlayerTable_HasDrKTrait();
 }
 
-extern void PlayerTable_HasPickoffTrait(void);
-extern void PlayerTable_HasBattlerTrait(void);
-extern void PlayerTable_HasPokerFaceTrait(void);
-extern void PlayerTable_HasIntimidatingPitcherTrait(void);
+extern s32 PlayerTable_HasPickoffTrait(void);
+extern s32 PlayerTable_HasBattlerTrait(void);
+extern s32 PlayerTable_HasPokerFaceTrait(void);
+extern s32 PlayerTable_HasIntimidatingPitcherTrait(void);
 /* Tells whether a player given by his number is good at checking runners. */
 void Ability_HasPickoffById(void) {
     PlayerTable_HasPickoffTrait();
@@ -2620,7 +2614,7 @@ s32 Ability_HasPoorRainById(void) {
     return PlayerTable_GetRainTrait() == -1;
 }
 
-void PlayerTable_HasGoodEyeTrait(void);
+u32 PlayerTable_HasGoodEyeTrait(void);
 /* Tells whether a player given by his number tells balls from strikes well. */
 void Ability_HasGoodEyeById(void) {
     PlayerTable_HasGoodEyeTrait();
@@ -2865,7 +2859,6 @@ s32 Ability_GetLetter(s32 arg0, u32 arg1) {
 /* Empties everything the match on the small field keeps. */
 void MiniMatch_Clear(void) {
     extern u8 *gMiniMatch;
-    extern void Memory_ClearBytes(void *, s32);
     gMiniMatch[0] = 0;
     gMiniMatch[1] = 0;
     gMiniMatch[0x19] = 1;
@@ -2893,15 +2886,13 @@ void fn_1_286850(void) {
 }
 #pragma dont_inline reset
 /* Starts the match on the small field, from the beginning or from a match already going. */
-void MiniMatch_Start(u32 mode) {
+void MiniMatch_Start(u8 mode) {
     void MiniMatch_FinishPitcherChange(void);
     void MiniMatch_ResetPitcher(void);
-    void fn_1_294F2C(void);
     void MiniMatch_ResetRunners(void);
     void MiniMatch_ResetBall(void);
     void MiniMatch_PlaceFielders(void);
     void MiniMatch_ResetOrders(void);
-    void Memory_ClearBytes(void *, s32);
     ((s32 (*)())MiniMatch_PlaceFielders)();
     MiniMatch_ResetPitcher();
     MiniMatch_ResetRunners();
@@ -3036,7 +3027,6 @@ void MiniMatch_PreparePitch(void) {
     extern void MiniMatch_PlaceRunners(void);
     extern void MiniMatch_PlaceFielders(void);
     extern void MiniMatch_ResetBall(void);
-    extern void Memory_ClearBytes(void *, s32);
     extern void MiniMatch_SetMachineControl(void);
     extern void MiniMatch_ClearStealMarks(void);
     extern void MiniMatch_MarkRunnersOnBase(void);
@@ -3098,9 +3088,7 @@ typedef struct { u8 pad[0x2f5]; u8 name[0xa57 - 0x2f5]; } P286D64;
 typedef struct { P286D64 pl[41]; } T286D64;
 /* Quick play: decides what a pitch was when it reaches the plate and what comes next. */
 void QuickPlay_UpdatePitchArrival(void) {
-    s32 SuccessMatch_MarkOwnCharge();
-    s32 Pitch_CountInGrid();
-    s32 Pitch_IsTakenStrike();
+    void Pitch_CountInGrid(void *);
     if (gMiniMatch[0xc]-- != 0) {
         return;
     }
@@ -3194,14 +3182,13 @@ void MiniMatch_CallCountEnd(void) {
     }
 }
 void Announcer_CallOuts();
-void SuccessMatch_ChangeOwnOutCount();
-s32 Match_IsOver();
+void SuccessMatch_ChangeOwnOutCount(s32, s32);
+u8 Match_IsOver(void);
 #define G gMatch
 #define E_ gMiniMatch
 #define S gAtBat
 /* Small field: carries out what the pitch brought: strikeout, walk, a steal or simply the next pitch. */
 void MiniMatch_ApplyPitchResult(void) {
-    s32 SuccessMatch_MarkOwnCharge();
     void MiniMatch_ResetOrders(void);
     if (E_[0xC]-- != 0) {
         return;
@@ -3391,7 +3378,6 @@ void MiniMatch_StartPickoff(void) {
 void MiniMatch_StartPlay(void) {
     void MiniMatch_CopyFielderPlaces(void);
     void MiniMatch_UpdateRunners(void);
-    extern void Play_Reset(void);
     int i;
     MiniMatch_UpdateFielders();
     MiniMatch_UpdateRunners();
@@ -3416,9 +3402,9 @@ void MiniMatch_StartPlay(void) {
 }
 #pragma use_lmw_stmw reset
 
-extern void MessageWindow_Cleanup(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void MessageWindow_Cleanup(void *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 const u8 gPlayerGradeLetters[88] = {
     0, 180, 0, 140, 0, 120, 0, 100, 0, 85, 0, 25, 0, 0, 0, 14, 0, 12, 0, 10, 0, 8, 0, 6, 0, 4, 0, 0, 0, 14, 0, 12,
     0, 10, 0, 8, 0, 6, 0, 4, 0, 1, 0, 180, 0, 155, 0, 135, 0, 120, 0, 110, 0, 100, 0, 0, 0, 150, 0, 110, 0, 80, 0,

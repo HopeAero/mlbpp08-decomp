@@ -20,6 +20,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -188,7 +190,7 @@ static const s32 list3F000[7] = { 0x1F, 0x687, 0xBDD, 0x93B, 0x93F, 0x219, 0 };
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { void *Screen_GetLayer(void *, s32);  
+extern "C" { s32 Screen_GetLayer(void *, s32);  
 }
 #pragma dont_inline on
 
@@ -262,7 +264,7 @@ void CityMenu_FindCurrentCity(void *self) {
 
 extern void CityMenu_BuildParts(void *);
 extern void CityMenu_OpenList();
-extern void ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveRight(void *);
 extern void CityMenu_FindCurrentCity(void *);
 /* Builds the city screen and opens the list of the city the team has. */
 void CityMenu_Build(u8 *arg0) {
@@ -359,8 +361,8 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-void ListCursor_MoveLeft(void *);
-void ListCursor_MoveRight(void *);
+s32 ListCursor_MoveLeft(void *);
+s32 ListCursor_MoveRight(void *);
 void Pane_SetRect(void *, void *);
 extern u8 lbl_1_bss_7150[16];
 #pragma opt_optimizecontrolflow off
@@ -557,8 +559,6 @@ struct V3FE58 { f32 x, y, z, w; } __attribute__((aligned(16)));
 class O3FE58 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 #define P(off) (*(void **)((u8 *)arg0 + off))
 extern "C" void CityMenu_BuildLists(void *);
-extern "C" void Math_ClearVec4(void *arg0);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Panel_SetPalette(void *arg0, s32 arg1);
 extern "C" void Input_GetButtonPicture(void* arg0, void* arg1);
 extern "C" void TeamPanel_SetName(void *, void *);
@@ -746,7 +746,6 @@ extern "C" void CityMenu_BuildLists(void *self) {
 
 /* Opens the list of the chosen tab from its first city. */
 void CityMenu_OpenList(Obj40770 *arg0) {
-    extern void Pane_AddY(void *, f32);
     extern void CityMenu_SetListActive(void *, s32, s32);
     s32 idx = CityMenu_GetTab(arg0);
     Row40770 *row = &arg0->rows[idx];

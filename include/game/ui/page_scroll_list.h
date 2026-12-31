@@ -77,6 +77,21 @@ s32 ScrollListBase_GetCullAxes(void *);
 s32 PlayerSearch_GetFilterGroup(s32);
 s32 PlayerSearch_GetGroupStart(s32);
 s32 PlayerSearch_GetGroupSize(s32);
+void PageScrollList_SetCount(void *, s32);
+void PageScrollList_StepBackward(void *);
+void PageScrollList_StepForward(void *);
+f32 Slide_GetProgress(void *);
+void PageScrollList_SetInputActive(void *, void *);
+void PageScrollList_SetWrapFade(void *, s32);
+void ScrollListBase_ClearRows(void *);
+s32 ScrollListBase_GetCount(void *);
+s32 ScrollListBase_GetMaxTopLine(void *);
+s32 ScrollListBase_GetVisibleLines(void *);
+void ScrollListBase_SetScrollBarVisible(void *, void *);
+void ScrollListBase_SetAllowTrigger(void *, s32);
+void ScrollListBase_SetBlockShoulder(void *, s32);
+void PlayerScoreEntry_Init(void *, u16, void *);
+void *PageScrollList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

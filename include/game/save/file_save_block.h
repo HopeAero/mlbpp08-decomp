@@ -16,6 +16,14 @@ void FileSaveBlock_FillHeader(u8 *);
 void FileSaveBlock_ClearRequest(void *);
 void *FileSaveBlock_GetHeader(void *);
 s32 FileSaveBlock_GetLayout(void *);
+void FileSaveBlock_Init(void *);
+void FileSaveBlock_Prepare(void *);
+s32 FileSaveBlock_IsHeaderGood(void *);
+s32 FileSaveBlock_NextFile(void *);
+void FileSaveBlock_UseOwnLayout(void *);
+void FileSaveBlock_Reset(void *);
+void FileSaveBlock_StartKinds(void *, s32);
+void *FileSaveBlock_Get(void *);
 
 #ifdef __cplusplus
 }

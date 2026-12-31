@@ -15,6 +15,8 @@ s32 BattingRecord_CountGreatPlays(u8 *);
 void MatchStat_GetExtended(void *, s32);
 u16 MatchTeam_GetPlayerId(u8 *, s32);
 void *MatchTeam_GetPlayer(void *, s32);
+void *MatchRosterBase_Create(void *);
+void MatchTeam_LoadInjuries(void *);
 
 #ifdef __cplusplus
 }

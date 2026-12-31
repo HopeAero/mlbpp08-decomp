@@ -16,6 +16,7 @@ void CalendarMonth_SetActive(void *, s32);
 s32 CalendarMonth_IsCursorOnDay(u8 *, s32);
 s32 CalendarMonth_GetChosenDate(void *);
 s32 CalendarMonth_GetShownMonth(void *);
+s32 CalendarMonth_CanSkipToChosenDay(void *);
 
 #ifdef __cplusplus
 }

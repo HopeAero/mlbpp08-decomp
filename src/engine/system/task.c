@@ -181,7 +181,7 @@ static inline void set80061220(C80061220 *c, f32 r, f32 g, f32 b, f32 a) { c->r 
 void ModelRender_SetSurface(void *arg0, void *arg1) {
     void Math_MultiplyVec4InPlace(C80061220 *, C80061220 *);
     void Gfx_SetAmbientColor(void *, C80061220 *);
-    void Gfx_SetLightColor(void *, s32, C80061220 *);
+    void Gfx_SetLightColor(void *, u32, void *);
     M80061220 *mesh = (M80061220 *)arg1;
     s32 count;
     s32 i;

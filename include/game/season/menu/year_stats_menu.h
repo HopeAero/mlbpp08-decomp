@@ -25,6 +25,12 @@ void SeasonSceneAudio_FadeOutMusic(void);
 void SeasonSceneAudio_UpdateCurrentScene(void);
 void SeasonSceneAudio_ApplySceneAudio(void *);
 void YearStatsMenu_New(void *);
+void *SeasonPlayerNameMenu_Create(void *);
+s32 SeasonPlayerNameMenu_OpenVoiceEditor(void *);
+void SeasonPlayerVoiceMenu_Init(void *);
+s32 SeasonPlayerVoiceMenu_ReturnToPlayerRoster(void *);
+void SeasonPlayerVoiceMenu_Update(void *);
+void SeasonPlayerVoiceMenu_FinishVoiceSelection(void *);
 
 #ifdef __cplusplus
 }

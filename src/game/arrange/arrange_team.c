@@ -7,6 +7,8 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_table.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/edit/look_preview.h"
+#include "game/match/at_bat/broken_bat.h"
 extern void Traits_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void* Arrange_GetEditedSlot(void);
@@ -61,27 +63,26 @@ struct VObj08 {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void Traits_Destroy(void *, s32);
-extern "C" int Traits_GetPitcherRole(void *);
+extern "C" u32 Traits_GetPitcherRole(void *);
 extern "C" void Traits_SetPitcherRole(s32, void *);
 
 #pragma use_lmw_stmw reset
 #pragma pop
 
-int Traits_GetPitcherRole(void *);
+u32 Traits_GetPitcherRole(void *);
 
 extern void Traits_SetPitcherRole(s32, void *);
 
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" int Traits_GetPitcherRole(void *);
+extern "C" u32 Traits_GetPitcherRole(void *);
 extern "C" void Traits_SetPitcherRole(s32, void *);
 
 #pragma use_lmw_stmw reset
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void Roster_ListStarters(void *, u8, void *);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
@@ -347,7 +348,7 @@ void Arrange_ClearBackups(void) {
 struct TeamSave { u8 head[0x3AC]; Team teams[32]; };
 #define SAVED_TEAMS (((TeamSave *)gGameState)->teams)
 /* Keeps a team of another mode as a team of Arrange. */
-extern "C" void Arrange_SaveTeamAs(u32 number, Team *src) {
+extern "C" void Arrange_SaveTeamAs(s32 number, Team *src) {
     u32 index = number - 0x21;
     if (index > 0x1F) return;
     if (src == 0) return;
@@ -495,7 +496,7 @@ static inline Team *savedTeam(u32 number) {
     return 0;
 }
 /* Copies a team made in Arrange onto another place. */
-extern "C" void Arrange_CopyTeam(u32 from, u32 to) {
+extern "C" void Arrange_CopyTeam(s32 from, s32 to) {
     Team *src = savedTeam(from);
     Team *dst = savedTeam(to);
     u8 index = dst->index;
@@ -565,7 +566,7 @@ static inline void C297(R297 *d, R297 *s) {
 #pragma inline_max_total_size(90000)
 extern "C" void Arrange_FillFromClub(Team *team, s32 club);
 /* Fills a saved place with a club of the game; its players get the club number. */
-extern "C" void Arrange_CreateTeam(u32 number, u8 club) {
+extern "C" void Arrange_CreateTeam(s32 number, s32 club) {
     Team *team = savedTeam(number);
     if (team != 0) {
         Arrange_FillFromClub(team, club);
@@ -594,7 +595,7 @@ void Arrange_KeepRecord(s32 n) {
 
 extern int memcmp(const void *, const void *, unsigned long);
 /* Tells if the look of the edited team differs from the copy kept. */
-BOOL Arrange_IsRecordChanged(s32 arg0) {
+s32 Arrange_IsRecordChanged(s32 arg0) {
     return memcmp((u8 *)gKeptArrangeRecords + arg0 * 0x38, (u8 *)gEditedArrangeSlot + 0x42, 0x38) != 0;
 }
 #pragma opt_dead_assignments off
@@ -696,7 +697,7 @@ static inline int InList29B30(int i) {
     return 0;
 }
 /* Makes sure the edited team has starters: adds those who are missing or takes the pitcher with the most stamina. */
-void Arrange_FixRotation(void) {
+void Arrange_FixRotation(void *arg0) {
     Pl29B30 *p;
     G29B30 *g;
     int i;
@@ -743,10 +744,8 @@ void Arrange_FixRotation(void) {
 extern "C" void *PlayerTable_GetById(u16 id);
 extern "C" void *Roster_GetTeamSlot(u8 club, s16 slot);
 extern "C" void *Lineup_GetTeamOrders(u8 club, s32 kind);
-extern "C" void Player_Unpack(Player *player, void *data);
-extern "C" void Player_ReadRosterEntry(Player *player, void *data);
-extern "C" void Player_SetSavedName(Player *player, u16 *numbers);
-extern "C" void Roster_ListStarters(void *players, u8 count, void *list);
+extern "C" void Player_Unpack(void *, void *);
+extern "C" void Player_ReadRosterEntry(void *, void *);
 /* Batting order as the club data keeps it: player number, position and flag. */
 struct ClubOrderSlot { u16 id; u16 position : 4; u16 flag : 1; u16 rest : 11; };
 struct ClubOrders {

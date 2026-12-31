@@ -14,8 +14,6 @@ extern void *lbl_1_data_68C8[];
 typedef struct L607_Inner { s32 unk_0; u8 pad[8]; u8 unk_C; } L607_Inner;
 typedef struct L607_Obj { u8 pad[8]; s32 *unk_8; L607_Inner *unk_C; } L607_Obj;
 extern void *lbl_1_data_6850[];
-extern void SaveStates_Create(void *);
-extern void SaveStates_Reset(void *, s32);
 
 typedef struct L62010_Entry {
     s32 unk0;
@@ -274,7 +272,7 @@ void Input_GetButtonPicture(void* arg0, void* arg1);
 
 #pragma cplusplus on
 
-extern "C" s32 Pane_Draw(...);
+extern "C" void Pane_Draw(void *);
 
 #pragma cplusplus reset
 
@@ -546,7 +544,6 @@ void* ButtonPicture_Destroy(void* arg0, int arg1) {
     return arg0;
 }
 
-extern void NandFile_Create(void*);
 extern void *lbl_1_data_67C0[];
 extern void* lbl_1_bss_7310[];
 typedef struct L5F930_Inner { s32 unk0; } L5F930_Inner;
@@ -569,8 +566,8 @@ void Input_GetButtonPicture(void* arg0, void* arg1) {
     Input_FindButtonPicture(arg0, Input_GetControllerType(Input_GetSidePort(Match_GetMenuSide())), arg1);
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_65C8[23] = {0x400a83e8,0x400a8430,0x400a8478,0x400a84c0,0x400a82c8,0x400a8310,0x400a82c8,0x400a8310,0x400a86b8,0x400a8700,0x400a82c8,0x400a8310,0x400a8358,0x400a8670,0x400a8598,0x400a85e0,0x400a8628,0x400a8550,0x400a83a0,0x400a8358,0x400a82c8,0x400a8310,0x400a8670};
 static s32 t5F78C_1[23] = {0x400a8e84,0x400a8ecc,0x400a8f14,0x400a8fec,0x400a8df4,0x400a8e3c,0x400a8df4,0x400a8e3c,0x400a8f5c,0x400a8fa4,0x400a8df4,0x400a8e3c,0x400a8b24,0x400a8b6c,0x400a8d1c,0x400a8d64,0x400a8dac,0x400a8c8c,0x400a8fec,0x400a8f5c,0x400a8df4,0x400a8e3c,0x400a8b6c};
 static s32 t5F78C_2[23] = {0x400a8a94,0x400a89bc,0x400a9304,0x400a92bc,0x400a910c,0x400a9154,0x400a910c,0x400a9154,0x400a907c,0x400a90c4,0x00000000,0x00000000,0x400a8b24,0x400a8b6c,0x00000000,0x00000000,0x00000000,0x400a8cd4,0x400a92bc,0x400a8a4c,0x400a8a04,0x400a8bb4,0x400a8b6c};
@@ -673,7 +670,6 @@ void SaveFile_StartCheck(void* arg0) {
     NandFile_StartCheck((char*)arg0 + 8);
 }
 
-extern void NandFile_Reset(void*);
 void SaveFile_Reset(void* arg0) {
     NandFile_Reset((char*)arg0 + 8);
 }
@@ -711,7 +707,6 @@ s32 SaveFile_GetChannel(void) { return 0; }
 
 int SaveFile_SetChannel(void) { return 1; }
 
-extern void NandFile_Update(void*);
 void SaveFile_Update(void* arg0) {
     NandFile_Update((char*)arg0 + 8);
 }
@@ -797,7 +792,6 @@ void RemoteSaveFile_SetChannel(void* arg0) {
     RemoteData_SetChannel((char*)arg0 + 8);
 }
 
-extern void RemoteData_Update(void*);
 void RemoteSaveFile_Update(void* arg0) {
     RemoteData_Update((char*)arg0 + 8);
 }
@@ -986,7 +980,7 @@ static inline void swapBits60370(u8 *key, const u32 &i, s32 high, s32 low) {
 #pragma optimization_level 3
 #pragma opt_strength_reduction off
 /* The sum of the bytes, with the bits of each byte of it mixed. */
-extern "C" void SaveBlock_CalcChecksum(void *self, u8 *data, u32 n, u32 *out) {
+extern "C" void SaveBlock_CalcChecksum(void *self, u8 *data, s32 n, u32 *out) {
     u8 *key;
     s32 i;
 
@@ -1039,7 +1033,7 @@ static inline u32 Sum604C0(u8 *data, u32 n) {
     return sum;
 }
 /* the bytes of the check word are stored with their bits exchanged in pairs */
-extern "C" int SaveBlock_IsChecksumGood(void *self, u8 *data, u32 n, u32 check) {
+extern "C" int SaveBlock_IsChecksumGood(void *self, u8 *data, s32 n, s32 check) {
     u32 sum;
     u32 i;
     sum = Sum604C0(data, n);
@@ -1138,21 +1132,21 @@ void SaveHandler_OnTimeout(L607_Obj *arg0) {
     *arg0->unk_8 = 1;
 }
 
-void SaveHandler_Fail(L607_Obj *arg0, u8 arg1) {
+void SaveHandler_Fail(L607_Obj *arg0, s32 arg1) {
     L607_Inner *p = arg0->unk_C;
     p->unk_0 = 2;
     p->unk_C = arg1;
     *arg0->unk_8 = 1;
 }
 
-void SaveHandler_OnError(L607_Obj *arg0) {
+void SaveHandler_OnError(L607_Obj *arg0, s32 arg1) {
     L607_Inner *p = arg0->unk_C;
     p->unk_0 = 2;
     p->unk_C = 0;
     *arg0->unk_8 = 1;
 }
 
-void SaveHandler_OnMessageClosed(L607_Obj *arg0) {
+void SaveHandler_OnMessageClosed(L607_Obj *arg0, s32 arg1) {
     L607_Inner *p = arg0->unk_C;
     p->unk_0 = 2;
     p->unk_C = 0;
@@ -1389,7 +1383,7 @@ void SaveStep_SetStatus(void *arg0, int arg1) {
     *M2C_FIELD(M2C_FIELD(arg0, void **, 8), int **, 8) = arg1;
 }
 
-void SaveStep_Fail(void *arg0, u8 arg1) {
+void SaveStep_Fail(void *arg0, s32 arg1) {
     u8 *p;
     **(s32 **)(*(u8 **)((u8 *)arg0 + 0x8) + 0x8) = 1;
     p = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x8) + 0xC);
@@ -1425,7 +1419,7 @@ extern "C" void SaveStep_Wait(L62128_Obj *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SaveStep_OnMessage(L61490_Obj *arg0) {
+extern "C" void SaveStep_OnMessage(L61490_Obj *arg0, s32 arg1) {
     arg0->vf34();
 }
 #pragma cplusplus reset
@@ -1458,7 +1452,7 @@ public:
     virtual void vf1C();
 };
 
-extern "C" void SaveStep_OnError(L60F9C_Owner *arg0) {
+extern "C" void SaveStep_OnError(L60F9C_Owner *arg0, void *arg1) {
     ((V60F9C *)arg0->unk8)->vf1C();
 }
 
@@ -1480,7 +1474,7 @@ extern "C" void SaveStep_IsOk(L60F74_Obj *arg0) {
     arg0->unk8->vf14();
 }
 
-extern "C" void SaveStep_OnDone(L60F74_Obj *arg0) {
+extern "C" void SaveStep_OnDone(L60F74_Obj *arg0, s32 arg1) {
     arg0->unk8->vf18();
 }
 #pragma cplusplus reset
@@ -1996,7 +1990,7 @@ void *WriteStep_Create(void *arg0) {
 }
 
 #pragma scheduling on
-s32 WriteStep_Destroy(s32 arg0, int arg1) {
+void *WriteStep_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         SaveStep_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -2011,7 +2005,7 @@ extern "C" void WriteStep_Start(L61FE8_Obj *arg0) {
 #pragma cplusplus reset
 typedef struct L62010_Table { L62010_Entry e[2]; } L62010_Table;
 extern L62010_Table lbl_1_data_6B08;
-void WriteStep_OnDone(void *arg0) {
+void WriteStep_OnDone(void *arg0, s32 arg1) {
     extern void SaveStep_SetStatus(void *, int);
     switch (M2C_FIELD(arg0, s32 *, 0x10)) {
     case 0: {
@@ -2027,7 +2021,7 @@ void WriteStep_OnDone(void *arg0) {
     }
 }
 
-void WriteStep_OnBegin(void *arg0) {
+void WriteStep_OnBegin(void *arg0, void *arg1) {
     L62010_Table tbl = lbl_1_data_6B08;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     *(L62010_Entry *)((u8 *)arg0 + 0x14) = tbl.e[M2C_FIELD(arg0, s32 *, 0x10)];
@@ -2076,8 +2070,8 @@ extern "C" void WriteStep_WriteHeader(L62128_Obj *arg0) {
     }
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 void *lbl_1_data_6784[15] = {
     0, 0, (void *)ButtonPicture_Destroy, (void *)Picture_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

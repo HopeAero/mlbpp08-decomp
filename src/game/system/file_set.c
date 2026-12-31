@@ -6,6 +6,7 @@
 #include "game/match/match_load.h"
 #include "game/life/life_place_picture.h"
 #include "game/season/season_scenes.h"
+#include "engine/gfx/file_loader.h"
 typedef struct { void *a; void *b; } Unk5E30Entry;
 
 typedef struct {
@@ -578,7 +579,6 @@ int FileSet_Free(s32 arg0, int arg1) {
 }
 
 extern s32 lbl_1_data_14CF0[];
-extern int FileLoader_IsLoaded(void *, int);
 int fn_1_D8A80(int* arg0);
 /* Tells whether all the files of the set are in memory. */
 int FileSet_AreLoaded(void *arg0) {
@@ -1391,7 +1391,7 @@ void *fn_1_D8B24(register void *arg0, register int arg1) {
 }
 
 void *fn_1_D8E30(void *, int);
-void *fn_1_D8B7C(register void *arg0, register int arg1) {
+void *fn_1_D8B7C(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_D8E30(arg0, -1);
         if (arg1 > 0) {
@@ -1424,7 +1424,7 @@ void *fn_1_D8C2C(register void *arg0, register int arg1) {
 }
 
 void *fn_1_D9124(void *, int);
-void *fn_1_D8C84(register void *arg0, register int arg1) {
+void *fn_1_D8C84(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_D9124(arg0, -1);
         if (arg1 > 0) {

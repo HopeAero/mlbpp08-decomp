@@ -17,6 +17,11 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/scroll_window.h"
+#include "engine/math/vec.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_news.h"
+#include "game/season/trade.h"
+#include "game/ui/batter_grade_row.h"
 extern s32 Season_GetEventDate(void *, s32);
 extern void RosterWork_End(void);
 extern void Season_SetDate(void);
@@ -33,8 +38,8 @@ void LifeStatsKind_Clear(void *arg0);
 extern void *Pane_Create(void *);
 extern void Screen_AttachNode(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Pane_Destroy(void *, int);
+extern void Vec_Subtract(void *, void *, void *);
+extern void *Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class VObj409CF8 {
 public:
@@ -48,14 +53,14 @@ public:
 #pragma cplusplus reset
 #include "pair.h"
 
-extern void ModeData_Create(void*);
+extern void **ModeData_Create(void *);
 extern void *lbl_1_data_1334D0[];
 extern void *lbl_1_data_133488[];
 extern void DayWork_Create(void*);
 extern void *lbl_1_data_133400[];
 extern s32 Pane_SetPosXY(void*);
 extern u16 Life_GetPlayerId();
-extern void RosterWork_Create(void*);
+extern void *RosterWork_Create(void *);
 extern void *lbl_1_data_133420[];
 
 typedef struct UnkFlags40A9 {
@@ -69,7 +74,6 @@ extern void Pane_SetRoot(void *, s32);
 void *SurfBuilder_Create(s32);
 void LifeConditionGauge_Build(void *, void *);
 void *LifeConditionGauge_Create(void *arg0);
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 #pragma push
@@ -176,10 +180,9 @@ extern s32 lbl_1_data_1333D8;
 extern s32 lbl_1_data_1333DC;
 extern void Pane_SetPos(void *, void *);
 extern s32 Pane_GetPos(void*);
-extern "C" void Vec_Scale2();
-extern "C" void Vec_Divide();
-extern "C" void Vec_Scale();
-extern "C" void Vec_Add();
+extern "C" void Vec_Scale2(void *, void *, f32);
+extern "C" void Vec_Scale(void *, void *, f32);
+extern "C" void Vec_Add(void *, void *, void *);
 /* Moves the face of the gauge towards the next form and changes it near the middle. */
 extern "C" void LifeConditionGauge_Update(S409E38 *self) {
     if (self->b35 == 1) {
@@ -227,7 +230,7 @@ extern "C" void Pane_SetRect(void *, void *);
 extern "C" s32 Life_GetConditionTrend(void);
 extern "C" u8 Life_GetCondition(void);
 extern "C" s32 Life_GetConditionDays(void);
-extern "C" s32 Life_GetConditionDaysPassed(void);
+extern "C" u8 Life_GetConditionDaysPassed(void);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
@@ -396,7 +399,7 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
 #undef Pane_SetPos
 
 /* Puts the gauge of the player's form in its place. */
-s32 LifeConditionGauge_SetPos(void* arg0) {
+s32 LifeConditionGauge_SetPos(void* arg0, f32 arg1, f32 arg2) {
     return Pane_SetPosXY((u8*)arg0 + 0x70);
 }
 
@@ -439,7 +442,7 @@ void* LifeRosterWork_Create(void* arg0) {
     return arg0;
 }
 
-extern void RosterWork_Destroy(void *, int);
+extern u8 *RosterWork_Destroy(void *, s32);
 /* Deletes the daily work on the rosters of MLB Life. */
 s32 LifeRosterWork_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -487,12 +490,11 @@ u32 LifeMove_MustGoUp(UnkFlags40A9 *arg0);
 /* Looks each day whether the player has to be called up or sent down and makes the move. */
 void LifeRosterWork_RunToday(void *arg0) {
     extern void RosterWork_StartDay(void *);
-    extern void *CpuTrade_Get(void);
     extern u8 Roster_GetSlotLevel(void);
     extern s32 Season_GetToday(void);
-    extern s32 Season_IsEventDay(void *, s32, s32);
+    extern s32 Season_IsEventDay(void *, s32, u32);
     extern void RosterPlan_LoadTeam(void *, s32, s32);
-    extern void MajorsPicker_Create(void *);
+    extern void *MajorsPicker_Create(void *);
     extern void MajorsPicker_MovePlayer(void *, u16, s32, s32);
     char buf[0x1B88];
     u16 id;
@@ -573,7 +575,7 @@ void LifeMove_NoteSendDown(void *arg0) {
 
 /* Calls the player up to the majors at once. */
 void LifeMove_CallUpNow(void* arg0) {
-    extern void MajorsPicker_Create(void*);
+    extern void *MajorsPicker_Create(void *);
     extern void MajorsPicker_MovePlayer(void*, u16, s32, s32);
     char sp8[0x1B90];
     u16 id = Life_GetPlayerId(arg0);
@@ -608,7 +610,7 @@ void* LifeCalendar_GetWinterStopEntry(void* arg0) {
 }
 
 extern void *lbl_1_data_133448[];
-extern void Calendar_Create(void*);
+extern void **Calendar_Create(void *);
 void* LifeCalendar_Create(void* arg0) {
     Calendar_Create(arg0);
     M2C_FIELD(arg0, u32*, 0) = (u32)((u8 *)lbl_1_data_133448);
@@ -676,7 +678,7 @@ u32* LifeDayWork_Create(u32* arg0) {
     return arg0;
 }
 
-extern void DayWork_Destroy(void *, int);
+extern void *DayWork_Destroy(void *, s32);
 /* Deletes the daily work of MLB Life. */
 s32 LifeDayWork_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -692,17 +694,12 @@ s32 LifeDayWork_Destroy(s32 arg0, int arg1) {
 /* Runs the change of day in MLB Life and pays the player on the days he gets his money. */
 void Life_ProcessDay(void) {
     s32 Life_StartSeasonYear();
-    s32 Season_GetLastSpringDay();
-    s32 Season_GetStopDayOfMonth();
-    s32 Season_IsStopDay();
-    s32 Season_GetDayOfMonthAt();
-    s32 Season_GetMonthAt();
+    s32 Season_GetLastSpringDay(void);
+    s32 Season_IsStopDay(void *, s32, s32);
     s32 Season_GetToday(void);
     s32 Season_GetPreviousDay();
     s32 Life_RunPayday();
-    s32 Season_GetDayOfMonth();
     s32 Season_GetMonth(void *);
-    s32 Season_GetYear();
     s32 Life_StartDay();
     s32 Season_StepDay();
     s32 y;
@@ -804,7 +801,6 @@ s32 LifeDayWork_ProcessMonthStart(void)
 }
 
 void* DayWork_ClosePeriods(void);
-extern void LifeNews_TellDay(void*);
 /* Tells the news of the day in MLB Life. */
 void LifeDayWork_TellNews(void) { LifeNews_TellDay(DayWork_ClosePeriods()); }
 
@@ -1001,7 +997,6 @@ void *LifeStatsTable_GetLineCount(u8 *arg0) {
     return *(void **)(arg0 + 0x214);
 }
 
-extern void *LifeStatsGrid_GetLine(void *, s32, u32);
 /* Gives one line of a table of stats. */
 void *LifeStatsTable_GetLine(u8 *arg0, s32 arg1, u32 arg2) {
     if (arg2 == 0) {
@@ -1034,9 +1029,8 @@ typedef struct { s32 a; s32 b; u8 c; u8 d[2]; u8 e; u8 f; u8 pad[0x33]; } __attr
 void *LifeStatsGrid_InitSetup(u8 *arg0);
 s32 LifeStatsTable_GetLayout(void *arg0, u32 arg1);
 void Screen_AttachNode(void *, s32);
-void *LifeStatsGrid_New();
+void *LifeStatsGrid_New(void *, void *, void *);
 void SeasonLayout_GetPicturePosition(void *, s32, void *);
-void Math_CopyVec4_F118();
 void Pane_SetRoot(void *, s32);
 extern void *lbl_1_data_1334F8;
 #pragma ppc_iro_level 0
@@ -1091,11 +1085,9 @@ void LifeStatsTable_Build(u8 *self, s32 arg1) {
 #pragma function_align reset
 #pragma ppc_iro_level reset
 
-extern void Math_ClearRect(void *);
 extern s32 Layout_GetWidth(void);
 extern s32 Layout_GetHeight(void);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void Math_CopyVec4(void *, void *);
 void *LifeStatsGrid_InitSetup(u8 *arg0) {
     f32 screen[4];
     f32 rect1[4];
@@ -1130,17 +1122,17 @@ void LifeStatsKind_Copy(void *__restrict arg0, void *__restrict arg1) {
 
 #pragma pop
 void PlayerTable_GetById(u16);
-extern void DayWork_EndRegularDay(void);
-extern void DayWork_ProcessWeekEnd(void);
-extern void ModeData_CopyToGame(void);
-extern void Season_AdvanceDay(void);
-extern void Season_CloseYear(void);
-extern void Season_OpenSeason(void);
-extern void DayWork_SetPostseason(void);
-extern void DayWork_EndSpringDay(void);
-extern void ModeData_IsPlayerCopied(void);
-extern void ModeData_CopyPlayerContract(void);
-extern void fn_1_5D9854(void);
+extern void DayWork_EndRegularDay(void *);
+extern s32 DayWork_ProcessWeekEnd(void);
+extern void ModeData_CopyToGame(void *);
+extern s32 Season_AdvanceDay(void *);
+extern s32 Season_CloseYear(void);
+extern s32 Season_OpenSeason(void);
+extern void DayWork_SetPostseason(void *, s32);
+extern void DayWork_EndSpringDay(void *);
+extern s32 ModeData_IsPlayerCopied(void);
+extern void ModeData_CopyPlayerContract(void *, u16, void *);
+extern void fn_1_5D9854(void *, void *, void *);
 s32 lbl_1_data_1333D8 = 60;
 s32 lbl_1_data_1333DC = 15;
 void *lbl_1_data_1333E0[8] = {

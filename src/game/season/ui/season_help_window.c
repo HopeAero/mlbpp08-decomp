@@ -18,11 +18,10 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
-extern void TextWindow_SetSpeed(void *, s32);
 extern void SeasonHelpWindow_ShowPage(void *, s32);
 int ListCursorHolder_Access(int *);
 unsigned int SeasonHelpWindow_IsVisible(char *arg0);
-extern void *Picture_AddFromFile(void *, s32, u32, u32);
+extern void *Picture_AddFromFile(void *, void *, void *, s16 *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
@@ -38,7 +37,7 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 #pragma cplusplus reset
-extern void Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern void *WindowHolder_Access(void *);
 #pragma cplusplus on
 class VCls5BAB {
@@ -92,9 +91,9 @@ extern void *ListCursorHolder_Destroy(void *, s32);
 extern void NodeHolder_Init(void *, s32);
 extern void fn_1_D87DC(void *, s32);
 extern void PictureHolder_Init(void *, s32);
-extern void PictureHolder_Destroy(void *, s32);
-extern void fn_1_D881C(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
+extern void *fn_1_D881C(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 
 void WindowHolder_Init(void *, int);
 #pragma cplusplus on
@@ -113,7 +112,7 @@ void WindowHolder_Init(void *, int);
 
 #pragma cplusplus on
 extern "C" {
-void *Window_New(void);
+void *Window_New(void *);
 void WindowHolder_Set(void *, void *);
 }
 
@@ -328,10 +327,10 @@ void *SeasonHelpWindow_Destroy(void *arg0, int arg1) {
 void SeasonHelpWindow_FillButtons(u8 *);
 void *NodeHolder_Access(void *);
 int NodeHolder_Get(int *);
-void Window_AddText(void *, s32, s32, s32, s32);
+void Window_AddText(void *, void *, s32, void *, s32);
 void *fn_1_D88E0(void *);
 void *ButtonBarHolder_Access(void *);
-  void NodeHolder_Set();     void TextWindow_SetWaitMarkEnabled();  void WindowHolder_Get(); void PictureHolder_Set(); void ScrollPageCounter_New(); void ScrollPageCounter_SetAlign(); void ScrollPageCounter_SetPositions(); void ScrollPageCounter_SetColor(); void ButtonBar_New(); void ButtonBar_SetPos();   void fn_1_D890C();
+  void NodeHolder_Set(void *, void *);     void TextWindow_SetWaitMarkEnabled(void *, s32);  void WindowHolder_Get(); void PictureHolder_Set(void *, void *); void *ScrollPageCounter_New(void *); void ScrollPageCounter_SetAlign(void *, s32, s32); void ScrollPageCounter_SetPositions(void *, void *, s32 *); void ScrollPageCounter_SetColor(void *, s32); void *ButtonBar_New(void *, void *); void ButtonBar_SetPos(u8 *, f32, f32);   void fn_1_D890C(void *, void *);
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
 void ButtonBarHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 void ListCursorHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
@@ -392,8 +391,8 @@ void SeasonHelpWindow_Build(void *arg0, void *arg1) {
 extern s32 Input_IsPreviousTabPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
-extern void ListCursor_MoveLeft(void *);
-extern void ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveLeft(void *);
+extern s32 ListCursor_MoveRight(void *);
 void SeasonHelpWindow_Update(u8 *arg0) {
     s32 n;
     s32 m;

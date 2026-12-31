@@ -897,7 +897,7 @@ extern "C" void SuccessEquipList_PlaceDiscardWindow(void *p) {
 }
 
 extern void* gSuccessItemMenu[];
-extern "C" void *SuccessItemMenu_Create(Obj1EA *obj, void *arg1, s32 arg2);
+extern "C" void *SuccessItemMenu_Create(void *, void *, s32);
 
 /* Shows or hides the mark on yes or no in the discard question. */
 extern "C" void SuccessEquipList_BlinkDiscardChoice(u8 *arg0) {
@@ -938,7 +938,7 @@ void* SuccessItemMenu_Get(void) { return gSuccessItemMenu[0]; }
 
 #pragma cplusplus on
 /* Prepares the bag screen for one use: use items, make room, or choose a present. */
-extern "C" void *SuccessItemMenu_Create(Obj1EA *obj, void *arg1, s32 arg2);
+extern "C" void *SuccessItemMenu_Create(void *, void *, s32);
 #pragma cplusplus reset
 
 u8 lbl_1_data_50478[128] = {

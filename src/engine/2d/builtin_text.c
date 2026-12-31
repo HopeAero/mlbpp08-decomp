@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "engine/file/depth_clear.h"
+#include "engine/system/tex_set.h"
 #pragma cplusplus on
 struct VObj8001F7DC {
     virtual void vf08();
@@ -155,7 +156,7 @@ static inline void GlyphP_8001F89C(DebugText_8001F89C *self, const u8 *c, f32 x,
 void BuiltinText_Draw(void *arg0) {
     extern s32 gGraphics;
     extern u8 gBuiltinFontImage[];
-    extern void RenderState_Use(void *);
+    extern void RenderState_Use(void **);
     extern void BuiltinText_DrawGlyph(void *, f32, f32, f32, f32);
     extern void Gfx_ResetTevStages(s32);
     extern s32 Gfx_AddTevStage(s32);
@@ -171,7 +172,6 @@ void BuiltinText_Draw(void *arg0) {
     extern void fn_80046030(s32, Mtx34_8001F89C *);
     extern void Gfx_SetVirtualScreenCamera(s32);
     extern void Gfx_AddTevColorStage(s32);
-    extern void Texture_SetCacheRegion(s32, TexObj_8001F89C *);
     extern void GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
     extern void GXSetNumTexGens(s32);
     extern void GXInitTexObj(TexObj_8001F89C *, void *, u16, u16, s32, s32, s32, s32);
@@ -343,9 +343,9 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
 }
 #pragma pop
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 u8 gBuiltinFontImage[32768] = {
 #include "assets/gBuiltinFontImage.inc"
 };

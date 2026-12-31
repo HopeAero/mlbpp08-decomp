@@ -15,7 +15,9 @@
 #include "game/mii/mii.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
-extern void Math_ClearVec4(void *);
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/team_logo.h"
 #pragma cplusplus on
 struct VObj1B12D4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -37,11 +39,10 @@ struct VObj1B12D4 {
     virtual s32 vfF4(); virtual s32 vfF8();
 };
 #pragma cplusplus reset
-extern void ListCursor_MoveLeft(void *);
-extern void ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveLeft(void *);
+extern s32 ListCursor_MoveRight(void *);
 extern s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void MatchResult_DrawExtraNumber(u8 *, u8);
 extern "C" void MatchResult_ShowScore(u8 *);
@@ -63,7 +64,6 @@ struct fn_1_1C50C8_child {
 #pragma cplusplus reset
 
 void Screen_AttachNode(void *, s32);
-extern void *ResultScreen_GetTeamSide(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 struct Rod32_145D8 { s32 w[8]; };
 const f32 lbl_1_rodata_145D0[2] = { 0.0f, 1.0f };
@@ -196,7 +196,6 @@ extern "C" void MatchResult_HideCursor(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" const f32 lbl_1_rodata_145D0[];
 /* Puts the cursor on the chosen part and gives it the right size. */
 extern "C" void MatchResult_PlaceCursor(u8 *arg0) {
@@ -306,7 +305,6 @@ extern "C" void MatchResult_BuildParts(u8 *arg0) {
 }
 
 extern "C" s32 TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
-extern "C" s32 TeamLogo_HasBigMark(void *);
 extern "C" s32 Match_GetControlMode(void);
 extern "C" s32 Match_GetGameMode(void);
 #pragma dont_inline off
@@ -422,7 +420,7 @@ extern "C" void MatchResult_ShowScore(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void Picture_SetPalettes(void *, void *);
 struct BadgeDigits {
     static const s32 offsetX = 30;
@@ -562,17 +560,17 @@ const s32 PanelDigits::twoDigitsX;
 const s32 PanelDigits::offsetY;
 #pragma cplusplus reset
 
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
 const u8 lbl_1_rodata_1472C[28] = {
     0, 0, 0, 30, 0, 0, 0, 36, 99, 99, 0, 0, 0, 0, 0, 45, 0, 0, 0, 36, 0, 0, 0, 75, 0, 0, 0, 0
 };

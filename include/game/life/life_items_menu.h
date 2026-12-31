@@ -29,6 +29,10 @@ s32 SeasonSaveReader_WasRefused(void *);
 void *LifeSaveCardHolder_Destroy(void *, s32);
 void *LifeSaveCardHolder_Get(void *);
 void LifeSaveCardHolder_Set(void *, void *);
+s32 LifeItem_CanEquip(void *);
+void LifeItemEntry_Copy(void *, void *);
+void LifeLoadMenu_Update(void *);
+s32 LifeLoadMenu_GoBack(void *);
 
 #ifdef __cplusplus
 }

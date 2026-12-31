@@ -21,6 +21,8 @@
 #include "game/ui/form_icon.h"
 #include "game/ui/grid_scroll_list.h"
 #include "game/ui/number_text.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/ui/batter_grade_row.h"
 /* Pictures and places of the page (pack 0xC1E). */
 static s32 pagePictures[2] = { 0x400206B8, 0x40020700 };
 s32 titlePicture_14C360[1] = { 0x40020D3C };
@@ -111,7 +113,6 @@ public:
 #pragma cplusplus reset
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
 extern unsigned int Node_IsVisible(void *);
-extern void StatsRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);
 extern void ScrollRangeList_Begin(void *, void *);
 extern void ScrollRangeList_End(void *, void *);
@@ -248,7 +249,7 @@ extern void *memset(void *, int, unsigned long);
 #pragma inline_depth(reset)
 
 extern void *PlayerTable_GetById();
-extern u8 PackedPlayer_GetMainPosition();
+extern u8 PackedPlayer_GetMainPosition(void *);
 extern s32 Roster_CountPlayers();
 
 #pragma use_lmw_stmw on
@@ -631,11 +632,8 @@ void StatsListDisplay_Destroy(void *, s32);
 s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 void SeasonLayout_GetIntegerBounds(V585E84 *, s32, s32, s32);
-s32 Rect_GetHeight(V585E84 *);
-s32 Rect_GetWidth(V585E84 *);
-void Math_CopyVec4_F118(V585E84 *, V585E84 *);
-void StatsRowList_SetDisplay(void *, void *);
-void StatsRowList_BuildColumns(void *, void *);
+s32 Rect_GetHeight(void *);
+s32 Rect_GetWidth(void *);
 void *StatsRowList_GetHeaderStrip(void *, s32);
 void Window_SetImmediateDraw(void *, s32);
 void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
@@ -648,22 +646,22 @@ void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void ScrollListBase_ShowPageCounter(void *, s32, void *);
 }
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void TabbedScrollList_GetEvent(void);
-extern "C" void TabbedScrollList_IsBusy(void);
-extern "C" void TabbedScrollList_SetEnabled(void);
-extern "C" void fn_1_5449E4(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" s32 TabbedScrollList_GetEvent(void *);
+extern "C" s32 TabbedScrollList_IsBusy(void *);
+extern "C" void TabbedScrollList_SetEnabled(void *, s32);
+extern "C" void fn_1_5449E4(void *);
 extern "C" void TeamPlayerInfoList_BuildColumns(Self585E84 *self, void *arg1);
 extern "C" void TeamPlayerInfoList_DrawVisibleRows(Obj58631C *arg0);
 extern "C" void TeamPlayerInfoList_ClearPlayerRows(u8 *arg0);
@@ -671,10 +669,9 @@ extern "C" void *PlayerPool_Destroy(void *arg0, int arg1);
 extern "C" void *PlayerNameCard_Destroy(void *arg0, s32 arg1);
 extern "C" void PlayerNameCard_Build(void *arg0);
 extern "C" void StatsRowList_Release(void);
-extern "C" void StatsRowList_Update(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern const u8 lbl_1_rodata_3ABB0[784];
 extern const u8 lbl_1_rodata_3AEC0[980];
 extern const u8 lbl_1_rodata_3B294[196];
@@ -823,7 +820,7 @@ void TeamPlayerInfoList_AppendPlayerRow(u8 *arg0, void *arg1) {
     (*(s32 *)(arg0 + 0xF58))++;
 }
 
-u16 TeamPlayerInfoList_GetSelectedPlayer(u8 *arg0) {
+s32 TeamPlayerInfoList_GetSelectedPlayer(u8 *arg0) {
     s32 ScrollListBase_GetIndex(void);
     return *(u16 *)(*(u8 **)(arg0 + ScrollListBase_GetIndex() * 4 + 0xF5C) + 2);
 }
@@ -854,9 +851,9 @@ void *PlayerPool_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern int Match_IsSeasonMode();
+extern s32 Match_IsSeasonMode(void);
 extern int Match_IsLifeMode();
-extern int Match_IsLeagueMode();
+extern s32 Match_IsLeagueMode(void);
 extern void PlayerPool_FillSeason(void *);
 extern void PlayerPool_FillLeagueMode(void *);
 void PlayerPool_Fill(s32 *arg0);
@@ -1125,7 +1122,6 @@ extern "C" void PlayerNameCard_PlacePartsAt(void *arg0, u8 *arg1, u8 *arg2) {
 
 extern void PositionBadge_SetPosition(void *, u8);
 extern void RecordPlayerFace_ShowPlayer(void *);
-extern void SeasonTeamCell_ShowRecordTeam(void *, void *);
 void PlayerNameCard_ShowRecord(u8 *arg0, void *arg1);
 void PlayerNameCard_ShowRecordWithPosition(u8 *arg0, u8 *arg1) {
     PlayerNameCard_ShowRecord(arg0, arg1);
@@ -1162,7 +1158,7 @@ void PlayerNameCard_ShowEmpty(u8 *arg0) {
 }
 
 extern void PlayerPlate_SetMarkVisible(s32);
-void PlayerNameCard_SetMarkVisible(u8 *arg0) {
+void PlayerNameCard_SetMarkVisible(u8 *arg0, u8 arg1) {
     PlayerPlate_SetMarkVisible(*(s32 *)(arg0 + 0xdc));
 }
 

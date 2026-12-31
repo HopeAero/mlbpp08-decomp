@@ -17,6 +17,8 @@
 #include "game/profile/profile_name_menu.h"
 #include "game/roster/player_code.h"
 #include "game/season/ui/travel_map.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -36,8 +38,7 @@ extern void *lbl_1_data_145344[];
 extern void ProfileNameMenu_ShowProfile(void *);
 extern s32 ProfileNameMenu_StartNewProfile();
 extern void *CursorFrame_New();
-extern void Layout_LoadPoint(void *, s32, s32);
-extern void CursorFrame_SetSize();
+extern void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus on
 class Tgt53BA2C {
@@ -91,11 +92,10 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma cplusplus reset
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void Math_ClearVec4(void *);
 extern void *ProfileTable_GetSelectedRecord(void);
 extern s32 ProfileRecord_IsUsed(void *);
 extern void ProfileRecord_SetUsed(void *, s32);
-extern void ProfileRecord_SetName(void *, void *);
+extern void ProfileRecord_SetName(void *, u16 *);
 extern void Keyboard_ShowFrame(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
@@ -230,7 +230,6 @@ struct Obj5269D4 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-extern "C" void KeyboardScreen_Init(void *);
 extern "C" void ProfileNameMenu_Init(Obj5269D4 *arg0) {
     KeyboardScreen_Init(arg0);
     fn_1_16070(arg0->vfD0(), 1);
@@ -239,7 +238,6 @@ extern "C" void ProfileNameMenu_Init(Obj5269D4 *arg0) {
 
 #pragma cplusplus on
 class VObjDel526A1C { public: virtual void v08(s32); };
-extern "C" void KeyboardScreen_Release(void *);
 extern "C" void ProfileNameMenu_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
     VObjDel526A1C *p = *(VObjDel526A1C **)(self + 0x2BBC);
@@ -342,7 +340,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual s32 vf3C();
 };
-extern "C" void KeyboardScreen_Update(void *);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
@@ -354,10 +351,10 @@ extern "C" void ProfileNameMenu_SaveName(void *);
 extern "C" s32 ProfileTable_GetSideRecord(s32);
 extern "C" void *ProfileTable_GetSelectedRecord(void);
 extern "C" void YesNoWindow_Open(void *, s32, s32);
-extern "C" void *ProfileTable_GetSelectedSlot(void);
-extern "C" void ProfileTable_ClearSlot(void *);
-extern "C" void ListCursor_MoveUp(void *);
-extern "C" void ListCursor_MoveDown(void *);
+extern "C" s32 ProfileTable_GetSelectedSlot(void);
+extern "C" void ProfileTable_ClearSlot(s32);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" void ProfileNameMenu_UpdateList(void *);
 extern "C" void ProfileNameMenu_UpdateQuestion(u8 *);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -500,7 +497,7 @@ extern "C" {
 extern u32 lbl_1_data_145330[3];
 extern const f32 lbl_1_rodata_3661C;
 extern const f32 lbl_1_rodata_36620;
-void Screen_AddTitle(void *, s32, u32);
+void Screen_AddTitle(void *, s32, s32);
 void ProfileNameMenu_BuildCard(void *);
 void ProfileNameMenu_BuildKeyboard(void *);
 void ProfileNameMenu_BuildButtons(u8 *);
@@ -532,22 +529,22 @@ void ProfileNameMenu_ShowProfile(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void KeyboardScreen_ReceiveKey(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void KeyboardScreen_ReceiveKey(void *, void *);
+extern "C" void MenuScreen_BuildBackground(void *);
+extern "C" void MenuScreen_BuildParts(void *);
+extern "C" void MenuScreen_CompilePictures(void *);
+extern "C" void MenuScreen_HideSheet(void *);
+extern "C" void MenuScreen_OpenSheet(void *);
+extern "C" void MenuScreen_ShowSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
 extern "C" void ProfileNameMenu_TypeLetter(u8 *arg0, s32 arg1);
 extern "C" void ProfileNameMenu_LeaveLetters(u8 *arg0);
 extern "C" void ProfileNameMenu_DeleteLetter(void *arg0);

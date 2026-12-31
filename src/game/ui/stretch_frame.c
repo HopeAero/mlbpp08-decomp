@@ -7,7 +7,25 @@
 #include "engine/2d/pane.h"
 #include "engine/file/file_data.h"
 #include "game/roster/pitch_chart.h"
-#include "game/ui/stretch_frame.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void StretchFrame_AddUser(void);
+u8 *StretchFrame_GetKindInfo(u32);
+void StretchFrame_LoadColors(s32);
+void StretchFrame_RemoveUser(void);
+void StretchFrame_SetColorStep(void *, s32);
+void StretchFrame_SetInnerSize(void *, f32, f32);
+void StretchFrame_SetKind(void *, s32);
+void StretchFrame_SetOwnPicture(u8 *, void *);
+void StretchFrame_SetPos(void *, f32, f32);
+void fn_1_733B4(u8 *, s32);
+u8 *fn_1_73BF0(u32);
+void *fn_1_73C2C(u32, s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -661,12 +679,12 @@ extern void (S6F7C8::*const __ptmf_null)();
 extern void Pane_Draw(void *);
 
 #pragma cplusplus on
-extern "C" void Pane_SetPos(void *, f32 *);
+extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
 
@@ -839,7 +857,7 @@ void StretchFrame_Draw(void *arg0) {
 #pragma cplusplus on
 extern "C" void StretchFrame_StretchHeight(void *arg0, f32 arg1);
 extern "C" void StretchFrame_StretchWidth(void *arg0, f32 arg1);
-extern "C" s32 Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" void *Surf_Create(s32, s32, s32, s32, s32);
@@ -911,7 +929,7 @@ extern "C" void StretchFrame_Build(u8 *self) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-s32 Picture_ResolveData(s32, s32);
+void *Picture_ResolveData(s32, u32);
 static inline s32 Bad7250C(u32 i) {
     s32 r = 1;
     if (i <= 8) {
@@ -1178,7 +1196,7 @@ void StretchFrame_SetHeight(u8 *arg0, f32 arg1) {
     StretchFrame_StretchHeight(arg0, arg1 - w);
 }
 
-extern void Surf_SetQuadY(void *, u32, s16, s16);
+extern void Surf_SetQuadY(void *, s32, s16, s16);
 /* Moves the pieces of a frame so that the middle ones fill the extra height. */
 void StretchFrame_StretchHeight(void *arg0, f32 arg1) {
     u8 *p = arg0;
@@ -1397,8 +1415,8 @@ extern "C" void *StretchFrame_GetColorStep(void *__restrict arg0, s32 idx_)
 #pragma dont_inline off
 #pragma inline_depth(8)
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void * lbl_1_data_8958[16] = {
     0, 0, (void *)StretchFrame_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)StretchFrame_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
@@ -1420,5 +1438,5 @@ void * lbl_1_data_8958[16] = {
 #pragma cplusplus off
 #pragma cplusplus reset
 
-s32 Picture_ResolveData(s32, s32);
+void *Picture_ResolveData(s32, u32);
 

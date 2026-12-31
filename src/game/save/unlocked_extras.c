@@ -2,9 +2,23 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "unk8003E330.h"
-#include "game/save/unlocked_extras.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/points_screen.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Save_ClearUnlocksChanged(void);
+void Save_ResetUnlockedExtras(void);
+void Save_SetUnlocked(s32, u8);
+void *ShopItem_GetNamePicture(s32);
+void ShopItem_LoadTable(void);
+void Shop_FillCardPool(void);
+void Shop_FreeCardPool(void);
+s32 fn_1_6D585C(s32);
+#ifdef __cplusplus
+}
+#endif
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Ent6D548C { u32 unk0, unk4, unk8, unkC, unk10; u8 unk14, unk15; } Ent6D548C;
@@ -553,7 +567,7 @@ void * gShopNamePictures[225] = {
     (void *)0x40236da8, (void *)0x40236df0, (void *)0x40236e38, (void *)0x40236e80, (void *)0x401f65dc
 };
 
-void ShopGroup_GetItemRange(s32 *a, s32 *b, u32 sel) {
+void ShopGroup_GetItemRange(s32 *a, s32 *b, s32 sel) {
     switch (sel) {
     case 0:
         *a = 0x0; *b = 0x2;

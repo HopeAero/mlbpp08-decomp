@@ -23,11 +23,52 @@
 #include "game/stadium/chase_field.h"
 #include "game/stadium/lamp_glare.h"
 #include "game/stadium/miller_park.h"
-#include "game/stadium/stadium.h"
 #include "game/stadium/stadium_board.h"
 #include "game/stadium/stadium_mesh.h"
 #include "game/stadium/stadium_view.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/gfx/camera.h"
+#include "engine/math/vec.h"
+#include "game/menu/boot_scene.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 BullpenStadium_Open(s32, s32, s32);
+s32 FenwayPark_Open(s32, s32, s32);
+void *StadiumView_Destroy(void *, s32);
+void StadiumView_SetLayers(void *, void *);
+void Stadium_Build(void *);
+void Stadium_BuildPieces(void *);
+void Stadium_ChangeWind(u8 *, s32);
+void *Stadium_Create(void *, s32);
+void Stadium_CreateCrowd(u8 *);
+void Stadium_CreateVideoBoard(u8 *);
+void *Stadium_Destroy(void *, s32);
+void Stadium_EndHighView(void *);
+void Stadium_HideUnseenParts(void *);
+void Stadium_Release(void *);
+void Stadium_SetClosedRoofLights(u8 *);
+void Stadium_SetCrowdLevel(void *, s32);
+void Stadium_SetDistantDrawing(void *, s32);
+void Stadium_SetFloodlightsByTime(u8 *, s32, s32, s32);
+void Stadium_SetHomeRunShow(void *, s32);
+void Stadium_SetLampGlowByTime(void *, s32, s32, s32);
+void Stadium_SetPieceDrawMode(u8 *, void *, u32);
+s32 Stadium_SetRain(void *, s32, s32, s32);
+void Stadium_SetShadowsByTime(void *, s32, s32, s32);
+void Stadium_SetTurfDetail(void *, f32);
+void Stadium_ShowFinalScore(void *);
+void Stadium_ShowLampPieces(void *);
+void Stadium_ShowMoundAndLines(void *);
+void Stadium_ShowOutside(void *);
+void Stadium_TintBySky(u8 *, s32, s32, u8 *);
+void Stadium_Update(void *);
+void Stadium_UpdateScoreboard(void *, s32, s32);
+void fn_1_6E82F4(void);
+#ifdef __cplusplus
+}
+#endif
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
@@ -116,12 +157,9 @@ public:
 };
 #pragma cplusplus reset
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
-extern void StadiumView_SetLight(void *, s32);
 extern void Stadium_SetHighView(void *, u8);
 extern void Sky_SetHighView(void *, s32);
 extern void Rain_Set();
-extern void StadiumView_SetTimeOfDay();
-extern void StadiumBoard_ShowFinal(void *, u8 *, u8 *);
 #pragma cplusplus on
 class VObj6E898C {
 public:
@@ -302,7 +340,6 @@ static inline void fn_1_6E5E30_delete_array(void *array) {
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void StadiumMesh_Create(void *);
 extern void StadiumTree_Create(void *);
 extern void *memset(void *, int, u32);
 void *StadiumView_Create(Obj6EBDFC *);
@@ -641,10 +678,9 @@ extern "C" void Stadium_Update(void *self) {
     Stadium_ShareCamera(arg0 + 0x40);
 }
 #pragma fp_contract reset
-extern "C" void StadiumBoard_RefreshForReplay(void *, u8 *, u8 *);
 extern "C" void Sky_SetTimeOfDay(void *, s32, s32, s32, s32);
 extern "C" void Sky_GetOutsideTint(void *, f32 *);
-extern "C" void Node_SetColor(void *, f32 *);
+extern "C" void Node_SetColor(void *, void *);
 class VObj6E72D8 {
 public:
     virtual void v08(); virtual void v0C();
@@ -812,7 +848,6 @@ extern "C" void Stadium_SetDistantDrawing(void *arg0, s32 arg1) {
 class VObj6E7818 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" void Sky_SetAtBatView(void *, s32);
 extern "C" void fn_8001A004(s32, s32);
-extern "C" void CaptureTexture_SetSource(void *, s32 *);
 #define MODEL(type, off) (*(type *)(arg0 + (off)))
 #define SEEN(i) (MODEL(u8 *, 0x6B8)[i])
 #define PART_AT(at) (*(Part_6E7818 *)(MODEL(u8 *, 0x6B4) + (at)))
@@ -1264,7 +1299,6 @@ extern "C" void Stadium_EndSideChange(fn_1_6E82F8_Cls *arg0) {
     arg0->vf64(0, 0);
 }
 
-extern "C" void StadiumBoard_Refresh(void *, u8 *, u8 *, s32);
 
 /* Updates the scoreboard of the stadium. */
 extern "C" void Stadium_UpdateScoreboard(void *arg0, s32 arg1, s32 arg2) {
@@ -1441,8 +1475,7 @@ extern "C" void Stadium_ChangeWind(u8 *self, s32 flag) {
 }
 #pragma dont_inline reset
 #pragma optimization_level 3
-extern "C" void *FileData_LoadMotion(s32, u32);
-extern "C" void Mtx_RotateY(void *, f32);
+extern "C" f32 *Mtx_RotateY(void *, f32);
 #pragma dont_inline off
 /* the flag of the ball park: which way it blows and how hard */
 extern "C" void Stadium_SetWind(void *self, u8 way, u8 force) {
@@ -1644,19 +1677,17 @@ extern "C" void Stadium_LoadTurfDetail(u8 *arg0) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma function_align 4
-extern "C" void StadiumView_CreateLayers(void *);
 extern "C" void *memset(void *, int, u32);
 extern "C" void fn_1_6E962C(void *);
 extern "C" void *ModelNode_Init(void *);
-extern "C" void *FileData_LoadModel(s32, u32);
+extern "C" void *FileData_LoadModel(s32, s32);
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" u8 *ModelNode_GetModel(void *);
+extern "C" s32 ModelNode_GetModel(void *);
 extern "C" void *SharedSkin_Init(void *);
 extern "C" void SharedSkin_SetSource(void *, void *);
 extern "C" void *SkinModel_Init(void *);
 extern "C" void fn_1_702744(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, s32);
-extern "C" void Vec4_SetFromVec3(f32 *, f32 *, f32);
 extern "C" void Angle_WrapVec3(void *);
 #define PARK(type, off) (*(type *)(arg0 + (off)))
 /* a part of the ball park, as its file has it */
@@ -1875,11 +1906,9 @@ void fn_1_6E962C(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma function_align 4
-extern "C" void StadiumMesh_Load(void *, s32, void *);
 extern "C" void *Sky_Open(void *, s32, s32, s32, s32);
 extern "C" void StadiumTree_Load(void *, s32, void *);
 extern "C" void *Scene_Init(void *);
-extern "C" void Camera_SetClearsDepth(void *, s32);
 extern "C" void *LampGlare_Open(void *, s32, void *, s32, void *, s32);
 extern "C" f32 *Scene_GetCamera(void *, s32);
 extern "C" void *Rain_Open(void *, void *, s32);
@@ -2160,15 +2189,6 @@ void Stadium_SetPieceDrawMode(u8 *arg0, void *model, u32 flags) {
 #pragma dont_inline off
 #pragma function_align 4
 #pragma legacy_struct_alignment on
-extern "C" u8 *StadiumBoard_Open(void);
-extern "C" void StadiumBoard_DrawRuns(void *, s32, s32);
-extern "C" void StadiumBoard_DrawHits(void *, s32, s32);
-extern "C" void StadiumBoard_DrawErrors(void *, s32, s32);
-extern "C" void StadiumBoard_DrawCount(void *, s32, s32, s32);
-extern "C" void StadiumBoard_DrawTeamNames(void *, void *, void *, s32, s32);
-extern "C" void StadiumBoard_Clear(void *);
-extern "C" void *Team_GetAbbreviation(u8);
-extern "C" void StadiumBoard_AttachPiece(void *, void *);
 extern "C" void StadiumBoard_DrawInningNumbers(void *, u8);
 typedef struct { u16 a, b; } NoLogo_6E9F00;
 class VObj6E9F00 {
@@ -2313,7 +2333,6 @@ void Stadium_AimVideoBoard(u8 *arg0, s32 kind) {
 }
 #pragma fp_contract reset
 extern s32 TextureSet_Create(void);
-extern void CaptureTexture_SetSource(void *, s32 *);
 extern void CaptureTexture_SetTarget(void *, void *);
 extern void TextureSet_AddHook(s32, void *);
 extern void ModelNode_SetTextureSet(void *, s32);
@@ -2355,9 +2374,7 @@ void Stadium_CreateVideoBoard(u8 *arg0) {
 }
 #pragma dont_inline reset
 #pragma fp_contract reset
-extern void Vec4_SetFromVec3(f32 *, f32 *, f32);
-extern void Vec_Add(f32 *, f32 *, f32 *);
-extern void Vec_Divide(f32 *, f32 *, f32);
+extern void Vec_Add(void *, void *, void *);
 extern void Crowd_AddPiece(void *, void *, u8);
 #pragma dont_inline off
 typedef struct {
@@ -2693,12 +2710,9 @@ extern "C" u32 Stadium_UpdateWallFading(void *self, void *eye) {
 #pragma cplusplus reset
 #pragma cplusplus on
 class VObj6EB440 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" void fn_1_7557C8(void *, u8);
 extern "C" s8 *StadiumTree_FindVisible(void *, void *);
 extern "C" u32 Stadium_UpdateWallFading(void *, void *);
 extern "C" void Stadium_FadeWall(void *, s32);
-extern "C" s32 fn_1_755CA0(void *, f32 *, f32);
-extern "C" void Vec4_SetFromVec3(f32 *, f32 *, f32);
 /* shows only the parts of the model that the camera can see */
 extern "C" void Stadium_HideUnseenParts(void *self) {
     u8 *arg0 = (u8 *)self;
@@ -2795,7 +2809,7 @@ void Stadium_ShowOutside(void *arg0) {
 }
 
 /* Tells whether the home team is at bat, also in a replay. */
-s32 Stadium_IsHomeTeamBatting(void) {
+s32 Stadium_IsHomeTeamBatting(void *arg0) {
     if (gReplay != NULL && M2C_FIELD(gReplay, s32 *, 0x138) == 2) {
         return Replay_IsBottomHalf();
     }
@@ -3044,8 +3058,6 @@ void StadiumView_SetLayers(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x29C) = M2C_FIELD(arg1, s32 *, 8);
 }
 
-extern void PlayCamera_StartHomeRunTrot(void);
-extern void PlayCamera_UpdateHomeRunTrot(void);
 const f32 lbl_1_rodata_44FF4[1] = { 0.8f };
 void * lbl_1_data_164D10[44] = {
     0, 0, (void *)Stadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

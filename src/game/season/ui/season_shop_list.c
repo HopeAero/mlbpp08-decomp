@@ -15,10 +15,31 @@
 #include "game/season/ui/day_games.h"
 #include "game/season/ui/leader_snapshot.h"
 #include "game/season/ui/season_character.h"
-#include "game/season/ui/season_shop_list.h"
 #include "game/season/ui/season_trade_state.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/gfx/camera.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *FieldViews_AddView(void *, s32);
+void *FieldViews_Get(void);
+void *FieldViews_GetAmbientLight(void *, u8);
+u8 *FieldViews_GetView(u32, s32);
+u32 FieldViews_NewFlatCamera(void *);
+void *FieldViews_NewScene(s32);
+void *SeasonDayGames_New(void *, void *);
+s32 SeasonShopList_HasPurchases(u8 *);
+void SeasonShopList_IsHeaderActive(void *);
+void *SeasonShopList_New(void *, void *);
+void SeasonShopList_RefreshResetButton(u8 *);
+void SeasonShopList_Reset(u8 *);
+void *fn_1_6C72F8(void *);
+#ifdef __cplusplus
+}
+#endif
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -78,12 +99,12 @@ extern void *NodeHolder_Get(void *);
 extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void SeasonOptionsTabHolder_Destroy(void *, s32);
-extern void TabbedScrollList_Destroy(void *, s32);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *SeasonOptionsTabHolder_Destroy(void *, s32);
+extern void *TabbedScrollList_Destroy(void *, s32);
 extern void *SeasonShopRowHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
-extern void NodeHolder_InitNull(void);
+extern void *WindowHolder_Destroy(void *, s32);
+extern void NodeHolder_InitNull(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern u32 *SeasonTuning_GetTable(s32);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
@@ -167,7 +188,6 @@ void AmbientLightMap_End(int *arg0, void *arg1);
 void AmbientLightMap_Find(int *arg0, void *arg1, void *arg2);
 void AmbientLightMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void *FieldViews_NewCamera(void *, void *, void *);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void Vec_NormalizeSelf(void *);
 extern void DirectionalLightMap_Insert(void *, void *, void *, void *);
 extern void Node_SetColor(void *, void *);
@@ -228,7 +248,7 @@ void SeasonShopRowHolder_Init(int *, int);
 extern void *SeasonShopCart_DestroyBase(void *, int);
 extern void *SeasonShopList_Create(void *);
 extern void *lbl_1_data_162A20[];
-extern Unk8003E330* fn_1_62FA00(Unk8003E330*);
+extern void *fn_1_62FA00(void *);
 
 #pragma dont_inline on
 
@@ -312,7 +332,7 @@ extern "C" void Window_AddText(void *, s32, void *, s32, void *);
 
 #pragma pop
 
-extern void WindowHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void WindowHolder_Init(void *, s32);
 #pragma dont_inline on
 
@@ -335,7 +355,7 @@ extern Entry3B550 gSeasonShopItemPictures[];
 
 
 void *SeasonShopList_Create(void *arg0) {
-    extern void TabbedScrollList_Create(void *);
+    extern void *TabbedScrollList_Create(void *);
     extern void CursorFrameHolder_Init(void *, s32);
     extern void WindowHolder_Init(void *, s32);
     extern void SeasonOptionsTabHolder_Init(void *, s32);
@@ -435,12 +455,12 @@ extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void *TabPanel_New(void *, int, int);
 extern "C" void SeasonOptionsTabHolder_Replace(void *, void *);
 extern "C" void TabPanel_SetAllTabTexts(void *, s32, const void *, s32);
-extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern "C" void TabbedScrollList_InitHeaderByIds(void *, void *, s32, void *, s32, s32, s32);
 extern "C" void ScrollList_InitByIds(void *, void *, s32, void *, s32, s32, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
-extern "C" void ScrollListBase_ShowPageCounter(u8 *, void *, void *);
+extern "C" void ScrollListBase_ShowPageCounter(void *, void *, void *);
 extern "C" void *CursorFrameHolder_Access(void *);
 extern "C" void *CursorFrameHolder_Get_38AA84(void *);
 extern "C" void CursorFrameHolder_Set(void *, void *);
@@ -625,7 +645,7 @@ extern "C" void SeasonShopList_Update(VObj6C689C *arg0) {
 #pragma cplusplus reset
 
 void fn_1_547984(void *);
-void TabbedScrollList_IsHeaderActive(void *);
+s32 TabbedScrollList_IsHeaderActive(void *);
 int SeasonShopCart_Append();
 void SeasonShopList_Release(void *arg0) {
     fn_1_547984(arg0);
@@ -1319,7 +1339,7 @@ void *FieldViews_Open(void) {
 }
 
 #pragma cplusplus on
-extern "C" void FieldViews_Close(void) {
+extern "C" void FieldViews_Close(void *arg0) {
     VDel5557D4 *p = (VDel5557D4 *)lbl_1_bss_23068;
     if (p != 0) {
         if (p != 0) {
@@ -1599,7 +1619,6 @@ extern "C" void *FieldViews_AddView(void *arg0, s32 arg1) {
 
 void FieldViewMap_Find(int *arg0, void *arg1, void *arg2);
 void FieldViewMap_Begin(int *arg0, void *arg1);
-extern void Camera_Copy(void *, void *);
 extern s32 Engine_GetRootNode(void);
 
 #pragma dont_inline on
@@ -1695,7 +1714,7 @@ void *FieldViews_AddAmbientLight(void *arg0, s32 arg1, u8 arg2, void *arg3) {
 }
 
 #pragma dont_inline on
-void *FieldViews_GetDirectionalLight(Obj6C936C *arg0, u8 arg1) {
+void *FieldViews_GetDirectionalLight(Obj6C936C *arg0, s32 arg1) {
     s32 it;
     s32 end;
     u8 key;
@@ -1754,29 +1773,28 @@ u32 FieldViews_AddFlatCamera(u32 arg0, s32 arg1) {
 }
 
 extern void *Math_SetVec4(f32 *, f32, f32, f32);
-extern void Camera_SetLookAt(void *, void *, void *, void *);
 void FieldCameraList_Add(void *, void *);
 #pragma dont_inline on
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_IsSliding(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void TabbedScrollList_EnterHeader(void);
-extern void TabbedScrollList_IsBusy(void);
-extern void TabbedScrollList_SetEnabled(void);
-extern void TabbedScrollList_ShowHeaderCursor(void);
-extern void fn_1_5449E4(void);
-extern void DayGames_Update(void);
-extern void fn_1_62FABC(void);
+extern void ScrollListBase_ClearCustomSteps(void *);
+extern void ScrollListBase_Init(u8 *, void *, s32);
+extern void ScrollListBase_InitClip(u8 *, s32);
+extern u8 ScrollListBase_IsActive(void *);
+extern void ScrollListBase_SetPosition(void *, void *);
+extern void ScrollListBase_SetVisible(void *, void *);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern s32 ScrollList_IsSliding(void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
+extern void TabbedScrollList_EnterHeader(void *);
+extern s32 TabbedScrollList_IsBusy(void *);
+extern void TabbedScrollList_SetEnabled(void *, s32);
+extern void TabbedScrollList_ShowHeaderCursor(u8 *);
+extern void fn_1_5449E4(void *);
+extern void DayGames_Update(void *);
+extern void fn_1_62FABC(void *);
 extern void *FieldCameraList_DestroyBlock(void *, s32);
 const u32 lbl_1_rodata_44758[16] = {
     0x40005044, 0x40005C98, 0x40002D14, 0x40002B2C, 0x40005148, 0x40005FB0, 0x40002D5C, 0x40002B74,

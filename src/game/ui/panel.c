@@ -9,7 +9,24 @@
 #include "game/roster/pitch_chart.h"
 #include "game/sound/commentary.h"
 #include "game/sound/commentary_queue.h"
-#include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *Panel_Create(void *, s32);
+void *Panel_Destroy(void *, s32);
+void Panel_Draw(void *);
+void Panel_GetInnerPos(u8 *, void *);
+u8 *Panel_GetKindInfo(u32);
+void Panel_PlacePieces(void *);
+void Panel_SetInnerHeight(void *, f32);
+void Panel_SetInnerSize(u8 *, f32, f32);
+void Panel_SetInnerWidth(void *, f32);
+void *Screen_CreatePanel(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 extern void *lbl_1_data_3F140[];
 void Panel_PlacePiecesFromCorner(void *);
@@ -304,7 +321,7 @@ static inline u32 kind198FB4(u8 *p) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Picture_Destroy();
+extern void *Picture_Destroy(void *, s32);
 extern void Picture_Create();
 
 void *Panel_Create(void *arg0, s32 arg1) {
@@ -926,7 +943,6 @@ void *PictureModel_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 a
 
 #pragma function_align 4
 void *PictureModel_NewFromGroup(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
-    extern u8 *PictureGroup_ResolveData(s32, s32);
     extern void *PictureModel_CreateFromGroup(void *, u8 *, s32, f32, f32);
     extern void PictureModel_Build(void *);
     void *p;
@@ -986,11 +1002,11 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern "C" {
 }
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" s32 Picture_TryCast(s32, void *, s32 *);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
+extern "C" void Picture_Draw(void *);
 extern u32 lbl_1_data_3F1A0[14];
 extern void *lbl_1_data_3F1D8[2];
 void * lbl_1_data_3F140[24] = {

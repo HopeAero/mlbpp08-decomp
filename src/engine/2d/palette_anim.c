@@ -317,7 +317,7 @@ extern s32 lbl_8031ABC8[2];
 extern s32 gUpdateTaskCount;
 extern void *lbl_8014EBB0[];
 void Task_Init(void *);
-void Task_Destroy(void *, s32);
+void *Task_Destroy(void *, s32);
 
 void *fn_800222E8(void *arg0, s32 arg1) {
     if (arg0 != 0) {

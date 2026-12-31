@@ -41,6 +41,16 @@ void Slide_Clear(u8 *);
 s32 SlideList_GetPreviousNode(s32 *);
 s32 SlideList_GetNextNode(void *);
 s32 SlideList_GetNodeEntry(s32);
+void Label_SetText(void *, s32);
+void *TextBase_Create(void *);
+void fn_1_1B812C(void *, void *, u16);
+void IconHolder_Set(void *, void *);
+void Slide_StartTo(void *, f32 *, void *);
+void Slide_Start(void *, u32, f32, f32);
+s32 Slide_Update(void *);
+void Slide_Finish(void *);
+void Slide_Return(void *);
+s32 Slide_HasArrived(void *);
 
 #ifdef __cplusplus
 }

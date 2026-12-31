@@ -5,6 +5,7 @@
 #include "engine/model/texture_set.h"
 #include "game/life/life_match_teams.h"
 #include "game/mii/mii_team.h"
+#include "game/match/lineup_sort.h"
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -93,13 +94,12 @@ extern u8 gMem2Heap[32];
 
 extern u8 *gGameState;
 extern u8 *gMatch;
-extern void Lineup_RollConditions();
+extern void Lineup_RollConditions(u8 *, u8 *, u32, u8 *);
 extern void Lineup_BuildAuto();
-extern void Lineup_Sort();
 extern void Lineup_SetTeam();
 void MiiTeam_FillLineup(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 /* Prepares one side of the match with a team of Miis. */
-void Match_BuildMiiTeam(s32 arg0, s32 arg1) {
+void Match_BuildMiiTeam(s32 arg0, s32 arg1, s32 arg2) {
     u8 buf[4];
     u8 *base;
     u8 *p;
@@ -209,7 +209,7 @@ void* fn_1_DB788(void* arg0) {
     return (char*)arg0 + 8;
 }
 
-void fn_1_DB790(void* arg0) {
+void fn_1_DB790(void* arg0, s32 arg1) {
     RFLSetExpression((char*)arg0 + 8);
 }
 
@@ -330,7 +330,7 @@ extern s32 fn_1_DB800(void *);
 __declspec(noinline) s32 fn_1_DB800(void *p) { return (*(u32 *)((u8 *)p + 0xE0) >> 17) & 1; }
 
 extern s32 RFLGetModelBufferSize(s32, s32);
-extern void PaletteCopy_Load(void *, void *);
+extern s32 PaletteCopy_Load(void *, void *);
 #pragma scheduling reset
 /* Gets the memory for the head and the picture of a Mii. */
 s32 MiiSlot_CreateMemory(void *arg0, s32 arg1, s32 arg2) {

@@ -21,6 +21,9 @@
 #include "game/season/roster_and_period_stats.h"
 #include "game/season/season_scenes.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/season/schedule_maker.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -50,7 +53,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -87,7 +89,7 @@ extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void InsertPanel_GetParent(void);
+extern s32 InsertPanel_GetParent(void *);
 typedef struct { char b[0x20]; } Blk20;
 extern void Awards_GetWinner(Blk20 *, int, int);
 extern void *Text_GetSeasonText(s32, s32);
@@ -109,7 +111,7 @@ public:
 #pragma cplusplus reset
 
 typedef struct Unk2B200 { s32 a; s32 b; } Unk2B200;
-void InsertPanel_LoadFiles(void *, Unk2B200 *);
+void InsertPanel_LoadFiles(void *, void *);
 extern Unk2B200 lbl_1_rodata_40F70;
 void InsertPanel_SetStepDone(void *arg0, s32 arg1);
 #pragma cplusplus on
@@ -216,7 +218,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -353,7 +354,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -452,7 +452,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -976,11 +975,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1427,9 +1426,6 @@ void PaperEffect_Stop(void *arg0) {
 void SeasonAwardsMenu_CopyAwardDisplayRecord(void *, void *);
 int LeaderBoard_CountTeamPlaces(int, int);
 void* SeasonMessage_PayReward(void* kind_) {
-    void LeaderBoard_Free(void);
-    void LeaderBoard_Fill(int, int);
-    void *LeaderBoard_New(void);
     s32 kind = (s32)kind_;
     switch (kind) {
     case 0x65:

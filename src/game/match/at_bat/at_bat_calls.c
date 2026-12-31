@@ -27,6 +27,9 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/roster/player_pack.h"
+#include "game/stadium/ballpark.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -553,7 +556,6 @@ static inline BOOL throwsStrike(s32 speed) {
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
-extern void AtBatScene_HideBall(void *);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -732,8 +734,6 @@ extern "C" s8 Pitch_IsTakenStrike(void) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-extern void Ballpark_UpdateScoreboard(void *, s32);
-extern u8 Player_GetPitchLevel(void *, u8);
 
 /* Calls a strike and adds it to the count. */
 void AtBat_AddStrike(void) {
@@ -817,7 +817,6 @@ typedef struct Hist735098 {
 } Hist735098;
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern u8 Player_GetPositionFit(void *, u32);
 extern void Input_StartRumble(s32, s32, s32, s32);
 /* Rolls whether a pitch gets past the catcher, as a wild pitch or a passed ball. */
 u8 Catcher_RollMissedPitch(void) {
@@ -959,7 +958,6 @@ void AtBat_CallPitch(void) {
 }
 #pragma fp_contract reset
 #pragma fp_contract off
-extern void AtBatScene_HideBall(void *);
 extern void CommentaryTask_CallHitByPitch(s32);
 extern u8 Bases_HasScoringRunner(void);
 extern s32 CommentaryTask_Get();
@@ -1039,7 +1037,7 @@ s32 AtBat_CheckHitByPitch(void) {
 extern s8 Player_GetCatcherTrait(void *);
 static const s8 s_calmBonus[8] = { 3, 1, -1, -2, -3, 0, 0, 0 };
 /* how shaken the pitcher is after what has happened to him: 0 to 3 */
-void Pitcher_CalcPressure(void) {
+void Pitcher_CalcPressure(void *arg0) {
     s32 trouble;
     if (Match_IsPracticeMode() != 0) {
         AT_BAT->pressure = 0;

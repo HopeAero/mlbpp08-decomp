@@ -12,7 +12,7 @@
 #include "game/ui/scroll_window.h"
 
 extern void* lbl_1_bss_22AB8[];
-extern s32 Pane_SetPos(void *);
+extern void Pane_SetPos(void *, void *);
 #pragma optimize_for_size on
 extern void NumberText_SetValue(void *, s32, s32, s32);
 void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2);
@@ -101,7 +101,7 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
 void NumberText_SetAlign(void *, s32);
-s32 Pane_SetPos(void *);
+void Pane_SetPos(void *, void *);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -167,10 +167,9 @@ typedef struct { u8 pad[0xe0]; void *e0[16]; void *x120[16]; } S6984A0;
 /* Creates the headings, amounts and line items for the financial report. */
 extern "C" void FinanceDisplay_Build(void *self_) {
     extern void Window_AddPanelByIds(void *, s32, u32, u32, s32, s32);
-    extern void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+    extern void Window_AddPanelByPair(void *, s32, void *, s32, void *);
     extern void Window_AddTextArray(void *, s32, u32 *, u32, s32, s32);
     extern void NumberText_SetSymbol(void *, s32);
-    extern void Pane_SetPosXY(void *, f32, f32);
     u8 *self = (u8 *)self_;
     s32 n[3] = { 0, 2, 4 };
     u32 q0[2] = { 0x400000ec, 0x400000f0 };
@@ -237,7 +236,6 @@ extern "C" void FinanceDisplay_Build(void *self_) {
 
 #pragma cplusplus on
 
-extern "C" s32 Finance_CalcMonthProfit(void *);
 extern "C" void FinanceDisplay_SetLedgerAmount(void *, s32, s32);
 #pragma use_lmw_stmw on
 
@@ -266,7 +264,6 @@ extern "C" void FinanceDisplay_FillMonthlyLedger(void *arg0, s32 arg1, void *arg
     }
 }
 
-extern "C" s32 Finance_CalcYearProfit(void *);
 #pragma use_lmw_stmw on
 /* Shows income, expenses and the balance for the selected year. */
 extern "C" void FinanceDisplay_FillYearlyLedger(void *arg0, void *arg1) {

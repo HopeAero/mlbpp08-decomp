@@ -29,6 +29,9 @@
 #include "game/roster/player_table.h"
 #include "game/season/player_generator.h"
 #include "game/sound/commentary_task.h"
+#include "game/match/announcer.h"
+#include "game/match/field/play_calls.h"
+#include "game/quick_play/quick_play_screen.h"
 #pragma dont_reuse_strings on
 u8 lbl_1_data_122ED0[36] = {
     0x0, 0x0, 0x0, 0x84, 0x0, 0x0, 0x2, 0x19, 0x0, 0x0, 0x8, 0x4f,
@@ -108,7 +111,6 @@ extern s8 lbl_1_bss_11F98;
 extern void LifeMatchState_RunLevel();
 extern s8 lbl_1_bss_11F9E;
 extern s8 lbl_1_bss_11FA0;
-extern void QuickPlayScreen_StartBuilding(void *);
 extern s8 lbl_1_bss_11F9C;
 extern s32 LifeMatchState_IsInnerOver(void *, s32);
 extern s8 lbl_1_bss_11F9D;
@@ -165,14 +167,11 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 void MatchState_SetBallparkTime(void);
 void LifeMatchState_SetLevelStep(s32 *, s32, s32);
 extern const s32 lbl_1_rodata_25F78[];
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void LifeMatchState_SetStep(s32 *p, s32 val);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
-extern void QuickPlayScreen_ReleaseFiles(void *);
-extern void Scene_RequestChange(void *, u32);
-extern void CommentaryTask_AskReset(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
@@ -180,8 +179,6 @@ s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void QuickPlayScreen_StartLoading(void *);
-extern s32 fn_1_506668(void *);
 extern void Announcer_CallMatchEnd(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
@@ -303,7 +300,6 @@ static inline s32 Digits2E15DC(s32 x) {
 
 #pragma use_lmw_stmw reset
 
-
 #pragma peephole off
 
 #pragma peephole reset
@@ -380,8 +376,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -398,7 +392,6 @@ extern s32 Fade_IsRunning();
 
 #pragma dont_inline reset
 
-s32 Fade_IsRunning(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -447,7 +440,7 @@ void MatchState_SetFileLists(void *, const void *, const void *);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 
 s32 MatchLooks_IsAllDone(void);
@@ -566,7 +559,7 @@ void MatchState_EnterPause(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-void MatchState_Destroy(void *, s32);
+void *MatchState_Destroy(void *, s32);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
 
@@ -585,7 +578,6 @@ void MatchState_ResetForStart(void *);
 #pragma dont_inline on
 
 extern void MatchState_EnterHandOver(void *, s32);
-
 
 extern s32 Scene_IsMatchBack();
 
@@ -832,7 +824,7 @@ void LifeMatchState_CreateBallpark(u8 *arg0) {
 /* Waits until the ballpark is ready (MLB Life). */
 void LifeMatchState_WaitBallpark(u8 *arg0) {
     extern void LifeMatchState_NextStep(void *);
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     if (MatchState_IsBallparkLoaded() != 0) {
         Ballpark_Show(Stadium_Get(), 0);
         LifeMatchState_NextStep(arg0 + 0x3AAC);
@@ -868,7 +860,7 @@ void LifeMatchState_WaitEmblems(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 MatchTeam_GetSeasonTeam(void *);
+extern "C" s32 MatchTeam_GetSeasonTeam(u8 *);
 extern "C" u8 *gMatch;
 extern "C" s8 *gGameState;
 /* Prepares an MLB Life match and starts it in the field or in quick play; special matches always start in the
@@ -1108,7 +1100,7 @@ void LifeMatchState_RequestLastFiles(u8 *arg0) {
 /* Waits until the last files of an MLB Life match are loaded. */
 void LifeMatchState_WaitLastFiles(u8 *arg0)
 {
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     if (MatchState_IsLoadOver() != 0) {
         Ballpark_Show(Stadium_Get(), 1);
         LifeMatchState_NextStep(arg0 + 0x3AAC);
@@ -1121,7 +1113,7 @@ void fn_1_304744(void)
 
 /* Sets the time of day, the view and the uniforms of an MLB Life match. */
 void LifeMatchState_PrepareMatch(u8 *arg0) {
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     extern void MatchState_ResetView(void *);
     extern void LifeMatchState_NextStep(void *);
     Ballpark_Show(Stadium_Get(), 1);
@@ -1572,7 +1564,7 @@ void LifeMatchState_WaitHandOver(u8 *arg0) {
 }
 
 void MatchState_ReleaseClubData();
-void Ballpark_Show(void *, s32);
+s32 Ballpark_Show(void *, s32);
 /* Lets go of the field and opens quick play (MLB Life). */
 void LifeMatchState_GoToQuickPlay(u8 *arg0) {
     MatchState_ReleaseCommentary(arg0);
@@ -1708,7 +1700,6 @@ Pmf12 lbl_1_data_123740 = { 0, -1, (void (*)())fn_1_305998 };
 /* Loads the quick play screen and marks an MLB Life match as being played. */
 void LifeMatchState_RunQuickPlayLoad(void *self) {
     u8 *arg0 = (u8 *)self;
-    extern void QuickPlayScreen_StartBuilding(void *);
     if (lbl_1_bss_11FA0 == 0) {
         lbl_1_data_1236F8[0].v = lbl_1_data_123728;
         lbl_1_data_1236F8[1].v = lbl_1_data_123734;
@@ -1785,7 +1776,6 @@ void LifeMatchState_UpdateQuickPlay(u8 *self) {
 
 /* Creates the ballpark, the models and the comments to go from quick play to the field (MLB Life). */
 void LifeMatchState_RecreateField(u8 *arg0) {
-    extern void Announcer_UpdateMatchSetup(void *);
     extern void Announcer_CallSideChange(void *);
     extern void MatchState_CreateClubData(void *);
     MatchState_CreateStadium(arg0);
@@ -1924,7 +1914,6 @@ void LifeMatchState_CloseMatchViews(u8 *arg0)
 {
     extern u8 *gMatch;
     extern void MatchState_ReleaseReplay(void);
-    extern void *Play_GetScene(void);
     extern void Ballpark_ShowFinalScore(void);
     if (Fade_IsRunning() == 0) {
         if (Replay_Get() != 0) {
@@ -2120,7 +2109,7 @@ void LifeMatchState_RunDebut(void *self) {
 /* Opens the scene of the debut. */
 void LifeMatchState_OpenDebutScene(u8 *arg0) {
     extern void LifeDebutScene_Open(void *, s32);
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     LifeDebutScene_Open(arg0, 0);
     Ballpark_Show(Stadium_Get(), 1);
     LifeMatchState_NextStep(arg0 + 0x3AAC);

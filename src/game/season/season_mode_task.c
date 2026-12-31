@@ -11,11 +11,40 @@
 #include "pair.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/player_generator.h"
-#include "game/season/season_mode_task.h"
 #include "game/season/season_scenes.h"
 #include "game/season/ui/season_team_cell.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/menu/season_lineup_menus.h"
+#include "game/season/menu/skip_days_menu.h"
+#include "game/season/roster_plan.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/season_save.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/team_growth.h"
+#include "game/season/ui/injury_report_list.h"
+#include "game/season/ui/offer_dialog.h"
+#include "game/season/ui/season_shop_list.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *OfficeGameWeather_New(void *, void *);
+void SeasonModeTask_Close(void);
+void SeasonModeTask_CloseArrangeExport(void *);
+void *SeasonModeTask_Get(void);
+s32 SeasonModeTask_GetArrangeExport(void *);
+void *SeasonModeTask_GetSceneQueue(void);
+void *SeasonModeTask_Open(void *);
+void *SeasonModeTask_OpenArrangeExport(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 extern void *ArrangeExportTask_New(void);
 extern void *Season_GetData(void);
@@ -26,8 +55,7 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *v) {
     v[3] = 1.0f;
 }
 #pragma cplusplus reset
-void Layout_LoadPoint(void *, s32, s32);
-extern s32 Pane_SetPos(void *);
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class VObj08 {
 public:
@@ -143,7 +171,6 @@ void Math_ClearVec4(f32 *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
-void Panel_SetOpacity(void *, f32);
 void NumberText_SetAlign(void *, s32);
 
 #pragma inline_depth(smart)
@@ -254,10 +281,9 @@ extern "C" {
 void OfficeGameWeather_GetPanelSize(void *);
 void OfficeGameWeather_GetLogoPosition(void *);
 void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, u32);
+void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 int SurfBuilder_Build(void *, s32);
-void Layout_LoadPoint(void *, s32, s32);
 }
 extern "C" s32 OfficeGameWeather_Build(void *self_) {
     u32 num;
@@ -394,15 +420,10 @@ void* SeasonModeTask_Destroy(void* arg0, int arg1) {
 
 /* Gets Season mode ready to be played. */
 s32 Season_StartMode(u8 *arg0) {
-    extern void Match_SetGameMode(s32);
-    extern void Random_SkipSome(void);
     extern void SeasonMatchBonusManager_Create(void);
     extern void SeasonModeTools_Create(void *);
     extern void Season_ConnectMode(void *, void *);
-    extern void MatchPlayerRecordCache_Init(void);
-    extern void ModeMatch_Get(void);
     extern void ModeMatch_Reset(void);
-    extern void EarnedPoints_Clear(void);
     extern void SeasonModeTools_Destroy(void *, s32);
     u8 sp[0x10];
     Match_SetGameMode(1);
@@ -428,25 +449,11 @@ void SeasonModeTask_Update(u8 *arg0) {
 }
 
 void SeasonModeTask_Release(u8 *arg0) {
-    extern void FieldViews_Close(void *);
     extern void SeasonSceneQueue_CloseContext(void);
     extern void SeasonMatchBonusManager_Close(void);
     extern void PostMatchIncome_CloseBreakdown(void);
-    extern void MatchPlayerRecordCache_Close(void);
-    extern void *TeamGrowth_Get(void);
-    extern void TeamGrowth_Free(void);
-    extern void Season_ClearTeamsPlayed(void);
-    extern void ModeMatch_Get(void);
     extern void ModeMatch_Reset(void);
-    extern void Draft_Kill(void);
-    extern void DraftScoutingText_Close(void);
-    extern void RosterPlan_DestroyShared(void);
-    extern void SeasonSetup_Close(void);
-    extern void SeasonTradeState_Close(void);
-    extern void WinterFreeAgents_Free(void);
     extern void DreamDraftMenu_FreeDraft(void);
-    extern void Season_FreeManagers(void);
-    extern void GameModeParts_Destroy(void);
     FieldViews_Close(arg0);
     SeasonSceneQueue_CloseContext();
     SeasonMatchBonusManager_Close();
@@ -505,7 +512,6 @@ void *SeasonModeTask_GetSceneQueue(void) {
     return SeasonSceneQueue_GetContext();
 }
 
-extern void SeasonGameTime_Create(void*);
 extern void *lbl_1_data_15F450[];
 Unk8003E330* SeasonUserGameTime_Create(void* arg0) {
     register Unk8003E330* result = arg0;
@@ -523,9 +529,9 @@ s32 SeasonUserGameTime_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15F3F0[16] = {
     0, 0, (void *)OfficeGameWeather_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

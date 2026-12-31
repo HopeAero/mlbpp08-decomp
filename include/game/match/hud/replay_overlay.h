@@ -13,6 +13,7 @@ void *HomeRunPanel_New(void *);
 void HomeRunMode_Restart(void);
 u8 *HomeRunMode_GetRankingEntry(s32);
 u8 *HomeRunMode_GetRanking(void);
+void HomeRunPanel_Refresh(void *);
 
 #ifdef __cplusplus
 }

@@ -14,6 +14,11 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
     s16 x;
@@ -29,7 +34,7 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 /* The switch table and five sequence labels share the data pool with the
  * callbacks. The switch in LifeMenu_Choose will supply the table once recovered. */
 
-void* SeasonScreen_Init(void);
+void SeasonScreen_Init(void *);
 
 #pragma optimize_for_size on
 
@@ -82,7 +87,7 @@ typedef struct S436C08 S436C08;
 void LifeRumorsMenu_Build(S436C08 *);
 
 
-void Pane_SetPos();
+void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 
@@ -270,15 +275,15 @@ s32 barSpot436C08[2] = { 0x40000128, 0x4000012C };
 s32 rowWidth436C08 = 48;
 s32 rowLimit436C08 = 9;
 #pragma ppc_iro_level 1
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 const s32 gLifeRumorsFiles[4] = { 4183, 4178, 3994, 0 };
 const s32 gLifeRumorsTabTexts[5][4] = {
     { 0x400024cc, 0x40001768, 0x400010e8, 0x40001284 },
@@ -293,22 +298,16 @@ void LifeRumorsMenu_Build(S436C08 *self) {
     extern int SeasonLayout_GetMarkerHeightByPair();
     extern int TabPanel_New();
     u16 cnt;
-    extern int SeasonHelpArrows_SetButtonPositions();
-    extern int PageArrows_MoveIconsToLayout();
     extern int LifeRumor_GetKind();
     extern int TabPanel_SetTabTexts();
-    extern int TabPanel_GetPage();
-    extern int Window_New();
-    extern int Window_AddPanelByPair();
+    extern void *TabPanel_GetPage(void *, s32);
+    extern void Window_AddPanelByPair(void *, s32, void *, s32, void *);
     extern int PageScrollList_New();
-    extern int ScrollListBase_GetLayerNode();
-    extern int ScrollListBase_SetExtraRows();
+    extern void ScrollListBase_SetExtraRows(void *, s32);
     extern int LifeRumor_GetText();
     extern int Label_Add();
-    extern int Window_SetImmediateDraw();
+    extern void Window_SetImmediateDraw(void *, s32);
     extern int Window_AddPictureAtXY();
-    extern int Window_FlushBatch();
-    extern int Math_ClearRect();
     extern int PageScrollList_InitByIds();
     extern int ScrollListBase_AddScrollBarByIds();
     extern int PageScrollList_SetClipRect();

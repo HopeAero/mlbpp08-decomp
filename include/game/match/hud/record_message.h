@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *RecordMessage_New(void *);
+void RecordMessage_Write(void *);
 
 #ifdef __cplusplus
 }

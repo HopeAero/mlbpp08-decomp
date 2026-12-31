@@ -10,6 +10,10 @@
 #include "game/life/life_player.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/batter_grade_row.h"
 
 void LifeFacePicker_BuildFaces(void *);
 void LifeFacePicker_BuildPanel(void *);
@@ -18,10 +22,7 @@ void *LifeFacePicker_Create(void *);
 void LifeFacePicker_Build(void *);
 extern s32 lbl_1_data_13B2A8;
 extern s32 lbl_1_data_13B2D8;
-void Layout_LoadPoint(void *, s32, s32);
-void Math_CopyVec4_F118(void *, void *);
 extern void *lbl_1_data_13B2F0[];
-void Math_ClearVec4(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
 class VObj47F254 {
@@ -45,15 +46,12 @@ extern s32 Life_GetBabyDueDay(void *);
 extern s32 Life_GetSpouse(void);
 extern s32 LifePerson_GetAge(s32);
 extern s32 Life_IsDebutPlanned(void);
-extern u8 *LifeContactBook_GetAt(void *, s32);
-extern s32 Season_GetCalendar(void);
-extern s32 Season_GetMonth(s32);
-extern s32 Season_CalcDayOfYear(s32, s32, s32);
-extern s32 Season_GetRegularSeasonEnd(s32);
-extern s32 Season_CalcEventDate(s32, s32, s32);
-extern u32 LifeGirl_GetBabyChance(s32);
-extern u32 Life_GetGarlicDays(void);
-extern void Life_SetBabyDueDay();
+extern void *LifeContactBook_GetAt(void *, s32);
+extern s32 Season_GetMonth(void *);
+extern s32 Season_CalcEventDate(void *, s32, s32);
+extern u8 LifeGirl_GetBabyChance(s32);
+extern u8 Life_GetGarlicDays(void);
+extern void Life_SetBabyDueDay(u32);
 extern const u8 days47E98C[];
 static inline s32 Check47E98C(s32 month, s32 v) {
     if (!(4 <= month && month <= 10)) return 0;
@@ -148,7 +146,6 @@ s32 Life_TryBaby(void) {
 #pragma use_lmw_stmw reset
 
 extern s32 lbl_1_data_13B2E8[2];
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 void __destroy_arr(void *, void *, s32, s32);
 u8 *Life_GetFamilyMember(s32);
@@ -160,12 +157,9 @@ int Life_IsBabyExpected(void *arg0) {
 typedef struct { u32 year : 8; u32 mon : 4; u32 day : 5; u32 rest : 15; } D47ECB8;
 typedef struct { s32 state; u8 pad[0x14]; D47ECB8 date; s8 x1c; u8 x1d; } S47ECB8;
 void *Life_AddBaby(void) {
-    s32 Life_GetSpouse();
+    s32 Life_GetSpouse(void);
     u8 Life_GetSpouseLook(s32 arg0);
-    s32 Season_GetDayOfMonth();
-    s32 Season_GetMonth();
-    s32 Season_GetCalendar();
-    s32 Season_GetYear();
+    s32 Season_GetMonth(void *);
     s32 a = 0;
     s32 b = 0;
     s32 i;
@@ -338,9 +332,9 @@ void LifeFacePicker_BuildPanel(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const u8 days47E98C[16] = { 0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 0, 0, 0 };
 s32 lbl_1_data_13B2E8[2] = { 0x40000058, 0x4000005c };
 void *lbl_1_data_13B2F0[16] = {

@@ -8,9 +8,33 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/finance_display.h"
 #include "game/season/menu/season_lineup_menus.h"
-#include "game/season/season_match_bonus.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/glyph_text.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 FinanceReportPage_GetSectionNode(s32 *, s32);
+void *FinanceReportPage_New(void *);
+void *FinanceReportTitle_New(void *, s32);
+s32 Finance_CalcMonthExpenses(void *);
+s32 Finance_CalcMonthIncome(void *);
+s32 Finance_CalcYearExpenses(void *);
+s32 Finance_CalcYearIncome(void *);
+s32 Finance_GetBalanceTier(void *);
+void PostMatchIncome_CalcMatchRewards(void *, s32, s32, s32);
+s32 PostMatchIncome_GetBonusEntry(void *, s32);
+void *PostMatchIncome_GetBreakdown(void);
+s32 PostMatchIncome_GetCategoryEntry(void *, s32);
+void SeasonMatchBonusManager_ClearLevelBonuses(void);
+void *SeasonMatchBonusManager_Get(void);
+void SeasonMatchBonusManager_ResetDailyResults(void);
+void SeasonMatchBonusManager_ResetLevelBonuses(void);
+void *SeasonMatchBonus_Init(void *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { s32 a, b, c; } V69A5F8Tab;
 #ifdef __cplusplus
 #else
@@ -34,12 +58,9 @@ extern void* gSeasonMatchBonusManager[];
 extern void* gPostMatchIncomeBreakdown[];
 extern void *lbl_1_data_15F730[];
 extern void SeasonMatchBonusManager_FormatLevelBonusText(void *, s32, s32, s32);
-extern void GlyphText_Create(void *);
 extern void GlyphText_AppendNumber(void *, s32, s32);
 extern void *Text_GetSeasonText(s32, s32);
-extern void GlyphText_AppendString(void *, void *);
 extern void *fn_1_55BD60(void *);
-extern void GlyphText_Destroy(void *, s32);
 extern void *memcpy(void *, const void *, u32);
 extern void *SeasonHelpArrows_Create(void *);
 extern void PostMatchIncome_ResetBreakdown(void *);
@@ -149,7 +170,7 @@ typedef struct A69A080 { u8 p[0x10]; s32 a, b, c; } A69A080;
 typedef struct B69A080 { u8 f; s32 v; } B69A080;
 typedef struct S69A080 { u8 p[0x1e0]; B69A080 b[36]; } S69A080;
 int Finance_GetLevelBonusState();
-int Finance_AddIncome();
+void Finance_AddIncome(s32, s32);
 /* Adds the income in the Season breakdown to the team's funds. */
 void * Finance_PostIncomeBreakdown(void * arg0) {
 
@@ -411,7 +432,7 @@ void SeasonMatchBonusManager_ClearLevelBonuses(void) {
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 /* Calculates the game’s earnings and posts them to the team finances. */
-void PostMatchIncome_RecordGameEarnings(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void PostMatchIncome_RecordGameEarnings(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     void *a = PostMatchIncome_GetOrCreateBreakdown();
     void *b;
     if (a != 0) {
@@ -457,7 +478,7 @@ public:
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-extern void SeasonHelpArrows_Destroy(void *, s32);
+extern void *SeasonHelpArrows_Destroy(void *, s32);
 void *FinanceReportTitle_Create(void **arg0, s32 arg1) {
     SeasonHelpArrows_Create(arg0);
     arg0[0] = ((u8 *)lbl_1_data_15F828);
@@ -676,14 +697,14 @@ void *PostMatchIncome_SummarizeMatchEvents(void *self_, const Team_69B1EC *ours,
 #pragma dont_inline reset
 
 extern void SeasonHelpArrows_PlayTabSound(void);
-extern void SeasonHelpArrows_SyncIconVisibility(void);
+extern void *SeasonHelpArrows_SyncIconVisibility(void *);
 extern void PageArrows_MoveLeft(void);
 extern void PageArrows_MoveRight(void);
-extern void PageArrows_SetIndex(void);
-extern void SeasonHelpArrows_InitCount(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void PageArrows_SetIndex(void *, s32);
+extern void SeasonHelpArrows_InitCount(void *, s32);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 __declspec(section ".rodata") s32 lbl_1_rodata_421E8[4] = { 0x40000128, 0x4000012c, 0x40000130, 0 };
 __declspec(section ".rodata") s32 gBalanceTierThresholds[4] = { 0, 0, 0x30d40, 0 };
 

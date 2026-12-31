@@ -11,6 +11,9 @@
 #include "game/ui/grid_scroll_list.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -24,10 +27,9 @@ static inline void cp573174(void *dst, void *src) {
 
 extern void *lbl_1_data_14A720[];
 void *StatsListAttachment_InitAttachment(void *);
-void ColumnWidthList_Destroy(void *, int);
+void *ColumnWidthList_Destroy(void *, s32);
 void *StatsListAttachment_Create(void *);
 void *StatsListDisplay_Create(void *);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 class Unk4071D8 {
 public:
@@ -347,8 +349,6 @@ struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
-extern "C" void SeasonLayout_GetIntegerBounds(void *, void *, s32, s32);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
@@ -362,13 +362,9 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void SeasonLayout_GetIntegerBounds();
 s32 Rect_GetHeight(void *);
 s32 Rect_GetWidth(void *);
 
-void Math_ClearVec4(void *);
-s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
-s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline on
@@ -507,12 +503,10 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V572120;
 typedef struct { s32 x0, x4, x8, xC; u8 x10[0x240]; s32 x250, x254, x258, x25C; V572120 x260; s32 x270, x274; V572120 x280; } __attribute__((aligned(16))) E572120;
 extern "C" {
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
-s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
-s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void *StatsListDisplay_CreatePositionedList(void *);  
 s32 StatsListDisplay_Destroy(s32 arg0, int arg1);
-s32 Rect_GetHeight(void *); s32 Rect_GetWidth(void *); void Math_CopyVec4_F118(void *, void *); void StatsRowList_SetDisplay(void *, void *);
-void StatsRowList_BuildColumns(void *, void *); void *StatsRowList_GetHeaderStrip(void *, s32); void *Window_New(void *); 
+s32 Rect_GetHeight(void *); s32 Rect_GetWidth(void *);  
+ void *StatsRowList_GetHeaderStrip(void *, s32); void *Window_New(void *); 
 void Window_SetImmediateDraw(void *, s32); void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32); void Window_FlushBatch(void *);
 void Window_AddText(void *, s32, s32, s32, s32); void *StatsRowList_GetRowWidget(void *, s32, s32); 
 void *SeasonRosterNameRow_New(void *, s32); void Pane_SetPos(void *, void *); void *FormIcon_New(void *, void *);
@@ -717,7 +711,6 @@ struct It5729AC { s32 a, b; };
 struct E5729AC { u8 type; u8 pad; u16 h2; s32 x4; s32 x8; };
 struct S5729AC { u8 pad0[0xF58]; s32 f58; E5729AC *f5c[46]; void *x1014[11][2]; V5729AC *x106c[11]; void *x1098[11]; s32 x10c4[99]; void *x1250[132]; };
 extern "C" s32 Node_IsVisible(void *);
-extern "C" void StatsRowList_DrawVisibleRows(void *);
 extern "C" void *ScrollList_BuildVisibleRange(void *);
 extern "C" void ScrollRangeList_Begin(void *, void *);
 extern "C" void ScrollRangeList_End(void *, void *);
@@ -850,24 +843,23 @@ extern "C" void *StatsListAttachment_DestroyLinkHead(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void TabbedScrollList_GetEvent(void);
-extern void TabbedScrollList_IsBusy(void);
-extern void TabbedScrollList_SetEnabled(void);
-extern void fn_1_5449E4(void);
+extern void ScrollListBase_ClearCustomSteps(void *);
+extern void ScrollListBase_Init(u8 *, void *, s32);
+extern void ScrollListBase_InitClip(u8 *, s32);
+extern u8 ScrollListBase_IsActive(void *);
+extern void ScrollListBase_SetPosition(void *, void *);
+extern void ScrollListBase_SetVisible(void *, void *);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
+extern s32 TabbedScrollList_GetEvent(void *);
+extern s32 TabbedScrollList_IsBusy(void *);
+extern void TabbedScrollList_SetEnabled(void *, s32);
+extern void fn_1_5449E4(void *);
 extern void StatsRowList_Release(void);
-extern void StatsRowList_Update(void);
 const u8 lbl_1_rodata_3A4B8[16] = { 0, 0, 0, 0, 63, 128, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0 };
 void *lbl_1_data_14A6A0[32] = {
     0, 0, (void *)TeamPlayerStatsList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)StatsRowList_Update, (void *)StatsRowList_Release,

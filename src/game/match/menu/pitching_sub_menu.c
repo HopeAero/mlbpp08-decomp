@@ -19,6 +19,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/match/announcer.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 class VObj255F8Cv {
@@ -29,15 +33,10 @@ public:
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *);
 };
 #pragma cplusplus reset
-s32 LineupPick_IsActive(void *);
-s32 LineupPick_GetColumn(void *);
-void FielderMenu_RefreshCards(void *);
 void *LineupColumn_GetPlate(void *, s32);
-s32 LineupPick_GetIndex(void *);
 s32 PitchingSubMenu_CountScrolledRelievers(void *);
 extern void *lbl_1_data_64D48[];
 u8 *Match_GetChangeState(void);
-void DefenseSubMenu_SetResetEnabled(void *, int);
 
 #pragma cplusplus on
 class VObj251F60 {
@@ -125,8 +124,6 @@ static inline void fn_1_254354_set(void *arg0, s32 arg1) {
 #pragma cplusplus on
 
 extern "C" {
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
 }
 #pragma cplusplus on
@@ -149,9 +146,7 @@ void ListCursor_SetIndex(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma dont_inline on
-extern "C" void Math_ClearVec4(void *p);
 #pragma dont_inline reset
 
 #pragma cplusplus reset
@@ -164,7 +159,6 @@ void *Match_GetRowPlayer(void *, u8);
 
 #pragma dont_inline reset
 
-void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 
@@ -264,7 +258,6 @@ void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void ScrollBar_SetPos(void *, f32, f32);
 void Pane_SetRect(void *, void *);
 void *LineupColumn_New(void *, void *, s32, u8);
-void *LineupColumn_GetSecondPicture(void *);
 void PlayerPlate_SetName(void *, void *);
 void PlayerPlate_SetBack(void *, s32);
 void PlayerPlate_SetForm(void *, s32);
@@ -507,8 +500,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V25580C;
 typedef struct { void *p0, *p1, *p2; u8 c, d; u8 pad[0xf0 - 14]; } S25580C;
 extern "C" {
 
-s32 MatchSub_GetRelieverGroupBRow(u8);
-s32 MatchSub_GetRelieverGroupARow(u8);
 void PitchingSubMenu_PlaceGroupHeaders(u8 *arg0);
 void PitchingSubMenu_ApplyGaugeMode(void *arg0, s32 arg1);
 void ScrollBar_SetPosition(s32, s32, s32);
@@ -521,16 +512,16 @@ void PitchingSubMenu_FillRelieverRow(u8 *arg0, VObj255F8Cv *arg1, u8 arg2, f32 f
 struct X25580C { u8 pad[0x3c70]; S25580C e[2]; };
 #define EL(i) (&((X25580C *)self)->e[i])
 #define H ((O25580C *)(self + 0x2e40))
-extern "C" u8 Lineup_CountStarters(void *arg0);
+extern "C" u8 Lineup_CountStarters(u8 *);
 extern "C" u8 Match_GetRowPosition(void *, u8);
 extern "C" s32 Match_GetRowForm(void *, void *);
-extern "C" void PositionBadge_SetPosition(void *arg0, s32 arg1);
+extern "C" void PositionBadge_SetPosition(void *, u8);
 extern "C" void *LineupColumn_GetPositionBadge(void *, s32);
 extern "C" void *LineupColumn_GetFormIcon(void *, s32);
 extern "C" void *LineupColumn_GetWarmUpGauge(void *, s32);
 extern "C" void WarmUpGauge_SetValue(s32, s32);
-extern "C" u8 Match_CountTeamRelievers(void *arg0);
-extern "C" u8 Match_GetRelieverRow(void *arg0, u8 arg1);
+extern "C" u8 Match_CountTeamRelievers(u8 *);
+extern "C" u8 Match_GetRelieverRow(u8 *, u8);
 extern "C" u8 Match_GetRowMark(void *arg0, u16 arg1);
 extern "C" u8 Player_GetThrowingHand(void *arg0);
 struct Player25580C { u8 pad0[0xC]; void *face; u16 *form; };
@@ -683,8 +674,7 @@ extern "C" void PitchingSubMenu_FillLists(u8 *self_) {
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset
 
-extern "C" void Pane_SetPos(void *, f32 *);
-extern "C" void Math_CopyPoint(f32 *, void *);
+extern "C" void Pane_SetPos(void *, void *);
 extern "C" s16 PlayerPlate_GetHeight(void);
 #pragma cplusplus on
 /* Shows or hides the two reliever group headers and positions the second header below the first group. */
@@ -935,8 +925,6 @@ extern "C" void PitchingSubMenu_MoveDown(VObj251F60 *arg0) {
 void PitchingSubMenu_ApplyGaugeMode(void *, s32);
 void *LineupColumn_GetFormIcon(void *, s32);
 void *LineupColumn_GetWarmUpGauge(void *, s32);
-s32 MatchSub_GetRelieverGroupARow(u8);
-s32 MatchSub_GetRelieverGroupBRow(u8);
 void fn_1_256988(void) {
 }
 
@@ -944,7 +932,6 @@ void fn_1_25698C(void) {
 }
 
 #pragma cplusplus on
-extern "C" void DefenseSubMenu_SetResetEnabled(void *, int);
 extern "C" u8 Match_FindTeamPitcherRow(void *);
 #pragma opt_common_subs off
 /* Picks a reliever or warm-up pitcher, or completes the pitching change onto the chosen lineup slot. */
@@ -1022,11 +1009,9 @@ extern "C" void PitchingSubMenu_ToggleGaugeMode(void *arg0) {
 
 void *Match_GetFieldingTeam(void *);
 s32 MatchSub_IsPitcherLocked(void);
-s32 MatchSub_HasPitchingChange(void);
 s32 Match_IsDhUsed(void);
 u8 Match_GetRowPosition(void *, u8);
 s32 PitchingSubMenu_GetRelieverRow(void *, s32);
-void MatchSub_ApplyPitchingChange(u8, u8);
 u8 Match_GetRowPlayerIndex(void *, u8);
 s32 PitchingSubMenu_CanSub(void *arg0, u8 arg1, u8 arg2);
 void PitchingSubMenu_BuildRowMap(void *arg0, u8 *buf);
@@ -1065,8 +1050,6 @@ s32 PitchingSubMenu_CanSub(void *arg0, u8 arg1, u8 arg2) {
 }
 
 extern const f32 lbl_1_rodata_205E0[2];
-void MatchSub_UndoPitchingChange(void *);
-void DefenseSubMenu_SetResetEnabled(void *, int);
 #pragma cplusplus on
 /* Undoes pending pitching and bullpen changes and resets the reliever list scroll position. */
 extern "C" void PitchingSubMenu_ResetChanges(VObj251F60 *arg0) {
@@ -1351,34 +1334,26 @@ extern "C" void PitchingSubMenu_ApplyGaugeMode(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void DefenseSubMenu_GoBack(void);
-extern void DefenseSubMenu_UpdateTopButtons(void);
 extern void FielderMenu_CanSwapPlayers(void);
 extern void FielderMenu_CanSwapPositions(void);
-extern void FielderMenu_ClampBenchRow(void);
-extern void FielderMenu_EndScroll(void);
-extern void FielderMenu_UpdateList(void);
-extern void LineupMenu_BuildParts(void);
+extern void FielderMenu_ClampBenchRow(void *);
+extern void FielderMenu_EndScroll(void *);
+extern void FielderMenu_UpdateList(void *);
+extern void LineupMenu_BuildParts(void *);
 extern void LineupMenu_GetSide(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void PitchingSubMenu_AfterEnter(void);
-extern void PitchingSubMenu_Build(void);
-extern void PitchingSubMenu_EnterFromBottom(void);
-extern void PitchingSubMenu_EnterFromTop(void);
-extern void PitchingSubMenu_OnLeave(void);
-extern void PitchingSubMenu_SelectOption(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

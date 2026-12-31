@@ -30,6 +30,7 @@ void ProfileCardList_ShowAll(s32, s32);
 s32 ProfileCardList_GetPrevLink(s32 *);
 s32 ProfileCardList_GetNextLink(void *);
 void *ProfileCardList_GetLinkValue(void *);
+void ProfileMainMenu_Build(void *);
 
 #ifdef __cplusplus
 }

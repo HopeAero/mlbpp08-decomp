@@ -24,6 +24,8 @@
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/life/life_zone_chart.h"
+#include "game/roster/player_pack.h"
 /* The background. */
 u32 titleText_133F90 = 0x400002AC;
 /* The three tabs. */
@@ -67,11 +69,11 @@ static u32 fielderChart = 0x40000104;
 static u32 pitcherChart = 0x40000114;
 
 #pragma cplusplus on
-extern "C" void fn_1_14348(void *);
+extern "C" void fn_1_14348(void);
 extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
 void SeasonScreen_Build(void *);
-void SeasonScreen_Init(void);
+void SeasonScreen_Init(void *);
 void *Screen_GetLayer(void *, s32);
 
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -398,13 +400,9 @@ extern "C" {
     void Panel_SetPalette(void *, s32);
     void *Picture_AddFromFile(void *, s32, s32, s32);
     void NumberText_SetAlign(void *, s32);
-    u8 PackedPlayer_GetRecordTeam(void *);
     u16 PackedPlayer_GetUniformNumber(void *);
     s32 Rect_GetWidth(void *);
     s32 Rect_GetHeight(void *);
-    void *LifeZoneChart_New(void *, void *, s32);
-    void LifeZoneChart_SetPlayer(void *, void *);
-    void LifeZoneChart_SetPos(void *, void *);
     void LifePitchChart_SetPlayer(void *, void *);
     void LifePitchChart_SetPos(void *, void *);
     void Window_AddPicture(void *, s32, s32, s32, s32);
@@ -412,9 +410,8 @@ extern "C" {
     void Window_SetImmediateDraw(void *, s32);
     void *SeasonRosterNameRow_New(void *, s32);
     void PaletteWindow_SetPalette(void *, s32, s32);
-    void *PageScrollList_New(void *, void *, s32);
+    void *PageScrollList_New(void *, void *, void *);
     void PageScrollList_InitByIds(void *, s32, s32, s32, void *);
-    void PageScrollList_SetWrapFade(void *, s32);
     void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
     void GradeIcon_ShowPackedValue(void *, void *, s32);
     u8 PackedPlayer_GetTrajectory(void *);
@@ -428,25 +425,24 @@ extern "C" {
     u8 PackedPlayer_GetContact(void *);
     u8 Pitch_KmhToMph(u8);
     void NumberText_SetValue(void *, s32, s32, s32);
-    void NumberText_SetUniformNumber(void *, u16, s32);
 }
 #define Pos41166C(obj, id, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, id, name); Pane_SetPos(obj, &v); }
 #define PosB41166C(obj, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, 0xF8E, name); LifePitchChart_SetPos(obj, &v); }
 #define PosP41166C(obj, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, 0xF8E, name); LifeZoneChart_SetPos(obj, &v); }
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

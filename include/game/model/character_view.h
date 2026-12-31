@@ -14,6 +14,7 @@ void CharacterView_FitFrame(void *);
 void *Look_GetFaceEntry(s32);
 s32 Look_GetEyeColorFile(void);
 s32 Look_GetEyeColorPicture(s32);
+void CharacterView_SetPose(void *, void *, void *);
 
 #ifdef __cplusplus
 }

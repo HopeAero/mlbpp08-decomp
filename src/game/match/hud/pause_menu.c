@@ -22,6 +22,11 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/sound/commentary_task.h"
+#include "game/success/success_congrats.h"
 
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void* PauseMenu_Create(void*, int);
@@ -35,7 +40,6 @@ extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *, s32, void *);
 #pragma cplusplus reset
 extern void CursorFrame_SetKind(void *, s32);
 
-extern void Scene_RequestChange(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 struct UnkC7CB0Cls {
@@ -89,7 +93,6 @@ extern s32 fn_1_8B374(void *);
 #pragma dont_inline reset
 
 extern void* gReplay[];
-void fn_800224D4(void *, s32);
 void PauseMenu_Finish(void *arg0);
 
 #pragma cplusplus on
@@ -177,14 +180,7 @@ void PauseMenu_BuildSeason(u8 *); void PauseMenu_BuildWatchedLeague(u8 *); void 
 extern u8 *gGameState;
 /* Prepares the menu of the pause with the list of options of the mode. */
 void* PauseMenu_Create(void* self_, int arg1_) {
-    s32 MatchSub_SaveBackup();
-    s32 fn_1_1CBA58();
-    s32 fn_1_1CBA60();
-    s32 SuccessMatch_IsSpecialKind();
-    s32 CommentaryTask_NoteMenBeforeChange();
-    s32 CommentaryTask_Get();
     s32 Match_SetPausePad();
-    s32 Match_SetMenuSide();
     s32 fn_1_7B498();
     extern void *lbl_1_data_13EE0[];
     u8 * self = (u8 *)self_;
@@ -286,7 +282,7 @@ void* PauseMenu_Create(void* self_, int arg1_) {
     return self;
 }
 
-extern void StepState_Destroy(void *, s32);
+extern s32 *StepState_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -427,21 +423,20 @@ extern "C" void PauseMenu_WaitHidden(u8 *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Window_StartOpening(void *arg0);
 extern "C" u8 PauseMenu_IsFieldingSide(void *);
 extern "C" s32 gPauseMenuOptions[][2][12];
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsFinishPressed(...);
+extern "C" void Input_IsFinishPressed(void *);
 extern "C" s32 PadManager_GetRemote(...);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 ListCursor_MoveDown(...);
-extern "C" s32 Input_IsDownPressed(...);
-extern "C" s32 ListCursor_MoveUp(...);
-extern "C" s32 Input_IsUpPressed(...);
+extern "C" s32 ListCursor_MoveDown(void *);
+extern "C" void Input_IsDownPressed(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" void Input_IsUpPressed(void *);
 #pragma fp_contract off
 struct V1C6B40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct V2C6B40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual s32 vf18(s32); };
@@ -717,7 +712,6 @@ extern "C" void PauseMenu_WaitQuestionClose(u8 *arg0) {
 
 #pragma dont_inline on
 extern "C" u16 PracticeGuide_GetPageCount(u16);
-extern "C" s32 fn_1_79B98(s32);
 extern "C" s32 PracticeGuide_GetPicture(u16, u16, s32);
 /* Waits until the window with the explanation of the practice is open and writes its first page. */
 extern "C" void PauseMenu_WaitGuideOpen(void *self) {

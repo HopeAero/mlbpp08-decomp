@@ -14,13 +14,16 @@
 #include "game/season/menu/season_awards_menu.h"
 #include "game/season/player_search.h"
 #include "game/season/team_news.h"
+#include "game/league/league_options_menu.h"
+#include "game/season/season_dates.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/sound/commentary.h"
 void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src);
 int PlayerPool_GetCount(u8 *arg0);
 void *IdList_Get_5A56B0(void *arg0, int arg1);
 void PlayerRanking_SetTieBreakByPosition(void *, int);
 void PlayerSearch_SetCandidates(void *, void *, int, int);
 s32 SearchSession_ApplyCriteria(void *);
-void *AwardEntry_CopyPlayerEntry(u8 *dst, u8 *src);
 #pragma cplusplus on
 struct fn_1_5A3604_cls {
     virtual void vf08();
@@ -38,8 +41,7 @@ void *SearchSession_Create(void *);
 extern void* gEarnedPoints[];
 extern u8 *gMatch;
 extern void *Season_GetCalendar(void);
-extern u8 Season_GetMonth(void *);
-extern u8 Season_GetDayOfMonth(void *);
+extern s32 Season_GetMonth(void *);
 extern int Match_IsSeasonMode(void);
 extern int Match_IsLeagueMode(void);
 extern int Match_IsLifeMode(void);
@@ -1314,8 +1316,8 @@ void *SearchSession_Create(void *);
 void* SearchSession_Get(void) { return gSearchSession[0]; }
 
 extern void *lbl_1_data_14DD78[];
-void PlayerRanking_Create(void *);
-void PlayerRanking_Destroy(void *, s32);
+void *PlayerRanking_Create(void *);
+void *PlayerRanking_Destroy(void *, s32);
 void *memset(void *, int, unsigned long);
 void *SearchSession_Create(void *arg0) {
     u8 *self = arg0;
@@ -1397,13 +1399,13 @@ void SearchSession_GetNames(u8 *arg0, void *arg1, void *arg2, void *arg3) {
     memcpy(arg3, arg0 + 0x6F0, 0x14);
 }
 
-void SearchSession_SetChosenPlayer(u8 *arg0, s16 arg1) {
+void SearchSession_SetChosenPlayer(u8 *arg0, u16 arg1) {
     *(s16 *)(arg0 + 0xAF0) = arg1;
 }
 #pragma cplusplus on
-extern "C" s32 PlayerSearch_FillFromAllTeams(...);
+extern "C" void PlayerSearch_FillFromAllTeams(void *, s32, u8, u8, u8, u8);
 extern "C" s32 PlayerList_FillFromTeam(...);
-extern "C" s32 PlayerSearch_FillFromDivision(...);
+extern "C" void PlayerSearch_FillFromDivision(void *, s32, s32, s32, u8, u8, u8);
 class V5A34EC { public: virtual void m0(); virtual void m1(); };
 extern "C" void SearchSession_Run(u8 *self) {
     s32 x;
@@ -1471,31 +1473,10 @@ typedef struct { u8 pad[0x704]; s32 n; u16 x708[100]; } S5A3694;
 extern "C" {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-extern void PlayerSearch_SetRookieFilter(void *, int);
-extern void PlayerList_FilterByAge(void *, int, int);
-extern void fn_1_588D0C(void *, int);
-extern void PlayerSearch_SetPositionFilter(void *, int);
-extern void PlayerSearch_SetSalaryRange(void *, int, int);
-extern void PlayerSearch_SetContractYearsRange(void *, int, int);
-extern void PlayerSearch_SetYearsWithTeamRange(void *, int, int);
 extern void PlayerSearch_SetSavedNameFilter(void *, void *);
 extern void PlayerSearch_SetLastNameFilter(void *, void *);
 extern void PlayerSearch_SetFirstNameFilter(void *, void *);
-extern void PlayerSearch_SetTrajectoryRange(void *, int, int);
-extern void PlayerSearch_SetContactRange(void *, int, int);
-extern void PlayerSearch_SetPowerRange(void *, int, int);
-extern void PlayerSearch_SetRunSpeedRange(void *, int, int);
-extern void PlayerSearch_SetArmStrengthRange(void *, int, int);
-extern void PlayerSearch_SetFieldingRange(void *, int, int);
-extern void PlayerSearch_SetErrorResistanceRange(void *, int, int);
-extern void PlayerSearch_SetPitchSpeedRange(void *, int, int);
-extern void PlayerSearch_SetControlRange(void *, int, int);
-extern void PlayerSearch_SetStaminaRange(void *, int, int);
-extern void PlayerSearch_SetPitchFilter(void *, int);
-extern void PlayerSearch_SetSecondPitchFilter(void *, int);
-extern void PlayerSearch_SetThrowingHandFilter(void *, int);
 extern void PlayerSearch_SetAbilityFilter(void *, int);
-extern void PlayerSearch_AddPitcherTypeFilter(void *, int);
 extern int PlayerSearch_GetResultId(void *, int);
 int SearchSession_ToAbilityGrade(void *arg0, int arg1);
 s32 SearchSession_ApplyCriteria(void *p_) {
@@ -1614,7 +1595,7 @@ void EarnedPoints_Clear(void) {
 void* EarnedPoints_Get(void);
 void* EarnedPoints_Get(void) { return gEarnedPoints[0]; }
 
-void EarnedPoints_Add(u32 arg0) {
+void EarnedPoints_Add(s32 arg0) {
     u32 sum = (u32)gEarnedPoints[0] + arg0;
     gEarnedPoints[0] = (void *)(sum > 0xF41DC ? 0xF41DC : sum);
 }
@@ -1642,9 +1623,7 @@ void PlayerRanking_FillFromLeagueModeTeams(void *);
 void PlayerRanking_FillFromLeague(void *, s32);
 void SeasonFeats_FindBatterLeaders(s32, void *, u8 *);
 u8 *StreakLeaders_GetEntry(u8 *arg0, s32 arg1);
-void SeasonFeats_SetBatterLeader(s32, s32, s32, u8 *);
 void SeasonFeats_FindPitcherLeaders(s32, void *, u8 *);
-void SeasonFeats_SetPitcherLeader(s32, s32, s32, u8 *);
 #pragma dont_inline on
 void SeasonFeats_UpdateLeagueLeaders(s32 arg0) {
     if ((u32)arg0 <= 1 || arg0 == 2) {
@@ -1713,12 +1692,10 @@ struct Entry5A4608 {
 };
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" void PlayerRanking_SortByStat(void *, s32, s32, s32);
-extern "C" u32 PlayerRanking_GetRankedCount(void *);
-extern "C" u32 PlayerRanking_GetScore(void *, u32);
+extern "C" s32 PlayerRanking_GetRankedCount(void *);
+extern "C" s32 PlayerRanking_GetScore(void *, s32);
 extern "C" VObj5A4608 *Season_GetMode(void);
-extern "C" void League_FindPlayerTeam(u16, u32 *, u32 *);
 extern "C" void SeasonPlayerRecord_LoadIdentity(void *, u16);
-extern "C" u32 Player_GetSeasonHittingStreak(u16);
 extern "C" u32 Player_GetSeasonHitlessRun(u16);
 extern "C" unsigned int Player_GetSeasonLongestHittingStreak(void);
 extern "C" unsigned int Player_GetSeasonOnBaseStreak(void);
@@ -1959,7 +1936,6 @@ u32 SeasonPitching_GetLongestSaveStreak(void *arg0) {
 extern u8 MatchTeam_GetSeasonTeam(u8 *);
 extern void *fn_1_7132E8(void);
 extern void PlayerPool_SetLeague(void *, void *);
-extern void PlayerPool_SetAll(void *);
 extern void SeasonFeats_CheckTeam(char *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void PlayerPool_Clear(u8 *arg0);
 typedef struct { u8 b[0xB8]; } Lbl1EC50;
@@ -2039,10 +2015,10 @@ extern void SeasonFeats_SetBattingFeat(void *, s32, s32, void *);
 extern void SeasonFeats_SetBattingFeatCount(void *, s32, s32);
 extern void SeasonFeats_AddBattingFeatCount(void *, s32);
 extern void SeasonFeats_ClearBattingFeatRow(void *, s32);
-extern void Screen_AttachNodeAt(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void *Screen_AttachNodeAt(void *, void *, s32);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_14DCC8[16] = {
     0, 0, (void *)SearchResultRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

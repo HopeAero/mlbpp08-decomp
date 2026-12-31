@@ -23,6 +23,7 @@ void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
 void SeasonHelpArrows_InitCount(void *, s32);
 void *SeasonHelpArrows_SyncIconVisibility(void *);
 void SeasonHelpArrows_PlayTabSound(void);
+void LeaderSnapshot_Close(void *);
 
 #ifdef __cplusplus
 }

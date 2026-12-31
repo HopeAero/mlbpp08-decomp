@@ -16,6 +16,8 @@
 #include "game/roster/pitch_list.h"
 #include "game/roster/player_code.h"
 #include "game/season/ui/travel_map.h"
+#include "engine/gfx/camera.h"
+#include "game/menu/name_keyboard.h"
 #pragma cplusplus on
 struct VDelObj75CB {
     virtual void vf08(s32 arg);
@@ -123,8 +125,7 @@ void *LogoScene_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *LogoScene_Destroy(void *arg0, s32 arg1) {
-    extern void StepState_Destroy(void *, s32);
-    extern void ScreenBase_Destroy(void *, s32);
+    extern s32 *StepState_Destroy(void *, s32);
     if (arg0 != 0) {
         VDelObj75CB *a = *(VDelObj75CB **)((u8 *)arg0 + 0x50);
         *(void **)arg0 = ((u8 *)lbl_1_data_1679E0);
@@ -163,20 +164,16 @@ void LogoScene_LoadFiles(void *arg0) {
 
 void LogoScene_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
-extern void Camera_SetClearsColor(void *, s32);
 extern void Color_SetFromInts(f32 *, s32, s32, s32, s32);
-extern void Camera_SetClearColor(void *, f32 *);
 void LogoScene_BuildPicture(u8 *arg0);
-extern void Fade_StartTo(f32);
-extern void ModelFiles_Get(void);
+extern void *ModelFiles_Get(void);
 extern void ModelFiles_RequestBasics(void);
-extern void ScreenBase_ForgetChild(void);
-extern void Screen_EndSheet(void);
-extern void Screen_OpenSheet(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_WaitFiles(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_OpenSheet(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_WaitFiles(void *);
 extern void LogoScene_Build(u8 *arg0);
 extern void LogoScene_Update(u8 *arg0);
 extern void LogoScene_GoToMovie(void);
@@ -256,7 +253,6 @@ void LogoScene_Update(u8 *arg0) {
     }
 }
 
-void Scene_RequestNoHistory(void *, long);
 void LogoScene_GoToMovie(void) {
     Scene_RequestNoHistory(Scene_GetManager(), 3);
 }

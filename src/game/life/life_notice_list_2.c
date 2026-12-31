@@ -45,7 +45,6 @@ extern "C" void *LifeNoticeList_New(void *arg0) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_13DE48[];
-extern void ComposedPictureHolder_Init(void *, int);
 void *LifeNoticeEntryList_Create(void *);
 /* Gives the notices of the home screen its starting values. */
 void *LifeNoticeList_Create(void *arg0) {
@@ -405,9 +404,9 @@ extern "C" void *LifeAmountInput_New(void *arg0, void *arg1, void *arg2, void *a
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13DE48[40] = {
     0, 0, (void *)LifeNoticeList_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

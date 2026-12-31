@@ -25,6 +25,15 @@ u8 Ballpark_IsRoofClosed(void *);
 s32 Ballpark_SetRain(void *, s32, s32, s32);
 u8 Ballpark_GetLightSet(void *);
 void Ballpark_SetHomeRunShow(void *, s32);
+void Ballpark_StartSideChange(void *);
+void Ballpark_UpdateScoreboard(void *, s32);
+void Ballpark_SetCrowdLevel(void *, s32);
+void Ballpark_Request(void *, s32, s32);
+void Ballpark_SetAtBatView(void *, s32);
+void Ballpark_SetFieldView(void *, s32);
+void Ballpark_ShowHitSign(void *, void *, s32);
+void Ballpark_ChangeWind(void *, s32);
+void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
 
 #ifdef __cplusplus
 }

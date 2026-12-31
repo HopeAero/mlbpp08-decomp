@@ -10,6 +10,7 @@
 #include "engine/file/file_data.h"
 #include "game/model/model_files.h"
 #include "game/roster/player_card.h"
+#include "engine/scene/node3d.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -68,7 +69,7 @@ extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *FileData_LoadModel(void *, void *);
 extern void *ModelNode_SetModel(void *, void *);
-extern void ModelNode_Destroy(void *, s32);
+extern void *ModelNode_Destroy(void *, s32);
 extern void *lbl_1_data_9B0C[];
 void PitchChart_AttachTo(void *, void *);
 
@@ -199,7 +200,7 @@ void *FieldingPracticePanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 extern void Hud_BuildFieldingPracticePanel(void *);
 /* Prepares the empty panel of fielding practice. */
 void *FieldingPracticePanel_Create(void *arg0, int arg1, int arg2) {
@@ -305,7 +306,6 @@ typedef struct {
 extern "C" {
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
-void Node3D_SetZ(void *, f32);
 void Node3D_SetUniformScale(void *, f32);
 void Node3D_SetChanged(void *, s32);
 void Picture_SetPalettes(void *, void *);

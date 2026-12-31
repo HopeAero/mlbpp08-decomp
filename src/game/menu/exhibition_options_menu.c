@@ -12,8 +12,10 @@
 #include "game/menu/name_keyboard.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
-extern void *Match_GetCustomOptions(s32);
-extern void *Match_GetCpuCustomOptions(void);
+#include "game/menu/versus_menu.h"
+#include "game/practice/practice_pitching_menu.h"
+extern s8 *Match_GetCustomOptions(s32);
+extern s8 *Match_GetCpuCustomOptions(void);
 extern s32 Match_GetControlMode(void);
 extern void MatchOptionsMenu_Init(void *);
 extern void MatchOptions_CopyBlock(void *, void *);
@@ -373,7 +375,6 @@ typedef struct S7580E8 { u8 pad0[0x10]; u8 x10; u8 x11; u8 x12; u8 pad13[0x14C -
 #define G7580E8 ((S7580E8 *)gGameState)
 
 extern void *MatchOptionsMenu_Create(void *);
-extern void *VersusMenu_Create(void *);
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_169008[];
 extern void *ExhibitionOptionsMenu_Create(char *);
@@ -409,7 +410,7 @@ void *ExhibitionOptionsMenu_Create(char *arg0) {
     return arg0;
 }
 
-extern void MatchOptionsMenu_Destroy(void*, int);
+extern void *MatchOptionsMenu_Destroy(void *, s32);
 #pragma scheduling on
 s32 ExhibitionOptionsMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -447,7 +448,6 @@ void ExhibitionOptionsMenu_BuildParts(char* arg0) {
 }
 
 extern int ExhibitionOptionsMenu_HasChanged(u8 *);
-extern void MatchOptionsMenu_SetSaveMode(void *, s32);
 #pragma cplusplus on
 extern "C" void ExhibitionOptionsMenu_CommitAndLeave(void *arg0) {
     ((ObjV7585D0 *)arg0)->vfFC();
@@ -548,28 +548,28 @@ void ExhibitionOptionsMenu_ApplySettings(void *arg0) {
 
 #pragma scheduling reset
 
-extern void MatchOptionsMenu_Build(void);
-extern void MatchOptionsMenu_ChooseLayoutMode(void);
-extern void MatchOptionsMenu_LoadFiles(void);
-extern void MatchOptionsMenu_LoadSettings(void);
-extern void MatchOptionsMenu_Refresh(void);
-extern void MatchOptionsMenu_RefreshSide(void);
-extern void MatchOptionsMenu_Release(void);
+extern void MatchOptionsMenu_Build(void *);
+extern void MatchOptionsMenu_ChooseLayoutMode(u8 *);
+extern void MatchOptionsMenu_LoadFiles(void *);
+extern void MatchOptionsMenu_LoadSettings(u8 *);
+extern void MatchOptionsMenu_Refresh(void *);
+extern void MatchOptionsMenu_RefreshSide(u8 *, s32);
+extern void MatchOptionsMenu_Release(void *);
 extern void MatchOptionsMenu_StartBuild(void);
-extern void MatchOptionsMenu_StartLeave(void);
-extern void MatchOptionsMenu_Update(void);
-extern void MatchOptionsMenu_UpdateInput(void);
-extern void MatchOptionsMenu_UpdateRowLocks(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void MatchOptionsMenu_StartLeave(void *);
+extern void MatchOptionsMenu_Update(void *);
+extern void MatchOptionsMenu_UpdateInput(void *);
+extern void MatchOptionsMenu_UpdateRowLocks(void *, s32);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern u8 lbl_1_rodata_48370[];
 extern u8 lbl_1_rodata_483F8[];
 extern u8 lbl_1_rodata_48490[];

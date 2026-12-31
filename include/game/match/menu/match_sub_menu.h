@@ -55,6 +55,23 @@ s32 DefenseSubMenu_CanLeave(void);
 void DefenseSubMenu_ScrollUp(void *);
 void DefenseSubMenu_ScrollDown(void);
 void *FieldingSubMenu_New(void *);
+void DefenseSubMenu_UpdateTopButtons(void *);
+s32 DefenseSubMenu_SelectOption(void *, s32);
+s32 DefenseSubMenu_GoBack(void *);
+void DefenseSubMenu_SetResetEnabled(void *, s32);
+s32 MatchSub_CheckPitcherEligible(void);
+s32 MatchSub_CheckFieldersEligible(void);
+s32 MatchSub_GetRelieverGroupBRow(u8);
+s32 MatchSub_GetRelieverGroupARow(u8);
+s32 MatchSub_HasPitchingChange(void);
+void MatchSub_ApplyPinchHitter(u8);
+void MatchSub_UndoPinchHitter(void *);
+s32 MatchSub_CanPinchHit(void *);
+void MatchSub_ApplyPinchRunner(s32, u8);
+void MatchSub_UndoPinchRunners(void *);
+void MatchSub_CanRunnerBeReplaced(s32);
+void MatchSub_ApplyPitchingChange(u8, u8);
+void MatchSub_UndoPitchingChange(void *);
 
 #ifdef __cplusplus
 }

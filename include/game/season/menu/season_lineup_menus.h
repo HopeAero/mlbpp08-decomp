@@ -30,6 +30,7 @@ void DraftScoutingText_Close(void);
 void *DraftScoutingText_Get(void);
 u32 fn_1_677B5C(void *);
 s32 DraftScoutingText_BuildPlayerReview(void *, void *, void *, u32);
+void *SeasonFielderRoleMenu_Create(void *);
 
 #ifdef __cplusplus
 }

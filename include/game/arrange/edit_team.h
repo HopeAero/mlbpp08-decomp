@@ -19,6 +19,9 @@ void SearchedPlayers_SetPosition(u32);
 s32 SearchedPlayers_GetCount(void);
 void *SearchedPlayers_GetPlayer(s32);
 void SearchedPlayers_Add(u16);
+void EditTeam_SwapPlayers(void *, s32, s32);
+void EditTeam_MoveToEnd(void *, s32);
+void EditTeam_CopyOrders(void *, void *);
 
 #ifdef __cplusplus
 }

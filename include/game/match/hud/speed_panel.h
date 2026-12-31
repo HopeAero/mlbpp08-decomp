@@ -9,6 +9,8 @@ extern "C" {
 #endif
 
 void *SpeedPanel_New(void *);
+void SpeedPanel_Refresh(void *);
+void SpeedPanel_SetVisible(void *, s32);
 
 #ifdef __cplusplus
 }

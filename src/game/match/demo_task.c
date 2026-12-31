@@ -9,6 +9,8 @@
 #include "game/mii/mii.h"
 #include "game/profile/profile_record.h"
 #include "game/roster/player_code.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/hud/edge_marks.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -37,7 +39,6 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 s32 MatchLoad_Open(s32, void *, s32);
-void Scene_RequestChange(void *, s32);
 #pragma cplusplus on
 class V77499C {
 public:
@@ -585,9 +586,8 @@ struct Unk771C44Cls {
 
 #pragma dont_inline reset
 
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 
-extern void fn_800224D4(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset

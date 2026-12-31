@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *InjuryScene_Create(void *, void *);
+void Math_CopyMatrix_33BAD8(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -10,6 +10,13 @@ extern "C" {
 
 void *ReplayWipe_New(void *, void *);
 f32 Math_CosFloat(f32);
+void Quad_SetX(void *, f32);
+void Quad_SetY(void *, f32);
+void Quad_SetScaleX(void *, f32);
+void Quad_SetScaleY(void *, f32);
+void Quad_SetAngle(void *, f32);
+s32 ReplayWipe_Start(void *);
+s32 ReplayWipe_IsCovering(void *);
 
 #ifdef __cplusplus
 }

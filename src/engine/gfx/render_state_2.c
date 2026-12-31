@@ -1,6 +1,7 @@
 /* Functions from 0x8001926C to 0x8001A730. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/disc_queue.h"
 
 extern void *lbl_8031AB78;
 #pragma cplusplus on
@@ -78,7 +79,6 @@ void *RenderState_Init(void *);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma function_align 4
-extern "C" void RefObject_Release(void);
 extern "C" int fn_80019660(int arg0, int arg1);
 extern "C" void *RenderState_Destroy(void *arg0, s32 arg1);
 extern "C" void RenderState_Begin(void *arg0);

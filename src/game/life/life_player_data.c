@@ -14,6 +14,12 @@
 #include "game/season/search_session_and_feats.h"
 #include "game/season/season_data_base.h"
 #include "game/season/season_dates.h"
+#include "game/life/life_family_menu.h"
+#include "game/life/life_item.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/save/save_port.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -75,10 +81,9 @@ typedef struct Unk496D30 { s32 a, b, c; } Unk496D30;
 typedef struct Tbl496D30 { Unk496D30 e[10]; } Tbl496D30;
 extern void *const lbl_1_rodata_2D9E8[];
 extern void LifePastFile_CopyStep(void *, Unk496D30 *);
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
+extern u16 Life_GetHistoryCount(void);
+extern void *Life_GetHistoryEntry(s32);
 extern void *Season_GetModeData(void);
-extern void SeasonDataBase_RunSetup(void *, s32);
 #include "unk8003E330.h"
 #include "pair.h"
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
@@ -89,7 +94,6 @@ typedef struct { u8 a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, aA, aB, aC, aD, aE, 
 typedef struct { u16 a; u8 b; } S3;
 typedef struct { u16 a; u8 b; u8 c; } S4;
 typedef struct { u32 a; u32 b; u16 c; } S10;
-extern void PackedDate_CopyFrom(void *, void *);
 typedef struct { s32 w[40]; } A0Blk;
 extern void* lbl_1_bss_1DA20[];
 extern void LifePastFile_Start(void *);
@@ -258,7 +262,7 @@ extern u16 Life_GetPlayerId(void);
 #pragma dont_inline reset
 
 extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
+extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -365,7 +369,7 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 extern u32 lbl_1_data_13A84C[];
@@ -709,9 +713,8 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 
-extern void LifeItem_Copy(void *, void *);
 
 #pragma optimize_for_size on
 
@@ -797,12 +800,11 @@ void LifeMode_WaitData(void *arg0) {
 
 extern void LifeData_CloseContacts(void);
 extern void Season_FreeManagers(void);
-extern void Scene_RequestChange(void *, s32);
 void fn_1_4968AC(void) {
 }
 
 /* Tells if MLB Life is still preparing its data. */
-u8 LifeMode_IsBusy(u8* arg0) {
+s32 LifeMode_IsBusy(u8* arg0) {
     return arg0[0x44];
 }
 
@@ -817,7 +819,7 @@ void LifeMode_Leave(void) {
 }
 
 extern void *lbl_1_data_13C6C0[];
-extern void SeasonGameTime_Create(void*);
+extern void **SeasonGameTime_Create(void *);
 /* Gives the part that tells when the player's match is its starting values. */
 void* LifeGameTime_Create(void* arg0) {
     void* result = arg0;
@@ -876,8 +878,6 @@ void* LifePastFile_Get(void);
 void* LifePastFile_Get(void) { return lbl_1_bss_1DA20[0]; }
 
 extern char lbl_1_data_13C720[];
-extern void *LifeCareer_Create(void *);
-extern void LifeCareer_Copy(void *, void *);
 extern void LifePastFile_ClearRoom(void *);
 extern void LifePastFile_EmptyCareers(void *);
 /* Tells if the file with the retired players is open. */
@@ -940,9 +940,7 @@ void LifePastFile_Start(void *arg0) {
 
 void fn_1_496CA8(void) {}
 
-extern int SavePort_IsBusy(void *);
 extern void PastSavePort_StartRead(void *, void *, int);
-extern int SavePort_GetResult(void *);
 extern void LifePastFile_NoteRead(u8 *);
 
 extern void LifePastFile_SetStep(void *, int);
@@ -1077,7 +1075,7 @@ static inline s32 start496F48(S496F48 *self)
 void LifePastFile_StepEndRead(S496F48 *self)
 {
     void LifePastFile_CheckMissing(u8 *arg0);
-    void MainSavePort_StartCheck(void *);
+    s32 MainSavePort_StartCheck(void *);
     void LifePastCareer_CopyOld(void *arg0);
     u16 LifePastFile_GetChangedPlace(void);
     s32 LifeData_GetPastPlayer();
@@ -1465,7 +1463,7 @@ void *LifePlayerData_CopyCar(u8 *dst, u8 *src) {
     return dst;
 }
 
-extern void MainSavePort_StartWrite(void *, int, void *, int);
+extern s32 MainSavePort_StartWrite(void *, s32, void *, s32);
 /* Copies one relative of the player. */
 void *LifePlayerData_CopyRelative(u16 *dst, u16 *src) {
     u16 b, a, d, c;
@@ -1599,7 +1597,7 @@ void LifeStreaks_Copy_498194(s32 *__restrict arg0, s32 *__restrict arg1) {
 #pragma dont_inline on
 /* Reads or writes again if the file was changed or taken out meanwhile. */
 void LifePastFile_StepCheckAgain(u8 *arg0) {
-    extern void MainSavePort_StartCheck(void *);
+    extern s32 MainSavePort_StartCheck(void *);
     int side = SavePort_GetResult(*(void **)(arg0 + 0x48));
     if ((side == 2 && *(s32 *)(arg0 + 0x4C) == 1) || (*(s32 *)(arg0 + 0x4C) == 2 && side == 1)) {
         if (side == 2) {

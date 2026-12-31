@@ -25,6 +25,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/pitcher_role_menu.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -58,7 +59,7 @@ struct VObj296FE0 { virtual void vf08(s32 flag); };
 extern void *lbl_1_data_6E970[];
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -450,12 +451,12 @@ extern "C" void ListCursor_SetScrollByLine(void *, s32);
 extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
-extern "C" void ScrollBar_SetPosX(void *, f32);
-extern "C" void ScrollBar_SetPosY(void *, f32);
+extern "C" f32 ScrollBar_SetPosX(void *, f32);
+extern "C" f32 ScrollBar_SetPosY(void *, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
@@ -472,8 +473,8 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_MoveRight(void *);
-extern "C" void ListCursor_MoveLeft(void *);
+extern "C" s32 ListCursor_MoveRight(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
 
 #pragma cplusplus reset
 
@@ -502,18 +503,18 @@ const u32 packs29C5C4[11] = { 0x1F, 0x647, 0x495, 0x689, 0x134, 0x687, 0xBDD, 0x
 extern "C" {
 extern void *lbl_1_data_6E970[];
 void __construct_array(void *, void *, void *, s32, s32);
-void ListCursor_Create(void *);
+void *ListCursor_Create(void *);
 void Player_Copy(void *, s32);
 void RosterSort_SortTeam(s32, void *, s32 *);
 s32 Scene_GetPrevious(void *);
 s32 Scene_GetCurrent(void *);
 s32 Scene_LoadCursor(void *, s32, s32);
-void SlideGroup_Create(void *);
+void *SlideGroup_Create(void *);
 void Lineup_InitRequest(void *);
 s32 Match_GetTeam(s32);
 void fn_1_3FE010(s32, u8, void *);
 u8 Player_GetMainPosition(void *);
-void *Lineup_GetRow(s32, s16);
+u8 *Lineup_GetRow(s32, s16);
 void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
 void ListCursor_SetCount(void *, s32);
@@ -718,7 +719,7 @@ extern "C" void *PracticeBatterMenu_Create(void *self) {
 /* Cleans up the batting practice batter selection screen and all of its UI parts. */
 extern "C" void *PracticeBatterMenu_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void ListCursor_Destroy(void *, s32);
+    extern void *ListCursor_Destroy(void *, s32);
     u8 *self = (u8 *)arg0;
     u32 off;
     s32 i;
@@ -877,19 +878,18 @@ void *Screen_GetLayer(void *, s32);
 s32 Match_GetTeam(s32);
 s32 Arrange_GetTeam(s32);
 void *PlayerPlate_New(void *, s32);
-void Math_ClearRect(void *);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPosX(void *, f32);
-void ScrollBar_SetPosY(void *, f32);
+f32 ScrollBar_SetPosX(void *, f32);
+f32 ScrollBar_SetPosY(void *, f32);
 void ScrollBar_Show(void *, s32);
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 void *PlayerCard_GetNode(void *);
 void PlayerCard_SetInputLocked(void *, s32);
 s32 ListCursor_GetFirstRow(void *);
 s32 ListCursor_GetVisibleRows(void *);
-void PlayerCard_SetPos(void *, f32, f32);
+void *PlayerCard_SetPos(void *, f32, f32);
 void PlayerCard_SetSide(void *, s32);
 void PlayerCard_SetPlayer(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);
@@ -1088,11 +1088,11 @@ static inline s32 Get29DB34(u8 *self, u16 i) {
 }
 /* Handles browsing the batter grid, viewing player details, and confirming a batter. */
 void PracticeBatterMenu_UpdateBatterPick(void * self_) {
-    s32 Input_IsDataPressed();
-    s32 ListCursor_MoveDown();
-    s32 Input_IsDownPressed();
-    s32 ListCursor_MoveUp();
-    s32 Input_IsUpPressed();
+    s32 Input_IsDataPressed(void *);
+    s32 ListCursor_MoveDown(void *);
+    void Input_IsDownPressed(void *);
+    s32 ListCursor_MoveUp(void *);
+    void Input_IsUpPressed(void *);
     u8 * self = (u8 *)self_;
     s32 flag = 0;
     if (self[0x319C] != 0) {
@@ -1203,12 +1203,12 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_MoveRight(void *);
-void ListCursor_MoveLeft(void *);
-void Lineup_SwapPlayers(s32, s32, s32, s32);
+s32 ListCursor_MoveRight(void *);
+s32 ListCursor_MoveLeft(void *);
+void Lineup_SwapPlayers(s32, s16, s16, s32);
 void *Lineup_GetPlayerInRow(s32, s16);
 void Scene_SaveCursor(void *, s32, s32);
-int Screen_SetState(void *, s32);
+void Screen_SetState(void *, s32);
 }
 /* the screen as something with calls */
 struct Control29E05C {
@@ -1331,7 +1331,7 @@ void *PracticePitchingMenu_New(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 extern u8 lbl_1_data_6EA74[];
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 s32 Match_GetTeam(s32);
 void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
@@ -1491,19 +1491,19 @@ inline Screen29E54C::Screen29E54C() : title(0), stylePanel(0), texture(0), logo(
     step = 0;
 }
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

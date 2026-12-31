@@ -21,6 +21,8 @@ u8 fn_1_17C268(void);
 u8 Match_GetBattingPlayer(void);
 s8 Player_GetBuntTrait(void *);
 f32 PitcherAnim_GetReleaseFrame(void *);
+s32 PlateGroup_Init(void *, void *);
+s32 PlateGroup_GetWindupKind(void *);
 
 #ifdef __cplusplus
 }

@@ -15,7 +15,7 @@ typedef struct Obj16693C {
 
 extern void Node3D_SetLocalMatrix(void *, int);
 extern void Node3D_SetChanged(void *, int);
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 #pragma cplusplus on
 struct VObj16683C {
     virtual void vf08();
@@ -83,13 +83,13 @@ void MenuBall_SetShadowHeight(void *arg0, f32 height) {
 
 extern void Shadow_SetLightDir(void *);
 /* Tells which way the light comes from for the shadow of the ball of the menus. */
-void MenuBall_SetShadowDirection(void *arg0) {
+void MenuBall_SetShadowDirection(void *arg0, void *arg1) {
     Shadow_SetLightDir((u8 *)arg0 + 0x110);
 }
 
 #pragma cplusplus on
 /* Turns on or off the shadow of the ball of the menus. */
-extern "C" void MenuBall_SetShadowOn(VObj16683C *arg0, u8 arg1) {
+extern "C" void MenuBall_SetShadowOn(VObj16683C *arg0, s32 arg1) {
     int flag;
     M2C_FIELD(arg0, u8 *, 0x2E0) = arg1;
     flag = (M2C_FIELD(arg0, u8 *, 0x24) >> 6) & 1;
@@ -118,7 +118,7 @@ void *Model_CreateBall(void *arg0) {
 }
 #pragma dont_inline on
 /* Moves the ball of the menus and its shadow to a place. */
-void MenuBall_SetPosition(Obj16693C *arg0) {
+void MenuBall_SetPosition(Obj16693C *arg0, void *arg1) {
     f32 *p;
     u8 mtx[0x30];
     Node3D_SetPosition(arg0);
@@ -139,7 +139,7 @@ void MenuBall_SetPosition(Obj16693C *arg0) {
 }
 
 /* Moves the ball of the menus and its shadow a little from where it is. */
-void MenuBall_Move(Obj16693C *arg0) {
+void MenuBall_Move(Obj16693C *arg0, s32 arg1) {
     f32 *p;
     u8 mtx[0x30];
     Node3D_AddPosition(arg0);
@@ -160,7 +160,7 @@ void MenuBall_Move(Obj16693C *arg0) {
 }
 
 /* Turns the ball of the menus and its shadow. */
-void MenuBall_SetRotation(Obj16693C *arg0) {
+void MenuBall_SetRotation(Obj16693C *arg0, s32 arg1) {
     f32 *p;
     u8 mtx[0x30];
     Node3D_SetRotation(arg0);
@@ -181,7 +181,7 @@ void MenuBall_SetRotation(Obj16693C *arg0) {
 }
 
 /* Turns the ball of the menus a little more from how it is. */
-void MenuBall_Rotate(Obj16693C *arg0) {
+void MenuBall_Rotate(Obj16693C *arg0, s32 arg1) {
     f32 *p;
     u8 mtx[0x30];
     Node3D_AddRotation(arg0);
@@ -203,7 +203,7 @@ void MenuBall_Rotate(Obj16693C *arg0) {
 
 #pragma dont_inline reset
 
-extern void Shadow_Destroy(void *, int);
+extern void **Shadow_Destroy(void *, s32);
 /* Destroys the ball of the menus and its shadow. */
 void *MenuBall_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {

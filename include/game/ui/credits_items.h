@@ -10,6 +10,9 @@ extern "C" {
 
 f32 Math_SinFloat_2BFD3C(f32);
 void *SavedPlayerBrowser_New(void *);
+void CreditsScreen_RunCues(void *);
+void CreditsScreen_UpdateItem(void *, void *);
+void CreditsScreen_TurnGlobe(void *, void *);
 
 #ifdef __cplusplus
 }

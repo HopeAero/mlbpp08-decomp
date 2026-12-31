@@ -81,7 +81,7 @@ struct ObjA8F60 {
     u8 pad[0x2A20 - 4];
     VObjA8F60 *obj;
 };
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -316,8 +316,8 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma cplusplus reset
 
 
-void Screen_UpdateLeave(void);
-u8 *Match_GetPracticeSettings(void);
+void Screen_UpdateLeave(void *);
+s8 *Match_GetPracticeSettings(void);
 
 extern void CursorFrame_SetStill(void *, s32);
 
@@ -342,7 +342,7 @@ extern "C" void *fn_1_10D1C(void *);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" s32 ListCursor_GetVisibleColumn(void *);
 extern "C" s32 Match_GetTeam(s32);
@@ -367,15 +367,15 @@ extern s32 ListCursor_GetRow(void *);
 extern s32 Input_IsPreviousTabPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 ListCursor_GetColumnBottom(void *, s32);
-extern void ListCursor_MoveRight(void *);
-extern void ListCursor_MoveLeft(void *);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveLeft(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 extern s32 ListCursor_DidMove(void *);
 extern s32 fn_1_83590(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 extern void PlayerCard_SetSideByPosition(void *);
 extern void ListCursor_CopyPlace(void *, void *);
 
@@ -403,8 +403,8 @@ void *PracticeOrderMenu_New(void *arg0) {
 extern "C" {
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, s32);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Create(void *);
 extern void *lbl_1_data_6EE64[];
 void fn_1_8215C(void *, s32);
 void ListCursor_SetOrientation(void *, s32);
@@ -1109,7 +1109,7 @@ void PracticeOrderMenu_OnClose(u8 *arg0) {
     (*(struct VDelObj **)(arg0 + 0x3650))->vf10(0);
 }
 
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 /* The match settings word of Match_GetRules, with the two flags of Bits297E7C.b apart. */
 typedef struct Bits2A8078 {
     u32 a : 3;
@@ -1125,7 +1125,7 @@ typedef struct Bits2A8078 {
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-u8 *Match_GetPracticeSettings(void);
+s8 *Match_GetPracticeSettings(void);
 void *Screen_GetLayer(void *, s32);
 s32 Match_GetTeam(s32);
 s32 Arrange_GetTeam(s32);
@@ -1142,7 +1142,7 @@ void ButtonPicture_SetButton(void *, s32, s32);
 s32 Input_IsWiiRemote(s32);
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 void *PlayerCard_GetNode(void *);
-void PlayerCard_SetPos(void *, f32, f32);
+void *PlayerCard_SetPos(void *, f32, f32);
 void CursorFrame_SetStill(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);
 s32 ListCursor_GetColumn(void *);
@@ -1443,19 +1443,19 @@ extern "C" void PracticeOrderMenu_StartScroll(u8 *arg0, s32 arg1, f32 arg2) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

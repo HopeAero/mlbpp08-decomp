@@ -8,7 +8,6 @@
 #include "game/life/life_trait_panel.h"
 #include "game/roster/pitch_chart.h"
 
-extern void PlayerPlate_Destroy(void*, int);
 typedef struct L4BD37C_Ent { s32 unk0; s32 unk4; u8 unk8; s32 unkC; u32 unk10; } L4BD37C_Ent;
 const L4BD37C_Ent gLifePitchingColumns[35] = {
     { 0x23, 0x1C, 4, 7, 0x400753BC }, { 0x2A, 0x1D, 6, 9, 0x40075404 }, { 0x32, 0x1E, 4, 8, 0x4007556C },
@@ -78,7 +77,7 @@ const L4BD37C_Ent *LifeStatsGrid_GetColumn(u32 arg0, s32 arg1) {
     return 0;
 }
 
-s32 LifeStatsGrid_GetColumnCount(u32 arg0) {
+s32 LifeStatsGrid_GetColumnCount(s32 arg0) {
     switch (arg0) {
     case 1: return 0x23;
     case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: return 5;
@@ -113,9 +112,7 @@ void* LifeContactPlate_Destroy(void* arg0, int arg1) {
 
 #pragma cplusplus on
 extern "C" void *PlayerTable_GetById(u16);
-extern "C" void PlayerPlate_SetBack(void *, s32);
 extern "C" void PlayerPlate_SetName(void *, u16 *);
-extern "C" void PlayerPlate_SetForm(void *, s32);
 extern "C" u16 *LifeContact_GetName(s32 *);
 #pragma cplusplus on
 #pragma legacy_struct_alignment on
@@ -153,9 +150,9 @@ extern "C" void LifeContactPlate_ShowContact(void *self, s32 *item) {
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13DC68[22] = {
     0, 0, (void *)LifeContactPlate_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

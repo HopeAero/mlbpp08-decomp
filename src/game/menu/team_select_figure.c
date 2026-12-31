@@ -6,13 +6,27 @@
 #include "engine/2d/pane.h"
 #include "game/anim/anim.h"
 #include "game/menu/name_keyboard.h"
-#include "game/menu/team_select_figure.h"
 #include "game/mii/mii_team.h"
 #include "game/mii/mii_teams.h"
 #include "game/model/model_files.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/scroll_window.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *SeasonMessageWindow_New(void *);
+void TeamSelectFigure_FadeToMotion(void *, void *, f32);
+s32 TeamSelectFigure_HoldsBat(u8 *);
+s32 TeamSelectFigure_IsBatter(u8 *);
+void TeamSelectFigure_SetLook(void *, void *, s32);
+void TeamSelectFigure_SetMiiLook(void *, void *, s32);
+void TeamSelectFigure_SetMotion(void *, void *);
+void TeamSelectFigure_UpdateMotion(u8 *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 class VObj22E214 {
 public:
@@ -34,7 +48,7 @@ extern void Anim_FadeToMotion(void *, s32, s32, s32);
 
 extern void *lbl_1_data_5FFF8[];
 typedef struct { f32 x, y, z; } Vec22B888;
-extern void DressedModel_Create(void*);
+extern void *DressedModel_Create(void *);
 
 typedef struct { s32 a, b, c; } Data60090;
 extern void *lbl_1_data_5FF5C[];
@@ -149,9 +163,9 @@ void SeasonMessageWindow_UpdateSlide(u8 *arg0) {
     }
 }
 
-void fn_1_22B944(void) {}
+void fn_1_22B944(void *arg0, void *arg1) {}
 
-void fn_1_22B948(void) {}
+void fn_1_22B948(void *arg0, void *arg1) {}
 
 u32* TeamSelectFigure_Create(u32* arg0) {
     DressedModel_Create(arg0);
@@ -159,8 +173,8 @@ u32* TeamSelectFigure_Create(u32* arg0) {
     return arg0;
 }
 
-extern void DressedModel_Destroy(void*, int);
-void* TeamSelectFigure_Destroy(register void* arg0, register int arg1) {
+extern void *DressedModel_Destroy(void *, s32);
+void* TeamSelectFigure_Destroy(register void* arg0, s32 arg1) {
     if (arg0 != 0) {
         DressedModel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -169,19 +183,19 @@ void* TeamSelectFigure_Destroy(register void* arg0, register int arg1) {
 }
 
 extern void Model_Init();
-extern void Model_SetLoadsOwnFiles();
+extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void TeamSelectFigure_SetRole();
-extern void Model_SetDetail();
-extern void Model_SetRoleAndGear();
+extern void Model_SetDetail(void *, s32);
+extern void Model_SetRoleAndGear(void *, s32);
 extern void Model_SetUniform();
-extern void Model_SetExpression();
-extern void Model_SetFace();
-extern void Model_SetAccessory2();
-extern void Model_SetAccessory1();
-extern void Model_SetNumber();
-extern void Model_SetSkinColor();
-extern void Model_DressPlayer();
-extern void Model_SetShadowMode();
+extern void Model_SetExpression(void *, s32);
+extern void Model_SetFace(void *, s32);
+extern void Model_SetAccessory2(void *, s32);
+extern void Model_SetAccessory1(void *, s32);
+extern void Model_SetNumber(void *, s32, s32, s32);
+extern void Model_SetSkinColor(void *, s32);
+extern void Model_DressPlayer(u8 *);
+extern void Model_SetShadowMode(void *, s32);
 s32 TeamSelectFigure_Init(u8 *arg0, s32 arg1, s32 arg2) {
     Model_Init(arg0, arg2);
     Model_SetLoadsOwnFiles(arg0, 1);
@@ -217,11 +231,6 @@ s32 TeamSelectFigure_Init(u8 *arg0, s32 arg1, s32 arg2) {
 
 void TeamSelectFigure_SetRole(void *, s32);
 void Model_SetSide(void *, s32);
-void Model_SetFace(void *, s32);
-void Model_SetExpression(void *, s32);
-void Model_SetSkinColor(void *, s32);
-void Model_SetAccessory1(void *, s32);
-void Model_SetAccessory2(void *, s32);
 void Model_SetGloveColor(void *, s32);
 void Model_SetMii(void *, s32);
 void Anim_SetFrame(void *, s32, s32, f32);
@@ -246,7 +255,6 @@ void TeamSelectFigure_SetMiiLook(void *arg0, void *arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-extern void Model_SetRoleAndGear(void *, s32);
 extern void Model_SetCatcherGear(void *, s32);
 extern void Model_SetMittShape(void *, s32);
 void TeamSelectFigure_SetRole(void *arg0, s32 arg1) {
@@ -293,7 +301,6 @@ void TeamSelectFigure_FadeToMotion(void *arg0, void *arg1, f32 arg2) {
 }
 #pragma dont_inline reset
 
-extern void Anim_UpdateBlend(void *, s32);
 #pragma dont_inline on
 void TeamSelectFigure_UpdateMotion(u8 *arg0) {
     Anim_UpdateBlend(arg0 + 0x250, 0);
@@ -359,15 +366,15 @@ extern "C" void *SeasonMessageWindow_Destroy(Obj22B4A8 *self, s32 flags) {
 
 #pragma cplusplus on
 
-extern "C" void DressedModel_IsShadowOn(void);
-extern "C" void DressedModel_SetVisible(void);
-extern "C" void Model_IsVisible(void);
-extern "C" void Model_Refresh(void);
-extern "C" void Model_SetShadowDirection(void);
-extern "C" void Model_SetShadowVisible(void);
-extern "C" void Node_Update(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" u8 DressedModel_IsShadowOn(u8 *);
+extern "C" void DressedModel_SetVisible(void *, s32);
+extern "C" s32 Model_IsVisible(void *);
+extern "C" void Model_Refresh(u8 *);
+extern "C" void Model_SetShadowDirection(void *, void *);
+extern "C" void Model_SetShadowVisible(void *, s32);
+extern "C" void Node_Update(void *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const s32 lbl_1_rodata_1AC80[6] = { 0, 1, 2, 4, 5, 0 };
 void *lbl_1_data_5FF5C[33] = {
     0, 0, (void *)SeasonMessageWindow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonMessageWindow_Draw, (void *)Pane_Update,

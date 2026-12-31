@@ -41,6 +41,11 @@ void LevelsMenu_InitRoster(void *);
 void MenuButtonHolder_Init(s32 *, s32);
 void *MenuButtonHolder_Destroy(void *, s32);
 void MenuButtonHolder_Set(void *, void *);
+void LevelsMenu_Update(void *);
+s32 LevelsMenu_ApplyAndExit(void *);
+void RosterMenu_AddRow(void *, void *);
+void LevelsMenu_Confirm(void *, void *, void *);
+void LevelsMenu_SetColumnMax(void *, s32, s32);
 
 #ifdef __cplusplus
 }

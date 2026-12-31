@@ -294,7 +294,6 @@ static inline u32 getVoiceAddr(s32 idx) {
 #pragma dont_inline on
 
 
-s32 SoundEnvelope_SetHoldRelease(s32 index, s32 a, s32 b);
 
 
 
@@ -397,7 +396,6 @@ extern u32 strlen(const char *);
 extern char gSoundDir[];
 extern char gSoundDirAlt[];
 #pragma auto_inline off
-void SoundFile_MakePath(char *arg0, char *arg1, s32 arg2);
 
 #pragma auto_inline reset
 
@@ -472,7 +470,6 @@ static inline void VoiceWorkPath(VoiceWork *w, char *buf, char *name, s32 alt) {
 }
 
 #pragma auto_inline off
-char* SoundFile_GetStreamName(s32 arg0);
 
 
 
@@ -623,7 +620,7 @@ s32 PhraseStream_FindCurrentPhrase(void) {
 }
 #pragma pop
 
-s32 PhraseStream_GetPhraseAt(u32 arg0) {
+s32 PhraseStream_GetPhraseAt(s32 arg0) {
     s32 value;
     void *object;
     if (arg0 > 3U) return 0;
@@ -934,7 +931,6 @@ extern s32 gSoundPaused;
 M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 void PhraseStream_LoadTableHeader(void *);
-s32 DiscQueue_CreateRequest(s32 *);
 s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 extern void PhraseStream_Update(PhraseStream *);
 extern s32 gPhraseStreamTick;
@@ -944,8 +940,6 @@ s32 PhraseStream_UpdateLoad(PhraseStream *);
 s32 PhraseStream_UpdatePlay(PhraseStream *);
 void PhraseStream_StartVoices(void *);
 void PhraseStream_SetVolume(void *, s32, s32);
-s32 DiscQueue_GetRequestState(s32 *, s32);
-void DiscQueue_CancelHandle(s32 *, void *);
 
 /* Which bank a phrase belongs to. */
 static inline void Phrase_GetCategory(s32 id, s32 *cat) {
@@ -1470,7 +1464,6 @@ void PhraseStream_SetVolume(void *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK fn_80026A20(s32, s32 *);
-M2C_UNK SoundEnvelope_SetHoldRelease(s32, M2C_UNK, M2C_UNK);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 void PhraseStream_StartVoices(void *arg0) {
     s32 sp8;
@@ -1551,8 +1544,6 @@ s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    s32 DiscQueue_GetRequestState(s32 *, s32);
-    void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
     if (s->f8cc != 0) {
         if (DiscQueue_GetRequestState(DiscQueue_Get(), s->indexRead) != 0) return 1;

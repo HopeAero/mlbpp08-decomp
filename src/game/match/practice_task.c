@@ -9,6 +9,9 @@
 #include "game/mii/mii.h"
 #include "game/profile/profile_record.h"
 #include "game/roster/player_code.h"
+#include "engine/2d/palette_anim.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/menu/name_keyboard.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -102,7 +105,6 @@ extern void PracticeTask_CreateSteps(void *);
 void PracticeTask_SetStepOwner(int *, int);
 extern void *lbl_1_data_16A850[];
 
-void Scene_RequestNoHistory(void *, long);
 
 #pragma dont_inline on
 
@@ -629,14 +631,13 @@ void PracticeTask_Update(void) { PracticeTask_RunSteps(); }
 
 void fn_1_771DB0(void) {}
 
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 s32 PracticeTask_Init(void) {
     Fade_SetOpacity(1.0f);
     return 1;
 }
 
 extern s32 PracticeTask_IsInnerOver(void *, s32);
-extern void fn_800224D4(void *, s32);
 #pragma use_lmw_stmw on
 /* Steps of this scene; the first call fills in their member pointers. */
 void PracticeTask_StepStart(char *arg0);
@@ -737,7 +738,6 @@ void fn_1_772088(void) {
 }
 
 void PracticeTask_StepReturnToMenu(u8 *arg0) {
-    void Scene_ForgetAfter(void *, s32);
     void PracticeTask_SetStep(s32 *, s32);
     switch (*(u16 *)(gGameState + 0x138)) {
     case 0:
@@ -771,7 +771,6 @@ void PracticeTask_StepReturnToMenu(u8 *arg0) {
 
 void PracticeTask_StepQuit(u8 *arg0) {
     extern f32 lbl_1_rodata_4E17C;
-    void Scene_RequestNoHistory(void *, s32);
     void PracticeTask_SetStep(s32 *, s32);
     Scene_RequestNoHistory(Scene_GetManager(), 5);
     Fade_SetOpacity(0.0f);

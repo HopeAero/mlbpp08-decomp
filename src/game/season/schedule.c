@@ -186,7 +186,7 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern s32 Season_GetYearIndex(void);
-extern void TeamIdList_Empty(void);
+extern void TeamIdList_Empty(void *);
 extern void TeamIdList_Add(void*, void*);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
@@ -362,7 +362,7 @@ extern void *TeamIdList_Create(void *);
 extern void *TeamIdList_Destroy(void *, int);
 extern void TeamIdList_Begin(void *, void *);
 extern void *TeamIdListIter_GetItem(void *);
-extern void *TeamIdListIter_Next(void *);
+extern void TeamIdListIter_Next(void *);
 extern void TeamIdList_End(void *, void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
 
@@ -1257,12 +1257,12 @@ extern void ClubSet_RemoveAtPosition();
 extern void ClubSet_GetFirstPosition();
 extern void ClubSet_GetEndPosition();
 extern void ClubSet_FindPosition();
-extern s32 *Season_GetDivisionClubs();
+extern s32 *Season_GetDivisionClubs(s32, s32);
 extern s32 *Season_GetDivisionTeams();
 extern void *Schedule_GetOfficialEntry(s32, s32);
 extern s32 Schedule_IsOfficialEntryUsed(s32 *);
 extern s32 *ClubSet_CopyPosition(s32 *, s32 *);
-extern u32 Season_GetDivisionSize(u32, u32);
+extern s32 Season_GetDivisionSize(s32, s32);
 s32 firstFrom622850 = 0x1F;
 s32 firstTo622850 = 0x21;
 s32 secondFrom622850 = 0x20;
@@ -1580,7 +1580,7 @@ void Schedule_ClearSpringGames(void) {
 #pragma use_lmw_stmw on
 typedef struct { u8 d[0x120]; } L623354;
 void Schedule_PlaceSpringDay(s32 self) {
-    s32 SpringCamp_GetLeague(void);
+    s32 SpringCamp_GetLeague(s32);
     extern u32 TeamIdList_GetCount(void *);
     extern s32 *TeamIdList_GetAt(void *, s32);
     extern void TeamIdList_RemoveAt(void *, s32);

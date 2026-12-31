@@ -24,6 +24,11 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_growth_extra.h"
+#include "game/match/hud/zone_grid.h"
+#include "game/season/roster_and_period_stats.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -75,9 +80,8 @@ void *LifeChoiceEntryListIter_Previous(void *);
 struct V491C90 { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 struct V491CF4 { virtual void vf08(); virtual void *vf0C(); };
 #pragma cplusplus reset
-void *ListCursor_MoveUp(void *);
+s32 ListCursor_MoveUp(void *);
 int ListCursor_DidMove(void *);
-int ListCursor_DidWrap(void *);
 extern void *lbl_1_bss_1D968[];
 extern void *lbl_1_bss_1D938[12];
 void LifeChoiceList_StartScroll(char *);
@@ -111,8 +115,6 @@ extern s32 LifeChoiceList_GetPictureFile(s32);
 typedef struct { s32 a[12]; } Tbl492B44;
 extern const Tbl492B44 lbl_1_rodata_2CC70;
 extern f32 Pane_GetY(void*);
-extern void *LifeModeData_Create(void *);
-extern void *LifeDayWork_Create(void *);
 extern void *LifeClinchNews_Create(void *);
 extern void *fn_1_492ED8(void *);
 extern void CleanupList_Add(void *, void (*)(void));
@@ -123,22 +125,22 @@ void *LifeMood_Create(void *);
 extern void *gPlayerFilter;
 extern void *LifeItem_GetData(s32);
 extern void LifeText_Get(s32, s32);
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
+extern u16 Life_GetHistoryCount(void);
+extern void *Life_GetHistoryEntry(s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Pane_Create(void *);
-extern void ListCursor_Create(void *);
+extern void *Pane_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void *LifeChoiceEntryList_Create(void *);
 extern void LabelHolder_InitNull(void *);
 extern void PanelHolder_Init(void *, s32);
-extern void PanelHolder_InitNull();
-extern void PanelHolder_Destroy();
+extern void PanelHolder_InitNull(s32 *);
+extern void *PanelHolder_Destroy(void *, s32);
 extern void CursorFrameHolder_Init(void *, s32);
-extern void LabelHolder_Destroy();
+extern void *LabelHolder_Destroy(void *, s32);
 extern MenuCallback lbl_1_data_13C280[];
 extern f32 lbl_1_rodata_2CC60;
-extern void Pane_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
 #include "pair.h"
@@ -253,7 +255,7 @@ struct It483C3C {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 
-extern "C" void *ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -265,7 +267,7 @@ extern "C" void *ListCursor_MoveDown(void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern s32 Pane_SetRoot(void*);
+extern void Pane_SetRoot(void *, s32);
 
 extern void CursorFrameHolder_Access(void *);
 
@@ -346,7 +348,7 @@ extern s32 PlayerTable_IsPitcher(u16);
 #pragma dont_inline reset
 
 extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
+extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -398,7 +400,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V48DE8C;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 
 #pragma cplusplus reset
 
@@ -457,7 +459,7 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 extern u32 lbl_1_data_13A84C[];
@@ -739,7 +741,7 @@ u32 LifeHouse_GetResale(s32 arg0) {
     return gLifeHouses[arg0 * 5 + 1];
 }
 
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 /* Tells the monthly rent of the rented condo. */
 u32 LifeHouse_GetRent(s32 arg0) {
     return gLifeHouses[arg0 * 5 + 2];
@@ -834,14 +836,14 @@ extern "C" int LifeModeTools_GetLastPlayerId(void);
 extern "C" int LifeModeTools_GetMaxYears(void);
 extern "C" void fn_1_493664(void);
 extern "C" void* fn_1_493668(void* arg0, int arg1);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
+extern "C" s32 Pane_TryCast(s32, void *, s32 *);
+extern "C" void Pane_GetLocalRect(f32 *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" void Pane_ClearChanged(void *);
+extern "C" void Pane_StartClip(void *);
+extern "C" void Pane_EndClip(void *);
 const u32 gLifeHouses[30] = {
     0, 0, 10, 200, 0x1140201, 1000, 500, 0, 0, 0x11e0400, 10000, 5000, 0, 0, 0x2280800, 50000, 25000, 0, 0,
     0x2320a00, 0x186a0, 50000, 0, 0, 0x33c0f00, 0xf4240, 0x7a120, 0, 0, 0x6501900
@@ -867,7 +869,7 @@ void *LifeChoiceList_Create(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void LabelHolder_Init(void *, int);
+extern void LabelHolder_Init(s32 *, s32);
 void LabelHolder_InitNull(void *arg0) {
     LabelHolder_Init(arg0, 0);
 }
@@ -955,8 +957,7 @@ void LifeChoiceEntryList_GetBegin(void *arg0, void *arg1) { LifeChoiceEntryListI
 
 int LifeChoiceEntryListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void PanelHolder_Destroy(void *, s32);
+extern void *CursorFrameHolder_Destroy(void *, s32);
 /* Deletes the list of choices of MLB Life. */
 void *LifeChoiceList_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
@@ -980,7 +981,6 @@ void *LifeChoiceList_Destroy(u8 *arg0, int arg1) {
 #pragma opt_lifetimes off
 int ListCursor_SetCount();
 #pragma dont_inline on
-s32 fn_1_71920();
 #pragma cplusplus on
 class O4915C8 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 extern "C" {
@@ -990,7 +990,6 @@ void PanelHolder_Set(void *, void *);
 void *PanelHolder_Access(void *);
 void *PanelHolder_Get(void *);
 void CursorFrameHolder_Set(void *, void *);
-void Math_ClearRect(void *);
 void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
 void Pane_SetClipping(void *, s32);
@@ -1087,7 +1086,7 @@ void LifeChoiceList_MoveUp(u8 *arg0) {
     LifeChoiceList_StartScroll((char *)arg0);
 }
 
-void *ListCursor_MoveDown(void *);
+s32 ListCursor_MoveDown(void *);
 /* Moves the cursor of the list of choices down. */
 void LifeChoiceList_MoveDown(u8 *arg0) {
     ListCursor_MoveDown(arg0 + 0xE8);
@@ -1214,7 +1213,7 @@ void LifeChoiceList_Fill(void * self_, void * n_) {
     void LifeChoiceList_PlaceCursor(char *arg0);
     void* LifeChoiceEntryList_GetCount(char* arg0);
     void LifeChoiceEntryList_PushBack(void *arg0, Blob70 *arg1);
-    s32 Life_GetCar();
+    u8 *Life_GetCar(s32);
     void LifeItem_GetName(int arg0);
     void LifeItemList_GetAt(void);
     u8 * self = (u8 *)self_;
@@ -1404,7 +1403,7 @@ extern void Pane_AddY(void *, f32);
 extern void Pane_SetY(void *, f32);
 extern void LifeChoiceList_ShowRows(u8 *);
 /* Moves the list until it reaches its place. */
-u8 LifeChoiceList_UpdateScroll(char *arg0) {
+s32 LifeChoiceList_UpdateScroll(char *arg0) {
     f32 speed;
     f32 cur;
     if (*(u8 *)(arg0 + 0xDC) != 0) {
@@ -1470,7 +1469,6 @@ void* LifeChoiceEntryListNode_DestroyBase(void* arg0, int arg1) {
 }
 
 extern MenuCallback lbl_1_data_13C330[];
-extern void fn_1_5FC5C8(void*);
 #pragma dont_inline on
 void* LifeModeTools_Create(void* arg0) {
     register void* result = arg0;
@@ -1528,7 +1526,6 @@ void* LifeModeTools_NewModeData(void) {
     return p;
 }
 
-Unk8003E330* fn_1_489DF0(register Unk8003E330* arg0);
 void* fn_1_492DD4(void) {
     void* p = Memory_New(4);
     if (p != 0) {
@@ -1699,7 +1696,7 @@ void *fn_1_493170(void *arg0) {
 }
 
 extern void *lbl_1_data_13C318[];
-extern void FatigueRules_Create(void*);
+extern void *FatigueRules_Create(void *);
 void* fn_1_4931D4(void* arg0) {
     register void* result = arg0;
     FatigueRules_Create(result);
@@ -1724,7 +1721,6 @@ void *LifeInjury_New(void *arg0) {
 }
 
 extern u8 lbl_1_data_1411B8[64];
-extern void SeasonInjury_Create(void*);
 void* LifeInjury_Create(void* arg0) {
     register void* result = arg0;
     SeasonInjury_Create(result);
@@ -1778,7 +1774,7 @@ void *LifeMood_Create(void *arg0) {
 }
 
 extern u8 lbl_1_data_1563F0[104];
-extern void ConditionRules_Create(void*);
+extern void *ConditionRules_Create(void *);
 Unk8003E330* fn_1_493458(Unk8003E330* arg0) { ConditionRules_Create(arg0); arg0->unk0 = lbl_1_data_1563F0; return arg0; }
 
 extern void ConditionRules_Destroy(void*, int);
@@ -1811,7 +1807,7 @@ Unk8003E330* LifeRotation_Create(Unk8003E330* arg0) {
 }
 
 extern u8 lbl_1_data_1563D4[28];
-extern Unk8003E330* Rotation_CreateBase(Unk8003E330*);
+extern void *Rotation_CreateBase(void *);
 Unk8003E330* Rotation_Create(Unk8003E330* arg0) { Rotation_CreateBase(arg0); arg0->unk0 = lbl_1_data_1563D4; return arg0; }
 
 extern void Rotation_DestroyBase(void*, int);

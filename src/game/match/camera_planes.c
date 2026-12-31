@@ -7,6 +7,8 @@
 #include "engine/math/mtx.h"
 #include "engine/model/model_node.h"
 #include "engine/system/scene.h"
+#include "engine/math/math.h"
+#include "game/stadium/collision_geometry.h"
 typedef struct V4_7556B4 { f32 x, y, z, w; } V4_7556B4;
 
 #pragma cplusplus on
@@ -433,10 +435,6 @@ void Camera_CalcViewCorners(void *self_) {
 extern void Vec_Subtract(void *, void *, void *);
 extern void Mtx_Translate(void *, void *);
 extern void Mtx_MultVec(void *, void *, void *);
-extern void Plane_CrossSegment(void *, void *, void *, void *);
-extern void Plane_MakeFromPoints(void *, void *, void *, void *);
-extern void Camera_GetProjection(void *, void *);
-extern void Camera_GetViewport(void *, void *);
 extern void Camera_CalcViewCorners(void *);
 void fn_1_755A7C(void *arg0) {
     S755A7C *self = arg0;

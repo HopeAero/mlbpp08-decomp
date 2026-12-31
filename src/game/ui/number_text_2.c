@@ -9,6 +9,7 @@
 #include "game/menu/match_options_menu.h"
 #include "game/mii/mii.h"
 #include "game/roster/pitch_chart.h"
+#include "game/arrange/arrange_search_mode.h"
 extern void *ButtonBar_New(void *, s32);
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
@@ -294,7 +295,7 @@ struct V_E39AC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void fn_1_2301C8(void *);
 extern "C" void fn_1_E4D14(u8 *, u8);
 extern "C" void fn_1_16070(void *, s32);
-extern "C" void fn_1_CC7C8(u8 *, u8);
+extern "C" void fn_1_CC7C8(void *, s32);
 extern "C" void fn_1_10C98(void *, s32);
 /* Sets the usual parts of a menu: background, picture at the foot, frame and help bar, without the player's sheet. */
 extern "C" void MenuScreen_Init(void *arg0) {
@@ -308,7 +309,7 @@ extern "C" void MenuScreen_Init(void *arg0) {
 
 #pragma dont_inline reset
 
-extern void Screen_Release(void *);
+extern void Screen_Release(u8 *);
 extern void Screen_Build(void *);
 extern s32 fn_1_E4DF0(void *);
 extern s32 PlayerSheet_CreateIn(s32, s32);
@@ -422,7 +423,7 @@ void* fn_1_E4E08(void* arg0) {
     return *(void**)((char*)arg0 + 0x2934);
 }
 
-void fn_1_E4E10(void* arg0) {
+void fn_1_E4E10(void* arg0, s32 arg1) {
     extern void PlayerSheet_ShowPlayer(void*);
     PlayerSheet_ShowPlayer(*(void**)((char*)arg0 + 0x2934));
 }
@@ -557,7 +558,7 @@ void fn_1_E5030(void* arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void ButtonBar_AddImageFromFile(void *);
 /* Adds a picture without a button to the help bar of a screen. */
-extern "C" void Screen_AddHelpPicture(void *arg0) {
+extern "C" void Screen_AddHelpPicture(void *arg0, s32 arg1, s32 arg2) {
     void *p = *(void **)((u8 *)arg0 + 0x2930);
     if (p != 0) {
         ButtonBar_AddImageFromFile(p);
@@ -574,7 +575,7 @@ void Screen_AddHelpButtonPicture(void *arg0, void *arg1, void *arg2) {
 }
 
 /* Adds a button to the help bar of the screen, with a label from a picture file. */
-void Screen_AddHelpLabel(void* arg0) {
+void Screen_AddHelpLabel(void* arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void ButtonBar_AddLabel(void*);
     void* p = *(void**)((char*)arg0 + 0x2930);
     if (p != 0) {
@@ -583,7 +584,7 @@ void Screen_AddHelpLabel(void* arg0) {
 }
 
 /* Adds a button and what it does to the help line at the bottom of a screen. */
-void Screen_AddHelpButton(void* arg0) {
+void Screen_AddHelpButton(void* arg0, s32 arg1, s32 arg2) {
     extern void ButtonBar_AddButton(void*);
     void* p = *(void**)((char*)arg0 + 0x2930);
     if (p != 0) {
@@ -649,7 +650,7 @@ void MenuScreen_OpenSheet(void* arg0) {
 
 /* Shows the player sheet over the menu, with the accept sound. */
 void MenuScreen_ShowSheet(void *arg0) {
-    extern void Screen_ShowSheetLayer(void *);
+    extern void Screen_ShowSheetLayer(u8 *);
     Screen_ShowSheetLayer(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x2934) != 0) {
         PlayerSheet_SetInputLocked(M2C_FIELD(arg0, s32 *, 0x2934), 0);
@@ -659,7 +660,7 @@ void MenuScreen_ShowSheet(void *arg0) {
 
 /* Hides the player sheet of the menu, with the back sound. */
 void MenuScreen_HideSheet(void *arg0) {
-    extern void Screen_HideSheetLayer(void *);
+    extern void Screen_HideSheetLayer(u8 *);
     Screen_HideSheetLayer(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x2934) != 0) {
         PlayerSheet_SetInputLocked(M2C_FIELD(arg0, s32 *, 0x2934), 1);
@@ -997,7 +998,7 @@ void NumberText_SetColor(void *arg0, s32 arg1) {
 extern void *DigitList_GetEntry(void *);
 #pragma dont_inline on
 /* Changes the number shown. */
-void NumberText_SetValue(u8 *arg0, u32 arg1, u32 arg2, s32 arg3) {
+void NumberText_SetValue(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 it;
     s32 begin;
     s32 end;
@@ -1083,7 +1084,7 @@ void NumberText_SetAverage(void *arg0, u16 arg1, s32 arg2) {
 }
 
 /* Writes a rate in thousandths up to 5.00, such as on-base plus slugging. */
-void NumberText_SetRateToFive(void *arg0, u32 arg1, s32 arg2) {
+void NumberText_SetRateToFive(void *arg0, u16 arg1, s32 arg2) {
     if (arg1 >= 5000) {
         NumberText_SetDecimal(arg0, 5, 0, 2, 1, arg2);
     } else if (arg1 >= 1000) {
@@ -1105,7 +1106,7 @@ void NumberText_SetRateToOne(void *arg0, u16 arg1, s32 arg2) {
 }
 
 /* Writes a slugging percentage, up to 4.00. */
-void NumberText_SetSlugging(void *arg0, u32 arg1, s32 arg2) {
+void NumberText_SetSlugging(void *arg0, u16 arg1, s32 arg2) {
     if (arg1 >= 4000) {
         NumberText_SetDecimal(arg0, 4, 0, 2, 1, arg2);
     } else if (arg1 >= 1000) {
@@ -1115,7 +1116,7 @@ void NumberText_SetSlugging(void *arg0, u32 arg1, s32 arg2) {
     }
 }
 /* Writes an earned run average, such as 3.25. */
-void NumberText_SetEra(u8 *arg0, u32 n, s32 e) {
+void NumberText_SetEra(u8 *arg0, u16 n, s32 e) {
     s16 q, f, d;
     if (n == 0x3fff) {
         NumberText_SetValue(arg0, 9999, 1, 1);
@@ -1448,7 +1449,6 @@ void NumberText_GetDigitSize(void *arg0, s16 *arg1, s16 *arg2) {
     }
 }
 
-extern void Pane_MeasureOwnBox(void *, void *);
 void NumberText_ClearBox(s32 *arg0);
 /* Measures the width and height that a whole number takes. */
 void NumberText_GetSize(void *arg0, s16 *arg1, s16 *arg2) {
@@ -1683,7 +1683,7 @@ extern "C" void DigitList_StepNext(void *arg0, void *arg1, int arg2) {
 extern u8 lbl_1_data_162D8[];
 #pragma dont_inline on
 /* Writes two numbers with a bar between them, such as page 2/5. */
-void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, u32 a3, u32 a4, s32 a5) {
+void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5) {
     u32 list[6];
     s32 it;
     s32 b1;
@@ -1724,7 +1724,7 @@ void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, u32 a3, u32 a4, s32 a5) 
 #pragma dont_inline reset
 
 /* Writes a uniform number with the digits it is worn with, such as 07. */
-void NumberText_SetUniformNumber(void *arg0, u32 arg1, s32 arg2) {
+void NumberText_SetUniformNumber(void *arg0, u16 arg1, s32 arg2) {
     NumberText_SetValue(arg0, arg1 & 0x3FF, (arg1 >> 10) & 3, arg2);
 }
 
@@ -1774,11 +1774,11 @@ void *DigitList_DestroyLink(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void Pane_ClearChanged(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_EndClip(void);
+extern void Pane_ClearChanged(void *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_EndClip(void *);
 extern void Picture_GetLocalRect(void);
 void *lbl_1_data_162F8[16] = {
     0, 0, (void *)NumberText_Destroy, (void *)Picture_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void

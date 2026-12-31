@@ -23,11 +23,14 @@
 #include "game/season/ui/travel_map.h"
 #include "game/success/training_cards.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 extern "C" void CursorFrame_SetKind(void *, s32);
@@ -41,18 +44,18 @@ struct VObjDel649A74 { virtual ~VObjDel649A74(); };
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
 
-extern void LevelsMenu_Destroy(void *, int);
+extern void *LevelsMenu_Destroy(void *, s32);
 extern void *lbl_1_data_15B018[];
 extern void SeasonShop_Say(u8 *, s32);
 extern void SeasonShop_GetMoneyPanel(void *);
 extern s32 SeasonValueDisplay_GetTargetValue(void);
 extern void SeasonShopList_SavePurchases(void *);
 extern s32 SeasonShopList_HasPurchases(void *);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void SeasonModeTask_Get(void);
+extern void *SeasonModeTask_Get(void);
 void **fn_1_6644F0(void **);
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
@@ -71,13 +74,12 @@ class Obj660128 { public: virtual void v08(); virtual void v0C(); virtual void v
 extern s32 lbl_1_data_15ADA8[4];
 extern s32 lbl_1_data_15ADB8[4];
 extern void *ArrangeExportColumnHolder_Get(void *);
-extern void Math_CopyPoint(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
 extern void PictureHolder_Set(void *, void *);
-void ListCursor_Destroy(void *, int);
-void *SeasonModeTask_GetSceneQueue();
+void *ListCursor_Destroy(void *, s32);
+void *SeasonModeTask_GetSceneQueue(void);
 void Season_PlanScenes();
-void *SeasonSceneQueue_PopScene();
+s32 SeasonSceneQueue_PopScene(void *);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -88,7 +90,7 @@ struct TT555A84 { struct T555A84 t[4]; };
 extern __declspec(section ".rodata") void *lbl_1_rodata_40810[];
 extern f32 lbl_1_data_15B260[];
 extern void *lbl_1_data_15B278[];
-extern void *Window_New(void);
+extern void *Window_New(void *);
 extern void Pane_SetRoot(void *, int);
 extern u32 lbl_1_data_15B368[][2];
 extern void Pane_SetPos(void *, void *);
@@ -152,10 +154,10 @@ public:
 };
 extern "C" VObj65D *CursorFrameHolder_Access(void *);
 #pragma cplusplus reset
-extern void CursorFrameHolder_Destroy(void *, int);
-extern void HelpBoxHolder_Destroy(void *, int);
-extern void PictureHolder_Destroy(void *, int);
-extern void SeasonMessagePanelHolder_Destroy(void *, int);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *HelpBoxHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
+extern void *SeasonMessagePanelHolder_Destroy(void *, s32);
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
@@ -207,9 +209,9 @@ typedef struct Unk55CDA8 {
 extern void *lbl_1_data_15B468[];
 extern void *ArrangeExport_Create(void *);
 extern void *lbl_1_data_15ADC8[];
-extern void LevelsMenu_Create(void *);
+extern void *LevelsMenu_Create(void *);
 extern void *lbl_1_data_15B150[];
-extern void SkipDaysMenu_Create(void*);
+extern void *SkipDaysMenu_Create(void *);
 extern void Screen_Update(void *);
 extern void *lbl_1_data_15ABA0[];
 typedef struct Unk8003E330 {
@@ -228,7 +230,7 @@ void *Screen_GetLayer(void *, int);
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Build(void *);
-extern "C" void Screen_AddTitle(void *, s32, u32);
+extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -284,7 +286,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -305,7 +306,7 @@ extern void YesNoWindow_Open(void *, s32, s32);
 #pragma dont_inline reset
 
 void SeasonScreen_Build(void *);
-void Screen_AddTitle(void *, s32, u32);
+void Screen_AddTitle(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -330,7 +331,6 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void *HelpBox_New(void *, s32, s32);
 void HelpBoxHolder_Set(void *, void *);
-void HelpBox_SetLines(void *, s32);
 void CursorFrameHolder_Set(void *, void *);
 
 #pragma pop
@@ -354,7 +354,7 @@ extern "C" void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Screen_AddTitle(void *, s32, u32);
+extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void Pane_SetRoot(void *, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -410,10 +410,9 @@ void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
 #pragma dont_inline reset
 
 
-void ListCursor_Destroy(void *, int);
-void ListCursor_Create(void *);
+void *ListCursor_Destroy(void *, s32);
+void *ListCursor_Create(void *);
 void SeasonScreen_Build(void *);
-void Math_ClearVec4(void *);
 void ListCursor_InitLine(void *, int, int, int);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
@@ -522,7 +521,6 @@ extern void *Screen_GetLayer(void *, int);
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Math_ClearVec4(void *);
 extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
@@ -569,9 +567,9 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void fn_1_14340(void *);
+extern void fn_1_14340(void);
 
-extern void fn_1_14330(void *);
+extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -864,7 +862,7 @@ void SeasonFieldMenu_Update(void *arg0) {
 }
 
 extern void* FieldViews_Get();
-extern void FieldViews_AddView(void*, s32);
+extern void *FieldViews_AddView(void *, s32);
 /* Creates one of the views of the screen with the training field. */
 void SeasonFieldMenu_AddView(s32 arg0, s32 arg1) {
     FieldViews_AddView(FieldViews_Get(), arg1);
@@ -893,13 +891,13 @@ void SeasonFieldMenu_CopyView(void *arg0, s16 arg1, int arg2) {
 }
 
 extern void *lbl_1_data_15AC90[];
-extern void CalendarMenu_Create(void*);
+extern void *CalendarMenu_Create(void *);
 #pragma dont_inline on
 /* Starts the calendar of Season on which days are skipped. */
 Unk8003E330* SeasonCalendarMenu_Create(Unk8003E330* arg0) { CalendarMenu_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_15AC90); return arg0; }
 #pragma dont_inline reset
 
-extern void CalendarMenu_Destroy(void*, int);
+extern void *CalendarMenu_Destroy(void *, s32);
 /* Destroys the calendar of Season. */
 void* SeasonCalendarMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { CalendarMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -967,7 +965,7 @@ void *ArrangeExport_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void LevelsMenu_ApplyAndExit(void *);
+extern s32 LevelsMenu_ApplyAndExit(void *);
 #pragma cplusplus on
 /* Accepts the players chosen and goes on to the next step of saving the Arrange team. */
 extern "C" int ArrangeExport_SelectOption(VObj661D18 *arg0) {
@@ -1059,8 +1057,8 @@ typedef struct RosterScene664 {
     bool isAAA[44];   /* +0x2BAC */
 } RosterScene664;
 extern "C" void LevelList_Clear(void *);
-extern "C" void RosterMenu_AddRow(void *, RosterItem664 *);
-extern "C" u16 Rotation_GetPitcher(void *, u8);
+extern "C" void RosterMenu_AddRow(void *, void *);
+extern "C" u16 Rotation_GetPitcher(void *, s32);
 extern "C" L672E_Dst *Lineup_GetSavedWithoutDh(void *);
 extern "C" L672E_Dst *Lineup_GetSavedWithDh(void *);
 /* Lists the season's players to choose which go to the majors and the minors of the Arrange team to be saved. */
@@ -1116,11 +1114,11 @@ extern void *SeasonModeTask_GetArrangeExport(void);
 extern void ArrangeExportTask_Reset(void);
 extern void LevelList_GetFirst(void *, void *);
 extern u16 *LevelList_GetRow(void *);
-extern void LevelList_GoNext(void *);
+extern void *LevelList_GoNext(void *);
 extern void LevelList_GetEnd(void *, void *);
 extern int LevelList_IsNotEnd(void *, void *);
 extern void *Roster_GetPlayerSlot(u16);
-extern void ArrangeExport_AddPlayer(void *, u16, int);
+extern s32 ArrangeExport_AddPlayer(void *, u16, s32);
 /* Takes the players chosen, with their level, for the Arrange team to be saved. */
 void ArrangeExport_ConfirmPlayers(void *arg0, void *arg1) {
     u8 spc[4];
@@ -1245,7 +1243,7 @@ extern "C" void SeasonShop_SetMoneyPanel(VObjDel649A74 **, VObjDel649A74 *);
 extern "C" void SeasonValueDisplay_SetLabelAndPosition(void *, s32, void *, s32);
 extern "C" void SeasonValueDisplay_SetTargetValue(void *, s32);
 extern "C" void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
-extern "C" void SeasonMessagePanelHolder_Set(VObjDel649A74 **arg0, VObjDel649A74 *arg1);
+extern "C" void SeasonMessagePanelHolder_Set(void *, void *);
 /* Builds the shop: the list of goods, the shopkeeper's window and the money of the team. */
 extern "C" void SeasonShop_Build(u8 *arg0) {
     s32 *t = lbl_1_data_15AFF8;
@@ -1441,7 +1439,7 @@ void* SeasonSkipMenu_Create(void* arg0) {
 }
 #pragma dont_inline reset
 
-extern void SkipDaysMenu_Destroy(void*, int);
+extern void *SkipDaysMenu_Destroy(void *, s32);
 /* Destroys the screen on which the days of the season go by. */
 void* SeasonSkipMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SkipDaysMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -1888,23 +1886,23 @@ extern "C" void SeasonStartMenu_UpdateStartChoice(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void Pane_AddRotX(void *, f32);
 extern "C" void Pane_SetRotX(void *, f32);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void MenuScreen_BuildBackground(void *);
+extern "C" void MenuScreen_BuildParts(void *);
+extern "C" void MenuScreen_HideSheet(void *);
+extern "C" void MenuScreen_OpenSheet(void *);
+extern "C" void MenuScreen_ShowSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
@@ -1917,43 +1915,43 @@ const s32 lbl_1_rodata_40710[56] = {
 const s32 lbl_1_rodata_407F0[3] = { 3332, 2783, 0 };
 __declspec(section ".rodata") void * lbl_1_rodata_407FC[3] = { 0, (void *)0xffffffff, (void *)CampSiteMenu_UpdateChoice };
 const s32 lbl_1_rodata_40808[2] = { 1984, 0 };
-extern "C" void LevelsMenu_BuildButtons(void);
-extern "C" void LevelsMenu_BuildHelpBar(void);
-extern "C" void LevelsMenu_BuildPreviewCards(void);
-extern "C" void LevelsMenu_BuildStep(void);
-extern "C" void LevelsMenu_CancelAndExit(void);
-extern "C" void LevelsMenu_Confirm(void);
-extern "C" void LevelsMenu_GetButtonPos(void);
-extern "C" void LevelsMenu_InitButtonCursor(void);
-extern "C" void LevelsMenu_InitLimits(void);
-extern "C" void LevelsMenu_LoadFiles(void);
+extern "C" void LevelsMenu_BuildButtons(u8 *);
+extern "C" void LevelsMenu_BuildHelpBar(u8 *);
+extern "C" void LevelsMenu_BuildPreviewCards(void *);
+extern "C" void LevelsMenu_BuildStep(void *);
+extern "C" s32 LevelsMenu_CancelAndExit(void *);
+extern "C" void LevelsMenu_Confirm(void *, void *, void *);
+extern "C" void LevelsMenu_GetButtonPos(void *, u8 *, s32);
+extern "C" void LevelsMenu_InitButtonCursor(void *, void *);
+extern "C" void LevelsMenu_InitLimits(u8 *);
+extern "C" void LevelsMenu_LoadFiles(void *);
 extern "C" void LevelsMenu_OnAfterConfirm(void);
-extern "C" void LevelsMenu_OnEnter(void);
-extern "C" void LevelsMenu_OnLeave(void);
-extern "C" void LevelsMenu_OnOpen(void);
-extern "C" void LevelsMenu_SetButtonDisabled(void);
-extern "C" void LevelsMenu_SetPreviewPlayer(void);
-extern "C" void LevelsMenu_Update(void);
-extern "C" void RosterMenu_FillColumn(void);
+extern "C" void LevelsMenu_OnEnter(void *);
+extern "C" void LevelsMenu_OnLeave(void *);
+extern "C" void LevelsMenu_OnOpen(void *);
+extern "C" void LevelsMenu_SetButtonDisabled(u8 *, s32, s32);
+extern "C" void LevelsMenu_SetPreviewPlayer(void *, void *, s32);
+extern "C" void LevelsMenu_Update(void *);
+extern "C" void RosterMenu_FillColumn(u8 *, s32, s32, u16 *);
 extern "C" void SeasonDayMenu_Build(u8 *arg0);
 extern "C" void* SeasonDayMenu_Destroy(void* arg0, int arg1);
 extern "C" void SeasonDayMenu_Update(u8 *arg0);
 extern "C" void SeasonStartMenu_UpdateSettingsChoice(u8 *arg0);
 extern "C" void SeasonStartMenu_UpdateTurn(u8 *arg0);
 extern "C" void SeasonStartMenu_UpdateTurnBack(u8 *p);
-extern "C" void CalendarMenu_RequestFiles(void);
-extern "C" void CalendarMenu_Build(void);
-extern "C" void CalendarMenu_Update(void);
-extern "C" void CalendarMenu_IsDebutDay(void);
-extern "C" void CalendarMenu_CanSkipFrom(void);
-extern "C" void CalendarMenu_BuildHelpBar(void);
-extern "C" void SkipDaysMenu_RequestFiles(void);
-extern "C" void SkipDaysMenu_Build(void);
-extern "C" void SkipDaysMenu_StartEnter(void);
-extern "C" void SkipDaysMenu_StartLeave(void);
-extern "C" void SkipDaysMenu_Refresh(void);
-extern "C" void SkipDaysMenu_Update(void);
-extern "C" void SkipDaysMenu_MustStop(void);
+extern "C" void CalendarMenu_RequestFiles(void *);
+extern "C" void CalendarMenu_Build(void *);
+extern "C" void CalendarMenu_Update(void *);
+extern "C" s32 CalendarMenu_IsDebutDay(void);
+extern "C" s32 CalendarMenu_CanSkipFrom(void);
+extern "C" void CalendarMenu_BuildHelpBar(void *);
+extern "C" void SkipDaysMenu_RequestFiles(void *);
+extern "C" void SkipDaysMenu_Build(u8 *);
+extern "C" void SkipDaysMenu_StartEnter(void *);
+extern "C" void SkipDaysMenu_StartLeave(void *);
+extern "C" void SkipDaysMenu_Refresh(void *);
+extern "C" void SkipDaysMenu_Update(void *);
+extern "C" s32 SkipDaysMenu_MustStop(void);
 extern "C" void SeasonDayMenu_Release(void);
 extern "C" void SeasonDayMenu_RequestFiles(void *arg0);
 
@@ -2080,7 +2078,7 @@ void SeasonStartMenu_DrawChoice(u8 *arg0, s32 arg1) {
 extern "C" void CursorFrame_SetHeight(void *, f32);
 extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern "C" void CursorFrame_SetWidth(void *, f32);
-extern "C" s32 Window_AddTextArray(...);
+extern "C" void Window_AddTextArray(void *, void *, void *, s32, void *, s32 *);
 #pragma push
 #pragma pool_data off
 struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));

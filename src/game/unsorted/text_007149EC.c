@@ -25,13 +25,12 @@ extern "C" void fn_1_7149EC(void) {
     lbl_1_data_16790C.c = lbl_1_data_1678F8;
 }
 
-extern "C" void ScreenBase_ForgetChild(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_OpenSheet(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_WaitFiles(void *);
 void *lbl_1_data_167930[40] = {
     0, 0, (void *)BootScene_Destroy, (void *)UpdateTask_TryCast, (void *)ScreenBase_ForgetChild, (void *)Screen_RunState,
     (void *)ScreenBase_Release, (void *)ScreenBase_Init, (void *)BootScene_AreFilesLoaded, (void *)BootScene_LoadFiles,

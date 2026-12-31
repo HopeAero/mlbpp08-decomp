@@ -55,6 +55,8 @@ void Pane_ClearChanged(void *);
 void Pane_StartClip(void *);
 void Pane_EndClip(void *);
 void Pane_SetScissor(void *);
+void Pane_AddRotX(void *, f32);
+void Pane_AddRect(void *, void *);
 
 #ifdef __cplusplus
 }

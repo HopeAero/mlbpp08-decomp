@@ -10,7 +10,7 @@
 #include "engine/system/frame_heap.h"
 
 extern void Math_CalcLookAt(void *, void *, void *, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 extern f64 sin(f64);
 extern f64 cos(f64);
 static inline f32 sinf_55B84(f32 x) {
@@ -66,9 +66,7 @@ void Math_CalcLookAt(void *arg0, void *__restrict arg1, void *arg2, void *__rest
 
 void *Camera_Create(void *camera) {
     void Camera_Init(void *);
-    void Camera_SetScissor(void *, f32 *);
-    s32 Layout_GetHeight(void);
-    s32 Layout_GetWidth(void);
+    void Camera_SetScissor(void *, void *);
     extern void *lbl_801568AC[];
     extern const f32 lbl_8031BF60;
     extern const f32 lbl_8031BF64;
@@ -215,7 +213,6 @@ struct Camera_80055928 {
 
 extern "C" {
 Mtx34_80055928 Mtx_Invert(Mtx34_80055928 *);
-void Camera_SetChanged(void *, s32);
 f64 tan(f64);
 u8 SCGetAspectRatio(void);
 void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
@@ -272,7 +269,7 @@ extern "C" void Camera_UpdateMatrices(Camera_80055928 *camera) {
 
 extern f64 sin(f64);
 extern f64 cos(f64);
-extern void Vec_Add(f32 *, f32 *, void *);
+extern void Vec_Add(void *, void *, void *);
 #pragma fp_contract off
 void Camera_UpdateByRotation(u8 *arg0) {
     f32 v2[4] __attribute__((aligned(16)));
@@ -369,10 +366,6 @@ public:
 };
 
 extern "C" {
-void Gfx_SetScissor(void *, const Rect_80055DF0 *);
-void Gfx_SetProjection(void *, void *);
-void Gfx_SetViewport(void *, void *);
-void fn_80045DF8(void *, void *);
 void Gfx_ClearBuffers(void *, s32, s32, f32 *, s32, f32);
 extern void *gCurrentCamera;
 }

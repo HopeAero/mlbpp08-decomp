@@ -22,6 +22,11 @@
 #include "game/season/ui/season_division_panel.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/team_logo.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/season/season_mode_task.h"
+#include "game/season/season_practice_model.h"
+#include "game/season/ui/growth_panel.h"
+#include "game/season/ui/season_shop_list.h"
 #pragma cplusplus on
 class VObj68D8A4 {
 public:
@@ -116,7 +121,7 @@ typedef struct Obj69032C {
 extern void *lbl_1_data_15EF78[];
 void Picture_Load(void *, s32, void *);
 void Picture_SetPalettes(void *, void *);
-void ClubSetup_Create(void *);
+void *ClubSetup_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *memset(void *, int, u32);
 typedef struct O6905F8 {
@@ -231,7 +236,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -481,7 +485,6 @@ extern "C" void ExpansionTeams_Free(void) {
 #pragma cplusplus reset
 
 void *Season_GetArrangeRecord(s32 arg0);
-void Arrange_CopyRecord(void *arg0, void *arg1);
 void ExpansionTeams_Init(void *arg0) {
     u8 *p = (u8 *)arg0 + 0x4A;
     s32 i;
@@ -531,14 +534,14 @@ void Season_PlaceTeam(s32 *arg0, int arg1, u32 arg2, int arg3, int arg4) {
 }
 
 extern void *lbl_1_data_15EF88[];
-extern Unk8003E330* fn_1_5FC5C8(Unk8003E330*);
+extern void *fn_1_5FC5C8(void *);
 Unk8003E330* SeasonModeTools_Create(register Unk8003E330* arg0) {
     fn_1_5FC5C8(arg0);
     arg0->unk0 = ((u8 *)lbl_1_data_15EF88);
     return arg0;
 }
 
-extern void fn_1_5FC604(void*, int);
+extern void *fn_1_5FC604(void *, s32);
 void* SeasonModeTools_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { fn_1_5FC604(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -571,9 +574,7 @@ void* SeasonModeTools_NewData(void* arg0, void* arg1) {
 
 void* SeasonDayWork_Create(void*);
 void* SeasonGameRecorder_Create(void*);
-void* SeasonUserGameTime_Create(void*);
 void* SeasonCalendar_Create(void*);
-void* SeasonPostseasonCheck_Create(void*);
 #pragma cplusplus on
 struct VObj690B24 {
     virtual void vf08(void *);
@@ -743,7 +744,6 @@ void* SeasonModeTools_NewDayEvents(void) {
     return p;
 }
 
-void* SeasonSkipTarget_Create(void*);
 void* SeasonModeTools_NewSkipTarget(void) {
     void* p = Memory_New(0xC);
     if (p != 0) {
@@ -760,7 +760,6 @@ extern "C" void SeasonModeTools_CreateMatch(VObj5C *self) {
     fn_1_60AA08(a, self->vf5C());
 }
 #pragma cplusplus reset
-extern void *SeasonRegularMatch_Init(void *);
 void* SeasonRegularMatch_New();
 void *SeasonRegularMatch_New(void *arg0) {
     extern void *gModeMatch[];
@@ -788,7 +787,7 @@ s32 SeasonModeTools_GetLastPlayerId(void) {
 }
 
 void *OfficeStadiumPicture_Create(void *);
-void OfficeStadiumPicture_BuildWindow(O3A *);
+void OfficeStadiumPicture_BuildWindow(void *);
 #pragma cplusplus on
 struct VObj690EE8 {
     virtual void vf08();
@@ -829,12 +828,9 @@ extern "C" void *OfficeStadiumPicture_New(void *arg0) {
 
 void *OfficeStadiumPicture_Create(void *arg0);
 
-void OfficeStadiumPicture_BuildWindow(O3A *);
-void OfficeStadiumPicture_BuildWindow(O3A *arg0);
-
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void * gExpansionTeams[2];
 
 s32 lbl_1_data_15EF10[10] = {

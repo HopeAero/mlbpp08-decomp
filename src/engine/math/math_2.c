@@ -1,6 +1,15 @@
 /* Functions from 0x80056074 to 0x80056D6C. */
 #include "common.h"
-#include "engine/math/math.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Buttons_CreateBase(void **);
+s32 Buttons_DestroyBase(s32, s32);
+s32 Math_AreVec4Equal(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma push
 #pragma cplusplus on

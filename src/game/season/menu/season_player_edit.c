@@ -9,7 +9,6 @@
 #include "game/mii/mii.h"
 #include "game/roster/player_pack.h"
 #include "game/season/menu/ability_search_menu.h"
-#include "game/season/menu/season_player_edit.h"
 #include "game/season/search_session_and_feats.h"
 #include "game/season/ui/leader_snapshot.h"
 #include "game/season/ui/season_character.h"
@@ -19,6 +18,27 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *AbilitySearchMenu_Create(void *);
+void *AbilitySearchMenu_Destroy(void *, s32);
+void AbilitySearchMenu_New(s32);
+void AbilitySearchMenu_Refresh(void *);
+void AbilitySearchMenu_Release(u8 *);
+void AbilitySearchMenu_StartEnter(void *);
+void AbilitySearchMenu_StartLeave(void *);
+s32 PlayerSearch_GetMode(void *);
+void PlayerSearch_ResetAbilityFilterTable(void *);
+void *SearchCategoryMenu_New(s32);
+s32 SeasonPlayerEdit_AreEditsUnchanged(void *);
+void SeasonPlayerEdit_CloseSession(void);
+void *SeasonPlayerEdit_GetSession(void);
+void SeasonPlayerEdit_RestoreOriginals(void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 extern "C" void Screen_Update();
 #pragma cplusplus reset
@@ -71,7 +91,7 @@ struct VObj55AE30 {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void *PageArrows_GetIndex(void *);
+extern s32 PageArrows_GetIndex(void *);
 void *memcpy(void *, const void *, unsigned long);
 
 void SeasonScreen_Build(void *);
@@ -82,8 +102,8 @@ void PlayerEditMap_SetPosition(int *, int);
 extern void PlayerEditMap_ClearTree(void *);
 extern void *PlayerEditMap_FindTreeEntry(void *, void *);
 extern void *PlayerEditMap_FindFirstTreeEntry(void *);
-extern void ListCursor_Destroy(void *, s32);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 void *memset(void *, int, unsigned long);
@@ -329,9 +349,6 @@ public:
 #pragma cplusplus reset
 s32 Roster_CountPlayers(void);
 u16 Roster_GetPlayerIdAt(void *, s32, s32);
-void *PackedPlayer_GetFirstName(void *);
-void *PackedPlayer_GetLastName(void *);
-void *PackedPlayer_GetSavedName(void *);
 void *SeasonPlayerEdit_InitEditRecord(void *);
 void PlayerEditMap_InsertRecord(void *, void *, void *, void *);
 /* Retrieves the current Season player editing session. */
@@ -792,21 +809,21 @@ typedef struct {
     s32 unk4;
     s32 cmp;
 } Unk85028Tree_5531F4;
-extern void AbilitySearchMenu_Update(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void AbilitySearchMenu_Update(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

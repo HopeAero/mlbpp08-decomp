@@ -68,6 +68,38 @@ void fn_1_3FB1D8(void);
 s32 Fielder_HasTagPlay(s32, s8);
 s32 Play_IsWithinFrames(s32);
 s32 Runner_GetIndex(void *);
+f32 fn_1_3F1540(s32);
+void Runner_SetDir(u32, u32);
+void Fielder_SetDir(u8, u16);
+void Fielder_SetHeadDir(u8, u16);
+void Fielder_SetHeadTilt(u8, u16);
+void Fielder_ResetLook(u8);
+u8 Fielder_GetStickEighth(u8);
+u8 Math_GetEighthDown(u16);
+void Fielder_AimAtBall(u8);
+void Math_GetStickForDir(u16, void *, void *);
+void Math_AddToAngle(u16 *, s32);
+void Math_AddToCenteredAngle(s16 *, s32);
+void Math_SubtractFromAngle(u16 *, s32);
+void Math_GetDirVector(u16, f32 *, f32 *);
+void Runner_CalcSpeed(u8);
+void Fielder_SetSpeedAhead(u8);
+void Fielder_SetSpeedToGoal(u8);
+u8 Fielder_CanReachBall(u8);
+u8 Fielder_CanReachInDive(u8);
+u8 Fielder_CanReachInLunge(u8);
+u8 Fielder_CanReachSliding(u8);
+u8 Fielder_CanReachInJump(u8);
+u8 Fielder_IsThrowClose(u8);
+u8 Fielder_IsNearGoal(u32);
+u8 Fielder_FindLowBallFrame(u8, f32);
+u8 Fielder_FindBallPassFrame(u8, f32);
+u8 Fielder_IsAtFlySpot(u8);
+u8 Fielder_IsAtMeetingPoint(u8);
+u8 Fielder_IsAtBackPoint(u8);
+u8 Fielder_IsNearLanding(u8);
+u8 Fielder_IsBehindLanding(u8);
+u8 Fielder_CanTagMidMotion(u8);
 
 #ifdef __cplusplus
 }

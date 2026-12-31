@@ -53,7 +53,7 @@ typedef struct Unk5ED1A8 {
     u8 f110;
 } Unk5ED1A8;
 extern u32 lbl_1_data_153888[];
-extern void TimedValue_GetProgress(void *);
+extern f32 TimedValue_GetProgress(u8 *);
 extern u32 lbl_1_data_153838[][2];
 extern void Pane_SetRotX(void *, f32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -168,7 +168,7 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-s32 ComposedPictureHolder_Get(void *);
+void *ComposedPictureHolder_Get(void *);
 }
 #pragma cplusplus reset
 

@@ -12,6 +12,7 @@ void SoundHeap_Destroy(s32);
 void SoundHeap_Init(void);
 void *SoundHeap_Alloc(u32);
 void SoundHeap_Free(void *);
+void SoundHeap_InsertFree(void *);
 
 #ifdef __cplusplus
 }

@@ -4,9 +4,18 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/match/hud/wind_panel.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 Button_GetPictures(void *);
+void WindPanel_Build(void *);
+void *WindPanel_Create(u8 *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct VObjC9C88 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -213,7 +222,7 @@ void* Button_Destroy(void* arg0, int arg1) {
 
 #pragma scheduling off
 /* Changes the picture of a button of a screen. */
-void Button_SetPicture(u8 *arg0) {
+void Button_SetPicture(u8 *arg0, void *arg1, void *arg2) {
     PictureGroup_Load(*(s32 *)(arg0 + 0xdc));
 }
 #pragma scheduling reset
@@ -373,9 +382,9 @@ s32 *Keyboard_GetVariantRows(PairCB804 *key_) {
 }
 #pragma function_align reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const u16 lbl_1_rodata_9EB8[88] = {
     283, 282, 377, 376, 706, 707, 708, 709, 710, 711, 2377, 1135, 712, 713, 714, 2245, 2386, 3192, 715, 1908, 2263,
     1555, 1591, 2079, 1308, 716, 717, 1936, 1575, 2050, 718, 719, 2003, 1047, 720, 2294, 2596, 3310, 721, 722, 2410,

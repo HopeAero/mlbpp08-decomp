@@ -3,7 +3,15 @@
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
 #include "game/roster/player_card.h"
-#include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *BatterGradeRow_Destroy(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 typedef struct Vec4f {
     f32 x;
     f32 y;
@@ -307,7 +315,6 @@ void BatterGradeRow_SetPlayer(u8 *self, void *arg1, void *arg2) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void Math_FillVec4(void *, float, float, float, float);
 C_F4C4 lbl_1_bss_0[10], lbl_1_bss_A0[4], lbl_1_bss_E0[10], lbl_1_bss_180[4];
 void fn_1_F4C4(void) {
     Math_FillVec4(&lbl_1_bss_0[0], 3.0f, 0.0f, 0.0f, 1.0f);
@@ -341,11 +348,11 @@ void fn_1_F4C4(void) {
 }
 __declspec(section ".ctors") static void (*const fn_1_F4C4_ctor)(void) = fn_1_F4C4;
 
-extern void Screen_AttachNodeAt(void);
-extern void BatterGradeRow_Build(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void *Screen_AttachNodeAt(void *, void *, s32);
+extern void BatterGradeRow_Build(void *, s32);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void * lbl_1_data_16E8[16] = {
     0, 0, (void *)BatterGradeRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

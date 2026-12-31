@@ -8,14 +8,14 @@
 #include "game/season/player_generator.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/panel.h"
+#include "game/ui/batter_grade_row.h"
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void Picture_Load(void *, s32, void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void Picture_Destroy(void *, int);
+extern void *Picture_Destroy(void *, s32);
 #include "pair.h"
 
-extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_133744[];
 #pragma cplusplus on
 struct V40D3C4Obj { virtual void vf08(int); };
@@ -90,7 +90,6 @@ static inline void vB40B4AC(void *p, P40B4AC *v) { ((Obj40B4AC *)p)->f28(v->x, v
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec40B4AC;
 typedef struct { s32 a; s32 b; u8 c; u8 d[2]; u8 e; u8 f; u8 pad[0x33]; } __attribute__((aligned(16))) Arg40B4AC;
-void Math_CopyVec4_F118();
 #pragma ppc_iro_level 0
 #pragma function_align 4
 
@@ -105,7 +104,7 @@ void Math_CopyVec4_F118();
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 
-void Picture_Destroy(void *, int);
+void *Picture_Destroy(void *, s32);
 void __destroy_arr(void *, void *, int, int);
 
 #pragma legacy_struct_alignment on
@@ -266,9 +265,9 @@ extern "C" void LifePastPlayerOptions_BuildFrames(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_133744[15] = {
     0, 0, (void *)LifePastPlayerOptions_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

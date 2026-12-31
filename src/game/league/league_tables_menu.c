@@ -29,8 +29,8 @@ class Obj3979C4 { public: virtual void v08(s32); };
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-extern s32 Pane_SetPos();
-extern void fn_1_14348(void *);
+extern void Pane_SetPos(void *, void *);
+extern void fn_1_14348(void);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 struct Obj38DEEC {
@@ -417,7 +417,7 @@ class D397EEC { public: virtual ~D397EEC(); };
 
 #pragma optimize_for_size reset
 
-void fn_1_14348(void *);
+void fn_1_14348(void);
 
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
@@ -481,18 +481,18 @@ extern void *Screen_GetLayer(s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -505,7 +505,7 @@ extern "C" s32 LeagueHeadToHeadMenu_Destroy(register s32 arg0, register int arg1
 extern "C" void LeagueHeadToHeadMenu_Init(void *arg0);
 extern "C" void LeagueHeadToHeadMenu_Release(u8 *arg0);
 extern "C" void LeagueHeadToHeadMenu_Build(void *arg0);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_UpdateMatrix(void *);
 u32 lbl_1_data_12BAF0[1] = { 0x400208f4 };
 s32 lbl_1_data_12BAF4 = 0x400208f0;
 u32 lbl_1_data_12BAF8[2] = { 0x400208f8, 0 };
@@ -678,7 +678,7 @@ void LeagueTableRowHead_SetTeam(O3A *arg0, s32 arg1) {
 
 void LeagueTableRowHead_SetPlace(void *arg0, s32 arg1) {
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     extern s32 lbl_1_data_12BB00[6];
     extern s32 lbl_1_data_12BAF4;
     f32 v[4] __attribute__((aligned(16)));
@@ -810,7 +810,7 @@ void LeagueHeadToHeadMenu_AddTitle(void *arg0) {
 }
 
 #pragma dont_inline reset
-extern void LeagueTableCell_SetBack(struct O3A *, s32);
+extern void LeagueTableCell_SetBack(void *, s32);
 #pragma ppc_iro_level 1
 typedef struct S3A4D60 { u8 pad[0x2BA4]; void *f2BA4; void *a[6]; void *b[6][6]; } S3A4D60;
 #pragma cplusplus on
@@ -878,15 +878,15 @@ void LeagueHeadToHeadMenu_BuildTable(S3A4D60 *self) {
 #pragma cplusplus  on
 extern "C" void *Screen_GetLayer(s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
-extern "C" void LeagueTableCell_SetBack(struct O3A *, s32);
+extern "C" void LeagueTableCell_SetBack(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma dont_inline on
 
-extern void Pane_Draw(void);
-extern void Pane_Update(void);
+extern void Pane_Draw(void *);
+extern void Pane_Update(void *);
 void *lbl_1_data_12BB28[16] = {
     0, 0, (void *)LeagueTableRowHead_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

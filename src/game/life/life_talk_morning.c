@@ -7,6 +7,7 @@
 #include "game/life/life_place_picture.h"
 #include "game/life/life_player.h"
 #include "game/life/life_talk_match.h"
+#include "game/life/life_people.h"
 typedef struct UnkBits_1_3A0 {
     u32 unk0;
     u32 unk4_0 : 12;
@@ -91,13 +92,12 @@ extern void LifeDayFlags_SetRecovered(UnkBits_1_3A0 *, u32);
 extern void LifeDayFlags_SetBabyBorn(UnkBits_1_47B72C *, u32);
 extern u32 LifeDayFlags_IsBabyExpected(u32 *);
 extern void LifeDayFlags_SetBabyExpected(UnkBits_1_47B72C *, u32);
-extern void LifeContact_AddPerson(s32, s32, s32, s32);
 extern void LifeSceneQueue_Add(void *, s32);
 extern void *Life_GetBabyDueDay(void);
 extern s32 Season_GetMonthAt(s32, void *);
 extern s32 Season_GetDayOfMonthAt(s32, void *);
 extern s32 Season_IsStopDay(s32, s32, u32);
-extern s32 Awards_IsWinner(u8, s32, u16);
+extern s32 Awards_IsWinner(s32, s32, u16);
 extern void Life_AddRankPoints(s32);
 extern void *LifeAwardLineList_Create(void *);
 extern void *LifeAwardLineList_Destroy(void *, int);

@@ -29,6 +29,7 @@ void *SuccessMain_Get(void);
 void *SuccessMain_Create(void *);
 s32 SuccessMain_GetMarkedPlace(u8 *);
 s32 SuccessMain_GetMarkedCommand(u8 *);
+s32 SuccessMain_GetMenuKind(void *);
 
 #ifdef __cplusplus
 }

@@ -38,7 +38,6 @@ typedef struct Unk236EEntry {
 } Unk236EEntry;
 
 typedef s32 (*SubstituteCondition)(void);
-void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];
@@ -582,9 +581,9 @@ s32 CpuSub_HasRelieversLeft(void) {
 #pragma pop
 
 #pragma dont_inline reset
-extern s32 Match_IsSeasonMode();
+extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode();
-extern s32 Match_IsLeagueMode();
+extern s32 Match_IsLeagueMode(void);
 extern s8 Traits_GetRecovery(void *);
 extern s32 Season_IsRegularSeason(void *);
 extern s32 Season_IsAllStarDay(void *);

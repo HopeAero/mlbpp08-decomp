@@ -5,6 +5,7 @@
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
 #include "engine/model/shape.h"
+#include "engine/2d/sprite.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -142,7 +143,7 @@ extern struct { u8 unk0[32]; } gMem2Heap;
 extern void *lbl_80155DE0[];
 extern void *gFileLoader;
 
-extern void* Memory_NewArray(s32);
+extern void *Memory_NewArray(u32);
 extern void* memset(void*, int, u32);
 
 extern void Memory_Delete(void*);
@@ -156,7 +157,6 @@ extern "C" { void WPADControlMotor(s32, s32); }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Sprite_SetImage(void *, void *);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
@@ -184,7 +184,7 @@ extern "C" s32 DiscErrorScreen_Init(u8 *arg0) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { s32 Engine_GetRootNode(void);  void Sprite_SetImage(void *, void *);  void PADControlMotor(s32, s32); }
+extern "C" { void *Engine_GetRootNode(void);    void PADControlMotor(s32, s32); }
 /* Modes 0 to 4 show a message picture, any other value hides it; a new message stops every rumble motor. */
 extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
     extern u8 lbl_80135DC0[];
@@ -285,7 +285,7 @@ static inline void Move_80042AF8(Pool_80042AF8 *p, Node_80042AF8 *n) {
     Unlink_80042AF8(p, n);
     Push_80042AF8(p, n);
 }
-s32 FileLoader_Init(void *arg0) {
+s32 FileLoader_Init(void *arg0, s32 arg1) {
     void DVDInit(void);
     void DVDSetAutoInvalidation(s32);
     void DVDSetAutoFatalMessaging(s32);
@@ -989,7 +989,7 @@ void FileLoader_Release(s32 arg0, s32 arg1) {
 }
 #pragma pop
 
-s32 FileLoader_IsLoaded(void *arg0, u32 arg1) {
+s32 FileLoader_IsLoaded(void *arg0, s32 arg1) {
     u8 *node = *(u8 **)((u8 *)arg0 + 8);
     while (node != 0) {
         if (*(u32 *)(node + 0x50) == arg1) {

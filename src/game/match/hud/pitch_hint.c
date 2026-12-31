@@ -11,6 +11,7 @@
 #include "engine/gfx/random.h"
 #include "game/success/success_congrats.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/broken_bat.h"
 
 extern u8 *gMatch;
 
@@ -287,7 +288,6 @@ struct Panel_C52F4 {
 extern "C" {
 s32 Match_GetControlMode(void);
 u32 Player_GetPitchType(Pitcher_C52F4 *, u32);
-u8 Player_GetPitchLevel(Pitcher_C52F4 *, u32);
 void *Text_GetLanguage(void);
 void Surf_SetQuadX(void *, s32, s16, s16);
 void Surf_SetQuadY(void *, s32, s16, s16);
@@ -594,7 +594,7 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 /* Shows or hides the hint of the next pitch. */
-extern "C" void PitchHint_SetVisible(VHolder *arg0) {
+extern "C" void PitchHint_SetVisible(VHolder *arg0, s32 arg1) {
     arg0->sub.vf10();
 }
 #pragma cplusplus reset

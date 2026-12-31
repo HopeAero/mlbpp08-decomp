@@ -3,9 +3,17 @@
 #include "game/screen.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
-#include "game/match/celebration_cast.h"
 #include "engine/gfx/render_state.h"
 #include "engine/model/model_node.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void CelebrationActor_HideShadow(void *);
+void CelebrationActor_Update(void *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };

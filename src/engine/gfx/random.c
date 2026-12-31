@@ -1,5 +1,6 @@
 /* Functions from 0x8001926C to 0x8001A730. */
 #include "common.h"
+#include "engine/model/skin_model.h"
 
 
 #pragma opt_common_subs off
@@ -10,7 +11,6 @@ typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; } Time8001926C;
 extern u32 gRandomSeed;
 extern s32 gRandomSecondSeed;
 extern u8 lbl_8031AB40;
-s32 Clock_GetDate(u16 *arg0);
 static inline void step8001926C(void) {
     gRandomSeed = gRandomSeed * 0x41C64E6D + 0x3039;
 }

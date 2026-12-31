@@ -24,6 +24,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/season/menu/season_lineup_menus.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -53,7 +57,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -80,7 +83,7 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 
 extern s32 TradeOffer_IsToUser(void *);
 extern s32 TradeOffer_IsUserPending(void);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
@@ -94,7 +97,7 @@ extern void SeasonSceneQueue_Clear();
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-void ListCursor_Destroy(void *, int);
+void *ListCursor_Destroy(void *, s32);
 void *SeasonSceneQueue_PopScene();
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -116,7 +119,7 @@ public:
 };
 #pragma cplusplus reset
 extern void SeasonScreen_Build(void *);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern u8 *SeasonTradeState_GetSearch(void);
 
 #pragma cplusplus on
@@ -223,11 +226,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct Obj64A8B8 {
     char pad0[0x2BE8]; s32 m2BE8;
 };
@@ -242,8 +240,8 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
@@ -274,7 +272,6 @@ s32 Input_IsDeletePressed(s32);
 #pragma dont_inline on
 
 extern void SeasonTradeState_Close(void);
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -329,10 +326,8 @@ extern s32 lbl_1_data_158288[4][17];
 
 void CursorFrame_SetSizeKind(void *, int);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void SeasonLayout_GetPicturePosition(void *, s32, s32);
+void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void Pane_SetPos(void *, void *);
-void SeasonLayout_GetGridCellPosition(void *, s32, s32 *, s32, s32);
-void Math_CopyVec4_F118(void *, void *);
 
 #pragma pop
 
@@ -361,7 +356,7 @@ void SeasonScreen_Refresh(void *);
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -430,7 +425,6 @@ void *Screen_GetLayer(void *, int);
 #pragma dont_inline reset
 
 void SeasonScreen_Build(void *);
-void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
@@ -541,7 +535,6 @@ extern void *Screen_GetLayer(void *, int);
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" s32 Season_CountDivisionTeams(s32, s32);
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -611,9 +604,9 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void fn_1_14340(void *);
+extern void fn_1_14340(void);
 
-extern void fn_1_14330(void *);
+extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -927,7 +920,7 @@ typedef struct RosterItem664 {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -992,7 +985,7 @@ extern s32 ListCursor_MoveRight(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 Window_AddTextArray(...);
+extern "C" void Window_AddTextArray(void *, void *, void *, s32, void *, s32 *);
 #pragma push
 #pragma pool_data off
 struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
@@ -1122,11 +1115,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1526,7 +1519,7 @@ struct S671AEC { u8 pad0[0x2BA8]; u8 cursor[0x74]; void *m2C1C; void *m2C20; voi
 extern "C" s32 *Season_GetDivisionTeams(s32, s32);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 struct V671AEC { s32 v[4]; } __attribute__((aligned(16)));
 struct O671AEC { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(s32); };
 /* Lists the clubs in the chosen division and marks teams with trade offers. */
@@ -1614,7 +1607,6 @@ extern "C" void TradeTeamMenu_FillDivisionTeams(S671AEC *self) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern void *SeasonFielderRoleMenu_Create(char *);
 /* Opens the Season fielder roles screen. */
 void *SeasonFielderRoleMenu_New(void *arg0) {
     void *p = Memory_New(0x12700);
@@ -1627,18 +1619,18 @@ void *SeasonFielderRoleMenu_New(void *arg0) {
     return p;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);

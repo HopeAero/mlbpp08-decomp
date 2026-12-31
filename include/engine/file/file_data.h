@@ -21,6 +21,7 @@ void TextureSetHook_AfterDraw(void);
 void TextureSetHook_AfterLoad(void);
 void *AdditiveShader_Create(void);
 s32 AdditiveShader_SetModel(void *, void *);
+void *FileData_LoadMotion(s32, u32);
 
 #ifdef __cplusplus
 }

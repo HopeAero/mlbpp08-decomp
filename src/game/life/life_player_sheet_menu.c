@@ -28,6 +28,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
+#include "game/life/life_trait_panel.h"
+#include "game/profile/profile_match.h"
+#include "game/success/success_window.h"
+#include "game/ui/batter_grade_row.h"
 void LifePlayerSheetMenu_BuildFigures(u8 *);
 void LifePlayerSheetMenu_WaitFigures(u8 *);
 void LifePlayerSheetMenu_ShowFigure(u8 *);
@@ -40,11 +44,10 @@ void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 void Screen_SetState(void *, s32);
 s32 *LifePanelList_GetAt(void *, u32);
-extern void LifeInputPanel_SetPaused(void *, s32);
 #pragma cplusplus on
 struct V43F95C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(s32); };
 #pragma cplusplus reset
-extern void fn_1_14348(void *);
+extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 void LifePlayerSheetMenu_WaitFigureFiles(u8 *);
 void LifePlayerSheetMenu_AllowFigures(void *);
@@ -79,12 +82,11 @@ public:
 #pragma cplusplus reset
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern u8 *gMatch;
-extern void *Life_GetNewPlayer(void);
+extern u8 *Life_GetNewPlayer(void);
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
@@ -121,7 +123,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
-void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline on
 
@@ -150,7 +151,6 @@ extern "C" f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
 
 #pragma cplusplus on
 
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus off
@@ -362,15 +362,12 @@ void *LifeInputPanel_GetGroup(void *);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 void *LifePanelList_Append(void *, s32);
 void *SeasonRosterNameRow_New(void *, s32);
-void *PackedPlayer_GetSavedName(void *);
 void PlayerPlate_SetName(void *, void *);
-void PlayerPlate_SetBack(void *, s32);
-u8 PackedPlayer_GetRecordTeam(void *);
 s32 Life_FindClubIndex(u8);
 void Anim_SetMoverMirrored(void *, s32);
 void MenuPitcherAnim_StartDemo(void *);
 u8 PackedPlayer_GetBattingSide(void *);
-void Pane_SetRect(void *, f32 *);
+void Pane_SetRect(void *, void *);
 void Model_SetSkinColor(void *, u8);
 u32 PackedPlayer_GetSkinColor(void *);
 u16 PackedPlayer_GetBirthYear(void *);
@@ -389,10 +386,8 @@ s32 Life_GetLastTrait(s32);
 void MenuBatterAnim_StartDemo(void *);
 void MenuBatterAnim_SetForm(void *, s32, s32);
 void MenuPitcherAnim_SetForm(void *, s32, s32);
-void *ShopItem_Get(s32);
+void *ShopItem_Get(u32);
 s32 ShopItem_GetNamePicture(s32);
-u32 LifeInputPanel_GetStep(void *);
-s32 LifeInputPanel_HasChanged(void *);
 u8 PackedPlayer_GetMainPosition(void *);
 void LifePlayerSheetMenu_InitLine(u8 *);
 void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *);
@@ -401,11 +396,11 @@ u32 LifePlayerSheetMenu_GetFormNumber(Scene_43E54C *, s32);
 }
 #pragma cplusplus reset
 void DirectionalLight_Destroy(void *, s32);
-void ModelSet_Create(void *);
-void MenuBatterAnim_Create(void *);
-void MenuPitcherAnim_Create(void *);
+void *ModelSet_Create(void *);
+void *MenuBatterAnim_Create(void *);
+void *MenuPitcherAnim_Create(void *);
 void *LifePanelList_Create(void *);
-void SlideGroup_Create(void *);
+void *SlideGroup_Create(void *);
 extern void *lbl_1_data_137390[];
 /* Starts the sheet where the new player of MLB Life is made, question by question. */
 void *LifePlayerSheetMenu_Create(void *arg0) {
@@ -472,10 +467,10 @@ void *LifePanelList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
-extern void MenuPitcherAnim_Destroy(void *, s32);
-extern void MenuBatterAnim_Destroy(void *, s32);
-extern void MenuBatterModel_Destroy(void *, s32);
-extern void ModelSet_Destroy(void *, s32);
+extern void *MenuPitcherAnim_Destroy(void *, s32);
+extern void *MenuBatterAnim_Destroy(void *, s32);
+extern void *MenuBatterModel_Destroy(void *, s32);
+extern void *ModelSet_Destroy(void *, s32);
 extern void AmbientLight_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
 /* Deletes the sheet where the new player of MLB Life is made, question by question. */
@@ -508,8 +503,8 @@ void *LifePlayerSheetMenu_Destroy(void *arg0, s32 arg1) {
 extern s32 ModelFiles_Get();
 extern s32 ModelFiles_HasMemory();
 extern s32 ModelFiles_ReleaseMemory();
-extern s32 ModelFiles_ReleaseList();
-extern s32 MotionFiles_Get();
+extern void ModelFiles_ReleaseList(void *, s32);
+extern void *MotionFiles_Get(void);
 extern s32 MotionFiles_HasMemory();
 extern s32 MotionFiles_ReleaseMemory();
 #pragma push
@@ -1340,39 +1335,34 @@ void LifePlayerSheetMenu_WaitFigureFiles(u8 *arg0) {
 }
 extern int PackedPlayer_GetEarringSide();
 extern int PackedPlayer_GetEarringColor();
-extern int Model_SetExpression();
-extern int Camera_SetMode();
-extern int Camera_SetEye();
-extern int Camera_SetTarget();
-extern int Camera_SetUp();
-extern int Camera_SetFov();
-extern int Math_CopyRect();
-extern int Node_SetColor();
+extern void Model_SetExpression(void *, s32);
+extern void Camera_SetMode(void *, s32);
+extern void Camera_SetEye(void *, void *);
+extern void Camera_SetTarget(void *, f32 *);
+extern void Camera_SetUp(void *, f32 *);
+extern void Camera_SetFov(void *, f32);
+extern void Node_SetColor(void *, void *);
 extern int Vec_NormalizeSelf();
-extern int ModelSet_Init();
+extern s32 ModelSet_Init(void *, void *, void *);
 extern int PackedPlayer_SetRecordTeam();
-extern int MenuBatterAnim_SetModel();
-extern int MenuPitcherAnim_SetModel();
-extern int Model_SetLoadsOwnFiles();
-s32 Model_SetPosition();
-extern int Model_SetFieldRole();
+extern void MenuBatterAnim_SetModel(void *, void *);
+extern void MenuPitcherAnim_SetModel(void *, void *);
+extern void Model_SetLoadsOwnFiles(void *, s32);
+void Model_SetPosition(void *, void *);
+extern void Model_SetFieldRole(void *, s32);
 extern int PackedPlayer_GetUniformNumber();
 extern int Model_SetUniform();
-extern int Uniform_GetClubUniform();
+extern u8 *Uniform_GetClubUniform(s32, s32);
 extern int PackedPlayer_GetFace();
-extern int Model_SetAccessory1();
-extern int PackedPlayer_GetAccessory1();
-extern int Model_SetAccessory2();
-extern int PackedPlayer_GetAccessory2();
-extern int MenuBatterModel_SetBatType();
-extern int PackedPlayer_GetBatType();
-extern int Model_SetGloveColor();
-extern int PackedPlayer_GetGloveColor();
+extern void Model_SetAccessory1(void *, s32);
+extern void Model_SetAccessory2(void *, s32);
+extern void MenuBatterModel_SetBatType(void *, s32);
+extern void Model_SetGloveColor(void *, s32);
 extern int PackedPlayer_GetHairStyle();
 extern int PackedPlayer_GetHairColor();
 extern int PackedPlayer_GetBeard();
 extern int PackedPlayer_GetBeardColor();
-extern int Model_SetGlasses();
+extern void Model_SetGlasses(void *, s32);
 extern int PackedPlayer_GetGlasses();
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -1514,12 +1504,11 @@ extern "C" void LifePlayerSheetMenu_ShowFigure(u8 *arg0) {
 typedef void (*F1441A08)(void *);
 /* Repeats the movements of the figures; a switch hitter changes side each time. */
 void LifePlayerSheetMenu_MoveFigures(u8 *self) {
-    s32 Model_SetPosition();
-    s32 MenuPitcherAnim_IsDemoOver();
-    s32 MenuBatterAnim_RepeatOtherSide();
-    s32 Anim_IsMoverMirrored();
-    s32 MenuBatterAnim_RepeatFromStance();
-    s32 MenuBatterAnim_IsDemoOver();
+    void Model_SetPosition(void *, void *);
+    s32 MenuPitcherAnim_IsDemoOver(void *);
+    void MenuBatterAnim_RepeatOtherSide(void *);
+    void MenuBatterAnim_RepeatFromStance(void *);
+    s32 MenuBatterAnim_IsDemoOver(void *);
     s32 n = ((s32 (*)(void *))PackedPlayer_GetBattingSide)(Life_GetNewPlayer());
     MenuBatterAnim_Update(self + 0x8F50);
     if ((u8)n < 2) {
@@ -1665,19 +1654,19 @@ extern "C" void *LifePanelChunk_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

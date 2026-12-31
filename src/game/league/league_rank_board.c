@@ -17,6 +17,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/match/game_root.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -151,7 +152,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 }
 #pragma pop
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
@@ -831,8 +832,6 @@ extern "C" void LeagueRankBoard_Build(void *arg0) { LeagueRankBoard_BuildParts(a
 extern "C" void LeagueRankBoard_AddRow(void *arg0, void *arg1) {
     extern int LeagueRankRowList_GetCount(int *);
     extern void LeagueRankRowList_Add(void *);
-    extern void Screen_MoveNode(void *, void *, s32);
-    extern void Pane_GetWorldPos(void *, void *);
     extern const f32 lbl_1_rodata_28340;
     u8 *self = (u8 *)arg0;
     f32 str[2] __attribute__((aligned(16)));
@@ -1163,9 +1162,9 @@ extern "C" void *LeagueRankRowChunk_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_12B378[6] = { 0x40034760, 0x40022360, 0x40034980, 0x40034ba0, 0x40034dc0, 0x40034fe0 };
 void *lbl_1_data_12B390[16] = {
     0, 0, (void *)LeagueRankRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

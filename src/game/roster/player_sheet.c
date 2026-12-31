@@ -14,16 +14,50 @@
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
-#include "game/roster/player_sheet.h"
 #include "game/save/save_block.h"
 #include "game/sound/commentary_queue.h"
 #include "game/success/success_congrats.h"
 #include "game/ui/confetti.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/at_bat/broken_bat.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ListCursor_SetHorizontalMode(void *, s32);
+void ListCursor_SetVerticalMode(void *, s32);
+f32 Math_SinFloat(f32);
+void *PlayerSheet_CreateIn(void *, void *);
+void PlayerSheet_SetVisible(void *, s32);
+u8 Player_GetAccessory1(u8 *);
+u8 Player_GetAccessory2(void *);
+u8 Player_GetArmStrength(u8 *);
+u8 Player_GetBatType(void *);
+u16 Player_GetBirthDay(u8 *);
+u16 Player_GetBirthMonth(u8 *);
+u16 Player_GetBirthYear(u8 *);
+u8 Player_GetContact(u8 *);
+u8 Player_GetControl(void *);
+u8 Player_GetErrorResistance(u8 *);
+u8 Player_GetGloveColor(void *);
+s32 Player_GetHotZone(u8 *, u32, u32, u32);
+u8 Player_GetOrigin(void *);
+u8 Player_GetRecordTeam(void *);
+u8 Player_GetStamina(void *);
+u32 Player_GetVoiceKey(void *);
+void Player_SetBattingAverage(void *, u32);
+void Player_SetOrigin(void *, u32);
+void fn_1_773C(void *, u32);
+void fn_1_7750(void *, u8);
+u8 fn_1_ECBC(void *);
+u8 fn_1_ECC4(void *);
+#ifdef __cplusplus
+}
+#endif
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
+extern void *Picture_Destroy(void *, s32);
 s32 Player_IsUsed(u8 *arg0);
 
 void *AbilityPlate_New(void *);
@@ -143,8 +177,8 @@ struct Unk4AE0Cls {
 
 #pragma dont_inline reset
 
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
+extern void *Picture_Create(void *);
+extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -364,7 +398,7 @@ void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 void NumberText_SetAlign(void *, s32);
-void ButtonPicture_SetButton(void *, s32, s32);
+void ButtonPicture_SetButton(void *, void *, void *);
 void *PlayerPlate_New(void *, s32);
 void *Label_Add(void *, s32, u16);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -596,16 +630,11 @@ static s32 ids1598_6B98[21][2] = {
 static s32 ids1640_6B98[13] = { 0x74, 0x75, 0x76, 0x77, 0x78, 0x79, 0x7A, 0x7B, 0, 0, 0, 0, 0 };
 static s32 ids1678_6B98[10] = { 0x6A, 0x6B, 0x6C, 0x6D, 0x6E, 0x6F, 0x70, 0x71, 0x72, 0x73 };
 extern "C" {
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void Player_SetSavedName(void *, void *);
-void Player_SetFirstName(void *, void *);
-void Player_SetLastName(void *, void *);
-void Player_SetRecordTeam(void *, u32);
+void Player_SetRecordTeam(void *, u8);
 void Player_SetMainPosition(void *, s32);
-void Player_SetHomeRuns(void *, s32);
-void Player_SetRunsBattedIn(void *, s32);
 void Player_SetTrajectory(void *, s32);
 void Player_SetThrowingHand(void *, s32);
 void Player_SetBattingSide(void *, s32);
@@ -620,8 +649,6 @@ void Player_SetAccessory1(void *, u32);
 void Player_SetAccessory2(void *, u32);
 void Player_SetBattingForm(void *, s32);
 void Player_SetPitchingForm(void *, s32);
-void Player_SetPitchType(void *, s32, u32);
-void Player_SetPitchLevel(void *, s32, u32);
 extern void *lbl_1_data_16A0[];
 }
 #pragma legacy_struct_alignment on
@@ -825,7 +852,7 @@ extern "C" void *PlayerSheet_Create(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 /* Sets which team a player belongs to; his uniform comes from it. */
-void Player_SetRecordTeam(void *arg0, u32 arg1) {
+void Player_SetRecordTeam(void *arg0, u8 arg1) {
     *(u8 *)((u8 *)arg0 + 0x54) = arg1;
 }
 
@@ -1176,10 +1203,10 @@ s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Match_IsSuccessMode(void);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
-void ListCursor_MoveLeft(void *);
-void ListCursor_MoveRight(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
+s32 ListCursor_MoveLeft(void *);
+s32 ListCursor_MoveRight(void *);
 s32 ListCursor_IsAtTop(void *);
 s32 ListCursor_IsAtBottom(void *);
 void PlayerSheet_KeepCursorPlace(void *, s32, s32);
@@ -1996,7 +2023,6 @@ extern "C" void PlayerSheet_DrawHeader(u8 *arg0) {
 extern "C" {
 u16 Player_GetEarnedRunAverage(void *);
 u8 Player_GetPitchSpeed(void *);
-u16 Player_GetPitchingForm(void *);
 u8 Player_GetThrowingHand(void *);
 u16 Player_GetUniformNumber(void *);
 u8 Pitch_KmhToMph(u8);
@@ -2587,7 +2613,6 @@ extern "C" void PlayerSheet_DrawStyle(Screen_6B98 *self) {
 #pragma cplusplus on
 extern "C" {
 void *Player_GetFirstName(void *);
-void *Player_GetLastName(void *);
 u8 Player_GetAptitude(void *, s32);
 }
 /* Fills the page of the profile. */
@@ -2797,7 +2822,7 @@ s32 Player_IsUsed(u8 *arg0) {
 }
 
 /* Shows an unpacked player on the sheet with his years as a professional and with the team. */
-void PlayerSheet_ShowPlayerWithYears(u8 *arg0, void *arg1, u32 arg2) {
+void PlayerSheet_ShowPlayerWithYears(u8 *arg0, void *arg1, u8 arg2) {
     *(u32 *)(arg0 + 0x138) = (u8)Player_GetProYears(arg1);
     *(u32 *)(arg0 + 0x13C) = arg2;
     arg0[0x140] = Player_IsRookie(arg1);
@@ -2816,7 +2841,7 @@ void PlayerSheet_ShowPackedPlayer(u8 *arg0, void *arg1, void *arg2) {
 
 /* Gives the player sheet the player to show, with his years as a professional and his years with the
    team. */
-void PlayerSheet_SetPlayer(u8 *arg0, void *arg1, void *arg2, u32 arg3) {
+void PlayerSheet_SetPlayer(u8 *arg0, void *arg1, void *arg2, u8 arg3) {
     *(u32 *)(arg0 + 0x138) = PackedPlayer_GetProYears(arg1);
     *(u32 *)(arg0 + 0x13C) = arg3;
     arg0[0x140] = PackedPlayer_IsRookie(arg1) != 0;
@@ -2852,7 +2877,7 @@ void PlayerSheet_SetFilled(void *arg0, u32 arg1) {
 }
 
 /* Puts the player sheet at a place on the screen. */
-void *PlayerSheet_SetPos(void *arg0) {
+void *PlayerSheet_SetPos(void *arg0, f32 arg1, f32 arg2) {
     return Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x4C));
 }
 

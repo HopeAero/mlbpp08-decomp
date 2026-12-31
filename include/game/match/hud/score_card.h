@@ -10,6 +10,7 @@ extern "C" {
 
 void *ScoreCard_Create(void *);
 void ScoreCard_FreeParts(void *);
+s32 ScoreCard_IsLoaded(void *);
 
 #ifdef __cplusplus
 }

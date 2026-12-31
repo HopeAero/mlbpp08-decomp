@@ -14,6 +14,9 @@
 #include "game/anim/umpire_anim_and_dressing.h"
 #include "game/model/plate_group.h"
 #include "game/sound/commentary.h"
+#include "game/match/lineup_sort.h"
+#include "game/roster/player_sheet.h"
+#include "game/system/mode_checks_and_memory.h"
 #pragma dont_reuse_strings on
 s32 lbl_1_data_1218A0 = -1; /* the lane of the last frame */
 void MatchState_ReleaseClubData(void);
@@ -134,7 +137,7 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 void HomeRunState_NextStep(void *);
 void MatchState_SetBallparkTime(void);
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void MatchState_ResetForReturn(void *);
@@ -359,8 +362,6 @@ extern void PauseMenu_Close(void *);
 
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -377,7 +378,6 @@ extern s32 Fade_IsRunning();
 
 #pragma dont_inline reset
 
-s32 Fade_IsRunning(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -426,7 +426,7 @@ void MatchState_SetFileLists(void *, const void *, const void *);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 
 s32 MatchLooks_IsAllDone(void);
@@ -542,7 +542,7 @@ void *HomeRunState_Create(s32 arg0) {
 /* Takes apart a round of home runs. */
 void *HomeRunState_Destroy(u8 *arg0, s32 arg1) {
     extern int HomeRunState_DestroySteps(int, int);
-    extern void MatchState_Destroy(void *, s32);
+    extern void *MatchState_Destroy(void *, s32);
     if (arg0 != 0) {
         HomeRunState_DestroySteps((int)(arg0 + 0x3AA8), -1);
         MatchState_Destroy(arg0, 0);
@@ -577,7 +577,7 @@ s32 HomeRunState_Init(void) {
     MatchState_Init();
     return 1;
 }
-extern void fn_1_2F0CA4(void);
+extern s32 fn_1_2F0CA4(void);
 const s32 lbl_1_rodata_25F18[2] = { 0, 0 };
 const s32 lbl_1_rodata_25F20[2] = { 1707, 0 };
 
@@ -587,15 +587,13 @@ void HomeRunState_SetupRules(void *arg0) {
     extern void Match_Start(void);
     extern void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
     extern void Player_SetPitchingForm(void *, s32);
-    extern void Player_SetPitchSpeed(void *, s32);
-    extern void Player_SetStamina(void *, s32);
-    extern void Player_SetSkinColor(void *, s32);
-    extern void Player_SetGloveColor(void *, s32);
+    extern void Player_SetPitchSpeed(void *, u8);
+    extern void Player_SetStamina(void *, u8);
+    extern void Player_SetSkinColor(void *, u32);
+    extern void Player_SetGloveColor(void *, u32);
     extern void Player_SetThrowingHand(void *, s32);
-    extern void Player_SetCatcherTrait(void *, s32);
-    extern u8 Player_GetRecordTeam(void *);
+    extern void Player_SetCatcherTrait(void *, s8);
     extern u16 Player_GetPitchingForm(void *);
-    extern s32 Rand_Range(s32);
     extern u8 Player_GetBattingSide(void *);
     extern u8 *gAtBat;
     u8 tmp[25];
@@ -718,7 +716,7 @@ void HomeRunState_RunLevel(void *p, void *arg1, s32 arg2);
 Step16 lbl_1_data_1218B8[4] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
-s32 Player_GetPower(void *);
+u8 Player_GetPower(void *);
 s32 Player_GetTrajectory(void *);
 s32 *HomeRunMode_GetCurrentResult(void);
 /* Works out the points of a try in Home Run mode from the home runs and the batter's strength. */
@@ -1205,12 +1203,11 @@ void HomeRunState_PrepareAtBat(u8 *arg0) {
         HomeRunState_NextStep(arg0 + 0x3AA8);
     }
 }
-void Match_ReadPauseButton();
+void Match_ReadPauseButton(void);
 void Match_RefreshPlace();
 s32 HomeRunState_IsRoundOver(void);
 void HomeRunState_SetStep(s32 *p, s32 val);
 void HomeRunState_SetLevelStep(s32 *arg0, s32 arg1, s32 arg2);
-s32 Fade_IsRunning(void);
 
 /* One frame of the at-bat of the round; count, outs and runners stay at zero. */
 void HomeRunState_UpdateAtBat(u8 *self) {
@@ -1374,7 +1371,7 @@ void HomeRunState_FadeOutFieldPlay(u8 *arg0)
 typedef struct { u32 pad:11, f:2, rest:19; } Bits2FE368;
 #pragma dont_inline off
 #pragma inline_depth(8)
-void Ballpark_SetTimeOfDay(void *, unsigned long, unsigned long, void *);
+void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
 static inline u32 Room2FE368(u8 *p) { return *(u16 *)(p + 0x37C0E); }
 static inline u8 *Game2FE368(void) { return (u8 *)gAtBat; }
 /* Goes to the next pitch; whoever has hit only home runs gets an extra one after the tenth and the sky changes. */
@@ -1742,7 +1739,7 @@ void HomeRunState_WaitPauseFade(u8 *arg0) {
 
 /* Closes the views to leave the field (home runs). */
 void HomeRunState_ClosePauseViews(u8 *arg0) {
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     s32 v = *(s32 *)(arg0 + 0x44);
     if (v >= 0) {
         AtBat_CloseScene();
@@ -1790,7 +1787,7 @@ void HomeRunState_LeavePauseToScreen(u8 *arg0) {
 void HomeRunState_WaitPauseScreen(u8 *arg0) {
     extern void *Scene_GetManager(void);
     extern s32 Scene_IsMatchBack();
-    extern void Fade_SetOpacity(f32);
+    extern s32 Fade_SetOpacity(f32);
     extern void HomeRunState_NextStep(void *);
     Scene_GetManager();
     if (Scene_IsMatchBack() != 0) {
@@ -1863,8 +1860,7 @@ void HomeRunState_WaitPauseLastFiles(u8 *arg0)
 void HomeRunState_ReturnFromPause(u8 *arg0) {
     extern u8 *gMatch;
     extern void Match_RefreshFielders(void);
-    extern void LineupChange_Resolve(void *);
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     u8 b = gMatch[0x19F08];
     u8 a = gMatch[0x18];
     Match_RefreshFielders();

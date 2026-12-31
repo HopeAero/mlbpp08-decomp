@@ -13,7 +13,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
-int Screen_SetState();
+#include "engine/gfx/file_loader.h"
+void Screen_SetState(void *, s32);
 /* The files of this page. */
 const s32 gProfileBattingFiles[2] = { 0xD42, 0 };
 #pragma cplusplus on
@@ -22,11 +23,11 @@ struct V52373C { virtual void vf08(int); };
 void Pane_SetX(void *, f32);
 void Pane_SetY(void *, f32);
 void *ProfileBattingMenu_Create(void *);
-extern void NumberText_SetValue(void *, u32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_Create(void *, void *);
 extern void *lbl_1_data_144AA0[];
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 
 s16 *Layout_GetPlace(s32, void *);
 void Pane_SetPosXY(void *, f32, f32);
@@ -40,7 +41,6 @@ void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw reset
 
-extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma cplusplus on
 class Obj51A944 {
@@ -135,7 +135,7 @@ void *ProfileBattingMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void Pane_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void *ProfileBattingMenu_Destroy(void *arg0, s32 arg1) {
@@ -574,20 +574,20 @@ extern "C" void ProfileBattingMenu_ShowStats(void *arg0) {
 #pragma function_align reset
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

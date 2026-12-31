@@ -16,6 +16,7 @@
 #include "game/season/all_star_data.h"
 #include "game/season/schedule_maker.h"
 #include "game/season/team_news.h"
+#include "game/life/life_real_player_menu.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2B928[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2B92C[] = { 416, 450, 0xFFFF };
@@ -210,7 +211,6 @@ typedef struct { u8 b7:1; u8 b6:1; u8 b5:1; u8 b4:1; u8 b3:1; u8 b2:1; u8 b1:1; 
 
 s32 Season_GetShortYear(void);
 s32 LifeSeason_GetStartKind(void);
-u32 LifeDayFlags_IsTrustRaised(UnkBits_1_740 *);
 u32 Season_GetStopDate(void *, s32);
 u8 PackedPlayer_GetMainPosition(void *);
 s32 LifeSeason_GetOakley(void);
@@ -333,14 +333,14 @@ s32 LifeTalk_PickTeammateLike(s32 team, u16 exclude, u32 byRecord, s32 filter, s
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-extern void *fn_1_46A9A8(register void *arg0, register int arg1);
+extern void *fn_1_46A9A8(void *, s32);
 extern void *fn_1_46A96C(void *arg0);
 extern int fn_1_46AA08(void *arg0);
 extern int fn_1_46AA00(void *arg0);
 #pragma use_lmw_stmw on
 /* Chooses which player talks to him: a friend of the team first, and if he is Oakley, older or younger. */
 s32 LifeTalk_PickSpeaker(u16 *out, u8 *result, s32 team) {
-    extern s32 Life_FindClubIndex(s32);
+    extern s32 Life_FindClubIndex(u8);
     extern s32 PlayerTable_GetRecordTeam(u16);
     extern u32 PackedPlayer_GetProYears(void *);
     extern s32 LifeContact_GetKind(void *);
@@ -398,7 +398,7 @@ void *fn_1_46A96C(void *arg0) {
 }
 
 void *fn_1_46D368(void *, int);
-void *fn_1_46A9A8(register void *arg0, register int arg1) {
+void *fn_1_46A9A8(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_46D368(arg0, -1);
         if (arg1 > 0) {
@@ -408,7 +408,7 @@ void *fn_1_46A9A8(register void *arg0, register int arg1) {
     return arg0;
 }
 #pragma use_lmw_stmw on
-u32 Season_GetEventDate(void *, s32);
+s32 Season_GetEventDate(void *, s32);
 /* Tells how his team is in a series of seven: three wins, one from the title, three lost. */
 s32 LifeTalk_JudgeSeries(s32 team, u32 target, s32 * list_, s32 n) {
     int Schedule_HasGame(void *a);
@@ -478,56 +478,54 @@ int fn_1_46AA08(void *arg0) { return fn_1_46D440(arg0); }
 
 u32 PackedPlayer_GetProYears(void *);
 void *fn_1_483C3C(void *, u16);
-void LifeContact_AddPlayer(u16, u8);
 void *fn_1_46C7A0(void *);
 void *fn_1_46C7DC(void *, int);
 void fn_1_46C834(void);
 s32 *fn_1_46C838(void *, u32);
 int Schedule_IsGameTeam(void *, int, int);
-s32 Life_GetFanCount(void);
-void PackedPlayer_CalcAgeOnDate(u16, u8, u8, void *);
+u32 Life_GetFanCount(void);
+s32 PackedPlayer_CalcAgeOnDate(s32, s32, s32, void *);
 s32 Life_GetSpouse(void);
-u32 *Life_GetFamilyMember(u8);
+s32 *Life_GetFamilyMember(s32);
 s32 LifeDayFlags_IsWeddingDay(void *);
 s32 Life_GetFiancee(void);
 void Life_Retire(void);
 void LifeTalk_GreetTeam(void);
 s32 LifeTalk_PickVeteran(s32, u16, s32, u16 *);
-s32 fn_1_4A3A68(void);
+u32 fn_1_4A3A68(void);
 s32 Schedule_GetGameTeam(void *, s32);
 void fn_1_4A3A50(s32);
 s32 Postseason_GetSeriesTeam(s32, s32);
 s32 LifeTalk_JudgeSeries(s32, u32, s32 *, s32);
-s32 fn_1_4A3AC0(void);
+u32 fn_1_4A3AC0(void);
 s32 Life_GetMatchGuest(void);
-s32 fn_1_4A3AEC(void);
+u32 fn_1_4A3AEC(void);
 void Life_StartDating(s32);
-s32 Life_IsDating(s32);
+u32 Life_IsDating(s32);
 void fn_1_4A3AD4(s32);
 void fn_1_4A3AA8(s32);
 void *LifeContactBook_GetAt(void *, s32);
 void LifeContact_SetDaysSinceTalk(char *, s16);
 s32 LifeContact_GetKind(void *);
 u32 *LifePerson_GetBirthDate(u16);
-u32 Season_CalcEventDate(void *, s32, s32);
-void LifeContact_AddPerson(s32, s32, s32, s32);
+s32 Season_CalcEventDate(void *, s32, s32);
 u32 fn_1_107A00(s32, s32, s32);
 u32 PackedPlayer_GetId(void *);
 u32 LifeContact_GetId(void *);
 s32 Player_GetTeam(u16);
-s32 fn_1_4A39B8(void);
+u32 fn_1_4A39B8(void);
 void fn_1_4A39A0(s32);
-s32 fn_1_4A3E84(void);
-u32 Season_CalcDayOfYear(void *, s32, s32);
+u32 fn_1_4A3E84(void);
+s32 Season_CalcDayOfYear(void *, s32, s32);
 s32 LifeTalk_PickTeammateLike(s32, u16, u32, s32, s32, u16 *);
 void fn_1_4A3E6C(s32);
-s32 fn_1_4A3D68(void);
+u32 fn_1_4A3D68(void);
 s32 fn_1_4A3D54(void);
 void fn_1_4A3D3C(s32);
 void *Life_GetGirlRecord(s32);
-s32 fn_1_4A3A3C(void);
+u32 fn_1_4A3A3C(void);
 u32 Life_GetCareerDonations(void);
-void fn_1_4A3A24(s32);
+void fn_1_4A3A24(u32);
 u32 Life_GetShopSpending(void);
 s32 LifeTalk_PickSpeaker(u16 *, u8 *, s32);
 u32 fn_1_46C788(UnkBits_1_120 *);
@@ -1824,7 +1822,6 @@ u8 LifeTalk_FindLineupOutfielder(void *list, u16 self, u16 *out, s32 i) {
 #pragma opt_strength_reduction reset
 #pragma opt_strength_reduction reset
 
-extern s32 Season_GetTeamOfPlayer(u16);
 /* Greets a teammate at the first spring training and adds him to the contacts. */
 void LifeTalk_GreetTeammate(u16 arg0) {
     s32 a = Season_GetTeamOfPlayer(arg0);
@@ -1857,12 +1854,11 @@ extern "C" int fn_1_46E358(int *);
 extern "C" s32 LifeSeason_GetDayPart(void);
 extern "C" u16 Life_GetDebutDay(void);
 extern "C" void Life_SetDebutPlanned(s32);
-extern "C" s32 Season_GetMonthAt(void *, u16);
-extern "C" s32 Season_GetDayOfMonthAt(void *, u16);
-extern "C" void Schedule_FindRival(u16, s32, s32 *, s32 *);
-extern "C" s32 fn_1_4A3F34(void);
-extern "C" void fn_1_4A3F1C(s32);
-extern "C" s32 LeaderBoard_HasPlayer(void *, u16, s32, u8);
+extern "C" s32 Season_GetMonthAt(void *, s32);
+extern "C" s32 Season_GetDayOfMonthAt(void *, s32);
+extern "C" void Schedule_FindRival(u32, s32, s32 *, s32 *);
+extern "C" u32 fn_1_4A3F34(void);
+extern "C" void fn_1_4A3F1C(u32);
 /* what is said on the days of the draft, on the all-star vote and about the player's fame */
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
@@ -1873,7 +1869,7 @@ extern "C" u32 fn_1_46E34C(void *);
 extern "C" int fn_1_46E358(int *);
 /* Chooses what is said after a practice: camp, fight for the position, September call-up, the caster girl and
    retirement. */
-extern "C" void LifeTalk_ReviewSpringDay(void) {
+extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
     u32 day = Season_GetToday();
     Season_GetCalendar();
     Season_GetLastSeasonYear();
@@ -2043,7 +2039,7 @@ u32 fn_1_46E34C(void *p) {
     return (*(u32 *)((u8 *)p + 4) >> 28) & 1;
 }
 u16 *fn_1_87FE8(void *, u32);
- int TradeMove_Copy(); int fn_1_4A3D10(); int fn_1_4A3D28();  
+ int TradeMove_Copy(); void fn_1_4A3D10(u8); u32 fn_1_4A3D28(void);  
 typedef struct {
     u8 p0[0x1E];
     u16 id;

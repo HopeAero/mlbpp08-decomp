@@ -1,6 +1,13 @@
 /* Functions from 0x000159D0 to 0x00017D5C of ovl_main. */
 #include "common.h"
-#include "game/edit/looks_editor.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+f32 Math_Mix(f32 *, f32 *, f32 *);
+#ifdef __cplusplus
+}
+#endif
 
 
 #pragma cplusplus on

@@ -9,6 +9,8 @@
 #include "game/roster/player_card.h"
 #include "game/season/player_generator.h"
 #include "game/system/mode_loader.h"
+#include "engine/2d/picture_group.h"
+#include "game/stadium/particle_emitter.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -560,7 +562,6 @@ static BonusStepB25D8 bonusSteps[22] = {
     { 0, 0, 0, 0, 9 }, { 0, 0, 0, 0, 9 }, { 0, 0, 0, 0, 9 },
     { 0, 0, 0, 0, 9 }
 };
-extern "C" void PictureGroup_Load(void *, s32, s32);
 
 /* Puts the picture and the numbers of the milestone. */
 extern "C" void MilestonePanel_RefreshPicture(void *arg0) {
@@ -641,21 +642,20 @@ void MilestonePanel_FindMilestone(void *a, void *out_, void *o2_, void *o3_) {
     *o3 = h2;
 }
 #pragma use_lmw_stmw reset
-extern int RecordWatch_GetValueToBeat();
 void Player_GetCareerStrikeouts(void);
-void Player_GetSeasonStrikeouts(void);
-unsigned int Player_GetCareerSacrificeBunts(void);
-unsigned int Player_GetSeasonSacrificeBunts(void);
-unsigned int Player_GetCareerTriples(void);
-unsigned int Player_GetSeasonTriples(void);
-unsigned int Player_GetCareerDoubles(void);
-unsigned int Player_GetSeasonDoubles(void);
-unsigned int Player_GetCareerHits(void);
-unsigned int Player_GetSeasonHits(void);
-unsigned int Player_GetCareerRunsBattedIn(void);
-unsigned int Player_GetSeasonRunsBattedIn(void);
-unsigned int Player_GetCareerHomeRuns(void);
-unsigned int Player_GetSeasonHomeRuns(void);
+void Player_GetSeasonStrikeouts(u16);
+s32 Player_GetCareerSacrificeBunts(u16);
+u32 Player_GetSeasonSacrificeBunts(void *);
+s32 Player_GetCareerTriples(u16);
+u32 Player_GetSeasonTriples(void *);
+s32 Player_GetCareerDoubles(u16);
+u32 Player_GetSeasonDoubles(void *);
+s32 Player_GetCareerHits(u16);
+u32 Player_GetSeasonHits(void *);
+s32 Player_GetCareerRunsBattedIn(u16);
+u32 Player_GetSeasonRunsBattedIn(void *);
+s32 Player_GetCareerHomeRuns(u16);
+u32 Player_GetSeasonHomeRuns(void *);
 typedef struct QB25D8 { u8 p0[7]; u8 x7, x8, x9, xa, xb, xc, xd; } QB25D8;
 #define QB (*(QB25D8 **)(gMatch + 0x19F18))
 u16 Team_FindPlayerId(void *arg0, u8 *arg1, u32 arg2);
@@ -863,7 +863,7 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
 }
 
 /* Tells how many home runs a player has hit this season. */
-unsigned int Player_GetSeasonHomeRuns(void) { return SeasonStats_GetHomeRuns((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonHomeRuns(void *arg0) { return SeasonStats_GetHomeRuns((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 void* Player_GetSeasonStats();
 void* Player_GetSeasonStatsById(void);
@@ -878,7 +878,7 @@ unsigned int SeasonStats_GetHomeRuns(unsigned int* arg0) { return (arg0[1] >> 2)
 void* Player_GetSeasonStatsById(void) { return Player_GetSeasonStats(); }
 
 /* Tells how many home runs a player has hit in his career. */
-unsigned int Player_GetCareerHomeRuns(void) { return CareerStats_GetHomeRuns((char*)Player_GetCareerStats() + 0x1c); }
+s32 Player_GetCareerHomeRuns(u16 arg0) { return CareerStats_GetHomeRuns((char*)Player_GetCareerStats() + 0x1c); }
 
 /* Reads the home runs from the batting record of a career. */
 unsigned int CareerStats_GetHomeRuns(void* arg0) { return (((unsigned int*)arg0)[2] >> 4) & 0x3FFF; }
@@ -890,7 +890,7 @@ void* Player_GetCareerStats(void) { return (char*)Player_GetPostseasonStats() + 
 
 unsigned int SeasonStats_GetRunsBattedIn(unsigned int* arg0);
 /* Tells how many runs a player has batted in this season. */
-unsigned int Player_GetSeasonRunsBattedIn(void) { return SeasonStats_GetRunsBattedIn((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonRunsBattedIn(void *arg0) { return SeasonStats_GetRunsBattedIn((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 /* Reads the runs batted in from the record of a season. */
 unsigned int SeasonStats_GetRunsBattedIn(unsigned int* arg0) {
@@ -899,7 +899,7 @@ unsigned int SeasonStats_GetRunsBattedIn(unsigned int* arg0) {
 
 unsigned int CareerStats_GetRunsBattedIn(void* arg0);
 /* Tells how many runs a player has batted in during his career. */
-unsigned int Player_GetCareerRunsBattedIn(void) { return CareerStats_GetRunsBattedIn((char*)Player_GetCareerStats() + 0x1c); }
+s32 Player_GetCareerRunsBattedIn(u16 arg0) { return CareerStats_GetRunsBattedIn((char*)Player_GetCareerStats() + 0x1c); }
 
 /* Reads the runs batted in from the record of a career. */
 unsigned int CareerStats_GetRunsBattedIn(void* arg0) {
@@ -908,7 +908,7 @@ unsigned int CareerStats_GetRunsBattedIn(void* arg0) {
 
 unsigned int SeasonStats_GetHits(unsigned int* arg0);
 /* Tells how many hits a player has this season. */
-unsigned int Player_GetSeasonHits(void) { return SeasonStats_GetHits((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonHits(void *arg0) { return SeasonStats_GetHits((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 /* Reads the hits from the record of a season. */
 unsigned int SeasonStats_GetHits(unsigned int* arg0) {
@@ -917,7 +917,7 @@ unsigned int SeasonStats_GetHits(unsigned int* arg0) {
 
 unsigned int CareerStats_GetHits(void* arg0);
 /* Tells how many hits a player has in his career. */
-unsigned int Player_GetCareerHits(void) { return CareerStats_GetHits((char*)Player_GetCareerStats() + 0x1c); }
+s32 Player_GetCareerHits(u16 arg0) { return CareerStats_GetHits((char*)Player_GetCareerStats() + 0x1c); }
 
 /* Reads the hits from the record of a career. */
 unsigned int CareerStats_GetHits(void* arg0) {
@@ -926,7 +926,7 @@ unsigned int CareerStats_GetHits(void* arg0) {
 
 unsigned int SeasonStats_GetDoubles(unsigned int* arg0);
 /* Tells how many doubles a player has this season. */
-unsigned int Player_GetSeasonDoubles(void) { return SeasonStats_GetDoubles((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonDoubles(void *arg0) { return SeasonStats_GetDoubles((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 /* Reads the doubles from the record of a season. */
 unsigned int SeasonStats_GetDoubles(unsigned int* arg0) {
@@ -935,7 +935,7 @@ unsigned int SeasonStats_GetDoubles(unsigned int* arg0) {
 
 unsigned int CareerStats_GetDoubles(void* arg0);
 /* Tells how many doubles a player has in his career. */
-unsigned int Player_GetCareerDoubles(void) { return CareerStats_GetDoubles((char*)Player_GetCareerStats() + 0x1c); }
+s32 Player_GetCareerDoubles(u16 arg0) { return CareerStats_GetDoubles((char*)Player_GetCareerStats() + 0x1c); }
 
 /* Reads the doubles from the record of a career. */
 unsigned int CareerStats_GetDoubles(void* arg0) {
@@ -944,7 +944,7 @@ unsigned int CareerStats_GetDoubles(void* arg0) {
 
 unsigned int SeasonStats_GetTriples(unsigned int* arg0);
 /* Tells how many triples a player has this season. */
-unsigned int Player_GetSeasonTriples(void) { return SeasonStats_GetTriples((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonTriples(void *arg0) { return SeasonStats_GetTriples((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 /* Reads the triples from the record of a season. */
 unsigned int SeasonStats_GetTriples(unsigned int* arg0) {
@@ -953,7 +953,7 @@ unsigned int SeasonStats_GetTriples(unsigned int* arg0) {
 
 unsigned int CareerStats_GetTriples(void* arg0);
 /* Tells how many triples a player has in his career. */
-unsigned int Player_GetCareerTriples(void) { return CareerStats_GetTriples((char*)Player_GetCareerStats() + 0x1c); }
+s32 Player_GetCareerTriples(u16 arg0) { return CareerStats_GetTriples((char*)Player_GetCareerStats() + 0x1c); }
 
 /* Reads the triples from the record of a career. */
 unsigned int CareerStats_GetTriples(void* arg0) {
@@ -962,14 +962,14 @@ unsigned int CareerStats_GetTriples(void* arg0) {
 
 unsigned int SeasonStats_GetSacrificeBunts(unsigned int* arg0);
 /* Tells how many sacrifice bunts a player has this season. */
-unsigned int Player_GetSeasonSacrificeBunts(void) { return SeasonStats_GetSacrificeBunts((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonSacrificeBunts(void *arg0) { return SeasonStats_GetSacrificeBunts((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 /* Reads the sacrifice bunts from the record of a season. */
 unsigned int SeasonStats_GetSacrificeBunts(unsigned int* arg0) { return arg0[5] >> 22; }
 
 unsigned int CareerStats_GetSacrificeBunts(void* arg0);
 /* Tells how many sacrifice bunts a player has in his career. */
-unsigned int Player_GetCareerSacrificeBunts(void) { return CareerStats_GetSacrificeBunts((char*)Player_GetCareerStats() + 0x1c); }
+s32 Player_GetCareerSacrificeBunts(u16 arg0) { return CareerStats_GetSacrificeBunts((char*)Player_GetCareerStats() + 0x1c); }
 
 /* Reads the sacrifice bunts from the record of a career. */
 unsigned int CareerStats_GetSacrificeBunts(void* arg0) { return ((unsigned int*)arg0)[5] >> 18; }
@@ -977,7 +977,7 @@ unsigned int CareerStats_GetSacrificeBunts(void* arg0) { return ((unsigned int*)
 void* Player_GetSeasonStatsById(void);
 extern unsigned int SeasonPitching_GetStrikeouts(void*);
 /* Tells how many batters a pitcher has struck out this season. */
-void Player_GetSeasonStrikeouts(void) { SeasonPitching_GetStrikeouts(Player_GetSeasonStatsById()); }
+void Player_GetSeasonStrikeouts(u16 arg0) { SeasonPitching_GetStrikeouts(Player_GetSeasonStatsById()); }
 
 /* Reads the strikeouts from the pitching record of a season. */
 unsigned int SeasonPitching_GetStrikeouts(void* arg0) { return ((unsigned int*)arg0)[6] >> 22; }

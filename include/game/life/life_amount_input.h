@@ -12,6 +12,7 @@ void *LifeAmountInput_Create(void *, void *, void *, void *);
 f64 Math_SinOfFrame(s32);
 void LifeAmountInput_Open(void *);
 void LifeAmountInput_SetValue(void *, s32);
+void LifeAmountInput_SetLimits(void *, s32, s32);
 
 #ifdef __cplusplus
 }

@@ -15,6 +15,7 @@ void CardTeamMenu_Release(void *);
 void CardTeamMenu_SetFromShop(u8);
 u32 CardCollection_GetTeamPlayers(u32);
 s32 CardCollection_GetTeamSize(s32);
+void CardTeamMenu_ReadTeamData(s32, void *);
 
 #ifdef __cplusplus
 }

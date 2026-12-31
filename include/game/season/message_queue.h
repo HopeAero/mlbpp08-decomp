@@ -38,6 +38,9 @@ void *SeasonMessageExtraList_InitBlock(void *);
 void *TalkLog_GetOrCreate(void *, void *);
 void *TalkLog_Get(void);
 void TalkLog_Free(void);
+void SpeechFiles_FreeOldest(void *);
+s32 MessageQueue_GetFirstId(void *);
+s32 MessageQueue_GetFirstKind(void *);
 
 #ifdef __cplusplus
 }

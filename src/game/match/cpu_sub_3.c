@@ -16,7 +16,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus on
 class V2443C0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
-extern void *TextBase_Create(void *);
 #pragma cplusplus on
 struct VObj23C5E0 {
     virtual void v08(s32);
@@ -221,9 +220,9 @@ extern void *lbl_1_data_617E0[];
 extern void *LogoText_Destroy(void *arg0, s32 arg1);
 extern s32 LogoText_Init(void *arg0, s32 arg1, s16 arg2);
 extern s32 LogoText_SetText(void *arg0, u16 *arg1);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 extern void Picture_GetLocalRect(void);
 extern f32 lbl_1_data_617A0[4];
 extern f32 lbl_1_data_617B0[4];
@@ -276,7 +275,7 @@ struct Fn23C1CCObj {
 
 #pragma cplusplus on
 /* Starts the cell of a team: which team, what kind of cell and which set of logos. */
-extern "C" void *TeamCell_Init(Fn23C1CCObj *obj, s32 arg1, s32 arg2, u8 arg3) {
+extern "C" void *TeamCell_Init(Fn23C1CCObj *obj, s32 arg1, s32 arg2, s32 arg3) {
     Pane_Create(obj);
     *(void **)obj = ((u8 *)lbl_1_data_617E0);
     obj->unkE8 = arg2;
@@ -785,7 +784,7 @@ struct Fn23CDBCObj {
 };
 #pragma cplusplus reset
 /* Moves one letter of a written logo up or down. */
-void LogoText_SetLetterY(void *arg0, s32 arg1, s16 arg2) {
+void LogoText_SetLetterY(void *arg0, u8 arg1, s32 arg2) {
     s16 *e = (s16 *)(M2C_FIELD(arg0, u8 **, 0x130) + arg1 * 0x1C);
     e[3] = arg2;
     e[5] = e[3] + M2C_FIELD(arg0, u16 *, 0x17E);

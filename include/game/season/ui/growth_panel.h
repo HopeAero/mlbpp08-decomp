@@ -12,6 +12,9 @@ void *GrowthPanel_Create(void *);
 void *GrowthPanel_Destroy(void *, s32);
 s32 GrowthPanel_IsSliding(void *);
 void *SeasonBracket_New(void *, void *, void *);
+void GrowthPanel_MoveRight(void *);
+void GrowthPanel_MoveLeft(void *);
+void *SeasonPostseasonCheck_Create(void *);
 
 #ifdef __cplusplus
 }

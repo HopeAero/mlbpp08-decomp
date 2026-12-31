@@ -20,11 +20,29 @@
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/calendar_day_grid.h"
 #include "game/season/ui/calendar_day_info.h"
-#include "game/season/ui/calendar_month.h"
 #include "game/season/ui/calendar_title.h"
 #include "game/season/ui/season_character.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/season_dates.h"
+#include "game/season/team_score_list.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void CalendarDay_Clear(void *);
+void *CalendarDay_New(void *);
+s32 CalendarMonth_GetChosenDate(void *);
+s32 CalendarMonth_GetShownMonth(void *);
+s32 CalendarMonth_IsCursorOnDay(u8 *, s32);
+void *CalendarMonth_New(void *, void *);
+void CalendarMonth_SetActive(void *, s32);
+void CalendarMonth_SetMonthRange(void *, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -36,10 +54,7 @@ extern const s32 lbl_1_rodata_3F1A0[];
 extern const s32 lbl_1_rodata_3F100[];
 extern s32 CalendarMonth_GetDayGrid(void *);
 extern s32 Season_GetMonth(void *);
-extern s32 Season_GetDayOfMonth(void *);
-s32 Season_GetMonthStart(void *, s32);
 extern s32 Season_GetShortYear(void);
-extern s32 Season_CalcFirstWeekday(void *, s32, s32);
 extern s32 Season_GetDaysInMonth(void *, s32, s32);
 
 /* First and last day of a week of the season calendar. */
@@ -73,24 +88,17 @@ void ListCursor_EnableAllEntries(void *);
 extern s32 ListCursor_GetIndex(void *);
 void ListCursor_DisableEntry(void *, u16);
 void ListCursor_SetCount(void *, s32);
-s32 Season_IsOffSeasonAt(void *, s32);
 s32 Season_GetLastSpringDay(void);
-s32 Season_IsEventStop(void *, s32);
 extern u32 Season_GetToday(void);
 void CalendarMonth_FillPastDay(void *, s32, s32, u32, u32);
 s32 CalendarMonth_GetLastDayCell(void *);
 s32 CalendarMonth_FillGameDay(void *, u32, s32, void *, s32);
 void CalendarMonth_FillPlainDay(void *, void *, void *, s32);
-s32 Season_GetStopDayOfMonth(void *, s32);
 void CalendarMonth_MarkPlayoffDay(void *, u32);
-s32 Season_GetEventDayOfMonth(void *, u32);
-s32 Season_CalcEventDay(void *, s32, s32);
 s32 SeasonOptions_IsDraftOn(void);
 extern int Match_IsLifeMode(void);
 s32 Life_IsDebutPlanned(void);
 s32 Life_GetDebutDay(void);
-extern s32 Season_GetMonthAt(void *, s32);
-extern s32 Season_GetDayOfMonthAt(void *, s32);
 
 #pragma cplusplus on
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
@@ -172,17 +180,14 @@ typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]
 extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern s32 CalendarMonth_GetDayGrid(void *);
-extern s32 Season_GetDateOf(void *, s32, s32);
 extern s32 CalendarMonth_GetFirstDayCell();
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern s32 Season_GetEventDate(void *, s32);
 extern s32 ListCursor_GetColumn(void *);
 extern s32 ListCursor_GetRow(void *);
-extern void Math_ClearVec4(void *);
 extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern u32 lbl_1_data_155A88[];
 #pragma cplusplus on
 class L62EB20_Obj {
@@ -1436,9 +1441,7 @@ class V625A48 { public:
     virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(s32);
 };
 extern "C" {
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
-extern void Vec_Subtract(void);
+extern void Vec_Subtract(void *, void *, void *);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
@@ -1644,8 +1647,6 @@ extern void CursorFrame_SetKind(void *, s32);
 extern void ListCursor_InitGrid(void *, s32, s32, s32, s32);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetShortYear(void);
-extern s32 Season_CalcFirstWeekday(void *, s32, s32);
-extern s32 Season_GetDayOfMonth(void *);
 extern void CalendarMonth_SetCursorIndex(void *);
 }
 typedef struct S62620C { u8 pad0[0x38]; void *h38; void *h3c; void *h40; void *h44; void *h48; void *h4c; void *h50; } S62620C;
@@ -1653,9 +1654,9 @@ struct Vec62620C { f32 v[4]; Vec62620C() {} } __attribute__((aligned(16)));
 
 extern "C" void CalendarMonth_Update(u8 *self);
 extern "C" void CalendarMonth_Release(u8 *arg0);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_155A48[16] = {
     0, 0, (void *)CalendarDay_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
@@ -1725,17 +1726,17 @@ extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern void ListCursor_SetIndex();
 void CalendarMonth_Update(u8 *self) {
-    s32 Input_IsLeftPressed(s32 type);
-    s32 Input_IsRightPressed(s32 type);
-    s32 Input_IsUpPressed(s32 type);
-    s32 Input_IsDownPressed(s32);
+    void Input_IsLeftPressed(void *);
+    void Input_IsRightPressed(void *);
+    void Input_IsUpPressed(void *);
+    void Input_IsDownPressed(void *);
     s32 CalendarMonth_CanWrapRight(void *arg0);
     s32 CalendarMonth_CanWrapLeft(void *arg0);
     s32 CalendarMonth_IsOnLastDay(void *arg0);
     s32 CalendarMonth_IsOnFirstDay(void *arg0);
     void CalendarMonth_SetCursorIndex(void *arg0);
-    s32 Input_IsPreviousTabPressed();
-    s32 Input_IsNextTabPressed();
+    void Input_IsPreviousTabPressed(void *);
+    void Input_IsNextTabPressed(void *);
     u32 f;
     if (self[0x5C] == 0) {
         return;
@@ -1895,9 +1896,6 @@ void CalendarMonth_Refresh(void *arg0) {
 #pragma dont_inline on
 typedef struct P626A4C { u32 a; s32 b; } P626A4C;
 void CalendarMonth_ShowDayInfo(void *arg0) {
-    u8 HeadToHead_GetWins(void* arg0, s32 arg1);
-    s32 TeamRecord_GetLosses();
-    s32 Season_IsRuleDay();
     u32 date;
     s32 side;
     s32 opponent;

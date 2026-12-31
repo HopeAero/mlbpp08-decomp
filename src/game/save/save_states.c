@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/save/save_block.h"
 #include "game/save/save_jobs.h"
+#include "game/save/save_blocks.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -34,7 +35,6 @@ static inline void SetState6FB04(S6F7C8 *self, s32 state) {
     self->m10 = tbl.e[self->state];
 }
 #pragma cplusplus reset
-extern void SaveStep_OnError(void *, void *);
 #pragma cplusplus on
 struct B655FC { char pad[0x38]; };
 struct V655FC : B655FC {
@@ -63,7 +63,6 @@ extern "C" int sprintf(char *, const char *, ...);
 #pragma cplusplus on
 struct B69AC8 { int a, b; void *p8; };
 #pragma cplusplus reset
-extern void SaveStep_OnDone(void *, s32);
 extern s32 RemoteFileState_Destroy(s32, int);
 #pragma cplusplus on
 struct B6887C { char pad[0x38]; };
@@ -121,10 +120,8 @@ typedef struct Unk65AD8 {
 
 extern void FileStates_Destroy(Unk8003E330*, int);
 extern void SaveLayout_Destroy(void *, int);
-extern void SaveStep_OnMessage(void *, s32);
 extern void* lbl_1_bss_7350[];
 extern void * const lbl_1_rodata_3C08[];
-extern s32 RemoteSaveBlock_Get(void *);
 #pragma scheduling off
 extern void *lbl_1_data_7074[];
 #pragma scheduling on
@@ -220,7 +217,6 @@ u8 *RemoteSaveLayout_GetTitle(void) {
 }
 
 extern void *lbl_1_data_70B8[];
-extern void FileStates_Create(void*);
 Unk8003E330* MainFileState_Create(Unk8003E330* arg0) {
     Unk8003E330* result = arg0;
     FileStates_Create(result);
@@ -500,12 +496,6 @@ extern "C" void WindowCloseStep_Start(L61FE8_Obj *arg0) {
 }
 
 #pragma cplusplus reset
-extern void SaveStep_Update(void);
-extern void SaveStep_Begin(void);
-extern void SaveStep_End(void);
-extern void SaveStep_Wait(void);
-extern void SaveStep_IsOk(void);
-extern void SaveStep_PassMessage(void);
 extern void WindowCloseStep_SetPart(void *arg0, s32 arg1);
 void * const lbl_1_rodata_3C08[3] = { 0, (void *)0x20080121, (void *)0x20080121 };
 const s32 lbl_1_rodata_3C14[9] = { 0, 0, 0, 80, 3000, 0, 80, 3400, 0 };

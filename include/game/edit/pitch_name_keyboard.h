@@ -21,6 +21,11 @@ void fn_1_FFA48(void);
 void fn_1_FFA4C(void);
 void PageCounter_SetPage(u8 *, s32);
 void *PageCounter_New(void *, s32);
+void Color_CopyFloats(void *, void *);
+void PaletteCycler_BindPicture(void *, void *);
+void PaletteCycler_SetPalette(void *, s32, s32);
+void AnimatedSprite_SetData(u8 *, s32, s32, s32, s32);
+void *PaletteCycler_New(void *, s32);
 
 #ifdef __cplusplus
 }

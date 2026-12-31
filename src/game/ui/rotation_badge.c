@@ -70,7 +70,6 @@ extern void *WindowBox_Create();
 struct S105B10;
 extern "C" s32 SkipMessageWindow_Build(S105B10 *, void *);
 #pragma cplusplus reset
-extern void Picture_SetPaletteOffset(void *, u8);
 extern void Pane_Draw(void *);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
@@ -576,13 +575,13 @@ extern "C" void *SkipMessageWindow_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void WindowBox_GetLayoutBounds(void);
+extern "C" void WindowBox_GetLayoutBounds(u8 *, void *);
 extern "C" s32 WindowBox_Init(void *);
-extern "C" void WindowBox_SetOuterHeight(void);
-extern "C" void WindowBox_SetOuterWidth(void);
+extern "C" void WindowBox_SetOuterHeight(void *, f32);
+extern "C" void WindowBox_SetOuterWidth(void *, f32);
 extern "C" void WindowBox_Update(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 extern u32 lbl_1_data_19A98[2];
 extern u32 lbl_1_data_19AA0[2];
@@ -634,7 +633,6 @@ extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 extern "C" void Vec_Divide(void *, void *, f32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" V105B10 *Label_Add(void *, s32, s32);
-extern "C" void AcceptPrompt_SetRoot(void *, s32);
 extern "C" void AcceptPrompt_SetPos(void *, void *);
 extern s32 lbl_1_rodata_14CE8;
 extern const f32 lbl_1_rodata_EEC8[];

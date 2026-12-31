@@ -42,6 +42,9 @@
 #include "game/season/ui/season_screen.h"
 #include "game/stadium/ballpark.h"
 #include "game/ui/scroll_window.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/roster/player_table.h"
+#include "game/season/ui/row_widgets.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -181,7 +184,7 @@ extern void TeamStats_AddWinVsEast(s32 arg0);
 extern void TeamStats_AddWinVsCentral(s32 arg0);
 extern void TeamStats_AddWinVsWest(s32 arg0);
 extern void TeamStats_AddWinVsNational(s32 arg0);
-extern void TeamList_CreateCopy(void *, void *);
+extern void *TeamList_CreateCopy(void *, void *);
 #pragma cplusplus on
 struct VObj624D54 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -196,7 +199,7 @@ struct VObj610A34 { virtual void vf08(int); };
 #pragma cplusplus on
 struct V6344C4 { virtual ~V6344C4(); };
 #pragma cplusplus reset
-extern int NumberMap_IsEmpty();
+extern s32 NumberMap_IsEmpty(void);
 #pragma cplusplus on
 /* The table descriptor Season_ConnectPlayerTables fills in on its stack (same layout). Declared as a C++ type: its
  * assignment from a const source is member-wise, all loads before the stores (PlayerTables_SetPlaces). */
@@ -217,7 +220,7 @@ typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern s32 Season_GetEventDate(void *, s32);
 struct D8008_Tree;
-extern s32 MatchTeam_GetSeasonTeam();
+extern s32 MatchTeam_GetSeasonTeam(u8 *);
 extern s32 Season_IsSpringTraining(void *);
 struct D8008_Tree;
 #pragma cplusplus on
@@ -275,7 +278,7 @@ typedef struct L632_Bits { u8 pad[0x5c]; u32 pad0:7; u32 a:7; u32 rest:18; u32 w
 typedef struct L632_Ent { u32 p0; u32 p1; s32 v[2]; s32 pad:25; s32 sel:3; s32 rest:4; } L632_Ent;
 extern s32 Season_IsArrangePlace();
 extern u32 fn_1_CD8DC(void *, s32);
-extern L632_Ent *Postseason_GetSeriesOfYear(u8, s32);
+extern void *Postseason_GetSeriesOfYear(u8, s32);
 extern s32 Season_GetYear();
 extern s32 Season_GetYearIndex(void);
 u32 TeamHistory_FindLastWorldSeries(s32);
@@ -292,8 +295,8 @@ extern u8 *TradeOffer_Get(void *);
 extern void TradeOffer_CountTrade(void *);
 extern void TradeOffer_SetPartner(void *, s32);
 typedef struct Pk9 { u32 a; u32 b; u8 c; } Pk9;
-extern f32 StandingsRow_GetTeam(void);
-extern u8 Season_CountDivisionTeams(void *, s32);
+extern s32 StandingsRow_GetTeam(void *);
+extern s32 Season_CountDivisionTeams(void *, s32);
 static inline u8 fn_1_slot14(void) { return 0x14; }
 static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Standings_GetDivisionRow((void *)s, a, b); }
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
@@ -532,7 +535,7 @@ typedef struct RankEntry {
     s32 value;
 } RankEntry;
 
-extern void *PlayerRanking_Create();
+extern void *PlayerRanking_Create(void *);
 
 #pragma dont_inline on
 
@@ -599,7 +602,7 @@ extern void *TeamIdList_Create(void *);
 extern void *TeamIdList_Destroy(void *, int);
 extern void TeamIdList_Begin(void *, void *);
 extern void *TeamIdListIter_GetItem(void *);
-extern void *TeamIdListIter_Next(void *);
+extern void TeamIdListIter_Next(void *);
 extern void TeamIdList_End(void *, void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
 extern void NumberMap_Begin(void *, void *);
@@ -969,7 +972,7 @@ extern void FreeAgents_ListUserPlayers(u8 *arg0);
 extern s32 Rotation_GetDaysToStart(void *arg0, u32 arg1);
 extern void SeasonCelebration_StepOpen(void *arg0);
 extern void SeasonCelebration_StepStart(void *arg0);
-extern void Rotation_GetStarter(void);
+extern u16 Rotation_GetStarter(void *, void *);
 extern void *CpuTradeBase_Destroy(void *arg0, s32 arg1);
 extern int fn_1_633D14(void);
 extern s32 fn_1_633D1C(void);
@@ -1278,8 +1281,7 @@ extern "C" void TeamHistory_AddWildCard(s32 arg0);
 
 #pragma cplusplus reset
 
-extern void StandingsCalc_Get();
-extern void StandingsCalc_SortTeams();
+extern void *StandingsCalc_Get(void);
 extern void StandingsSortEntry_Init(void *);
 
 #pragma dont_inline on
@@ -1365,7 +1367,7 @@ s32 Match_IsSeasonMode(void);
 #pragma dont_inline on
 
 extern void ClubTeamMap_SetPosition(int *, int);
-extern D8008_Node *ClubTeamMap_FindTreeEntry(D8008_Tree *, void *);
+extern void *ClubTeamMap_FindTreeEntry(void *, void *);
 
 #pragma dont_inline reset
 
@@ -1890,11 +1892,9 @@ static inline int VF20_62DDC4(void *g) { return ((VC62DDC4 *)g)->v20(); }
 
 #pragma cplusplus reset
 
-extern s32 Memory_Sort(void *, s32, s32, void *);
+extern s32 Memory_Sort(void *, u32, s32, void *);
 
 extern void TeamIdListIter_Assign(void *, void *);
-
-extern s32 Season_GetPhaseAt();
 
 #pragma cplusplus on
 extern "C" u32 Season_GetToday(void);
@@ -2130,7 +2130,7 @@ void TeamMonth_AddWin(s32 arg0, u32 arg1) {
 
 #pragma opt_optimizecontrolflow off
 /* Gives a team's wins in a month. */
-u32 TeamMonth_GetWins(s32 arg0, u32 arg1) {
+u32 TeamMonth_GetWins(s32 arg0, u8 arg1) {
     s32 off = 0;
     L632_Stat *p;
     if (arg1 == 3) {
@@ -2177,7 +2177,7 @@ void TeamMonth_AddLoss(s32 arg0, u32 arg1) {
 
 #pragma opt_optimizecontrolflow off
 /* Gives a team's losses in a month. */
-u32 TeamMonth_GetLosses(s32 arg0, u32 arg1) {
+u32 TeamMonth_GetLosses(s32 arg0, u8 arg1) {
     s32 off = 0;
     L632_Stat *p;
     if (arg1 == 3) {
@@ -2520,7 +2520,7 @@ L632_Slot *fn_1_632CD0(s32 arg0) {
 }
 
 /* Tells the last year a team won the World Series. */
-u32 TeamHistory_GetLastWorldSeries(s32 arg0) {
+s32 TeamHistory_GetLastWorldSeries(u8 arg0) {
     u32 r = 0;
     if (Season_IsArrangePlace() == 0) {
         r = Season_GetClubId(arg0);
@@ -2552,7 +2552,7 @@ u32 TeamHistory_FindLastWorldSeries(s32 arg0) {
 
 extern u32 fn_1_CD904(void *, s32);
 /* Counts how many World Series in a row a team has won. */
-s32 TeamHistory_CountWorldSeriesRun(s32 arg0) {
+s32 TeamHistory_CountWorldSeriesRun(u8 arg0) {
     s32 i;
     s32 total = 0;
     for (i = Season_GetYearIndex() - 1; i >= 0; i--) {
@@ -2575,7 +2575,7 @@ s32 TeamHistory_CountWorldSeriesRun(s32 arg0) {
 extern u32 fn_1_CD92C(void *, s32);
 u32 TeamHistory_FindLastPennant(s32);
 /* Tells the last year a team won its league. */
-u32 TeamHistory_GetLastPennant(s32 arg0) {
+s32 TeamHistory_GetLastPennant(u8 arg0) {
     u32 r = 0;
     if (Season_IsArrangePlace() == 0) {
         r = Season_GetClubId(arg0);
@@ -2617,7 +2617,7 @@ u32 TeamHistory_FindLastPennant(s32 arg0) {
 
 extern u32 fn_1_CD954(void *, s32);
 /* Counts how many times in a row a team has won its league. */
-s32 TeamHistory_CountPennantRun(s32 arg0) {
+s32 TeamHistory_CountPennantRun(u8 arg0) {
     s32 i;
     s32 total = 0;
     s32 k;
@@ -2647,7 +2647,7 @@ s32 TeamHistory_CountPennantRun(s32 arg0) {
 extern u32 fn_1_CD97C(void *, s32);
 u32 TeamHistory_FindLastChampionship(s32);
 /* Tells the last year a team reached the league championship. */
-u32 TeamHistory_GetLastChampionship(s32 arg0) {
+s32 TeamHistory_GetLastChampionship(u8 arg0) {
     u32 r = 0;
     if (Season_IsArrangePlace() == 0) {
         r = Season_GetClubId(arg0);
@@ -2691,7 +2691,7 @@ u32 TeamHistory_FindLastChampionship(s32 arg0) {
 extern u32 fn_1_CD9A4(void *, s32);
 #pragma use_lmw_stmw on
 /* Counts how many years in a row a team has reached the league championship. */
-s32 TeamHistory_CountChampionshipRun(s32 arg0) {
+s32 TeamHistory_CountChampionshipRun(u8 arg0) {
     s32 total = 0;
     s32 i = Season_GetYearIndex() - 1;
     s32 kind = Team_GetLeague((void *)arg0);
@@ -2722,7 +2722,7 @@ extern u8 *gMatch;
 extern s32 Match_IsSeasonMode(void);
 u32 TeamHistory_FindLastPostseason(s32);
 /* Tells the last year a team qualified for the postseason. */
-u32 TeamHistory_GetLastPostseason(s32 arg0) {
+s32 TeamHistory_GetLastPostseason(u8 arg0) {
     u32 r = 0;
     if (Season_IsArrangePlace() == 0) {
         r = Season_GetClubId(arg0);
@@ -2752,7 +2752,7 @@ u32 TeamHistory_FindLastPostseason(s32 arg0) {
 }
 
 /* Counts how many years in a row a team has qualified for the postseason. */
-s32 TeamHistory_CountPostseasonRun(s32 arg0) {
+s32 TeamHistory_CountPostseasonRun(u8 arg0) {
     s32 i;
     s32 total = 0;
     for (i = Season_GetYearIndex() - 1; i >= 0; i--) {
@@ -2770,7 +2770,7 @@ s32 TeamHistory_CountPostseasonRun(s32 arg0) {
 s32 Season_IsRegularSeasonDay(void);
 s32 Season_IsTiebreakerGame(void);
 s32 Season_GetYearIndex(void);
-s32 MatchTeam_GetSeasonTeam();
+s32 MatchTeam_GetSeasonTeam(u8 *);
 s32 StandingsRow_IsTeam(void *, void *);
 void TeamIdListIter_Init(void *);
 void TeamIdList_Add(void *, void *);
@@ -2981,7 +2981,7 @@ void *CpuTradeBase_Create(void *arg0) {
     return arg0;
 }
 
-void PlayerRanking_Destroy(void *, s32);
+void *PlayerRanking_Destroy(void *, s32);
 void *CpuTradeBase_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         PlayerRanking_Destroy((char *)arg0 + 4, -1);
@@ -3290,7 +3290,7 @@ void* CpuTrade_Get(void) {
 
 #pragma cplusplus on
 /* Throws away the part that makes the teams of the machine trade. */
-extern "C" void CpuTrade_Free(void) {
+extern "C" void CpuTrade_Free(void *arg0) {
     VObj610A34 *p = (VObj610A34 *)gCpuTrade[0];
     if (p != 0) {
         if (p != 0) {
@@ -3407,7 +3407,7 @@ extern "C" s32 CpuTrade_CanOffer(void *arg0, void *arg1);
 extern "C" void *RosterPlan_GetTeam(void);
 extern "C" int CpuTrade_IsFairFor(void *, u16, s32, u32);
 #pragma cplusplus reset
-int NumberMap_GetCount();
+s32 NumberMap_GetCount(void *);
 int CpuTrade_PickWanted();
 int CpuTrade_PickOffered(void *);
 #pragma cplusplus on
@@ -3548,32 +3548,25 @@ u16 CpuTrade_RollOffer(u8 *arg0) {
     return Rand_TestPerMille(b);
 }
 #pragma cplusplus on
-extern "C" s32 RosterPlan_HasLeftReliever(...);
-extern "C" s32 PlayerTable_HasStarterStamina(...);
-extern "C" s32 RosterPlan_CountStarterPitchers(...);
+extern "C" s32 RosterPlan_HasLeftReliever(void *);
+extern "C" s32 PlayerTable_HasStarterStamina(void *);
+extern "C" s32 RosterPlan_CountStarterPitchers(s32 *);
 extern "C" s32 RosterPlan_LacksLeftPitchers(void *);
 extern "C" s32 RosterPlan_LacksRightPitchers(void *);
-extern "C" s32 fn_1_583854(...);
+extern "C" void fn_1_583854(void *);
 extern "C" u8 PlayerTable_GetThrowingHand(void *);
-extern "C" s32 PlayerTable_SumPitchLevels(...);
-extern "C" s32 PlayerTable_GetStamina(...);
-extern "C" s32 PlayerTable_GetControl(...);
-extern "C" s32 PlayerTable_GetPitchSpeed(...);
-extern "C" s32 fn_1_5CB9E0(...);
-extern "C" s32 fn_1_5CB9D8(...);
+extern "C" u8 PlayerTable_SumPitchLevels(void *);
+extern "C" u8 PlayerTable_GetStamina(void *);
+extern "C" void *fn_1_5CB9E0(void *, void *);
+extern "C" void *fn_1_5CB9D8(u8 *);
 #pragma dont_inline off
-extern "C" s32 RosterPlan_HasEnough(...);
-extern "C" s32 PlayerTable_GetMainPosition(...);
-extern "C" s32 RosterPlan_FindCoveredKind(...);
+extern "C" s32 RosterPlan_HasEnough(void *, s32);
+extern "C" u32 PlayerTable_GetMainPosition(u16);
+extern "C" s32 RosterPlan_FindCoveredKind(s32 *);
 extern "C" s32 RosterPlan_LacksLeftBatters(void *);
 extern "C" s32 RosterPlan_LacksRightBatters(void *);
-extern "C" s32 fn_1_583860(...);
+extern "C" void fn_1_583860(void *);
 extern "C" u8 PlayerTable_GetBattingSide(void *);
-extern "C" s32 PlayerTable_GetFielding(...);
-extern "C" s32 PlayerTable_GetArmStrength(...);
-extern "C" s32 PlayerTable_GetRunSpeed(...);
-extern "C" s32 PlayerTable_GetPower(...);
-extern "C" s32 PlayerTable_GetContact(...);
 struct Obj634C9C { u32 a[0x8E0]; };
 #define F_AE4 ((s32 (*)(Obj634C9C *, s32, s32))TeamRanking_IsAboveAverage)
 #define F_DD0 ((u32 (*)(Obj634C9C *, s32, s32))TeamRanking_GetValue)
@@ -4060,14 +4053,14 @@ void *fn_1_635DB4(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_1_6360C0(void);
 extern "C" int fn_1_636098(void);
-extern "C" int RosterPlan_IsOnlyChoice(...);
-extern "C" int RosterPlan_GetRole(...);
+extern "C" u8 RosterPlan_IsOnlyChoice(void *, s16);
+extern "C" s32 RosterPlan_GetRole(void *, s16);
 extern "C" u16 *IdListIter_Get(void *);
 extern "C" void IdListIter_Next(void *);
 extern "C" s32 IdListIter_NotEqual(void *, void *);
 extern "C" void IdList_End(void *, void *);
 extern "C" void IdList_Begin(void *, void *);
-extern "C" int RosterPlan_ListIds(...);
+extern "C" void RosterPlan_ListIds(u8 *, void *);
 extern "C" s32 CpuTrade_RollCount(void);
 extern "C" s32 CpuTrade_RollPlan(s32 a, void *b);
 extern "C" int fn_1_5CA5D0(void);
@@ -4853,7 +4846,7 @@ extern s32 gTradeOtherPlayerDivisor;
 #pragma function_align 4
 /* Works out the value of a side of a trade: the best player whole and the others divided by thirty. */
 void Trade_CalcSideValue(s32 side, void *arg1, s32 *total, s32 *extra) {
-    s32 PlayerValue_GetSalary();
+    void PlayerValue_GetSalary(void *);
     s32 RosterPlan_GetImportance();
     extern s32 lbl_1_data_156358[];
     s32 n;
@@ -4890,7 +4883,7 @@ s32 Trade_CalcSidePrice(s32 type, s32 obj_) {
     s32 total;
     s32 RosterPlan_GetImportance();
     extern s32 lbl_1_data_156358[];
-    s32 PlayerValue_GetSalary();
+    void PlayerValue_GetSalary(void *);
     s32 a[3];
     s32 b[3];
     s32 n;
@@ -5271,14 +5264,14 @@ void Renewal_ReleasePlayer(void * arg0_, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma cplusplus on
 extern "C" int RenewalContractList_CursorDiffers(void);
-extern "C" s32 Season_GetNextDay(void *, u32);
+extern "C" s32 Season_GetNextDay(void *, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" {
 void PlayerOffers_RateUserOffer(void *, void *, void *, int);
 int PlayerOffers_PickOffer(void *);
 int IdList_IsEmpty(void *);
-int Season_IsPeriodEnd(void *, s32, u32);
+s32 Season_IsPeriodEnd(void *, s32, s32);
 void *RenewalContractList_CursorGetRow(void *);
 void RenewalContractList_CursorNext(s32 *);
 void Renewal_ReleasePlayer(void *, s32, s32);
@@ -5543,7 +5536,7 @@ void *FreeAgentLists_Create(void *arg0) {
 }
 
 extern void *lbl_1_data_156398[];
-void FreeAgentMarket_Create(void *);
+void *FreeAgentMarket_Create(void *);
 void *FreeAgents_Create(void *arg0) {
     FreeAgentMarket_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_156398);
@@ -5574,7 +5567,7 @@ void *FreeAgents_Destroy(void *arg0, s32 arg1) {
 }
 
 extern s32 Contract_WillBeFreeAgent(u16, int);
-extern void Contract_CountFutureFreeAgents(void *);
+extern void Contract_CountFutureFreeAgents(u8 *);
 extern void *FreeAgentLists_Copy(void *, void *);
 /* Lists the user's players who will not be free agents, and counts the free ones of each team. */
 void FreeAgents_ListUserPlayers(u8 *arg0) {
@@ -5732,7 +5725,7 @@ void Season_SetFollowedPitcherField(void *arg0, int arg1) {
 extern s32 Rotation_GetCount(void *);
 extern u16 Rotation_GetPitcher(void *, s32);
 extern u8 Rotation_GetTurn(void *);
-extern s32 Season_GetNextDay(void *, u32);
+extern s32 Season_GetNextDay(void *, s32);
 #pragma use_lmw_stmw on
 /* Tells how many days are left until a pitcher's turn to start. */
 s32 Rotation_GetDaysToStart(void *arg0, u32 arg1) {
@@ -5903,7 +5896,6 @@ void SeasonCelebration_StepLoadPark(void *arg0) {
 
 /* When the stadium is ready, opens the celebration. */
 void SeasonCelebration_StepOpen(void *arg0) {
-    s32 fn_1_9D474();
     void Celebration_Open(void *, s32, s32);
     void SeasonCelebration_Setup(void *);
     void SeasonCelebration_SetStep(void *, s32);
@@ -5974,8 +5966,8 @@ typedef struct { u8 d[4]; } Name639C60;
 void *ClubTeamMap_Create(void *);
 void *ClubTeamMap_Destroy(void *, int);
 void StandingsEntry_Init(void *);
-s32 *fn_1_5FF3A0(void);
-s32 *fn_1_5FF3AC(void);
+u8 *fn_1_5FF3A0(void);
+u8 *fn_1_5FF3AC(void);
 void Standings_UpdateMagicNumbers(void);
 /* Orders the teams in the standings before the first match of the game. */
 void Standings_FillAtStart(void) {
@@ -6073,7 +6065,7 @@ int NumberMap_AreSame_63A030(void *arg0, void *arg1) {
     return *(s32 *)arg0 == *(s32 *)arg1;
 }
 typedef struct { u32 id:8; u8 b; u16 r; s32 x; f32 y; f32 z; s32 pad[2]; } R63A05C;
-int TeamList_GetLastPosition();
+void TeamList_GetLastPosition(s32 *, void *);
 const s32 lbl_1_rodata_3F2D0[2] = { 200, 0 };
 const u32 gCpuTradeOdds[28] = {
     0, 0, 0, 10, 800, 700, 4, 700, 700, 2, 500, 50, 1, 170, 50, 1, 500, 120, 1, 900, 250, 3, 950, 650, 16, 950, 700,

@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "engine/file/depth_clear.h"
+#include "engine/system/tex_set.h"
 
 #pragma cplusplus on
 struct VObj8001CF04 {
@@ -114,7 +115,7 @@ extern "C" void *Sprite_Destroy(Owner8001D140 *arg0, s32 arg1) {
 
 /* Takes picture number arg2 of a loaded file, fixes its image and palette pointers and shows it. */
 void Sprite_LoadImage(s32 arg0, s32 arg1, s32 arg2) {
-    s32 *FileData_GetAddress(s32, s32);
+    void *FileData_GetAddress(s32, s32);
     s32 FileData_LoadTexture(s32, s32);
     s32 FileData_LoadPalette(s32, s32);
     void Sprite_SetImage(s32, s32 *);
@@ -250,7 +251,7 @@ static inline Mtx44_8001D4CC *Projection_8001D4CC(void *r) { return &((Renderer_
 #pragma fp_contract off
 void Sprite_Draw(void *arg0) {
     extern s32 gGraphics;
-    extern void RenderState_Use(void *);
+    extern void RenderState_Use(void **);
     extern void *Gfx_GetTextures(s32);
     extern void Gfx_SetTextured(s32, s32);
     extern void Gfx_SetViewport(s32, Viewport_8001D4CC *);
@@ -260,10 +261,7 @@ void Sprite_Draw(void *arg0) {
     extern void fn_80046030(s32, Mtx34_8001D4CC *);
     extern void Gfx_SetVirtualScreenCamera(s32);
     extern void Gfx_DrawTexturedRect(s32, Vec4_8001D4CC *, Vec4_8001D4CC *, f32 *, s32, f32);
-    extern s32 Texture_IsBadPalette(void *);
-    extern void TexSet_Reset(void *);
     extern void TexSet_LoadImage(void *, void *, s32);
-    extern void TexSet_LoadPalette(void *, void *, s32);
     extern void Mtx_MultVec4(Vec4_8001D4CC *, Mtx34_8001D4CC *, Vec4_8001D4CC *);
     extern void *memcpy(void *, const void *, u32);
     PictureRect_8001D4CC *self = arg0;
@@ -352,9 +350,9 @@ void Sprite_Draw(void *arg0) {
 }
 #pragma pop
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_80146A48[16] = {
     0, 0, (void *)Sprite_Destroy, (void *)Sprite_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

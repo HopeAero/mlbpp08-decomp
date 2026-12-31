@@ -40,6 +40,9 @@ s32 MatchOptionItem_GetBaseRightId(void *);
 s32 MatchOptionItem_GetBaseLeftId(void *);
 void *NumberText_GetPresetStyle(u32);
 u8 *NumberText_GetColorTable(void);
+void MatchOptionsMenu_CommitAndLeave(void *);
+s32 MatchOptionsMenu_SelectOption(void *);
+s32 MatchOptionItem_GetChoiceCount(void *);
 
 #ifdef __cplusplus
 }

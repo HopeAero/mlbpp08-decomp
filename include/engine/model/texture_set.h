@@ -15,6 +15,7 @@ void PaletteCopy_SetColor(void *, s32, const u8 *);
 void PaletteCopy_Upload(void *);
 s32 PaletteCopy_GetPalette(s32);
 void *TextureSet_Create(void);
+void Palette_GetFileColor(void *, s32, s32);
 
 #ifdef __cplusplus
 }

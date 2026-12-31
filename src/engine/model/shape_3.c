@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/model/shape.h"
 #include "engine/system/main_state.h"
+#include "engine/memory.h"
 
 extern u32 OSGetArenaHi(void);
 extern u32 OSGetArenaLo(void);
@@ -12,7 +13,6 @@ extern u8 __ArenaLo[];
 extern s32 gOSHeap;
 
 extern u8 gMem2Heap[16];
-extern void *Heap_Alloc(void *, s32, s32);
 extern void Heap_Free(void *, void *);
 
 typedef struct GameHeap {
@@ -165,18 +165,13 @@ extern "C" {
 
 #pragma pop
 
-extern void Memory_DeleteArray(void *);
-extern void Memory_Free(void *);
 
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 
-extern "C" void Memory_Delete(void *);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void *Heap_Alloc(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -184,7 +179,6 @@ void *Heap_Alloc(void *, s32, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-void *Memory_New(u32);
 
 #pragma function_align 4
 #pragma function_align reset
@@ -195,9 +189,6 @@ void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 
 extern u8 gMem1Heap[16];
-extern void Memory_Free(void *);
-extern void *Memory_NewArray(u32);
-extern void Memory_DeleteArray(void *);
 
 void *fn_8005A698(void *allocation, s32 deleteFlag) {
     if ((s32)allocation != 0) {
@@ -694,7 +685,6 @@ s32 Memory_InitHeaps(void) {
 }
 
 extern u8 gMem2Heap[16];
-extern void *Heap_Alloc(void *, s32, s32);
 extern void Heap_Free(void *, void *);
 /* operator new: from the MEM1 heap. */
 void *Memory_New(u32 arg0) {

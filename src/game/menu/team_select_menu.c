@@ -37,6 +37,9 @@
 #include "game/season/ui/travel_map.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/number_text.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/menu/main_menu.h"
+#include "game/menu/team_select_figure.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -361,7 +364,7 @@ static inline void Scr7606_vf18(void *p) { ((V7606Scr *)p)->vf18(); }
 extern MenuCallback lbl_1_data_16A3E8[];
 extern s32 lbl_1_data_16A268[];
 extern void DirectionalLight_Destroy(void *);
-extern void ArrangeTeam_CreatePlayers(void *);
+extern void *ArrangeTeam_CreatePlayers(void *);
 extern u32 League_GetFirstTeam(void);
 extern u32 League_GetSecondTeam(void);
 extern void TeamSelectMenu_AimMapAway(Screen7606 *self);
@@ -380,7 +383,7 @@ static inline void V7606Obj_vf50(void *obj, s32 arg) { ((V7606Obj *)obj)->vf50(a
 static inline void V7606Obj_vf58(void *obj, s32 arg, void *p) { ((V7606Obj *)obj)->vf58(arg, p); }
 }
 #pragma cplusplus reset
-extern int Screen_SetState();
+extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 struct V760188 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32); };
 #pragma cplusplus reset
@@ -417,14 +420,14 @@ extern const f32 lbl_1_rodata_4D5F8;
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void ModelSet_Init(void *, void *, s32);
+extern s32 ModelSet_Init(void *, void *, void *);
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
     s32 b = CelebrationCast_Update(p + 0x1ab0);
     return a && b;
 }
 
-extern void ModelSet_Destroy(void *, s32);
+extern void *ModelSet_Destroy(void *, s32);
 #pragma cplusplus on
 class V77499C {
 public:
@@ -488,12 +491,12 @@ extern s32 Scene_AreFilesLoaded(void*);
 extern s32 Scene_AddFile(void *, u32);
 extern s32 Scene_IsFileLoaded(void *, u32);
 void Scene_SetFiles(void *, void *, s32);
-extern void StepState_Create(void *);
+extern void *StepState_Create(void *);
 extern void StepState_Set(void *, s32);
 extern void TeamSelectBat_Update(void *);
 extern void TeamSelectBat_FollowHand(void *);
 
-extern void *Picture_Create(void);
+extern void *Picture_Create(void *);
 extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
@@ -596,7 +599,7 @@ void *ProfileTable_GetSideRecord(s32);
 
 #pragma dont_inline reset
 
-extern void ModelSet_Create(void *);
+extern void *ModelSet_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -875,8 +878,8 @@ static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void);
-extern "C" void SlideGroup_Create(void *);
+extern "C" void *Picture_Destroy(void *, s32);
+extern "C" void *SlideGroup_Create(void *);
 #pragma inline_depth(smart)
 #pragma opt_common_subs off
 
@@ -1153,11 +1156,10 @@ extern "C" s32 MotionFiles_HasMemory(void *);
 extern "C" void MotionFiles_ReleaseMemory(void *);
 extern "C" s32 MiiTeams_IsOpen(void *);
 extern "C" void MiiTeams_Close(void *);
-extern "C" void StepState_Destroy(void *, s32);
-extern "C" void TeamSelectFigure_Destroy(void *, s32);
+extern "C" s32 *StepState_Destroy(void *, s32);
 extern "C" void AmbientLight_Destroy(void *, s32);
 extern "C" void Camera_Destroy(void *, s32);
-extern "C" void SlideGroup_Destroy(void *, s32);
+extern "C" void *SlideGroup_Destroy(void *, s32);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -1638,8 +1640,6 @@ extern void TexQuad_SetSize(void *, f32, f32);
 extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 extern void Screen_SetQuadAlpha(void *, f32);
 extern void *TexQuad_GetModel(void *);
-extern void Quad_SetX(void *, f32);
-extern void Quad_SetY(void *, f32);
 extern s16 *Layout_GetPlace(s32, s32);
 f32 TeamSelectMenu_GetClubMapX(void *, s32);
 f32 TeamSelectMenu_GetClubMapY(void *, s32);
@@ -2982,8 +2982,8 @@ void TeamSelectMenu_UpdateSideDraw(u8 *arg0) {
 extern s32 TeamList_FindTeam(s32, s32);
 extern void Model_SetRotation(void *, void *);
 extern void Model_SetUniform(void *, void *);
-extern void *Uniform_GetClubUniform(s32, s32);
-extern void *Look_GetSpecialUniform(s32, s32);
+extern u8 *Uniform_GetClubUniform(s32, s32);
+extern u8 *Look_GetSpecialUniform(s32, s32);
 extern void TeamSelectBat_ShowTeam(void *, s32, s32, u32);
 extern void TeamSelectBat_FadeToTeam(void *, s32, s32, u32);
 extern void TeamSelectBat_ShowMiiTeam(void *, s32, s32, s32);
@@ -3209,7 +3209,7 @@ extern "C" void TeamSelectMenu_ShowUniformRow(char *arg0, s32 arg1, u32 arg2, u3
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern u32 League_GetTeamLogoFile(u32);
+extern s32 League_GetTeamLogoFile(s32);
 extern u32 TeamLogo_GetFile(s32);
 /* Tells which players have the buttons: both with two persons, one at a time with one. */
 void TeamSelectMenu_SetActiveSides(u8 *arg0, s32 arg1) {
@@ -3491,9 +3491,6 @@ void TeamSelectMenu_AimMapAway(Screen7606 *self) {
     self->f14C48[0] = 0.0f;
 }
 f32 fn_1_7664D4(u8 *arg0);
-extern void Screen_SetQuadTiltX(void *, f32);
-extern void Quad_SetScaleX(void *, f32);
-extern void Quad_SetScaleY(void *, f32);
 extern void TexQuad_LoadPalette(void *, s32, s32);
 /* Moves the map towards its goal and keeps the two city marks on it, blinking when both teams share a city. */
 #pragma push
@@ -3596,33 +3593,33 @@ f32 lbl_1_data_16A3E0[2] = { 0.1f, 0.0f };
 s32 lbl_1_bss_25A10[1];
 __declspec(section ".data") const f32 lbl_1_bss_25A14;
 
-extern void MenuScreen_Refresh(void);
+extern void MenuScreen_Refresh(void *);
 extern int Screen_AreFilesReady();
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern s32 Screen_GoBack(void *);
+extern void Screen_GoToNextScene(void *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_StartSlideIn(u8 *);
+extern void Screen_StartSlideOut(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateHide(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
+extern void fn_1_17308(void *);
+extern void fn_1_230DD0(void *);
 MenuCallback lbl_1_data_16A3E8[62] = {
     0, 0, (MenuCallback)TeamSelectMenu_Destroy, (MenuCallback)UpdateTask_TryCast, (MenuCallback)Screen_ForgetChild,
     (MenuCallback)Screen_RunState, (MenuCallback)fn_1_E4D1C, (MenuCallback)MenuScreen_Init,

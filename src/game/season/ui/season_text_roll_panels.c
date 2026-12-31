@@ -16,11 +16,13 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 
 extern s32 Input_IsAcceptPressed(s32);
@@ -39,7 +41,7 @@ void *PictureHolder_Access(void *);
 typedef struct { char b[0x20]; } Blk20;
 extern void Awards_GetWinner(Blk20 *, int, int);
 extern void *PlayerRowHolder_Get(void *);
-extern void PlayerNameCard_ShowRecord(void *, Blk20 *);
+extern void PlayerNameCard_ShowRecord(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus on
 struct Obj661704Base {
@@ -61,8 +63,8 @@ struct Obj661704Base {
     virtual void vfF0(); virtual void vfF4();
 };
 #pragma cplusplus reset
-extern void PictureHolder_Destroy(void *, int);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern void *PictureHolder_Destroy(void *, s32);
+extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus on
 struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -76,8 +78,8 @@ extern void Pane_Draw(void *);
 
 extern void TalkLog_SetEnabled(void *, s32);
 
-extern void NumberTextHolder_Destroy(void *, int);
-extern void WindowHolder_Destroy(void *, int);
+extern void *NumberTextHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
@@ -113,12 +115,10 @@ extern "C" void Window_SetImmediateDraw(void *, int);
 extern "C" void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 extern "C" Obj661704Base *SeasonTextRollLeadersPanel_New(void *);
 extern "C" void SeasonTextRollAwardsPanel_Fill(u8 *, int);
-extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void Window_AddTextAtXY(void *, s32, s32, s16, s16);
 extern "C" void PlayerRowHolder_Set(void *, void *);
-extern "C" void PlayerNameCard_PlacePartsAt(void *, u8 *, void *);
+extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 
 #pragma cplusplus reset
 
@@ -151,7 +151,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -187,9 +186,7 @@ extern void YesNoWindow_Open(void *, s32, s32);
 #pragma dont_inline on
 
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Math_CopyVec4_F118(void *, void *);
-void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
+void SeasonLayout_GetPicturePosition(void *, void *, s32);
 s32 Rect_GetHeight(void *);
 
 #pragma pop
@@ -206,7 +203,7 @@ s32 Rect_GetHeight(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus reset
 
@@ -255,7 +252,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline reset
 
 
-void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -353,7 +349,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -590,7 +585,7 @@ struct V6635A8 { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -716,11 +711,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1062,8 +1057,8 @@ void *SeasonTextRollLeadersPanel_Destroy(void *arg0, int arg1) {
 }
 #pragma use_lmw_stmw on
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15D5D8[34] = {
     0, 0, (void *)SeasonTextRollAwardsPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

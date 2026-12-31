@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *fn_1_6993A8(void *);
+void *fn_1_699A2C(void *, s32);
 
 #ifdef __cplusplus
 }

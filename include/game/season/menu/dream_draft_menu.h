@@ -37,6 +37,8 @@ s32 DreamDraftTeam_Destroy(s32, s32);
 u8 DreamDraftTeam_GetPitcherCount(void *);
 u8 DreamDraftTeam_GetFielderCount(void *);
 void *SeasonReadyMenu_New(void *);
+s32 ArrangeExport_SelectOption(void *);
+void ArrangeExport_FillList(void *, s32, void *, u16 *);
 
 #ifdef __cplusplus
 }

@@ -19,6 +19,8 @@
 #include "game/ui/form_icon.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
+#include "game/life/life_trait_panel.h"
+#include "game/ui/batter_grade_row.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -120,7 +122,6 @@ extern u32 lbl_1_data_12A150[3];
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void Vec_Add(void *, void *, void *);
-extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 
 extern f32 lbl_1_rodata_28DD8[];
@@ -145,7 +146,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 }
 #pragma pop
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
@@ -337,7 +338,6 @@ public:
 
 #pragma dont_inline on
 
-extern void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline reset
 
@@ -501,7 +501,7 @@ extern "C" {
 
 #pragma cplusplus on
 
-extern "C" void *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -718,8 +718,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
 extern "C" {
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -1125,16 +1123,12 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *p) { f32 *v = (f32 *)p; v[
 #pragma cplusplus  on
 #pragma ppc_iro_level 1
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void PlayerPlate_SetBack(void *, s32);
 extern "C" void PlayerPlate_SetName(void *, s32);
-extern "C" void StaminaBar_SetPercent(void *, u8);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetValue(s32, s32, s32, s32);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 
 extern "C" void Vec_Add(void *, void *, void *);
 struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -1205,9 +1199,9 @@ extern "C" void LeagueStartersPanel_BuildRows(void *arg) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_12C320[16] = {
     0, 0, (void *)LeagueStartersPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

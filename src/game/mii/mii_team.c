@@ -7,7 +7,8 @@
 #include "game/mii/mii_teams.h"
 #include "game/profile/profile_match.h"
 #include "game/ui/points_screen.h"
-extern void *MiiTeams_GetMiiSource(void *, s32, s32);
+#include "game/match/at_bat/broken_bat.h"
+#include "game/roster/player_card.h"
 extern void *MiiTeams_GetMii(void *, s32, s32);
 
 typedef struct DD6A8Slot {
@@ -295,7 +296,7 @@ extern s32 gGraphics;
 void Node3D_TurnToCamera(void);
 s32 Gfx_IsLightingOn(void *);
 const VecDD218 &Gfx_GetAmbientColor(void *);
-s32 Gfx_GetCullMode(void *);
+u32 Gfx_GetCullMode(void *);
 u8 Gfx_GetColorUpdate(void *);
 u8 Gfx_GetAlphaUpdate(void *);
 u8 Gfx_GetZCompLoc(void *);
@@ -408,20 +409,8 @@ extern u32 fn_1_DB7E8(void *);
 extern const u16 lbl_1_rodata_E3B8[];
 
 extern u32 Player_GetPitchType(void *, u32);
-extern void Player_SetPitchType(void *, s32, s32);
 extern const u8 lbl_1_rodata_E388[][2];
-extern void Traits_SetPitcherConsistency(void *, s32);
-extern void Traits_SetVersusLeftyBatter(void *, s32);
 extern void Traits_SetPoorSetPosition(void *, s32);
-extern void Traits_SetBreakingSpin(void *, s32);
-extern void Traits_SetFastballLife(void *, s32);
-extern void Traits_SetPinchPitching(void *, s32);
-extern void Traits_SetAfterHit(void *, s32);
-extern void Traits_SetRecovery(void *, s32);
-extern void Traits_SetHeavyBall(void *, s32);
-extern void Traits_SetSafePitch(void *, s32);
-extern void Traits_SetLuck(void *, s32);
-extern void Traits_SetQuickRelease(void *, s32);
 extern void Traits_SetGyroball(void *, s32);
 extern void Traits_SetNaturalCut(void *, s32);
 extern void Traits_SetPickoff(void *, s32);
@@ -438,10 +427,6 @@ extern void Traits_SetSlowStarter(void *, s32);
 extern void Traits_SetStrongFinisher(void *, s32);
 extern void Traits_SetPoorCloser(void *, s32);
 extern void Traits_SetReflexes(void *, s32);
-extern void Traits_SetConsistency(void *, s32);
-extern void Traits_SetStealing(void *, s32);
-extern void Traits_SetBaseRunning(void *, s32);
-extern void Traits_SetThrowing(void *, s32);
 extern void Traits_SetHotHitter(void *, s32);
 extern void Traits_SetBackToBack(void *, s32);
 extern void Traits_SetToughOut(void *, s32);
@@ -454,26 +439,19 @@ extern void Traits_SetHitForAvg(void *, s32);
 extern void Traits_SetPowerHitter(void *, s32);
 extern void Traits_SetBunt(void *, s32);
 extern void Traits_SetBasesLoaded(void *, s32);
-extern void Traits_SetPinchHitterRole(void *, s32);
 extern void Traits_SetTwoStrikeWeakness(void *, s32);
 extern void Traits_SetFirstPitch(void *, s32);
-extern void Traits_SetBarehand(void *, s32);
-extern void Traits_SetPullHitter(void *, s32);
 extern void Traits_SetTackle(void *, s32);
 extern void Traits_SetHeadfirstSlide(void *, s32);
 extern void Traits_SetOwnManner(void *, s32);
 extern void Traits_SetBlocker(void *, s32);
 extern void Traits_SetIntimidatingHitter(void *, s32);
-extern void Traits_SetTeamMorale(void *, s32);
 extern void Traits_SetMoodMaker(void *, s32);
 extern void Traits_SetErrorProne(void *, s32);
-extern void Traits_SetBuntTactic(void *, s32);
 extern void Traits_SetTableSetter(void *, s32);
 extern void Traits_SetBreakup(void *, s32);
 extern void Traits_SetLaserBeam(void *, s32);
 extern void Traits_SetSpiderCatch(void *, s32);
-extern void Traits_SetPivotMan(void *, s32);
-extern void Traits_SetInjury(void *, s32);
 
 void fn_1_DD6A4(void) {
 }

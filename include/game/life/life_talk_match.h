@@ -26,6 +26,7 @@ void fn_1_46A384(void);
 void fn_1_46A420(void);
 void fn_1_46A42C(void);
 void fn_1_46A43C(void);
+u32 LifeDayFlags_IsTrustRaised(void *);
 
 #ifdef __cplusplus
 }

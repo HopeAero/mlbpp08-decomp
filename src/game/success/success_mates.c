@@ -8,6 +8,10 @@
 #include "game/success/success_mates.h"
 #include "game/success/success_window.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/edit/looks_editor.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/menu/keyboard.h"
+#include "game/success/success_auto_boost.h"
 
 extern void *memset(void *, int, unsigned long);
 extern u8 lbl_1_bss_BA58[0x2D58];
@@ -18,7 +22,6 @@ extern u8 lbl_1_bss_E850[4];
 extern void *memcpy(void *, const void *, unsigned long);
 extern s32 Success_FindFreeCreatedSlot(void *);
 extern void Player_SetRecordTeam(void *, s32);
-extern void SuccessParam_StartWeek(void *);
 #pragma cplusplus on
 class Obj226210 { public: virtual ~Obj226210(); };
 #pragma cplusplus reset
@@ -75,10 +78,6 @@ void Player_SetPower(void *, u8);
 void Player_SetContact(void *, u8);
 void Player_SetRunSpeed(void *, u8);
 void Player_SetFielding(void *, u8);
-void Player_SetPitchSpeed(void *, u8);
-void Player_SetControl(void *, u8);
-void Player_SetStamina(void *, u8);
-u8 Player_GetPitchLevel(void *, u8);
 void Player_SetPitchLevel(void *, u8, u8);
 void SuccessMate_Grow(void * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
@@ -145,7 +144,7 @@ u8 PackedPlayer_GetPitchSpeed(void *arg0) {
 }
 
 /* Writes a player's arm strength, between 1 and 15, on his stored record. */
-void PackedPlayer_SetArmStrength(void *arg0, u32 arg1) {
+void PackedPlayer_SetArmStrength(void *arg0, u8 arg1) {
     struct { u32 pre : 12; u32 f : 4; u32 rest : 16; } *p = (void *)((u8 *)arg0 + 0x6C);
     if (arg1 < 1) arg1 = 1;
     if (arg1 > 15) arg1 = 15;
@@ -188,23 +187,17 @@ void Player_SetThrowingHand(void *, s32);
 void Player_SetBattingSide(void *, s32);
 void Player_SetPitchingForm(void *, s32);
 void Player_SetBattingForm(void *, s32);
-void Player_SetAptitude(void *, s32, s32);
-void Player_SetSkinColor(void *, s32);
-void Player_SetPitchType(void *, s32, s32);
-void Player_SetSavedName(void *, void *);
-void Player_SetLastName(void *, void *);
+void Player_SetAptitude(void *, u32, u32);
+void Player_SetSkinColor(void *, u32);
 u8 Player_GetAptitude(void *, u8);
 void Player_SetErrorResistance(void *, s32);
 void Player_SetBatType(void *, u8);
 void Player_SetGloveColor(void *, u8);
-void Player_SetVersusLeftyTrait(void *, s32);
-void Player_SetClutchTrait(void *, s32);
-void Player_SetCatcherTrait(void *, s32);
 s32 NamePool_GetName(s32, s32, s32, void *, void *, void *);
 
 #pragma use_lmw_stmw on
 s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
-    s32 Player_SetId();
+    void Player_SetId(void *, void *);
     u8 buf28[0x14];
     u8 bufC[0x1C];
     s32 x8;
@@ -396,18 +389,15 @@ typedef struct Slots225D74 { u8 pad[0x17C]; struct { u8 d[0x104]; } s[1]; } Slot
 typedef struct It225D74 { u8 d[0x18]; } It225D74;
 typedef struct Small225D74 { u8 d[8]; } Small225D74;
 s32 SuccessMates_Add(s32 kind, s32 arg1) {
-    s32 Player_SetHomeRuns();
-    s32 Player_SetRunsBattedIn();
-    s32 Player_SetHairStyle();
-    s32 Player_SetFace();
+    void Player_SetHomeRuns(void *, u16);
+    void Player_SetRunsBattedIn(void *, u16);
     s32 SuccessMates_RollPlayer();
     s32 SuccessMates_ListFreeNumbers();
     s32 SuccessMates_ListFreeCharacters();
     extern u8 lbl_1_data_5F898[];
-    s32 Player_SetId();
+    void Player_SetId(void *, void *);
     s32 SuccessMates_GetStoryRecord();
-    s32 Player_Unpack();
-    s32 Memory_Clear();
+    void Player_Unpack(void *, void *);
     u8 *q = lbl_1_bss_BA58;
     s32 ret;
     u8 *p;

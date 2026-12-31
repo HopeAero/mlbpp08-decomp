@@ -23,6 +23,17 @@
 #include "game/sound/commentary_task.h"
 #include "game/stadium/stadium.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/anim/anim.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/match/announcer.h"
+#include "game/match/field/runner.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/lineup_intro.h"
+#include "game/model/model_set.h"
+#include "game/season/ui/travel_map.h"
+#include "game/stadium/collision_geometry.h"
+#include "game/stadium/stadium_mesh.h"
+#include "game/ui/batter_grade_row.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -90,7 +101,6 @@ extern void SideChangeScene_StopSounds(void *);
 extern void CameraDirector_UseCamera(void *, void *);
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
-extern void ModelSet_Destroy(void *, s32);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -267,7 +277,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -306,7 +315,6 @@ typedef struct Bits2A8078 {
 
 /* Works out the distance between two points of the ground. */
 f32 SideChangeScene_GetDistance(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
-    f32 Math_Sqrt(f32);
     f32 d;
     f32 dy2;
     f32 dx2;
@@ -355,7 +363,6 @@ void SideChangeScene_Close(void) {
 
 extern void *lbl_1_data_6F248[];
 void FieldScene_Create(void *);
-void Math_ClearVec4(void *);
 /* the vector's constructor from the shared header; the linker keeps the copy at Math_ClearVec4 */
 static void initVec4_2A9F34(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
@@ -491,7 +498,6 @@ typedef struct Scene_2AA25C {
     void *gauge;            /* 0x1B04 */
     void *shadows;          /* 0x1B08 */
 } Scene_2AA25C;
-void Math_CopyVec4_F118();
 void FieldScene_PlaceBatterAndRunners(Scene_2AA25C *self);
 void SideChangeScene_PlaceUmpires(Scene_2AA25C *self, s32 stadium);
 void SideChangeScene_PlaceForPlay(Scene_2AA25C *self);
@@ -583,12 +589,11 @@ void SideChangeScene_CreateMen(u8 *self) {
     void SideChangeScene_PlaceCoaches(u8 *arg0, void *arg1);
     void SideChangeScene_PlaceFielders(u8 *arg0);
     void SceneMan_SetVisible(void *, s32);
-    s32 Bases_PlaceRunners();
     extern u8 *gField;
-    s32 ModelDetail_AddModel();
-    s32 SceneMan_CreateModel();
-    s32 SceneMan_Create();
-    s32 ModelSet_Init();
+    void ModelDetail_AddModel(void *, void *);
+    s32 SceneMan_CreateModel(void *, void *, s32);
+    void SceneMan_Create(void *);
+    s32 ModelSet_Init(void *, void *, void *);
     s32 r;
     s32 i;
     s32 j;
@@ -643,7 +648,7 @@ extern void SceneMan_WalkTo(void *, void *, s32, s32);
 extern void SceneMan_SkipRandomFrames(void *);
 extern void SceneMan_SetVisible(void *, s32);
 void fn_1_2AAA20(int *);
-extern void SceneMan_SetupMember(void *, s32, s32, s32);
+extern s32 SceneMan_SetupMember(void *, s32, void *, s32);
 extern s32 SideChangeScene_CanWalkToDugout(u8 *, u8);
 
  int fn_1_2AA894(void *p) { return *(int *)((char *)p + 0x18); }
@@ -806,9 +811,6 @@ void SideChangeScene_PlaceCoaches(u8 *arg0, void *arg1) {
         SceneMan_SetVisible(self->man[i], 1);
     }
 }
-extern s32 StadiumMesh_IsBlocked(void *, void *, void *);
-extern void *Plane_MakeFromPoints(void *, void *, void *, void *);
-extern f32 Plane_GetDistance(void *, void *);
 extern void *gStadiumMesh[];
 void *StadiumMesh_Get(void);
 /* whether a fielder can be seen from the ball's side; if the fence hides him and he stands in foul ground, moves him to the line */
@@ -962,7 +964,6 @@ void SideChangeScene_UpdateFirstInning(S2AB578 *self) {
     s32 fn_1_2AB80C(void *arg0);
     s32 fn_1_26ED88();
     s32 CommentaryTask_CallSecondLineup();
-    s32 LineupIntro_New();
     void fn_1_2AB81C(u8 *arg0);
     u8 fn_1_2AB814(u8 *arg0);
     s32 SideChangeCamera_StartFirstInning();
@@ -970,7 +971,6 @@ void SideChangeScene_UpdateFirstInning(S2AB578 *self) {
     s32 SideChangeWipe_IsCovering();
     s32 SideChangeWipe_Start();
     void* fn_1_2AB800(void);
-    s32 GameRoot_GetFrontLayer();
     s32 SideChangeWipe_New();
     s32 InningBreakBoard_SetVisible();
     s32 InningBreakBoard_IsMoving();
@@ -1058,9 +1058,6 @@ extern "C" void fn_1_2AB81C(u8 *arg0) {
     ((VObj2809DC *)(arg0 + 0x140))->vf10();
 }
 #pragma cplusplus reset
-extern f32 *Anim_GetHeadTurn(void *);
-extern void Anim_SetHeadTurn(void *, f32 *);
-extern void Math_CopyPoint(f32 *, f32 *);
 #pragma fp_contract off
 /* Change of sides that follows the pitcher: he looks to one side and back while the others walk off. */
 void SideChangeScene_UpdatePitcherView(Scene_2AA25C *self) {
@@ -1116,8 +1113,6 @@ void SideChangeScene_CheckEnd(u8 *arg0) {
     }
 }
 
-extern void Announcer_ForgetBatter(void *);
-extern s32 fn_1_234828(void *);
 extern void Announcer_CallHalfInning(void *);
 extern void Announcer_OpenSideChange(void *);
 
@@ -1196,10 +1191,10 @@ void *SideChangeScene_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma scheduling 750
 
-extern "C" void FieldScene_RunState(void);
-extern "C" void FieldScene_CreateCamera(void);
-extern "C" void FieldScene_CreateLights(void);
-extern "C" void FieldScene_WaitFiles(void);
+extern "C" void FieldScene_RunState(void *);
+extern "C" s32 FieldScene_CreateCamera(void *, void *);
+extern "C" s32 FieldScene_CreateLights(u8 *, void *);
+extern "C" void FieldScene_WaitFiles(u8 *);
 const f32 lbl_1_rodata_23B70[2] = { 0.00004f, 0.0f };
 void *lbl_1_data_6F248[16] = {
     0, 0, (void *)SideChangeScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

@@ -30,6 +30,8 @@ s32 PlayerPickMenu_IsPlaceFree(void *, void *);
 s32 PlayerPickMenu_GetCursorIndex(u8 *);
 void PickPage_SetShade(void *, s32);
 u16 Player_GetId(void *);
+void *PickSide_GetPage(void *);
+void fn_1_4F524(void *);
 
 #ifdef __cplusplus
 }

@@ -5,6 +5,9 @@
 #include "engine/math/mtx.h"
 #include "engine/model/model_render.h"
 #include "engine/model/projected_shadow_shader.h"
+#include "engine/file/disc_queue.h"
+#include "engine/math/vec.h"
+#include "engine/system/task.h"
 
 extern void** gCurrentModelRender;
 extern void* lbl_8031AFC4;
@@ -36,7 +39,7 @@ typedef struct {
 extern Unk8031AFC8* gModelRenderModel;
 extern s32 lbl_8031A064;
 
-extern void DefaultRender_Destroy(void*, int);
+extern void *DefaultRender_Destroy(void *, s32);
 void fn_8000E650(void**);
 void Gfx_SetLighting(s32, s32);
 s32 Gfx_IsLightingOn(s32);
@@ -45,7 +48,7 @@ void GXInitTexObj(void*, void*, u16, u16, s32, s32, s32, u8);
 void GXLoadTexObj(void*, s32);
 extern u8 lbl_8031AA90[8];
 int DefaultRender_QueryType(int, void*, int*);
-extern void DefaultRender_Init(void *);
+extern void *DefaultRender_Init(void *);
 extern f32 *Vec_NegateSelf(f32 *);
 extern void *lbl_801462C8[];
 extern f32 lbl_802B59B0[4];
@@ -207,11 +210,10 @@ extern void *Gfx_GetLightDir(s32, s32);
 extern void Gfx_GetBoneMatrices(s32, Mtx34_8000E650 **, s32 *);
 extern void Mtx_Concat3(Mtx34_8000E650 *, Mtx34_8000E650 *, Mtx34_8000E650 *);
 extern void Mtx_Invert(Mtx34_8000E650 *, Mtx34_8000E650 *);
-extern void Mtx_MakeRotationY(Mtx34_8000E650 *, f32);
+extern void *Mtx_MakeRotationY(void *, f32);
 extern Mtx24_8000E650 *FrameHeap_Alloc(s32);
-extern void Vec_Scale(Vec4_8000E650 *, Vec4_8000E650 *, f32);
-extern void Vec_Subtract(Vec4_8000E650 *, Vec4_8000E650 *, void *);
-extern void Vec_GetNormalized(Vec4_8000E650 *, Vec4_8000E650 *);
+extern void Vec_Scale(void *, void *, f32);
+extern void Vec_Subtract(void *, void *, void *);
 extern void GXSetArray(s32, void *, s32);
 extern void GXLoadTexMtxImm(Mtx24_8000E650 *, s32, s32);
 extern void DCFlushRange(void *, u32);
@@ -295,12 +297,6 @@ void fn_8000EA78(void) {
 
 }
 
-extern void RefObject_Release(void);
-extern void ModelRender_BeginModel(void);
-extern void ModelRender_SetVertexFormat(void);
-extern void ModelRender_LoadMatrixList(void);
-extern void ModelRender_EndModel(void);
-extern void ModelRender_DrawModel(void);
 extern u8 lbl_801460A0[];
 Unk8000E2B4Texture lbl_801462A0[1] = {
     { 4, 128, 0, (void *)&lbl_801460A0, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }

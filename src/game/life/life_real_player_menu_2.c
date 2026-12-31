@@ -16,6 +16,10 @@
 #include "game/season/ui/season_screen.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/life/life_player_box.h"
+#include "game/life/life_talk_day.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -29,7 +33,6 @@ struct VObj415024 {
 };
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void LifePastFile_StartLoad(void *, s32);
 class Obj2C44 {
 public:
     virtual ~Obj2C44();
@@ -78,8 +81,6 @@ void *Screen_GetLayer(void *, s32);
 
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -91,7 +92,6 @@ void fn_1_17308(void *);
 
 #pragma dont_inline reset
 
-extern void Math_ClearVec4(void *);
 
 #pragma dont_inline on
 
@@ -154,7 +154,6 @@ extern "C" {
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Math_ClearVec4(void *);
 #pragma fp_contract off
 #pragma fp_contract on
 #pragma cplusplus reset
@@ -185,7 +184,7 @@ extern "C" void *LifePracticeMenu_GetPlayerPanel(void *arg0);
 extern "C" void LifePracticePanelHolder_Set(void *a0, void *a1);
 extern "C" void *LifePracticeListHolder_Get(void *arg0);
 extern "C" void LifePracticeListHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" s32 Season_GetTeamOfPlayer(void);
+extern "C" s32 Season_GetTeamOfPlayer(u16);
 extern "C" void *LifePlayerBoxHolder_Get(void *arg0);
 extern "C" void LifePlayerBoxHolder_Set(void *a0, void *a1);
 typedef struct { s32 a, b; u8 c; s32 d; u8 e, f; s32 g, h, i, j, k, l, m; } Info415F60;
@@ -194,7 +193,6 @@ struct VObj415F60 {
     virtual void vf20(); virtual void vf24(); virtual s32 vf28();
 };
 extern "C" void *LifePracticePanel_New(void *, void *);
-extern "C" void LifePlayerBox_SetValues(void *, void *);
 extern "C" u8 Life_GetEnergy(void);
 extern "C" u8 Life_GetFatigue(void);
 extern "C" s32 Life_GetShownCondition(void);
@@ -241,7 +239,7 @@ extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
 
 s32 PlayerTable_GetById();
 /* Tells the team of a player by his number, or none. */
-s32 Season_GetTeamOfPlayer(void) {
+s32 Season_GetTeamOfPlayer(u16 arg0) {
     s32 r = PlayerTable_GetById();
     if (r != 0) {
         return Season_GetMode()->vf10(r);
@@ -251,18 +249,12 @@ s32 Season_GetTeamOfPlayer(void) {
 #pragma cplusplus on
 extern "C" void *LifePracticeMenu_GetPlayerPanel(void *arg0);
 extern "C" void *LifePracticeListHolder_Get(void *arg0);
-extern "C" s32 LifePracticeList_Update(void *);
-extern "C" void LifePracticeList_MoveUp(void *);
-extern "C" void LifePracticeList_MoveDown(void *);
-extern "C" void LifePracticeList_PlaceCursor(void *);
-extern "C" s32 LifePracticeList_GetDrill(void *);
 extern "C" void LifePracticePanel_ShowAbilities(void *, s32);
 extern "C" void LifePracticePanel_SetConditionTravel(void *, s32);
 extern "C" void *LifeTalk_PracticeWithTeam(s32);
-extern "C" void LifeTalk_ReviewSpringDay(void *);
 extern "C" void LifePractice_RunDrill(s32, s32, s32);
 extern "C" s32 LifePlan_IsSplit(void *);
-extern "C" void Life_PlanToday(void *);
+extern "C" s32 Life_PlanToday(void *);
 extern "C" s32 PlayerTable_IsPitcher(u16);
 extern "C" s32 Season_IsCampTime(void *);
 /* Moves through the drills of MLB Life and starts the chosen one. */
@@ -441,7 +433,6 @@ void *LifeAlbumMenu_New(void *arg0) {
 }
 
 extern u8 lbl_1_data_134660[];
-void Math_ClearVec4(void *);
 void LifeCareerCardHolder_InitNull(void *arg0);
 void *LifeCareerCardHolder_Destroy(void *, s32);
 void LifeCareerCardHolder_Init(int *, int);
@@ -660,8 +651,8 @@ extern "C" void LifeCareers_ClearAll(void);
 extern "C" Obj2C44 *LifeCareerCardHolder_Get(void *slot);
 extern "C" void LifeCareerCard_ShowCareer(void *, s32, s32, s32);
 extern "C" void LifeAlbumMenu_SetState(void *, s32);
-extern "C" void ListCursor_MoveUp(void *);
-extern "C" void ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 LifeCareerCard_HasCareer(void *);
 extern "C" void *LifeData_Get(void);
 extern "C" void LifeData_UseCurrentPlayer(void);

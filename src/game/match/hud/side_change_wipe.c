@@ -18,6 +18,8 @@
 #include "engine/system/scene.h"
 #include "game/menu/boot_scene.h"
 #include "game/roster/player_card.h"
+#include "engine/gfx/camera.h"
+#include "game/match/hud/replay_wipe.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
@@ -107,7 +109,6 @@ void *SideChangeWipe_Create(void *arg0, void *arg1) {
 /* Frees the curtain of the change of sides. */
 extern "C" void *SideChangeWipe_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void Pane_Destroy(void *, int);
     extern void Camera_Destroy(void *, s32);
     u8 *self = (u8 *)arg0;
     DtorBAD98 *obj;
@@ -387,14 +388,10 @@ Made_BB0DC madeEmblems_BB0DC[38] = {
 extern "C" Color_BB0DC *Math_SetFourFloats(Color_BB0DC *, f32, f32, f32, f32);
 extern "C" Color_BB0DC *Math_SetVec4(Color_BB0DC *, f32, f32, f32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Quad_SetCornerColor(void *, s32, Color_BB0DC *);
-extern "C" void Quad_SetRect(void *, Color_BB0DC *);
+extern "C" void Quad_SetCornerColor(void *, s32, void *);
+extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Node3D_SetRotationZ(void *, f32);
 extern "C" void Node3D_SetUniformScale(void *, f32);
-extern "C" void Quad_SetX(u8 *, f32);
-extern "C" void Quad_SetY(u8 *, f32);
-extern "C" void Quad_SetScaleX(u8 *, f32);
-extern "C" void Quad_SetScaleY(u8 *, f32);
 extern "C" f32 SideChangeWipe_GetProgress(void *, f32, f32);
 /* moves the presentation one frame: it appears, the ring and the plate shrink into place, it turns, grows and fades out */
 #pragma push
@@ -483,15 +480,13 @@ extern "C" void SideChangeWipe_Update(Presentation_BB0DC *self) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Camera_SetLookAt(void *, Color_BB0DC *, Color_BB0DC *, Color_BB0DC *);
 extern "C" void *TexQuad_New(void *, void *, void *, s32, Color_BB0DC *, Color_BB0DC *, Color_BB0DC *, Color_BB0DC *);
 extern "C" void TexQuad_SetIgnoreParent(void *, s32);
 extern "C" void TexQuad_SetSize(void *, f32, f32);
 extern "C" void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 extern "C" void *TexQuad_GetRenderState(void *);
-extern "C" void Node3D_SetScale(void *, Color_BB0DC *);
-extern "C" void Quad_SetAngle(u8 *, f32);
-extern "C" void Screen_SetQuadAlpha(u8 *, f32);
+extern "C" void Node3D_SetScale(void *, void *);
+extern "C" void Screen_SetQuadAlpha(void *, f32);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on

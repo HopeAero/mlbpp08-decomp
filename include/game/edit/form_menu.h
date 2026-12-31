@@ -24,6 +24,7 @@ void *fn_1_8830C(void *, u32);
 s32 fn_1_88310(s32 *);
 s32 IdList_Clear(void *);
 void IdList_InitBlock(void *);
+void *FormMenu_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

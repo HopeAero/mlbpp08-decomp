@@ -10,6 +10,7 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/roster/player_card.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -621,9 +622,6 @@ const s8 lbl_1_rodata_47940[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -3, 
 #define G gMatch
 extern s32 Traits_GetStealing(void *);
 extern s32 Traits_GetBuntTactic(void *);
-extern s32 Traits_GetStealTactic(void *);
-extern s32 Traits_HasAggressiveRunning(void *);
-extern s32 Traits_GetQuickRelease(void *);
 
 /* The machine decides before each pitch whether a runner on first or second goes for a steal. */
 u8 CpuRun_DecideSteal(void) {

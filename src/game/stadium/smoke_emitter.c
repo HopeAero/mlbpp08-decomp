@@ -36,11 +36,11 @@ struct VObj2F4F00 {
 };
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
-extern void Node3D_SetPosition(void *, f32 *);
+extern void Node3D_SetPosition(void *, void *);
 extern void SmokeEmitter_Emit(void *);
 extern u8 lbl_1_bss_11F40;
 typedef struct { s32 a, b, c; } Tri2E4E38;
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -544,7 +544,6 @@ struct Emitter2ED6A8 {
 extern "C" {
 s32 rand(void);
 Vec2ED6A8 Vec_Add(const void *, const Vec2ED6A8 &);
-void ParticleEmitter_AddParticle(void *, void *);
 }
 static inline f32 spread2ED6A8(void) { return 1.0f - 0.002f * (f32)(rand() % 1000); }
 static inline f32 tenth2ED6A8(void) { return 0.1f * (f32)(rand() % 10); }
@@ -773,8 +772,6 @@ void SmokeSettings_SetGrowthAcceleration(u8 *__restrict arg0, f32 *__restrict ar
     *(f32 *)(arg0 + 0x11C) = arg2[3];
 }
 
-extern void ParticleEmitter_RunStep(void);
-extern void ParticleEmitter_Release(void);
 void *lbl_1_data_74218[8] = {
     0, 0, (void *)SmokeEmitter_Destroy, (void *)Task_QueryType, (void *)ParticleEmitter_RunStep, (void *)ParticleEmitter_Build, (void *)SmokeEmitter_Update,
     (void *)ParticleEmitter_Release

@@ -16,7 +16,6 @@
 #include "engine/model/model_node.h"
 #include "game/menu/exhibition_options_menu.h"
 #include "game/menu/name_keyboard.h"
-#include "game/menu/rules_menu.h"
 #include "game/mii/mii.h"
 #include "game/roster/player_code.h"
 #include "game/roster/player_sheet.h"
@@ -27,7 +26,27 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/text_picture.h"
-extern int Screen_SetState(void *, s32);
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/menu/keyboard.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *fn_1_755F3C(void *);
+void *fn_1_755FAC(void *);
+void *fn_1_7565D0(void *, s32);
+void fn_1_75676C(void *);
+void fn_1_7567B4(void *);
+void fn_1_756810(void *);
+void fn_1_75706C(u8 *);
+void fn_1_757084(u8 *);
+void fn_1_757E9C(s32);
+void fn_1_7580E8(s32);
+void fn_1_758334(void *);
+#ifdef __cplusplus
+}
+#endif
+extern void Screen_SetState(void *, s32);
 extern void MainSavePort_StartWrite();
 extern int SavePort_IsBusy();
 extern void fn_1_757A50();
@@ -94,7 +113,7 @@ typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 
-extern void *Picture_Create(void);
+extern void *Picture_Create(void *);
 extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
@@ -189,7 +208,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-extern int Screen_SetState();
+extern void Screen_SetState(void *, s32);
 
 
 #pragma dont_inline on
@@ -367,11 +386,10 @@ void *fn_1_755F3C(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-extern void *Picture_Create(void);
-extern void Picture_Destroy(void *, s32);
+extern void *Picture_Create(void *);
+extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void ListCursor_SetScrollByLine(void *, s32);
-extern s32 fn_1_CD800(void);
 extern u8 *gGameState;
 extern void *lbl_1_data_168DB4[];
 }
@@ -641,7 +659,7 @@ extern "C" void *fn_1_755FAC(void *arg0) {
 #pragma use_lmw_stmw on
 extern "C" void *fn_1_7565D0(void *arg0, s32 arg1) {
     extern void *lbl_1_data_168DB4[];
-    extern void Picture_Destroy(void *, s32);
+    extern void *Picture_Destroy(void *, s32);
     extern void __destroy_arr(void *, void *, s32, s32);
     s32 off;
     s32 i;
@@ -747,20 +765,20 @@ static inline u8 isEnabled_755FAC(RuleScreen_755FAC *self, s32 row) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -984,7 +1002,6 @@ extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, f32, s32, s32);
 extern void *fn_1_10D1C(void *);
 extern void ScrollBar_Show(void *, s32);
 extern void *HelpBox_New(void *, s32, s32);
-extern void HelpBox_SetLines(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern s32 MainSavePort_New(void *, s32);
 }

@@ -9,6 +9,9 @@ extern "C" {
 #endif
 
 void Stadium_ShareCamera(void *);
+void StadiumView_CreateLayers(void *);
+void StadiumView_SetLight(void *, s32);
+void StadiumView_SetTimeOfDay(void *, s32, s32, s32, s32);
 
 #ifdef __cplusplus
 }

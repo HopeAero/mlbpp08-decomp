@@ -20,6 +20,8 @@
 #include "game/season/ui/calendar_month.h"
 #include "game/season/ui/season_own_part_panel.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/league/league_options_menu.h"
+#include "game/life/life_debut_scene.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -160,7 +162,7 @@ extern s32 Season_CalcOffsetDate(void *, s32);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void *Season_GetCalendar(void);
 extern s32 Season_GetEventDate(void *, s32);
-extern u16 Player_GetSourceId();
+extern s32 Player_GetSourceId(u16);
 extern void Schedule_SetGame(void *, s32, s32);
 void Schedule_ClearGame(void *arg0, s32 arg1);
 extern void *PlayerTable_GetById();
@@ -231,7 +233,6 @@ extern s32 Season_IsInPeriod(void *, s32, void *);
 extern s32 Schedule_HasGame();
 extern void *Schedule_GetSlot(void *, s32);
 extern s32 Schedule_IsGameTeam(void *, s32, s32);
-void AwardEntry_CopyPlayerEntry(void *, void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -247,7 +248,7 @@ extern s32 TeamEntry_GetLeague(s32);
 extern s32 TeamEntry_IsInDivision(s32, s32, s32);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
-extern u8 Season_CountDivisionTeams(void *, s32);
+extern s32 Season_CountDivisionTeams(void *, s32);
 static inline u8 fn_1_slot14(void) { return 0x14; }
 static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Standings_GetDivisionRow((void *)s, a, b); }
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
@@ -1604,9 +1605,9 @@ s32 CalendarList_CompareDays(s32 *arg0, s32 *arg1);
 void CalendarList_Fill(u8 *self)
 {
     void ScrollList_SetCount(void *, s32, s32);
-    s32 SeasonOptions_AreTradesOn(void);
+    void SeasonOptions_AreTradesOn(void);
     s32 CalendarList_Sort(void *arg0, u32 arg1, s32 arg2);
-    u32 Season_GetInterleagueDay(void);
+    u8 Season_GetInterleagueDay(void);
     E629428 e[26];
     s32 n;
     s32 cnt;
@@ -1994,7 +1995,7 @@ s32 Contract_CalcReleaseCost(void *p) {
 }
 
 void* PlayerTable_GetById();
-void Player_GetProYearsById(void) {
+void Player_GetProYearsById(void *arg0) {
     PackedPlayer_GetProYears(PlayerTable_GetById());
 }
 
@@ -2045,9 +2046,9 @@ void Player_ClearTitles(void *arg0) {
     }
 }
 extern int SkipTarget_Destroy(int arg0, int arg1);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_155E98[34] = {
     0, 0, (void *)CalendarListRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
@@ -2073,7 +2074,7 @@ void Player_SetTitlePlace(void *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Gives the place of a player among the league leaders this year (1 = the best). */
-u32 Player_GetTitlePlace(void *arg0, u32 arg1) {
+s32 Player_GetTitlePlace(void *arg0, s32 arg1) {
     struct { u32 pad[4]; u32 pad1 : 15; u32 f0 : 2; u32 f1 : 2; u32 f2 : 2; u32 f3 : 2; u32 f4 : 2; u32 f5 : 2; u32 f6 : 2; u32 f7 : 2; u32 pad2 : 1; u32 f8 : 2; u32 pad3 : 30; } *p = (void *)Contract_GetRecord();
     switch (arg1) {
     case 0: return p->f0;
@@ -2090,7 +2091,7 @@ u32 Player_GetTitlePlace(void *arg0, u32 arg1) {
 }
 
 /* Gives the place a player had among the league leaders last year. */
-u32 Player_GetLastTitlePlace(void *arg0, u32 arg1) {
+s32 Player_GetLastTitlePlace(void *arg0, s32 arg1) {
     struct { u32 pad[5]; u32 p0 : 2; u32 f0 : 2; u32 f1 : 2; u32 f2 : 2; u32 f3 : 2; u32 f4 : 2; u32 f5 : 2; u32 f6 : 2; u32 f7 : 2; u32 f8 : 2; u32 pad2 : 10; } *p = (void *)Contract_GetRecord();
     switch (arg1) {
     case 0: return p->f0;
@@ -2143,7 +2144,7 @@ void Contract_SetNextSalary(void *arg0, u16 arg1) {
 }
 
 /* Tells the salary a player asks for or will earn next. */
-u16 Contract_GetNextSalary(void) {
+u16 Contract_GetNextSalary(u16 arg0) {
     return *(u16 *)(Contract_GetRecord() + 4);
 }
 
@@ -2185,7 +2186,7 @@ void AllStar_SetVotes(void *arg0, int arg1) {
 }
 #pragma dont_inline reset
 
-u32 AllStar_GetVotes(void) {
+s32 AllStar_GetVotes(u16 arg0) {
     return ((u32 *)Contract_GetRecord())[3] >> 8;
 }
 
@@ -2206,7 +2207,7 @@ u32 PlayerTable_GetBatterStars(void *arg0) {
 }
 
 /* Sets how many stars of promise a player has as a pitcher. */
-void PlayerTable_SetPitcherStars(void *arg0, u32 arg1) {
+void PlayerTable_SetPitcherStars(void *arg0, s32 arg1) {
     struct { u32 pad[4]; u32 a : 12; u32 f : 3; u32 b : 17; } *p = (void *)Contract_GetRecord();
     p->f = arg1;
 }
@@ -2230,7 +2231,7 @@ void Contract_SetPastServiceTime(void *arg0, u16 arg1) {
     *(u16 *)((u8 *)Contract_GetRecord() + 8) = arg1;
 }
 
-u16 Contract_GetPastServiceTime(void) {
+u16 Contract_GetPastServiceTime(void *arg0) {
     return *(u16 *)((u8 *)Contract_GetRecord() + 8);
 }
 
@@ -2253,7 +2254,7 @@ void Player_SetSourceId(void *arg0, u16 arg1) {
 }
 
 /* Gives the id of the player this season player was copied from (set by Player_SetSourceId). */
-u16 Player_GetSourceId(void) {
+s32 Player_GetSourceId(u16 arg0) {
     return *(u16 *)Contract_GetRecord();
 }
 
@@ -2670,7 +2671,6 @@ extern "C" void Season_ConnectMode(Mode62B224 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 fn_1_4C3338(...);
 struct D8_62B { virtual ~D8_62B(); };
 struct DC_62B { virtual void v0(); virtual ~DC_62B(); };
 struct D10_62B { virtual void v0(); virtual void v1(); virtual ~D10_62B(); };
@@ -2894,12 +2894,12 @@ void HeadToHead_AddResult(void* arg0, void* arg1) {
 
 u8* HeadToHead_Get(void* arg0, s32 arg1);
 /* Tells how many games a team has won against another. */
-u8 HeadToHead_GetWins(void* arg0, s32 arg1) {
+s32 HeadToHead_GetWins(void* arg0, s32 arg1) {
     return HeadToHead_Get(arg0, arg1)[0];
 }
 
 /* Tells how many games a team has lost against another. */
-u8 HeadToHead_GetLosses(void* arg0, s32 arg1) {
+s32 HeadToHead_GetLosses(void* arg0, s32 arg1) {
     return HeadToHead_Get(arg0, arg1)[1];
 }
 
@@ -2978,7 +2978,7 @@ void Awards_GetWinner(void *arg0, s32 arg1, void *arg2) {
 }
 
 /* Tells whether a player won an award of his league this year. */
-s32 Awards_IsWinner(s32 arg0, s32 arg1, u32 arg2) {
+s32 Awards_IsWinner(s32 arg0, s32 arg1, u16 arg2) {
     u8 *p = (u8 *)League_GetAwards((s32)Season_GetLeague((int)arg1)) + arg0 * 0x20;
     return arg2 == *(u16 *)(p + 0xBAE);
 }
@@ -3113,7 +3113,7 @@ s32 *Season_GetTeamList() {
 void* Season_GetLeague(int);
 extern int League_GetTeamList(void*);
 /* Gives the list of teams of a league of the season. */
-void Season_GetLeagueTeams(void) {
+void Season_GetLeagueTeams(s32 arg0) {
     League_GetTeamList(((void *(*)(void))Season_GetLeague)());
 }
 
@@ -3178,18 +3178,18 @@ void Season_CountLeagueTeams(void) {
 
 #pragma dont_inline on
 /* Tells how many teams a division has. */
-u8 Season_CountDivisionTeams(void *arg0, s32 arg1) {
+s32 Season_CountDivisionTeams(void *arg0, s32 arg1) {
     u32 v = Division_GetTeamCount(Season_GetDivision(arg0, arg1));
     return v;
 }
 #pragma dont_inline reset
 /* Tells whether a team is in a league. */
-void Team_IsInLeague(u32 arg0, void *arg1) {
+void Team_IsInLeague(s32 arg0, void *arg1) {
     TeamEntry_IsInLeague((void *)Season_GetTeamEntry(Season_GetLeagueData(), arg0), arg1);
 }
 
 /* Tells whether a team is in a league and division. */
-void Team_IsInDivision(u32 arg0, s32 arg1, s32 arg2) {
+void Team_IsInDivision(s32 arg0, s32 arg1, s32 arg2) {
     TeamEntry_IsInDivision(Season_GetTeamEntry(Season_GetLeagueData(), arg0), arg1, arg2);
 }
 
@@ -3459,7 +3459,7 @@ u8 AllStar_GetWinningLeague(void) {
 }
 
 /* Adds a player to the All-Star team of a league. */
-void AllStar_AddPlayer(s32 *arg0, s32 arg1) {
+void AllStar_AddPlayer(s32 *arg0, void *arg1) {
     s32 off;
     AllStar_CountPlayers(*arg0);
     off = AllStar_FindFreePlace(*arg0) * 0x2c;
@@ -3478,7 +3478,7 @@ u8 *AllStar_GetPlayerEntry(s32 *arg0, s32 arg1) {
 }
 
 /* Takes a player off an All-Star team and closes the gap. */
-void AllStar_DropPlayer(s32 arg0, u32 arg1) {
+void AllStar_DropPlayer(s32 arg0, u16 arg1) {
     typedef struct { u8 pad0[0x1c]; u16 id; u8 pad1E[0xe]; } Entry;
     typedef struct { Entry entries[0x20]; } Team;
     u8 buf[0x2c];
@@ -3690,7 +3690,7 @@ void SkipTarget_SetDay(s32 *arg0, s32 arg1) {
     arg0[1] = arg1;
 }
 
-s32 fn_1_62DA9C(void) {
+s32 fn_1_62DA9C(void *arg0) {
     return 0;
 }
 

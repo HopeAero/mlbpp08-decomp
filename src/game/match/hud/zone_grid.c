@@ -11,6 +11,7 @@
 #include "game/save/save_jobs.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/save/file_save_block.h"
 #pragma cplusplus on
 struct V713B4 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -152,7 +153,6 @@ static inline s32 get_state_665F8(void) {
     typedef struct { s32 v[3]; } T3;
     extern T3 lbl_1_rodata_3C90;
     extern T3 lbl_1_rodata_3C9C;
-    extern s32 FileSaveBlock_Get(void *);
     T3 a = lbl_1_rodata_3C90;
     T3 b = lbl_1_rodata_3C9C;
     s32 result = -1;
@@ -290,7 +290,6 @@ static inline s32 get_state_665F8(void) {
 
 #pragma scheduling on
 
-extern s32 FileSaveBlock_Get(void *);
 
 #pragma scheduling on
 
@@ -1023,7 +1022,7 @@ extern "C" s32 Picture_ResolveData(s32, s32);
 extern "C" void Picture_CopyDrawInfo(void *, s32);
 extern "C" void fn_1_71920(s16 *__restrict, s16 *__restrict);
 struct C71EAC;
-extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
+extern "C" void *StretchFrame_New(void *, s32);
 /* Makes the panel, the nine squares and the cursor of the board. */
 extern "C" void ZoneGrid_Build(C71654 *self) {
     self->mac = Screen_CreatePanel(self->m38, 0);
@@ -1139,16 +1138,16 @@ extern "C" void ZoneGrid_DrawSquare(C71B1C *arg0, u8 arg1) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" s32 ListCursor_MoveRight(...);
-extern "C" s32 Input_IsRightPressed(...);
-extern "C" s32 ListCursor_MoveLeft(...);
-extern "C" s32 Input_IsLeftPressed(...);
-extern "C" s32 ListCursor_MoveDown(...);
-extern "C" s32 Input_IsDownPressed(...);
-extern "C" s32 ListCursor_MoveUp(...);
-extern "C" s32 Input_IsUpPressed(...);
-extern "C" s32 Input_IsCancelPressed(...);
-extern "C" s32 Input_IsAcceptPressed(...);
+extern "C" s32 ListCursor_MoveRight(void *);
+extern "C" void Input_IsRightPressed(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
+extern "C" void Input_IsLeftPressed(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
+extern "C" void Input_IsDownPressed(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" void Input_IsUpPressed(void *);
+extern "C" void Input_IsCancelPressed(void *);
+extern "C" void Input_IsAcceptPressed(void *);
 struct V71BF4 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();

@@ -79,6 +79,12 @@ void ModeMatch_Free(void);
 void PlayerFilter_Free(void);
 void TirednessRules_Free(void);
 void ConditionRules_Free(void);
+void SeasonTeamCellHolder_Init(void *, s32);
+void *SeasonTeamCellHolder_Access(void *);
+void SeasonTeamCellHolder_Set(void *, void *);
+void LeagueRoundList_Add(s32 *, void *);
+void LeagueRound_Copy(void *, void *);
+s32 PostGameMenu_Update(void *);
 
 #ifdef __cplusplus
 }

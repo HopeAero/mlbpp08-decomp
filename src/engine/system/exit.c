@@ -452,7 +452,7 @@ u8 Exit_IsBlocked(void) {
     return gExitBlocked;
 }
 
-void Exit_SetResetIgnored(s8 arg0) {
+void Exit_SetResetIgnored(s32 arg0) {
     extern s8 gResetIgnored;
     gResetIgnored = arg0;
 }

@@ -17,6 +17,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 void *DefenseSubMenu_Create(void *);
 void *PitchingSubGroupHeader_Create(void *);
@@ -98,13 +100,9 @@ void MatchSub_BuildBenchList(void *, s32);
 
 #pragma cplusplus on
 
-
 extern "C" s32 OffenseSubMenu_SelectOption(VObj251F60 *);
 
 extern "C" {
-extern void OffenseSubMenu_BuildParts(void *);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
 }
 #pragma cplusplus on
@@ -131,7 +129,7 @@ struct Fn2537CCS {
 };
 #pragma cplusplus reset
 s32 MatchSub_HasRunnerOnBase(s32);
-u8 MatchSub_GetRunnerRow(s32);
+u8 MatchSub_GetRunnerRow(u32);
 void PinchRunnerMenu_FillBaseSlot(void *, void *, void *);
 
 void ListCursor_SetIndex(void *, s32);
@@ -143,16 +141,8 @@ void PinchRunnerPick_Clear(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-extern void OffenseSubMenu_ScrollUp(void *);
-#pragma cplusplus on
-
-extern "C" void OffenseSubMenu_ScrollDown(void *);
 
 #pragma cplusplus reset
 
@@ -206,7 +196,6 @@ void *PinchRunnerMenu_Create(void *arg0) {
 }
 
 void *Picture_Create(void *);
-void Math_ClearVec4(void *);
 /* Initializes one base runner display slot (1st, 2nd, or 3rd base) on the pinch runner screen. */
 void *PinchRunnerBaseSlot_Create(void *arg0) {
     Picture_Create((u8 *)arg0 + 0x10);
@@ -296,7 +285,7 @@ extern "C" void PinchRunnerMenu_EnterFromTop(VObj251F60 *arg0) {
     }
 }
 
-extern "C" s32 MatchSub_HasPinchRunners();
+extern "C" s32 MatchSub_HasPinchRunners(void);
 extern "C" void PinchRunnerBaseSlot_SetVisible(void *, s32);
 extern "C" void PinchRunnerBaseSlot_SetPlayer(void *, void *);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
@@ -707,7 +696,7 @@ extern "C" void PinchRunnerMenu_PressCancel(VObj251F60 *arg0) {
     arg0->vF0();
 }
 
-extern "C" u8 MatchSub_GetRunnerRow(s32);
+extern "C" u8 MatchSub_GetRunnerRow(u32);
 extern "C" void MatchSub_ApplyPinchRunner(s32, u8);
 #pragma dont_inline on
 /* Checks eligibility and substitutes the highlighted bench player as pinch runner for the picked base. */
@@ -909,7 +898,7 @@ void *PitchingSubGroupHeader_Destroy(register void *arg0, register int arg1) {
 }
 
 void *PitchingSubWarmupSlot_Destroy(void *, int);
-void DefenseSubMenu_Destroy(void *, s32);
+void *DefenseSubMenu_Destroy(void *, s32);
 void DefenseSubMenu_Init(void *);
 /* Destroys the in-match pitching substitution screen. */
 void *PitchingSubMenu_Destroy(void *arg0, int arg1) {
@@ -928,7 +917,7 @@ void PitchingSubMenu_Init(void *arg0) {
 }
 
 void DefenseSubMenu_SetupFlags(void *);
-void *Match_GetFieldingTeam();
+void *Match_GetFieldingTeam(void);
 void *fn_1_1B450(void *);
 /* Configures shared lineup flags and sets player cards to pitcher mode on the pitching change screen. */
 void PitchingSubMenu_SetupFlags(void *arg0) {
@@ -1068,24 +1057,20 @@ extern "C" void PitchingSubMenu_OnLeave(VObj251F60 *arg0) {
     MatchSub_FadeIfLeaving();
 }
 
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void OffenseSubMenu_Build(void);
-extern "C" void OffenseSubMenu_GoBack(void);
-extern "C" void OffenseSubMenu_OnLeave(void);
-extern "C" void OffenseSubMenu_Refresh(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" s32 fn_1_14320(void *);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

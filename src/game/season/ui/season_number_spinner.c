@@ -14,6 +14,9 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/points_screen.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/ui/batter_grade_row.h"
 #define L57B958_DEFINED
 typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L57B958_Ptmf;
 typedef struct L57B958_Tbl { L57B958_Ptmf e[2]; } L57B958_Tbl;
@@ -22,8 +25,7 @@ extern void SeasonNumberSpinner_InstallStepMethod(void *, L57B958_Ptmf *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void *lbl_1_data_14B630[];
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
@@ -361,7 +363,6 @@ extern int SeasonNumberSpinner_StepSelectedDigit(void *, int, int, int);
 extern void NumberSpinner_SetValue(void*, int);
 extern int ListCursor_MoveLeft(void *);
 extern int ListCursor_MoveRight(void *);
-extern int ListCursor_DidWrap(void *);
 extern void SeasonNumberSpinner_FinishEditing(void*, int);
 extern void SeasonNumberSpinner_PlaceDigitCursor(void *);
 extern void ListCursor_SetIndex();
@@ -409,7 +410,6 @@ void SeasonNumberSpinner_UpdateDigits(void *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }
-extern void Math_CopyPoint(void *, void *);
 typedef struct Vec57BBAC { f32 x, y, z, w; } __attribute__((aligned(16))) Vec57BBAC;
 typedef struct { u8 p0[0x48]; u8 x48[0x6C]; s32 xb4; u8 p1[0x1C]; s32 xd4; u8 p2[4]; s32 xdc; u8 p3[0xC]; void *xec; u8 p4[8]; void *spr[2]; } Self57BBAC;
 #pragma opt_strength_reduction off
@@ -587,7 +587,7 @@ void ListCursor_InitLine(void *, s32, s32, s32);
 void SeasonNumberSpinner_BuildNumberDisplay(void *, void *);
 
 /* Resets the selected digit and refreshes the cursor position. */
-void SeasonNumberSpinner_ResetDigitCursor(u8 *arg0) {
+void SeasonNumberSpinner_ResetDigitCursor(u8 *arg0, u8 arg1) {
     ListCursor_SetIndex(arg0 + 0x48);
     SeasonNumberSpinner_PlaceDigitCursor(arg0);
 }
@@ -605,10 +605,8 @@ void SeasonNumberSpinner_InitDigitCursor(u8 *arg0) {
 extern "C" {
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Math_CopyPoint(void *, void *);
 void SeasonNumberSpinner_SetValueRange(void *, int, int);
 void SeasonNumberSpinner_SetDigitSpacing(u8 *, s32);
-void Math_ClearVec4(void *);
 void Pane_SetPos(void *, void *);
 }
 static s32 d14B628_57C14C = 0x40034894;

@@ -19,6 +19,9 @@
 #include "game/sound/commentary_task.h"
 #include "game/stadium/ballpark.h"
 #include "game/stadium/stadium.h"
+#include "engine/2d/picture_group.h"
+#include "game/model/match_looks.h"
+#include "game/model/model_set.h"
 typedef struct S7535E4 {
     u8 pad0[0x54];
     s32 unk54;
@@ -48,7 +51,6 @@ struct O75460C {
     s32 idx50;
     s32 unk54;
 };
-extern "C" void CelebrationCast_Init(O75460C *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -61,9 +63,9 @@ extern void RecordedCamera_Create(void *);
 extern void *lbl_1_data_1685D8[];
 extern void *lbl_1_data_168518[];
 extern void FieldScene_Build(void *);
-extern void FieldScene_CreateNodes(void *, int);
+extern s32 FieldScene_CreateNodes(void *, s32);
 extern void RecordedCamera_Load(void *, s32, s32);
-extern void ModelSet_Init(void *, void *, s32);
+extern s32 ModelSet_Init(void *, void *, void *);
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
     s32 b = CelebrationCast_Update(p + 0x1ab0);
@@ -71,7 +73,6 @@ static inline int Ready7537B4(u8 *p) {
 }
 extern void CameraDirector_UseCamera(void *, s32);
 
-extern void ModelSet_Destroy(void *, s32);
 #pragma cplusplus on
 class V77499C {
 public:
@@ -200,7 +201,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-extern int Fade_IsRunning();
+extern s32 Fade_IsRunning(void);
 
 #pragma dont_inline on
 
@@ -376,8 +377,6 @@ typedef struct {
 #pragma ppc_iro_level 1
 /* Waits for the files of the celebration and asks for the look of the winning players. */
 void Celebration_WaitFiles(Self752DE4 *self) {
-    extern void *MatchLooks_Get(void);
-    extern s32 MatchLooks_IsAllDone(void *);
     extern s32 MatchLooks_IsCelebrationDone(void *);
     extern void MatchLooks_StartCelebration(void *, s32 *, Team752DE4 *, s32, s32);
     if (!FileList_IsLoading(self->job)) {
@@ -434,10 +433,10 @@ void Celebration_SetLastPitcher(u8 *p, s32 v) {
 }
 
 s32 Fade_SetColorVector(void *);
-void Fade_SetOpacity(f32);
-void Fade_SetSeconds(f32);
-void Fade_StartTo(f32);
-void Fade_StartUncover(void);
+s32 Fade_SetOpacity(f32);
+s32 Fade_SetSeconds(f32);
+s32 Fade_StartTo(f32);
+s32 Fade_StartUncover(void);
 void Stadium_SetHighView(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void Pennant_FreeParts(void *);
@@ -555,10 +554,8 @@ void CameraDirector_UseCamera(void *, s32);
 struct S7535E4;
 void Celebration_BuildPennant(struct S7535E4 *);
 f32 Fade_GetOpacity(void);
-void Fade_StartUncover(void);
-void Layout_LoadPoint(void *, s32, s32);
+s32 Fade_StartUncover(void);
 void *PictureGroup_New(void *);
-void PictureGroup_Load(void *, s32, s32);
 void PictureGroup_SetParent(void *, void *);
 void PictureGroup_SetPosXYByData(void *, s32, f32, f32, s32);
 extern void *gStadium;
@@ -701,9 +698,9 @@ extern "C" void Celebration_BuildPennant(S7535E4 *arg0) {
 #pragma cplusplus reset
 #pragma pop
 extern void FieldScene_Build(void *);
-extern void FieldScene_CreateNodes(void *, int);
+extern s32 FieldScene_CreateNodes(void *, s32);
 extern void RecordedCamera_Load(void *, s32, s32);
-extern void ModelSet_Init(void *, void *, s32);
+extern s32 ModelSet_Init(void *, void *, void *);
 /* In a version of the celebration the game never asks for, goes from its first shot to the second. */
 void Celebration_UpdateUnusedFirstShot(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -820,9 +817,9 @@ void Celebration_UpdatePennantShot(u8 *p) {
 }
 
 extern s32 Fade_SetColorVector(void *);
-extern void Fade_SetOpacity(f32);
-extern void Fade_SetSeconds(f32);
-extern void Fade_StartTo(f32);
+extern s32 Fade_SetOpacity(f32);
+extern s32 Fade_SetSeconds(f32);
+extern s32 Fade_StartTo(f32);
 extern int Fade_StartCover();
 #pragma cplusplus on
 /* Leaves the pennant on the screen until a button is pressed. */
@@ -917,7 +914,6 @@ void ModelNode_SetRenderState(void *, void *);
 #pragma inline_depth(8)
 static inline void set7541D4(D7541D4 *d, void *a, void *x) { d->magic = 0x4D415443; d->size = 0x10; d->data = a; d->x = x; }
 
-extern "C" void FieldScene_UpdateLeave(void);
 void *lbl_1_data_168518[40] = {
     0, (void *)0xffffffff, (void *)fn_1_753544, 0, (void *)0xffffffff, (void *)fn_1_753544, 0, (void *)0xffffffff,
     (void *)Celebration_UpdateUnusedFirstShot, 0, (void *)0xffffffff, (void *)Celebration_UpdateUnusedSecondShot, 0,

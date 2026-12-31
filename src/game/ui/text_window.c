@@ -15,7 +15,30 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/accept_prompt.h"
 #include "game/ui/number_text.h"
-#include "game/ui/text_window.h"
+#include "game/roster/player_table.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *TextWindow_Create(void *, void *, void *, void *, void *);
+void TextWindow_End(u8 *);
+s32 TextWindow_IsInState(void *, s32);
+void TextWindow_SetBaseColor(u8 *, s32);
+void TextWindow_SetChoiceRow(u8 *, s32);
+void TextWindow_SetClipping(u8 *, s32);
+void TextWindow_SetColor(u8 *, s32);
+void TextWindow_SetCursorEnabled(u8 *, u8);
+void TextWindow_SetLineHeight(u8 *, void *, s32 *);
+void TextWindow_SetPos(void *, f32 *);
+void TextWindow_SetPosXY(void *, f32, f32);
+void TextWindow_StartPage(void *);
+void TextWindow_StartText(u8 *);
+void TextWindow_Update(u8 *);
+void TextWindow_WriteNumber(u8 *, u32, s32 *);
+u16 *Text_AppendLetters(u16 *, u16 *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct {
     void *vtbl;
@@ -133,7 +156,6 @@ public:
 extern "C" void UpdateTask_End_4B1C(void *);
 #pragma cplusplus reset
 extern void TextWindow_ClearLines(void *);
-extern void *PlayerTable_GetSavedName(void *);
 extern const u8 lbl_1_rodata_230DC[];
 extern s32 colorBits281768[];
 #pragma cplusplus on
@@ -238,7 +260,7 @@ typedef struct {
     f32 f0, f1, f2, f3;
     u8 c0, c1, c2, c3, c4, c5, c6;
 } S27F408;
-extern void TextWindow_Destroy(void);
+extern void *TextWindow_Destroy(void *, s32);
 extern void TextWindow_StepType(void *);
 extern void TextWindow_TypeLetters(S280EB4 *self);
 extern s32 TextWindow_DrawCode(void);
@@ -348,7 +370,6 @@ public:
     virtual void v38(); virtual void v3C(); virtual void v40(const void *);
 };
 extern "C" {
-extern s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 extern void *Node_AddChild(void *);
 extern void *Slide_Create(void *);
 extern void *Label_Add(void *, s32, s32);
@@ -738,7 +759,7 @@ typedef struct S280318 {
     u8 h, w, mode;
 } S280318;
 
-void TextWindow_SetText(S280318 *self, u16 *src, s32 cur, u8 mode, s32 force) {
+void TextWindow_SetText(S280318 *self, u16 *src, s32 cur, s32 mode, s32 force) {
     s32 old;
     s32 line;
     s32 idx;
@@ -840,7 +861,6 @@ extern "C" void TextWindow_StartText(u8 *arg0) {
 extern void TextWindow_UpdateClipping(void *);
 extern void Pane_SetRect(void *, void *);
 extern s32 Text_GetLetterSpacing(void *);
-extern void fn_1_22B948(void *, void *);
 s32 Label_GetLetterWidth(u8 *arg0);
 s32 Label_GetLetterHeight(u8 *arg0) {
     return *(u16 *)(arg0 + 0x17A);
@@ -912,7 +932,6 @@ void TextWindow_SetLetterSpacing(u8 *arg0, s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
-extern s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void TextWindow_SetLineHeight(u8 *arg0, void *arg1, s32 *arg2) {
     u8 *p;
     u8 *q;
@@ -934,10 +953,10 @@ void TextWindow_SetLineHeight(u8 *arg0, void *arg1, s32 *arg2) {
     TextWindow_UpdateClipping(arg0);
 }
 
-void fn_1_2809D8(void) {
+void fn_1_2809D8(void *arg0, s32 arg1) {
 }
 #pragma cplusplus on
-extern "C" void TextWindow_SetVisible(Hold2809DC *arg0) {
+extern "C" void TextWindow_SetVisible(Hold2809DC *arg0, s32 arg1) {
     arg0->obj->vf10();
 }
 #pragma cplusplus reset
@@ -1053,7 +1072,6 @@ void TextWindow_SetWaitMarkEnabled(u8 *arg0, s32 arg1) {
     AcceptPrompt_SetVisible(*(void **)(arg0 + 0xd0), 0);
 }
 
-extern void fn_1_22B944(void *, void *);
 #pragma dont_inline on
 void TextWindow_SetChoiceRow(u8 *arg0, s32 arg1) {
     f32 rect[4];
@@ -1337,7 +1355,7 @@ void *TextWindow_GetPlayerName(void *arg0, void *arg1) {
 }
 
 extern u32 *Player_GetConditionData(u32);
-void *TextWindow_GetInjuryName(void *arg0, u32 arg1) {
+void *TextWindow_GetInjuryName(void *arg0, s32 arg1) {
     s32 n;
     if (arg1 == 0) {
         return (void *)lbl_1_rodata_230DC;
@@ -1468,7 +1486,7 @@ void TextWindow_WriteOrdinal(u8 *p, u32 n, s32 *c) {
 }
 #pragma function_align reset
 
-void TextWindow_WriteMonth(u8 *arg0, s32 arg1, s32 *arg2) {
+void TextWindow_WriteMonth(u8 *arg0, u32 arg1, s32 *arg2) {
     TextWindow_SetColor(arg0, 0xD02D);
     if ((u32)(arg1 - 1) > 0xB) {
         arg1 = 1;
@@ -1589,7 +1607,7 @@ u16 *Text_AppendLetters(u16 *dst, u16 *src, s32 cnt) {
 #pragma use_lmw_stmw on
 typedef struct { u8 pad0[0x20A]; u16 text[(0x1A80A - 0x20A) / 2]; u16 count; } S2821B4;
 void TextWindow_ColorLetter(u8 *arg0, u16 *arg1);
-void TextWindow_WriteAverage(void *arg0, u32 pos, s32 width, u32 value, s32 *idx) {
+void TextWindow_WriteAverage(void *arg0, s32 pos, s32 width, u32 value, s32 *idx) {
 #define self ((u8 *)arg0)
 #define S ((S2821B4 *)arg0)
     u32 v;
@@ -1714,16 +1732,16 @@ void TextWindow_WriteHundredths(u8 *p, s32 n, u32 num, s32 *idx) {
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
-void TextWindow_SetWaiting(void *arg0, u8 arg1) {
+void TextWindow_SetWaiting(void *arg0, s32 arg1) {
     TextWindow_ShowWaitMark(arg0, arg1);
     M2C_FIELD(arg0, u8 *, 0xD8) = arg1;
 }
 
-void TextWindow_SetFastTextAllowed(u8 *p, u8 v) { p[0x1A83F] = v; }
+void TextWindow_SetFastTextAllowed(u8 *p, s32 v) { p[0x1A83F] = v; }
 
-void TextWindow_SetSkipAllowed(u8 *p, u8 v) { p[0x1A840] = v; }
+void TextWindow_SetSkipAllowed(u8 *p, s32 v) { p[0x1A840] = v; }
 
-void TextWindow_SetRunning(u8 *p, u8 v) { p[0x1A841] = v; }
+void TextWindow_SetRunning(u8 *p, s32 v) { p[0x1A841] = v; }
 
 void *lbl_1_data_6DC64[3] = { 0, (void *)0xffffffff, (void *)TextWindow_StepType };
 void *lbl_1_data_6DC70[4] = { 0, (void *)0xffffffff, (void *)TextWindow_StepType, 0 };

@@ -8,6 +8,7 @@
 #include "game/stadium/chase_field.h"
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/stadium.h"
+#include "game/match/field/play_scene.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -32,7 +33,6 @@ extern void Angle_WrapVec3(void *);
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Stadium_IsHomeTeamBatting(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -52,17 +52,10 @@ extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-extern void PlayScene_HideBall(void *);
-extern void PlayScene_HideBallShadow(void *);
 extern u32 lbl_1_data_166B4C[3];
 typedef struct { u32 x, y, z; } Vec3u_6F61B0;
-extern void PlayCamera_UsePlace(void *, s32);
 extern f32 PlayCamera_GetDistance(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -77,8 +70,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -153,7 +144,7 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -199,7 +190,6 @@ static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
@@ -213,9 +203,7 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_UsePlace(void *, s32);
 extern "C" f32 PlayCamera_GetDistance(void *);
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -529,11 +517,8 @@ void CitizensBankPark_StartHomeRunCamera(void *arg0) {
 #pragma cplusplus on
 struct CamTarget { f32 x, y, z, w; CamTarget(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } } __attribute__((aligned(16)));
 extern "C" {
-extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
 extern f32 PlayCamera_GetDistance(void *);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
 }
 struct CamPos { u8 pad0[0x60]; f32 x, z, y; };
 static inline CamPos *cam() { return (CamPos *)gField; }
@@ -696,8 +681,6 @@ s32 fn_1_706404(s32 arg0, s32 arg1) {
     return PncPark_Destroy(arg0 - 0x40, arg1);
 }
 
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 const u8 lbl_1_rodata_45C34[4] = { 0, 3, 0, 0 };
 u32 lbl_1_data_166B40[3] = { 0, 36, 0 };
 u32 lbl_1_data_166B4C[3] = { 0, 44, 0 };

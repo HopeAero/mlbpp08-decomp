@@ -11,6 +11,7 @@ extern "C" {
 s32 LifeShop_CanBuyItem(s32);
 void LifeShop_RefillMedicine(void);
 void LifeShop_TakeMedicine(s32);
+void LifeShop_FillStock(void *);
 
 #ifdef __cplusplus
 }

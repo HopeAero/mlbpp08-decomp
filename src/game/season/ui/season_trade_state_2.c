@@ -27,8 +27,8 @@ extern void Window_SetImmediateDraw(void *, s32);
 extern void *lbl_1_data_1627BC[];
 extern void *lbl_1_data_1627CC[];
 extern const f32 lbl_1_rodata_44730[];
-extern void NumberTextHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 
@@ -207,9 +207,9 @@ s32 SeasonShopItem_GetPicture(s32 arg0) {
 
 extern void SeasonShopRow_ShowItem(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const Entry3B550 gSeasonShopItemPictures[46] = {
     { 0x40003d8c, 0x40004c70 },
     { 0x40003dd4, 0x40004cb8 },

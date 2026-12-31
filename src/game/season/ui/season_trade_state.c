@@ -4,6 +4,7 @@
 #include "unk8003E330.h"
 #include "game/season/contract_offers.h"
 #include "game/season/ui/season_trade_state.h"
+#include "game/roster/player_code.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
@@ -165,9 +166,6 @@ void SeasonTradeState_TakeSearchResult(u8 *arg0, u16 arg1) {
 
 s32 SeasonTradeState_SearchPlayers(u8 *arg0) {
     extern s32 PlayerSearch_GetMode(void);
-    extern void NumberMap_Create(void *);
-    extern void NumberMap_Destroy(void *, int);
-    extern void NumberMap_Insert(void *, void *, void *, void *);
     extern s32 SearchSession_RunAmong(s32, void *);
     extern s32 SearchSession_Run(s32);
     s32 mode;

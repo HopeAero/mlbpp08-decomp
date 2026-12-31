@@ -4,7 +4,36 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/menu/ability_plate.h"
-#include "game/menu/name_keyboard.h"
+#include "engine/math/vec.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/number_text.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void SlideGroup_AddFullScreen(void *, void *);
+void SlideGroup_AddWithBox(void *, void *, void *);
+void SlideGroup_Clear(void *);
+void *SlideGroup_CreatePiece(void *);
+void SlideGroup_FindClippedParts(void *);
+s32 SlideGroup_HasPiece(s32, u32);
+void SlideGroup_InitPiece(void *);
+s32 SlideGroup_IsOver(void *);
+void SlideGroup_Reset(void *);
+void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
+void SlidePieces_Add(void *, void *);
+s32 SlidePieces_AreDifferent(void *, void *);
+void SlidePieces_Clear(void *);
+void SlidePieces_ClearPlace(s32 *);
+s32 *SlidePieces_GetEntry(void *);
+void SlidePieces_InitLink(void *);
+void SlidePieces_MoveNext(void *, void *, s32);
+void SlidePieces_SetPlace(s32 *, s32 *);
+void fn_1_2313CC(void *, void *);
+void fn_1_2313DC(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 class VNode232598 {
 public:
@@ -38,14 +67,12 @@ typedef struct {
 } S2322EC;
 extern void SlideGroup_MovePiece();
 extern void SlideGroup_MoveClipFrames(void *, s32, s32);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 
 extern void *lbl_1_data_60550[];
 extern void *lbl_1_data_60528[];
 void *ClippedParts_CreateEnd(void *);
 void *ClippedParts_DestroyEnd(void *, int);
-extern void Math_ClearVec4(void *);
-extern void NumberText_ClearBox(void *);
 void *ClippedParts_Create(void *);
 
 #pragma dont_inline on
@@ -227,7 +254,6 @@ extern unsigned char lbl_1_data_604F8[24];
 #pragma cplusplus reset
 
 extern void SlideGroup_AddClippedParts(void *, s32, s32);
-extern void Math_CopyVec4_F118(void *, void *);
 
 struct Unk231790;
 extern void SlideGroup_CopyBox(struct Unk231790 *, struct Unk231790 *);
@@ -407,7 +433,7 @@ void SlideGroup_AddFullScreen(void *arg0, void *arg1) {
     SlideGroup_AddWithBox(arg0, arg1, buf);
 }
 
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 void *SlideGroup_DestroyPiece(void *, s32);
 #pragma push
 #pragma inline_depth(0)
@@ -504,10 +530,6 @@ void SlideGroup_Start(void *arg0, void *arg1, s32 mode, s32 edge, s32 follow, s3
     u32 *SlideGroup_FindPiece(s32, u32);
     s32 SlideGroup_RoundUpToStep(void *, s32, u32);
     s32 Screen_GetPixelHeight(void *);
-    f32 Pane_GetY(void *);
-    void Vec4_Set(void *, f32, f32, f32, f32);
-    void Pane_SetPosXY(void *, f32, f32);
-    void Math_CopyVec4_F118(void *, void *);
     extern const f32 lbl_1_rodata_1B7E0;
     extern const f32 lbl_1_rodata_1B7E4;
     typedef struct { f32 x, y, z, w; } Pos;

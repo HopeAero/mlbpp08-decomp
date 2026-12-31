@@ -12,6 +12,9 @@ void GameMode_ResetCounter(void);
 s32 GameMode_GetYearsWithTeam(void);
 s32 GameMode_GetContractYears(void);
 s32 GameMode_GetSalary(void);
+void *ArrangeSearchMode_Create(void *);
+void Pane_MeasureOwnBox(void *, void *);
+void Pane_MeasureTreeBox(void *, void *);
 
 #ifdef __cplusplus
 }

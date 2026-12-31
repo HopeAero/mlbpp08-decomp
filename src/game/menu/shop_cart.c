@@ -90,7 +90,7 @@ extern "C" void ShopWallet_Free(void) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" u32 *ShopWallet_Get(void) {
+extern "C" u32 *ShopWallet_Get(void *arg0) {
     if (gShopWallet == 0) {
         if (gShopWallet == 0) {
             u32 *p = (u32 *)Memory_NewInHeap(0x10, 1);
@@ -108,7 +108,7 @@ extern "C" u32 *ShopWallet_Get(void) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern u8 lbl_1_bss_232A0[];
-extern "C" void ShopWallet_Save(void) {
+extern "C" void ShopWallet_Save(void *arg0) {
     s32 a = ((s32 *)Get_6E1038())[1];
     if (a != *(s32 *)(gUnlockedExtras + 0x170)) {
         lbl_1_bss_232A0[0] = 1;

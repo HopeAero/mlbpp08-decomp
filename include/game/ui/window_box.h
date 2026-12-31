@@ -14,6 +14,9 @@ void *WindowBox_New(void *, s32);
 void WindowBox_GetLayoutBounds(u8 *, void *);
 void WindowBox_SetScale(void *, f32, f32);
 void WindowBox_ApplySize(u8 *);
+void WindowBox_SetOuterWidth(void *, f32);
+void WindowBox_SetOuterHeight(void *, f32);
+void WindowBox_GetCurrentSize(void *, void *);
 
 #ifdef __cplusplus
 }

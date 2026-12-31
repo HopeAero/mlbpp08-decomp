@@ -22,6 +22,9 @@ void NumberTextList_End(void *, void *);
 s32 LifeText_FormatDollars(s32);
 void *NumberTextList_GetSlot(void *, void *);
 void NumberTextChunk_Create(void *);
+s32 NumberTextList_GetSize(void *);
+void *LifeShopItemList_Destroy(void *, s32);
+void *NumberTextList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

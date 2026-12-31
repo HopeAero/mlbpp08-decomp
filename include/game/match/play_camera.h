@@ -20,6 +20,18 @@ void PlayCamera_StartHighView(u8 *);
 void PlayCamera_LimitBehindHome(u8 *);
 void PlayCamera_StartTurningView(u8 *);
 void PlayCamera_StartTelevisionView(u8 *);
+s32 PlayCamera_Update(void *);
+s32 PlayCamera_IsRunning(void *);
+s32 PlayCamera_GetHomeRunModeView(void *);
+void PlayCamera_RequestShot(void *, s32);
+void PlayCamera_UsePlace(void *, s32);
+void PlayCamera_StartHomeRunTrot(void *);
+void PlayCamera_StartHomeRunThirdBase(void *);
+s32 PlayCamera_TryCutGameEndingTrot(void *);
+void PlayCamera_UpdateHomeRunTrot(void *);
+s32 PlayCamera_Start(u8 *, u8);
+f32 *PlayCamera_GetReplayTarget(u8 *, f32 *, u8);
+f32 PlayCamera_GetReplayZoom(u8 *, u8);
 
 #ifdef __cplusplus
 }

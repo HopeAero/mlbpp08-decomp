@@ -7,6 +7,7 @@
 #include "game/arrange/fielder_role_menu.h"
 #include "game/profile/profile_record.h"
 #include "game/roster/player_code.h"
+#include "game/menu/team_select_menu.h"
 extern s32 lbl_1_bss_25A10[];
 /* Packs this screen loads (0 ends each list). */
 const u32 lbl_1_rodata_4D468[10] = { 0xd6, 0x687, 0xbdd, 0x84, 0x49e, 0x219, 0x21a, 0x164, 0xbff, 0x0 };
@@ -260,7 +261,6 @@ typedef struct Screen7606 {
     f32 f14C48[9];
 } Screen7606;
 typedef struct Vec7606 { f32 v[4]; } __attribute__((aligned(16))) Vec7606;
-void *TeamSelectMenu_Create(Screen7606 *self);
 #pragma cplusplus on
 class V7606Scr {
 public:

@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/match/match_queries.h"
 #include "engine/math/mtx.h"
+#include "engine/gfx/camera.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -1206,7 +1207,6 @@ void *RecordedCamera_Destroy(void *arg0, int arg1) {
 
 extern void *FileData_GetAddress(void *, void *);
 extern void Camera_SetFov(void *, f32);
-extern void Camera_SetChanged(void *, int);
 #pragma use_lmw_stmw on
 void RecordedCamera_Load(u8 *self, void *arg1, void *arg2) {
     u8 *res;
@@ -1311,7 +1311,7 @@ typedef struct {
 extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
-f32 Vec_GetLength(f32 *);
+f32 Vec_GetLength(void *);
 void Vec_AddSelf(void *, void *);
 
 #pragma fp_contract off

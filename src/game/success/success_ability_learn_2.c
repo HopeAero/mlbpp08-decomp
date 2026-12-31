@@ -3,6 +3,8 @@
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
+#include "game/match/match_setup.h"
+#include "game/success/success_settings.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -13,7 +15,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern void CursorFrame_SetSize(void *, f32, f32);
 
 #include "item_data.h"
-extern u8 Player_GetSubPositionGrade(void *);
 extern s8 Player_GetCatcherTrait(void *);
 extern u8 lbl_1_bss_BA58[];
 
@@ -131,7 +132,6 @@ void SuccessAbilityList_PlacePitchingCursor(u8 *arg0) {
 #pragma cplusplus reset
 /* Draws the fielding and running abilities of the player. */
 void SuccessAbilityList_DrawFieldingPage(void *arg0) {
-    s8 Player_GetInjuryTrait(void *);
     s32 m = 0;
     s32 n = 0;
     s32 v;

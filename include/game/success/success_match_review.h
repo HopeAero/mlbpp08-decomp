@@ -16,6 +16,7 @@ s32 SuccessOrderBoard_FadeBackground(void *, s32);
 void *SuccessMatchReview_Create(void *, s32);
 void *SuccessVersus_Open(void *, s32, s32, s32, s32, s32, s32, s32);
 void *SuccessVersus_Create(void *, s32, s32, s32, s32, s32, s32, s32);
+s32 SuccessVersus_IsBusy(void *);
 
 #ifdef __cplusplus
 }

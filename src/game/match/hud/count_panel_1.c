@@ -3,7 +3,16 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/match/hud/count_panel.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void CountPanel_Build(void *);
+void *CountPanel_Destroy(u8 *, s32);
+s32 Team_CountRetiredNumbers(s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset

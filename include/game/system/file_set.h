@@ -33,6 +33,10 @@ void *fn_1_D944C(void *, s32);
 void *fn_1_D94D8(void *, s32);
 void *fn_1_D9564(void *, s32);
 void *fn_1_D95F0(void *, s32);
+void fn_1_D890C(void *, void *);
+void fn_1_D8AA4(void *, void *);
+void *fn_1_D8B7C(void *, s32);
+void *fn_1_D8C84(void *, s32);
 
 #ifdef __cplusplus
 }

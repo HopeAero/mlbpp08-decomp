@@ -11,9 +11,11 @@
 #include "game/season/ui/season_animated_picture.h"
 #include "game/season/ui/season_float_effect.h"
 #include "game/ui/number_text.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/batter_grade_row.h"
 
 extern void SeasonLayout_GetPicturePosition();
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 void *CellBoxList_DestroyBase(void *, int);
 s32 *CellBoxList_GetAt(void *, u32);
 int CellBoxList_GetCount(int *);
@@ -22,11 +24,11 @@ extern void CellStrip_PlaceNumber();
 void CellBox_GetImage(u8 *arg0);
 extern void CellStrip_Flush(void *);
 extern void CellStrip_AddCellsFrom(void *, s32, s32);
-extern void StretchBar_SetWidth(void *, float);
+extern void StretchBar_SetWidth(void *, f32);
 extern void *lbl_1_data_14CFF8[];
 extern void *lbl_1_data_14CD80[];
 extern void NumberTextHolder_Init(void *, int);
-extern void NumberTextHolder_Destroy(void *, int);
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Access(void *);
 extern void RankNumber_SetRank(void *, s32);
@@ -122,7 +124,7 @@ void RankNumber_Build(u8 *arg0) {
     RankNumber_SetRank(arg0, 1);
 }
 
-void RankNumber_Place(void *arg0) {
+void RankNumber_Place(void *arg0, s32 arg1, s32 arg2) {
     u8 buf[0x10] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(buf);
     Pane_SetPos(NumberTextHolder_Access((u8 *)arg0 + 0xDC), buf);
@@ -143,7 +145,6 @@ void RankNumber_SetRank(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void StandingsCalc_SortTeams(V5942BC *obj, void *src, u32 count) {
     extern void StandingsSortEntry_Init(void *);
-    extern void Memory_Sort(void *, u32, u32, void *);
     extern void *memcpy(void *, const void *, u32);
     extern int StandingsCalc_CompareIds(s32 *, s32 *);
     extern int StandingsCalc_CompareLastPlaces(u32 *, u32 *);
@@ -311,7 +312,7 @@ extern "C" void RowWidget_ShowStrip(u8 *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 
-void RowWidget_PlaceNumber(u8 *arg0) {
+void RowWidget_PlaceNumber(u8 *arg0, u32 arg1, void *arg2, u8 arg3) {
     CellStrip_PlaceNumber(*(s32 *)(arg0 + 0xdc));
 }
 
@@ -539,7 +540,6 @@ void CellStrip_Flush(void *arg0) {
     Window_FlushBatch(*(void **)((u8 *)arg0 + 0x1FC));
 }
 
-extern void Math_ClearVec4(void *);
 extern void SeasonLayout_CalcNumberOverlayPosition(void *, void *, void *, void *);
 void CellStrip_PlaceNumber(void *arg0, s32 arg1, void *arg2, void *arg3) {
     f32 v[4] __attribute__((aligned(16)));
@@ -744,7 +744,7 @@ extern void SeasonAnimatedPicture_Finish(void *);
 extern void *lbl_1_data_14CFE0[];
 extern s32 lbl_1_data_14CE68[15][4];
 extern s32 lbl_1_data_14CF58[4];
-extern void StretchBar_LoadPictures(void *, s32, s32, s32, s32);
+extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 static inline s32 PictureIndex5956BC(s32 kind) {
     s32 index = 3;
     if (kind == 0) {
@@ -1016,10 +1016,10 @@ extern "C" void RowWidget_Build(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void SeasonAnimatedPicture_Draw(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void SeasonAnimatedPicture_Draw(void *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const s32 lbl_1_rodata_3BF98[2] = { 0, 0 };
 const f32 lbl_1_rodata_3BFA0[1] = { 30.0f };
 const f32 lbl_1_rodata_3BFA4[1] = { 24.0f };

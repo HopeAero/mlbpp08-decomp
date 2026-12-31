@@ -76,6 +76,17 @@ u8 Lineup_GetFirstMinorFielder(s32);
 u8 Lineup_GetMinorPitcherCount(s32);
 u8 Lineup_GetFirstMinorPitcher(s32);
 u8 Lineup_GetSubstituteCount(s32);
+void *MatchCrew_GetBenchPlayer(void *, s32, s32);
+s32 Lineup_GetPlayerIndex(u8, s16);
+s32 Lineup_FindRowOfPlayer(u8, s16);
+void *Lineup_GetPlayer(u8, s16);
+void Lineup_SetEntry(u8, s16, void *);
+void Lineup_SendDownFielder(u8, s16);
+void Lineup_CallUpFielder(u8, s16);
+void Lineup_SendDownPitcher(u8, s16);
+void Lineup_CallUpPitcher(u8, s16);
+u8 Lineup_GetFirstSubstitute(u8);
+s32 Trait_IsHotZone(u8, s32);
 
 #ifdef __cplusplus
 }

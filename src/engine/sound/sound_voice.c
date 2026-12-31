@@ -7,7 +7,44 @@
 #include "engine/sound/sound_engine.h"
 #include "engine/sound/sound_load.h"
 #include "engine/sound/sound_sequence.h"
-#include "engine/sound/sound_voice.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+u32 SoundChannel_GetPosition(s32);
+s32 SoundChannel_HandleVoice(s32, s32);
+u32 SoundChannel_IsValid(s32);
+void SoundChannel_Mute(s32);
+void SoundChannel_Release(s32);
+void SoundChannel_ResetAllVoices(void);
+void SoundChannel_Restart(s32);
+void SoundChannel_SetAdpcmLoop(s32, s32);
+void SoundChannel_SetAuxA(s32, s32);
+void SoundChannel_SetAuxB(s32, s32);
+void SoundChannel_SetAuxC(s32, s32);
+void SoundChannel_SetItd(s32, s32, s32);
+void SoundChannel_SetLowPass(s32, s32, s32);
+void SoundChannel_SetPan(s32, s32);
+void SoundChannel_SetStreamPiece(s32, s32, u8 *, s32);
+void SoundChannel_SetSurroundPan(s32, s32);
+void SoundChannel_SetType(s32, s32);
+void SoundChannel_SetVolume(s32, s32);
+void SoundChannel_SetWave(s32, s32, s32);
+void SoundChannel_Start(s32);
+void SoundEnvelope_SetAttackDecaySustain(s32, s32, s32, s32);
+void SoundEnvelope_SetHold(s32, s32);
+void SoundEnvelope_SetRelease(s32, s32);
+void SoundFx_RequestAuxEffect(u32, u8, u8 *);
+void SoundFx_RequestChange(u16, u8, u8, u8, u8);
+void SoundVoice_UpdateFrame(void);
+s32 Sound_GetStopFlags(void);
+void Sound_InitLibrary(void);
+void Sound_SetMasterVolume(s32);
+void Sound_StopAll(void);
+void fn_8002EE34(s32, u32 *);
+#ifdef __cplusplus
+}
+#endif
 extern const f32 lbl_8031BCD8[1], lbl_8031BCDC[1], lbl_8031BCE0[1];
 struct VoiceBankDesc;
 extern char gSoundDir[];
@@ -193,7 +230,7 @@ static inline void fn_80034DFC_set(u32 index, s32 value) {
 }
 /* Buffered amount of commentator stream `index`, 0 when it isn't valid (same body as KssStream_GetQueuedCount). */
 static inline s32 CommentStream_Buffered(s32 index) {
-    extern s32 Ring_GetDistance(s32 *, s32 *, s32);
+    extern s32 Ring_GetDistance(void *, void *, s32);
     extern void* gKssStreams[4];
     struct S {
         u8 pad0[0x824];
@@ -2351,7 +2388,7 @@ M2C_UNK SoundEnvelope_SetHoldRelease(s32, M2C_UNK, M2C_UNK);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
 
-s32 Ring_GetDistance(s32 *, s32 *, s32);
+s32 Ring_GetDistance(void *, void *, s32);
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -2366,7 +2403,6 @@ s32 Ring_GetDistance(s32 *, s32 *, s32);
 /* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
    still merged into this one. */
 
-M2C_UNK KssStream_QueuePhraseWithEntry(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 typedef struct KssStreamBlk { u8 data[0x800]; s32 a; s32 b; } KssStreamBlk;
 typedef struct KssStream {
@@ -2395,8 +2431,6 @@ typedef struct KssStream {
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    s32 DiscQueue_GetRequestState(s32 *, s32);
-    void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
     if (DiscQueue_GetRequestState(DiscQueue_Get(), s->indexRead) != 0) return 1;
     DiscQueue_CancelHandle(DiscQueue_Get(), &s->indexRead);

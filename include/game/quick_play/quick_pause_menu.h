@@ -10,6 +10,8 @@ extern "C" {
 
 void *QuickPauseMenu_Create(void *);
 void QuickPauseMenu_Open(void *);
+s32 QuickPauseMenu_IsOnPlayer(void *);
+s32 QuickPauseMenu_GetOption(void *);
 
 #ifdef __cplusplus
 }

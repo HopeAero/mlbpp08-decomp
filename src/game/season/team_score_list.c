@@ -22,6 +22,8 @@
 #include "game/season/ui/weekly_award_row.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/team_logo.h"
+#include "game/edit/look_preview.h"
+#include "game/ui/batter_grade_row.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void *lbl_1_data_14FA60[];
@@ -43,7 +45,6 @@ extern u8 TeamRanking_GetLeagueIndex(void *, void *);
 extern u8 TeamRanking_GetLastPlace();
 extern u8 TeamRanking_GetPlace(u8 *, s32, s32);
 extern s32 Roster_CountPlayers(void *);
-extern u32 fn_1_107A00(void *, s32, s32);
 extern void *Picture_AddEmpty(void);
 void TeamName_SetTextX(void *, f32);
 extern u32 lbl_1_rodata_14CE8;
@@ -54,7 +55,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-extern void Math_ClearVec4(void *);
 extern u32 League_GetTeamCount(void);
 extern void *memset(void *, int, u32);
 
@@ -246,7 +246,6 @@ public:
 };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec5BBC9C;
 extern "C" s32 TeamName_AddPicture(u8 *);
-extern "C" void Math_ClearVec4(void *);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void Picture_LoadPalettes(void *, s32, void *);
 extern "C" void TeamName_SetAlign(u8 *, s32);
@@ -436,7 +435,6 @@ class Obj5BD798Base;
 extern "C" Obj5BD798Base *PlayerFilter_Get(void);
 extern "C" int TeamScoreList_PassesFilter(void *, void *, void *);
 extern "C" s32 Roster_CountPlayers(void *);
-extern "C" u32 fn_1_107A00(void *, s32, s32);
 typedef struct N5BC340 {
     u16 id;
     s32 val;
@@ -1464,10 +1462,10 @@ u32 TeamRecord_GetExtraInningLosses(s32 arg0) {
     Unk5BE288 *p = (Unk5BE288 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->b;
 }
-extern void PlayerTable_IsPitcher(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern s32 PlayerTable_IsPitcher(void *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const u32 gTeamRankingFilters[18] = { 3, 3, 3, 3, 3, 4, 4, 4, 4, 3, 4, 3, 3, 3, 5, 6, 7, 8 };
 const u32 gTeamRankingKeys[18] = { 8, 9, 10, 11, 12, 15, 16, 17, 18, 25, 26, 27, 28, 29, 25, 25, 26, 26 };
 void * const gTeamNeedKeys[14] = {
@@ -1476,7 +1474,6 @@ void * const gTeamNeedKeys[14] = {
 };
 
 extern s32 Roster_CountPlayers(void *);
-extern u32 fn_1_107A00(void *, s32, s32);
 extern s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma dont_inline on
@@ -1488,7 +1485,6 @@ extern s32 StatKind_GetSeasonValue(s32, u16);
 #pragma use_lmw_stmw on
 
 extern s32 Roster_CountPlayers(void *);
-extern u32 fn_1_107A00(void *, s32, s32);
 extern s32 StatKind_GetSeasonValue(s32, u16);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset

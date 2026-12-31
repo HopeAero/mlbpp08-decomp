@@ -30,6 +30,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/roster/player_card.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 class V24A0B4 { public:
@@ -59,8 +63,6 @@ public:
 };
 #pragma cplusplus reset
 extern u8 *Match_GetChangeState(void);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
@@ -100,7 +102,6 @@ struct T24657C {
 extern s32 ListCursor_GetFirstRow(void *);
 extern const u16 lbl_1_rodata_14CF4;
 
-extern void fn_1_E4E10(void *, s32);
 extern s32 BullpenMenu_GetSelectedPlayer(void *);
 extern s32 BullpenMenu_CanLeave(void *);
 extern void BullpenMenu_CollectRelievers(void *);
@@ -111,7 +112,7 @@ extern void BullpenMenu_FillWarmupSlots(void *);
 extern void BullpenMenu_UpdateDirtyFlag(void *);
 extern void CursorFrame_SetStill(void *, s32);
 
-extern void Pane_SetPos(void *);
+extern void Pane_SetPos(void *, void *);
 
 #pragma auto_inline off
 
@@ -359,7 +360,7 @@ extern void (Pane_SetPos)(void *);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void ListCursor_Destroy(void *, s32);
+extern "C" void *ListCursor_Destroy(void *, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -368,13 +369,13 @@ extern "C" void ListCursor_Destroy(void *, s32);
 
 s32 ListCursor_GetIndex(void *);
 void ListCursor_SetIndex(void *, s32);
-void *ListCursor_MoveUp(void *);
+s32 ListCursor_MoveUp(void *);
 
-void *ListCursor_MoveDown(void *);
+s32 ListCursor_MoveDown(void *);
 
-void *ListCursor_MoveLeft(void *);
+s32 ListCursor_MoveLeft(void *);
 
-void *ListCursor_MoveRight(void *);
+s32 ListCursor_MoveRight(void *);
 
 #pragma cplusplus on
 extern "C" {
@@ -440,7 +441,7 @@ void *BullpenMenu_New(void *arg0) {
 /* files this menu keeps loaded */
 const s32 menuFiles_24651C[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0xF82, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
 extern void *lbl_1_data_64378[];
-void ListCursor_Create(void *);
+void *ListCursor_Create(void *);
 void *BullpenListPane_Create(void *arg0);
 void *BullpenWarmupPane_Create(void *arg0);
 void *BullpenStatsPane_Create(void *arg0);
@@ -581,7 +582,7 @@ u8 *BullpenStatsPane_Destroy(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 /* Destroys the in-match bullpen warm-up screen. */
 void *BullpenMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -835,7 +836,7 @@ s32 ListCursor_GetIndex(void *);
 void BullpenMenu_FillStatsPanel(u8 *arg0);
 void BullpenMenu_UpdateDirtyFlag(void *arg0);
 s32 BullpenMenu_HasChanges(void *arg0);
-void ListCursor_GetCurrentColumnBottom();
+s32 ListCursor_GetCurrentColumnBottom(void *);
 void BullpenMenu_ResetChanges(u8 *arg0);
 #pragma cplusplus  on
 class V247414 {
@@ -1014,7 +1015,7 @@ class C2477C4x { public: virtual void a0(); virtual void a1(); virtual void a2()
 #undef W
 #define W(o) (*(s32 *)(self + (o)))
 #define PB (*(u8 **)(self + 0x4BD0))
-extern "C" { s32 Input_GetSidePort(void); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32); s32 Input_IsDeletePressed(s32); s32 ListCursor_DidWrap(void *); }
+extern "C" { s32 Input_GetSidePort(void); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32); s32 Input_IsDeletePressed(s32);  }
 #pragma dont_inline off
 /* Handles controller input while browsing the bullpen reliever list to pick or remove a pitcher. */
 void BullpenMenu_UpdateRelieverList(void * self_) {
@@ -1141,7 +1142,7 @@ class C2477C4 { public: virtual void a0(); virtual void a1(); virtual void a2();
 #undef W
 #define W(o) (*(s32 *)(self + (o)))
 #define PB (*(u8 **)(self + 0x4BD0))
-extern "C" { void ListCursor_SetVisiblePlace(void *, s32, s32); }
+extern "C" { void ListCursor_SetVisiblePlace(void *, u8, u8); }
 #pragma dont_inline on
 #pragma opt_propagation off
 /* Handles controller input while selecting between the two bullpen warm-up slots. */
@@ -1283,8 +1284,6 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void Math_ClearVec4(void *);
-void Math_CopyVec4_F118(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetSizeKind(void *, s32);
 s32 ListCursor_GetIndex(void *);
@@ -1479,7 +1478,7 @@ extern "C" s32 ListCursor_DisableEntry(...);
 extern "C" s32 Match_GetRowMark(...);
 extern "C" u32 Match_CountTeamRelievers(void *);
 extern "C" u32 Match_GetRelieverRow(void *, int);
-extern "C" void *Match_GetRowPlayer(void *, int);
+extern "C" void *Match_GetRowPlayer(void *, u8);
 extern "C" u32 Player_GetPitcherRole(s32);
 extern "C" void ListCursor_EnableAllEntries(void *);
 struct Row248890 { s32 a; s32 b; };
@@ -1583,7 +1582,6 @@ extern "C" void BullpenMenu_BuildTopButtons(u8 *self) {
 }
 extern "C" {
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void PitchChart_SetPos(void *, f32, f32);
 extern "C" void *Text_GetLanguage(void);
 extern "C" void NumberText_SetAlign(void *, s32);
 }
@@ -1859,8 +1857,8 @@ extern "C" void BullpenMenu_FillRelieverList(void * self_) {
 #pragma opt_lifetimes reset
 
 extern "C" s32 WarmUpGauge_SetValue(...);
-extern "C" s32 PlayerPlate_SetForm(...);
-extern "C" s32 PlayerPlate_SetBack(...);
+extern "C" void PlayerPlate_SetForm(void *, s32);
+extern "C" void PlayerPlate_SetBack(void *, s32);
 extern "C" s32 PlayerPlate_SetName(...);
 #pragma opt_propagation off
 struct A249DC4 { virtual void v0(); virtual void v1(); virtual void m(s32); };
@@ -1910,10 +1908,8 @@ extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" u8 Player_GetPitchSpeed(void *);
 extern "C" u8 Pitch_KmhToMph(s32);
 extern "C" void NumberText_SetValue(void *, u8, s32, s32);
-extern "C" s32 Player_GetPitchingForm(void *);
 extern "C" s32 PitchingForm_GetKind(u16);
-extern "C" s8 Player_GetThrowingHand(void *);
-extern "C" void PitchChart_SetPlayer(void *, void *);
+extern "C" u8 Player_GetThrowingHand(void *);
 #pragma opt_lifetimes off
 /* Updates the bullpen pitcher stats panel with the currently highlighted pitcher's abilities. */
 extern "C" void BullpenMenu_FillStatsPanel(u8 *arg0) {
@@ -2063,18 +2059,18 @@ extern "C" void BullpenMenu_UpdateDirtyFlag(void *arg0) {
     }
 }
 
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
 extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
+extern "C" void ScreenBase_UpdateHelpOverlay(void *);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
@@ -2085,8 +2081,8 @@ s32 groupTitles_248E28[8] = {
     0x40000edc, 0x40000f24, 0x40000f6c, 0x40000fb4, 0x400010d4, 0x4000108c, 0x40001044, 0x40000ffc
 };
 
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_RunState(void);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_RunState(void *);
 void *lbl_1_data_64378[60] = {
     0, 0, (void *)BullpenMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)BullpenMenu_Release, (void *)BullpenMenu_Init, (void *)Screen_AreFilesReady,

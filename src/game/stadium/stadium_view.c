@@ -12,6 +12,7 @@
 #include "engine/system/scene.h"
 #include "game/stadium/chase_field.h"
 #include "game/stadium/stadium.h"
+#include "engine/gfx/camera.h"
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
@@ -190,7 +191,7 @@ static inline void fn_1_6E5E30_delete_array(void *array) {
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-extern "C" void Node_SetColor(void *, f32 *);
+extern "C" void Node_SetColor(void *, void *);
 
 #pragma optimize_for_size reset
 
@@ -270,17 +271,14 @@ struct Stage_6EBFAC {
 extern "C" {
 void *MatchLoad_Get(void);
 void *MatchLoad_GetLayer(void *, s32);
-void Camera_SetLookAt(void *, const Vec4_6EBFAC *, const Vec4_6EBFAC *, const Vec4_6EBFAC *);
-void Camera_SetEye(void *, const Vec4_6EBFAC *);
+void Camera_SetEye(void *, void *);
 void Camera_SetTarget(void *, const Vec4_6EBFAC *);
 void Camera_SetFov(void *, f32);
-void Camera_SetChanged(void *, s32);
-void Camera_SetClearsDepth(void *, s32);
-void Vec_Scale(Vec4_6EBFAC *, const Vec4_6EBFAC *, f32);
+void Vec_Scale(void *, void *, f32);
 void fn_1_7557D8(void *, void *);
 void StadiumView_SetShot(Stage_6EBFAC *, s32);
 void StadiumView_SetLight(Stage_6EBFAC *, s32);
-void Node_SetColor(void *, f32 *);
+void Node_SetColor(void *, void *);
 }
 static inline Vec4_6EBFAC *setVec_6EBFAC(Vec4_6EBFAC *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;
@@ -618,8 +616,6 @@ extern "C" void StadiumView_SetTimeOfDay(Stage_6EBFAC *self, s32 kind, s32 table
 }
 #pragma cplusplus reset
 
-extern void PlayCamera_StartHomeRunTrot(void);
-extern void PlayCamera_UpdateHomeRunTrot(void);
 void *lbl_1_data_165020[12] = {
     0, 0, (void *)StadiumView_Destroy, (void *)PlayCamera_StartInjuryView, (void *)PlayCamera_StartBaserunningView,
     (void *)PlayCamera_StartHomeRunMode, (void *)PlayCamera_StartHighView, (void *)PlayCamera_StartTurningView,

@@ -5,6 +5,8 @@
 #include "engine/2d/pane.h"
 #include "game/arrange/team_panel.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 extern void Memory_Delete(void *);
 extern s32 Memory_New(s32);
 
@@ -20,8 +22,6 @@ public:
 #pragma cplusplus reset
 extern void Memory_Delete(void*);
 extern const u32 lbl_1_rodata_688[2];
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);

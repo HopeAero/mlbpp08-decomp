@@ -76,8 +76,8 @@ extern void Window_SetImmediateDraw(void *, s32);
 
 extern void *SeasonMessagePanel_DestroyDetailHolder(void *, s32);
 extern void *SeasonMessagePanel_DestroyPromptHolder(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
-extern void fn_1_D89B4(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
+extern void *fn_1_D89B4(void *, s32);
 extern void *Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
@@ -95,7 +95,7 @@ extern u32 lbl_1_data_14B278[];
 extern u32 lbl_1_data_14B2A8[];
 extern void *lbl_1_data_14B2B0[];
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
-extern void PaletteWindow_SetPalette(void *, s32, u32);
+extern void PaletteWindow_SetPalette(void *, s32, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline on
@@ -319,7 +319,7 @@ s32 cursorPos578864 = 0x40000078;
  extern "C" s32 Slide_New(void);
  extern "C" void fn_1_D8AA4(void *, s32);
  extern "C" void NodeHolder_Set(void *, void *);
- extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+ extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
  extern "C" void *SeasonCharacter_New(void *);
  extern "C" void SeasonCharacter_ResetPosition(void *);
  extern "C" void Pane_SetRect(void *, void *);
@@ -540,8 +540,8 @@ extern "C" void SeasonMessagePanel_ReplaceCharacter(VObjDel44E4D4 **arg0, VObjDe
 }
 #pragma cplusplus reset
 
-extern void NumberTextHolder_Destroy(void *, s32);
-extern void NumberRollHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
+extern void *NumberRollHolder_Destroy(void *, s32);
 extern void NumberRollHolder_Init(void *, s32);
 extern void NumberTextHolder_Init(void *, s32);
 extern void *NumberRollHolder_Access(void *);
@@ -581,7 +581,7 @@ extern void *WindowHolder_Access(void *);
 extern void *NumberTextHolder_Access(void *);
 #pragma cplusplus on
 struct V578A;
-extern "C" V578A *MatchDisplayCounter_Create(void);
+extern "C" void *MatchDisplayCounter_Create(void);
 #pragma cplusplus reset
 void MatchDisplayCounter_SetNumberText(void *arg0, s32 arg1);
 void SeasonValueDisplay_SetTargetValue(O3A *arg0, void *arg1);
@@ -899,8 +899,8 @@ void MonthIcon_SetMonth(O3A *arg0, s32 arg1) {
     PaletteWindow_SetPalette(arg0->f_dc, 0x29, lbl_1_data_14B2A8[(s32)arg0->f_e0]);
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_3A880[2] = { -1.0f, 0.0f };
 void *lbl_1_data_14B0F4[3] = { 0, (void *)0xffffffff, (void *)SeasonMessagePanel_UpdateIdle };
 void *lbl_1_data_14B100[3] = { 0, (void *)0xffffffff, (void *)SeasonMessagePanel_UpdateIdle };

@@ -9,18 +9,27 @@
 #include "pair.h"
 #include "game/life/life_team_role.h"
 #include "game/roster/pitch_chart.h"
-#include "game/season/ui/office_panels.h"
 #include "game/season/ui/season_team_logo.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 OfficeDivisionStandings_Build(u8 *, void *);
+void *OfficeDivisionStandings_Init(void *, void *, void *);
+void OfficeDivisionStandings_RefreshRows(void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct VObj69503C { virtual void vf8(int); };
 struct Ent69503C { s32 unk0; VObj69503C *a; VObj69503C *b; VObj69503C *c; };
 #pragma cplusplus reset
 
 extern void *OfficeStandingsWidgetList_GetEntry(void *arg0, void *arg1);
-void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(void *, s32, s32);
 extern s32 Pane_SetPos(void *);
 extern void *lbl_1_data_15F3A4[];
 extern void *lbl_1_data_15F3B0[];
@@ -102,9 +111,9 @@ extern void *OfficeStandingsValueList_DestroyBlockChain(void *, s32);
 extern void *OfficeStandingsValueList_DestroyStorage(register void *arg0, register int arg1);
 extern void *OfficeStandingsWidgetList_DestroyBlockChain(void *, s32);
 extern void *OfficeStandingsWidgetList_DestroyStorage(register void *arg0, register int arg1);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -183,7 +192,6 @@ extern "C" void *OfficeStandingsWidgetList_DestroyStorage(void *, int);
 extern "C" void *OfficeStandingsValueList_DestroyStorage(void *, int);
 /* Destroys the division standings panel and its owned row controls. */
 extern "C" void *OfficeDivisionStandings_Destroy(u8 *arg0, s32 arg1) {
-    extern void Pane_Destroy(void *, int);
     if (arg0 != 0) {
         s32 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_15F368);
@@ -238,7 +246,6 @@ int OfficeStandingsWidgetList_ClearStorage(void *arg0) {
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
 typedef struct { s32 x0; void *a; void *b; void *c; u8 f; } E6952B0;
-void Panel_SetOpacity(void *, f32);
 void NumberText_SetAlign(void *, s32);
 int OfficeStandingsWidgetList_AppendToStorage(void *arg0, void *arg1);
 void OfficeDivisionStandings_GetEmblemPosition(f32 *arg0, s32 arg1);
@@ -333,7 +340,7 @@ void OfficeStandingsValueList_AppendToStorage(void *arg0, void *arg1) {
 }
 
 /* Positions the child holding the division standings artwork. */
-void OfficeDivisionStandings_SetPanelPosition(u8 *arg0) {
+void OfficeDivisionStandings_SetPanelPosition(u8 *arg0, void *arg1) {
     void *p = *(void **)(arg0 + 0xDC);
     if (p != 0) {
         Pane_SetPos(p);
@@ -353,7 +360,7 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) V695524;
 typedef struct { s32 x0; void *a; void *b; void *c; u8 f; } E695524;
 typedef struct { s32 x0; s32 type; f32 f8; } Q695524;
 typedef struct { s32 a, b; } It695524;
-void StandingsRow_GetTeam(void);
+s32 StandingsRow_GetTeam(void *);
 int OfficeStandingsValueList_ClearStorage(void *arg0);
 void OfficeStandingsWidgetList_CursorEnd(void *arg0, int *arg1);
 void OfficeStandingsValueList_CursorEnd(void *arg0, void *arg1);

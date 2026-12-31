@@ -426,7 +426,7 @@ void SeasonHelpRowList_Append(void *arg0, void *arg1) {
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void SeasonHelpRow_ResetMark(S69051C *arg0);
+extern "C" void SeasonHelpRow_ResetMark(void *);
 extern "C" void *SeasonHelpTopicList_At(void *arg0, void *arg1);
 extern "C" void SeasonHelpRowIter_Copy(void *arg0, void *arg1);
 extern "C" void *SeasonHelpRowIter_Get(void *arg0);
@@ -434,7 +434,7 @@ extern "C" void SeasonHelpRowIter_Next(s32 *arg0);
 extern "C" int SeasonHelpRowIter_NotEqual(void);
 extern "C" void SeasonHelpRowList_End(void *arg0, void *arg1);
 extern "C" void SeasonHelpRowList_Begin(void *arg0, s32 arg1);
-extern "C" void ScrollListBase_ClearRows(char *);
+extern "C" void ScrollListBase_ClearRows(void *);
 #pragma dont_inline off
 #pragma auto_inline on
 typedef struct { void *p; } __attribute__((aligned(8))) I68F20C;
@@ -692,7 +692,7 @@ extern "C" void SeasonHelpPanel_Release(u8 *arg0) {
 
 int SeasonHelpRowList_Reset(void *arg0);
 int SeasonHelpTopicList_Reset(void *arg0);
-void ScrollListBase_ClearRows(char *);
+void ScrollListBase_ClearRows(void *);
 #pragma cplusplus on
 extern "C" void SeasonHelpPanel_Clear(u8 *arg0) {
     s32 it[2];

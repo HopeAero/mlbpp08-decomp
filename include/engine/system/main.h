@@ -12,6 +12,8 @@ void *AmbientLight_Init(void *);
 void *DirectionalLight_Init(void *);
 void *LightSlots_Init(void *);
 void *ListNode_Destroy(void *, s32);
+void LightSlots_Reset(void *);
+void ListNode_Init(void *);
 
 #ifdef __cplusplus
 }

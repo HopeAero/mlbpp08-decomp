@@ -17,6 +17,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/text_picture.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma pack(push, 2)
 #pragma pack(pop)
@@ -154,16 +156,12 @@ struct Vec34CA0 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma inline_depth(8)
 static inline void v3C_34CA0(void *p, f32 a, f32 b) { ((V34CA0 *)p)->v3C(a, b); }
 #pragma cplusplus reset
-extern void Layout_LoadPoint(void *, s32, s32);
-extern void Math_ClearVec4(void *);
-extern void NumberText_SetValue();
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 #pragma opt_strength_reduction reset
 #pragma fp_contract reset
 #pragma opt_common_subs reset
-
-extern void NumberText_SetValue(s32, s32, s32, s32);
 
 extern void *lbl_1_data_3890[];
 extern f32 lbl_1_rodata_29C0[18];
@@ -317,8 +315,6 @@ struct P35614 {
 struct L35614 { virtual void vf08(); virtual void vf0C(); virtual void vf10(void *); };
 struct R35614 { void *a, *b, *c; };
 extern "C" {
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 s32 SaveTeamMenu_IsDhLeague(void);
 s16 PlayerPlate_GetHeight(void);
@@ -459,7 +455,7 @@ class W35D70 { public: virtual void v08(); virtual void v0C(); virtual void v10(
 struct I35D70 { W35D70 *a; W35D70 *b; W35D70 *c; };
 struct S35D70 { u8 p0[0x2938]; I35D70 it[9]; W35D70 *x29a4; W35D70 *x29a8; W35D70 *x29ac; u8 p1[0x2c20 - 0x29b0]; V35D70 list; };
 extern "C" {
-void PositionBadge_SetPosition(void *, s32);  void *Arrange_GetEditedPlayer(s32); u8 Arrange_CountPlayers(void); s32 SaveTeamMenu_IsDhLeague(void);
+void PositionBadge_SetPosition(void *, u8);  u8 *Arrange_GetEditedPlayer(s32); u8 Arrange_CountPlayers(void); s32 SaveTeamMenu_IsDhLeague(void);
 extern u8 lbl_1_rodata_29B0[];
 }
 #pragma use_lmw_stmw on
@@ -569,20 +565,20 @@ extern "C" void SaveTeamRow_Release(void *arg0) {
     }
 }
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -590,7 +586,7 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
+extern "C" void fn_1_17308(void *);
 const f32 lbl_1_rodata_29F0[6] = { 1.0f, 182.0f, 110.0f, 480.0f, 399.0f, 0.0f };
 s32 lbl_1_data_3888 = 0x400004ac;
 s32 lbl_1_data_388C = 0x400005b0;

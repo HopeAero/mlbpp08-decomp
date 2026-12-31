@@ -10,6 +10,8 @@
 #include "game/league/league_info_menus.h"
 #include "game/league/league_options_menu.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/stadium/collision_geometry.h"
+#include "game/stadium/stadium_mesh.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -1059,7 +1061,7 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     return best;
 }
 typedef struct V3B820C { f32 x, y, z, w; } __attribute__((aligned(16))) V3B820C;
-void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); void Line_FindNearestPoint(void *, void *, void *, void *);
+void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); 
 
 static inline void Set3B820C(V3B820C *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline f32 Dist3B820C(V3B820C *to, V3B820C *zero, f32 *p, V3B820C *a, V3B820C *d) {
@@ -1977,7 +1979,6 @@ extern f32 gFielderBaseSpots[][2];
 extern void *gStadiumMesh;
 void *Vec_NormalizeSelf(void *);
 void Vec_AddSelf(void *, void *);
-s32 StadiumMesh_FindFirstSurface(void *, void *, void *, void *, u32);
 
 #pragma opt_optimizecontrolflow off
 #pragma opt_common_subs off
@@ -2158,7 +2159,7 @@ void Fielder_UpdatePlanOutfield(void);
 void Fielder_FindFreeBase(void);
 
 /* The fielder whose turn it is decides where to go, each position in its own way. */
-void Fielder_UpdatePlan(void) {
+void Fielder_UpdatePlan(s32 arg0) {
     if (FIELD_3B7A7C->frozen == 0) {
         gFielderPlanners[FIELD_3B7A7C->current]();
     }
@@ -2448,7 +2449,6 @@ void Fielder_GoToRelaySpot(void) {
     }
 }
 #pragma fp_contract reset
-void Fielder_TargetHomePosition(Fielder_3B7A7C *);
 /* The cut-off man while an infielder has the ball: he picks the runner to watch and stands in the throw's way. */
 /* On which side of his base the runner to watch is: 1 before it, 2 past it, 0 when nobody leads. */
 static inline u8 runnerSide_3BA570(void) {
@@ -2685,9 +2685,7 @@ void Fielder_FindFreeBase(void) {
 #pragma function_align reset
 #pragma fp_contract off
 extern f32 gDeadBallSlowdown;
-extern void Math_GetStickForDir(u16, s16 *, s16 *);
 extern u8 Fielder_IsAtGoal(u32);
-extern u8 Fielder_IsNearGoal(u32);
 
 static inline void slow_3BB728(Fielder_3B7A7C *man, f32 rate) {
     man->stickX = man->stickX * rate;
@@ -2695,7 +2693,7 @@ static inline void slow_3BB728(Fielder_3B7A7C *man, f32 rate) {
 }
 
 /* Moves the stick for a fielder nobody plays: towards the spot he was given, slower when he waits or when the game is easy. */
-void CpuField_MoveStick(u32 i) {
+void CpuField_MoveStick(s32 i) {
     Fielder_3B7A7C *man = &FIELD_3B7A7C->fielders[i];
 
     man->stickX = 0;

@@ -33,17 +33,16 @@ void LifeRealPlayerMenu_InitStatics(void) {
 }
 __declspec(section ".ctors") static void (*const fn_1_417960_ctor)(void) = LifeRealPlayerMenu_InitStatics;
 
-extern void LifeAlbumMenu_Update(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 f32 lbl_1_data_134650[2] = { 2.0000515f, 0.0f };
 u32 lbl_1_data_134658[2] = { 0x40000040, 0x40000044 };
 void *lbl_1_data_134660[60] = {

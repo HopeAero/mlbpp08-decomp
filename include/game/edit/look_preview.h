@@ -25,6 +25,18 @@ void *fn_1_107B9C(void *, void *);
 void LeagueRoster_GetSlot(void *, void *, s32);
 void *fn_1_107BC0(void *, void *);
 s32 RosterList_GetCount(void *);
+void *SeasonRoster_Create(void *);
+void fn_1_107A00(void *, void *, s32);
+void *LeagueRoster_Create(void *);
+void LeagueRoster_Refresh(void *);
+void RosterList_Fill(void *, s32);
+u8 *RosterList_GetRotation(void *);
+u8 *RosterList_GetRotationCount(void *);
+void LookPreview_ShowBattingForm(void *, u32);
+void LookPreview_ShowPitchingForm(void *, u32);
+void LookPreview_SetNumber(void *, u16);
+void fn_1_107AB8(void *, void *);
+void Roster_ListStarters(void *, u8, void *);
 
 #ifdef __cplusplus
 }

@@ -9,20 +9,20 @@
 #include "game/model/model.h"
 #include "game/sound/commentary_task.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/injury_scene.h"
+#include "game/quick_play/mini_match.h"
+#include "game/stadium/ballpark.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern void *gField;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-
 
 static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
 extern void *gStadium;
 extern void Hud_ShowHitSign(s32 arg0, s32 arg1);
-extern void Ballpark_ShowHitSign(void *a, void *b, s32 c);
 extern void Announcer_CallHitSign(void *a);
 extern u8 **lbl_1_bss_12068;
 extern void Hud_DrawScorePanel(s32, s32, s32);
@@ -55,7 +55,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 void* Hud_HidePlayerName(void);
 extern void Hud_HideHitSign(void*);
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -90,7 +89,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -210,8 +208,6 @@ static inline void Set1364C_B0(f32 x, f32 y) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Math_GetStickForDir(u16, void *, void *);
 
 typedef struct SteerPt { f32 x, y; } SteerPt;
 #define STEER_OR(a) \
@@ -426,7 +422,6 @@ u8 Play_IsGameEndingHomeRun(void) {
 }
 
 #pragma opt_lifetimes reset
-extern void MiniMatch_ShowUmpireCall(u8, s32);
 
 /* asks for the sign of what has just been called: which one (+0x52) and for how many frames (+0x53) */
 #define SIGN377604(kind, frames) \
@@ -637,7 +632,7 @@ void Hud_BlinkHitSign(void) {
 }
 
 /* Starts the sign that tells whether it was a hit, an error or a fielder's choice. */
-void Hud_StartHitSign(u32 arg0) {
+void Hud_StartHitSign(u8 arg0) {
     M2C_FIELD(gField, u8 *, 0xE9) = 0;
     if (arg0 == 1) {
         M2C_FIELD(gField, u8 *, 0xE9) = M2C_FIELD(gField, u8 *, 0xF4);

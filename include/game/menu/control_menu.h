@@ -16,6 +16,7 @@ void ControlMenu_Confirm(void *);
 void fn_1_2B22C8(void);
 void fn_1_2B22CC(void);
 void fn_1_2B22D0(void);
+void ControlMenu_Build(void *);
 
 #ifdef __cplusplus
 }

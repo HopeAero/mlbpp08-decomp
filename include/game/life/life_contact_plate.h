@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *LifeContactPlate_New(void *, void *);
+s32 LifeStatsGrid_GetColumnCount(s32);
 
 #ifdef __cplusplus
 }

@@ -15,7 +15,7 @@ void Vec_Scale(f32 *arg0, void *arg1, f32 arg2) {
     PSVECScale(arg1, arg0, arg0, arg2, 0.0f);
 }
 
-void Vec_Dot2(void) {
+void Vec_Dot2(void *arg0, void *arg1) {
     PSVECDotProduct();
 }
 
@@ -243,7 +243,7 @@ void Vec4_CopyArray(s32 *arg0, s32 *arg1, u32 arg2) {
 }
 #pragma function_align reset
 #pragma processor reset
-void Vec4_FillOnes(s32 *arg0, u32 arg1) {
+void Vec4_FillOnes(s32 *arg0, s32 arg1) {
     s32 value = gColorWhite[0];
     arg1 *= 4;
     while (arg1 != 0) {
@@ -275,7 +275,7 @@ void Vec4_SetZeroW1(Vec4s32 *__restrict arg0) {
 }
 
 #pragma function_align 4
-void Vec4_FillZero(s32 *arg0, u32 arg1) {
+void Vec4_FillZero(s32 *arg0, s32 arg1) {
     arg1 *= 4;
     while (arg1 != 0) {
         *arg0++ = 0;

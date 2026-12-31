@@ -19,6 +19,8 @@ void fn_1_5C5928(void *);
 void *AllStarHeading_New(void *);
 void AllStarHeading_SetPosition(void *, s32);
 void *AllStarHeader_New(void *);
+void AllStarHeader_ShowVoteStage(void *, s32);
+void AllStarHeader_ShowLeague(void *, s32);
 
 #ifdef __cplusplus
 }

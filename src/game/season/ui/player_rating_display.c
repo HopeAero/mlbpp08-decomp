@@ -25,6 +25,10 @@
 #include "game/season/ui/season_character.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/season/season_data_base.h"
+#include "game/ui/batter_grade_row.h"
 void *fn_1_246094(void *);
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -55,7 +59,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -86,11 +89,6 @@ class Obj682878 { public: virtual void v08(); virtual void v0C(); virtual void v
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void __construct_array(void *, void *, void *, int, int);
-#pragma cplusplus on
-class Obj68143C_B { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-class Obj681508_A { public: virtual void v08(f32, f32, f32); };
-struct Obj681508 { char pad0[0xE4]; Obj68143C_B *m0E4; Obj681508_A *m0E8; s32 m0EC; };
-#pragma cplusplus reset
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern f32 lbl_1_data_15DF18_00;
 extern u32 PlayerTable_GetMainPosition(u16);
@@ -114,14 +112,11 @@ public:
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void PictureHolder_Destroy(void *, int);
+extern void *PictureHolder_Destroy(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus on
 struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct V681168Node { virtual ~V681168Node(); virtual void vf0C(); virtual void vf10(s32); };
-struct V681168Anim { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~V681168Anim(); };
-struct Obj681168 { char pad0[0xE0]; V681168Node *m0E0; V681168Node *m0E4; V681168Anim *m0E8; };
 struct Obj6813 {
     char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
     void fn681398();
@@ -142,7 +137,7 @@ typedef struct AbilityReview {
     s32 highRank;
 } AbilityReview;
 
-extern void NumberTextHolder_Destroy(void *, int);
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void NumberTextHolder_Init(void *, int);
 #pragma cplusplus on
@@ -241,8 +236,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
-
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetSymbol(void *, s32);
 
@@ -317,8 +310,7 @@ void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
 
-extern void NodeHolder_Init(int *, int);
-
+extern void NodeHolder_Init(void *, s32);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -390,7 +382,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -492,7 +483,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -732,7 +722,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
@@ -1006,7 +995,6 @@ void *Text_GetSeasonText(s32, s32);
 
 #pragma cplusplus reset
 
-
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
 
@@ -1021,11 +1009,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1207,7 +1195,6 @@ inline Table66E354 *copyTable66E354(Table66E354 *dst, const Table66E354 *src) {
 
 #pragma cplusplus reset
 
-
 /* Value stored per player id in the lineup screen's map (LineupSnapshotMap_InsertRecord inserts it). */
 typedef struct LineupPlayer672 {
     void *rec;    /* +0x0: PlayerTable_GetById(id) */
@@ -1360,7 +1347,6 @@ extern void PictureHolder_Init(void *, int);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -1478,8 +1464,8 @@ void *PlayerRatingDisplay_Create(void *arg0) {
     return arg0;
 }
 
-extern void GradeIconHolder_Destroy(void *, int);
-extern void fn_1_246020(void *, int);
+extern void *GradeIconHolder_Destroy(void *, s32);
+extern void *fn_1_246020(void *, s32);
 /* Cleans up the rating display and its graphic holders. */
 void *PlayerRatingDisplay_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
@@ -1524,8 +1510,7 @@ void *SeasonChangeGauge_New(void *, s32);
 void GradeIconHolder_Set(void *, void *);
 void *GradeIconHolder_Get(void *);
 }
-extern "C" void RatingDisplayBase_Build(Obj681168 *self, void *arg1);
-extern "C" void fn_1_2460A0(VObjDel44E4D4 **arg0, void *arg1);
+extern "C" void fn_1_2460A0(void *, void *);
 extern "C" void SeasonGauge_SetWidthByPictures(void *, s32, s32 *);
 /* Creates the grade images and rating markers for the comparison. */
 extern "C" void PlayerRatingDisplay_Build(u8 *self, void *arg1) {
@@ -1583,7 +1568,6 @@ extern "C" void PlayerRatingDisplay_Build(u8 *self, void *arg1) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-void RatingDisplayBase_Draw(struct Obj6813 *);
 void PlayerRatingDisplay_RefreshGrade(void *);
 /* Updates the rating value and refreshes its comparison graphics. */
 void PlayerRatingDisplay_Refresh(void *arg0) {
@@ -1598,9 +1582,6 @@ s32 SeasonChangeGauge_HasWrappedDown(void *);
 s32 Pitch_KmhToMph(u8);
 void *GradeIconHolder_Get(void *);
 typedef struct { u8 pad[0x128]; s32 x128; } S682D70;
-#pragma cplusplus on
-extern "C" void RatingDisplayBase_StartPulse(Obj681508 *);
-#pragma cplusplus reset
 /* Updates the rating and its grade indicator for the selected player. */
 void PlayerRatingDisplay_RefreshGrade(void * p_) {
     void *Player_GetValueByKey(void *, s32);
@@ -1656,10 +1637,7 @@ __declspec(section ".rodata") static C682EF0 placeInit = {0x40041bd0,0x40041bd8,
 #define VF(o, a) ((V682EF0 *)(o))->vf10(a)
 #define S(off) (*(s32 *)(self + (off)))
 extern "C" int NumberTextHolder_Get(void *arg0);
-extern "C" s32 SeasonGradeIcon_ShowPlayerValue(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4);
 extern "C" u8 Player_GetPitchSpeed(void *arg0);
-extern "C" u8 PitchSlot_MirrorForHand(u8 x, void *p);
-extern "C" u8 Player_GetPitchLevel(void *arg0, u32 arg1);
 extern "C" u32 Player_GetPitchType(void *arg0, u32 arg1);
 /* Configures the rating display for the selected kind of rating. */
 extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, void *p6, s32 n7) {
@@ -1814,9 +1792,7 @@ void PlayerRatingDisplay_FinishChange(char *arg0) {
     *(int *)(arg0 + 0x130) = v < 0 ? -v : v;
 }
 
-void RatingDisplayBase_PauseGlow(char *arg0);
 void SeasonChangeGauge_Pause(void);
-int PlayerGenerator_New(void *arg0, int arg1);
 /* Pauses the change of the rating. */
 void PlayerRatingDisplay_Pause(char *arg0) {
     RatingDisplayBase_PauseGlow(arg0);
@@ -1824,7 +1800,6 @@ void PlayerRatingDisplay_Pause(char *arg0) {
     SeasonChangeGauge_Pause();
 }
 
-void RatingDisplayBase_ResumeGlow(char *arg0);
 void SeasonChangeGauge_Resume(void);
 /* Goes on with the change of the rating. */
 void PlayerRatingDisplay_Resume(char *arg0) {
@@ -1867,11 +1842,7 @@ typedef struct SeasonData683 {
 typedef struct Pool683A { u8 data[0x120]; } Pool683A;
 typedef struct Pool683B { u8 data[0x120]; } Pool683B;
 typedef struct Pool683C { u8 data[0xA0]; } Pool683C;
-void *ExpansionCountryList_Destroy(void *, int);
-void *ExpansionGradeList_Destroy(void *, int);
-void *ExpansionPositionList_Destroy(void *, int);
-void PlayerGenerator_MakePlayers(void *, GenPlayer *, SeasonPlayer683 *, s32, s32);
-void PackedPlayer_SetId(SeasonPlayer683 *, u16);
+void PackedPlayer_SetId(void *, u16);
 s32 Contract_CalcExpansionSalary(u16);
 void Contract_SetSalary(u16, u16);
 void Contract_SetYears(u16, u8);
@@ -1938,9 +1909,8 @@ extern "C" void SeasonExpansionRoster_GeneratePlayers(void) {
 }
 #pragma cplusplus reset
 
-extern void RatingDisplayBase_SetVisible(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15DFB8[18] = {
     0, 0, (void *)PlayerRatingDisplay_Destroy, (void *)Pane_TryCast, (void *)RatingDisplayBase_SetVisible,
     (void *)PlayerRatingDisplay_Refresh, (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt,

@@ -18,6 +18,10 @@ void MenuBatterAnim_RepeatOtherSide(void *);
 s32 MenuBatterAnim_IsDemoOver(void *);
 s32 MenuBatterAnim_IsHittingOver(void *);
 u8 MenuBatterAnim_IsLoaded(u8 *);
+void MenuBatterAnim_Update(void *);
+void MenuBatterAnim_StartHitting(void *);
+s32 MenuBatterAnim_IsContactFrame(void *);
+s32 MenuBatterAnim_IsFramesToContact(void *, f32);
 
 #ifdef __cplusplus
 }

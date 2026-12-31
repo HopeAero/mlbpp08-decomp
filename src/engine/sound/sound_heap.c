@@ -5,6 +5,7 @@
 #include "engine/sound/sound_engine.h"
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_work.h"
+#include "engine/sound/kss_stream.h"
 static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
 static const u8 streamConfig1[20] = { 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 };
 static const u8 streamConfig2[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
@@ -31,7 +32,6 @@ typedef struct MemBlock {
 } MemBlock;
 void SoundHeap_InsertFree(MemBlock *);
 
-
 typedef struct Unk800283FCPacket {
     s32 unk0;
     s16 unk4;
@@ -46,8 +46,6 @@ typedef struct Unk800283FCPacket {
     u8 unk50[0x14];
 } Unk800283FCPacket;
 void *memset(void *, int, unsigned long);
-void SoundEngine_RunRequest(s32, Unk800283FCPacket *);
-
 
 extern s32 lbl_8031ACDC;
 
@@ -426,8 +424,6 @@ static inline s32 getFrameCounter(void) { return lbl_8031ACA0; }
 #pragma inline_depth(1024)
 #pragma use_lmw_stmw reset
 
-
-
 #pragma inline_depth(0)
 
 #pragma inline_depth reset
@@ -570,8 +566,6 @@ typedef struct Req8002873C {
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
 #pragma cplusplus on
 struct SndRequest80028DAC;
-struct SndRecord80028DAC;
-extern "C" void SoundEngine_FillChannels(SndRequest80028DAC *, SndRecord80028DAC *, s32);
 #pragma cplusplus reset
 static inline s32 findChannel8002873C(void) {
     s32 i;
@@ -602,7 +596,6 @@ static inline s32 stream8002873C(Req8002873C *req, u32 flags) {
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
-void KssStream_QueuePhrase(M2C_UNK, M2C_UNK);
 struct Req8002873C;
 static inline s32 findChannel800283FC(void) {
     s32 i;
@@ -643,7 +636,6 @@ static inline s32 fadeTime800283FC(Unk800283FCPacket *req) {
 #pragma inline_depth(4)
 #pragma auto_inline off
 /* Carries out one request, by the class of its sound: voice, command, effect, music piece or stream. */
-void SoundEngine_RunRequest(s32 source, Unk800283FCPacket *req);
 
 #pragma pop
 
@@ -752,16 +744,6 @@ struct SndRequest80028DAC {
     s32 channel;
     u32 flags;
 };
-struct SndRecord80028DAC {
-    u8 priority;
-    u8 unk1;
-    u8 first;
-    u8 last;
-    u8 count;
-    u8 unk5[3];
-    u32 flags;
-    s32 *tracks;
-};
 static inline s32 isWrong80028DAC(s32 *data) {
     u32 start;
     u32 end;
@@ -787,7 +769,6 @@ static inline u32 flags80028DAC(SndRequest80028DAC *req) {
 #pragma inline_depth(4)
 #pragma function_align 4
 /* Fills in the channels of a sound that starts, one for each of its tracks. */
-void SoundEngine_FillChannels(SndRequest80028DAC *req, SndRecord80028DAC *records, s32 index);
 
 #pragma pop
 }
@@ -917,7 +898,6 @@ static inline void copy80029E58(SndSpeech80029E58 *to, const SndSpeech80029E58 *
 
 #pragma pop
 
-
 #pragma optimize_for_size reset
 
 static inline s32 findActiveChannelId(void) {
@@ -957,7 +937,6 @@ static inline s32 findActiveChannelId(void) {
 
 #pragma pop
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -965,7 +944,6 @@ static inline s32 findActiveChannelId(void) {
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 static inline s32 WorkAlloc(s32 size) {
     extern u32 gSoundWorkUsed;

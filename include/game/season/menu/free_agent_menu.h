@@ -14,6 +14,7 @@ void *FreeAgentMenu_New(void *);
 u16 PlayerSearch_GetChosenPlayer(u8 *);
 void *SeasonSigningMenu_New(void *);
 void SeasonOptionsMenu_Open(void *);
+void RosterEventReviewMenu_Update(void *);
 
 #ifdef __cplusplus
 }

@@ -69,6 +69,19 @@ s32 Life_CalcPledgeAmount(s32);
 s32 Math_GetSmallerU8_4BC620(s32, s32);
 void Life_FindDebutDay(void);
 void Life_UpdateLookGear(void);
+void LifeStats_SetSeason(s32, void *);
+void *LifeStats_GetAllStar(s32);
+void LifeStats_SetAllStar(s32, void *);
+void *LifeStats_GetPostseason(s32);
+void LifeStats_SetPostseason(s32, void *);
+void *LifeStats_GetWorldSeries(s32);
+void LifeStats_SetWorldSeries(s32, void *);
+void LifeStats_SetMinors(void *);
+void LifeStats_AddRecentMatch(void *);
+s32 Life_StoreItem(void *);
+u16 *LifeStats_GetVersusPlayer(u16);
+s32 LifeGrowth_LearnFromPlayer(void *, u8);
+s32 LifeGrowth_LearnPitchesFromPlayer(void *, u8);
 
 #ifdef __cplusplus
 }

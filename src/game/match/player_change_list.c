@@ -12,6 +12,7 @@
 #include "game/menu/ability_plate.h"
 #include "game/sound/commentary_task.h"
 #include "game/stadium/ballpark.h"
+#include "game/match/bench_players.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -333,8 +334,7 @@ void PlayerChangeScene_Close(void) {
 
 /* Prepares the scene that shows who comes into the match. */
 void* PlayerChangeScene_Create(void* arg0, void* arg1) {
-    extern void BenchPlayers_Create(void *);
-    extern void *RecordedCamera_Create(void);
+    extern void RecordedCamera_Create(void *);
     extern s32 PlayerChangeList_Create(s32);
     extern void *lbl_1_data_6F3E0[16];
     u8 *p = (u8 *)arg0;
@@ -630,7 +630,7 @@ void PlayerChangeScene_Build(u8 *self) {
 #pragma use_lmw_stmw reset
 
 extern int FieldScene_CreateNodes();
-extern void PlayerChangeScene_WaitFadeOut(void);
+extern void PlayerChangeScene_WaitFadeOut(void *);
 void *lbl_1_data_6F3E0[16] = {
     0, 0, (void *)PlayerChangeScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
     (void *)PlayerChangeScene_Release, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights,

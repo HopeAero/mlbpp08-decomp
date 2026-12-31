@@ -5,9 +5,20 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/match/announcer.h"
 #include "engine/file/file_data.h"
 #include "game/roster/pitch_chart.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void StretchBar_Layout(void *);
+void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
+void *StretchBar_New(void *);
+void StretchBar_SetHeight(void *, f32);
+void StretchBar_SetWidth(void *, f32);
+#ifdef __cplusplus
+}
+#endif
 extern void *memset(void *, int, u32);
 extern void StretchBar_SetPictures(void *, void *, void *, void *);
 typedef struct {
@@ -315,8 +326,8 @@ extern "C" void Pane_Draw(void *);
 extern "C" void *StretchBar_Destroy(void *arg0, s32 arg1);
 extern "C" s32 StretchBar_Init(u8 *arg0);
 extern "C" void StretchBar_Draw(u8 *arg0);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 
 #pragma opt_strength_reduction reset
@@ -462,7 +473,7 @@ void StretchBar_SetPictures(void *arg0, void *arg1, void *arg2, void *arg3) {
 
 #pragma use_lmw_stmw reset
 
-void StretchBar_SetPalette(u8 *arg0, s32 arg1, s32 arg2) {
+void StretchBar_SetPalette(u8 *arg0, s32 arg1, u32 arg2) {
     *(void **)(arg0 + 0x13C) = FileData_LoadPalette(arg1, arg2);
     *(s32 *)(arg0 + 0x130) = 1;
     *(void **)(arg0 + 0x134) = arg0 + 0x13C;

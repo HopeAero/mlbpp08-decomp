@@ -16,6 +16,7 @@
 #include "game/practice/batting_practice_mode.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/ui/batter_grade_row.h"
 void *fn_1_ABE4C(void *arg0, int arg1);
 #pragma cplusplus on
 struct VTitleA9D48 {
@@ -70,7 +71,7 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern int fn_1_8B374(int *);
+extern s32 fn_1_8B374(void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -139,7 +140,7 @@ void PitchChart_AttachTo(void *, void *);
 
 #pragma cplusplus reset
 
-s32 *StepState_Destroy(s32 *, s32);
+s32 *StepState_Destroy(void *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
@@ -550,7 +551,6 @@ void *ChangeBoard_New(void *arg0, void *arg1, A92A4Arg arg2, s32 arg3) {
 }
 #pragma use_lmw_stmw reset
 extern void *lbl_1_data_C6F4[];
-extern void Math_ClearVec4(void *);
 extern void ChangeList_Copy();
 typedef struct { f32 x, y, z, w; } A9370_Vec;
 typedef A9370_Vec A9370_Place __attribute__((aligned(16)));
@@ -834,7 +834,6 @@ extern u8 ChangeList_GetOldPosition(u8 *, s32);
 extern u8 fn_1_AB514(u8 *);
 extern s32 Player_GetRunSpeed(s32);
 extern s32 Player_GetSavedNameLetter(s32, s32);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void *Math_SetPoint(void *, f32, f32);
 extern void Vec_Subtract(void *, void *, void *);
 #pragma cplusplus on
@@ -1232,12 +1231,12 @@ s32 ChangeList_IsEnteringMarked(u8 *arg0, s32 arg1) {
 }
 
 extern void EffectNode_SetEffect(void *, void *);
-extern void fn_80012774(void *, s32);
-extern void fn_80012660(void *);
-extern void fn_800123B0(void *);
-extern void fn_8001258C(void *);
-extern void FrameEffect_Init(void *);
-extern void fn_80012488(void *);
+extern s32 fn_80012774(void *, s32);
+extern void *fn_80012660(void *);
+extern void *fn_800123B0(void *);
+extern void *fn_8001258C(void *);
+extern void *FrameEffect_Init(void *);
+extern void *fn_80012488(void *);
 /* Tells the position of the player who comes in. */
 u8 ChangeList_GetNewPosition(u8 *arg0, s32 arg1) {
     return arg0[arg1 + 0x68];
@@ -1454,7 +1453,7 @@ extern void EffectNode_Destroy(void *, s32);
 extern void FrameEffect_Destroy(void *, s32);
 extern void fn_80012604(void *, s32);
 extern void fn_8001242C(void *, s32);
-extern void fn_800126F0(void *, s32);
+extern void *fn_800126F0(void *, s32);
 void *fn_1_ABE4C(void *arg0, int arg1) {
     if (arg0 != 0) {
         fn_8001251C((u8 *)arg0 + 0x270, -1);

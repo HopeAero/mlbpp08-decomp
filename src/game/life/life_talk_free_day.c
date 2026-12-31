@@ -33,7 +33,6 @@ void LifeTalk_TellOpening(void) {
     void LifeTalk_QueueStory(s32, s32);
     void LifeItemEntry_Create(void *);
     void fn_1_46499C(struct Unk478254);
-    void LifeContact_AddPerson(s32, s32, s32, s32);
     void LifeRumor_AddToday(s32, s32);
     if (LifeSeason_GetStartKind() == 0) {
         LifeTalk_QueueStory(0xF1, 0);
@@ -118,29 +117,29 @@ s32 LifeTalk_PickRandomTeammate(s32 team, u32 exclude, s32 byRecord, s32 filter,
 #pragma use_lmw_stmw reset
 /* list of numbers that the shared container of another file keeps in blocks */
 typedef struct { u8 data[0x120]; } List4784B8;
-extern void *fn_1_46A96C(List4784B8 *);
-extern void *fn_1_46A9A8(List4784B8 *, s32);
+extern void *fn_1_46A96C(void *);
+extern void *fn_1_46A9A8(void *, s32);
 extern s32 fn_1_46AA00(List4784B8 *, s32 *);
-extern s32 fn_1_46AA04(List4784B8 *);
+extern s32 fn_1_46AA04(void *);
 extern s32 *fn_1_46AA08(List4784B8 *, u16);
 extern void *LifeContactBook_GetAt(void *, s32);
 extern s32 LifeContact_GetKind(void *);
 extern u8 PlayerTable_GetRecordTeam(u16);
 extern s32 Life_FindClubIndex(u8);
-extern s32 Life_GetPlayerId(void);
+extern u16 Life_GetPlayerId(void);
 extern u8 LifeContact_GetTrust(void *);
 extern u16 *LifeText_FormatDollars(s32);
 extern void LifeTalk_QueueLine(s32, s32);
 extern void LifeTalk_QueueGirlTalk(s32, s32);
 extern void LifeTalk_QueueNews(s32, s32);
-extern void LifeTalk_SetNumber(s32, s32);
+extern void LifeTalk_SetNumber(s32, u32);
 extern void fn_1_4649B0(s32, u16);
 extern void LifeTalk_SetPlayer(s32, u16);
 extern void LifeTalk_SetText(s32, u16 *);
-extern void LifeContact_SetDaysSinceTalk(void *, s32);
+extern void LifeContact_SetDaysSinceTalk(void *, s16);
 extern void LifeTalkCall_SetContact(void *);
 extern s32 Life_GetSpouse(void);
-extern s32 Life_IsDating(s32);
+extern u32 Life_IsDating(s32);
 extern void Life_AddFans(s32);
 #pragma use_lmw_stmw on
 /* the asker's team mate for the talk about another player: a member of the team, or any player of it */
@@ -187,7 +186,7 @@ extern void fn_1_478DDC(void *, s32);
 extern u32 fn_1_4A3A3C(void);
 extern void fn_1_4A3A24(u32);
 extern s32 fn_1_4A3D54(void);
-extern s32 fn_1_4A3D68(void);
+extern u32 fn_1_4A3D68(void);
 extern u32 LifeDayFlags_IsWeddingDay(void *);
 extern s32 Life_GetFiancee(void);
 extern void Life_SetSpouse(s32);
@@ -388,10 +387,10 @@ void LifeContact_SetTrust(void *arg0, s32 arg1) {
 s32 Math_GetSmallerU8_478E1C(s32 a, s32 b) {
     return a < b ? a : (u8)b;
 }
-extern void fn_1_46E358(void *);
+extern s32 fn_1_46E358(s32 *);
 extern u8 PackedPlayer_GetMainPosition(void *);
 extern u32 Season_GetToday(void);
-extern u32 Season_GetYearIndex(void);
+extern s32 Season_GetYearIndex(void);
 extern s32 Schedule_FindTeamGame(u32, s32);
 extern s32 Schedule_HasTeamGame(u32, s32);
 extern u8 Life_GetEnergy(void);
@@ -405,8 +404,8 @@ extern void LifeContact_AddTrust(void *, s32);
 extern s32 Schedule_IsNightGame(s32);
 extern s32 Player_GetAbsence(u16);
 extern void fn_1_4A3AA8(s32);
-extern void fn_1_4A3AD4(u32);
-extern void Life_SetMatchGuest(u16);
+extern void fn_1_4A3AD4(s32);
+extern void Life_SetMatchGuest(s32);
 /* what the coach tells a starter, a reliever and a batter to work on (16-bit codes) */
 typedef struct { u16 code[5]; } PitchText_478E34;
 typedef struct { PitchText_478E34 of; } __attribute__((aligned(4))) PitchCopy_478E34;
@@ -713,8 +712,6 @@ void LifeTalk_ShowFreeDayCall(void) {
 
 #pragma use_lmw_stmw on
 extern s32 LifeChoiceList_GetChoice(s32);
-extern s32 LifeGirl_RateDate(u16, s32);
-extern s32 LifeGirl_RateEveningDate(u16, s32);
 extern void LifeTalk_SetOutcome(void);
 extern s32 Season_IsTiebreakerTime(s32);
 typedef struct { u8 v[10]; } Costs479AA0;

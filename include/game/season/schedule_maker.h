@@ -60,6 +60,23 @@ void LeaderBoard_ListTeamPlayers(s32, s32, void *);
 void SalaryCurve_SetStretch(s32 *, s32, s32, s32, s32);
 s32 Contract_CalcSalaryByValue(void *, s32);
 void LeaderBoard_Free(void);
+void StandingsHeading_SetDivision(void *, s32, s32);
+void ScheduleMaker_Init(void *);
+void GameList_CopyGame(void *, void *);
+void *TeamList_GetLinkAtPosition(void *, void *);
+s32 SeasonFileLoader_IsLoading(void *);
+s32 WeeklyAward_WonLastWeek(void *);
+void SeasonMatch_PutUserFirst(void *, void *, void *);
+void LeaderEntry_CopyTo(void *, void *);
+s32 SalaryCurve_CalcSalary(void *, u32);
+s32 Season_IsInterleagueGame(u8, u8);
+s32 Player_HasTripleCrown(s32, u16);
+s32 Player_HasPitchingCrown(s32, u16);
+s32 fn_1_60B3E4(s32, void *);
+s32 Player_Has3030Season(u16);
+s32 Player_Has4040Season(u16);
+void MonthlyAward_IsWinner(void *, s32, s32, u16);
+s32 LeaderBoard_HasPlayer(void *, u16, s32, u8);
 
 #ifdef __cplusplus
 }

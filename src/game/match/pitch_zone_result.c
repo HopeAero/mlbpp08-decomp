@@ -18,11 +18,11 @@
 #include "game/roster/player_code.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
 
-extern void PitchResult_ShowTeam(void *);
 #pragma cplusplus on
 struct VObj1AAB3C { virtual ~VObj1AAB3C(); };
 struct VObj1A7BD8 { virtual void v00(); virtual void v04(); virtual void v08(s32); virtual void v10(s32); };
@@ -74,7 +74,6 @@ struct ObjVt14P {
 #pragma cplusplus reset
 
 extern void Layout_LoadPoint(void *, s32, void *);
-extern void Math_ClearVec4(void *);
 extern s32 PitchResult_GetTypePicture(s32);
 extern void PitchTypeCounter_ShowCount(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -221,7 +220,6 @@ extern u32 lbl_1_data_3FDF0[];
 #pragma ppc_iro_level 1
 struct V1A6BBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(void *); };
 struct Vec1A6BBC { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void PitchResult_BuildParts(void *);
 extern "C" void PitchZoneResult_BuildCounters(void *);
 extern "C" void PitchZoneResult_BuildParts(u8 *self) {
     s32 i;
@@ -273,10 +271,8 @@ extern "C" void PitchTypeCounter_SetVisible(void *arg0);
 extern "C" void *PitchZoneResult_GetCounter(void *arg0, int arg1);
 extern "C" void PitchZoneResult_SetZoneCount(void *arg0, u8 arg1, u8 arg2, s32 arg3);
 extern "C" u8 *Match_GetPitchTypeStats(s32, s32, s32, s32, s32, s32);
-extern "C" s32 PitchResult_SumCounts(...);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-void PitchResult_ShowTeam(void *);
 class V1A { public: virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14(); virtual void m15(); virtual void m16(); virtual void m17(); virtual void m18(); virtual void m19(); virtual void m20(); virtual void m21(); virtual void m22(); virtual void m23(); virtual void m24(); virtual void m25(); virtual void m26(); virtual void m27(); virtual void m28(); virtual void m29(); virtual void m30(); virtual void m31(); virtual void m32(); virtual void m33(); virtual void m34(); virtual void m35(); virtual void m36(); virtual void m37(); virtual void m38(); virtual void m39(); virtual void m40(); virtual void m41(); virtual void m42(); virtual void m43(); virtual void m44(); virtual void m45(); virtual void m46(); virtual void m47(); virtual void m48(); virtual void m49(); virtual void m50(); virtual void m51(); virtual void m52(); virtual s32 m53(); };
 extern "C" void *memset(void *, int, unsigned long);
 class W1A6E3C { public: virtual void m0(); virtual void m1(); virtual void m2(s32); };
@@ -339,8 +335,7 @@ extern "C" void PitchTypeCounter_SetVisible(void *arg0) {
 extern "C" void PitchTypeCounter_ShowTwoTypes(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern "C" void PitchTypeCounter_ShowType(void *arg0, s32 arg1, s32 arg2);
 extern "C" s32 Player_GetPitchType(void *, s32);
-extern "C" void PitchResult_MirrorCounts(void *, void *);
-extern "C" s32 Player_GetThrowingHand(void *);
+extern "C" u8 Player_GetThrowingHand(void *);
 extern "C" void PitchResult_ShowPitcher(void *);
 #pragma dont_inline off
 
@@ -633,21 +628,17 @@ extern "C" void PitchTypeCounter_ShowTwoTypes(void *arg0, s32 arg1, s32 arg2, s3
 
 #pragma dont_inline on
 
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void PitchResult_Build(void);
-extern void PitchResult_UpdateButtons(void);
-extern void PitchResult_Accept(void);
-extern void PitchResult_Cancel(void);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
 u32 lbl_1_data_3FDF0[2] = { 0x4000051C, 0x40048734 };
 u32 lbl_1_data_3FDF8[4] = { 0x40047ED4, 0x40047314, 0x40047318, 0 };
 void *lbl_1_data_3FE08[94] = {

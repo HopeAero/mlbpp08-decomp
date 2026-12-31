@@ -3,9 +3,29 @@
 #include "engine/gfx/random.h"
 #include "game/life/life_trait_panel.h"
 #include "game/roster/packed_player.h"
-#include "game/season/all_star_data.h"
 #include "game/season/player_generator.h"
 #include "game/season/postseason_and_records.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/schedule_maker.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+u16 AllStar_GetCandidateId(void *, s32, s32);
+s32 AllStar_GetHostLeague(void *);
+u16 AllStar_GetMvpId(void);
+void *AllStar_GetPositionSlots(s32);
+void AllStar_GetSides(void *, s32 *, s32 *);
+void *AllStar_GetVoteCandidate(void);
+void AllStar_InitHostTeams(void);
+s32 AllStar_IsPlayerSelected(u16);
+s32 AllStar_IsVoteWinner(u16);
+void AskingSalaryBase_Close(void);
+void AskingSalaryBase_Open(void);
+s32 AskingSalary_CalcPerformanceRate(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct S32x20 { s32 v[20]; } S32x20;
 extern const s32 gAllStarHostTeams[];
@@ -104,7 +124,6 @@ u16 AllStar_GetPlayerId(void *arg0, s32 arg1) {
 }
 
 extern void AwardEntry_SetPlayer(void *, void *);
-extern u16 StatKind_GetSeasonValue(int, void *);
 void AllStarPlayer_SetFigures(void *arg0, s32 arg1, void *arg2) {
     Rec5C66C0 *r = (Rec5C66C0 *)arg2;
     r->flag27 = 0;
@@ -225,13 +244,12 @@ s32 AllStar_IsPlayerSelected(u16 arg0) {
     return 0;
 }
 
-extern void *AllStar_GetMvp(void);
-extern void PerformanceScore_Open(void);
+extern u8 *AllStar_GetMvp(void);
+extern void *PerformanceScore_Open(void);
 extern void PerformanceScore_Close(void);
 extern void *PerformanceScore_Get(void);
 extern u32 PerformanceScore_CalcPitcher(void *, void *);
 extern u32 PerformanceScore_CalcBatter(void *, void *);
-extern s32 SalaryCurve_CalcSalary(void *, u32);
 extern u16 Contract_GetSalary(void *);
 extern u8 gSalaryByPerformance[];
 u16 AllStar_GetMvpId(void) {

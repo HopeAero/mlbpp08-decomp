@@ -9,6 +9,8 @@
 #include "game/life/life_position_panel.h"
 #include "game/life/life_practice_gains.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/season/season_dates.h"
+#include "game/ui/glyph_text.h"
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -23,12 +25,11 @@ public:
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
@@ -62,7 +63,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -209,8 +209,6 @@ typedef struct { PitchEntry_4C167C e[24]; } PitchTable_4C167C;
 extern PitchTable_4C167C pitchKinds_4C167C;
 extern PitchTable_4C167C pitchSlots_4C167C;
 u8 PackedPlayer_GetPitchType(void *, u8);
-void PackedPlayer_SetPitchType(void *, u8, u8);
-void PackedPlayer_SetPitchLevel(void *, u8, u8);
 u8 *Life_GetGrowthLimits(void);
 s32 Life_GetPitcherType(void);
 static inline u8 firstOf_4C167C(PitchTable_4C167C table, s32 pitch) {
@@ -404,7 +402,6 @@ void LifePracticeList_FillDrills(TrainingList_4C1C6C *list) {
     add_4C1C6C(list, 0x23);
 }
 /* Adds the pitches to the list: first the ones he throws, then the ones open to him. */
-s32 Season_IsCampTime(void *);
 #pragma use_lmw_stmw on
 #pragma function_align 4
 void LifePracticeList_AddPitchDrills(TrainingList_4C1C6C *list) {

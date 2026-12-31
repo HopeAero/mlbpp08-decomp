@@ -16,6 +16,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -115,11 +117,7 @@ extern void *Screen_GetLayer(void *, s32);
 extern void Memory_Delete(void*);
 extern const u32 lbl_1_rodata_688[2];
 extern void HelpBox_SetText(void *, void *);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void *HelpBox_New(void *, s32, s32);
-extern void HelpBox_SetLines(void *, s32);
-extern void HelpBox_SetLineSpacing(void *, s32);
 #pragma cplusplus on
 class VObj2495C {
 public:
@@ -590,7 +588,6 @@ void StrategyMenu_Undo(void *arg0) {
 }
 
 void CursorFrame_SetSize(void *, f32, f32);
-void Math_CopyVec4_F118(void *, void *);
 void *StrategyOption_GetCursorPlace(void *);
 void StrategyMenu_DrawHelp(u8 *);
 #pragma cplusplus on
@@ -811,19 +808,19 @@ void StrategyOption_Draw(void *arg0) {
     Picture_Load(*(void **)((char *)arg0 + 0x10), 0x95A, (*(u32 **)((char *)arg0 + 0xC))[*(s32 *)((char *)arg0 + 8)]);
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -831,7 +828,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 u32 s_captions_24ABC[8] = {
     0x40031c84, 0x40031ccc, 0x40031d14, 0x40031d5c, 0x40031da4, 0x40031dec, 0x40031e34, 0x40031e7c
 };

@@ -9,7 +9,7 @@
 #include "engine/math/math.h"
 
 extern void Scene_Init(void *, void *);
-extern void Picture_Create(void *);
+extern void *Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Task_Start(void *, s32, s32);
@@ -163,8 +163,8 @@ extern "C" void Color_SetFromInts(void *, s32, s32, s32, s32);
 extern "C" void Camera_SetClearColor(void *, void *);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void Picture_SetLinearFilter(void *, s32);
-extern "C" void Quad_SetRect(void *, Vec4_80062D24 *);
-extern "C" void Quad_SetCornerColor(void *, s32, Vec4_80062D24 *);
+extern "C" void Quad_SetRect(void *, void *);
+extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" u8 lbl_8020A13C[], lbl_8020A25C[], lbl_8020A214[], lbl_8020A2A4[], lbl_8020A2EC[];
 extern "C" u8 lbl_8020A4E4[], lbl_8020A604[], lbl_8020A5BC[], lbl_8020A64C[], lbl_8020A694[];
 extern "C" void *lbl_8031A4C0[2], *lbl_8031A4C8[2], *lbl_8031A4D0[2], *lbl_8031A4D8[2], *lbl_8031A4E0[2], *lbl_8031A4E8[2];
@@ -272,7 +272,7 @@ void OpeningScreen_SetVisible(void *arg0, s32 arg1) {
 }
 
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
+extern void *Scene_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void (*)(void *, s32), s32, s32);
 void *OpeningScreen_Destroy(void *arg0, s32 arg1) {

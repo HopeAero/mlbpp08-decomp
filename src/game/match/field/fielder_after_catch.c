@@ -11,6 +11,7 @@
 #include "game/match/field/play_scene.h"
 #include "game/anim/motion.h"
 #include "game/sound/commentary_task.h"
+#include "game/match/injury_scene.h"
 extern void Fielder_SetHeadTilt(u8, u16);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
@@ -18,7 +19,6 @@ extern void Fielder_LookAhead(void);
 extern void Fielder_ChooseLook(void);
 extern f32 gFielderProbe[];
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern u16 Fielder_GetStickDir(u8);
@@ -64,7 +64,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -381,7 +380,6 @@ void (*gHardHitResultFuncs[10])(void) = {
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -389,7 +387,6 @@ void (*gHardHitResultFuncs[10])(void) = {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 
@@ -449,7 +446,6 @@ static inline void setWait(WaitTable waits) {
 
 /* The fielder has the ball in front of him: he catches it, drops it or lets it go through. */
 
-
 #pragma dont_inline off
 /* The fielder has caught the ball: how long he needs before he can throw it. */
 
@@ -471,7 +467,6 @@ static inline void setWait(WaitTable waits) {
 #pragma ppc_iro_level 0
 
 #pragma ppc_iro_level reset
-
 
 #pragma ppc_iro_level 0
 #pragma optimization_level 3
@@ -847,12 +842,8 @@ typedef struct Match_35A750 {
 #define MATCH_VIEW_35A750 ((const Match_35A750 *)gMatch)
 #define MAN_35A750 ((Fielder_35A750 *)gCurrentFielder)
 #define MATCH_35A750 ((Match_35A750 *)gMatch)
-extern s32 Fielder_IsBounceCatchAtBase(u8);
-extern s32 Fielder_IsLowBounceCatchAtBase(u8);
 extern s32 Fielder_IsBackTurnedCatch(u8);
 extern s32 Fielder_IsInFirstHopCatch(u8);
-extern s32 Fielder_IsInOverheadStretch(u8);
-extern s32 Pitcher_IsInComebackerCatch(u8);
 extern void Fielder_SetHeadDir(u8, u16);
 extern s16 Math_WrapWholeDegrees(s16);
 extern int Traits_HasPivotMan();

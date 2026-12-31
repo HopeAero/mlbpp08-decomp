@@ -346,7 +346,6 @@ void *lbl_1_data_15AF0[3] = { 0, 0, (void *)fn_1_D9220 };
 void *lbl_1_data_15AFC[3] = { 0, 0, (void *)fn_1_D931C };
 
 extern void SceneList_DestroyEnd(void);
-extern void Scene_DrawManager(void);
 void *lbl_1_data_15B08[8] = {
     0, 0, (void *)Scene_DestroyManager, (void *)UpdateTask_TryCast, (void *)Scene_DrawManager, (void *)Scene_UpdateManager,
     (void *)Scene_CloseManager, (void *)Scene_SetupManagerView

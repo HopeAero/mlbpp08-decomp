@@ -13,6 +13,8 @@
 #include "game/success/success_window.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -207,7 +209,7 @@ extern "C" void SuccessEquipMenu_DrawCursor(u8 *arg0);
 extern "C" void SuccessEquipMenu_ForgetChild(void *arg0, void *arg1);
 extern "C" void SuccessEquipMenu_Release(void);
 extern "C" void SuccessEquipMenu_Update(void *arg0);
-extern "C" void SuccessWindow_BlinkCursor(void);
+extern "C" void SuccessWindow_BlinkCursor(void *);
 extern "C" void fn_1_1EA234(void *arg0, void *arg1);
 
 #pragma cplusplus reset
@@ -347,7 +349,6 @@ extern s32 SuccessItem_CanAdd(void *, s32);
 
 #pragma dont_inline reset
 
-extern void fn_800224D4(void*, int);
 
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
@@ -1361,7 +1362,7 @@ s32 SuccessItem_GetGearBonus(void *arg0, s32 kind, s32 id, s32 idx) {
 /* Puts on a bat, glove, spikes or wristband and changes the player's look to match. */
 void SuccessItem_Equip(void *arg0, s32 id, s32 c) {
     u8 SuccessItem_GetLook(void *arg0, s32 index, s32 flag);
-    s32 Player_SetGloveColor();
+    void Player_SetGloveColor(void *, u32);
     s32 Player_SetBatType();
     typedef struct { u8 a : 1, b : 7; } B;
     if (id < 0xC) {
@@ -1539,7 +1540,6 @@ void* SuccessEquipMenu_Destroy(void* arg0, int arg1) {
 
 /* Notes that the list of gear it had opened is gone. */
 void SuccessEquipMenu_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x60)) {
@@ -2231,7 +2231,6 @@ void* SuccessEquipList_Destroy(void* arg0, int arg1) {
 }
 
 void fn_1_1EA234(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();

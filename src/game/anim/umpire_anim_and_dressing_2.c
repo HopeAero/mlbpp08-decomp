@@ -703,7 +703,7 @@ typedef struct G1485E8 { s32 mode; s32 pad; s32 team[1]; } G1485E8;
 #define GS ((G1485E8 *)*(u8 **)gUniformPainter)
 /* Gives one painted uniform, ready to be put on a player. */
 #pragma use_lmw_stmw reset
-extern int PaletteCopy_Upload();
+extern void PaletteCopy_Upload(void *);
 extern int PaletteCopy_SetColor();
 Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 end);
 #pragma legacy_struct_alignment on
@@ -949,8 +949,8 @@ void *PieceLoader_Create(void *arg0) {
 
 extern s32 ModelFiles_FindFreeFacePair(void *);
 extern void ModelFiles_LoadMenuFace(void *, s32, s16 *);
-extern s32 ModelFiles_IsMenuFaceReady(void *, s16 *);
-extern s32 ModelFiles_IsMenuUniformReady(void *, s16 *);
+extern void *ModelFiles_IsMenuFaceReady(void *, s16 *);
+extern void *ModelFiles_IsMenuUniformReady(void *, s16 *);
 
 static inline void FinishLoad1C08(u8 *data) {
     if (data[0x1C08] != 0) {
@@ -1134,7 +1134,7 @@ extern u8 *Season_GetArrangeRecord(void);
 extern void Model_SetUniform(void *, void *);
 extern u8 Player_GetRecordTeam(void *);
 extern s32 Uniform_FindHomeVariant(s32);
-extern void *Uniform_GetClubUniform(s32, s32);
+extern u8 *Uniform_GetClubUniform(s32, s32);
 extern s32 lbl_1_data_1D968[];
 /* Takes a character out of the waiting list it was in. */
 void* ModelLink_Destroy(void* arg0, s32 arg1) {
@@ -1159,12 +1159,12 @@ void* ModelLink_Destroy(void* arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 s32 Look_GetGuestTeam();
-void *Uniform_GetMinorLeagueUniform();
-u8 *Look_GetSpecialUniform();
-s32 Uniform_GetSuccessUniform();
-s32 Uniform_FindRoadVariant();
-s32 Match_IsPracticeMode();
-s32 Season_IsSpringTraining();
+u8 *Uniform_GetMinorLeagueUniform(s32, s32);
+u8 *Look_GetSpecialUniform(s32, s32);
+u8 *Uniform_GetSuccessUniform(s32, s32);
+s32 Uniform_FindRoadVariant(s32);
+s32 Match_IsPracticeMode(void);
+s32 Season_IsSpringTraining(void *);
 s32 fn_1_76CBC();
 extern s32 lbl_1_data_1D9E0[];
 /* Picks the uniform a player wears by his team, home or away. */
@@ -1342,10 +1342,10 @@ void Look_DressForUserTeam(void *arg0, void *arg1) {
 
 /* Dresses a player with a uniform of his club, without eye black. */
 void Look_DressForClub(void *arg0, void *arg1, s32 arg2) {
-    extern void *Uniform_GetMinorLeagueUniform(s32, s32);
+    extern u8 *Uniform_GetMinorLeagueUniform(s32, s32);
     extern u8 *Look_GetSpecialUniform(s32, s32);
     extern void Model_SetGlasses(void *, s32);
-    extern s32 Player_GetGlasses(void *);
+    extern u32 Player_GetGlasses(void *);
     extern s32 lbl_1_data_1DB08[];
     u32 idx = Player_GetRecordTeam(arg1);
     void *r = 0;
@@ -1382,7 +1382,7 @@ extern void *Arrange_GetSlot(s32);
 extern u8 Player_GetBatType();
 #pragma dont_inline on
 /* Tells which bat model goes with the bat a player uses. */
-u32 Look_GetBatModel(void) {
+s32 Look_GetBatModel(void *arg0) {
     return lbl_1_data_1DA08[Player_GetBatType()];
 }
 
@@ -1393,12 +1393,12 @@ u32 Look_GetFieldBatModel(void) {
 }
 
 /* Tells which glove colour of the model goes with the glove a player uses. */
-u32 Look_GetGloveModel(void) {
+s32 Look_GetGloveModel(void *arg0) {
     return lbl_1_data_1DA70[Player_GetGloveColor()];
 }
 
 /* Gets which helmet and mask a catcher wears. */
-u32 Look_GetCatcherGear(void) {
+s32 Look_GetCatcherGear(void *arg0) {
     return lbl_1_data_1DA90[fn_1_76CB4()];
 }
 
@@ -1509,17 +1509,17 @@ typedef struct { s32 pad[0x4C]; s32 t130[12]; s32 t160[16]; s32 t1a0[16]; s32 t1
 /* Gives a character the look written in a player's record: face, hair, beard, glasses, gear and number. */
 void Look_ApplyPlayer(void *self, void *id) {
     s32 Look_IsEyeBlackAllowed(void);
-    s32 Player_GetEarringSide();
-    s32 Player_GetGlasses(void *);
-    s32 Player_GetBeard();
-    s32 Player_GetHairStyle();
-    s32 Player_GetEarringColor();
-    s32 Player_GetGlassesColor();
-    s32 Player_GetBeardColor();
-    s32 Player_GetHairColor();
-    s32 Player_GetAccessory2();
-    s32 Player_GetAccessory1();
-    s32 Player_GetUniformNumber();
+    u32 Player_GetEarringSide(void *);
+    u32 Player_GetGlasses(void *);
+    u32 Player_GetBeard(void *);
+    u32 Player_GetHairStyle(void *);
+    u32 Player_GetEarringColor(void *);
+    u32 Player_GetGlassesColor(void *);
+    u32 Player_GetBeardColor(void *);
+    u32 Player_GetHairColor(void *);
+    u8 Player_GetAccessory2(void *);
+    u8 Player_GetAccessory1(u8 *);
+    u16 Player_GetUniformNumber(void *);
     T14B2E4 *T = (T14B2E4 *)lbl_1_data_1D968;
     u32 n;
     s32 m;
@@ -1605,7 +1605,6 @@ void Look_ApplyPlayer(void *self, void *id) {
 
 extern u8 Player_GetGloveColor(void *);
 extern u8 fn_1_76CB4(void *);
-extern u8 *Look_GetSpecialUniform(s32, s32);
 /* Gets the clothes of the cameraman who films the scenes on the field. */
 u8 *Look_GetCameramanUniform(void) {
     return Look_GetSpecialUniform(6, 0);

@@ -18,8 +18,6 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
-extern void TeamPlayerStatsMenu_Update(void *);
-extern void PlayerRankingsMenu_Release(void *);
 extern void *lbl_1_data_1375E8[];
 
 typedef struct Unk8003E330 {
@@ -226,7 +224,6 @@ void* LifeTeamStatsMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { TeamPlayerStatsMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-extern void TeamPlayerStatsMenu_Release(void *);
 /* Frees everything the statistics list of a team's players, in MLB Life built. */
 void LifeTeamStatsMenu_Release(void *arg0) {
     TeamPlayerStatsMenu_Release(arg0);
@@ -275,7 +272,6 @@ void LifeRankingsMenu_Release(void *arg0) {
 }
 
 extern void PlayoffDayMenu_Finish(void *, int);
-extern int LifeDay_CheckResults(void *);
 /* Builds the player rankings, in MLB Life when its files are in. */
 void LifeRankingsMenu_BuildStep(void *arg0) { PlayerRankingsMenu_Build(arg0); }
 
@@ -283,17 +279,17 @@ void LifeRankingsMenu_BuildStep(void *arg0) { PlayerRankingsMenu_Build(arg0); }
 void LifeRankingsMenu_Update(void *arg0) { PlayerRankingsMenu_Update(arg0); }
 
 extern void *lbl_1_data_1376E8[];
-extern void BracketMenu_Create(void*);
+extern void *BracketMenu_Create(void *);
 /* Starts the screen with the playoff bracket, in MLB Life. */
 Unk8003E330* LifeBracketMenu_Create(Unk8003E330* arg0) { BracketMenu_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_1376E8); return arg0; }
 
-extern void BracketMenu_Destroy(void*, int);
+extern void *BracketMenu_Destroy(void *, s32);
 /* Deletes the screen with the playoff bracket, in MLB Life. */
 void* LifeBracketMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { BracketMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-extern void PlayoffDayMenu_Create(void *);
+extern void *PlayoffDayMenu_Create(void *);
 extern void *lbl_1_data_1377E0[];
 #pragma dont_inline on
 /* Creates the screen with the playoff bracket, in MLB Life. */
@@ -426,11 +422,11 @@ void *LifePlayoffOtherDayMenu_New(void *arg0) {
 #pragma dont_inline reset
 
 extern void *lbl_1_data_137A30[];
-extern void PlayoffSkipMenu_Create(void*);
+extern void *PlayoffSkipMenu_Create(void *);
 /* Starts the screen where the rest of the postseason goes by without the player. */
 Unk8003E330* LifePlayoffSkipMenu_Create(Unk8003E330* arg0) { PlayoffSkipMenu_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_137A30); return arg0; }
 
-extern void PlayoffSkipMenu_Destroy(void*, int);
+extern void *PlayoffSkipMenu_Destroy(void *, s32);
 /* Deletes the screen where the rest of the postseason goes by without the player. */
 void* LifePlayoffSkipMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { PlayoffSkipMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -476,33 +472,33 @@ void *LifeRecordsMenu_New(void *arg0) {
  return p;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void BracketMenu_Release(void);
-extern void BracketMenu_RequestFiles(void);
-extern void BracketMenu_Build(void);
-extern void BracketMenu_Update(void);
-extern void fn_1_5DCC40(void);
-extern void PlayoffDayMenu_StartDay(void);
-extern void PlayoffDayMenu_StepWaitAccept(void);
-extern void PlayoffDayMenu_StartFades(void);
-extern void PlayoffSkipMenu_Release(void);
-extern void PlayoffSkipMenu_RequestFiles(void);
-extern void PlayoffSkipMenu_Build(void);
-extern void PlayoffSkipMenu_Refresh(void);
-extern void PlayoffSkipMenu_Update(void);
-extern void PlayoffSkipMenu_StartFades(void);
-extern void PlayoffSkipMenu_StartDay(void);
-extern void PlayoffSkipMenu_StepAdvanceDay(void);
-extern void fn_1_5DE0BC(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void BracketMenu_Release(void *);
+extern void BracketMenu_RequestFiles(void *);
+extern void BracketMenu_Build(void *);
+extern void BracketMenu_Update(void *);
+extern s32 fn_1_5DCC40(void);
+extern void PlayoffDayMenu_StartDay(void *);
+extern void PlayoffDayMenu_StepWaitAccept(void *);
+extern void PlayoffDayMenu_StartFades(void *);
+extern void PlayoffSkipMenu_Release(void *);
+extern void PlayoffSkipMenu_RequestFiles(void *);
+extern void PlayoffSkipMenu_Build(u8 *);
+extern void PlayoffSkipMenu_Refresh(void *);
+extern void PlayoffSkipMenu_Update(void *);
+extern void PlayoffSkipMenu_StartFades(void *);
+extern void PlayoffSkipMenu_StartDay(void *);
+extern void PlayoffSkipMenu_StepAdvanceDay(void *);
+extern s32 fn_1_5DE0BC(void);
 void *lbl_1_data_1374F0[62] = {
     0, 0, (void *)LifeTeamStatsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifeTeamStatsMenu_Release, (void *)SeasonScreen_Init,

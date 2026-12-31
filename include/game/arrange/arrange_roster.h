@@ -10,6 +10,7 @@ extern "C" {
 
 void *fn_1_2CF18(void *, s32);
 u16 Arrange_UnpackTeams(u8 *);
+u16 Arrange_PackTeams(void *);
 
 #ifdef __cplusplus
 }

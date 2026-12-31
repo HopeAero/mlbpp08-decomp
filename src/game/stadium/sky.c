@@ -51,8 +51,8 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
-void PieceMesh_Destroy(void *, s32);
-void Task_Destroy(void *, s32);
+void *PieceMesh_Destroy(void *, s32);
+void *Task_Destroy(void *, s32);
 #pragma cplusplus on
 struct V700D2C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14();
@@ -111,8 +111,8 @@ extern u8 *gMatch;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
-extern void ModelNode_Init(void *);
+extern void *PieceMesh_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -443,10 +443,10 @@ struct Band_70E574 {
     Colour_70E574 colours[3];       /* 0x7C */
 };
 extern "C" {
-void PieceMesh_SetPieceCount(void *, s32);
+s32 PieceMesh_SetPieceCount(void *, s32);
 void *PieceMesh_GetPiece(void *, s32);
 void MeshVertex_Init(void *);
-void MeshPiece_AddVertex(void *, f32 *);
+s32 MeshPiece_AddVertex(void *, void *);
 void ModelNode_SetShader(void *, void *);
 Widget_70E574 *NullTextures_Get(void);
 void ModelNode_SetTextureSet(void *, void *);
@@ -889,7 +889,7 @@ void Sky_SetAtBatView(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Task_QueryType(void);
+extern s32 Task_QueryType(s32, void *, s32 *);
 u8 gSkyGradientColours[312] = {
     47, 47, 70, 94, 142, 199, 208, 255, 235, 54, 66, 66, 90, 90, 90, 161, 161, 141, 194, 196, 200, 201, 204, 204,
     211, 211, 208, 47, 47, 70, 94, 142, 199, 208, 255, 235, 50, 54, 77, 105, 142, 188, 212, 238, 209, 54, 62, 84,

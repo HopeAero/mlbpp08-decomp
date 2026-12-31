@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *EditVoiceMenu_New(void *);
+void *fn_1_506554(void *, void *, void *, s32);
 
 #ifdef __cplusplus
 }

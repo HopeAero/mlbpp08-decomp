@@ -8,12 +8,12 @@
 #include "game/life/life_position_panel.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/panel.h"
+#include "game/ui/batter_grade_row.h"
 
 extern void Pane_SetRoot(void *, s32);
 extern void Panel_SetPalette(void *, s32);
 
 extern void *Pane_Create(void *);
-extern void Math_ClearVec4(void *);
 typedef struct UnkDate_47E300 {
     u32 year : 8;
     u32 month : 4;
@@ -21,7 +21,7 @@ typedef struct UnkDate_47E300 {
     u32 rest : 15;
 } UnkDate_47E300;
 extern void *lbl_1_data_13B1A8[];
-extern void Pane_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -194,14 +194,14 @@ static s32 s34_47D[5] = { 0x40000948, 0x40000990, 0x400009D8, 0x40000A20, 0x4000
 static s32 s48_47D[5] = { 0x40000AB0, 0x40000AF8, 0x40000B40, 0x40000B88, 0x40000BD0 };
 extern s32 lbl_1_data_13B184[1] ;
 
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
+extern "C" s32 Pane_TryCast(s32, void *, s32 *);
+extern "C" void Pane_GetLocalRect(f32 *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" void Pane_ClearChanged(void *);
+extern "C" void Pane_StartClip(void *);
+extern "C" void Pane_EndClip(void *);
 s32 lbl_1_data_13B184[1] = { 0x40000070 };
 static s32 s60_47D[2] = { 0x40000060, 0x40000064 };
 static s32 s68_47D[4] = { 0x40000074, 0x40000078, 0x4000007C, 0x40000080 };

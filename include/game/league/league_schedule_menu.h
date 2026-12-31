@@ -25,6 +25,8 @@ void LeagueScheduleMenu_Refresh(u8 *);
 void LeagueScheduleMenu_StartLeave(void *);
 void LeagueScheduleMenu_SetCursor(u8 *, s32, s32);
 s32 LeagueScheduleMenu_GetFocus(u8 *);
+s32 LeagueScheduleMenu_SelectOption(void *, s32);
+void *LeagueScheduleRowList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

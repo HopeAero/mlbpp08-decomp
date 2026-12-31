@@ -9,6 +9,8 @@
 #include "game/edit/looks_editor.h"
 #include "game/menu/name_keyboard.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/blinker.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -42,8 +44,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -78,7 +78,7 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -126,11 +126,11 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 #pragma dont_inline reset
 
-extern void Slide_Destroy(void *, s32);
+extern void *Slide_Destroy(void *, s32);
 
 #pragma cplusplus on
 
-extern void Slide_Create(void *);
+extern void *Slide_Create(void *);
 
 #pragma cplusplus reset
 
@@ -376,7 +376,6 @@ void *CardTeamMenu_New(void *arg0) {
     Task_Start(p, arg0, -1);
     return p;
 }
-extern void Blinker_Create(void *);
 extern u32 lbl_1_data_142024[];
 void * CardTeamMenu_Create(void * self_) {
     u8 * self = (u8 *)self_;
@@ -433,8 +432,7 @@ void * CardTeamMenu_Create(void * self_) {
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 class D4EED48 { public: virtual ~D4EED48(); };
-extern "C" void Blinker_Destroy(void *, s32);
-extern "C" void Fader_Destroy(void *, s32);
+extern "C" void *Fader_Destroy(void *, s32);
 /* Destructor: frees every part, then the members and the base class. */
 extern "C" void *CardTeamMenu_Destroy(void *self, s32 flag) {
     D4EED48 *none1;

@@ -12,6 +12,8 @@
 #include "game/stadium/lamp_glare.h"
 #include "game/stadium/stadium.h"
 #include "game/ui/text_picture.h"
+#include "game/match/camera_planes.h"
+#include "game/match/field/play_scene.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -50,10 +52,6 @@ extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-extern void PlayScene_HideBall(void *);
-extern void PlayScene_HideBallShadow(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void Memory_DeleteArray(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -61,7 +59,7 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
         *slot = 0;
     }
 }
-extern void *Memory_NewArray(s32);
+extern void *Memory_NewArray(u32);
 
 #pragma function_align 4
 
@@ -69,8 +67,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -111,7 +107,7 @@ extern void Stadium_RequestFiles(void *);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -147,12 +143,10 @@ static inline s32 fn_1_6FCECC_init(u8 *p) {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
 #pragma cplusplus on
-extern "C" s32 Camera_TestPlane(void *, void *);
 
 #pragma cplusplus reset
 
@@ -162,7 +156,6 @@ extern "C" s32 Camera_TestPlane(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -485,7 +478,7 @@ struct S70D138 {
 #pragma inline_depth(8)
 /* Prepares Safeco Field (Seattle) once its files are loaded and finds the pieces of its roof. */
 extern "C" void SafecoField_Build(void *arg0) {
-    extern void *Memory_NewArray(s32);
+    extern void *Memory_NewArray(u32);
     extern void Node_SetColor(void *, const FieldVec &);
     extern void Plane_MakeFromPoints(void *, void *, void *, const FieldVec &);
     s32 i;
@@ -684,7 +677,6 @@ struct C_70D7AC {
     u8 pad5D1[0x277];
     s32 x840;
 };
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 extern "C" void SafecoField_OpenRoof(u8 *, s32);
 /* Gives Safeco Field (Seattle) its light and its sky, and closes the roof when it rains. */
 extern "C" void SafecoField_SetTimeOfDay(C_70D7AC *self, s32 a, s32 b, u8 *d) {
@@ -927,8 +919,6 @@ s32 SeasonStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-extern void Stadium_LoadLightSets(void *);
-extern void Stadium_LoadTurfDetail(void *);
 #pragma cplusplus on
 class VObj54 {
 public:
@@ -1053,8 +1043,6 @@ void *fn_1_70E378(void *arg0, s32 arg1) {
     return (void *)AttPark_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
 }
 
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 const u8 lbl_1_rodata_45D54[4] = { 0, 3, 0, 0 };
 const f32 lbl_1_rodata_45D58[6] = { 0.0f, 14.0f, 5.0f, 1.0f, 2.424457e-38f, 0.0f };
 void *lbl_1_data_166D00[44] = {

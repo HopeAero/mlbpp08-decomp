@@ -17,7 +17,7 @@
 extern void *lbl_1_data_13AEF8[];
 extern void *TimedTalkPanel_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void PictureHolder_Destroy(void);
+extern void *PictureHolder_Destroy(void *, s32);
 void *LifeUsedItemsPanel_Create(void *, int, int);
 extern void TalkPanel_Create(void*);
 extern void TalkPanel_Build(void *);
@@ -29,11 +29,11 @@ extern void Panel_SetPalette(void *, s32);
 extern void *lbl_1_data_13AFB8[];
 extern void LifeDayPlanHolder_Init(void *, int);
 extern void LifeCommandBarHolder_Init(void *, int);
-extern void LifeCommandBarHolder_Destroy(void *, int);
-extern void LifeDayPlanHolder_Destroy(void *, int);
+extern void *LifeCommandBarHolder_Destroy(void *, s32);
+extern void *LifeDayPlanHolder_Destroy(void *, s32);
 void *LifeTourPanel_Create(void *, int, int);
-extern void TalkPanel_Destroy(void *, int);
-extern void LifeItemList_Clear(void *);
+extern void *TalkPanel_Destroy(void *, s32);
+extern s32 LifeItemList_Clear(void *);
 
 extern void InsertPanel_LoadFiles(void *, void *);
 s32 *LifeItemList_FindEntry(void *, u32);
@@ -68,7 +68,7 @@ static inline u16 fn_1_479AA0_GetId(s32 obj) {
 
 extern void __destroy_arr(void *, void *, int, int);
 extern void Life_ThrowWornItems(void *);
-extern void TimedTalkPanel_Destroy(void *, int);
+extern void *TimedTalkPanel_Destroy(void *, s32);
 void *LifeUsedItemsPanel_Create(void *arg0, int arg1, int arg2);
 #pragma dont_inline on
 
@@ -126,22 +126,22 @@ public:
 struct List47BCD8 { u32 data[0x48]; };
 extern "C" {
 void TimedTalkPanel_Build(void);
-void LifeItemList_Create(List47BCD8 *);
-void LifeItemList_Destroy(List47BCD8 *, s32);
+void *LifeItemList_Create(void *);
+void *LifeItemList_Destroy(void *, s32);
 s32 *LifeItemList_GetSlot(void *, u32);
 void LifeItemList_Add(void *);
 void LifeItemList_Empty(void *);
 void LifeItemEntry_Create(u16 *);
 void *Life_IsAtHome(void);
 void LifePractice_ListItems(List47BCD8 *, void *);
-void LifeRest_ListItems(List47BCD8 *, void *);
+void LifeRest_ListItems(void *, void *);
 s32 LifeItem_GetPicture(s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 Sprite47BCD8 *PictureHolder_Access(void *);
 void PictureHolder_Set(void *, void *);
 f32 Math_GetRectWidth(const Rect47BCD8 *);
 void Math_GetRectHeight(f32 *);
-s32 SeasonLayout_GetPicturePosition(...);
+void SeasonLayout_GetPicturePosition(void *, void *, s32);
 }
 struct Screen47BCD8 {
     u8 pad0[0x1A0];
@@ -215,7 +215,7 @@ s32 *LifeItemList_GetSlot(void *arg0, u32 arg1) {
 __declspec(section ".rodata") static s32 lbl_1_rodata_2C0B0[4] = { 3984, 4269, 0, 0 };
 void LifeUsedItemsPanel_RequestFiles(void* arg0) {
     struct Unk12 { s32 a; s32 b; s32 c; };
-    void InsertPanel_LoadFiles();
+    void InsertPanel_LoadFiles(void *, void *);
     struct Unk12 s = *(struct Unk12 *)lbl_1_rodata_2C0B0;
     InsertPanel_LoadFiles(arg0, &s);
 }
@@ -277,7 +277,7 @@ void *LifeColorPanel_Create(void *arg0, int arg1, int arg2) {
 }
 #pragma dont_inline reset
 
-extern void PanelHolder_Destroy(void *, int);
+extern void *PanelHolder_Destroy(void *, s32);
 void *LifeColorPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         PanelHolder_Destroy((u8 *)arg0 + 0x19C, -1);
@@ -319,7 +319,7 @@ extern "C" void LifeColorPanel_Build(void *arg0) {
 #pragma cplusplus reset
 
 void LifeColorPanel_RequestFiles(void *arg0) {
-    extern void InsertPanel_LoadFiles();
+    extern void InsertPanel_LoadFiles(void *, void *);
     s32 sp8 = 0;
     InsertPanel_LoadFiles(arg0, &sp8);
 }
@@ -358,15 +358,15 @@ void *LifeTourPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_UpdateOpen(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
-extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_UpdateOpen(void *);
+extern void TalkPanel_StepLeave(u8 *);
+extern void TalkPanel_StartEnter(u8 *);
+extern void TalkPanel_StartLeave(u8 *);
+extern void TalkPanel_TurnPage(void *);
+extern s32 TalkPanel_HasMorePages(u8 *);
 extern void TalkPanel_NeedsAccept(void);
-extern void TimedTalkPanel_UpdateOpen(void);
+extern void TimedTalkPanel_UpdateOpen(void *);
 void *lbl_1_data_13AEF8[24] = {
     0, 0, (void *)LifeUsedItemsPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)LifeUsedItemsPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

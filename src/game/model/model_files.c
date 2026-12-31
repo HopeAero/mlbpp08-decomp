@@ -1,6 +1,37 @@
 /* Functions from 0x001795E8 to 0x00181CE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-#include "game/model/model_files.h"
+#include "engine/model/shape.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 CharacterView_GetObjectsFile(void);
+u8 *Look_GetSpecialCharacter(u32);
+u8 *Look_GetSpecialUniform(s32, s32);
+void *ModelFiles_Create(void *);
+void *ModelFiles_Destroy(void *, s32);
+void *ModelFiles_Get(void);
+u8 ModelFiles_HasBasics(void *);
+u8 ModelFiles_HasMemory(void *);
+void ModelFiles_IsBasicsReady(void *);
+void *ModelFiles_IsCrewFaceReady(void *, s32);
+void *ModelFiles_IsPlayerFaceReady(void *, s32, s32);
+void *ModelFiles_IsPlayerUniformReady(void *, s32, s32);
+void ModelFiles_ReleaseAll(u8 *);
+void ModelFiles_ReleaseMemory(u8 *);
+void ModelFiles_RequestBasics(u8 *);
+void PictureSlot_Create(void **);
+void PieceSlot_SetPicture(void *, void *, s32);
+s32 Uniform_FindHomeVariant(s32);
+s32 Uniform_FindRoadVariant(s32);
+void *Uniform_GetChestLetterPlace(s32);
+void *Uniform_GetChestNumberPlace(s32);
+u8 *Uniform_GetClubUniform(s32, s32);
+u8 *Uniform_GetMinorLeagueUniform(s32, s32);
+u8 *Uniform_GetSuccessUniform(s32, s32);
+#ifdef __cplusplus
+}
+#endif
 
 static const s32 sFileList0[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBF8, 0xBFF, 0xBFD, 0xBFE, 0xC19, 0xF7B, 0 };
 static const s32 sFileList1[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBFF, 0xBFD, 0xBFE, 0 };
@@ -15,7 +46,7 @@ static const s32 sFileList8[] = { 0x6A1, 0x685, 0x686, 0x681, 0 };
 extern void Memory_Delete();
 extern void File_InitRequest(void *);
 extern void File_DestroyRequest();
-extern void FilePool_Create(void *);
+extern void *FilePool_Create(void *);
 extern void FilePool_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -87,7 +118,6 @@ s32 ModelFiles_ReserveBasics(u8 *arg0) {
     extern u8 gMem2Heap[32];
     extern s32 Engine_GetFiles();
     extern s32 FileLoader_GetFileSize(s32, s32);
-    extern void *Heap_AllocFromTail(void *, s32, s32);
     s32 *p = (s32 *)sFileList8;
     s32 v;
     *(s32 *)(arg0 + 0x474) = 0;
@@ -137,7 +167,7 @@ void ModelFiles_ReleaseAll(u8 *arg0) {
 }
 
 /* Asks for the files with the player models a part of the game needs. */
-void Model_LoadFiles(u8 *arg0, u32 arg1) {
+void Model_LoadFiles(u8 *arg0, s32 arg1) {
     extern s32 File_HasRequest(void *);
     extern void File_RequestList(void *, void *);
     extern void Memory_Free(void *);
@@ -192,7 +222,7 @@ void ModelFiles_IsListReady(u8 *arg0, s32 arg1) {
     File_IsRequestReady(arg0 + arg1 * 4 + 0x10);
 }
 
-extern void FilePool_CreateMemory(void *, s32, s32);
+extern s32 FilePool_CreateMemory(void *, s32, s32);
 extern void *Memory_NewArray(u32);
 #pragma function_align 4
 /* Takes the memory for the faces and uniforms: 26 of each in a match, the ones needed in a menu. */
@@ -279,7 +309,7 @@ extern void *FilePool_IsReady();
 extern void FilePool_Load(void *, s32, s32);
 extern s32 *Look_GetFaceEntry(void *);
 /* Whether the face of a place of a menu is loaded. */
-void *ModelFiles_IsMenuFaceReady(void *arg0) {
+void *ModelFiles_IsMenuFaceReady(void *arg0, s16 *arg1) {
     return FilePool_IsReady((u8 *)arg0 + 0x38);
 }
 
@@ -292,7 +322,7 @@ void ModelFiles_LoadMenuUniform(void *arg0, s32 *arg1, s32 arg2) {
 }
 
 /* Whether the uniform of a place of a menu is loaded. */
-void *ModelFiles_IsMenuUniformReady(void *arg0) {
+void *ModelFiles_IsMenuUniformReady(void *arg0, s16 *arg1) {
     return FilePool_IsReady((u8 *)arg0 + 0x24C);
 }
 

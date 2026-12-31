@@ -34,6 +34,9 @@
 #include "game/roster/player_pack.h"
 #include "game/stadium/ballpark.h"
 #include "game/stadium/particle_emitter.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/field/defense_formation.h"
+#include "game/menu/keyboard.h"
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -158,10 +161,9 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 void MatchState_SetBallparkTime(void);
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
-extern void Scene_RequestChange(void *, u32);
 extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_StopSpeech(void *);
 extern s32 MatchIntro_IsLoaded();
@@ -170,12 +172,11 @@ extern void CommentaryTask_StartConditions(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 s32 Replay_HasHighlights(void *arg0);
-extern void Replay_StopRecording(void *);
 extern void Fade_CoverWith(int, int, int, int);
 extern void MatchState_NextStep(void *);
 extern void MatchState_SetStep(s32 *, s32);
 extern u8 Match_ShouldHandOver(void);
-extern s32 Match_CheckInningEnd();
+extern s32 Match_CheckInningEnd(void);
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
@@ -540,7 +541,6 @@ void MatchState_Release(void *arg0) {
 /* Closes the replay recorder of the match. */
 void MatchState_ReleaseReplay(void) {
     extern void *gReplay;
-    extern void fn_800224D4(void *, s32);
     if (gReplay != 0) {
         fn_800224D4(gReplay, 1);
     }
@@ -550,7 +550,7 @@ void MatchState_ReleaseReplay(void) {
 s32 MatchState_Init(u8 *arg0) {
     extern u8 *gMatch;
     void SoundOptions_StartMatch(void);
-    void UniformPainter_Load(u8 *, int);
+    s32 UniformPainter_Load(void *, s32);
     void MatchLooks_Create(u8 *);
     gMatch[0x1A0B0] = 0;
     *(s32 *)(gMatch + 0x30) = 0;
@@ -586,8 +586,6 @@ void MatchState_ResetForStart(void *arg0) {
     extern s8 *gGameState;
     extern void Match_ApplyRules(void);
     extern void Match_SetPhase(s32);
-    extern void Defense_ResetFormation(void);
-    extern void Umpire_PlaceBeforePitch(void);
     extern void RemoteSpeaker_Open(void);
     gMatch[0x3D4] = 0;
     Match_ApplyRules();
@@ -695,7 +693,6 @@ void MatchState_CreateBallpark(void *arg0)
     }
 }
 
-void Ballpark_Request(void *, s32, s32);
 extern s8 *gGameState;
 /* Removes the ballpark. */
 void MatchState_ReleaseBallpark(void *arg0)
@@ -725,22 +722,21 @@ s32 MatchState_IsBallparkLoaded(void)
 
 /* Gives the ballpark the time of day and the state of the match. */
 void MatchState_SetBallparkTime(void) {
-    extern void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
     s8 *p;
     Match_RefreshPlace();
     p = gGameState;
     Ballpark_SetTimeOfDay(Stadium_Get(), (*(u32 *)(p + 0x14C) >> 19) & 3, *(u8 *)(p + 0x12), gMatch);
 }
 
-extern void ModelFiles_CreateMemory();
-extern void MotionFiles_CreateMemory();
+extern s32 ModelFiles_CreateMemory(void *, s32, s32);
+extern s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
 extern s32 ModelFiles_HasMemory();
 extern void ModelFiles_ReleaseMemory();
 extern s32 MotionFiles_HasMemory();
 extern void MotionFiles_ReleaseMemory();
-extern void CommentaryTask_New();
+extern void *CommentaryTask_New(void *);
 extern u32 CommentaryTask_NeedsReset();
-extern void CommentaryTask_Reset();
+extern void CommentaryTask_Reset(void *);
 /* Reserves the memory for the models and motions of the players. */
 void MatchState_CreateModelMemory(void *arg0) {
     ModelFiles_CreateMemory(ModelFiles_Get(), 1, 0);
@@ -799,7 +795,6 @@ void MatchState_ReleaseCommentary(void *arg0)
 /* Loads a table with data of each club, used in Season and Life matches. */
 void MatchState_CreateClubData(void *arg0)
 {
-    s32 ClubData_Get();
     void *ClubData_New(void *);
     if (ClubData_Get() == 0) {
         ClubData_Get();
@@ -810,7 +805,6 @@ void MatchState_CreateClubData(void *arg0)
 /* Removes the table with data of each club. */
 void MatchState_ReleaseClubData(void) {
     M2C_UNK ClubData_Release();
-    s32 ClubData_Get();
     if (ClubData_Get() != 0) {
         ClubData_Release();
     }
@@ -888,9 +882,8 @@ int MatchState_IsInjuryOver(arg0)
 /* Clears the at-bat and chooses from where it is seen: behind the batter or the pitcher. */
 void MatchState_ResetView(void) {
     s32 AtBat_PickView();
-    s32 Match_IsExhibitionMode(...);
+    s32 Match_IsExhibitionMode(void);
     extern u8 *gAtBat;
-    s32 Ballpark_UpdateScoreboard();
     gMatch[0x21] = 1;
     ((void (*)(void))Match_Start)();
     if (Stadium_Get()) {
@@ -1363,7 +1356,7 @@ void MatchState_RunPreparation(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void MatchCrew_RefillBench(void *);
 extern "C" void *MatchState_CreateReplay(void *arg0);
-extern "C" s32 Match_IsExhibitionMode(...);
+extern "C" s32 Match_IsExhibitionMode(void);
 struct O2F21D8 { virtual void v08(); virtual s32 v0C(void *); };
 /* Looks for pending things before the at-bat: hand over to quick play, injuries; also starts the replay recorder
    and the record watcher. */
@@ -1652,7 +1645,6 @@ void MatchState_UpdateAtBat(u8 *self) {
 #undef ST
 
 extern u16 RecordWatch_CheckPlay(void *);
-extern void Replay_DecideToShow(void *);
 /* Tells whether no replay is being recorded or shown. */
 s32 Replay_IsIdle(s32 arg0) {
     return *(s32 *)(arg0 + 0x138) == 0;
@@ -1894,7 +1886,6 @@ void MatchState_PrepareNextAtBat(u8 *arg0) {
 
 /* Three outs: waits a moment and covers the picture. */
 void MatchState_WaitInningEnd(u8 *arg0) {
-    void Replay_DecideToShow(void *);
     if (--*(s32 *)(arg0 + 0x44) < 0) {
         if (Replay_Get() != 0) {
             Replay_StopRecording(Replay_Get());
@@ -1996,8 +1987,6 @@ void MatchState_StartSideChange(u8 *arg0) {
     MatchState_NextStep(arg0 + 0x3A70);
 }
 
-extern void Ballpark_StartSideChange(void *);
-extern void SideChangeScene_Open(void *, s32);
 /* Opens the scene between two half innings. */
 void MatchState_OpenSideChangeScene(u8 *arg0) {
     gMatch[0x3C8] = 5;
@@ -2546,9 +2535,9 @@ void MatchState_OpenPauseMenu(u8 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 Input_IsDeletePressed(...);
-extern "C" s32 Input_IsMinusPressed(...);
-extern "C" s32 Input_GetControllerType(...);
+extern "C" void Input_IsDeletePressed(void *);
+extern "C" void Input_IsMinusPressed(void *);
+extern "C" u32 Input_GetControllerType(s32);
 class V2F4750 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual s32 v14(s32); virtual s32 v18(s32); };
 /* Lets a switch hitter change the side he bats from before the pitch. */
 extern "C" void MatchState_UpdatePause(u8 *self) {
@@ -2662,7 +2651,7 @@ void PauseMenu_Close(void *arg0) {
 
 /* Closes the views of the match to leave the field. */
 void MatchState_ClosePauseViews(u8 *arg0) {
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     s32 v = *(s32 *)(arg0 + 0x44);
     if (v >= 0) {
         AtBat_CloseScene();
@@ -2736,9 +2725,9 @@ extern "C" void MatchState_LeavePauseToScreen(u8 *arg0) {
 
 #pragma dont_inline reset
 
-extern void Fade_StartCover(void);
+extern s32 Fade_StartCover(void);
 extern void Fade_SetFrames();
-extern void Fade_SetSeconds(f32);
+extern s32 Fade_SetSeconds(f32);
 extern const f32 lbl_1_rodata_25EE8[];
 s32 fn_1_2F4DDC(u8 *arg0) {
     return *(s32 *)(arg0 + 0x474);
@@ -2751,10 +2740,10 @@ void MatchState_WaitPauseScreen(u8 *arg0) {
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsSuccessMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern void Fade_StartCover(void);
+    extern s32 Fade_StartCover(void);
     extern void Fade_SetFrames();
-    extern void Fade_SetSeconds(f32);
-    extern void Fade_SetOpacity(f32);
+    extern s32 Fade_SetSeconds(f32);
+    extern s32 Fade_SetOpacity(f32);
     extern const f32 lbl_1_rodata_25EE8[];
     extern void MatchState_NextStep(void *);
     extern s32 Scene_IsMatchBack();
@@ -2900,7 +2889,7 @@ void MatchState_WaitPauseExtraFiles(u8 *arg0)
 void MatchState_ReturnFromPause(u8 *arg0) {
     extern u8 *gMatch;
     extern u8 *Match_GetChangeState(void);
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     extern void MatchState_SetStep(s32 *, s32);
     u8 *q = Match_GetChangeState();
     s32 found = 0;
@@ -3029,7 +3018,7 @@ void* MatchState_GetPlayerChangeScene(void) { return lbl_1_bss_EB00[0]; }
 /* Closes that scene and goes back to the match with the changes done. */
 void MatchState_ClosePlayerChangeScene(u8 *arg0) {
     extern void PlayerChangeScene_Close(void *);
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     extern void MatchState_SetStep(s32 *, s32);
     PlayerChangeScene_Close(arg0);
     lbl_1_bss_1E138[0] = 0;
@@ -3134,8 +3123,6 @@ void MatchState_WaitReplay(char *arg0) {
 }
 /* After the replay goes back to the pause, to the change of sides or to the match. */
 void MatchState_EndReplay(u8 *self) {
-    s32 Ballpark_UpdateScoreboard();
-    void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
     extern u8 *gAtBat;
     s32 Replay_GetReason(char *arg0);
     if (*(s32 *)(self + 0x44) <= 0) {
@@ -3270,7 +3257,7 @@ void MatchState_FadeOutInningEnd(u8 *arg0) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
+extern s32 Fade_IsRunning(void);
 /* Closes the half inning so that quick play starts with the next one. */
 void MatchState_EndInningForHandOver(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
@@ -3817,7 +3804,6 @@ void MatchState_RunWalkedInRun(u8 *arg0) {
 /* Closes the recording and covers the picture. */
 void MatchState_FadeOutWalkedInRun(u8 *arg0)
 {
-    void Replay_DecideToShow(void *);
     if (Replay_Get() != 0) {
         Replay_StopRecording(Replay_Get());
         Replay_DecideToShow(Replay_Get());
@@ -3947,7 +3933,7 @@ extern void* gRecordScene[];
 void* MatchState_GetRecordScene(void) { return gRecordScene[0]; }
 
 extern u8 Match_ShouldHandOver(void);
-extern s32 Match_CheckInningEnd();
+extern s32 Match_CheckInningEnd(void);
 extern void MatchState_SetLevelStep(s32 *, s32, s32);
 /* After the record goes on with the match: next batter, change of sides or end. */
 void MatchState_EndRecordScene(u8 *arg0) {

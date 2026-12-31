@@ -11,6 +11,17 @@
 #include "game/roster/player_card.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/team_mark.h"
+#include "game/match/hud/cheer_panel.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_pack.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/day_simulator.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -25,7 +36,6 @@ static inline void cp573174(void *dst, void *src) {
 extern void *PlayerTable_GetById(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 class Unk56AF50 {
 public:
@@ -353,7 +363,6 @@ struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, void *, s32, s32);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
@@ -376,7 +385,6 @@ s32 Rect_GetWidth(void *);
 void Math_SetPoint(void *, f32, f32);
 void SeasonLayout_GetPictureSpan(void *, void *, s32, s32);
 
-void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, void *, s32);
 s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
 s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
@@ -408,7 +416,6 @@ void SeasonLayout_GetIntegerBoundsByPair(void *arg0, void *arg1, s32 *arg2) {
     SeasonLayout_GetIntegerBounds(arg0, arg1, arg2[0], arg2[1]);
 }
 
-extern void Math_SetIntRect(void *, s32, s32, s32, s32);
 /* Builds whole-pixel bounds between two layout markers. */
 void SeasonLayout_GetIntegerBounds(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 a[4] __attribute__((aligned(16)));
@@ -557,13 +564,6 @@ void SeasonLayout_GetColumnFirstCellPosition(f32 *arg0, void *arg1, s32 *arg2, s
 #pragma dont_inline on
 /* Tells whose logo or name to show for a team of the season: a club, its minor league team or an Arrange team. */
 s32 Season_GetShownTeam(s32 self, s32 bits, s32 mode) {
-    s32 ModeMatch_UsesSeasonStats();
-    s32 Season_GetClubId();
-    s32 fn_1_CCBD8();
-    s32 fn_1_9CFF0();
-    s32 fn_1_9CE74();
-    s32 Arrange_IsTeamUnedited();
-    s32 Season_GetArrangeRecord();
     s32 x;
     s32 flag;
     if (Season_IsArrangePlace()) {
@@ -641,7 +641,7 @@ void *SeasonLayout_CreateNumberAtMarker(void *arg0, s32 arg1, s32 arg2, s32 arg3
     return p;
 }
 #pragma dont_inline reset
-void *Picture_ResolveData(s32, s32);
+void *Picture_ResolveData(s32, u32);
 /* Measures a source picture’s width and height in pixels. */
 void SeasonLayout_GetPicturePixelSize(void *arg0, s32 arg1, s32 arg2) {
     s16 *r = *(s16 **)((u8 *)Picture_ResolveData(arg1, arg2) + 0x18);
@@ -661,35 +661,35 @@ void SeasonTeamVoiceMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_149C48[64];
-void VoiceTeamMenu_Create(void *, s32);
-void VoiceTeamMenu_Destroy(void *, s32);
+void *VoiceTeamMenu_Create(void *, s32);
+void *VoiceTeamMenu_Destroy(void *, s32);
 extern void *SeasonTeamVoiceMenu_Destroy(void *arg0, s32 arg1);
-extern void Screen_ForgetChild(void);
-extern void Screen_RunState(void);
-extern void VoiceTeamMenu_Release(void);
-extern void VoiceTeamMenu_Init(void);
-extern void VoiceTeamMenu_LoadFiles(void);
-extern void Screen_WaitFiles(void);
-extern void VoiceTeamMenu_Build(void);
-extern void VoiceTeamMenu_Update(void);
-extern void Screen_UpdateLeave(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void VoiceTeamMenu_UpdateHidden(void);
-extern void Screen_Suspend(void);
-extern void Screen_Resume(void);
-extern void VoiceTeamMenu_Refresh(void);
-extern void VoiceTeamMenu_ReturnFromVoiceMenu(void);
-extern void VoiceTeamMenu_StartLeave(void);
-extern void VoiceTeamMenu_SelectOption(void);
-extern void Screen_GoToNextScene(void);
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_RunState(void *);
+extern void VoiceTeamMenu_Release(u8 *);
+extern void VoiceTeamMenu_Init(void *);
+extern void VoiceTeamMenu_LoadFiles(void *);
+extern void Screen_WaitFiles(void *);
+extern void VoiceTeamMenu_Build(void *);
+extern void VoiceTeamMenu_Update(void *);
+extern void Screen_UpdateLeave(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void VoiceTeamMenu_UpdateHidden(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_Resume(void *);
+extern void VoiceTeamMenu_Refresh(void *);
+extern void VoiceTeamMenu_ReturnFromVoiceMenu(void *);
+extern void VoiceTeamMenu_StartLeave(u8 *);
+extern s32 VoiceTeamMenu_SelectOption(void *);
+extern void Screen_GoToNextScene(void *);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
 extern void SeasonTeamVoiceMenu_LoadRosterCopies();
-extern void VoiceTeamMenu_BuildButton(void);
-extern void VoiceTeamMenu_Confirm(void);
+extern void VoiceTeamMenu_BuildButton(u8 *);
+extern void VoiceTeamMenu_Confirm(u8 *);
 extern void SeasonTeamVoiceMenu_ApplyVoiceEdits(void *arg0);
-extern void VoiceTeamMenu_DiscardVoices(void);
+extern void VoiceTeamMenu_DiscardVoices(void *);
 extern void SeasonTeamVoiceMenu_ShowRosterPlayerCard(u8 *arg0, void *arg1, s32 arg2);
 void *lbl_1_data_149C48[64] = {
     0, 0, (void *)SeasonTeamVoiceMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
@@ -771,7 +771,6 @@ extern void PlayerCard_SetPackedPlayerWithContract(void *, void *, void *, void 
 extern void PlayerCard_SetInjury(void *, u8);
 extern u8 PackedPlayer_GetMainPosition(void *);
 extern void PlayerCard_SetSide(void *, s32);
-extern s32 Player_GetConditionData();
 void *VoiceChoiceList_GetAt(void *, s32);
 /* Retrieves the voice choices stored for one player. */
 void **SeasonTeamVoiceMenu_GetPlayerVoiceChoices(void *arg0, s32 arg1) {
@@ -779,9 +778,7 @@ void **SeasonTeamVoiceMenu_GetPlayerVoiceChoices(void *arg0, s32 arg1) {
 }
 
 extern u16 Roster_GetPlayerIdAt(void *, s32, s32);
-extern void RosterSort_SortIdsByLevel(void *, s32, void *);
 extern void *Roster_GetSlot(void *, s32);
-extern void Player_UnpackWithRosterEntry(void *, void *, void *);
 extern void VoiceTeamMenu_AddPlayer(void *, void *);
 #pragma use_lmw_stmw on
 typedef struct { u8 b[0xE4]; } Item56FF88;

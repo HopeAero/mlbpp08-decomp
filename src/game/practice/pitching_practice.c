@@ -17,6 +17,8 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/pitch_flight.h"
+#include "game/match/match_plate_appearance.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -556,7 +558,6 @@ extern void AtBat_NextState(void);
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
-extern void AtBatScene_HideBall(void *);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -649,7 +650,6 @@ void PitchingPractice_UpdateReady(void) {
     extern f32 Fade_GetOpacity(void);
     extern void Pitch_UpdateSelection(void);
     extern void Bases_MoveRunner(s32, s32);
-    extern void Bases_RemoveRunner(s32);
     extern void AtBat_LeaveForState(u8);
     extern void Hud_ShowPitchList(f32 a, f32 b);
     extern void Hud_ShowPitchName(f32 a, f32 b);
@@ -744,7 +744,6 @@ void PitchingPractice_UpdateFlight(void) {
 /* After the throw: counts the hit on the target, then ends the practice after ten balls. */
 void PitchingPractice_UpdateAfterThrow(void) {
     s32 AtBatScene_ShowPitchSpeed();
-    s32 Pitch_HideMarks();
     s32 AtBat_NotifyPitcherOfResult();
     extern void PitchingPractice_ScoreThrow(void);
     extern void Hud_ShowPitchName(f32 a, f32 b);

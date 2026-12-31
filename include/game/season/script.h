@@ -20,6 +20,22 @@ void *DayTasks_Create(void *);
 void fn_1_5E6E0C(void);
 void fn_1_5E6E10(void);
 void fn_1_5E6E14(void);
+void fn_1_5E6810(void *, s32);
+void Script_GetBankText(void *, s32);
+void Script_Update(void *);
+s32 Script_ReadCommand(void *);
+s32 Script_GetArg(void *, s32);
+void Script_StartTimer(void *, f32);
+void Script_Jump(void *, s32);
+void Script_Advance(void *, s32);
+void Season_RunNightEvents(void *);
+void Season_RunDayEvents(void *);
+s32 DayTasks_IsBusy(void *);
+void fn_1_5E6984(void *);
+void fn_1_5E69E0(void *);
+void Script_SetWaiting(void *, s32);
+void Script_SetCalling(void *, s32);
+void Script_SetLeaving(void *, s32);
 
 #ifdef __cplusplus
 }

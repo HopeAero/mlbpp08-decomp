@@ -25,6 +25,14 @@ void DeclineBase_Create(void *);
 void *DeclineBase_Destroy(void *, s32);
 void Decline_LowerWithoutStats(s32, s32);
 s32 Decline_RollHalfLoss(void *, void *);
+void WeeklyAwardRow_ShowWeek(void *, s32);
+void *WeeklyAwardRow_GetSize(void *);
+void WeeklyAwardRow_SetWinnerPos(void *, void *, s32, s32);
+s32 WeeklyAwardRow_SetTitlePosXY(void *, f32, f32);
+void PlaceRecord_SetTable(u8 *);
+void LeagueData_SetData(u8 *);
+void Record_SetTable(u8 *);
+void Postseason_SetData(u8 *);
 
 #ifdef __cplusplus
 }

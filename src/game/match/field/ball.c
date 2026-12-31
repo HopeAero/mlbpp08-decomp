@@ -13,6 +13,9 @@
 #include "game/stadium/ballpark.h"
 #include "game/stadium/collision_geometry.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/replay/replay.h"
+#include "game/roster/player_card.h"
+#include "game/stadium/stadium_mesh.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -320,14 +323,11 @@ extern u8 *gAtBat;
 f64 atan2(f64, f64);
 f64 sqrt(f64);
 s16 Math_WrapWholeDegrees(s16);
-s32 Traits_HasGoldGlover(void *);
 }
 extern "C" {
 extern f32 gLowHitPushX;
 extern f32 gLowHitPushZ;
-void Math_GetDirVector(u32, f32 *, f32 *);
 s8 Traits_HasPowerHitter(void *);
-void CommentaryTask_UpdateBall(void *);  void CommentaryTask_SetBigMoment(void *);  
   void CommentaryTask_CallOverthrow(void *, s32);
 void Play_RaiseDust(f32, f32);
 void Play_RecordError(u8);
@@ -342,23 +342,17 @@ void Ball_JudgeFairOrFoul(void);
 void Ball_CallFoul(void);
 void Ball_NoteUntouchedFly(void);
 void Ball_PredictNextFrames(void);
-void Ballpark_UpdateScoreboard(void *, s32);
 void StadiumMesh_MoveBall(void *, Probe *, s32);
-void StadiumMesh_MoveBallAhead(void *, Probe *);
-f32 Vec_GetLength(const Vec *);
+f32 Vec_GetLength(void *);
 Vec *Vec_NormalizeSelf(Vec *);
 void PlayScene_StartSplash(void *, f32, f32, f32);
 extern void *gReplay;
-void Replay_NoteSplash(void *);
 void *memcpy(void *, const void *, u32);
 void *memset(void *, s32, u32);
-f32 StadiumMesh_GetWallDistance(void *, Vec *);
 void Ball_PredictWallHit(s32);
 void Ball_CalcHitCurve(void);
 Vec fn_1_702320(void *);
 Vec fn_1_702328(void *);
-s32 Plane_CrossLine(Vec *, const Vec *, const Vec *, const Vec *);
-f32 StadiumMesh_FindWallTop(void *, Probe *, u32);
 Vec Vec_Scale(const Vec &, f32);
 void Vec_Cross(Vec *, const Vec *, const Vec *);
 extern Vec lbl_802B59B0;
@@ -379,7 +373,6 @@ s32 Ball_CalcBaseCoverWait(void);
 f32 Ball_GetThrowSpeedLoss(void);
 void Ball_LeaveHand(void);
 s32 Traits_GetThrowing(void *);
-s32 Traits_HasLaserBeam(void *);
 void Fielder_ShowTroubleMark(u8);
 extern f32 gBasePositions[][2];
 extern f32 gLegSpeeds[];

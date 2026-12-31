@@ -6,8 +6,20 @@
 #include "unk8003E330.h"
 #include "pair.h"
 #include "game/roster/pitch_chart.h"
-#include "game/season/season_mode_tools.h"
 #include "game/season/ui/season_own_part_panel.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *OfficeStadiumPicture_Create(void *);
+void OfficeStadiumPicture_Draw(void *, void *);
+void OfficeStadiumPicture_GetCurrentTierFile(void);
+u32 OfficeStadiumPicture_GetStadiumFile(u32);
+void *OfficeStadiumPicture_GetTierFile(s32);
+void OfficeStadiumPicture_ShowCurrent(void *);
+#ifdef __cplusplus
+}
+#endif
 s32 Season_GetUserTeam(void);
 extern void *Window_New(void);
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
@@ -289,9 +301,9 @@ void OfficeStadiumPicture_Draw(void *arg0, void *arg1) {
     }
     Window_FlushBatch(*(void **)(self + 0xDC));
 }
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const u32 gOfficeStadiumFiles[37] = {
     2330, 2331, 2339, 2332, 2348, 2344, 2349, 2350, 2335, 2333, 2351, 2334, 2347, 2342, 2352, 2340, 2353, 2341,
     2336, 2337, 2343, 2354, 2338, 2355, 2356, 2357, 2358, 2359, 2346, 2360, 2361, 2362, 3504, 3505, 4342, 4343, 4341

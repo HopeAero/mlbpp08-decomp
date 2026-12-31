@@ -20,9 +20,10 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 
 void Screen_SetState(void *, s32);
-extern void fn_1_14348(void *);
+extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
@@ -36,7 +37,6 @@ typedef struct {
 
 extern void *lbl_1_data_137B80[];
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
@@ -540,7 +540,7 @@ typedef struct {
     Widget44304C *arrow[2];
 } Screen44304C;
 extern "C" void *TabPanel_New(void *, s32, s32);
-extern "C" void TabPanel_SetTabPictures(void *, s32, void *, s32);
+extern "C" void TabPanel_SetTabPictures(void *, s32, s32 *, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void fn_1_A433C(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -630,20 +630,20 @@ extern "C" void LifeRecordsMenu_Build(void *self)
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

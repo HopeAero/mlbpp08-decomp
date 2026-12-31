@@ -7,6 +7,7 @@
 #include "unk8003E330.h"
 #include "game/menu/album_card.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/2d/picture_group.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -40,7 +41,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_141F80[];
-extern void TextBase_Create(void *);
+extern void *TextBase_Create(void *);
 extern void Picture_SetLinearFilter(void *, s32);
 #pragma cplusplus on
 struct V4EE3F0 {
@@ -52,8 +53,6 @@ struct V4EE3F0 {
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -409,7 +408,7 @@ extern "C" void *CardText_New(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void TextBase_Destroy(void *, int);
+extern void *TextBase_Destroy(void *, s32);
 s32 CardText_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TextBase_Destroy((void *)arg0, 0);
@@ -635,11 +634,11 @@ void CardText_PlaceLetters(TextSprite_4EE554 *self, u16 *text, s32 count) {
 
 #pragma inline_depth (smart)
 
-extern void Text_Draw(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Picture_TryCast(void);
+extern void Text_Draw(u8 *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
+extern s32 Picture_TryCast(s32, void *, s32 *);
 extern void Picture_GetLocalRect(void);
 const s32 letterGaps_4EE88C[288] = {
     11, 11, -1, 12, 12, 10, 12, 12, 7, 11, 9, -1, -1, -1, 9, 7, 10, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 8, -1, 8,

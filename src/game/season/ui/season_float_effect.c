@@ -10,13 +10,8 @@
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
-struct Sub57191C { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); };
-struct Obj57191C {
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    char pad[0xE0]; Sub57191C *mE4; s32 mE8; Sub57191C *mEC; s32 mF0;
-};
-extern "C" void SeasonAnimatedPicture_StartAnimation(Obj57191C *);
-extern "C" void SeasonAnimatedPicture_Finish(u8 *);
+extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
+extern "C" void SeasonAnimatedPicture_Finish(void *);
 #pragma cplusplus reset
 extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 typedef struct { s32 a, b, c; } Words3_5739;
@@ -147,7 +142,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -411,7 +405,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec573404;
 
 #pragma opt_propagation reset
 
-
 extern void *SeasonFloatEffect_Create(void *);
 
 void *SeasonFloatEffect_Create(void *arg0) {
@@ -582,14 +575,14 @@ extern s32 lbl_1_data_14A8F0[2];
 void SeasonFloatEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14A8E8, lbl_1_data_14A8F0[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
-extern void SeasonAnimatedPicture_Draw(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern void SeasonAnimatedPicture_Draw(void *);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 void *lbl_1_data_14A954[23] = {
     0, 0, (void *)SeasonFloatEffect_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonAnimatedPicture_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

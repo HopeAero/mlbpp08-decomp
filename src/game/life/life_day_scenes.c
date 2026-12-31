@@ -16,6 +16,7 @@
 #include "game/season/season_data_base.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/travel_map.h"
+#include "game/season/player_generator.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -64,19 +65,17 @@ struct Obj47F8B4 {
 extern void *Life_PopNextScene();
 extern void LifeSceneQueue_Add(void *, s32);
 extern void Screen_Build(void);
-extern void Life_PlanToday(void *);
+extern s32 Life_PlanToday(void *);
 extern s32 LifePlan_IsSplit(void *);
 extern void *lbl_1_data_13B408[];
 extern void *lbl_1_data_13B330[];
 extern void fn_1_47F540(void *);
 extern s32 LifeRivalMaker_New(void *);
 extern void Life_CreateRival(void);
-extern void SeasonDataBase_RunSetup(void *, s32);
 extern void LifeMove_CallUpNow(void);
 extern s32 RosterCheck_New(void *);
 extern void RosterCheck_Start(void);
 extern void *LifeCareerStart_Create(void *);
-extern void PlainScreen_Create(void*);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -149,7 +148,6 @@ struct Obj47F544 {
     s32 unk292C;
 };
 #pragma cplusplus reset
-extern void Season_SetYearIndex(s32);
 extern s32 RosterCheck_IsRunning(s32);
 s32 LifeCareerStart_Update(struct Obj47F544 *arg0) {
     Season_SetYearIndex(-1);
@@ -244,31 +242,29 @@ s32 LifeDayStart_Update(struct Obj47F8B4 *arg0) {
 }
 
 extern void Screen_AreFilesReady(void);
-extern void Screen_EndLeave(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_HideSheetLayer(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_OpenSheet(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_ShowSheetLayer(void);
-extern void Screen_StartLeave(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_230268(void);
-extern void fn_1_2304A0(void);
-extern void fn_1_230DD0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern s32 Screen_GoBack(void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_HideSheetLayer(u8 *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_OpenSheet(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_ShowSheetLayer(u8 *);
+extern void Screen_StartSlideIn(u8 *);
+extern void Screen_StartSlideOut(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateHide(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void fn_1_230268(void *);
+extern void fn_1_2304A0(void *);
+extern void fn_1_230DD0(void *);
 void *lbl_1_data_13B330[54] = {
     0, 0, (void *)LifeCareerStart_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_78780, (void *)fn_1_7877C, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

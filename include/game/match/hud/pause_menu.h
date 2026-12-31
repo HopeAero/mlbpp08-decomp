@@ -17,6 +17,7 @@ void fn_1_C7D24(void *, s32);
 void fn_1_C7D2C(void *, s32);
 void fn_1_C7D34(void *, s32);
 void fn_1_C7D3C(void *, s32);
+void Window_StartOpening(void *);
 
 #ifdef __cplusplus
 }

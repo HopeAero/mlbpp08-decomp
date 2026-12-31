@@ -10,6 +10,8 @@ extern "C" {
 
 void *LifeGrowthChart_New(void *);
 s16 LifeDayExp_GetSpecial(u8 *, s32);
+void LifeGrowthChart_StartBasics(void *);
+void LifeGrowthChart_StartList(void *);
 
 #ifdef __cplusplus
 }

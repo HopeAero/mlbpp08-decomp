@@ -65,7 +65,7 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-extern "C" int Match_IsSuccessMode();
+extern "C" s32 Match_IsSuccessMode(void);
 class VCallObjA3C48 {
 public:
     virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
@@ -1252,9 +1252,9 @@ extern const u16 lbl_1_rodata_14CF2;
 typedef struct { s32 kind; u16 *text; } A8AB8_Part;
 typedef struct { A8AB8_Part part[6]; } A8AB8_Sentence;
 extern A8AB8_Sentence lbl_1_data_BB18[];
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 extern u8 lbl_1_data_B6B8[];
 extern u8 lbl_1_data_B6D4[];
 extern u8 lbl_1_data_B6F4[];

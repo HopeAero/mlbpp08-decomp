@@ -49,6 +49,18 @@ u8 fn_1_2B8F24(s32);
 u16 fn_1_2B8F9C(s32);
 u8 fn_1_2B9024(s32);
 s32 fn_1_2B90E0(s32);
+void *PackedPlayer_GetSavedName(void *);
+void *PackedPlayer_GetLastName(void *);
+void *PackedPlayer_GetFirstName(void *);
+u8 PackedPlayer_GetRecordTeam(void *);
+u32 PackedPlayer_GetBatType(void *);
+u32 PackedPlayer_GetGloveColor(void *);
+u32 PackedPlayer_GetAccessory1(void *);
+u32 PackedPlayer_GetAccessory2(void *);
+s8 PackedPlayer_GetInjuryTrait(void *);
+void Player_GetRoleSettings(void *, void *);
+void Player_UnpackWithRosterEntry(void *, void *, void *);
+u8 Player_GetPositionFit(void *, u32);
 
 #ifdef __cplusplus
 }

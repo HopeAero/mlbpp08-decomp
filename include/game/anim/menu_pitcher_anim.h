@@ -16,6 +16,10 @@ s32 MenuPitcherAnim_IsDemoOver(void *);
 s32 MenuPitcherAnim_IsThrowingOver(u8 *);
 s32 MenuPitcherAnim_IsReleaseFrame(u8 *);
 u8 MenuPitcherAnim_IsLoaded(u8 *);
+void *MenuPitcherAnim_Create(void *);
+void MenuPitcherAnim_Update(void *);
+void MenuPitcherAnim_StartThrowing(void *);
+s32 MenuPitcherAnim_IsFormReady(void *);
 
 #ifdef __cplusplus
 }

@@ -28,6 +28,7 @@
 #include "game/mii/mii.h"
 #include "game/model/model.h"
 #include "game/ui/number_text.h"
+#include "game/match/menu/fielding_sub_menu.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -59,7 +60,7 @@ extern u8 *Match_GetChangeState(void);
 extern u8 fn_1_7DAA8(void *);
 extern void MatchSub_BuildBenchList(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ModelSet_Create(void *);
+extern void *ModelSet_Create(void *);
 extern void DirectionalLight_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_64468[8];
@@ -256,7 +257,7 @@ typedef struct Unk24DEB0 {
 extern void *DefenseSubMenu_Create(void*);
 extern void *lbl_1_data_64488[86];
 
-extern void Pane_SetPos(void *);
+extern void Pane_SetPos(void *, void *);
 
 #pragma auto_inline off
 
@@ -798,11 +799,11 @@ extern void *BullpenStage_Create(void *);
 extern void *ModelFiles_Get(void);
 extern void *MotionFiles_Get(void);
 extern s32 ModelFiles_HasBasics(void *);
-extern void ModelFiles_ReserveBasics(void *);
+extern s32 ModelFiles_ReserveBasics(void *);
 extern s32 ModelFiles_HasMemory(void *);
-extern void ModelFiles_CreateMemory(void *, s32, s32);
+extern s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern s32 MotionFiles_HasMemory(void *);
-extern void MotionFiles_CreateMemory(void *, s32, s32, s32);
+extern s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
 extern void Model_LoadFiles(void *, s32);
 extern void ModelFiles_ReleaseMemory(void *);
 extern void ModelFiles_ReleaseList(void *, s32);
@@ -935,9 +936,9 @@ static inline void Unk243460Obj_vf08(void *p, int arg) {
 s32 ListCursor_GetIndex(void *);
 void ListCursor_SetIndex(void *, s32);
 
-void *ListCursor_MoveLeft(void *);
+s32 ListCursor_MoveLeft(void *);
 
-void *ListCursor_MoveRight(void *);
+s32 ListCursor_MoveRight(void *);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -1361,7 +1362,7 @@ extern "C" void BullpenStage_Cleanup(S24A65C *arg0) {
 }
 
 extern "C" u8 Match_GetBattingSide(void);
-extern "C" void MenuBatterModel_Destroy(void *, int);
+extern "C" void *MenuBatterModel_Destroy(void *, s32);
 /* Destroys a 3D animated bullpen pitcher model with its ball and pitch animation. */
 extern "C" void *BullpenPitcherModel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -1403,19 +1404,19 @@ struct Stage24A824 {
     s32 state;
 };
 extern "C" {
-void ModelSet_Init(void *, void *, s32);
-void Camera_SetLookAt(void *, V4_24A824 *, V4_24A824 *, V4_24A824 *);
+s32 ModelSet_Init(void *, void *, void *);
+void Camera_SetLookAt(void *, void *, void *, void *);
 void Camera_SetChanged(void *, s32);
 void Camera_SetFov(void *, f32);
 void Camera_SetClearsDepth(void *, s32);
 void Camera_SetCenteredScissor(void *, s32);
-void Node_SetColor(void *, V4_24A824 *);
+void Node_SetColor(void *, void *);
 void Vec_NormalizeSelf(V4_24A824 *);
 void *ModelSet_GetModelLayer(void *);
 void *ModelSet_GetShadowLayer(void *);
 u8 *LineupMenu_CreateFielder(void *, void *, void *, void *, s32);
-void Model_SetPosition(void *, V4_24A824 *);
-void Model_SetRotation(void *, V4_24A824 *);
+void Model_SetPosition(void *, void *);
+void Model_SetRotation(void *, void *);
 }
 static inline V4_24A824 *Set24A824(V4_24A824 *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;
@@ -1527,7 +1528,7 @@ void BullpenStage_SetPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern void AmbientLight_Destroy(void *, s32);
-extern void ModelSet_Destroy(void *, s32);
+extern void *ModelSet_Destroy(void *, s32);
 /* Destroys the 3D bullpen stage task and its embedded graphics resources. */
 void *BullpenStage_Destroy(void *arg0, s32 arg1) {
     if (arg0) {
@@ -1716,7 +1717,7 @@ s32 MatchSub_IsFielding(void) {
 }
 
 /* Checks whether the fielding team's active pitcher row is eligible to stay in the game. */
-BOOL MatchSub_CheckPitcherEligible(void) {
+s32 MatchSub_CheckPitcherEligible(void) {
     void *p = Match_GetFieldingTeam();
     u8 *q = Match_GetChangeState();
     int r = Match_GetRowMark(p, q[0xA3]);
@@ -1727,7 +1728,7 @@ BOOL MatchSub_CheckPitcherEligible(void) {
 }
 
 /* Checks whether all starting fielders on the fielding team are eligible to stay in the game. */
-BOOL MatchSub_CheckFieldersEligible(void) {
+s32 MatchSub_CheckFieldersEligible(void) {
     void *p = Match_GetFieldingTeam();
     u8 n = Lineup_CountStarters();
     u16 i;
@@ -1905,7 +1906,7 @@ u8 MatchSub_GetBenchRow(u8 arg0) {
 }
 
 /* Returns the team roster row index of a reliever in the secondary pitching group. */
-u8 MatchSub_GetRelieverGroupBRow(u32 arg0) {
+s32 MatchSub_GetRelieverGroupBRow(u8 arg0) {
     u8 *p;
     if (arg0 >= Match_GetChangeState()[0xAE]) {
         return 0;
@@ -1915,7 +1916,7 @@ u8 MatchSub_GetRelieverGroupBRow(u32 arg0) {
 }
 
 /* Returns the team roster row index of a reliever in the primary pitching group. */
-u8 MatchSub_GetRelieverGroupARow(u32 arg0) {
+s32 MatchSub_GetRelieverGroupARow(u8 arg0) {
     u8 *p;
     if (arg0 >= Match_GetChangeState()[0xAF]) {
         return 0;
@@ -1943,7 +1944,7 @@ static inline u8 findSavedPitcher(void *team) {
 }
 
 /* Checks whether a pitching change has already been made in the current pause session. */
-BOOL MatchSub_HasPitchingChange(void) {
+s32 MatchSub_HasPitchingChange(void) {
     return M2C_FIELD(gGameState, u32 *, 0x290) != 0;
 }
 
@@ -2008,7 +2009,7 @@ void MatchSub_ApplyBattingPitcher(void) {
 typedef struct { u8 f; u8 v; u8 r[4]; } E24BDCC;
 typedef struct { u8 pad0[7]; E24BDCC e[(0x801 - 7) / 6]; u8 pad7FB[0x801 - 7 - (0x801 - 7) / 6 * 6]; u8 a801; u8 a802; } O24BDCC;
 /* Substitutes a bench player as pinch hitter for the current batter. */
-void MatchSub_ApplyPinchHitter(s32 arg0) {
+void MatchSub_ApplyPinchHitter(u8 arg0) {
     O24BDCC *o = *(O24BDCC **)(gMatch + 0x19EF0);
     u8 *q = Match_GetChangeState();
     u8 idx = fn_1_7DAA8(o);
@@ -2033,7 +2034,7 @@ void MatchSub_ApplyPinchHitter(s32 arg0) {
 typedef struct { u8 f; u8 v; u8 r[4]; } E24BEC0;
 typedef struct { u8 pad0[7]; E24BEC0 e[(0x801 - 7) / 6]; u8 pad7FB[0x801 - 7 - (0x801 - 7) / 6 * 6]; u8 a801; u8 a802; } O24BEC0;
 /* Reverts a pending pinch-hitter substitution made during the current pause session. */
-void MatchSub_UndoPinchHitter(void) {
+void MatchSub_UndoPinchHitter(void *arg0) {
     u8 *p = Match_GetChangeState();
     if (p[0xB1] & 1) {
         O24BEC0 *o = *(O24BEC0 **)(gMatch + 0x19EF0);
@@ -2119,7 +2120,7 @@ static inline s32 Main24C00C(void) {
     return Outer24C00Cb(t);
 }
 /* Checks whether the current batter is allowed to be replaced by a pinch hitter. */
-s32 MatchSub_CanPinchHit(void) {
+s32 MatchSub_CanPinchHit(void *arg0) {
     if (!(gGameState[0x299] & 1)) {
         if (Main24C00C()) return 1;
     }
@@ -2133,7 +2134,7 @@ s32 MatchSub_CanPinchHit(void) {
 u8 MatchSub_HasPinchHitter(void) {
     return gGameState[0x299] & 1;
 }
-extern u8 *Match_GetOptions(s32);
+extern s8 *Match_GetOptions(s32);
 extern u8 *lbl_1_bss_12060;
 extern u8 *Match_GetRowPlayerRecord(void *, u8);
 /* Checks whether a given player can be removed without leaving the team with zero pitchers. */
@@ -2224,7 +2225,7 @@ typedef struct { u8 pad[7]; E24C590 e[1]; } T24C590;
 typedef struct { u8 f; u8 p[0x17]; } G24C590;
 #define SW24C590(a, b) { u8 tmp = (a); (a) = (b); (b) = tmp; }
 /* Substitutes a bench player as pinch runner for the runner on a given base. */
-void MatchSub_ApplyPinchRunner(s32 a, s32 i) {
+void MatchSub_ApplyPinchRunner(s32 a, u8 i) {
     T24C590 *t = *(T24C590 **)(gMatch + 0x20000 - 0x6110);
     u8 *h = Match_GetChangeState();
     u8 v = MatchSub_GetRunnerRow(a);
@@ -2340,7 +2341,7 @@ typedef struct { u8 pad0[7]; E24C6E4 e[(0x801 - 7) / 6]; u8 pad7FB[0x801 - 7 - (
 static inline u8 *Rec24C6E4(void) { return Match_GetChangeState(); }
 static inline O24C6E4 *Obj24C6E4(void) { return *(O24C6E4 **)(gMatch + 0x19EF0); }
 /* Reverts all pending pinch-runner substitutions made during the current pause session. */
-void MatchSub_UndoPinchRunners(void) {
+void MatchSub_UndoPinchRunners(void *arg0) {
     O24C6E4 *o = Obj24C6E4();
     u8 *p = Rec24C6E4();
     s32 i;
@@ -2389,7 +2390,7 @@ s32 MatchSub_CanPinchRun(s32 n) {
 extern u8 MatchSub_GetRunnerRow();
 extern s32 MatchSub_CanBenchPlayerEnter(u8);
 /* Checks whether the runner on a given base can leave the lineup without exhausting pitchers. */
-void MatchSub_CanRunnerBeReplaced(void) {
+void MatchSub_CanRunnerBeReplaced(s32 arg0) {
     MatchSub_CanBenchPlayerEnter(MatchSub_GetRunnerRow());
 }
 
@@ -2401,7 +2402,7 @@ typedef struct { u8 f7, f8, f9, p[3]; } E24CBE8;
 typedef struct { u8 pad[7]; E24CBE8 e[1]; } T24CBE8;
 #define SW24CBE8(a, b) { u8 tmp = (a); (a) = (b); (b) = tmp; }
 /* Substitutes a reliever onto the fielding team and moves the pitcher role if double-switching. */
-void MatchSub_ApplyPitchingChange(u32 a, s32 i) {
+void MatchSub_ApplyPitchingChange(u8 a, u8 i) {
     T24CBE8 *t = *(T24CBE8 **)(gMatch + 0x20000 - 0x610c);
     s32 k;
     for (k = 0; k < 2; k++) {
@@ -2424,7 +2425,7 @@ void MatchSub_ApplyPitchingChange(u32 a, s32 i) {
 
 extern u8 *Match_GetTeamGroups(u8 *);
 /* Restores the fielding team lineup and flags from backup when undoing a pitching change. */
-void MatchSub_UndoPitchingChange(void) {
+void MatchSub_UndoPitchingChange(void *arg0) {
     u8 *p;
     u8 *q;
     u8 i;
@@ -2804,15 +2805,15 @@ void DefenseSubMenu_Refresh(void *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 Input_IsDeletePressed(...);
-extern "C" s32 Input_IsDownPressed(...);
-extern "C" s32 Input_IsUpPressed(...);
-extern "C" s32 Input_IsRightPressed(...);
-extern "C" s32 Input_IsLeftPressed(...);
-extern "C" s32 Input_IsCancelPressed(...);
+extern "C" void Input_IsDeletePressed(void *);
+extern "C" void Input_IsDownPressed(void *);
+extern "C" void Input_IsUpPressed(void *);
+extern "C" void Input_IsRightPressed(void *);
+extern "C" void Input_IsLeftPressed(void *);
+extern "C" void Input_IsCancelPressed(void *);
 extern "C" s32 DefenseSubMenu_HasChanges(void);
-extern "C" s32 Input_IsAcceptPressed(...);
-extern "C" s32 Input_GetSidePort(...);
+extern "C" void Input_IsAcceptPressed(void *);
+extern "C" s32 Input_GetSidePort(s32);
 #pragma opt_common_subs off
 class C24DA14 { public: virtual void vf8(); virtual void vfC(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual s32 vfB8(s32); virtual s32 vfBC(); virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4(); virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124(); virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134(); virtual void vf138(); virtual void vf13C(); virtual void vf140(); virtual void vf144(); virtual void vf148(); };
 /* Handles controller input while the cursor is on the top tabs of a defensive substitution screen. */
@@ -3004,7 +3005,6 @@ void fn_1_24DF9C(void) {
 
 void fn_1_24DFA0(void) {}
 
-Unk24E004 *FieldingSubMenu_Create(Unk24E004 *);
 /* Creates the in-match defensive fielder substitution screen. */
 void *FieldingSubMenu_New(void *arg0) {
     void *p = Memory_New(0x3960);
@@ -3018,21 +3018,21 @@ void *FieldingSubMenu_New(void *arg0) {
 
 extern void FielderMenu_CanSwapPlayers(void);
 extern void FielderMenu_CanSwapPositions(void);
-extern void FielderMenu_ClampBenchRow(void);
-extern void FielderMenu_EndScroll(void);
-extern void FielderMenu_UpdateList(void);
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
+extern void FielderMenu_ClampBenchRow(void *);
+extern void FielderMenu_EndScroll(void *);
+extern void FielderMenu_UpdateList(void *);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
 extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
@@ -3041,8 +3041,8 @@ void *lbl_1_data_64468[8] = {
     0, 0, (void *)BullpenStage_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)BullpenStage_Update,
     (void *)BullpenStage_Cleanup, 0
 };
-extern void Screen_ForgetChild(void);
-extern void Screen_RunState(void);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_RunState(void *);
 void *lbl_1_data_64488[86] = {
     0, 0, (void *)DefenseSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)DefenseSubMenu_Release, (void *)DefenseSubMenu_Init, (void *)Screen_AreFilesReady,

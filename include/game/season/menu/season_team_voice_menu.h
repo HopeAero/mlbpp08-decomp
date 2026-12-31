@@ -13,6 +13,15 @@ s32 SeasonLayout_MeasureFirstPictureHeight(void *);
 s32 Season_GetShownTeam(s32, s32, s32);
 void SeasonLayout_GetPicturePixelSize(void *, s32, s32);
 void SeasonTeamVoiceMenu_New(void *);
+void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
+void SeasonLayout_GetPictureSpan(void *, void *, s32, s32);
+void SeasonLayout_GetIntegerBoundsByPair(void *, void *, void *);
+void SeasonLayout_GetIntegerBounds(void *, void *, s32, s32);
+void SeasonLayout_GetPictureBoundsByPair(void *, void *, void *);
+s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
+s32 SeasonLayout_GetMarkerHeightByPair(void *, void *);
+s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
+void SeasonLayout_GetGridCellPosition(void *, void *, void *, s32, s32);
 
 #ifdef __cplusplus
 }

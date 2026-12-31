@@ -7,15 +7,15 @@
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
-extern void Math_ClearVec4(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_13B26C[];
 void *LifeChildrenBox_Create(u8 *arg0);
 extern void LifeChildrenBox_BuildPanels(void *);
 extern void LifeChildrenBox_BuildChoices(void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class VObj47E7F4 {
@@ -105,7 +105,6 @@ extern "C" void *LifeChildrenBox_Destroy(u8 *arg0, s32 arg1) {
     }
     return arg0;
 }
-extern "C" s32 Math_CopyVec4_F118(...);
 typedef f32 V47E5F8[4] __attribute__((aligned(16)));
 s32 sBase47E5F8 = 0xFAE;
 s32 lbl_1_data_13B1EC[5] = { 0x0, 0x1F, 0x647, 0x0, 0x0 };
@@ -196,9 +195,9 @@ extern "C" void LifeChildrenBox_BuildPanels(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13B26C[15] = {
     0, 0, (void *)LifeChildrenBox_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -26,6 +26,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -55,7 +57,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 extern int ScrollListBase_GetIndex();
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
@@ -82,11 +83,10 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 #pragma cplusplus reset
 
 extern u32 Player_GetConditionData(u32);
-extern s32 Condition_IsMoveLocked(void);
 extern s32 TradeOffer_HasPlayer(void *);
 extern s32 SeasonTradeState_HasPlayer(void *, void *);
 extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
 #pragma cplusplus on
@@ -208,10 +208,9 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
-extern "C" void PlayerNameCard_PlacePartsAt(void *, u8 *, void *);
+extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 
 #pragma cplusplus reset
 
@@ -261,7 +260,6 @@ extern void ScrollList_SetCount(void *, s32, s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -319,7 +317,6 @@ void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void SeasonLayout_GetGridCellPosition(void *, s32, s32 *, s32, s32);
-void Math_CopyVec4_F118(void *, void *);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
@@ -431,7 +428,6 @@ void *Screen_GetLayer(void *, int);
 
 
 void SeasonScreen_Build(void *);
-void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
@@ -545,7 +541,6 @@ extern void *Screen_GetLayer(void *, int);
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -614,9 +609,9 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void fn_1_14340(void *);
+extern void fn_1_14340(void);
 
-extern void fn_1_14330(void *);
+extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -679,7 +674,7 @@ extern void *memset(void *, int, u32);
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 #pragma dont_inline on
@@ -802,7 +797,7 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 
 #pragma cplusplus on
 
@@ -1128,11 +1123,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1419,13 +1414,13 @@ struct S670D90 { u8 pad0[0x2BA8]; u16 m2BA8[0x2C]; void *m2C00; void *m2C04; voi
 #pragma legacy_struct_alignment on
 #pragma cplusplus on
 extern "C" void PlayerNameCard_SetMarkVisible(void *, u8);
-extern "C" void PlayerNameCard_ShowPlayer(void *, int);
+extern "C" void PlayerNameCard_ShowPlayer(void *, void *);
 extern "C" void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void *ScrollListBase_GetRootNode(void *);
+extern "C" void ScrollListBase_GetRootNode(void *);
 extern "C" void *ScrollList_New(void *, void *, s32);
-extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 typedef struct { f32 x, y, z, w; } V670D90 __attribute__((aligned(16)));
 struct B670D90 { u8 a, b, c; };
 struct O670D90 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -1517,18 +1512,18 @@ void TradeTeamMenu_New(void *arg0) {
     }
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);

@@ -128,7 +128,7 @@ extern "C" {
 
 #pragma cplusplus on
 
-extern "C" s32 Pane_Draw(...);
+extern "C" void Pane_Draw(void *);
 
 #pragma cplusplus reset
 
@@ -615,8 +615,8 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_6488[3] = { 255, 255, 255 };
 s32 lbl_1_data_6494[3] = { 150, 150, 150 };
 void *lbl_1_data_64A0[16] = {

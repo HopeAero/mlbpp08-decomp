@@ -25,6 +25,7 @@ void LeagueNumberInput_SetLimits(void *, s32, s32);
 void *LeagueOptionsMenu_NewForSetup(void *);
 void LeagueOptionsMenu_SetMode(void *, s32);
 void *LeagueOptionsMenu_New(void *);
+void *LeagueScheduleMatchCard_New(void *);
 
 #ifdef __cplusplus
 }

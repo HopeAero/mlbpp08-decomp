@@ -27,6 +27,12 @@
 #include "game/model/piece_textures.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/credits_build.h"
+#include "engine/2d/picture_anim.h"
+#include "game/anim/anim.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/model/model_set.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/credits_items.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -96,14 +102,12 @@ public:
 };
 #pragma cplusplus reset
 extern void Math_ScaleVec4(void *, f32, void *);
-extern void Math_AddVec4(void *, void *, void *);
 extern void *lbl_1_data_729A0[];
 extern void Vec_Scale(void *, f32, void *);
 extern void Vec_Add(void *, void *, void *);
 extern void *Scene_GetManager(void);
 extern s32 fn_1_DA32C(void *);
 extern void *ModelFiles_Get(void);
-extern void Sound_LoadGroup(void *, s32);
 #pragma cplusplus on
 struct VObj2BC4F8 {
     virtual void v0();
@@ -129,7 +133,6 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void ModelSet_Destroy(void *, s32);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -149,7 +152,6 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-void Anim_UpdateBlend(void *, int);
 int CreditsDaylight_GetHour(void *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
@@ -304,14 +306,13 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 
 void Scene_SetFiles(void *, void *, s32);
 
-void Screen_UpdateLeave(void);
+void Screen_UpdateLeave(void *);
 
 #pragma cplusplus on
 
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 
 #pragma cplusplus reset
@@ -349,9 +350,7 @@ typedef struct Bits2A8078 {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Math_ClearVec4(void *);
 
-extern void Math_CopyVec4_F118();
 
 #pragma dont_inline on
 
@@ -528,7 +527,6 @@ struct Self2BB170 {
 extern "C" void *lbl_1_data_72A60[];
 extern void *lbl_1_data_72898[];
 extern void *lbl_1_data_728A4[];
-extern "C" void ModelSet_Create(void *);
 extern "C" void DirectionalLight_Destroy(void *);
 const s32 lbl_1_rodata_23EC8[6] = { 0x9D5, 0xC1D, 0xBFF, 12, 0xBFD, 0 };
 extern "C" void *CreditsScreen_Create(void *self_) {
@@ -670,7 +668,6 @@ int CreditsDaylight_Destroy(int arg0, int arg1) {
 }
 
 s32 CreditsDaylight_GetPeriod(void *arg0, u32 arg1);
-extern void Color_CopyFloats(void *, void *);
 void *CreditsShade_Create(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -687,7 +684,6 @@ void *CreditsShade_Create(void *arg0) {
 
 extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 extern void *CreditsCurveMove_Create_2BBBA0(void *);
 extern void *CreditsCircleMove_Create_2BBBEC(void *);
 extern void *CreditsLineMove_Create_2BBC28(void *);
@@ -866,11 +862,10 @@ void *CreditsShade_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" void Screen_Destroy(void *, int);
 extern "C" void Camera_Destroy(void *, s32);
 extern "C" void AmbientLight_Destroy(void *, int);
 extern "C" void DirectionalLight_Destroy(void *);
-extern "C" void MenuBatterModel_Destroy(void *, int);
+extern "C" void *MenuBatterModel_Destroy(void *, s32);
 extern "C" void ModelFiles_ReleaseList(void *, s32);
 extern "C" void ModelFiles_ReleaseMemory(void *);
 extern "C" s32 ModelFiles_HasMemory(void *);
@@ -1035,13 +1030,13 @@ extern "C" void *CreditsScreen_Destroy(u8 *self, s32 flag) {
 
 extern s32 Season_GetTeamStadium(void *);
 extern void Scene_HideBackground(void *);
-extern void ModelFiles_CreateMemory(void *, s32, s32);
+extern s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern void Model_LoadFiles(void *, s32);
 extern void ModelFiles_LoadMenuUniform(void *, s32, s32);
 #pragma cplusplus on
 extern "C" s32 Season_GetTeamStadium(void *);
 extern "C" void Scene_HideBackground(void *);
-extern "C" void ModelFiles_CreateMemory(void *, s32, s32);
+extern "C" s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern "C" void Model_LoadFiles(void *, s32);
 extern "C" void ModelFiles_LoadMenuUniform(void *, s32, s32);
 extern "C" void CreditsScreen_LoadFiles(u8 *arg0) {
@@ -1078,7 +1073,6 @@ extern "C" void CreditsScreen_LoadFiles(u8 *arg0) {
 }
 #pragma cplusplus reset
 extern s32 Scene_AreFilesLoaded(void);
-extern s32 Sound_IsLoading(void *);
 extern s32 ModelFiles_IsListReady(void *, s32);
 extern s32 ModelFiles_HasMemory(void *);
 s32 CreditsScreen_AreFilesReady(u8 *arg0) {
@@ -1149,15 +1143,12 @@ int Input_IsFinishPressed(s32);
 extern void *lbl_1_data_728B0[];
 }
 extern "C" void CreditsScreen_Skip(u8 *p);
-extern "C" void CreditsScreen_RunCues(void *arg0);
-extern "C" void CreditsScreen_UpdateItem(void *arg0, void *arg1);
 extern "C" void CreditsScreen_ClampColor(void *arg0, f32 *arg1);
 extern "C" void CreditsScreen_SetItemColor(s32 arg0);
 extern "C" s32 CreditsDaylight_Advance(f32 *p);
 extern "C" void CreditsDaylight_StopAtTarget(f32 *p);
 extern "C" void fn_1_2BED64(void);
 extern "C" void CreditsScreen_UpdateBatter(u8 *arg0);
-extern "C" void CreditsScreen_TurnGlobe(void *arg0, void *arg1);
 extern "C" void CreditsScreen_Update(C2BC744 *self) {
     u32 i;
     if (Input_IsMinusPressed(0) && self->b3ecda) {
@@ -1238,16 +1229,16 @@ extern "C" void CreditsScreen_Update(C2BC744 *self) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_OpenSheet(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
 extern "C" void CreditsDaylight_CalcColor(void *out, C2BCC50 *obj, s32 mode, s32 extra);
 extern "C" void CreditsDaylight_GetSkyTopColor(void *arg0, void *arg1, u32 arg2);
 extern "C" void CreditsDaylight_GetCloudColor(void *arg0, void *arg1, u32 arg2);
@@ -1701,7 +1692,6 @@ public:
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
     virtual void v48(); virtual V2BDA3C v4C(u8, s32);
 };
-extern "C" void Math_ClearVec4(void *);
 extern "C" void CreditsDaylight_CalcLightDirection(void *self, O2BDA3C *o, s32 c) {
     V2BDA3C a;
     V2BDA3C b;
@@ -1847,7 +1837,7 @@ void CreditsScreen_Skip(u8 *p)
     }
 }
 
-void fn_1_2BDF98(void) {}
+void fn_1_2BDF98(void *arg0) {}
 
 int CreditsScreen_WaitBatter(u8 *p)
 {
@@ -2166,7 +2156,7 @@ u8 *CreditsScreen_FindFreeModel(u8 *arg0)
     return 0;
 }
 
-extern int Anim_Advance(void *, int, int, int, float);
+extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2);
 #pragma dont_inline off
 void CreditsScreen_UpdateBatter(u8 *arg0) {

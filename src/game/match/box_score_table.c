@@ -17,6 +17,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
 #pragma cplusplus on
 struct Obj2 {
     virtual void vf08();
@@ -29,14 +30,13 @@ extern void *lbl_1_data_40690[];
 extern unsigned char lbl_1_data_3F988[24];
 void *TableRowList_CreateEnd(void *);
 extern void *lbl_1_data_40550[];
-void Fader_Destroy(void);
+void *Fader_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void *TableRowList_Destroy(void *, int);
 extern void *lbl_1_data_40670[];
 void *TableRowList_Create(void *);
 void *TableRowList_CreateItems(void *);
-void BoxScore_Update(void *);
 #pragma cplusplus on
 class V1AC7DC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Obj1AC92C {
@@ -325,7 +325,6 @@ s32 BoxScoreTable_SwitchTeam(void) { return 0; }
 extern s32 lbl_1_data_4054C;
 #pragma cplusplus on
 extern "C" inline void Math_ClearVec4(f32 *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void BoxScoreTable_BuildFrame(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
@@ -359,7 +358,6 @@ extern "C" inline void Math_ClearVec4(f32 *arg0) {
 }
 #pragma cplusplus reset
 
-void TableSlide_Update(void *);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_UpdateScroll(u8 *arg0) {
     ((Obj1ACE18Sub *)(arg0 + 0x37D4))->vf1C();
@@ -369,7 +367,6 @@ extern "C" void BoxScoreTable_UpdateScroll(u8 *arg0) {
 
 extern s32 lbl_1_bss_9348;
 #pragma cplusplus on
-extern "C" void TableSlide_ScrollDown(void *, f32, f32);
 extern "C" void BoxScoreTable_SetRowsOpacity(u8 *, f32);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollUp(Obj1ACAC8 *arg0) {
@@ -422,7 +419,6 @@ extern "C" void BoxScoreTable_ScrollDown(Obj1ACAC8 *arg0) {
 #pragma cplusplus reset
 
 extern const f32 lbl_1_rodata_144C0[6];
-void TableSlide_ScrollAcross(void *, f32, f32);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollRight(Obj1ACAC8 *arg0) {
     if (arg0->vf11C()) {
@@ -443,7 +439,6 @@ s32 BoxScoreTable_GetVisibleColumns(void) { return 0; }
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetSymbol(void *, s32);
-void NumberText_AddSymbol(void *, s32);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollLeft(Obj1ACAC8 *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x2CF0) > 0) {
@@ -514,20 +509,17 @@ extern "C" void TableRowList_ShowAll(s32 arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void BoxScore_Accept(void);
-extern void BoxScore_Build(void);
-extern void BoxScore_Cancel(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
 const s32 lbl_1_rodata_144D0[2] = { 11, 9 };
 s32 lbl_1_data_40528[9] = { 31, 1691, 1995, 2119, 1671, 3037, 537, 2124, 0 };
 s32 lbl_1_data_4054C = 0x400005ac;

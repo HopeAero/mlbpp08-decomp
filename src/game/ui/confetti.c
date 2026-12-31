@@ -14,6 +14,7 @@
 #include "engine/sound/sound_director.h"
 #include "engine/system/main.h"
 #include "game/save/password.h"
+#include "engine/gfx/camera.h"
 extern double sin(double);
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
@@ -710,7 +711,6 @@ struct Colour_1012BC {
 extern "C" {
 void Node_SetColor(void *, void *);
 void Vec_NormalizeSelf(void *);
-void Camera_SetLookAt(void *, void *, void *, void *);
 void Camera_SetScissor(void *, s32);
 void *TexQuad_New(void *, void *, void *, s32, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC);
 void TexQuad_SetIgnoreParent(void *, s32);

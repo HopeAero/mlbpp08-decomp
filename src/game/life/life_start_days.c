@@ -52,12 +52,11 @@ public:
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
@@ -216,7 +215,7 @@ int fn_1_4C797C(void) {
     return ((u8 *)lbl_1_bss_1DFD8)[0];
 }
 
-void fn_1_4C7988(void) {
+void fn_1_4C7988(void *arg0) {
     extern s32 Season_IsInPeriod(void *, s32, s32);
     extern void Life_PlanDay(u8 *, s32);
     s32 Season_GetToday();
@@ -236,7 +235,7 @@ void fn_1_4C7988(void) {
     }
 }
 
-s32 LifePlan_GetAct(s32 *arg0, u32 arg1) {
+s32 LifePlan_GetAct(s32 *arg0, s32 arg1) {
     if (arg1 & 1) {
         return arg0[0];
     }
@@ -273,7 +272,7 @@ extern "C" s32 Roster_GetSlotPitcherRole(void *);
 extern "C" s32 Roster_CountMajorsPitchers(s32);
 extern "C" s32 Roster_CountFitFielders(s32);
 extern "C" s32 Contract_WillBeFreeAgent(u16, s32);
-extern "C" s32 Season_IsEventDay(void *, s32, s32);
+extern "C" s32 Season_IsEventDay(void *, s32, u32);
 extern "C" s32 Travel_IsNeeded(void *, s32);
 extern "C" s32 Contract_GetYears(u16);
 struct V4C80AC;

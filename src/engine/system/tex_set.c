@@ -3,7 +3,20 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
-#include "engine/system/tex_set.h"
+#include "engine/gfx/gfx.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 TexSet_Init(void *, s32);
+void TexSet_InvalidateAll(void);
+void TexSet_Reload(void *, s32);
+void TexSet_Reset(void *);
+s32 Texture_IsBadPalette(void *);
+void Texture_SetCacheRegion(s32, void *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -650,9 +663,6 @@ s32 TexSet_AddImages(Set_8005326C *set, Item_8005326C *items, Palette_8005326C *
 #pragma pop
 
 void TexSet_LoadImage(TexSet_80053464 *arg0, const Image_80053464 *arg1, s32 arg2) {
-    u8 Gfx_GetLinearFilter(void *);
-    s32 Gfx_GetTextureWrapS(void *);
-    s32 Gfx_GetTextureWrapT(void *);
     void GXInitTexObjCI(void *, void *, u16, u16, s32, s32, s32, u8, u32);
     void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
     void GXInitTexObjLOD(void *, s32, s32, f32, f32, f32, u8, u8, s32);
@@ -660,7 +670,6 @@ void TexSet_LoadImage(TexSet_80053464 *arg0, const Image_80053464 *arg1, s32 arg
     void GXLoadTexObj(void *, s32);
     void GXLoadTexMtxImm(void *, s32, s32);
     M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
-    s32 Gfx_AddTexCoord(void *);
     extern u8 gTexRegions[];
     extern f32 lbl_8031A208;
     extern u8 lbl_8031AE68;
@@ -813,12 +822,12 @@ void TexSet_InvalidateAll(void) {
     GXInvalidateTexAll();
 }
 
-void TexSet_InvalidateAll_80053914(void) {
+void TexSet_InvalidateAll_80053914(void *arg0, void *arg1) {
     void GXInvalidateTexAll(void);
     GXInvalidateTexAll();
 }
 
-void TexSet_InvalidateAll_80053918(void) {
+void TexSet_InvalidateAll_80053918(void *arg0, void *arg1) {
     void GXInvalidateTexAll(void);
     GXInvalidateTexAll();
 }

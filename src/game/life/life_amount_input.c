@@ -15,6 +15,9 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/points_screen.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/ui/batter_grade_row.h"
 
 void LifeAmountInput_StepWait(void *);
 void LifeAmountInput_StepChange(void *);
@@ -201,7 +204,6 @@ extern int LifeAmountInput_StepDigit(void *, int, int, int);
 extern void LifeAmountInput_SetValue(void*, int);
 extern int ListCursor_MoveLeft(void *);
 extern int ListCursor_MoveRight(void *);
-extern int ListCursor_DidWrap(void *);
 extern void LifeAmountInput_Close(void*, int);
 extern void LifeAmountInput_PlaceMark(void *);
 extern void LifeAmountInput_SetStep(void *, int);
@@ -262,8 +264,6 @@ f64 Math_SinOfFrame(s32 arg0) {
 }
 #pragma ppc_iro_level 0
 #pragma opt_strength_reduction off
-extern void Math_CopyPoint(f32 *__restrict arg0, f32 *__restrict arg1);
-extern void Math_ClearVec4(void *arg0);
 extern void Pane_SetPos(void *, void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4BECE8;
 typedef V4BECE8 A4BECE8 __attribute__((aligned(16)));
@@ -479,7 +479,6 @@ typedef struct {
 } Obj4BF3AC;
 extern void *lbl_1_data_13DF28[];
 void *Picture_AddFromFile(void *, s32, void *, s32);
-void Math_ClearVec4(void *);
 void NumberText_SetAlign(void *, s32);
 void *GradeIcon_CreateIn(void *);
 void Pane_SetRect(void *, void *);

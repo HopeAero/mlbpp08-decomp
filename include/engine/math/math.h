@@ -17,6 +17,11 @@ void Camera_SetWideAspect(void *);
 s32 Math_AreVec4Equal(void *, void *);
 void Buttons_CreateBase(void **);
 s32 Buttons_DestroyBase(s32, s32);
+void Camera_GetViewport(void *, void *);
+void Camera_GetProjection(void *, void *);
+void Math_AddVec4(void *, void *, void *);
+void Math_MultiplyVec4(f32 *, f32 *, f32 *);
+void Math_MultiplyVec4InPlace(f32 *, void *);
 
 #ifdef __cplusplus
 }

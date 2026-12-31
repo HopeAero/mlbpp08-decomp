@@ -18,7 +18,6 @@
 #include "game/season/day_simulator.h"
 #include "game/season/draft_prospects.h"
 #include "game/season/menu/shared_screens.h"
-#include "game/season/menu/skip_days_menu.h"
 #include "game/season/performance_score.h"
 #include "game/season/postseason_and_records.h"
 #include "game/season/season_dates.h"
@@ -28,6 +27,36 @@
 #include "game/success/success_item.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/rotation_badge.h"
+#include "engine/math/vec.h"
+#include "game/season/player_search.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+u8 DayEvents_ListUserMessages(void *, u8 *, void *);
+void *Draft_Get(void);
+s32 Draft_GetBoard(void *);
+void Draft_Kill(void);
+void *Draft_New(void *);
+s32 Draft_PickForTeam(u8 *, s32);
+void Draft_RemoveProspect(u8 *, s16);
+void IntList_Add(void *, s32 *);
+void IntList_Empty(void *);
+void *RosterPlan_GetFielderCount(void *);
+s32 RosterPlan_GetPitcherCount(void *);
+void *SeasonCelebrationScreen_New(void *);
+void SkipDaysMenu_Build(u8 *);
+void *SkipDaysMenu_Create(void *);
+void *SkipDaysMenu_Destroy(void *, s32);
+s32 SkipDaysMenu_MustStop(void);
+void SkipDaysMenu_Refresh(void *);
+void SkipDaysMenu_Release(void *);
+void SkipDaysMenu_RequestFiles(void *);
+void SkipDaysMenu_StartEnter(void *);
+void SkipDaysMenu_StartLeave(void *);
+#ifdef __cplusplus
+}
+#endif
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -115,8 +144,8 @@ class VObj5D1604 { public:
 };
 #pragma cplusplus reset
 extern u32 lbl_1_bss_206C0[];
-void StandingsTable_Fill();
-extern s32 Season_IsEventDay(s32, s32, u32);
+void StandingsTable_Fill(void *, s32, s32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { void *vt; u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
@@ -132,7 +161,6 @@ class Cls5D928C { public: virtual void vf08(); virtual void vf0C(); virtual void
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
-void PlayerSearch_SetPositionFilter(void *, int);
 
 extern void *lbl_1_data_151DA0[];
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
@@ -141,7 +169,7 @@ static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
 extern void *Screen_GetLayer(void *, int);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
-extern s32 Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 extern void *fn_1_E4D1C(void *);
 extern void fn_1_E4D14(void *, int);
 extern void fn_1_16070(void *, int);
@@ -179,15 +207,6 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Obj5D644C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void *vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual u32 *vf30();
-    virtual void vf34();
-    virtual u32 *vf38();
-};
 class Obj5D64D4 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -198,7 +217,6 @@ public:
     virtual u32 *vf38();
 };
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class Obj5DD5F0 {
@@ -238,7 +256,7 @@ public:
 };
 #pragma cplusplus reset
 
-extern s32 Season_CountTeams(void);
+extern s32 Season_CountTeams();
 extern s32 *Draft_GetOrder(void);
 extern void Task_Start(void *, s32, s32);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
@@ -293,7 +311,6 @@ extern const s32 lbl_1_rodata_3D15C; /* 150 */
 extern const s32 lbl_1_rodata_3D160; /* 100 */
 extern const s32 lbl_1_rodata_3D164; /* 100 */
 
-
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -313,7 +330,6 @@ extern const s32 lbl_1_rodata_3D164; /* 100 */
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -362,7 +378,6 @@ struct Obj5C9D58 {
 
 #pragma dont_inline reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
@@ -391,7 +406,6 @@ static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -400,7 +414,7 @@ static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
+extern s32 *Season_GetTeamList();
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -416,7 +430,6 @@ extern s32 **Season_GetTeamList();
 #pragma use_lmw_stmw reset
 
 extern void *RosterPlan_GetTeam(void);
-extern void *fn_1_5CB9E0(Obj5CB9E0 *, Obj5CB9E0 *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -436,7 +449,6 @@ extern "C" void* RosterPlan_GetTeam(void) ;
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -444,7 +456,6 @@ extern "C" void* RosterPlan_GetTeam(void) ;
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -773,7 +784,7 @@ extern "C" u32 Season_GetToday(void);
 
 #pragma dont_inline reset
 
-extern "C" s32 Season_IsInPeriod(Obj5D644C *arg0, s32 unused, u32 arg2);
+extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -793,7 +804,6 @@ u32 Season_GetToday(void);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -845,7 +855,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -924,12 +933,10 @@ public:
 
 extern void *fn_1_14340(void *);
 extern void *fn_1_14330(void *);
-extern void DayGames_ShowStopMark(void *, s32);
 extern void *StandingsTable_GetList(void *);
 extern void *StandingsTable_GetHeading(void *);
 
 void SeasonScreen_RequestCommonFiles(void *);
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -971,8 +978,6 @@ s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline reset
 
-
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -999,8 +1004,7 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
-extern "C" void Vec_Divide(f32 *, void *, f32);
-extern "C" void DayAdvance_FlushMessages();
+extern "C" void DayAdvance_FlushMessages(u8 *, s32);
 
 #pragma cplusplus reset
 
@@ -1032,7 +1036,6 @@ extern void fn_1_62FAEC(s32);
 extern s32 fn_1_62FAF8(s32);
 
 void *Season_GetChangeFlags(void);
-s32 DayEvents_HasAnyUser(void *);
 
 #pragma cplusplus on
 extern "C" s32 SkipTarget_IsPassed(void *);
@@ -1042,7 +1045,7 @@ extern "C" s32 SkipTarget_IsPassed(void *);
 
 #pragma cplusplus reset
 
-extern void DayAdvance_FlushMessages();
+extern void DayAdvance_FlushMessages(u8 *, s32);
 
 #pragma cplusplus on
 struct Obj5DECAC {
@@ -1211,8 +1214,7 @@ extern "C" void SkipDaysMenu_Build(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void DayAdvance_FlushMessages(void *, s32);
-extern void DayGames_StartDay(void *);
+extern void DayAdvance_FlushMessages(u8 *, s32);
 void SkipDaysMenu_StartEnter(void *arg0) {
     void *p;
     fn_1_14340(arg0);
@@ -1250,7 +1252,6 @@ public:
     u8 unk2CE5;
 };
 extern "C" void Screen_Update(void *);
-extern "C" void DayGames_ShowStopMark(void *, s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void *Season_GetSkipTarget(void);
 extern "C" void SkipDaysMenu_Update(Obj5DFA40 *arg0) {
@@ -1299,7 +1300,6 @@ extern "C" void SkipDaysMenu_StepStartDay(void *arg0) {
 extern "C" void fn_1_6048F0(void *);
 extern "C" void DayGames_SetAdvance(void *);
 extern "C" s32 DayAdvance_IsActive(void *);
-extern "C" s32 DayEvents_HasAnyUser(void *);
 extern "C" void *Season_GetChangeFlags(void);
 extern "C" void SkipDaysMenu_StepWaitDayAdvance(void *arg0) {
     u8 flag;
@@ -1650,8 +1650,8 @@ void *Draft_New(void *arg0) {
 #pragma cplusplus reset
 
 extern void *Draft_CreateBoard(void *);
-extern void PlayerGenerator_New(void *, int);
-extern void RosterPlan_CreateShared(void);
+extern void *PlayerGenerator_New(void *, s32);
+extern void *RosterPlan_CreateShared(void);
 void* Draft_Get(void) { return gDraft[0]; }
 
 #pragma cplusplus on
@@ -1672,7 +1672,6 @@ void Draft_Kill(void) {
         gDraft[0] = 0;
     }
 }
-
 
 void Draft_Prepare(void *arg0) {
     *(void **)((u8 *)arg0 + 0x35FC) = Draft_CreateBoard(arg0);
@@ -1730,16 +1729,16 @@ void Draft_RunAutomatic(u8 *arg0) {
     }
     *(fn_1_1B812C_vec *)(arg0 + 0x38) = (*(fn_1_1B812C_vec *)lbl_1_data_151EB4);
 }
-void Draft_Begin(u8 *arg0, u8 arg1) {
+void Draft_Begin(u8 *arg0, s32 arg1) {
     arg0[0x3601] = arg1;
     arg0[0x3600] = 0;
     arg0[0x3602] = 1;
     *(Vec12_5E0B14 *)(arg0 + 0x38) = *(Vec12_5E0B14 *)((u8 *)lbl_1_data_151EC0);
 }
 
-u8 Draft_AreProspectsReady(u8 *arg0) { return arg0[0x3600]; }
+s32 Draft_AreProspectsReady(u8 *arg0) { return arg0[0x3600]; }
 
-u8 Draft_IsBusy(u8 *arg0) { return arg0[0x3602]; }
+s32 Draft_IsBusy(u8 *arg0) { return arg0[0x3602]; }
 
 /* Splits the prospects into pitchers and the rest, for the machine to choose from. */
 void Draft_SplitProspects(void *arg0) {
@@ -1915,31 +1914,31 @@ void *Draft_CreateBoard(void *arg0) {
     return p;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_151C68[78] = {
     0, 0, (void *)SkipDaysMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)SkipDaysMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)SkipDaysMenu_RequestFiles,

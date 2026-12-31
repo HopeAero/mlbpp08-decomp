@@ -22,6 +22,8 @@
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/ui/batter_grade_row.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -49,7 +51,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -72,18 +73,18 @@ struct Ptmf646A48 {
     void (Ptmf646A48::*pmf)();
 };
 #pragma cplusplus reset
-extern void ModelFiles_CreateMemory(void *, s32, s32);
+extern s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern void *lbl_1_data_157BC0[];
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void SeasonScreen_Create(void *);
+extern void *SeasonScreen_Create(void *);
 #pragma cplusplus on
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 #pragma cplusplus reset
-void ListCursor_Destroy(void *, int);
+void *ListCursor_Destroy(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -108,7 +109,7 @@ public:
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern void SeasonScreen_UpdateSceneAudio(void *);
+extern void SeasonScreen_UpdateSceneAudio(void);
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -164,7 +165,7 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
 void *Screen_GetLayer(void *, int);
 
-extern void SeasonScreen_Destroy(void*, int);
+extern void *SeasonScreen_Destroy(void *, s32);
 int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus on
 
@@ -463,8 +464,8 @@ void ExpansionMenu_CopyStep(void *__restrict arg0, Unk435214 arg1) {
     dst->unk8 = src->unk8;
 }
 
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 Input_IsDeletePressed(s32);
 /* Handles the buttons on the first row: accept goes on with the preparation of the season. */
 void ExpansionMenu_UpdateFirstRow(u8 *arg0) {
@@ -491,7 +492,6 @@ void ExpansionMenu_UpdateFirstRow(u8 *arg0) {
     }
 }
 
-extern s32 ListCursor_DidWrap(void *p);
 extern void SeasonSetup_SetExpansionChoice(void *self, void *value);
 /* Handles the buttons on the two expansion teams: accept opens the settings of that team. */
 void ExpansionMenu_UpdateTeams(u8 *arg0) {
@@ -558,8 +558,6 @@ s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
 void ExpansionMenu_BuildFigures(u8 *);
 void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
-void *SeasonSetup_FindTeamEntryByCode(void *, s32);
-void *SeasonSetup_GetShownTeam(void *, void *);
 u8 *fn_1_2B9FAC(s32);
 s32 Season_GetPlaceRecord(s32);
 void TeamName_Show(void *, void *, s32, void *);
@@ -649,13 +647,13 @@ struct V64BCF8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
-void UniformPainter_Load(void *, s32);
+s32 UniformPainter_Load(void *, s32);
 void *Math_SetVec4(V64BCF8 *, f32, f32, f32);
 void *UniformView_GetModel(void *);
 void Model_SetRotation(void *, void *);
 void *fn_1_46D38(void *);
 void Camera_SetEye(void *, void *);
-void Camera_SetScissor(void *, R64BCF8 *);
+void Camera_SetScissor(void *, void *);
 }
 extern "C" void Uniform_BuildExpansionTeam(u8 *arg0, s32 arg1);
 /* Creates the two figures that wear the uniforms of the expansion teams. */
@@ -720,24 +718,24 @@ void Uniform_BuildExpansionTeam(u8 *arg0, s32 arg1) {
     Model_SetUniform(UniformView_GetModel(*(void **)(arg0 + 0x2c3c + arg1 * 4)), UniformPainter_GetUniform(mgr, arg1));
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_BuildSceneHelp(void *);
+extern void SeasonScreen_FinishPictureBuild(u8 *);
+extern s32 SeasonScreen_HasSceneHelpMode(void);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void SeasonScreen_UpdateLeave(u8 *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

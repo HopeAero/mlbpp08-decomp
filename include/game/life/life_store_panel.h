@@ -19,6 +19,10 @@ u8 LifeSeason_GetTeamMood(void *);
 void *LifeNewTeammatesPanel_New(void *, void *, void *);
 void *TradeMove_Copy(u8 *, u8 *);
 void LifeTalk_CloseAfterMatch(s32);
+void *LabelHolder_Destroy(void *, s32);
+void LabelHolder_Set(void *, void *);
+void *LifeItemIconHolder_Destroy(void *, s32);
+void LifeItemIconHolder_Set(void *, void *);
 
 #ifdef __cplusplus
 }

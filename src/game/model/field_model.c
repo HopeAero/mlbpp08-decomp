@@ -939,7 +939,7 @@ static inline void Digits319D1C(s32 *digits, u8 *p) {
 }
 /* Gives a figure of the field its player: role, look, hand, gear and number. */
 void FieldModel_SetPlayer(void *o, s32 n, s32 a, u8 *p) {
-    s32 Model_SetRoleAndGear();
+    void Model_SetRoleAndGear(void *, s32);
     ((void (*)(void *, s32))Model_SetRoleAndGear)(o, n);
     if (n == 9) {
         Look_DressCameraman(o);
@@ -993,7 +993,7 @@ void DressedFieldModel_SetMotion(void *arg0, void *arg1) {
 }
 
 extern void Anim_UpdateBlend();
-extern s32 Anim_Advance(void *, int, int, int, float);
+extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 extern s32 Anim_GetLength(void *, int, int);
 void fn_1_319FC0(u8 *arg0) {
     Anim_UpdateBlend(arg0 + 0x250);

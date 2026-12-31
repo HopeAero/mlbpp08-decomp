@@ -8,12 +8,26 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/quick_play/quick_turn_menu.h"
 #include "game/roster/player_code.h"
 #include "game/season/ui/season_own_part_panel.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void QuickTurnMenu_GetPlayerId(void *);
+void QuickTurnMenu_ReloadOptions(void *);
+void QuickTurnMenu_SetButtonFocus(void *, s32);
+s32 SeasonOwnPartPanel_HasMoved(void *);
+s32 SeasonOwnPartPanel_IsReleased(void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
@@ -30,12 +44,9 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonOwnPartPanel_Enter(void *, s32);
-extern "C" void SeasonOwnPartPanel_SaveOptions(void *);
-extern "C" void ListCursor_MoveLeft(void *);
-extern "C" void ListCursor_MoveRight(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
+extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 Node_IsVisible(void *);
-extern "C" void SeasonOwnPartPanel_LoadOptions(void *);
 #pragma cplusplus reset
 
 s32 Text_GetSeasonText(s32);
@@ -69,8 +80,6 @@ s32 CursorFrame_IsBlinking(void *);
 void CursorFrame_SetSizeKind(void *, s32);
 void Pane_SetPos(void *, void *);
 void QuickTurnMenu_SetStep(void *, s32);
-s32 SeasonOwnPartPanel_IsUnchanged(void *);
-s32 SeasonOwnPartPanel_GetHelpTextId(void *);
 void SeasonOwnPartPanel_SetLocked(void *);
 void QuickTurnMenu_UpdateOptions(void *);
 #pragma cplusplus on
@@ -256,16 +265,14 @@ s32 SeasonOwnPartPanel_HasMoved(void* arg0) {
     return *((u8*)arg0 + 0x124);
 }
 
-void QuickTurnMenu_SetStill(void* arg0) {
+void QuickTurnMenu_SetStill(void* arg0, s32 arg1) {
     SeasonOwnPartPanel_SetLocked(*(void**)((u8*)arg0 + 0xE8));
 }
 
-void SeasonOwnPartPanel_LoadOptions(void *);
 void QuickTurnMenu_ReloadOptions(void* arg0) {
     SeasonOwnPartPanel_LoadOptions(*(void**)((u8*)arg0 + 0xE8));
 }
 
-void SeasonOwnPartPanel_GetPlayerUnderCursor(void *);
 void QuickTurnMenu_GetPlayerId(void* arg0) {
     SeasonOwnPartPanel_GetPlayerUnderCursor(*(void**)((u8*)arg0 + 0xE8));
 }
@@ -287,10 +294,7 @@ extern "C" void QuickTurnMenu_SetButtonFocus(void* arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void HelpBox_SetLines(void *, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
-extern "C" void Layout_LoadPoint(f32 *, s32, u32);
-extern "C" void Math_ClearVec4(f32 *);
 class V5161F0 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void set(f32 x, f32 y); };
 struct Q5161F0 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {  void *Picture_AddFromFile(void *, s32, u32, s32);     }

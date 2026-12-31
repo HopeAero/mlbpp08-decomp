@@ -6,6 +6,8 @@
 #include "engine/memory.h"
 #include "game/roster/player_code.h"
 #include "game/success/success_game_over.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/batter_grade_row.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -34,12 +36,10 @@ public:
 };
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 extern "C" void ScrollList_Update(void *);
-class VtObj547988 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void *vf4C(); };
 #pragma cplusplus reset
-void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ScrollList_Build(void *);
-extern void CursorFrame_SetStill(void *);
+extern void CursorFrame_SetStill(void *, s32);
 extern void TabbedScrollList_UpdateHeaderPos(void *);
 int TabbedScrollList_GetHeaderIndex(void *arg0);
 extern void Pane_SetPos(void *, void *);
@@ -69,7 +69,7 @@ public:
     virtual void vf50(void *, int);
 };
 extern "C" void ScrollListBase_SetActive(void *);
-extern "C" int ScrollList_IsBusy(Unk546C10 *);
+extern "C" s32 ScrollList_IsBusy(void *);
 #pragma cplusplus reset
 
 extern int ScrollListBase_GetCount(void *);
@@ -120,19 +120,19 @@ struct Vec4_548 {
 #pragma cplusplus on
 extern "C" void ScrollList_InitByIds(void *, s32, void *, s32 *, s32, s32, s32);
 
-extern "C" void ScrollListBase_ClearCustomSteps(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
 extern "C" void ScrollListBase_Init(void *, void *, s32);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
 extern "C" int ScrollList_GetMovedFlag(void *arg0);
 extern "C" int ScrollList_IsCursorActive(const void *arg0);
-extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 extern "C" int ScrollList_IsSliding(void *arg0);
 extern "C" void ScrollList_Relayout(void *arg0);
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
-extern "C" void ScrollList_SetInputActive(Unk546C10 *arg0, void *arg1);
+extern "C" void ScrollList_SetInputActive(void *, void *);
 extern "C" void ScrollList_SetPageCurrent(void *arg0, u8 *arg1);
 extern "C" void ScrollList_SetPageTotal(s32 arg0, s32 arg1);
 extern "C" s32 TabbedScrollList_GetEvent(void *arg0);
@@ -200,7 +200,6 @@ extern int ScrollListBase_GetCount(void *);
 
 void *ScrollList_Create(void *);
 
-extern void Math_ClearVec4(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -212,14 +211,13 @@ extern "C" void *ScrollList_Create(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 extern void fn_1_54566C(void *);
 extern unsigned int Node_IsVisible(void *);
-extern int CursorFrame_IsBlinking(void *);
+extern s32 CursorFrame_IsBlinking(u8 *);
 extern s32 TabbedScrollList_HasHeader(void *arg0);
 void ScrollList_Build(void *);
 
@@ -247,7 +245,7 @@ void TabbedScrollList_UpdateHeaderPos(void *arg0) {
 #pragma cplusplus reset
 
 /* Selects a specific tab and moves the tab bar cursor to it. */
-void TabbedScrollList_SetHeaderIndex(void *arg0) {
+void TabbedScrollList_SetHeaderIndex(void *arg0, s32 arg1) {
     ((void (*)(void *))ListCursor_SetIndex)((u8 *)arg0 + 0x8E0);
     TabbedScrollList_UpdateHeaderPos(arg0);
 }
@@ -459,7 +457,7 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(int);
 };
 extern "C" void ScrollListBase_SetPerLine(void *, s32);
-extern "C" void ScrollList_SetCount(u8 *, s32, s32);
+extern "C" void ScrollList_SetCount(void *, s32, s32);
 extern "C" s32 ScrollListBase_GetVisibleLines(void *);
 /* Prepares a list that scrolls: its rows, columns and place on the screen. */
 extern "C" void ScrollList_Init(void *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6) {
@@ -714,7 +712,7 @@ void ScrollList_Relayout(void *arg0);
 #pragma cplusplus on
 extern "C" void *ScrollListBase_GetSlide(void *);
 /* Tells a scrolling list how many entries it has and puts its cursor back in range. */
-extern "C" void ScrollList_SetCount(u8 *arg0, s32 arg1, s32 arg2);
+extern "C" void ScrollList_SetCount(void *, s32, s32);
 #pragma cplusplus reset
 
 /* Checks whether a scrolling list has more items than fit on screen at once. */
@@ -751,11 +749,11 @@ extern "C" int ScrollList_IsSliding(void *arg0);
 
 #pragma cplusplus on
 /* Checks whether the scrolling list is busy sliding or finishing a scroll. */
-extern "C" int ScrollList_IsBusy(Unk546C10 *arg0);
+extern "C" s32 ScrollList_IsBusy(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Turns scrolling list input and its cursor highlight on or off. */
-extern "C" void ScrollList_SetInputActive(Unk546C10 *arg0, void *arg1);
+extern "C" void ScrollList_SetInputActive(void *, void *);
 
 /* Shows or hides the list cursor, toggles its blinking, and updates the scroll bar arrows. */
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
@@ -794,7 +792,7 @@ void fn_1_547984(void);
 
 #pragma cplusplus on
 /* Checks whether a given UI object is the currently focused part of the list. */
-extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 #pragma cplusplus reset
 /* Checks whether the list highlight moved on the current frame. */
 int ScrollList_GetMovedFlag(void *arg0);

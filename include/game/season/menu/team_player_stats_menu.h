@@ -18,6 +18,8 @@ void TeamPlayerStatsMenu_RequestFiles(void *);
 void TeamPlayerStatsMenu_Build(void *);
 s32 TeamPlayerStatsMenu_IsRosterPlayerRookie(void);
 void TeamPlayerStatsMenu_SetTabMode(void *, s32);
+void TeamPlayerStatsMenu_Release(void *);
+void TeamPlayerStatsMenu_Update(void *);
 
 #ifdef __cplusplus
 }

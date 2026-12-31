@@ -7,10 +7,11 @@
 #include "unk8003E330.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/all_star_row.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
-extern void *PageScrollList_New(void *, void *, s32);
+extern void *PageScrollList_New(void *, void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern s32 lbl_1_data_150120[8];
@@ -27,7 +28,7 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 #pragma cplusplus reset
-extern void Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
 #pragma cplusplus on
 class VCls5B9 {
@@ -53,7 +54,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-extern void Math_ClearVec4(void *);
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -902,8 +902,8 @@ extern int AllStarHeadingHolder_Get(int *);
 
 #pragma cplusplus on
 extern "C" void fn_1_5C5928(void *arg0);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_150120[8] = { 0x400000a4, 0x400000a8, 0x40081088, 0x4008108c, 0x40000090, 0, 0x40081040, 0x40081044 };
 s32 lbl_1_data_150140[2] = { 0x400000a4, 0x400000a8 };
 void *lbl_1_data_150148[18] = {

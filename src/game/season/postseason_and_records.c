@@ -27,6 +27,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/ui/passing_picture.h"
+#include "game/season/ui/season_character.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -80,8 +82,6 @@ void *BracketLines_Destroy(void *, s32);
 #pragma cplusplus on
 struct Obj6154FC { char pad0[0x58]; void (Obj6154FC::*m58)(); };
 #pragma cplusplus reset
-extern void TodayParksPanel_Step(void *);
-extern s32 TodayParksPanel_IsFadeDone(void *);
 extern s32 Bracket_FindTeamPlace(u8 *, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Bracket_SetSwapped(void *, int, char);
@@ -121,12 +121,8 @@ public:
 };
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
-extern void PassingPicture_Build(void *);
-extern void PassingPicture_Draw(void *);
-extern void PassingPicture_Create(void *);
 extern void *lbl_1_data_1555D8[];
 extern void PassingPicture_Destroy(void *, s32);
-extern void PassingPicture_Start(void *);
 extern void Standings_UpdateLeague(s32);
 extern void Standings_UpdateDivision(s32, s32);
 extern const f32 lbl_1_rodata_3EF78[];
@@ -200,19 +196,19 @@ public:
     u8 clr2;
 };
 extern "C" void (L62EB20_Obj::*lbl_1_data_1560E0[])();
-extern "C" int DaySimulator_IsRunning(u8 *);
+extern "C" s32 DaySimulator_IsRunning(u8 *);
 #pragma cplusplus reset
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 typedef struct L632_Ent { u32 p0; u32 p1; s32 v[2]; s32 pad:25; s32 sel:3; s32 rest:4; } L632_Ent;
-extern L632_Ent *Postseason_GetSeriesOfYear(u8, s32);
+extern void *Postseason_GetSeriesOfYear(u8, s32);
 extern s32 Season_GetYear();
 extern s32 Season_GetYearIndex(void);
-extern s32 Schedule_HasGame();
+extern s32 Schedule_HasGame(void *);
 extern void *Schedule_GetSlot(void *, s32);
 extern const u32 lbl_1_rodata_3EF20[];
-extern f32 StandingsRow_GetTeam(void);
-extern u8 Season_CountDivisionTeams(void *, s32);
+extern s32 StandingsRow_GetTeam(void *);
+extern s32 Season_CountDivisionTeams(void *, s32);
 typedef struct L5D0D0_Node L5D0D0_Node;
 #pragma cplusplus on
 class L6284C0_VObj {
@@ -1062,9 +1058,6 @@ extern void *Postseason_GetRound(void);
 extern void *Bracket_Create(void *);
 extern void BracketLines_Build(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *BracketPath_New(void *);
-extern void Fader_SetForgetsAtEnd(void *, s32);
-extern void BracketDatePanel_ShowValue(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern void Bracket_AttachWins(void *, void *);
@@ -1517,7 +1510,7 @@ int TeamSeriesMapIter_GetNode(int* arg0) {
 }
 
 /* Tells whether there are games of the day to simulate. */
-BOOL DaySimulator_IsRunning(u8 *arg0) {
+s32 DaySimulator_IsRunning(u8 *arg0) {
     return *(s32 *)(arg0 + 0x40) != 0;
 }
 
@@ -1601,7 +1594,6 @@ void BracketScreen_BeginDay(u8 *arg0) {
 }
 
 extern void BracketScreen_FillBoxes(void *);
-extern void GameScoreLine_Reset(void *, s32);
 /* Shows the boxes of today's games of the round. */
 void BracketScreen_ShowBoxes(void *arg0) {
     u32 i;
@@ -1637,7 +1629,7 @@ void BracketScreen_Refresh(u8 *arg0, s32 arg1) {
     *(arg0 + 0x7FE) = 1;
 }
 #pragma inline_depth(8)
-BOOL BracketScreen_IsSimulatorIdle(u8 *arg0) {
+s32 BracketScreen_IsSimulatorIdle(u8 *arg0) {
     return !((BOOL (*)(u8 *))DaySimulator_IsRunning)(*(u8 **)(arg0 + 0x7ec));
 }
 #pragma dont_inline reset
@@ -2378,7 +2370,7 @@ extern "C" void Roster_UndoSeptember(void)
 #pragma function_align 4
 struct R61771C { s32 x0; s32 x4; s32 x8; s32 xC; };
 
-extern void Standings_CalcMostWins(void);
+extern s32 Standings_CalcMostWins(void *, u8 *);
 extern void fn_1_617C0C(void);
 extern void fn_1_618044(void);
 extern s32 TieNode_Destroy(s32 arg0, int arg1);
@@ -2389,12 +2381,12 @@ extern s32 TieNode_GetNext(void *arg0);
 extern void *fn_1_61A63C(void *arg0, int arg1);
 extern void PlayoffRoundBanner_Build(void *self);
 extern void fn_1_61A824(void *arg0);
-extern void fn_1_61B1B0(void);
-extern void fn_1_61B1B8(void);
-extern void fn_1_61B1C0(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern s32 fn_1_61B1B0(void);
+extern s32 fn_1_61B1B8(void);
+extern s32 fn_1_61B1C0(s32, s32);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_155360[34] = {
     0, 0, (void *)Bracket_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
@@ -2722,7 +2714,7 @@ void fn_1_618044(void) {}
 
 extern void *Postseason_IsDivisionWinner(void *, int, u32);
 /* Tells if a team goes to the playoffs as the wild card. */
-void Postseason_IsWildCard(void *arg0, u32 arg1) {
+void Postseason_IsWildCard(void *arg0, s32 arg1) {
     Postseason_IsDivisionWinner(arg0, 3, arg1);
 }
 
@@ -3193,7 +3185,6 @@ s32 Postseason_KeepBestTied(s32 id, s32 x, void *p) {
     void *TieList_GetLast(u8 *arg0);
     void *TieList_GetFirst(void *arg0);
     void TieListIter_Copy(s32 *arg0, s32 *arg1);
-    u8 HeadToHead_GetWins(void* arg0, s32 arg1);
     s32 a;
     u32 v;
     s32 b;
@@ -3710,8 +3701,8 @@ int PostseasonCheck_Destroy(int arg0, int arg1) {
 #pragma dont_inline off
 extern "C" void Standings_Update(void);
 extern "C" void Postseason_SetupDivisionSeries(s32 side);
-extern "C" s32 Schedule_IsWinnerSide(...);
-extern "C" s32 MonthStats_ClearAll(...);
+extern "C" s32 Schedule_IsWinnerSide(void *, s32);
+extern "C" void MonthStats_ClearAll(void *);
 struct C619DF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(s32); };
 extern "C" void *Postseason_GetTiebreaker(s32 arg0);
 extern "C" void Postseason_ResetTiebreakerState(void);
@@ -3920,7 +3911,7 @@ void Postseason_PrepareTiebreakers(s32 arg0)
 extern s32 Season_IsEventDay(void *, s32, u32);
 extern void Postseason_SetRound(s32);
 /* The day before the first round, puts the postseason in that round. */
-void Postseason_StartFirstRound(void) {
+void Postseason_StartFirstRound(void *arg0) {
     u32 v = Season_GetToday();
     if (Season_IsEventDay(Season_GetCalendar(), 0, v + 1) != 0) {
         Postseason_SetRound(0);
@@ -3929,7 +3920,7 @@ void Postseason_StartFirstRound(void) {
 
 extern void Postseason_SetupChampionship(s32);
 /* The day before the championships, makes their two series. */
-void Postseason_StartChampionships(void) {
+void Postseason_StartChampionships(void *arg0) {
     u32 v = Season_GetToday();
     if (Season_IsEventDay(Season_GetCalendar(), 5, v + 1) != 0) {
         Postseason_SetupChampionship(0);
@@ -3939,7 +3930,7 @@ void Postseason_StartChampionships(void) {
 }
 
 /* The day before the World Series, makes it. */
-void Postseason_StartWorldSeries(void) {
+void Postseason_StartWorldSeries(void *arg0) {
     u32 v = Season_GetToday();
     if (Season_IsEventDay(Season_GetCalendar(), 0xC, v + 1) != 0) {
         Postseason_SetRound(2);

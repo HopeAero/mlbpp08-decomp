@@ -17,6 +17,8 @@
 #include "game/profile/profile_table.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/match/hud/zone_grid.h"
 void Screen_SetState(void *, s32);
 static u32 lbl_1_data_144B80[9] = { 0x4010C4AC, 0x4010C4F4, 0x4010C53C, 0x4010C65C, 0x4010C5CC, 0x4010C614, 0x4010C77C, 0x4010C6EC, 0x4010C734 };
 u32 cellFrames_144BA4[3] = { 0x400C200C, 0x400C2110, 0x400C2214 };
@@ -49,11 +51,11 @@ struct V518CCC {
 };
 #pragma cplusplus reset
 void *ProfileFielderRecordMenu_Create(void *);
-extern void NumberText_SetValue(void *, u32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 
 s16 *Layout_GetPlace(s32, void *);
 
@@ -109,11 +111,11 @@ typedef struct {
     s32 x8230;
     s32 x8234;
 } S51C990;
-void TableSlide_Create(void *);
+void *TableSlide_Create(void *);
 extern void *lbl_1_data_144C04[];
 void * ProfileFielderRecordMenu_Create(void * self_) {
-    s32 Fader_Destroy();
-    s32 Fader_Create();
+    void *Fader_Destroy(void *, s32);
+    void *Fader_Create(void *);
     S51C990 * self = (S51C990 *)self_;
     u8 *p = (u8 *)self;
     s32 i;
@@ -177,7 +179,7 @@ void * ProfileFielderRecordMenu_Create(void * self_) {
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 #pragma cplusplus off
-extern s32 Fader_Destroy();
+extern void *Fader_Destroy(void *, s32);
 #pragma cplusplus reset
 class D51CD34 {
 public:
@@ -201,10 +203,10 @@ typedef struct {
     D51CD34 *a81e4[19];
 } S51CD34;
 extern "C" {
-extern void Picture_Destroy(void *, s32);
+extern void *Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
-extern void TableSlide_Destroy(void *, s32);
+extern void *TableSlide_Destroy(void *, s32);
 extern void *lbl_1_data_144C04[];
 }
 /* Destructor: frees every part, then the members from the last to the first. */
@@ -493,20 +495,20 @@ void ProfileFielderRecordMenu_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);
 }
 #pragma cplusplus on
-extern "C" s32 ScrollBar_SetPosition(...);
-extern "C" s32 Input_IsNextTabPressed(...);
-extern "C" s32 Input_IsPreviousTabPressed(...);
-extern "C" s32 Input_IsDownPressed(...);
-extern "C" s32 Input_IsUpPressed(...);
-extern "C" s32 Input_IsRightPressed(...);
+extern "C" void ScrollBar_SetPosition(void *, s32, s32);
+extern "C" void Input_IsNextTabPressed(void *);
+extern "C" void Input_IsPreviousTabPressed(void *);
+extern "C" void Input_IsDownPressed(void *);
+extern "C" void Input_IsUpPressed(void *);
+extern "C" void Input_IsRightPressed(void *);
 extern "C" void ProfileFielderRecordMenu_StartScroll(void *arg0, s32 way);
-extern "C" s32 Input_IsLeftPressed(...);
-extern "C" s32 Input_IsDeletePressed(...);
-extern "C" s32 Input_IsCancelPressed(...);
+extern "C" void Input_IsLeftPressed(void *);
+extern "C" void Input_IsDeletePressed(void *);
+extern "C" void Input_IsCancelPressed(void *);
 extern "C" void ProfileFielderRecordMenu_ShowNumbers(u8 *self);
 extern "C" void ProfileFielderRecordMenu_ShowVisibleRows(u8 *arg0);
-extern "C" s32 TableSlide_Update(...);
-extern "C" s32 Screen_Update(...);
+extern "C" void TableSlide_Update(void *);
+extern "C" void Screen_Update(void *);
 class O51D628 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual s32 v1C(); };
 class V51D628 { public:
     virtual void u0();
@@ -626,11 +628,9 @@ extern "C" s32 ProfileFielderRecordMenu_GoBack(V518CCC *arg0) {
 struct Rect_51D8E0 { f32 left, top, right, bottom; };
 extern "C" {
 void *Screen_GetLayer(void *, s32);
-void fn_1_71920(void *, void *);
 void TableSlide_SetPart(void *, void *, s32);
 void ProfileFielderRecordMenu_SetBar(void *, void *, s32, f32);
-void Math_ClearRect(void *);
-void Picture_Load(void *, s32, u32);
+void Picture_Load(void *, s32, s32);
 void Picture_SetData(void *, void *);
 void NumberText_SetAlign(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -995,8 +995,6 @@ extern "C" void ProfileFielderRecordMenu_StartScroll(void *arg0, s32 way) {
 }
 #pragma cplusplus reset
 
-extern void NumberText_SetSlugging(void *, u16, s32);
-extern void NumberText_SetRateToFive(void *, u16, s32);
 void *ProfileFielderRecordMenu_Create(void *arg0);
 void ProfileFielderRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     if (arg3 == 10) {
@@ -1012,19 +1010,19 @@ void ProfileFielderRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg
     }
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1032,7 +1030,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_144C04[55] = {
     0, 0, (void *)ProfileFielderRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfileFielderRecordMenu_Release, (void *)ProfileFielderRecordMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfileFielderRecordMenu_RequestFiles,

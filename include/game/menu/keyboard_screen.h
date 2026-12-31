@@ -21,6 +21,10 @@ void KeyboardScreen_PlaceCursorIcons(void *, s32);
 void KeyboardScreen_CreateButtonPictures(void *, void *, s32);
 void KeyboardScreen_PlaceButtonPictures(void *, s32);
 s32 KeyboardScreen_CreateTextField(void *, void *, s32, s32);
+void KeyboardScreen_Init(void *);
+void KeyboardScreen_Release(void *);
+void KeyboardScreen_ShowIcons(void *, s32);
+void KeyboardScreen_Update(void *);
 
 #ifdef __cplusplus
 }

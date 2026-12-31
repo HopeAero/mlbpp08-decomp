@@ -5,7 +5,6 @@
 
 extern u32 gPlayerPool[];
 extern u32 lbl_1_bss_1EC40[];
-extern void PlayerPool_Create(void *);
 extern void __register_global_object(void *, void *, void *);
 void PlayerPool_InitShared(void) {
     PlayerPool_Create(((u8 *)gPlayerPool));

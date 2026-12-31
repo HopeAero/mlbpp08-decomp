@@ -6,6 +6,9 @@
 #include "game/anim/anim.h"
 #include "game/anim/motion.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/injury_scene.h"
+#include "game/quick_play/mini_match.h"
+#include "game/roster/player_card.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void PlayScene_SetFielderPartMotion(void *, s32, s32, s32, s32, s32);
@@ -14,9 +17,7 @@ extern void PlayScene_SetFielderMotionAt(void *, s32, s32, s32, s32);
 extern void Fielder_LookAhead(void);
 extern u8 Math_GetEighthTo(f32, f32, f32, f32);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-extern void Anim_UpdateBlend(void *, s32);
 extern u8 *gGameState;
 
 extern void Fielder_PlayPlainRunMotion(s32);
@@ -46,14 +47,13 @@ extern void PlayScene_SetKnockedDownMotion(void *, s32);
 extern void PlayScene_StartShortToss(void *, s32);
 extern void PlayScene_SetHolderFastRunMotion(void *, s32);
 extern void *Play_GetScene(void);
-extern void MiniMatch_PlayMovement(s32, s32, s32);
 extern void PlayScene_SetChestGloveMotion(void *, s32);
 extern void PlayScene_SetCatchMotion(void *, s32);
 extern s32 Play_IsLongInfieldThrow(void);
 extern s32 PlayScene_IsFielderStretching(void *, s32);
 extern void Fielder_SnapLookToBall(s32, f32, f32);
 extern void *gCurrentFielder;
-extern u32 Math_GetDirTo(f32, f32, f32, f32);
+extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern s16 Math_WrapWholeDegrees(s16);
 extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void *gMatch;
@@ -86,7 +86,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -413,7 +412,7 @@ void Runner_RaiseTurnDust(u32 arg0) {
 }
 
 /* The runner brakes, with dust, to stop or to turn round. */
-void Runner_PlayBrakeMotion(u32 arg0) {
+void Runner_PlayBrakeMotion(u8 arg0) {
     extern void *Play_GetScene(void);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern void Play_RaiseDust(f32, f32);
@@ -529,7 +528,6 @@ void Runner_PlayDustOffMotion(s32 arg0) {
     M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2252) = 0xB4;
     M2C_FIELD((u8 *)gField + arg0 * 0xAC, s16 *, 0x2258) = 0;
 }
-extern s32 Traits_HasTackle(void *);
 extern void *gCurrentRunner;
 extern void PlayScene_SetRunnerDustOffMotion(void *, s32);
 static inline void turn_33C404(s32 arg0, s32 deg) {
@@ -614,7 +612,6 @@ void Runner_PlayWalkOffMotion(s32 arg0) {
 /* The runner starts to walk off the field. */
 void Runner_StartWalkOffMotion(s32 arg0) {
     extern void Runner_PlayWalkOffMotion(s32);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 0;
     Runner_PlayWalkOffMotion(arg0);
     if (QuickPlay_IsActive() != 0) {
@@ -632,7 +629,6 @@ void fn_1_33C778(s32 arg0) {
 
 /* Keeps the runner walking off the field, in his own way if he has one. */
 void Runner_UpdateWalkOffMotion(s32 arg0) {
-    extern s32 Traits_HasOwnManner(void *);
     extern void Runner_PlayOwnWalkOffMotion(s32);
     extern void Runner_PlayWalkOffMotion(s32);
     if (M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228E)-- != 0) {
@@ -1053,7 +1049,7 @@ void Runner_PlayOnDeckMotion(void *arg0)
 }
 #pragma fp_contract off
 extern s32 Fielder_IsInChaseCatch(s32);
-extern u16 Fielder_GetBallTilt(s32);
+extern s32 Fielder_GetBallTilt(s32);
 extern u16 Fielder_CalcLook(u16, u16, u16);
 extern s32 lbl_1_bss_13450;
 static inline f32 side_33D420(s16 v) {
@@ -1297,7 +1293,7 @@ void Pitcher_PlayFollowThrough(s32 arg0) {
 }
 
 /* A fielder is hit by a piece of the broken bat. */
-void Fielder_PlayHitByBatMotion(s32 arg0) {
+void Fielder_PlayHitByBatMotion(u8 arg0) {
     u8 value = M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x2E4);
     if ((u8)(value + 0xFD) <= 2) {
         if (Play_GetScene() != 0) {
@@ -1911,7 +1907,7 @@ void Fielder_PlayGetUpAfterWall(s32 arg0) {
     }
 }
 
-void fn_1_33F7D0(s32 arg0) {
+void fn_1_33F7D0(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void fn_1_38243C(void *, s32);
     if (Play_GetScene() != 0) {
@@ -1971,7 +1967,6 @@ static inline f32 throwSpeed_33F8D8(s32 arg0, u8 n, f32 dist) {
     } else { \
         M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x33A) = (lbl_1_data_131AF8 + lbl_1_data_126AB8[M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x308)] * 5)[M2C_FIELD((u8 *)gField + arg0 * 0x150, u8 *, 0x33B)]; \
     }
-extern s32 Catcher_IsInHighCatch(s32);
 /* Starts the movement of the catcher's throw to a base behind his back. */
 void Fielder_PlayCatcherBackThrowMotion(s32 arg0) {
     if (Catcher_IsInHighCatch(arg0) != 0) {
@@ -2143,7 +2138,7 @@ void Fielder_PlayReceiveMotion(s32 arg0) {
 }
 
 /* The fielder holds up the glove, ready to catch. */
-void Fielder_PlayCatchReadyMotion(s32 arg0) {
+void Fielder_PlayCatchReadyMotion(u8 arg0) {
     Fielder_PlayCatchMotion(arg0, 1, 0);
     if (QuickPlay_IsActive() != 0) {
         MiniMatch_PlayMovement(0, arg0, 0xB);
@@ -2486,7 +2481,6 @@ void Fielder_PlayThrowCatchMotion(s32 arg0) {
 /* The fielder reaches the place under a fly and waits there. */
 void Fielder_PlayCampMotion(u8 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     extern void PlayScene_SetCampMotion(void *, u8);
     if (Play_GetScene() != 0) {
         PlayScene_SetCampMotion(Play_GetScene(), arg0);
@@ -2521,7 +2515,6 @@ void Fielder_PlayWallClimbMotion(s32 arg0) {
 /* A great athlete leaps very high against the wall, towards the side of the ball. */
 void Fielder_PlayGreatWallLeapMotion(s32 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     switch (Fielder_GetBallSide(arg0)) {
     default:
         if (Play_GetScene() != 0) {
@@ -2551,7 +2544,6 @@ void Fielder_PlayGreatWallLeapMotion(s32 arg0) {
 /* The outfielder leaps against the wall, towards the side of the ball. */
 void Fielder_PlayWallLeapMotion(s32 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     switch (Fielder_GetBallSide(arg0)) {
     default:
         if (Play_GetScene() != 0) {
@@ -2665,7 +2657,6 @@ void Fielder_PlayBackTurnedJumpMotion(s32 arg0) {
     extern void PlayScene_SetBackTurnedJump(void *, s32);
     extern void PlayScene_SetBackTurnedJumpGloveSide(void *, s32);
     extern void PlayScene_SetBackTurnedJumpArmSide(void *, s32);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_ClearBallInGlove(Play_GetScene());
     }
@@ -2696,12 +2687,11 @@ void Fielder_PlayBackTurnedJumpMotion(s32 arg0) {
 }
 
 /* The fielder jumps straight up for the ball. */
-void Fielder_PlayJumpMotion(s32 arg0) {
+void Fielder_PlayJumpMotion(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetJumpMotion(void *, s32);
     extern void PlayScene_SetJumpGloveSide(void *, s32);
     extern void PlayScene_SetJumpArmSide(void *, s32);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_ClearBallInGlove(Play_GetScene());
     }
@@ -2736,7 +2726,6 @@ void Fielder_PlayChargingJumpMotion(s32 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetFielderMotionAt(void *, s32, s32, s32, s32);
     extern void PlayScene_SetFielderMotion(void *, s32, s32);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     extern f32 lbl_1_data_1263FC;
     if (Play_GetScene() != 0) {
         PlayScene_ClearBallInGlove(Play_GetScene());
@@ -2775,7 +2764,6 @@ void Fielder_PlayChasingJumpMotion(s32 arg0) {
     extern void PlayScene_SetJumpForward(void *, s32);
     extern void PlayScene_SetJumpForwardGloveSide(void *, s32);
     extern void PlayScene_SetJumpForwardArmSide(void *, s32);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_ClearBallInGlove(Play_GetScene());
     }
@@ -2808,7 +2796,6 @@ void Fielder_PlayChasingJumpMotion(s32 arg0) {
 /* The fielder on the run jumps for a ball crossing towards his throwing hand. */
 void Fielder_PlayJumpArmSideMotion(s32 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0) {
         Play_GetScene();
         PlayScene_ClearBallInGlove();
@@ -2824,7 +2811,6 @@ void Fielder_PlayJumpArmSideMotion(s32 arg0) {
 /* The running fielder makes his biggest leap for the ball. */
 void Fielder_PlayBigLeapMotion(s32 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0) {
         Play_GetScene();
         PlayScene_ClearBallInGlove();
@@ -2841,7 +2827,6 @@ void PlayScene_SetJumpAcrossGloveSide(void *, s32);
 /* The fielder on the run jumps for a ball crossing towards his glove. */
 void Fielder_PlayJumpGloveSideMotion(s32 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0) {
         Play_GetScene();
         PlayScene_ClearBallInGlove();
@@ -3091,9 +3076,8 @@ void Fielder_PlayRunningLeapMotion(s32 arg0) {
 }
 
 /* Starts the movement of a feet first slide for the ball. */
-void Fielder_PlaySlidingCatchMotion(s32 arg0) {
+void Fielder_PlaySlidingCatchMotion(u8 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     extern void *gField;
     switch (Fielder_GetBallSide(arg0)) {
     case 1:
@@ -3128,7 +3112,6 @@ void Fielder_PlayCatchInSlideMotion(s32 arg0) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern s32 Fielder_IsInDiveMotion(s32);
     extern s32 Fielder_IsRisingFromDive(s32);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     extern void *gField;
     if (Play_GetScene() != 0) {
         PlayScene_MarkBallInGlove(Play_GetScene(), arg0);
@@ -3464,7 +3447,7 @@ void Fielder_PlayPlainRunMotion(s32 arg0) {
     }
 }
 }
-extern s32 Fielder_GetGoalTurn(s32);
+extern u8 Fielder_GetGoalTurn(s32);
 static inline s32 isSide_34349C(u8 dir) {
     if (dir == 1 || dir == 7) {
         return 1;
@@ -4475,7 +4458,7 @@ void Fielder_PlayDeepThrowMotion(u8 arg0) {
 }
 
 /* The base coach stands and watches. */
-void Coach_PlayIdleMotion(s32 arg0) {
+void Coach_PlayIdleMotion(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetCoachStandMotion(void *, s32);
     if (Play_GetScene() != 0) {
@@ -4484,7 +4467,7 @@ void Coach_PlayIdleMotion(s32 arg0) {
 }
 
 /* The first base coach reacts to a close play at his base. */
-void Coach_PlayClosePlaySign(s32 arg0) {
+void Coach_PlayClosePlaySign(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetCoachClosePlaySign(void *, s32);
     M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 1;
@@ -4494,7 +4477,7 @@ void Coach_PlayClosePlaySign(s32 arg0) {
 }
 
 /* The third base coach waves the runner home. */
-void Coach_PlayWaveHomeSign(s32 arg0) {
+void Coach_PlayWaveHomeSign(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetCoachWaveHomeSign(void *, s32);
     M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 1;
@@ -4504,7 +4487,7 @@ void Coach_PlayWaveHomeSign(s32 arg0) {
 }
 
 /* The base coach celebrates a home run. */
-void Coach_PlayHomeRunSign(s32 arg0) {
+void Coach_PlayHomeRunSign(u8 arg0) {
     extern void *Play_GetScene(void);
     extern void PlayScene_SetCoachHomeRunSign(void *, s32);
     M2C_FIELD((u8 *)gField + arg0 * 0xAC, u8 *, 0x228F) = 1;
@@ -4839,7 +4822,6 @@ void Fielder_PlayWallCrashMotion(s32 arg0) {
     extern void PlayScene_SetWallCrashAtEase(void *, s32);
     extern void PlayScene_SetWallCrashHeld(void *, s32);
     extern void PlayScene_SetWallCrash(void *, s32);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0 && *(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0) != 0) {
         u32 r = FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + (u8)arg0 * 4 + 0xF0), 0, 2);
         if (r - 0x1C9 > 9) {
@@ -4913,7 +4895,6 @@ void Fielder_PlayClimbDownAfterCatch(s32 arg0) {
 /* The fielder reaching for the ball runs into the wall. */
 void Fielder_PlayRunIntoWallMotion(s32 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_SetRunIntoWallMotion(Play_GetScene(), arg0);
     }
@@ -4926,7 +4907,6 @@ extern void PlayScene_SetFaceWallMotion(void *, s32);
 /* The outfielder stops at the wall with his back to the field, waiting for the ball. */
 void Fielder_PlayFaceWallMotion(s32 arg0) {
     extern void *Play_GetScene(void);
-    extern void MiniMatch_PlayMovement(s32, s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_SetFaceWallMotion(Play_GetScene(), arg0);
     }

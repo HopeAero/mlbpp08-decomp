@@ -15,6 +15,14 @@ void *RemoteData_Destroy(void *, s32);
 s32 fn_80053ABC(s32, void *, s32 *);
 void *fn_80053ADC(void *);
 void *fn_80053B2C(void *, s32);
+s32 Module_IsLoaded(void *, s32);
+void *ModuleThread_Create(void *);
+s32 ModuleThread_Start(void *);
+void *ArchiveThread_Create(void *);
+s32 ArchiveThread_Start(void *);
+void RemoteData_Update(void *);
+s32 ModuleThread_IsDone(void *);
+s32 ArchiveThread_IsDone(void *);
 
 #ifdef __cplusplus
 }

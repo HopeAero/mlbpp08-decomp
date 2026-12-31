@@ -13,9 +13,75 @@
 #include "game/roster/player_code.h"
 #include "game/season/menu/season_own_part_player_list.h"
 #include "game/season/trade.h"
-#include "game/season/ui/season_own_part_panel.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 Finance_CalcPayroll(void);
+s32 Finance_GetTaxLimit(s32);
+void Finance_PayDailySalaries(void);
+void *SeasonOwnPartPanel_New(void *, void *);
+void SeasonTrophies_AddAllStarMvp(void);
+void SeasonTrophies_AddBatterAward(void);
+void SeasonTrophies_AddBattingTitle(void);
+void SeasonTrophies_AddDivisionSeries(void);
+void SeasonTrophies_AddDivisionTitle(void);
+void SeasonTrophies_AddEraTitle(void);
+void SeasonTrophies_AddFieldingAwards(s32);
+void SeasonTrophies_AddHomeRunTitle(void);
+void SeasonTrophies_AddLeagueMvp(void);
+void SeasonTrophies_AddMonthlyBatter(void);
+void SeasonTrophies_AddMonthlyPitcher(void);
+void SeasonTrophies_AddMonthlyReliever(void);
+void SeasonTrophies_AddMonthlyRookie(void);
+void SeasonTrophies_AddPennant(void);
+void SeasonTrophies_AddPitcherAward(void);
+void SeasonTrophies_AddPositionBatterAwards(s32);
+void SeasonTrophies_AddPostseasonMvp(void);
+void SeasonTrophies_AddRbiTitle(void);
+void SeasonTrophies_AddRelieverAward(void);
+void SeasonTrophies_AddRookieAward(void);
+void SeasonTrophies_AddSavesTitle(void);
+void SeasonTrophies_AddStealTitle(void);
+void SeasonTrophies_AddStrikeoutTitle(void);
+void SeasonTrophies_AddWildCard(void);
+void SeasonTrophies_AddWinsTitle(void);
+void SeasonTrophies_AddWorldSeries(void);
+u32 SeasonTrophies_GetAllStarMvps(void);
+u32 SeasonTrophies_GetBatterAwards(void);
+u32 SeasonTrophies_GetBattingTitles(void);
+u32 SeasonTrophies_GetDivisionSeries(void);
+u32 SeasonTrophies_GetDivisionTitles(void);
+u32 SeasonTrophies_GetEraTitles(void);
+s32 SeasonTrophies_GetFieldingAwards(void);
+u32 SeasonTrophies_GetHomeRunTitles(void);
+s32 SeasonTrophies_GetLeagueMvps(void);
+u32 SeasonTrophies_GetMonthlyBatters(void);
+u32 SeasonTrophies_GetMonthlyPitchers(void);
+u32 SeasonTrophies_GetMonthlyRelievers(void);
+u32 SeasonTrophies_GetMonthlyRookies(void);
+u32 SeasonTrophies_GetPennants(void);
+u32 SeasonTrophies_GetPitcherAwards(void);
+u32 SeasonTrophies_GetPositionBatterAwards(void);
+s32 SeasonTrophies_GetPostseasonMvps(void);
+u32 SeasonTrophies_GetRbiTitles(void);
+u32 SeasonTrophies_GetRelieverAwards(void);
+u32 SeasonTrophies_GetRookieAwards(void);
+s32 SeasonTrophies_GetSavesTitles(void);
+u32 SeasonTrophies_GetStealTitles(void);
+s32 SeasonTrophies_GetStrikeoutTitles(void);
+u32 SeasonTrophies_GetWildCards(void);
+u32 SeasonTrophies_GetWinsTitles(void);
+u32 SeasonTrophies_GetWorldSeries(void);
+#ifdef __cplusplus
+}
+#endif
 /* ids of pictures, areas and points of the page */
 s32 columnsA6CFA[5] = { 0x400006B0, 0x400006B0, 0x400006F8, 0x400007D0, 0x400006F8 };
 s32 columnsB6CFA[3] = { 0x40000740, 0x40000818, 0x40000740 };
@@ -65,8 +131,8 @@ extern void SeasonOwnPartPanel_InstallStepMethod(void *, struct T6CFD30 *);
 typedef struct Bits204FC_G { u32 unk0[5]; u32 pad : 14; u32 a : 10; u32 rest : 8; u32 unk18; } Bits204FC_G;
 typedef struct Bits204FC_H { u32 unk0[6]; u32 a : 10; u32 b : 7; u32 c : 7; u32 rest : 8; } Bits204FC_H;
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern u32 Roster_GetPlayerIdAt(s32, s32, s32);
 extern u32 Contract_GetSalary(u16);
@@ -88,7 +154,7 @@ struct VObj6CF6E8 {
     virtual void vf48(s32);
 };
 #pragma cplusplus reset
-void *CursorFrame_SetStill(void *);
+void CursorFrame_SetStill(void *, s32);
 void *CursorFrameHolder_Access(void *);
 extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
@@ -318,7 +384,7 @@ extern "C" void Window_FlushBatch(void *arg0);
 
 #pragma dont_inline reset
 
-void PictureHolder_Destroy(void *, s32);
+void *PictureHolder_Destroy(void *, s32);
 
 extern s32 PlayerTable_GetById();
 extern int *PlayerRowCellHolder_Access(void *);
@@ -348,8 +414,8 @@ extern u8 Roster_GetSlotLevel(void *);
 #pragma use_lmw_stmw reset
 
 extern void CursorFrameHolder_Init(void *, s32);
-extern void PlayerRowCellHolder_InitNull(void);
-extern void PlayerRowCellHolder_Destroy(void);
+extern void PlayerRowCellHolder_InitNull(void *);
+extern void *PlayerRowCellHolder_Destroy(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -404,7 +470,7 @@ extern "C" void *SeasonOwnPartPanel_New(void *arg0, void *arg1) {
 }
 
 extern "C" void *lbl_1_data_162E90[];
-extern "C" void SlideGroup_Create(void *);
+extern "C" void *SlideGroup_Create(void *);
 extern "C" void *SeasonOwnPartPanel_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_162E90);
@@ -425,7 +491,7 @@ extern "C" void *SeasonOwnPartPanel_Create(void *arg0) {
     return arg0;
 }
 
-extern void PictureHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
 extern "C" void *SeasonOwnPartPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         CursorFrameHolder_Destroy((u8 *)arg0 + 0x210, -1);
@@ -485,14 +551,13 @@ extern "C" void SeasonOwnPartPanel_WaitEnter(u8 *arg0) {
 }
 
 extern "C" void SeasonOwnPartPanel_RefreshOptions(u8 *);
-extern "C" s32 ListCursor_MoveRight(...);
-extern "C" s32 Input_IsRightPressed(...);
-extern "C" s32 ListCursor_MoveLeft(...);
-extern "C" s32 Input_IsLeftPressed(...);
+extern "C" s32 ListCursor_MoveRight(void *);
+extern "C" void Input_IsRightPressed(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
+extern "C" void Input_IsLeftPressed(void *);
 extern "C" s32 SeasonOwnPartPanel_IsRowOff(u8 *arg0, s32 arg1);
 #define Q (self + 0x48)
 #define SE(n) Sound_PlayEffect(Engine_GetSound(), n)
-extern "C" s32 ListCursor_DidWrap(void *);
 
 extern "C" void SeasonOwnPartPanel_HandleInput(u8 *self) {
     void SeasonOwnPartPanel_RefreshCursor(u8 *self, s32 on);
@@ -615,7 +680,7 @@ extern "C" void SeasonOwnPartPanel_StartListSlide(u8 *self) {
 
 extern "C" void SlideGroup_Update(void *);
 extern "C" void ScrollList_SetCursorStill(void *, s32);
-extern "C" void ScrollList_ResetToTop(void *, s32);
+extern "C" s32 ScrollList_ResetToTop(void *, s32);
 
 extern "C" void SeasonOwnPartPanel_UpdateListSlide(u8 *arg0) {
     if (SlideGroup_IsOver(arg0 + 0x1B0) == 0) {
@@ -1047,7 +1112,6 @@ extern "C" void SeasonOwnPartPanel_BuildParts(void *page, void *parent) {
 #pragma optimization_level 1
 #pragma opt_common_subs off
 extern void *Roster_GetSlot(s32, s32);
-extern void RosterSort_SortIdsByPosition(void *, s32, s32);
 typedef struct { u8 pad[0xB8]; u16 list[44]; s32 n1; s32 n2; u8 pad2[0x214 - 0x118]; u8 *p; } S6D15FC;
 void SeasonOwnPartPanel_InitValues(void * s_) {
     S6D15FC * s = (S6D15FC *)s_;
@@ -1343,9 +1407,6 @@ u32 SeasonTrophies_GetRelieverAwards(void) {
 }
 
 void Finance_PayDailySalaries(void) {
-    extern s32 Season_GetShortYear(void);
-    extern void *Season_GetCalendar(void);
-    extern s32 Season_GetMonthAt(void *, s32);
     extern s32 Season_GetDaysInMonth(void *, s32, s32);
     extern void Finance_AddSalaryExpense(s32);
     s32 a = Finance_CalcPayroll() / 7;

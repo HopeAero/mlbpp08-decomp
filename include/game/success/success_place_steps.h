@@ -14,6 +14,7 @@ void *SuccessSaveTask_Create(void *);
 void *SuccessQuitTask_Create(void *);
 void *SuccessPlaceMenu_Open(void *);
 void *SuccessPlaceMenu_Get(void);
+s32 SuccessPlaceMenu_GetSelected(void *);
 
 #ifdef __cplusplus
 }

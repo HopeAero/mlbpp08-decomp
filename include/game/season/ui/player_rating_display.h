@@ -10,6 +10,9 @@ extern "C" {
 
 void *PlayerRatingDisplay_New(void *, void *);
 s32 fn_1_6837A0(s32, s32);
+void PlayerRatingDisplay_SetComparisonMarkerVisible(void *, s32);
+void PlayerRatingDisplay_StartChange(void *);
+void PlayerRatingDisplay_FinishChange(void *);
 
 #ifdef __cplusplus
 }

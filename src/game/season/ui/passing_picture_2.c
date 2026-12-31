@@ -15,7 +15,6 @@
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void *TradeReportList_Create(void *);
-extern void *TabbedRowList_Create(void *);
 extern void *lbl_1_data_14FB28[32];
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
@@ -336,7 +335,7 @@ extern "C" void *PassingPicture_New(void *arg0) {
 }
 
 #pragma cplusplus reset
-void PassingPicture_Build(void) {}
+void PassingPicture_Build(void *arg0) {}
 
 #pragma cplusplus on
 struct Ptmf5BF958 {
@@ -450,7 +449,6 @@ void *TradeReportList_Create(void *arg0) {
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 class V57F3E4 { public: virtual ~V57F3E4(); };
-extern "C" void TabbedRowList_Destroy(void *, s32);
 /* Destructor: frees every part, then the base class. */
 extern "C" void *TradeReportList_Destroy(void *self, s32 flag) {
     V57F3E4 *none1;
@@ -519,8 +517,8 @@ extern "C" void *TradeReportList_Destroy(void *self, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 
 void *lbl_1_data_14FAB8[3] = { 0, (void *)-1, (void *)PassingPicture_StepIdle };
 
@@ -535,10 +533,8 @@ void *lbl_1_data_14FAE8[16] = {
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)PassingPicture_Build
 };
 
-extern void TabbedRowList_Update(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void TradeReportList_DrawVisibleRows(void);
-extern void TabbedRowList_SetDisplay(void);
+extern void TabbedRowList_Update(void *);
+extern void *TabbedRowList_SetDisplay(void *, void *);
 void *lbl_1_data_14FB28[32] = {
     0, 0, (void *)TradeReportList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)TabbedRowList_Update, (void *)TabbedRowList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

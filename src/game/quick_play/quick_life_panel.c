@@ -16,6 +16,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -72,8 +74,6 @@ class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -128,7 +128,6 @@ extern __declspec(section ".data") u32 gSeasonState;
 extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
-
 
 #pragma dont_inline on
 
@@ -384,7 +383,6 @@ typedef struct NumberLayout4EA854 {
 
 void Picture_SetData(void *, s32);
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
@@ -408,8 +406,6 @@ void Picture_SetData(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 #pragma inline_depth (8)
@@ -577,12 +573,6 @@ static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_359
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *pos);
-extern "C" void Layout_LoadPoint(void *pos, s32 id, s32 flags);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
 struct V50A760 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
@@ -621,7 +611,6 @@ static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 struct V50DE { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -895,7 +884,6 @@ void NumberText_SetAlign(void *, s32);
 u8 *Match_GetSide(s32);
 void Pane_SetPos(void *, void *);
 void QuickLifePanel_BuildStadium(u8 *);
-void Math_ClearVec4(void *);
 s32 Match_IsFirstTeamHome(void);
 void SeasonTeamLogo_SetMatchTeam(void *, void *);
 void *PlayerPlate_New(void *, s32);
@@ -1070,9 +1058,9 @@ extern "C" void QuickLifePanel_BuildStadium(u8 *arg0) {
     Pane_SetPosXY(*(void **)(arg0 + 0xE8), (f32)p[0], (f32)p[1]);
 }
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_143FA0[16] = {
     0, 0, (void *)QuickLifePanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -19,6 +19,7 @@ s32 Rand_TestChance(f32);
 void Pitch_UpdateAfterPlate(void);
 f32 Pitch_GetSlotBreakX(s32);
 f32 Pitch_GetSlotBreakY(s32);
+void Pitch_InitFlight(void *);
 
 #ifdef __cplusplus
 }

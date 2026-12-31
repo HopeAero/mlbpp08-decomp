@@ -18,6 +18,9 @@
 #include "game/success/success_stage.h"
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+#include "game/success/success_mate_list.h"
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
 extern u32 SuccessAbilityList_SetFocus(void *, s32);
 extern void SuccessCharMake_ShowPosition(void *, s32);
@@ -992,7 +995,7 @@ extern "C" u32 SuccessCharMake_Slide(void * arg0, s32 mode) {
 extern "C" void SuccessCharMake_BuildScrollBar(u8 *arg0);
 extern "C" void SuccessCharMake_BuildOptions(void *arg0);
 extern "C" void SuccessCharMake_BuildAnswers(u8 *arg0);
-extern "C" s32 PlayerPlate_New(...);
+extern "C" void *PlayerPlate_New(void *, void *);
 extern "C" void SuccessCharMake_AddPlacedPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 
 /* Creates the drawings of the making of the player. */
@@ -1143,7 +1146,7 @@ extern "C" void SuccessCharMake_WriteAnswer(void *arg0, s32 arg1, s32 arg2, s32 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" u8 Player_GetAptitude(u8 *, s32);
+extern "C" u8 Player_GetAptitude(void *, s32);
 extern "C" u8 Player_GetMainPosition(void *);
 /* Shows the name and position of the player for the position under the cursor. */
 extern "C" void SuccessCharMake_ShowPosition(void *arg0, s32 arg1) {
@@ -2102,7 +2105,6 @@ void* SuccessDataMenu_Destroy(void* arg0, int arg1) {
 
 /* Forgets one of its four pages when it closes. */
 void SuccessDataMenu_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
@@ -2154,7 +2156,6 @@ extern "C" void SuccessDataMenu_Update(MenuStateObj *arg0) {
     }
 }
 #pragma cplusplus reset
-extern void fn_800224D4(void*, int);
 extern int SuccessDataMenu_ChangePage(void*);
 extern int SuccessDataMenu_ReadButtons(void*);
 extern void SuccessDataMenu_ClosePage(void*);
@@ -2166,7 +2167,7 @@ int SuccessDataMenu_StartFiles(void *arg0) { return 1; }
 
 /* Builds the View data screen and starts bringing it in. */
 int SuccessDataMenu_StartEntry(void *arg0) {
-    extern void SuccessDataMenu_Build(void *);
+    extern void SuccessDataMenu_Build(u8 *);
     SuccessDataMenu_Build(arg0);
     SuccessDataMenu_Slide(arg0, 1);
     return 1;
@@ -2234,7 +2235,7 @@ void SuccessDataMenu_Release(void *arg0) {
 int SuccessDataMenu_ReadButtons(void *arg0) {
     s32 Input_IsAcceptPressed(s32);
     s32 Input_IsCancelPressed(s32);
-    s32 Input_IsPressed(s32, s32);
+    s32 Input_IsPressed(void *, s32);
     s32 Input_IsUpPressed(s32);
     s32 Input_IsDownPressed(s32);
     s32 Input_IsRightPressed(s32);
@@ -2444,7 +2445,6 @@ extern "C" s32 SuccessDataMenu_SetActive(u8 *arg0, int arg1) {
     return 1;
 }
 
-extern "C" s32 SuccessMateList_SetX(void *, s32);
 /* Slides the page of the team mates in or out. */
 extern "C" void SuccessDataMenu_SlideMates(void *p) {
     u8 *arg0 = (u8 *)p;
@@ -2607,10 +2607,10 @@ namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 
 const s32 lbl_1_rodata_172B0[6] = { 4270, 4271, 4172, 4171, 0, 0 };
 
-extern void SuccessBlinkWindow_InitBlinks(void);
-extern void SuccessBlinkWindow_StopBlink(void);
-extern void SuccessDataMenu_DrawCursor(void);
-extern void SuccessDataMenu_RefreshCursor(void);
+extern void SuccessBlinkWindow_InitBlinks(void *);
+extern void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
+extern void SuccessDataMenu_DrawCursor(u8 *);
+extern void SuccessDataMenu_RefreshCursor(u8 *);
 void *lbl_1_data_461F8[22] = {
     0, 0, (void *)SuccessDataMenu_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessDataMenu_ForgetChild,
     (void *)SuccessDataMenu_Update, (void *)SuccessDataMenu_Release, (void *)SuccessBlinkWindow_SetState,

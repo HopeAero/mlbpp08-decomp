@@ -10,6 +10,7 @@ extern "C" {
 
 void *PracticePitchingMenu_Create(void *);
 void *PracticeOptionsMenu_New(void *);
+void MatchOptionsMenu_SetSaveMode(void *, s32);
 
 #ifdef __cplusplus
 }

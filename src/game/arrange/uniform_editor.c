@@ -19,7 +19,6 @@
 #include "game/arrange/color_number_label.h"
 #include "game/arrange/team_name_mark_menu.h"
 #include "game/arrange/team_panel.h"
-#include "game/arrange/uniform_editor.h"
 #include "game/menu/ability_plate.h"
 #include "game/mii/mii.h"
 #include "game/roster/pitch_chart.h"
@@ -28,6 +27,17 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *UniformEditor_New(void *);
+u8 *UniformWindow_GetList(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct VObj56B50 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); char pad[0xFC]; };
@@ -36,8 +46,6 @@ struct VObj53388 { virtual void vf08(); virtual void vf0C(); virtual void vf10()
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(f32, f32); };
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 #pragma cplusplus reset
 
@@ -174,8 +182,8 @@ void *UniformEditor_Create(void *);
 typedef struct Tbl3740 { u32 v[12]; } Tbl3740;
 s32 UniformEditor_GetRow(void*);
 void UniformEditor_SetTurnTarget(int*, int);
-void Vec_Subtract(f32*, void*, void*);
-f32 Vec_GetLength(f32*);
+void Vec_Subtract(void *, void *, void *);
+f32 Vec_GetLength(void *);
 void UniformRow_SetNone(void*);
 void fn_1_16070(void *, s32);
 extern void* lbl_1_data_5060[30];
@@ -188,9 +196,8 @@ extern void* lbl_1_data_4FE8[30];
 static const s32 s_fileIds[4] = { 0x1F, 0x93B, 0x94C, 0 };
 /* text of the question asked before leaving, 0xFFFF at the end */
 static const u16 s_confirmText[16] = { 0xDE, 0xFC, 0x109, 0xFE, 0x100, 0x107, 0, 0xFE, 0x103, 0xFC, 0x109, 0x102, 0x100, 0x10E, 8, 0xFFFF };
-void Math_ClearVec4(void *);
 void *ColorCell_Create(void *);
-void UniformPainter_Destroy(void *, s32);
+void *UniformPainter_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void Model_LoadFiles(void *, s32);
 void *ModelFiles_Get(void);
@@ -204,8 +211,7 @@ void *ModelFiles_Get(void);
 
 #pragma dont_inline reset
 
-extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void Pane_SetPos(void *, f32 *);
+extern "C" void Pane_SetPos(void *, void *);
 
 #pragma optimize_for_size on
 
@@ -656,7 +662,7 @@ typedef struct Mark53BCC {
     f32 pos[4];     /* 0x40 */
 } Mark53BCC;
 extern "C" void SurfBuilder_AddSurfAt(void *, void *, s16, s16);
-extern "C" void *Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void Picture_CopyDrawInfo(Fn53FC0Struct *, Fn53FC0Struct *__restrict);
 /* Builds the colour window: 32 colours, the number and the cursor. */
@@ -880,8 +886,8 @@ extern void UniformSidePanel_Create(void *);
 extern void UniformEditor_ClearCameraTarget(s32 *);
 extern void *UniformBackground_Create(void *);
 extern void UniformEditor_LoadTeam(void *);
-extern void UniformPainter_Create(void *);
-extern void ModelFiles_CreateMemory(void *, s32, s32);
+extern void *UniformPainter_Create(void *);
+extern s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern void *lbl_1_data_5160[];
 /* Prepares the Uniform screen with a trial copy of the team's uniforms. */
 void *UniformEditor_Create(void *arg0) {
@@ -1531,11 +1537,7 @@ extern "C" void UniformEditor_ConfirmWindow(u8 *arg0) {
 
 void Uniform_CopyChoices(u8 *, u8 *);
 void UniformEditor_CloseWindow(u8 *);
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void *HelpBox_New(s32, s32, s32);
-void HelpBox_SetLines(void *, s32);
-void HelpBox_SetLineSpacing(void *, s32);
 void UniformEditor_DrawGreyRows(void *);
 s32 UniformEditor_IsRowActive(u8 *arg0, s32 arg1);
 s32 UniformEditor_IsLineTypeRow(void *);
@@ -1661,7 +1663,6 @@ extern "C" void UniformEditor_BuildBackground(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, f32 *);
 /* Puts one cursor on the chosen row and another on HOME or ROAD. */
 extern "C" void UniformEditor_DrawCursors(void *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
@@ -1775,7 +1776,7 @@ extern "C" void UniformEditor_BuildPanels(u8 *arg0) {
 #pragma use_lmw_stmw on
 struct O562A8 { u8 x[0x100]; };
 struct V562A8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" void Pane_SetPos(void *, f32 *);
+extern "C" void Pane_SetPos(void *, void *);
 typedef struct { s32 v[12]; } Table562A8;
 __declspec(section ".rodata") static Table562A8 lbl_1_rodata_36A8 = { {0x40043764, 0x400437AC, 0x400437F4, 0x4004383C, 0x40043884, 0x400438CC, 0x40043914, 0x4004395C, 0x400439A4, 0x400439EC, 0x40043A34, 0x40043A7C} };
 /* Builds the twelve rows of the Uniform screen. */
@@ -2016,8 +2017,6 @@ extern "C" void UniformEditor_DrawGreyRows(void *arg0) {
 }
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 s32 UniformEditor_IsRowActive(u8 *arg0, s32 arg1);
 /* Tells whether a row can be used with the line type of the uniform. */
 s32 UniformEditor_IsRowActive(u8 *arg0, s32 arg1) {
@@ -2086,36 +2085,35 @@ u8 Uniform_GetLineType(void *arg0, u8 *arg1) {
 #pragma dont_inline reset
 
 void Vec_ScaleSelf(f32 *, f32);
-void Vec_Add(f32 *, void *, f32 *);
-void Math_CopyVec4_F118(void *, f32 *);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void UniformWindow_GetListThunk(void);
-extern void fn_1_10CA0(void);
+void Vec_Add(void *, void *, void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern s32 Screen_GoBack(void *);
+extern void Screen_GoToNextScene(void *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_StartSlideIn(u8 *);
+extern void Screen_StartSlideOut(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateHide(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void UniformWindow_GetListThunk(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void fn_1_230DD0(void *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 s32 s_positionText[32] = {
     0x40032ea0, 0x40074600, 0x40074640, 0x40074680, 0x400746c0, 0x40074700, 0x40074740, 0x40074780, 0x400747c0,
     0x40074800, 0x40074840, 0x40074880, 0x400748c0, 0x40074900, 0x40074940, 0x40074980, 0x400749c0, 0x40074a00,
@@ -2185,9 +2183,9 @@ extern "C" f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern "C" void *fn_1_46D38(void *);
 extern "C" void *UniformView_GetModel(void *);
 extern "C" void Model_SetRotation(void *, void *);
-extern "C" void Camera_SetEye(void *, f32 *);
+extern "C" void Camera_SetEye(void *, void *);
 extern "C" void Camera_SetScissor(void *, void *);
-extern "C" void UniformPainter_Load(void *, s32);
+extern "C" s32 UniformPainter_Load(void *, s32);
 extern "C" void UniformEditor_DressFigures(void *, int);
 extern u8 lbl_1_bss_72D0[16];
 extern u8 lbl_1_bss_72E0[16];
@@ -2262,7 +2260,7 @@ extern "C" f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern "C" void *fn_1_46D38(void *);
 extern "C" void *Model_GetRotation(void *);
 extern "C" void Model_SetRotation(void *, void *);
-extern "C" void Camera_SetEye(void *, f32 *);
+extern "C" void Camera_SetEye(void *, void *);
 extern "C" f32 *Camera_GetEye(void *);
 extern "C" void Camera_SetTarget(void *, f32 *);
 extern "C" f32 *Camera_GetTarget(void *);
@@ -2519,11 +2517,11 @@ void * lbl_1_data_4FA8[16] = {
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)UniformRow_Build
 };
-extern void ColorWindow_ShowThunk(void);
-extern void ColorWindow_ShowCursorThunk(void);
-extern void ColorWindow_HideCursorThunk(void);
-extern void ColorWindow_HideThunk(void);
-extern void ColorWindow_RefreshThunk(void);
+extern void ColorWindow_ShowThunk(void *);
+extern void ColorWindow_ShowCursorThunk(void *);
+extern void ColorWindow_HideCursorThunk(void *);
+extern void ColorWindow_HideThunk(void *);
+extern void ColorWindow_RefreshThunk(void *);
 void * lbl_1_data_4FE8[30] = {
     0, 0, (void *)ColorWindow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
@@ -2534,11 +2532,11 @@ void * lbl_1_data_4FE8[30] = {
     (void *)ColorWindow_ShowCursor, (void *)ColorWindow_HideCursor, (void *)ColorWindow_Hide,
     (void *)ColorWindow_Refresh
 };
-extern void LineTypeWindow_ShowThunk(void);
-extern void LineTypeWindow_ShowCursorThunk(void);
-extern void LineTypeWindow_HideCursorThunk(void);
-extern void LineTypeWindow_HideThunk(void);
-extern void LineTypeWindow_RefreshFromList(void);
+extern void LineTypeWindow_ShowThunk(void *);
+extern void LineTypeWindow_ShowCursorThunk(void *);
+extern void LineTypeWindow_HideCursorThunk(void *);
+extern void LineTypeWindow_HideThunk(void *);
+extern void LineTypeWindow_RefreshFromList(void *);
 void * lbl_1_data_5060[30] = {
     0, 0, (void *)LineTypeWindow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

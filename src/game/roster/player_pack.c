@@ -20,6 +20,11 @@
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_settings.h"
 #include "game/ui/panel.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/menu/team_grid.h"
+#include "game/success/success_mates.h"
 /* Packs this screen loads (0 ends the list). */
 
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -140,7 +145,6 @@ typedef struct Bits7Cg { u8 pad[0x7C]; u32 pad0 : 4; s32 a : 2; u32 rest : 26; }
 extern u8 fn_1_2B8F7C(void *);
 typedef struct W7Cs6 { u8 pad[0x7c]; u32 pad0 : 6; s32 a : 2; u32 rest : 24; } W7Cs6;
 typedef struct W80s7 { u8 pad[0x80]; u32 pad0 : 7; s32 a : 2; u32 rest : 23; } W80s7;
-extern void CommentaryTask_NoteMenBeforeChange(void *);
 typedef struct W78 { u8 pad[0x78]; s32 pad0 : 2; s32 a : 2; s32 rest : 28; } W78;
 typedef struct W74c { u8 pad[0x74]; u32 pad0 : 28; u32 a : 1; u32 rest : 3; } W74c;
 typedef struct W68b { u8 pad[0x68]; s32 pad0 : 12; s32 a : 2; s32 rest : 18; } W68b;
@@ -198,7 +202,7 @@ typedef struct Unk28FA58 {
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
 extern u8 Player_GetThrowingHand(void *);
-extern s8 Player_GetOwnPitchSideBreak(void *);
+extern s8 Player_GetOwnPitchSideBreak(u8 *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -1011,7 +1015,7 @@ extern "C" void fn_1_2B485C(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-extern void Player_Unpack(void *dst, int srcAddr);
+extern void Player_Unpack(void *, void *);
 extern void Traits_SetPinchHitterRole(void *, s32);
 extern void Traits_SetPinchRunnerRole(void *, s32);
 extern void Traits_SetDefensiveSubRole(void *, s32);
@@ -1021,7 +1025,7 @@ void *ControlPanel_GetOption(void *arg0) {
     return M2C_FIELD(arg0, void **, 0xE0);
 }
 
-void Player_UnpackWithRosterEntry(u8 *arg0, const Bits2B60C8 *arg1, int arg2) {
+void Player_UnpackWithRosterEntry(u8 *arg0, const Bits2B60C8 *arg1, void *arg2) {
     u32 v;
     Player_Unpack(arg0, arg2);
     v = arg1->mode;
@@ -1053,19 +1057,16 @@ void Player_UnpackWithRosterEntry(u8 *arg0, const Bits2B60C8 *arg1, int arg2) {
 }
 
 /* Opens the packed record of a player into the one the game works with. */
-void Player_Unpack(void *dst, int srcAddr) {
+void Player_Unpack(void *dst, void *srcAddr) {
     extern unsigned int PackedPlayer_GetFace(unsigned int *);
     extern void Player_SetFace(void *, s32);
     extern u16 PackedPlayer_GetId(void *);
     extern void Player_SetId(void *, u16);
     extern char *PackedPlayer_GetSavedName(char *);
-    extern void Player_SetSavedName(u8 *, u16 *);
     extern char *PackedPlayer_GetLastName(char *);
-    extern void Player_SetLastName(u8 *, u16 *);
     extern char *PackedPlayer_GetFirstName(char *);
-    extern void Player_SetFirstName(u8 *, u16 *);
     extern u32 fn_1_2B5910(u32 *);
-    extern void fn_1_779E0(void *, u8);
+    extern void fn_1_779E0(void *, u32);
     extern u32 fn_1_2B591C(u32 *);
     extern void fn_1_773C(void *, u32);
     extern u32 fn_1_2B5928(u32 *);
@@ -1075,7 +1076,7 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern u32 fn_1_2B5940(Bits50 *);
     extern void fn_1_779F4(void *, u8);
     extern u8 PackedPlayer_GetRecordTeam(Bits50x *);
-    extern void Player_SetRecordTeam(void *, u32);
+    extern void Player_SetRecordTeam(void *, u8);
     extern u32 PackedPlayer_GetUniformNumber(Bits50 *);
     extern void Player_SetUniformNumber(void *, u16);
     extern u32 PackedPlayer_GetSkinColor(Bits50 *);
@@ -1121,7 +1122,7 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern u32 PackedPlayer_GetErrorResistance(u8 *);
     extern void Player_SetErrorResistance(void *, u32);
     extern s8 PackedPlayer_GetConsistencyTrait(void *);
-    extern void Player_SetConsistencyTrait(void *, s8);
+    extern void Player_SetConsistencyTrait(u8 *, s8);
     extern s8 PackedPlayer_GetVersusLeftyTrait(void *);
     extern void Player_SetVersusLeftyTrait(void *, s8);
     extern s8 PackedPlayer_GetClutchTrait(void *);
@@ -1145,7 +1146,7 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern signed char PackedPlayer_GetSprayHitterTrait(void *);
     extern void Player_SetSprayHitterTrait(void *, s8);
     extern signed char PackedPlayer_GetInfieldHitTrait(void *);
-    extern void Player_SetInfieldHitTrait(void *, s8);
+    extern void Player_SetInfieldHitTrait(u8 *, s8);
     extern signed char PackedPlayer_GetHitForAvgTrait(void *);
     extern void Player_SetHitForAvgTrait(void *, s8);
     extern signed char PackedPlayer_GetPowerHitterTrait(void *);
@@ -1210,8 +1211,7 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern void Player_SetPopularBatterTrait(void *, s8);
     extern signed char PackedPlayer_GetOwnMannerTrait(void *);
     extern void Player_SetOwnMannerTrait(void *, s8);
-    extern u8 PackedPlayer_GetPitchSpeed(void *);
-    extern void Player_SetPitchSpeed(void *, u32);
+    extern void Player_SetPitchSpeed(void *, u8);
     extern u32 PackedPlayer_GetControl(u8 *);
     extern void Player_SetControl(void *, u8);
     extern u32 PackedPlayer_GetStamina(u8 *);
@@ -1284,7 +1284,7 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern unsigned int PackedPlayer_GetBirthYear(void *);
     extern void Player_SetBirthYear(void *, u32);
     extern unsigned int PackedPlayer_GetBirthMonth(void *);
-    extern void Player_SetBirthMonth(void *, u16);
+    extern void Player_SetBirthMonth(void *, u32);
     extern unsigned int PackedPlayer_GetBirthDay(void *);
     extern void Player_SetBirthDay(void *, u32);
     extern u8 PackedPlayer_GetProYears(void *);
@@ -1304,8 +1304,7 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern s32 PackedPlayer_GetVoiceKey(void *);
     extern void Player_SetVoiceKey(void *, s32);
     extern u32 PackedPlayer_GetPitchType(void *, u32);
-    extern void Player_SetPitchType(void *, s32, s32);
-    extern u8 PackedPlayer_GetPitchLevel(void *, u32);
+    extern u8 PackedPlayer_GetPitchLevel(void *, u8);
     extern void Player_SetPitchLevel(void *, u32, u32);
     extern void *fn_1_2B5F34(void *);
     extern void fn_1_3FB5D0(void *, u8 *);
@@ -1324,23 +1323,23 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern u32 fn_1_4E5A78(void *, u32);
     extern void fn_1_77C70(void *, u32, u32);
     extern s32 PackedPlayer_GetZoneUpIn(B5F80 *);
-    extern void Player_SetZoneUpIn(void *, s32);
+    extern void Player_SetZoneUpIn(u8 *, s32);
     extern s32 PackedPlayer_GetZoneUp(B5F90 *);
-    extern void Player_SetZoneUp(void *, s32);
+    extern void Player_SetZoneUp(u8 *, s32);
     extern s32 PackedPlayer_GetZoneUpAway(B5F90 *);
-    extern void Player_SetZoneUpAway(void *, s32);
+    extern void Player_SetZoneUpAway(u8 *, s32);
     extern s32 PackedPlayer_GetZoneIn(B5F90 *);
-    extern void Player_SetZoneIn(void *, s32);
+    extern void Player_SetZoneIn(u8 *, s32);
     extern s32 PackedPlayer_GetZoneMiddle(B5F90 *);
-    extern void Player_SetZoneMiddle(void *, s32);
+    extern void Player_SetZoneMiddle(u8 *, s32);
     extern s32 PackedPlayer_GetZoneAway(void *);
-    extern void Player_SetZoneAway(void *, s32);
+    extern void Player_SetZoneAway(u8 *, s32);
     extern s32 PackedPlayer_GetZoneDownIn(void *);
-    extern void Player_SetZoneDownIn(void *, s32);
+    extern void Player_SetZoneDownIn(u8 *, s32);
     extern s32 PackedPlayer_GetZoneDown(void *);
-    extern void Player_SetZoneDown(void *, s32);
+    extern void Player_SetZoneDown(u8 *, s32);
     extern s32 PackedPlayer_GetZoneDownAway(W68b *);
-    extern void Player_SetZoneDownAway(void *, s32);
+    extern void Player_SetZoneDownAway(u8 *, s32);
     extern u32 PackedPlayer_GetHairStyle(W58a *);
     extern void Player_SetHairStyle(void *, u32);
     extern u32 PackedPlayer_GetHairColor(W58b *);
@@ -1364,7 +1363,7 @@ void Player_Unpack(void *dst, int srcAddr) {
     extern u32 PackedPlayer_GetPullHitterTrait(u8 *);
     extern void Player_SetPullHitterTrait(void *, s32);
     extern s32 PackedPlayer_GetDayGameTrait(void *);
-    extern void Player_SetDayGameTrait(void *, s32);
+    extern void Player_SetDayGameTrait(u8 *, s32);
     extern s32 PackedPlayer_GetNightGameTrait(void *);
     extern void Player_SetNightGameTrait(void *, u32);
     extern s32 PackedPlayer_GetRainTrait(void *);
@@ -2217,9 +2216,7 @@ void Player_ReadRosterEntry(u8 *arg0, const Bits2B60C8 *arg1) {
 void Player_Pack(void *dst, void *src) {
     extern u32 Player_GetFace(void *);
     extern void PackedPlayer_SetFace(void *, u32);
-    extern u16 Player_GetId(void *);
     extern void PackedPlayer_SetId(u16 *, u16);
-    extern void *Player_GetSavedName(void *);
     extern void PackedPlayer_SetSavedName(void *, void *);
     extern void *Player_GetLastName(void *);
     extern void PackedPlayer_SetLastName(void *, void *);
@@ -2227,7 +2224,7 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetFirstName(void *, void *);
     extern u8 fn_1_ECBC(void *);
     extern void fn_1_2B70E4(void *, u32);
-    extern u8 fn_1_762D8(void *);
+    extern u8 fn_1_762D8(u8 *);
     extern void fn_1_2B710C(void *, u32);
     extern u8 fn_1_ECC4(void *);
     extern void fn_1_2B7134(S2B71 *, u32);
@@ -2245,7 +2242,7 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetBatType(void *, u32);
     extern u8 Player_GetGloveColor(void *);
     extern void PackedPlayer_SetGloveColor(void *, u32);
-    extern u8 Player_GetAccessory1(void *);
+    extern u8 Player_GetAccessory1(u8 *);
     extern void PackedPlayer_SetAccessory1(void *, u32);
     extern u8 Player_GetAccessory2(void *);
     extern void PackedPlayer_SetAccessory2(void *, u32);
@@ -2257,29 +2254,23 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetPitchingForm(void *, u32);
     extern u8 Player_GetMainPosition(void *);
     extern void PackedPlayer_SetMainPosition(void *, u32);
-    extern u8 Player_GetAptitude(void *, u8);
+    extern u8 Player_GetAptitude(void *, s32);
     extern void PackedPlayer_SetAptitude(void *, u8, u8);
-    extern u8 Player_GetRoleAptitude(void *, u8);
+    extern u8 Player_GetRoleAptitude(u8 *, u32);
     extern void PackedPlayer_SetRoleAptitude(void *, u8, u8);
     extern u8 Player_GetBattingSide(void *);
     extern void PackedPlayer_SetBattingSide(W68u *, u32);
     extern u8 Player_GetThrowingHand(void *);
     extern void PackedPlayer_SetThrowingHand(W68u *, u32);
     extern void PackedPlayer_SetInjuryTrait(W68s *, s8);
-    extern u8 Player_GetTrajectory(void *);
+    extern u8 Player_GetTrajectory(u8 *);
     extern void PackedPlayer_SetTrajectory(void *, u8);
-    extern u8 Player_GetContact(void *);
-    extern void PackedPlayer_SetContact(void *, u8);
+    extern u8 Player_GetContact(u8 *);
     extern u8 Player_GetPower(void *);
-    extern void PackedPlayer_SetPower(void *, u8);
     extern u8 Player_GetRunSpeed(void *);
-    extern void PackedPlayer_SetRunSpeed(void *, u8);
-    extern u8 Player_GetArmStrength(void *);
-    extern void PackedPlayer_SetArmStrength(void *, u8);
+    extern u8 Player_GetArmStrength(u8 *);
     extern u8 Player_GetFielding(void *);
-    extern void PackedPlayer_SetFielding(void *, u8);
-    extern u8 Player_GetErrorResistance(void *);
-    extern void PackedPlayer_SetErrorResistance(void *, u8);
+    extern u8 Player_GetErrorResistance(u8 *);
     extern void PackedPlayer_SetConsistencyTrait(W6C *, s8);
     extern s8 Player_GetVersusLeftyTrait(void *);
     extern void PackedPlayer_SetVersusLeftyTrait(Bits6c *, s8);
@@ -2323,7 +2314,6 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetIntimidatingHitterTrait(Bits70b *, s8);
     extern void PackedPlayer_SetStealingTrait(void *, s8);
     extern void PackedPlayer_SetBaseRunningTrait(Bits70f *, s8);
-    extern unsigned char Player_HasHeadfirstSlideTrait(void *);
     extern void PackedPlayer_SetHeadfirstSlideTrait(Bits70e *, u32);
     extern void PackedPlayer_SetTackleTrait(Bits70g *, s8);
     extern void PackedPlayer_SetBreakupTrait(Bits74a *, s8);
@@ -2349,11 +2339,8 @@ void Player_Pack(void *dst, void *src) {
     extern s8 fn_1_17C240(void *);
     extern void PackedPlayer_SetOwnMannerTrait(Bits74f *, s8);
     extern u8 Player_GetPitchSpeed(void *);
-    extern void PackedPlayer_SetPitchSpeed(void *, u8);
     extern u8 Player_GetControl(s32);
-    extern void PackedPlayer_SetControl(void *, u8);
     extern u8 Player_GetStamina(void *);
-    extern void PackedPlayer_SetStamina(void *, u8);
     extern void PackedPlayer_SetRecoveryTrait(Bits78a *, s8);
     extern void PackedPlayer_SetPitcherConsistencyTrait(Bits7Ca *, s8);
     extern void PackedPlayer_SetHeavyBallTrait(Bits7Cf *, s8);
@@ -2391,15 +2378,15 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetPitchMixTrait(W80s7 *, s8);
     extern void PackedPlayer_SetQuickTempoTrait(W80b6 *, s8);
     extern void PackedPlayer_SetPopularPitcherTrait(void *, s8);
-    extern u8 fn_1_762E0(void *);
+    extern u8 fn_1_762E0(u8 *);
     extern void fn_1_2B8040(void *, u32);
-    extern s32 Player_IsRookie(void *);
+    extern u8 Player_IsRookie(void *);
     extern void PackedPlayer_SetRookie(void *, s8);
-    extern u16 Player_GetBirthYear(void *);
+    extern u16 Player_GetBirthYear(u8 *);
     extern void PackedPlayer_SetBirthYear(void *, u32);
-    extern u16 Player_GetBirthMonth(void *);
+    extern u16 Player_GetBirthMonth(u8 *);
     extern void PackedPlayer_SetBirthMonth(void *, u32);
-    extern u16 Player_GetBirthDay(void *);
+    extern u16 Player_GetBirthDay(u8 *);
     extern void PackedPlayer_SetBirthDay(void *, u32);
     extern u8 Player_GetProYears(void *);
     extern void PackedPlayer_SetProYears(void *, u32);
@@ -2411,7 +2398,7 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetBattingAverage(void *, u16);
     extern u16 Player_GetEarnedRunAverage(void *);
     extern void PackedPlayer_SetEarnedRunAverage(void *, u16);
-    extern u8 fn_1_76CF8(void *);
+    extern u8 fn_1_76CF8(u8 *);
     extern void fn_1_2B8110(void *, u32);
     extern u32 fn_1_76EDC(void *);
     extern void fn_1_2B8120(Flag8C *, u32);
@@ -2419,41 +2406,40 @@ void Player_Pack(void *dst, void *src) {
     extern void PackedPlayer_SetVoiceKey(void *, u32);
     extern u8 Player_GetPitchType(void *, u8);
     extern void PackedPlayer_SetPitchType(void *, u8, u8);
-    extern u8 Player_GetPitchLevel(void *, u8);
     extern void PackedPlayer_SetPitchLevel(void *, u8, u8);
     extern s32 Player_GetOwnPitchName(void *);
     extern void fn_1_4E5E9C(void *, s32);
     extern u8 Player_GetOwnPitchType(void *);
     extern void PackedPlayer_SetOwnPitchType(void *, u32);
-    extern s8 Player_GetOwnPitchSpeedKept(void *);
+    extern s8 Player_GetOwnPitchSpeedKept(u8 *);
     extern void PackedPlayer_SetOwnPitchSpeedKept(void *, s8);
     extern s32 Player_GetOwnPitchLateness(s32);
     extern void PackedPlayer_SetOwnPitchLateness(void *, s8);
-    extern s8 Player_GetOwnPitchSideBreak(void *);
+    extern s8 Player_GetOwnPitchSideBreak(u8 *);
     extern void PackedPlayer_SetOwnPitchSideBreak(void *, s8);
-    extern s8 Player_GetOwnPitchDrop(void *);
+    extern s8 Player_GetOwnPitchDrop(u8 *);
     extern void PackedPlayer_SetOwnPitchDrop(void *, s8);
-    extern s8 Player_GetOwnPitchSpeedCut(void *);
+    extern s8 Player_GetOwnPitchSpeedCut(u8 *);
     extern void PackedPlayer_SetOwnPitchSpeedCut(void *, s8);
     extern s32 fn_1_76D68(void *, u32);
-    extern void fn_1_4E59C8(void *, u32, s32);
-    extern s32 Player_GetZoneUpIn(void *);
+    extern void fn_1_4E59C8(void *, u32, u32);
+    extern s32 Player_GetZoneUpIn(s8 *);
     extern void PackedPlayer_SetZoneUpIn(B5F80 *, s32);
-    extern s32 Player_GetZoneUp(void *);
+    extern s32 Player_GetZoneUp(s8 *);
     extern void PackedPlayer_SetZoneUp(W64a *, s32);
-    extern s32 Player_GetZoneUpAway(void *);
+    extern s32 Player_GetZoneUpAway(s8 *);
     extern void PackedPlayer_SetZoneUpAway(B5F90 *, s32);
-    extern s32 Player_GetZoneIn(void *);
+    extern s32 Player_GetZoneIn(s8 *);
     extern void PackedPlayer_SetZoneIn(B5F90 *, s32);
-    extern s32 Player_GetZoneMiddle(void *);
+    extern s32 Player_GetZoneMiddle(s8 *);
     extern void PackedPlayer_SetZoneMiddle(B5F90 *, s32);
-    extern s32 Player_GetZoneAway(void *);
+    extern s32 Player_GetZoneAway(s8 *);
     extern void PackedPlayer_SetZoneAway(W68c *, s32);
-    extern s32 Player_GetZoneDownIn(void *);
+    extern s32 Player_GetZoneDownIn(s8 *);
     extern void PackedPlayer_SetZoneDownIn(W68a *, s32);
-    extern s32 Player_GetZoneDown(void *);
+    extern s32 Player_GetZoneDown(s8 *);
     extern void PackedPlayer_SetZoneDown();
-    extern s32 Player_GetZoneDownAway(void *);
+    extern s32 Player_GetZoneDownAway(s8 *);
     extern void PackedPlayer_SetZoneDownAway(W68b *, s32);
     extern u32 Player_GetHairStyle(void *);
     extern void PackedPlayer_SetHairStyle(W58a *, u32);
@@ -3406,7 +3392,7 @@ extern s32 Traits_HasPinchHitterRole(void *);
 extern s32 Traits_HasPinchRunnerRole(void *);
 extern s32 Traits_HasDefensiveSubRole(void *);
 extern s32 Traits_HasDefensiveLiability(void *);
-extern s32 Traits_GetPitcherRole(void *);
+extern u32 Traits_GetPitcherRole(void *);
 /* Reads the level and the role marks of a player, the ones chosen in Role Setup. */
 void Player_GetRoleSettings(Fn2B8574Dst *arg0, u8 *arg1) {
     arg0->a = arg1[0x55];
@@ -3418,7 +3404,7 @@ void Player_GetRoleSettings(Fn2B8574Dst *arg0, u8 *arg1) {
 }
 
 /* 0 if the position (1-9) is his main one, 1 if his aptitude there is 3 or more, 2 if not. */
-s32 Player_GetPositionFit(u8 *o, u32 v) {
+u8 Player_GetPositionFit(u8 *o, u32 v) {
     if (v == o[0x62]) return 0;
     if (v < 1) v = 1;
     if ((u8)v > 9) v = 9;
@@ -3467,7 +3453,6 @@ void fn_1_2B8734(void) {
 #pragma ppc_iro_level 0
 static inline void h2B87F4(u16 g, s32 a) { if (g == 0 && a) { } else switch (g) { case 0: break; } }
 s32 fn_1_2B87F4(void) {
-    void CpuSub_SetStep(s32);
     u8 m = gMatch[0x89];
     s32 a = !!(s8)gGameState[0x2d];
     s32 b = !!(s8)gGameState[0x46];
@@ -3564,10 +3549,6 @@ void CpuSub_ApplyChanges(void) {
     s32 CpuSub_ReviewRunners(void);
     s32 CpuSub_ReviewDefence(void);
     extern void MatchSub_SaveTeamEntries(void *);
-    extern void MatchSub_ApplyPitchingChange(u8, u8);
-    extern void MatchSub_ApplyPinchHitter(u8);
-    extern void MatchSub_ApplyPinchRunner(u8, u8);
-    extern void CpuSub_SetStep(s32);
     extern void MatchLoad_GetCrew(void);
     extern void MatchCrew_RefillBench(void);
     extern u8 *lbl_1_bss_12060;
@@ -3611,8 +3592,6 @@ void CpuSub_ApplyChanges(void) {
     MatchCrew_RefillBench();
 }
 
-extern s32 MatchSub_CheckPitcherEligible(void);
-extern s32 MatchSub_CheckFieldersEligible(void);
 s32 CpuSub_ReviewDefence(void) {
     gMatch[0x4E] = 0;
     gMatch[0x89] = 0;
@@ -3727,7 +3706,6 @@ u8 fn_1_2B8F7C(void *arg0) {
 #pragma dont_inline reset
 
 extern u8 fn_1_2B8F7C(void *);
-extern u8 Lineup_GetFirstSubstitute(u8);
 u16 fn_1_2B8F9C(int arg0) {
     void *p;
     if (arg0 == 0) {
@@ -3779,9 +3757,9 @@ s32 fn_1_2B90E0(int arg0) {
     return ret;
 }
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_72548[16] = {
     0, 0, (void *)ControllerNotice_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

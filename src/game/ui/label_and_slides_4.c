@@ -4,6 +4,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/success/success_game_over.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/edit/looks_editor.h"
+#include "game/ui/batter_grade_row.h"
 extern s32 Slide_ReturnsAtEnd(u8 *);
 void SlideList_SetPlace(int *, int);
 extern u8 lbl_1_data_454D8[];
@@ -12,7 +15,6 @@ extern void *lbl_1_data_4550C[];
 #pragma cplusplus on
 struct V1B975C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -53,7 +55,6 @@ struct fn_1_1B9E18_cls {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus reset
 
@@ -210,7 +211,6 @@ void *SlideList_InitEntry(u8 *arg0) {
 }
 #pragma dont_inline reset
 
-extern void Math_CopyPoint(void *, void *);
 extern void *lbl_1_data_45518[];
 extern void *SlideList_DestroyNodeBase(void*, int);
 void *SlideList_CopyEntry(void *, void *);
@@ -313,7 +313,6 @@ void Slide_New(void) {
     }
 }
 
-void Math_CopyVec4_F118(void *, void *);
 void *SlideList_GetEntry(void *);
 void *SlideList_MoveNext(void *);
 void *SlideList_InitEntry(u8 *);
@@ -416,8 +415,7 @@ struct P1B9BFC {
     virtual void v20() = 0; virtual void v24() = 0; virtual void v28() = 0; virtual s32 v2C() = 0;
     u8 pad4[0xC]; f32 v[4]; f32 f20; f32 f24; s32 f28; u8 f2C; u8 f2D; u8 f2E; u8 pad2F; u8 f30[0x20];
 };
-extern "C" void *Math_MixPoint(void *, void *, void *, f32);
-extern "C" void *Vec_Add(void *, void *, void *);
+extern "C" void Vec_Add(void *, void *, void *);
 /* Moves the drawings one step; at the end stops, or goes back if it has to. */
 extern "C" s32 Slide_Update(P1B9BFC *p) {
     typedef struct { f32 v[4]; } __attribute__((aligned(16))) V4;

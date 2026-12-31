@@ -19,6 +19,7 @@ void *GridScrollList_GetColumnList(void *);
 void GridScrollList_SetPosition(void *, void *);
 void GridScrollList_SetVisible(void *);
 void *GridScrollList_GetNode(void *);
+void GridScrollList_Update(void *);
 
 #ifdef __cplusplus
 }

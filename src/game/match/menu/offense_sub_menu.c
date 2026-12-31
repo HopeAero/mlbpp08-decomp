@@ -19,9 +19,12 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/offense_row.h"
+#include "game/ui/batter_grade_row.h"
 
 extern void *OffenseRowList_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 #pragma cplusplus on
@@ -124,7 +127,7 @@ extern "C" {
 
 extern void *lbl_1_data_64880[];
 extern void __construct_array(void *, void *, void *, int, int);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 void *OffenseRowList_Create(void *);
 
 /* Initializes the base class shared by the in-match pinch-hitter and pinch-runner screens. */
@@ -784,11 +787,8 @@ struct O2514F4 {
     virtual void vfE8();
 };
 extern "C" {
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void Pane_SetRect(void *, void *);
-void *OffenseRow_New(void *, void *);
 s16 PlayerPlate_GetHeight(void);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void *fn_1_10D1C(void *);
@@ -1104,20 +1104,20 @@ void *OffenseRowNode_DestroyBase(void *arg0, int arg1) {
     }
     return arg0;
 }
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1126,7 +1126,7 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);

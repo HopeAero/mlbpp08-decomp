@@ -10,6 +10,7 @@
 #include "engine/gfx/random.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/page_scroll_list.h"
+#include "engine/math/mtx.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -529,7 +530,7 @@ extern "C" void *ShopCardThrow_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" {
 void TexQuad_Show(Quad_6D3A14 *, s32);
-void TexQuad_SetSize(Quad_6D3A14 *, f32, f32);
+void TexQuad_SetSize(void *, f32, f32);
 void TexQuad_SetTexelRect(Quad_6D3A14 *, s32, s32, s32, s32);
 }
 s32 cardPicture_6D3C54 = 0x401E4EC0;
@@ -606,7 +607,7 @@ static inline void setVec_6D3A14(Vec4_6D3A14 *v, f32 x, f32 y, f32 z, f32 w) {
 }
 #pragma fp_contract off
 /* One frame; 1 when everything is over. */
-extern "C" u32 ShopCardThrow_Update(Cards_6D3A14 *self) {
+extern "C" s32 ShopCardThrow_Update(Cards_6D3A14 *self) {
     u32 over = 1;
     switch (self->step) {
     case 0:
@@ -771,7 +772,6 @@ extern "C" u32 ShopCardThrow_Update(Cards_6D3A14 *self) {
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" {
-Mtx34_6D3A14 *Mtx_MakeRotationZ(Mtx34_6D3A14 *, f32);
 Mtx34_6D3A14 *Mtx_ScaleRowsXYZ(Mtx34_6D3A14 *, f32, f32, f32);
 Vec4_6D3A14 *Mtx_MultVec4(Vec4_6D3A14 *, const Mtx34_6D3A14 *, const Vec4_6D3A14 *);
 void Vec_AddSelf(Vec4_6D3A14 *, const Vec4_6D3A14 *);
@@ -853,9 +853,9 @@ extern "C" void ShopCardThrow_Start(u8 *arg0, s32 arg1, u8 arg2) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_163288[18] = {
     0, 0, (void *)ShopCardThrow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

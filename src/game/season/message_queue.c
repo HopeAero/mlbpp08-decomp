@@ -19,6 +19,7 @@
 #include "game/season/ui/team_player_info_list.h"
 #include "game/season/ui/unsigned_players_panel.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -141,10 +142,10 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
 extern void EventPanel_Destroy(void *, int);
-extern void WindowHolder_Destroy();
+extern void *WindowHolder_Destroy(void *, s32);
 extern u8 lbl_1_data_13A9F8[16];
 extern void *lbl_1_data_152A60[];
-extern void SeasonTeamCellHolder_Destroy();
+extern void *SeasonTeamCellHolder_Destroy(void *, s32);
 void *FreeAgentSigningsPanel_Create(void *arg0, int arg1, int arg2);
 
 #pragma dont_inline on
@@ -163,7 +164,6 @@ extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *PlayerRowHolder_Get(void *);
 extern void PlayerNameCard_ShowPlayer(void *, int);
-extern void *SeasonTeamCellHolder_Access(void *);
 #pragma cplusplus on
 class Unk5E7DF8Lookup {
 public:
@@ -283,14 +283,10 @@ __declspec(section ".rodata") static P5E7B14 k10 = { 0x40000050, 0x40000054 };
 __declspec(section ".rodata") static T5E7B14 k18 = { { 0x40000064, 0x40000068, 0x4000006C } };
 __declspec(section ".rodata") static P5E7B14 k28 = { 0x40000058, 0x4000005C };
 __declspec(section ".rodata") static C5E7B14 kc = { { 1, 0, 1 } };
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Get(void *);
-extern "C" void SeasonTeamCellHolder_Set(void *, void *);
-extern "C" void *SeasonTeamCellHolder_Access(void *);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void PlayerRowHolder_Set(void *, void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
@@ -519,11 +515,10 @@ void SpeechFileList_PushBack(void *, void *);
 void *SpeechFileListIter_Get(void *);
 void *SpeechFileListIter_Next(void *);
 s32 Scene_IsFileLoaded(void *, u32);
-extern void fn_1_DA87C(void *, s32);
 extern s32 *SpeechFileList_GetFront(void *);
 s32 SpeechFileList_GetCount(void *arg0);
 void SpeechFileList_PopFront(void *arg0);
-void SpeechFiles_AreLoaded(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
+void SpeechFiles_AreLoaded(void *arg0) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 void SpeechFiles_Request(s32 arg0, u32 *arg1) {
     s32 it;
@@ -786,7 +781,7 @@ void *SeasonMessageList_Destroy(void *arg0, int arg1) {
 }
 
 void MessageQueue_Clear(void *);
-void SeasonMessage_DestroyDetails(void *, int);
+void *SeasonMessage_DestroyDetails(void *, s32);
 void *SeasonMessageList_GetCount(void *);
 void *SeasonMessageList_Destroy(void *, int);
 void SeasonMessageList_Clear(void *);
@@ -1038,11 +1033,8 @@ void *MessageQueue_GetDetails(u8 *arg0) {
     return r;
 }
 
-extern void SortTable_Init(void *, u32, s32);
 extern void SortTable_SetEntry(void *, u32, s32, void *);
-extern void SortTable_Sort(void *, s32);
 extern void *SortTable_GetEntryValue(void *, u32);
-extern void SortTable_Delete(void *);
 void QueuedMessage_Copy(s32 *arg0, const s32 *arg1);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -1182,11 +1174,11 @@ void TalkLog_Free(void) {
     }
 }
 
-extern void SeasonMessageExtraList_Destroy(void);
-extern void SeasonMessageNode_GetValue(void);
+extern void *SeasonMessageExtraList_Destroy(void *, s32);
+extern void *SeasonMessageNode_GetValue(void *);
 extern void fn_1_46055C(void);
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 void *lbl_1_data_152A60[24] = {
     0, 0, (void *)FreeAgentSigningsPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)FreeAgentSigningsPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

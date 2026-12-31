@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/model/uniform_painter.h"
+#include "game/model/model.h"
 
 #pragma cplusplus on
 class SeqOwner159 { public: u8 pad0; };
@@ -110,26 +111,9 @@ typedef struct TexBinder158FB4 {
     void *painter;
     TexSource158FB4 *source;
 } TexBinder158FB4;
-extern s32 Look_GetBodyLifePlace(TexSource158FB4 *);
-extern s32 Look_GetWristband1Place(TexSource158FB4 *);
-extern s32 Look_GetWristband2Place(TexSource158FB4 *);
-extern s32 Look_GetRightGlovePlace(TexSource158FB4 *);
-extern s32 Look_GetLeftGlovePlace(TexSource158FB4 *);
-extern s32 Look_GetHeadGearPlace(TexSource158FB4 *);
-extern s32 Look_GetMaskGearPlace(TexSource158FB4 *);
-extern s32 Look_GetChestGearPlace(TexSource158FB4 *);
-extern s32 Look_GetFacePlace(TexSource158FB4 *);
-extern s32 Look_GetSpecialFacePlace(TexSource158FB4 *);
-extern s32 Look_GetRightSkinPlace(TexSource158FB4 *);
-extern s32 Look_GetLeftSkinPlace(TexSource158FB4 *);
-extern s32 Look_GetHairPlace(TexSource158FB4 *);
-extern s32 Look_GetBeardPlace(TexSource158FB4 *);
-extern s32 Look_GetGlassesPlace(TexSource158FB4 *);
-extern s32 Look_GetRightEarringPlace(TexSource158FB4 *);
-extern s32 Look_GetLeftEarringPlace(TexSource158FB4 *);
-extern void UniformPainter_PaintShirt(void *, TexSlot158FB4 *, TexSlot158FB4 *, TexSource158FB4 *);
-extern void UniformPainter_PaintCap(void *, TexSlot158FB4 *, TexSlot158FB4 *, TexSource158FB4 *);
-extern void UniformPainter_UseShirtPicture(void *, TexSlot158FB4 *, TexSlot158FB4 *, TexSource158FB4 *);
+extern void UniformPainter_PaintShirt(void *, void *, void *, void *);
+extern void UniformPainter_PaintCap(void *, void *, void *, void *);
+extern void UniformPainter_UseShirtPicture(void *, void *, void *, void *);
 extern void fn_1_157384(void *, s32, s32, s32);
 extern void fn_1_157A58(void *, s32, s32, s32);
 /* Tells which kind of piece it is, which painter it uses and whose look it follows. */

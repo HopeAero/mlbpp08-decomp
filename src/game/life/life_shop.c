@@ -8,6 +8,7 @@
 #include "game/life/life_position_panel.h"
 #include "game/life/life_shop_menu.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/season/season_dates.h"
 typedef struct { s32 v[5]; } Tbl4CBFDC;
 extern s32 Life_GetSkillLevel(s32);
 typedef struct { s32 v[5]; } Tbl4CBECC;
@@ -30,12 +31,11 @@ public:
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
@@ -155,7 +155,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -427,7 +426,6 @@ extern "C" void LifeShop_AddGear(List_4C9148 *self) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *LifeShopItemList_Destroy(void *list, s32 mode);
 extern "C" void LifeShopItemList_Add(s32 *list, s32 id);
 extern "C" void LifeShop_AddRange(s32 *list, s32 from, s32 to, s32 limit);
 extern "C" void LifeShop_AddIfRanked(s32 *list, s32 id, s32 limit);
@@ -505,10 +503,9 @@ extern "C" void LifeShop_AddTraining(List_4C9148 *self) {
 extern "C" s32 LifeShop_PickGolfClubs(void);
 extern "C" s32 LifeShop_PickFishingRod(void);
 extern "C" s32 LifeShop_PickDarts(void);
-extern "C" s32 fn_1_4A3E2C(void);
+extern "C" u32 fn_1_4A3E2C(void);
 extern "C" s32 Life_GetSpouse(void);
 extern "C" s32 Life_GetFiancee(void);
-extern "C" s32 Season_CalcDayOfYear(void *, s32, s32);
 /* the groups that depend on what was reached before, and the last days of the year */
 extern "C" void LifeShop_AddLuxury(List_4C9148 *self) {
     s32 limit = Season_GetYearIndex();

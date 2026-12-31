@@ -7,6 +7,7 @@
 #include "game/arrange/fielder_role_menu.h"
 #include "game/mii/mii.h"
 #include "game/roster/player_card.h"
+#include "game/system/step_stack.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 typedef struct ADDA0S { s32 pad0; s32 a[5]; s32 n; } ADDA0S;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -371,7 +372,6 @@ int StepStack_Destroy(int, int);
 void fn_1_ADB60(int *, int);
 void StepStack_GoNext(void *);
 void StepStack_SetOuterStep(void *, int);
-void StepStack_Run(void *, AC738_Entry *, int);
 s32 Match_GetGameMode(void);
 void Match_SetGameMode(s32);
 

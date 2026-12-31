@@ -80,7 +80,7 @@ class VObj5D1604 { public:
 };
 #pragma cplusplus reset
 extern s32 Season_CalcOffsetDate(s32, s32);
-extern s32 Season_IsEventDay(s32, s32, u32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
 static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) {
@@ -93,7 +93,7 @@ extern s32 lbl_1_bss_2096C;
 extern const s32 lbl_1_rodata_3D398[];
 extern const u32 lbl_1_rodata_3D378[];
 #pragma cplusplus on
-extern "C" s32 Season_GetNextDay(void *, u32);
+extern "C" s32 Season_GetNextDay(void *, s32);
 extern "C" void Season_SetToday(s32);
 class VObj_5D8524 {
 public:
@@ -120,7 +120,7 @@ static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
 }
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
-extern s32 Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -174,7 +174,6 @@ extern "C" int Season_IsPostseason(Obj5D64D4 *);
 
 /* Raise boost when crossing 3 (x1.75) or 6 (x1.20) years of service, then
    scale it by the current-salary band table (gSalaryRaises). */
-extern u16 Contract_GetPastServiceTime(void *);
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -633,7 +632,7 @@ extern "C" u32 Season_GetPreviousDay(Obj5D64D4 *p, u32 a1) {
 }
 
 /* Tells which day comes after a date; in winter only the days with something to do count. */
-extern "C" s32 Season_GetNextDay(void *p0, u32 arg0) {
+extern "C" s32 Season_GetNextDay(void *p0, s32 arg0) {
     s32 hi;
     s32 lo;
     s32 arg = arg0;
@@ -716,7 +715,7 @@ done:
 #pragma cplusplus reset
 
 /* Tells the present year. */
-void *Season_GetYear(void) {
+void *Season_GetYear(void *arg0) {
     return (char *)Season_GetYearIndex() + 0x7D8;
 }
 
@@ -732,7 +731,7 @@ static inline s32 Obj5D64D4_find12(Obj5D64D4 *obj, u32 v) {
     return 12;
 }
 /* Turns a month and a day into a date of the season. */
-extern "C" u32 Season_GetDateOf(Obj5D64D4 *arg0, s32 arg1, u32 arg2) {
+extern "C" s32 Season_GetDateOf(Obj5D64D4 *arg0, s32 arg1, s32 arg2) {
     return arg2 + *arg0->vf30(arg1 + 0x10) - 1;
 }
 
@@ -747,7 +746,7 @@ extern "C" s32 Season_GetDayOfMonth(Obj5D64D4 *arg0) {
 }
 
 /* Tells the day of the month of a date. */
-extern "C" s32 Season_GetDayOfMonthAt(Obj5D64D4 *arg0, u32 arg1) {
+extern "C" s32 Season_GetDayOfMonthAt(Obj5D64D4 *arg0, s32 arg1) {
     s32 i = Obj5D64D4_findIdx(arg0, arg1);
     return arg1 - *arg0->vf30(i + 0x10) + 1;
 }
@@ -769,7 +768,7 @@ done:
 }
 
 /* Tells the month of a date. */
-extern "C" s32 Season_GetMonthAt(Obj5D64D4 *arg0, u32 arg1) {
+extern "C" s32 Season_GetMonthAt(Obj5D64D4 *arg0, s32 arg1) {
     s32 i;
     for (i = 1; i <= 12; i++) {
         if (Season_IsDayInRange(arg0->vf30(i + 0x10), arg1) != 0) {
@@ -809,7 +808,7 @@ extern "C" u32 Season_CalcWeekday(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* Tells how many days a month has, leap years included. */
-extern "C" s32 Season_GetDaysInMonth(s32 arg0, s32 year, s32 month) {
+extern "C" s32 Season_GetDaysInMonth(void *arg0, s32 year, s32 month) {
     extern const s32 lbl_1_rodata_3D3C8[];
     if (month == 2) {
         s32 y = year + 2000;
@@ -830,7 +829,7 @@ extern "C" s32 Season_GetDaysInMonth(s32 arg0, s32 year, s32 month) {
     return lbl_1_rodata_3D3C8[month - 1];
 }
 /* The day of a leap year, counted from the first of January. */
-extern "C" s32 Season_CalcDayOfYear(s32 arg0, s32 month, s32 day) {
+extern "C" s32 Season_CalcDayOfYear(void *arg0, s32 month, s32 day) {
     extern const s32 lbl_1_rodata_3D3F8[];
     s32 days = 0;
     int i;
@@ -839,7 +838,7 @@ extern "C" s32 Season_CalcDayOfYear(s32 arg0, s32 month, s32 day) {
 }
 
 /* Gives the day of the month of a fixed event. */
-extern "C" s32 Season_GetEventDayOfMonth(Obj5D64D4 *arg0) {
+extern "C" s32 Season_GetEventDayOfMonth(Obj5D64D4 *arg0, u32 arg1) {
     s32 i;
     u32 v = *arg0->vf34();
     i = Obj5D64D4_find12(arg0, v);
@@ -923,12 +922,12 @@ extern "C" s32 Season_CalcEventDay(Obj5D64D4 *arg0, s32 rule, s32 year) {
 #pragma cplusplus reset
 
 /* Gives the day of the month of one of the stops of the winter calendar. */
-extern "C" s32 Season_GetStopDayOfMonth(Obj5D64D4 *arg0) {
+extern "C" s32 Season_GetStopDayOfMonth(Obj5D64D4 *arg0, s32 arg1) {
     return dayOfMonth5D52A0(arg0, *arg0->vf38());
 }
 
 /* Gives the date of a fixed event of the year: playoff days, end of trades, first of each month and others. */
-extern "C" u32 Season_GetEventDate(Obj5D64D4 *arg0, s32 arg1) {
+extern "C" s32 Season_GetEventDate(Obj5D64D4 *arg0, s32 arg1) {
     return *arg0->vf34();
 }
 /* The date of a day of the month a rule falls in. */
@@ -953,7 +952,7 @@ extern "C" s32 Season_CalcEventDate(Obj5D64D4 *arg0, s32 rule, s32 year) {
 }
 
 /* Gives the date of one of the twenty stops of the winter calendar. */
-extern "C" u32 Season_GetStopDate(Obj5D64D4 *arg0) {
+extern "C" u32 Season_GetStopDate(Obj5D64D4 *arg0, s32 arg1) {
     return *arg0->vf38();
 }
 /* The date of a day counted from a rule: moved to the weekday that is asked for, if any. */
@@ -999,7 +998,7 @@ extern "C" s32 Season_CalcOffsetDate(s32 arg0, s32 which) {
 
 #pragma dont_inline on
 /* Tells whether a day is that of a fixed event. */
-extern "C" s32 Season_IsEventDay(s32 arg0, s32 unused, u32 arg2) {
+extern "C" s32 Season_IsEventDay(void *arg0, s32 unused, u32 arg2) {
     return *((Obj5D64D4 *)arg0)->vf34() == arg2;
 }
 #pragma dont_inline reset
@@ -1040,17 +1039,17 @@ extern "C" s32 Season_IsOffsetDay(Obj5D64D4 *arg0, s32 which, s32 date) {
 
 #pragma cplusplus on
 /* Tells whether a day is one given stop of the winter calendar. */
-extern "C" s32 Season_IsStopDay(Obj5D644C *arg0, s32 unused, u32 arg2) {
+extern "C" s32 Season_IsStopDay(Obj5D644C *arg0, s32 unused, s32 arg2) {
     return *arg0->vf38() == arg2;
 }
 
 /* Tells if a date falls in one of the periods of the year. */
-extern "C" s32 Season_IsInPeriod(Obj5D644C *arg0, s32 unused, u32 arg2) {
+extern "C" s32 Season_IsInPeriod(Obj5D644C *arg0, s32 unused, s32 arg2) {
     return Season_IsDayInRange(arg0->vf30(), arg2);
 }
 
 /* Tells which part of the year a date is in: season, one of the playoff rounds, winter or spring. */
-extern "C" s32 Season_GetPhaseAt(Obj5D64D4 *arg0, u32 arg1) {
+extern "C" s32 Season_GetPhaseAt(Obj5D64D4 *arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 30; i++) {
         if (Season_IsDayInRange(arg0->vf30(i), arg1) != 0) {
@@ -1062,7 +1061,7 @@ extern "C" s32 Season_GetPhaseAt(Obj5D64D4 *arg0, u32 arg1) {
 
 extern "C" u32 Season_GetPreviousDay(Obj5D64D4 *, u32);
 /* Gives the date of the first day of a month. */
-extern "C" u32 Season_GetMonthStart(Obj5D64D4 *arg0, s32 arg1) {
+extern "C" s32 Season_GetMonthStart(Obj5D64D4 *arg0, s32 arg1) {
     return *arg0->vf30(arg1 + 0x10);
 }
 
@@ -1122,7 +1121,7 @@ extern "C" int Season_IsSeptemberOrWinter(Obj5D64D4 *arg0, u32 arg1) {
 
 #pragma optimize_for_size reset
 /* Tells how many days are left to a fixed event. */
-extern "C" s32 Season_GetDaysToEvent(Obj5D64D4 *arg0) {
+extern "C" s32 Season_GetDaysToEvent(Obj5D64D4 *arg0, s32 arg1) {
     return *arg0->vf34() - Season_GetToday();
 }
 #pragma cplusplus on
@@ -1159,17 +1158,17 @@ extern "C" s32 Season_GetDaysToOffset(Obj5D64D4 *arg0, s32 which) {
 extern "C" u32 Season_GetToday(void);
 #pragma dont_inline on
 /* Tells whether a day is the last of a period of the calendar. */
-extern "C" s32 Season_IsPeriodEnd(Obj5D644C *arg0, s32 unused, u32 arg2) {
+extern "C" s32 Season_IsPeriodEnd(Obj5D644C *arg0, s32 unused, s32 arg2) {
     return Season_IsLastDayOf(arg0->vf30(), arg2);
 }
 #pragma dont_inline reset
 
 /* Tells whether a day is the first of a period of the calendar. */
-extern "C" s32 Season_IsPeriodStart(Obj5D644C *arg0, s32 unused, u32 arg2) {
+extern "C" s32 Season_IsPeriodStart(Obj5D644C *arg0, s32 unused, s32 arg2) {
     return Season_IsFirstDayOf(arg0->vf30(), arg2);
 }
 
-extern "C" u32 Season_GetRegularSeasonEnd(Obj5D64D4 *arg0) {
+extern "C" s32 Season_GetRegularSeasonEnd(Obj5D64D4 *arg0) {
     return arg0->vf30(0)[1];
 }
 
@@ -1192,7 +1191,7 @@ extern "C" s32 Season_IsOffSeason(Obj5D64D4 *arg0) {
 }
 
 /* Tells whether a day is out of the season, from 1 November to the end of spring training. */
-extern "C" s32 Season_IsOffSeasonAt(Obj5D64D4 *arg0, u32 arg1) {
+extern "C" s32 Season_IsOffSeasonAt(Obj5D64D4 *arg0, s32 arg1) {
     s32 r = 0;
     if (arg1 >= *arg0->vf30(5) || arg1 <= arg0->vf30(7)[1]) {
         r = 1;
@@ -1525,7 +1524,7 @@ extern "C" s32 Season_GetWeekday(Obj5D64D4 *arg0) {
 #pragma opt_propagation reset
 
 /* Works out on which day of the week a month starts. */
-u32 Season_CalcFirstWeekday(s32 arg0, s32 arg1, s32 arg2) {
+s32 Season_CalcFirstWeekday(void *arg0, s32 arg1, s32 arg2) {
     s32 y = arg1 + 2000;
     s32 n;
     if (arg2 < 3) {

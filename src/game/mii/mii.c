@@ -8,6 +8,7 @@
 #include "engine/scene/node3d.h"
 #include "game/mii/mii_team.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/gfx/file_loader.h"
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -81,7 +82,6 @@ extern void Screen_AttachNode(void *, s32);
 #pragma dont_inline reset
 
 extern void* Engine_GetFiles(void);
-extern s32 FileLoader_IsLoaded(void*, s32);
 
 #pragma dont_inline on
 
@@ -156,12 +156,12 @@ int Mii_IsInConsole(void *p, void *q) {
     return RFLIsAvailableOfficialData(q) != 0;
 }
 
-int fn_1_DBBC0(void) {
+u16 fn_1_DBBC0(void *arg0) {
     return 100;
 }
 
 /* Asks for a Mii of the console to be made in a place. */
-s32 Mii_TakeFromConsole(u8 *arg0, void *arg1, s32 arg2) {
+s32 Mii_TakeFromConsole(u8 *arg0, void *arg1, u16 arg2) {
     u8 *p;
     if (RFLIsAvailableOfficialData(arg1) == 0) {
         return 0;
@@ -176,7 +176,7 @@ s32 Mii_TakeFromConsole(u8 *arg0, void *arg1, s32 arg2) {
 
 s32 RFLGetAdditionalInfo(void *, s32, s32, s32);
 /* Tells whether a Mii of the console has a certain mark, taken as favourite. */
-s32 Mii_IsConsoleFavorite(s32 arg0, s32 arg1) {
+s32 Mii_IsConsoleFavorite(void *arg0, u16 arg1) {
     u8 buf[0x48];
     if (RFLGetAdditionalInfo(buf, 0, 0, arg1) == 0) {
         return (*(u32 *)(buf + 0x34) >> 17) & 1;
@@ -234,16 +234,16 @@ s32 Mii_GetRemoteState(void *arg0, s32 arg1) {
 }
 
 /* Tells whether there is a Mii in a place of a Wii Remote. */
-s32 Mii_IsInRemote(void *arg0, void *arg1, s32 arg2) {
+s32 Mii_IsInRemote(void *arg0, void *arg1, u16 arg2) {
     return RFLIsAvailableControllerData(arg1, arg2) != 0;
 }
 
-s32 fn_1_DBDCC(void) {
+u16 fn_1_DBDCC(void *arg0) {
     return 10;
 }
 
 /* Asks for a Mii of a Wii Remote to be made in a place. */
-s32 Mii_TakeFromRemote(void *arg0, void *arg1, u16 arg2, s32 arg3) {
+s32 Mii_TakeFromRemote(void *arg0, void *arg1, u16 arg2, u16 arg3) {
     char *p;
     if (RFLIsAvailableControllerData(arg1, arg2) == 0) {
         return 0;
@@ -365,7 +365,7 @@ extern void Thread_Yield(void);
 extern const f32 lbl_1_rodata_E370;
 extern const f32 lbl_1_rodata_E374;
 /* Waits for the console's drawing to be done before the Miis are made. */
-void Mii_PrepareDrawing(void) {
+void Mii_PrepareDrawing(void *arg0) {
     GXFlush();
     Gfx_WaitDrawDone(gGraphics);
     GXDisableBreakPt();
@@ -392,7 +392,7 @@ void Mii_MakeAsked(char* arg0) {
 }
 
 /* Puts the console's drawing back as the game wants it after making the Miis. */
-void Mii_RestoreDrawing(void) {
+void Mii_RestoreDrawing(void *arg0) {
     f32 color[4] __attribute__((aligned(16)));
     ClearColorDC19C clear;
     u8 *gfx;
@@ -853,8 +853,8 @@ s8 lbl_1_bss_81D5;
 u32 lbl_1_bss_81D8[4];
 u32 lbl_1_bss_81E8[4];
 
-extern void Node3D_Draw();
-extern void Node3D_Update();
+extern void Node3D_Draw(void *);
+extern void Node3D_Update(void *);
 
 void *lbl_1_data_15C90[8] = {
     0, 0, (void *)Mii_DestroyManager,

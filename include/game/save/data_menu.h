@@ -30,6 +30,11 @@ void SavedPlayers_UnpackAllToMatch(u8 *);
 void *DataMenu_GetText(s32);
 void *PlayerSaveList_New(void *);
 void PlayerSaveList_StartSave(void *, s32);
+void *SavedPlayersStore_Create(void *);
+void SavedPlayersStore_SetDestIndices(void *, u32, s32 *);
+void SavedPlayersStore_ClearSlot(void *, s32);
+void SavedPlayers_PackAllFromMatch(void *);
+void fn_1_2C83B4(void *, s32);
 
 #ifdef __cplusplus
 }

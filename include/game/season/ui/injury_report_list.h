@@ -21,6 +21,7 @@ void MatchPlayerRecordCache_Close(void);
 void MatchInjury_RollAndApply(void *);
 void MatchInjury_AddPartChance(void *, u16 *);
 u8 MatchInjury_GetPartFlags(void *);
+void StandingsHelpPrompt_SetPromptVisible(void *, s32);
 
 #ifdef __cplusplus
 }

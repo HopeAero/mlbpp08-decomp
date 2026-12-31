@@ -11,6 +11,8 @@
 #include "pair.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/label_and_slides.h"
+#include "game/system/file_set.h"
+#include "game/ui/batter_grade_row.h"
 u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void);
 void LifeInputPanel_Update(void *);
@@ -90,15 +92,13 @@ void LifeInputPanel_Release(void *);
 void *LifeAdvantagePanel_Create(void *);
 void *PanelPictureList_Init(void *);
 extern void *lbl_1_data_132738[];
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void fn_1_D8B7C(void *, s32);
-void LifeInputPanel_Destroy(void *, s32);
+void *LifeInputPanel_Destroy(void *, s32);
 void *LifeHandPanel_Create(void *);
 void *LifeInputPanel_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *ListCursor_Create(void *);
-void *Math_ClearVec4(void *);
 extern void *lbl_1_data_132760[];
 extern void *lbl_1_data_1326C8[];
 void *PanelPictureList_Create(void *);
@@ -366,8 +366,8 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" int ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_GetLastVisibleRow(void *);
-extern "C" void *ListCursor_MoveUp(void *);
-extern "C" void *ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 }
@@ -476,7 +476,6 @@ struct B402074 { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" V4031EC_134 *Screen_CreatePanel(void *, s32);
 extern "C" void *LifeInputPanel_GetGroup(void *);
 extern "C" void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-extern "C" void Math_CopyVec4_F118(f32 *, f32 *);
 extern "C" void PanelPictureList_Append(s32 *, s32 *);
 extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
@@ -484,7 +483,7 @@ extern "C" void LifeInputPanel_Build(void *);
 extern "C" V4031EC_840 *CursorFrame_New(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void *Vec_Subtract(void *, void *, void *);
+extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void ListCursor_SetColumns(void *, s32);
@@ -624,7 +623,7 @@ extern "C" void LifeAdvantagePanel_PlaceCursor(u8 *arg0) {
     f32 a = (f32)(*(u16 *)(arg0 + 0x820) + *(u16 *)(arg0 + 0x824) * ListCursor_GetVisibleRow(arg0 + 0x7B0));
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x7AC), (f32)(*(u16 *)(arg0 + 0x81E) + *(u16 *)(arg0 + 0x822) * ListCursor_GetColumn(arg0 + 0x7B0)), a);
 }
-extern "C" s32 Math_SetPoint(...);
+extern "C" void Math_SetPoint(void *, f32, f32);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
 struct ScrollMove4027A0 {
@@ -765,21 +764,21 @@ static inline void vis402B40(void *o, int v) { ((V402B40 *)o)->vf10(v); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
-extern void LifeInputPanel_GetPoint(void);
-extern void LifeInputPanel_GetX(void);
-extern void LifeInputPanel_GetY(void);
-extern void LifeInputPanel_IsAccepted(void);
-extern void LifeInputPanel_IsCancelled(void);
-extern void LifeInputPanel_IsVisible(void);
-extern void LifeInputPanel_NextStep(void);
-extern void LifeInputPanel_PreviousStep(void);
-extern void LifeInputPanel_RunState(void);
-extern void LifeInputPanel_SetAccepted(void);
-extern void LifeInputPanel_SetCancelled(void);
-extern void LifeInputPanel_SetLevel(void);
-extern void LifeInputPanel_SetPoint(void);
-extern void LifeInputPanel_SetPos(void);
-extern void LifeInputPanel_SetVisible(void);
+extern s32 LifeInputPanel_GetPoint(void *);
+extern s32 LifeInputPanel_GetX(void *);
+extern s32 LifeInputPanel_GetY(void *);
+extern u8 LifeInputPanel_IsAccepted(u8 *);
+extern u8 LifeInputPanel_IsCancelled(u8 *);
+extern s32 LifeInputPanel_IsVisible(void *);
+extern void LifeInputPanel_NextStep(u8 *);
+extern void LifeInputPanel_PreviousStep(u8 *);
+extern void LifeInputPanel_RunState(void *);
+extern void LifeInputPanel_SetAccepted(u8 *, u8);
+extern void LifeInputPanel_SetCancelled(u8 *, u8);
+extern s32 LifeInputPanel_SetLevel(void *);
+extern s32 LifeInputPanel_SetPoint(void *);
+extern s32 LifeInputPanel_SetPos(void *);
+extern void LifeInputPanel_SetVisible(void *, s32);
 s32 lbl_1_data_1324D8[34] = {
     0x400f685c, 0x400f68a4, 0x400f68ec, 0x400f6934, 0x400f697c, 0x400f69c4, 0x400f6a0c, 0x400f6a54, 0x400f6a9c,
     0x400f6ae4, 0x400f6b2c, 0x400f6b74, 0x400f6bbc, 0x400f6c04, 0x400f6c4c, 0x400f6c94, 0x400f6cdc, 0x400f6d24,
@@ -1026,7 +1025,6 @@ extern "C" {
     void *LifeInputPanel_GetGroup(void *);
     V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-    void Math_CopyVec4_F118(f32 *, f32 *);
     u32 __cvt_fp2unsigned(f32);
     void ListCursor_InitGrid(void *, s32, s32, s32, s32);
     V4031EC_840 *CursorFrame_New(void *, s32);
@@ -1102,8 +1100,8 @@ void LifeHandPanel_Open(void *arg0) {
     LifeInputPanel_SetState(arg0, 2);
 }
 
-extern void *ListCursor_MoveUp(void *);
-extern void *ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 extern void LifeHandPanel_PlaceCursor(u8 *);
 #pragma cplusplus on
 /* Handles the buttons of the panel of hands. */

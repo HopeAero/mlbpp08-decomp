@@ -372,7 +372,7 @@ void *Condition_GetEnergy(void *arg0) {
     return (void *)((Unk5C15B0 *)arg0)->energy;
 }
 
-void Condition_SetFatigue(Unk5C15B0 *arg0, s32 arg1, BOOL arg2) {
+void Condition_SetFatigue(Unk5C15B0 *arg0, s32 arg1, s32 arg2) {
     int value = arg1;
     int base = SeasonTuning_GetValue(3, 7);
     int max = base + SeasonTuning_GetValue(3, 0);
@@ -423,7 +423,7 @@ void fn_1_5C1668(Unk5C15B0 *arg0, s32 arg1) {
     arg0->unk4_24 = v;
 }
 
-u32 fn_1_5C1688(Unk5C15B0 *arg0) {
+s32 fn_1_5C1688(Unk5C15B0 *arg0) {
     return arg0->unk4_24;
 }
 

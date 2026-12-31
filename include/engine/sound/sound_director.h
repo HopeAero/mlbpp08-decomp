@@ -50,6 +50,14 @@ void fn_8002718C(void);
 s32 fn_800271A8(s32, s32);
 s32 SoundLoad_ClampToWaveMemory(s32, s32);
 void fn_8002724C(void *);
+void SoundDirector_SetSituation(void *);
+void fn_8002717C(void *, u8, u8, u8, u8);
+void fn_80027180(void *, u8, u8, u8, u8);
+void fn_80027184(void *, s32 *);
+s32 fn_80027190(void *, u16 **, s32 *, s32 *, s32);
+void fn_80027198(void *, s32 *);
+void fn_8002719C(void *, s32 *);
+void fn_8002729C(void *);
 
 #ifdef __cplusplus
 }

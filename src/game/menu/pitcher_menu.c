@@ -19,18 +19,21 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 struct VDelF7B88 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void PlayerNumberList_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
+extern void *PlayerNumberList_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_18D44[];
 extern void PitcherPick_Init(void *);
-extern void ListCursor_Create(void *);
-extern void PlayerNumberList_Create(void *);
+extern void *ListCursor_Create(void *);
+extern void *PlayerNumberList_Create(void *);
 extern void PitcherMenu_InitOptionFlags(u8 *);
 extern s32 PitcherMenu_GetFocusedIndex(void *);
 extern u8 *PlayerNumberList_GetAt(void *, s32);
@@ -39,7 +42,6 @@ extern u32 *Match_GetRules(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct ObjF6EF4 {
@@ -70,12 +72,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -83,7 +79,7 @@ extern "C" void Layout_LoadPoint(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
-extern "C" void LineupMenu_SetCardVisible(u8 *arg0, s32 arg1, s32 arg2);
+extern "C" void LineupMenu_SetCardVisible(void *, s32, s32);
 
 #pragma cplusplus on
 
@@ -266,7 +262,7 @@ void *PitcherMenu_Destroy(void *arg0, int arg1) {
 extern "C" void LineupMenuFlags_SetHeader(void *, s32);
 extern "C" void fn_1_1B448(void *, s32);
 extern "C" void LineupMenuFlags_SetControlTag(void *, s32);
-extern "C" void LineupMenu_SaveBackup(F77F4Obj *arg0);
+extern "C" void LineupMenu_SaveBackup(void *);
 /* Enables team header, pitcher cards, and player sheet and backs up the lineup. */
 extern "C" void PitcherMenu_Init(F77F4Obj *arg0) {
     LineupMenu_Init(arg0);
@@ -352,7 +348,6 @@ extern "C" u8 Match_GetRowPosition(s32, u8);
 extern "C" u8 Player_GetMainPosition(s32);
 extern "C" u8 Match_CountTeamRelievers(s32);
 extern "C" u8 Match_GetRelieverIndex(s32, s32);
-extern "C" s32 Lineup_FindRowOfPlayer(u8, s16);
 extern "C" void ScrollBar_SetCount(s32, s32);
 extern "C" s32 Match_GetRowPlayerRecord(s32, void *);
 /* Refreshes the cursors and player cards on the pitcher lineup screen. */
@@ -506,7 +501,6 @@ extern "C" s32 Match_GetSide(s32);
 extern "C" u8 Match_GetRowForm(s32, void *);
 extern "C" F8318Obj *PlayerRow_GetPlate(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void Math_CopyVec4_F118(f32 *, f32 *);
 extern "C" int PitcherPick_IsActive(void *);
 extern "C" int PitcherPick_GetIndex(int *);
 extern "C" void PitcherMenu_RefreshCards(F77F4Obj *);
@@ -593,8 +587,8 @@ int PitcherPick_GetIndex(int* arg0) { return *arg0; }
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void LineupMenu_ShowSheetPlayer(F77F4Obj *arg0, u8 arg1);
-extern "C" void LineupMenu_ShowCardPlayer(F77F4Obj *arg0, s32 arg1, u8 arg2);
+extern "C" void LineupMenu_ShowSheetPlayer(void *, u8);
+extern "C" void LineupMenu_ShowCardPlayer(void *, s32, u8);
 /* Updates the player cards and player sheet for the highlighted and picked pitchers. */
 extern "C" void PitcherMenu_RefreshCards(F77F4Obj *arg0) {
     u8 a;
@@ -624,24 +618,24 @@ extern "C" s16 PlayerPlate_GetHeight();
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" u8 PitcherMenu_IsMinorsEnabled(u8 *arg0);
 extern "C" u8 *PitcherMenu_GetOptionFlags(u8 *arg0);
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
 extern "C" void PitcherMenu_BuildRows(void *arg0);
 extern "C" void PitcherMenu_BuildTopButtons(u8 *arg0);
 extern "C" s32 PitcherMenu_GoBack(F77F4Obj *arg0);
 extern "C" s32 PitcherMenu_SelectOption(F77F4Obj *arg0, s32 arg1);
 extern "C" void PitcherMenu_UpdateList(ObjF6EF4 *arg0);
 extern "C" void PitcherMenu_UpdateTopButtons(F77F4Obj *arg0);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
 
 /* Creates the starting pitcher row and 40 reusable bullpen list rows. */
 extern "C" void PitcherMenu_BuildRows(void *arg0) {
@@ -726,7 +720,7 @@ s32 ListCursor_MoveRight(void *);
 void ListCursor_SetIndex(void *, s32);
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void LineupMenu_RestoreBackup(F77F4Obj *arg0);
+extern "C" void LineupMenu_RestoreBackup(void *);
 /* Handles controller input while the cursor is on the top buttons of the pitcher screen. */
 extern "C" void PitcherMenu_UpdateTopButtons(F77F4Obj *arg0) {
     s32 done = 0;
@@ -1097,7 +1091,7 @@ s32 PitcherMenu_GetFocusedIndex(void *arg0) {
 #pragma cplusplus on
 extern "C" u8 *PlayerNumberList_GetAt(void *, s32);
 extern "C" s32 PitcherMenu_CanSwap(void *, u8, u8);
-extern "C" void Lineup_SwapPlayers(u8, u8, u8, s32);
+extern "C" void Lineup_SwapPlayers(s32, s16, s16, s32);
 /* Swaps the picked pitcher and the highlighted pitcher in the team lineup. */
 extern "C" s32 PitcherMenu_ApplySwap(F77F4Obj *arg0) {
     u8 a = *PlayerNumberList_GetAt(arg0->unk314C, PitcherMenu_GetFocusedIndex(arg0));

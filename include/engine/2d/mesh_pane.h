@@ -9,6 +9,9 @@ extern "C" {
 #endif
 
 void *MeshPane_Create(void *);
+void MeshPane_SetRenderState(void *, void *);
+void MeshPane_SetMesh(void *, void *);
+void MeshPane_SetMaterial(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -9,8 +9,9 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_sheet.h"
 #include "game/season/ui/travel_map.h"
+#include "game/match/at_bat/broken_bat.h"
 extern u8 *gAtBat;
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 
 extern u8 lbl_1_data_8B50[];
 extern u8 lbl_1_data_8B80[];
@@ -100,7 +101,6 @@ struct Unk797DCCls {
 #pragma cplusplus reset
 extern s32 gMenuButtonMap[18];
 extern int Input_IsHeld(void *, int);
-extern s32 Traits_GetAfterHit(void *);
 extern u32 Input_GetControllerType();
 extern s32 Engine_GetPad(void);
 extern s32 PadManager_IsMotorEnabled(void);
@@ -115,7 +115,7 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 extern void *lbl_1_data_8C30[];
-extern void Screen_Create(void*);
+extern void *Screen_Create(void *);
 extern int Input_IsRepeating(void *, int);
 void **PadManager_GetMergedPad(s32, s32);
 void **PadManager_GetRemote(s32, s32);
@@ -131,10 +131,7 @@ typedef struct Unk23118Flags14C {
 void* Stadium_Get(void);
 extern void* gStadium[];
 extern void Traits_SetPopularBatter(void *, s32);
-extern void Traits_SetPinchHitterRole(void *, s32);
 extern void Traits_SetSwing(void *, s8);
-extern void Traits_SetBarehand(void *, s32);
-extern void Traits_SetConsistency(void *, s32);
 extern void Defense_ResetCustomInfield(u8 *, u8 *, s32);
 extern void Defense_ResetCustomOutfield(u8 *, u8 *, s32);
 extern u8 lbl_1_data_8B80[];
@@ -339,11 +336,9 @@ typedef struct {
 s32 Traits_HasPopularBatter(void *);
 s32 Traits_GetSwing(void *);
 s32 Traits_HasDefensiveLiability(void *);
-s32 Traits_GetPatience(void *);
 s32 Traits_HasHotHitter(void *);
 s32 Traits_HasBackToBack(void *);
 s32 Traits_HasToughOut(void *);
-s32 Traits_HasGoldGlover(void *);
 s32 Traits_HasRallyHitter(void *);
 s32 Traits_HasOppositeField(void *);
 s32 Traits_HasSprayHitter(void *);
@@ -355,72 +350,25 @@ s32 Traits_GetBasesLoaded(void *);
 s32 Traits_HasPinchHitter(void *);
 s32 Traits_HasTwoStrikeWeakness(void *);
 s32 Traits_HasFirstPitch(void *);
-s32 Traits_HasTrashTalk(void *);
-s32 Traits_HasBarehand(void *);
 s32 Traits_HasPullHitter(void *);
 s32 Traits_GetStealing(void *);
-s32 Traits_HasTackle(void *);
-s32 Traits_HasAggressiveRunning(void *);
 s32 Traits_GetBaseRunning(void *);
-s32 Traits_GetHeadfirstSlide(void *);
-s32 Traits_HasOwnManner(void *);
 s32 Traits_GetThrowing(void *);
-s32 Traits_HasBlocker(void *);
-s32 Traits_GetStealTactic(void *);
-s32 Traits_GetTeamMorale(void *);
-s32 Traits_HasMoodMaker(void *);
-s32 Traits_GetInjury(void *);
 s32 Traits_GetConsistency(void *);
-s32 Traits_GetReach(void *);
-s32 Traits_HasErrorProne(void *);
 s32 Traits_GetBuntTactic(void *);
 s32 Traits_HasTableSetter(void *);
-s32 Traits_HasBreakup(void *);
-s32 Traits_HasLaserBeam(void *);
 s32 Traits_HasRefined(void *);
-s32 Traits_HasAggressiveFielding(void *);
 s32 Traits_HasSpiderCatch(void *);
-s32 Traits_GetDayGame(void *);
-s32 Traits_GetRain(void *);
-s32 Traits_GetNightGame(void *);
 s32 Traits_GetInfieldHit(void *);
-s32 Traits_HasPopularPitcher(void *);
 s32 Traits_GetPitchMix(void *);
-s32 Traits_HasQuickTempo(void *);
-s32 Traits_GetPinchPitching(void *);
-s32 Traits_HasPoorSetPosition(void *);
 s32 Traits_HasSlowStarter(void *);
-s32 Traits_HasPoorCloser(void *);
-s32 Traits_GetHeavyBall(void *);
-s32 Traits_GetLuck(void *);
-s32 Traits_HasGyroball(void *);
-s32 Traits_GetRecovery(void *);
-s32 Traits_HasStrongFinisher(void *);
-s32 Traits_HasPickoff(void *);
-s32 Traits_HasReflexes(void *);
-s32 Traits_HasWild(void *);
-s32 Traits_GetPitcherConsistency(void *);
-s32 Traits_GetVersusLeftyBatter(void *);
-s32 Traits_HasIntimidatingPitcher(void *);
-s32 Traits_GetSafePitch(void *);
-s32 Traits_HasPokerFace(void *);
-s32 Traits_GetQuickRelease(void *);
-s32 Traits_HasNaturalCut(void *);
-s32 Traits_HasCareless(void *);
-s32 Traits_GetBreakingSpin(void *);
-s32 Traits_HasLowPitch(void *);
-s32 Traits_GetFastballLife(void *);
-s32 Traits_HasSameDelivery(void *);
-s32 Traits_HasDrK(void *);
-s32 Traits_HasGoodEye(void *);
-s32 Traits_GetPitcherRole(void *);
+u32 Traits_GetPitcherRole(void *);
 
 /* Gathers all the special abilities of a player in one block of bits. */
 void Player_PackTraits(void *self, Bits74960 *b)
 {
     s32 Traits_HasIntimidatingHitter(void *);
     s32 Traits_HasBattler(void *);
-    s32 Traits_HasShortTemper(void *);
     b->f0_0 = Traits_HasPopularBatter(self);
     b->f0_1 = Traits_HasPinchHitterRole(self);
     b->f0_2 = Traits_HasDefensiveSubRole(self);
@@ -651,7 +599,6 @@ void Player_SetPinchHitterRoleTrait(void *arg0, s8 arg1) {
     }
 }
 
-extern void Traits_SetDefensiveSubRole(void *, s32);
 /* Sets whether the player is used as a defensive replacement. */
 void Player_SetDefensiveSubTrait(void *arg0, s8 arg1) {
     if (arg1) {
@@ -661,7 +608,6 @@ void Player_SetDefensiveSubTrait(void *arg0, s8 arg1) {
     }
 }
 
-extern void Traits_SetPinchRunnerRole(void *, s32);
 /* Sets whether the player is used as a pinch runner. */
 void Player_SetPinchRunnerTrait(void *arg0, s8 arg1) {
     if (arg1) {
@@ -676,7 +622,6 @@ void Player_SetSwingTrait(void *arg0, s8 arg1) {
     Traits_SetSwing((u8 *)arg0 + 0x7C, arg1);
 }
 
-extern void Traits_SetDefensiveLiability(void *, s32);
 /* Sets whether the player is a liability on defense. */
 void Player_SetDefensiveLiabilityTrait(void *arg0, s8 arg1) {
     if (arg1) {
@@ -839,7 +784,6 @@ void Player_SetBarehandTrait(void *arg0, s32 arg1) {
     }
 }
 
-extern void Traits_SetPullHitter(void *, s32);
 void Player_SetPullHitterTrait_75888(void *arg0, s8 arg1) {
     if (arg1) {
         Traits_SetPullHitter((u8 *)arg0 + 0x7C, 1);
@@ -848,7 +792,6 @@ void Player_SetPullHitterTrait_75888(void *arg0, s8 arg1) {
     }
 }
 
-extern void Traits_SetStealing(void *, s8);
 /* Sets how good the player is at stealing bases. */
 void Player_SetStealingTrait(void *arg0, s8 arg1) {
     Traits_SetStealing((u8 *)arg0 + 0x7C, arg1);
@@ -866,7 +809,6 @@ void Player_SetAggressiveRunningTrait(void *arg0, s8 arg1) {
     Traits_SetAggressiveRunning((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetBaseRunning(void *, s8);
 /* Sets how good the player is at running the bases. */
 void Player_SetBaseRunningTrait(void *arg0, s8 arg1) {
     Traits_SetBaseRunning((u8 *)arg0 + 0x7C, arg1);
@@ -883,7 +825,6 @@ void Player_SetOwnMannerTrait(void *arg0, s8 arg1) {
     Traits_SetOwnManner((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetThrowing(void *, s8);
 /* Sets how accurate the player's throws are. */
 void Player_SetThrowingTrait(void *arg0, s8 arg1) {
     Traits_SetThrowing((u8 *)arg0 + 0x7C, arg1);
@@ -911,7 +852,6 @@ void Player_SetIntimidatingHitterTrait(void *arg0, s8 arg1) {
     }
 }
 
-extern void Traits_SetTeamMorale(void *, s8);
 /* Sets whether the player lifts or lowers the morale of the team. */
 void Player_SetTeamMoraleTrait(void *arg0, s8 arg1) {
     Traits_SetTeamMorale((u8 *)arg0 + 0x7C, arg1);
@@ -927,7 +867,6 @@ void Player_SetMoodMakerTrait(void *arg0, s8 arg1) {
     }
 }
 
-extern void Traits_SetInjury(void *, s8);
 /* Gives how easily the player gets hurt. */
 void Player_SetInjuryTrait(void *arg0, s8 arg1) {
     Traits_SetInjury((u8 *)arg0 + 0x7C, arg1);
@@ -956,7 +895,6 @@ void Player_SetErrorProneTrait(void *arg0, s8 arg1) {
     Traits_SetErrorProne((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetBuntTactic(void *, s8);
 /* Sets whether the player bunts to advance runners or never does. */
 void Player_SetBuntTacticTrait(void *arg0, s8 arg1) {
     Traits_SetBuntTactic((u8 *)arg0 + 0x7C, arg1);
@@ -1010,7 +948,6 @@ void Player_SetSpiderCatchTrait(void *arg0, s8 arg1) {
     Traits_SetSpiderCatch((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetPivotMan(void *, s32);
 /* Sets whether the player turns double plays easily. */
 void Player_SetPivotManTrait(void *arg0, s32 arg1) {
     if (arg1) {
@@ -1020,7 +957,6 @@ void Player_SetPivotManTrait(void *arg0, s32 arg1) {
     }
 }
 
-extern void Traits_SetDayGame(void *, s32);
 /* Sets whether the player is better or worse in day games. */
 void Player_SetDayGameTrait(u8 *arg0, s32 arg1) {
     if (arg1 < -1) {
@@ -1187,13 +1123,11 @@ void Player_SetQuickTempoTrait(void *arg0, s8 arg1) {
     Traits_SetQuickTempo((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetAfterHit(void *, s8);
 /* Sets how the player pitches after giving up a hit. */
 void Player_SetAfterHitTrait(void *arg0, s8 arg1) {
     Traits_SetAfterHit((u8 *)arg0 + 0x7C, arg1);
 }
 
-extern void Traits_SetPinchPitching(void *, s8);
 /* Sets how the pitcher does with runners in scoring position. */
 void Player_SetPinchPitchingTrait(void *arg0, s8 arg1) {
     Traits_SetPinchPitching((u8 *)arg0 + 0x7C, arg1);
@@ -1217,13 +1151,11 @@ void Player_SetPoorCloserTrait(void *arg0, s8 arg1) {
     Traits_SetPoorCloser((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetHeavyBall(void *, s8);
 /* Sets whether a pitcher throws a heavy ball, hard to hit far, or a light one. */
 void Player_SetHeavyBallTrait(void *arg0, s8 arg1) {
     Traits_SetHeavyBall((u8 *)arg0 + 0x7C, arg1);
 }
 
-extern void Traits_SetLuck(void *, s8);
 /* Sets whether the pitcher tends to win or to lose games by luck. */
 void Player_SetLuckTrait(void *arg0, s8 arg1) {
     Traits_SetLuck((u8 *)arg0 + 0x7C, arg1);
@@ -1235,7 +1167,6 @@ void Player_SetGyroballTrait(void *arg0, s8 arg1) {
     Traits_SetGyroball((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetRecovery(void *, s8);
 /* Sets how fast the pitcher recovers from being tired. */
 void Player_SetRecoveryTrait(void *arg0, s8 arg1) {
     Traits_SetRecovery((u8 *)arg0 + 0x7C, arg1);
@@ -1271,13 +1202,11 @@ void Player_SetWildTrait(void *arg0, s8 arg1) {
     Traits_SetWild((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetPitcherConsistency(void *, s8);
 /* Sets how much the condition changes what the pitcher does. */
 void Player_SetPitcherConsistencyTrait(void *arg0, s8 arg1) {
     Traits_SetPitcherConsistency((u8 *)arg0 + 0x7C, arg1);
 }
 
-extern void Traits_SetVersusLeftyBatter(void *, s8);
 /* Sets how the pitcher does against left-handed batters. */
 void Player_SetVersusLeftyBatterTrait(void *arg0, s8 arg1) {
     Traits_SetVersusLeftyBatter((u8 *)arg0 + 0x7C, arg1);
@@ -1289,7 +1218,6 @@ void Player_SetIntimidatingPitcherTrait(void *arg0, s8 arg1) {
     Traits_SetIntimidatingPitcher((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetSafePitch(void *, s8);
 /* Sets whether a badly thrown pitch tends to miss the middle or go right there. */
 void Player_SetSafePitchTrait(void *arg0, s8 arg1) {
     Traits_SetSafePitch((u8 *)arg0 + 0x7C, arg1);
@@ -1301,7 +1229,6 @@ void Player_SetPokerFaceTrait(void *arg0, s8 arg1) {
     Traits_SetPokerFace((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetQuickRelease(void *, s8);
 /* Sets how quick the pitcher delivers with runners on. */
 void Player_SetQuickReleaseTrait(void *arg0, s8 arg1) {
     Traits_SetQuickRelease((u8 *)arg0 + 0x7C, arg1);
@@ -1319,7 +1246,6 @@ void Player_SetCarelessTrait(void *arg0, s8 arg1) {
     Traits_SetCareless((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetBreakingSpin(void *, s8);
 /* Sets how much spin the pitcher's breaking balls have. */
 void Player_SetBreakingSpinTrait(void *arg0, s8 arg1) {
     Traits_SetBreakingSpin((u8 *)arg0 + 0x7C, arg1);
@@ -1331,7 +1257,6 @@ void Player_SetLowPitchTrait(void *arg0, s8 arg1) {
     Traits_SetLowPitch((u8 *)arg0 + 0x7C, arg1 != 0);
 }
 
-extern void Traits_SetFastballLife(void *, s8);
 /* Sets how much life the pitcher's fastball has. */
 void Player_SetFastballLifeTrait(void *arg0, s8 arg1) {
     Traits_SetFastballLife((u8 *)arg0 + 0x7C, arg1);
@@ -1364,9 +1289,9 @@ s32 Player_HasInvalidData(void *p) {
     u8 fn_1_762E0(u8 *arg0);
     s32 Player_GetMainPosition();
     u8 fn_1_762D8(u8 *arg0);
-    s32 Player_GetFielding();
-    s32 Player_GetRunSpeed();
-    s32 fn_1_16EA4();
+    u8 Player_GetFielding(void *);
+    u8 Player_GetRunSpeed(void *);
+    u8 fn_1_16EA4(void *);
     if ((u16)((u16 (*)(void *))Player_GetBirthMonth)(p) == 0 || (u16)((u16 (*)(void *))Player_GetBirthMonth)(p) > 0xC) return 1;
     if ((u16)((u16 (*)(void *))Player_GetBirthDay)(p) == 0 || (u16)((u16 (*)(void *))Player_GetBirthDay)(p) > 0x1F) return 1;
     if (((u8 (*)(void *))fn_1_16EA4)(p) == 0) return 1;
@@ -1410,30 +1335,27 @@ u32 Password_IsPlayerInvalid(u8 *p) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-u16 Player_GetUniformNumber();
-s32 Player_GetSkinColor();
-u16 Player_GetBattingForm();
-u16 Player_GetPitchingForm();
-s32 Player_GetAptitude();
-s32 Player_GetThrowingHand();
-s32 Player_GetBattingSide();
-s32 Player_GetPower();
-s32 Player_GetPitchSpeed();
+u16 Player_GetUniformNumber(void *);
+u8 Player_GetSkinColor(void *);
+u8 Player_GetAptitude(void *, s32);
+u8 Player_GetThrowingHand(void *);
+u8 Player_GetBattingSide(void *);
+u8 Player_GetPower(void *);
+u8 Player_GetPitchSpeed(void *);
 s32 Player_GetPitchType();
-s32 Player_GetPitchLevel();
-s32 Player_GetHairStyle();
-s32 Player_GetHairColor();
-s32 Player_GetBeard();
-s32 Player_GetBeardColor();
-s32 Player_GetEarringSide();
-s32 Player_GetEarringColor();
-s32 Player_GetGlasses();
-s32 Player_GetGlassesColor();
+u32 Player_GetHairStyle(void *);
+u32 Player_GetHairColor(void *);
+u32 Player_GetBeard(void *);
+u32 Player_GetBeardColor(void *);
+u32 Player_GetEarringSide(void *);
+u32 Player_GetEarringColor(void *);
+u32 Player_GetGlasses(void *);
+u32 Player_GetGlassesColor(void *);
 u32 Player_GetFace();
-s32 Player_IsUsed();
-u16 Player_GetSavedNameLetter();
+s32 Player_IsUsed(void *);
+u16 Player_GetSavedNameLetter(void *, s32);
 void Traits_Destroy();
-s32 fn_1_16EA4();
+u8 fn_1_16EA4(void *);
 s32 Player_GetMainPosition();
 s32 Player_HasInvalidData(void *p);
 u8 fn_1_762D8(u8 *arg0);
@@ -1464,8 +1386,8 @@ s32 Player_GetZoneAway(s8 *arg0);
 s32 Player_GetZoneDownIn(s8 *arg0);
 s32 Player_GetZoneDown(s8 *arg0);
 s32 Player_GetZoneDownAway(s8 *arg0);
-s32 Player_GetRunSpeed();
-s32 Player_GetFielding();
+u8 Player_GetRunSpeed(void *);
+u8 Player_GetFielding(void *);
 
 void (Player_WriteCode)(u8 *self, u8 *d)
 {
@@ -1815,14 +1737,13 @@ u8 fn_1_76EDC(u8 *arg0)
     return arg0[0xA8];
 }
 
-extern void Player_SetSavedNameLetter(u16 *, s32, u16);
 extern u32 Password_IsPlayerInvalid(u8 *);
 extern void Player_SetLastNameLetter(u8 *, s32, u16);
 extern void Player_SetFirstNameLetter(u8 *, s32, u16);
 extern void Player_SetId(void *, u16);
 extern void fn_1_779E0(void *, u32);
 extern void fn_1_779F4(void *, u8);
-extern void Player_SetRecordTeam(void *, u32);
+extern void Player_SetRecordTeam(void *, u8);
 extern void Player_SetSkinColor(void *, u32);
 extern void Player_SetBatType(void *, u32);
 extern void Player_SetGloveColor(void *, u32);
@@ -1846,7 +1767,7 @@ extern void Player_SetVersusLeftyTrait(void *, signed char);
 extern void Player_SetClutchTrait(void *, signed char);
 extern void Player_SetCatcherTrait(void *, signed char);
 extern void Player_ReadCodeBattingTraits(void *, u8 *);
-extern void Player_SetPitchSpeed(void *, u32);
+extern void Player_SetPitchSpeed(void *, u8);
 extern void Player_SetControl(void *, u8);
 extern void Player_SetStamina(void *, u8);
 extern void Player_ReadCodePitchingTraits(void *, u8 *);
@@ -1857,8 +1778,6 @@ extern void Player_SetBirthMonth(void *, u32);
 extern void Player_SetBirthDay(void *, u32);
 extern void fn_1_77B60(void *, u8);
 extern void Player_SetProYears(void *, u32);
-extern void Player_SetPitchType(void *, s32, s32);
-extern void Player_SetPitchLevel(void *, u32, u32);
 extern void Player_SetOwnPitchNameLetter(void *, s32, u8);
 extern void Player_SetOwnPitchType(void *, u32);
 extern void Player_SetOwnPitchSideBreak(void *, s8);
@@ -1876,8 +1795,6 @@ extern void Player_SetEarringColor(void *, u32);
 extern void Player_SetGlasses(void *, u32);
 extern void Player_SetGlassesColor(void *, u32);
 extern void Player_SetFace(void *, s32);
-extern void Player_SetHomeRuns(void *, u16);
-extern void Player_SetRunsBattedIn(void *, u16);
 extern void Player_SetVoiceKey(void *, s32);
 extern void fn_1_77C9C(void *, u32);
 extern void Player_SetEarnedRunAverage(void *, u32);
@@ -2208,7 +2125,7 @@ void Player_SetCatcherTrait(void *arg0, s8 arg1) {
 }
 
 /* Sets how fast a pitcher throws, between 80 and 170 km/h. */
-void Player_SetPitchSpeed(void *arg0, u32 arg1) {
+void Player_SetPitchSpeed(void *arg0, u8 arg1) {
     if (arg1 < 80) {
         arg1 = 80;
     }
@@ -2561,7 +2478,7 @@ Unk8003E330* PlainScreen_Create(register Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void Screen_Destroy(void*, int);
+extern void *Screen_Destroy(void *, s32);
 /* Puts away a screen without slides. */
 void* PlainScreen_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -3023,7 +2940,6 @@ s8 Player_GetAfterHitTrait(void *arg0) {
     return Traits_GetAfterHit((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasShortTemper(void *);
 /* Tells whether the player loses his cool when he is hit. */
 s8 Player_HasShortTemperTrait(void *arg0) {
     return Traits_HasShortTemper((u8 *)arg0 + 0x7C);
@@ -3106,7 +3022,7 @@ struct Unk793BCCls {
 };
 #pragma cplusplus reset
 
-s32 Input_IsRumbleEnabled(void) {
+s32 Input_IsRumbleEnabled(s32 arg0) {
     s32 state = Input_GetControllerType();
     switch (state) {
     case 3:
@@ -3295,7 +3211,7 @@ extern "C" int Input_IsRepeating(void *arg0, int idx) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-BOOL fn_1_79B98(s32 arg0) {
+s32 fn_1_79B98(s32 arg0) {
     if (arg0 == 0) {
         return gGameState[0x23] != 0;
     }
@@ -3884,32 +3800,32 @@ static inline void Send7ADE0(s32 arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" void MenuScreen_Refresh(void);
+extern "C" void MenuScreen_Refresh(void *);
 extern "C" void Screen_AreFilesReady(void);
-extern "C" void Screen_Build(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_HideSheetLayer(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
-extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_ShowSheetLayer(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateHide(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_Build(u8 *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" s32 Screen_GoBack(void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_HideSheetLayer(u8 *);
+extern "C" s32 Screen_IsEnterOver(u8 *);
+extern "C" s32 Screen_IsLeaveOver(u8 *);
+extern "C" void Screen_OpenSheet(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_SetNextScene(void *, s32, s32);
+extern "C" void Screen_ShowMainLayers(u8 *);
+extern "C" void Screen_ShowSheetLayer(u8 *);
+extern "C" void Screen_StartSlideIn(u8 *);
+extern "C" void Screen_StartSlideOut(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateHide(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -3917,10 +3833,10 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230268(void);
-extern "C" void fn_1_2304A0(void);
-extern "C" void fn_1_230DD0(void);
+extern "C" void fn_1_17308(void *);
+extern "C" void fn_1_230268(void *);
+extern "C" void fn_1_2304A0(void *);
+extern "C" void fn_1_230DD0(void *);
 extern u8 lbl_1_rodata_4560[];
 extern u8 lbl_1_rodata_464C[];
 extern u8 lbl_1_rodata_4728[];
@@ -4020,7 +3936,7 @@ end:
 #pragma pop
 
 /* Sets the mode being played: Exhibition, Success, Arrange, Season and so on. */
-void Match_SetGameMode(s8 arg0) {
+void Match_SetGameMode(s32 arg0) {
     gGameState[0xD] = arg0;
 }
 
@@ -4040,7 +3956,7 @@ u8 Match_GetControlMode(void) {
 }
 
 /* Sets whether the first of the two teams plays at home. */
-void Match_SetFirstTeamHome(s16 arg0) {
+void Match_SetFirstTeamHome(s32 arg0) {
     *(s16 *)(gGameState + 4) = arg0;
 }
 
@@ -4050,7 +3966,7 @@ u16 Match_IsFirstTeamHome(void) {
 }
 
 /* Sets the ballpark where the match is played. */
-void Match_SetStadium(s8 arg0) {
+void Match_SetStadium(s32 arg0) {
     gGameState[0x1F] = arg0;
     gMatch[4] = arg0;
 }
@@ -4061,7 +3977,7 @@ s32 Match_GetStadium(void) {
 }
 
 /* Sets whether the match is played at night. */
-void Match_SetNight(s8 arg0) {
+void Match_SetNight(s32 arg0) {
     gGameState[0x12] = arg0;
 }
 
@@ -4088,7 +4004,7 @@ u8 Match_GetConditionChoice(s32 arg0) {
 }
 
 /* Sets which set of play options a side uses: one of the ready made or the player's own. */
-void Match_SetOptionPreset(s32 arg0, s8 arg1) {
+void Match_SetOptionPreset(s32 arg0, s32 arg1) {
     gGameState[arg0 + 0x1A] = arg1;
 }
 
@@ -4098,7 +4014,7 @@ u8 Match_GetOptionPreset(s32 arg0) {
 }
 
 /* Sets which of the two sides a menu is working on. */
-void Match_SetMenuSide(s16 arg0) {
+void Match_SetMenuSide(s32 arg0) {
     *(s16 *)(gGameState + 6) = arg0;
 }
 
@@ -4127,7 +4043,7 @@ u8 Match_GetPausePad(void) {
 }
 
 /* Sets which uniform a side wears: home, road or another one of its team. */
-void Match_SetUniformKind(s32 arg0, s8 arg1) {
+void Match_SetUniformKind(s32 arg0, s32 arg1) {
     gGameState[arg0 + 0x18] = arg1;
 }
 
@@ -4318,7 +4234,7 @@ void Match_SetOptionsAtStart(s32 side, const u8 * __restrict s) {
 }
 
 /* Sets if the match uses the designated hitter. */
-void Match_SetDhUsed(s8 arg0) {
+void Match_SetDhUsed(s32 arg0) {
     gGameState[0x10] = arg0;
 }
 
@@ -4339,7 +4255,7 @@ u8 Match_GetTeam(s32 arg0) {
 }
 
 /* Sets which team plays on a side. */
-void Match_SetTeam(s32 arg0, u8 arg1) {
+void Match_SetTeam(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         gGameState[0x13] = arg1;
     } else if (arg0 == 1) {
@@ -4477,7 +4393,7 @@ u8 Match_GetPitcherIndex(s32 arg0) {
 }
 
 /* Tells which player is in a row of a team's lineup, in a match or before it. */
-u8 Match_GetRowPlayerIndex(u8 *arg0, u16 arg1) {
+u8 Match_GetRowPlayerIndex(u8 *arg0, u8 arg1) {
     u8 *p;
     s32 c = MatchLoad_Get() != 0;
     if (c) {
@@ -4493,7 +4409,7 @@ u8 Match_GetRowPlayerIndex(u8 *arg0, u16 arg1) {
 }
 
 /* Tells which player is in a row of a side's lineup. */
-u8 Match_GetSideRowPlayerIndex(s32 side, u16 slot) {
+u8 Match_GetSideRowPlayerIndex(s32 side, u8 slot) {
     struct TeamStorage {
         u8 pad[0x6D8];
         u8 teams[2][0x89C];
@@ -4518,7 +4434,7 @@ u8 Match_GetSideRowPlayerIndex(s32 side, u16 slot) {
 }
 
 /* Tells in which row of a team's lineup a player is. */
-u32 Match_FindRowOfPlayer(u8 *team, u8 id) {
+s32 Match_FindRowOfPlayer(u8 *team, u8 id) {
     u32 slot;
 
     for (slot = 0; slot < 0x28; slot++) {
@@ -4570,7 +4486,7 @@ u8 Match_GetSideBenchPlayerIndex(s32 side, s32 slot) {
 }
 
 /* Tells which player is in a place of a team's bench. */
-u8 Match_GetBenchPlayerIndex(u8 *arg0, u8 arg1) {
+u8 Match_GetBenchPlayerIndex(u8 *arg0, s32 arg1) {
     s32 side = Unk7D614_Side(arg0);
     u8 offset = ((u8 *)gGameState)[side * 0x17 + 0x105];
     s32 index = arg1 + offset;
@@ -4624,7 +4540,7 @@ u8 Match_GetSideRelieverIndex(s32 side, s32 slot) {
 }
 
 /* Tells which player is in a place of a team's relievers. */
-u8 Match_GetRelieverIndex(u8 *arg0, u8 arg1) {
+u8 Match_GetRelieverIndex(u8 *arg0, s32 arg1) {
     s32 side = Unk7D614_Side(arg0);
     u8 offset = ((u8 *)gGameState)[side * 0x17 + 0x107];
     s32 index = arg1 + offset;
@@ -4645,7 +4561,7 @@ u8 Match_GetRelieverIndex(u8 *arg0, u8 arg1) {
 }
 
 extern u8 Lineup_GetFirstMinorFielder(u8 arg0);
-extern u8 Lineup_GetPlayerIndex(s32 i, s32 j);
+extern s32 Lineup_GetPlayerIndex(u8, s16);
 /* Tells which row of the lineup a place of a side's relievers is. */
 u8 Match_GetSideRelieverRow(s32 arg0, u8 arg1) {
     return arg1 + ((u8 *)gGameState)[arg0 * 0x17 + 0x107];
@@ -4662,14 +4578,14 @@ u8 Match_GetSideMinorFielderIndex(s32 arg0, s32 arg1) {
 }
 
 /* Tells which player is in a place of the fielders a team has in the minors. */
-u8 Match_GetMinorFielderIndex(u8 *arg0, s32 arg1) {
+u32 Match_GetMinorFielderIndex(u8 *arg0, s32 arg1) {
     s32 side = Unk7D614_Side(arg0);
     return (u8)Lineup_GetPlayerIndex((u8)side, (s16)(arg1 + Lineup_GetFirstMinorFielder(side)));
 }
 
 extern u8 Lineup_GetFirstMinorPitcher(u8 arg0);
 /* Tells which player is in a place of the pitchers a team has in the minors. */
-u8 Match_GetMinorPitcherIndex(u8 *arg0, s32 arg1) {
+s32 Match_GetMinorPitcherIndex(u8 *arg0, s32 arg1) {
     s32 side = Unk7D614_Side(arg0);
     return (u8)Lineup_GetPlayerIndex((u8)side, (s16)(arg1 + Lineup_GetFirstMinorPitcher(side)));
 }
@@ -4722,7 +4638,7 @@ void *Match_GetPlayerRecord(u8 *arg0, u16 arg1) {
 }
 
 /* Gives the data in the match of the player in a row of a team's lineup. */
-u8 *Match_GetRowPlayer(u8 *arg0, u16 arg1) {
+u8 *Match_GetRowPlayer(u8 *arg0, u8 arg1) {
     u16 slot = arg1;
     u8 *team = arg0;
     u8 *entry;
@@ -4812,7 +4728,7 @@ u8 Match_GetPlayerForm(u8 *arg0, u16 arg1) {
 }
 
 /* Tells the position played by the man in a row of a team's lineup. */
-u8 Match_GetRowPosition(u8 *arg0, u16 arg1) {
+u8 Match_GetRowPosition(u8 *arg0, u8 arg1) {
     u8 *p;
     s32 c = MatchLoad_Get() != 0;
     if (c) {
@@ -5134,7 +5050,7 @@ void Match_RestoreTeamForm(s32 side) {
 }
 
 /* Tells the identity number of a player of a team of the match. */
-u16 Match_GetPlayerId(u8 *arg0, u16 arg1) {
+u16 Match_GetPlayerId(u8 *arg0, u8 arg1) {
     u16 *p;
     s32 c = MatchLoad_Get() != 0;
     if (c) {
@@ -5150,7 +5066,7 @@ u16 Match_GetPlayerId(u8 *arg0, u16 arg1) {
 }
 
 /* Tells the identity number of the player in a row of a team's lineup. */
-u16 Match_GetRowPlayerId(u8 *arg0, u16 arg1) {
+u16 Match_GetRowPlayerId(u8 *arg0, u8 arg1) {
     u16 slot = arg1;
     u8 *team = arg0;
     u8 *entry;
@@ -5283,7 +5199,7 @@ u32 Input_GetControllerType(s32 arg0);
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
 
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma optimize_for_size reset

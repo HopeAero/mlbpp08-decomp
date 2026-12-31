@@ -5,6 +5,9 @@
 #include "game/mii/mii.h"
 #include "game/stadium/stadium_map_picture.h"
 #include "game/success/success_congrats.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/match_setup.h"
+#include "game/menu/team_setup_scene.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -31,9 +34,9 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-extern "C" int Match_IsSuccessMode();
+extern "C" s32 Match_IsSuccessMode(void);
 #pragma cplusplus reset
-extern s32 Input_GetControllerType(s32);
+extern u32 Input_GetControllerType(s32);
 extern void *lbl_1_data_A700[];
 extern u8 *gMatch;
 extern u8 *gGameState;
@@ -125,7 +128,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern int FileLoader_IsLoaded(void *, int);
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -238,7 +240,7 @@ void Match_RequestHudFiles(void) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLifeMode(void);
     extern void *Text_GetLanguage(void);
-    extern s32 Input_GetControllerType(s32);
+    extern u32 Input_GetControllerType(s32);
     extern u32 Match_GetTeamEmblemFile(s32);
     extern void Match_RequestTeamNameFiles(void);
     u32 a;
@@ -395,7 +397,6 @@ void QuickPlay_RequestFiles(s32 arg0) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern s32 StadiumPreview_GetFile(s32);
     extern void QuickPlay_RequestStadium(s32);
     extern s32 FileLoader_RequestList(void *, const s32 *);
     s32 *lists = (s32 *)lbl_1_data_A700;
@@ -449,9 +450,7 @@ s32 QuickPlay_UpdateLoading(s32 arg0) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern s32 StadiumPreview_GetFile(s32);
     extern s32 QuickPlay_StartAfterLoading(s32);
-    extern s32 FileLoader_AreLoaded(void *, const s32 *);
     s32 *lists = (s32 *)lbl_1_data_A700;
     s32 done = 0;
     s32 id;
@@ -498,8 +497,6 @@ s32 QuickPlay_StartAfterLoading(s32 arg0) {
     extern s32 fn_1_9D474(void *);
     extern void Ballpark_IsReady(s32, s32);
     extern void QuickPlay_StartMatch(void);
-    extern void Match_Start(void);
-    extern void Match_RefreshPlace(void);
     s32 ok = 1;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0) {
         if (fn_1_9D474((void *)Stadium_Get()) != 4) {
@@ -553,7 +550,6 @@ void Match_ReleaseHudFiles(void) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern s32 StadiumPreview_GetFile(s32);
     extern void FileLoader_ReleaseList(void *, s32);
     extern s32 Stadium_Get(void);
     extern void Ballpark_FreeStadium(s32);

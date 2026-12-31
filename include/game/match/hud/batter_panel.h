@@ -22,6 +22,7 @@ s32 fn_1_8D1DC(s32);
 void SkillStrip_Build(void *, void *);
 void *HitSign_New(void *, void *);
 void *ScoreCard_New(void *);
+void HitSign_SetVisible(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -27,6 +27,9 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/save/data_menu.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -53,7 +56,6 @@ extern s32 lbl_1_data_65C08;
 extern void fn_1_17308(void *);
 extern void Screen_SetState(void *, s32);
 extern u8 *gAtBat;
-extern void Math_ClearVec4(void *);
 extern u8 *gMatch;
 typedef struct {
     s32 unk0;
@@ -431,7 +433,6 @@ extern "C" void VoicePreview_Play(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
@@ -463,10 +464,9 @@ s32 Input_IsLeftPressed(s32);
 
 #pragma cplusplus on
 extern "C" {
-void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
+  void *Screen_GetLayer(void *, s32);
 void Panel_SetPalette(void *, s32);  
 void *Label_Add(void *, void *, void *); void *PlayerPlate_New(void *, s32); void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
- void *LineupMenu_GetCardSlot(void *, s32);  
 void *Input_GetButtonPicture(s32, s32); void *PageCounter_New(void *, s32);  
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);   
 extern const s32 lbl_1_rodata_14CE8;
@@ -474,10 +474,9 @@ extern const s32 lbl_1_rodata_14CE8;
 
 #pragma cplusplus reset
 
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 
-void VoicePreview_Play();
+void VoicePreview_Play(void *, s32);
 
 
 extern void *lbl_1_data_65D24[];
@@ -517,7 +516,7 @@ void *VoiceTeamMenu_NewForLeague(void *arg0) {
     return p;
 }
 
-extern void NodeGroup_Create(void *);
+extern void *NodeGroup_Create(void *);
 void *VoiceTeamMenu_Create(void *arg0, int arg1) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_65C1C);
@@ -551,14 +550,13 @@ void *VoiceTeamMenu_Create(void *arg0, int arg1) {
 }
 
 extern void *lbl_1_data_65D30[];
-extern void LeagueRoster_Create(void*);
 void* LeagueTeamRoster_Create(void* arg0) {
     LeagueRoster_Create(arg0);
     M2C_FIELD(arg0, u32*, 0) = (u32)((u8 *)lbl_1_data_65D30);
     return arg0;
 }
 
-void* LeagueTeamRoster_Destroy(register void* arg0, register int arg1) {
+void* LeagueTeamRoster_Destroy(register void* arg0, s32 arg1) {
     if (arg0 != 0) {
         LeagueRoster_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -573,7 +571,7 @@ void *PlayerPointerList_Create(void *arg0) {
 }
 
 void *PlayerPointerList_DestroyBase(void *, int);
-void *PlayerPointerList_Destroy(register void *arg0, register int arg1) {
+void *PlayerPointerList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         PlayerPointerList_DestroyBase(arg0, -1);
         if (arg1 > 0) {
@@ -783,8 +781,6 @@ void VoiceTeamMenu_UpdatePlayers(void *a) {
     extern s32 Input_IsCancelPressed(s32);
     extern s32 Input_IsPreviousRepeating(s32);
     extern s32 Input_IsNextRepeating(s32);
-    extern s32 Input_IsGroupLeftPressed_7A1F0(s32);
-    extern s32 Input_IsGroupRightPressed_7A150(s32);
     extern s32 Input_IsLeftPressed(s32);
     extern s32 Input_IsRightPressed(s32);
     extern s32 Input_IsUpPressed(s32);
@@ -796,9 +792,9 @@ void VoiceTeamMenu_UpdatePlayers(void *a) {
     extern s32 ListCursor_MoveLeft(void *);
     extern s32 ListCursor_MoveRight(void *);
     extern s32 ListCursor_IsAtTop(void *);
-    extern void ListCursor_MoveUp(void *);
+    extern s32 ListCursor_MoveUp(void *);
     extern s32 ListCursor_IsAtBottom(void *);
-    extern void ListCursor_MoveDown(void *);
+    extern s32 ListCursor_MoveDown(void *);
     u8 *arg0 = (u8 *)a;
     if (Input_IsAcceptPressed(0)) {
         VoiceTeamMenu_OpenVoiceMenu(arg0);
@@ -926,7 +922,6 @@ s32 *PlayerPointerList_FindEntry(void *arg0, u32 arg1);
 
 void VoiceTeamMenu_StartSave(void *arg0) {
     extern void *memset(void *, int, u32);
-    void SavedPlayers_PackAllFromMatch(void *);
     void MainSavePort_StartWrite(s32, s32, void *, u32);
     struct {
         u8 pad[0x2B38];
@@ -1098,7 +1093,6 @@ struct S275804 {
     virtual void vfE8();
 };
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32); 
 void *Label_Add(void *, void *, void *); 
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);  
   void YesNoWindow_SetText(void *, void *, s32, s32, s32);
@@ -1244,7 +1238,7 @@ void VoiceTeamMenu_BuildButton(u8 *arg0) {
 
 extern void VoiceTeamMenu_RefreshPage(void *);
 extern void VoiceTeamMenu_RefreshStep(void *);
-extern void *LineupMenu_SetCardVisible(void *, s32, s32);
+extern void LineupMenu_SetCardVisible(void *, s32, s32);
 extern void *LineupMenu_GetCard(void *, s32);
 extern void PlayerCard_SetInputLocked(void *, s32);
 #pragma cplusplus on
@@ -1273,7 +1267,6 @@ extern "C" void VoiceTeamMenu_RefreshCard(V2764F0 *arg0);
 extern "C" void VoiceTeamMenu_RefreshPageArrows(u8 *arg0);
 struct V2760D4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void *vf14(int); };
 extern "C" {
-extern void Math_CopyVec4_F118(void *, void *);
 extern void CursorFrame_SetSizeKind(void *, int);
 extern void CursorFrame_SetWidth(void *, f32);
 }
@@ -1513,7 +1506,7 @@ int VoiceChoiceList_Add(void *arg0, void *arg1) {
 }
 
 u8 Arrange_CountPlayers(void);
-void *Arrange_GetEditedPlayer(s32);
+u8 *Arrange_GetEditedPlayer(s32);
 void VoiceTeamMenu_AddPlayer(u8 *arg0, void *arg1);
 void LeagueTeamRoster_Fill(void *arg0, void *arg1);
 void VoiceTeamMenu_LoadPlayers(u8 *arg0) {
@@ -1551,7 +1544,6 @@ void VoiceTeamMenu_LoadPlayers(u8 *arg0) {
 }
 
 void LeagueTeamRoster_Fill(void *arg0, void *arg1) {
-    void fn_1_107AB8(void *, void *);
     fn_1_107AB8(arg0, arg1);
 }
 
@@ -1805,21 +1797,20 @@ s32 *PlayerPointerList_FindInBlocks(void *arg0, u32 arg1) {
 #pragma push
 #pragma use_lmw_stmw on
 
-extern void LeagueRoster_Refresh(void);
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

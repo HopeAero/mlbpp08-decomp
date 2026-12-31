@@ -20,6 +20,8 @@ s32 Shape_GetMeshCount(void *);
 s32 DiscCheck_Start(void);
 s32 Display_GetNode(void);
 void *Heap_AllocFromTail(void *, u32, s32);
+s32 Shape_CopyUVs(void *);
+void Display_Update(s32);
 
 #ifdef __cplusplus
 }

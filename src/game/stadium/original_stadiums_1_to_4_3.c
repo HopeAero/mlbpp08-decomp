@@ -20,8 +20,6 @@ extern s32 Task_Start(s32, s32, s32);
 extern f32 *PlayCamera_GetPlace(void *, f32 *, u8);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 
 #pragma function_align 4
 
@@ -29,8 +27,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -101,17 +97,12 @@ extern void Stadium_RequestFiles(void *);
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -210,10 +201,8 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" {
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 }
 #pragma cplusplus reset
 
@@ -279,13 +268,11 @@ typedef struct {
     u8 pad0[0x5f0]; void **parts; u8 pad1[0x600 - 0x5f4]; s32 numParts; u8 pad2[0x698 - 0x604]; C704F10 *sky; u8 pad3[0x6b4 - 0x69c]; I704F10 *entries;
 } S704F10;
 typedef struct { f32 r, g, b, a; } V704F10 __attribute__((aligned(16)));
-extern void Sky_SetTimeOfDay();
+extern void Sky_SetTimeOfDay(void *, s32, s32, s32, s32);
 extern void Sky_GetOutsideTint();
-extern void Node_SetColor();
+extern void Node_SetColor(void *, void *);
 extern s32 Org04Stadium_Destroy(s32 arg0, int arg1);
 extern void Org04Stadium_TintBySky(S704F10 *p, s32 a1, s32 a2, u8 *c);
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 extern s32 fn_1_7050F8(s32 arg0, s32 arg1);
 
 /* Gives the sky of the invented stadium of file org04 its colours, with a tint of its own for the scenery outside. */

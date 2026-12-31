@@ -5,6 +5,8 @@
 #include "engine/gfx/camera.h"
 #include "engine/gfx/polygon_list.h"
 #include "engine/model/projected_shadow_shader.h"
+#include "engine/file/disc_queue.h"
+#include "engine/system/task.h"
 extern s32 lbl_8031AE74;
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -397,19 +399,12 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 
 #pragma dont_inline reset
 
-extern void RefObject_Release(void);
 extern int fn_80053ABC(int arg0, void *arg1, int *arg2);
 extern void* fn_80053B2C(void* arg0, s32 arg1);
 extern void fn_80053B90(void *arg0, s32 arg1);
-extern void ModelRender_BeginPass(void);
-extern void ModelRender_EndPass(void);
-extern void ModelRender_BeginModel(void);
-extern void ModelRender_SetVertexFormat(void);
-extern void ModelRender_SetSurface(void);
+extern void ModelRender_BeginPass(s32, s32);
+extern void ModelRender_EndPass(void *);
 extern void ModelRender_SetTexture(void);
-extern void ModelRender_LoadMatrixList(void);
-extern void ModelRender_EndModel(void);
-extern void ModelRender_DrawModel(void);
 
 #pragma dont_inline on
 
@@ -488,7 +483,7 @@ void fn_80053B90(void *arg0, s32 arg1) {
     lbl_8031AFC4 = arg1;
 }
 
-void Gfx_SetVertexFormat(s32 arg0, s32 arg1) {
+void Gfx_SetVertexFormat(void *arg0, s32 arg1) {
     s32 flags;
 
     flags = arg1 & 0x7FFFFFFF;
@@ -514,7 +509,7 @@ void Gfx_SetVertexFormat(s32 arg0, s32 arg1) {
     }
 }
 
-void fn_80053C98(void) {
+void fn_80053C98(void *arg0) {
     extern s32 lbl_8031AE78;
     lbl_8031AE78 = -1;
 }

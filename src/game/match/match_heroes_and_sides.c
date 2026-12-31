@@ -16,6 +16,11 @@
 #include "game/roster/batting_record_panel.h"
 #include "game/sound/commentary.h"
 #include "game/sound/commentary_task.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/stadium/ballpark.h"
+#include "game/ui/glyph_text.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -310,7 +315,7 @@ u8 SideChange_Update(void);
 
 #pragma dont_inline reset
 
-extern void Fade_StartCover(void);
+extern s32 Fade_StartCover(void);
 extern void Fade_SetFrames();
 
 #pragma dont_inline on
@@ -338,8 +343,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -358,7 +361,6 @@ extern s32 Fade_IsRunning();
 
 #pragma dont_inline reset
 
-s32 Fade_IsRunning(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1035,7 +1037,6 @@ void SideChange_CheckPitcher(void) {
 }
 #pragma function_align reset
 
-extern void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
 extern void SideChange_ChooseAtBatStart(void);
 extern void Match_SetPhaseStep(s32);
 /* Starts the new half inning. */
@@ -1291,8 +1292,6 @@ void Match_PlayEndCheer(void) {
     extern s32 Match_IsSuccessMode(void);
     extern u8 SuccessMatch_IsPlayedWhole(void);
     extern s32 Match_CountsForStats(void);
-    extern void *Season_GetCalendar(void);
-    extern s32 Season_IsWorldSeriesTime(void *);
     extern s32 Season_IsAllStarDay(void *);
     extern s8 *gGameState;
     extern u8 *gMatch;
@@ -1366,8 +1365,8 @@ void Screen_StartFadeOut(u32 arg0) {
     void __cvt_fp2unsigned(f32);
     void Fade_SetFrames();
     void Fade_SetColor(int, int, int);
-    void Fade_StartTo(f32);
-    void Fade_StartCover(void);
+    s32 Fade_StartTo(f32);
+    s32 Fade_StartCover(void);
     if (Fade_GetOpacity() < 1.0f) {
         __cvt_fp2unsigned((f32) arg0 * (1.0f - Fade_GetOpacity()));
         Fade_SetFrames();
@@ -1617,7 +1616,6 @@ void Match_PickAllStarMvp(void) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLifeMode(void);
     extern s32 Season_IsAllStarDay(void *);
-    extern void *Season_GetCalendar(void);
     extern void AllStar_SetMvp(s32);
     u8 *team;
     if ((Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) && Season_IsAllStarDay(Season_GetCalendar()) != 0) {
@@ -1661,9 +1659,7 @@ void Match_PickAllStarMvp(void) {
 void Match_PickBattingHero(void); void Match_PickPitchingHero(void); void Match_PickAllStarMvp(void);
 /* Picks the best batter and pitcher of the winning team and gives them merit. */
 void Match_PickHeroes(void) {
-    void Memory_ClearBytes(void *, u32);
     void AllStar_SetMvp(s32);
-    void *Season_GetCalendar(void);
     s32 Season_IsAllStarDay(void *);
     if (*(s32 *)(gMatch + 0x78) != 0) {
         ((s32 (*)())Memory_ClearBytes)(gMatch + 0x1A070, 0x10);
@@ -1887,7 +1883,7 @@ extern u8 lbl_1_bss_E820[];
 void Stats_CopyPitching();
 void Stats_CopyBatting();
 s32 Player_GetMainPosition();
-Tot3264EC *SuccessMates_FindPlayer(u16);
+void *SuccessMates_FindPlayer(u16);
 #define G ((G3264EC *)gMatch)
 #define H ((H3264EC *)gAtBat)
 
@@ -2207,7 +2203,7 @@ s32 Bases_HasScoringThreat(void) {
 
 /* Tells whether there is any runner on base. */
 s32 Bases_IsAnyoneOn(void) {
-    s32 Bases_GetMask();
+    u32 Bases_GetMask(void);
     return Bases_GetMask() != 0;
 }
 
@@ -2264,7 +2260,6 @@ typedef struct { u16 b0 : 1; u16 b1 : 1; u16 b2 : 1; u16 b3 : 1; u16 b4 : 1; u16
 typedef struct { u8 pad0[0x1c]; u8 x1c; u8 pad1[0x6c7 - 0x1d]; u8 x6c7; u8 pad2[0x6d8 - 0x6c8]; u8 team[0x77a0 - 0x6d8]; u8 tbl[0x19ef0 - 0x77a0]; u8 *p19ef0; u8 *p19ef4; u8 pad3[0x19f08 - 0x19ef8]; u8 x19f08; u8 pad4[0x19f98 - 0x19f09]; u8 x19f98; } G327230;
 typedef struct { u8 pad[0x1a1]; u8 x1a1; u8 x1a2; u8 x1a3; } E327230;
 extern u8 *gMiniMatch;
-In327230 *SeasonOptions_GetOwnPart(void);
 In327230 *SuccessMatch_GetPlayChoices(void);
 #define G ((G327230 *)gMatch)
 #define E ((E327230 *)gMiniMatch)
@@ -2506,7 +2501,7 @@ u8 SuccessMatch_IsPlayedWhole(void) {
 #endif
 #pragma cplusplus reset
 
-extern u32 SuccessMatch_IsSpecialKind(void);
+extern s32 SuccessMatch_IsSpecialKind(void);
 /* Tells whether what is played is a practice or special match of Success. */
 u8 SuccessMatch_IsPractice(void) {
     if (Match_IsSuccessMode() != 0) {

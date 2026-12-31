@@ -32,6 +32,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -62,7 +63,7 @@ extern void ListCursor_SetCount(void *, s32);
 extern s32 ListCursor_GetCount(void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -432,7 +433,7 @@ static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 #pragma cplusplus reset
 
 
-void Screen_UpdateLeave(void);
+void Screen_UpdateLeave(void *);
 u8 *Match_GetPracticeSettings(void);
 extern void *PracticePitcherMenu_Create(void *);
 
@@ -454,7 +455,6 @@ extern void PracticePitcherMenu_ShowConditionPanel(void *, s32);
 extern void PracticePitcherMenu_ShowTeamList(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 extern void ScrollBar_Show(void *, s32);
-extern void TeamPicker_Show(void *, s32);
 #pragma cplusplus on
 struct Layout298F54 {
     u8 pad0[0x2F80];
@@ -1027,10 +1027,7 @@ extern "C" void PracticePitcherMenu_AddHelpItems(u8 *arg0, u32 arg1) {
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *TeamPicker_CreateIn(void *, void *, s32);
 extern "C" s32 Team_GetByListPlace(s32);
-extern "C" void TeamPicker_Add(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void TeamPicker_SetTeam(void *, s32);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void PracticePitcherMenu_FillPitchers(struct Screen2980 *, s32, s32);
@@ -1044,12 +1041,12 @@ extern "C" void ListCursor_SetScrollByLine(void *, s32);
 extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
-extern "C" void ScrollBar_SetPosX(void *, f32);
-extern "C" void ScrollBar_SetPosY(void *, f32);
+extern "C" f32 ScrollBar_SetPosX(void *, f32);
+extern "C" f32 ScrollBar_SetPosY(void *, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void PracticePitcherMenu_UpdatePlayerCard(u8 *);
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
@@ -1060,7 +1057,7 @@ extern "C" u32 FileData_LoadPalette(int, u32);
 extern "C" void *Engine_GetRootNode(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
-extern "C" s32 Input_GetControllerType(s32);
+extern "C" u32 Input_GetControllerType(s32);
 extern "C" s32 Match_GetTeam(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 typedef Layout298F54 Layout298F54A __attribute__((aligned(16)));
@@ -1374,8 +1371,8 @@ extern "C" void PracticePitcherMenu_UpdatePlayerCard(u8 *arg0) {
 struct Mark29A538 { u8 v; };
 extern "C" Mark29A538 Player_GetPitchSlot(void *, u8);
 extern "C" void Pitch_CopySlot(void *, void *);
-extern "C" u8 PitchSlot_GetType(void *);
-extern "C" u8 PitchSlot_GetLevel(void *);
+extern "C" u8 PitchSlot_GetType(u8 *);
+extern "C" u8 PitchSlot_GetLevel(u8 *);
 extern "C" s8 *Text_GetLanguage(void);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* Shows the marks of a player (or the screen's own ones) in the order of the grid. */
@@ -1504,24 +1501,21 @@ extern "C" void PracticePitcherMenu_WaitTeamSlideIn(u8 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 Input_IsGroupLeftPressed(s32);
-extern "C" s32 Input_IsGroupRightPressed(s32);
+extern "C" s32 Input_IsGroupLeftPressed(void *);
+extern "C" s32 Input_IsGroupRightPressed(void *);
 extern "C" s32 Input_IsTeamLeftPressed(s32);
 extern "C" s32 Input_IsTeamRightPressed(s32);
 extern "C" void TeamPicker_StartPreviousGroup(void *);
 extern "C" void TeamPicker_StartNextGroup(void *);
 extern "C" void TeamPicker_StartBack(void *);
 extern "C" void TeamPicker_StartForward(void *);
-extern "C" s32 TeamPicker_GetPreviousGroupTeam(void *);
-extern "C" s32 TeamPicker_GetNextGroupTeam(void *);
-extern "C" s32 TeamPicker_GetPreviousTeam(void *);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 Input_IsDataPressed(s32);
-extern "C" void ListCursor_MoveUp(void *);
-extern "C" void ListCursor_MoveDown(void *);
-extern "C" void ListCursor_MoveLeft(void *);
-extern "C" void ListCursor_MoveRight(void *);
+extern "C" s32 Input_IsDataPressed(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
+extern "C" s32 ListCursor_MoveRight(void *);
 #pragma push
 #pragma dont_inline off
 #pragma fp_contract off
@@ -1850,9 +1844,9 @@ typedef struct Mark29C0C8 { u8 v; } Mark29C0C8;
 struct Batter29C0C8 { u8 pad0[3]; s8 at, order; u8 pad5[7]; void *card; };
 extern "C" void Player_SetThrowingHand(void *, s32);
 extern "C" void Player_SetPitchingForm(void *, s32);
-extern "C" void Player_SetPitchSpeed(void *, s32);
-extern "C" void Player_SetControl(void *, s32);
-extern "C" void Player_SetStamina(void *, s32);
+extern "C" void Player_SetPitchSpeed(void *, u8);
+extern "C" void Player_SetControl(void *, u8);
+extern "C" void Player_SetStamina(void *, u8);
 extern "C" void Player_SetPitchSlot(u8 *, u32, Mark29C0C8);
 extern "C" u8 *Match_GetSide(s32);
 extern "C" Batter29C0C8 *Lineup_GetPlayerInRow(s32, s16);
@@ -1877,7 +1871,6 @@ extern "C" void *Roster_GetTeamSlot(u8, s16);
 extern "C" u8 PackedPlayer_GetMainPosition(void *);
 extern "C" void Player_Unpack(void *, void *);
 extern "C" void Player_ReadRosterEntry(void *, void *);
-extern "C" void Player_SetSavedNameLetter(void *, s32, u16);
 extern "C" void *Player_Copy(void *, void *);
 #define CELL_29BB70(i) ((Cell29BB70 *)self->grid[i])
 /* Fills the grid with the players of a list: a team (1 to 30), a page of the free ones or a page of the ones made in the game. */
@@ -2074,19 +2067,19 @@ void Player_SetPitchSlot(u8 *arg0, u32 arg1, Mark29C0C8 mark) {
     Pitch_CopySlot((u8 *)(arg1 + (u32)arg0) + 0xA8, &mark);
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

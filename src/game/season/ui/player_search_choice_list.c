@@ -7,12 +7,13 @@
 #include "game/season/menu/season_player_edit.h"
 #include "game/season/search_session_and_feats.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 
 extern void *lbl_1_data_14D9F0[];
 extern void *lbl_1_data_14DA60[];
 void *memset(void *, int, u32);
 void ScrollList_Create(void *, s32);
-void CardEntryList_Create(void *);
+void *CardEntryList_Create(void *);
 void *PlayerSearchChoiceList_Create(void *, void *);
 void *SearchChoiceNodeList_Create(void *);
 void *SearchChoiceNodeList_Init(void *);
@@ -348,9 +349,9 @@ Vec59FE3C SeasonLayout_GetPicturePosition(s32, s32);
 Rect59FE3C SeasonLayout_GetIntegerBounds(s32, s32, s32);
 void *ScrollListBase_GetBackNode(void *);
 Sprite59FE3C *Screen_CreatePanel(void *, s32);
-void Pane_SetPos(void *, const Vec59FE3C *);
-s32 Rect_GetWidth(const Rect59FE3C *);
-s32 Rect_GetHeight(const Rect59FE3C *);
+void Pane_SetPos(void *, void *);
+s32 Rect_GetWidth(void *);
+s32 Rect_GetHeight(void *);
 void Panel_SetPalette(void *, s32);
 void *ScrollListBase_GetRootNode(void *);
 void CursorFrame_SetSizeVector(void *, Colors59FE3C);
@@ -361,7 +362,6 @@ void Window_SetImmediateDraw(void *, s32);
 void Window_AddText(void *, s32, s32, s32, s32);
 void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 void Window_FlushBatch(void *);
-void Math_CopyVec4_F118(Vec59FE3C *, const Vec59FE3C *);
 void CardEntryList_Add(void *, const s32 &);
 void ScrollListBase_AddRowNode(void *, s32, s32);
 void ScrollListBase_AddScrollBarByIds(void *, s32, s32 *, s32);
@@ -374,24 +374,24 @@ static inline BOOL IsMarked59FE3C(const Screen59FE3C *self, s32 i, s32 count) {
 }
 /* Creates the cursor, the panel and the rows of the list. */
 #define self ((Screen59FE3C *)arg0)
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
-extern "C" void ScrollList_GetMovedFlag(void);
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_IsSliding(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetInputActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void ScrollList_Update(void);
-extern "C" void fn_1_54566C(void);
-extern "C" void fn_1_546FE4(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
+extern "C" s32 ScrollList_GetMovedFlag(void *);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" s32 ScrollList_IsSliding(void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetInputActive(void *, void *);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" void ScrollList_Update(void *);
+extern "C" void fn_1_54566C(void *);
+extern "C" void fn_1_546FE4(void *);
 extern "C" void fn_1_547984(void);
 extern "C" void *SearchChoiceNodeList_DestroyBlock(void *, s32);
 const s32 lbl_1_rodata_3C470[4] = { 0, 2, 3, 4 };

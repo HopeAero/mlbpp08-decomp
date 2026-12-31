@@ -20,6 +20,9 @@
 #include "game/roster/player_sheet.h"
 #include "game/sound/commentary.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/lineup_sort.h"
+#include "game/match/match_heroes_and_sides.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 
@@ -140,10 +143,9 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 void MatchState_SetBallparkTime(void);
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
-extern void Scene_RequestChange(void *, u32);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
@@ -344,7 +346,6 @@ extern void PauseMenu_Close(void *arg0);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -368,8 +369,6 @@ extern void PauseMenu_Close(void *);
 
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -386,7 +385,6 @@ extern s32 Fade_IsRunning();
 
 #pragma dont_inline reset
 
-s32 Fade_IsRunning(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -445,7 +443,7 @@ void *PracticeState_Create(s32 arg0) {
 /* Takes apart a practice. */
 void *PracticeState_Destroy(u8 *arg0, s32 arg1) {
     extern int PracticeState_DestroySteps(int, int);
-    extern void MatchState_Destroy(void *, s32);
+    extern void *MatchState_Destroy(void *, s32);
     if (arg0 != 0) {
         PracticeState_DestroySteps((int)(arg0 + 0x3AA8), -1);
         MatchState_Destroy(arg0, 0);
@@ -487,8 +485,8 @@ void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 Step16 lbl_1_data_120780[4] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
-void fn_1_779E0(void *, s32);
-void Player_SetSkinColor(void *, s32);
+void fn_1_779E0(void *, u32);
+void Player_SetSkinColor(void *, u32);
 void Player_SetAccessory1(void *, s32);
 void Player_SetAccessory2(void *, s32);
 void Player_SetBatType(void *, s32);
@@ -623,7 +621,6 @@ void PracticeState_RunStates(void *self) {
 }
 
 extern const f32 lbl_1_rodata_25F00;
-void SuccessMatch_ClearProgress(void *);
 void MatchState_ResetForStart(void *);
 /* Prepares the two teams, the coaches and the umpires of a practice. */
 void PracticeState_Setup(u8 *arg0) {
@@ -816,7 +813,7 @@ void PracticeState_RunEnd(void *arg0);
 void PracticeState_RunPause(u8 *arg0);
 void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 
-extern void fn_1_2F0CA4(void);
+extern s32 fn_1_2F0CA4(void);
 s32 lbl_1_data_120954[1] = { 0 };
 s32 lbl_1_data_120958[1] = { 0 };
 s32 lbl_1_data_12095C[1] = { 0 };
@@ -896,7 +893,7 @@ void PracticeState_RunFaces(u8 *arg0) {
 }
 #pragma use_lmw_stmw reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 /* Starts loading the heads of players, coaches and umpires (practice). */
 void PracticeState_StartFaces(u8 *arg0)
@@ -1124,7 +1121,6 @@ void PracticeState_StartBattingCount(u8 *arg0) {
     extern u8 *gAtBat;
     extern void BattingPractice_InitScore(void);
     extern void BattingPractice_InitPitchCount(void);
-    extern u8 SuccessMatch_IsPractice(void);
     extern s32 SuccessMatch_GetKind(void);
     extern void PracticeState_NextStep(void *);
     if (*(u16 *)(gGameState + 0x138) == 0) {
@@ -1368,7 +1364,6 @@ void PracticeState_PrepareNextFielding(u8 *arg0)
 
 /* One frame of the practice with full at-bats; outs and innings never count. */
 void PracticeState_UpdateFullAtBat(u8 *arg0) {
-    extern void AtBat_Update(void);
     if (gMatch[0x22] == 0) {
         AtBat_Update();
         if (gMatch[0x2C] != 0) {
@@ -1829,7 +1824,7 @@ void PracticeState_WaitPauseFade(u8 *arg0) {
 
 /* Closes the views to leave the field (practice). */
 void PracticeState_ClosePauseViews(u8 *arg0) {
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     s32 v = *(s32 *)(arg0 + 0x44);
     if (v >= 0) {
         AtBat_CloseScene();
@@ -1886,7 +1881,7 @@ const f32 lbl_1_rodata_25F00 = 0.0f;
 void PracticeState_WaitPauseScreen(u8 *arg0) {
     extern void *Scene_GetManager(void);
     extern s32 Scene_IsMatchBack();
-    extern void Fade_SetOpacity(f32);
+    extern s32 Fade_SetOpacity(f32);
     extern void PracticeState_NextStep(void *);
     Scene_GetManager();
     if (Scene_IsMatchBack() != 0) {
@@ -1976,9 +1971,8 @@ void PracticeState_ReturnFromPause(u8 *arg0) {
     extern u8 *gMatch;
     extern s8 *gGameState;
     extern u8 *gAtBat;
-    extern void LineupChange_Resolve(void *);
     extern void *Stadium_Get(void);
-    extern void Ballpark_Show(void *, s32);
+    extern s32 Ballpark_Show(void *, s32);
     extern void PracticeState_SetupRules(void *);
     u8 b = gMatch[0x19F08];
     u8 a = gMatch[0x18];

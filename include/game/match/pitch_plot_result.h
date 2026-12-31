@@ -20,6 +20,7 @@ void ResultScreen_Release(void *);
 void ResultScreen_BuildParts(void *);
 void ResultScreen_SetSeasonStats(void *, u8);
 void *PitchingBoxScore_New(void *);
+s32 ResultScreen_GetTeamSide(void *, s32);
 
 #ifdef __cplusplus
 }

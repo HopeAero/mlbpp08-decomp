@@ -546,7 +546,7 @@ extern "C" void OutsPanel_SetOuts(u8 *arg0, u32 arg1) {
 #pragma cplusplus reset
 
 /* Shows or hides the lamps of the outs. */
-extern "C" void OutsPanel_SetVisible(void *arg0) {
+extern "C" void OutsPanel_SetVisible(void *arg0, s32 arg1) {
     ((VCallObjB0660 *)((u8 *)arg0 + 0x10))->vf10();
 }
 

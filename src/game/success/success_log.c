@@ -19,12 +19,12 @@
 #include "game/success/success_stage.h"
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
 extern s32 lbl_1_data_48150[3][2];
 extern u8 lbl_1_bss_BA58[];
 extern void Picture_SetAlpha(void *, s32);
 extern u8 lbl_1_data_4B3F0[];
 extern u8 lbl_1_data_4B2F8[];
-extern void Picture_SetPaletteOffset(void *, s32);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -39,8 +39,7 @@ struct Flags138 { u8 pad : 2; u8 b2 : 1; u8 rest : 5; };
 struct Flags2C2D { u8 pad : 1; u8 b : 2; u8 rest : 5; };
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
-extern s32 Layout_CopyPoint(f32 *, s16 *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 
 extern u8 *gMatch;
 
@@ -218,14 +217,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
-typedef struct {
-    fn_1_1B8064_pmf pmf;
-    u8 ret;
-    u8 restore;
-    u8 pad[6];
-} fn_1_1B8064_entry;
 /* Copies the entry's handler to out; the caller passes the id too, but it isn't used. */
-extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 id);
 #pragma scheduling once
 #pragma dont_inline off
 
@@ -381,9 +373,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" void Fade_StartTo(f32);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -392,7 +381,6 @@ extern "C" void Fade_StartTo(f32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Fade_StartTo(f32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -492,7 +480,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 
 #pragma dont_inline reset
 
-extern void Fade_StartTo(f32);
 #pragma cplusplus on
 struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
 struct G1C19D0 {
@@ -835,8 +822,7 @@ namespace q1CAEFC { extern "C" struct G1CAEFC lbl_1_bss_BA58; }
 
 #pragma dont_inline on
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) C1CB218;
-extern s32 Fade_SetOpacity(void);
-extern s32 Fade_SetSeconds(void);
+extern s32 Fade_SetOpacity(f32);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) O1CB218;
 #define FADE(col, a, b, c, d) Math_CopyFourFloats(&o, Math_SetFourFloats(&col, a, a, a, a)); ((void (*)(void *))Fade_SetColorVector)(&o); ((void (*)(f32))Fade_SetOpacity)(b); ((void (*)(f32))Fade_SetSeconds)(c); Fade_StartTo(d);
 
@@ -1059,7 +1045,7 @@ extern "C" void SuccessLog_Update(u8 *p) {
 void SuccessLog_DrawLine(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SuccessLog_BlinkArrows(u8 *arg0);
 void SuccessLog_DrawBar(void *arg0);
-s32 Input_IsHeld();
+s32 Input_IsHeld(void *, s32);
 typedef struct { u8 p0[0x238]; void *obj[15]; u8 p1[0x30AE - 0x238 - 60]; s16 row[15]; } S1CE880;
 /* Moves the past messages up or down and brings the ones that come in. */
 void SuccessLog_Scroll(void *arg0) {

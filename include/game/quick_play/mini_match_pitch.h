@@ -15,6 +15,10 @@ u8 fn_1_286208(void *);
 s32 Player_HasAbility(void *, s32, s32);
 void MiniMatch_Clear(void);
 void MiniMatch_Update(void);
+void *YesNoWindow_Add(void *, void *, void *, void *, void *);
+s32 Ability_GetLetter(s32, u32);
+void YesNoWindow_Open(void *, s32, s32);
+void MiniMatch_Start(u8);
 
 #ifdef __cplusplus
 }

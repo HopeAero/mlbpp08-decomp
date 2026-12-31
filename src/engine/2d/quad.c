@@ -5,6 +5,7 @@
 #include "engine/2d/pane.h"
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/render_state.h"
+#include "engine/system/tex_set.h"
 #pragma cplusplus on
 struct VObj8001C360 {
     virtual void vf08();
@@ -223,7 +224,6 @@ static inline Mtx44_8001C4BC *Projection_8001C4BC(void *r) { return &((Renderer_
 void Quad_Draw(void *arg0) {
     extern s32 gGraphics;
     extern const f32 lbl_8031BDE8;
-    extern void RenderState_Use(void *);
     extern void *Gfx_GetTextures(s32);
     extern void Gfx_SetTextured(s32, s32);
     extern void Gfx_SetVertexColor(s32, s32);
@@ -234,7 +234,6 @@ void Quad_Draw(void *arg0) {
     extern void fn_80046030(s32, Mtx34_8001C4BC *);
     extern void Gfx_SetVirtualScreenCamera(s32);
     extern void Gfx_SetTevColor(s32, f32 *);
-    extern void TexSet_Reset(void *);
     extern void Mtx_MultVec4(Vec4_8001C4BC *, Mtx34_8001C4BC *, Vec4_8001C4BC *);
     extern void GXSetVtxDesc(s32, s32);
     extern void GXClearVtxDesc(void);
@@ -324,9 +323,9 @@ extern "C" void Quad_SetDefaultRenderState(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_80146990[16] = {
     0, 0, (void *)Quad_Destroy, (void *)Quad_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

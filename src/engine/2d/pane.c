@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
 #include "engine/math/mtx.h"
+#include "engine/sound/sound_director.h"
 
 #pragma cplusplus on
 class Node8001B81C {
@@ -732,7 +733,7 @@ struct Node_8001B928 {
 static inline void Set_8001B928(Vec_8001B928 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 extern "C" void *Pane_Create(void *arg0) {
     extern s32 gPaneCount;
-    extern void Node_Init(void *);
+    extern void *Node_Init(void *);
     extern void Node_SetDrawPass(void *, s32);
     extern void *lbl_80146950[];
     extern Mtx_8001B928 gMtxIdentity;
@@ -784,7 +785,7 @@ extern "C" void *Pane_Create(void *arg0) {
 
 
 extern s32 gPaneCount;
-extern void Node_Destroy(void*, s32);
+extern void *Node_Destroy(void *, s32);
 void* Pane_Destroy(void* arg0, s32 arg1) {
     if (arg0 != 0) {
         gPaneCount--;
@@ -830,7 +831,6 @@ public:
 extern "C" void Pane_Draw(Node8001BB7C *self) {
     extern s32 Node_GetDrawPass(void);
     extern Node8001BB7C *gClipPane;
-    extern void DrawList_AddByDepth(void *, f32 *);
     Node8001BB7C *previous;
 
     self->updating = 1;
@@ -905,8 +905,7 @@ public:
     u8 matrix[0x30];
 };
 extern "C" {
-void Mtx_TranslateLocal(void *, void *);
-void Mtx_RotateZYXVec(void *, void *);
+f32 *Mtx_RotateZYXVec(void *, void *);
 void Mtx_Translate(void *, void *);
 void Mtx_ScaleColumns(void *, void *);
 void Mtx_Concat2(void *, void *, void *);
@@ -1055,9 +1054,9 @@ extern "C" void Pane_SetScissor(void *arg0) {
 
 
 
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
+extern void Node_SetVisible(void *, s32);
+extern void Node_DrawEntry(void *);
+extern void Node_DrawChildren(void *);
 void *lbl_80146950[16] = {
     0, 0, (void *)Pane_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

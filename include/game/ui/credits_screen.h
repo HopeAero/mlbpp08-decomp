@@ -14,6 +14,9 @@ s32 CreditsScreen_AreFilesReady(u8 *);
 u32 CreditsDaylight_GetDay(void *);
 s32 CreditsScreen_StartLeaving(u8 *);
 u8 *CreditsScreen_FindFreeModel(u8 *);
+void *CreditsScreen_Destroy(void *, s32);
+void CreditsScreen_Update(void *);
+void fn_1_2BDF98(void *);
 
 #ifdef __cplusplus
 }

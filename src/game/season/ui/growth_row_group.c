@@ -11,6 +11,7 @@
 #include "game/season/ui/growth_row_group.h"
 #include "game/season/ui/season_practice_panels.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
 extern void *lbl_1_data_15E9B4[];
 extern void *lbl_1_data_15E9C0[];
 typedef struct Link68D8A4 { s32 unk0; s32 unk4; } Link68D8A4;
@@ -200,7 +201,6 @@ extern "C" {
 
 #pragma dont_inline reset
 
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void *lbl_1_data_15E99C[];
 
 
@@ -481,7 +481,6 @@ extern "C" {
     void Pane_SetPos(void *, void *);
     VCls40 *SeasonRosterNameRow_New(void *, s32);
     void SeasonLayout_GetPicturePosition(void *, s32, u32);
-    void Layout_LoadPoint(void *, s32, u32);
 }
 #pragma cplusplus on
 #pragma dont_inline off
@@ -490,7 +489,6 @@ struct Obj68DECC_Out;
 extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 kind, s32 flag);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
-extern "C" void Layout_LoadPoint(void *, s32, u32);
 extern "C" void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_data_15E9C0[];
 struct Place_68DC84 {
@@ -820,9 +818,9 @@ extern "C" void *GrowthRowList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 extern f32 lbl_1_data_15E9D0[1];
 extern f32 lbl_1_data_15E9D4[1];
 extern u32 lbl_1_data_15E9D8[8];

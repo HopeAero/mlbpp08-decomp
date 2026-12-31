@@ -16,6 +16,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -144,7 +145,6 @@ void *SeasonRegisterHeader_Destroy(void *arg0, s32 arg1) {
 struct V6C2D50 { s32 a[4]; } __attribute__((aligned(16)));
 struct F6C2D50 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O6C2D50 { virtual void v08(); virtual void v0C(); virtual void v10(int); };
-extern "C" void Math_ClearVec4(void *);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *SeasonButton_New(void *, s32);
@@ -269,7 +269,7 @@ extern "C" void SeasonRegisterHeader_SetButtonDisabled(u8 *arg0, s32 arg1, void 
 }
 #pragma cplusplus reset
 
-u32 SeasonRegisterHeader_IsButtonDisabled(u8 *arg0, s32 arg1) {
+s32 SeasonRegisterHeader_IsButtonDisabled(u8 *arg0, s32 arg1) {
     u32 Menu_IsButtonDisabled(void *);
     if (arg1 >= 4) {
         return 0;
@@ -290,7 +290,7 @@ void SeasonRegisterHeader_SetNumber(u8 *arg0, s32 arg1, s32 arg2) {
     NumberText_SetValue(*(void **)(arg0 + arg1 * 4 + 0x2a00), arg2, 1, 0);
 }
 
-void *SeasonRegisterHeader_SetCursorStill(u8 *arg0) {
+void *SeasonRegisterHeader_SetCursorStill(u8 *arg0, s32 arg1) {
     void *CursorFrame_SetStill(void *);
     return CursorFrame_SetStill(*(void **)(arg0 + 0x29b4));
 }
@@ -422,20 +422,20 @@ extern "C" void SeasonRegisterHeader_Release(Obj6C3540 *self) {
 }
 #pragma cplusplus reset
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

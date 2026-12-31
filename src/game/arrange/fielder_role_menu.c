@@ -17,6 +17,11 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 struct V1A3AC {
@@ -29,7 +34,6 @@ struct V1A3AC {
     virtual void vfC0(s32 id, s32 flag);
 };
 #pragma cplusplus reset
-void Layout_LoadPoint(void *, s32, s32);
 void RoleMenu_DrawCursor(void *);
 void PlayerCard_SetPlayer(void *, void *);
 void PlayerCard_SetInjury(void *, s32);
@@ -58,11 +62,11 @@ struct MarkList198B0 {
     MarkFlags198B0 flags[40];
     u8 unkFF30;
 };
-extern "C" u32 Traits_HasDefensiveLiability(u32 *);
+extern "C" s32 Traits_HasDefensiveLiability(void *);
 #pragma cplusplus reset
 void ScrollBar_SetPosition(s32, s32, s32);
 s32 Input_IsCancelPressed(s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 s32 Match_IsLifeMode(void);
 u8 Player_GetMainPosition(void *);
 void Screen_Update(void);
@@ -127,8 +131,6 @@ typedef struct ListNodeVtbl { void *unk0; void *unk4; void (*dtor)(void *, int);
 typedef struct ListNode { ListNodeVtbl *vtbl; struct ListNode *next; struct ListNode *prev; } ListNode;
 extern int Traits_Destroy();
 void __construct_array(void *, void *, void *, s32, s32);
-void Math_ClearVec4(void *);
-void Math_CopyVec4_F118(void *, void *);
 void RoleMenu_DrawHelp(void *, s32);
 s32 Scene_GetCurrent(void *);
 void Scene_SaveCursor(void *, s32, s32);
@@ -728,11 +730,11 @@ public:
 };
 class O18638 { public: virtual void f8(); virtual void fC(); virtual void f10(); virtual void f14(); virtual void f18(); virtual s32 f1C(); };
 extern "C" {
-u32 Traits_HasDefensiveLiability(u32 *);
+s32 Traits_HasDefensiveLiability(void *);
 int Player_IsUsed(void *);
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsRightPressed(s32);
@@ -741,12 +743,8 @@ s32 Input_IsCancelPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 void Screen_Update(void);
 u8 ListCursor_DidMove(u8 *arg0);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
-void Traits_SetPinchHitterRole(void *, s32);
-void Traits_SetDefensiveSubRole(void *, s32);
-void Traits_SetPinchRunnerRole(void *, s32);
-void Traits_SetDefensiveLiability(void *, s32);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 }
 #define B(o) (*(u8 *)((u8 *)self + (o)))
 #define S (*(s32 *)((u8 *)self + 0x2938))
@@ -896,10 +894,10 @@ extern "C" s32 ListCursor_GetFirstRow(void *arg0);
 extern "C" int Match_IsSeasonMode(void);
 extern "C" s32 PlayerCard_GetNode(void *arg0);
 extern "C" void PlayerCard_SetInputLocked(void *arg0, bool arg1);
-extern "C" void ScrollBar_SetPosX(void *, f32);
-extern "C" void ScrollBar_SetPosY(void *, f32);
+extern "C" f32 ScrollBar_SetPosX(void *, f32);
+extern "C" f32 ScrollBar_SetPosY(void *, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void Button_SetPicture(void *, s32, s32);
@@ -1202,8 +1200,8 @@ typedef struct S19B2C { u8 p0[0x2938]; s32 sel; V19B2C *obj[2]; W19B2C w[2]; u8 
 extern "C" {
 s32 ListCursor_GetVisibleRows(void *); s32 ListCursor_GetFirstRow(void *); void ScrollBar_SetPosition(s32, s32, s32); 
 void PlayerCard_SetPlayer(void *, void *);  void PlayerCard_SetInputLocked(void *, bool); int Match_IsLeagueMode(void); int Match_IsSeasonMode(void);
-s32 Match_IsLifeMode(void); int Player_GetConditionData(u16); int Contract_GetYearsWithTeam(u16);  void PlayerCard_SetFilled(void *, int);
- void PlayerSheet_ShowPlayer(void *, void *); void PlayerSheet_ShowPlayerWithYears(void *, void *, u8); void PlayerCard_SetInjury(void *, s32); void PlayerSheet_SetInjury(void *, u8);
+s32 Match_IsLifeMode(void);  int Contract_GetYearsWithTeam(u16);  void PlayerCard_SetFilled(void *, int);
+ void PlayerSheet_ShowPlayer(void *, void *);  void PlayerCard_SetInjury(void *, s32); void PlayerSheet_SetInjury(void *, u8);
 }
 #pragma fp_contract off
 /* Puts the cursor in its place and shows the player it is on. */
@@ -1449,15 +1447,15 @@ s32 Scene_GetPrevious(void *);
 void RoleMenu_BuildHelp(void *);
 extern s32 lbl_1_data_2338[];
 #pragma cplusplus on
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
 const s32 lbl_1_rodata_4A0[3] = { 31, 2390, 0 };
 
 /* Creates the pictures, the three options and the cursor of the Role Setup menu. */
@@ -1519,10 +1517,7 @@ extern "C" void RoleMenu_DrawCursor(void *arg0) {
 /* Creates the text line that explains each option. */
 void RoleMenu_BuildHelp(void *arg0) {
     extern s32 lbl_1_data_234C[];
-    void Layout_LoadPoint(void *, s32, s32);
     void *HelpBox_New(s32, s32, s32);
-    void Pane_SetRoot(void *, s32);
-    void HelpBox_SetLines(void *, s32);
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x956, lbl_1_data_234C[0]);

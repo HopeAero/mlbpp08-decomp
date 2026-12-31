@@ -17,6 +17,8 @@ void CelebrationCast_SetShot(void *, s32);
 s32 CelebrationCast_Update(void *);
 void CelebrationActor_Update(void *);
 void CelebrationActor_HideShadow(void *);
+void CelebrationCast_Init(void *);
+void CelebrationActor_SetPart(void *, s32, s32, s32);
 
 #ifdef __cplusplus
 }

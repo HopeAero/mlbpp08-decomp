@@ -27,6 +27,9 @@
 #include "game/season/team_score_list.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/life/life_talk_day.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -70,7 +73,6 @@ extern "C" u8 *Life_GetFamilyMember(s32);
 extern const u8 lbl_1_rodata_2C2C8[];
 #pragma cplusplus reset
 extern void LifeGirl_GetName(int);
-extern s32 Season_GetTeamOfPlayer(u16);
 extern s32 LifePerson_GetAge(u16);
 extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
@@ -131,12 +133,11 @@ struct Obj47F8B4 {
 extern void *Life_PopNextScene();
 extern void LifeSceneQueue_Add(void *, s32);
 extern void Screen_Build(void);
-extern void Life_PlanToday(void *);
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
-extern void Math_ClearVec4(void *);
+extern s32 Life_PlanToday(void *);
+extern u16 Life_GetHistoryCount(void);
+extern void *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13BB40[];
-extern void PlainScreen_Create(void*);
+extern void *PlainScreen_Create(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -201,13 +202,13 @@ s32 Life_GetHouse(void);
 s32 Life_GetRank(void);
 u32 Life_IsDating(s32);
 s32 Life_CountCars(void);
-extern void LifeContactBook_Add(void *, Ev487 *);
+extern void LifeContactBook_Add(void *, void *);
 extern void *LifeMatchSetup_Create(void *);
 extern s8 lbl_1_bss_1D870;
 extern Date489 lbl_1_bss_1D874;
 extern const u8 gLifeRomances[6][48];
 
-extern void PlainScreen_Destroy(void*, int);
+extern void *PlainScreen_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -225,12 +226,12 @@ extern "C" { }
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void **PanelPictureList_At(void *, u32);
+extern void **PanelPictureList_At(void *, void *);
 
 #pragma cplusplus on
 #pragma ppc_iro_level 1
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4809E0;
-extern "C" { V4809E0 SeasonLayout_GetPicturePosition(s32, s32); void Math_CopyVec4_F118(V4809E0 *, const V4809E0 *); }
+extern "C" { void SeasonLayout_GetPicturePosition(void *, void *, s32);  }
 extern "C" { }
 #define NB(p) (((u32 (*)(void *))LifeFormGroupList_GetCount)(p))
 #define OBJ(off, i) (*PanelPictureList_At((u8 *)self + off, i))
@@ -482,7 +483,6 @@ extern "C" void *LifeContactRow_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma pop
 #pragma cplusplus off
-extern s32 fn_1_46E358();
 #pragma cplusplus on
 s32 lbl_1_data_13B8D8[7] = {0x40068224, 0x40068120, 0x40068328, 0x40068530, 0x4006801C, 0x40067F18, 0x4006842C};
 s32 lbl_1_data_13B8F4[9] = {0x400687F4, 0x4006883C, 0x40068884, 0x400688CC, 0x40068914, 0x4006895C, 0x400689A4, 0x400689EC, 0x40068A34};
@@ -520,7 +520,7 @@ extern "C" s32 LifeContact_GetAge(s32 *arg0);
 extern "C" s32 LifeContact_GetFace(void *self);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, s32 arg2) {
+extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, u8 arg2) {
     u8 *self = (u8 *)arg0;
     V4809E0 a;
     V4809E0 b;
@@ -869,34 +869,34 @@ extern "C" void LifeRoster_CheckOpeningOrder(void *arg0, s32 id, s32 flag, u8 *o
 extern "C" s32 LifeRoster_FillAllStars(u8 *arg0);
 extern "C" s32 LifeRoster_FillSpringTeam(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" s32 LifeRoster_MarkPlayable(S488AE0 *self, u8 *p, s32 n);
-extern "C" void MatchRoster_SetupTeam(void);
+extern "C" void MatchRoster_SetupTeam(u8 *, u8 *, s32, s32);
 extern "C" void Screen_AreFilesReady(void);
-extern "C" void Screen_EndLeave(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_HideSheetLayer(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
-extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_ShowSheetLayer(void);
-extern "C" void Screen_StartLeave(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateHide(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void Season_SetupMatchBetween(void);
-extern "C" void fn_1_230268(void);
-extern "C" void fn_1_2304A0(void);
-extern "C" void fn_1_230DD0(void);
+extern "C" void Screen_EndLeave(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" s32 Screen_GoBack(void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_HideSheetLayer(u8 *);
+extern "C" s32 Screen_IsEnterOver(u8 *);
+extern "C" s32 Screen_IsLeaveOver(u8 *);
+extern "C" void Screen_OpenSheet(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_SetNextScene(void *, s32, s32);
+extern "C" void Screen_ShowMainLayers(u8 *);
+extern "C" void Screen_ShowSheetLayer(u8 *);
+extern "C" void Screen_StartLeave(void *);
+extern "C" void Screen_StartSlideIn(u8 *);
+extern "C" void Screen_StartSlideOut(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateHide(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void Season_SetupMatchBetween(void *, s32, s32, s32);
+extern "C" void fn_1_230268(void *);
+extern "C" void fn_1_2304A0(void *);
+extern "C" void fn_1_230DD0(void *);
 extern "C" void* LifeMatchSetup_Destroy(void* arg0, int arg1);
 extern "C" void LifeMatchSetup_Release(void *arg0);
 extern "C" void LifeMatchSetup_Build(void *arg0);
@@ -912,13 +912,13 @@ extern "C" s32 fn_1_48930C(void);
 extern "C" u8 *fn_1_489314(s32 arg0, s32 arg1);
 extern "C" void fn_1_489348(void);
 extern "C" void fn_1_48934C(void);
-extern "C" void fn_1_5F7124(void);
+extern "C" s32 fn_1_5F7124(void);
 extern "C" void fn_1_7877C(void);
 extern "C" void fn_1_78780(void *);
-extern "C" void fn_1_78784(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void fn_1_78784(void *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 u16 lbl_1_bss_1D820[32];
 
 /* Gives the birth date of a contact. */
@@ -1015,7 +1015,7 @@ void LifeContact_ForgetOldFriends(void) {
 #pragma dont_inline reset
 #pragma opt_optimizecontrolflow off
 /* Adds a person to the contacts of MLB Life, with a first trust. */
-void LifeContact_AddPerson(s32 id, s32 data, u8 flagbyte, s32 flag) {
+void LifeContact_AddPerson(s32 id, s32 data, s32 flagbyte, s32 flag) {
     void LifeRumor_AddOnce(s32 arg0, u32 arg1);
     void LifeGirl_SetMet(Flag487 *p, s32 v);
     void Life_AddMeetingToHistory(s16 arg0);
@@ -1059,7 +1059,7 @@ void LifeGirl_SetMet(Flag487 *p, s32 v) {
 }
 
 /* Adds a player to the contacts of MLB Life, with a first trust. */
-void LifeContact_AddPlayer(s16 arg0, u8 arg1) {
+void LifeContact_AddPlayer(u16 arg0, u8 arg1) {
     Ev487 ev;
     LifeContactInfo_Create(&ev);
     ev.a = 1;
@@ -1077,7 +1077,6 @@ s32 LifeContact_GetFace(void *self) {
     s32 LifeFace_GetTeammate();
     s32 LifeFace_GetGirl();
     s32 LifeFace_GetAgent();
-    s32 fn_1_46E358();
     if (LifeContact_GetKind(self) == 2) {
         u8 t;
         ((void (*)(void *))fn_1_46E358)(self);
@@ -1347,7 +1346,7 @@ s32 LifeReviewScene_ChooseTalks(struct Obj47F8B4 *arg0) {
 }
 
 extern void *lbl_1_data_13BC18[];
-extern void SeasonMatchRoster_Create(void*);
+extern void *SeasonMatchRoster_Create(void *);
 void* LifeRoster_Create(void* arg0) {
     void* result = arg0;
     SeasonMatchRoster_Create(result);
@@ -1355,7 +1354,7 @@ void* LifeRoster_Create(void* arg0) {
     return result;
 }
 
-extern void LifeMatch_Destroy_604934(void*, int);
+extern void *LifeMatch_Destroy_604934(void *, s32);
 void* LifeRoster_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { LifeMatch_Destroy_604934(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -1706,7 +1705,7 @@ extern "C" s32 Life_HasMinorsMatchToday(s32 arg0) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_13BC50[];
-extern void fn_1_5F9F74(void*);
+extern void **fn_1_5F9F74(void *);
 void* fn_1_489278(void* arg0) {
     register void* result = arg0;
     fn_1_5F9F74(result);
@@ -1807,7 +1806,7 @@ s8 LifeGirl_GetGiftTaste(s32 arg0, s32 arg1) {
 #pragma dont_inline reset
 
 /* Says how much she liked where they went, worse if it was the same as the last two times. */
-s32 LifeGirl_RateDate(s32 arg0, s32 arg1) {
+s32 LifeGirl_RateDate(u16 arg0, s32 arg1) {
     s32 idx = arg0 - 6;
     s32 r;
     s8 c;
@@ -1830,7 +1829,7 @@ s32 LifeGirl_RateDate(s32 arg0, s32 arg1) {
     return r;
 }
 
-s32 LifeGirl_RateEveningDate(s32 arg0, s32 arg1) {
+s32 LifeGirl_RateEveningDate(u16 arg0, s32 arg1) {
     s32 idx = arg0 - 6;
     s32 ret;
     u32 v = *Life_GetGirlRecord(idx);
@@ -2088,7 +2087,7 @@ void LifeRumor_AddToday(u16 arg0, u16 arg1) {
 }
 
 extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
+extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();

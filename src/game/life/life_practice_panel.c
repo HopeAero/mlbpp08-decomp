@@ -21,6 +21,10 @@
 #include "game/success/success_mates.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_zone_chart.h"
+#include "game/menu/team_grid.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -30,12 +34,12 @@ struct D890C_Holder {
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_1331F8[];
-extern void PanelHolder_Destroy();
+extern void *PanelHolder_Destroy(void *, s32);
 void PitchBarHolder_InitNull(int *);
 void *AbilityRow_Create(void *);
 void *AbilityRow_Destroy(void *, int);
 extern void *PitchBarHolder_Destroy(void *, int);
-void Pane_SetPos(void *);
+void Pane_SetPos(void *, void *);
 void *LifePracticePanel_Create(void *);
 #pragma cplusplus on
 struct fn_1_405DF8_cls {
@@ -58,7 +62,6 @@ struct fn_1_405DF8_cls {
 
 void __destroy_arr(void *, void *, s32, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Math_ClearVec4(void *);
 
 #pragma dont_inline on
 
@@ -96,7 +99,6 @@ extern s32 PackedPlayer_GetThrowingHand(s32);
 #pragma cplusplus on
 extern "C" {
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-    void Math_CopyVec4_F118(f32 *, f32 *);
 }
 
 #pragma cplusplus reset
@@ -233,11 +235,9 @@ void *LifePracticePanel_Create(void *arg0) {
 
 void PitchBarHolder_Init(int *, int);
 void GradeIconHolder_Init(int *, int);
-void *NumberTextHolder_Init(void *, int);
-void *fn_1_246018(void *, int);
-void fn_1_246020(void *, int);
+void NumberTextHolder_Init(void *, s32);
 void *GradeIconHolder_Destroy(void *, int);
-void NumberTextHolder_Destroy(void *, int);
+void *NumberTextHolder_Destroy(void *, s32);
 void *LifePracticePanel_Create(void *);
 /* Leaves empty the place of the bar of a pitch. */
 void PitchBarHolder_InitNull(int *arg0) {
@@ -316,7 +316,6 @@ void NumberTextHolder_Set(void *, void *);
 void *NumberTextHolder_Access(void *);
 void GradeIconHolder_Set(void *, void *);
 void *GradeIconHolder_Get(void **);
-void fn_1_2460A0(void *, void *);
 void *fn_1_246094(void *);
 void SeasonGauge_SetWidthByPictures(void *, s32, s32 *);
 void LifePracticePanel_ShowPitching(Card4077 *);
@@ -324,11 +323,7 @@ void LifePracticePanel_ShowBatting(u8 *);
 void LifePracticePanel_ShowPitches(void *);
 void LifePracticePanel_ShowAbilities(u8 *, s32);
 void LifePitchChart_SetPlayer(void *, void *);
-void LifePitchChart_SetPos(void *);
-void LifeConditionGauge_SetPos(void *, f32, f32);
-void *LifeZoneChart_New(void *, void *, s32);
-void LifeZoneChart_SetPlayer(void *, void *);
-void LifeZoneChart_SetPos(void *, void *);
+void LifePitchChart_SetPos(void *, void *);
 void Vec_Add(void *, void *, void *);
 typedef struct VObj4088A8 VObj4088A8;
 extern "C" VObj4088A8 *PanelHolder_Access(void *);
@@ -493,7 +488,7 @@ extern "C" u8 PackedPlayer_GetStamina(void *);
 extern "C" u8 PackedPlayer_GetControl(void *);
 /* writes the three abilities of a pitcher: speed, control and stamina, with a grade and a bar */
 extern "C" u16 AbilityExp_GetAbility(u16 *arg0, s32 arg1);
-extern "C" s32 GradeIcon_ShowPackedValue();
+extern "C" void GradeIcon_ShowPackedValue(void *, void *, s32);
 /* Writes speed, control and stamina with how much is missing for the next point. */
 extern "C" void LifePracticePanel_ShowPitching(Card4077 *self) {
     u16 *points = (u16 *)Life_GetAbilityExp();
@@ -548,7 +543,7 @@ void *fn_1_246094(void *);
 /* Writes the seven abilities of a batter with how much is missing for the next point. */
 void LifePracticePanel_ShowBatting(u8 *self) {
     void *GradeIconHolder_Get(void **arg0);
-    s32 GradeIcon_ShowPackedValue();
+    void GradeIcon_ShowPackedValue(void *, void *, s32);
     void *d = Life_GetAbilityExp();
         f32 r;
     NumberText_SetValue(NumberTextHolder_Access(self + 0x124), PackedPlayer_GetTrajectory(*(void **)(self + 0xdc)) + 1, 1, 0);
@@ -582,7 +577,7 @@ void LifePracticePanel_ShowBatting(u8 *self) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" s32 LifeAbilityPlate_New(...);
+extern "C" void *LifeAbilityPlate_New(void *);
 extern "C" void PitchBarHolder_Set(void *a0, void *a1);
 extern "C" u16 AbilityExp_GetPitch(u8 *arg0, u8 arg1);
 extern "C" void *PitchBarHolder_Get(void **arg0);
@@ -598,8 +593,8 @@ typedef struct { u8 t[12]; } Tbl408588;
 
 __declspec(section ".rodata") static Tbl408588 lbl_1_rodata_292A8 = { { 6, 1, 2, 5, 4, 3, 0xc, 7, 8, 0xb, 0xa, 9 } };
 #pragma legacy_struct_alignment on
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 f32 lbl_1_data_1331BC[1] = { 4.0f };
 
 /* Draws the level and the progress of each pitch of the player. */

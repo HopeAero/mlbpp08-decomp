@@ -14,6 +14,8 @@ void LifeCareerCard_BuildParts(void *);
 void *TeamCellHolder_Destroy(void *, s32);
 void *TeamCellHolder_Get(void *);
 void TeamCellHolder_Set(void *, void *);
+void LifeCareerCard_ShowCareer(void *, s32, u8 *, s32);
+s32 LifeCareerCard_HasCareer(void *);
 
 #ifdef __cplusplus
 }

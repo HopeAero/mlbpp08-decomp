@@ -13,6 +13,9 @@
 #include "game/ui/grid_scroll_list.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "game/life/life_stats_cells.h"
+#include "game/season/ui/player_search_result_list.h"
+#include "game/ui/batter_grade_row.h"
 struct Pair8 { s32 a, b; };
 #pragma cplusplus on
 struct VObj5AFD30;
@@ -25,7 +28,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_3C620;
-void Math_ClearVec4(void *);
 void *ScrollNodeList_GetSlot(void *);
 extern void StatsListDisplay_Destroy(void *, int);
 extern void GridScrollList_Destroy(void *, int);
@@ -37,7 +39,7 @@ extern void *lbl_1_data_14F2C0[];
 void *CellStripList_Create(void *);
 void *memset(void *, int, unsigned long);
 void *RowWidgetList_Init(void *);
-void ScrollNodeList_Init(void *);
+void *ScrollNodeList_Init(void *);
 void CellStripListIter_Init(void *, s32, s32);
 extern u16 gPlayerSeasonStatsFirstId;
 extern s32 gPlayerSeasonStatsSize;
@@ -250,8 +252,6 @@ static inline int TB5AE964(u32 h, u32 d, u32 t, u32 hr) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-void LifeStatsCells_DestroyTextList(void *, s32);
-void LifeStatsCells_DestroyRowList(void *, s32);
 
 s32 *RowWidgetList_At(void *, u32);
 int RowWidgetList_ReadCount(int *);
@@ -439,8 +439,6 @@ s32 *RowWidgetList_At_5AF8E8(void *arg0, u32 arg1) {
 
 int RowWidgetList_ReadCount(int* arg0) { return arg0[1]; }
 
-void StatsListAttachment_Append(void *, void *);
-void ColumnWidthList_Append(void *, void *);
 int RowWidgetList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
@@ -669,25 +667,22 @@ int CellStripList_GetCount(int *arg0) {
 extern "C" f32 *ColumnWidthList_GetAt(void *, s32);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void TabbedScrollList_GetEvent(void);
-extern "C" void TabbedScrollList_IsBusy(void);
-extern "C" void TabbedScrollList_SetEnabled(void);
-extern "C" void fn_1_5449E4(void);
-extern "C" void StatsRowList_Update(void);
-extern "C" void StatsRowList_DrawVisibleRows(void);
-extern "C" void StatsRowList_BuildColumns(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" s32 TabbedScrollList_GetEvent(void *);
+extern "C" s32 TabbedScrollList_IsBusy(void *);
+extern "C" void TabbedScrollList_SetEnabled(void *, s32);
+extern "C" void fn_1_5449E4(void *);
 void *lbl_1_data_14F2C0[31] = {
     0, 0, (void *)StatsRowList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)StatsRowList_Update, (void *)StatsRowList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

@@ -7,7 +7,6 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
-#include "game/arrange/home_stadium_menu.h"
 #include "game/arrange/team_panel.h"
 #include "game/menu/name_keyboard.h"
 #include "game/roster/player_sheet.h"
@@ -17,6 +16,23 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/menu/team_grid.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+u8 *HomeRunMode_GetCurrentResult(void);
+u8 *HomeRunMode_GetSettings(void);
+void HomeStadiumMenu_Leave(void *);
+void HomeStadiumMenu_LoadFiles(u8 *);
+void HomeStadiumMenu_Refresh(u8 *);
+void HomeStadiumMenu_Release(void);
+void HomeStadiumMenu_UpdateScroll(u8 *);
+void HomeStadiumMenu_WaitFiles(void *);
+s32 Save_IsUnlocked(s32);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct VObj53388 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -89,7 +105,7 @@ void* ListCursor_Create(void*);
 f32 Pane_GetY(void*);
 s32 ListCursor_GetFirstRow(void*);
 void Pane_AddY(void*);
-void Pane_Destroy(void*, s32);
+void *Pane_Destroy(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void MenuScreen_Init(void *);
 void fn_1_16070(void *, s32);
@@ -97,8 +113,8 @@ s32 ListCursor_GetIndex(void*);
 void Pane_SetPosXY(void*, f32, f32);
 
 void __destroy_arr(void *, void *, s32, s32);
-void ListCursor_Destroy(void *, s32);
-void MenuScreen_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
+void *MenuScreen_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -181,7 +197,7 @@ typedef struct HomeStadiumScene {
     u8 pad55AC[4];            /* 0x55AC */
 } HomeStadiumScene;
 
-void MenuScreen_Create(void *);
+void *MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 s32 Match_GetGameMode(void);
 u8 *Arrange_GetEditedSlot(void);
@@ -280,7 +296,7 @@ HomeStadiumScene *HomeStadiumMenu_Create(HomeStadiumScene *s) {
 
 /* Gives the saved progress of Home Run mode, kept apart for the Wii Remote and the other controllers. */
 u8* HomeRunMode_GetSettings(void) {
-    extern s32 Input_GetControllerType(s32);
+    extern u32 Input_GetControllerType(s32);
     extern u8* gHomeRunMode[];
     if (Input_GetControllerType(0) == 0) {
         return gHomeRunMode[0] + 0x2000;
@@ -290,7 +306,6 @@ u8* HomeRunMode_GetSettings(void) {
 
 /* Gives the club of a place of the list of stadiums. */
 s32 HomeStadiumMenu_GetClub(void *arg0, s32 arg1) {
-    extern s32 TeamList_GetTeam(s32, s32);
     return TeamList_GetTeam(0, arg1);
 }
 
@@ -491,7 +506,7 @@ extern "C" void HomeStadiumMenu_Start(HomeStadiumScene *s) {
 #pragma cplusplus on
 /* Lets the list end its slide while the screen is coming in. */
 extern "C" void HomeStadiumMenu_UpdateScroll(u8* arg0) {
-    extern void fn_1_14344();
+    extern void fn_1_14344(void);
     fn_1_14344();
     if (arg0[0x2B90] != 0) {
         if (((VObj52108*)(arg0 + 0x2B10))->vf1C() != 0) {
@@ -651,7 +666,7 @@ extern "C" void HomeStadiumMenu_Update(HomeStadiumScene *s) {
 
 /* Gives the points, player, team and stadium of the current try in Home Run mode. */
 u8* HomeRunMode_GetCurrentResult(void) {
-    extern s32 Input_GetControllerType(s32);
+    extern u32 Input_GetControllerType(s32);
     extern u8* gHomeRunMode[];
     if (Input_GetControllerType(0) == 0) {
         return gHomeRunMode[0] + 0x2018;
@@ -678,14 +693,14 @@ s32 Screen_GetLayer(void *, s32);
 void Pane_SetClipping(void *, s32);
 void Pane_SetRectTransformed(void *, s32);
 f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
-void Pane_SetTreeRect(void *, f32 *);
+void Pane_SetTreeRect(void *, void *);
 void *Button_Create(void *, void *);
 void Button_SetPicture(void *, s32, s32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPosX(void *, f32);
-void ScrollBar_SetPosY(void *, f32);
+f32 ScrollBar_SetPosX(void *, f32);
+f32 ScrollBar_SetPosY(void *, f32);
 void ScrollBar_Show(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void Pane_SetX(void *, f32);
@@ -877,30 +892,30 @@ void HomeStadiumMenu_PlaceList(s32 arg0) {
 
 #pragma dont_inline on
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void fn_1_10CA0(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 s32 lbl_1_data_4D10[38] = {
     0, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2308,
     2292, 2293, 2294, 2295, 2296, 2297, 2298, 2299, 2300, 2301, 2302, 2303, 2304, 2305, 2306, 2307, 3947, 3948, 4006

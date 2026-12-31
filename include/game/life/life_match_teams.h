@@ -38,6 +38,14 @@ void fn_1_3FFF3C(void);
 s32 fn_1_3FFF40(void);
 s32 fn_1_3FFF48(void);
 u8 PlayerGenerator_IsReady(void *);
+void KeyboardText_SetLimit(void *, s32);
+void KeyboardText_ReplaceChars(void *, s32, s32, u16 *);
+void Match_BuildMlbTeam(s32, void *);
+void Match_LoadClubPlayers(s32, void *);
+void *OptionList_Create(void *);
+void OptionList_Add(void *, void *);
+void OptionList_Select(void *, s32);
+void *PictureOption_New(void *, void *);
 
 #ifdef __cplusplus
 }

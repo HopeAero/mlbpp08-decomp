@@ -33,6 +33,12 @@
 #include "game/sound/commentary_facts.h"
 #include "game/sound/commentary_queue.h"
 #include "game/sound/commentary_task.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/life/life_career.h"
+#include "game/match/field/play_scene.h"
+#include "game/match/hud/lineup_intro_colors.h"
+#include "game/mii/mii_teams.h"
+#include "game/ui/batter_grade_row.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -61,9 +67,9 @@ struct VObj2F4F00 {
 };
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
-extern void Node3D_SetPosition(void *, f32 *);
+extern void Node3D_SetPosition(void *, void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 extern void *Ballpark_GetStadium(void);
 extern void FileList_AddFile(void *, int);
 #pragma cplusplus on
@@ -447,7 +453,7 @@ static V12D s_2F63B4_src5;
 
 #pragma pool_data reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 
 s32 MatchLooks_IsAllDone(void);
 
@@ -1234,14 +1240,14 @@ struct Field_320978 {
 extern "C" {
 void SceneObject_SetShape(void *, s32, s32);
 void *SceneMan_Create(void *);
-void SceneMan_CreateModel(void *, void *, s32);
+s32 SceneMan_CreateModel(void *, void *, s32);
 void *RecordedModel_Create(void *);
 void RecordedModel_Load(void *, s32, s32, s32, s32, s32);
-void RecordedModel_AttachTo(void *, void *);
-void RecordedModel_SetVisible(void *, s32);
-void FieldScene_CreateNodes(void *, s32);
+s32 RecordedModel_AttachTo(void *, void *);
+void *RecordedModel_SetVisible(void *, s32);
+s32 FieldScene_CreateNodes(void *, s32);
 void FieldScene_Build(void *);
-void ModelSet_Init(void *, void *, s32);
+s32 ModelSet_Init(void *, void *, void *);
 void Stadium_SetHighView(void *, s32);
 void Stadium_SetCrowdLevel(void *, s32);
 f32 fn_1_320DB4(u8 *);
@@ -1387,16 +1393,15 @@ extern "C" {
 void *FieldScene_FindFielder(void *, s32, s32);
 Spot_320E6C *FieldScene_GetSpot(s32);
 void SceneMan_SetSpot(void *, void *, s32);
-void SceneMan_SetPosition(void *, f32 *, s32);
-void SceneMan_FacePlace(void *, f32 *);
+void SceneMan_SetPosition(void *, void *, s32);
+void SceneMan_FacePlace(void *, void *);
 void SceneMan_SkipRandomFrames(void *);
 void SceneMan_SetVisible(void *, s32);
 void fn_1_2AAA20(void *);
 void *fn_1_2AA894(void *);
-void *Vec_Scale(f32 *, void *, f32);
-void *Vec_Add(f32 *, f32 *, f32 *);
-void Vec_Subtract(f32 *, void *, void *);
-void Math_CopyVec4_F118(f32 *, f32 *);
+void Vec_Scale(void *, void *, f32);
+void Vec_Add(void *, void *, void *);
+void Vec_Subtract(void *, void *, void *);
 f32 *Math_SetVec4(f32 *, f32, f32, f32);
 void *MatchCrew_GetFirstCoach(void *);
 void *MatchCrew_GetThirdCoach(void *);
@@ -1485,7 +1490,6 @@ extern void MatchIntro_UpdateWarmUp(u8 *);
 /* One frame of the opening scene, by its part. */
 void MatchIntro_Update(u8 *arg0) {
     extern void CameraDirector_UseCamera(void *, void *);
-    extern void Camera_SaveProjection(void *);
 
     if (MatchIntro_ShouldEnd(arg0)) {
         MatchIntro_Leave(arg0);
@@ -1563,7 +1567,6 @@ s32 MatchIntro_IsShotOver(u8 *arg0) {
 }
 
 extern void CameraDirector_UseCamera(void *, void *);
-extern void Camera_SaveProjection(void *);
 /* Tells the panel of the opening scene to go on after its first part. */
 void IntroBoard_CloseTitle(u8 *arg0) {
     arg0[0x140] = 1;
@@ -1635,7 +1638,6 @@ void MatchIntro_StartLineupView(u8 *arg0) {
     }
 }
 
-extern void LineupIntro_SetVisible(void *, s32);
 extern s32 MatchIntro_PickNextFielder(u8 *);
 extern void MatchIntro_ShowFielder(void *);
 /* Opening scene: when the lineup view ends, starts with the fielders one by one. */
@@ -1663,7 +1665,7 @@ extern "C" {
 u8 Player_GetThrowingHand(void *);
 void MatchIntroCamera_StartRecorded(void *, s32, V16A);
 void fn_1_2AACAC(void *, u8);
-void *SceneMan_GetPosition(f32 *, void *);
+void SceneMan_GetPosition(f32 *, void *);
 void SceneMan_StartClip(void *, s32, s32, s32);
 void MatchIntroCamera_Apply(void *, void *);
 void SceneMan_UpdateClipping(void *);
@@ -1673,7 +1675,6 @@ void MatchIntro_ShowPlayerName(u8 *);
 void fn_1_321E84(void *__restrict, V16A *__restrict);
 void fn_1_321ED8(void *, f32);
 void fn_1_321EDC(void *, s32);
-void Camera_SaveProjection(void *);
 void Model_SetRotation(void *, void *);
 }
 /* Vectors filled by the call itself; the caller goes on with the pointer it returns. */
@@ -1781,7 +1782,6 @@ void MatchIntro_UpdateFielders(u8 *arg0) {
     extern int Node_IsVisible(void *);
     extern void *fn_1_2AA894(void *);
     extern void Model_GetBoneTransform(void *, void *, s32);
-    extern void Model_GetBonePosition(void *, void *, s32);
     extern void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
     extern void Node3D_SetLocalMatrix(void *, void *);
     f32 vec[4] __attribute__((aligned(16)));
@@ -1839,7 +1839,7 @@ s32 PitchingForm_GetFile(void *);
 void fn_1_2AE26C(void *, f32 *);
 void fn_1_2AE274(void *, f32);
 void fn_1_2AE27C(void *, u8);
-void RecordedModel_Start(void *, s32);
+s32 RecordedModel_Start(void *, s32);
 void Stadium_ShowMoundAndLines(void *);
 }
 #define sum_3220C8(a, b) (((V16A (*)(void *, void *))Vec_Add)(a, b))
@@ -1907,15 +1907,13 @@ extern "C" void MatchIntro_StartWarmUp(void *arg0) {
 extern "C" {
 void FieldScene_FindFielderSlot(void *, s32, s32);
 s32 fn_1_2AB354(void *);
-void Math_CopyPoint(f32 *, f32 *);
 void Node3D_SetUniformScale(void *, f32);
-void Model_GetBonePosition(void *, void *, s32);
 void Model_GetBoneTransform(void *, void *, s32);
 void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
 void Node3D_SetLocalMatrix(void *, void *);
 int Node_IsVisible(void *);
 void SceneMan_Update(void *);
-void Node3D_SetPosition(void *, f32 *);
+void Node3D_SetPosition(void *, void *);
 }
 /* Opening scene: the pitcher winds up, throws, catches the ball back and starts again. */
 extern "C" void MatchIntro_UpdateWarmUp(u8 *arg0) {
@@ -2013,7 +2011,6 @@ extern s32 rand(void);
 extern "C" s32 MatchIntro_PickNextFielder(u8 *self) {
     extern void *MatchTeam_GetSeasonTeam(s32);
     extern Ob322A08 *ModeMatch_Get(void);
-    extern s32 Life_GetPlayerId(void);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         if (ModeMatch_Get()->vf18(MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x19EFC)), MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x19EF8))) == 1) self[0x1b78] = 1;
     }

@@ -7,12 +7,23 @@
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
 #include "engine/2d/sprite.h"
-#include "game/arrange/logo_letters.h"
 #include "game/arrange/logo_text_menu.h"
 #include "game/arrange/original_team_menu.h"
 #include "game/arrange/team_panel.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LogoLetters_Create(void *);
+void LogoLetters_SetColor(void *, s32);
+void LogoLetters_SetMode(void *, s32);
+void *OriginalTeamMenu_New(void *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 class VObjDel41418 { public: virtual void v08(s32); };
@@ -71,7 +82,6 @@ static inline s32 N3C_41698(void *o) { return ((N41698 *)o)->f3C(); }
 #pragma cplusplus on
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
 #define F(o) (*(f32 *)(tbl + (o)))
 
 }
@@ -80,7 +90,6 @@ void Layout_LoadPoint(void *, s32, s32);
 
 void Sprite_LoadImage(void *, s32, void *);
 
-extern void Sprite_Destroy(void*, int);
 
 #pragma dont_inline on
 
@@ -118,7 +127,6 @@ extern "C" {
 #undef OB
 #pragma cplusplus reset
 
-void Layout_LoadPoint(void *, s32, s32);
 
 extern void *lbl_1_data_42F8[];
 #pragma cplusplus on
@@ -217,7 +225,6 @@ extern "C" void LogoLetters_SetText(void *self, const u16 *s) {
 }
 #pragma cplusplus reset
 
-void LogoText_SetLetters(void *, void *);
 void LogoLetters_Arrange(void *);
 /* Changes the logo from the letters kept in the team, up to seven. */
 void LogoLetters_SetLetters(void *arg0, const u8 *arg1)
@@ -264,7 +271,6 @@ void LogoLetters_SetColor(void *arg0, s32 arg1) {
 #pragma ppc_iro_level 0
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec44E70;
 typedef struct { u8 pad[0xDC]; u8 *dc; u8 padE0[0x204 - 0xE0]; s16 s204, s206, s208, s20A; u8 pad20C[0x2F4 - 0x20C]; u8 v; } Self44E70;
-extern void LogoText_SetLetterY(void *, u8, s32);
 /* Centres the letters of a logo and moves them to follow the shape of its underline. */
 void LogoLetters_Arrange(void *arg0) {
     Self44E70 *self = (Self44E70 *)arg0;
@@ -337,9 +343,9 @@ void *OriginalTeamMenu_New(void *arg0) {
 #pragma cplusplus on
 #pragma legacy_struct_alignment on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void * lbl_1_data_42F8[16] = {
     0, 0, (void *)LogoLetters_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

@@ -42,15 +42,12 @@ public:
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern void InsertPanel_SetStepDone(void *, s32);
-extern void InsertPanel_SetNeedsAccept(void *, int);
-extern void LifeGrowthChart_StartBasics(void *);
-extern void LifeGrowthChart_StartList(void *);
 extern s32 LifeGrowthChart_AreBasicsDone(u8 *);
 extern s32 LifeGrowthChart_IsDone(u8 *);
 extern void *lbl_1_data_13A9F8[];
 extern void *lbl_1_data_13A9E0[];
-extern void *IdList_DestroyMember(void *, int);
-extern void *SeasonMessageExtraList_Destroy(void *, int);
+extern void *IdList_DestroyMember(void *, s32);
+extern void *SeasonMessageExtraList_Destroy(void *, s32);
 extern u8 lbl_1_bss_1D774[4];
 extern void LifeItemEntry_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -60,8 +57,8 @@ extern void TalkPanel_Create(void*);
 extern void *lbl_1_data_13AA38[];
 typedef struct Obj460878 { u8 pad[0x19C]; u8 sub; } Obj460878;
 extern void LifeChoiceListHolder_Init(void *, int);
-extern void LifeChoiceListHolder_Destroy(void *, int);
-extern void *TalkPanel_GetKind(void *);
+extern void *LifeChoiceListHolder_Destroy(void *, s32);
+extern u8 *TalkPanel_GetKind(void *);
 extern void *LifeChoiceList_New(void *, void *, void *);
 extern void LifeChoiceListHolder_Set(void *, void *);
 extern void *LifeChoiceListHolder_Get(void *);
@@ -345,7 +342,7 @@ void *SeasonMessage_DestroyDetails(void *arg0, s32 arg1) {
 
 void *SeasonMessageExtraList_DestroyBase(void *, int);
 /* Deletes the extra list that goes with a talk of the season. */
-void *SeasonMessageExtraList_Destroy(register void *arg0, register int arg1) {
+void *SeasonMessageExtraList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         SeasonMessageExtraList_DestroyBase(arg0, -1);
         if (arg1 > 0) {
@@ -356,7 +353,7 @@ void *SeasonMessageExtraList_Destroy(register void *arg0, register int arg1) {
 }
 
 /* Deletes a list of player numbers kept inside another thing. */
-void *IdList_DestroyMember(register void *arg0, register int arg1) {
+void *IdList_DestroyMember(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         IdList_Destroy(arg0, -1);
         if (arg1 > 0) {
@@ -525,8 +522,8 @@ void LifeChoicePanel_RequestFiles(void *arg0) {
     InsertPanel_LoadFiles(arg0, &s);
 }
 extern void LifeChoicePanel_RunChoice(void *arg0);
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 void *lbl_1_data_13A948[24] = {
     0, 0, (void *)LifeGrowthPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update,
     (void *)UpdateTask_End_4B1C, (void *)LifeGrowthPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter,

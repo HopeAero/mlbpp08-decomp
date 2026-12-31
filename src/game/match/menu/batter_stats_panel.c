@@ -8,6 +8,8 @@
 #include "engine/2d/pane.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/number_text.h"
 
 extern void Math_ClearVec4(void *);
 
@@ -113,12 +115,9 @@ typedef struct { s32 a[4]; } Ids25E49C;
 extern "C" s32 lbl_1_data_65370[10];
 /* Loads background graphics and creates the player plate, ability widget, four stat counters, and at-bat label. */
 extern "C" void BatterStatsPanel_Build(u8 *self) {
-    extern void Layout_LoadPoint(void *, s32, s32);
     extern void *PlayerPlate_New(void *, s32);
     extern void *BatterGradeRow_New(void *, s32);
-    extern void *NumberText_Create(void *, s32, s32);
     extern void NumberText_SetAlign(void *, s32);
-    extern void NumberText_SetColor(void *, s32);
     Vec25E49C v1;
     Vec25E49C v2;
     Ids25E49C ids;
@@ -183,8 +182,8 @@ public:
 extern "C" void BatterStatsPanel_Fill(u8 *self, s32 a1, u8 *rec, s32 a3) {
     extern void BatterGradeRow_SetPlayer(void *, s32, s32);
     extern void NumberText_SetValue(void *, s32, s32, s32);
-    extern u16 *Text_GetPlateResultWord(s32);
-    extern void Text_Append(u16 *, u16 *);
+    extern u16 *Text_GetPlateResultWord(u8);
+    extern u16 *Text_Append(u16 *, u16 *);
     s32 len;
     s32 total;
     s32 i;
@@ -222,9 +221,9 @@ typedef void (P25E::*P25EFn)(int);
 s32 lbl_1_data_65370[10] = {
     0x40000b68, 0x400007e4, 0x400005cc, 0x400000d8, 0x400000e0, 0x40000118, 0x4000011c, 0x40000120, 0x40000124, 0
 };
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_65398[18] = {
     0, 0, (void *)BatterStatsPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

@@ -5,10 +5,28 @@
 #include "engine/memory.h"
 #include "engine/math/vec.h"
 #include "game/anim/umpire_anim_and_dressing.h"
-#include "game/model/match_looks.h"
 #include "game/model/model.h"
 #include "game/model/model_set.h"
 #include "game/sound/commentary_queue.h"
+#include "game/mii/mii_teams.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *MatchLooks_Get(void);
+s32 MatchLooks_IsAllDone(void *);
+s32 MatchLooks_IsMatchEndDone(void *);
+s32 MatchLooks_IsSceneDone(void *);
+void MatchLooks_StartAll(void *);
+void MatchLooks_StartForScene(void *, s32, s32, s32, s32);
+void *ModelDetail_Create(void *);
+void ModelDetail_SetCamera(void *, s32);
+void ModelDetail_UpdateAll(u8 *);
+void fn_1_156788(void);
+void fn_1_15678C(void);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -48,7 +66,7 @@ static inline void advance115034(S115034 *p) {
 }
 extern u8 lbl_1_data_24B60[];
 extern s32 gModelDetail;
-extern s32 ModelFiles_IsPlayerUniformReady(void *, s32, s32);
+extern void *ModelFiles_IsPlayerUniformReady(void *, s32, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { V3_11AA64 v; s32 pad; V3_11AA64 w; s32 pad2[7]; } Pair_11AA64;
@@ -263,7 +281,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-extern s32 ModelFiles_IsPlayerFaceReady(void *, s32, s32);
+extern void *ModelFiles_IsPlayerFaceReady(void *, s32, s32);
 extern void *ModelFiles_Get(void);
 extern s32 MotionFiles_IsBattingFormReady(void *, s32);
 #pragma cplusplus on
@@ -697,9 +715,7 @@ typedef struct BitPacker8300 {
 
 #pragma dont_inline reset
 
-extern void MotionFiles_LoadBattingForm(void *, s32, s32);
 
-extern void MotionFiles_LoadPitchingForm(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -995,7 +1011,6 @@ static inline void run14D070(void *owner, SeqStep14D070 *step) { (((SeqOwnerSt *
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Model_GetBonePosition(void *, void *, s32);
 /* Runs the current step of the scene and turns the character the way its hips look. */
 
 #pragma cplusplus reset
@@ -1246,7 +1261,6 @@ extern "C" void MatchLooks_BeginForms(SeqHost *arg0) {
     arg0->sm.call();
 }
 
-extern "C" void MotionFiles_LoadBattingForm(void *, s32, s32);
 /* Asks for the batting stance of the next one of the nine batters. */
 extern "C" void MatchLooks_LoadBattingForm(SeqHost153368 *arg0) {
     s32 i;
@@ -1470,7 +1484,7 @@ extern "C" void MatchLooks_LoadCrewFace(SeqHost153368 *arg0) {
     arg0->sm.call();
 }
 
-extern s32 ModelFiles_IsCrewFaceReady(void *, s32);
+extern void *ModelFiles_IsCrewFaceReady(void *, s32);
 /* Waits for the face of an umpire or coach and goes on to the next. */
 extern "C" void MatchLooks_WaitCrewFace(SeqHost *arg0) {
     s32 i;
@@ -2377,7 +2391,6 @@ void fn_1_15678C(void) {}
 extern f32 lbl_1_bss_8398;
 extern f32 lbl_1_bss_839C;
 extern f32 *Camera_GetEye();
-extern void Model_GetBonePosition(void *, void *, s32);
 /* Gives each character less detail the farther it is from the camera, taking the zoom into account. */
 void ModelDetail_UpdateAll(u8 *arg0) {
     s32 lvl;

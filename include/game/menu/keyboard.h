@@ -38,6 +38,10 @@ void *fn_1_CD824(void);
 void fn_1_CD8D4(void *);
 void fn_1_CD8D8(void);
 void *ClubData_Get(void);
+void fn_1_CC8C8(void *, void *);
+void fn_1_CC9F0(void *, void *);
+void TeamWordmark_ShowLeagueTeam(void *, void *);
+s32 fn_1_CD800(void);
 
 #ifdef __cplusplus
 }

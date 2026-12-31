@@ -184,7 +184,7 @@ extern "C" void PolygonList_DrawPolygons(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Node_Destroy(void*, int);
+extern void *Node_Destroy(void *, s32);
 s32 Camera_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         Node_Destroy((void *)arg0, 0);
@@ -360,7 +360,7 @@ extern void DrawList_SetAddFunc(void (*)(void));
 extern void DrawList_AddByDepth(void);
 extern void DrawList_AddByDistance(void);
 extern void *Gfx_GetMtxStack(s32);
-extern void MtxStack_Push(void *, void *);
+extern void *MtxStack_Push(void *, void *);
 extern signed long gGraphics;
 #pragma cplusplus on
 #pragma cplusplus on

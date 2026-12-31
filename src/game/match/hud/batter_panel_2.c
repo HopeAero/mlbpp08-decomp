@@ -215,7 +215,7 @@ struct Player_8CBC8 {
     u8 skills[8];               /* 0x42: 0x8D and 0xFF = no more */
     u8 skill(s32 n) const { return skills[n]; }
 };
-extern "C" u16 *Text_GetPlateResultWord(s32);
+extern "C" u16 *Text_GetPlateResultWord(u8);
 extern "C" int QuickPlay_GetSpeed(void);
 extern "C" void SkillStrip_SetVisible(void *, s32);
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
@@ -498,7 +498,7 @@ extern "C" void HitSign_Show(S8D56C *arg0, s32 arg1, u8 arg2) {
 
 #pragma cplusplus on
 /* Shows or hides the sign of hit, error or fielder's choice. */
-extern "C" void HitSign_SetVisible(void *arg0) {
+extern "C" void HitSign_SetVisible(void *arg0, s32 arg1) {
     ((VCallObjB0660 *)((void **)arg0)[1])->vf10();
 }
 #pragma cplusplus reset

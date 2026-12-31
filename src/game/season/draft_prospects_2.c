@@ -15,9 +15,9 @@
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
 extern void *AllStarVotesPanel_Create(void *, void *, void *);
-extern void NumberTextHolder_Destroy();
-extern void PanelHolder_Destroy();
-extern void Picture_Destroy();
+extern void *NumberTextHolder_Destroy(void *, s32);
+extern void *PanelHolder_Destroy(void *, s32);
+extern void *Picture_Destroy(void *, s32);
 #pragma cplusplus on
 struct Obj5DAE4C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -684,8 +684,8 @@ extern void *AllStarVotesPanel_Destroy(void *arg0, int arg1);
 extern void AllStarVotesPanel_Build(u8 *self_);
 extern void AllStarVotesPanel_RequestFiles(void *arg0);
 extern void AllStarVotesPanel_ShowPage(u8 *self);
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 
 #pragma function_align 4
 #pragma function_align reset
@@ -744,10 +744,10 @@ typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 
 extern void EventPanel_Create(void *);
 extern void PanelHolder_Init(void *, s32);
-extern void NumberTextHolder_InitNull();
-extern void PanelHolder_InitNull();
-extern void ComposedPictureHolder_InitNull();
-extern void Picture_Create();
+extern void NumberTextHolder_InitNull(s32 *);
+extern void PanelHolder_InitNull(s32 *);
+extern void ComposedPictureHolder_InitNull(s32 *);
+extern void *Picture_Create(void *);
 extern void *lbl_1_data_1520D8[];
 void *AllStarVotesPanel_Create(void *arg0, void *arg1, void *arg2) {
     EventPanel_Create(arg0);
@@ -761,9 +761,9 @@ void *AllStarVotesPanel_Create(void *arg0, void *arg1, void *arg2) {
     return arg0;
 }
 
-extern void Picture_Destroy();
-extern void PanelHolder_Destroy();
-extern void NumberTextHolder_Destroy();
+extern void *Picture_Destroy(void *, s32);
+extern void *PanelHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void EventPanel_Destroy();
 void *AllStarVotesPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {

@@ -14,6 +14,9 @@
 #include "game/season/ui/team_player_stats_list.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/batter_grade_row.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -109,7 +112,6 @@ struct Obj6C3E30 {
 #pragma cplusplus reset
 
 s32 TabbedScrollList_GetEvent(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 class VCls40 {
@@ -132,7 +134,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void TabbedRowList_Create(void *);
 extern void *lbl_1_data_162258[];
 extern int memset();
 extern void *ReleaseList_Create(void *);
@@ -187,7 +188,6 @@ void *ReleaseList_Create(void *arg0) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 extern "C" void *ReleaseList_Destroy(u8 *self, s32 arg1) {
-    extern void TabbedRowList_Destroy(void *, s32);
     extern void *lbl_1_data_162258[];
     if (self != 0) {
         s32 off;
@@ -241,9 +241,6 @@ extern "C" void *ReleaseList_Destroy(u8 *self, s32 arg1) {
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
-#pragma cplusplus on
-extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, void *, void *);
-#pragma cplusplus reset
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 struct V6C3A14 { s32 a[4]; } __attribute__((aligned(16)));
@@ -251,13 +248,10 @@ struct F6C3A14 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O6C3A14 { s32 m0, m4, m8, mC; u8 m10[0x240]; s32 m250, m254, m258, m25C; F6C3A14 m260; } __attribute__((aligned(16)));
 struct S6C3A14 { u8 pad[0xEC8]; void *mEC8; void *mECC[10]; void *mEF4[10]; void *mF1C[10]; void *mF44[10][4]; void *mFE4[10]; };
 struct R6C3A14 { u8 pad[0xf44]; void *n[4]; };
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, int, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void TabbedRowList_SetDisplay(void *, void *);
+extern "C" void *TabbedRowList_SetDisplay(void *, void *);
 extern "C" void TabbedRowList_BuildRows(void *, void *);
 extern "C" void *TabbedRowList_GetPanel(void *);
 extern "C" void *Window_New(void *);
@@ -267,7 +261,7 @@ extern "C" s32 TabbedRowList_GetRow(void *, u32);
 extern "C" void *SeasonRosterNameRow_New(void *, s32);
 extern "C" void Window_AddText(void *, s32, void *, s32, void *);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void ScrollListBase_ShowPageCounter(u8 *, void *, void *);
+extern "C" void ScrollListBase_ShowPageCounter(void *, void *, void *);
 s32 lbl_1_data_162210[6] = { 0x40020948, 0x40020870, 0x400209D8, 0x40020900, 0x40020990, 0x400208B8 };
 s32 lbl_1_data_162228 = 0x400203B4;
 s32 lbl_1_data_16222C = 0x4002065C;
@@ -429,25 +423,25 @@ extern "C" void *OfferDialog_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return q;
 }
 
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_IsSliding(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void TabbedScrollList_EnterHeader(void);
-extern "C" void TabbedScrollList_IsBusy(void);
-extern "C" void TabbedScrollList_SetEnabled(void);
-extern "C" void TabbedScrollList_ShowHeaderCursor(void);
-extern "C" void fn_1_5449E4(void);
-extern "C" void TabbedRowList_Update(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" s32 ScrollList_IsSliding(void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" void TabbedScrollList_EnterHeader(void *);
+extern "C" s32 TabbedScrollList_IsBusy(void *);
+extern "C" void TabbedScrollList_SetEnabled(void *, s32);
+extern "C" void TabbedScrollList_ShowHeaderCursor(u8 *);
+extern "C" void fn_1_5449E4(void *);
+extern "C" void TabbedRowList_Update(void *);
 void *lbl_1_data_162258[86] = {
     0, 0, (void *)ReleaseList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)TabbedRowList_Update, (void *)TabbedRowList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

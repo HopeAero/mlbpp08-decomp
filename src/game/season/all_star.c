@@ -11,6 +11,8 @@
 #include "game/season/contract.h"
 #include "game/season/performance_score.h"
 #include "game/season/player_generator.h"
+#include "game/life/life_talk_call.h"
+#include "game/season/condition_and_rotation.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -37,10 +39,10 @@ extern s32 PlayerRanking_GetScore(void *, s32);
 extern void PlayerList_FillFromTeam(void *, s32, s32, s32, s32, s32);
 extern int PlayerRanking_Create();
 extern int PlayerRanking_SetScore();
-extern int PlayerRanking_SortByScore();
+extern void PlayerRanking_SortByScore(void *, s32);
 extern void *PlayerRanking_Destroy(void *, int);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
-extern s32 LastSeason_GetManager(void);
+extern void *LastSeason_GetManager(void);
 extern void AllStarPicker_AddElected();
 extern s32 lbl_1_data_150420;
 extern s32 lbl_1_data_150424;
@@ -104,7 +106,7 @@ void AllStarPositionList_Push(void *, void *);
 typedef struct Scene_5CDE8C { u8 pad0[0x1B4]; u8 wishes[4][0x120]; u8 list[0x1AE8]; } Scene_5CDE8C;
 void AllStarPicker_PickReserveFielders(Scene_5CDE8C *, s32);
 void AllStarPicker_PickPitchingStaff(void *, s32);
-void AllStar_CountPlayers(s32);
+s32 AllStar_CountPlayers(s32);
 #pragma cplusplus on
 class VCls_5D0190 {
 public:
@@ -138,7 +140,7 @@ static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
 }
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
-extern s32 Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -361,7 +363,7 @@ static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
+extern s32 *Season_GetTeamList();
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -377,7 +379,7 @@ extern s32 **Season_GetTeamList();
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
 extern "C" {
-s32 Player_GetTeam(s32);
+void *Player_GetTeam(void *);
 void *PlayerFilter_Get(void);
 }
 #pragma dont_inline on
@@ -428,7 +430,7 @@ extern void *lbl_1_data_1506F8[];
 extern void *lbl_1_data_1506E8[];
 void *AllStarPositionStore_Create(void *);
 void *TeamMap_Destroy(void *, int);
-void TeamMap_Create(void *);
+void *TeamMap_Create(void *);
 void AllStarPicker_RemoveIneligible(void *);
 void AllStarPicker_CompleteTeam(void *, s32);
 void *AllStarPositionList_Create(void *);
@@ -443,7 +445,7 @@ s32 AllStarPicker_Destroy(s32 arg0, int arg1) {
 
 void AllStarPicker_CalcFanVotes(u8 *, s32, s32);
 /* Works out the votes of the fans for the All-Star Game on one of the days the count is announced. */
-void AllStar_CountVotes(u8 *arg0, u32 arg1) {
+void AllStar_CountVotes(u8 *arg0, s32 arg1) {
     s32 n = 2;
     s32 kind;
     s32 i;
@@ -524,7 +526,7 @@ const s32 offerRates_5CC8D4[6] = { 15, 25, 35, 45, 60, 80 };
 const s32 bidRates_5CC8D4[5] = { 10, 20, 40, 55, 80 };
 static const s32 positions_5CC8D4[7] = { 2, 1, 5, 3, 4, 10, 12 };
 extern s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level);
-extern int PlayerRanking_GetCount();
+extern s32 PlayerRanking_GetCount(void *);
 #pragma cplusplus on
 class List_5CC8D4 { public: virtual void clear(); };
 extern "C" {
@@ -608,8 +610,8 @@ extern s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level);
 #pragma cplusplus on
 class List_5CCB1C { public: virtual s32 count(); virtual void clear(); };
 extern "C" {
-void PlayerScoreList_Destroy(void *, s32);
-void *PlayerScoreList_GetEntry(void *, s32);
+void *PlayerScoreList_Destroy(void *, s32);
+void *PlayerScoreList_GetEntry(u8 *, u32);
 void PlayerScoreList_Empty(void *);
 void PlayerSearch_RequirePlayedPosition(void *, s32);
 s32 Player_GetSeasonGamesAtPosition(u16, s32);
@@ -829,16 +831,13 @@ void AllStarPicker_FillPool(void *p, s32 arg1, s32 arg2) {
 extern u8 *AllStar_GetPlayerEntry(s32 *, s32);
 extern void AllStar_DropPlayer(s32, u16);
 extern int IdListIter_NotEqual(void *, void *);
-extern u32 fn_1_873A4(void *);
+extern s32 fn_1_873A4(void *);
 typedef struct { u8 b[0xA0]; } L5CD34C;
 void AllStarPicker_RemoveIneligible(void *arg0) {
     void IdListIter_Next(void *);
-    void IdList_End(void *, void *);
     void IdList_Begin(void *, void *);
-    void List_AddPlayerId(void *, u16 *);
     s32 AllStar_GetPositionFilter(void *arg0, u32 arg1);
     s32 AllStarPicker_IsEligible(void *arg0, void *arg1, s32 arg2);
-    u16 *IdListIter_Get(void *);
     s32 AllStar_GetPlayerId(s32, s32);
 //P
     u8 *e;
@@ -924,8 +923,8 @@ extern "C" s32 AllStarPicker_IsEligible(void *arg0, void *arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 extern void AllStarPicker_FillVacantStarters(u8 *self, s32 p, s32 *list, u8 count);
-extern int AllStar_GetCandidateId();
-extern int AllStar_GetPositionSlots();
+extern u16 AllStar_GetCandidateId(void *, s32, s32);
+extern void *AllStar_GetPositionSlots(s32);
 #pragma opt_strength_reduction off
 typedef struct { s32 pos; u32 mask; } E5CD64C;
 typedef struct { E5CD64C e[8]; } T5CD64C;
@@ -998,8 +997,8 @@ void AllStarPicker_PickReserves(void *arg0, s32 arg1) {
     AllStar_CountPlayers(arg1);
 }
 #pragma use_lmw_stmw reset
-void PlayerScoreList_Destroy(void *, s32);
-void *PlayerScoreList_GetEntry(void *, s32);
+void *PlayerScoreList_Destroy(void *, s32);
+void *PlayerScoreList_GetEntry(u8 *, u32);
 void PlayerRanking_SetPlayers(void *, void *);
 s32 PlayerRanking_GetPlayer(void *, s32);
 void *PlayerScoreEntry_Init(void *, u16, s32);
@@ -1161,7 +1160,7 @@ extern int AllStarPositionIter_AreDifferent(void);
 extern void PlayerSearch_SetPositionFilter(void *, int);
 extern s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level);
 extern int PlayerRanking_SetScore();
-extern int PlayerRanking_SortByScore();
+extern void PlayerRanking_SortByScore(void *, s32);
 extern void AllStarPicker_AddPlayer(char *arg0, s32 arg1, u16 arg2, s32 arg3);
 #pragma cplusplus on
 class List_5CDE8C { public: virtual s32 count(); virtual void clear(); };
@@ -1329,13 +1328,13 @@ extern "C" u32 AllStarPicker_PickPitchers(void *arg0, s32 arg1, s32 arg2, u32 ar
 s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
     extern s32 AllStar_GetPlayerId(s32, s32);
     extern s32 PlayerScoreList_GetCount(void *);
-    extern void *PlayerScoreList_GetEntry(void *, s32);
+    extern void *PlayerScoreList_GetEntry(u8 *, u32);
     extern u16 PlayerScoreEntry_GetPlayerId(void *);
     extern u8 PlayerTable_GetPitcherRole(u16);
     extern s32 PlayerRanking_GetPlayer(void *, s32);
     extern void *PlayerScoreEntry_Init(void *, u16, s32);
     extern void PlayerRanking_SetPlayers(void *, void *);
-    extern void PlayerScoreList_Destroy(void *, s32);
+    extern void *PlayerScoreList_Destroy(void *, s32);
     u8 players[0x520];
     u8 info[0x18];
     s32 ret;

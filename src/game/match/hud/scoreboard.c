@@ -41,7 +41,7 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern s32 MatchLoad_IsInQuickPlay(void);
-extern u32 MatchLoad_Get(void);
+extern s32 MatchLoad_Get();
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -1023,7 +1023,7 @@ extern "C" void Scoreboard_UpdateView(u8 *arg0, u8 arg1) {
 }
 #pragma cplusplus reset
 
-void fn_1_AF1D8(void) {
+void fn_1_AF1D8(void *arg0) {
 }
 
 #pragma cplusplus on

@@ -36,18 +36,16 @@ void LifeSaveMenu_InitStatics(void) {
 }
 __declspec(section ".ctors") static void (*const fn_1_445758_ctor)(void) = LifeSaveMenu_InitStatics;
 
-extern void LifeSaveMenu_GoBack(void);
-extern void LifeSaveMenu_Update(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 s32 lbl_1_data_1380F8[2] = { 3994, 0 };
 u32 lbl_1_data_138100[2] = { 0x40000108, 0x400010C4 };
 f32 lbl_1_data_138108[2] = { 2.0000172f, 0.0f };

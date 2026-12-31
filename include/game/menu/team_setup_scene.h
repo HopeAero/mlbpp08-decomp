@@ -18,6 +18,8 @@ void Match_BuildArrangeTeam(s32, s32, s32);
 void *StadiumPreview_New(void *, s32, s32);
 u32 StadiumPreview_GetFile(s32);
 s32 TeamLogo_GetMatchFile(s32, s32);
+void *PlayerRow_GetRoleIcon(void *);
+void PlayerRow_SetRolePictureFromFile(void *, s32, s32);
 
 #ifdef __cplusplus
 }

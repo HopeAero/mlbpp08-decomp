@@ -7,7 +7,7 @@
 
 extern u8 lbl_1_bss_BA58[];
 extern u8 lbl_1_bss_BA48[];
-extern void SuccessMate_Destroy(void);
+extern void *SuccessMate_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __register_global_object(void *, void *, void *);
 void fn_1_22B43C(void) {

@@ -7,7 +7,16 @@
 #include "unk8003E330.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/player_generator.h"
-#include "game/season/ui/all_star_panel.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *AllStarHeader_New(void *);
+void *AllStarHeading_New(void *);
+void AllStarHeading_SetPosition(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 extern u32 lbl_1_data_150338[2];
 extern u32 lbl_1_data_150340[1];
 extern void *Picture_AddFromFile(void *, s32, u32, u32);
@@ -65,7 +74,7 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern __declspec(section ".data") u32 gSeasonSettings;
 
 
-extern void PictureHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
 
 void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
@@ -451,8 +460,8 @@ extern "C" void *AllStarHeading_Destroy(VObjE0 *arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 extern "C" void *AllStarHeading_New(void *arg0) {
     void *p = Memory_New(0xE0);

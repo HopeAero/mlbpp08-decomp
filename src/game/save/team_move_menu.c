@@ -26,6 +26,10 @@
 #include "game/success/success_place_menu.h"
 #include "game/ui/credits_items.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/batter_grade_row.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -64,8 +68,6 @@ typedef struct { s32 a, b, c; } Tri2E4E38;
 void TeamMoveList_InitCell(s32 *arg0);
 typedef struct { s32 v[5]; } Ids2E2BAC;
 extern void *Screen_GetLayer(void *, s32);
-extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void SlideGroup_Update(void *);
 extern int Player_IsUsed(void *);
 #pragma cplusplus on
@@ -220,9 +222,8 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 
 extern void *lbl_1_data_73D60[];
-extern void NameScreen_Create(void*);
 
-extern int Screen_SetState();
+extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 
@@ -312,17 +313,13 @@ s32 TeamMoveMenu_IsTeamUsed(u8 *arg0) {
 #pragma opt_common_subs off
 void *TeamMoveMenu_Create(void *self) {
     extern void *lbl_1_data_73EBC[];
-    extern void MenuScreen_Create(void *obj);
-    extern void SavedPlayersStore_Create(void *obj);
+    extern void *MenuScreen_Create(void *);
+    extern void *SavedPlayersStore_Create(void *);
     extern void SavedPlayersStore_Init(s32 *obj, void *owner, s32 n);
     extern void TeamMovePick_Create(s32 *arg0);
     extern void TeamMoveTarget_Create(void *arg0);
     extern void TeamMoveTarget_Clear(u8 *arg0);
     extern void *TeamMoveList_Create(void *arg0);
-    extern void ListCursor_SetVerticalMode(void *obj, s32 v);
-    extern void ListCursor_SetHorizontalMode(void *obj, s32 v);
-    extern void fn_1_C7D24(void *obj, s32 v);
-    extern void fn_1_C7D2C(void *obj, s32 v);
     u8 *p;
     u8 *q;
     u8 *row;
@@ -513,9 +510,9 @@ void TeamMoveList_InitCell(s32 *arg0) {
 }
 
 extern void *lbl_1_data_73EBC[];
-extern void SavedPlayersStore_Destroy(void *, s32);
+extern void *SavedPlayersStore_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, u32, u32);
-extern void MenuScreen_Destroy(void *, s32);
+extern void *MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -867,8 +864,6 @@ struct W2E2480 {
 };
 struct G2E2480 { u8 pad[0x84]; W2E2480 *o[20]; };
 struct S2E2480 { u8 pad[0x18194]; G2E2480 g[2]; u8 pad2[0x14]; P2E2480 pos[40]; };
-extern "C" void Math_ClearVec4(f32 *);
-extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" s32 TeamMoveMenu_GetBlankTeam(s32);
 extern "C" void TeamMoveMenu_ShowTeams(void *);
 extern "C" void TeamMoveMenu_BuildCells(S2E2480 *self) {
@@ -1064,9 +1059,9 @@ extern "C" void TeamMoveMenu_BuildDialog(void *arg0) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" s32 SavedPlayersStore_IsBusy(void *);
+extern "C" s32 SavedPlayersStore_IsBusy(u8 *);
 extern "C" s32 SavedPlayersStore_IsJobBusy(void *);
-extern "C" u32 SavedPlayersStore_PollStatus(void *);
+extern "C" s32 SavedPlayersStore_PollStatus(u8 *);
 extern "C" s32 TeamMoveMenu_UpdateTabs(Screen_2E22FC *self);
 extern "C" s32 TeamMoveMenu_UpdateGrid(u8 *arg0);
 extern "C" void TeamMoveMenu_RefillLists(u8 *arg0);
@@ -1077,26 +1072,26 @@ extern "C" void TeamMoveMenu_WaitNotice(void *arg0);
 extern "C" s32 TeamMoveMenu_CopyToGameState(u8 *self);
 extern "C" void TeamMoveMenu_StartExit(void *arg0);
 extern "C" void TeamMoveMenu_UpdateView(u8 *self);
-extern "C" void KeyboardScreen_ReceiveKey(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void KeyboardScreen_ReceiveKey(void *, void *);
+extern "C" void MenuScreen_BuildBackground(void *);
+extern "C" void MenuScreen_BuildParts(void *);
+extern "C" void MenuScreen_CompilePictures(void *);
+extern "C" void MenuScreen_HideSheet(void *);
+extern "C" void MenuScreen_OpenSheet(void *);
+extern "C" void MenuScreen_ShowSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -1104,7 +1099,7 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
+extern "C" void fn_1_17308(void *);
 extern "C" void TeamMoveMenu_Update(Screen_2E22FC *self);
 extern "C" void TeamMoveMenu_SlidePageIn(u8 *arg0);
 extern "C" void TeamMoveMenu_SlidePageOut(u8 *arg0);
@@ -1198,9 +1193,7 @@ extern "C" void TeamMoveMenu_Update(Screen_2E22FC *self) {
 
 extern "C" s32 Input_IsTeamRightPressed(s32);
 extern "C" s32 Input_IsTeamLeftPressed(s32);
-extern "C" s32 Input_IsGroupRightPressed(s32);
-extern "C" s32 Input_IsGroupLeftPressed(s32);
-extern "C" s32 Input_IsPressed(s32, s32);
+extern "C" s32 Input_IsPressed(void *, s32);
 #pragma dont_inline off
 static inline void toggleList_2E2F90(Screen_2E22FC *self, s32 list) {
     self->list = list;
@@ -1339,8 +1332,6 @@ void TeamMoveMenu_AcceptCell(u8 *self);
 void TeamMoveMenu_CancelCell(u8 *arg0);
 s32 Input_IsTeamRightPressed(s32);
 s32 Input_IsTeamLeftPressed(s32);
-s32 Input_IsGroupRightPressed(s32);
-s32 Input_IsGroupLeftPressed(s32);
 #define I(o) (*(s32 *)(arg0 + (o)))
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -1360,8 +1351,8 @@ static inline void set2E3570(u8 *arg0, s32 n) {
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
 }
 s32 TeamMoveMenu_UpdateGrid(u8 *arg0) {
-    s32 Input_IsPressed(s32, s32);
-    s32 SavedPlayersStore_IsBusy(void *);
+    s32 Input_IsPressed(void *, s32);
+    s32 SavedPlayersStore_IsBusy(u8 *);
     if (((s32 (*)())SavedPlayersStore_IsBusy)(arg0 + 0x375C) != 0) {
         return 0;
     }
@@ -1400,7 +1391,7 @@ s32 TeamMoveMenu_UpdateGrid(u8 *arg0) {
 #undef I
 
 void TeamMoveMenu_MoveUp(u8 *arg0) {
-    extern void ListCursor_MoveUp(void *);
+    extern s32 ListCursor_MoveUp(void *);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     s32 prev = ListCursor_GetIndex(arg0 + 0x293C);
     ListCursor_MoveUp(arg0 + 0x293C);
@@ -1421,7 +1412,7 @@ void TeamMoveMenu_MoveUp(u8 *arg0) {
 }
 
 void TeamMoveMenu_MoveDown(u8 *arg0) {
-    extern void ListCursor_MoveDown(void *);
+    extern s32 ListCursor_MoveDown(void *);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     s32 prev = ListCursor_GetIndex(arg0 + 0x293C);
     ListCursor_MoveDown(arg0 + 0x293C);
@@ -1448,7 +1439,7 @@ void TeamMoveMenu_MoveLeft(void *arg0) {
 }
 
 void TeamMoveMenu_MoveRight(u8 *arg0) {
-    extern void ListCursor_MoveRight(void *);
+    extern s32 ListCursor_MoveRight(void *);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     ListCursor_MoveRight(arg0 + 0x293C);
     if ((ListCursor_GetIndex(arg0 + 0x293C) >= 0xC && ListCursor_GetIndex(arg0 + 0x293C) <= 0x13)
@@ -1594,8 +1585,6 @@ extern "C" void TeamMoveMenu_StartLeave(u8 *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(f32 *);
-extern "C" void Math_CopyVec4_F118(f32 *, f32 *);
 extern "C" s32 TeamMovePick_IsSet(void *arg0);
 extern "C" s32 TeamMoveMenu_GetCursorList(void *arg0);
 /* puts the three marks where the cursor, the chosen player and the player under the cursor are */
@@ -1658,15 +1647,15 @@ void TeamMoveMenu_ClearList(u8 *arg0, s32 arg1);
 void TeamMoveMenu_ReadList(u8 *arg0, s32 arg1);
 void TeamMoveTarget_Clear(u8 *arg0);
 s32 SavedPlayersStore_GetLastResult(void *);
-void SavedPlayersStore_ResetPollFlags(void *);
+void SavedPlayersStore_ResetPollFlags(u8 *);
 #define I(o) (*(s32 *)(arg0 + (o)))
 #define B(o) (*(u8 *)(arg0 + 0x20000 - (o)))
 #define W(o) (*(u32 *)(arg0 + 0x20000 - (o)))
 void TeamMoveMenu_RefillLists(u8 *arg0) {
-    s32 SavedPlayersStore_IsBusy(void *);
-    void SavedPlayersStore_SetPaused(void *, s32);
-    u32 SavedPlayersStore_PollStatus(void *);
-    s32 SavedPlayersStore_GetSlotState();
+    s32 SavedPlayersStore_IsBusy(u8 *);
+    void SavedPlayersStore_SetPaused(u8 *, u8);
+    s32 SavedPlayersStore_PollStatus(u8 *);
+    void *SavedPlayersStore_GetSlotState(void *, s32);
     u32 r;
     switch (I(0x3710)) {
     case 0:
@@ -1816,9 +1805,9 @@ extern "C" void TeamMoveMenu_LoadSlots(Screen_2E22FC *self) {
 #pragma cplusplus reset
 
 s32 TeamMoveMenu_WatchSaves(u8 *arg0) {
-    extern u32 SavedPlayersStore_PollStatus(void *);
-    extern void SavedPlayersStore_SetPaused(void *, s32);
-    extern s32 SavedPlayersStore_IsBusy(void *);
+    extern s32 SavedPlayersStore_PollStatus(u8 *);
+    extern void SavedPlayersStore_SetPaused(u8 *, u8);
+    extern s32 SavedPlayersStore_IsBusy(u8 *);
     s32 changed = 0;
     u32 v = SavedPlayersStore_PollStatus(arg0 + 0x375C);
     if (v & 0xC) {
@@ -1883,8 +1872,6 @@ s32 TeamMoveMenu_GetAction(void *arg0) {
 extern "C" s32 TeamMoveMenu_GetBlankTeam(s32 arg0);
 extern "C" s32 TeamMoveMenu_GetAction(void *arg0);
 extern "C" void TransferWindow_SetKind(void *, s32);
-extern "C" void fn_1_2E8328(void *, s32, s32);
-extern "C" void TransferWindow_SetTeamTitle(void *, s32, s32);
 extern "C" void TransferWindow_ShowArrow(void *, s32);
 extern "C" void TransferWindow_OpenYesNo(void *, s32, s32);
 /* opens the question about the swap: two players, a player and an empty place, or only one */
@@ -1964,7 +1951,7 @@ void TeamMoveTarget_SetBoth(void *arg0) {
     M2C_FIELD(arg0, u8 *, 5) = 1;
 }
 
-void SavedPlayersStore_DeletePlayer(void *, s32, s32);
+s32 SavedPlayersStore_DeletePlayer(u8 *, u32, s32);
 void TeamMoveMenu_DeleteTeam(void *arg0) {
     SavedPlayersStore_DeletePlayer((u8 *)arg0 + 0x375C, M2C_FIELD(arg0, s32 *, 0x373C), M2C_FIELD(arg0, s32 *, 0x3744));
     TeamMoveTarget_SetList((u8 *)arg0 + 0x20000 - 0x7A30, M2C_FIELD(arg0, s32 *, 0x373C));
@@ -1973,7 +1960,7 @@ void TeamMoveMenu_DeleteTeam(void *arg0) {
 #pragma use_lmw_stmw on
 typedef struct E2E4C18 { s32 v; char pad2[0xd0]; } E2E4C18;
 s32 TeamMoveMenu_CanPick(u8 *self, s32 mode, s32 *out) {
-    s32 SavedPlayersStore_GetSlotState();
+    void *SavedPlayersStore_GetSlotState(void *, s32);
     s32 ret;
     s32 n;
     s32 base;
@@ -2082,7 +2069,6 @@ void TeamMoveMenu_StartView(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" int TeamMoveMenu_ShowTabs(u8 *arg0);
-extern "C" s32 SavedPlayerBrowser_Step(...);
 extern "C" int TeamMoveMenu_HideTabs(u8 *arg0);
 #pragma use_lmw_stmw on
 struct E2E4FC8 { s32 v; char pad2[0xd0]; };

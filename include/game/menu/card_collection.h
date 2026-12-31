@@ -13,6 +13,7 @@ void CardCollection_LoadPlayer(void *, u16);
 s32 CardCollection_FindPlayer(u32, u16);
 void CardCollection_Pack(void);
 void CardCollection_Unpack(void);
+s32 CardCollection_GetCardCount(s32);
 
 #ifdef __cplusplus
 }

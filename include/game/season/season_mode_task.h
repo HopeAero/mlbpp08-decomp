@@ -16,6 +16,7 @@ void *SeasonModeTask_OpenArrangeExport(u8 *);
 void SeasonModeTask_CloseArrangeExport(void *);
 s32 SeasonModeTask_GetArrangeExport(void *);
 void *SeasonModeTask_GetSceneQueue(void);
+void *SeasonUserGameTime_Create(void *);
 
 #ifdef __cplusplus
 }

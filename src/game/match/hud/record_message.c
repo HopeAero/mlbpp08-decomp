@@ -8,6 +8,7 @@
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
 #include "game/system/mode_loader.h"
+#include "game/match/menu/batter_stats_panel.h"
 extern void RecordMessage_AddText(u8 *arg0, u16 *arg1);
 extern void *memset(void *, int, u32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -456,7 +457,6 @@ extern const u16 lbl_1_rodata_14CF4;
 #pragma dont_inline reset
 
 extern void *HelpBox_New(void *, s32, s32);
-extern void HelpBox_SetLines(void *, s32);
 
 typedef struct { u16 v[11]; } DigitsB3CD8;
 typedef struct { u16 v[2]; } SignB3CD8;
@@ -942,9 +942,9 @@ extern "C" void RecordMessage_AddNumber(void *arg0, s32 value)
 }
 #pragma legacy_struct_alignment reset
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_EBE8[15] = {
     0, 0, (void *)RecordMessage_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

@@ -33,6 +33,12 @@
 #include "game/success/success_settings.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/gfx/file_loader.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/menu/team_picker.h"
+#include "game/sound/voice_team_menu.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -101,7 +107,7 @@ void Player_SetPopularPitcherTrait(void *arg0, s8 arg1);
 void Player_SetPopularBatterTrait(void *arg0, s8 arg1);
 s8 Player_HasPopularPitcherTrait(void *arg0);
 s8 Player_GetCatcherTrait(void *arg0);
-unsigned char Player_HasHeadfirstSlideTrait(void *arg0);
+u8 Player_HasHeadfirstSlideTrait(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -353,7 +359,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma function_align 4
 #define F47(o) ((s32)Player_GetMainPosition((o) + 0x7B98))
@@ -389,19 +394,16 @@ extern void FileLoader_AreLoaded(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 extern s32 fn_1_1310C(void *);
 
-extern void Player_Copy(void *, void *);
-extern u16 Player_GetPitchingForm(void *);
-extern u16 Player_GetBattingForm(void *);
+extern void *Player_Copy(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
 extern u16 Player_GetUniformNumber(void *);
-extern void NumberText_SetUniformNumber(void *, u16, s32);
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern s32 Roster_GetTeamSlot(u8, s32);
@@ -737,7 +739,6 @@ void Team_GetRetiredNumbers(s32, s32 *);
 void NumberText_SetAlign(void *, s32);
 void fn_1_A433C(void *, u16);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void *__construct_new_array(void *, void *, void *, s32, s32);
 s32 Input_IsWiiRemote(s32);
 void ButtonPicture_SetButton(void *, s32, s32);
@@ -1602,7 +1603,6 @@ void *EditSelectMenu_New(void *arg0) {
     return p;
 }
 
-extern void Player_SetSavedNameLetter(void *, s32, u16);
 int fn_1_502F74(void *arg0, void *arg1, void *arg2);
 /* Prepares the choice of a player to edit; coming back from the editor keeps the team that was shown. */
 void *EditSelectMenu_Create(void *arg0) {
@@ -1681,15 +1681,11 @@ void EditSelectMenu_BuildReset(u8 *arg0) {
     *(void **)(arg0 + 0x2de8) = FileData_GetAddress(0x609, (void *)0x40041060);
 }
 
-extern void HomeRunPlayerMenu_Build(void *);
 extern void EditSelectMenu_BuildReset(u8 *arg0);
-extern void fn_1_33332C(void *);
 #pragma cplusplus on
-extern "C" void HomeRunPlayerMenu_Build(void *);
 extern "C" void EditSelectMenu_BuildReset(u8 *self);
-extern "C" void fn_1_33332C(void *);
 extern "C" int Player_IsUsed(void *obj);
-extern "C" void Player_Copy(void *, void *);
+extern "C" void *Player_Copy(void *, void *);
 /* Builds the choice of a player to edit with the cursor on the last one edited. */
 extern "C" void EditSelectMenu_Build(u8 *arg0) {
     HomeRunPlayerMenu_Build(arg0);
@@ -1721,9 +1717,9 @@ extern "C" void EditSelectMenu_Build(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-void Player_SetPoorSetPositionTrait(void *arg0, signed char arg1);
-void Player_SetPinchPitchingTrait(void *arg0, signed char arg1);
-void Player_SetHeavyBallTrait(void *arg0, int arg1);
+void Player_SetPoorSetPositionTrait(void *, s8);
+void Player_SetPinchPitchingTrait(void *, s8);
+void Player_SetHeavyBallTrait(void *, s8);
 int Traits_Destroy(int arg0, int arg1);
 
 extern const s32 lbl_1_rodata_34A28[];
@@ -1740,10 +1736,8 @@ void EditSelectMenu_AreFilesReady(void) {
 #define C780(a, b) ((void (*)(void *, s32, s32, s32))TeamPicker_AddTeam)(*(void **)(o + 0x2C00), a, b, ((s32 (*)(s32))Team_GetByListPlace)(i))
 /* Puts the thirty clubs in the team bar by league and division, and the pages of free players after them. */
 void EditSelectMenu_BuildTeams(u8 *o) {
-    s32 TeamPicker_Add();
     s32 Team_GetByListPlace();
-    s32 TeamPicker_AddTeam();
-    s32 TeamPicker_CreateIn();
+    void *TeamPicker_CreateIn(void *, void *, void *);
     s32 i;
     s32 end;
     s32 j;
@@ -1840,25 +1834,18 @@ struct D502830 { u8 x0; u8 x1; u8 pad2[2]; s32 x4; u8 pad8[0xc]; s32 x14; s32 x1
 extern "C" {
 void Screen_SetState(void *, s32);
 s32 fn_1_1310C(void *);
-void Player_Copy(void *, void *);
-void PackedPlayer_Copy(void *, void *);
-void Player_UnpackWithRosterEntry(void *, void *, void *);
+void *Player_Copy(void *, void *);
 u8 fn_1_2B5940(void *);
 void PlayerTable_SetMainTable(void *, s32, s32);
 void *PlayerTable_GetById(u16);
 void Roster_SetTeamTable(void *, s32, s32, s32);
 void Roster_SetFreeAgentTable(void *, s32);
 s32 Roster_GetTeamSlot(u8, s32);
-void HomeRunPlayerMenu_Update(void *);
-void HomeRunPlayerMenu_FillGrid(void *);
-u16 Player_GetPitchingForm(void *);
 
 void Roster_CopySlot(s32 *, const s32 *);
 void *MainSavePort_New(void *, s32);
 void MainSavePort_StartWrite(void *, s32, s32, s32);
 s32 Input_IsAcceptPressed(s32);
-s32 SavePort_IsBusy(void *);
-u16 Player_GetBattingForm(void *);
 int Player_IsUsed(void *obj);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
@@ -2005,7 +1992,6 @@ typedef struct {
     u8 pad0[0x2940]; Sel502D94 x2940; u8 pad2948[0x2a40 - 0x2948]; u8 x2a40[0x274]; void *x2cb4; u8 pad2cb8[0x2dd0 - 0x2cb8];
     u8 x2dd0; u8 x2dd1; u8 pad2[2]; Sel502D94 x2dd4;
 } S502D94;
-extern int HomeRunPlayerMenu_MoveCursor();
 /* Moves the cursor through the players and to the reset option at the foot. */
 s32 EditSelectMenu_MoveCursor(S502D94 *p) {
     s32 b;
@@ -2051,7 +2037,6 @@ s32 EditSelectMenu_MoveCursor(S502D94 *p) {
 }
 #pragma dont_inline reset
 
-void HomeRunPlayerMenu_ShowPlayer(void *arg0);
 int Player_IsUsed(void *arg0);
 void PlayerCard_SetSideByPosition(void *arg0);
 void PlayerCard_SetInputLocked(void *arg0, int arg1);
@@ -2082,7 +2067,7 @@ void EditTraitMenu_ChoosePinchPitching(void *arg0, void *arg1, int arg2) {
     Player_SetPinchPitchingTrait(arg0, arg2 - 1);
 }
 
-void Player_SetVersusLeftyBatterTrait(void *arg0, signed char arg1);
+void Player_SetVersusLeftyBatterTrait(void *, s8);
 /* Sets in the special ability editor how the pitcher does against left-handed batters. */
 void EditTraitMenu_ChooseVersusLeftyBatter(void *arg0, void *arg1, int arg2) {
     Player_SetVersusLeftyBatterTrait(arg0, arg2 - 1);
@@ -2093,37 +2078,37 @@ void EditTraitMenu_ChoosePoorSetPosition(void *arg0, void *arg1, int arg2) {
     Player_SetPoorSetPositionTrait(arg0, arg2 == 0);
 }
 
-void Player_SetAfterHitTrait(void *arg0, signed char arg1);
+void Player_SetAfterHitTrait(void *, s8);
 /* Sets in the special ability editor how the player pitches after giving up a hit. */
 void EditTraitMenu_ChooseAfterHit(void *arg0, void *arg1, int arg2) {
     Player_SetAfterHitTrait(arg0, arg2 - 1);
 }
 
-void Player_SetFastballLifeTrait(void *arg0, signed char arg1);
+void Player_SetFastballLifeTrait(void *, s8);
 /* Sets in the special ability editor how much life the pitcher's fastball has. */
 void EditTraitMenu_ChooseFastballLife(void *arg0, void *arg1, int arg2) {
     Player_SetFastballLifeTrait(arg0, arg2 - 1);
 }
 
-void Player_SetBreakingSpinTrait(void *arg0, signed char arg1);
+void Player_SetBreakingSpinTrait(void *, s8);
 /* Sets in the special ability editor how much spin the pitcher's breaking balls have. */
 void EditTraitMenu_ChooseBreakingSpin(void *arg0, void *arg1, int arg2) {
     Player_SetBreakingSpinTrait(arg0, arg2 - 1);
 }
 
-void Player_SetQuickReleaseTrait(void *arg0, signed char arg1);
+void Player_SetQuickReleaseTrait(void *, s8);
 /* Sets in the special ability editor how quick the pitcher delivers with runners on. */
 void EditTraitMenu_ChooseQuickRelease(void *arg0, void *arg1, int arg2) {
     Player_SetQuickReleaseTrait(arg0, arg2 - 1);
 }
 
-void Player_SetRecoveryTrait(void *arg0, signed char arg1);
+void Player_SetRecoveryTrait(void *, s8);
 /* Sets in the special ability editor how fast the pitcher recovers from being tired. */
 void EditTraitMenu_ChooseRecovery(void *arg0, void *arg1, int arg2) {
     Player_SetRecoveryTrait(arg0, arg2 - 1);
 }
 
-void Player_SetLowPitchTrait(void *arg0, signed char arg1);
+void Player_SetLowPitchTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher controls low pitches well. */
 void EditTraitMenu_ChooseLowPitch(void *arg0, void *arg1, int arg2) {
     Player_SetLowPitchTrait(arg0, arg2 == 0);
@@ -2134,195 +2119,195 @@ void EditTraitMenu_ChooseHeavyBall(void *arg0, void *arg1, int arg2) {
     Player_SetHeavyBallTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetSafePitchTrait(void *arg0, int arg1);
+void Player_SetSafePitchTrait(void *, s8);
 /* Sets in the special ability editor whether a badly thrown pitch tends to miss the middle or go right there. */
 void EditTraitMenu_ChooseSafePitch(void *arg0, void *arg1, int arg2) {
     Player_SetSafePitchTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetPoorCloserTrait(void *arg0, signed char arg1);
+void Player_SetPoorCloserTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher does badly when closing out a game. */
 void EditTraitMenu_ChoosePoorCloser(void *arg0, void *arg1, int arg2) {
     Player_SetPoorCloserTrait(arg0, arg2 == 0);
 }
 
-void Player_SetWildTrait(void *arg0, signed char arg1);
+void Player_SetWildTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher walks many batters. */
 void EditTraitMenu_ChooseWild(void *arg0, void *arg1, int arg2) {
     Player_SetWildTrait(arg0, arg2 == 0);
 }
 
-void Player_SetStrongFinisherTrait(void *arg0, signed char arg1);
+void Player_SetStrongFinisherTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher does well in the late innings. */
 void EditTraitMenu_ChooseStrongFinisher(void *arg0, void *arg1, int arg2) {
     Player_SetStrongFinisherTrait(arg0, arg2 == 0);
 }
 
-void Player_SetSlowStarterTrait(void *arg0, signed char arg1);
+void Player_SetSlowStarterTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher is slow at getting going. */
 void EditTraitMenu_ChooseSlowStarter(void *arg0, void *arg1, int arg2) {
     Player_SetSlowStarterTrait(arg0, arg2 == 0);
 }
 
-void Player_SetDrKTrait(void *arg0, signed char arg1);
+void Player_SetDrKTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher does well with two strikes. */
 void EditTraitMenu_ChooseDrK(void *arg0, void *arg1, int arg2) {
     Player_SetDrKTrait(arg0, arg2 == 0);
 }
 
-void Player_SetPickoffTrait(void *arg0, signed char arg1);
+void Player_SetPickoffTrait(void *, s8);
 /* Sets in the special ability editor whether a pitcher is good at throwing to the bases. */
 void EditTraitMenu_ChoosePickoff(void *arg0, void *arg1, int arg2) {
     Player_SetPickoffTrait(arg0, arg2 == 0);
 }
 
-void Player_SetSameDeliveryTrait(void *arg0, signed char arg1);
+void Player_SetSameDeliveryTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher's motion hides what he throws. */
 void EditTraitMenu_ChooseSameDelivery(void *arg0, void *arg1, int arg2) {
     Player_SetSameDeliveryTrait(arg0, arg2 == 0);
 }
 
-void Player_SetReflexesTrait(void *arg0, signed char arg1);
+void Player_SetReflexesTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher fields well the balls hit back to him. */
 void EditTraitMenu_ChooseReflexes(void *arg0, void *arg1, int arg2) {
     Player_SetReflexesTrait(arg0, arg2 == 0);
 }
 
-void Player_SetLuckTrait(void *arg0, int arg1);
+void Player_SetLuckTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher tends to win or to lose games by luck. */
 void EditTraitMenu_ChooseLuck(void *arg0, void *arg1, int arg2) {
     Player_SetLuckTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetShortTemperTrait(void *arg0, signed char arg1);
+void Player_SetShortTemperTrait(void *, s8);
 /* Sets in the special ability editor whether the player loses his cool when he is hit. */
 void EditTraitMenu_ChooseShortTemper(void *arg0, void *arg1, int arg2) {
     Player_SetShortTemperTrait(arg0, arg2 == 0);
 }
 
-void Player_SetBattlerTrait(void *arg0, signed char arg1);
-void Player_SetPokerFaceTrait(void *arg0, signed char arg1);
+void Player_SetBattlerTrait(void *, s8);
+void Player_SetPokerFaceTrait(void *, s8);
 /* Sets in the special ability editor whether a pitcher is one who does not give in or one who shows no feelings. */
 void EditTraitMenu_ChooseComposure(void *arg0, void *arg1, int arg2) {
     Player_SetBattlerTrait(arg0, arg2 == 0);
     Player_SetPokerFaceTrait(arg0, arg2 == 1);
 }
 
-void Player_SetIntimidatingPitcherTrait(void *arg0, signed char arg1);
+void Player_SetIntimidatingPitcherTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher makes batters nervous. */
 void EditTraitMenu_ChooseIntimidatingPitcher(void *arg0, void *arg1, int arg2) {
     Player_SetIntimidatingPitcherTrait(arg0, arg2 == 0);
 }
 
-void Player_SetInjuryTrait(void *arg0, signed char arg1);
+void Player_SetInjuryTrait(void *, s8);
 /* Sets in the special ability editor how easily the player gets hurt. */
 void EditTraitMenu_ChoosePitcherInjury(void *arg0, void *arg1, int arg2) {
     Player_SetInjuryTrait(arg0, arg2 - 1);
 }
 
-void Player_SetPitcherConsistencyTrait(void *arg0, signed char arg1);
+void Player_SetPitcherConsistencyTrait(void *, s8);
 /* Sets in the special ability editor how much the condition changes what the pitcher does. */
 void EditTraitMenu_ChoosePitcherConsistency(void *arg0, void *arg1, int arg2) {
     Player_SetPitcherConsistencyTrait(arg0, arg2 - 1);
 }
 
-void Player_SetGyroballTrait(void *arg0, signed char arg1);
+void Player_SetGyroballTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher's ball spins like a gyroscope. */
 void EditTraitMenu_ChooseGyroball(void *arg0, void *arg1, int arg2) {
     Player_SetGyroballTrait(arg0, arg2 == 0);
 }
 
-void Player_SetNaturalCutTrait(void *arg0, signed char arg1);
+void Player_SetNaturalCutTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher's fastball sometimes turns inside or outside. */
 void EditTraitMenu_ChooseNaturalCut(void *arg0, void *arg1, int arg2) {
     Player_SetNaturalCutTrait(arg0, arg2 == 0);
 }
 
-void Player_SetCarelessTrait(void *arg0, signed char arg1);
+void Player_SetCarelessTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher relaxes too much against weak batters. */
 void EditTraitMenu_ChooseCareless(void *arg0, void *arg1, int arg2) {
     Player_SetCarelessTrait(arg0, arg2 == 0);
 }
 
-void Player_SetClutchTrait(void *arg0, signed char arg1);
+void Player_SetClutchTrait(void *, s8);
 /* Sets in the special ability editor how the batter does with runners in scoring position, in five steps. */
 void EditTraitMenu_ChooseClutch(void *arg0, void *arg1, int arg2) {
     Player_SetClutchTrait(arg0, arg2 - 2);
 }
 
-void Player_SetVersusLeftyTrait(void *arg0, signed char arg1);
+void Player_SetVersusLeftyTrait(void *, s8);
 /* Sets in the special ability editor how the batter does against left-handed pitchers, in five steps. */
 void EditTraitMenu_ChooseVersusLefty(void *arg0, void *arg1, int arg2) {
     Player_SetVersusLeftyTrait(arg0, arg2 - 2);
 }
 
-void Player_SetHitForAvgTrait(void *arg0, signed char arg1);
+void Player_SetHitForAvgTrait(void *, s8);
 /* Sets in the special ability editor whether the player gets many hits. */
 void EditTraitMenu_ChooseHitForAvg(void *arg0, void *arg1, int arg2) {
     Player_SetHitForAvgTrait(arg0, arg2 == 0);
 }
 
-void Player_SetPowerHitterTrait(void *arg0, signed char arg1);
+void Player_SetPowerHitterTrait(void *, s8);
 /* Sets in the special ability editor whether the player gets many home runs. */
 void EditTraitMenu_ChoosePowerHitter(void *arg0, void *arg1, int arg2) {
     Player_SetPowerHitterTrait(arg0, arg2 == 0);
 }
 
-void Player_SetSprayHitterTrait(void *arg0, signed char arg1);
+void Player_SetSprayHitterTrait(void *, s8);
 /* Sets in the special ability editor whether the player hits well to all fields. */
 void EditTraitMenu_ChooseSprayHitter(void *arg0, void *arg1, int arg2) {
     Player_SetSprayHitterTrait(arg0, arg2 == 0);
 }
 
-void Player_SetOppositeFieldTrait(void *arg0, signed char arg1);
+void Player_SetOppositeFieldTrait(void *, s8);
 /* Sets in the special ability editor whether the player is good at hitting to the opposite field. */
 void EditTraitMenu_ChooseOppositeField(void *arg0, void *arg1, int arg2) {
     Player_SetOppositeFieldTrait(arg0, arg2 == 0);
 }
 
-void Player_SetHotHitterTrait(void *arg0, signed char arg1);
+void Player_SetHotHitterTrait(void *, s8);
 /* Sets in the special ability editor whether the player heats up with each hit. */
 void EditTraitMenu_ChooseHotHitter(void *arg0, void *arg1, int arg2) {
     Player_SetHotHitterTrait(arg0, arg2 == 0);
 }
 
-void Player_SetToughOutTrait(void *arg0, signed char arg1);
+void Player_SetToughOutTrait(void *, s8);
 /* Sets in the special ability editor whether the player has excellent bat control. */
 void EditTraitMenu_ChooseToughOut(void *arg0, void *arg1, int arg2) {
     Player_SetToughOutTrait(arg0, arg2 == 0);
 }
 
-void Player_SetBuntTrait(void *arg0, signed char arg1);
+void Player_SetBuntTrait(void *, s8);
 /* Sets in the special ability editor how well the player bunts: normal, good or great. */
 void EditTraitMenu_ChooseBunt(void *arg0, void *arg1, int arg2) {
     Player_SetBuntTrait(arg0, arg2 + 1);
 }
 
-void Player_SetInfieldHitTrait(void *arg0, signed char arg1);
+void Player_SetInfieldHitTrait(u8 *, s8);
 /* Sets in the special ability editor how fast the player leaves home plate: normal, fast or very fast. */
 void EditTraitMenu_ChooseInfieldHit(void *arg0, void *arg1, int arg2) {
     Player_SetInfieldHitTrait(arg0, arg2 + 1);
 }
 
-void Player_SetBackToBackTrait(void *arg0, signed char arg1);
+void Player_SetBackToBackTrait(void *, s8);
 /* Sets in the special ability editor whether the player hits well after the previous batter got a hit. */
 void EditTraitMenu_ChooseBackToBack(void *arg0, void *arg1, int arg2) {
     Player_SetBackToBackTrait(arg0, arg2 == 0);
 }
 
-void Player_SetFirstPitchTrait(void *arg0, signed char arg1);
+void Player_SetFirstPitchTrait(void *, s8);
 /* Sets in the special ability editor whether the player is good against the first pitch. */
 void EditTraitMenu_ChooseFirstPitch(void *arg0, void *arg1, int arg2) {
     Player_SetFirstPitchTrait(arg0, arg2 == 0);
 }
 
-void Player_SetTableSetterTrait(void *arg0, signed char arg1);
+void Player_SetTableSetterTrait(void *, s8);
 /* Sets in the special ability editor whether the player is good at getting on base. */
 void EditTraitMenu_ChooseTableSetter(void *arg0, void *arg1, int arg2) {
     Player_SetTableSetterTrait(arg0, arg2 == 0);
 }
 
-void Player_SetTwoStrikeWeaknessTrait(void *arg0, signed char arg1);
+void Player_SetTwoStrikeWeaknessTrait(void *, s8);
 /* Sets in the special ability editor whether the player bats poorly with two strikes. */
 void EditTraitMenu_ChooseTwoStrikeWeakness(void *arg0, void *arg1, int arg2) {
     Player_SetTwoStrikeWeaknessTrait(arg0, arg2 == 0);
@@ -2331,7 +2316,7 @@ void EditTraitMenu_ChooseTwoStrikeWeakness(void *arg0, void *arg1, int arg2) {
 void Player_SetBasesLoadedTrait(void *arg0, u8 arg1);
 void Player_SetBarehandTrait(void *arg0, int arg1);
 void Player_SetHeadfirstSlideTrait(void *arg0, int arg1);
-void Player_SetCatcherTrait(void *arg0, signed char arg1);
+void Player_SetCatcherTrait(void *, s8);
 /* Sets in the special ability editor how the player hits with the bases loaded. */
 void EditTraitMenu_ChooseBasesLoaded(void *arg0, void *arg1, int arg2) {
     Player_SetBasesLoadedTrait(arg0, arg2 + 1);
@@ -2343,37 +2328,37 @@ void EditTraitMenu_ChooseWalkOff(void *arg0, void *arg1, int arg2) {
     Player_SetWalkOffTrait(arg0, arg2 + 1);
 }
 
-void Player_SetRallyHitterTrait(void *arg0, signed char arg1);
+void Player_SetRallyHitterTrait(void *, s8);
 /* Sets in the special ability editor whether the player hits well when his team is losing. */
 void EditTraitMenu_ChooseRallyHitter(void *arg0, void *arg1, int arg2) {
     Player_SetRallyHitterTrait(arg0, arg2 == 0);
 }
 
-void Player_SetPinchHitterTrait(void *arg0, signed char arg1);
+void Player_SetPinchHitterTrait(void *, s8);
 /* Sets in the special ability editor whether the player is a good pinch hitter. */
 void EditTraitMenu_ChoosePinchHitter(void *arg0, void *arg1, int arg2) {
     Player_SetPinchHitterTrait(arg0, arg2 == 0);
 }
 
-void Player_SetIntimidatingHitterTrait(void *arg0, signed char arg1);
+void Player_SetIntimidatingHitterTrait(void *, s8);
 /* Sets in the special ability editor whether the player makes pitchers nervous. */
 void EditTraitMenu_ChooseIntimidatingHitter(void *arg0, void *arg1, int arg2) {
     Player_SetIntimidatingHitterTrait(arg0, arg2 == 0);
 }
 
-void Player_SetPullHitterTrait_75888(void *arg0, signed char arg1);
+void Player_SetPullHitterTrait_75888(void *, s8);
 /* Sets in the special ability editor whether the player often pulls the ball. */
 void EditTraitMenu_ChoosePullHitter(void *arg0, void *arg1, int arg2) {
     Player_SetPullHitterTrait_75888(arg0, arg2 == 0);
 }
 
-void Player_SetRefinedTrait(void *arg0, signed char arg1);
+void Player_SetRefinedTrait(void *, s8);
 /* Sets in the special ability editor whether the player is a smart hitter with a great swing. */
 void EditTraitMenu_ChooseRefined(void *arg0, void *arg1, int arg2) {
     Player_SetRefinedTrait(arg0, arg2 == 0);
 }
 
-void Player_SetThrowingTrait(void *arg0, signed char arg1);
+void Player_SetThrowingTrait(void *, s8);
 /* Sets in the special ability editor how accurate the player's throws are. */
 void EditTraitMenu_ChooseThrowing(void *arg0, void *arg1, int arg2) {
     Player_SetThrowingTrait(arg0, arg2 - 1);
@@ -2384,25 +2369,25 @@ void EditTraitMenu_ChooseInjury(void *arg0, void *arg1, int arg2) {
     Player_SetInjuryTrait(arg0, arg2 - 1);
 }
 
-void Player_SetConsistencyTrait(void *arg0, signed char arg1);
+void Player_SetConsistencyTrait(u8 *, s8);
 /* Sets in the special ability editor how much the condition changes what the player does. */
 void EditTraitMenu_ChooseConsistency(void *arg0, void *arg1, int arg2) {
     Player_SetConsistencyTrait(arg0, arg2 - 1);
 }
 
-void Player_SetStealingTrait(void *arg0, signed char arg1);
+void Player_SetStealingTrait(void *, s8);
 /* Sets in the special ability editor how good the player is at stealing bases. */
 void EditTraitMenu_ChooseStealing(void *arg0, void *arg1, int arg2) {
     Player_SetStealingTrait(arg0, arg2 - 1);
 }
 
-void Player_SetBaseRunningTrait(void *arg0, signed char arg1);
+void Player_SetBaseRunningTrait(void *, s8);
 /* Sets in the special ability editor how good the player is at running the bases. */
 void EditTraitMenu_ChooseBaseRunning(void *arg0, void *arg1, int arg2) {
     Player_SetBaseRunningTrait(arg0, arg2 - 1);
 }
 
-void Player_SetGoldGloverTrait(void *arg0, signed char arg1);
+void Player_SetGoldGloverTrait(void *, s8);
 /* Sets in the special ability editor whether the player is a top class fielder. */
 void EditTraitMenu_ChooseGoldGlover(void *arg0, void *arg1, int arg2) {
     Player_SetGoldGloverTrait(arg0, arg2 == 0);
@@ -2413,19 +2398,19 @@ void EditTraitMenu_ChooseBarehand(void *arg0, void *arg1, int arg2) {
     Player_SetBarehandTrait(arg0, arg2 == 0);
 }
 
-void Player_SetSpiderCatchTrait(void *arg0, signed char arg1);
+void Player_SetSpiderCatchTrait(void *, s8);
 /* Sets in the special ability editor whether the player can climb the outfield wall. */
 void EditTraitMenu_ChooseSpiderCatch(void *arg0, void *arg1, int arg2) {
     Player_SetSpiderCatchTrait(arg0, arg2 == 0);
 }
 
-void Player_SetErrorProneTrait(void *arg0, signed char arg1);
+void Player_SetErrorProneTrait(void *, s8);
 /* Sets in the special ability editor whether the player makes errors under pressure. */
 void EditTraitMenu_ChooseErrorProne(void *arg0, void *arg1, int arg2) {
     Player_SetErrorProneTrait(arg0, arg2 == 0);
 }
 
-void Player_SetLaserBeamTrait(void *arg0, signed char arg1);
+void Player_SetLaserBeamTrait(void *, s8);
 /* Sets in the special ability editor whether the player throws low and fast from the outfield. */
 void EditTraitMenu_ChooseLaserBeam(void *arg0, void *arg1, int arg2) {
     Player_SetLaserBeamTrait(arg0, arg2 == 0);
@@ -2446,25 +2431,25 @@ void EditTraitMenu_ChooseHeadfirstSlide(void *arg0, void *arg1, int arg2) {
     }
 }
 
-void Player_SetTackleTrait(void *arg0, signed char arg1);
+void Player_SetTackleTrait(void *, s8);
 /* Sets in the special ability editor whether the player runs into the catcher to score. */
 void EditTraitMenu_ChooseTackle(void *arg0, void *arg1, int arg2) {
     Player_SetTackleTrait(arg0, arg2 == 0);
 }
 
-void Player_SetBreakupTrait(void *arg0, signed char arg1);
+void Player_SetBreakupTrait(void *, s8);
 /* Sets in the special ability editor whether the player breaks up double plays. */
 void EditTraitMenu_ChooseBreakup(void *arg0, void *arg1, int arg2) {
     Player_SetBreakupTrait(arg0, arg2 == 0);
 }
 
-void Player_SetTrashTalkTrait(void *arg0, signed char arg1);
+void Player_SetTrashTalkTrait(void *, s8);
 /* Sets in the special ability editor whether the catcher unsettles hitters with his comments. */
 void EditTraitMenu_ChooseTrashTalk(void *arg0, void *arg1, int arg2) {
     Player_SetTrashTalkTrait(arg0, arg2 == 0);
 }
 
-void Player_SetBlockerTrait(void *arg0, signed char arg1);
+void Player_SetBlockerTrait(void *, s8);
 /* Sets in the special ability editor whether the catcher protects the plate well. */
 void EditTraitMenu_ChooseBlocker(void *arg0, void *arg1, int arg2) {
     Player_SetBlockerTrait(arg0, arg2 == 0);
@@ -2488,67 +2473,67 @@ void EditTraitMenu_ChoosePopular(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void Player_SetSwingTrait(void *arg0, int arg1);
+void Player_SetSwingTrait(void *, s8);
 /* Sets in the special ability editor whether the player often swings for power or for contact. */
 void EditTraitMenu_ChooseSwing(void *arg0, void *arg1, int arg2) {
     Player_SetSwingTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetPatienceTrait(void *arg0, int arg1);
+void Player_SetPatienceTrait(void *, s8);
 /* Sets in the special ability editor whether the player swings from the first pitch or waits for his pitch. */
 void EditTraitMenu_ChoosePatience(void *arg0, void *arg1, int arg2) {
     Player_SetPatienceTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetStealTacticTrait(void *arg0, int arg1);
+void Player_SetStealTacticTrait(void *, s8);
 /* Sets in the special ability editor whether the player steals often or seldom. */
 void EditTraitMenu_ChooseStealTactic(void *arg0, void *arg1, int arg2) {
     Player_SetStealTacticTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetAggressiveRunningTrait(void *arg0, signed char arg1);
+void Player_SetAggressiveRunningTrait(void *, s8);
 /* Sets in the special ability editor whether the player runs the bases aggressively. */
 void EditTraitMenu_ChooseAggressiveRunning(void *arg0, void *arg1, int arg2) {
     Player_SetAggressiveRunningTrait(arg0, arg2 == 0);
 }
 
-void Player_SetAggressiveFieldingTrait(void *arg0, signed char arg1);
+void Player_SetAggressiveFieldingTrait(void *, s8);
 /* Sets in the special ability editor whether the player fields aggressively. */
 void EditTraitMenu_ChooseAggressiveFielding(void *arg0, void *arg1, int arg2) {
     Player_SetAggressiveFieldingTrait(arg0, arg2 == 0);
 }
 
-void Player_SetPitchMixTrait(void *arg0, int arg1);
+void Player_SetPitchMixTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher throws mostly fastballs or mostly breaking balls. */
 void EditTraitMenu_ChoosePitchMix(void *arg0, void *arg1, int arg2) {
     Player_SetPitchMixTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetQuickTempoTrait(void *arg0, signed char arg1);
+void Player_SetQuickTempoTrait(void *, s8);
 /* Sets in the special ability editor whether the pitcher works at a quick tempo. */
 void EditTraitMenu_ChooseQuickTempo(void *arg0, void *arg1, int arg2) {
     Player_SetQuickTempoTrait(arg0, arg2 == 0);
 }
 
-void Player_SetMoodMakerTrait(void *arg0, signed char arg1);
+void Player_SetMoodMakerTrait(void *, s8);
 /* Sets in the special ability editor whether the player's batting changes the mood of the team. */
 void EditTraitMenu_ChooseMoodMaker(void *arg0, void *arg1, int arg2) {
     Player_SetMoodMakerTrait(arg0, arg2 == 0);
 }
 
-void Player_SetTeamMoraleTrait(void *arg0, int arg1);
+void Player_SetTeamMoraleTrait(void *, s8);
 /* Sets in the special ability editor whether the player lifts or lowers the morale of the team. */
 void EditTraitMenu_ChooseTeamMorale(void *arg0, void *arg1, int arg2) {
     Player_SetTeamMoraleTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetBuntTacticTrait(void *arg0, int arg1);
+void Player_SetBuntTacticTrait(void *, s8);
 /* Sets in the special ability editor whether the player bunts to advance runners or never does. */
 void EditTraitMenu_ChooseBuntTactic(void *arg0, void *arg1, int arg2) {
     Player_SetBuntTacticTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetDayGameTrait(void *arg0, int arg1);
+void Player_SetDayGameTrait(u8 *, s32);
 /* Sets in the special ability editor whether the player is better or worse in day games. */
 void EditTraitMenu_ChooseDayGame(void *arg0, void *arg1, int arg2) {
     Player_SetDayGameTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
@@ -3150,20 +3135,19 @@ extern "C" void *EditTraitMenu_Destroy(Cls5046FC *self, s32 arg1) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void HomeRunPlayerMenu_SlideTeam(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -3171,7 +3155,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_331350(void);
 const s32 lbl_1_rodata_34A28[12] = { 1671, 3037, 832, 839, 308, 671, 1673, 1983, 2988, 1545, 0, 0 };
 const f64 lbl_1_rodata_34A58[3] = { 4503601774854144.0, 43980473745408.0, 2473901704832.0 };
 void *lbl_1_data_14328C[55] = {

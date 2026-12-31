@@ -10,14 +10,10 @@
 #include "game/season/ui/dream_draft_window.h"
 #include "game/season/ui/season_animated_picture.h"
 #include "game/ui/label_and_slides.h"
+#include "game/season/injuries_and_player_worth.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
-struct Sub57191C { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); };
-struct Obj57191C {
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    char pad[0xE0]; Sub57191C *mE4; s32 mE8; Sub57191C *mEC; s32 mF0;
-};
 class Cls572EA4 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
@@ -25,8 +21,8 @@ public:
     virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40();
     virtual void vf44(); virtual void vf48(); virtual void vf4C();
 };
-extern "C" void SeasonAnimatedPicture_StartAnimation(Obj57191C *);
-extern "C" void SeasonAnimatedPicture_Finish(u8 *);
+extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
+extern "C" void SeasonAnimatedPicture_Finish(void *);
 extern "C" f32 TimedValue_GetProgress(u8 *);
 #pragma cplusplus reset
 extern s32 PitchingRecord_GetHitBatters(void *);
@@ -85,7 +81,6 @@ public:
 #pragma cplusplus reset
 
 extern void *lbl_1_data_14A868[];
-extern void Picture_SetRenderState(void *, void *);
 extern void *SeasonAnimatedPicture_GetTimer();
 #pragma cplusplus on
 class Unk53CD88 {
@@ -178,7 +173,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -307,7 +301,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 Player_GetConditionData();
 extern u8 Condition_GetInjury();
 
 #pragma use_lmw_stmw on
@@ -593,9 +586,8 @@ s32 MatchPlayer_GetBattingStats(void *arg0) {
 
  int MatchPlayer_GetPitchingStats(void *p) { return *(int *)((char *)p + 0x18); }
 
-extern u8 MatchTeam_GetSeasonTeam(u8 *);
+extern s32 MatchTeam_GetSeasonTeam(u8 *);
 extern u16 MatchTeam_GetPlayerId(u8 *, s32);
-extern s32 Player_GetConditionData(void);
 extern u8 Condition_GetInjury(void);
 void MatchTeam_LoadInjuries(u8 *arg0) {
     u8 *p;
@@ -671,7 +663,7 @@ s32 PitchingRecord_GetControlPoints(void *arg0) {
     return a / 2 - (d + c + b);
 }
 
-u8 MatchTeam_GetSeasonTeam(u8 *arg0) {
+s32 MatchTeam_GetSeasonTeam(u8 *arg0) {
     if (arg0 != 0) {
         return arg0[3];
     }
@@ -686,9 +678,9 @@ void *MatchTeam_GetPlayer(void *arg0, int arg1) {
     return (u8 *)arg0 + arg1 * 0x2C + 0xF8;
 }
 
-extern void SeasonAnimatedPicture_Draw(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void SeasonAnimatedPicture_Draw(void *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_14A850[3] = { 0, (void *)0xffffffff, (void *)SeasonEchoEffect_StepIdle };
 void *lbl_1_data_14A85C[3] = { 0, (void *)0xffffffff, (void *)SeasonEchoEffect_StepStartEcho };
 void *lbl_1_data_14A868[24] = {

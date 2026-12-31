@@ -15,10 +15,35 @@
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_code.h"
 #include "game/roster/player_sheet.h"
-#include "game/season/ui/season_character.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 AbilityChoiceList_GetAbility(void *);
+void *BattedBallTab_New(void *, s32);
+void BattedBallTab_SetCount(u8 *, s32);
+u16 PlayerScoreEntry_GetPlayerId(void *);
+void *PlayerScoreList_GetEntry(u8 *, u32);
+void SeasonCharacter_Build(void *);
+void *SeasonCharacter_Create(void *);
+void *SeasonCharacter_Destroy(void *, s32);
+void SeasonCharacter_Draw(void *);
+s32 SeasonCharacter_GetBody(void *);
+void SeasonCharacter_GetPlacePosition(void *, f32 *, s32);
+void *SeasonGradeIcon_New(void *);
+s32 SeasonMovingCharacter_GetPlace(void *);
+void SeasonMovingCharacter_SlideToPlace(void *, s32);
+void SeasonMovingCharacter_SlideToPlaceFast(void *, s32);
+void SeasonPlayerCard_SetPlayer(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct VDel53BF98 { virtual ~VDel53BF98(); };
 struct Obj53BF98 {
@@ -33,7 +58,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 extern void *SeasonPlayerCard_Create();
-extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus on
 class Dtor53F298 {
@@ -76,8 +100,6 @@ extern void *AbilityChoiceList_Create(void *, s32);
 #pragma cplusplus on
 struct V53BE88 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(s32); };
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void *CursorFrameHolder_Access(void *);
 extern void *Player_GetTeam(s32);
 extern void *PlayerTable_GetById(s32);
@@ -85,7 +107,6 @@ extern s32 Roster_FindPlayer(void *, s32);
 extern u8 PackedPlayer_GetMainPosition(void *);
 extern void PlayerCard_SetSide(void *, s32, u8);
 extern void SeasonPlayerCard_SetRosterPlayer(void *, void *, void *);
-extern void *Player_GetConditionData(u16);
 extern u8 Contract_GetYearsWithTeam(u16);
 extern u16 Contract_GetSalary(u16);
 extern void PlayerCard_SetPlayerWithContract(void *, void *, void *, s32, s32);
@@ -260,11 +281,8 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma ppc_iro_level 1
 #pragma function_align 4
 struct R53AB10;
-extern "C" R53AB10 *Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 
 #pragma ppc_iro_level reset
@@ -330,7 +348,6 @@ void *BattedBallTab_New(void *arg0, s32 arg1) {
 }
 
 extern void *BattedBallTab_Create(void *, s32);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 void BattedBallTab_BuildNumber(void *);
 void BattedBallTab_BuildPicture(void *);
@@ -340,7 +357,6 @@ void BattedBallTab_Build(void *arg0) {
 }
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *BattedBallTab_Create(void *, s32);
 void BattedBallTab_SetCount(u8 *arg0, s32 arg1) {
@@ -371,27 +387,27 @@ void BattedBallTab_BuildPicture(void *self_) {
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-extern void PackedPlayer_GetArmStrength(void);
-extern void PackedPlayer_GetContact(void);
-extern void PackedPlayer_GetControl(void);
-extern void PackedPlayer_GetErrorResistance(void);
-extern void PackedPlayer_GetFielding(void);
-extern void PackedPlayer_GetPower(void);
-extern void PackedPlayer_GetRunSpeed(void);
-extern void PackedPlayer_GetStamina(void);
-extern void PackedPlayer_GetTrajectory(void);
-extern void PlayerCard_Update(void);
-extern void Player_GetFielding(void);
-extern void Player_GetPower(void);
-extern void Player_GetRunSpeed(void);
-extern void Player_GetTrajectory(void);
+extern u8 PackedPlayer_GetArmStrength(void *);
+extern u8 PackedPlayer_GetContact(void *);
+extern u8 PackedPlayer_GetControl(void *);
+extern u8 PackedPlayer_GetErrorResistance(void *);
+extern u8 PackedPlayer_GetFielding(void *);
+extern u8 PackedPlayer_GetPower(void *);
+extern u8 PackedPlayer_GetRunSpeed(void *);
+extern u8 PackedPlayer_GetStamina(void *);
+extern u8 PackedPlayer_GetTrajectory(void *);
+extern void PlayerCard_Update(void *);
+extern u8 Player_GetFielding(void *);
+extern u8 Player_GetPower(void *);
+extern u8 Player_GetRunSpeed(void *);
+extern u8 Player_GetTrajectory(u8 *);
 extern void UpdateTask_End_4B1C(void);
 extern void *SeasonPlayerCard_Destroy(void *arg0, s32 arg1);
 extern void SeasonPlayerCard_Build(u8 *arg0);
 extern s32 SeasonGradeIcon_Destroy(s32 arg0, int arg1);
 extern void SeasonGradeIcon_Build(void *arg0);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 
 #pragma dont_inline reset
 
@@ -496,8 +512,8 @@ void *SeasonPlayerCard_Create(void *arg0) {
     return p;
 }
 
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void PlayerCard_Destroy(void *, s32);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *PlayerCard_Destroy(void *, s32);
 void *SeasonPlayerCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         CursorFrameHolder_Destroy((u8 *)arg0 + 0xD40, -1);
@@ -551,7 +567,7 @@ extern "C" void SeasonPlayerCard_SetRosterPlayer(void *arg0, void *arg1, void *a
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void SeasonPlayerCard_ShowById(void *arg0, s32 arg1) {
+void SeasonPlayerCard_ShowById(void *arg0, u16 arg1) {
     void *p = Player_GetTeam(arg1);
     void *a = PlayerTable_GetById(arg1);
     u32 v;
@@ -684,7 +700,7 @@ extern "C" s32 SeasonGradeIcon_ShowPackedValue(void *arg0, void *arg1, Tgt53BA2C
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 extern "C" s32 SeasonGradeIcon_IsLoweredByInjury(void *arg0, void *arg1, s32 arg2) {
-    extern void ModeMatch_Get();
+    extern void *ModeMatch_Get(void);
     extern s32 Injury_GetLoweredPitcherAbilities(s32);
     extern s32 Injury_GetLoweredBatterAbilities(s32);
     if (arg1 == 0) {
@@ -755,7 +771,7 @@ void *AbilityChoiceList_Create(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void ScrollList_Destroy(void *, s32);
+void *ScrollList_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 extern "C" void *AbilityChoiceList_Destroy(Obj53BF98 *self, s32 flags) {
@@ -875,7 +891,7 @@ public:
 };
 
 extern "C" {
-extern void Fader_SetForgetsAtEnd(void *, u8);
+extern void Fader_SetForgetsAtEnd(void *, s32);
 extern void *lbl_1_data_145AC0[];
 class Unk53C4Sub {
 public:
@@ -889,14 +905,12 @@ extern "C" void *ScrollListBase_GetBackNode(void *);
 extern "C" void *ScrollListBase_GetRootNode(void *);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void *Window_New(void *);
-extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 extern "C" void *AbilityPlate_New(void *);
 extern "C" void AbilityPlate_Show(void *, s32, s32, s32, s32);
 extern "C" s32 AbilityPlate_GetNamePicture(void *);
 extern "C" void CursorFrame_FitPicture(void *, s32, s32);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
@@ -1019,13 +1033,13 @@ void SeasonMovingCharacter_Build(Unk53C6Obj *arg0) {
 }
 #pragma cplusplus reset
 
-void Fader_SetForgetsAtEnd(void *arg0, u8 arg1) {
+void Fader_SetForgetsAtEnd(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x14) = arg1;
 }
 
 #pragma cplusplus on
 extern "C" {
-BOOL SeasonMovingCharacter_IsMoving(Unk53C6Obj *arg0) {
+s32 SeasonMovingCharacter_IsMoving(Unk53C6Obj *arg0) {
     s32 a = arg0->unk118->vf1C();
     s32 b = arg0->unk11C->vf1C();
     return a == 0 || b == 0;
@@ -1050,7 +1064,6 @@ void SeasonMovingCharacter_CalcPlaceOffset(void *arg0, void *arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 extern void SeasonMovingCharacter_CalcPlaceOffset(void *, void *, s32);
 #pragma cplusplus on
 class Cls53C874 {
@@ -1235,23 +1248,23 @@ extern void Pane_Draw(void *);
 #pragma cplusplus reset
 
 extern void fn_1_547984(void);
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_SetInputActive(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsSliding(void);
-extern void fn_1_54566C(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollList_GetMovedFlag(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void fn_1_546FE4(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
+extern void ScrollListBase_ClearCustomSteps(void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollListBase_InitClip(u8 *, s32);
+extern void ScrollListBase_SetPosition(void *, void *);
+extern void ScrollListBase_SetVisible(void *, void *);
+extern void ScrollList_SetInputActive(void *, void *);
+extern u8 ScrollListBase_IsActive(void *);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsSliding(void *);
+extern void fn_1_54566C(void *);
+extern void ScrollListBase_Init(u8 *, void *, s32);
+extern s32 ScrollList_GetMovedFlag(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern void fn_1_546FE4(void *);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
 void *lbl_1_data_145A5C[25] = {
     0, 0, (void *)AbilityChoiceList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)AbilityChoiceList_Update, (void *)fn_1_547984,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip, (void

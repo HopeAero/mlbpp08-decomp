@@ -61,6 +61,23 @@ u8 fn_1_5B7EA0(void *);
 s32 ConditionPool_Clear(void *);
 void *ConditionPool_InitBlock(void *);
 void *ConditionPool_DestroyBlock(void *, s32);
+void HelpPane_SetText(void *, s32);
+void *TabPanel_New(void *, void *, void *);
+void TabPanel_SetTabPictures(void *, s32, s32 *, s32);
+void TabPanel_SetAllTabTexts(void *, void *, void *, s32);
+s32 CandidateList_GetTabCount(void *);
+u16 CandidateList_GetSelectedId(void *);
+s32 RosterPlan_CountMissingMajorsFielders(void *);
+s32 RosterPlan_CountMissingMajorsPitchers(void *);
+s32 RosterPlan_CountExtraMajorsFielders(void *);
+s32 RosterPlan_CountExtraMajorsPitchers(void *);
+void Player_SetAbsence(void *, void *);
+void *TabPanel_GetPage(void *, s32);
+void CandidateList_CheckRow(void *, s32, s32);
+void Rotation_SetPitcher(void *, u16, s32);
+u8 Rotation_GetTurn(void *);
+void *Team_GetTactics(s32);
+s32 Player_GetAbsence(void *);
 
 #ifdef __cplusplus
 }

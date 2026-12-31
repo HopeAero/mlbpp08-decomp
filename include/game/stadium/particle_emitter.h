@@ -15,6 +15,11 @@ void ParticleEmitter_UpdateParticles(void *);
 void ParticleEmitter_Stop(void *);
 void ParticleEmitter_MoveParticles(void *, void *);
 void *RecordWatch_Open(void);
+s32 ParticleEmitter_RunStep(void *, s32 *);
+void ParticleEmitter_Release(void *);
+s32 ParticleEmitter_AddParticle(void *, void *);
+s32 RecordWatch_GetValueToBeat(void *, s32);
+void ParticleEmitter_SetVisible(void *, s32);
 
 #ifdef __cplusplus
 }

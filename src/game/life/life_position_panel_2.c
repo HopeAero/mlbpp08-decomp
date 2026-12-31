@@ -22,6 +22,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 extern u32 lbl_1_data_13E458[][4];
 struct Rod12_4BFE { u32 a, b, c; };
 extern void LifeInputPanel_SetChanged(void *, int);
@@ -58,14 +59,12 @@ struct Obj4C056C {
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Obj4CD330 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
-void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 class Unk4C0398 {
@@ -135,7 +134,7 @@ extern "C" void MovieView_SetMovie(void *, void *);
 extern "C" Unk4BFEA0 *fn_1_CC724(void *);
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 
 typedef struct Unk8003E330 {
  void* unk0;
@@ -152,7 +151,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
@@ -161,7 +159,7 @@ void LifeText_Get(s32 arg0, s32 arg1);
 extern void *lbl_1_data_13DF70[];
 extern void MovieView_Create(void *, void *);
 extern void Movie_Create(void *);
-extern void Movie_Destroy(void *, s32);
+extern void *Movie_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
 extern void MovieView_Destroy(void *, s32);
 void *LifeOpeningMovie_Create(void *);
@@ -431,7 +429,7 @@ void fn_1_4C02C0(void) {
 /* Starts one of the panels that ask something about the new player of MLB Life. */
 void *LifeInputPanel_Create(void *arg0) {
     extern void *lbl_1_data_13E670[];
-    extern void Pane_Create(void *);
+    extern void *Pane_Create(void *);
     UpdateTask_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_13E670);
     Pane_Create((u8 *)arg0 + 0x40);
@@ -447,7 +445,7 @@ void *LifeInputPanel_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-void Pane_Destroy(void *, s32);
+void *Pane_Destroy(void *, s32);
 #pragma dont_inline on
 /* Deletes one of the panels of the new player. */
 void *LifeInputPanel_Destroy(void *arg0, s32 arg1) {
@@ -578,7 +576,7 @@ s32 LifeInputPanel_GetGroup(s32 arg0) {
 }
 
 /* Tells if the answer under the cursor has changed. */
-u8 LifeInputPanel_HasChanged(u8 *arg0) {
+s32 LifeInputPanel_HasChanged(u8 *arg0) {
     return arg0[0x126];
 }
 
@@ -588,7 +586,7 @@ void LifeInputPanel_SetChanged(void *arg0, int arg1) {
 }
 
 /* Stops the panel from reading the buttons, or lets it go on. */
-void LifeInputPanel_SetPaused(u8 *arg0, u8 arg1) {
+void LifeInputPanel_SetPaused(u8 *arg0, s32 arg1) {
     arg0[0x127] = arg1;
 }
 
@@ -600,7 +598,7 @@ u32 LifeInputPanel_GetStep(u8 *arg0) {
 extern void LifeInputPanel_KeepChoice(u8 *);
 extern void PackedPlayer_SetMainPosition(void *, u8);
 /* Puts a panel at one of its questions. */
-void LifeInputPanel_SetStep(u8 *arg0, u32 arg1) {
+void LifeInputPanel_SetStep(u8 *arg0, s32 arg1) {
     *(u32 *)(arg0 + 0x130) = arg1;
 }
 
@@ -685,7 +683,7 @@ void Life_ForgetContact(void *arg0, u32 arg1) {
 
 #pragma dont_inline reset
 
-extern void PlayerTables_Destroy(void *, int);
+extern void *PlayerTables_Destroy(void *, s32);
 /* Deletes the tables of players of MLB Life and what it holds. */
 s32 LifePlayerTables_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -738,7 +736,6 @@ s32 fn_1_4C0858(void) { return 0; }
 s32 fn_1_4C0860(void) { return 0; }
 
 extern void *lbl_1_data_13E740[];
-extern void PostseasonCheck_Create(void*);
 /* Gives the part that notes who qualifies for the postseason, for the news of MLB Life its starting values. */
 Unk8003E330* LifeClinchNews_Create(Unk8003E330* arg0) {
     void* table = ((u8 *)lbl_1_data_13E740);
@@ -905,26 +902,19 @@ virtual void vf3c(f32, f32);
 };
 class VB4C0B5C { public: virtual void vf08(); virtual void vf0c(); virtual void vf10(s32); };
 struct Obj4C0B5C { u8 pad0[0x134]; VA4C0B5C *p134; u8 pad138[8]; u8 sub[0x100]; u8 s[9][0x100]; VB4C0B5C *pb40; u8 sub_b44[0x6C]; f32 x[2]; f32 y0[2]; u32 w; u32 h; };
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" u32 __cvt_fp2unsigned(f32);
-extern "C" void BracketScreen_Build(void);
-extern "C" void BracketScreen_Release(void);
-extern "C" void PlayerTables_CopyAllRosters(void);
-extern "C" void PlayerTables_CopyPlayers(void);
-extern "C" void PlayerTables_FindFreeIds(void);
-extern "C" void Postseason_CheckChampionships(void);
-extern "C" void Postseason_CheckDivisionSeries(void);
-extern "C" void Postseason_CheckWorldSeries(void);
-extern "C" void Postseason_CloseTiebreaker(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void PlayerTables_CopyAllRosters(void *);
+extern "C" void PlayerTables_CopyPlayers(void *);
+extern "C" void PlayerTables_FindFreeIds(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
 
 /* Builds the panel of the nine positions. */
 extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {

@@ -70,6 +70,10 @@ s32 Fielder_IsThrowReleased(u8);
 f32 Fielder_GetJumpSpeed(u32);
 u8 Fielder_GetHeadShakeDir(u32);
 f32 Defense_GetThrowRatioLimit(u32);
+void Math_CountUp(void *);
+void Fielder_TargetHomePosition(void *);
+f32 Fielder_GetThrowRatioLimit(u8);
+void Fielder_KnockDownByCollision(u8);
 
 #ifdef __cplusplus
 }

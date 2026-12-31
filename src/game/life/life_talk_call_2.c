@@ -21,6 +21,8 @@
 #include "game/season/ui/draft_picks_panel.h"
 #include "game/season/ui/talk_panel.h"
 #include "game/ui/label_and_slides.h"
+#include "game/season/season_dates.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -51,7 +53,6 @@ extern void fn_1_5E7784(void *);
 extern void *SeasonMessage_GetQueue(void);
 extern u8 *MessageQueue_GetDetails(void *);
 extern u16 *LifeText_FormatDollars(u32);
-extern void LifeContact_AddPerson(s32, s32, s32, s32);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
 void *LifeItemList_Init(void *);
 void LifeTalkOtherCall_SetNumber(void *, s32);
@@ -70,7 +71,7 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-extern Unk8003E330* TalkCall_Create(void*);
+extern void *TalkCall_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -149,30 +150,28 @@ const u16 lbl_1_rodata_2B298[0x18] = {
 };
 extern s32 Season_GetToday(void);
 extern int Life_HasItem(int, int, int);
-extern void fn_1_4A39CC(s32);
+extern void fn_1_4A39CC(u32);
 extern void Life_SetFiancee(s32);
-extern void Life_RemoveItem(s32);
+extern s32 Life_RemoveItem(s32);
 extern u16 *LifeText_GetName(s32, s32);
 extern void Life_StartDating(s32);
 extern u32 *LifePerson_GetBirthDate(s32);
 extern void *Season_GetCalendar(void);
-extern u32 Season_GetMonth(void *);
-extern u32 Season_GetDayOfMonth(void *);
-extern s32 fn_1_4A3AC0(void);
+extern s32 Season_GetMonth(void *);
+extern u32 fn_1_4A3AC0(void);
 extern void fn_1_4A3AD4(s32);
 extern s32 Life_IsBabyExpected(void);
 extern u32 Life_GetBabyDueDay(void);
 extern s32 Life_GetPlayerTeam(void);
 extern s32 Schedule_FindTeamGame(s32, s32);
 extern s32 Schedule_HasTeamGame(s32, s32);
-extern s32 Season_IsTiebreakerTime(void *);
 extern s32 Schedule_IsNightGame(s32);
 extern s32 Life_IsPlayerInMajors(void);
-extern s32 Life_GetPlayerId(void);
+extern u16 Life_GetPlayerId(void);
 extern s32 Player_GetAbsence(u16);
 extern void fn_1_4A3AA8(s32);
 extern void Life_SetMatchGuest(s32);
-extern void Life_AddFatigue(s32);
+extern void Life_AddFatigue(s8);
 extern u32 Life_GetMonthExpenses(void);
 extern u32 Life_GetMonthIncome(void);
 extern u32 Life_CalcLivingCosts(void);
@@ -579,7 +578,7 @@ void LifeTalkOtherCall_SetNumber(void *arg0, s32 arg1) {
 void *LifeItemList_Create(void *);
 void *Life_IsAtHome(void);
 void LifeRest_ListItems(void *, void *);
-void *LifeItemList_Destroy(void *, int);
+void *LifeItemList_Destroy(void *, s32);
 void Life_SetPledgeKind(s32);
 s32 Life_CalcPledgeAmount(s32);
 void Life_SetPledgeAmount(u16);
@@ -587,7 +586,7 @@ void Life_AddMoney(s32);
 void Life_AddDonation(s32);
 void fn_1_4A39F8(s32);
 void *SeasonMessage_GetQueue(void);
-void fn_1_4A3D7C(s32);
+void fn_1_4A3D7C(u32);
 void *Life_GetPlayerRecord(void);
 void *IdList_Create(void *);
 int List_AddPlayerId(void *, u16 *);
@@ -716,7 +715,7 @@ void *LifeItemList_Create(void *arg0) {
 
 void *LifeItemList_DestroyBase(void *, int);
 /* Deletes the list of articles that help to rest. */
-void *LifeItemList_Destroy(register void *arg0, register int arg1) {
+void *LifeItemList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         LifeItemList_DestroyBase(arg0, -1);
         if (arg1 > 0) {
@@ -901,7 +900,6 @@ void *LifeClubOfferRowList_Create(void *);
 void *LifeClubOffersPanel_Create(void *arg0, int arg1, int arg2) {
     extern u8 lbl_1_data_13A8B8[96];
     extern void TalkPanel_Create(void *);
-    extern void Math_ClearVec4(void *);
     u8 *p = (u8 *)arg0;
     TalkPanel_Create(arg0);
     *(void **)p = lbl_1_data_13A8B8;
@@ -996,7 +994,6 @@ void *LifeClubOffersPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void TalkCalls_Update(void);
 void *lbl_1_data_13A7C8[10] = {
     0, 0, (void *)LifeTalkGirlCall_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_5E776C,
     (void *)fn_1_5E7770, (void *)TalkCall_IsDone, (void *)LifeTalkCall_RunGirls, 0

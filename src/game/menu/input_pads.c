@@ -7,6 +7,7 @@
 #include "unk8003E330.h"
 #include "game/match/walked_in_run_scene.h"
 #include "engine/math/buttons.h"
+#include "engine/2d/picture_group.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -60,8 +61,6 @@ extern u8 *gMatch;
 extern u8 *gGameState;
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -270,7 +269,7 @@ extern "C" {
 }
 typedef s32 (*Fn4E3858)(u32);
 extern Fn4E3858 lbl_1_data_141768[4] ;
-extern "C" s32 Buttons_GetPressed(void *, s32, s32);
+extern "C" u32 Buttons_GetPressed(void *, s32, s32);
 extern "C" s32 Input_ReadPressedButtons(s32 idx) {
     s32 mask = 0;
     s32 state = (*(u8 **)&gGameState)[idx + 0x2b8];

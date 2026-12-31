@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *OutsPanel_New(void *);
+void OutsPanel_SetVisible(void *, s32);
 
 #ifdef __cplusplus
 }

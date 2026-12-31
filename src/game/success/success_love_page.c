@@ -13,6 +13,10 @@
 #include "game/success/success_stage.h"
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/wind_panel.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
@@ -25,9 +29,9 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 
-extern int SurfBuilder_Create(int);
+extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(int, int, int);
-extern int Picture_AddFromImage(int, int, int);
+extern void *Picture_AddFromImage(void *, void *, s16 *);
 
 extern s32 SurfBuilder_Build(s32, s32);
 
@@ -123,7 +127,7 @@ extern void Pane_SetRect(void *, void *);
 
 #pragma dont_inline on
 
-extern s32 SuccessDataMenu_Get(void);
+extern void *SuccessDataMenu_Get(void);
 extern s32 SuccessDataMenu_IsEntryDone(void);
 extern u32 SuccessAssessmentPage_Slide(void*, int);
 extern void SuccessAssessmentPage_Build(void *);
@@ -135,7 +139,6 @@ public:
 
 #pragma cplusplus reset
 
-extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
@@ -228,8 +231,6 @@ extern void fn_800224D4(void*, int);
 #pragma dont_inline reset
 
 extern void *Button_Create(void);
-extern void Button_SetPicture(void *, void *, void *);
-extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 
 extern u32 SuccessAssessmentPage_Slide(void*, int);
@@ -433,7 +434,6 @@ void* SuccessLovePage_Destroy(void* arg0, int arg1) {
 }
 
 void fn_1_2147E4(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
@@ -589,8 +589,8 @@ extern "C" void SuccessLovePage_DestroyParts(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 
-extern "C" void SuccessBlinkWindow_InitBlinks(void);
-extern "C" void SuccessBlinkWindow_StopBlink(void);
+extern "C" void SuccessBlinkWindow_InitBlinks(void *);
+extern "C" void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
 const f32 lbl_1_rodata_1A158[2] = { 1.0f, 0.0f };
 void *lbl_1_data_5A3C0[22] = {
     0, 0, (void *)SuccessLovePage_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_2147E4, (void *)SuccessLovePage_Update,

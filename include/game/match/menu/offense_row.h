@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *MatchSubReturn_New(void *);
+void *OffenseRow_New(void *, void *);
 
 #ifdef __cplusplus
 }

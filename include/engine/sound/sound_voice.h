@@ -39,6 +39,7 @@ void fn_8002EE34(s32, u32 *);
 void SoundChannel_SetVolume(s32, s32);
 void SoundChannel_SetPan(s32, s32);
 void SoundChannel_SetSurroundPan(s32, s32);
+s32 SoundEnvelope_SetHoldRelease(s32, s32, s32);
 
 #ifdef __cplusplus
 }

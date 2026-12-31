@@ -1,8 +1,8 @@
 /* Functions from 0x80053CB0 to 0x80054344, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/gfx/camera.h"
 
-extern void *PolygonList_Create(void *);
 extern void *__construct_new_array(void *, void (*)(void *), void *(*)(void *, s32), u32, u32);
 
 static inline void fn_80053CB0_SetMtx(f32 *dst, f32 d3, f32 d2, f32 d1, f32 d0, f32 c3, f32 c2, f32 c1, f32 c0,
@@ -55,7 +55,7 @@ public:
 extern u8 gPolygonListTypeTag[8];
 extern u8 lbl_801567A8[64];
 int fn_80053ABC(int, void *, int *);
-void fn_80053B2C(void *, s32);
+void *fn_80053B2C(void *, s32);
 void __destroy_new_array(s32, void *);
 void *Polygon_Destroy(void *, s32);
 extern void *lbl_801567E8[];
@@ -140,7 +140,7 @@ void Polygon_SetCorners(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) 
 }
 #pragma pop
 
-extern void Vec_Subtract(f32 *, f32 *, f32 *);
+extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_NormalizeSelf(f32 *);
 extern const f32 lbl_8031BF00;
 #pragma fp_contract off

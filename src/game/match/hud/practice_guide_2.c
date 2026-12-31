@@ -171,7 +171,7 @@ extern "C" void *PracticeHelp_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus off
 #pragma function_align 4
-s32 Input_GetButtonPicture(s32, s32);
+void Input_GetButtonPicture(void *, void *);
 /* Puts the picture of the reminder, with the button of the controller in use. */
 void PracticeHelp_Build(void *arg0) {
     u8 *p = arg0;
@@ -202,9 +202,9 @@ void PracticeHelp_Build(void *arg0) {
 #pragma cplusplus reset
 #pragma function_align reset
 
-extern void Pane_Draw(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Draw(void *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 
 void *lbl_1_data_95E8[16] = {
     0, 0, (void *)PracticeHelp_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

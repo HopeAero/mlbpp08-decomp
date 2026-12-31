@@ -38,6 +38,13 @@ void ModeData_CopyPlayerContract(void *, u16, void *);
 void *fn_1_5D98F8(void *);
 void CpuTeam_ReleaseExtra(void *);
 void *fn_1_5D9D88(s32);
+void DayWork_ProcessDay(void *);
+void *DayWork_ClosePeriods(void *, s32);
+void DayWork_ProcessPeriodStart(void *, s32);
+void DayWork_StartSeason(void *);
+void **ModeData_Create(void *);
+void fn_1_5D9854(void *, void *, void *);
+void fn_1_5D98F4(s32);
 
 #ifdef __cplusplus
 }

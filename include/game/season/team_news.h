@@ -29,6 +29,8 @@ void *SpeechBalloon_Create(void *);
 void *SpeechBalloon_Destroy(void *, s32);
 void *SpeechBalloon_New(void *);
 void SpeechBalloon_StartPulse(void *);
+void SpeechBalloon_Build(void *);
+void SpeechBalloon_Update(void *);
 
 #ifdef __cplusplus
 }

@@ -29,6 +29,10 @@ s32 Draft_PickForTeam(u8 *, s32);
 void *RosterPlan_GetFielderCount(void *);
 s32 RosterPlan_GetPitcherCount(void *);
 void Draft_RemoveProspect(u8 *, s16);
+void SkipDaysMenu_Update(void *);
+void Draft_Begin(void *, s32);
+s32 Draft_AreProspectsReady(u8 *);
+s32 Draft_IsBusy(void *);
 
 #ifdef __cplusplus
 }

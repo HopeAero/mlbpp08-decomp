@@ -1119,8 +1119,6 @@ P23F0EC lbl_1_data_63F88[4][5] = {{{48,5},{48,5},{0,5},{0,0},{0,0}},{{86,74},{0,
 #define A790(a, b, c) F(void (*)(void *, s32, void *), Surf_SetPalettes)(a, b, c)
 #define AA84(o, P, d, e) F(void (*)(void *, s32, s32, s32, s32, s32, s32, s32, s32), Surf_SetQuadArea)(o, 0, P[self->dc].x, P[self->dc].y, 0, d, e##_A)
 #define AAA(o, P, b, c, d) F(void (*)(void *, s32, s32, s32, s32, s32, s32, s32, s32), Surf_SetQuadArea)(o, 0, P[self->dc].x, P[self->dc].y, 0, b, c, d, 0)
-extern "C" void LogoLetters_ShowRecord(void *arg0, void *arg1);
-extern "C" void Surf_SetQuadPos(void*, s32, s32, s32);
 extern u8 lbl_1_rodata_14CE8[];
 /* Shows the name of a team drawn as a logo, or the letters written for it. */
 extern "C" void TeamWordmark_Show(u8 *self_, s32 id, s32 a2, s32 a3, u8 *a4_) {
@@ -1301,9 +1299,9 @@ u32 TeamWordmark_GetFile(int arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void * lbl_1_data_63FD8[16] = {
     0, 0, (void *)fn_1_23EFAC, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

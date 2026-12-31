@@ -11,7 +11,6 @@
 #include "game/menu/name_keyboard.h"
 #include "game/mii/mii.h"
 #include "game/roster/player_code.h"
-#include "game/season/menu/season_record_book_menu.h"
 #include "game/season/player_stat_records.h"
 #include "game/season/postseason_and_records.h"
 #include "game/season/roster_and_period_stats.h"
@@ -25,6 +24,27 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/season/season_dates.h"
+#include "game/season/ui/award_display.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void SeasonRecordBookMenu_Build(void *);
+void *SeasonRecordBookMenu_Create(void *);
+void *SeasonRecordBookMenu_Destroy(void *, s32);
+void SeasonRecordBookMenu_Refresh(void *);
+void SeasonRecordBookMenu_RequestFiles(void *);
+void SeasonRecordBookMenu_ShowHiddenPage(void *);
+void SeasonRecordBookMenu_StartEnter(void *);
+void SeasonRecordBookMenu_StartLeave(void *);
+void SeasonRecordBookMenu_UpdateHide(void *);
+void SeasonRecordBookMenu_UpdateReturn(void *);
+#ifdef __cplusplus
+}
+#endif
 extern s32 lbl_1_data_1484E0[2];
 s32 lbl_1_data_1484E8[2];
 s32 lbl_1_data_1484F0[2];
@@ -47,7 +67,7 @@ struct Obj57068C {
 };
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void NumberText_SetEra(void *, s32, s32);
+extern void NumberText_SetEra(void *, u16, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
@@ -98,7 +118,6 @@ extern void SeasonRecordBookMenu_HandleRecordDetails(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void *lbl_1_data_1487A8[];
-extern void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 class Unk56093C {
@@ -140,7 +159,7 @@ extern void Screen_SetState(void *, s32);
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" s32 ScrollListBase_GetIndex(void);
+extern "C" void *ScrollListBase_GetIndex(void *);
 extern "C" void ScrollList_SetCount(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -257,8 +276,6 @@ struct S_560D1C {
     u8 pad2C64[0xE0];
     V_560D1C *categoryList;
 };
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" V_560D1C *ScrollListBase_GetLayerNode(void *, s32);
 extern "C" void SeasonRecordBookMenu_SetStep(void *, s32);
 extern "C" void SeasonRecordBookMenu_FillCategoryChoices(u8 *);
@@ -525,7 +542,6 @@ extern "C" void SeasonRecordBookMenu_HandleRecordDetails(void *arg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Math_ClearVec4(void *);
 extern "C" V_560D1C *ScrollListBase_GetLayerNode(void *, s32);
 extern "C" void SeasonRecordBookMenu_SetStep(void *, s32);
 extern "C" void SeasonRecordBookMenu_FillCategoryChoices(u8 *);
@@ -611,8 +627,8 @@ struct S56102C {
     V56102C *rowPictures[20];
     V56102C *categoryLabels[20];
 };
-extern "C" V56102C *ScrollListBase_GetContentNode(void *);
-extern "C" V56102C *ScrollListBase_GetScrollBarNode(void *);
+extern "C" void *ScrollListBase_GetContentNode(void *);
+extern "C" void *ScrollListBase_GetScrollBarNode(void *);
 extern "C" void PageScrollList_ResetToTop(void *, s32);
 extern "C" const s32 lbl_1_rodata_37CE0[];
 /* Shows the list of categories again and hides the records table. */
@@ -697,15 +713,10 @@ static inline s32 lines_561274(S561274 *self) {
 }
 extern "C" void Window_AddPanelByPair(void *self, s32 a, void *b, s32 d, void *e);
 extern "C" void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
-extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
-extern "C" void HelpPane_SetText(void *arg0, s32 arg1);
-extern "C" void NumberText_SetSlugging(void *arg0, u32 arg1, s32 arg2);
+extern "C" void Window_AddPicture(void *, void *, u32, void *, u32);
 extern "C" void NumberText_SetFloat(void *, s32, f32, s32, s32);
-extern "C" void RecordPlayerFace_ShowRecordHolder(void *arg0, void *arg1);
 extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_);
-extern "C" int fn_1_61B2EC(void *arg0);
 extern "C" void TeamName_ShowTeam(void *arg0, s32 arg1);
-extern "C" int Record_GetTeam(void *arg0);
 /* Shows the record holders for the selected season batting or pitching statistic. */
 extern "C" void SeasonRecordBookMenu_FillRecordCategory(void *self_) {
     s32 count;
@@ -871,34 +882,29 @@ typedef struct S561 {
     void *x2ee8[10];
 } S561;
 extern "C" {
-void Picture_AddFromFile(void);
-void Picture_AddFromFileAt(void);
+void *Picture_AddFromFile(void *, void *, void *, s16 *);
+void *Picture_AddFromFileAt(void *, void *, void *, f32, f32);
 void NumberText_SetAlign(void);
-void Rect_GetWidth(void);
-void Rect_GetHeight(void);
-void Window_SetImmediateDraw(void);
+s32 Rect_GetWidth(void *);
+s32 Rect_GetHeight(void *);
+void Window_SetImmediateDraw(void *, s32);
 void ScrollList_New(void);
 void ScrollList_Init(void);
-void SeasonLayout_GetPictureSpanByPair(void);
-void SeasonLayout_GetIntegerBounds(void);
-void SeasonLayout_GetGridCellPosition(void);
-void SeasonScreen_RegisterDisplayPicture(void);
-void SeasonRosterNameRow_New(void);
-void PageScrollList_New(void);
+void SeasonScreen_RegisterDisplayPicture(void *, void *, s32);
+void *SeasonRosterNameRow_New(void *, void *);
+void *PageScrollList_New(void *, void *, void *);
 void PageScrollList_Init(void);
 void PageScrollList_SetClipRect(void);
-void ScrollListBase_AddScrollBarByIds(void);
-void ScrollListBase_AddRowNode(void);
-void ScrollListBase_GetRootNode(void);
+void ScrollListBase_AddScrollBarByIds(void *, void *, void *, s32);
+void ScrollListBase_AddRowNode(void *, void *, s32);
+void ScrollListBase_GetRootNode(void *);
 void TeamName_ShowTeam(void *, s32);
-void Season_GetYear(void);
-void Season_GetDayOfMonth(void);
-void Season_GetMonth(void);
-void CursorFrame_SetKind(void);
+s32 Season_GetMonth(void *);
+void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSizeVector(void);
-void Vec_Scale(void);
-void Vec_Add(void);
-void Vec_Subtract(void);
+void Vec_Scale(void *, void *, f32);
+void Vec_Add(void *, void *, void *);
+void Vec_Subtract(void *, void *, void *);
 }
 #pragma explicit_zero_data on
 extern const s32 lbl_1_rodata_37CE0[];
@@ -1056,19 +1062,19 @@ void fn_1_5625C0(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

@@ -67,6 +67,16 @@ void SeasonCharacter_EndBlink(void *);
 u8 *SeasonCharacter_GetFileList(void);
 void *SeasonCharacter_GetFile(s32);
 void SeasonCharacter_SetFace(void *, s32);
+void SeasonPlayerCard_SetFrameStill(void *, s32);
+u8 *fn_1_53BA24(u8 *);
+s32 SeasonGradeIcon_ShowPlayerValue(void *, void *, void *, s32, void *);
+void *SeasonMovingCharacter_New(void *);
+s32 SeasonCharacter_IsEffectPlaying(void *);
+void PageArrows_SetCount(void *, s32);
+void SeasonCharacter_SetKindAndFace(void *, void *, s32);
+void Fader_SetForgetsAtEnd(void *, s32);
+s32 SeasonMovingCharacter_IsMoving(void *);
+s32 SeasonCharacter_PlayEffect(void *, s32);
 
 #ifdef __cplusplus
 }

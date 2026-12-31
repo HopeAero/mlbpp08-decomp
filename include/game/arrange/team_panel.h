@@ -20,6 +20,7 @@ s32 fn_1_26040(s32);
 s32 fn_1_26044(s32);
 s32 fn_1_26080(s32);
 s32 TeamPanel_GetStadiumPicture(s32);
+void TeamPanel_ShowInitial(void *, u16);
 
 #ifdef __cplusplus
 }

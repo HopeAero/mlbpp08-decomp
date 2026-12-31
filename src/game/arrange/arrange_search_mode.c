@@ -504,13 +504,11 @@ s32 ArrangeSearchMode_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-void PackedPlayer_CalcAgeOnDate(s32, s32, s32, void *);
 void Player_CalcAge(s32, s32, s32, void *, void *, void *);
 void ArrangeSearchMode_GetPackedAge(void *arg0, void *arg1) {
     PackedPlayer_CalcAgeOnDate(2008, 7, 4, arg1);
 }
 
-void Player_CalcAgeOnDate(s32, s32, s32, void *);
 void ArrangeSearchMode_GetLooseAge(void *arg0, void *arg1) {
     Player_CalcAgeOnDate(2008, 7, 4, arg1);
 }
@@ -564,7 +562,7 @@ s32 GameMode_GetContractYears(void) { return 0; }
 
 s32 GameMode_GetSalary(void) { return 0; }
 
-void Pane_MeasureOwnBox(s32 *arg0, s32 arg1) {
+void Pane_MeasureOwnBox(s32 *arg0, void *arg1) {
     if (arg1 != 0) {
         arg0[0] = 10000;
         arg0[2] = -10000;
@@ -574,7 +572,7 @@ void Pane_MeasureOwnBox(s32 *arg0, s32 arg1) {
     }
 }
 
-void Pane_MeasureTreeBox(s32 *arg0, s32 arg1) {
+void Pane_MeasureTreeBox(s32 *arg0, void *arg1) {
     if (arg1 != 0) {
         arg0[0] = 10000;
         arg0[2] = -10000;
@@ -765,8 +763,6 @@ extern "C" void Pane_AddToBox(s32 *box, Layout2EEA08 *layout, f32 sx, f32 sy, s3
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void Roster_MovePlayerLevel(void);
-extern void GameMode_GetAgeGroup(void);
 void *lbl_1_data_74238[22] = {
     0, 0, (void *)ArrangeSearchMode_Destroy, (void *)GameMode_GetPlayerAge, (void *)ArrangeSearchMode_GetPackedAge, (void *)ArrangeSearchMode_GetLooseAge, (void *)ArrangeSearchMode_CalcAge,
     (void *)GameMode_GetAgeGroup, (void *)GameMode_GetStars, (void *)ArrangeSearchMode_GetPlayerTeam, (void *)ArrangeSearchMode_GetUserTeam, (void *)ArrangeSearchMode_GetUserClub,

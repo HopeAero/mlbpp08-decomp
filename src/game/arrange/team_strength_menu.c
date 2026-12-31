@@ -158,7 +158,7 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 
 #pragma cplusplus on
 #pragma opt_common_subs off
-extern "C" void Pane_Destroy(void *, s32);
+extern "C" void *Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -381,9 +381,9 @@ extern "C" { void *Screen_GetLayer(void *, s32);  void *TeamGrid_New(void *, voi
 void TeamGrid_SetTeam(void *, void *, s32); void *Scene_LoadCursor(void *, s32, s32); s32 Scene_HasCursor(void *, s32);  }
 extern "C" s32 Pane_SetRoot(void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" s32 fn_1_3EAEC(void *arg0);
+extern "C" s32 fn_1_3EAEC(void *, s32);
 extern "C" void TeamGrid_SetPos(void *arg0, f32 arg1, f32 arg2);
-extern "C" void StrengthTable_Fill(List3CA60 *self);
+extern "C" void StrengthTable_Fill(void *);
 #pragma dont_inline on
 /* Creates the grid of teams and the figure, and works out every strength. */
 extern "C" void TeamStrengthMenu_BuildParts(void *self) {
@@ -412,9 +412,9 @@ extern "C" void TeamStrengthMenu_BuildParts(void *self) {
 s32 Pane_SetRoot(void *);
 void *CityMenu_Create(void *arg0);
 int CityList_Destroy(void *arg0, s32 arg1);
-void Pane_Destroy(void *, s32);
+void *Pane_Destroy(void *, s32);
 extern void *lbl_1_data_3B18[];
-s32 fn_1_3EAEC(void *arg0) {
+s32 fn_1_3EAEC(void *arg0, s32 arg1) {
     return Pane_SetRoot((u8 *)arg0 + 0x140);
 }
 
@@ -562,26 +562,26 @@ extern "C" void CityMenu_Release(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_3B18[56] = {
     0, 0, (void *)CityMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)CityMenu_Release, (void *)CityMenu_Init, (void *)Screen_AreFilesReady, (void *)CityMenu_LoadFiles,

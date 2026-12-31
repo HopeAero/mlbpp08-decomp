@@ -17,6 +17,11 @@ s32 fn_1_46AA08(void *);
 s32 fn_1_46D44C(void *);
 s32 *fn_1_46D79C(void *, u32);
 void LifeTalk_GreetTeammate(u16);
+s32 fn_1_46AA04(void *);
+void LifeContact_SetDaysSinceTalk(void *, s16);
+s32 fn_1_46E358(s32 *);
+void *fn_1_46A9A8(void *, s32);
+void LifeTalk_ReviewSpringDay(void *);
 
 #ifdef __cplusplus
 }

@@ -1,8 +1,19 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
-#include "game/match/match_end_camera.h"
 #include "game/match/recorded_camera.h"
+#include "engine/gfx/camera.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *MatchEndCamera_Create(void *);
+void *MatchEndCamera_Destroy(void *, s32);
+s32 MatchEndCamera_IsPlaying(u8 *);
+s32 MatchEndCamera_StartShot(u8 *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -897,7 +908,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 #pragma pop
 
 extern void Camera_SetFov(void *, f32);
-extern void Camera_SetChanged(void *, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -990,7 +1000,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V31C858;
 #pragma cplusplus reset
 
 
-void RecordedCamera_Create(f32 *p);
+void RecordedCamera_Create(void *);
 
 /* Prepares the camera of the scene of the end of the match. */
 void *MatchEndCamera_Create(void *arg0) {

@@ -16,6 +16,9 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/ballpark.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -824,7 +827,6 @@ void AtBat_PrepareView(void) {
 
 /* Third step of getting the match view ready: marks the screen as about to open. */
 void AtBat_PrepareScreen(void) {
-    extern void Ballpark_SetCrowdMood(void *, int);
     if (Stadium_Get()) {
         Ballpark_SetCrowdMood(Stadium_Get(), 2);
     }
@@ -845,10 +847,7 @@ void fn_1_737F54(void) {
 /* Gets the half inning ready before its first batter: fielders, the pitcher and his warm-up if he is new. */
 void AtBat_StartHalfInning(void) {
     void AtBat_StartWarmUp(void);
-    void AtBat_LeaveForNext(void);
     void Defense_LoadCustomFormations();
-    void CommentaryTask_ClearBigMoment();
-    s32 CommentaryTask_Get();
     s32 f;
     u32 m;
     P[0x75d0] = 0;
@@ -892,9 +891,7 @@ void AtBat_StartHalfInning(void) {
 /* Lets the machine change its pitcher and sets up the first batter of the half inning. */
 void AtBat_StartInningBatter(void) {
     extern s32 Match_HasInnings(void);
-    extern void CpuSub_SetStep(s32);
     extern void AtBat_ResetForBatter(void);
-    extern void AtBat_LeaveForNext(void);
     if (gMatch[0x3D2] == 0 && gMatch[0x3D4] == 0 && gMatch[0x51] == 0 && gMatch[0x6CA] != 0) {
         if (Match_HasInnings() != 0 && gMatch[0x4E] == 0) {
             CpuSub_UpdatePitcher();

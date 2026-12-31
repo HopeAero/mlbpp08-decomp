@@ -1146,8 +1146,8 @@ extern "C" void SuccessBlinkWindow_InitBlinks(L1EFCA8_Obj *arg0) {
     ((u8 *)arg0)[0xE7] = 0;
 }
 
-extern "C" void SuccessBlinkWindow_StopBlink(void);
-extern "C" void fn_1_32EB0(void);
+extern "C" void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
+extern "C" void fn_1_32EB0(void *);
 extern u8 lbl_1_data_506F4[52];
 extern u8 lbl_1_data_50728[64];
 extern u8 lbl_1_data_50768[40];

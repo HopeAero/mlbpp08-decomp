@@ -27,6 +27,7 @@ void *EditSession_Create(void);
 void EditSession_Destroy(void);
 void GameData_Restore(void *);
 void *EditSession_Get(void);
+u8 EditSession_IsEdited(void *);
 
 #ifdef __cplusplus
 }

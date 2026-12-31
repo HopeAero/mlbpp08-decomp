@@ -9,13 +9,20 @@
 #include "game/season/condition_pool.h"
 #include "game/season/day_simulator.h"
 #include "game/season/ui/dream_draft_window.h"
-#include "game/season/ui/finance_graph.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *fn_1_6993A8(void *);
+#ifdef __cplusplus
+}
+#endif
 
 void *fn_1_699740(void *, s32);
-void Math_ClearVec4(void *);
 extern void *lbl_1_data_15F6A8[];
 extern void *lbl_1_data_15F690[];
 typedef struct Vec699740 { s32 x, y, z; } Vec699740;
@@ -186,7 +193,7 @@ struct C699AF8 { virtual void v08(); virtual void v0C(); virtual void v10(int); 
 static inline void c_699AF8(void *o, int a) { ((C699AF8 *)o)->v10(a); }
 #pragma cplusplus reset
 #pragma opt_strength_reduction off
-extern void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+extern void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern void Window_AddText(void *, s32, s32, s32, s32);
@@ -271,8 +278,8 @@ void fn_1_699AF8(void *arg0) {
 #pragma dont_inline reset
 #pragma opt_strength_reduction reset
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15F690[6] = {
     0, (void *)0xffffffff, (void *)fn_1_699AF0, 0, (void *)0xffffffff, (void *)fn_1_699AF4
 };

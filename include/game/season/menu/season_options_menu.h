@@ -54,6 +54,9 @@ void *SeasonSetupCreatedPlayerMenu_New(void *);
 void SeasonPointsScreen_New(void *);
 void ReleaseMenu_New(void *);
 void *SeasonSearchResultsMenu_New(void *);
+void SeasonOptionsTabHolder_Replace(void *, void *);
+void MonthlyResultsMenu_Init(void *);
+void MonthlyResultsMenu_Update(void *);
 
 #ifdef __cplusplus
 }

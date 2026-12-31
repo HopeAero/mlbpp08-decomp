@@ -11,6 +11,7 @@
 #include "engine/math/math.h"
 #include "engine/system/scene.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/gfx/camera.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -536,10 +537,7 @@ struct Screen_A1BA4 {
 };
 extern "C" {
 void Camera_SetFov(void *, f32);
-void Camera_SetChanged(void *, s32);
-void Camera_SetClearsDepth(void *, s32);
 s32 *FileData_GetAddress(s32, s32);
-void Camera_SetLookAt(void *, Point_A1BA4 *, Point_A1BA4 *, Point_A1BA4 *);
 void ModelNode_SetRenderState(void *, void *);
 void CutIn_UnpackCurves(CutIn_A1BA4 *);
 }

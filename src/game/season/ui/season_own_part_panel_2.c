@@ -5,14 +5,15 @@
 #include "unk8003E330.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/roster_panel.h"
+#include "game/season/postseason_and_records.h"
 /* ids of pictures, areas and points of the page */
 /* each button: free and chosen */
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
 static inline void Call6D2448(Tbl6D2448 *t, s32 i) { t->fn[i](); }
 static inline void RunPlayer6D2448(s32 team, int *entry, Tbl6D2448 *t, s32 i) { if (entry[3] == team) Call6D2448(t, i); }
 extern __declspec(section ".rodata") Tbl6D2448 lbl_1_rodata_44B28;
-extern void LeaderBoard_New(void);
-extern void LeaderBoard_Get(void);
+extern void *LeaderBoard_New(void);
+extern void *LeaderBoard_Get(void);
 extern void LeaderBoard_Fill(int, int);
 extern int LeaderBoard_GetCount(void *, int);
 extern int *LeaderBoard_GetEntry(void *, int, int);
@@ -38,10 +39,9 @@ extern void SeasonTrophies_AddMonthlyReliever(void);
 s32 Season_GetUserTeam(void);
 typedef struct Slot6D2104 { u8 b[0x18]; } Slot6D2104;
 extern void StandingsSortEntry_Init(void *);
-extern void Standings_SortAllTeams(void *, u32);
 extern s32 StandingsRow_IsTeam(void *, s32);
 extern u32 Standings_GetRowPlace(void *);
-extern void Finance_AddIncome(s32, u32);
+extern void Finance_AddIncome(s32, s32);
 extern s32 Finance_GetMoney(void *);
 
 extern int memset();

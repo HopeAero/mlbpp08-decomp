@@ -11,6 +11,8 @@ extern "C" {
 void *InitialMenu_New(void *);
 s32 KeyboardScreen_CompareText(u16 *, u16 *, s32);
 void LogoText_FromChars(void *, s32);
+void *TeamInitial_CreateIn(void *, s32);
+void TeamInitial_SetColor(void *, u32);
 
 #ifdef __cplusplus
 }

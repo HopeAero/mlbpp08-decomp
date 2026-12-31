@@ -19,6 +19,8 @@
 #include "game/season/ui/season_practice_board.h"
 #include "game/season/ui/weekly_award_row.h"
 #include "game/ui/page_scroll_list.h"
+#include "engine/model/skin_model.h"
+#include "game/season/expansion_roster_lists.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -75,7 +77,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
-extern void fn_1_6842E4(void *);
 extern void Season_SetupLeague(void *);
 void fn_1_6D2E70(void);
 void SeasonAlternateSystemMenu_ClearEntered(u8 *);
@@ -103,7 +104,7 @@ extern s32 SeasonWork_StepGeneratePlayers(u8 *);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 
 s32 Season_GetUserTeam(void);
-extern s32 Finance_GetMoney(void *);
+extern s32 Finance_GetMoney(void);
 
 extern s32 Roster_CountPlayers(void);
 extern s32 fn_1_107A00(s32, s32, s32);
@@ -475,7 +476,6 @@ void *SeasonWork_Destroy(void *arg0, s32 arg1) {
 }
 
 void SeasonDataBase_Release(void *);
-void SeasonPracticeManager_Close(void *);
 void SeasonWork_End(void *arg0) {
     SeasonPracticeManager_Close(arg0);
     SeasonDataBase_Release(arg0);
@@ -538,7 +538,7 @@ void SeasonWork_DescribeParts(void *arg0) {
     SeasonWork_DescribeSizes(arg0, 1);
 }
 struct W6D2910 { s32 x; };
-extern void fn_1_63B798(struct W6D2910 *, f32);
+extern void fn_1_63B798(void *, f32);
 extern void fn_1_63B7A0(struct W6D2910 *, f32, const char *);
 extern void fn_1_63B7B0(struct W6D2910 *, f32, const char *);
 void SeasonWork_DescribeSizes(void *arg0, s32 arg1) {
@@ -577,7 +577,6 @@ void Season_SetupNewGame(void *arg0) {
     ((void (*)(void))SeasonAlternateSystemMenu_ClearEntered)();
 }
 
-extern void SeasonPracticeManager_Clear(void *);
 void SeasonAlternateSystemMenu_ClearEntered(u8 *arg0) {
     *(u32 *)(arg0 + 0x47EFC) &= ~0x20000000;
 }
@@ -614,18 +613,16 @@ typedef struct SlotSummary6D2B38 {
     u32 unk24_pad : 11;
     u8 unk28[0x38];
 } SlotSummary6D2B38;
-extern s32 Clock_GetDate(void *);
-extern void SeasonSaveSummary_Clear(void *);
 extern void Season_GetUserPlace(s32 *, s32 *);
 extern void Roster_CountByLevel(s32, s32 *, s32 *);
 extern s32 Season_IsArrangePlace(s32);
 extern void *Season_GetArrangeRecord(s32);
 extern s32 Arrange_IsTeamUnedited();
-extern s32 Season_GetClubId(s32);
+extern s32 Season_GetClubId(u32);
 extern void *Season_GetCalendar(void);
 extern u32 Season_GetYear(void *);
-extern u32 Season_GetMonth(void *);
-extern u32 Season_GetDayOfMonth(void *);
+extern s32 Season_GetMonth(void *);
+extern s32 Season_GetDayOfMonth(void *);
 void SeasonWork_FillSave(u8 *arg0, u8 *arg1) {
     SlotDate6D2B38 date;
     SlotSummary6D2B38 sum;
@@ -743,11 +740,11 @@ u8 *SeasonWork_GetContents(u8 *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void SeasonDataBase_StepLoadFiles(void);
-extern "C" void SeasonDataBase_StepWaitFiles(void);
-extern "C" void SeasonDataBase_StepWaitReady(void);
+extern "C" void SeasonDataBase_StepLoadFiles(u8 *);
+extern "C" void SeasonDataBase_StepWaitFiles(u8 *);
+extern "C" void SeasonDataBase_StepWaitReady(void *);
 extern "C" void fn_1_63AF20(void);
-extern "C" void SeasonDataBase_CopyStartingData(void);
+extern "C" void SeasonDataBase_CopyStartingData(void *);
 void * lbl_1_data_1630D4[23] = {
     0, 0, (void *)SeasonWork_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SeasonWork_Update, (void *)SeasonWork_End,
     (void *)fn_1_6D2B04, (void *)SeasonWork_CreateParts, (void *)fn_1_63AF20, (void *)SeasonDataBase_StepWaitReady, (void *)SeasonDataBase_StepLoadFiles,

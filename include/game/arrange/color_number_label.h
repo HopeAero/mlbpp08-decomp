@@ -14,6 +14,7 @@ void ColorNumberLabel_SetNumber(void *, s32);
 void ColorNumberLabel_SetNone(void *);
 void *MarkNameLabel_Create(void *, s32);
 void *MarkNameLabel_Destroy(void *, s32);
+void MarkNameLabel_ShowTeam(void *, void *);
 
 #ifdef __cplusplus
 }

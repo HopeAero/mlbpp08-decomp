@@ -16,6 +16,16 @@ f32 Random_GetFloatAroundZero(f32);
 void *Mtx_SetIdentity(void *);
 void *Mtx_MakeFromDir(void *, f32, f32, f32);
 void Mtx_GetRotation(void *, void *);
+void *Mtx_ConcatSelf2(void *, void *);
+f32 *Mtx_RotateXYZVec(void *, void *);
+void Mtx_SetTranslation(void *, void *);
+void Mtx_SetTranslationXYZ(void *, f32, f32, f32);
+void Mtx_GetTranslation(void *, void *);
+void Mtx_TranslateLocal(void *, void *);
+void Mtx_ScaleRows(void *, void *);
+void *Mtx_MakeRotationX(void *, f32);
+void *Mtx_MakeRotationZ(void *, f32);
+void Mtx_Set(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 #ifdef __cplusplus
 }

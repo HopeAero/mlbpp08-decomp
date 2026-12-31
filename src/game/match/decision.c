@@ -523,8 +523,8 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
+extern s32 Match_IsSuccessMode(void);
+extern s32 Rand_Range(s32);
 
 #pragma dont_inline on
 
@@ -918,7 +918,7 @@ extern u8 lbl_1_data_125A98;
 #pragma opt_propagation off
 /* When a team takes the lead, notes the pitchers who for now would win and lose the match. */
 void Decision_SetLeadChange(void) {
-    s32 Season_IsSpringTraining();
+    s32 Season_IsSpringTraining(void *);
     s32 ff;
     u8 v;
 

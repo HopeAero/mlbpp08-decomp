@@ -43,7 +43,6 @@ typedef struct SprdHeader {
 SprdHeader gFadeScreenSprd;
 extern void *memset(void *, int, unsigned long);
 void *FadeScreen_Init(void *);
-void Sprite_SetImage(void *, void *);
 void Node_SetColor(void *, void *);
 #pragma cplusplus on
 struct Sprite80013418 {
@@ -148,9 +147,8 @@ void FadeScreen_StartUncover(void *arg0) {
 }
 
 extern void *lbl_80146718[];
-void UpdateTask_Create(void *);
-void Sprite_Destroy(void *, s32);
-void UpdateTask_Destroy(void *, s32);
+void *UpdateTask_Create(void *);
+void *UpdateTask_Destroy(void *, s32);
 void UpdateTask_OnMessage(void *);
 
 static inline void Vec4f_Set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
@@ -282,9 +280,8 @@ extern "C" void FadeScreen_Update(u8 *self) {
 #pragma pop
 
 
-extern void Node_Update(void);
-extern void Node_Draw(void);
-extern void UpdateTask_TryCast(void);
+extern void Node_Update(void *);
+extern s32 UpdateTask_TryCast(s32, void *, s32 *);
 void *lbl_801466E0[14] = {
     0, 0, (void *)EffectNode_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,

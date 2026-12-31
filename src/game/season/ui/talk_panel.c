@@ -11,6 +11,7 @@
 #include "game/season/draft_prospects.h"
 #include "game/season/menu/season_team_picker.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/ui/batter_grade_row.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -31,14 +32,6 @@ public:
 };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct Obj5EF520 {
-    u8 pad0[0x170];
-    void (Obj5EF520::*step)();
-    u8 pad17C[0x1C];
-    u8 finished;
-};
-#pragma cplusplus reset
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void *lbl_1_data_1539C0[];
 extern void *EventPanel_Destroy(void *, int);
@@ -54,30 +47,11 @@ public:
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct VObj5EF468 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-};
-#pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
 extern void EventPanel_LoadFiles(void *, void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 struct C5ED744 { void upd(); };
@@ -153,12 +127,11 @@ s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 void *PlayerNameCard_New(void *);
 void *PlayerNameCard_GetWindow(void *);
-void PlayerNameCard_PlaceParts(void *, s32, void *);
+void PlayerNameCard_PlaceParts(void *, s32, s32 *);
 void PlayerRowHolder_Set(void *, void *);
 void *PlayerRowHolder_Get(void *);
 u8 *MessageQueue_GetDetails(void *);
 u32 SeasonMessageExtraList_GetCount(void *);
-void Math_ClearVec4(void *);
 void Window_AddText(void *, u32, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
@@ -225,9 +198,8 @@ void RetiredPlayersPanel_ShowPage(u8 *arg0);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-extern "C" void TalkPanel_StepEnter(Obj5EF520 *arg0);
+extern "C" void TalkPanel_StepEnter(void *);
 #pragma cplusplus reset
 void TalkPanel_UpdateOpen(void *arg0);
 
@@ -241,7 +213,7 @@ extern "C" void TalkPanel_StartEnter(u8 *arg0);
 
 extern "C" void TalkPanel_StartLeave(u8 *arg0);
 
-extern "C" void TalkPanel_TurnPage(VObj5EF468 *arg0);
+extern "C" void TalkPanel_TurnPage(void *);
 
 #pragma cplusplus reset
 
@@ -271,7 +243,6 @@ void EventPanel_LoadFiles(void *arg0, void *arg1);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset

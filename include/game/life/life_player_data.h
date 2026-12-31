@@ -18,6 +18,9 @@ s32 LifePastFile_IsOpen(void);
 void *LifePastFile_Destroy(void *, s32);
 void fn_1_496CA8(void);
 void LifeStats_CopyAwards(s32 *, s32 *);
+void LifePastFile_StartLoad(void *, s32);
+void LifePastFile_Update(void *);
+s32 LifeMode_IsBusy(void *);
 
 #ifdef __cplusplus
 }

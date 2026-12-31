@@ -6,13 +6,14 @@
 #include "engine/file/file_data.h"
 #include "engine/file/flip_sprite.h"
 #include "engine/scene/node3d.h"
+#include "engine/2d/palette_anim.h"
 
 s32 FileData_LoadModel(s32, s32);
 void ModelNode_SetModel(void *, s32);
 
 void *memset(void *, int, u32);
 extern void *lbl_80145F08[];
-extern void ModelNode_Destroy(void*, s32);
+extern void *ModelNode_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -50,7 +51,7 @@ typedef struct Sprite_800083DC {
 #pragma cplusplus reset
 #pragma pop
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 void FlipSprite_Restart(void *arg0) {
     s32 (*p)[2];
@@ -241,7 +242,6 @@ struct FlipSprite_8000B1CC {
     u8 keepWhenDone;
 };
 extern "C" {
-void fn_800224D4(void *, s32);
 }
 /* the animation is over: hide it, or delete the task */
 static inline void Finish_8000B1CC(FlipSprite_8000B1CC *self) {

@@ -9,6 +9,7 @@
 #include "game/save/save_states.h"
 #include "game/save/season_save_layout.h"
 #include "game/system/popup.h"
+#include "engine/gfx/file_loader.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -25,7 +26,7 @@ struct S6BF70 { int pad0; H6BF70 *p4; int i8; int padC; int pad10; void *p14; in
 typedef struct F68C50Mgr { u8 pad[0x10C]; u8 flag; } F68C50Mgr;
 typedef struct F68C50Obj { u8 pad[0xF0C0]; F68C50Mgr *mgr; } F68C50Obj;
 struct P6E940 { char pad[0x59C]; int i59C; };
-extern void UpdateTask_Create(void *);
+extern void *UpdateTask_Create(void *);
 extern void *NandSavePort_Create(void *, void *);
 extern void *SaveFile_Create(void *);
 extern void NandSavePort_OnJobBegun(void);
@@ -83,7 +84,7 @@ extern ScreenCallback lbl_1_data_7870[];
 extern ScreenCallback lbl_1_data_7F08[];
 #pragma cplusplus on
 struct C6BB74;
-extern "C" void SaveStepsJob_OnFinished(C6BB74 *);
+extern "C" void SaveStepsJob_OnFinished(void *);
 #pragma cplusplus reset
 extern ScreenCallback lbl_1_data_7DD8[];
 extern ScreenCallback lbl_1_data_7ED0[];
@@ -95,7 +96,6 @@ extern void *RemoteJob_Create(void *);
 extern void SaveStep_Fail(void *, s32);
 extern s32 RemoteAddress_IsSet(void *);
 extern s32 RemoteAddress_IsSame(void *);
-extern s32 SavePort_StartJob(void *, void *);
 extern void NandJob_GoToNextStep(void *);
 extern void FileCheckJob_OnStepDone(void *);
 extern void FileCheckJob_ClearSteps(void *);
@@ -241,16 +241,13 @@ struct W6DE2C {
     s32 i398;
 };
 class L624E8_Obj;
-extern "C" void SavePort_DropJob(L624E8_Obj *);
 #pragma cplusplus reset
 extern int MainSaveBlock_SetWrite(void *, s32, void *, s32);
 extern int SlotSaveBlock_SetFilesCheck(void *);
 extern int MainSaveBlock_SetReadAll(void *, s32, s32);
 extern int MainSaveBlock_SetPastRead(void *, s32, s32);
 extern void NandSavePort_Close();
-extern void SavePort_Close(void *);
-extern void SavePort_Start(void *);
-extern void SaveFile_Destroy(void *, s32);
+extern void *SaveFile_Destroy(void *, s32);
 extern void FileLoader_ReleaseList(void *, void *);
 extern const s32 lbl_1_rodata_3E00[];
 extern int SaveBlock_GetFile(void *);
@@ -403,7 +400,7 @@ extern void *Task_Start(void *, s32, s32);
 extern void *BannerCheckStep_Create(void *);
 extern void SaveStep_OnDone(void *, s32);
 extern void *FileSaveLayout_GetBannerPath(void *);
-extern void SaveStep_CountTry(void *);
+extern s32 SaveStep_CountTry(void *);
 extern void *SuccessHeaderStep_Create(void *);
 extern void *NandJob_Create(void *);
 extern void SaveStepsJob_FailNoMemory(void *);
@@ -516,7 +513,7 @@ typedef struct L693D0_Obj { u8 pad0[0x38]; L693D0_VT *vt; } L693D0_Obj;
 typedef struct L693D0_Ctx { u8 pad0[4]; void *unk4; u8 pad8[4]; L693D0_Obj *unkC; } L693D0_Ctx;
 typedef struct L693D0_Arg { u8 pad0[8]; L693D0_Ctx *ctx; } L693D0_Arg;
 
-void WriteStep_Create(void *);
+void *WriteStep_Create(void *);
 extern ScreenCallback lbl_1_data_78C0[];
 
 extern void *SectionReadJob_Destroy(void*, int);
@@ -567,10 +564,10 @@ extern s32 RemoteSaveBlock_Get(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void SaveStep_Create(void *);
+extern "C" void *SaveStep_Create(void *);
 
 #pragma cplusplus reset
-extern void SaveStep_Destroy(void*, int);
+extern void *SaveStep_Destroy(void *, s32);
 #pragma push
 #pragma scheduling 750
 
@@ -728,51 +725,46 @@ extern "C" void FileSaveHandler_OnMessageClosed(V662EC *arg0, s32 arg1) {
 #pragma scheduling on
 #pragma dont_inline off
 struct V663A8 { s32 x0; void *x4; u8 pad[8]; virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); };
-extern "C" void SavePort_Update(void);
-extern "C" void SaveHandler_IsOk(void);
-extern "C" void SaveHandler_OnDone(void);
-extern "C" void SaveHandler_OnTimeout(void);
-extern "C" void SaveLayout_GetHeaderOffset(void);
+extern "C" s32 SaveHandler_IsOk(s32, s32);
+extern "C" void SaveHandler_OnDone(void *);
+extern "C" void SaveHandler_OnTimeout(void *);
+extern "C" s32 SaveLayout_GetHeaderOffset(void);
 extern "C" void SaveStep_TakeBlock(void);
-extern "C" void SaveStep_Update(void);
-extern "C" void SaveStep_Begin(void);
+extern "C" void SaveStep_Update(void *);
+extern "C" void SaveStep_Begin(void *);
 extern "C" void SaveStep_OnBegin(void);
-extern "C" void SaveStep_End(void);
+extern "C" void SaveStep_End(void *);
 extern "C" void SaveStep_OnEnd(void);
-extern "C" void SaveStep_Wait(void);
-extern "C" void SaveStep_IsOk(void);
-extern "C" void SaveStep_PassMessage(void);
-extern "C" void SaveStep_OnTimeout(void);
-extern "C" void HeaderStep_Start(void);
-extern "C" void HeaderStep_OnDone(void);
-extern "C" void HeaderStep_OnHeaderGood(void);
-extern "C" void HeaderStep_OnHeaderBad(void);
-extern "C" void fn_1_6124C(void);
-extern "C" void MessageStep_OnMessage(void);
-extern "C" void MessageStep_Start(void);
-extern "C" void ReadStep_Start(void);
-extern "C" void ReadStep_OnDone(void);
+extern "C" void SaveStep_Wait(void *);
+extern "C" void SaveStep_IsOk(void *);
+extern "C" void SaveStep_PassMessage(void *);
+extern "C" void SaveStep_OnTimeout(void *);
+extern "C" void HeaderStep_Start(void *);
+extern "C" void HeaderStep_OnDone(void *);
+extern "C" void HeaderStep_OnHeaderGood(void *);
+extern "C" void HeaderStep_OnHeaderBad(void *);
+extern "C" s32 fn_1_6124C(void);
+extern "C" void MessageStep_OnMessage(void *);
+extern "C" void MessageStep_Start(void *);
+extern "C" void ReadStep_Start(void *);
+extern "C" void ReadStep_OnDone(void *);
 extern "C" void ReadStep_OnGood(void *);
-extern "C" void ReadStep_OnBad(void);
+extern "C" void ReadStep_OnBad(void *);
 extern "C" void SaveStepsJob_TakeBlock(void);
 extern "C" void SaveStepsJob_OnDrop(void);
-extern "C" void SaveStepsJob_Update(void);
+extern "C" void SaveStepsJob_Update(void *);
 extern "C" void SaveStepsJob_SetFirstStep(int *, int);
 extern "C" void SaveStepsJob_OnStepDone(void *);
-extern "C" void NandJob_CreateHandler(void);
-extern "C" void NandJob_TakeBlock(void);
-extern "C" void NandJob_ClearSteps(void);
-extern "C" void NandJob_OnStepDone(void);
-extern "C" void RemoteJob_CreateHandler(void);
-extern "C" void RemoteJob_TakeBlock(void);
+extern "C" s32 NandJob_CreateHandler(void *);
+extern "C" void NandJob_TakeBlock(void *);
+extern "C" void NandJob_ClearSteps(void *);
+extern "C" void NandJob_OnStepDone(void *);
+extern "C" s32 RemoteJob_CreateHandler(void *);
+extern "C" void RemoteJob_TakeBlock(void *);
 extern "C" void WriteStep_OnDone(void *, int);
 extern "C" void WriteStep_OnBegin(void *, void *);
-extern "C" int SavePort_TryFirstJob(void *);
-extern "C" void SavePort_LaunchJob(void);
-extern "C" void SavePort_UpdateHomeMenu(void);
-extern "C" void SavePort_BindWindow(void);
-extern "C" void FileSaveLayout_GetSpaceNeeded(void);
-extern "C" void FileSaveLayout_GetHeaderSize(void);
+extern "C" void *FileSaveLayout_GetSpaceNeeded(void *);
+extern "C" s32 FileSaveLayout_GetHeaderSize(void);
 extern "C" void FileSaveHandler_OnError(void *arg0, s32 arg1);
 extern "C" void FileSaveHandler_ShowNoSpace(void *arg0);
 extern "C" void FileSaveHandler_ShowTooManyFiles(void *arg0);
@@ -1116,7 +1108,7 @@ extern "C" int SlotSaveLayout_GetFileCount(void);
 extern "C" s32 ButtonCodeTask_Destroy(s32 arg0, int arg1);
 extern "C" void ButtonCodeTask_OnMessage(void);
 extern "C" void ButtonCodeTask_Update(void *arg0);
-extern "C" void UpdateTask_TryCast(void);
+extern "C" s32 UpdateTask_TryCast(s32, void *, s32 *);
 extern "C" void UpdateTask_OnMessage(void);
 extern const u8 lbl_1_rodata_3E18[144];
 extern const u8 lbl_1_rodata_3EA8[152];
@@ -1527,7 +1519,7 @@ void RemoteSaveHandler_OnError(void *arg0, s32 arg1) {
 }
 
 extern ScreenCallback lbl_1_data_77E0[];
-void SaveStep_Create(void *);
+void *SaveStep_Create(void *);
 void *SaveAskStep_Create(void *);
 void *MainSaveAskStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_7358[];
@@ -1790,7 +1782,7 @@ extern "C" void SuccessWriteStep_ShowSaving(void *arg0) {
 #pragma scheduling on
 void *BannerCheckStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_74A0[];
-    void SaveStep_Create(void *);
+    void *SaveStep_Create(void *);
     SaveStep_Create(arg0);
     *(void **)((u8 *)arg0 + 0xC) = ((u8 *)lbl_1_data_74A0);
     *(s32 *)((u8 *)arg0 + 0x10) = 0;
@@ -1812,7 +1804,7 @@ void BannerCheckStep_TakeBlock(void *arg0) {
 }
 
 #pragma scheduling on
-extern void SaveStep_CountTry(void *);
+extern s32 SaveStep_CountTry(void *);
 #pragma cplusplus on
 extern "C" void BannerCheckStep_Start(W67708 *arg0) {
     C67708B *t = *arg0->p8;
@@ -1940,7 +1932,6 @@ s32 MissingSpaceStep_Destroy(s32 arg0, int arg1) {
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" s32 SaveStates_IsAnyGood(V65C08 **arg0, s32 arg1);
 extern "C" void MissingSpaceStep_CountNeeded(C67A4C *arg0) {
     void *r = arg0->p10->v4C();
     if (arg0->v48() != 0 && SaveStates_IsAnyGood((V65C08 **)((u8 *)arg0->p10 + 0x10), 0) == 0) {
@@ -1973,7 +1964,7 @@ s32 MissingSpaceStep_CountsLife(void *__restrict arg0) {
 #pragma scheduling on
 void *SaveResetStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_7588[];
-    void SaveStep_Create(void *);
+    void *SaveStep_Create(void *);
     void **p = (void **)arg0;
     SaveStep_Create(arg0);
     p[3] = ((u8 *)lbl_1_data_7588);
@@ -2297,7 +2288,7 @@ void SuccessHeaderStep_OnError(void *arg0, int arg1) {
 
 void *CheckMessageStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_7798[];
-    void MessageStep_Create(void *);
+    void *MessageStep_Create(void *);
     register void *result = arg0;
     MessageStep_Create(result);
     *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_7798);
@@ -2436,13 +2427,13 @@ void BannerWriteStep_TakeBlock(void *arg0) {
 extern "C" s32 TPLGet(...);
 extern "C" s32 TPLBind(...);
 extern "C" void *memcpy(void *, const void *, u32);
-extern "C" s32 FileSaveLayout_GetGameTitle(...);
+extern "C" void *FileSaveLayout_GetGameTitle(void);
 extern "C" s32 NANDInitBanner(...);
-extern "C" s32 FileSaveLayout_GetGameComment(...);
+extern "C" void *FileSaveLayout_GetGameComment(void);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 extern "C" u8 gMem2Heap[32];
-extern "C" void SaveStep_CountTry(void *);
+extern "C" s32 SaveStep_CountTry(void *);
 struct A68A70 { char pad[0x60c0]; char a[8][0x1200]; };
 static inline void *Load68A70(s32 sizeId, s32 dataId) {
     void *buf;
@@ -2549,7 +2540,7 @@ void FileCreateStep_TakeBlock(void *arg0) {
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void *SaveBlock_BuildPath(void *);
-extern "C" void SaveStep_CountTry(void *);
+extern "C" s32 SaveStep_CountTry(void *);
 extern "C" void *memset(void *, int, u32);
 extern "C" void FileCreateStep_Start(void *arg0) {
     struct BRet { char pad[0x104]; };
@@ -2772,7 +2763,7 @@ void FileDeleteStep_OnError(void *arg0, s32 arg1) {
 #pragma scheduling on
 void *SectionReadStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_7908[];
-    void ReadStep_Create(void *);
+    void *ReadStep_Create(void *);
     register void *result = arg0;
     ReadStep_Create(result);
     *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_7908);
@@ -2862,7 +2853,7 @@ void SectionReadStep_OnFailed(void *arg0) {
 #pragma scheduling on
 void *SummaryReadStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_7960[];
-    void ReadStep_Create(void *);
+    void *ReadStep_Create(void *);
     register void *result = arg0;
     ReadStep_Create(result);
     *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_7960);
@@ -3017,7 +3008,7 @@ void SectionWriteStep_OnFailed(void *arg0) {
 }
 
 extern ScreenCallback lbl_1_data_7A60[];
-void SaveStep_Create(void *);
+void *SaveStep_Create(void *);
 void *HeaderWriteStep_Create(void *arg0) {
     register void *result = arg0;
     SaveStep_Create(result);
@@ -3107,7 +3098,7 @@ void *WindowCloseJob_Create(void *arg0) {
     return result;
 }
 
-extern void SaveStepsJob_Destroy(void*, int);
+extern void *SaveStepsJob_Destroy(void *, s32);
 #pragma scheduling off
 #pragma scheduling 750
 s32 WindowCloseJob_Destroy(s32 arg0, int arg1) {
@@ -4337,7 +4328,7 @@ void *RemoteCreateJob_Create(void *arg0) {
     return arg0;
 }
 
-extern void RemoteJob_Destroy(void *, int);
+extern void *RemoteJob_Destroy(void *, s32);
 s32 RemoteCreateJob_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         RemoteJob_Destroy((void *)arg0, 0);
@@ -4884,7 +4875,7 @@ extern "C" void RemoteQuietHeaderStep_EndWith(void *arg0, s32 arg1, int arg2) {
 #pragma cplusplus reset
 
 extern ScreenCallback lbl_1_data_8160[];
-void MessageStep_Create(void *);
+void *MessageStep_Create(void *);
 void *RemoteMessageStep_Create(void *arg0) {
     register void *result = arg0;
     MessageStep_Create(result);
@@ -4911,7 +4902,7 @@ void RemoteMessageStep_ShowMessage(void *arg0, int arg1) {
 
 void *RemoteAddressStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_81A8[];
-    void SaveStep_Create(void *);
+    void *SaveStep_Create(void *);
     register void *result = arg0;
     SaveStep_Create(result);
     *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_81A8);
@@ -4994,7 +4985,7 @@ extern "C" void SameRemoteStep_Wait(void *arg0) {
 
 void *RemoteTitleStep_Create(void *arg0) {
     extern ScreenCallback lbl_1_data_8238[];
-    extern void SaveStep_Create(void *);
+    extern void *SaveStep_Create(void *);
     SaveStep_Create(arg0);
     *(void **)((u8 *)arg0 + 0xC) = ((u8 *)lbl_1_data_8238);
     *(s32 *)((u8 *)arg0 + 0x10) = 0;
@@ -5037,7 +5028,7 @@ extern "C" void RemoteTitleStep_Wait(C6D024 *arg0) {
 #pragma cplusplus reset
 
 extern ScreenCallback lbl_1_data_8280[];
-void ReadStep_Create(void *);
+void *ReadStep_Create(void *);
 void *RemoteReadStep_Create(void *arg0) {
     register void *result = arg0;
     ReadStep_Create(result);
@@ -5319,7 +5310,6 @@ void NandSavePort_RequestFiles(void) {
     FileLoader_RequestList(Engine_GetFiles(), ((u8 *)lbl_1_rodata_3E00));
 }
 
-extern void FileLoader_AreLoaded(void *, void *);
 void NandSavePort_AreFilesLoaded(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), ((u8 *)lbl_1_rodata_3E00));
 }
@@ -5401,8 +5391,8 @@ int NandSavePort_NeedsFiles(void) { return 1; }
 
 void *NandSavePort_GetDevice(u8 *arg0) { return arg0 + 0x94; }
 
-extern void MainSaveBlock_Create(void *);
-extern void MainSaveBlock_Destroy(void *, int);
+extern void *MainSaveBlock_Create(void *);
+extern void *MainSaveBlock_Destroy(void *, s32);
 extern ScreenCallback lbl_1_data_8428[];
 extern void *lbl_1_bss_7380[2];
 void *MainSavePort_Create(void *arg0, void *arg1) {
@@ -5830,7 +5820,7 @@ other:
     MainSavePort_StartCreateJob(arg0);
 }
 
-extern void SlotSaveBlock_Destroy(void *, int);
+extern void *SlotSaveBlock_Destroy(void *, s32);
 extern void *lbl_1_bss_73A8[2];
 extern void *SlotSavePort_Destroy(void*, int);
 void *SlotSavePort_Destroy(void *arg0, int arg1) {
@@ -5916,7 +5906,7 @@ extern "C" int SlotSavePort_StartRead(W6DE2C *arg0, s32 arg1, void *arg2, s32 ar
 
 extern int SlotSaveBlock_SetSummaryRead(void *);
 #pragma cplusplus on
-extern "C" int SlotSavePort_StartSummaryRead(W6DE2C *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+extern "C" int SlotSavePort_StartSummaryRead(W6DE2C *arg0, void *arg1, void *arg2, void *arg3, s32 arg4) {
     int r = 0;
     if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
         r = 1;
@@ -6142,7 +6132,6 @@ extern "C" int RemoteSavePort_StartQuietRead(W6DE2C *arg0, s32 arg1, s32 arg2, s
 #pragma cplusplus reset
 
 extern "C" int RemoteSavePort_TryFirstJob(void *arg0) {
-    extern int SavePort_TryFirstJob(void *);
     if (((V6F464 *)((char *)arg0 + 0x274))->v18(0) != 0) {
         return SavePort_TryFirstJob(arg0);
     }
@@ -6545,7 +6534,7 @@ extern "C" void SaveWindow_UpdateProgress(S6F7C8 *arg0_)
 }
 #pragma cplusplus reset
 
-extern void FileSaveLayout_Create(void *);
+extern void *FileSaveLayout_Create(void *);
 extern ScreenCallback lbl_1_data_87A0[];
 void *SlotSaveLayout_Create(void *arg0) {
     FileSaveLayout_Create(arg0);
@@ -6688,7 +6677,7 @@ extern "C" void *ButtonCodeTask_Create(S70554 *self, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void UpdateTask_Destroy(void *, int);
+extern void *UpdateTask_Destroy(void *, s32);
 s32 ButtonCodeTask_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         UpdateTask_Destroy((void *)arg0, 0);

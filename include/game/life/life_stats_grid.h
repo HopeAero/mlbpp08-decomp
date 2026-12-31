@@ -19,6 +19,8 @@ void NumberTextList_GetAt(void *);
 void *ScrollStepList_FindEntry(void *, void *);
 s32 *ColumnWidthList_FindEntry(void *, u32);
 s32 ColumnWidthList_Clear(void *);
+s32 ColumnWidthList_Append(void *, void *);
+void *LifeStatsGrid_GetLine(void *, s32, u32);
 
 #ifdef __cplusplus
 }

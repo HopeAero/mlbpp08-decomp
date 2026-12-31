@@ -28,6 +28,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
+#include "game/arrange/arrange_team.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -150,7 +151,7 @@ typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]
 extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void SeasonScreen_RequestCommonFiles(void *);
-extern void SeasonModeTask_Get();
+extern void *SeasonModeTask_Get(void);
 extern void SeasonModeTask_CloseArrangeExport();
 extern void *CursorFrameHolder_Access(void *);
 extern void fn_1_244AE8(void *, s32);
@@ -160,7 +161,6 @@ extern void *lbl_1_data_156B34[];
 extern void *SeasonModeTask_GetArrangeExport(void);
 extern int ArrangeExportTask_WasSaved(void *);
 extern void TeamGrid_SetCursorInUse(void *, s32);
-extern void Arrange_SaveTeamAs(s32, void *);
 extern void TeamGrid_RefreshArrangeTeams(void *);
 extern int fn_1_64071C(u8 *arg0);
 struct D8008_Tree;
@@ -216,9 +216,9 @@ static inline void *L612A14_Init(void *p) {
 }
 extern void MenuButtonHolder_Init(void *, int);
 extern void SeasonTeamCellHolder_Init(void *, int);
-extern void YesNoWindowHolder_Destroy(void *);
-extern void MenuButtonHolder_Destroy(void *, int);
-extern void SeasonTeamCellHolder_Destroy(void *, int);
+extern void *YesNoWindowHolder_Destroy(void *, s32);
+extern void *MenuButtonHolder_Destroy(void *, s32);
+extern void *SeasonTeamCellHolder_Destroy(void *, s32);
 extern void *lbl_1_data_156B40[];
 extern void *lbl_1_data_156AF8[];
 void *SeasonArrangeSaveMenu_Create(void *);
@@ -232,8 +232,8 @@ extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
 struct D8008_Tree;
 extern void __destroy_arr(void *, void *, int, int);
-extern void CursorFrameHolder_Destroy(void *, int);
-extern void WindowHolder_Destroy(void *, int);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void WindowHolder_Init(void *, int);
 extern void CursorFrameHolder_Init(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -1893,7 +1893,7 @@ typedef struct { u8 p0[0x2ba4]; s32 x2ba4; void *x2ba8; void *x2bac; u32 x2bb0; 
 
 void SeasonArrangeSaveMenu_ShowUserTeam(u8 *);
 void *SeasonTeamCellHolder_Access(void *);
-s32 TeamGrid_New();
+void *TeamGrid_New(void *, void *, void *, void *, void *, void *, void *, void *, f32);
 static const P63FF90 frameParts63F = { 0x40000040, 0x40000044 };
 static const P63FF90 listParts63F = { 0x40000048, 0x4000004c };
 static const P63FF90 helpParts63F = { 0x40000050, 0x40000054 };
@@ -1959,7 +1959,7 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void SeasonModeTask_GetSceneQueue();
+extern "C" void *SeasonModeTask_GetSceneQueue(void);
 extern "C" void SeasonSceneQueue_QueuePointsThenTarget(void *, s32);
 extern "C" s32 SeasonSceneQueue_PopScene(void *);
 extern "C" void SeasonScreen_GoToScene(void *, s32, s32);
@@ -2006,10 +2006,10 @@ extern "C" s32 Input_IsRightPressed(s32 type);
 extern "C" s32 Input_IsLeftPressed(s32 type);
 extern "C" s32 Input_IsAcceptPressed(s32 type);
 extern "C" s32 TeamGrid_IsAtTop(void *p);
-extern "C" void TeamGrid_MoveUp(void *p);
-extern "C" void TeamGrid_MoveDown(void *p);
-extern "C" void TeamGrid_MoveRight(void *p);
-extern "C" void TeamGrid_MoveLeft(void *p);
+extern "C" void *TeamGrid_MoveUp(void *);
+extern "C" void *TeamGrid_MoveDown(void *);
+extern "C" void *TeamGrid_MoveRight(void *);
+extern "C" void *TeamGrid_MoveLeft(void *);
 extern "C" void TeamGrid_SetCursorInUse(void *p, s32 type);
 extern "C" s32 TeamGrid_GetTeam(void *p, s32 type);
 extern "C" void SeasonArrangeSaveMenu_PrepareTeamExport(u8 *self);
@@ -2066,7 +2066,6 @@ extern "C" void SeasonArrangeSaveMenu_FinishSavePrompt(u8 *arg0) {
 extern "C" void *SeasonModeTask_GetArrangeExport(void);
 extern "C" int ArrangeExportTask_WasSaved(void *);
 extern "C" void TeamGrid_SetCursorInUse(void *, s32);
-extern "C" void Arrange_SaveTeamAs(s32, void *);
 extern "C" void TeamGrid_RefreshArrangeTeams(void *);
 extern "C" void *SeasonTeamCellHolder_Access(void *);
 extern "C" void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
@@ -2117,7 +2116,7 @@ typedef struct {
     B40_6407E0 m;
     u8 n, o;
 } S6407E0;
-void Player_Copy(void *, void *);
+void *Player_Copy(void *, void *);
 
 static inline void cpR6407E0(R6407E0 *p, R6407E0 *q, R6407E0 *e)
 {
@@ -2152,18 +2151,18 @@ void *SeasonArrangeSaveMenu_CopyTeamForExport(void *d_, s32 s_)
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_Init(void);
-extern "C" void SeasonScreen_Refresh(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_Init(void *);
+extern "C" void SeasonScreen_Refresh(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
 void *lbl_1_data_156AF8[3] = { 0, (void *)0xffffffff, (void *)SeasonArrangeSaveMenu_ChooseSaveSlot };
 void *lbl_1_data_156B04[3] = { 0, (void *)0xffffffff, (void *)SeasonArrangeSaveMenu_HandleSaveMenuInput };
 void *lbl_1_data_156B10[3] = { 0, (void *)0xffffffff, (void *)SeasonArrangeSaveMenu_ChooseSaveSlot };

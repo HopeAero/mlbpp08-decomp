@@ -352,7 +352,6 @@ struct Field_8A728 {
     u8 pad0[0x2230];
     Runner_8A728 runners[4];
 };
-extern "C" int Team_HasOwnUniform(void *);
 #define FIELD_8A728 gField
 #define MATCH_8A728 gMatch
 #define TEAMS_8A728 (*(u8 **)(MATCH_8A728 + 0x19EF0))

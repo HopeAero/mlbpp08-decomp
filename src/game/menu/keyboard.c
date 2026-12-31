@@ -25,6 +25,12 @@
 #include "game/ui/stretch_frame.h"
 #include "game/ui/team_logo.h"
 #include "game/ui/team_wordmark.h"
+#include "engine/2d/picture_group.h"
+#include "engine/gfx/file_loader.h"
+#include "game/arrange/arrange_team.h"
+#include "game/match/hud/wind_panel.h"
+#include "game/season/ui/season_echo_effect.h"
+#include "game/ui/text_picture.h"
 
 typedef struct { s32 v[9]; } TblC594;
 extern TblC594 lbl_1_rodata_C594;
@@ -35,7 +41,7 @@ typedef struct { u8 pad[0xF4]; SlotCC4D0 slots[1]; } ObjCC4D0;
 extern void Keyboard_ShowPage(void *, void *);
 extern void *lbl_1_data_14190[];
 
-extern void Task_SendMessage(void *, void *);
+extern u8 Task_SendMessage(void *, void *);
 extern void Keyboard_StepCursor(void *, s32, s32, s32, s32);
 extern void ScrollBar_Show(void *);
 s32 fn_1_CD310(void *arg0);
@@ -48,13 +54,11 @@ extern u8 *gMatch;
 extern void *League_GetFirstTeam(void);
 extern void *League_GetSecondTeam(void);
 extern void League_BuildMatchTeam(void *, void *, s32);
-extern void MatchTeam_LoadInjuries(void *);
 extern u8 *League_GetTeamSlot(void *);
 extern s32 LeagueTeam_GetTeamId(void *);
 extern s32 Team_IsArrange();
 extern s32 fn_1_CCBD8(void *);
 extern s32 League_IsSetupScene(void *);
-extern s32 Arrange_BuildWorkTeam(s32, u8, u8, u8, void *);
 extern void TeamWordmark_ShowArrangeTeam(void *, s32, s32, s32);
 extern void TeamWordmark_SetTeam(void *, s32);
 
@@ -119,7 +123,6 @@ struct DtorC9A9C {
 
 #pragma scheduling reset
 extern void Screen_ForgetChild(void *, void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -552,7 +555,6 @@ typedef struct MsgCB804 { s32 x0, x4, x8, xc; s32 *x10; } MsgCB804;
 typedef struct ArgCB804 { u8 *fmt; s32 id; s32 zero; u16 **str; } ArgCB804;
 typedef struct PairCB804 { u16 a, b; } PairCB804;
 extern MsgCB804 lbl_1_bss_816C;
-extern s32 *Keyboard_GetVariantRows(PairCB804 *);
 static inline void CopyCB804(const u16 *src) {
     u16 *d = lbl_1_data_14140;
     s32 n = 1;
@@ -842,7 +844,7 @@ void Keyboard_SetCursor(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* Shows or hides the letters of the keyboard. */
-extern "C" void Keyboard_ShowLetters(u8 *arg0) {
+extern "C" void Keyboard_ShowLetters(u8 *arg0, s32 arg1) {
     ((UnkC7CB0Cls *)(arg0 + 0x1E0))->vf10();
 }
 #pragma cplusplus reset
@@ -851,7 +853,7 @@ extern "C" void Keyboard_ShowLetters(u8 *arg0) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* Shows or hides the frame on the chosen key. */
-extern "C" void Keyboard_ShowFrame(u8 *arg0) {
+extern "C" void Keyboard_ShowFrame(u8 *arg0, s32 arg1) {
     (*(UnkC7CB0Cls **)(arg0 + 0x1C8))->vf10();
 }
 #pragma cplusplus reset
@@ -925,7 +927,7 @@ void Keyboard_GoToLastColumn(u8 *arg0) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-void fn_1_CC690(u8 *arg0) {
+void fn_1_CC690(u8 *arg0, s32 arg1) {
     ScrollBar_Show(*(void **)(arg0 + 0x1D0));
 }
 #pragma use_lmw_stmw reset
@@ -980,7 +982,7 @@ void fn_1_CC7C0(u8* arg0, u8 arg1) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-void fn_1_CC7C8(u8* arg0, u8 arg1) {
+void fn_1_CC7C8(u8* arg0, s32 arg1) {
     arg0[2] = arg1;
 }
 #pragma use_lmw_stmw reset
@@ -1007,23 +1009,23 @@ u32 Pitch_ClampSpeedKmh(u32 arg0) {
 #pragma use_lmw_stmw on
 extern void *ClubData_Destroy(void *arg0, s32 arg1);
 extern s32 ClubData_Load(void *arg0, void *arg1);
-extern void Screen_EndSheet(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_Update(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_Init(void);
-extern void SeasonScreen_Refresh(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_Update(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_Init(void *);
+extern void SeasonScreen_Refresh(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 extern s32 fn_1_CD87C(s32 arg0, int arg1);
 extern void fn_1_CD8D4(void *arg0);
 extern void fn_1_CD8D8(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 extern const u8 lbl_1_rodata_C000[28];
 extern const u8 lbl_1_rodata_C01C[28];
 extern const u8 lbl_1_rodata_C038[28];
@@ -1486,7 +1488,7 @@ typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u8 pad[4]; } HeadCCEC0;
 SrcCCEC0 *Lineup_GetSavedWithoutDh(s32);
 SrcCCEC0 *Lineup_GetSavedWithDh(s32);
 void *Roster_GetSlot(s32, s32);
-s32 Roster_GetSlotLevel(void *);
+u8 Roster_GetSlotLevel(void *);
 s32 Player_IsConditionLocked(u16);
 s32 PlayerTable_GetById(u16);
 s32 PlayerTable_IsPitcher(u16);
@@ -1607,7 +1609,7 @@ void Lineup_InitRequest(u8 *arg0) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-s32 fn_1_CD270(void) {
+u8 fn_1_CD270(void *arg0) {
     s32 a, b;
     void *p, *q;
     League_GetNextMatch((int)&a, (int)&b);
@@ -1714,9 +1716,8 @@ void League_SetMatchRules(void *arg0) {
     u8 LeagueSettings_GetErrors(u8 *arg0);
     u8 LeagueSettings_GetWind(void *arg0);
     unsigned char *League_GetSettings(void);
-    s32 Team_GetMlbLeague();
-    s32 Team_IsClub();
-    s32 Team_IsAllStar();
+    s32 Team_IsClub(s32);
+    s32 Team_IsAllStar(s32);
     s32 LeagueTeam_GetStadium();
     s32 fn_1_398C6C();
     u8 LeagueSettings_IsConditionShown(void *arg0);
@@ -1825,14 +1826,14 @@ unsigned char *fn_1_CD7B4(void) {
     return gMatch + 0xF74;
 }
 #pragma dont_inline on
-unsigned char fn_1_CD800(void) { return *fn_1_CD7B4(); }
+s32 fn_1_CD800(void) { return *fn_1_CD7B4(); }
 #pragma dont_inline reset
 void* fn_1_CD824(void);
 extern void* lbl_1_bss_1ED10[];
 void* fn_1_CD824(void) { return lbl_1_bss_1ED10[0]; }
 
 extern void *lbl_1_data_14290[];
-void *fn_1_CD830(void *p, unsigned char v) {
+void *fn_1_CD830(void *p, s32 v) {
     SeasonScreen_Create(p);
     ((unsigned char *)p)[0x2B98] = v;
     *(void **)p = ((unsigned char *)lbl_1_data_14290);
@@ -1855,7 +1856,7 @@ void fn_1_CD8D4(void *arg0) {
 extern void Screen_UpdateSheet(void);
 void fn_1_CD8D8(void) { Screen_UpdateSheet(); }
 
-u16 fn_1_CD8DC(u8* arg0, u32 arg1) {
+u32 fn_1_CD8DC(u8* arg0, s32 arg1) {
     u32 idx = arg1 - 1;
     if (idx <= 29) {
         return *(u16*)(((u8**)(arg0 + 0x38))[idx] + 0x10);
@@ -1863,7 +1864,7 @@ u16 fn_1_CD8DC(u8* arg0, u32 arg1) {
     return 0;
 }
 
-u16 fn_1_CD904(u8* arg0, u32 arg1) {
+u32 fn_1_CD904(u8* arg0, s32 arg1) {
     u32 idx = arg1 - 1;
     if (idx <= 29) {
         return *(u16*)(((u8**)(arg0 + 0x38))[idx] + 0x12);
@@ -1871,7 +1872,7 @@ u16 fn_1_CD904(u8* arg0, u32 arg1) {
     return 0;
 }
 
-u16 fn_1_CD92C(u8* arg0, u32 arg1) {
+u32 fn_1_CD92C(u8* arg0, s32 arg1) {
     u32 idx = arg1 - 1;
     if (idx <= 29) {
         return *(u16*)(((u8**)(arg0 + 0x38))[idx] + 0x16);
@@ -1879,7 +1880,7 @@ u16 fn_1_CD92C(u8* arg0, u32 arg1) {
     return 0;
 }
 
-u16 fn_1_CD954(u8* arg0, u32 arg1) {
+u32 fn_1_CD954(u8* arg0, s32 arg1) {
     u32 idx = arg1 - 1;
     if (idx <= 29) {
         return *(u16*)(((u8**)(arg0 + 0x38))[idx] + 0x18);
@@ -1887,7 +1888,7 @@ u16 fn_1_CD954(u8* arg0, u32 arg1) {
     return 0;
 }
 
-u16 fn_1_CD97C(u8* arg0, u32 arg1) {
+u32 fn_1_CD97C(u8* arg0, s32 arg1) {
     u32 idx = arg1 - 1;
     if (idx <= 29) {
         return *(u16*)(((u8**)(arg0 + 0x38))[idx] + 0x1C);
@@ -1895,7 +1896,7 @@ u16 fn_1_CD97C(u8* arg0, u32 arg1) {
     return 0;
 }
 
-u16 fn_1_CD9A4(u8* arg0, u32 arg1) {
+u32 fn_1_CD9A4(u8* arg0, s32 arg1) {
     u32 idx = arg1 - 1;
     if (idx <= 29) {
         return *(u16*)(((u8**)(arg0 + 0x38))[idx] + 0x1E);
@@ -1904,7 +1905,7 @@ u16 fn_1_CD9A4(u8* arg0, u32 arg1) {
 }
 
 u8 League_CountUserTeams(void);
-u16 fn_1_CD9CC(u8* arg0, u32 arg1) {
+u32 fn_1_CD9CC(u8* arg0, s32 arg1) {
     u32 idx = arg1 - 1;
     if (idx <= 29) {
         return *(u16*)(((u8**)(arg0 + 0x38))[idx] + 0x2E);
@@ -1916,7 +1917,7 @@ extern void FileLoader_Release(void *, s32);
 extern void *lbl_1_data_143F8[];
 extern void *lbl_1_bss_8180[];
 
-u16 fn_1_CD9F4(u8* arg0, u32 arg1) {
+u16 fn_1_CD9F4(u8* arg0, s32 arg1) {
     u32 idx = arg1 - 1;
     if (idx <= 29) {
         return *(u16*)(((u8**)(arg0 + 0x38))[idx] + 0x30);
@@ -1971,7 +1972,6 @@ void ClubData_Release(void) {
 }
 
 extern int FileLoader_Request(void *, int);
-extern int FileLoader_IsLoaded(void *, int);
 extern s32 lbl_1_data_14380[];
 #pragma use_lmw_stmw on
 /* Loads the file with data of each club, step by step. */

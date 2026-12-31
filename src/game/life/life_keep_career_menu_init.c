@@ -9,8 +9,8 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_real_player_menu.h"
 extern u8 lbl_1_bss_13708[];
-extern void LifeCareer_Create(void *);
 #pragma cplusplus on
 #pragma pool_data on
 
@@ -37,16 +37,16 @@ extern "C" void LifeKeepCareerMenu_InitStatics(void) {
 }
 #pragma cplusplus reset
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
 s32 lbl_1_data_134944 = 0x400000d8;
 s32 lbl_1_data_134948 = 0x400010c4;
 s32 lbl_1_data_13494C[1] = { 0x40000048 };

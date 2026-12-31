@@ -27,6 +27,10 @@ void SoundBank_ForgetWaveBanks(void);
 void SoundBank_FreeAllSamples(void);
 s32 SoundLoad_RequestSampleBank(s32, s32);
 s32 SoundLoad_RequestWaveBank(s32, s32, s32);
+void SoundFile_MakePath(void *, void *, s32);
+void *SoundFile_GetVoiceName(s32);
+void *SoundFile_GetStreamName(s32);
+void SoundLoad_Update(s32);
 
 #ifdef __cplusplus
 }

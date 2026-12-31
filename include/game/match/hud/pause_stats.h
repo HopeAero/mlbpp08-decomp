@@ -17,6 +17,8 @@ s32 SeasonPitching_GetEarnedRuns(void *);
 s32 SeasonPitching_GetOuts(void *);
 s32 Math_LimitTop(s32, s32);
 s32 PauseStats_IsAllowed(void);
+u32 fn_1_BE5E0(u32 *);
+u32 SeasonStats_GetSacrificeFlies(u32 *);
 
 #ifdef __cplusplus
 }

@@ -39,7 +39,7 @@ void fn_1_1795E8(void) {
 }
 
 /* Prepares a turn without giving it a value. */
-void Quat_Create(void) {
+void Quat_Create(void *arg0) {
 }
 
 /* Puts away a turn. */

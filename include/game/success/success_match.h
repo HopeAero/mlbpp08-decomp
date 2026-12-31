@@ -20,6 +20,8 @@ void *SuccessAbilityList_Open(void *, void *);
 void SuccessAbilityList_MoveCursor(void *, s32);
 void *SuccessStatusPanel_Open(void *);
 void *SuccessStatusPanel_Get(void);
+s32 SuccessAbilityList_IsReady(void *);
+u32 SuccessAbilityList_SetFocus(void *, s32);
 
 #ifdef __cplusplus
 }

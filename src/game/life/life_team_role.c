@@ -22,13 +22,16 @@
 #include "game/season/player_generator.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/team_score_list.h"
-extern s32 Season_IsWinter(void *arg0);
+#include "game/roster/player_pack.h"
+#include "game/season/player_search.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/season_dates.h"
+#include "game/ui/page_scroll_list.h"
 extern u32 Roster_GetSlotPitcherRole(void *p);
-extern s32 StatKind_GetSeasonValue(s32 arg0, void *arg1);
 extern s32 Season_GetMonth(void *arg0);
 extern s32 PlayerRanking_GetPlayer(void *, s32);
 extern void PlayerSearch_FillFromTeam(void *, s32, s32, s32, s32, s32);
-extern void PerformanceScore_Open(void);
+extern void *PerformanceScore_Open(void);
 extern void *PerformanceScore_Get(void);
 extern void PerformanceScore_Close(void);
 extern void PlayerRanking_SetPlayers(void *, void *);
@@ -56,12 +59,11 @@ public:
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 extern void *lbl_1_data_13EB78[];
 void *PlayerScoreList_Init(void *);
@@ -103,7 +105,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 /* split prep (LifeStatsGrid_New): */
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -249,7 +250,6 @@ u8 *LifeDebutScene_Delete(u8 *arg0, s32 arg1) {
 extern s32 Life_IsFielder(void);
 extern void Life_StoreWantedOrder(void *);
 extern void *Life_GetPlayerRecord(void);
-extern void PackedPlayer_SetRoleAptitude(void *, u8, s32);
 extern u8 PackedPlayer_GetRoleAptitude(void *, u8);
 /* Notes where in the order the fielder of MLB Life asked the coach to bat. */
 void Life_SetWantedOrder(void *arg0) {
@@ -405,12 +405,9 @@ s32 Life_CanStartToday(void) {
     return 1;
 }
 #pragma cplusplus on
-extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
-extern "C" s32 PlayerRanking_GetScore(void *, s32);
 extern "C" s32 PerformanceScore_CalcLastSeasonBatterWithSteals(void *, s32);
-extern "C" void PlayerScoreEntry_Init(void *, s32, s32);
 extern "C" void *PlayerScoreList_Create(void *arg0);
-extern "C" void *PlayerScoreList_Destroy(void *arg0, int arg1);
+extern "C" void *PlayerScoreList_Destroy(void *, s32);
 extern "C" int PlayerScoreList_Add(void *arg0, void *arg1);
 #pragma dont_inline off
 static inline s32 listKind4C4B98(u8 mode)
@@ -532,7 +529,7 @@ void *PlayerScoreList_Create(void *arg0) {
 }
 
 void *PlayerScoreList_DestroyBase(void *, int);
-void *PlayerScoreList_Destroy(register void *arg0, register int arg1) {
+void *PlayerScoreList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         PlayerScoreList_DestroyBase(arg0, -1);
         if (arg1 > 0) {
@@ -665,14 +662,13 @@ int Math_LimitBottom(int a, int b) {
 }
 s32 Life_GetWantedOrder(void);
 void PlayerSearch_FillFromTeam(void *, s32, s32, s32, s32, s32);
-void PerformanceScore_Open(void);
+void *PerformanceScore_Open(void);
 s32 PlayerRanking_GetPlayer(void *, s32);
 void *PerformanceScore_Get(void);
 s32 PerformanceScore_CalcRawBatter(void *, u16);
 s32 PerformanceScore_CalcLastSeasonBatter(void *, u16);
 void PerformanceScore_Close(void);
 void PlayerRanking_SetPlayers(void *, void *);
-void PlayerScoreEntry_Init(void *, s32, s32);
 #pragma cplusplus on
 class Big4C52AC { public: virtual s32 vf08(); };
 extern "C" void *PlayerScoreList_DestroyBlock(void *, s32);
@@ -680,7 +676,7 @@ const Tbl4C5184 lbl_1_rodata_2EED8 = { { 50, 50, 55, 60, 65, 70, 75, 80, 50 } };
 const Tbl4C5184 lbl_1_rodata_2EEFC = { { 70, 70, 60, 50, 40, 30, 20, 10, 70 } };
 
 /* Chooses where the MLB Life player bats, by his ability, the manager's trust and what he asked for. */
-extern "C" u32 Life_ChooseBattingOrder(void *self) {
+extern "C" s32 Life_ChooseBattingOrder(void *self) {
     s32 id = ((s32 (*)(void))Life_GetPlayerId)();
     s32 m = ((s32 (*)(void))Life_GetPlayerTeam)();
     u8 big[0x1AD8];
@@ -849,7 +845,6 @@ extern void *lbl_1_data_13EB90[];
 extern void *LifeSaveCard_Create(void *);
 extern void LifeSaveCard_InitValues(void *, void *);
 extern void LifeSaveCard_BuildParts(void *);
-extern void PlayerScoreEntry_Init(void *, s32, s32);
 void *PlayerScoreList_InitBlock(void *arg0) {
     char *end = (char *)arg0 + 0x50c;
     char *p = (char *)arg0 + 0xc;
@@ -1032,8 +1027,7 @@ typedef struct {
     u16 vf4, vf6, vf8, vfa, vfc, vfe, v100, v102, v104, v106, v108, v10a, v10c, v10e;
 } S4C5E44;
 extern u16 Season_CalcWeekday(void *, s32, s32, s32);
-extern char *PackedPlayer_GetSavedName(void *);
-void LifeSaveCard_SetSave(S4C5E44 *self, u16 id, D4C5E44 *d, s32 flag) {
+void LifeSaveCard_SetSave(S4C5E44 *self, s32 id, D4C5E44 *d, s32 flag) {
     self->vde = id;
     if (d == 0) {
         self->vdd = 0;

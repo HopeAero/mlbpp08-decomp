@@ -25,6 +25,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/match/at_bat/broken_bat.h"
 
 #pragma cplusplus on
 struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
@@ -33,12 +35,10 @@ typedef struct VDelObj2C4F78 VDelObj2C4F78;
 extern void *PasswordNameScreen_New(void);
 extern int NameScreen_IsDone(void *);
 extern void NameScreen_GetFirstName(void *, void *);
-extern void *Player_GetLastName(void *);
 extern void NameScreen_GetLastName(void *, void *);
 extern void NameScreen_GetShownName(void *, void *);
-extern void Player_SetFirstName(void *, void *);
 extern u16 NameScreen_GetVoiceId(u8 *);
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 extern void SlideGroup_Update(void *);
 extern void PlayerSheet_SetAllowPageSwitch(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
@@ -111,7 +111,7 @@ extern void MenuScreen_Build(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void MenuScreen_Init(void *);
 
-extern void MenuScreen_Destroy(void *, s32);
+extern void *MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
     if (*pp != 0) {
         if (*pp != 0) {
@@ -350,16 +350,10 @@ extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
-extern s32 Input_IsGroupRightPressed_7A150(s32);
-extern s32 Input_IsGroupLeftPressed_7A1F0(s32);
-extern s32 ListCursor_DidWrap(void *);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
-extern void ListCursor_MoveLeft(void *);
-extern void ListCursor_MoveRight(void *);
-extern s32 Password_Reset(void *);
-extern s32 Password_SetText(void *, void *);
-extern s32 Password_CopyPlayerOut(void *, void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveLeft(void *);
+extern s32 ListCursor_MoveRight(void *);
 extern s32 PasswordInputMenu_MoveCaretRight(u8 *);
 extern s32 PasswordInputMenu_MoveCaretLeft(u8 *);
 extern s32 PasswordInputMenu_MoveCaretUp(u8 *);
@@ -495,27 +489,27 @@ void PasswordInputMenu_StartSave(u8 *);
 void PasswordInputMenu_WaitSave(u8 *);
 void PasswordInputMenu_OpenNameScreen(u8 *);
 void PasswordInputMenu_WaitNameScreen(u8 *);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
 extern void PasswordInputMenu_Update(u8 *arg0);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -621,9 +615,6 @@ typedef struct { u8 p0[0x3fb8]; u16 src[235]; u8 p1[0x4a90 - 0x3fb8 - 470]; u16 
 #pragma function_align 4
 /* Waits for confirmation to decode the entered password and decodes it into a player. */
 void PasswordInputMenu_WaitDecodeYesNo(void * self_) {
-    s32 Password_CopyPlayerOut();
-    s32 Password_SetText();
-    s32 Password_Reset();
     u8 * self = (u8 *)self_;
     S2CA484 *s = (S2CA484 *)self;
     s32 i;

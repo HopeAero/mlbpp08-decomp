@@ -29,6 +29,10 @@ void LineupPick_Clear(void *);
 void LineupPick_Set(void *, s32, s32);
 s32 FielderMenu_CanScrollUp(void *);
 s32 FielderMenu_CanScrollDown(void *);
+s32 LineupPick_GetColumn(void *);
+s32 LineupPick_GetIndex(void *);
+void FielderMenu_RefreshCards(void *);
+s32 LineupPick_IsActive(u8 *);
 
 #ifdef __cplusplus
 }

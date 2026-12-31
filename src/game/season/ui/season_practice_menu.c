@@ -21,6 +21,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/glyph_text.h"
 /* the twelve lists of the page: column, rows, items of each row */
 static const s32 grids6BCF14[12][3] = { { 0, 1, 4 }, { 0, 1, 1 }, { 2, 1, 2 }, { 3, 3, 8 }, { 4, 1, 2 }, { 5, 4, 9 }, { 0, 1, 5 }, { 1, 1, 9 }, { 2, 1, 4 }, { 3, 3, 8 }, { 4, 1, 2 }, { 5, 1, 6 } };
 /* ids of the points where the page puts its boxes */
@@ -35,8 +37,7 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void *SeasonPracticeIconHolder_Access();
 extern void Pane_SetPos(void *, void *);
-extern void Math_CopyVec4_F118(void *, f32 *);
-extern void SeasonPracticeKindGrid_Create(void *);
+extern void *SeasonPracticeKindGrid_Create(void *);
 extern void *lbl_1_data_161C98[];
 void SeasonPracticeIconHolder_Init(int *arg0, int arg1);
 void SeasonPracticeMenu_SetMoved(void *arg0, u8 arg1);
@@ -103,12 +104,11 @@ public:
 static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
-extern void *SeasonPracticePickIter_Get(void *);
 extern s32 SeasonPracticeKindGrid_GetKind(void *);
-extern void SeasonPracticeKindGrid_Cancel(void *);
+extern s32 SeasonPracticeKindGrid_Cancel(void *);
 extern void NodeHolder_Init(void *, int);
 extern void CursorFrameHolder_Init(void *, int);
-extern void CursorFrameHolder_Destroy(void *, int);
+extern void *CursorFrameHolder_Destroy(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 
@@ -289,7 +289,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 #pragma dont_inline reset
 
-void *SeasonPracticePickIter_Get(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -379,7 +378,6 @@ extern u8 PackedPlayer_GetMainPosition(void *);
 
 #pragma dont_inline on
 
-extern void Math_CopyVec4_F118(void *, f32 *);
 typedef struct V6BC874 { f32 v[4]; } __attribute__((aligned(16))) V6BC874;
 
 u8 SeasonPracticeIconSlide_IsMoving(void *arg0);
@@ -476,7 +474,7 @@ void *SeasonPracticeMenu_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void *SeasonPracticeIconCell_Destroy(void *, int);
 extern "C" void __destroy_new_array(void *, void *);
-extern "C" void SeasonPracticeKindGrid_Destroy(void *, s32);
+extern "C" void *SeasonPracticeKindGrid_Destroy(void *, s32);
 extern "C" void *SeasonPracticeMenu_Destroy(void *arg0, s32 arg1) {
     s32 off;
     s32 i;
@@ -531,7 +529,6 @@ public:
 extern "C" void SeasonPracticeKindGrid_Build(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
-extern "C" void Math_CopyVec4_F118(void *, f32 *);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, s32);
 extern "C" void SeasonPracticeMenu_BuildKindIcons(void *, s32);
@@ -696,12 +693,11 @@ void SeasonPracticeMenu_PlaceCursor(void *arg0) {
 }
 #pragma global_optimizer reset
 #pragma fp_contract reset
-extern void SeasonPracticeKindGrid_GetPractice(void *, s32);
+extern s32 SeasonPracticeKindGrid_GetPractice(void *, s32);
 extern void SeasonPracticeMenu_PlaceCursor(void *);
 extern void SeasonPracticeMenu_MoveCursor(void *, s32);
 extern void SeasonPracticeKindGrid_Move(void *, s32);
 void SeasonPracticeIconHolder_Init(int *arg0, int arg1);
-extern void Math_ClearVec4(void *);
 void SeasonPracticeMenu_GetPractice(void *arg0) {
     SeasonPracticeKindGrid_GetPractice(arg0, ListCursor_GetIndex((char *)arg0 + 0x364));
 }
@@ -742,22 +738,22 @@ void SeasonPracticeMenu_SetMoved(void *arg0, u8 arg1) {
 }
 
 void SeasonPracticeMenu_MoveUp(void *arg0) {
-    void ListCursor_MoveUp(void *);
+    s32 ListCursor_MoveUp(void *);
     ListCursor_MoveUp((char *)arg0 + 0x364);
 }
 
 void SeasonPracticeMenu_MoveDown(void *arg0) {
-    void ListCursor_MoveDown(void *);
+    s32 ListCursor_MoveDown(void *);
     ListCursor_MoveDown((char *)arg0 + 0x364);
 }
 
 void SeasonPracticeMenu_MoveRight(void *arg0) {
-    void ListCursor_MoveRight(void *);
+    s32 ListCursor_MoveRight(void *);
     ListCursor_MoveRight((char *)arg0 + 0x364);
 }
 
 void SeasonPracticeMenu_MoveLeft(void *arg0) {
-    void ListCursor_MoveLeft(void *);
+    s32 ListCursor_MoveLeft(void *);
     ListCursor_MoveLeft((char *)arg0 + 0x364);
 }
 
@@ -905,7 +901,6 @@ static inline E6BDD38 *at1_6BDD38(E6BDD38 *b, u8 i) { return &b[i - 1]; }
 void SeasonPracticeMenu_MaskForPlayer(void *self_, s32 arg1, u16 id) {
     s32 SeasonPracticeMenu_GetPitchCell(void *arg0, u32 arg1);
     extern void *PackedPlayer_GetPitchType(void *, u8);
-    extern void *PackedPlayer_GetPitchLevel(void *, u8);
     extern void ByteMap_Create(void *);
     extern void ByteMap_Destroy(void *, s32);
     extern void ByteMap_Insert(void *, void *, u8 *, u8 *);
@@ -1046,8 +1041,8 @@ extern "C" void SeasonPracticeIconHolder_Set(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const R6BDD38 lbl_1_rodata_44498[8] = {
     { 0, 0 },
     { 0, 0 },
