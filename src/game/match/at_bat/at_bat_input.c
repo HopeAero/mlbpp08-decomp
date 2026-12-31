@@ -781,10 +781,8 @@ static inline s32 C744C98(s32 y) {
 #undef G
 
 #pragma use_lmw_stmw on
-#define T (((MatchState *)gMatch)->t)
 
 #pragma use_lmw_stmw reset
-#undef T
 
 #pragma function_align 4
 
