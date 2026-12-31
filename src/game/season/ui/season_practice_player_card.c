@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -38,7 +39,6 @@ static inline void clearFlags6C0F58(void *p) {
 }
 extern void Task_Start(void *, void *, s32);
 extern void *Memory_New(u32);
-extern void Pane_Create(void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -118,7 +118,6 @@ public:
 static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void SeasonPracticePickList_GetLast(void *, void *);
 extern void *SeasonPracticePickIter_Get(void *);
 extern void GrowthIndexIter_Set(void *, s32, s32);
@@ -145,9 +144,7 @@ extern void SeasonPracticeManager_JoinGroup(void *, u8, s32, u32);
 extern void SeasonPracticeEntryList_MoveNext(void *);
 extern void SeasonPracticeEntryList_GetEnd(void *, void *);
 extern s32 SeasonPracticeEntryList_AreDifferent(void *, void *);
-extern void Pane_SetRoot(void *, int);
 
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 
 void *SeasonPracticePage_Create(void *);
@@ -513,14 +510,9 @@ extern void SeasonPracticeSavedLink_GetEntry(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_1619F8[16] = {

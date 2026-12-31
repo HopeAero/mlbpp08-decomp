@@ -1,5 +1,6 @@
 /* Functions from 0x0022CF0C to 0x002316B8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern f32 Node_GetAlpha(void *);
 extern void Node_SetAlphaTree(void *, f32);
 extern void *memset(void *, int, u32);
@@ -45,7 +46,6 @@ void NameKeyboard_BuildNameList(void *);
 void NameKeyboard_BuildSideButtons(void *);
 void *Screen_GetLayer(void *, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 fn_1_22FA40(void *);
 s32 NameKeyboard_GetTextField(void *);
@@ -218,19 +218,15 @@ extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpPicture(void *, s32, s32);
 extern void NameKeyboard_BuildParts(void *);
 extern void NameKeyboard_Start(void *);
-f32 Pane_GetX(void *);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" f32 Pane_GetY(void *);
 extern "C" void *Picture_AddFromImageAt(void *, void *, f32, f32);
 extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Pane_Create(void *);
 extern "C" void Screen_AttachNode(void *, void *);
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 
 #pragma cplusplus reset
@@ -252,7 +248,6 @@ extern void Memory_Delete(void*);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
@@ -1537,11 +1532,9 @@ void NameKeyboard_KeepText(u8 *arg0) {
 class V22FB8C { public: virtual void vf08(int); };
 #pragma cplusplus reset
 extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void NodeGroup_Destroy(void *, s32);
 void fn_1_22FB2C(void *arg0) {
 }
-void Pane_Create(void *);
 void Picture_Create(void *);
 void NodeGroup_Create(void *);
 /* Prepares the list of ready made short names. */

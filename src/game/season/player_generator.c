@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -377,9 +378,7 @@ extern void *ModeMatch_Get(void);
 struct V5F875C { virtual void vf08(int a); };
 struct V5F88A8 { virtual ~V5F88A8(); };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
 extern void *TimedValue_New(void);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern s32 Season_GetUserTeam();
 u8 Postseason_GetGamesToday(void);
@@ -630,7 +629,6 @@ extern s32 Season_GetClubId(void *);
 
 #pragma cplusplus on
 
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma scheduling on
 
@@ -925,7 +923,6 @@ extern "C" s32 Schedule_IsDayGame(struct Unk5FD28C *);
 extern "C" s32 Schedule_IsGameState(struct Unk5FD28C *, s32);
 
 extern "C" ScreenCallback lbl_1_data_153FA8[];
-extern "C" void Pane_Create(void *);
 
 /* Prepares the empty panel that shows two teams and their score. */
 extern "C" void *ScoreLine_Create(void *arg0) {
@@ -4120,14 +4117,9 @@ extern void fn_1_6046C4(void *arg0);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 ScreenCallback lbl_1_data_153FA8[34] = {
     0, 0, (ScreenCallback)ScoreLine_Destroy, (ScreenCallback)Pane_TryCast, (ScreenCallback)Node_SetVisible,
     (ScreenCallback)Pane_Draw, (ScreenCallback)Pane_Update, (ScreenCallback)Node_DrawEntry,

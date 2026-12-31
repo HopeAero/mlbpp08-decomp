@@ -1,12 +1,12 @@
 /* Functions from 0x001BDC48 to 0x001C0FEC of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
 extern u32 SuccessAbilityList_SetFocus(void *, s32);
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void SuccessCharMake_ShowPosition(void *, s32);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 struct VObj1C068C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -35,14 +35,11 @@ struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot();
 extern s32 SuccessCharMake_GetFormGroup(s32, s32);
 extern u16 lbl_1_data_45728[];
 
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
 void* SuccessEndMenu_Get(void);
 extern const s32 lbl_1_rodata_172B0[];
 extern u32 SuccessDataMenu_Slide(void*, int);
@@ -311,9 +308,7 @@ extern "C" void Memory_Delete(void *);
 
 extern s16 *Layout_GetPlace(s32, s32);
 
-f32 Pane_SetX(void *);
 
-f32 Pane_SetY(void *);
 
 #pragma opt_propagation off
 
@@ -1579,7 +1574,6 @@ extern "C" void SuccessCharMake_DrawScrollBar(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetScaleX(void *, f32);
 #pragma opt_propagation off
 /* Cursor sprite per screen kind (.rodata+0x17188). */
 typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;

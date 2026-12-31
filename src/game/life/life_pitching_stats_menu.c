@@ -1,7 +1,7 @@
 /* Functions from 0x0043CF8C to 0x0043D86C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_Create(void *);
 void SeasonScreen_Create(void *);
 void ListCursor_Create(void *);
 
@@ -14,7 +14,6 @@ void Screen_SetState(void *, s32);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
-void Pane_SetPosXY(void *, f32, f32);
 
 extern void SeasonScreen_Destroy(void*, int);
 extern void ListCursor_Destroy(void *, s32);
@@ -78,17 +77,14 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 extern void *CursorFrame_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -130,7 +126,6 @@ extern void Screen_Update(void *);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -155,7 +150,6 @@ extern "C" void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma fp_contract on
 #pragma cplusplus reset
@@ -186,7 +180,6 @@ void *LifePitcherStatsMenu_Create(void *arg0);
 
 extern void Picture_Destroy(void *, int);
 extern void Picture_Create(void *);
-extern void Pane_Create(void *);
 void *LifePitcherStatsMenu_Create(void *arg0);
 extern void *lbl_1_data_136D78[];
 
@@ -205,7 +198,6 @@ void *LifePitcherStatsMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void Pane_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonScreen_Destroy(void *, int);
@@ -509,7 +501,6 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetIndex(void *);
-void Pane_SetPosXY(void *, f32, f32);
 /* Puts the cursor of the second page of a pitcher's statistics on the chosen option. */
 void LifePitcherStatsMenu_PlaceCursor(u8 *arg0) {
     f32 ofs = *(f32 *)(arg0 + 0x30A0) * (f32)ListCursor_GetIndex(arg0 + 0x30B4);

@@ -1,5 +1,6 @@
 /* Functions from 0x004457B0 to 0x0044E74C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 /* 16-bit codes of the money texts, ending in 0xFFFF */
 typedef struct { u16 code[11]; } Digits_446370;
@@ -57,7 +58,6 @@ extern void PackedDate_Clear(void *);
 extern void *SurfBuilder_Create(int);
 extern void *Screen_GetLayer(void *, int);
 extern void *Label_Add(void *, int, int);
-extern void Pane_SetRoot(void *, int);
 void LifeCarEntry_Clear(u8 *arg0);
 void LifeShop_RefreshHouses(u8 *arg0);
 void LifeShopTab_SetSelected(void *arg0, s32 arg1);
@@ -72,7 +72,6 @@ struct VObj4491D0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void ScrollBar_Show(void *, s32);
-extern f32 Pane_GetY(void *);
 extern s32 ListCursor_GetFirstRow(void *);
 extern void *ListCursor_GetLastVisibleRow(void *);
 extern void ScrollBar_SetPosition(void *, void *, s32);
@@ -132,7 +131,6 @@ void Life_GetHouseMonthsLeft(void *);
 void LifeShop_DrawHousePage(void *);
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void *LifeTextFrame_New(void *, s32, s32, s32);
 void LifeTextFrame_SetLineCount(void *, s32);
 
@@ -185,7 +183,6 @@ void * LifeShop_Create(void * self_) {
     void *LifeShopTab_Create(void *arg0);
     s32 __construct_array();
     s32 Slide_Create();
-    s32 Pane_Create();
     s32 ListCursor_Create();
     s32 SeasonScreen_Create();
     u8 * self = (u8 *)self_;
@@ -474,7 +471,6 @@ void LifeShopIconIter_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7C
 #pragma scheduling reset
 /* Deletes the shop of MLB Life. */
 void *LifeShop_Destroy(void *arg0, s32 arg1) {
-    void Pane_Destroy(void *, s32);
     void ListCursor_Destroy(void *, s32);
     void *LifeMoneyBoxHolder_Destroy(struct VObjDel44E4D4 **, int);
     void __destroy_arr(void *, void *, s32, s32);
@@ -796,8 +792,6 @@ static inline void show_4474F4(void *p, s32 on) { ((V4474F4 *)p)->v10(on); }
 typedef f32 Vec4_4474F4[4] __attribute__((aligned(16)));
 extern u8 lbl_1_bss_1D618[16];
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 /* builds everything the menu shows */
 void LifeShop_Build(void *self) {
     void Screen_AddTitle(void *, s32, s32);
@@ -1435,7 +1429,6 @@ extern "C" s32 ScrollBar_SetCount(...);
 extern "C" s32 LifeItem_GetPicture(...);
 extern "C" s32 CursorFrame_FitPictureFromFile(...);
 extern "C" s32 Layout_GetPlace(...);
-extern "C" s32 Pane_SetY(...);
 struct V448B6C { virtual void p0(); virtual void p1(); virtual void v10(s32); };
 struct P448B6C { s16 x; s16 y; };
 struct I448B6C { s32 a; s32 b; };
@@ -2281,7 +2274,6 @@ typedef struct {
 } Menu_44ACD4;
 #define PLACE_44ACD4(n) ((Place_44ACD4 *(*)(s32, s32))Layout_GetPlace)(0xF2B, n)
 extern void SurfBuilder_Clear(void *);
-extern void Pane_AddX(void *, f32);
 extern void ListCursor_SetVerticalMode(void *, s32);
 extern s32 LifeHouse_GetPicture(s32);
 extern s32 LifeHouse_GetPrice(s32);

@@ -1,5 +1,6 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
 class VObj46065C {
@@ -67,7 +68,6 @@ extern void *LifeChoiceList_New(void *, void *, void *);
 extern void LifeChoiceListHolder_Set(void *, void *);
 extern void *LifeChoiceListHolder_Get(void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *LifeChoicePanel_Create(void *, int, int);
 extern void InsertPanel_LoadFiles(void*, void*);
 
@@ -84,8 +84,6 @@ public:
 extern void *lbl_1_data_13A9A8[];
 extern void MessageQueue_Create(void*);
 extern void *lbl_1_data_13A948[];
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 s32 LifeAbilityExp_Create(s32 arg0);
 void LifeAbilityExp_Clear();
@@ -138,7 +136,6 @@ void *LifeGrowthPanel_New(void *arg0, int arg1, int arg2) {
 }
 
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, int);
 extern void *Life_GetAbilityExp(void);
 extern void *LifeGrowthChart_New(void *);
 extern void *Life_GetPlayerRecord(void);

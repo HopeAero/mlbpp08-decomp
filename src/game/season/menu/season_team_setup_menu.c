@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -66,7 +67,6 @@ extern void SeasonScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class Obj66FF00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
@@ -84,10 +84,8 @@ extern s32 ListCursor_DidWrap(void *list);
 extern void Memory_Delete(void *);
 struct T555A84 { s32 a, b, c; };
 extern void *Window_New(void);
-extern void Pane_SetRoot(void *, int);
 extern void Window_AddText(void *, int, u32, int, int);
 extern void Pane_SetPos(void *, void *);
-void *Pane_GetPos(void);
 void *SeasonSetup_Get(void);
 extern void *Text_GetSeasonText(s32, s32);
 extern void *Screen_GetTransitions(void *);
@@ -339,7 +337,6 @@ void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSizeKind(void *, int);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void *HelpBox_New(void *, s32, s32);
@@ -382,7 +379,6 @@ void SeasonScreen_Refresh(void *);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void Screen_AddTitle(void *, s32, u32);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -579,7 +575,6 @@ struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, int, int);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
@@ -1646,7 +1641,6 @@ extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
@@ -1664,7 +1658,6 @@ extern "C" void *SeasonSetup_GetTeam(void *, s32);
 extern "C" void *SeasonTeamDetails_New(void);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Layout_LoadPoint(void *, int, int);
 typedef struct { s32 a[4]; } V66D360 __attribute__((aligned(16)));
 typedef struct { f32 x, y, z, w; } F66D360 __attribute__((aligned(16)));

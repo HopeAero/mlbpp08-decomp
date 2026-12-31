@@ -1,5 +1,6 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct S371C { int pad; int a[3]; int n; } S371C;
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
@@ -34,7 +35,6 @@ void LifeChoiceListHolder_Init(int *, int);
 void LifeMenuSteps_SetOwner(int *, int);
 void LifePlayerBoxHolder_Init(void *, int);
 void LifeBackdropHolder_Init(void *, int);
-void Pane_Create(void *);
 void LifeMenuSteps_Create(s32 *);
 void SlideGroup_Create(void *);
 s32 CharacterViews_WaitFiles(void *);
@@ -157,7 +157,6 @@ void *LifeMenu_Create(void *arg0) {
 void *LifeMenu_Destroy(void *arg0, int arg1) {
     extern void *LifeChoiceListHolder_Destroy(void *, int);
     extern void SlideGroup_Destroy(void *, int);
-    extern void Pane_Destroy(void *, int);
     extern void *LifeNoticeListHolder_Destroy(void *, int);
     extern void *YesNoWindowHolder_Destroy(void *, int);
     extern void *LifeDayPlanHolder_Destroy(void *, int);
@@ -250,7 +249,6 @@ s32 Season_GetDayOfMonth(void *);
 s32 Season_GetWeekday(void *);
 void LifePlayerBox_SetValues(void *, void *);
 s16 *Layout_GetPlace(s32, u32);
-void Pane_SetPosXY(void *, f32, f32);
 u8 PackedPlayer_GetMainPosition(s32);
 void *LifeStatsPanel_New(void *, s32);
 void LifeMenu_SetStatsPanel(void *, void *);
@@ -282,7 +280,6 @@ s32 LifeDayPlan_GetCityPicture(s32);
 void *LifeDayPlanHolder_Get(void *);
 void *LifeCommandBar_New(void *, void *);
 void LifeCommandBarHolder_Set(void *, void *);
-void Pane_SetRoot(void *, s32);
 void LifeCommandBar_FillMain(void *, s32);
 s32 Scene_HasCursor(void *, s32);
 void *Scene_LoadCursor(void *, s32, s32);

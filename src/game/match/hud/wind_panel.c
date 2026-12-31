@@ -1,13 +1,12 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VObjC9C88 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void *Memory_NewInHeap(u32, s32);
 void *WindPanel_Create(u8 *arg0, s32 arg1);
@@ -22,10 +21,8 @@ extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern s16 *Layout_GetPlace(s32, s32);
 
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
@@ -61,11 +58,9 @@ extern "C" void Memory_Delete(void *);
 struct DtorC9A9C {
     virtual void vf08(s32);
 };
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void*, int);
 extern void Memory_Delete(void*);
 #pragma scheduling off
 
@@ -149,7 +144,6 @@ extern void WindPanel_Build(void *);
 
 void *WindPanel_Create(u8 *arg0, s32 arg1) {
     extern void *lbl_1_data_13F28[];
-    extern void Pane_Create(void *);
     Pane_Create(arg0);
     *(void ***)arg0 = lbl_1_data_13F28;
     *(s32 *)(arg0 + 0xdc) = arg1;
@@ -392,14 +386,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const u16 lbl_1_rodata_9EB8[88] = {
     283, 282, 377, 376, 706, 707, 708, 709, 710, 711, 2377, 1135, 712, 713, 714, 2245, 2386, 3192, 715, 1908, 2263,
     1555, 1591, 2079, 1308, 716, 717, 1936, 1575, 2050, 718, 719, 2003, 1047, 720, 2294, 2596, 3310, 721, 722, 2410,

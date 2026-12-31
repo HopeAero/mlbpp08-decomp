@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -52,7 +53,6 @@ extern u8 *gMatch;
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_1440B0[];
 extern int Match_IsSuccessMode(void);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void *Memory_NewInHeap(s32, s32);
 extern int Team_IsClub(int);
@@ -71,7 +71,6 @@ public:
 #pragma cplusplus on
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
@@ -169,8 +168,6 @@ extern void Season_GetCalendar(void);
 
 #pragma dont_inline reset
 
-extern void Pane_Destroy(void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -245,11 +242,6 @@ extern s32 PlayerPlate_ChooseBack(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -365,7 +357,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -374,8 +365,6 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot();
 
 #pragma dont_inline on
 
@@ -544,8 +533,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot(void *, s32);
 
 #define C780(a, b) ((void (*)(void *, s32, s32, s32))TeamPicker_AddTeam)(*(void **)(o + 0x2C00), a, b, ((s32 (*)(s32))Team_GetByListPlace)(i))
 
@@ -829,7 +816,6 @@ struct S512720 {
     D512720 *m11C;
 };
 extern "C" void *lbl_1_data_1440B0[];
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void Memory_Delete(void *);
 #define DEL512720(x) if (x) { delete x; x = 0; }
 extern "C" void *QuickLifeTurn_Destroy(S512720 *self, s32 flag) {
@@ -1298,14 +1284,9 @@ typedef struct { u8 pad[0x894]; u8 *p894; } O513904;
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_1440B0[16] = {
     0, 0, (void *)QuickLifeTurn_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

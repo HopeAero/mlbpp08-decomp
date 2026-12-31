@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -63,7 +64,6 @@ static inline void ClearWork_29509C(void) {
 #pragma pop
 extern void *Picture_ResolveData(s32, s32);
 extern void MessageWindow_Create(void *);
-extern void Pane_Create(void *);
 extern void *lbl_1_data_6DCE0[];
 #pragma cplusplus on
 class Del28276C {
@@ -80,7 +80,6 @@ public:
     Del28276C *m_55C;
     Del28276C *m_560;
 };
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void MessageWindow_Destroy(void *, s32);
 #pragma cplusplus reset
 extern s32 PlayerTable_GetSubPositionGrade(void *arg0);
@@ -186,7 +185,6 @@ static inline void F30_280318(void *o) { ((V280318 *)o)->f30(); }
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline on
 
@@ -364,7 +362,6 @@ typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 void YesNoWindow_Update(u8 *p) {
     extern void MessageWindow_Update(u8 *);
     extern void ButtonIcon_GetSize(void *, V28295C *);
-    extern f32 *Pane_GetPos(void *);
     extern void Pane_SetPos(void *, void *);
     V28295C o;
     V28295C v;
@@ -606,7 +603,6 @@ struct XB282FD8 { X282FD8 w; XB282FD8(const X282FD8 &o) : w(o) {} } __attribute_
 /* the library's abs */
 static inline s32 abs282FD8(s32 n) { s32 mask = n >> 31; return (mask ^ n) - mask; }
 static inline s32 width282FD8(const R282FD8 *rect) { return abs282FD8(rect->r - rect->l); }
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma legacy_struct_alignment on
 /* Creates yes, no and the pointer, as pictures or as texts. */
 extern "C" void YesNoWindow_BuildAnswers(void *arg0)
@@ -3493,13 +3489,8 @@ extern void fn_1_28BC08(void);
 extern void fn_1_4C058(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const u8 gPlayerGradeLetters[88] = {
     0, 180, 0, 140, 0, 120, 0, 100, 0, 85, 0, 25, 0, 0, 0, 14, 0, 12, 0, 10, 0, 8, 0, 6, 0, 4, 0, 0, 0, 14, 0, 12,
     0, 10, 0, 8, 0, 6, 0, 4, 0, 1, 0, 180, 0, 155, 0, 135, 0, 120, 0, 110, 0, 100, 0, 0, 0, 150, 0, 110, 0, 80, 0,

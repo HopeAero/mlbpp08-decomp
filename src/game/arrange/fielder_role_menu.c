@@ -1,5 +1,6 @@
 /* Functions from 0x0000F7B8 to 0x0001F828 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 struct V1A3AC {
@@ -13,7 +14,6 @@ struct V1A3AC {
 };
 #pragma cplusplus reset
 void Layout_LoadPoint(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 void Scene_SetFiles(void *, void *, s32);
 void RoleMenu_DrawCursor(void *);
 void MenuScreen_Refresh(void *);
@@ -60,7 +60,6 @@ u8 Player_GetMainPosition(void *);
 void Screen_Update(void);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-f32 Pane_GetY(void *);
 void Screen_SetState(void *, s32);
 
 void CursorFrame_SetSize(void *, f32, f32);
@@ -134,7 +133,6 @@ void __construct_array(void *, void *, void *, s32, s32);
 s32 ListCursor_GetIndex(void *);
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
 void RoleMenu_DrawHelp(void *, s32);
 s32 Scene_GetCurrent(void *);
 void Scene_SaveCursor(void *, s32, s32);
@@ -261,7 +259,6 @@ int Memory_Delete(void *);
 
 #pragma pop
 
-extern void Pane_Create(void *);
 
 #pragma dont_inline off
 
@@ -286,7 +283,6 @@ s32 ListCursor_MoveRight(void *);
 
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
 int MenuScreen_Init(void *);
 void fn_1_16070(void *, s32);
@@ -943,8 +939,6 @@ extern "C" s32 FielderRoleMenu_SelectOption(Obj18C80 *arg0) {
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Math_SetRect(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 extern "C" s32 ListCursor_GetVisibleRows(void *arg0);
 extern "C" s32 ListCursor_GetFirstRow(void *arg0);
@@ -964,7 +958,6 @@ extern "C" void *Button_Create(void *, void *);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Pane_SetTreeRect(void *, void *);
 extern "C" void Picture_SetData(void *, void *);
 
 struct Sprite18CB8 {
@@ -1232,7 +1225,6 @@ extern "C" void FielderRoleMenu_DrawMarks(void *arg0) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" f32 Pane_GetY(void *);
 /* Starts to slide the list of names to the row of the cursor. */
 extern "C" void FielderRoleMenu_StartScroll(u8 *arg0) {
     f32 y = Pane_GetY(arg0 + 0x2F50);
@@ -1265,7 +1257,7 @@ class V19B2C { public: virtual void v08(); virtual void v0C(); virtual void v10(
 typedef struct W19B2C { u8 b[0x6c]; } W19B2C;
 typedef struct S19B2C { u8 p0[0x2938]; s32 sel; V19B2C *obj[2]; W19B2C w[2]; u8 p1[0x2a1c - 0x2a1c]; f32 x0[2]; f32 y0[2]; f32 dx[2]; f32 dy[2]; } S19B2C;
 extern "C" {
-int ListCursor_GetVisibleColumn(void *); int ListCursor_GetVisibleRow(void *); void Pane_SetX(void *, f32); void Pane_SetY(void *, f32);
+int ListCursor_GetVisibleColumn(void *); int ListCursor_GetVisibleRow(void *);  
 s32 ListCursor_GetVisibleRows(void *); s32 ListCursor_GetFirstRow(void *); void ScrollBar_SetPosition(s32, s32, s32); 
 void PlayerCard_SetPlayer(void *, void *); void PlayerCard_SetVisible(void *, int); void PlayerCard_SetInputLocked(void *, bool); int Match_IsLeagueMode(void); int Match_IsSeasonMode(void);
 s32 Match_IsLifeMode(void); int Player_GetConditionData(u16); int Contract_GetYearsWithTeam(u16); void SeasonPlayerCard_SetPlayer(void *, void *); void PlayerCard_SetFilled(void *, int);

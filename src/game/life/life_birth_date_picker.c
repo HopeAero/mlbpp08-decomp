@@ -1,5 +1,6 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
 struct D6A40_Del {
@@ -10,10 +11,8 @@ u8 *Life_GetNewPlayer(void);
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
-extern s32 Pane_SetPosXY();
 void *Memory_New(u32);
 void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void SurfBuilder_Clear(void *);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
@@ -100,14 +99,12 @@ struct fn_1_4040EC_obj {
 void LifeInputPanel_Release(void *);
 void Task_Start(void *, void *, s32);
 void ListCursor_Destroy(void *, s32);
-void Pane_Destroy(void *, s32);
 void Picture_Destroy(void *, s32);
 void LifeInputPanel_Destroy(void *, s32);
 int Memory_Delete(void *);
 void *Memory_NewInHeap(u32, s32);
 void *LifeInputPanel_Create(void *);
 void Picture_Create(void *);
-void *Pane_Create(void *);
 void *ListCursor_Create(void *);
 extern void *lbl_1_data_132A28[];
 
@@ -150,7 +147,6 @@ struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
 extern "C" void ListCursor_SetIndex(void *, u8);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma dont_inline reset
 
@@ -187,7 +183,6 @@ extern "C" {
     void *LifeInputPanel_GetGroup(void *);
     V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-    void Pane_SetRoot(void *, s32);
     void Picture_Load(void *, s32, s32);
 }
 
@@ -225,7 +220,6 @@ Pmf403B2C lbl_1_data_132830 = { 0, 0xFFFFFFFF, (u32)ChangeArrow_Wait };
 Pmf403B2C lbl_1_data_13283C = { 0, 0xFFFFFFFF, (u32)ChangeArrow_FadeOut };
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void Picture_SetLinearFilter(void *, s32);
-extern "C" void *Pane_GetPos(void *);
 extern "C" void *Picture_GetData(void *);
 extern "C" s32 SeasonLayout_MeasureFirstPictureHeight(void *);
 class V4039CC {
@@ -295,8 +289,6 @@ extern "C" void ChangeArrow_Update(Ptmf403AEC *arg0) {
 void fn_1_403B28(void) {
 }
 
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetScaleY(void *, f32);
 extern void *lbl_1_data_1328E8[];
 
 /* Starts the movement of the arrow from the beginning. */
@@ -306,8 +298,6 @@ void ChangeArrow_Start(u8 *arg0) {
     *(Pmf403B2C *)(arg0 + 0xDC) = lbl_1_data_132818;
 }
 
-extern void Pane_AddScaleY(void *, f32);
-extern f32 Pane_GetScaleY(void *);
 /* Makes the arrow appear little by little, rising if it is the one that goes up. */
 void ChangeArrow_FadeIn(u8 *arg0) {
     Pane_AddScaleY(*(void **)(arg0 + 0xE8), lbl_1_data_1327DC);
@@ -367,7 +357,6 @@ extern "C" void *LifeBackdrop_New(void *arg0, void *arg1) {
 
 /* Deletes the big picture behind the screens of MLB Life. */
 void *LifeBackdrop_Destroy(void *arg0, s32 arg1) {
-    void Pane_Destroy(void *, s32);
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0xE0, -1);
         Pane_Destroy(arg0, 0);
@@ -816,13 +805,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_132848[16] = {

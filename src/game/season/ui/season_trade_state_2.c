@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 #pragma cplusplus on
@@ -8,8 +9,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
 extern void *Node_AddChild(void *);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_AddPos(void *, void *);
 extern void *WindowHolder_Access(void *);
 extern void NodeHolder_Set(void *, void *);
 extern void *NodeHolder_Access(void *);
@@ -27,8 +26,6 @@ extern void Memory_Delete(void *);
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 
@@ -216,14 +213,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const Entry3B550 gSeasonShopItemPictures[46] = {
     { 0x40003d8c, 0x40004c70 },
     { 0x40003dd4, 0x40004cb8 },

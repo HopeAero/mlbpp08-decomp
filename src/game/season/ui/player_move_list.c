@@ -1,5 +1,6 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 PlayerTable_IsFielder(void);
 extern void PlayerSearch_RemoveCandidate(void *, u32);
 extern u8 *gDreamDraftPool;
@@ -182,7 +183,6 @@ extern "C" void *fn_1_685590(void *s, s32 arg1) {
 #pragma cplusplus on
 extern "C" s32 TeamName_Create(...);
 extern "C" s32 Pane_SetPos(...);
-extern "C" s32 Pane_SetRoot(...);
 extern "C" s32 SeasonTeamCell_New(...);
 extern "C" s32 Math_ClearVec4(...);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) B685738;

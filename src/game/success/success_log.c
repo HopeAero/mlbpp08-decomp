@@ -1,10 +1,9 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern s32 lbl_1_data_48150[3][2];
 extern void Picture_Load(void *, s32, s32);
@@ -34,7 +33,6 @@ extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern s32 Layout_CopyPoint(f32 *, s16 *);
 extern void Pane_SetPos(void *, f32 *);
-extern void Pane_SetRoot();
 
 extern u8 *gMatch;
 extern void *Engine_GetFiles(void);
@@ -377,7 +375,6 @@ extern s16 *Layout_GetPlace(s32, s32);
 
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
 
-f32 Pane_SetY(void *);
 
 #pragma opt_propagation off
 

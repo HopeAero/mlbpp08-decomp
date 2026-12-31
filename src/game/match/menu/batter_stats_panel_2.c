@@ -1,11 +1,10 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Memory_Delete(void *);
 extern void Text_SetLineSpacing(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *Scene_CreateManager(void);
 extern void Scene_RequestChange(void *, s32);
 extern void *Panel_Create(void *, s32);
@@ -16,7 +15,6 @@ extern s32 Pitch_GetSlotStrength(s32);
 extern void Panel_SetOuterWidth(void *, f32);
 extern s32 Panel_Init(void *);
 extern void Panel_Destroy(void *, int);
-extern void Pane_SetY(void *, f32);
 extern u8 *gMatch;
 
 extern void *Memory_New(u32);
@@ -54,8 +52,6 @@ extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 /* Allocates and attaches the root game flow task that creates the scene manager. */
 extern "C" void MainFlowTask_New(void *arg0) {
     void *p = Memory_New(0x50);

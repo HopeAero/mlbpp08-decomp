@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
@@ -73,10 +74,6 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern void Pane_Create(void *);
-#pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
-#pragma cplusplus reset
 extern s32 Picture_Load(void *, s32, s32);
 extern void MenuScreen_Build(void *);
 extern void *Scene_GetManager(void);
@@ -157,9 +154,6 @@ void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 
 #pragma dont_inline on
@@ -703,9 +697,7 @@ extern u8 *Match_GetPracticeSettings(void);
 extern Bits297E7C *Match_GetRules(void);
 extern void *Match_GetPracticeOptions(int);
 extern int Screen_SetState(void *, s32);
-extern void Pane_AddX(void *, f32);
 extern Pos297234 *Layout_GetPlace(s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *PracticeHelp_GetText(s32);
 extern void HelpBox_SetText(void *, void *);
 extern void Picture_SetAutoPos(void *, s32);
@@ -903,10 +895,6 @@ extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddFromFile(void *, s32, u32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetTreeRect(void *, void *);
 extern void Picture_SetData(void *, void *);
 }
 extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {

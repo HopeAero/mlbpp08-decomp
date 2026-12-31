@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
@@ -53,10 +54,7 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
@@ -176,8 +174,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Pos6C4E80;
 
 #pragma pop
 
-extern void Pane_Destroy(void *, s32);
-extern void Pane_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -463,7 +459,6 @@ struct Cards_6D3A14 {
     s16 soundTimer;             /* 0x217A */
 };
 extern "C" {
-void Pane_Create(void *);
 void Picture_Create(void *);
 extern void *lbl_1_data_163288[];
 }
@@ -536,11 +531,7 @@ extern "C" {
 void TexQuad_Show(Quad_6D3A14 *, s32);
 void TexQuad_SetSize(Quad_6D3A14 *, f32, f32);
 void TexQuad_SetTexelRect(Quad_6D3A14 *, s32, s32, s32, s32);
-void Pane_SetRoot(void *, s32);
 void Picture_Load(void *, s32, s32);
-f32 Pane_GetY(void *);
-s32 Layout_GetWidth(void);
-void Pane_AddX(void *, f32);
 }
 s32 cardPicture_6D3C54 = 0x401E4EC0;
 s32 cardPalette_6D3C54 = 0x401F5100;
@@ -587,10 +578,6 @@ f64 cos(f64);
 f64 sin(f64);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void Pane_SetScaleY(void *, f32);
-void Pane_SetY(void *, f32);
-f32 Pane_GetX(void *);
-void Pane_SetX(void *, f32);
 s32 ShopCardThrow_IsCardOnScreen(Cards_6D3A14 *, s32);
 }
 static inline void copyVec_6D3A14(Vec4_6D3A14 *to, const Vec4_6D3A14 &from) {
@@ -876,14 +863,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_163288[18] = {
     0, 0, (void *)ShopCardThrow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

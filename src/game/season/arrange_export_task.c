@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 extern s32 Season_GetUserTeam(void);
@@ -21,7 +22,6 @@ extern void Player_SetSavedName(void *, void *);
 extern const u16 lbl_1_rodata_44A78[];
 typedef struct { u16 v; } Pair16;
 
-extern void Pane_SetRoot(void *, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *ArrangeExportMap_Destroy(void *, int);
@@ -36,8 +36,6 @@ extern void NumberTextHolder_Destroy(void *, s32);
 void NumberTextHolder_InitNull(void);
 void SeasonTeamCellHolder_Init(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 struct VObj6CD290 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -415,7 +413,6 @@ void TeamNameHolder_Set(void *, void *);
 void *TeamNameHolder_Access(void *);
 s32 Rect_GetHeight(void *);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
-extern void Pane_AddY(void *, f32);
 void SeasonTeamDetails_Build(u8 *self) {
     s32 j;
     s32 i;
@@ -1699,14 +1696,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 const u16 lbl_1_rodata_44A78[4] = { 65535, 0, 0, 0 };

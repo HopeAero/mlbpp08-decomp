@@ -1,5 +1,6 @@
 /* Functions from 0x005B979C to 0x005B9C90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VObj5B979C {
@@ -43,7 +44,6 @@ s32 Match_IsLifeMode(void);
 s32 MatchTeam_GetSeasonTeam(s32);
 void SeasonTeamLogo_ShowTeam(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void Pane_SetPos(void *, void *);
 void *TeamLogo_Create(void *, void *, s32);
@@ -190,14 +190,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * lbl_1_data_14F700[16] = {
     0, 0, (void *)SeasonTeamLogo_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

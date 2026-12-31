@@ -1,8 +1,7 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern u8 lbl_1_bss_BA58[];
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -24,13 +23,11 @@ extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern s32 Layout_CopyPoint(f32 *, s16 *);
 extern void Pane_SetPos(void *, f32 *);
-extern void Pane_SetRoot();
 
 extern u8 *gMatch;
 extern void Screen_SetState(void *, int);
 extern void Memory_Delete(void *);
 extern void *Memory_NewInHeap(s32, s32);
-extern void Pane_Create(void *);
 
 extern s32 lbl_1_data_47248[];
 extern void *lbl_1_data_47298[];

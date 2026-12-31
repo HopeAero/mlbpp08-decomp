@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class Fn525AC0Del { public: virtual ~Fn525AC0Del(); };
 struct SeqOwner41D334 { u8 pad0; };
@@ -22,7 +23,6 @@ typedef struct Record52A088 {
 } Record52A088;
 extern void *Memory_NewInHeap(s32, s32);
 extern void *ProfileNameMenu_Create(void *);
-extern void Pane_SetRoot();
 extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus on
@@ -107,7 +107,6 @@ struct Vec4A16 {
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void Picture_Create(void *);
@@ -150,7 +149,6 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 
 #pragma dont_inline on
 s16 *Layout_GetPlace(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 int NumberText_SetAlign();
 int NumberText_Create();
 int NumberText_SetColor();
@@ -329,7 +327,6 @@ extern "C" void SurfBuilder_AddGroup(void *, s32, u32);
 extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, u32, s32, u32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void ProfileWinLossMenu_BuildProfileName(u8 *, s32);

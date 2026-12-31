@@ -1,18 +1,17 @@
 /* Functions from 0x8001C924 to 0x8001CE40, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *lbl_801469D0[];
 extern s32 gMeshPaneCount;
-void Pane_Destroy(void *, s32);
 void Memory_Delete(void *);
 
 extern u8 gMeshPaneTypeId[4];
-int Pane_TryCast(int, void *, int *);
 int MeshPane_TryCast(int arg0, void *arg1, int *arg2) {
     if (arg1 == gMeshPaneTypeId) {
         *arg2 = arg0;
         return 1;
     }
-    return Pane_TryCast(arg0, arg1, arg2);
+    return Pane_TryCast(arg0, arg1, (s32 *)arg2);
 }
 
 #pragma cplusplus on
@@ -73,7 +72,6 @@ extern "C" void MeshPane_SetMaterial(Unk8001CA24Owner *arg0, Unk8001CA24Ref *arg
 struct Sprite8001CA94 { void *vtable; u8 pad[0xD8]; void *texture; void *renderState; void *mesh; void *material; };
 #pragma push
 extern "C" void *MeshPane_Create(void *arg0) {
-    void Pane_Create(void *);
     extern s32 gMeshPaneCount;
     struct Sprite8001CA94 *self = (struct Sprite8001CA94 *)arg0;
     Pane_Create(self);
@@ -157,7 +155,6 @@ struct Renderer8001CBD4 {
 static inline Mtx44_8001CBD4 *Projection_8001CBD4(Renderer8001CBD4 *r) { return &r->projection; }
 extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
     extern s32 gGraphics;
-    extern void Pane_StartClip(void *);
     extern void Gfx_SetVirtualScreenCamera(s32);
     extern void fn_80046030(s32, void *);
     extern void fn_80045DF8(s32, Mtx34_8001CBD4 *);
@@ -214,12 +211,9 @@ extern "C" void Node_Insert(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_801469D0[16] = {
     0, 0, (void *)MeshPane_Destroy, (void *)MeshPane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

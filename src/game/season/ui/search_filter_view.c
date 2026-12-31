@@ -1,5 +1,6 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void Memory_Delete(void *);
@@ -12,7 +13,6 @@ static inline void push59B9D4(int *s, int v) {
     s[3]++;
 }
 
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 class Unk59A094 {
@@ -55,7 +55,6 @@ void *SearchFilterView_Create(void *);
 void *SearchFilterNumberList_Create(void *);
 void *SearchFilterGradeList_Create(void *);
 void *SearchFilterGradeList_Init(void *);
-void *Pane_Create(void *);
 void *Memory_New(int);
 extern void *lbl_1_data_14D498[];
 extern void *lbl_1_data_14D4A4[];
@@ -389,7 +388,6 @@ extern "C" {
     void *SearchFilterGradeListIter_Get(void *);
     void SearchFilterGradeListIter_Next(s32 *);
     void SearchFilterGradeList_End(void *, int *);
-    void *Pane_Destroy(void *, s32);
 }
 #pragma dont_inline on
 extern "C" void *SearchFilterView_Destroy(Obj59BEC4 *arg0, s32 arg1) {
@@ -1318,14 +1316,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_14D458[16] = {
     0, 0, (void *)SearchFilterView_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -1,9 +1,8 @@
 /* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Memory_Delete();
-extern void Pane_Create(void *);
-extern void *Pane_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void MenuScreen_Destroy(void *, s32);
 extern void MenuScreen_Init(void *);
@@ -349,8 +348,6 @@ extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" BOOL LineupMenuFlags_IsPitcherCard(u8 *arg0);
 extern "C" void PlayerCard_SetController(void *arg0, s32 arg1);
 extern "C" void LineupMenu_SetCardVisible(u8 *arg0, s32 arg1, s32 arg2);

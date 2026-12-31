@@ -1,5 +1,6 @@
 /* Functions from 0x005EB2E4 to 0x005EBED8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -57,7 +58,6 @@ public:
 };
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 extern void *lbl_1_data_152DA8[];
 extern s32 SeasonPictureBand_UpdateMove(s32);
 extern void *SeasonPictureBand_New(void *);
@@ -580,14 +580,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 

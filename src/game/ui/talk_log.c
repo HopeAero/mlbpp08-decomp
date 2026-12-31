@@ -1,15 +1,14 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
 extern void Memory_Delete(void *);
-extern s32 Layout_GetWidth(void);
 typedef struct { s32 w[29]; } Blob27E8F4;
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 void *TalkLogList_CreateLink(void *, void *);
 extern u8 *gAtBat;
 void TalkLogList_InitLink(void *);
@@ -18,7 +17,6 @@ extern s32 lbl_1_data_6DC00[];
 extern void *lbl_1_data_6DBDC[];
 void TalkLogLine_Clear(void *);
 void TalkLogList_ClearLinks(void *);
-extern void Pane_SetY(void *, f32);
 extern u8 *gMatch;
 #pragma cplusplus on
 struct DCF0Obj {
@@ -28,7 +26,6 @@ struct DCF0Obj {
 };
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 #pragma cplusplus on
 struct Obj25E1B4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -474,7 +471,6 @@ static inline s32 isForm27903Cb(u16 code, const u16 *forms) {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Pane_Create(void *);
 #pragma opt_unroll_instr_count 16
 #pragma opt_strength_reduction off
 
@@ -499,8 +495,6 @@ void Screen_AttachNode(void *, void *);
 #pragma  cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma opt_common_subs reset
@@ -1119,7 +1113,6 @@ extern "C" void *TalkLogIter_MoveNext(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern s32 Layout_GetHeight(void);
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void TalkLog_ScrollToEnd(void *arg0) {
@@ -1144,7 +1137,6 @@ s32 TalkLog_CanScrollDown(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x294) > 0;
 }
 
-extern f32 Pane_GetWorldY(void *);
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -1208,7 +1200,6 @@ void WindowLineList_Clear(void *arg0) {
 #pragma cplusplus on
 extern "C" int WindowLineList_IsEmpty(void *);
 extern "C" void TalkLogIter_Copy(s32 *, s32 *);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void Node_SetDrawPass(void *, s32);
 extern "C" int TalkLogList_GetPrevLink(int* arg0);
 extern "C" s32 TalkLogList_GetNextLink(void *arg0);

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -38,7 +39,6 @@ struct VObjB8094Cls {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 extern s32 Match_IsHomeRunMode(void);
 extern s32 Match_IsPracticeMode(void);
 extern s32 MatchLoad_IsInQuickPlay(void);
@@ -73,13 +73,10 @@ public:
 extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -118,9 +115,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 extern s32 SuccessMatch_IsSpecialNow(void);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetAutoPos(void *, s32);
@@ -187,8 +181,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -205,7 +197,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 s32 Practice_IsFielding(void);
 
 #pragma cplusplus reset

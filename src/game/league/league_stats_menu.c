@@ -1,7 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
@@ -116,7 +116,6 @@ s32 ListCursor_GetIndex(void *);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 #pragma cplusplus on
 struct Unk3A2AB0 {
@@ -643,7 +642,6 @@ extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void *Screen_GetLayer(s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -1577,7 +1575,6 @@ void LeagueStatsMenu_BuildCursor(void *arg0) {
 
 extern s32 LeagueStatsMenu_IsListItem(s32, u32);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void Pane_GetWorldPos(void *, void *);
 extern s32 lbl_1_data_12B4B0[6];
 void LeagueStatsMenu_PlaceCursor(void *arg0) {
     f32 size[4] __attribute__((aligned(16)));

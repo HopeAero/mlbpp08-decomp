@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -29,7 +30,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
-extern void Pane_Destroy(void *, s32);
 extern u8 *gGameState;
 extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -61,8 +61,6 @@ extern u8 *gMatch;
 extern void *Memory_New(u32);
 extern void *lbl_1_data_EC48[];
 extern void RemoteRunSign_Build(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void UpdateTask_Destroy(void*, int);
 extern void *UpdateTask_Create(void *);
@@ -178,7 +176,6 @@ extern u8 *gField;
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -258,11 +255,6 @@ extern void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -335,8 +327,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset

@@ -1,5 +1,6 @@
 /* Functions from 0x005B8698 to 0x005B9710 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 class Obj5B94A4 {
@@ -49,7 +50,6 @@ int Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -133,7 +133,6 @@ static Size5B9710 lbl_1_bss_20450(50.0f, 46.0f);
 static Size5B9710 lbl_1_bss_20460(40.0f, 40.0f);
 static Size5B9710 lbl_1_bss_20470(26.0f, 26.0f);
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void SeasonTeamCell_SetPanelVisible(void *, s32);
 extern "C" void TeamCell_Build(void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
@@ -277,13 +276,8 @@ extern void fn_1_23C5D8(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_14F698[26] = {
     0, 0, (void *)SeasonTeamCell_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

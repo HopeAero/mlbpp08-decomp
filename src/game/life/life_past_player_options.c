@@ -1,19 +1,17 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *Memory_New(u32);
-extern void *Pane_Create(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void Screen_AttachNode(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Picture_Load(void *, s32, void *);
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Picture_Destroy(void *, int);
 #include "pair.h"
 
-extern void Pane_SetRoot(void *, s32);
 extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_133744[];
 extern void Screen_DetachNode(void *);
@@ -108,13 +106,11 @@ void Math_CopyVec4_F118();
 
 #pragma pop
 
-extern void *Pane_Create(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void *Memory_New(u32);
 extern void Screen_AttachNode(void *, s32);
 
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, int);
 void Memory_Delete(void *);
 void __destroy_arr(void *, void *, int, int);
@@ -286,14 +282,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_133744[15] = {
     0, 0, (void *)LifePastPlayerOptions_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

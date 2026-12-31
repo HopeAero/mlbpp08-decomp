@@ -113,10 +113,6 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct Ptmf444AF4 {
     u8 pad[0x2B98];
     void (Ptmf444AF4::*pmf)();

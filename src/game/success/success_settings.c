@@ -1,14 +1,13 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *SuccessTalk_Get(void);
 extern s16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93EE;
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void UpdateTask_Create(void *);
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern u8 gSuccessTrainingTable[];
 extern s32 SuccessTraining_CalcInjuryRate(s32);
 s32 SuccessTraining_CanGetHurt(void);
@@ -47,11 +46,9 @@ extern u8 lbl_1_bss_E7B0[16];
 void *SuccessSettings_OpenSaveQuestion(void *arg0);
 void* SuccessSettings_GetSaveQuestion(void);
 int SuccessSettings_WasSaveCancelled(void);
-extern void Pane_SetRoot();
 
 extern void Memory_Delete(void *);
 extern void *Memory_NewInHeap(s32, s32);
-extern void Pane_Create(void *);
 
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
@@ -377,7 +374,6 @@ extern "C" void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void *Pane_GetPos(void *);
 void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 
@@ -1141,7 +1137,6 @@ void SuccessSettings_DrawHelp(u8 *);
 #pragma cplusplus on
 extern "C" void *Button_Create(void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void Pane_AddY(void *, f32);
 extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);

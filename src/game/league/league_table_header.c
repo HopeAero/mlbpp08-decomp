@@ -1,10 +1,10 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -109,7 +109,6 @@ extern u32 lbl_1_data_12A150[3];
 }
 #pragma cplusplus reset
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, int);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
@@ -167,7 +166,6 @@ extern void *Picture_AddEmpty(void);
 static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
-extern void Pane_Create(void *);
 extern void *lbl_1_data_12BAB0[];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 StandingsRow_GetTeam(void *);
@@ -198,7 +196,6 @@ extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
 extern void Memory_Delete(void *);
 void *Engine_GetSound(void);
-void Pane_SetRoot(void *, s32);
 
 typedef struct Unk3DD330 {
     s32 unk0;
@@ -734,7 +731,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *SurfBuilder_Create(u32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *Picture_AddEmpty(void);
@@ -790,7 +786,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -940,14 +935,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_12BAB0[16] = {
     0, 0, (void *)LeagueTableHeader_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

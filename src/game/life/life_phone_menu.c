@@ -1,5 +1,6 @@
 /* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class VObj454994 {
 public:
@@ -43,8 +44,6 @@ extern void LifePhoneMenu_Build(void *);
 extern void SeasonScreen_Build(void *);
 Unk8003E330* LifeTeamSelectMenu_Create(Unk8003E330* arg0);
 extern void *lbl_1_data_138A98[];
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, int);
 extern void *LifePhoneMenu_Create(void *);
 /* Creates a screen of MLB Life for the scene manager, the one of the phone calls. */
 void *LifePhoneMenu_New(void *arg0) {
@@ -245,9 +244,7 @@ void LifePhoneMenu_Update(void *p) {
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" VObj454778 *LifeContactPanel_New(void *, void *, s32);
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void LifePhoneMenu_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 a[2] __attribute__((aligned(16)));

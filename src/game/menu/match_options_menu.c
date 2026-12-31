@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void MatchOptions_CopyBlock();
 #pragma cplusplus on
 struct VEAD8C {
@@ -72,9 +73,7 @@ struct E78E4_Obj {
     s32 unk3098;
 };
 #pragma cplusplus reset
-extern void Pane_SetX(void *, f32);
 extern void PictureList_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
@@ -211,7 +210,6 @@ extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 extern "C" void *MenuScreen_Destroy(void *, int);
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void Picture_Destroy(void *, s32);
 extern "C" void Memory_Delete(void *);
 #pragma opt_lifetimes off
@@ -329,7 +327,6 @@ extern "C" void fn_1_16070(void *, s32);
 #pragma cplusplus on
 extern "C" {
 void *Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 }
 #pragma dont_inline on
@@ -1372,7 +1369,6 @@ extern "C" s32 MatchOptionItem_IsWideMode(void *arg0) {
 }
 #pragma cplusplus reset
 extern void *MatchOptionItem_Create(void *, void *, void *, void *);
-extern void Pane_SetRoot(void *, s32);
 /* Gets the currently selected value index of an option item. */
 s32 MatchOptionItem_GetValue(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x208);
@@ -1617,7 +1613,6 @@ extern "C" void MatchOptionsMenu_TestRumble(void *arg0, s32 arg1) {
 
 extern void *Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern void MatchOptionsMenu_BuildSidePanes(void *);
 extern void MatchOptionsMenu_BuildItems(void *);
@@ -1759,7 +1754,6 @@ extern "C" {
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, s32);
 extern void *MatchOptionsMenu_GetHelpPicture(s32);
 extern void Picture_Load(void *, int, void *);
@@ -1776,8 +1770,6 @@ extern s32 ControlTag_GetPicture(s32, s32);
 extern s32 Screen_AddLoadedPictureAt(s32, s32, s32, f32, f32);
 extern void *StretchFrame_New(void *, s32);
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 extern s32 lbl_1_bss_81D8[];
 }
@@ -2228,7 +2220,6 @@ s32 MatchOptionsMenu_IsLeftHalfItem(s32);
 s32 MatchOptionsMenu_IsRightHalfItem(s32);
 void *MatchOptionsMenu_FindItem(void *, void *);
 void MatchOptionsPane_SetHelpPicture(char *, int);
-void Pane_GetWorldPos(void *, void *);
 }
 #pragma dont_inline on
 /* Updates the cursor frame position, size, and help graphic for one side. */
@@ -2790,7 +2781,6 @@ void MatchOptionsMenu_ApplySettings(void *arg0) {
 
 #pragma pop
 extern void Picture_Create(void *);
-extern void Pane_Create(void *);
 extern void PictureList_Create(void *);
 extern void Slide_Create(void *);
 extern void OptionList_Create(void *);
@@ -3025,13 +3015,8 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 void *lbl_1_data_169AC[35] = {
     0, 0, (void *)MatchOptionItem_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

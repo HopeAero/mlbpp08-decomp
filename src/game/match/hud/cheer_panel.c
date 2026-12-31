@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -56,7 +57,6 @@ struct VObjB8094Cls {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 extern s32 CheerPanel_UpdateMotion(float *);
 extern s32 CheerPanel_MoveStill(u8 *);
 extern s32 CheerPanel_MoveHop(void *);
@@ -96,12 +96,8 @@ typedef struct { s32 file, picture1, picture2, picture3; } T96260Entry;
 extern T96260Entry lbl_1_data_9C50[][6];
 extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
 extern void *UpdateTask_Create(void *);
@@ -148,9 +144,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -223,8 +216,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -241,7 +232,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -535,9 +525,6 @@ extern void *Label_Add(void *, s32, u16);
 extern void SlideGroup_AddWithBox(void *, void *, int *);
 extern void Math_SetIntRect(int *p, int a, int b, int c, int d);
 extern void *SurfBuilder_Create(s32);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetTreeRect(void *, void *);
 extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 

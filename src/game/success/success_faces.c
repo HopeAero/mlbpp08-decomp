@@ -1,9 +1,8 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *SuccessTalk_Get(void);
 extern void SuccessFaces_Show(void *, s32, s32, s32, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern void Picture_Load(void *, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern void Picture_SetAlpha(void *, s32);
@@ -30,7 +29,6 @@ extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern s32 Layout_CopyPoint(f32 *, s16 *);
 extern void Pane_SetPos(void *, f32 *);
-extern void Pane_SetRoot();
 
 extern u8 *gMatch;
 extern void *Engine_GetFiles(void);
@@ -769,11 +767,6 @@ namespace q1C7894 { extern "C" struct G1C7894 lbl_1_bss_BA58; }
 
 #pragma cplusplus reset
 #pragma opt_propagation reset
-
-#pragma cplusplus on
-extern "C" void Pane_AddY(void *, f32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -1746,7 +1739,6 @@ extern "C" void SuccessMark_Draw(u8 *arg0, s32 arg1, s32 arg2, f32 alpha, f32 sc
 struct S1D0CD4 { u8 pad[0x4c]; void *x4c; u8 pad1[0x7c - 0x50]; O1D0CD4 *a[2]; u8 pad2[0x1cf - 0x84]; u8 state; s8 kind, sub, t; };
 #define SPRITE(n, id, al, sc) SuccessMark_Draw((u8 *)self, n, id, al, sc)
 extern "C" f64 sin(f64);
-extern "C" void Pane_AddPosXY(void *, f32, f32);
 /* Moves the little sign of feeling next to a character, with its sound. */
 extern "C" void SuccessMark_Update(u8 *self_) {
     s32 snd;

@@ -1,7 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
+#include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -47,7 +46,6 @@ extern s32 Team_IsMii(s32);
 extern void Match_BuildMlbTeam(u8, s32);
 extern void Match_BuildArrangeTeam(s32, s32, s32);
 extern void Match_BuildMiiTeam(s32, s32, s32);
-extern void Pane_SetPosXY();
 #pragma cplusplus on
 class VObjFC9A8 {
 public:
@@ -188,7 +186,6 @@ static inline void S115E10_call(S115E10 *p) {
 #pragma cplusplus reset
 
 extern void Memory_Delete(void*);
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
 class VObj10D868 { public: virtual ~VObj10D868(); };
@@ -251,7 +248,6 @@ extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
 extern void Surf_SetQuadArea(void *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 Pane_SetRoot(void *);
 extern s32 Match_IsDhUsed(void);
 extern s32 Arrange_GetTeam(s32);
 extern u16 Player_GetSavedNameLetter(void *, s32);
@@ -267,7 +263,6 @@ extern void* Lineup_GetPlayer(u8, s16);
 extern s32 Match_GetUniformKind(s32);
 extern void fn_1_77A10(void*, u8);
 extern void Picture_Destroy(void*, int);
-extern void Pane_Destroy(void*, int);
 extern void* Task_Start(void*, void*, s32);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_SetData(void*, s32);
@@ -1030,13 +1025,8 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_ED58[14] = {
     0.0f, -57.0f, 3.0f, 119.0f, 1.0f, -22.0f, 76.0f, -3.0f, -53.0f, 1.0f, 104.0f, 98.0f, -3.0f, 123.0f

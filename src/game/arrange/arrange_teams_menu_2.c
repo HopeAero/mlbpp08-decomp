@@ -1,5 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -102,14 +103,9 @@ extern void *QuickPlayResult_Destroy(void *arg0, s32 arg1);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern s32 Pane_Draw(...);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 
 #pragma use_lmw_stmw reset
 
@@ -138,7 +134,6 @@ extern void Memory_Delete(void *);
 #pragma cplusplus reset
 
 
-extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 extern "C" s32 Pane_Draw(...);

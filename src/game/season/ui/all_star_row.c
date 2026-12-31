@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -24,7 +25,6 @@ struct Unk5C2F8C {
 };
 #pragma cplusplus reset
 extern void Pane_SetPos();
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern void Screen_AttachNode(void *, void *);
 extern void NumberTextHolder_Init(void *, s32);
@@ -73,8 +73,6 @@ inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
-
-extern void Pane_Create(void *);
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -161,10 +159,6 @@ void PlayerRowHolder_Set(int *, void *);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -283,8 +277,6 @@ typedef struct { u8 pad0[0x7D8]; u8 b7D8; u8 pad1[0x89C - 0x7D9]; } Team5BF31C;
 typedef struct { u8 pad0[0x6D8]; Team5BF31C teams[2]; } G5BF31C;
 extern G5BF31C *gMatch;
 static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
-
-extern void Pane_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
@@ -520,7 +512,6 @@ void *NumberText_Create(void *, s32, s32);
 void NumberText_SetColor(void *, s32);
 void NumberText_SetAverage(void *, s32, s32);
 void NumberText_SetEra(void *, s32, s32);
-void Pane_SetY(void *, f32);
 s32 PlaceNumberHolder_Access(s32 *);
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
 void PlaceNumberHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
@@ -729,13 +720,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_150098[34] = {
     0, 0, (void *)AllStarRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -1,11 +1,11 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 void KeyboardScreen_Build(void *);
 typedef struct { s32 a[3]; } Tbl2C94;
 extern const Tbl2C94 lbl_1_rodata_2C94;
 s32 Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
 void *Picture_AddFromFile(s32, s32, s32, s32);
 void ListCursor_InitLine(void *, s32, s32, s32);
@@ -411,8 +411,6 @@ void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
 s32 Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(s32, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Panel_SetPalette(void *, s32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 s32 TeamPanel_CreateIn(...);
@@ -492,8 +490,6 @@ extern "C" void InitialMenu_BuildButtons(u8 *arg0) {
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_GetWorldPos(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 void Keyboard_ShowCursors(void *, s32);
 #pragma cplusplus on
 struct VObj41F54 {
@@ -605,8 +601,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern void Sprite_TryCast(void);
 extern void Sprite_GetLocalRect(void);
 extern void Sprite_Draw(void);

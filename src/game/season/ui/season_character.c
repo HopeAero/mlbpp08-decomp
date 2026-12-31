@@ -1,5 +1,6 @@
 /* Functions from 0x0053B0EC to 0x0053C9DC of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VDel53BF98 { virtual ~VDel53BF98(); };
 struct Obj53BF98 {
@@ -15,10 +16,8 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 
 void Memory_Delete(void *);
 extern void *SeasonPlayerCard_Create();
-extern void *Pane_Create(void *);
 extern void BattedBallTab_SetCount(u8 *, s32);
 extern void *CursorFrame_New();
-extern void Pane_SetRoot();
 extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus on
@@ -93,7 +92,6 @@ extern void *Roster_GetSlot(void *, s32);
 typedef struct MethodWords { s32 delta; s32 index; void *func; } MethodWords;
 extern const MethodWords lbl_1_rodata_36BF0[16];
 extern const struct Row53BA2C __ptmf_null;
-extern void Pane_Destroy(void *, s32);
 extern void *Memory_New(u32);
 extern void Screen_AttachNode(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
@@ -118,7 +116,6 @@ extern void *lbl_1_data_145A5C[];
 extern void *lbl_1_rodata_36DC0[];
 void *memset(void *, int, unsigned long);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_Create(void *);
 #pragma cplusplus on
 struct ObjVtC0 {
@@ -271,7 +268,6 @@ extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 
@@ -287,7 +283,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline reset
 #pragma legacy_struct_alignment reset
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 struct R53AB10 { u8 pad[0xC]; s16 x; s16 y; };
 
 #pragma cplusplus reset
@@ -354,7 +349,6 @@ void BattedBallTab_Build(void *arg0) {
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void NumberText_SetSpacing(void *, s32);
 extern void *BattedBallTab_Create(void *, s32);
@@ -414,13 +408,8 @@ extern void SeasonGradeIcon_Build(void *arg0);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 
@@ -934,7 +923,6 @@ extern "C" void *ScrollListBase_GetRootNode(void *);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void *Window_New(void *);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 extern "C" void *AbilityPlate_New(void *);
 extern "C" void AbilityPlate_Show(void *, s32, s32, s32, s32);

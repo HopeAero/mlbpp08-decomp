@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -18,12 +19,10 @@ typedef struct Record52A088 {
     s32 index[2];    /* +0x20 */
 } Record52A088;
 extern void *lbl_1_data_145344[];
-extern void *Pane_Create(void *);
 extern void ProfileNameMenu_ShowProfile(void *);
 extern s32 ProfileNameMenu_StartNewProfile();
 extern void *ProfileNameMenu_Create(void *);
 extern void *CursorFrame_New();
-extern void Pane_SetRoot();
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void CursorFrame_SetSize();
 
@@ -82,7 +81,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma pack(pop)
 extern void fn_1_17308(void *);
 extern void Math_ClearVec4(void *);
-extern void Pane_Destroy(void *, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void *ProfileTable_GetSelectedRecord(void);
 extern s32 ProfileRecord_IsUsed(void *);
@@ -106,7 +104,6 @@ extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 void ListCursor_Create(void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void Picture_Create(void *);
@@ -622,7 +619,6 @@ extern u32 lbl_1_data_14533C[];
 extern void KeyboardScreen_BuildParts(void *, void *, s32, s32, s32);
 extern void Keyboard_ShowCursors(void *, s32);
 extern void fn_1_CC690(void *, s32);
-extern void Pane_SetY(void *, f32);
 void ProfileNameMenu_BuildKeyboard(void *self) {
     u8 *arg0 = self;
     f32 a[2] __attribute__((aligned(16)));
@@ -666,7 +662,6 @@ void *ProfileNameMenu_ShowCard(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_GetWorldPos(void *, void *);
 extern "C" void *fn_1_CA6F4(void *);
 extern "C" void Keyboard_SetLetterSet(void *, s32);
 extern "C" void Keyboard_ShowCursors(void *, s32);

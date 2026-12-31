@@ -1,8 +1,8 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_Load(void *, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern void Memory_Delete(void *);
@@ -18,7 +18,6 @@ extern s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void Pane_SetRoot();
 
 extern u8 *gMatch;
 extern void Screen_SetState(void *, int);
@@ -948,7 +947,6 @@ extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" void PlayerSheet_GoToOwnPage(void *);
 extern "C" void *PasswordGrid_New(s32);
 extern "C" void PasswordGrid_ShowPlayer(void *, void *);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *YesNoWindow_Add(s32, s32, s32, s32, s32);

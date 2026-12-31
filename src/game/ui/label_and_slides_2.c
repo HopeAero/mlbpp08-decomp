@@ -1,5 +1,6 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
@@ -14,12 +15,10 @@ extern s32 gTextCount;
 extern void Picture_SetLinearFilter(void *, s32);
 extern const u32 lbl_1_rodata_14CC8[8];
 extern u32 FileData_LoadPalette(int, u32);
-extern void Pane_SetRoot();
 
 extern void Memory_Delete(void *);
 extern void *Memory_NewInHeap(s32, s32);
 extern void Picture_Destroy(void *, int);
-extern void Pane_Create(void *);
 
 void Screen_AttachNode(void *, s32);
 extern void Memory_DeleteArray(void *);
@@ -60,8 +59,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 s32 gTextCount;

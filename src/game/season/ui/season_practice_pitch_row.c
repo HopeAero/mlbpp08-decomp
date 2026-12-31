@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 int PitchSlot_Mirror();
 #pragma cplusplus on
@@ -324,13 +325,8 @@ extern "C" void SeasonPracticePitchRow_Build(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 u32 lbl_1_data_1605AC = 0x400ec1d4;
 u32 lbl_1_data_1605B0 = 0x400ec1d0;
 s32 lbl_1_data_1605B4[3] = { 0x400EC1E0, 0x400EC1E4, 0x400EC1E8 };

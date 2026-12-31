@@ -1,5 +1,6 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VObj56B50 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); char pad[0xFC]; };
@@ -12,7 +13,6 @@ extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
@@ -139,7 +139,6 @@ struct VObjD0_50 {
 /* message ids, one per position shown in the list */
 extern s32 s_positionText[32] ;
 extern void* lbl_1_data_50D8[26];
-void* Pane_Create(void*);
 void* WindowHandler_Create(void*);
 void* Picture_Create(void*);
 void* ListCursor_Create(void*);
@@ -148,7 +147,6 @@ void* LineTypeWindow_Init(void*);
 void Screen_AttachNode(void*, void*);
 extern void* lbl_1_data_4FA8[16];
 void Picture_Destroy(void*, s32);
-void Pane_Destroy(void*, s32);
 void Memory_Delete(void*);
 void* UniformRow_Create(void*, s32);
 s32 FileData_LoadPalette(s32, s32);
@@ -174,8 +172,6 @@ s32 fn_1_26080(s32);
 s32 fn_1_26044(s32);
 void Picture_SetAutoPos(void*, s32);
 void Picture_Load(void*, s32, s32);
-void Pane_GetWorldPos(void*, void*);
-void Pane_SetPosXY(void*, f32, f32);
 void UniformEditor_DressFigures(void *, int);
 typedef struct Ids542A4 { s32 v[9]; } Ids542A4;
 extern void* lbl_1_data_4FE8[30];
@@ -201,7 +197,6 @@ void *ModelFiles_Get(void);
 
 #pragma dont_inline reset
 
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, f32 *);
 
@@ -1567,7 +1562,6 @@ void UniformEditor_CloseWindow(u8 *);
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
 void *HelpBox_New(s32, s32, s32);
-void Pane_SetRoot(void *, s32);
 void HelpBox_SetLines(void *, s32);
 void HelpBox_SetLineSpacing(void *, s32);
 void UniformEditor_DrawGreyRows(void *);
@@ -1812,7 +1806,6 @@ extern "C" void UniformEditor_BuildPanels(u8 *arg0) {
 struct O562A8 { u8 x[0x100]; };
 struct V562A8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" void Pane_SetPos(void *, f32 *);
-extern "C" s32 Pane_GetPos(void *);
 typedef struct { s32 v[12]; } Table562A8;
 __declspec(section ".rodata") static Table562A8 lbl_1_rodata_36A8 = { {0x40043764, 0x400437AC, 0x400437F4, 0x4004383C, 0x40043884, 0x400438CC, 0x40043914, 0x4004395C, 0x400439A4, 0x400439EC, 0x40043A34, 0x40043A7C} };
 /* Builds the twelve rows of the Uniform screen. */
@@ -2057,7 +2050,6 @@ extern "C" void UniformEditor_DrawGreyRows(void *arg0) {
 #pragma cplusplus reset
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 s32 UniformEditor_IsRowActive(u8 *arg0, s32 arg1);
 /* Tells whether a row can be used with the line type of the uniform. */
 s32 UniformEditor_IsRowActive(u8 *arg0, s32 arg1) {
@@ -2170,14 +2162,9 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 s32 s_positionText[32] = {
     0x40032ea0, 0x40074600, 0x40074640, 0x40074680, 0x400746c0, 0x40074700, 0x40074740, 0x40074780, 0x400747c0,
@@ -2243,8 +2230,6 @@ typedef struct Screen56EAC {
 extern "C" void *Engine_GetGraphics(void);
 extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" s32 Screen_GetPixelHeight(void *);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void *GameRoot_GetScreenLayer(void);
 extern "C" void *UniformView_Create(void *);
 extern "C" void UniformView_Show(void *, s32);

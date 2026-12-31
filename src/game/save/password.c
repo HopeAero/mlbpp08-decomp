@@ -1,8 +1,7 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *Password_Create(void *);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -189,7 +188,6 @@ static inline void S115E10_call(S115E10 *p) {
 
 extern void Memory_Delete(void*);
 extern void *lbl_1_data_19830[];
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
 class VObj105574 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); };
@@ -227,11 +225,9 @@ struct SeqVecRef {
 #pragma cplusplus reset
 #pragma cplusplus reset
 extern void *Memory_NewInHeap(s32, s32);
-extern s32 Pane_SetRoot(void *);
 extern u16 Player_GetSavedNameLetter(void *, s32);
 extern void *memset(void *, int, u32);
 extern void Picture_Destroy(void*, int);
-extern void Pane_Destroy(void*, int);
 extern void Picture_SetData(void*, s32);
 extern void Picture_Load(void*, s32, s32);
 
@@ -259,7 +255,6 @@ extern void Picture_Load(void*, s32, s32);
 #pragma scheduling on
 
 #pragma scheduling off
-extern void Pane_Destroy(void*, int);
 
 #pragma scheduling on
 
@@ -360,7 +355,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma cplusplus reset
 
 extern void *LayerGroup_Create(void *, s32);
-extern void Pane_Destroy(void *, int);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -1216,7 +1210,6 @@ struct Del104D90 {
 extern void *lbl_1_data_199D4[];
 extern "C" void *Password_Destroy(void *, int);
 extern "C" void Picture_Destroy(void *, int);
-extern "C" void Pane_Destroy(void *, int);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -1459,13 +1452,8 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

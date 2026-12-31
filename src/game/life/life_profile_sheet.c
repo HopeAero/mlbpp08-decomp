@@ -1,12 +1,12 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 Pane_SetRoot();
 extern void Pane_Draw(void *);
 extern void *LifeClubIcons_New(void *);
 extern void *LifeOriginBox_New(void *);
@@ -20,7 +20,6 @@ extern void *LifeTraitRowHolder_Access(void *);
 extern void LifePrizeRowHolder_Set(void *, void *);
 extern void *LifePrizeRowHolder_Access(void *);
 extern void Vec_AddSelf(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
@@ -90,7 +89,6 @@ extern Unk4A2C8C *Life_GetTitleEntry(s32);
 
 #pragma use_lmw_stmw reset
 
-extern void Pane_Create(void *);
 
 #pragma dont_inline reset
 
@@ -812,13 +810,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * lbl_1_data_13CEC8[16] = {
     0, 0, (void *)LifeProfileSheet_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

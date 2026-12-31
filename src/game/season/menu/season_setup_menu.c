@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 s32 sMsg66A9A4_15B7B8[2] = { 0x40000078, 0x4000007C };
@@ -91,9 +92,7 @@ extern void SeasonSetupMenu_RefreshSetupCursor(void *, int);
 extern s32 ListCursor_DidWrap(void *list);
 extern void Memory_Delete(void *);
 extern void *Window_New(void);
-extern void Pane_SetRoot(void *, int);
 extern void Pane_SetPos(void *, void *);
-void *Pane_GetPos(void);
 void *SeasonSetup_Get(void);
 extern void *Text_GetSeasonText(s32, s32);
 extern void HelpBox_SetText(void *, void *);
@@ -354,7 +353,6 @@ extern s32 lbl_1_data_158288[4][17];
 void CursorFrame_SetSizeKind(void *, int);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void *SeasonButton_New(void *, s32);
@@ -393,7 +391,6 @@ struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void Screen_AddTitle(void *, s32, u32);
 extern "C" void *Memory_New(u32);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *Season_GetUserTeam(void);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
@@ -590,7 +587,6 @@ extern void *Screen_GetLayer(void *, int);
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
@@ -1427,7 +1423,6 @@ void *SeasonSetup_Get(void);
 void *CursorFrame_New(void *, s32);
 s32 Roster_CountPlayers(void *);
 void Pane_SetPos(void *, void *);
-void Pane_SetRoot(void *, int);
 }
 struct Two66AB04 { s32 v[2]; };
 __declspec(section ".rodata") static Two66AB04 lbl_1_rodata_40958 = { 0x4000033C, 0x40000384 };

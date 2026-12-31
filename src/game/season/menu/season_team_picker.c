@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -38,7 +39,6 @@ struct Unk5C2F8C {
 #pragma cplusplus reset
 extern void Pane_SetPos();
 void *SeasonTeamPicker_GetLogoPane(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *SeasonTeamLogo_New(void *, int);
 extern void TeamPicker_GetLogoPos(void *, int);
 extern void TeamPicker_GetEndPlace(void *, void *);
@@ -984,14 +984,9 @@ extern void fn_1_546FE4(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_14F740[16] = {

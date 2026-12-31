@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -68,7 +69,6 @@ struct VObjB8094Cls {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 extern void Screen_Update(void *);
 extern void FormationMenu_UpdateMain(void *);
 extern void FormationMenu_UpdateInfield(void *);
@@ -122,8 +122,6 @@ extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Add(void *, void *);
@@ -183,7 +181,6 @@ extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Node_SetColor(void *, void *);
 
 #pragma cplusplus on
@@ -275,7 +272,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -2509,8 +2505,6 @@ done:
 #pragma pop
 
 #pragma cplusplus on
-extern "C" f32 Pane_GetY(void *);
-extern "C" f32 Pane_GetX(void *);
 extern "C" u32 Engine_GetFrameCount(void);
 /* Keeps the blinking mark over the chosen fielder. */
 extern "C" void FormationMenu_UpdateMark(u8 *arg0) {

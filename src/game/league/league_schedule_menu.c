@@ -1,10 +1,10 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -139,7 +139,6 @@ extern void Math_ClearVec4(void *);
 extern void Picture_SetPalettes(void *, void *);
 extern void NumberText_SetColor(void *, s32);
 extern void Slide_SetForgetsAtEnd(void *, s32);
-extern void Pane_Destroy(void *, int);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 
 extern f32 lbl_1_rodata_28DD8[];
@@ -253,7 +252,6 @@ extern void *Picture_AddEmpty(void);
 static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
-extern void Pane_Create(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void fn_1_230268(void *);
 extern void fn_1_CD830(void *, s32);
@@ -301,7 +299,6 @@ void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void Pane_SetRoot(void *, s32);
 
 typedef struct Unk3DD330 {
     s32 unk0;
@@ -905,7 +902,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 extern "C" {
 extern void Math_ClearVec4(void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *SurfBuilder_Create(u32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *Picture_AddEmpty(void);
@@ -1016,7 +1012,6 @@ extern void *Picture_AddEmpty(void);
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1103,7 +1098,6 @@ class Obj3A76 { public: virtual void v08(); virtual void v0C(); virtual void v10
 
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern "C" void Pane_SetRoot(void *, s32);
 struct V3A7844 { f32 v[4]; };
 typedef V3A7844 W3A7844 __attribute__((aligned(16)));
 #pragma dont_inline on
@@ -1122,7 +1116,6 @@ extern "C" void Math_ClearVec4(void *);
 extern "C" void *SurfBuilder_Create(u32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
 struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline on
@@ -1852,14 +1845,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_12C398[34] = {
     0, 0, (void *)LeagueScheduleRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

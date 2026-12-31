@@ -1,5 +1,6 @@
 /* Functions from 0x00257A64 to 0x0025AF30 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
 
 extern u8 *gGameState;
@@ -32,7 +33,6 @@ s32 fn_1_1CBA58(void);
 void *Memory_New(s32);
 void *MatchPitchersMenu_Create(void *);
 void Task_Start(void *, void *, s32);
-void Pane_Create(void *);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
@@ -120,7 +120,6 @@ void *PitcherStatsPanel_Create(u8 *arg0) {
 
 /* Initializes one team's pitcher column on the in-match pitchers overview screen. */
 void* MatchPitchersSide_Create(u8* arg0) {
-    extern void Pane_Create(void*);
     extern void RowNodeList_Create(void*);
     extern void* MatchPitchersEntry_Init(u8*);
     u8* p;
@@ -154,7 +153,6 @@ void* MatchPitchersEntry_Init(u8* arg0) {
 /* Destroys the in-game pitching statistics box on the pitchers overview screen. */
 void* PitcherStatsPanel_Destroy(u8* arg0, s32 arg1) {
     extern void Picture_Destroy(void*, s32);
-    extern void Pane_Destroy(void*, s32);
     extern void Memory_Delete(void*);
     if (arg0 != 0) {
         Picture_Destroy(arg0 + 0x1D0, -1);
@@ -170,7 +168,6 @@ void* PitcherStatsPanel_Destroy(u8* arg0, s32 arg1) {
 /* Destroys one team's pitcher column on the in-match pitchers overview screen. */
 void* MatchPitchersSide_Destroy(u8* arg0, s32 arg1) {
     extern void RowNodeList_Destroy(void*, s32);
-    extern void Pane_Destroy(void*, s32);
     extern void Memory_Delete(void*);
     if (arg0 != 0) {
         RowNodeList_Destroy(arg0 + 0x2C4, -1);
@@ -790,11 +787,9 @@ struct Screen_258E44 {
     s32 closer;                /* 0x3FB8 */
 };
 extern "C" {
-void Pane_GetWorldPos(void *, void *);
 void Math_CopyVec4_F118(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetSizeKind(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void *PlayerRow_GetPlate(void *);
 void MatchPitchersMenu_UpdateCards(void *);
 void MatchPitchersMenu_UpdateStatsPanel(Unk2593B8 *);
@@ -808,7 +803,7 @@ extern "C" void MatchPitchersMenu_DrawCursor(void *arg0) {
     self->cursor->show(0);
     if (self->mode == 0) {
         Point_258E44 p;
-        Pane_GetWorldPos(&p, &self->icons[ListCursor_GetIndex(self->menu)]);
+        Pane_GetWorldPos((f32 *)&p, &self->icons[ListCursor_GetIndex(self->menu)]);
         Math_CopyVec4_F118(&place, &p);
         self->cursor->show(1);
         CursorFrame_SetSize(self->cursor, 62.0f, 45.0f);
@@ -817,15 +812,15 @@ extern "C" void MatchPitchersMenu_DrawCursor(void *arg0) {
         Side_258E44 *side = &self->sides[MatchPitchersMenu_GetActiveSide(self)];
         if (side->area == 0) {
             Point_258E44 p;
-            Pane_GetWorldPos(&p, PlayerRow_GetPlate(side->starter));
+            Pane_GetWorldPos((f32 *)&p, PlayerRow_GetPlate(side->starter));
             Math_CopyVec4_F118(&place, &p);
         } else if (side->area == 1) {
             Point_258E44 p;
-            Pane_GetWorldPos(&p, PlayerRow_GetPlate(side->closers[self->closer]));
+            Pane_GetWorldPos((f32 *)&p, PlayerRow_GetPlate(side->closers[self->closer]));
             Math_CopyVec4_F118(&place, &p);
         } else {
             Point_258E44 p;
-            Pane_GetWorldPos(&p, PlayerRow_GetPlate(side->list.get(self->row + side->top)));
+            Pane_GetWorldPos((f32 *)&p, PlayerRow_GetPlate(side->list.get(self->row + side->top)));
             Math_CopyVec4_F118(&place, &p);
         }
         CursorFrame_SetSizeKind(self->cursor, 4);
@@ -1048,11 +1043,9 @@ extern "C" void MatchPitchersMenu_BuildStatsPanel(void *);
 extern "C" void MatchPitchersMenu_BuildSideLists(void *);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" Unk2593B8Sub *CursorFrame_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Math_ClearVec4(f32 *);
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" void *LineupMenu_GetCardSlot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline on
 /* Builds all panels, team banners, pitching stats box, dual pitcher lists, and cursor for the pitchers overview. */
 extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
@@ -1281,8 +1274,6 @@ extern "C" {
 extern f32 lbl_1_bss_EA08[4];
 extern f32 lbl_1_bss_EA18[4];
 void Pane_SetRect(void *, void *);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetClipping(void *, s32);
 void *PlayerRow_New(void *, void *, s32, s32);
 s16 PlayerPlate_GetHeight(void);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -1726,7 +1717,6 @@ extern "C" {
 void PitcherStatsPanel_SetValue(u8 *, s32, s32);
 void Picture_SetAutoPos(void *, s32);
 void *Picture_ResolveData(s32, u32);
-void Pane_SetX(void *, f32);
 }
 /* the panel with the numbers of one pitcher */
 struct Panel_25ACA0 {

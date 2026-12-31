@@ -1,5 +1,6 @@
 /* Functions from 0x004633E8 to 0x0046474C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class Obj464214 {
 public:
@@ -26,9 +27,6 @@ extern void LifeTalk_QueueLine(s32, s32);
 extern u8 lbl_1_bss_1D774[4];
 void *LifeTeammateListNode_Create(void *, void *);
 void Player_CreateCopy(void *, void *);
-extern f32 Pane_GetY(void *);
-extern void Pane_AddY(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void ScrollBar_SetPosition(void *, void *, s32);
 extern s32 ListCursor_GetFirstRow(void *);
 extern unsigned int lbl_1_data_13AC88[6];
@@ -48,7 +46,6 @@ extern void *Memory_New(u32);
 extern void *TalkPanel_GetKind(void *);
 extern void *TalkPanel_GetContent(void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Screen_CreatePanel(void *);
 extern void InsertPanel_LoadFiles(void*, void*);
 extern void Picture_Create(void*);
@@ -77,14 +74,11 @@ struct Unk463678V {
 };
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, int);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -127,7 +121,6 @@ extern void PanelHolder_Destroy(void *, int);
 extern "C" {
 void CursorFrameHolder_Destroy(void *, int);
 void ListCursor_Destroy(void *, s32);
-void Pane_Destroy(void *, int);
 void Picture_Destroy(void *, int);
 void Memory_Delete(void *);
 }
@@ -154,7 +147,7 @@ struct O461614 {
 };
 extern "C" {
 void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void fn_1_71920(void *, void *); void Math_ClearRect(void *);
-void Pane_SetRectTransformed(void *, s32); void Pane_SetRect(void *, void *); void Pane_SetClipping(void *, s32);
+ void Pane_SetRect(void *, void *); 
 void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, s32); void ListCursor_SetColumns(void *, s32); void ListCursor_SetVisibleRows(void *, s32); void ListCursor_SetScrollByLine(void *, s32); s32 ListCursor_GetVisibleRows(void *); void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); void ScrollBar_SetPos(void *, f32, f32);
 void *CursorFrame_New(void *, s32); void CursorFrameHolder_Set(void *, void *); }
 #define V(o) ((O461614 *)(o))
@@ -197,7 +190,7 @@ extern void Picture_Destroy(void *, int);
 extern "C" {
 u8 (LifeSeason_GetTeamMood)(void *arg0);
 void TalkPanel_Build(void *); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
-void Pane_SetRoot(void *, int); s16 *Layout_GetPlace(s32, s32); void Pane_SetPosXY(void *, f32, f32);
+ s16 *Layout_GetPlace(s32, s32); 
 #pragma fp_contract off
 extern void LifeNewTeammatesPanel_Build(u8 *self);
 extern void *LifeNewTeammatesPanel_Destroy(void *arg0, s32 arg1);

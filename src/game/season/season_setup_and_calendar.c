@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -223,7 +224,6 @@ extern s32 Schedule_HasGame();
 extern void *Schedule_GetSlot(void *, s32);
 extern s32 Schedule_IsGameTeam(void *, s32, s32);
 void AwardEntry_CopyPlayerEntry(void *, void *);
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -232,7 +232,6 @@ static inline void *L612A14_Init(void *p) {
     return p;
 }
 u8 *AllStar_GetMvp(void);
-void *Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 s32 Team_GetLeague(void *);
 s32 Team_GetDivision(void *);
@@ -2061,14 +2060,9 @@ extern int SkipTarget_Destroy(int arg0, int arg1);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_155E98[34] = {
     0, 0, (void *)CalendarListRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

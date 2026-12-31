@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -40,7 +41,6 @@ static inline void advance115034(S115034 *p) {
 extern void *lbl_1_data_1A1F0[];
 extern s32 Team_IsMlb(s32);
 extern u8 *Match_GetSide(s32);
-extern void Pane_SetPosXY();
 extern void Anim_SetMoverMirrored(s32 *, s32);
 extern void WindowBox_SetScale(void *, f32, f32);
 extern void Pane_Draw(void *);
@@ -143,7 +143,6 @@ static inline void S115E10_call(S115E10 *p) {
 extern u32 lbl_1_bss_8310;
 
 extern void Memory_Delete(void*);
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
 class VObj11411C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
@@ -190,9 +189,7 @@ struct SeqVecRef {
 #pragma cplusplus reset
 extern void *ProfileTable_Create(void *);
 extern void *Memory_NewInHeap(s32, s32);
-extern s32 Pane_SetRoot(void *);
 extern void Picture_Destroy(void*, int);
-extern void Pane_Destroy(void*, int);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_SetData(void*, s32);
 extern void Picture_Load(void*, s32, s32);
@@ -226,7 +223,6 @@ extern int Input_GetControllerType(s32);
 #pragma scheduling on
 
 #pragma scheduling off
-extern void Pane_Destroy(void*, int);
 extern int Match_GetGameMode(void);
 
 #pragma scheduling on
@@ -276,7 +272,6 @@ extern int Match_GetGameMode(void);
 
 #pragma scheduling off
 
-extern void Pane_SetPosXY(void *);
 
 #pragma scheduling on
 #pragma dont_inline on
@@ -329,7 +324,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, int);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -377,7 +371,6 @@ extern void Pane_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, int);
-extern "C" void Pane_Destroy(void *, int);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -510,7 +503,6 @@ extern "C" void Memory_Delete(void *);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 extern "C" void *Memory_NewInHeap(s32, s32);
-extern "C" void *Pane_Create(void *);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -546,7 +538,6 @@ extern "C" void *Label_Add(void *, s32, s32);
 #pragma scheduling reset
 
 extern void Picture_Destroy(void*, int);
-extern void Pane_SetPosXY(void*);
 
 #pragma opt_propagation off
 
@@ -1599,13 +1590,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const s32 lbl_1_rodata_F430[3][720] = {
     { 11, 11, 9, 12, 12, 10, 12, 12, 7, 11, 9, -1, -1, -1, 9, 7, 10, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 8, -1, 8, 9, 9, 8, -1, 12, 3, 10, 11, 11, 9, 9, 11, 11, -1, -1, 11, 11, 9, 9, -1, -1, -1, -1, 8, 8, -1, -1, -1, -1, 7, 7, 7, 2, 5, 7, -1, 7, 7, -1, -1, 3, 4, -1, -1, 11, 10, 9, -1, 7, 4, 7, 5, 4, 5, 4, 7, 4, 7, 3, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 3, 6, 6, 6, 5, 4, -1, -1, 11, 11, 5, -1, -1, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 11, 6, 7, 3, 3, 3, 3, -1, -1, -1, -1, -1, -1, -1, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, -1, -1, -1, -1, -1, -1, -1, 5, 5, -1, -1, 3, -1, -1, -1, 2, 3, 2, 2, 2, 4, 2, 2, -1, 5, 8, 6, -1, -1, 6, 3, 3, 3, 2, 3, 2, 2, 2, 2, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 7, 11, 7, 7, 7, 7, 7, 7, 7, 7, -1, -1, -1, -1, -1, -1, -1, 7, 7, 7, 7, 7, 7, 7, 7, 12, 8, 7, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, -1, -1, -1, -1, -1, -1, 7, 7, 7, 7, 7, 7, 7, 7, 12, 10, 7, 11, 7, 8, 7, 7, 7, 9, 7, 8, 8, 7, 7, 7, 8, 8, -1, -1, -1, -1, 5, 2, 5, 2, 5, 3, 5, 2, 5, 2, 2, 2, 4, 2, 5, 3, 3, 2, 4, 2, 4, 3, 4, 3, 3, 2, 2, 2, 3, 2, 3, 3, 3, 2, 5, 2, 2, 3, 3, 4, 3, 2, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 3, 2, 5, 2, 5, 3, 5, 3, 3, 5, 2, 2, 2, 5, 2, 2, 2, 2, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, 4, 6, 3, 6, 3, 4, 3, 5, 2, 4, 2, 3, 2, 3, 2, 3, 2, 3, 3, 2, 2, 2, 2, 3, 3, 3, 2, 4, 2, 3, 2, 3, 2, 5, 3, 2, 3, 2, 6, 5, 3, 2, 3, 2, 4, 2, 2, 2, 4, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 2, 4, 2, 5, 2, 5, 3, 6, 3, 3, 5, 3, 3, 4, 6, 3, 2, 2, 4, 3, 3, 6, 5, -1, -1, -1, -1, -1, -1, -1, -1, 3, 5, 5, 3, 4, 5, 4, 3, 12, 4, 3, 2, 4, 5, 4, 3, 4, 5, 4, 4, 3, 3, 3, 3, -1, -1, -1, -1, -1, -1, -1, -1, 5, 6, 6, 6, 7, 7, 6, 5, 10, 6, 5, 5, 6, 6, 6, 5, 5, 5, 5, 4, 4, 5, 3, 3, -1, -1, -1, -1, -1, -1, 3, 4, 4, 5, 3, 5, 4, 2, 4, 3, 4, 4, 4, 2, 4, 3, 4, 5, 4, 4, 3, 4, 3, 3, 5, 3, 2, 2, 2, 5, 4, 2, 4, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 5, 6, 6, 8, 5, 6, 6, 3, 7, 6, 6, 6, 5, 6, 6, 5, 6, 5, 6, 6, 5, 2, 4, 6, 6, 5, 4, 5, 5, 7, 6, 3, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 11, 6, 7, 9, 11, 11, 7, 8, 7, 10, 2, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 8, 8, 7, 5, 7, 7, 7, 7, 7, 7, 7, 7, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 8, 8, 7, 4, 7, 7, 7, 7, 8, 8, 8, 8, 7, 7, 2, 6, 4, 7, 5, 7, 2, 5, 7, 8, 7, 2, 2, 7, 4, 4, 4, 9, 4, 4, 2, 2, 7, 6, 7, 7, 8, 2, 7, 7, 7, 8, 3, 5, -1, -1, -1, -1 },
     { 4, 8, -1, 8, 8, 8, 8, 8, 4, 8, -1, -1, -1, -1, 7, 6, 2, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, -1, -1, 0, 0, 3, -1, 8, -1, 4, 9, 9, 5, 5, 8, 8, -1, -1, 7, 7, 6, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2, 2, 2, -1, -1, 2, -1, 2, 2, -1, -1, -1, -1, -1, -1, 7, 8, 7, -1, 3, 4, 6, 3, 3, 3, 3, 6, 3, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, -1, -1, -1, -1, -1, -1, -1, 2, 3, 2, 2, 3, 3, 2, 2, 8, 3, 2, 4, 0, 2, 2, 3, 2, 3, 3, 2, 3, 3, 2, 3, 3, 3, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, 4, 6, 4, 4, 9, 6, 4, 8, 2, 4, 4, 4, 4, 7, 4, 4, 4, 4, 2, 4, 4, 4, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },

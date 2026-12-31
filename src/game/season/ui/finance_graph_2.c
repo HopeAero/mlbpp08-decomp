@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -14,7 +15,6 @@ static inline void *Slot_GetOrCreate(void **slot) {
 }
 extern void *Season_GetCalendar();
 extern void *Memory_New(u32);
-void *Pane_Create(void *);
 #pragma optimize_for_size on
 
 #pragma dont_inline on
@@ -59,8 +59,6 @@ void *Pane_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_SetY(void *, f32);
-extern void Pane_AddY(void *, f32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -72,7 +70,6 @@ extern void Pane_AddY(void *, f32);
 #pragma use_lmw_stmw reset
 
 extern void *Node_AddChild(void *);
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -291,9 +288,6 @@ void *Memory_New(u32);
 void *NullTextures_Get(void);
 void *RenderState_GetOverlay(void);
 void *Node_AddChild(void *);
-void Pane_SetY(void *, f32);
-void Pane_AddY(void *, f32);
-void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
 void *MeshPane_Create(void *);
 void MeshPane_SetMesh(void *, void *);
@@ -372,14 +366,9 @@ extern "C" void fn_1_6992A8(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 const f32 lbl_1_rodata_421B8[6] = { 0.5f, 100.0f, 0.101960786f, 0.5411765f, 0.1882353f, 50.0f };
 f32 lbl_1_data_15F588[2] = { 2.0f, 4.0f };
 void *lbl_1_data_15F590[16] = {

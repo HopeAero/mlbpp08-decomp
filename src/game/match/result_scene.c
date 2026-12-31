@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 Replay_IsIdle(s32 arg0);
 extern void *FeatBanner_New(void *arg0);
 extern void *InningBoard_Add(void *arg0, s32 arg1, f32 arg2, f32 arg3);
@@ -119,7 +120,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, int);
 void *Stadium_Get(void);
 extern void *Replay_Get(void);
 #pragma cplusplus on

@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -126,7 +127,6 @@ extern const f32 lbl_1_rodata_17DFC;
 extern s32 lbl_1_data_495A8[6];
 extern u32 SuccessFaces_AreMoving(void *);
 extern void SuccessTalk_DrawTail(void *, s32, s32);
-extern void Pane_SetY(void *, f32);
 typedef struct { u8 a : 3; u8 f27 : 1; u8 f28 : 1; u8 f29 : 1; u8 b : 2; } Flags13A;
 extern ScreenCallback lbl_1_data_50030[];
 extern s32 SuccessItem_GetPrice(void *, s32, s32);
@@ -194,7 +194,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *Label_Add(void *, s32, u16);
-extern void Pane_SetRoot(void *, s32);
 extern void SuccessResume_DrawDate(void *);
 extern u32 lbl_1_data_4B2E8[];
 extern u32 lbl_1_data_4B270[];
@@ -209,7 +208,6 @@ void SuccessMark_Start(void *arg0, s32 arg1, u16 arg2);
 void SuccessFaces_Load(void *arg0, s32 arg1, u16 arg2);
 void SuccessFaces_BringToFront(void *arg0, s32 arg1);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern s32 Rand_Range(s32);
 #pragma cplusplus on
 class Obj1EBD04 {
@@ -706,7 +704,6 @@ extern "C" void SuccessTalk_ShowCursor(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     ((Obj1EF804 *)obj)->vf24();
 }
 extern "C" void Picture_SetAlpha(void *arg0, u8 arg1);
-extern "C" s32 Pane_SetScaleXY(...);
 extern "C" s32 Math_SinFloat(...);
 #pragma fp_contract off
 /* Makes the waiting mark or the choice mark throb. */
@@ -1885,7 +1882,6 @@ s32 SuccessTalk_GetChoiceCount(s8 *arg0) {
     return arg0[0x8b4];
 }
 #pragma cplusplus on
-extern "C" s32 Pane_SetScaleX(...);
 extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
 #pragma fp_contract off
 /* Draws the box and the texts of the choices under the conversation. */

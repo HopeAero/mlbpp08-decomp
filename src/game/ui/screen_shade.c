@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -83,8 +84,6 @@ extern "C" void *ScreenShade_Add(void *arg0) {
 }
 
 #pragma cplusplus reset
-extern s32 Layout_GetWidth();
-extern s32 Layout_GetHeight();
 extern void Quad_SetRect(void *, f32 *);
 extern void Quad_SetCornerColor(void *, s32, f32 *);
 /* Makes the sheet as big as the screen and half black. */
@@ -176,8 +175,6 @@ extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern void Quad_TryCast(void);
 extern void Quad_GetLocalRect(void);
 extern void Quad_Draw(void);

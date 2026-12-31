@@ -1,5 +1,6 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
@@ -37,7 +38,6 @@ extern "C" void *LifeNoticeList_New(void *arg0) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_13DE48[];
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void NumberPaneList_Create(void *);
 extern void ComposedPictureHolder_Init(void *, int);
@@ -168,7 +168,6 @@ void LifeNoticeEntryList_GetEnd(void *arg0, void *arg1) { LifeNoticeEntryListIte
 /* Tells if two places of the list of notices are different. */
 int LifeNoticeEntryListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
-extern void Pane_SetRoot(void *, s32);
 extern void *SurfBuilder_Create(s32);
 extern void ComposedPictureHolder_Set(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -178,7 +177,6 @@ struct V4BDFC8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 extern void ComposedPictureHolder_Destroy(void *, int);
 extern void NumberPaneList_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
-extern void Pane_Destroy(void *, int);
 #pragma dont_inline on
 /* Deletes the notices of the home screen and what it holds. */
 void *LifeNoticeList_Destroy(void *arg0, int arg1) {
@@ -329,7 +327,6 @@ extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s32, s16);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline on
 /* Draws the notices one under the other, with their number of days if they have one. */
@@ -420,14 +417,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_13DE48[40] = {
     0, 0, (void *)LifeNoticeList_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

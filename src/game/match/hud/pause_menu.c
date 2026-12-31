@@ -1,11 +1,10 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void UpdateTask_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern s32 ListCursor_GetIndex(void *);
 
@@ -22,7 +21,6 @@ extern void* PauseMenu_Create(void*, int);
 
 extern u8 *gMatch;
 extern s32 Match_GetMenuSide(void);
-extern void Pane_SetRoot(void *, s32);
 extern void *LayerGroup_New(void *, s32);
 extern void *LayerGroup_GetLayer(void *, s32);
 #pragma cplusplus on
@@ -36,7 +34,6 @@ extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void Picture_SetData(void *, void *);
@@ -110,11 +107,9 @@ void Panel_PlacePieces(void *);
 struct DtorC9A9C {
     virtual void vf08(s32);
 };
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void*, int);
 extern void Memory_Delete(void*);
 #pragma scheduling off
 
@@ -483,8 +478,6 @@ extern "C" u8 Match_GetPausePad(void);
 #pragma fp_contract off
 struct V1C6B40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct V2C6B40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual s32 vf18(s32); };
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void ListCursor_GetRow(void);
 /* Moves over the options of the pause and does what the chosen one asks. */
 void PauseMenu_UpdateChoice(void * self_) {
@@ -1351,8 +1344,6 @@ u8 PauseMenu_IsFieldingSide(void *) {
 extern "C" s32 gPauseMenuOptions[][2][12]; // choices of each list, one row for each value of PauseMenu_IsFieldingSide
 extern "C" s32 lbl_1_data_13910[];        // label picture of each choice
 extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
 #pragma fp_contract off
 #pragma dont_inline on
 /* Creates the options of the pause in one column. */

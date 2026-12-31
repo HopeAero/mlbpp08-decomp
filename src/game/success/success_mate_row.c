@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern s32 SurfBuilder_Clear();
 typedef void (*VF214AF8)(void *, int);
@@ -22,10 +23,8 @@ extern u8 Player_GetPitchSpeed(void *);
 extern u8 Player_GetControl(void *);
 extern u8 Player_GetStamina(void *);
 extern u8 Player_GetPitchLevel(void *, int);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void FormIcon_SetPicture(void *, s32);
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
 extern void *lbl_1_data_53358[];
 extern void Player_Copy(void *);
 extern u8 *Text_GetLanguage(void);
@@ -52,11 +51,9 @@ extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
 
 #include "item_data.h"
-extern void Pane_Destroy(void *, s32);
 extern void Memory_DeleteArray(void *);
 extern void *Player_GetSavedName(void *);
 extern void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1);
-extern void Pane_SetRoot(void *, int);
 extern void SuccessMateRow_DrawBatting(void *, s32);
 extern void SuccessMateRow_DrawPitching(void *, s32);
 extern s32 sprintf(char *, const char *, ...);
@@ -820,14 +817,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const f32 lbl_1_rodata_18548[2] = { 0.0f, 1.0f };
 void *lbl_1_data_53358[16] = {
     0, 0, (void *)SuccessMateRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

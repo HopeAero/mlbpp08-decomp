@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
@@ -38,7 +39,6 @@ struct VCls2D4A68 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_SetState(void *, s32);
 extern void Picture_Create(void *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
@@ -288,7 +288,6 @@ void *DataMenu_New(void *arg0) {
     return p;
 }
 
-extern void *Pane_Destroy(void *, int);
 extern void ListCursor_Destroy(void *);
 extern void MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
@@ -299,7 +298,6 @@ static inline void del2C4F78(VDelObj2C4F78 **pp) {
         *pp = 0;
     }
 }
-int Pane_Create();
 __declspec(weak) void Math_ClearVec4(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
     v[3] = 1.0f;
@@ -615,7 +613,6 @@ void SlideGroup_Reset(void *);
 void SlideGroup_Clear(void *);
 void SlideGroup_Start(void *mgr, void *node, s32 a, s32 b, s32 c, s32 d);
 s32 SlideGroup_IsOver(void *);
-void Pane_SetPosXY(void *, f32, f32);
 /* Animates the target My Data menu page sliding onto the screen. */
 void DataMenu_SlidePageIn(void * self_) {
     S2C56A8 * self = (S2C56A8 *)self_;
@@ -869,8 +866,6 @@ void DataMenu_UpdateInput(void * self_) {
 #pragma cplusplus on
 extern "C" void HelpBox_SetText(void *, void *);
 extern "C" void *DataMenu_GetText(s32);
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
 #pragma opt_common_subs off
 #pragma opt_optimizecontrolflow off
 /* Positions the selection cursor on the active My Data option and updates the bottom help text. */
@@ -934,7 +929,6 @@ void Screen_AddTitle(void *, s32, s32);
 void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
 void *DataMenu_GetItemTexture(s32, s32);
 void Picture_Load(void *, s32, void *);
 void *CursorFrame_New(void *, s32);

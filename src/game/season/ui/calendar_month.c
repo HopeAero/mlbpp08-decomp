@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -120,7 +121,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *UpdateTask_Create(void *);
 extern void UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
@@ -176,7 +176,6 @@ extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern u32 lbl_1_data_155A88[];
 #pragma cplusplus on
 class L62EB20_Obj {
@@ -222,7 +221,6 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern s32 Season_GetYearIndex(void);
 extern s32 Season_IsInPeriod(void *, s32, void *);
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -237,7 +235,6 @@ struct L62E_VObj {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-void *Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
@@ -669,7 +666,6 @@ extern "C" void *SeasonTeamCell_New(void *arg0, s32 arg1, u8 arg2);
 #pragma cplusplus  on
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void *Memory_New(int);
 extern void Pane_SetPos(void *, void *);
@@ -1682,7 +1678,6 @@ extern "C" {
 extern void *CalendarTitle_New(void *);
 extern void *CalendarDayInfo_New(void *);
 extern void *CalendarDayGrid_New(void *);
-extern void Pane_Create(void *);
 extern void *ListCursor_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void *CursorFrame_New(void *, s32);
@@ -1705,14 +1700,9 @@ extern "C" void CalendarMonth_Release(u8 *arg0);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_155A48[16] = {

@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
 #pragma cplusplus reset
@@ -39,7 +40,6 @@ struct VObjD9998 {
 #pragma cplusplus reset
 extern void FileLoader_ReleaseList(void *, s32);
 extern void *Engine_GetFiles(void);
-extern void Pane_Destroy(void *, s32);
 const u32 lbl_1_rodata_E3D0[] = { 31, 1607, 1636, 0 };
 void *PointsScreen_Create(void *);
 void LoadingSign_Show(s32);
@@ -472,7 +472,6 @@ extern "C" {
 void SlideGroup_Create(void *);
 void Math_ClearVec4(f32 *);
 void *MenuScreen_Create(void *);
-void Pane_Create(void *);
 void Picture_Create(void *);
 }
 extern void *lbl_1_data_16080[];
@@ -561,7 +560,6 @@ extern "C" void *PointsScreen_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *MenuScreen_Destroy(void *, int);
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void Picture_Destroy(void *, s32);
 extern "C" void SlideGroup_Destroy(void *, s32);
 extern "C" void Memory_Delete(void *);
@@ -760,7 +758,6 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s16 *Layout_GetPlace(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void *ExtrasSave_Get(void);
 void fn_1_6E0D14(void *);
 void ButtonIcon_SetPressed(void *, s32);
@@ -960,14 +957,10 @@ void fn_1_E5030(void *, s32, s32);
 void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, s32);
-void Pane_SetRoot(void *, s32);
 void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetTreeRect(void *, Colour_E1C98 *);
 Colour_E1C98 *Math_SetRect(Colour_E1C98 *, f32, f32, f32, f32);
 void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void *NumberText_Create(void *, s32, s32);
@@ -1284,7 +1277,6 @@ extern "C" s32 PointsScreen_LightSpark(Points_E0D88 *self, f32 x, f32 y, f32 siz
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void Pane_SetY(void *, f32);
 s32 Math_IntPower(s32, s32);
 }
 /* turns the digits of the counter: spinning, slowing down on their number, settling */

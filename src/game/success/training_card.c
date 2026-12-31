@@ -1,5 +1,6 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Pane_SetPos(void *, f32 *);
@@ -72,7 +73,6 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Pane_Create(void *);
 extern "C" void *Picture_Create(void *);
 extern "C" void Picture_Destroy(void *, s32);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
@@ -111,7 +111,6 @@ extern "C" void *TrainingCard_New(void *arg0, u8 *arg1) {
 extern void Screen_DetachNode(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -154,7 +153,6 @@ extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
 class Trophy3D { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" {
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *SurfBuilder_Create(u32);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern void *SurfBuilder_Build(void *, s32);
@@ -484,14 +482,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_5FAF0[16] = {
     0, 0, (void *)TrainingCard_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

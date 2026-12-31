@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Picture_Create(void *);
 #pragma cplusplus on
 struct S6F7C8 {
@@ -654,15 +655,9 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma function_align reset
 
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void Pane_Draw(void *);
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void Pane_SetPos(void *, f32 *);
@@ -671,11 +666,9 @@ extern "C" void Pane_SetPos(void *, f32 *);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s32 Picture_ResolveData(s32, s32);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
@@ -748,7 +741,6 @@ extern "C" void *StretchFrame_Create(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
-extern "C" void Pane_Create(void *);
 extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void StretchFrame_AddUser(void);
 #pragma push
@@ -803,7 +795,6 @@ extern "C" void *StretchFrame_Create(void *arg0, s32 arg1, s32 arg2) {
 /* Puts away a frame of nine pieces. */
 extern "C" void *StretchFrame_Destroy(void *arg0, s32 arg1) {
     void StretchFrame_RemoveUser(void);
-    void Pane_Destroy(void *, s32);
     if (arg0 != 0) {
         VObj73E20 *obj;
         void *buffer;
@@ -852,7 +843,6 @@ extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1) {
 void StretchFrame_Animate(void *);
 void StretchFrame_SetInnerSize(void *, f32, f32);
 void StretchFrame_SetColorStep(void *, s32);
-void Pane_Destroy(void *, s32);
 void *StretchFrame_GetColorStep(void *, s32);
 void StretchFrame_SetKind(void *, s32);
 void StretchFrame_SetPos(void *, f32, f32);
@@ -1439,13 +1429,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * lbl_1_data_8958[16] = {
     0, 0, (void *)StretchFrame_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)StretchFrame_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
@@ -1469,7 +1454,6 @@ void *fn_1_73C2C(u32 id, s32 n);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus off
 #pragma cplusplus reset
 

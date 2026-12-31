@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *lbl_1_data_3F140[];
 extern void Vec4_Set(void *, f32, f32, f32, f32);
@@ -525,7 +526,6 @@ extern "C" s32 Panel_Init(Frame_19D0B4 *self) {
 
 extern void Panel_PlacePiecesFromCorner(void *arg0);
 extern void Panel_PlacePiecesFromCenter(void *arg0);
-extern void *Pane_GetPos(void *);
 void Panel_SetInnerSize(u8 *arg0, f32 arg1, f32 arg2) {
     if (*(f32 *)(arg0 + 0x150) == arg1 && *(f32 *)(arg0 + 0x154) == arg2) {
         return;
@@ -679,7 +679,6 @@ void Panel_SetPalette(u8 *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" {
-void *Pane_GetPos(void *);
 void Vec4_Set(void *, f32, f32, f32, f32);
 void Panel_CalcInnerPos(void *, s32, s32, f32 *, f32 *);
 }
@@ -1003,8 +1002,6 @@ extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

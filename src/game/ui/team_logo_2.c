@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Memory_Delete(void *);
 extern void *lbl_1_data_63850[];
@@ -21,7 +22,6 @@ typedef struct TextGlyph {
     u8 pad1A[0x2];
 } TextGlyph;
 /* Blank columns to skip after each letter, by character code, in the two fonts (-1: no such letter). */
-extern void Pane_SetScaleX(void *, f32);
 /* Text sprite with its own copy of the string (NameText_SetText, NameText_SetBytes). */
 typedef struct TextSprite {
     u8 pad0[0x10A];
@@ -538,8 +538,6 @@ extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 void *lbl_1_data_63850[18] = {

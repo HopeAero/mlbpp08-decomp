@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -99,7 +100,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
-extern s32 Pane_SetPosXY();
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -168,7 +168,6 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern s32 Pane_SetRoot(void*);
 
 #pragma dont_inline on
 
@@ -1271,8 +1270,6 @@ extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

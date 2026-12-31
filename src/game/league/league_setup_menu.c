@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
@@ -7,7 +8,6 @@ extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -139,7 +139,6 @@ extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void *Text_GetSeasonText(s32, s32);
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_Destroy(void *, int);
 extern s32 EarnedPoints_Get(void);
 #pragma cplusplus on
 class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -286,7 +285,6 @@ void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 typedef struct Unk3DD330 {
@@ -919,7 +917,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 #pragma cplusplus on
 extern "C" {
 extern void *Screen_GetLayer(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
@@ -1031,7 +1028,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma dont_inline reset
 #pragma cplusplus  on
 extern "C" void *Screen_GetLayer(s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -2087,7 +2083,6 @@ void LeagueSetupOption_SetKind(void *arg0, s32 arg1) {
 #pragma dont_inline on
 void LeagueSetupMenu_BuildGamesInput(void *arg0) {
     extern void *Screen_GetLayer(s32, s32);
-    extern void Pane_SetRoot(void *, s32);
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
     extern s32 Pane_SetPos();
     extern void *LeagueNumberInput_GetPane(void *);
@@ -2112,7 +2107,6 @@ extern s32 LeagueSetupMenu_GetGames(void *);
 extern void LeagueSetupMenu_SetGames(void *, s32);
 void LeagueSetupMenu_ChangeOption(void *arg0, s32 arg1) {
     extern s32 LeagueSetupMenu_IsItemEnabled();
-extern void Pane_Destroy(void *, int);
     extern s32 LeagueSetupMenu_GetSelectedGroup(void *);
     extern void *LeagueSetupMenu_GetOption(void *, s32);
     extern s32 LeagueSetupOption_GetLastValue(void *);

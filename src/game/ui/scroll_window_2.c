@@ -1,5 +1,6 @@
 /* Functions from 0x005421D4 to 0x0054501C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #define HAVE_S549738
 extern void *Season_GetMode(void);
@@ -241,7 +242,6 @@ extern "C" void Window_FlushBatch(void *arg0);
 extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e);
 extern "C" void Window_SetImmediateDraw(void *arg0, u8 arg1);
-extern "C" void Pane_SetRoot(void *, int);
 
 extern "C" void Input_IsDownPressed(void);
 extern "C" void Input_IsLeftPressed(void);
@@ -288,14 +288,9 @@ extern "C" void fn_1_547984(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 
@@ -305,16 +300,13 @@ extern "C" void UpdateTask_OnMessage(void);
 
 #pragma dont_inline reset
 
-extern void Pane_Create(void *);
 extern s32 lbl_1_data_15A9C[];
 
 extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, int);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma dont_inline off
@@ -327,7 +319,6 @@ extern void Pane_SetRoot(void *, int);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *Memory_NewInHeap(s32, s32);
 class Sprite54238C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 struct Block54238C { s32 *vt; Block54238C *next; Block54238C *prev; void *data[64]; };
@@ -362,7 +353,6 @@ static inline void Push54238C(Deque54238C *q, void *p) {
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" void Panel_SetPalette(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *Memory_NewInHeap(s32, s32);
 class Sprite5421D4 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 struct Block5421D4 { s32 *vt; Block5421D4 *next; Block5421D4 *prev; void *data[64]; };
@@ -829,7 +819,6 @@ void Window_SetPanelColor(u8 *self, void *arg1) {
 extern void *lbl_1_data_146420[];
 extern void NumberTextHolder_InitNull(void *);
 extern void NumberTextHolder_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberTextHolder_Set(void *, void *);
@@ -1420,7 +1409,6 @@ extern "C" void *ScrollListBase_GetSlide(void *);
 /* Moves the highlight to the very last item in the scrolling list. */
 void ScrollList_SelectLast(void *arg0);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 /* Resets the highlight and scroll position back to the first item. */
 s32 ScrollList_ResetToTop(void *arg0, s32 arg1);

@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *memset(void *, int, u32);
 extern u8 Player_GetPositionGroups(void *);
 
@@ -44,7 +45,6 @@ struct VCls2D4A68 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_SetState(void *, s32);
 extern void PlayerSheet_SetInputLocked(void *, int);
 #pragma cplusplus on
@@ -90,7 +90,6 @@ extern void MenuScreen_Init(void *);
 extern void Task_Start(void *, void *, s32);
 void *DataMenu_GetText(s32 arg0);
 
-extern void *Pane_Destroy(void *, int);
 extern void ListCursor_Destroy(void *);
 extern void MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
@@ -101,7 +100,6 @@ static inline void del2C4F78(VDelObj2C4F78 **pp) {
         *pp = 0;
     }
 }
-int Pane_Create();
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -365,7 +363,6 @@ void Player_Destroy(void *);
 void SavedPlayersStore_Destroy(void *, s32);
 void ListCursor_Destroy(void *);
 void MenuScreen_Destroy(void *, s32);
-void *Pane_Destroy(void *, int);
 void Picture_Destroy(void *, s32);
 void Memory_Delete(void *);
 void __destroy_arr(void *, void *, s32, s32);
@@ -597,16 +594,8 @@ extern "C" {
 s32 Input_GetControllerType(s32);
 void *Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
 void *PasswordGrid_New(void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
-void Pane_SetTreeRect(void *, void *);
-void Pane_SetClipping(void *, u8);
-void Pane_SetRectTransformed(void *, u8);
-void Pane_ShowIfOnScreen(void *, f32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void Pane_SetPosXY(void *, f32, f32);
 s16 *FileData_GetAddress(s32, s32);
 s16 *Layout_GetPlace(s32, s32);
 void *PlayerPlate_New(void *, s32);
@@ -855,9 +844,6 @@ void ListCursor_SetIndex(void *, s32);
 void ScrollBar_SetCount(void *, s32);
 void ScrollBar_SetPageRows(void *, s32);
 void ScrollBar_SetPosition(void *, s32, s32);
-f32 Pane_GetX(void *);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetChanged(void *, s32);
 f32 Math_GetAbsoluteFloat(f32);
 void PasswordPlayersMenu_RefreshPlates(u8 *);
 void PasswordPlayersMenu_ShowSelected(u8 *, s32);
@@ -1258,7 +1244,6 @@ extern "C" void PasswordPlayersMenu_UpdateActions(u8 *self) {
 }
 #pragma cplusplus reset
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void HelpBox_SetText(void *, void *);
 
 #pragma cplusplus on
@@ -1319,7 +1304,6 @@ extern "C" void PasswordPlayersMenu_SlideAbilityHelpIn(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void PasswordGrid_Clear(u8 *);
 extern void Popup_Get(void *);
 extern s32 fn_1_B8908(void);
@@ -1696,7 +1680,6 @@ extern "C" void PasswordPlayersMenu_RefreshPlates(u8 *arg0) {
 
 extern f32 lbl_1_bss_F860;
 void *Math_SetRect(void *, f32, f32, f32, f32);
-void Pane_SetTreeRect(void *, void *);
 /* Resets the clipping rectangle of the saved custom players grid. */
 void PasswordPlayersMenu_ResetClip(u8 *arg0) {
     if (*(u8 *)(arg0 + 0x54C0) == 0) {
@@ -1785,7 +1768,6 @@ void PasswordPlayersMenu_LoadSavedPlayers(u8 *obj) {
 extern s32 ListCursor_GetColumn(void *);
 extern void ListCursor_SetIndex(void *, s32);
 extern s32 ListCursor_GetCount(void *);
-extern void Pane_SetY(void *, f32);
 extern void PasswordPlayersMenu_SortByIndex(u8 *);
 extern void PasswordPlayersMenu_RefreshPlates(u8 *);
 #pragma dont_inline on

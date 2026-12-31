@@ -1,7 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
@@ -10,7 +10,6 @@ extern u32 lbl_1_data_12A170[2];
 }
 #pragma cplusplus reset
 extern void NumberText_SetColor(void *, s32);
-extern void Pane_Destroy(void *, int);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
@@ -46,7 +45,6 @@ typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 extern s32 LeagueHeadToHead_GetLosses();
 extern s32 LeagueHeadToHead_GetWins();
 
-extern void Pane_Create(void *);
 void* ModeMatch_Get(void);
 void* LeagueSave_Get(void);
 void LeagueSave_StartSave(void *);
@@ -92,7 +90,6 @@ void** LeagueMode_Create(void** arg0);
 void LeagueMode_Close(void);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void Pane_SetRoot(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -341,7 +338,6 @@ void *Node_AddChild(void *);
 void LeagueTeamNamePlate_SetBackByIndex(void *, s32); void LeagueTeamNamePlate_SetTeam(void *, s32);
 void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 void NumberText_SetColor(void *, s32); void NumberText_SetValue(s32, s32, s32, s32);
-void Pane_SetRoot(void *, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 

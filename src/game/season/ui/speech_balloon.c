@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -20,7 +21,6 @@ extern void *lbl_1_data_14DEC8[];
 extern void *lbl_1_data_14DEE0[];
 extern f32 lbl_1_data_14DEB8[4];
 extern f32 lbl_1_data_14DEB4;
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern int TextWindow_IsInState(void *, int);
 #pragma cplusplus on
 struct VObj5A6F90 {
@@ -110,7 +110,6 @@ struct VObj5A6F90 {
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" int Pane_GetScaleX(...);
 #pragma cplusplus reset
 #pragma fp_contract off
 extern "C" f64 sin(f64);
@@ -207,13 +206,8 @@ extern "C" void SpeechBalloon_Update(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 s32 lbl_1_data_14DEA0[4] = { 0x40000070, 0x40000070, 0x40000074, 0x40020e00 };
 f32 lbl_1_data_14DEB0 = 1.015f;
 f32 lbl_1_data_14DEB4 = 1.0f;

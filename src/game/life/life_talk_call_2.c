@@ -1,5 +1,6 @@
 /* Functions from 0x00459894 to 0x0045FD04 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 
 #pragma cplusplus on
@@ -67,7 +68,6 @@ extern void TalkCall_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void Slide_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void TalkPanel_Destroy(void *, s32);
 
@@ -908,7 +908,6 @@ void *LifeClubOfferRowList_Create(void *);
 void *LifeClubOffersPanel_Create(void *arg0, int arg1, int arg2) {
     extern u8 lbl_1_data_13A8B8[96];
     extern void TalkPanel_Create(void *);
-    extern void Pane_Create(void *);
     extern void Picture_Create(void *);
     extern void Slide_Create(void *);
     extern void ListCursor_Create(void *);

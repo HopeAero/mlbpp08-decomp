@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -29,7 +30,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern u8 *gGameState;
 extern void* Task_Start(void*, void*, s32);
 extern void *RemotePanel_Create(void *);
@@ -64,8 +64,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void UpdateTask_Destroy(void*, int);
 extern void *UpdateTask_Create(void *);
@@ -185,7 +183,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -268,11 +265,6 @@ extern void Screen_AttachNode(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -346,8 +338,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
@@ -916,7 +906,6 @@ extern u8 *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
 extern "C" s32 Pitch_GetInsideOutside(void);
-void Pane_SetPosXY(void *, f32, f32);
 s16 *Layout_GetPlace(s32, s32);
 void Picture_Load(void *, s32, s32);
 /* Tells for a second whether the swing with the Remote was early or late, in six words. */

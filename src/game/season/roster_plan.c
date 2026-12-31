@@ -1,5 +1,6 @@
 /* Functions from 0x005B1840 to 0x005B8634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *RoleMap_Create(void *arg0);
 extern int RosterPlan_AddPlayer(void *, u16);
 extern int RoleMap_GetCount(void *);
@@ -137,7 +138,6 @@ s32 Season_IsExpansionPlace(s32);
 void *TabList_Free(void *, int);
 int TabList_Clear(void *);
 void SeasonHelpArrows_Create(void *);
-void Pane_SetRoot(void *, int);
 void *TabList_Create(void *);
 void TabList_Reset(void *);
 void Memory_Delete();
@@ -181,9 +181,7 @@ public:
 };
 #pragma cplusplus reset
 extern void *Memory_New(u32);
-void Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
-void Pane_Destroy(void *, s32);
 void SeasonMessagePanel_SetMessageText(void *, s32);
 void HelpBox_SetText(void *, s32);
 typedef struct O5B1840 { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; s32 f_e4; } O5B1840;
@@ -1100,7 +1098,6 @@ void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetHeight(void *);
 s32 Rect_GetWidth(void *);
 void Pane_SetPos(void *, void *);
-f32 Pane_GetY(void *);
 void *PlayerNameCard_New(void *);
 void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 void *Picture_AddFromFile(void *, s32, s32, s32);
@@ -3018,14 +3015,9 @@ extern void SeasonHelpArrows_InitCount(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void * gRosterPlan;

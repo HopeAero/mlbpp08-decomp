@@ -1,5 +1,6 @@
 /* Functions from 0x000EBA78 to 0x000EF62C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -462,7 +463,6 @@ void MatchOptions_InitForPractice(void) {
     dst[0xB7] = src[24];
 }
 
-extern void Pane_Create(void *);
 extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 extern MenuCallback lbl_1_data_187B0[];
@@ -749,7 +749,6 @@ extern "C" void LineupMenu_Destroy(void *, s32);
 extern "C" void Picture_Destroy(void);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" int Memory_Delete(void *);
-extern "C" void Pane_Destroy(void *, s32);
 #pragma dont_inline on
 /* Destroys the three layout nodes of the bench panel. */
 extern "C" void *FielderMenu_DestroyBenchPanel(void *arg0, s32 arg1) {
@@ -892,8 +891,6 @@ extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 class ED30CPane {
 public:
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4();
@@ -923,8 +920,6 @@ extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32
 extern "C" void *fn_1_10D1C(void *);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" s32 Match_IsDhUsed(void);
 extern "C" void *LineupColumn_New(void *, void *, s32, s32);
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
@@ -1469,7 +1464,6 @@ extern "C" void FielderMenu_RefreshCards(ECCFCObj *arg0);
 extern "C" int LineupPick_GetIndex(int* arg0);
 extern "C" int LineupPick_GetColumn(int* arg0);
 extern "C" BOOL LineupPick_IsActive(u8 *arg0);
-extern "C" void Pane_GetWorldPos(f32 *, void *);
 extern "C" s32 Math_CopyVec4_F118(...);
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off

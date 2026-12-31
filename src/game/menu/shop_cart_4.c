@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 const u32 pageTexts_44EA0[2] = { 0x946, 0 };
@@ -216,12 +217,10 @@ void SoundOptions_ApplyFrom(s8 *__restrict arg0);
 typedef struct { s32 v[11]; } A6E2FF0;
 void *SoundMenu_Create(void *self_, s32 flag_) {
     void *Blinker_Destroy(void *, s32);
-    void *Pane_Destroy(void *, s32);
     void *Picture_Destroy(void *, s32);
     extern void Picture_Create(void *);
     extern void Blinker_Create(void *);
     extern void MenuScreen_Create(void *);
-    extern void Pane_Create(void *);
     u8 *self = (u8 *)self_;
     u8 flag = flag_;
     MenuScreen_Create(self);
@@ -281,7 +280,6 @@ void *SoundMenu_Create(void *self_, s32 flag_) {
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *arr, void *dtor, s32 size, s32 count);
 extern "C" void *Picture_Destroy(void *, s32);
-extern "C" void *Pane_Destroy(void *, s32);
 extern "C" void *Blinker_Destroy(void *, s32);
 extern "C" void *MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
@@ -378,10 +376,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-f32 Pane_GetX(void *);
-void Pane_AddX(void *, f32);
 void Picture_Load(void *, s32, s32);
 void Picture_LoadPalettes(void *, s32, s32);
 }
@@ -715,7 +709,6 @@ void Picture_SetData(void *, void *);
 void *SurfBuilder_Build(void *, s32);
 void *SurfBuilder_Create(s32);
 void *Layout_GetPlace(s32, s32);
-void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
 void *Screen_GetLayer(void *, s32);
 void Screen_AddHelpItem(void *, s32);
@@ -728,11 +721,6 @@ void CursorFrame_SetSizeKind(void *, s32);
 void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *FileData_LoadPalette(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_AddPosXY(void *, f32, f32);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetTreeRect(void *, void *);
 }
 struct Place6E4194 { s16 x, y; };
 struct Area6E4194 { f32 v[4]; };

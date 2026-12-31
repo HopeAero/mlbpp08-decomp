@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -86,7 +87,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void Screen_AttachNode(void *, void *);
@@ -168,7 +168,6 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 }
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
-void Pane_Create(void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -176,7 +175,6 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-void *Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
@@ -607,7 +605,6 @@ extern "C" void *SeasonTeamCell_New(void *arg0, s32 arg1, u8 arg2);
 #pragma cplusplus  on
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void *Memory_New(int);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -1282,14 +1279,9 @@ extern void CalendarDayInfo_Build(u8 *arg0);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 s32 stagePlace = 0x40051e60;
 s32 markPlaces_155938[2] = { 0x40051E44, 0x40051E40 };
 s32 numberPlaces_155940[2][2] = { { 0x40051E78, 0x40051E7C }, { 0x40051E70, 0x40051E74 } };

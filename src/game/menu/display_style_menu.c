@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -35,11 +36,9 @@ typedef struct { s32 a, b, c; } Tri2E4E38;
 extern void Picture_Load(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void TeamMoveMenu_ShowCursors(void *);
 #pragma cplusplus on
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
 extern void *MainSavePort_New(void *, s32);
 #pragma cplusplus on
@@ -100,9 +99,7 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
@@ -203,8 +200,6 @@ extern int Screen_SetState();
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
 
-extern "C" f32 Pane_GetX(void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 extern "C" void fn_1_E5030(void *, s32, s32);
 extern "C" void Screen_AddHelpItem(void *, s32);
@@ -212,8 +207,6 @@ extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
 static inline s32 PageDigits(s32 x) {
@@ -261,7 +254,6 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 
@@ -288,7 +280,6 @@ extern void MenuScreen_Build(void *);
 #pragma ppc_iro_level 1
 #pragma fp_contract off
 struct V2E2480 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma fp_contract reset
 #pragma ppc_iro_level reset
@@ -628,8 +619,6 @@ extern "C" {
 
 extern s8 *gGameState;
 s32 ListCursor_GetRow(void *);
-void Pane_AddX(void *, f32);
-void Pane_SetY(void *, f32);
 s32 Node_IsVisible(void *);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveUp(void *);
@@ -827,9 +816,6 @@ struct V2EC1D4 { virtual void v0(); virtual void v1(); virtual void v2(s32); };
 struct F2EC1D4 { f32 v[4]; };
 extern "C" {
 void *Math_SetRect(void *, f32, f32, f32, f32);
-void Pane_SetTreeRect(void *, void *);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetClipping(void *, s32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetHeight(void *, s32);
 void HelpBox_SetLineSpacing(void *, s32);

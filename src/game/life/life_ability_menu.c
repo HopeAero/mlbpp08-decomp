@@ -1,5 +1,6 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
@@ -22,9 +23,7 @@ void *Engine_GetSound(void);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Sound_PlayEffect(void *, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-void *Pane_GetPos(void *);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -33,7 +32,6 @@ extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-void Pane_SetPosXY(void *, f32, f32);
 void *PositionBadge_New(void *);
 s32 PackedPlayer_GetMainPosition(void *);
 void PositionBadge_SetPosition(void *, u8);
@@ -1455,7 +1453,6 @@ void LifeAbilityPlate_ShowPitch(void *, u8, u8, s32, s32);
 u8 *fn_1_40888C(void *, u8);
 u16 AbilityExp_GetPitch(void *, u8);
 s32 SeasonLayout_GetMarkerHeightByPair(s32, s32 *);
-void Pane_AddY(void *, f32);
 }
 /* the twelve kinds of pitch, two columns of six */
 typedef struct { u8 level : 5; u8 turn : 3; } Bits410B34;

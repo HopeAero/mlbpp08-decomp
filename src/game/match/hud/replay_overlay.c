@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -50,7 +51,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -82,8 +82,6 @@ extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern void *ReplayOverlay_Create(void *, s32, s32);
 extern void ReplayOverlay_UpdateTitle(void *);
@@ -98,8 +96,6 @@ extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void UpdateTask_Destroy(void*, int);
 extern void *UpdateTask_Create(void *);
@@ -144,9 +140,6 @@ extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -218,8 +211,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -236,7 +227,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -341,7 +331,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma pop
 
 #pragma cplusplus on
-extern "C" f32 Pane_GetX(void *);
 
 #pragma push
 #pragma inline_depth(8)
@@ -417,8 +406,6 @@ static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
 #pragma cplusplus on
 extern "C" {
 }
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 extern u8 *gMatch;
 #pragma push
 #pragma opt_optimizecontrolflow off
@@ -490,8 +477,6 @@ extern "C" void ReplayOverlay_Update(u8 *arg0) {
 }
 #pragma cplusplus reset
 void *SurfBuilder_Create(s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 void Picture_SetData(void *, void *);
 /* Creates the title, the sign and the button to skip a replay. */
 void ReplayOverlay_Build(void * self_, s32 parent) {
@@ -832,14 +817,9 @@ extern void UpdateTask_End_4B1C(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 const f64 lbl_1_rodata_9810[1] = { 4503601774854144.0 };

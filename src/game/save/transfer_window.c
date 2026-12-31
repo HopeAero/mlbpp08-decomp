@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct { u32 v[2]; } Pair2E6280;
 typedef struct { u32 v[3]; } Triple2E62F4;
 
@@ -40,7 +41,6 @@ extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void TeamMoveMenu_ShowCursors(void *);
 extern void PlayerPlate_SetMarkVisible(void *, s32);
 extern int Player_IsUsed(void *);
@@ -53,7 +53,6 @@ class V2E81DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 class VObj2E22FC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(f32, f32); };
 extern "C" VObj2E22FC *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 class V2E74E0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 class V2E5940 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(void *, void *); };
 #pragma cplusplus reset
@@ -118,10 +117,8 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void *MessageWindow_Create(void *, s32, s32);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_73FE0[];
@@ -215,7 +212,6 @@ extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
@@ -259,7 +255,6 @@ extern void Memory_Delete(void *);
 #pragma pool_data reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 
@@ -288,7 +283,6 @@ public:
 struct V2E2480 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void Math_ClearVec4(f32 *);
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma fp_contract reset
 #pragma ppc_iro_level reset
@@ -1654,14 +1648,9 @@ extern void MessageWindow_Update(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const u8 lbl_1_rodata_25850[12] = { 0, 223, 1, 16, 1, 8, 1, 8, 1, 20, 255, 255 };
 const u32 lbl_1_rodata_2585C[5] = { 0x400337fc, 0x40033844, 0x4003388c, 0x400338d4, 0x4003391c };
 void *lbl_1_data_73FA0[16] = {

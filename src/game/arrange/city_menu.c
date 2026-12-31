@@ -1,5 +1,6 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 s32 TeamPanel_CreateIn(...);
 u32 CityLabel_GetPicture(u32 arg0);
 
@@ -58,7 +59,6 @@ struct VObjC0 {
 #pragma cplusplus reset
 
 extern void fn_1_14344(void *);
-extern void Pane_SetClipping(void *, s32);
 extern void Pane_SetRect(void *, void *);
 extern u8 lbl_1_bss_7150[16];
 extern s32 CityMenu_IsScrolling(void *);
@@ -142,7 +142,6 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Create(void *);
 extern "C" void Picture_Create(void *);
 
 #pragma cplusplus on
@@ -186,17 +185,13 @@ static const s32 list3F000[7] = { 0x1F, 0x687, 0xBDD, 0x93B, 0x93F, 0x219, 0 };
 #pragma cplusplus on
 extern "C" { void *Screen_GetLayer(void *, s32); void *Screen_CreatePanel(void *, s32); 
 }
-extern "C" s32 Pane_SetRoot(void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-s32 Pane_SetRoot(void *);
 void *CityList_Create(void *);
 
-void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline on
 
@@ -364,7 +359,6 @@ s32 Input_IsPreviousTabPressed(s32);
 void ListCursor_MoveLeft(void *);
 void ListCursor_MoveRight(void *);
 void *Engine_GetSound(void);
-void Pane_SetClipping(void *, s32);
 void Pane_SetRect(void *, void *);
 void Sound_PlayEffect(void *, s32);
 extern u8 lbl_1_bss_7150[16];
@@ -672,7 +666,6 @@ extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void *Picture_AddFromImageAt(void *arg0, void *arg1, f32 arg2, f32 arg3);
 extern "C" void *Picture_AddFromFileAt(void *arg0, void *arg1, void *arg2, f32 arg3, f32 arg4);
 #pragma push
@@ -788,7 +781,6 @@ void CityMenu_OpenList(Obj40770 *arg0) {
 }
 #pragma cplusplus reset
 
-void Pane_AddY(void *, f32);
 void CityMenu_SetListActive(void *, s32, s32);
 void ScrollBar_SetCount(void *, s32);
 void ScrollBar_SetPosition(void *, s32, s32);
@@ -809,10 +801,8 @@ void CityMenu_ShowList(Obj40770 *arg0) {
 }
 
 s32 ListCursor_GetIndex(void *);
-void Pane_Create(void *);
 void Picture_Create(void *);
 void PictureList_Create(void *);
-void Pane_GetWorldPos(f32 *, void *);
 #pragma cplusplus on
 class VCls40954 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class VCls40A10 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(s32); };

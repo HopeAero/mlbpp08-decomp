@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void RecordMessage_AddText(u8 *arg0, u16 *arg1);
 extern void *memset(void *, int, u32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -29,7 +30,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     }
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -65,8 +65,6 @@ extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *lbl_1_data_EBE8[];
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -174,7 +172,6 @@ extern const u16 lbl_1_rodata_14CF4;
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -254,11 +251,6 @@ extern void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -331,8 +323,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
@@ -958,14 +948,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_EBE8[15] = {
     0, 0, (void *)RecordMessage_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

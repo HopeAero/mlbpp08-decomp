@@ -1,5 +1,6 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 void LifeAmountInput_StepWait(void *);
 void LifeAmountInput_StepChange(void *);
@@ -46,7 +47,6 @@ extern void Screen_AttachNode(void *, void *);
 
 extern void UpdateTask_Destroy(void*, int);
 
-extern void Pane_Create(void *);
 
 #pragma dont_inline on
 
@@ -60,8 +60,6 @@ extern void Pane_Create(void *);
 
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_Destroy(void *, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -264,8 +262,6 @@ f64 Math_SinOfFrame(s32 arg0) {
 extern void Math_CopyPoint(f32 *__restrict arg0, f32 *__restrict arg1);
 extern void Math_ClearVec4(void *arg0);
 extern void Pane_SetPos(void *, void *);
-extern void Pane_AddX(void *, f32);
-extern void Pane_AddY(void *, f32);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4BECE8;
 typedef V4BECE8 A4BECE8 __attribute__((aligned(16)));
 A4BECE8 lbl_1_bss_1DF90 = {0}; static A4BECE8 lbl_1_bss_1DFA0 = {0}; static A4BECE8 lbl_1_bss_1DFB0 = {0}; static A4BECE8 lbl_1_bss_1DFC0 = {0};
@@ -490,8 +486,6 @@ void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void *GradeIcon_CreateIn(void *);
 void *Screen_CreateButtonIcon(void *, s32);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
 void LifeAmountInput_SetDigitWidth(L4BF290_Obj *, int);
 void LifeAmountInput_SetLimits(L4BF290_Obj *, int, int);

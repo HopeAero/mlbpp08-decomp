@@ -562,7 +562,6 @@ extern "C" void *LeagueTeam_GetWinRate(s32);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 struct VDel3A4 {
     virtual ~VDel3A4();
@@ -616,8 +615,6 @@ extern void *LeagueTableCell_New(s32);
 extern void *LeagueTableHeader_New(s32, s32, s32);
 extern void LeagueTableMenu_GetPartPosition(void *, s32, s32);
 #pragma ppc_iro_level 1
-#pragma cplusplus on
-#pragma cplusplus reset
 #pragma ppc_iro_level reset
 
 extern void *lbl_1_data_12BC68[];

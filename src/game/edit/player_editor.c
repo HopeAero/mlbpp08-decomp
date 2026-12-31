@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -35,7 +36,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern void *PlayerTable_GetById(u16);
@@ -63,8 +63,6 @@ void EditNameMenu_PickRealPlayer(void *, void *);
 void Player_SetFirstName(void *, void *);
 void Player_SetLastName(void *, void *);
 void Player_SetSavedName(void *, void *);
-extern f32 Pane_GetY(void *);
-extern f32 Pane_GetX(void *);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -72,7 +70,6 @@ public:
 };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void MenuScreen_Build(void *);
 #pragma cplusplus reset
@@ -119,7 +116,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
@@ -202,8 +198,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void Pane_Destroy(void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -274,11 +268,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -403,7 +392,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -412,8 +400,6 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot();
 
 #pragma dont_inline on
 
@@ -871,7 +857,6 @@ void Scene_ShowBackground(void *);
 void fn_1_10C98(void *, s32);
 void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
-void Pane_AddPosXY(void *, f32, f32);
 void *CursorFrame_New(void *, s32);
 void *TeamCell_Create(void *, s32, s32);
 void *PlayerPlate_New(void *, s32);

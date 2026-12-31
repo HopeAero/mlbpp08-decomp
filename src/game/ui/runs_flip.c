@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -48,7 +49,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern u8 *gMatch;
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern unsigned int Node_IsVisible(void *);
@@ -97,7 +97,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -149,7 +148,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void Pane_SetScaleX(void *, f32);
 
 #pragma dont_inline on
 

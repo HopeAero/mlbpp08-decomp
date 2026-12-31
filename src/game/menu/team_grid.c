@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -7,13 +8,11 @@ extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
 extern void Memory_Delete(void *);
 extern void Slide_Create(void *);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class V24A0B4 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
     virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
 };
-extern "C" f32 Pane_GetY(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -74,7 +73,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Picture_Create(void *);
 extern void Picture_Destroy();
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_bss_E970[12];
 
@@ -179,7 +177,6 @@ static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {
     return i;
 }
 /* Blank columns to skip after each letter, by character code, in the two fonts (-1: no such letter). */
-extern void Pane_SetScaleX(void *, f32);
 /* Text sprite with its own copy of the string (NameText_SetText, NameText_SetBytes). */
 typedef struct TextSprite {
     u8 pad0[0x10A];
@@ -204,7 +201,6 @@ typedef struct TextSprite {
     s32 height;
     u8 fixedLength;
 } TextSprite;
-extern void *Pane_Create(void *);
 extern void *Memory_NewInHeap(int, int);
 
 typedef struct Unk2375Inner {
@@ -879,10 +875,7 @@ static inline u32 isSubstitute(u32 position) {
 
 #pragma push
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
-#pragma cplusplus reset
 #pragma pop
 
 extern void *FileData_LoadPalette(s32, s32);
@@ -1026,8 +1019,6 @@ typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Math_SetPoint(void *, f32, f32);
 
 #pragma cplusplus reset
@@ -1335,13 +1326,6 @@ void ScrollBar_SetPosY(void *, f32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void Node_SetDrawPass(void *, s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void Pane_SetZ(void *, f32);
-f32 Pane_GetX(void *);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetTreeRect(void *, void *);
 s32 Team_IsArrange(s32);
 s32 TeamList_GetTeam(s32, s32);
 void *TeamCell_Create(void *, s32, s32);
@@ -1680,7 +1664,6 @@ public:
     virtual void vf50(s32);
 };
 extern "C" {
-void Pane_GetWorldPos(void *, void *);
 void Math_SetPoint(void *, f32, f32);
 /* Shows or hides the mark over a team of a grid. */
 extern "C" void TeamGrid_ShowCellMark(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1699,7 +1682,7 @@ extern "C" void TeamGrid_GetTeamPos(void *arg0, u8 *arg1, s32 arg2) {
     for (i = 0; i < *(s32 *)(arg1 + 0x60); p++, i++) {
         V244AC4 *obj = p[0x4D0 / 4];
         if (arg2 == obj->vf4C()) {
-            Pane_GetWorldPos(arg0, obj);
+            Pane_GetWorldPos((f32 *)arg0, obj);
             return;
         }
     }
@@ -1941,10 +1924,6 @@ u32 TeamList_GetCount(u32 arg0) {
 
 extern s32 ListCursor_GetColumn(void *);
 extern s32 ListCursor_GetVisibleRow(void *);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern f32 Pane_GetX(void *);
-extern f32 Pane_GetY(void *);
 /* puts the frame and the tag of a cursor over its logo */
 void TeamGrid_PlaceCursor(void *self_, s32 side) {
     TeamGrid *self;
@@ -2005,7 +1984,6 @@ extern "C" void TeamGrid_ScrollToCursor(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Pane_GetRect(...);
 extern "C" s32 ListCursor_CountRows(...);
 class O245E40 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 const f32 lbl_1_rodata_20350[2] = { 1.0f, 0.0f };

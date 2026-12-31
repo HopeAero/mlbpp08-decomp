@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -75,7 +76,6 @@ typedef struct DLNode { void *vt; struct DLNode *next; struct DLNode *prev; } DL
 extern void CursorFrameHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void *NumberTextHolder_Access(void *);
 extern void NumberText_SetSymbol(void *, s32);
@@ -226,7 +226,6 @@ extern void AbilityRank_SetPlayer(void *, s16);
 extern void AbilityRank_Sort(void *);
 extern s32 *AbilityRank_GetAt(void *, s32);
 extern void *Window_New(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 extern void Window_AddText(void *, s32, u32, s32, s32);
@@ -313,7 +312,6 @@ extern "C" s32 CursorFrame_New(void *, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -358,7 +356,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus reset
 
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_Create(void *);
 extern "C" void MatchBonusRow_Build(void *);
 extern "C" void *MatchBonusRow_Create(void *arg0, s32 arg1);
 extern void *lbl_1_data_1602D8[];
@@ -469,7 +466,6 @@ void SeasonGauge_SetWidth(void *, f32);
 s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 void SeasonLayout_GetPicturePixelSize(void *, s32, s32);
 void Layout_LoadPoint(void *, s32, s32);
-void Pane_AddPos(void *, void *);
 }
 extern "C" void MatchBonusRow_Build(void *arg0) {
     Self6A49F4 *s = (Self6A49F4 *)arg0;
@@ -751,7 +747,6 @@ extern "C" void *MatchBonusRow_GetLevelNumber(u8 *arg0, s32 arg1) {
 
 extern void *lbl_1_data_160368[];
 extern void *MatchBonusTotal_Create(O3A *);
-extern void Pane_Create(void *);
 void *MatchBonusTotal_Create(O3A *arg0) {
     Pane_Create(arg0);
     arg0->vt = ((u32 *)lbl_1_data_160368);
@@ -2191,7 +2186,6 @@ extern "C" void *SeasonPracticePitchRow_New(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
@@ -2251,13 +2245,8 @@ extern void fn_1_546FE4(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_42598 = 5.0f;

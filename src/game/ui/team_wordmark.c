@@ -1,12 +1,12 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
 extern void Memory_Delete(void *);
-extern void Pane_Destroy(void *, s32);
 extern void *lbl_1_data_63FD8[];
 #pragma cplusplus on
 class Fn24036CDel { public: virtual ~Fn24036CDel(); };
@@ -18,7 +18,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Picture_Create(void *);
 extern void Picture_Destroy();
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_bss_E970[12];
 
@@ -118,7 +117,6 @@ static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {
     return i;
 }
 /* Blank columns to skip after each letter, by character code, in the two fonts (-1: no such letter). */
-extern void Pane_SetScaleX(void *, f32);
 /* Text sprite with its own copy of the string (NameText_SetText, NameText_SetBytes). */
 typedef struct TextSprite {
     u8 pad0[0x10A];
@@ -143,7 +141,6 @@ typedef struct TextSprite {
     s32 height;
     u8 fixedLength;
 } TextSprite;
-extern void *Pane_Create(void *);
 typedef struct {
     u32 unk0;
     u16 unk4;
@@ -809,10 +806,7 @@ static inline u32 isSubstitute(u32 position) {
 
 #pragma push
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
-#pragma cplusplus reset
 #pragma pop
 
 extern void *fn_1_23ED6C(void *, s32, u8);
@@ -1147,8 +1141,6 @@ P23F0EC lbl_1_data_63F88[4][5] = {{{48,5},{48,5},{0,5},{0,0},{0,0}},{{86,74},{0,
 extern "C" void *LogoLetters_Create(void *arg0);
 extern "C" void LogoLetters_SetMode(void *arg0, s32 arg1);
 extern "C" void LogoLetters_ShowRecord(void *arg0, void *arg1);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void Surf_SetQuadUv(void*, s32, s16, s16, s16, s16);
 extern "C" void Surf_SetQuadPos(void*, s32, s32, s32);
 extern "C" void *TeamNameText_CreateIn(void *, int, int);
@@ -1337,14 +1329,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void * lbl_1_data_63FD8[16] = {
     0, 0, (void *)fn_1_23EFAC, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

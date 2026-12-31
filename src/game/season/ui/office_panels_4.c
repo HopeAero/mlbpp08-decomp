@@ -1,5 +1,6 @@
 /* Functions from 0x00694E90 to 0x006966CC of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -11,7 +12,6 @@ extern void *OfficeStandingsWidgetList_GetEntry(void *arg0, void *arg1);
 void Math_ClearVec4(f32 *);
 void Layout_LoadPoint(void *, s32, s32);
 extern void Memory_Delete(void *);
-extern void Pane_Destroy(void *, int);
 extern s32 Pane_SetPos(void *);
 extern void *lbl_1_data_15F3A4[];
 extern void *lbl_1_data_15F3B0[];
@@ -39,7 +39,6 @@ public:
 extern void *Memory_New(u32);
 void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2);
 s32 OfficeDivisionStandings_Build(u8 *, void *);
-void *Pane_Create(void *);
 void *OfficeStandingsValueList_InitStorage(void *);
 void *OfficeStandingsWidgetList_InitStorage(void *);
 int Math_LimitRange(int lo, int hi, int v);
@@ -86,7 +85,6 @@ extern s32 Season_GetUserTeam();
 #pragma cplusplus reset
 
 extern void Picture_Load(void *, s32, u32);
-extern void Pane_AddY(void *, f32);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -106,16 +104,10 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset

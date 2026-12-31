@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *fn_1_ABE4C(void *arg0, int arg1);
 #pragma cplusplus on
 struct VTitleA9D48 {
@@ -59,7 +60,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern int fn_1_8B374(int *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -85,13 +85,9 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern void PositionBadge_SetPosition(void *, void *);
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 void Screen_DetachNode(void *);
 void Screen_InsertNode(void *, void *, s32);
@@ -141,10 +137,7 @@ extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -219,8 +212,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -239,7 +230,6 @@ extern void PlayerPlate_SetName(void *, u16 *);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 
@@ -265,7 +255,6 @@ extern "C" {
 #pragma opt_common_subs reset
 
 extern void *SurfBuilder_Create(s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -336,8 +325,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma pop
 
 #pragma cplusplus on
-extern "C" f32 Pane_GetY(void *);
-extern "C" f32 Pane_GetX(void *);
 
 #pragma push
 #pragma inline_depth(8)
@@ -394,8 +381,6 @@ void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 extern "C" {
 }
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 #pragma push
 #pragma opt_optimizecontrolflow off
 
@@ -413,9 +398,6 @@ void Pane_SetY(void *, f32);
 #pragma use_lmw_stmw reset
 
 void *SurfBuilder_Create(s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -443,7 +425,6 @@ s32 Match_IsLifeMode(void);
 
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
@@ -461,7 +442,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 extern "C" {
 s32 Match_IsSeasonMode(void);
@@ -482,11 +462,6 @@ s32 Team_IsArrange(u8);
 
 #pragma scheduling off
 #pragma scheduling reset
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
-void Pane_AddX(void *, f32);
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
@@ -549,7 +524,6 @@ extern "C" {
 #pragma cplusplus on
 
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 #pragma push
 #pragma opt_optimizecontrolflow off
 
@@ -570,7 +544,6 @@ void Pane_SetPosXY(void *, f32, f32);
 
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
@@ -885,7 +858,6 @@ void fn_1_A9D44(void) {
 
 extern void Picture_SetData(void *, void *);
 extern void *TeamCell_CreateOtherIn(void *, s32, s32);
-extern void Pane_AddPosXY(void *, f32, f32);
 extern void NumberText_SetAverage(void *, s32, s32);
 extern void NumberText_SetColor(void *, s32);
 extern s32 Player_GetBattingAverage(s32);
@@ -905,12 +877,9 @@ extern s32 Player_GetRunSpeed(s32);
 extern s32 Player_GetSavedNameLetter(s32, s32);
 extern void *PositionBadge_New(void *);
 extern void *Screen_CreateButtonIcon(void *, s32);
-extern void *Pane_GetPos(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void *Math_SetPoint(void *, f32, f32);
 extern void Vec_Subtract(void *, void *, void *);
-extern f32 Pane_GetX(void *);
-extern f32 Pane_GetY(void *);
 #pragma cplusplus on
 typedef struct { s32 image; s32 place; } ImagePair_A9D48;
 /* images of the left and right side of a row, one list per kind of row; a list ends with 0 */
@@ -1370,7 +1339,6 @@ struct Sprite_AB5F4 {
     virtual void show(s32 on);
 };
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_AddX(void *, f32);
 extern "C" f32 Node_GetAlpha(void *);
 #define SPRITE_AB5F4(p) ((Sprite_AB5F4 *)(p))
 /* the rows slide in from the right, one after another, while their arrows appear */

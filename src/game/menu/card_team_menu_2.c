@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -63,7 +64,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-extern void *Pane_Create(void *);
 extern void Picture_SetAutoPos(void *, s32);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
@@ -72,7 +72,6 @@ extern s32 CardCollection_GetTeamSize(s32);
 extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateEnter(void *);
-extern f32 Pane_GetY(void *);
 #pragma cplusplus on
 extern "C" void MenuScreen_Build(void *);
 #pragma cplusplus reset
@@ -117,7 +116,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void *Screen_CreatePanel(s32, s32);
 extern void SlideGroup_Reset(void *);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -203,8 +201,6 @@ extern void Scene_ForgetAfter(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_SetY(void *, f32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -280,11 +276,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -415,8 +406,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot();
 
 #pragma dont_inline on
 
@@ -757,8 +746,6 @@ void CardTeamMenu_BuildParts(void *self_) {
     void NumberText_SetColor(void *, s32);
     void Math_ClearVec4(void *);
     void Math_CopyVec4_F118(void *, void *);
-    void *Pane_SetPosXY(void *, f32, f32);
-    void Pane_SetRoot(void *, s32);
     s16 *Layout_GetPlace(s32, s32);
     void Picture_SetAutoPos(void *, s32);
     void Picture_Load(void *, s32, s32);
@@ -785,9 +772,6 @@ void CardTeamMenu_BuildParts(void *self_) {
     void Blinker_SetFade(void *, s32);
     void *ScreenShade_Add(void *);
     void Math_ClearRect(Vec4EF980 *);
-    void Pane_SetTreeRect(void *, Vec4EF980 *);
-    void Pane_SetClipping(void *, s32);
-    void Pane_SetRectTransformed(void *, s32);
     void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
     void *fn_1_10D1C(void *);
     void ScrollBar_SetPos(void *, f32, f32);
@@ -1195,7 +1179,6 @@ void CardTeamMenu_RefreshDivision(u8 *arg0) {
 #pragma cplusplus on
 struct A4F0DAC { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *); };
 struct B4F0DAC { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" void Pane_AddY(void *, f32);
 extern "C" s32 Label_GetLetterHeight(void *);
 extern "C" void CardTeamMenu_ToggleComment(u8 *self) {
     u8 buf[0x800];

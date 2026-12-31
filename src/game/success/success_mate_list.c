@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern s32 SurfBuilder_Clear();
 #pragma cplusplus on
@@ -14,7 +15,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern void *SuccessStage_Get(void);
 extern void Picture_Load(void *, s32, u32);
 extern void *Picture_AddEmpty(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void UpdateTask_Create(void *);
 extern void UpdateTask_Destroy(void *, int);
@@ -26,7 +26,6 @@ extern void Slide_Create(void *);
 extern void SuccessMateList_Init(void *);
 extern void SuccessMateList_SetState(void *, s32);
 extern void *lbl_1_data_53010[];
-extern void Pane_Create(void *);
 
 extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
@@ -62,7 +61,6 @@ extern void *SuccessMateList_Create(void *, s32);
 extern const f32 lbl_1_rodata_184B0[];
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetClipping(void *, s32);
 /* Opens the list of team mates. */
 void *SuccessMateList_Open(void *arg0, s32 arg1) {
     extern void *gSuccessMateList[];
@@ -743,7 +741,6 @@ class V1F5838 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" void Pane_SetX(void *, f32);
 /* Places the whole list sideways, once it is ready. */
 extern "C" s32 SuccessMateList_SetX(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 0x158) != 5) {

@@ -1,5 +1,6 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct {
     void *pad[2];
@@ -235,13 +236,8 @@ extern void ListCursor_SetCount(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
 extern void ListCursor_SetVisibleColumns(void *, s32);
 extern void ListCursor_SetVisibleRows(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetRectTransformed(void *, s32);
 extern f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
-extern void Pane_SetTreeRect(void *, f32 *);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
 void Surf_SetQuadTexture(void *, int, u8);
 extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
@@ -250,7 +246,6 @@ extern void Surf_SetQuadCount(void *, s32);
 extern void *fn_1_B9BC8(void *);
 extern void Picture_SetData(void *, void *);
 extern void Picture_SetLinearFilter(void *, s32);
-extern void Pane_SetScaleXY(void *, f32, f32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern void ScrollBar_SetPos(void *, f32, f32);
 extern void *CursorFrame_New(void *, s32);
@@ -346,19 +341,16 @@ extern void Scene_Init(void *);
 extern void Camera_Create(void *);
 extern void Node3D_Init(void *);
 extern void ListCursor_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 f32 TravelMap_GetPlaceX(void *, s32);
 f32 TravelMap_GetPlaceY(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
 void TravelMap_ScrollList(DayMap *, f32);
-extern void Pane_SetY(void *, f32);
 extern s32 ListCursor_GetLastVisibleRow(void *);
 extern void ScrollBar_SetPosition(void *, s32, s32);
 f32 Math_Sqrt(f32);
 
 extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void Node3D_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
@@ -368,8 +360,6 @@ extern void Memory_Delete(void*);
 void TravelMap_GoToPlace(DayMap *, s32, s32);
 void TravelMap_UpdateName(void *, void *, s32);
 void TravelMap_SetCamera(void *, f32, f32);
-extern f32 Pane_GetY(void *);
-extern void Pane_AddY(void *, f32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsDeletePressed(s32);
@@ -379,7 +369,6 @@ extern void ListCursor_MoveUp(void *);
 extern void ListCursor_MoveDown(void *);
 extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
-extern void Pane_SetX(void *, f32);
 extern s32 ListCursor_GetVisibleRow(void *);
 extern f32 Math_SinFloat(f32);
 void TravelMap_PickNextTrip(DayMap *);

@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 void *SeasonSceneQueue_GetOrCreateContext(void);
@@ -16,7 +17,6 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *v) {
 #pragma cplusplus reset
 void Layout_LoadPoint(void *, s32, s32);
 extern void Memory_Delete(void *);
-extern void Pane_Destroy(void *, int);
 extern s32 Pane_SetPos(void *);
 #pragma cplusplus on
 class VObj08 {
@@ -36,7 +36,6 @@ public:
 #pragma cplusplus reset
 extern void *Memory_New(u32);
 extern void *lbl_1_data_15F3F0[];
-void *Pane_Create(void *);
 void *OfficeGameWeather_Create(void *, void *, void *);
 s32 OfficeGameWeather_Build(void *);
 extern void UpdateTask_Create(void *);
@@ -101,7 +100,6 @@ extern void Picture_Load(void *, s32, u32);
 
 #pragma use_lmw_stmw reset
 
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -539,14 +537,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_15F3F0[16] = {

@@ -1,5 +1,6 @@
 /* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -173,9 +174,7 @@ void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -568,7 +567,6 @@ void LifeDraftPanel_RunStep(void) {
 
 extern s32 ListCursor_GetRow(void *);
 extern s32 ListCursor_GetColumn(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class VObj4563BC_134 {
 public:
@@ -611,7 +609,6 @@ extern "C" {
     void LifeInputPanel_Build(void *);
     void *LifeInputPanel_GetGroup(void *);
     VObj4563BC_134 *Screen_CreatePanel(void *, s32);
-    void Pane_SetRoot(void *, s32);
     void Screen_AttachNode(void *, void *);
     void Picture_Load(void *, s32, s32);
     u32 __cvt_fp2unsigned(f32);
@@ -2051,7 +2048,6 @@ extern "C" void LifeOfferPanel_Release(void *arg0) {
 #pragma cplusplus on
 extern "C" u8 LifeOffer_GetYears(u8 *arg0);
 extern "C" u16 Life_GetPlayerId(void);
-extern "C" int Pane_GetX(...);
 #pragma cplusplus reset
 #pragma dont_inline on
 extern s32 lbl_1_data_13A298[];

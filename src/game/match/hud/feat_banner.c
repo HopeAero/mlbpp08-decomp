@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -48,7 +49,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -86,8 +86,6 @@ extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -129,7 +127,6 @@ extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -219,7 +216,6 @@ extern const u16 lbl_1_rodata_14CF4;
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
@@ -245,7 +241,6 @@ extern "C" {
 
 extern void *Label_Add(void *, s32, u16);
 extern void *SurfBuilder_Create(s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -419,7 +414,6 @@ extern u8 *gMatch;
 #pragma use_lmw_stmw reset
 
 void *SurfBuilder_Create(s32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -447,7 +441,6 @@ s32 Match_IsLifeMode(void);
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
@@ -463,7 +456,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 extern "C" {
 s32 Match_IsLifeMode(void);
@@ -1236,7 +1228,6 @@ extern "C" void *SurfBuilder_Create(s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" void Text_SetLineSpacing(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern u32 lbl_1_rodata_14CE8;
 /* Creates the window, two names and two lines of text of the banner. */
 void FeatBanner_Build(void *arg0) {
@@ -1293,14 +1284,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern u8 lbl_1_data_B6B8[];
 extern u8 lbl_1_data_B6D4[];
 extern u8 lbl_1_data_B6F4[];

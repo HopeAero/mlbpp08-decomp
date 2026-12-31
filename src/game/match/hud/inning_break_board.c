@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -49,7 +50,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -87,8 +87,6 @@ extern "C" void FormIcon_SetPicture(void *, u8);
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *InningBreakBoard_Create(void *, void *);
@@ -101,8 +99,6 @@ extern void InningBreakBoard_UpdateDelay(u8 *);
 extern void fn_1_A4BE8(void);
 extern void InningBreakBoard_UpdateSlideOut(void *);
 extern s32 lbl_1_bss_1E138;
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void UpdateTask_Destroy(void*, int);
 extern void *UpdateTask_Create(void *);
@@ -147,10 +143,7 @@ extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -222,8 +215,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -240,7 +231,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -265,7 +255,6 @@ extern "C" {
 #pragma opt_common_subs reset
 
 extern void *SurfBuilder_Create(s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -346,8 +335,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma pop
 
 #pragma cplusplus on
-extern "C" f32 Pane_GetY(void *);
-extern "C" f32 Pane_GetX(void *);
 
 #pragma push
 #pragma inline_depth(8)
@@ -423,8 +410,6 @@ static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
 #pragma cplusplus on
 extern "C" {
 }
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 extern u8 *gMatch;
 #pragma push
 #pragma opt_optimizecontrolflow off
@@ -443,9 +428,6 @@ extern u8 *gMatch;
 #pragma use_lmw_stmw reset
 
 void *SurfBuilder_Create(s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void Pane_SetRoot(void *, s32);
 void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -473,7 +455,6 @@ s32 Match_IsLifeMode(void);
 
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
@@ -490,7 +471,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
 
 void NumberText_SetAlign(void *, s32);
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 extern "C" {
 s32 Match_IsSeasonMode(void);
@@ -638,12 +618,6 @@ void InningBreakBoard_UpdateDelay(u8 *arg0) {
 #pragma scheduling off
 #pragma scheduling reset
 extern s32 fn_1_A4BE0(s32 arg0);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
-void Pane_AddX(void *, f32);
-void Pane_AddY(void *, f32);
 extern f32 lbl_1_data_B660;
 #pragma push
 #pragma inline_depth(8)

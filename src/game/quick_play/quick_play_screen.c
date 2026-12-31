@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 void *Input_GetPad(s32 arg0);
 
@@ -92,12 +93,10 @@ extern u8 *gMatch;
 extern void QuickPlayScreen_RefreshResult(void *);
 extern int Match_IsSuccessMode(void);
 extern void UpdateTask_Destroy(void *, int);
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern void *PlayerTable_GetById(u16);
 void *Player_GetSavedName(void *);
-extern f32 Pane_GetY(void *);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class VObj502128 {
@@ -158,7 +157,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void SlideGroup_Create(void *);
 extern void SlideGroup_Reset(void *);
@@ -227,7 +225,6 @@ extern void Season_GetCalendar(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_SetY(void *, f32);
 
 #pragma dont_inline on
 
@@ -1042,8 +1039,6 @@ extern "C" void *InningBoard_Add(void *, void *, f32, f32);
 extern "C" void fn_1_1B332C(void *, s32);
 extern "C" void InningBoard_Show(void *, s32);
 extern "C" void *Pane_SetPos(void *, void *);
-extern "C" void Pane_SetY(void *, f32);
-extern "C" void *Pane_SetZ(void *, f32);
 extern "C" void QuickPlayScreen_RefreshScoreboard(u8 *);
 extern "C" void QuickPlayScreen_RefreshSpeed(u8 *);
 extern "C" void QuickPlayScreen_ShowOrderHelp(u8 *);
@@ -2870,8 +2865,6 @@ extern "C" void CallText_SetHeight(void *, f32);
 extern "C" void QuickPlayScreen_SetCall(void *, u8);
 extern "C" s32 Season_IsAllStarDay(u8 *);
 extern "C" void Math_SplitTwoDigits(u8, u16 *, u16 *);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 /* Shows the word of the call and, with a home run of Season, which number it is. */
 extern "C" s32 QuickPlayScreen_DrawCall(void *arg0) {
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
@@ -3040,7 +3033,6 @@ extern "C" void QuickPlayScreen_ShowPanels(u8 *arg0) {
     }
 }
 extern "C" void Node_SetDrawPassTree(void *, s32);
-extern "C" f32 Pane_GetY(void *);
 extern "C" f32 fn_1_5108E0(void *);
 extern "C" s32 fn_1_294DC0(u16, u8, u8);
 extern "C" void MiniMan_SetDepth(void *, u8, f32);

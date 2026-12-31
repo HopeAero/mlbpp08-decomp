@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -33,7 +34,6 @@ extern void *Memory_NewInHeap(s32, s32);
 extern void *Memory_New(u32);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetPos(void *, void *);
 extern void Picture_Load(void *, s32, s32);
@@ -589,14 +589,9 @@ extern void SeasonHelpArrows_InitCount(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset

@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *SeasonRegisterListIter_Get(void *arg0);
@@ -16,7 +17,6 @@ static inline void clearFlags6C0F58(void *p) {
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->hi = 0;
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->b = 0;
 }
-extern void Pane_Create(void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -39,10 +39,7 @@ public:
 static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetRoot(void *, int);
 
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 
 #pragma dont_inline on
@@ -549,13 +546,8 @@ extern void SeasonRegisterPage_DestroyThunk(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_161E88[18] = {
     0, 0, (void *)SeasonRegisterPage_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

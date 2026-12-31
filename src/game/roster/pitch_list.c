@@ -1,5 +1,6 @@
 /* Functions from 0x0008843C to 0x00089124 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void Node_SetAlpha(void *, f32);
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
@@ -19,7 +20,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
-extern void Pane_Destroy(void *, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -42,8 +42,6 @@ extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 void Picture_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void UpdateTask_Destroy(void*, int);
@@ -238,7 +236,6 @@ extern "C" Pitch_887A0 Player_GetPitchSlot(void *, u8);
 extern "C" void Pitch_CopySlot(void *, const Pitch_887A0 &);
 extern "C" u8 PitchSlot_GetType(u8 *);
 extern "C" u8 PitchSlot_GetLevel(u8 *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* reads the pitches of a player and places their icons */
@@ -373,7 +370,6 @@ extern "C" void PitchSlot_SetType(u8 *, int);
 extern "C" void PitchSlot_SetLevel(u8 *, int);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void Picture_SetLinearFilter(void *, s32);
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
 extern "C" void *FileData_LoadPalette(s32, u32);
 /* hangs the parts of the chart from its parent and gives them their images */
 extern "C" void PitchList_Build(void *arg0, void *parent) {
@@ -446,7 +442,6 @@ extern void UpdateTask_OnMessage(void);
 
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);

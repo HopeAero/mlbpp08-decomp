@@ -1,5 +1,6 @@
 /* Functions from 0x00425B94 to 0x00432FD4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *lbl_1_data_1358F0[];
 #pragma cplusplus on
 struct D6A40_Del {
@@ -62,7 +63,6 @@ extern void Text_AppendLetters(void *, void *, s32);
 extern void LifeItemFocus_PlaceOnRow(void *, s32);
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Flag0;
 extern void *CursorFrame_NewOnPicture(void *, s32, s32, void *);
-extern void *Pane_GetPos(void *);
 extern s32 sprintf(char *, const char *, ...);
 extern u32 strlen(const char *);
 extern u8 atoi(void *);
@@ -105,7 +105,6 @@ extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
 extern void Memory_Delete(void *);
 extern void *SeasonScreen_Create(void *);
-extern void Pane_Create(void *);
 extern void *lbl_1_data_1359E0[];
 void *LifeItemActions_Create(void *);
 void *LifeItemButtons_Create(void *);
@@ -115,7 +114,6 @@ void *LifeBagSlots_Create(void *);
 void *LifeHomeItems_Create(void *);
 void *LifeItemSlot_Create(void *);
 void LifePropertyFocus_PlaceCursor(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -129,7 +127,6 @@ extern void *Math_SetPoint(void *, f32, f32);
 extern void Math_CopyPoint(void *, void *);
 extern void LifeItemFocus_PlaceCursor(void *, s32, void *);
 extern s32 ListCursor_GetIndex(void *);
-void Pane_SetPosXY(void *, f32, f32);
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 typedef struct Unk54CB10Tbl { Unk54CB10 e[3]; } Unk54CB10Tbl;
 extern void LifeLoadMenu_SetHandler(void *, Unk54CB10);
@@ -426,7 +423,6 @@ extern "C" void Screen_SetState(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" s32 SurfBuilder_Build(s32, s32);
 extern "C" s32 SurfBuilder_Create(s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -810,7 +806,6 @@ void YesNoWindow_SetText(void *, s32, s32, s32, s32);
 void YesNoWindow_Open(void *, s32, s32);
 void Math_ClearVec4(void *);
 void Screen_AttachNode(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Layout_LoadPoint(void *, s32, s32);
 extern void LifeCarsView_RemoveCar(void *, u8);
 extern void Life_RemoveCar(u8);
@@ -938,7 +933,6 @@ void *YesNoWindow_Add(s32, s32, s32, s32, s32);
 s32 SurfBuilder_Create(s32);
 void LifePropertyMenu_DrawLabels(void *, s32);
 void Screen_AttachNode(void *, s32);
-void Pane_SetRoot(void *, s32);
 s32 SurfBuilder_Build(s32, s32);
 void Picture_SetData(void *, s32);
 /* Tells whether the description is shown. */
@@ -1416,7 +1410,6 @@ void LifePropertyButtons_BuildCursor(void *p);
 void LifePropertyButtons_DrawAll(void *p);
 s32 SurfBuilder_Create(s32 arg0);
 void Screen_AttachNode(void *, s32);
-void Pane_SetRoot(void *, s32);
 s32 SurfBuilder_Build(s32, s32);
 /* Tells which text names a person of the family: wife, oldest son, second daughter. */
 u8 LifeFamilyView_GetKindText(void *p, s32 i) {
@@ -4123,8 +4116,6 @@ u8 LifeHomeItems_CountRows(void *arg0) {
 
 void Math_SetRect(void *, f32, f32, f32, f32);
 void Pane_SetRect(void *, void *);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetClipping(void *, s32);
 #pragma fp_contract off
 /* Sets the window through which two rows of things are seen. */
 void LifeHomeItems_BuildWindow(s32 arg0, s32 arg1, f32 *__restrict arg2, f32 *__restrict arg3) {
@@ -5010,7 +5001,6 @@ u16 LifeItemFocus_GetChosenEquipIndex(void *arg0) {
 #pragma cplusplus on
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V431D3C;
 extern "C" void Math_CopyPoint(void *, void *);
-extern "C" void *Pane_GetPos(void *);
 extern "C" s32 LifeItemFocus_IsOnSecondRow(void *);
 extern "C" u16 LifeItemFocus_GetRow(u8 *);
 extern "C" void Math_ClearVec4(void *);

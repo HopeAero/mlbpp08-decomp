@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
@@ -55,7 +56,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
 extern void *Node_AddChild(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *WindowHolder_Access(void *);
 extern void NodeHolder_Set(void *, void *);
 extern void *NodeHolder_Access(void *);
@@ -78,8 +78,6 @@ void NumberTextHolder_InitNull(void);
 void SeasonTeamCellHolder_Init(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_162B00[];
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void Finance_AddTaxCount(void);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
@@ -223,8 +221,6 @@ extern "C" Wgt6C4E80 *SeasonTeamCell_New(void *, s32, s32);
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void Pane_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -796,14 +792,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_162B00[34] = {
     0, 0, (void *)RosterPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

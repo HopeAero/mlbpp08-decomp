@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -57,7 +58,6 @@ void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
-extern f32 Pane_GetY(void *);
 extern s32 ListCursor_GetFirstRow(void *);
 extern s32 PlayerPlate_GetHeight(void);
 extern u8 *gMiniMatch;
@@ -92,11 +92,6 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern void Pane_Create(void *);
-#pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
-#pragma cplusplus reset
-extern void Pane_SetY(void *, f32);
 extern s32 Picture_Load(void *, s32, s32);
 extern void MenuScreen_Build(void *);
 extern void *Scene_GetManager(void);
@@ -192,9 +187,6 @@ void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 
 #pragma dont_inline on
@@ -599,7 +591,6 @@ static u8 lbl_1_data_6E830[16][2] = { { 2, 2 }, { 0, 0 }, { 9, 9 }, { 6, 5 }, { 
 #pragma optimization_level 3
 extern "C" void __construct_array(void *, void *(*)(void *), void *(*)(void *, s32), s32, s32);
 extern "C" void MenuScreen_Create(void *);
-extern "C" void Pane_Create(void *);
 /* Sets up the batting practice pitcher and pitch-type screen with default machine pitches and cursors. */
 extern "C" void *PracticePitcherMenu_Create(void *arg0) {
     Screen2980 *self = (Screen2980 *)arg0;
@@ -1042,7 +1033,6 @@ extern "C" void PracticePitcherMenu_AddHelpItems(u8 *arg0, u32 arg1) {
 #pragma cplusplus on
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *TeamPicker_CreateIn(void *, void *, s32);
@@ -1054,9 +1044,7 @@ extern "C" void Math_ClearVec4(void *);
 extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" s32 PlayerPlate_GetWidth(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Pane_SetTreeRect(void *, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" s32 TeamPicker_GetTeam(void *);
 extern "C" void PracticePitcherMenu_FillPitchers(struct Screen2980 *, s32, s32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
@@ -1092,8 +1080,6 @@ extern "C" u32 FileData_LoadPalette(int, u32);
 extern "C" void SlideGroup_Add(void *, void *);
 extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" void *Engine_GetRootNode(void);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
@@ -1545,7 +1531,6 @@ extern "C" void PracticePitcherMenu_WaitTeamSlideIn(u8 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" void Pane_AddY(void *, f32);
 extern "C" s32 TeamPicker_IsMoving(void *);
 extern "C" s32 Input_IsGroupLeftPressed(s32);
 extern "C" s32 Input_IsGroupRightPressed(s32);

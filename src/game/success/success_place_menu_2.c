@@ -195,10 +195,6 @@ extern void Sound_Post(int);
 
 extern int Input_IsCancelPressed(int);
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
@@ -218,7 +214,6 @@ extern int Input_IsAcceptPressed(int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void SuccessBlinkWindow_Create(void *);
 

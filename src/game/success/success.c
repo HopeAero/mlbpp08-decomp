@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "item_data.h"
 extern void Success_StepWaitSystem(u8 *);
 extern void Success_StepStart(void *);
@@ -86,7 +87,6 @@ public:
 };
 #pragma cplusplus reset
 extern void Memory_Delete(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class Obj1EBD04 {
 public:
@@ -822,7 +822,6 @@ extern u8 gMem1Heap[];
 extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 NamePool_New(...);
 extern "C" void LoadingSign_Show();
-extern "C" s32 Pane_SetZ(...);
 extern const f32 lbl_1_rodata_184AC[];
 extern "C" s32 Engine_GetRootNode(...);
 extern "C" s32 Screen_AttachNode(...);
@@ -830,7 +829,6 @@ extern "C" s32 GameRoot_GetScreenLayer(...);
 extern u8 lbl_1_data_52C58[];
 extern "C" s32 Camera_Create(...);
 extern "C" s32 Scene_Init(...);
-extern "C" s32 Pane_Create(...);
 extern "C" s32 OriginNode_Create(...);
 extern "C" s32 Node_Init(...);
 extern "C" s32 Picture_Create(...);
@@ -946,7 +944,6 @@ extern "C" void MatchResult_Copy(Record1F2030 *dst, const Record1F2030 *src) {
 
 extern void Camera_Destroy(void *, int);
 extern void Scene_Destroy(void *, int);
-extern void Pane_Destroy(void *, int);
 extern void OriginNode_Destroy(void *, int);
 extern void Node_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);

@@ -1,5 +1,6 @@
 /* Functions from 0x006925E0 to 0x00694114 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -233,10 +234,6 @@ void OfficeActions_UpdateIdle(void) {
 
 extern const s32 lbl_1_rodata_41A48[108];
 extern void Math_ClearRect(void *);
-extern f32 Pane_GetWorldX(void *);
-extern f32 Pane_GetWorldY(void *);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetTreeRect(void *, f32 *);
 extern void Node_SetAlphaTree(void *, f32);
 extern void Node_SetAlpha(void *, f32);
 extern void *NodeHolder_Access(void *);
@@ -383,7 +380,6 @@ s32 OfficeActions_SaveAdvanceChoices(u8 *arg0) {
     return 1;
 }
 
-extern void *Pane_GetPos(void *);
 #pragma cplusplus on
 class VObj693180 {
 public:
@@ -498,9 +494,6 @@ extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Picture_Load(void *, s32, u32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_AddY(void *, f32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 extern void ListCursor_SetHorizontalMode(void *, s32);
 s32 OfficeActions_BuildDailyChoices(u8 *arg0, s32 arg1, s32 arg2);
@@ -737,7 +730,6 @@ extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void Window_SetStyle(void *, s32);
 extern void WindowBox_OpenNow(void *);
 extern void ListCursor_SetIndex(void *, s32);
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 extern "C" void WindowBoxHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 #pragma dont_inline on

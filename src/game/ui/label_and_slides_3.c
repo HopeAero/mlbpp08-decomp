@@ -1,7 +1,6 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetScaleXY(void *, f32, f32);
+#include "engine/2d/pane.h"
 extern void Memory_Delete(void *);
 extern void UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
@@ -21,11 +20,9 @@ extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern void Picture_SetLinearFilter(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_SetData(void *, void *);
 extern s32 Layout_CopyPoint(f32 *, s16 *);
 extern void Pane_SetPos(void *, f32 *);
-extern void Pane_SetRoot();
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_45518[];
 extern void *TextWindow_GetTeamName(void *, u32);

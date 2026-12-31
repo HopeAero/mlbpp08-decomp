@@ -1,7 +1,7 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 struct VDel5557D4 { virtual void vf08(int); };
 #pragma cplusplus reset
@@ -134,7 +134,6 @@ void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -596,7 +595,6 @@ extern "C" {
 extern void Math_ClearVec4(void *);
 extern void *Screen_GetLayer(s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
@@ -689,7 +687,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma dont_inline reset
 #pragma cplusplus  on
 extern "C" void *Screen_GetLayer(s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1234,8 +1231,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 extern void Picture_Draw(void);
@@ -1763,7 +1758,6 @@ extern "C" void LeagueTeamCards_ShowCursor(void *arg0, s32 arg1);
 #pragma optimize_for_size on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *obj, s32 flag);
 #pragma optimize_for_size off
 #pragma dont_inline off
 #pragma optimize_for_size reset

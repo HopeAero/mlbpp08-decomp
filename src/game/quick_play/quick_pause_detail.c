@@ -1,12 +1,11 @@
 /* Functions from 0x00515178 to 0x00515A50 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *Memory_New(s32);
-extern void Pane_Create(void *);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_144370[];
 void *QuickPauseDetail_Create(void *arg0);
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -303,7 +302,6 @@ extern u32 lbl_1_rodata_14CE8;
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern void *SurfBuilder_Create(s32);
 extern void *Picture_AddEmpty(void *);
@@ -344,14 +342,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * lbl_1_data_144370[16] = {
     0, 0, (void *)QuickPauseDetail_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

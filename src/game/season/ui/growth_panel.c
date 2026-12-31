@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -48,7 +49,6 @@ typedef void (Obj6A041C::*Obj6A041CFn)();
 extern s32 Growth_GetValue(void *, void *);
 extern void PlayerRatingDisplay_ShowRatingFraction(void *, void *, s32, void *);
 extern void *NodeHolder_Access(void *);
-extern void Pane_SetX(void *, f32);
 #pragma cplusplus on
 class Obj6A0A98 {
 public:
@@ -121,7 +121,6 @@ public:
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern void *Window_New(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_1600B0[];
@@ -289,8 +288,6 @@ extern "C" void fn_1_D8AA4(void *, void *);
 extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Math_SetPoint(void *, f32, f32);
 extern "C" void *PlayerRatingDisplay_New(void *, void *);
 extern "C" void RatingDisplayBase_SetPosXY(void *, f32, f32);
@@ -841,13 +838,8 @@ extern "C" void fn_1_618044(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 void *gGrowthPanelSteps[6] = {

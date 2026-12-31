@@ -1,11 +1,10 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 #ifdef __cplusplus
 #else
 #endif
-extern void Pane_Destroy(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern s32 lbl_1_data_15F990[2];
 #pragma cplusplus on
 struct F7D0V { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(s32); };
@@ -16,7 +15,6 @@ extern void *FileData_LoadPalette(s32, s32);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_421E8[];
 void Pane_SetPos(void *, void *);
 
-void *Pane_Create(void *);
 void Memory_Delete(void *);
 typedef struct { u32 x, y, z; } Vec69F8A8;
 /* An options screen row (OptionRow_New): its tab, value set and index in lbl_1_rodata_42240, and its name picture. */
@@ -98,14 +96,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern s32 lbl_1_rodata_421E8[4];
 extern s32 gBalanceTierThresholds[4];
 
@@ -212,7 +205,6 @@ s32 Input_GetControllerType(s32);
 extern void *lbl_1_data_15FDB4[];
 extern u8 lbl_1_bss_22B30[16];
 extern const u32 lbl_1_rodata_42240[];
-void *Pane_Create(void *);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void OptionRow_SetValue(void *, void *);

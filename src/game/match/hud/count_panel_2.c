@@ -1,8 +1,8 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void UpdateTask_Create(void *);
 extern u8 lbl_1_data_40EF8[];
 extern void InningBoard_Build(void *);
@@ -21,14 +21,11 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern u8 *gGameState;
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot();
 
 extern u8 *gMatch;
 extern void *Memory_NewInHeap(s32, s32);
 extern void CountPanel_Build(void *);
-extern void Pane_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
-extern void Pane_Create(void *);
 
 extern void *Task_Start(void *, void *, s32);
 
@@ -318,14 +315,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_40E88[16] = {
     0, 0, (void *)CountPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

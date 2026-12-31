@@ -1,5 +1,6 @@
 /* Functions from 0x004231D8 to 0x00425B6C of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma merge_float_consts on
 
 #pragma cplusplus on
@@ -54,11 +55,9 @@ extern void *lbl_1_data_13522C[];
 void KeyboardScreen_Create(void *);
 void ListCursor_Create(void *);
 void *PictureList_Create(void *);
-void Pane_Create(void *);
 u8 *LifeFamilyNameList_Create(u8 *arg0);
 void LifeFamilyNameMenu_SetListName(u8 *arg0, s32 arg1);
 void *LifeFamilyNameList_Destroy(u8 *arg0, int arg1);
-extern void Pane_Destroy(void *, s32);
 void PictureList_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void KeyboardScreen_Destroy(void *, s32);
@@ -706,7 +705,6 @@ void LifeFamilyNameMenu_BuildNameList(void *);
 void LifeFamilyNameMenu_BuildSideButtons(void *);
 void *Screen_GetLayer(void *, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetSize(void *, float, float);
 
 u8 *LifeFamilyNameList_Create(u8 *arg0);
@@ -836,7 +834,6 @@ void LifeFamilyNameMenu_BuildKeyboard(void *);
 void LifeFamilyNameMenu_BuildNameList(void *);
 void LifeFamilyNameMenu_BuildSideButtons(void *);
 void *Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 
 /* Builds the parts of the keyboard of the name. */
@@ -876,7 +873,6 @@ extern "C" void LifeFamilyNameMenu_AddTitle(void *arg0) {
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void KeyboardScreen_CreatePanels(void *, void *, s32);
 class Obj4231Sel {
 public:
@@ -975,7 +971,6 @@ extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void PlayerPlate_SetBack(void *, s32);
 extern "C" void PlayerPlate_SetBackVisible(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Vec_AddSelf(void *, void *);
 /* Adds the plate where the name is seen, of the colour of the wife, a boy or a girl. */
@@ -1035,9 +1030,6 @@ extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
 extern "C" const f32 lbl_1_rodata_2A1EC[1] = { 0.0f };
 __declspec(section ".rodata") static Ids4245F0 lbl_1_rodata_2A1F0 = { { 0x4002BBB8, 0x4002BC48, 0x4002BC90 } };
 /* Adds the three buttons at the side of the keyboard. */
@@ -1071,7 +1063,6 @@ void LifeFamilyNameMenu_BuildSideButtons(void * arg0_) {
 }
 #pragma opt_lifetimes reset
 
-extern "C" void Pane_GetWorldPos(void *, void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);

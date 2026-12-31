@@ -1,5 +1,6 @@
 /* Functions from 0x000F3028 to 0x000F672C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern const s32 lbl_1_rodata_EBB0[];
 void *Scene_GetManager(void);
@@ -63,7 +64,6 @@ extern "C" s32 Match_GetPlayerForm(s32, void *);
 extern "C" UnkF5FE8Sub *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
 extern "C" void FormIcon_SetForm(void *, u8);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 void Screen_AddHelpLabel(void *, s32, s32, s32);
 s32 Match_IsLifeMode(void);
@@ -72,7 +72,6 @@ s32 Match_GetMenuSide(void);
 void Match_SwitchMenuSide(void);
 void MenuScreen_Refresh(void *);
 void fn_1_F63C8(void *arg0);
-void Pane_SetY(void *, f32);
 extern s16 PlayerPlate_GetHeight(void);
 extern void ScrollBar_SetPosition(void *, s32, s32);
 #pragma cplusplus on
@@ -128,7 +127,6 @@ s32 ListCursor_GetIndex(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Pane_GetWorldPos(f32 *, void *);
 
 #pragma cplusplus on
 class UnkF3BF8 {
@@ -186,8 +184,6 @@ extern "C" void PositionBadge_SetPosition(void *, u8);
 #pragma cplusplus reset
 
 void *OrderMenu_Create(void *);
-void *Pane_Create(void *);
-void Pane_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void Memory_Delete(void *);
 /* Creates the team lineup overview screen. */
@@ -629,7 +625,6 @@ s32 Screen_AttachNode();
 s32 Picture_SetData();
 s32 ListCursor_InitLine();
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 struct VF52F4 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -682,8 +677,6 @@ u8 Match_CountTeamRelievers(s32);
 u8 Match_CountTeamMinorFielders(s32);
 u8 Match_CountTeamMinorPitchers(s32);
 void *PlayerRow_New(void *, void *, s32, s32);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
 s32 SurfBuilder_Build(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
@@ -1024,7 +1017,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 
-extern "C" void Pane_GetWorldPos(f32 *, void *);
 
 /* Positions the cursor frame over the selected top button on the lineup overview screen. */
 extern "C" void OrderMenu_DrawCursor(void *arg0) {

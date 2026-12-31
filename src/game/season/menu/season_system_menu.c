@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -40,9 +41,7 @@ struct T56E710 { s32 a, b, c; };
 struct TT56E710 { struct T56E710 t[5]; };
 extern void SeasonSystemMenu_InstallStepMethod(void *, void *);
 struct T555A84 { s32 a, b, c; };
-extern void Pane_SetRoot(void *, int);
 extern void Pane_SetPos(void *, void *);
-void *Pane_GetPos(void);
 extern void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus on
 struct VObj6555C0 { virtual ~VObj6555C0(); };
@@ -219,7 +218,6 @@ void SeasonScreen_Build(void *);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void fn_1_4C488(s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void *CursorFrame_New(void *, s32);
@@ -252,7 +250,6 @@ extern "C" void SeasonScreen_Init(void *);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Memory_New(u32);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -462,7 +459,6 @@ struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, int, int);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 

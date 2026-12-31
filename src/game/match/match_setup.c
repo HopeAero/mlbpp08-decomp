@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 Lineup_IsRealPitcherIn(u8 *);
 
 typedef struct { u8 a[13]; u8 m[4][9]; u8 b[14]; } Clr32C940;
@@ -124,7 +125,6 @@ extern void *Heap_Alloc(void *, s32, s32);
 extern void Match_ClearAll(void);
 extern void *ResultScene_Create(u8 *);
 extern void *FieldScene_Create(void *, s32);
-extern void Pane_Create(void *);
 void *Stadium_Get(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED

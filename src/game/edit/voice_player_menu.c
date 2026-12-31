@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -16,12 +17,10 @@ extern void Screen_AddHelpButton(void *, s32, s32);
 extern s32 lbl_1_data_65D90;
 extern s32 Voice_GetPlayerNameText(s32);
 extern s16 Voice_GetLetterStart();
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *VoiceMenu_GetHelpText(s32 arg0);
 extern void *VoiceSearchMenu_New(void *arg0, s32 arg1, s32 arg2);
 extern void *Screen_GetLayer(void *, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void fn_1_17308(void *);
 extern void Screen_SetState(void *, s32);
@@ -445,7 +444,7 @@ void VoicePreview_Reset(void *);
 #pragma cplusplus on
 extern "C" {
 void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32); void Pane_SetRoot(void *, s32); void Pane_SetPosXY(void *, f32, f32);
+void *Screen_CreatePanel(void *, s32);  
 void Panel_SetPalette(void *, s32); void Screen_AddPictureGroup(void *, s32, s32, s32); void Screen_AddTitle(void *, s32, s32);
 void Screen_AddPicture(void *, s32, s32, s32); void Screen_AttachNode(void *, void *); void Picture_Load(void *, s32, s32);
 void *Label_Add(void *, void *, void *); 
@@ -508,7 +507,6 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 extern "C" {
-extern void Pane_GetWorldPos(void *, void *);
 extern void Math_CopyVec4_F118(void *, void *);
 }
 
@@ -716,7 +714,7 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
             f32 a[2] __attribute__((aligned(16)));
             f32 b[2] __attribute__((aligned(16)));
             Math_ClearVec4(a);
-            Pane_GetWorldPos(b, self + *(s32 *)(self + 0x3404) * 0x100 + 0x3200);
+            Pane_GetWorldPos((f32 *)b, self + *(s32 *)(self + 0x3404) * 0x100 + 0x3200);
             Math_CopyVec4_F118(a, b);
             Pane_SetPosXY(*(void **)(self + 0x31f0), a[0], a[1]);
         }
@@ -842,7 +840,7 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
     V2_277B90 v30;
     Math_ClearVec4(&v30);
     V2_277B90 v20;
-    Pane_GetWorldPos(&v20, self + *(s32 *)(self + 0x3404) * 0x100 + 0x3200);
+    Pane_GetWorldPos((f32 *)&v20, self + *(s32 *)(self + 0x3404) * 0x100 + 0x3200);
     Math_CopyVec4_F118(&v30, &v20);
     Pane_SetPosXY(PX(0x31F0), v30.x, v30.y);
     Screen_AddTitle(self, 0xBD1, 0x40006DF0);
@@ -896,7 +894,7 @@ extern "C" void VoicePlayerMenu_BuildOptions(u8 *self) {
     ((O277FB8 *)(self + 0x2BD0))->Show(0);
     Node_SetAlpha(self + 0x2BD0, 0.5f);
     V2_277FB8 v;
-    Pane_GetWorldPos(&v, self + 0x2FD0);
+    Pane_GetWorldPos((f32 *)&v, self + 0x2FD0);
     Math_CopyVec4_F118(&pos, &v);
     Screen_AttachNode(self + 0x2CD0, Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2CD0, 0);
@@ -947,7 +945,6 @@ extern "C" void VoicePlayerMenu_RefreshCursor(void *p) {
     extern void CursorFrame_SetStill(s32, s32);
     extern s32 ListCursor_GetIndex(void *);
     extern void VoicePlayerMenu_ShowHelp(u8 *, s32);
-    extern void Pane_GetWorldPos(void *, void *);
     u8 *arg0 = (u8 *)p;
     f32 pos[2] __attribute__((aligned(16)));
     switch (*(s32 *)(arg0 + 0x3400)) {
@@ -961,7 +958,7 @@ extern "C" void VoicePlayerMenu_RefreshCursor(void *p) {
     case 1:
         CursorFrame_SetStill(*(s32 *)(arg0 + 0x31F0), 1);
         (*(VObj2777 **)(arg0 + 0x31F0))->vf10(0);
-        Pane_GetWorldPos(pos, arg0 + ListCursor_GetIndex(arg0 + 0x2940) * 0x100 + 0x2DD0);
+        Pane_GetWorldPos((f32 *)pos, arg0 + ListCursor_GetIndex(arg0 + 0x2940) * 0x100 + 0x2DD0);
         Pane_SetPosXY(*(void **)(arg0 + 0x293C), pos[0], pos[1]);
         (*(VObj2777 **)(arg0 + 0x293C))->vf10(1);
         (*(VObj2777 **)(arg0 + 0x2BB8))->vf10(1);

@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -11,7 +12,6 @@ extern void SuccessStatusPanel_Build(void *);
 extern s32 lbl_1_data_53AF0[];
 extern void Picture_Load(void *, s32, u32);
 extern void *Picture_AddEmpty(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void FormIcon_SetPicture(void *, s32);
 extern const f32 lbl_1_rodata_18588[];
 extern void SuccessStatusPanel_DrawMoney(void *);
@@ -163,7 +163,6 @@ extern void fn_800224D4(void*, int);
 #pragma cplusplus on
 extern "C" void SuccessStatusPanel_Hide(void *arg0);
 extern "C" void SuccessStatusPanel_LoadColors(u8 *arg0);
-extern "C" s32 Pane_SetRoot(...);
 /* Builds the parts of the status panel. */
 extern "C" void SuccessStatusPanel_Build(void *arg0) {
     class V {
@@ -348,7 +347,6 @@ extern "C" void SuccessStatusPanel_DestroyParts(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Pane_SetY(void *, f32);
 /* Places the panel up or down. */
 void SuccessStatusPanel_SetHeight(u8 *arg0, s32 arg1) {
     void *obj = *(void **)(arg0 + 0x5C);

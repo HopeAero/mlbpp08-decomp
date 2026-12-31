@@ -1,10 +1,10 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 s32 teamPlaces19B1EC[2][2] = { { 0x4000B7D0, 0x4000B7D4 }, { 0x4000A020, 0x4000A024 } };
 s32 inningPlaces19B1EC[2][4] = { { 0x4000B7F8, 0x4000B7FC, 0x4000B800, 0x4000B804 }, { 0x4000A048, 0x4000A04C, 0x4000A050, 0x4000A054 } };
 s32 runPlaces19B1EC[2][6] = { { 0x4000B808, 0x4000B80C, 0x4000B810, 0x4000B814, 0x4000B818, 0x4000B81C }, { 0x4000A058, 0x4000A05C, 0x4000A060, 0x4000A064, 0x4000A068, 0x4000A06C } };
 extern void NumberText_SetSymbol(void *arg0, s32 arg1);
-extern void Pane_SetScaleX(void *, f32);
 extern void NumberText_AddSymbol(void *arg0, s32 arg1);
 
 extern u8 *gMatch;
@@ -331,7 +331,6 @@ struct Board_19B1EC {
 };
 struct Pos_19B1EC { s16 x, y; };
 extern "C" {
-void Pane_Create(void *);
 extern void *lbl_1_data_3F0B8[];
 void Picture_Create(void *);
 void LineScore_Build(Board_19B1EC *);
@@ -381,7 +380,6 @@ extern "C" Board_19B1EC *LineScore_Create(Board_19B1EC *self, s32 mode, s32 turn
 extern "C" void *LineScore_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_3F0B8[];
     extern void Picture_Destroy(void *, s32);
-    extern void Pane_Destroy(void *, s32);
     extern void Memory_Delete(void *);
     Ob19B398x *self = (Ob19B398x *)arg0;
     s32 off;
@@ -455,10 +453,6 @@ extern "C" void *LineScore_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" {
 void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void Pane_SetPosXY(void *, f32, f32);
 void *SurfBuilder_Create(s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
@@ -802,8 +796,6 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
 #pragma cplusplus reset
 
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_SetY(void *, f32);
 #pragma fp_contract off
 extern "C" void LineScore_SetInningNumber(u8 *arg0, s32 arg1, u32 arg2) {
     u16 value = (arg2 > 99) ? 99 : arg2;
@@ -860,8 +852,6 @@ extern "C" void LineScore_SetRuns(void *arg0, u32 i, s32 j, u32 n, u32 big) {
 #pragma cplusplus reset
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 extern "C" void LineScore_SetHits(u8 *arg0, u32 arg1, s32 arg2, u32 arg3) {
     u16 value = arg3 > 99 ? 99 : arg3;
 
@@ -910,14 +900,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * lbl_1_data_3F0B8[16] = {
     0, 0, (void *)LineScore_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

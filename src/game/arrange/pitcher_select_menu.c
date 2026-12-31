@@ -1,5 +1,6 @@
 /* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 s32 TeamCounts_GetAll(void *);
 s32 TeamCounts_GetMinors(void *);
 s32 TeamCounts_GetAllPitchers(s32 *);
@@ -48,7 +49,6 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 
 #pragma pack(push, 2)
@@ -86,7 +86,6 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 
 extern void Screen_AddHelpItem(void *, s32);
-extern void Pane_Create(void *);
 extern void PlayerPickMenu_StartRemoving(void *);
 extern s32 ListCursor_GetIndex(void *);
 extern void *Engine_GetSound(void);
@@ -1309,9 +1308,7 @@ static inline void v3C_34CA0(void *p, f32 a, f32 b) { ((V34CA0 *)p)->v3C(a, b); 
 extern void *Screen_CreatePanel();
 extern void *NumberText_Create();
 extern void *NumberText_SetAlign();
-extern void Pane_SetRoot(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue();
@@ -1609,14 +1606,9 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 extern u8 lbl_1_rodata_1020[];

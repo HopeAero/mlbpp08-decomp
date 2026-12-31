@@ -1,5 +1,6 @@
 /* Functions from 0x8001C1E0 to 0x8001C918, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObj8001C360 {
     virtual void vf08();
@@ -30,8 +31,6 @@ void Color_SetFromBytes(f32 *, u8, u8, u8, u8);
 void **RenderState_GetOverlay(void);
 extern u8 gQuadTypeId[8];
 extern void *lbl_80146990[];
-int Pane_TryCast(int, void *, int *);
-void Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 static inline void SetColor8001C224(u8 *arg0, int arg1, void *arg2) {
     Color8001C414 c;
@@ -54,7 +53,7 @@ int Quad_TryCast(int arg0, void *arg1, int *arg2) {
         *arg2 = arg0;
         return 1;
     }
-    return Pane_TryCast(arg0, arg1, arg2);
+    return Pane_TryCast(arg0, arg1, (s32 *)arg2);
 }
 
 void Quad_GetLocalRect(f32 *__restrict arg0, u8 *__restrict arg1) {
@@ -65,7 +64,6 @@ void Quad_GetLocalRect(f32 *__restrict arg0, u8 *__restrict arg1) {
     arg0[3] = src[3];
 }
 
-extern void Pane_Create(void *);
 struct Quad8001C224 { u8 pad[0xEC]; Color8001C414 color[4]; };
 static inline void SetCorner_8001C224(void *self, int index, void *rgba) {
     struct Quad8001C224 *q = (struct Quad8001C224 *)self;
@@ -224,7 +222,6 @@ void Quad_Draw(void *arg0) {
     extern s32 gGraphics;
     extern const f32 lbl_8031BDE8;
     extern void RenderState_Use(void *);
-    extern void Pane_SetScissor(void *);
     extern void *Gfx_GetTextures(s32);
     extern void Gfx_SetTextured(s32, s32);
     extern void Gfx_SetVertexColor(s32, s32);
@@ -332,8 +329,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 void *lbl_80146990[16] = {
     0, 0, (void *)Quad_Destroy, (void *)Quad_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

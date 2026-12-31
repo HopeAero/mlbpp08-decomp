@@ -1,6 +1,6 @@
 /* Functions from 0x0022CF0C to 0x002316B8 of ovl_main. */
 #include "common.h"
-void Pane_SetRoot(void *, s32);
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 class VObjC0_22 {
@@ -128,10 +128,8 @@ extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Pane_Create(void *);
 extern "C" void Screen_AttachNode(void *, void *);
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -152,7 +150,6 @@ extern void Memory_Delete(void*);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-extern "C" void Pane_Destroy(void *, s32);
 
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
@@ -261,8 +258,6 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma dont_inline reset
 
 extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-void Pane_Create(void *);
 void Picture_Create(void *);
 
 extern void Screen_AreFilesReady(void);
@@ -887,7 +882,6 @@ void *Screen_GetPictureList(void *arg0, s32 arg1) {
 
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 /* Joins the fixed pictures of each layer of a screen in one drawing. */
 extern "C" void Screen_CompilePictures(void *arg0) {
@@ -1079,7 +1073,6 @@ extern void SlideGroup_AddWithBox(void *, void *, void *);
 extern void SlideGroup_InitPiece(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void SlideGroup_FindClippedParts(void *);
-extern void *Pane_GetPos(void *);
 /* Adds a piece to the group, with the room it takes on the screen. */
 void SlideGroup_Add(void *arg0, void *arg1) {
     u8 buf[4];

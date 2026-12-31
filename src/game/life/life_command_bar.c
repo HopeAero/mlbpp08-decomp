@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -57,9 +58,7 @@ extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Pane_Create(void *);
 extern void ListCursor_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
@@ -107,7 +106,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
-extern s32 Pane_SetPosXY();
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -178,7 +176,6 @@ extern "C" s32 ListCursor_MoveRight(void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern s32 Pane_SetRoot(void*);
 
 #pragma dont_inline on
 
@@ -631,7 +628,6 @@ static inline void B(L490DA4 *list) {
 
 #pragma pop
 
-extern void Pane_Create(void *);
 extern void ComposedPictureHolder_Init(void *, s32);
 extern void ComposedPictureHolder_Destroy(void *, s32);
 extern void *lbl_1_data_13C578[];
@@ -1068,14 +1064,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_13C578[16] = {
     0, 0, (void *)LifeCommandBar_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

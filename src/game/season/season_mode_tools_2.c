@@ -1,11 +1,10 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void Memory_Delete(void *);
 s32 Season_GetUserTeam(void);
-void Pane_Destroy(void *, int);
-extern void Pane_Create(void *);
 extern void *Window_New(void);
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
 
@@ -128,7 +127,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 
@@ -178,7 +176,6 @@ void *OfficeStadiumPicture_GetTierFile(s32);
 extern const s32 gOfficeTierFiles[];
 extern void *lbl_1_data_15F0C0[];
 void *OfficeStadiumPicture_Create(void *);
-void Pane_Destroy(void *, int);
 void OfficeStadiumPicture_BuildWindow(O3A *);
 
 extern const u32 gOfficeStadiumFiles[];
@@ -224,7 +221,6 @@ void *OfficeStadiumPicture_GetTierFile(s32 arg0) {
 
 void OfficeStadiumPicture_GetCurrentTierFile(void) { OfficeStadiumPicture_GetTierFile(Finance_GetBalanceTier()); }
 
-extern void Pane_Create(void *);
 void *OfficeStadiumPicture_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15F0C0);
@@ -302,14 +298,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 const u32 gOfficeStadiumFiles[37] = {
     2330, 2331, 2339, 2332, 2348, 2344, 2349, 2350, 2335, 2333, 2351, 2334, 2347, 2342, 2352, 2340, 2353, 2341,
     2336, 2337, 2343, 2354, 2338, 2355, 2356, 2357, 2358, 2359, 2346, 2360, 2361, 2362, 3504, 3505, 4342, 4343, 4341

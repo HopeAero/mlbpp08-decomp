@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -19,7 +20,6 @@ struct VObjC0 {
 #pragma cplusplus reset
 
 extern s32 FileData_LoadPalette(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
@@ -73,7 +73,6 @@ extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *Picture_Create(void *);
 
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
 }
 #pragma opt_common_subs on
 #pragma optimization_level 4
@@ -91,7 +90,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_MoveUp(void *);
 extern void ListCursor_MoveDown(void *);
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_GetWorldPos(void *, void *);
 extern void *fn_1_CA6F4(void *);
 extern void Keyboard_ShowCursors(void *, s32);
 extern void fn_1_CC690(void *, s32);
@@ -129,7 +127,6 @@ extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s32 Pane_SetPos(void *, f32 *);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" s32 TeamMark_GetBackground(void *);
@@ -187,7 +184,6 @@ s32 TeamMark_GetBackground(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
 }
 
-extern void Pane_SetRoot(void *, s32);
 extern s32 Pane_SetPos();
 void Picture_Load(void *, s32, s32);
 void Picture_SetPalettes(void *, void *);
@@ -1084,7 +1080,6 @@ struct D4B934 { virtual ~D4B934(); };
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, s32);
 
 extern void KeyboardScreen_ReceiveKey(void);
 extern void KeyboardScreen_UpdateKeyboard(void);

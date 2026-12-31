@@ -1,5 +1,6 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 u32 *Match_GetRules(void);
 
@@ -190,8 +191,6 @@ extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *OffenseRow_New(void *, void *);
 extern void Screen_AddPicture(void *, s32, u32, s32);
 }
@@ -321,7 +320,6 @@ extern "C" void PinchHitterMenu_FillLists(void *arg0) {
 #pragma cplusplus reset
 
 void MatchSub_UndoPinchHitter(void *);
-void Pane_SetY(void *, f32);
 void OffenseSubMenu_SetResetEnabled(void *, int);
 void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
@@ -340,7 +338,6 @@ extern "C" void PinchHitterMenu_ResetChanges(VObj251F60 *arg0) {
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
-extern "C" void Pane_GetWorldPos(void *, void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma dont_inline on
 extern "C" __declspec(weak) void Math_ClearVec4(void *p) { f32 *v = (f32 *)p; v[0] = v[1] = v[2] = 0.0f; v[3] = 1.0f; }

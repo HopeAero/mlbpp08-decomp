@@ -1,8 +1,8 @@
 /* Functions from 0x0023BFB4 to 0x0023CFE4 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Memory_Delete(void *);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -24,7 +24,6 @@ struct VObj23C5E0 {
     virtual void v40(); virtual s32 v44(void *, void *);
 };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
 extern void *lbl_1_bss_E970[12];
 
 extern s32 Text_GetLength();
@@ -97,7 +96,6 @@ static inline void loadLabelPalette(s32 index) {
 extern void TextBase_Destroy(void *, s32);
 extern void *lbl_1_data_61848[];
 extern void *lbl_1_data_617E0[];
-extern void *Pane_Create(void *);
 extern void *Memory_NewInHeap(int, int);
 extern void Memory_DeleteArray(void *);
 
@@ -238,8 +236,6 @@ extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 extern f32 lbl_1_data_617A0[4];
@@ -372,7 +368,6 @@ extern "C" void *TeamCell_CreateOtherIn(void *arg0, s32 arg1, s32 arg2) {
 extern "C" void *TeamLogo_CreateFor(void *, s32, s32);
 extern "C" void *TeamLogo_CreateOtherFor(void *, s32, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 * const lbl_1_rodata_1FF30[];
 extern "C" s32 lbl_1_data_617D0[4];
 s32 * const lbl_1_rodata_1FF30[3] = { (s32 *)&lbl_1_data_617A0, (s32 *)&lbl_1_data_617B0, (s32 *)&lbl_1_data_617C0 };
@@ -896,9 +891,6 @@ u32 lbl_1_bss_E9B0[4];
 u32 lbl_1_bss_E9A0[4];
 void * lbl_1_bss_E970[12];
 
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_StartClip(void);
 void *lbl_1_data_617E0[26] = {
     0, 0, (void *)TeamCell_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

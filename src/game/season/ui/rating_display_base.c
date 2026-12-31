@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct Node_682 {
     u8 pad[0x148];
@@ -62,11 +63,9 @@ extern void Picture_Load(void *, int, int);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void Pane_Create(void *);
 extern void Node_SetAlphaTree(void *, f32);
 extern f32 TimedValue_GetCurrentValue(void *);
 extern f32 TimedValue_GetProgress(void *);
-extern void Pane_SetScaleXY(void *, f32, f32);
 #pragma cplusplus on
 class Obj68143C_A { public: virtual void v08(); virtual void v0C(); virtual int v10(); };
 class Obj68143C_B { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -82,8 +81,6 @@ f32 lbl_1_data_15DF18_0C = 0.9f;
 f32 lbl_1_data_15DF18_10 = 1.0f;
 s32 lbl_1_data_15DF18_14 = 30;
 extern double cos(double);
-extern void *Pane_Destroy(void *, int);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -2091,13 +2088,8 @@ Node_682 *GrowthValuesTree_GetPrevious(Node_682 *node)
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_15DF30[10] = {
     0, (void *)0xffffffff, (void *)fn_1_6813F0, 0, (void *)0xffffffff, (void *)RatingDisplayBase_StepGlowOut, 0, (void *)0xffffffff,
     (void *)RatingDisplayBase_StepPulse, 0

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void fn_1_A4334(void *arg0, s16 arg1);
 void fn_1_A433C(u8 *arg0, u16 arg1);
 #pragma cplusplus on
@@ -63,7 +64,6 @@ struct VObjB8094Cls {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 extern void* lbl_1_bss_78D0[];
 extern void* lbl_1_data_B600[];
 extern void GameRoot_New();
@@ -116,8 +116,6 @@ extern void *lbl_1_data_B5C0[];
 extern void *Memory_New(u32);
 extern void *InningBreakBoard_Create(void *, void *);
 extern void InningBreakBoard_Build(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void *Engine_GetRootNode(void);
 void Screen_DetachNode(void *);
 void Screen_InsertNode(void *, void *, s32);
@@ -164,7 +162,6 @@ extern void *UpdateTask_Create(void *);
 
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -246,7 +243,6 @@ extern const u16 lbl_1_rodata_14CF4;
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -270,7 +266,6 @@ extern "C" {
 #pragma opt_common_subs reset
 
 extern void *Label_Add(void *, s32, u16);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -444,7 +439,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -472,7 +466,6 @@ s32 Match_IsLifeMode(void);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" const f32 lbl_1_rodata_9898[];
 extern const f32 lbl_1_rodata_9898[];
 
@@ -645,14 +638,9 @@ extern "C" void fn_1_A3F78(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_9898[6] = { 420.0f, 152.0f, 47.0f, 16.0f, 59.0f, 28.0f };
@@ -1141,7 +1129,6 @@ extern "C" void ScorePanel_Hide(void *arg0) {
 #pragma cplusplus reset
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Pane_SetRoot(void *, s32);
 int TeamLogo_CreateOtherIn();
 int TeamLogo_SetKind();
 int TeamLogo_SetTeam();

@@ -1,17 +1,15 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 
 extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, int);
 extern void *Memory_New(int);
 
 extern void *lbl_1_data_13B098[];
-extern void *Pane_Create(void *);
 extern void RosterRow_Create(void *);
 extern void fn_1_45E880(void *);
 extern void Math_ClearVec4(void *);
@@ -27,7 +25,6 @@ extern void LifeFamilyCard_BuildFace(void *, void *);
 extern s32 lbl_1_data_13B0DC;
 extern void Picture_Load(void *, s32, s32);
 extern void Screen_DetachNode(void *);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class VObj47C9C0 {
 public:
@@ -248,7 +245,6 @@ void RosterRow_Copy();
 void NumberText_SetWithCommas();
 void SeasonTeamCell_SetTeam();
 s32 LifeText_GetName();
-void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class Obj47CEFC {
 public:
@@ -277,14 +273,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 
 /* Writes the offer of one club in its row. */
 void LifeClubOfferRow_SetOffer(u8 *self, s32 *a, s32 *b) {
@@ -401,7 +392,6 @@ extern s32 lbl_1_data_13B0D8;
 extern s32 lbl_1_data_13B0E0[2];
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Pane_SetPos(void *, f32 *);
 #pragma cplusplus on
 class VObj47D2D4 {

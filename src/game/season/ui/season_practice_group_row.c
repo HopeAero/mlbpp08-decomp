@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -51,7 +52,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     }
     return 0;
 }
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj6A041C {
@@ -101,7 +101,6 @@ public:
 };
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 
@@ -180,7 +179,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-extern "C" void Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -196,7 +194,6 @@ extern "C" void Pane_Create(void *);
 
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 
 #pragma cplusplus reset
 
@@ -277,7 +274,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 
@@ -296,7 +292,6 @@ typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 extern void *SeasonFriendshipFace_New(void *);
 
 #pragma cplusplus on
@@ -477,7 +472,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern "C" void *SeasonFriendshipFace_New(void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 u32 labels_6AF180[3] = { 0x400311C0, 0x400C78E0, 0x400C76C0 };
 u32 digits_6AF180[3] = { 0x400C68D4, 0x400C691C, 0x400C6964 };
 u32 digitsPlace_6AF180 = 0x400C5D04;
@@ -581,13 +575,8 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_160B30[34] = {
     0, 0, (void *)SeasonPracticeGroupRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

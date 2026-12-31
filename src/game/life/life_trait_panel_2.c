@@ -1,5 +1,6 @@
 /* Functions from 0x004DD838 to 0x004DD938 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -65,10 +66,8 @@ extern s32 lbl_1_data_14112C[];
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern void Pane_SetY(void *, f32);
 
 #pragma cplusplus on
-extern "C" s32 Pane_SetX(...);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
@@ -84,7 +83,6 @@ extern "C" s32 Pane_SetX(...);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Pane_SetScaleX(void *, f32);
 /* Fills the bar of energy or fatigue up to a value. */
 void LifeGauge_SetValue(u8 *arg0, s32 arg1) {
     if (arg1 > *(s32 *)(arg0 + 0xE4)) {
@@ -134,7 +132,6 @@ void LifeTraitPanel_PlaceCursor(u8 *arg0);
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
-extern "C" void Pane_SetY(void *, f32);
 
 /* Starts moving the list of traits towards the cursor. */
 extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);

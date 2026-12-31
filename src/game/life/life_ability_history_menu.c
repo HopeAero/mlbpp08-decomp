@@ -1,5 +1,6 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* The background. */
 u32 titleText_133F90 = 0x400002AC;
 /* The three tabs. */
@@ -62,9 +63,7 @@ void *Engine_GetSound(void);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Sound_PlayEffect(void *, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-void *Pane_GetPos(void *);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -73,7 +72,6 @@ extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-void Pane_SetPosXY(void *, f32, f32);
 
 void SeasonScreen_Refresh(void *);
 void Screen_AddTitle(void *, s32, u32);
@@ -390,10 +388,6 @@ extern "C" {
     void *Screen_CreatePanel(void *, void *);
     void SeasonLayout_GetIntegerBoundsByPair(void *, s32, void *);
     s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-    void *Pane_GetPos(void *);
-    void Pane_SetPosXY(void *, f32, f32);
-    void Pane_SetY(void *, f32);
-    void Pane_SetRoot(void *, s32);
     void *Screen_GetLayer(void *, s32);
     void Panel_SetPalette(void *, s32);
     void *Picture_AddFromFile(void *, s32, s32, s32);

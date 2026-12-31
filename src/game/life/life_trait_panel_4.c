@@ -1,5 +1,6 @@
 /* Functions from 0x004DD938 to 0x004E2230 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 extern void *TeamNews_Init(u8 *);
@@ -59,7 +60,6 @@ extern int Match_IsSuccessMode(void);
 extern u8 Player_GetOrigin(void *);
 extern u8 fn_1_76CAC(void *);
 extern void *lbl_1_data_1414F0[];
-extern void *Pane_Create(void *);
 extern s32 Picture_IsAutoPos(void *);
 extern void Picture_SetAutoPos(void *, s32);
 void *PlayerPlate_Create(void *);
@@ -85,12 +85,10 @@ extern "C" void PlayerPlate_SetNumberVisible(u8 *arg0);
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 PlayerPlate_SetPlayer(u8 *, s32);
 extern void *Memory_New(u32);
 
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *lbl_1_bss_1E0A8[];
@@ -148,7 +146,6 @@ extern void *Season_GetCalendar(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
@@ -159,10 +156,7 @@ extern s32 lbl_1_data_14112C[];
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern void Pane_SetY(void *, f32);
-
 #pragma cplusplus on
-extern "C" s32 Pane_SetX(...);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
@@ -208,10 +202,6 @@ extern void LifeCareer_Create(void *);
 extern void *lbl_1_data_14141C[];
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" {
 void (LifeTraitPanel_PlaceCursor)(u8 *arg0);
 void (LifeTraitPanel_StartScroll)(u8 *arg0);
@@ -253,14 +243,9 @@ extern "C" void SeasonDataBase_AfterLoad(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 
@@ -277,7 +262,6 @@ void LifeTraitPanel_PlaceCursor(u8 *arg0);
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
-extern "C" void Pane_SetY(void *, f32);
 
 /* Starts moving the list of traits towards the cursor. */
 extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
@@ -1697,8 +1681,6 @@ void PlayerPlate_SetName(u8 *, s32);
 void PlayerPlate_SetForm(u8 *arg0, s32 arg1);
 void PlayerPlate_SetMarkVisible(u8 *arg0);
 void NumberText_SetValue(void *, s32, s32, s32);
-void *Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_1414E8;
 extern s32 lbl_1_data_1414EC;
@@ -1752,7 +1734,6 @@ extern "C" void PlayerPlate_Build(u8 *self, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void *Pane_Create(void *);
 extern s32 Picture_IsAutoPos(void *);
 extern void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_data_1414F0[];
@@ -2122,7 +2103,6 @@ void Text_CopyTrimmed(u16 *arg0, u16 *arg1, s32 arg2) {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 void *lbl_1_data_14141C[23] = {
     0, 0, (void *)LifeData_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_4DFF84,

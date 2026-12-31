@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -431,7 +432,6 @@ static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetColor(void *, void *);
 extern void Model_SetPosition(void *, void *);
-extern s32 Pane_SetPosXY(void *);
 extern s32 Input_GetControllerType(s32);
 extern s32 Match_IsExhibitionMode(void);
 extern u8 *gMatch;
@@ -886,8 +886,6 @@ static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
 
 #pragma cplusplus on
 extern "C" void MenuScreen_Create(void *);
-extern "C" void Pane_Create(void *);
-extern "C" void Pane_Destroy(void);
 extern "C" void Picture_Destroy(void);
 extern "C" void SlideGroup_Create(void *);
 #pragma inline_depth(smart)
@@ -916,7 +914,6 @@ extern void SurfBuilder_AddFromFile(void *obj, s32, s32);
 extern void *SurfBuilder_Build(void *obj, s32);
 extern void Picture_SetData(void *obj, void *);
 extern s32 Screen_GetLayer(void *obj, s32);
-extern void Pane_SetRoot(void *obj, s32);
 extern void Screen_AddHelpItem(void *obj, s32);
 extern void Screen_AddHelpButton(void *obj, s32, s32);
 extern s16 *Layout_GetArea(s32, s32);
@@ -1666,7 +1663,6 @@ extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern s32 Screen_GetLayer(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern void Node3D_SetY(void *, f32);

@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -204,7 +205,6 @@ extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 
 extern void Memory_Delete(void*);
 extern void Anim_UpdateBlend(void *, s32);
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -242,11 +242,9 @@ class VObj10833C { public: virtual void vf08(); virtual void vf0C(); virtual voi
 #pragma cplusplus reset
 extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void *Memory_NewInHeap(s32, s32);
-extern s32 Pane_SetRoot(void *);
 extern u8 fn_1_16EA4(void *);
 extern void *memset(void *, int, u32);
 extern void Picture_Destroy(void*, int);
-extern void Pane_Destroy(void*, int);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_Load(void*, s32, s32);
 
@@ -283,7 +281,6 @@ typedef struct Unk8003E330 {
 #pragma scheduling on
 
 #pragma scheduling off
-extern void Pane_Destroy(void*, int);
 
 #pragma scheduling on
 
@@ -385,7 +382,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, int);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -480,7 +476,6 @@ extern u8 lbl_1_data_19880[8];
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, int);
-extern "C" void Pane_Destroy(void *, int);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -918,10 +913,6 @@ struct Mtx1069A0 { f32 m[3][4]; };
 struct V3_1069A0 { f32 x, y, z; };
 extern "C" {
 u8 *Engine_GetGraphics(void);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
-f32 Pane_GetWorldX(void *);
-f32 Pane_GetWorldY(void *);
 void Pane_SetRect(void *, V4_1069A0 *);
 void Camera_SetOffset(void *, f32, f32);
 void Mtx_SetIdentity(Mtx1069A0 *);
@@ -1087,9 +1078,6 @@ extern "C" void LookPreview_SetCenter(u8 *self, s32 x, s32 y) {
 }
 #pragma fp_contract reset
 
-extern "C" f32 Pane_GetWorldX(void *);
-extern "C" f32 Pane_GetWorldY(void *);
-extern "C" void Pane_SetClipping(void *, s32);
 /* Sets the rectangle outside which the player is not drawn. */
 extern "C" void LookPreview_SetClip(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 *rect = (f32 *)(arg0 + 0x6BBC);
@@ -1647,13 +1635,8 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -39,7 +40,6 @@ extern void Memory_DestroyHolder(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void *SeasonPracticeLevelIconHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj6A041C {
@@ -104,7 +104,6 @@ public:
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern void *Window_New(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Window_AddText(void *, s32, u32, s32, s32);
 
@@ -196,7 +195,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern "C" void Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -212,7 +210,6 @@ extern "C" void Pane_Create(void *);
 
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 
 #pragma cplusplus reset
 
@@ -299,7 +296,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
@@ -375,9 +371,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_AddPosXY(void *, f32, f32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 #pragma cplusplus off
 struct C6A89C0 { s32 a[4]; } __attribute__((aligned(16)));
@@ -564,7 +557,6 @@ extern "C" s32 SeasonPracticeKindGrid_GetPractice(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 extern s32 ListCursor_GetColumn(void *);
 extern s32 ListCursor_GetRow(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 void *SeasonPracticeKindGrid_GetKind(void *arg0) {
     extern s32 ListCursor_GetIndex(void *);
     return SeasonPracticeKind_GetByCell(ListCursor_GetIndex((u8 *)arg0 + 0x154));
@@ -668,7 +660,6 @@ s32 SeasonPracticeKindGrid_AreLevelsVisible(void *arg0) {
     return Node_IsVisible(NodeHolder_Access_5C1280((u8 *)arg0 + 0xDC));
 }
 
-extern void Pane_SetRoot(void *, s32);
 extern s32 SeasonPracticeKindGrid_AreLevelsVisible(void *);
 extern void SeasonPracticeKindGrid_SetLevelsVisible(void *, s32);
 void SeasonPracticeKindGrid_ToggleLevels(void *arg0) {
@@ -711,13 +702,8 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *const  lbl_1_rodata_425B8[12] = {
     0, (void *)0xffffffff, (void *)SeasonPracticeKindGrid_MoveUp, 0, (void *)0xffffffff, (void *)SeasonPracticeKindGrid_MoveDown, 0, (void *)0xffffffff,
     (void *)SeasonPracticeKindGrid_MoveLeft, 0, (void *)0xffffffff, (void *)SeasonPracticeKindGrid_MoveRight

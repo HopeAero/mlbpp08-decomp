@@ -1,6 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Pane_SetRoot(void *, s32);
+#include "engine/2d/pane.h"
 extern void SurfBuilder_AddSurf(void *, s32);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void DividerLine_Build();
@@ -9,7 +9,6 @@ extern void DividerPieceList_FreeLink(void *);
 extern void *Memory_New(u32);
 extern void *Memory_NewInHeap(s32, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_Create(void *);
 extern void *Picture_ResolveData(s32, void *);
 extern s32 FileData_LoadPalette(s32, s32);
 extern void *ButtonIcon_GetKindData(u32);
@@ -132,7 +131,6 @@ class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
-void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
 void TeamGrid_Show(u8 *arg0);
 void *SurfBuilder_Create(s32);
@@ -160,7 +158,6 @@ extern void Math_ClearVec4(void *);
 
 extern "C" u8 *Arrange_GetEditedSlot(void);
 
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -189,7 +186,6 @@ static inline u8 *Get_5A404(s32 i) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 
@@ -1378,13 +1374,8 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 void *lbl_1_data_63C8[17] = {
     0, 0, (void *)DividerLine_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

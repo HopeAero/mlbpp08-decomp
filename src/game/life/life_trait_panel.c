@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x004DD838 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -19,18 +20,15 @@ public:
     virtual void vf08(s32);
 };
 #pragma cplusplus reset
-extern void *Pane_Create(void *);
 void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 typedef struct VObj2F0 { u8 pad[0x2F0]; void *obj; } VObj2F0;
 extern void *Memory_New(u32);
 
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *Picture_Create(void *);
@@ -349,7 +347,6 @@ void fn_1_4DC9B0(void) {
     Panel_Init();
 }
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Text_SetLineSpacing(void *, s32);
 class V4DC9B4 { public: virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(float x, float y); };
 #pragma dont_inline off
@@ -395,17 +392,14 @@ extern "C" void LifeTextFrame_Build(void * self_, s32 mode, s32 a, s32 b) {
 #pragma dont_inline reset
 
 extern void Panel_SetOuterWidth(void);
-extern void Pane_SetY(void *, f32);
 extern void Text_SetLineSpacing(void *, s32);
 void fn_1_4DCB78(void) {
     Panel_SetOuterWidth();
 }
 
 extern void LifeTextFrame_SetLineCount(void *, s32);
-extern void Pane_AddX(void *, f32);
 #pragma cplusplus on
 extern "C" void LifeTextFrame_SetLineCount(void *, s32);
-extern "C" void Pane_AddX(void *, f32);
 /* Writes one of the two lines of the frame. */
 extern "C" void LifeTextFrame_SetLine(u8 *arg0, void *arg1, s32 arg2) {
     LifeTextFrame_SetLineCount(arg0, *(s32 *)(arg0 + 0x160));
@@ -422,7 +416,6 @@ extern "C" void LifeTextFrame_SetLine(u8 *arg0, void *arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Pane_SetX(...);
 class V4DCC6C { public: virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14(); virtual void m15(float y); };
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -748,12 +741,10 @@ extern "C" void *LifeGauge_Destroy(VObj2F0 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" u32 lbl_1_data_141218[2];
 extern "C" u32 lbl_1_data_141220[2];
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *SurfBuilder_Create(u32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, u32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
-extern "C" f32 Pane_GetScaleX(void *);
 /* Prepares the energy or fatigue gauge, empty and with 100 as its top. */
 extern "C" void LifeGauge_Build(u8 *arg0, s32 arg1) {
     void *p;
@@ -804,7 +795,6 @@ void LifeTraitPanel_PlaceCursor(u8 *arg0);
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
-extern "C" void Pane_SetY(void *, f32);
 
 /* Starts moving the list of traits towards the cursor. */
 extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
@@ -864,8 +854,6 @@ extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 #pragma cplusplus on
 extern "C" {
 void Screen_AttachNode(void *, void *);
-void *Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 void Picture_Load(void *, s32, s32);
 }
 #pragma cplusplus reset
@@ -905,7 +893,6 @@ void Picture_Load(void *, s32, s32);
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 extern "C" void CpuTrade_RunTeam(void);
 extern "C" void Panel_SetSize(void);
@@ -933,14 +920,9 @@ extern "C" void fn_1_6392A8(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);

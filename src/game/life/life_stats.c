@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 
 #pragma cplusplus on
@@ -53,7 +54,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_140894[3];
-extern void Pane_Create(void *);
 
 typedef struct UnkFlags40A9 {
     u32 unk0_0 : 4;
@@ -241,15 +241,7 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Create(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
 extern "C" void Math_ClearRect(void *);
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Math_CopyVec4(void *, void *);
 
@@ -1140,7 +1132,6 @@ extern "C" extern u8 lbl_1_data_140858[];
 extern "C" extern u8 lbl_1_data_140864[];
 extern "C" extern u8 lbl_1_data_13F1F4[12];
 extern "C" extern u8 lbl_1_data_13F1E8[12];
-extern "C" void Pane_Create(void *);
 class Thing4D6674 { public: virtual ~Thing4D6674(); };
 /* list of things in linked blocks of 64 */
 #define LIST_4D6674(NAME, T, VT, BLOCKVT, OUTERVT) \

@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
 extern void *Match_GetCustomOptions(s32);
 extern void *Match_GetCpuCustomOptions(void);
@@ -72,7 +73,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern s32 Pane_SetPosXY(void *);
 extern s32 Input_GetControllerType(s32);
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
@@ -276,7 +276,6 @@ struct PtmfHolder714A14 {
 
 #pragma dont_inline reset
 
-extern s32 Pane_SetPosXY(void*);
 
 #pragma dont_inline on
 
@@ -507,8 +506,6 @@ extern void *memset(void *, int, u32);
 
 #pragma cplusplus on
 extern "C" void MenuScreen_Create(void *);
-extern "C" void Pane_Create(void *);
-extern "C" void Pane_Destroy(void);
 extern "C" void Picture_Destroy(void);
 extern "C" void SlideGroup_Create(void *);
 #pragma inline_depth(smart)
@@ -561,11 +558,9 @@ extern void *SurfBuilder_Create(s32 size);
 extern void *SurfBuilder_Build(void *obj, s32);
 extern void Picture_SetData(void *obj, void *);
 extern s32 Screen_GetLayer(void *obj, s32);
-extern void Pane_SetRoot(void *obj, s32);
 extern void Screen_AddHelpItem(void *obj, s32);
 extern void Screen_AddHelpButton(void *obj, s32, s32);
 extern void *Label_Add(void *, s32, u16);
-extern void Pane_SetY(void *, f32);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" s32 ProfileRecord_IsUsed(void *);
@@ -789,7 +784,6 @@ extern "C" void *StadiumSelectMenu_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_169668[];
     extern void SlideGroup_Destroy(void *, s32);
     extern void Picture_Destroy(void *, s32);
-    extern void Pane_Destroy(void *, s32);
     extern void MenuScreen_Destroy(void *, s32);
     extern void Memory_Delete(void *);
     u32 off;
@@ -1098,10 +1092,8 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpButton(void *, s32, s32);
 extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *StadiumPicture_New(s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void StadiumPicture_Show(void *, s32, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" s32 Pane_SetPosXY(void *);
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
@@ -1115,7 +1107,6 @@ extern "C" void *NumberText_Create(s32, s32, s32);
 extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Text_SetLineSpacing(void *, s32);
-extern "C" void Pane_SetY(void *, f32);
 extern "C" void SlideGroup_AddFullScreen(void *, void *);
 
 typedef struct O75E100 { u8 pad0[0x2938]; s32 sel; u8 p[0x296c - 0x293c]; s32 tbl[38]; s32 n2a04; u8 p2a08[0x2a18 - 0x2a08]; void *p2a18, *p2a1c, *p2a20, *p2a24, *p2a28, *p2a2c; u8 a2a30[0x2b30 - 0x2a30]; void *p2b30, *p2b34; u8 a2b38[0x2c40 - 0x2b38]; void *p2c40; u8 a2c44[0x2d50 - 0x2c44]; void *p2d50[5]; u8 a2d64[0x2f50 - 0x2d64]; void *p2f50; u8 a2f54[0x3060 - 0x2f54]; Pane75AEF4 *p3060[2]; } O75E100;

@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern u32 Node_IsVisible(void *);
@@ -10,7 +11,6 @@ extern void MenuScreen_Destroy(void *, s32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-extern void Pane_SetPosXY(void *, f32, f32);
 extern u32 *HomeRunMode_GetCurrentResult(void);
 extern void *fn_1_337A08(void *);
 
@@ -374,8 +374,6 @@ void NumberText_SetValue(void);
 void SurfBuilder_Create(void);
 void SurfBuilder_AddGroup(void);
 void SurfBuilder_Build(void);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void);
 s16 *Layout_GetPlace(s32 layout, s32 item);
 void Picture_Load(void);
 void Picture_SetData(void);

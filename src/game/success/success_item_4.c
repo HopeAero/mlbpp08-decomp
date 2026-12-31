@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
 
@@ -50,7 +51,6 @@ public:
 #pragma cplusplus reset
 extern void Memory_Delete(void *);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 #pragma cplusplus on
 class Obj1EBD04 {
@@ -83,7 +83,6 @@ public:
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern "C" s32 Pane_SetScaleXY(...);
 extern "C" s32 Math_SinFloat(...);
 #pragma fp_contract off
 

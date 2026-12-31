@@ -1,5 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VObj5A2C0 {
@@ -72,7 +73,6 @@ extern const f32 lbl_1_rodata_3914;
 extern void *Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Screen_AddPictureGroup(void *, s32, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 extern u8 lbl_1_data_5558[];
 extern void *Picture_GetData(void *);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
@@ -84,7 +84,6 @@ extern void LineTypeWindow_Refresh(void *);
 extern void *Memory_New(u32);
 extern void *Memory_NewInHeap(s32, s32);
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_Create(void *);
 extern void *Picture_ResolveData(s32, void *);
 extern void MenuScreen_Refresh(void *);
 extern s32 Scene_GetCurrent(void *);
@@ -99,7 +98,6 @@ extern void ArrangeTeamsMenu_BuildParts(void *);
 extern s32 FileData_LoadPalette(s32, s32);
 extern void *ButtonIcon_GetKindData(u32);
 extern void Picture_SetPalettes(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern const f32 lbl_1_rodata_3918;
 #pragma cplusplus on
 class Item5A580 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *); };
@@ -324,7 +322,6 @@ void *ArrangeTeamsTab_Destroy(void *arg0, int arg1) {
 /* Frees the screen of the Arrange teams. */
 void *ArrangeTeamsMenu_Destroy(void *arg0, int arg1) {
     extern void Picture_Destroy(void *, int);
-    extern void Pane_Destroy(void *, s32);
     extern void __destroy_arr(void *, void *, s32, s32);
     extern void ListCursor_Destroy(void *, s32);
     extern void MenuScreen_Destroy(void *, s32);
@@ -791,7 +788,6 @@ extern "C" void ArrangeTeamsMenu_DrawAnswerCursor(void *arg0);
 extern "C" void ArrangeTeamsMenu_DrawTabs(u8 *arg0);
 extern "C" void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1);
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Layout_LoadPoint(void *, s32, u32);
 #define D58(o, n) ((void (*)(void *, s32))TeamGrid_Show)(o, n)
 #define P(o) (*(void **)(self + o))
@@ -905,7 +901,6 @@ void ButtonIcon_SetPressed(void *arg0, s32 arg1) {
 
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 /* Sets whether a button picture blinks. */
 void ButtonIcon_SetBlinking(void *arg0, s32 arg1) {
@@ -974,8 +969,6 @@ void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, u32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Picture_Load(void *, s32, s32);
 void Screen_AttachNode(void *, void *);
 void TeamGrid_Show(u8 *arg0);
@@ -1190,14 +1183,9 @@ extern void ScreenBase_OnResume(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern s32 Pane_Draw(...);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 extern void UpdateTask_TryCast(void);
 const u32 lbl_1_rodata_3870[12] = {
     31, 1671, 3037, 2696, 537, 0, 0, 0x3f800000, 0x43ea0000, 0x433d0000, 0x42cc0000, 0
@@ -1210,7 +1198,6 @@ void ArrangeTeamsMenu_BuildTabs(u8 *self) {
     extern void *SurfBuilder_Create(s32);
     extern void SurfBuilder_AddGroup(void *, s32, s32);
     extern void *SurfBuilder_Build(void *, s32);
-    extern void Pane_SetRoot(void *, s32);
     extern void Picture_SetData(void *, void *);
     typedef struct { u8 sub[3][0x100]; void *res[3]; u8 pad[4]; } S59584;
     s32 tbl[3][4] = {
@@ -1388,7 +1375,6 @@ extern void TeamListsMenu_Build(void *);
 extern void TeamListsMenu_Refresh(void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class V59C3C {
 public:
@@ -1477,7 +1463,6 @@ extern "C" int DeleteTeamMenu_SelectOption(void *arg0) {
 extern void *Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Screen_AddPictureGroup(void *, s32, s32, s32);
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 /* Creates the question and its cursor. */
 extern "C" void DeleteTeamMenu_BuildParts(void *arg0) {
@@ -1731,10 +1716,8 @@ int UniformNumberMenu_SelectOption(void *arg0) {
     return 1;
 }
 
-extern void Pane_Destroy(void *, s32);
 /* Frees the small picture of a button or arrow. */
 void *ButtonIcon_Destroy(void *arg0, s32 arg1) {
-    void Pane_Destroy(void *, s32);
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0xE0, -1);
         Pane_Destroy(arg0, 0);

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -48,7 +49,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -74,11 +74,8 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Pane_SetY(void *, f32);
 extern void Memory_Delete(void *);
 extern void *Memory_New(u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-void Pane_Create(void *);
 extern void DistancePanel_Build(void *);
 extern void *DistancePanel_Create(void *);
 
@@ -121,8 +118,6 @@ extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -194,7 +189,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus reset
 
@@ -211,7 +205,6 @@ extern "C" void Pane_SetY(void *, f32);
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -391,7 +384,6 @@ static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
 #pragma cplusplus on
 extern "C" {
 }
-void Pane_SetY(void *, f32);
 #pragma push
 #pragma opt_optimizecontrolflow off
 
@@ -409,7 +401,6 @@ void Pane_SetY(void *, f32);
 #pragma use_lmw_stmw reset
 
 void *SurfBuilder_Create(s32);
-void Pane_SetY(void *, f32);
 void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
@@ -454,7 +445,6 @@ void *DistancePanel_New(void *arg0) {
 /* Prepares the empty panel of the distance. */
 void *DistancePanel_Create(void *arg0) {
     extern void *lbl_1_data_AA80[];
-    extern void Pane_Create(void *);
     extern void Picture_Create(void *);
     Pane_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_AA80);
@@ -593,7 +583,6 @@ extern "C" void DistancePanel_Build(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void Pane_SetY(void *, f32);
 }
 /* slides the panel in with the distance reached so far, in feet, no more than 170 metres */
 #pragma fp_contract off
@@ -653,14 +642,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_AA80[16] = {
     0, 0, (void *)DistancePanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

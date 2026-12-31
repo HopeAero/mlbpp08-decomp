@@ -1,9 +1,9 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -131,7 +131,6 @@ extern void *lbl_1_data_132320[];
 #pragma cplusplus on
 class Obj3FEE0C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void *v4C(); };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, int);
 extern void *Screen_CreatePanel(void *, s32);
 #pragma cplusplus on
 class Obj3FF23C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 v3C(); virtual s32 v40(); virtual void v44(); virtual void v48(); };
@@ -176,7 +175,6 @@ typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
 extern void Picture_Load(void *, s32, s32);
-extern void Pane_Create(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *memset(void *, int, u32);
 void* ModeMatch_Get(void);
@@ -206,7 +204,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_GetIndex(void *);
 void Sound_PlayEffect(void *, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 
 extern s32 lbl_1_bss_12060;
 extern s32 lbl_1_bss_12064;
@@ -660,7 +657,6 @@ s32 ListCursor_MoveLeft(void *);
 
 s32 ListCursor_MoveRight(void *);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -2675,14 +2671,9 @@ extern "C" void fn_1_EB8B4(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_28FD0[12] = { 0, 8, 3, 2, 2, 2, 2, 2, 2, 2, 0, 0 };
 

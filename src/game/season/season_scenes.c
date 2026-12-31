@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -27,7 +28,6 @@ extern void Finance_SetYearlyItem(void *, s32, s32, s32);
 extern int Finance_GetMoney(void);
 extern void *Finance_GetLedger(void);
 extern void Memory_Delete(void *);
-extern void Pane_Destroy(void *, int);
 extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class VObj08 {
@@ -65,7 +65,6 @@ extern void *SeasonSceneConfig_Lookup(void);
 extern s32 SceneInfo_HasFlag(void *, s32, s32);
 extern void SeasonFileList_AddFileIds(void *, void *);
 extern void *FinanceDisplay_Create(void *, void *);
-void *Pane_Create(void *);
 #pragma optimize_for_size on
 
 #pragma dont_inline on
@@ -837,14 +836,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 s32 lbl_1_data_15F4E8[2] = { 303, 304 };
 void *lbl_1_data_15F4F0[18] = { 0, 0, (void *)SeasonSceneQueue_Destroy, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 u32 lbl_1_data_15F538[4] = { 0x40001AE0, 0x40001B28, 0x40001B70, 0 };

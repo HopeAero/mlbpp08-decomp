@@ -1,5 +1,6 @@
 /* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
@@ -68,7 +69,6 @@ void QuickTurnMenu_SetButtonFocus(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
 void CursorFrame_SetSizeKind(void *, s32);
-void *Pane_GetPos(void *);
 void Pane_SetPos(void *, void *);
 void QuickTurnMenu_SetStep(void *, s32);
 s32 SeasonOwnPartPanel_IsUnchanged(void *);
@@ -295,7 +295,6 @@ extern "C" void *SurfBuilder_Build();
 extern "C" void Picture_SetData();
 extern "C" void SurfBuilder_AddFromFile();
 extern "C" void *SurfBuilder_Create();
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" void Math_ClearVec4(f32 *);
 class V5161F0 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void set(f32 x, f32 y); };

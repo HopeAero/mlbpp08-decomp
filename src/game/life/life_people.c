@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -115,11 +116,9 @@ extern void LifeText_Get(s32, s32);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 extern void Picture_Create(void *);
-extern void Pane_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_13BB40[];
 extern void PlainScreen_Create(void*);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 #include "unk8003E330.h"
@@ -205,7 +204,6 @@ extern void Memory_Delete(void*);
 #pragma dont_inline reset
 
 extern u8 PackedPlayer_GetMainPosition(void *);
-extern s32 Pane_SetPosXY();
 
 #pragma cplusplus on
 class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
@@ -321,7 +319,6 @@ void *LifeContactGroup_Destroy(register void *, register int);
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern s32 Pane_SetRoot(void*);
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec484A08;
 
@@ -412,7 +409,6 @@ void *LifeContactRow_Create(void *arg0) {
 extern "C" void *LifeContactRow_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_13BA28[];
     extern void Picture_Destroy(void *, s32);
-    extern void Pane_Destroy(void *, s32);
     extern void Memory_Delete(void *);
     u8 *self = (u8 *)arg0;
     u32 off;
@@ -525,7 +521,6 @@ extern "C" s32 LifeContact_GetFace(void *self);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" u8 LifeContact_GetTrust(void *p);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, s32 arg2) {
@@ -686,8 +681,6 @@ s32 LifeContactRow_CannotCall(void *arg0) {
 extern int Picture_SetData();
 extern int SurfBuilder_AddGroup();
 extern int Picture_SetAutoPos();
-extern int Pane_SetRectTransformed();
-extern int Pane_SetClipping();
 extern int NumberText_SetAlign();
 extern int NumberText_Create();
 extern int LifeContactPlate_New();
@@ -955,14 +948,9 @@ extern "C" void ScreenBase_OnResume(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void UpdateTask_TryCast(void);
 u16 lbl_1_bss_1D820[32];
 

@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -48,21 +49,18 @@ void *LifeFormList_Init(void *);
 extern struct Obj47F914 *LifeFormPanel_Create(void *);
 extern void *lbl_1_data_13B6FC[];
 extern void Picture_Load(void *, s32, s32);
-extern f32 Pane_GetY(void*);
 extern void *Memory_NewInHeap(int, int);
 extern void *LifeInputPanel_Create(void *);
 extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_13B680[];
 extern void PanelPictureList_Create(void *);
-extern void Pane_Create(void *);
 extern void Slide_Create(void *);
 extern void *LifeFormGroupList_Create(void *);
 extern void *LifeFormList_Create(void *);
 extern void *LifeFormList_Destroy(void *, int);
 extern void ListCursor_Create(void *);
 extern void Math_ClearVec4(void *);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
@@ -89,7 +87,6 @@ extern void Task_Start(void *, void *, s32);
 void* Memory_New(s32);
 extern void Screen_AttachNode();
 
-s32 Pane_SetPosXY();
 u32 LifeFormPanel_CountMostForms(void);
 u32 LifeFormPanel_CountMostNumbered(void);
 void LifeFormPanel_PlaceCursor(u8 *);
@@ -312,11 +309,8 @@ void LifeInputPanel_SetStepCount(void *, s32);
 V4809E0 SeasonLayout_GetPicturePosition(s32, s32);
 void *CursorFrame_New(void *, s32);
 void *Scene_GetManager(void);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
 void LifeInputPanel_SetStep(void *, s32);
-s32 Pane_SetRoot(void *);
 extern u8 lbl_1_bss_1D814;
 s32 CursorFrame_FitPictureFromFile(...);
 }
@@ -711,7 +705,6 @@ void ListCursor_SetCount(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 u16 PackedPlayer_GetBattingForm(void *);
 u16 PackedPlayer_GetPitchingForm(void *);
-void Pane_SetY(void *, f32);
 void *LifeFormList_GetAt(void *, u32);
 s32 LifeFormList_GetCount(void *);
 u32 __cvt_fp2unsigned(f32);
@@ -984,7 +977,6 @@ void LifeFormGroupList_Add(void) {
 #pragma cplusplus on
 #pragma dont_inline off
 extern "C" void *Math_SetPoint(void *, f32, f32);
-extern "C" f32 Pane_GetY(void *);
 struct ScrollPos47F { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos47F { f32 v[4]; EmptyPos47F() {} } __attribute__((aligned(16)));
 #define newScrollPos47F(x, y) (((const ScrollPos47F &(*)(const EmptyPos47F &, f32, f32))Math_SetPoint)(EmptyPos47F(), x, y))

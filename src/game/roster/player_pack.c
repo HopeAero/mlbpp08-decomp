@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -215,7 +216,6 @@ void Player_HasPivotManTrait(void *arg0, void *arg1);
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 
@@ -485,7 +485,6 @@ u8 Player_GetBattingSide(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *CursorFrame_New(void *, s32);
@@ -721,7 +720,6 @@ void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 void *SurfBuilder_Build(void *, s32);
 void Node_SetAlpha(void *, f32);
-void Pane_SetRoot(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
 void Picture_SetAutoPos(void *, s32);
 s32 Picture_Load(void *, s32, s32);
@@ -3913,14 +3911,9 @@ extern void ControllerNotice_Destroy(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_72548[16] = {
     0, 0, (void *)ControllerNotice_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

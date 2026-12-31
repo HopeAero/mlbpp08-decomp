@@ -1,6 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Pane_SetPosXY(void *, f32, f32);
+#include "engine/2d/pane.h"
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 struct VObj1B12D4 {
@@ -41,9 +41,7 @@ struct V1B1344Obj {
 };
 #pragma cplusplus reset
 extern u32 FileData_LoadPalette(int, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot();
 
 extern void Screen_SetState(void *, int);
 #pragma cplusplus on
@@ -311,12 +309,10 @@ extern "C" void MatchResult_BuildParts(u8 *arg0) {
 
 extern "C" s32 TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
 extern "C" s32 TeamLogo_HasBigMark(void *);
-extern "C" void Pane_AddX(void *, f32);
 extern "C" s32 Match_GetControlMode(void);
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 ControlTag_PickOwner(s32, s32, s32);
 extern "C" void *ControlTag_Create(void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline off
 struct Child1B14D4 { u8 data[0x100]; };
 struct Panel1B14D4 {

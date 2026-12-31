@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -93,8 +94,6 @@ typedef struct { s32 a, b, c; } Vec5EDA8C;
 struct V5F01BC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
 
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetX(f32);
 extern void *EventPanel_Destroy(void *, int);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -186,7 +185,6 @@ extern void *lbl_1_data_153A34[];
 #pragma scheduling on
 
 #pragma scheduling reset
-extern s32 Layout_GetWidth(void);
 
 #pragma cplusplus on
 
@@ -206,7 +204,6 @@ void *PlayerRowHolder_Get(void *);
 u8 *MessageQueue_GetDetails(void *);
 u32 SeasonMessageExtraList_GetCount(void *);
 void *SeasonMessage_GetQueue();
-void Pane_SetRoot(void *, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void *TalkPanel_GetContent(void *);
@@ -430,7 +427,6 @@ extern "C" void TalkPanel_StartSlide(void *self, s32 arg1) {
 
 extern s32 lbl_1_data_153A20[];
 extern s32 InsertPanel_GetPlace(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 void *TalkPanel_GetContent(void *arg0) {
     return M2C_FIELD(arg0, void **, 0x17C);

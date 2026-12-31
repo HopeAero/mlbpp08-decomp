@@ -1,5 +1,6 @@
 /* Functions from 0x006D8484 to 0x006D95C8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *lbl_1_data_163870[];
@@ -13,9 +14,7 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 void ShopCardList_StartScroll(void *);
 void ScrollBar_SetPosition(s32, s32, s32);
 void *ShopCardList_New(s32);
-void Pane_SetY(void *, f32);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetRoot(void *, s32);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void Screen_AttachNode(void *, s32);
@@ -44,9 +43,7 @@ public:
     virtual void vf14(); virtual void vf18(void *); virtual void vf1C();
     virtual void vf20(); virtual void vf24(); virtual void vf28();
 };
-extern "C" f32 Pane_GetY(void *);
 extern const f32 lbl_1_rodata_44CE0[];
-extern "C" void Pane_ShowIfOnScreen(void *, f32);
 extern "C" s32 TeamPicker_GetTeam(s32);
 extern "C" s32 TeamPicker_IsMoving(s32);
 extern "C" void ShopCardList_ShowTeam(struct S6D8E18 *);
@@ -56,9 +53,7 @@ void *ShopCardList_Create(void *);
 void ShopCardList_Build(void *);
 void Screen_AttachNode(void *, s32);
 
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void Pane_Create(void *);
 extern void Node_SetVisible(void *, s32);
 extern void *ShopNotices_Get(void);
 
@@ -244,13 +239,9 @@ void *ShopCardList_New(s32 arg0) {
 #pragma cplusplus on
 extern "C" int PlayerList_Empty(void *);
 extern "C" int ShopNotices_GetScreen(int *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void fn_1_71920(void *, s16 *);
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Pane_SetTreeRect(void *, void *);
 extern "C" void *TeamPicker_CreateIn(s32, void *, s32);
 extern "C" void *Math_SetPoint(void *, f32, f32);
 extern "C" void TeamPicker_SetPos(void *, void *);
@@ -258,7 +249,6 @@ extern "C" s32 Team_GetByListPlace(s32);
 extern "C" void TeamPicker_AddTeam(void *, s32, s32, s32);
 extern "C" void TeamPicker_SetIndex(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void *PositionBadge_New(void *);
 extern "C" void *ScrollBar_Add(s32, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
@@ -508,13 +498,8 @@ void ShopCardList_ScrollDown(void *arg0) {
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
 const f32 lbl_1_rodata_44CE0[2] = { 0.0f, 1.0f };
 const u8 lbl_1_rodata_44CE8[4] = { 0, 1, 0, 1 };
 
@@ -685,7 +670,6 @@ static inline void A6D9AD8(void *p, s32 a) { ((V6D9AD8 *)p)->v10(a); }
 #pragma cplusplus on
 #pragma cplusplus reset
 
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 

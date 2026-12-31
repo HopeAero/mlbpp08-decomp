@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
@@ -9,25 +10,21 @@ extern void UpdateTask_Create(void *);
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
 extern void Quad_Create(void *);
-extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void Node3D_Init(void *);
 extern void Node3D_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_10920[];
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
 extern void Screen_AttachNode(void *, s32);
 extern void* Memory_New(u32);
 extern void* Task_Start(void*, void*, s32);
 
 extern u8 *gMatch;
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Pane_Destroy(void *, int);
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void *FileData_LoadTexture(s32, s32);
@@ -406,7 +403,6 @@ extern "C" void Node_SetChildrenAlpha(void *, f32);
 extern "C" void Node3D_SetRotationZ(void *, f32);
 extern "C" void Node3D_SetUniformScale(void *, f32);
 extern "C" void Node_SetAlpha(void *, f32);
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
 extern "C" void Quad_SetX(u8 *, f32);
 extern "C" void Quad_SetY(u8 *, f32);
 extern "C" void Quad_SetScaleX(u8 *, f32);

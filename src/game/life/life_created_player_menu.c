@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *Life_GetPlayerRecord(void);
 typedef struct Grid43BEB0 {
     u8 pad0[0x2BA4];
@@ -9,7 +10,6 @@ typedef struct Grid43BEB0 {
     void *items[50];
 } Grid43BEB0;
 extern void *lbl_1_data_136B78[];
-extern void Pane_Create(void *);
 void SeasonScreen_Create(void *);
 void Player_Create(void *);
 s32 Roster_GetPlayerIdAt(s32, s32, s32);
@@ -131,7 +131,6 @@ public:
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 class VObj441CF0 {
@@ -199,11 +198,6 @@ void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Pane_SetX(void *, f32);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -288,16 +282,11 @@ public:
 
 #pragma cplusplus on
 
-extern "C" void Pane_SetRoot(void *, s32);
-
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -308,7 +297,6 @@ extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" f32 Pane_GetX(void *);
 extern "C" V43A200 *Screen_CreatePanel(void *, s32);
 #pragma cplusplus on
 
@@ -399,7 +387,6 @@ void *LifeCreatedPlayerMenu_Create(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void Pane_Destroy(void *, s32);
 extern "C" void *Player_Destroy(void *, int);
 /* Deletes the screen where a created player is chosen to start MLB Life with him. */
 extern "C" void *LifeCreatedPlayerMenu_Destroy(void *arg0, s32 arg1) {
@@ -556,7 +543,6 @@ extern "C" void LifeCreatedPlayerMenu_Update(u8 *arg0) {
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
 extern void *Engine_GetGraphics(void);
 extern s32 Screen_GetPixelWidth(void *);
-extern void Pane_AddX(void *, f32);
 #pragma cplusplus on
 #pragma optimization_level 3
 /* Takes the chosen created player for MLB Life. */
@@ -796,7 +782,6 @@ extern "C" void LifeCreatedPlayerMenu_ShowTeam(void *self) {
 
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Shows the cursor when the screen of created players is in. */
 extern "C" void LifeCreatedPlayerMenu_EndEnter(u8 *arg0) {
     s16 *p;

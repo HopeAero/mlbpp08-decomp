@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *fn_1_246094(void *);
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -76,7 +77,6 @@ extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
 extern s32 Random_GetBelow(s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *NodeHolder_Get(void *);
 extern void PictureHolder_Set(void *, void *);
 extern void *Engine_GetSound(void);
@@ -88,7 +88,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern void Memory_Delete(void *);
-extern void Pane_SetRoot(void *, int);
 extern void Pane_SetPos(void *, void *);
 void *PictureHolder_Access(void *);
 extern void *Text_GetSeasonText(s32, s32);
@@ -291,7 +290,6 @@ extern s32 lbl_1_data_158288[4][17];
 #pragma dont_inline on
 
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 
@@ -322,7 +320,6 @@ struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Memory_New(u32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *NodeHolder_Get(void *);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -504,7 +501,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
@@ -2007,13 +2003,8 @@ extern void Screen_AttachNodeAt(void);
 extern void RatingDisplayBase_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_15DFB8[18] = {
     0, 0, (void *)PlayerRatingDisplay_Destroy, (void *)Pane_TryCast, (void *)RatingDisplayBase_SetVisible,
     (void *)PlayerRatingDisplay_Refresh, (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt,

@@ -1,5 +1,6 @@
 /* Functions from 0x0025AF94 to 0x0025E190 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern const s32 gMatchLineupMenuFiles[13];
 /* Graphics archives of the in-match lineup screen, ended by 0. */
 const s32 gMatchLineupMenuFiles[13] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x64C, 0x689, 0xD5, 0x219, 0x29F, 0x7BF, 0x463, 0 };
@@ -209,7 +210,6 @@ void *MatchLineupMenu_Create(void *arg0) {
     return arg0;
 }
 
-void Pane_Create(void *);
 void RowNodeList_Create(void *);
 void *MatchLineupEntry_Init(u8 *);
 void MatchLineupOrderSlot_Init(void *);
@@ -252,7 +252,6 @@ void MatchLineupOrderSlot_Init(void *arg0) {
 }
 
 void RowNodeList_Destroy(void *, s32);
-void Pane_Destroy(void *, s32);
 void Memory_Delete(void *);
 void __destroy_arr(void *, void *, s32, s32);
 void Slide_Destroy(void *, s32);
@@ -530,7 +529,6 @@ void MatchLineupMenu_UpdateCenterButtons(void * self__) {
 
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 MatchLineupMenu_GetActiveSide(Unk25C8AC *arg0);
-extern "C" void Pane_SetY(void *, f32);
 
 /* Resets one team's lineup list scroll offset back to the top. */
 extern "C" void MatchLineupSide_ResetScroll(void *arg0) {
@@ -710,7 +708,6 @@ extern "C" s32 MatchLineupSide_GetTotalCount(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2AC) + M2C_FIELD(arg0, s32 *, 0x2B0);
 }
 
-extern "C" f32 Pane_GetY(void *);
 extern "C" void MatchLineupMenu_ScrollDown(Unk25C8AC *self);
 extern "C" void ScrollBar_SetPosition(void *obj, s32 n, s32 flag);
 extern "C" s32 MatchLineupSide_CanScrollUp(void *self);
@@ -822,8 +819,6 @@ extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_GetWorldPos(void *, void *);
 /* Positions the cursor frame and switches between the inning scoreboard and batter stats panel. */
 extern "C" void MatchLineupMenu_DrawCursor(Self25C908 *self_) {
     u8 *self = (u8 *)self_;
@@ -836,7 +831,7 @@ extern "C" void MatchLineupMenu_DrawCursor(Self25C908 *self_) {
     InningBoard_Show(*(void **)(self + 0x35D0), 0);
     if (*(s32 *)(self + 0x35AC) == 0) {
         Vec25C908 t;
-        Pane_GetWorldPos(&t, self + 0x2B40 + ListCursor_GetIndex(self + 0x3540) * 0x100);
+        Pane_GetWorldPos((f32 *)&t, self + 0x2B40 + ListCursor_GetIndex(self + 0x3540) * 0x100);
         Math_CopyVec4_F118(&pos, &t);
         (*(V25C908 **)(self + 0x35B8))->vf10(1);
         CursorFrame_SetSize(*(void **)(self + 0x35B8), 75.0f, 39.0f);
@@ -850,7 +845,7 @@ extern "C" void MatchLineupMenu_DrawCursor(Self25C908 *self_) {
         MatchLineupMenu_GetActiveSide((Unk25C8AC *)self);
         side = self + MatchLineupMenu_GetActiveSide((Unk25C8AC *)self) * 0x370;
         idx = *(s32 *)(self + 0x35B0) + *(s32 *)(side + 0x3908);
-        Pane_GetWorldPos(&t, ((void *(*)(void *))PlayerRow_GetPlate)(((Side25C908 *)side)->list.vf14(idx)));
+        Pane_GetWorldPos((f32 *)&t, ((void *(*)(void *))PlayerRow_GetPlate)(((Side25C908 *)side)->list.vf14(idx)));
         Math_CopyVec4_F118(&pos, &t);
         if (idx < *(s32 *)(side + 0x390C)) {
             CursorFrame_SetSizeKind(*(void **)(self + 0x35B8), 5);
@@ -1036,7 +1031,6 @@ extern "C" u8 gMatch[];
 struct Vec25CE88 { f32 x, y, z, w; } __attribute__((aligned(16)));
 class V25CE88 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 extern "C" void Layout_LoadPoint(void *, s32, u32);
-extern "C" void Pane_SetRoot(void *, s32);
 /* Builds center tabs, both team lineup lists, batter stats panel, inning scoreboard, and BSO count panel. */
 extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
     u8 *self = (u8 *)arg0;
@@ -1114,8 +1108,6 @@ public:
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 extern "C" void Layout_LoadPoint(void *, s32, u32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void *Screen_CreatePanel(void *arg0, s32 arg1);
 extern "C" void Screen_AttachNode(void *arg0, s32 arg1);
@@ -1201,8 +1193,6 @@ extern "C" void MatchLineupMenu_BuildCenterButtons(Unk25C8AC *arg0) {
 extern "C" u8 lbl_1_bss_EA28[];
 extern "C" s16 PlayerPlate_GetHeight(void);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 struct Vec25D5D4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 class V25D5D4 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); u8 pad[0x68]; };
 class W25D5D4 {

@@ -1,16 +1,15 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Memory_Delete(void *);
 extern void Slide_Create(void *);
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class V24A0B4 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
     virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
 };
 struct S24A0B4 { u8 pad0[0x32AC]; u8 at32AC[0x3670 - 0x32AC]; u8 at3670[0x4130 - 0x3670]; void *at4130; u8 pad[0x4140 - 0x4134]; V24A0B4 at4140; };
-extern "C" f32 Pane_GetY(void *);
 extern "C" s16 PlayerPlate_GetHeight(void);
 extern "C" s32 ListCursor_GetLastVisibleRow(void *);
 #pragma cplusplus reset
@@ -78,7 +77,6 @@ struct T24657C {
     void *unk4BD0;
 };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetAutoPos(void *, s32);
 
 extern s32 ListCursor_GetFirstRow(void *);
@@ -87,7 +85,6 @@ extern void *Screen_GetTransitions(void *);
 extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern const u16 lbl_1_rodata_14CF4;
-extern void *Pane_Create(void *);
 
 typedef struct Unk24DEB0SubVTable {
     u8 pad0[0x10];
@@ -346,8 +343,6 @@ typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 
 #pragma cplusplus reset
@@ -391,7 +386,6 @@ void *ListCursor_MoveRight(void *);
 
 #pragma cplusplus on
 extern "C" {
-void Pane_GetWorldPos(void *, void *);
 
 #pragma cplusplus on
 
@@ -417,7 +411,6 @@ extern void Node3D_Init(void *);
 /* TeamCell_Build belongs right after TeamCell_CreateOtherIn; same reason as below. */
 #pragma cplusplus on
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* CpuSub_PickPinchRunners belongs right before CpuSub_PickPinchRunner; same reason as below. */
 
 #pragma dont_inline off
@@ -1340,7 +1333,6 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
 extern "C" {
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetSizeKind(void *, s32);
 s32 ListCursor_GetIndex(void *);
@@ -1595,7 +1587,6 @@ extern "C" void BullpenMenu_CollectRelievers(void * self_) {
 
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" s32 BullpenMenu_HasChanges(void *arg0);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 PauseLineup_GetButtonPicture(...);
 extern "C" s32 Screen_GetLayer(...);
 typedef struct T248BAC { s32 v[6]; } T248BAC;
@@ -1656,8 +1647,6 @@ void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
 void Picture_SetAutoPos(void *, s32);
 void Picture_SetData(void *, void *);
@@ -1670,8 +1659,6 @@ void *SurfBuilder_Create(s32);
 s16 *Layout_GetArea(s32, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Pane_SetRect(void *, void *);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
 void *PlayerPlate_New(void *, s32);
 void *WarmUpGauge_New(void *);
 void *FormIcon_New(void *, void *);
@@ -1885,7 +1872,6 @@ extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
 extern "C" s32 WarmUpGauge_SetValue(...);
 extern "C" s32 FormIcon_SetForm(...);
 extern "C" s32 Match_GetPlayerForm(void *, u8);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 }
 class V249A90 {

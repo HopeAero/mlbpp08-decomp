@@ -1,7 +1,7 @@
 /* Functions from 0x001B952C to 0x001BA0E0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 extern s32 Slide_ReturnsAtEnd(u8 *);
-extern void Pane_SetPosXY(void *, f32, f32);
 void SlideList_SetPlace(int *, int);
 extern void Memory_Delete(void *);
 extern u8 lbl_1_data_454D8[];
@@ -18,7 +18,6 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 struct B96Node { virtual void vf08(int); };
 #pragma cplusplus reset
 void SlideList_Clear(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *lbl_1_data_45518[];
 
 extern void Memory_Delete(void *);
@@ -320,7 +319,6 @@ void Slide_New(void) {
     }
 }
 
-void *Pane_GetPos(void *);
 void Math_CopyVec4_F118(void *, void *);
 void *SlideList_GetEntry(void *);
 void *SlideList_MoveNext(void *);

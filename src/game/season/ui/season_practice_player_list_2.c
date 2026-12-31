@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *SeasonPracticeIconHolder_Access();
@@ -608,7 +609,6 @@ void SeasonPracticeIconSlide_Start(u8 *arg0, s32 arg1, s32 arg2, void *arg3, s32
 }
 u8 SeasonPracticeIconSlide_IsMoving(void *arg0);
 void *SeasonPracticeIconHolder_Access();
-void Pane_AddPos();
 typedef struct { u8 pad[0x228]; u8 a; u8 c; u8 b; } R6BC9AC;
 void SeasonPracticeIconSlide_Update(void * self_) {
     u8 * self = (u8 *)self_;

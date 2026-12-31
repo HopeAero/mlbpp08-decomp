@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 typedef struct {
     void *vtbl;
@@ -70,7 +71,6 @@ static inline void h2A0138(int a, u8 *p) {
 extern s32 Text_GetEndLength(u16 *);
 extern s32 Text_GetEnglishWord(s32, s32);
 extern const u16 lbl_1_rodata_14CF2;
-extern f32 Pane_GetY(void *);
 extern u8 *gMiniMatch;
 extern void Memory_Free(void *);
 extern void *Heap_Alloc(void *, s32, s32);
@@ -114,7 +114,6 @@ extern "C" void TextWindowLine_Clear(u8 *);
 extern "C" void TextWindow_ResetPlace(u8 *);
 #pragma cplusplus reset
 extern f32 lbl_1_rodata_230FC[1];
-extern void Pane_Create(void *);
 #pragma cplusplus on
 class Del27FBFC {
 public:
@@ -122,7 +121,6 @@ public:
 };
 extern "C" void UpdateTask_End_4B1C(void *);
 #pragma cplusplus reset
-extern void Pane_SetY(void *, f32);
 extern void AcceptPrompt_SetVisible(void *, s32);
 extern void TextWindow_ClearLines(void *);
 extern void *PlayerTable_GetSavedName(void *);
@@ -235,7 +233,6 @@ typedef struct {
     f32 f0, f1, f2, f3;
     u8 c0, c1, c2, c3, c4, c5, c6;
 } S27F408;
-extern void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
 extern void TextWindow_Destroy(void);
 extern void TextWindow_Update(u8 *arg0);
@@ -363,7 +360,6 @@ extern void *Slide_Create(void *);
 extern void *Label_Add(void *, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *memset(void *, int, unsigned long);
 }
 typedef struct { s32 x, y, z; } Vec12_27F6FC;
@@ -590,8 +586,6 @@ Vec12_27FE44 lbl_1_data_6DC58 = {0, -1, (s32)TextWindow_StepWait};
 extern "C" f32 TextWindow_GetSpeed(u8 *arg0, s32 arg1);
 extern "C" s32 Label_GetWidth(void *);
 extern "C" s32 Text_GetLetterSpacing(void *);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void Pane_AddX(void *, f32);
 extern "C" void *Picture_GetData(void *);
 extern "C" s32 SeasonLayout_MeasurePictureStripWidth(void *arg0);
 extern "C" void TextWindow_StepType(void *self_) {
@@ -852,12 +846,8 @@ extern "C" void TextWindow_StartText(u8 *arg0) {
     ((V280C88 *)arg0)->vf30();
 }
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void TextWindow_UpdateClipping(void *);
 extern void TextWindow_SetPosXY(void *, f32, f32);
-extern s32 Pane_IsClipping(void *);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 extern void Pane_SetRect(void *, void *);
 extern s32 Text_GetLetterSpacing(void *);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -897,7 +887,6 @@ void TextWindow_UpdateClipping(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void Pane_ResetRect(void *);
 extern void Text_SetLetterSpacing(void *, s32);
 extern f32 TextWindow_GetSpeed();
 s32 Label_GetLetterWidth(u8 *arg0) {

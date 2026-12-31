@@ -1,5 +1,6 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
     s16 x;
@@ -32,7 +33,6 @@ void* SeasonScreen_Init(void);
 void Screen_StartBuild(void *);
 
 void *Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 extern void SeasonScreen_Build(void *);
 
 void Screen_RunState(void *);
@@ -111,7 +111,6 @@ void LifeCareerSheetMenu_BuildStep(void *arg0) {
     Screen_SetState(arg0, 5);
 }
 s32 Scene_GetCurrent();
-void *Pane_GetPos();
 void Pane_SetPos();
 void LifeCareerSheetMenu_Update(void *self);
 #pragma cplusplus on

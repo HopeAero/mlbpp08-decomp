@@ -927,11 +927,6 @@ extern "C" {
 #pragma fp_contract reset
 
 #pragma cplusplus on
-
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 class V_F63CC { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 #define E(o) ((V_F63CC *)(self + o))->v10
 #define Q(o) (*(V_F63CC **)(self + o))->v10

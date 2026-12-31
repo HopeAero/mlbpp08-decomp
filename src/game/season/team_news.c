@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -14,7 +15,6 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern void Pane_Draw(void *);
 extern void *Picture_AddEmpty(void);
 extern void *Window_New(void *);
-extern void Pane_SetRoot(void *, int);
 extern void Window_AddPictureArray(void *, int, int, int, int, int);
 extern int lbl_1_rodata_3C578[];
 #pragma cplusplus on
@@ -33,7 +33,6 @@ extern void *CleanupList_MoveNext(void *);
 extern void *CleanupList_DestroyLink(void *, int);
 extern void *Memory_NewInHeap(s32, s32);
 extern void *Memory_New(u32);
-extern void *Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern unsigned char lbl_1_data_14DEE0[72];
 extern f32 lbl_1_data_14DEB8[4];
@@ -485,7 +484,6 @@ void *SpeechBalloon_Create(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
 class Obj5A6EB4 { public: virtual void v08(s32); };
 #pragma use_lmw_stmw on
 extern "C" void *SpeechBalloon_Destroy(void *arg0, s32 arg1) {

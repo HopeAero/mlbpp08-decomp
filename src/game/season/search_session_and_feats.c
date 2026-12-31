@@ -1,5 +1,6 @@
 /* Functions from 0x005A06E0 to 0x005A6148 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src);
 int PlayerPool_GetCount(u8 *arg0);
 void *IdList_Get_5A56B0(void *arg0, int arg1);
@@ -35,7 +36,6 @@ extern void SeasonFeats_StoreTeamMatch(void *, void *);
 void SeasonFeats_UpdateLeaders(void);
 
 extern void *Memory_New(u32);
-extern void Pane_Create(void *);
 extern void *lbl_1_data_14DCC8[];
 extern void *lbl_1_data_14DD08[];
 void *SearchResultRow_Create(void *);
@@ -213,7 +213,6 @@ extern "C" {
     void *SearchRowGradeListIter_Get(void *);
     void SearchRowGradeListIter_Next(s32 *);
     void SearchRowGradeList_End(void *, void *);
-    void *Pane_Destroy(void *, s32);
 }
 #pragma dont_inline on
 extern "C" void *SearchResultRow_Destroy(Obj5A0978 *arg0, s32 arg1) {
@@ -773,7 +772,6 @@ extern "C" void SearchResultRow_ShowColumns(u8 *arg0, s32 arg1, s32 arg2) {
 extern "C" Obj5A1F68 *Picture_AddEmpty(void *);
 extern "C" Obj5A1F68 *GradeIcon_CreateIn(void *);
 extern "C" Obj5A1F68 *NumberText_Create(void *, s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetColor(void *, s32);
 extern "C" int SearchRowPictureList_Add(void *, void *);
@@ -1158,8 +1156,6 @@ public:
 };
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_AddPos(void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void SearchResultRow_PlaceNumber(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
     u8 base[0x10] __attribute__((aligned(16)));
@@ -2050,14 +2046,9 @@ extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_14DCC8[16] = {
     0, 0, (void *)SearchResultRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -1,5 +1,6 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -14,7 +15,6 @@ void MenuScreen_Init(void *);
 void fn_1_16070(void *, s32);
 
 s32 Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObj41298 {
@@ -100,8 +100,6 @@ extern "C" {
 void Layout_LoadPoint(void *, s32, s32);
 s32 Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(s32, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
@@ -112,8 +110,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_GetWorldPos(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma dont_inline on
 
@@ -177,7 +173,6 @@ typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void *LogoLetters_Create(void *arg0);
 void LogoLetters_SetMode(void *arg0, s32 arg1);
 void *SurfBuilder_Create(s32);
@@ -591,13 +586,9 @@ extern "C" void LogoColorMenu_Build(void *self_) {
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_GetWorldPos(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 s32 LogoColorMenu_GetColor(void *arg0);
 void LogoColorMenu_DrawPreview(void *arg0);
 #pragma cplusplus on
-extern "C" void Pane_GetWorldPos(void *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 LogoColorMenu_GetColor(void *);
 extern "C" void LogoColorMenu_DrawPreview(void *);
 /* Puts the cursor on the chosen colour and tries it on the logo. */

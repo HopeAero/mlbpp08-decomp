@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -17,7 +18,6 @@
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_Destroy(void *, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -38,7 +38,6 @@ extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern void *Memory_New(u32);
-void Pane_Create(void *);
 void Picture_Create(void *);
 
 #pragma cplusplus on
@@ -80,7 +79,6 @@ extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Picture_SetData(void *, void *);
@@ -92,7 +90,6 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
-void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
@@ -191,7 +188,6 @@ extern "C" void *PracticeHelp_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus off
 #pragma function_align 4
-extern void Pane_SetRoot(void *, s32);
 void SurfBuilder_AddFromFile(void *, s32, s32);
 void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 s32 Practice_IsFielding(void);
@@ -227,7 +223,6 @@ void PracticeHelp_Build(void *arg0) {
 #pragma cplusplus reset
 #pragma function_align reset
 
-extern void Pane_TryCast(void);
 extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
@@ -235,10 +230,6 @@ extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
 extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
-extern void Pane_GetLocalRect(void);
 
 void *lbl_1_data_95E8[16] = {
     0, 0, (void *)PracticeHelp_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

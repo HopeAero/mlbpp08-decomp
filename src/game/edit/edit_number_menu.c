@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -59,7 +60,6 @@ extern void *lbl_1_bss_1343C;
 extern s32 Player_GetDayGameTrait(void *arg0);
 extern void *Memory_New(u32);
 
-extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern void Panel_SetPalette(void *, s32);
@@ -199,11 +199,6 @@ void PlayerPlate_SetMarkVisible(u8 *);
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -311,8 +306,6 @@ extern "C" void Picture_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern void Pane_SetRoot();
 
 #pragma dont_inline on
 
@@ -1686,7 +1679,6 @@ void *EditSelectMenu_Create(void *arg0) {
 
 extern u16 Player_GetId(void *);
 extern void HomeRunPlayerMenu_Destroy(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern s32 lbl_1_data_143390;
 /* Destroys the choice of a player to edit and notes the team and the player it was on. */
 void *EditSelectMenu_Destroy(void *arg0, s32 arg1) {

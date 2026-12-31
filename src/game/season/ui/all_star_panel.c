@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -23,7 +24,6 @@ struct Unk5C2F8C {
 };
 #pragma cplusplus reset
 extern void Pane_SetPos();
-extern void Pane_SetRoot(void *, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
 #pragma cplusplus on
@@ -50,7 +50,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-extern void Pane_Create(void *);
 extern void Math_ClearVec4(void *);
 
 extern __declspec(section ".data") u32 gTeamNews;
@@ -125,10 +124,6 @@ extern "C" void ScrollListBase_AddRowNode(void *, int, int);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -243,8 +238,6 @@ extern "C" void Pane_Destroy(void *, int);
 
 #pragma dont_inline reset
 
-extern void Pane_Destroy(void *, int);
-
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
 
@@ -253,7 +246,6 @@ extern "C" void Pane_Draw(void *);
 #pragma cplusplus on
 #pragma cplusplus on
 
-extern "C" s32 Layout_GetWidth(void);
 #pragma fp_contract off
 
 #pragma fp_contract on
@@ -621,7 +613,6 @@ extern void *AllStarHeading_New(void *);
 extern void AllStarHeadingHolder_Set(void *, void *);
 extern void *AllStarHeadingHolder_Access(void *);
 extern void AllStarHeading_SetPosition(void *, s32);
-extern void Pane_SetY(void *, f32);
 void AllStarPanel_AddHeading(void *arg0, s32 arg1) {
     void *p = (char *)arg0 + 0x104 + arg1 * 4;
     AllStarHeadingHolder_Set(p, AllStarHeading_New(ScrollListBase_GetContentNode(*(void **)((char *)arg0 + 0x100))));
@@ -912,7 +903,6 @@ extern int AllStarHeadingHolder_Get(int *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Pane_TryCast(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void fn_1_5C5928(void *arg0);
 extern "C" void Pane_Update(void);
@@ -920,10 +910,6 @@ extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
-extern "C" void Pane_GetLocalRect(void);
 s32 lbl_1_data_150120[8] = { 0x400000a4, 0x400000a8, 0x40081088, 0x4008108c, 0x40000090, 0, 0x40081040, 0x40081044 };
 s32 lbl_1_data_150140[2] = { 0x400000a4, 0x400000a8 };
 void *lbl_1_data_150148[18] = {

@@ -1,11 +1,11 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
 extern void Window_AddText(void *, s32, u32, s32, u32);
-extern void Pane_SetRoot(void *, s32);
 extern void *lbl_1_data_132470[];
 void *LifeZoneChart_Create(void *arg0);
 extern void PitchChart_AttachTo(void *, void *);
@@ -18,7 +18,6 @@ extern void LifeZoneChart_ShowSide(void *, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetPalettes(void *, void *);
-extern void Pane_Destroy(void *, int);
 
 extern s32 Pane_SetPos();
 #pragma cplusplus on
@@ -29,7 +28,6 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 typedef struct Date401 {
     u32 year : 8;
     u32 month : 4;
@@ -64,7 +62,6 @@ extern __declspec(section ".data") u32 gTeamRecordSize[2];
 extern void *Memory_NewInHeap(s32, s32);
 extern void UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
-void Pane_SetRoot(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 

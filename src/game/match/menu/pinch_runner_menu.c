@@ -1,5 +1,6 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 void LineupPick_Set(void *, s32, s32);
 void LineupPick_Clear(void *);
@@ -102,8 +103,6 @@ extern void OffenseSubMenu_BuildParts(void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AddPicture(void *, s32, u32, s32);
 }
 #pragma cplusplus on
@@ -136,7 +135,6 @@ s32 MatchSub_HasRunnerOnBase(s32);
 u8 MatchSub_GetRunnerRow(s32);
 void PinchRunnerMenu_FillBaseSlot(void *, void *, void *);
 
-void Pane_SetY(void *, f32);
 void OffenseSubMenu_SetResetEnabled(void *, int);
 void ListCursor_SetIndex(void *, s32);
 void PinchRunnerPick_Set(void *, s32);
@@ -147,7 +145,6 @@ void PinchRunnerPick_Clear(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
-extern "C" void Pane_GetWorldPos(void *, void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus reset
@@ -520,7 +517,7 @@ void PinchRunnerMenu_DrawCursor(u8 *self) {
         o = A3_2539B8(self + 0x3240, 0);
         O2_2539B8(o, 1);
         CursorFrame_SetSize(o, 62.0f, 45.0f);
-        Pane_GetWorldPos(&b, self + ListCursor_GetIndex(self + 0x325C) * 0x100 + 0x2B40);
+        Pane_GetWorldPos((f32 *)&b, self + ListCursor_GetIndex(self + 0x325C) * 0x100 + 0x2B40);
         Math_CopyVec4_F118(&a, &b);
         Pane_SetPosXY(o, a.x, a.y);
     } else if (state == 1) {
@@ -538,7 +535,7 @@ void PinchRunnerMenu_DrawCursor(u8 *self) {
             }
             o = A3_2539B8(self + 0x352C, *(s32 *)(self + 0x3528) + *(s32 *)(self + 0x32D0));
             Oe_2539B8(o, 1);
-            Pane_GetWorldPos(&c, o);
+            Pane_GetWorldPos((f32 *)&c, o);
             Math_CopyVec4_F118(&a, &c);
             O2_2539B8(A3_2539B8(self + 0x3240, 2), 1);
             CursorFrame_SetSizeKind(A3_2539B8(self + 0x3240, 2), 4);
@@ -852,7 +849,6 @@ void *PitchingSubGroupHeader_Create(void *arg0) {
     return arg0;
 }
 
-void *Pane_Create(void *);
 /* Initializes one of the two warm-up bullpen pitcher rows shown on the pitching change screen. */
 void *PitchingSubWarmupSlot_Create(void *arg0) {
     Pane_Create(arg0);
@@ -865,7 +861,6 @@ void *PitchingSubWarmupSlot_Create(void *arg0) {
 }
 
 void PitchingSubWarmupSlot_Release(void *);
-void *Pane_Destroy(void *, s32);
 /* Destroys a warm-up bullpen pitcher row on the pitching change screen. */
 void *PitchingSubWarmupSlot_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
