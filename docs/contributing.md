@@ -45,6 +45,8 @@ progress table of the two READMEs. They are written again at each sync of the de
 | Function | `Area_VerbObject` | `Ball_PredictLanding` |
 
 - The same `unk30` can be in several structures of a file with different meanings: do not search and replace blindly.
+- The files in `config/RL8E54/linked.txt` make the game: if one of them changes a single byte, `ninja` says that
+  `main.dol` or `ovl_main.rel` is no longer identical.
 - `#pragma` lines, odd compiler versions and strange ways of writing are there on purpose.
 - The comparison does not see `case` values or the contents of tables. Look at those with special care.
 

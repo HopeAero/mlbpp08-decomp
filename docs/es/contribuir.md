@@ -46,6 +46,8 @@ la duda en `DUDAS.md`.
 | Función | `Area_VerboObjeto` | `Ball_PredictLanding` |
 
 - El mismo `unk30` puede estar en varias estructuras de un archivo con significados distintos: no buscar y reemplazar a ciegas.
+- Los archivos de `config/RL8E54/linked.txt` forman el juego: si uno cambia un solo byte, `ninja` avisa que `main.dol` u
+  `ovl_main.rel` ya no es idéntico.
 - Los `#pragma`, las versiones raras de compilador y las formas extrañas de escribir están a propósito.
 - La comparación no ve los valores de los `case` ni el contenido de las tablas. Mirarlos con especial cuidado.
 
