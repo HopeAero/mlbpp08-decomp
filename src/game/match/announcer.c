@@ -23,6 +23,7 @@
 #include "engine/2d/picture_group.h"
 #include "game/menu/boot_scene.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/sound/sound_director.h"
 typedef struct {
     void *number;
     void *name;
@@ -372,10 +373,6 @@ typedef struct {
     u8 unk30;
     u8 pad31[0x50 - 0x31];
 } Unk2340D4;
-extern Unk234340 *SoundDirector_GetMatchSetup(void);
-extern void SoundDirector_SetMatchSetup(Unk234340 *);
-extern Unk2340D4 *SoundDirector_GetSituation(void);
-extern void SoundDirector_SetSituation(void *);
 extern u32 Match_GetBattingPlayer(void);
 extern Unk23483C *gMatch;
 extern u8 *gGameState;
@@ -598,7 +595,8 @@ void Announcer_IntroducePitcher(s32 arg0, void *arg1, void *arg2) {
     }
 }
 
-void Announcer_CallHalfInning(s32 arg0) {
+void Announcer_CallHalfInning(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     if (gMatch->unk0 == 7 && gMatch->unk1 == 9 && gMatch->unk2 == 0) {
         Announcer_CallSeventhInningStretch(arg0);
     } else if (gMatch->unk0 == 1 && gMatch->unk2 == 0) {
@@ -613,12 +611,14 @@ void Announcer_CallSeventhInningStretch(s32 arg0) {
     Announcer_Play(arg0, 0x3C98);
 }
 
-void Announcer_CallMatchEnd(s32 arg0) {
+void Announcer_CallMatchEnd(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x82D);
 }
 
 void Announcer_Play(s32 arg0, s32 arg1);
-void Announcer_CallOverFence(s32 arg0) {
+void Announcer_CallOverFence(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x807);
 }
 
@@ -626,7 +626,7 @@ void Announcer_CallOverFence(s32 arg0) {
 #pragma function_align 4
 void Announcer_UpdateSituation(s32 arg0) {
     extern u8 **lbl_1_bss_12068;
-    Unk2340D4 state = *SoundDirector_GetSituation();
+    Unk2340D4 state = *(Unk2340D4 *)SoundDirector_GetSituation();
     u8 unk4;
     u8 unk5;
     u8 unk6;
@@ -696,7 +696,7 @@ void Announcer_UpdateSituation(s32 arg0) {
 #pragma use_lmw_stmw reset
 
 void Announcer_UpdateMatchSetup(void *arg0) {
-    Unk234340 state = *SoundDirector_GetMatchSetup();
+    Unk234340 state = *(Unk234340 *)SoundDirector_GetMatchSetup();
     Unk23483C *game = gMatch;
     u8 **teams = lbl_1_bss_12068;
     u32 kind;
@@ -823,11 +823,13 @@ void fn_1_23483C(void) {
 }
 
 extern u8 *gField;
-void Announcer_PlayTrainStart(s32 arg0) {
+void Announcer_PlayTrainStart(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x825);
 }
 
-void Announcer_PlayTrainEnd(s32 arg0) {
+void Announcer_PlayTrainEnd(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x826);
 }
 
@@ -835,7 +837,8 @@ void Announcer_PlayFireworks(s32 arg0) {
     Announcer_Play(arg0, 0x824);
 }
 
-void Announcer_CallHitSign(s32 arg0) {
+void Announcer_CallHitSign(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     if (gField[0xE8] == 0) {
         Announcer_Play(arg0, 0x806);
     } else {
@@ -844,11 +847,13 @@ void Announcer_CallHitSign(s32 arg0) {
 }
 
 void Announcer_Play(s32 arg0, s32 arg1);
-void Announcer_CallGreatCatch(s32 arg0) {
+void Announcer_CallGreatCatch(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x811);
 }
 
-void Announcer_CallSafe(s32 arg0) {
+void Announcer_CallSafe(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     if (gMatch->unk3B != 2) {
         return;
     }
@@ -856,22 +861,26 @@ void Announcer_CallSafe(s32 arg0) {
 }
 
 extern void Announcer_UpdateSituation(s32);
-void Announcer_CallSideChange(s32 arg0) {
+void Announcer_CallSideChange(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_UpdateSituation(arg0);
     Announcer_Play(arg0, 0x827);
 }
 
 void *LineupColumn_Create(void *);
 void LineupColumnRow_Create(s32 *);
-void Announcer_OpenSideChange(s32 arg0) {
+void Announcer_OpenSideChange(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x828);
 }
 
-void Announcer_CallRunsCard(s32 arg0) {
+void Announcer_CallRunsCard(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x822);
 }
 
-void Announcer_CallOuts(s32 arg0) {
+void Announcer_CallOuts(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     switch (((u8 *)gMatch)[0x1C]) {
     case 1: Announcer_Play(arg0, 0x80D); break;
     case 2: Announcer_Play(arg0, 0x80E); break;
@@ -879,7 +888,8 @@ void Announcer_CallOuts(s32 arg0) {
     }
 }
 
-void Announcer_CallReachedBase(s32 arg0) {
+void Announcer_CallReachedBase(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     if (gMatch->unk3B != 1) {
         return;
     }
@@ -887,11 +897,13 @@ void Announcer_CallReachedBase(s32 arg0) {
 }
 
 
-void Announcer_CallForcedRun(s32 arg0) {
+void Announcer_CallForcedRun(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x82C);
 }
 
-void Announcer_CallInjuredLeaving(s32 arg0) {
+void Announcer_CallInjuredLeaving(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x82A);
 }
 

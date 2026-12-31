@@ -30,6 +30,9 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/life/life_ability_history_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_school_panel.h"
+#include "game/season/player_generator.h"
+#include "game/stadium/ballpark.h"
 s32 FieldScene_CreateNodes(void *, s32);
 #include "pair.h"
 typedef struct { u16 id; u8 pad[0xA]; s32 val; u8 pad2[0x1C]; } Ent4C;
@@ -236,7 +239,7 @@ extern "C" void *LifeStatsTitle_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" int Picture_LoadPalettes(...);
+extern "C" void Picture_LoadPalettes(void *, s32, void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 Season_GetLastSeasonIndex(void *arg0);
@@ -427,10 +430,9 @@ extern "C" void *Life_AddPlayerToTeam(void *arg0, void *arg1, s32 arg2, s32 arg3
 #pragma cplusplus reset
 extern void *memset(void *, int, u32);
 extern s32 PackedPlayer_GetRecordTeam(void);
-extern void *fn_1_5FEEF0(u8);
 extern void Life_SetPlayerId(u16);
 extern u16 Life_GetPlayerId(void);
-extern s32 Player_GetTeam(u16);
+extern void *Player_GetTeam(void *);
 #pragma dont_inline on
 /* Puts the new player of MLB Life in the team that takes him. */
 void Life_PlaceNewPlayer(void) {
@@ -441,7 +443,7 @@ void Life_PlaceNewPlayer(void) {
     if (LifeSeason_GetStartKind() != 0) {
         memset(buf, 0, 8);
         a = Life_GetNewPlayer();
-        b = fn_1_5FEEF0((u8)PackedPlayer_GetRecordTeam());
+        b = (void *)fn_1_5FEEF0((u8)((u8)PackedPlayer_GetRecordTeam()));
         flag = 0;
         if (LifeSeason_GetStartKind() == 2) {
             flag = 1;
@@ -449,7 +451,7 @@ void Life_PlaceNewPlayer(void) {
         Season_SetUserTeam(b);
         Life_SetPlayerId((u16)(u32)Life_AddPlayerToTeam(a, buf, (s32)b, flag));
     }
-    Season_SetUserTeam((void *)Player_GetTeam(Life_GetPlayerId()));
+    Season_SetUserTeam((void *)Player_GetTeam((void *)Life_GetPlayerId()));
 }
 #pragma dont_inline reset
 
@@ -586,7 +588,6 @@ int fn_1_4C3944(int arg0) { return 0x86 <= arg0 && arg0 <= 0x8e; }
 typedef struct { u16 id; u8 pad; u8 cnt; } E4C3964;
 typedef struct { u8 a, b, c; } Q4C3964;
 typedef struct { u8 pad[0x28]; u16 v[40]; } O4C3964;
-extern u16 *LifeText_GetName(s32, u16);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 class V4C3964 {
@@ -625,7 +626,7 @@ extern "C" u32 LifeRest_Apply(void *self) {
                 e->cnt--;
                 if (e->cnt == 0) {
                     O4C3964 *o = ((V4C3964 *)SeasonMessage_GetQueue())->v18(0x19, 0);
-                    u16 *src = LifeText_GetName(6, id);
+                    u16 *src = (u16 *)LifeText_GetName(6, (u16)id);
                     s32 k;
                     for (k = 0; k < 40; k++) {
                         o->v[k] = src[k];
@@ -967,7 +968,6 @@ void LifeDebutScene_Start(u8 *self) {
 }
 void RecordedCamera_Apply(void *, void *);
 void SceneMan_Update(void *);
-void CameraDirector_UseCamera(void *, void *);
 void Fade_CoverWith(s32, s32, s32, s32);
 typedef struct { s32 id[7]; } SeqTex4C4438;
 __declspec(section ".rodata") static SeqTex4C4438 seqTexA4C4438 = { 0x40000024, 0x4000A784, 0x40000CA4, 0x400031A4, 0x400051A4, 0x40007164, 0x40007FA4 };

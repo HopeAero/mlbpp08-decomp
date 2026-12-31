@@ -12,6 +12,7 @@
 #include "game/life/life_news.h"
 #include "game/match/hud/milestone_panel.h"
 #include "game/roster/player_table.h"
+#include "game/league/league_stats_menu.h"
 extern void PlayerSearch_FillFromTeam(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5);
 extern void PlayerSearch_FillFromLeagueModeTeam(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void PlayerRanking_IsQualified(void);
@@ -30,7 +31,6 @@ void PlayerScoreList_End(void *, void *);
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern int ClubIdList_Clear(void *);
-extern int TeamIdStore_Clear(void *);
 extern void *NumberMap_Assign(u8 *, void *);
 extern void PlayerSearch_FillFromLeagueModeScope(void *, s32, void *, void *, void *, s32);
 void TeamMap_Clear(void *);
@@ -128,7 +128,7 @@ typedef struct {
 
 extern void TeamMapTree_Clear(void *);
 void TeamMapTree_DeleteNodes(D8008_Tree *tree, D8008_Node *node);
-void *NumberTree_Insert(void *, void *, void *);
+void *NumberTree_Insert(void *, s32 *, s32 *);
 void NumberPairList_CreateFromMap(void *, void *);
 void *NumberPairListPtr_GetList(void *);
 void *NumberPairListIter_Get(void *);
@@ -464,7 +464,7 @@ void ClubIdList_Add(void *arg0, s32 *arg1) {
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 void PlayerSearch_AddDivisionTeams(u8 *arg0, s32 arg1) {
-    extern s32 Season_CountDivisionTeams(s32, s32);
+    extern s32 Season_CountDivisionTeams(void *, s32);
     extern s32 *Season_GetDivisionTeams(s32, s32);
     s32 i;
     s32 j;
@@ -482,7 +482,7 @@ void PlayerSearch_AddDivisionTeams(u8 *arg0, s32 arg1) {
                 }
             }
             if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-                n = Season_CountDivisionTeams(i, j);
+                n = Season_CountDivisionTeams((void *)i, j);
                 for (k = 0; k < n; k++) {
                     TeamIdList_Add(arg0 + 0x1374, &Season_GetDivisionTeams(i, j)[k]);
                 }
@@ -603,7 +603,6 @@ void ClubIdList_Begin(void *arg0, u32 arg1) {
 
 int ClubIdList_GetSize(int *);
 int ClubIdList_GetCount(int *);
-void *TeamIdStore_GetAt(void *, void *);
 #pragma dont_inline on
 void ClubIdListIter_Init(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
@@ -654,7 +653,6 @@ s32 lbl_1_data_14C8DC = 32;
 
 s32 PlayerSearch_CollectSeasonPlayers(u8 *self) {
     void TeamMap_Find(void *arg0, void *arg1, void *arg2);
-    void TeamIdList_End(void *, void *);
     void PlayerSearch_TryAddPlayer(u8 *arg0, u16 arg1);
     int TeamMapIter_NotEqual(void);
     void TeamMap_End(void *arg0);
@@ -664,9 +662,6 @@ s32 PlayerSearch_CollectSeasonPlayers(u8 *self) {
     extern s32 *Season_GetTeamList();
     extern void Season_CollectTeams(void *, s32);
     extern void TeamIdList_RemoveAt(void *, s32);
-    extern s32 TeamIdList_GetCount(void *);
-    extern void TeamIdList_Begin(void *, void *);
-    extern s32 *TeamIdListIter_GetItem(It58B6E8 *);
     extern void TeamIdListIter_Next(void *);
     extern s32 TeamIdListIter_AreDifferent(It58B6E8 *, It58B6E8 *);
     extern s32 Roster_GetTeamSize(s32, s32);
@@ -717,7 +712,7 @@ s32 PlayerSearch_CollectSeasonPlayers(u8 *self) {
     }
     if (self[0x1550] != 0) TeamIdList_Add(self + 0x1374, &lbl_1_data_14C8DC);
     for (TeamIdList_Begin(&it, self + 0x1374); ((s32 (*)())TeamIdList_End)(&end, self + 0x1374), TeamIdListIter_AreDifferent(&it, &end); TeamIdListIter_Next(&it)) {
-        v = *TeamIdListIter_GetItem(&it);
+        v = *(s32 *)TeamIdListIter_GetItem(&it);
         ((void (*)(s32 *, void *))TeamMap_End)(&last, self + 0x153c);
         TeamMap_Find(&found, self + 0x153c, &v);
         if (((s32 (*)(s32 *, s32 *))TeamMapIter_NotEqual)(&found, &last) == 0) {
@@ -739,7 +734,6 @@ int TeamMapIter_Equal(void *arg0, void *arg1) {
     return *(s32 *)arg0 == *(s32 *)arg1;
 }
 
-extern void TeamIdListIter_Set(void *arg0, s32 arg1, s32 arg2);
 extern void TeamIdList_Erase(void *arg0, void *arg1, void *arg2);
 void *TeamIdListIter_Copy(void *arg0, void *arg1);
 void TeamIdList_RemoveAt(void *arg0, s32 arg1) {
@@ -757,8 +751,6 @@ void *TeamIdListIter_Copy(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern void TeamIdList_End(void *, void *);
-extern s32 TeamIdStore_GetCount(s32 *);
 int TeamIdListIter_GetIndex(int *);
 void *TeamIdList_GetAt(void *, void *);
 int TeamIdList_RemoveLast(void *);
@@ -1023,7 +1015,7 @@ void *NumberMap_Assign(u8 *arg0, void *arg1) {
     NumberPairList_Begin(&b, NumberPairListPtr_GetList(&c));
     while ((NumberPairList_End)(&a, NumberPairListPtr_GetList(&c)), NumberPairListIter_NotEqual(&b, &a)) {
         u8 *p = NumberPairListIter_Get(&b);
-        NumberTree_Insert(&arg0[4], NumberPairListIter_Get(&b), p + 2);
+        NumberTree_Insert(&arg0[4], (s32 *)NumberPairListIter_Get(&b), (s32 *)(p + 2));
         NumberPairListIter_Next(&b);
     }
     NumberPairListPtr_Destroy(&c, -1);
@@ -2036,19 +2028,19 @@ unsigned int fn_1_58E258(unsigned int* arg0) {
     return (arg0[8] >> 2) & 0x3FF;
 }
 
-extern void* Player_IsSeasonBattingQualified(void*);
+extern s32 Player_IsSeasonBattingQualified(void *);
 void* SearchCondition_IsQualifiedBatter(void* arg0, void* arg1) {
-    return Player_IsSeasonBattingQualified(arg1);
+    return (void *)Player_IsSeasonBattingQualified(arg1);
 }
 
-extern void* Player_IsMonthBattingQualified(void*);
+extern s32 Player_IsMonthBattingQualified(void *);
 void* fn_1_58E26C(void* arg0, void* arg1) {
-    return Player_IsMonthBattingQualified(arg1);
+    return (void *)Player_IsMonthBattingQualified(arg1);
 }
 
-extern void* Player_IsWeekBattingQualified(void*);
+extern s32 Player_IsWeekBattingQualified(void *);
 void* fn_1_58E274(void* arg0, void* arg1) {
-    return Player_IsWeekBattingQualified(arg1);
+    return (void *)Player_IsWeekBattingQualified(arg1);
 }
 
 extern void *lbl_1_data_14CA78[];
@@ -2091,7 +2083,8 @@ public:
     virtual void vf08();
     virtual int vf0C();
 };
-extern "C" void PlayerRanking_FillFromTeam(void *arg0, void *arg1) {
+extern "C" void PlayerRanking_FillFromTeam(void *arg0, s32 arg1_) {
+    void *arg1 = (void *)arg1_;
     if (((Unk53EA30 *)PlayerFilter_Get())->vf0C()) {
         PlayerSearch_FillFromTeam(arg0, arg1, 0, 1, 1, 1);
     } else if (Match_IsLeagueMode()) {
@@ -2145,13 +2138,13 @@ void PlayerScoreListIter_Init(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-extern void *PlayerScoreList_GetAt(void *, void *);
+extern void *PlayerScoreList_GetAt(u8 *, u32);
 void *PlayerScoreListIter_Get();
 void *PlayerScoreListIter_Get(void *arg0) {
     register void *base = arg0;
     register void *field = *(void **)((u8 *)arg0 + 4);
     register void *value = *(void **)base;
-    return PlayerScoreList_GetAt(field, value);
+    return PlayerScoreList_GetAt((u8 *)field, (u32)value);
 }
 
 void PlayerScoreListIter_Next(s32 *arg0) {

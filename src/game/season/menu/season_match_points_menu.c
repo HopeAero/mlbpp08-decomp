@@ -18,6 +18,7 @@
 #include "game/ui/scroll_window.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -70,7 +71,6 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 #pragma cplusplus reset
 
 extern s32 Input_IsAcceptPressed(s32);
-extern void Screen_SetState(void *, int);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
 extern s32 Input_IsCancelPressed(s32);
@@ -117,7 +117,6 @@ typedef void (Obj6813::*Obj6813Fn)();
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 typedef struct AbilityReview {
     s32 score;
@@ -129,8 +128,6 @@ typedef struct AbilityReview {
     s32 highRank;
 } AbilityReview;
 
-void fn_1_14348(void);
-void fn_1_17308(void *);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
@@ -141,7 +138,6 @@ extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
 
 s32 SeasonScreen_AreFilesReady(void *);
 #pragma cplusplus on
@@ -298,7 +294,6 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -366,7 +361,6 @@ extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
 
 #pragma dont_inline on
 
@@ -413,7 +407,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -477,12 +470,10 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Screen_GetLayer(void *, int);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
 
 #pragma cplusplus reset
 
@@ -524,7 +515,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -790,7 +780,7 @@ void fn_1_65EFE8(void) {
 }
 
 void SeasonMatchPointsMenu_BuildReportList(u8 *arg0) {
-    void *p = Screen_GetLayer(arg0, 0xC);
+    void *p = (void *)Screen_GetLayer(arg0, 0xC);
     *(s32 *)(arg0 + 0x2B98) = MatchBonusList_New(arg0, fn_1_CC724(arg0), (s32)p, 1);
 }
 
@@ -932,14 +922,6 @@ extern void SeasonScreen_FinishPictureBuild(u8 *);
 extern s32 SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
 extern void SeasonScreen_UpdateLeave(u8 *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14344(void);
 extern void SeasonScreen_GetSceneHelpMode(void);
 const s32 lbl_1_rodata_40370[2] = { 100, 100 };
 void *lbl_1_data_15A398[3] = { 0, (void *)0xffffffff, (void *)SeasonMatchPointsMenu_StepShowRows };

@@ -17,6 +17,9 @@
 #include "game/life/life_condition_gauge.h"
 #include "game/life/life_people.h"
 #include "game/roster/player_pack.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_talk_screen.h"
+#include "game/season/season_setup_and_calendar.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -122,7 +125,6 @@ extern void PlayerNumberList_GetEnd(void *arg0, void *arg1);
 void *Life_GetPlayerRecord(void);
 s32 Season_GetYearIndex(void);
 void Life_KeepYearRecord(s32, void *);
-extern void *Season_GetCalendar(void);
 typedef struct Flag487 {
     u32 pad : 13;
     u32 f : 1;
@@ -382,7 +384,7 @@ extern u32 Life_CalcYearTax(u32);
 #pragma dont_inline reset
 
 
-extern s32 Season_IsEventDay(s32, s32, s32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 extern s32 Season_IsInPeriod(void *, s32, s32);
 
 #pragma dont_inline on
@@ -575,7 +577,6 @@ void Life_NoteDraft(void) {
 }
 
 extern void LifeItemEntry_Create(void *);
-extern void LifeItemEntry_Clear(void *);
 extern void Life_GiveItem(s32);
 /* Gives the new player of MLB Life his first bat, glove, spikes and wristbands. */
 void Life_GiveStartGear(void) {
@@ -583,12 +584,12 @@ void Life_GiveStartGear(void) {
     void *p = Life_GetPlayerRecord();
     u32 v;
     LifeItemEntry_Create(&s);
-    LifeItemEntry_Clear(&s);
+    LifeItemEntry_Clear((u16 *)&s);
     s.a = 0x41;
     s.c = 0xF;
     s.b = PackedPlayer_GetBatType(p);
     Life_SetEquippedItem(0, (U16Pair *)&s);
-    LifeItemEntry_Clear(&s);
+    LifeItemEntry_Clear((u16 *)&s);
     s.a = 0x42;
     s.c = 0xF;
     s.b = PackedPlayer_GetGloveColor(p);
@@ -3716,9 +3717,8 @@ u32 LifeStats_GetVersusPlayerHomeRuns(void) {
 }
 
 extern u8 gLifeOldTeamState[36];
-extern void TeamStaffLook_Copy(void *a, s32 b);
 extern void *PlayerNumberList_Create(void *);
-extern u8 *PlayerNumberList_GetAt(void *a, s32 b);
+extern s32 PlayerNumberList_GetAt(void *, s32);
 extern void *PlayerNumberList_Destroy(void *, s32);
 extern void PlayerNumberList_RemoveAt();
 
@@ -3767,7 +3767,7 @@ void Life_PickStaffLooks(void) {
     s32 i;
     s32 v;
     p = (u8 *)LifeSeason_GetTeamState();
-    TeamStaffLook_Copy(gLifeOldTeamState, (s32)p);
+    TeamStaffLook_Copy(gLifeOldTeamState, (void *)p);
     PlayerNumberList_Create(buf);
     for (i = 0; i < 12; i++) {
         sp8 = i;
@@ -3776,7 +3776,7 @@ void Life_PickStaffLooks(void) {
     for (j = 0; j < 4; j++) {
         PlayerNumberList_GetCount(buf);
         v = Random_GetBelow();
-        *p = *PlayerNumberList_GetAt(buf, v);
+        *p = *(u8 *)PlayerNumberList_GetAt(buf, v);
         PlayerNumberList_RemoveAt(buf, v);
         p += 4;
     }
@@ -4125,14 +4125,13 @@ void Life_UpdateTeamMood(u8 *self, u8 *other, void *arg2)
     s32 Life_CountLossStreak(void);
     s32 Life_CountWinStreak(void);
     s32 Schedule_GetWinnerTeam(void);
-    s32 Schedule_FindTeamGame(s32, s32);
     void LifeDayFlags_SetTeamMoodLowered(Unk4A6BB8* arg0, s32 arg1);
     void LifeDayFlags_SetTeamMoodRaised(Unk4A6BB8* arg0, s32 arg1);
     void Life_AddTeamMood(u8 *arg0, s8 arg1);
     extern u8 *gMatch;
     s32 obj = LifeSeason_GetTeamState();
     s32 team = Life_GetPlayerTeam();
-    s32 game = Schedule_FindTeamGame(Season_GetToday(), team);
+    s32 game = (s32)Schedule_FindTeamGame((void *)Season_GetToday(), team);
     if (game) {
         s32 a = Life_CountWinStreak();
         s32 b = Life_CountLossStreak();
@@ -4242,10 +4241,9 @@ void LifeDayFlags_SetTeamMoodLowered(Unk4A6BB8* arg0, s32 arg1) {
 }
 
 extern s32 Season_GetEventDate(void *, s32);
-extern s32 Schedule_HasTeamGame(s32, s32);
-extern s32 Schedule_FindTeamGame(s32, s32);
+extern s32 Schedule_HasTeamGame(void *, s32);
 extern s32 Schedule_GetWinnerTeam(void);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
+extern void RosterPlan_LoadTeam(void *, void *, s32);
 extern s32 RosterPlan_GetImportance(void *, s32);
 /* Counts how many matches in a row the player's team has won. */
 s32 Life_CountWinStreak(void) {
@@ -4254,8 +4252,8 @@ s32 Life_CountWinStreak(void) {
     s32 i;
     for (i = Season_GetToday() - 1; i >= 0; i--) {
         if (i < Season_GetEventDate(Season_GetCalendar(), 0x20)) break;
-        if (Schedule_HasTeamGame(i, a) == 0) continue;
-        if (Schedule_FindTeamGame(i, a) == 0) continue;
+        if (Schedule_HasTeamGame((void *)i, a) == 0) continue;
+        if ((s32)Schedule_FindTeamGame((void *)i, a) == 0) continue;
         if (a != Schedule_GetWinnerTeam()) break;
         count++;
     }
@@ -4270,8 +4268,8 @@ s32 Life_CountLossStreak(void) {
     s32 i;
     for (i = Season_GetToday() - 1; i >= 0; i--) {
         if (i < Season_GetEventDate(Season_GetCalendar(), 0x20)) break;
-        if (Schedule_HasTeamGame(i, a) == 0) continue;
-        if (Schedule_FindTeamGame(i, a) == 0) continue;
+        if (Schedule_HasTeamGame((void *)i, a) == 0) continue;
+        if ((s32)Schedule_FindTeamGame((void *)i, a) == 0) continue;
         if (a != Schedule_GetLoserTeam()) break;
         count++;
     }
@@ -4335,7 +4333,7 @@ void LifeTrust_JudgeSpring(void) {
             }
         }
     } else {
-        RosterPlan_LoadTeam(RosterPlan_GetShared(), Life_GetPlayerTeam(), 1);
+        RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)Life_GetPlayerTeam(), 1);
         t = ((s32 (*)(void))Life_GetPlayerId)();
         k = RosterPlan_GetImportance(RosterPlan_GetShared(), (u16)t);
         if (a == 0) {
@@ -4381,7 +4379,7 @@ void LifeTrust_JudgeSpring(void) {
     }
     {
     v = Season_GetToday();
-    if (Season_IsEventDay((s32)Season_GetCalendar(), 0x21, v) && flag) {
+    if (Season_IsEventDay((void *)Season_GetCalendar(), 0x21, (s32)v) && flag) {
         t = (s32)LifeContactBook_FindPerson(LifeContactBook_Get(), 0xC);
         if (t != 0 && LifeContact_GetTrust((void *)t) < 0x14) LifeContact_SetTrust((void *)t, 0x14);
         t = (s32)LifeContactBook_FindPerson(LifeContactBook_Get(), 0xE);
@@ -4419,7 +4417,7 @@ void Life_IsPlayerImportant(void) {
 s32 Life_IsImportantInTeam(u16 arg0) {
     s32 r;
     s32 a = Life_GetPlayerTeam();
-    RosterPlan_LoadTeam(RosterPlan_GetShared(), a, 1);
+    RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)a, 1);
     r = (u32)(RosterPlan_GetImportance(RosterPlan_GetShared(), arg0) - 4) <= 1;
     RosterPlan_DestroyShared();
     return r;

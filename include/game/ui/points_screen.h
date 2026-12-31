@@ -30,6 +30,7 @@ s32 FilePool_CreateMemory(void *, s32, s32);
 void FilePool_Load(void *, void *, s32);
 s32 File_HasRequest(void *);
 s32 fn_1_E35F8(void *);
+void File_RequestList(void *, void *);
 
 #ifdef __cplusplus
 }

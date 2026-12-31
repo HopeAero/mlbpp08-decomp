@@ -22,6 +22,7 @@ void *Season_GetOptions(void);
 void *fn_1_B1990(void);
 void MilestonePanel_Refresh(void *);
 void *RecordWatch_Get(void);
+void MatchStat_Get(void *, s32);
 
 #ifdef __cplusplus
 }

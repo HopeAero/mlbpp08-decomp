@@ -22,11 +22,13 @@
 #include "game/ui/stretch_frame.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/ui/page_scroll_list.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-extern int ScrollListBase_GetIndex();
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct Ptmf655A20 {
@@ -39,7 +41,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 
 extern s32 Input_IsAcceptPressed(s32);
-extern void Screen_SetState(void *, int);
 extern s32 Season_GetLastSeasonYear(void);
 extern void PictureHolder_Set(void *, void *);
 extern s32 Input_IsCancelPressed(s32);
@@ -96,14 +97,11 @@ struct Obj6813 {
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
-s32 PageArrows_GetIndex(s32);
+s32 PageArrows_GetIndex(void *);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 void SeasonScreen_Build(void *);
 
 void SeasonScreen_Refresh(void *);
-void fn_1_14348(void);
-void fn_1_17308(void *);
 typedef struct Unk55CDA8 {
     s32 unk0;
     s32 unk4;
@@ -116,7 +114,6 @@ typedef struct Unk55CDA8 {
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
 extern void Screen_Update(void *);
-void *Screen_GetLayer(void *, int);
 
 
 #pragma cplusplus reset
@@ -135,7 +132,6 @@ extern "C" void SeasonScreen_Build(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *PictureHolder_Get(void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
 
@@ -214,7 +210,6 @@ void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void *TabbedScrollList_New(void *, void *);
-void *ScrollListBase_GetLayerNode(void *, s32);
 void *TabPanel_New(void *, s32, s32);
 void TabPanel_SetTabPictures(void *, s32, s32 *, s32);
 void SeasonLayout_GetGridCellPosition(void *, s32, s32 *, s32, s32);
@@ -224,7 +219,6 @@ s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
 void *CursorFrameHolder_Get_38AA84(void *);
 void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
-void ScrollListBase_AddRowNode(void *, s32, s32);
 
 #pragma pop
 
@@ -247,7 +241,6 @@ extern "C" void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -292,7 +285,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
 
 #pragma dont_inline on
 
@@ -332,7 +324,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -396,12 +387,10 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Screen_GetLayer(void *, int);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
 
 #pragma cplusplus reset
 
@@ -420,7 +409,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -441,9 +429,7 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void fn_1_14340(void);
 
-extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -602,7 +588,6 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 #pragma dont_inline reset
 
 
-extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
@@ -669,7 +654,6 @@ extern int lbl_1_bss_228B0;
 extern int lbl_1_bss_228B4;
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
-extern int ScrollListBase_GetIndex();
 #pragma cplusplus on
 struct VObj66207C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -689,7 +673,7 @@ extern "C" void TeamReportsMenu_OpenSelectedReport(u8 *arg0) {
             ((VObj66207C *)SeasonOptionsTabHolder_Get(arg0 + 0x2BDC))->vf44();
             TeamReportsMenu_FillDirectoryTab(arg0);
         } else if (Input_IsAcceptPressed(0) != 0) {
-            row = ScrollListBase_GetIndex(*(void **)(arg0 + 0x2BA8));
+            row = (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2BA8));
             lbl_1_bss_228B4 = row;
             ((VObjC0 *)arg0)->vfC0((void *)teamPage661F38[row + lbl_1_bss_228B0 * 12], 0);
             Screen_SetState(arg0, 7);
@@ -727,7 +711,7 @@ void TeamReportsMenu_FillDirectoryTab(void * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
     u8 *p;
     s32 i;
-    lbl_1_bss_228B0 = PageArrows_GetIndex((s32)SeasonOptionsTabHolder_Get(arg0 + 0x2BDC));
+    lbl_1_bss_228B0 = PageArrows_GetIndex((void *)SeasonOptionsTabHolder_Get(arg0 + 0x2BDC));
     ScrollList_ResetDisabledEntries(*(void **)(arg0 + 0x2BA8));
     p = arg0 + 0x2BAC;
     for (i = 0; i < 12; i++) {
@@ -774,7 +758,7 @@ extern "C" void TeamReportsMenu_BuildReportDirectory(void *self_) {
     V662370 v;
     F662370 p, q;
     V662370 w, r, s, t;
-    self->m2BA8 = TabbedScrollList_New(self, Screen_GetLayer(self, 9));
+    self->m2BA8 = TabbedScrollList_New(self, (void *)Screen_GetLayer(self, 9));
     SeasonOptionsTabHolder_Replace((VObjDel649A74 **)((u8 *)self + 0x2BDC), (VObjDel649A74 *)TabPanel_New(ScrollListBase_GetLayerNode(self->m2BA8, 1), 3, 0));
     Pane_SetRoot(SeasonOptionsTabHolder_Get((u8 *)self + 0x2BDC), 0);
     TabPanel_SetTabPictures(SeasonOptionsTabHolder_Get((u8 *)self + 0x2BDC), 0xEE0, t1, 0x27);
@@ -812,7 +796,7 @@ extern "C" void TeamReportsMenu_BuildReportDirectory(void *self_) {
     SeasonLayout_GetIntegerBounds(&t, 0xEE0, lbl_1_data_15A914[0], lbl_1_data_15A914[2]);
     p.y = (f32)Rect_GetHeight(&t);
     for (i = 0; i < 12; i++) {
-        ScrollListBase_AddRowNode(self->m2BA8, (s32)PictureHolder_Get(&self->m2BAC[i]), 0);
+        ScrollListBase_AddRowNode(self->m2BA8, (void *)((s32)PictureHolder_Get((s32 *)&self->m2BAC[i])), 0);
     }
     ScrollList_Init(self->m2BA8, CursorFrameHolder_Get_38AA84(&self->m2BE8), &p, &q, 12, 12, 3);
     ScrollList_SetCount(self->m2BA8, 12, 3);
@@ -851,14 +835,6 @@ extern "C" void Screen_Suspend(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14344(void);
 
 #pragma cplusplus reset
 

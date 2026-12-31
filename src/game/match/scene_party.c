@@ -1201,7 +1201,7 @@ struct Party31FB {
 };
 struct Runner31FB { u8 base; u8 pad1[7]; u8 *player; u8 padC[0xC]; };
 struct Game31FB { u8 pad0[0x3B0]; s16 hitter; u8 pad3B2[0x19B86]; Runner31FB runner[4]; u8 *playerOn(s32 i) { return runner[i].player; } };
-extern "C" u8 *MatchCrew_GetThirdCoach(void *);
+extern "C" void *MatchCrew_GetThirdCoach(void *);
 /* true if the player is on the bases */
 static inline bool onBase31FB(u8 *player) {
     for (s32 i = 0; i < 4; i++) {
@@ -1216,7 +1216,7 @@ extern "C" u8 *SceneParty_PickPlayer(Party31FB *self, Team31FB *team, s32 role, 
     u8 *player = 0;
     s32 i;
     if (role == 13) {
-        return MatchCrew_GetThirdCoach(MatchLoad_GetCrew((void *)MatchLoad_Get()));
+        return (u8 *)MatchCrew_GetThirdCoach(MatchLoad_GetCrew((void *)MatchLoad_Get()));
     } else if (role <= 8) {
         for (i = 0; i < 10; i++) {
             Lineup31FB *man = &team->lineup[i];

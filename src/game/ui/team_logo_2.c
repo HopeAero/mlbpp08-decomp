@@ -8,11 +8,10 @@
 #include "game/arrange/team_name_mark_menu.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/team_wordmark.h"
+#include "game/ui/label_and_slides.h"
 
 extern void *lbl_1_data_63850[];
-extern void *TextBase_Create(void *);
 
-extern s32 Text_GetLength();
 extern void *memset(void *, int, u32);
 extern const u16 lbl_1_rodata_14CF4;
 /* One letter of a text sprite: corners, texture coordinates and color. */
@@ -50,7 +49,6 @@ typedef struct TextSprite {
     s32 height;
     u8 fixedLength;
 } TextSprite;
-extern void *TextBase_Destroy(void *, s32);
 
 #pragma auto_inline off
 
@@ -199,8 +197,6 @@ struct Fn23C1CCObj {
 #pragma dont_inline off
 
 #pragma dont_inline reset
-extern s32 Text_GetLength(void *, u16 *);
-extern void *TextBase_Destroy(void *, s32);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -229,9 +225,6 @@ extern void *TextBase_Destroy(void *, s32);
 
 #pragma dont_inline reset
 
-extern void *TextBase_Create(void *);
-extern void Text_SetLetterSpacing(void *, s32);
-extern void Text_SetLineSpacing(void *, s32);
 
 /* Prepares a text with the big or the small letters of team names. */
 void *NameText_Create(void *arg0, s32 arg1) {
@@ -357,7 +350,7 @@ extern void NameText_PlaceLetters(TextSprite *, u16 *, u32);
 /* Writes a text of the game with the letters of team names. */
 s32 NameText_SetText(TextSprite *arg0, u16 *arg1) {
     u16 *src = arg1;
-    s32 length = Text_GetLength(arg0, arg1);
+    s32 length = Text_GetLength((u8 *)arg0, arg1);
     s32 i;
     if (length == -1) {
         return -1;
@@ -525,8 +518,6 @@ extern "C" void *TeamWordmark_CreateIn(void *arg0, s32 arg1, u8 arg2) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern "C" void Text_Draw(u8 *);
-extern "C" s32 fn_1_1B7688(void);
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_Draw(void *);
 extern "C" void Pane_UpdateMatrix(void *);

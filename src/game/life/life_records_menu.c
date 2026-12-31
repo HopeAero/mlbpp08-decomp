@@ -21,10 +21,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
 
-void Screen_SetState(void *, s32);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
 typedef struct {
@@ -38,7 +36,6 @@ typedef struct {
 extern void *lbl_1_data_137B80[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern u8 *gMatch;
 #pragma cplusplus on
@@ -64,7 +61,7 @@ s32 ListCursor_MoveRight(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 PageArrows_GetIndex(s32);
+extern s32 PageArrows_GetIndex(void *);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 
@@ -76,7 +73,6 @@ public:
 
 #pragma cplusplus reset
 
-void Screen_SetState(void *, s32);
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
 struct VBase658 {
@@ -87,7 +83,6 @@ struct VBase658 {
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
@@ -115,12 +110,12 @@ extern "C" void fn_1_17308(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 PageArrows_GetIndex(s32);
+extern s32 PageArrows_GetIndex(void *);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 PageArrows_GetIndex(s32);
+extern "C" s32 PageArrows_GetIndex(void *);
 #pragma cplusplus on
 
 #pragma cplusplus off
@@ -386,7 +381,6 @@ extern "C" void LifeRecordsMenu_UpdateTab(void *);
 extern "C" void LifeRecordsMenu_ShowYears(u8 *);
 extern "C" void LifeRecordsMenu_PlaceCursor(void *);
 extern "C" void SeasonScreen_Build(void *);
-extern "C" void Screen_SetState(void *, s32);
 extern "C" void LifeRecordsMenu_BuildStep(u8 *arg0) {
     SeasonScreen_Build(arg0);
     LifeRecordsMenu_Build(arg0);
@@ -449,7 +443,7 @@ extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
         for (i = 0; i < 2; i++) {
             gLifeRecordsCursors[(u8)i] = ListCursor_GetIndex(arg0 + (u8)i * 0x6C + 0x2BA8);
         }
-        gLifeRecordsTab[0] = PageArrows_GetIndex(*(s32 *)(arg0 + 0x2B98));
+        gLifeRecordsTab[0] = PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         LifeRecordsMenu_OpenChosen(arg0);
     } else {
@@ -476,11 +470,11 @@ extern "C" void LifeRecordsMenu_UpdateTab(void *arg) {
 
     if (Input_IsNextTabPressed(0) != 0) {
         (*(V442A54 **)(arg0 + 0x2B98))->vf48();
-        gLifeRecordsTab[0] = (u8)PageArrows_GetIndex(*(s32 *)(arg0 + 0x2B98));
+        gLifeRecordsTab[0] = (u8)PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
         ListCursor_SetIndex(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8, 0);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
         (*(V442A54 **)(arg0 + 0x2B98))->vf44();
-        gLifeRecordsTab[0] = (u8)PageArrows_GetIndex(*(s32 *)(arg0 + 0x2B98));
+        gLifeRecordsTab[0] = (u8)PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
         ListCursor_SetIndex(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8, 0);
     }
     if (gLifeRecordsTab[0] == 0) {
@@ -593,7 +587,7 @@ extern "C" void LifeRecordsMenu_Build(void *self)
     }
     Tex44304C mainTex = { 0x40001CA8, 0x40001CF0, 0x40001D38, 0x40001678, 0x400016C0, 0x40001708, 0x40001750, 0x40001798, 0x400017E0, 0x40001828, 0x40001870, 0x400018B8, 0x40001900, 0x40001EB0, 0x40002018, 0x40002180, 0x400022E8, 0x40001EF8, 0x40002060, 0x400021C8, 0x40002330, 0x40001F40, 0x400020A8, 0x40002210, 0x40002378, 0x40001F88, 0x400020F0, 0x40002258, 0x400023C0, 0x40001FD0, 0x40002138, 0x400022A0, 0x40002408, 0x40002AD0, 0x40002B18, 0x40002B60, 0x40002BA8, (s32)SurfBuilder_Build(SCREEN->layer[0], 1), 0x40002D70, 0x40002E28 };
     Tex44304C subTex = { 0x40001DAC, 0x40001DF4, 0x40001E3C, 0x40001990, 0x400019D8, 0x40001A20, 0x40001A68, 0x40001AB0, 0x40001AF8, 0x40001B40, 0x40001B88, 0x40001BD0, 0x40001C18, 0x400024C0, 0x40002628, 0x40002790, 0x400028F8, 0x40002508, 0x40002670, 0x400027D8, 0x40002940, 0x40002550, 0x400026B8, 0x40002820, 0x40002988, 0x40002598, 0x40002700, 0x40002868, 0x400029D0, 0x400025E0, 0x40002748, 0x400028B0, 0x40002A18, 0x40002C20, 0x40002C68, 0x40002CB0, 0x40002CF8, (s32)SurfBuilder_Build(SCREEN->layer[1], 1), 0x40002DB8, 0x40002E70 };
-    SCREEN->buttons = TabPanel_New(Screen_GetLayer(self, 0xB), 2, 0);
+    SCREEN->buttons = TabPanel_New((void *)Screen_GetLayer(self, 0xB), 2, 0);
     Pane_SetRoot(SCREEN->buttons, 0);
     TabPanel_SetTabPictures(SCREEN->buttons, 0xEE1, mainTex.v, 0x28);
     TabPanel_SetTabPictures(SCREEN->buttons, 0xEE1, subTex.v, 0x28);
@@ -614,7 +608,7 @@ extern "C" void LifeRecordsMenu_Build(void *self)
             arrow = leftArrow.v;
             break;
         }
-        SCREEN->arrow[i] = (Widget44304C *)NumberText_CreateWithStyle(Screen_GetLayer(self, 0xB), arrow, 0x10);
+        SCREEN->arrow[i] = (Widget44304C *)NumberText_CreateWithStyle((void *)Screen_GetLayer(self, 0xB), arrow, 0x10);
         Pane_SetRoot(SCREEN->arrow[i], 0);
         NumberText_SetAlign(SCREEN->arrow[i], 1);
         fn_1_A433C(SCREEN->arrow[i], 0x11);
@@ -640,16 +634,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 void *lbl_1_data_137B80[60] = {
     0, 0, (void *)LifeRecordsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeRecordsMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)LifeRecordsMenu_RequestFiles,

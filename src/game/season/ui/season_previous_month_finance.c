@@ -21,6 +21,9 @@
 #include "game/ui/scroll_window.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/finance_display.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/season_scenes.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -1329,10 +1332,8 @@ extern s32 SeasonNoticeRule_IsInHelpTab(void *, s32);
 
 #pragma use_lmw_stmw reset
 
-extern void FinanceDisplay_FillMonthlyLedger(void *, s32, s32);
 extern void *FinanceDisplayHolder_Access(void *);
 void SeasonPreviousMonthFinance_SetProfitColor(void *, int);
-extern s32 Finance_CalcMonthProfit(s32);
 
 void *SeasonPreviousMonthFinance_Init(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
@@ -1373,7 +1374,6 @@ void *SeasonPreviousMonthFinance_Create(void *arg0, int arg1, int arg2) {
 }
 #pragma cplusplus on
 extern "C" void FinanceDisplayHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" void *FinanceDisplay_New(void *, s32);
 extern "C" void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
 extern "C" void NumberTextHolder_Set(void *, void *);
 extern "C" void WindowHolder_Set(void *, void *);
@@ -1405,7 +1405,7 @@ extern "C" void SeasonPreviousMonthFinance_Build(void * arg0_) {
     p = self + 0x19C;
     q = b.v;
     for (i = 0; i < 2; i++, q++, p += 4) {
-        FinanceDisplayHolder_Set((VObjDel44E4D4 **)p, (VObjDel44E4D4 *)FinanceDisplay_New(TalkPanel_GetContent(self), i));
+        FinanceDisplayHolder_Set((VObjDel44E4D4 **)p, (VObjDel44E4D4 *)FinanceDisplay_New(TalkPanel_GetContent(self), (void *)i));
         Pane_SetRoot(FinanceDisplayHolder_Access(p), 0);
         SeasonLayout_GetPicturePosition(buf1, 0xD5C, *q);
         Pane_SetPos(FinanceDisplayHolder_Access(p), buf1);
@@ -1435,10 +1435,10 @@ void SeasonPreviousMonthFinance_FillLedger(u8 *arg0) {
     }
     p = arg0 + 0x19C;
     for (i = 0; i < 2; i++) {
-        FinanceDisplay_FillMonthlyLedger(FinanceDisplayHolder_Access(p), Season_GetYearIndex(), n);
+        FinanceDisplay_FillMonthlyLedger(FinanceDisplayHolder_Access(p), Season_GetYearIndex(), (void *)n);
         p += 4;
     }
-    v = Finance_CalcMonthProfit(n);
+    v = Finance_CalcMonthProfit((void *)n);
     NumberText_SetValue(NumberTextHolder_Access(arg0 + 0x1A8), v, 1, 0);
     SeasonPreviousMonthFinance_SetProfitColor(arg0, v);
 }

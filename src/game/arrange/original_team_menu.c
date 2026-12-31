@@ -33,6 +33,10 @@
 #include "game/ui/team_wordmark.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/pane.h"
+#include "game/arrange/team_mark.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -42,7 +46,6 @@ public:
     virtual void v38(); virtual void v3C(f32, f32);
 };
 #pragma cplusplus reset
-void *Pane_Destroy(void *, s32);
 void Camera_Destroy(void *, s32);
 void fn_1_16070(void *, s32);
 void OriginalTeamMenu_SetMode(int *, int);
@@ -50,7 +53,6 @@ void *OriginalTeamMenu_GetModeData(void *);
 void *OriginalTeamBackground_Destroy(void *, s32);
 
 s32 Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 void *Picture_AddFromFile(s32, s32, s32, s32);
 #pragma cplusplus on
 class VObj41298 {
@@ -156,11 +158,7 @@ s32 ListCursor_MoveDown(void *);
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
 s32 Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(s32, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
-void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
 
@@ -168,8 +166,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 #undef F
 #pragma cplusplus reset
 
-extern void Pane_GetWorldPos(f32 *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 struct VObj41F54 {
     virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void *v14(s32);
@@ -220,8 +216,6 @@ extern "C" s32 ListCursor_MoveDown(void *);
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_CreatePanel(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 u8 *Arrange_GetEditedSlot(void);
 #define OB(o) (*(C431E4 **)(p + (o)))
 
@@ -239,26 +233,11 @@ void Screen_Update(void *);
 
 extern u8 *Arrange_GetEditedRecord(void);
 
-extern void Pane_GetWorldPos(f32 *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
-#pragma cplusplus on
-extern "C" void Pane_GetWorldPos(f32 *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
-
-#pragma cplusplus reset
-
-void *Pane_Create(void *);
 void *OriginalTeamMenu_Create(void *);
 
 extern void *lbl_1_data_4338[];
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern "C" void Arrange_MarkIfChanged(void);
 extern "C" void OriginalTeamMenu_ClearMode(void *arg0);
 extern "C" void *OriginalTeamBackground_Create(void *arg0);
@@ -369,7 +348,6 @@ void *OriginalTeamMenu_GetModeData(void *arg0) {
     return (u8 *)arg0 + 0x3A90;
 }
 #pragma cplusplus on
-extern "C" void ModelFiles_ReleaseList(void *, s32);
 class D454B8 {
 public:
     virtual ~D454B8();
@@ -717,7 +695,7 @@ extern "C" void OriginalTeamMenu_BuildParts(void *arg0) {
     OriginalTeamMenu_BuildExpansionTitle(self);
     OriginalTeamMenu_BuildFigures(self);
     OriginalTeamMenu_BuildBackground(self);
-    *(void **)(self + 0x293C) = CursorFrame_New(obj, 6);
+    *(void **)(self + 0x293C) = CursorFrame_New((void *)obj, 6);
     Pane_SetRoot(*(void **)(self + 0x293C), 0);
     CursorFrame_SetSize(*(void **)(self + 0x293C), 130.0f, 34.0f);
     (*(VObj45F14 **)(self + 0x293C))->vf10(0);
@@ -754,17 +732,17 @@ extern "C" void OriginalTeamMenu_BuildPanels(void *arg0) {
     s32 p = Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0x93D, 0x400000D0);
-    M2C_FIELD(arg0, void **, 0x3360) = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 0);
+    M2C_FIELD(arg0, void **, 0x3360) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3360), 0);
     M2C_FIELD(arg0, V46924 **, 0x3360)->v3C(496.0f, 412.0f);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3360), v[0], v[1]);
     Layout_LoadPoint(v, 0x93D, 0x400000D4);
-    M2C_FIELD(arg0, void **, 0x3364) = Screen_CreatePanel(p, 1);
+    M2C_FIELD(arg0, void **, 0x3364) = Screen_CreatePanel((void *)p, 1);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3364), 0);
     M2C_FIELD(arg0, V46924 **, 0x3364)->v3C(142.0f, 210.0f);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3364), v[0], v[1]);
     Layout_LoadPoint(v, 0x93D, 0x400000DC);
-    M2C_FIELD(arg0, void **, 0x3368) = Screen_CreatePanel(p, 1);
+    M2C_FIELD(arg0, void **, 0x3368) = Screen_CreatePanel((void *)p, 1);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3368), 0);
     M2C_FIELD(arg0, V46924 **, 0x3368)->v3C(58.0f, 164.0f);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3368), v[0], v[1]);
@@ -775,7 +753,6 @@ extern void *OriginalTeamMenu_GetModeData(void *);
 extern int OriginalTeamMenu_GetMode(int *);
 extern s32 OriginalTeamMenu_HasClub(void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void *Pane_GetPos(void *);
 #pragma use_lmw_stmw on
 class Spr46330 {
 public:
@@ -810,7 +787,6 @@ extern "C" void OriginalTeamMenu_BuildOptions(void *self) {
     ListCursor_InitLine((u8 *)self + 0x3370, 5, 0, 0);
 }
 #pragma use_lmw_stmw reset
-extern "C" void Pane_SetScaleXY(void *, f32, f32);
 extern "C" s32 TeamWordmark_CreateIn(...);
 class M464EC {
 public:
@@ -873,11 +849,7 @@ extern "C" void OriginalTeamMenu_BuildTeam(u8 *self) {
 }
 
 #pragma cplusplus on
-extern "C" void TeamWordmark_RefreshArrangeTeam(void *, void *);
-extern "C" void TeamMark_ShowRecord(void *, u8 *);
-extern "C" void TeamMark_ShowTeam(void *, u8 *);
 extern "C" s32 TeamLogo_ShowArrangeTeam(void *, void *);
-extern "C" void Pane_AddX(void *, f32);
 /* Shows the edited team's name, city, stadium, emblem and flag on the original team screen. */
 extern "C" void OriginalTeamMenu_DrawTeam(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
@@ -889,9 +861,9 @@ extern "C" void OriginalTeamMenu_DrawTeam(void *arg0) {
     TeamPanel_DrawStadiumName(M2C_FIELD(arg0, void **, 0x33EC), q[0x1A]);
     TeamWordmark_RefreshArrangeTeam(M2C_FIELD(arg0, void **, 0x33E8), p);
     if (OriginalTeamMenu_GetMode((int *)OriginalTeamMenu_GetModeData(arg0)) == 1) {
-        TeamMark_ShowRecord(M2C_FIELD(arg0, void **, 0x33E4), q);
+        TeamMark_ShowRecord((u8 *)M2C_FIELD(arg0, void **, 0x33E4), q);
     } else {
-        TeamMark_ShowTeam(M2C_FIELD(arg0, void **, 0x33E4), p);
+        TeamMark_ShowTeam((u8 *)M2C_FIELD(arg0, void **, 0x33E4), p);
     }
     TeamFlag_ShowSlot(M2C_FIELD(arg0, void **, 0x33E0), p);
     if (q[0x1B] & 2) {
@@ -930,11 +902,9 @@ s32 OriginalTeamMenu_HasClub(void *arg0) {
     return Team_IsExpansion(Arrange_GetEditedSlot()[2]) == 0;
 }
 
-void *Screen_CreatePanel(s32, s32);
 void Screen_AddPicture(void *, s32, s32, s32);
 void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
 #pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
 extern "C" int OriginalTeamMenu_GetExpansionNumber(int *);
@@ -946,7 +916,7 @@ extern "C" void OriginalTeamMenu_BuildExpansionTitle(void *arg0) {
     if (OriginalTeamMenu_GetMode((int *)OriginalTeamMenu_GetModeData(arg0)) != 0) {
         Math_ClearVec4(v);
         Layout_LoadPoint(v, 0x93D, 0x400000D8);
-        M2C_FIELD(arg0, void **, 0x336C) = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 1);
+        M2C_FIELD(arg0, void **, 0x336C) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 1);
         Pane_SetRoot(M2C_FIELD(arg0, void **, 0x336C), 0);
         M2C_FIELD(arg0, V46924 **, 0x336C)->v3C(157.0f, 37.0f);
         Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x336C), v[0], v[1]);
@@ -967,14 +937,11 @@ typedef struct { u8 pad[0x3A98]; void *a[2]; } S46A68;
 extern "C" {
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 void *UniformView_GetModel(void *);
 void Model_SetRotation(void *, void *);
 void *fn_1_46D38(void *);
 void Camera_SetEye(void *, void *);
 s32 UniformPainter_Load(void *, s32);
-void Uniform_BuildEdited(void *);
 void Model_SetUniform(void *, void *);
 extern "C" void Math_SetVec4(f32 *arg0, f32 x, f32 y, f32 z);
 }

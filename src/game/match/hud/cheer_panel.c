@@ -7,6 +7,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/menu/name_keyboard.h"
+#include "game/screen.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -96,7 +97,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 typedef struct { s32 file, picture1, picture2, picture3; } T96260Entry;
 extern T96260Entry lbl_1_data_9C50[][6];
-extern void Screen_AttachNode(void *, s32);
 void PitchChart_AttachTo(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
@@ -507,11 +507,11 @@ void CheerPanel_Build(void * self_) {
     f32 x, y;
     int box[4];
     f32 rc[4];
-    Screen_AttachNode(self + 0x60, *(s32 *)(self + 0x5C));
-    Screen_AttachNode(self + 0x140, (s32)(self + 0x60));
+    Screen_AttachNode(self + 0x60, (void *)(*(s32 *)(self + 0x5C)));
+    Screen_AttachNode(self + 0x140, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x140, 0);
     Picture_Load(self + 0x140, 0x96D, 0x40000554);
-    Screen_AttachNode(self + 0x550, (s32)(self + 0x60));
+    Screen_AttachNode(self + 0x550, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x550, 0);
     Pane_SetRectTransformed(self + 0x550, 1);
     Pane_SetClipping(self + 0x550, 1);
@@ -520,23 +520,23 @@ void CheerPanel_Build(void * self_) {
     y = v[1];
     v = Layout_GetPlace(0x96D, 0x40000084);
     Pane_SetTreeRect(self + 0x550, Math_SetRect(rc, x, y, v[0], v[1]));
-    Screen_AttachNode(self + 0x470, (s32)(self + 0x550));
+    Screen_AttachNode(self + 0x470, (void *)((self + 0x550)));
     Pane_SetRoot(self + 0x470, 0);
     ((V9183CObj *)(self + 0x470))->vf10(1);
-    Screen_AttachNode(self + 0x630, (s32)(self + 0x470));
+    Screen_AttachNode(self + 0x630, (void *)((self + 0x470)));
     Pane_SetRoot(self + 0x630, 0);
-    Screen_AttachNode(self + 0x730, (s32)(self + 0x470));
+    Screen_AttachNode(self + 0x730, (void *)((self + 0x470)));
     Pane_SetRoot(self + 0x730, 0);
-    Screen_AttachNode(self + 0x830, (s32)(self + 0x470));
+    Screen_AttachNode(self + 0x830, (void *)((self + 0x470)));
     Pane_SetRoot(self + 0x830, 0);
     *(void **)(self + 0x240) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(self + 0x240), 0x96D, 0x40000954);
-    Screen_AttachNode(self + 0x250, (s32)(self + 0x60));
+    Screen_AttachNode(self + 0x250, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x250, 0);
     Picture_SetData(self + 0x250, SurfBuilder_Build(*(void **)(self + 0x240), 1));
     *(void **)(self + 0x350) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(self + 0x350), 0x96D, 0x40000A58);
-    Screen_AttachNode(self + 0x360, (s32)(self + 0x60));
+    Screen_AttachNode(self + 0x360, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x360, 0);
     Picture_SetData(self + 0x360, SurfBuilder_Build(*(void **)(self + 0x350), 1));
     Node_SetAlpha(self + 0x360, 0.0f);

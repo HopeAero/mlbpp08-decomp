@@ -993,7 +993,7 @@ extern "C" void MatchBattedBallMenu_RefreshCursor(void *arg0) {
 #pragma function_align 4
 struct R53AB10;
 struct P53A37C { u8 pad[0xC]; s16 x; s16 y; };
-extern "C" R53AB10 *Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void Math_SetPoint(void *, f32, f32);
 extern "C" s32 Layout_LoadPoint(void *, s32, s32);
@@ -1015,7 +1015,7 @@ void MatchBattedBallMenu_BuildNumbers(void * self_) {
         F53A37C off;
         Math_ClearVec4(&off);
         if (0 <= i && 5 >= i) {
-            P53A37C *r = (P53A37C *)Picture_ResolveData(0x906, lbl_1_data_14588C);
+            P53A37C *r = (P53A37C *)Picture_ResolveData(0x906, (s32)lbl_1_data_14588C);
             F53A37C a;
             Math_CopyVec4_F118(&off, ((void *(*)(void *, f32, f32))Math_SetPoint)(&a, r->x, r->y));
         } else if (6 <= i && 14 >= i) {
@@ -1023,7 +1023,7 @@ void MatchBattedBallMenu_BuildNumbers(void * self_) {
             F53A37C b;
             Math_CopyVec4_F118(&off, ((void *(*)(void *, f32, f32))Math_SetPoint)(&b, r->x, r->y));
         } else {
-            P53A37C *r = (P53A37C *)Picture_ResolveData(0x906, lbl_1_data_145890);
+            P53A37C *r = (P53A37C *)Picture_ResolveData(0x906, (s32)lbl_1_data_145890);
             F53A37C c;
             Math_CopyVec4_F118(&off, ((void *(*)(void *, f32, f32))Math_SetPoint)(&c, r->x, r->y));
         }
@@ -1207,7 +1207,7 @@ extern "C" void MatchBattedBallMenu_PlaceNumber(void *self, void *obj, f32 *pos)
     NumberText_GetDigitSize(obj, &a, &b);
     NumberText_GetSize(obj, &c, &d);
     Pane_SetPosXY(obj, (s16)(pos[0] + (f32)(c / 2) - (f32)(a / 2)), (s16)pos[1]);
-    R53AB10 *r = Picture_ResolveData(0x906, 0x4008168C);
+    R53AB10 *r = (R53AB10 *)Picture_ResolveData(0x906, 0x4008168C);
     Pane_AddPosXY(obj, r->x, r->y);
 }
 struct V53AC60 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
@@ -1215,8 +1215,8 @@ struct E53AC60 { u16 a; u16 b; };
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 Match_IsLifeMode(void);
-extern "C" E53AC60 *fn_1_7EABC(s32);
-extern "C" E53AC60 *fn_1_7EAD8(s32, s32);
+extern "C" u8 *fn_1_7EABC(s32);
+extern "C" u8 *fn_1_7EAD8(s32, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     u8 * self = (u8 *)self_;
@@ -1239,7 +1239,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     obj1 = *(void **)(self + 0x2D88);
     v1 = 0;
     if (flag) {
-        E53AC60 *e = fn_1_7EAD8(((V53AC60 *)self)->vDC(), 0);
+        E53AC60 *e = (E53AC60 *)fn_1_7EAD8(((V53AC60 *)self)->vDC(), 0);
         s32 x = e->b;
         s32 sum = e->a + x;
         if (sum) {
@@ -1252,7 +1252,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     obj2 = *(void **)(self + 0x2D8C);
     v2 = 0;
     if (flag) {
-        E53AC60 *e = fn_1_7EAD8(((V53AC60 *)self)->vDC(), 1);
+        E53AC60 *e = (E53AC60 *)fn_1_7EAD8(((V53AC60 *)self)->vDC(), 1);
         s32 x = e->a;
         s32 sum = x + e->b;
         if (sum) {
@@ -1265,7 +1265,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     obj3 = *(void **)(self + 0x2D90);
     v3 = 0;
     if (flag) {
-        E53AC60 *e = fn_1_7EABC(((V53AC60 *)self)->vDC());
+        E53AC60 *e = (E53AC60 *)fn_1_7EABC(((V53AC60 *)self)->vDC());
         s32 sum = e->b;
         if (sum) {
             v3 = e->a * 100 / sum;

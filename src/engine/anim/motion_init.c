@@ -1,12 +1,12 @@
 #include "common.h"
 #include "engine/anim/motion.h"
+#include "game/match/match_task.h"
 
 /* static objects of the previous file: two empty objects with a destructor and the identity table of bone numbers */
 typedef struct BoneTable_8005DD00 {
     void *vtable;
 } BoneTable_8005DD00;
 
-void __register_global_object(void *, void *, void *);
 /* .bss of the original file, in this order (0x802B57E8, 0x802B57F4, 0x802B5800) */
 #pragma push
 #pragma cplusplus on

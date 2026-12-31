@@ -24,6 +24,8 @@
 #include "game/ui/team_logo.h"
 #include "game/edit/look_preview.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
+#include "game/season/menu/season_team_voice_menu.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void *lbl_1_data_14FA60[];
@@ -76,7 +78,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern __declspec(section ".data") u32 gSeasonSettings;
 
 
-extern void *Season_GetShownTeam(void *, s32, s32);
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
@@ -208,14 +209,13 @@ s32 lbl_1_data_14F924[23] = { 0x40000dac, 0x4000134c, 0x400012bc, 0x40001394, 0x
 s32 lbl_1_data_14F980[4] = { 0x400419e0, 0x40041a20, 0x40041a60, 0x400419a0 };
 #pragma dont_inline on
 extern "C" void TeamName_ShowTeam(u8 *arg0, s32 arg1) {
-    extern s32 FileData_LoadPalette(s32, s32);
     extern void Picture_LoadPalettes(void *, s32, void *);
     extern void TeamName_Show(void *, void *, s32, s32);
-    extern s32 Team_GetLeague(s32);
+    extern s32 Team_GetLeague(void *);
     if (arg1 == 0x2B) {
         if (*(void **)(arg0 + 0xE8) != 0 || TeamName_AddPicture(arg0) != 0) {
             Picture_Load(*(void **)(arg0 + 0xE8), lbl_1_data_14F898[0], head_5BBC9C_14F920);
-            *(s32 *)(arg0 + 0xE4) = FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+            *(s32 *)(arg0 + 0xE4) = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
             *(s32 **)(arg0 + 0xE0) = (s32 *)(arg0 + 0xE4);
             Picture_LoadPalettes(*(void **)(arg0 + 0xE8), lbl_1_data_14F898[0], arg0 + 0xDC);
             (*(VObj5BBB7C **)(arg0 + 0xE8))->vf10(1);
@@ -224,8 +224,8 @@ extern "C" void TeamName_ShowTeam(u8 *arg0, s32 arg1) {
             }
         }
     } else {
-        void *v = Season_GetShownTeam((void *)arg1, 1, 0);
-        s32 w = Team_GetLeague(arg1);
+        void *v = (void *)Season_GetShownTeam((s32)arg1, 1, 0);
+        s32 w = Team_GetLeague((void *)arg1);
         TeamName_Show(arg0, v, w, Season_GetArrangeRecord((void *)arg1));
     }
 }
@@ -246,7 +246,6 @@ public:
 };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec5BBC9C;
 extern "C" s32 TeamName_AddPicture(u8 *);
-extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void Picture_LoadPalettes(void *, s32, void *);
 extern "C" void TeamName_SetAlign(u8 *, s32);
 extern "C" s32 TeamName_AddText(u8 *);
@@ -268,10 +267,10 @@ extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_) {
         if (*(void **)(self + 0xE8) != 0 || TeamName_AddPicture(self) != 0) {
             Picture_Load(*(void **)(self + 0xE8), lbl_1_data_14F898[0], lbl_1_data_14F8A0[(s32)id]);
             if (*(u8 *)(self + 0xF4) != 0) {
-                *(s32 *)(self + 0xE4) = FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+                *(s32 *)(self + 0xE4) = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
                 *(s32 **)(self + 0xE0) = (s32 *)(self + 0xE4);
             } else {
-                ((s32 *)self)[0x39] = FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+                ((s32 *)self)[0x39] = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
                 ((s32 **)self)[0x38] = &((s32 *)self)[0x39];
             }
             Picture_LoadPalettes(*(void **)(self + 0xE8), lbl_1_data_14F898[0], self + 0xDC);
@@ -292,7 +291,7 @@ extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_) {
     } else if (fn_1_7139DC((s32)id) != 0) {
         if (*(void **)(self + 0xE8) != 0 || TeamName_AddPicture(self) != 0) {
             Picture_Load(*(void **)(self + 0xE8), lbl_1_data_14F898[0], lbl_1_data_14F924[(u32)((s32)id - 0x7B)]);
-            *(s32 *)(self + 0xE4) = FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+            *(s32 *)(self + 0xE4) = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
             *(s32 **)(self + 0xE0) = (s32 *)(self + 0xE4);
             Picture_LoadPalettes(*(void **)(self + 0xE8), lbl_1_data_14F898[0], self + 0xDC);
             Show5BBC9C(self);
@@ -300,7 +299,7 @@ extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_) {
     } else if ((s32)id == 0x99) {
         if (*(void **)(self + 0xE8) != 0 || TeamName_AddPicture(self) != 0) {
             Picture_Load(*(void **)(self + 0xE8), lbl_1_data_14F898[0], lbl_1_data_14F8A0[0]);
-            *(s32 *)(self + 0xE4) = FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+            *(s32 *)(self + 0xE4) = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
             *(s32 **)(self + 0xE0) = (s32 *)(self + 0xE4);
             Picture_LoadPalettes(*(void **)(self + 0xE8), lbl_1_data_14F898[0], self + 0xDC);
             Show5BBC9C(self);
@@ -582,7 +581,7 @@ typedef struct S5BC6C8 {
 void TeamIdList_Destroy(void *, s32);
 void Season_CollectTeams(void *, s32);
 void Season_CollectLeagueTeams(void *, s32);
-void Season_CollectDivisionTeams(void *, s32, s32);
+void Season_CollectDivisionTeams(void *, void *, s32);
 void *memset(void *, int, unsigned long);
 void TeamScoreList_FillSeasonTeams(void * self_) {
     S5BC6C8 * self = (S5BC6C8 *)self_;
@@ -598,7 +597,7 @@ void TeamScoreList_FillSeasonTeams(void * self_) {
         Season_CollectLeagueTeams(obj, self->a);
         break;
     case 3:
-        Season_CollectDivisionTeams(obj, self->a, self->b);
+        Season_CollectDivisionTeams(obj, (void *)self->a, self->b);
         break;
     }
     self->count = TeamIdList_GetCount(obj);
@@ -954,12 +953,12 @@ void TeamRanking_CopyList(void *arg0, void *arg1, u8 *arg2) {
 
 #pragma cplusplus on
 extern "C" u8 *TeamRanking_GetRow(u8 *arg0, s32 arg1, s32 arg2) {
-    extern s32 Team_GetLeague(s32);
+    extern s32 Team_GetLeague(void *);
     struct S {
         u8 pad[8];
         u8 data[2][18][0xFC];
     };
-    return ((S *)arg0)->data[PlayerFilter_Get()->vf0C() ? Team_GetLeague(arg2) : 0][arg1];
+    return ((S *)arg0)->data[PlayerFilter_Get()->vf0C() ? Team_GetLeague((void *)arg2) : 0][arg1];
 }
 #pragma cplusplus reset
 
@@ -1147,10 +1146,10 @@ typedef struct Unk5BDD5C {
     u32 x : 2;
 } Unk5BDD5C;
 
-extern void *Stats_CalcRate(u32, u32);
+extern s32 Stats_CalcRate(s32, s32);
 void *TeamRecord_GetWinRate(s32 arg0) {
     Unk5BD834 *p = (Unk5BD834 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
-    return Stats_CalcRate(p->a, p->a + p->b);
+    return (void *)Stats_CalcRate((u32)p->a, (u32)(p->a + p->b));
 }
 
 extern void *Stats_CalcRateFloat(u32, u32);
@@ -1170,7 +1169,8 @@ void TeamRecord_LogWin(s32 arg0) {
     p->b = p->b + 1;
 }
 
-s32 TeamRecord_CountLast10Wins(s32 arg0) {
+s32 TeamRecord_CountLast10Wins(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     u32 i;
     s32 cnt = 0;
     Unk5BDD5C *p = (Unk5BDD5C *)(gTeamRecords + gTeamRecordSize[0] * arg0);
@@ -1188,7 +1188,8 @@ void TeamRecord_LogLoss(s32 arg0) {
     p->b = p->b * 2;
 }
 
-s32 TeamRecord_CountLast10Losses(s32 arg0) {
+s32 TeamRecord_CountLast10Losses(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     u32 i;
     s32 cnt = 0;
     Unk5BDAE4 *p = (Unk5BDAE4 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
@@ -1234,7 +1235,8 @@ s32 TeamRecord_GetStreak(s32 arg0) {
     return p->s;
 }
 
-s32 TeamRecord_GetWinStreak(s32 arg0) {
+s32 TeamRecord_GetWinStreak(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     s32 v = TeamRecord_GetStreak(arg0);
     if (v < 2) {
         v = 0;
@@ -1252,7 +1254,8 @@ void TeamRecord_AddWin(s32 arg0) {
     p->a = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetWins(s32 arg0) {
+s32 TeamRecord_GetWins(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BD834 *p = (Unk5BD834 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->a;
 }
@@ -1268,7 +1271,8 @@ u32 TeamRecord_GetLosses(s32 arg0) {
     return p->b;
 }
 
-void TeamRecord_AddHomeWin(s32 arg0) {
+void TeamRecord_AddHomeWin(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BD944 *p = (Unk5BD944 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     s32 n = p->a + 1;
     p->a = (n < 999) ? n : 999;
@@ -1279,18 +1283,21 @@ u32 TeamRecord_GetHomeWins(s32 arg0) {
     return p->a;
 }
 
-void TeamRecord_AddHomeLoss(s32 arg0) {
+void TeamRecord_AddHomeLoss(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BD944 *p = (Unk5BD944 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     s32 n = p->b + 1;
     p->b = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetHomeLosses(s32 arg0) {
+s32 TeamRecord_GetHomeLosses(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BD944 *p = (Unk5BD944 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->b;
 }
 
-void TeamRecord_AddRoadWin(s32 arg0) {
+void TeamRecord_AddRoadWin(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BDA14 *p = (Unk5BDA14 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     s32 n = p->c + 1;
     p->c = (n < 999) ? n : 999;
@@ -1301,18 +1308,21 @@ u32 TeamRecord_GetRoadWins(s32 arg0) {
     return p->c;
 }
 
-void TeamRecord_AddRoadLoss(s32 arg0) {
+void TeamRecord_AddRoadLoss(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BDA14 *p = (Unk5BDA14 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     s32 n = p->d + 1;
     p->d = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetRoadLosses(s32 arg0) {
+s32 TeamRecord_GetRoadLosses(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BDA14 *p = (Unk5BDA14 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->d;
 }
 
-s32 TeamRecord_GetLossStreak(s32 arg0) {
+u32 TeamRecord_GetLossStreak(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BDE6C *p = (Unk5BDE6C *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     s32 v = p->s;
     if (v <= -2) {
@@ -1338,7 +1348,8 @@ void TeamRecord_UpdateLongestWinStreak(s32 arg0) {
     p->c = (p->s > (s32)p->c) ? p->s : p->c;
 }
 
-u32 TeamRecord_GetLongestWinStreak(s32 arg0) {
+s32 TeamRecord_GetLongestWinStreak(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BDE6C *p = (Unk5BDE6C *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->c;
 }
@@ -1348,7 +1359,8 @@ void TeamRecord_UpdateLongestLossStreak(s32 arg0) {
     p->d = (-p->s > (s32)p->d) ? -p->s : p->d;
 }
 
-u32 TeamRecord_GetLongestLossStreak(s32 arg0) {
+s32 TeamRecord_GetLongestLossStreak(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BDE6C *p = (Unk5BDE6C *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->d;
 }
@@ -1359,7 +1371,8 @@ void TeamRecord_AddScoredFirstWin(s32 arg0) {
     p->a = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetScoredFirstWins(s32 arg0) {
+s32 TeamRecord_GetScoredFirstWins(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BDF48 *p = (Unk5BDF48 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->a;
 }
@@ -1370,7 +1383,8 @@ void TeamRecord_AddComebackWin(s32 arg0) {
     p->b = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetComebackWins(s32 arg0) {
+u32 TeamRecord_GetComebackWins(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BDF48 *p = (Unk5BDF48 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->b;
 }
@@ -1381,7 +1395,8 @@ void TeamRecord_AddComebackLoss(s32 arg0) {
     p->a = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetComebackLosses(s32 arg0) {
+u32 TeamRecord_GetComebackLosses(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BE018 *p = (Unk5BE018 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->a;
 }
@@ -1392,7 +1407,8 @@ void TeamRecord_AddWalkOffWin(s32 arg0) {
     p->b = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetWalkOffWins(s32 arg0) {
+u32 TeamRecord_GetWalkOffWins(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BE018 *p = (Unk5BE018 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->b;
 }
@@ -1403,7 +1419,8 @@ void TeamRecord_AddWalkOffLoss(s32 arg0) {
     p->a = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetWalkOffLosses(s32 arg0) {
+u32 TeamRecord_GetWalkOffLosses(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BE0E8 *p = (Unk5BE0E8 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->a;
 }
@@ -1414,7 +1431,8 @@ void TeamRecord_AddShutoutWin(s32 arg0) {
     p->b = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetShutoutWins(s32 arg0) {
+s32 TeamRecord_GetShutoutWins(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BE0E8 *p = (Unk5BE0E8 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->b;
 }
@@ -1425,7 +1443,8 @@ void TeamRecord_AddOneRunWin(s32 arg0) {
     p->a = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetOneRunWins(s32 arg0) {
+s32 TeamRecord_GetOneRunWins(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BE1B8 *p = (Unk5BE1B8 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->a;
 }
@@ -1436,7 +1455,8 @@ void TeamRecord_AddOneRunLoss(s32 arg0) {
     p->b = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetOneRunLosses(s32 arg0) {
+s32 TeamRecord_GetOneRunLosses(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BE1B8 *p = (Unk5BE1B8 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->b;
 }
@@ -1447,7 +1467,8 @@ void TeamRecord_AddExtraInningWin(s32 arg0) {
     p->a = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetExtraInningWins(s32 arg0) {
+s32 TeamRecord_GetExtraInningWins(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BE288 *p = (Unk5BE288 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->a;
 }
@@ -1458,7 +1479,8 @@ void TeamRecord_AddExtraInningLoss(s32 arg0) {
     p->b = (n < 999) ? n : 999;
 }
 
-u32 TeamRecord_GetExtraInningLosses(s32 arg0) {
+s32 TeamRecord_GetExtraInningLosses(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk5BE288 *p = (Unk5BE288 *)(gTeamRecords + gTeamRecordSize[0] * arg0);
     return p->b;
 }

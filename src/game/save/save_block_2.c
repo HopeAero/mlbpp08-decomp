@@ -22,7 +22,7 @@ void ButtonBar_SetPos(u8 *, f32, f32);
 #endif
 
 extern u32 lbl_1_data_6538[21];
-extern void *Picture_ResolveData(s32, void *);
+extern void *Picture_ResolveData(s32, u32);
 extern void ButtonBar_AddImage(void *, void *);
 #pragma cplusplus on
 class Obj59BB0 {
@@ -100,7 +100,7 @@ extern "C" {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void Input_GetButtonPicture(void* arg0, void* arg1);
+void Input_GetButtonPicture(s32, void *);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 
@@ -455,12 +455,12 @@ extern "C" void ButtonBar_AddImage(void *arg0, void *arg1) {
 
 /* Adds an image of a file to the help bar, without a button. */
 extern "C" void ButtonBar_AddImageFromFile(void *arg0, s32 arg1, void *arg2) {
-    void *p = Picture_ResolveData(arg1, arg2);
+    void *p = Picture_ResolveData(arg1, (u32)arg2);
     if (p != 0) {
         ButtonBar_AddImage(arg0, p);
     }
 }
-extern "C" void Input_GetButtonPicture(void* arg0, void* arg1);
+extern "C" void Input_GetButtonPicture(s32, void *);
 #pragma cplusplus on
 #pragma push
 #pragma ppc_iro_level 0
@@ -494,7 +494,7 @@ extern "C" void ButtonBar_AddPicture(void *arg0, void *a, void *p_) {
 
 /* Adds a button with a label taken from a picture file. */
 extern "C" void ButtonBar_AddLabel(void *arg0, void *arg1, s32 arg2, void *arg3) {
-    ButtonBar_AddPicture(arg0, arg1, Picture_ResolveData(arg2, arg3));
+    ButtonBar_AddPicture(arg0, arg1, Picture_ResolveData(arg2, (u32)arg3));
 }
 
 #pragma dont_inline on
@@ -573,7 +573,7 @@ extern "C" void ButtonBar_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
 #pragma scheduling on
 
 /* Gives the picture of a button for the controller in use. */
-void Input_GetButtonPicture(void* arg0, void* arg1);
+void Input_GetButtonPicture(s32, void *);
 
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
@@ -583,7 +583,7 @@ void *lbl_1_data_658C[15] = {
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect
 };
-extern void *Picture_ResolveData(s32, void *);
+extern void *Picture_ResolveData(s32, u32);
 
 #pragma scheduling reset
 #pragma opt_common_subs off

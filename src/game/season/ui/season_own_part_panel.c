@@ -19,6 +19,9 @@
 #include "game/season/player_generator.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/season/day_simulator.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -101,7 +104,6 @@ s32 pointC6CFA[2] = { 0x400000C0, 0x400000C0 };
 static s32 logoPos6CFA[2] = { 0x400000EC, 0x400000F0 };
 static s32 buttonPos6CFA[9] = { 0x400000C8, 0x400000CC, 0x400000D0, 0x400000D4, 0x400000D8, 0x400000DC, 0x400000E0, 0x400000E4, 0x400000E8 };
 static s32 windowPos6CFA = 0x400000F8;
-extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
 struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
@@ -112,7 +114,6 @@ extern void SeasonOwnPart_SetChanceAtBat(int);
 extern void fn_1_6D10D8(int);
 extern void Pane_SetRoot(void *, s32);
 extern void *WindowHolder_Access(void *);
-extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
 extern void Window_SetImmediateDraw(void *, s32);
 typedef struct Bits204FC { u32 a : 7; u32 b : 7; u32 c : 7; u32 d : 7; u32 rest : 4; } Bits204FC;
@@ -156,13 +157,11 @@ struct VObj6CF6E8 {
 #pragma cplusplus reset
 void CursorFrame_SetStill(void *, s32);
 void *CursorFrameHolder_Access(void *);
-extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 extern s32 PlayerTable_GetById(s32);
 
-s32 Season_GetUserTeam(void);
 
 #pragma cplusplus on
 class VCls1C {
@@ -230,9 +229,7 @@ extern void *Pane_GetPos(void);
 
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
-extern "C" void Window_FlushBatch(void *);
 extern "C" void *SeasonRosterNameRow_New(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -249,7 +246,6 @@ extern "C" void *CursorFrame_New(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Window_FlushBatch(void *arg0);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -387,7 +383,6 @@ extern "C" void Window_FlushBatch(void *arg0);
 void *PictureHolder_Destroy(void *, s32);
 
 extern s32 PlayerTable_GetById();
-extern int *PlayerRowCellHolder_Access(void *);
 
 #pragma dont_inline on
 
@@ -414,8 +409,6 @@ extern u8 Roster_GetSlotLevel(void *);
 #pragma use_lmw_stmw reset
 
 extern void CursorFrameHolder_Init(void *, s32);
-extern void PlayerRowCellHolder_InitNull(void *);
-extern void *PlayerRowCellHolder_Destroy(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -444,7 +437,6 @@ struct V6CF798 { s32 a[4]; } __attribute__((aligned(16)));
 struct F6CF798 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 extern "C" void Window_SetImmediateDraw(void *, s32);
-extern "C" void PlayerRowCellHolder_Set(void *, void *);
 extern "C" void CursorFrameHolder_Set(void *, void *);
 extern "C" void *CursorFrameHolder_Get_38AA84(void *);
 extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
@@ -680,7 +672,6 @@ extern "C" void SeasonOwnPartPanel_StartListSlide(u8 *self) {
 
 extern "C" void SlideGroup_Update(void *);
 extern "C" void ScrollList_SetCursorStill(void *, s32);
-extern "C" s32 ScrollList_ResetToTop(void *, s32);
 
 extern "C" void SeasonOwnPartPanel_UpdateListSlide(u8 *arg0) {
     if (SlideGroup_IsOver(arg0 + 0x1B0) == 0) {
@@ -708,7 +699,7 @@ extern "C" void SeasonOwnPartPanel_HandlePlayerChoice(u8 *arg0) {
         *id = ((u16 (*)(u8 *))SeasonOwnPartPlayerList_GetSelectedPlayer)(*(u8 **)(arg0 + 0x214));
         rec = ((s32 (*)(u16))PlayerTable_GetById)(*id);
         i = q - 1;
-        ((struct VObj6CF6E8 *)PlayerRowCellHolder_Access((s32 *)(arg0 + 0x208) + i))->vf48(rec);
+        ((struct VObj6CF6E8 *)PlayerRowCellHolder_Access((s32 *)((s32 *)(arg0 + 0x208) + i)))->vf48(rec);
         ScrollList_SetCursorStill(*(void **)(arg0 + 0x214), 1);
         ((void (*)(void *, s32))SeasonOwnPartPlayerList_SetCardLocked)(*(void **)(arg0 + 0x214), 1);
         arg0[0x124] = 1;
@@ -799,13 +790,13 @@ extern "C" void SeasonOwnPartPanel_RefreshCursor(u8 *self, s32 on) {
         s32 q = ListCursor_GetIndex(self + 0x48) / 4;
         if (a == 1) {
             CursorFrame_SetSizeKind(CursorFrameHolder_Access(self + 0x210), 1);
-            PlayerRowCellHolder_Access(self + (q - 1) * 4 + 0x208);
+            PlayerRowCellHolder_Access((s32 *)(self + (q - 1) * 4 + 0x208));
             a = (s32)Pane_GetPos();
             Pane_SetPos(CursorFrameHolder_Access(self + 0x210), (void *)a);
         } else {
             if (a) a = a + q * 3 - 1;
             else a += q * 3;
-            CursorFrame_FitPictureFromFile(CursorFrameHolder_Access(self + 0x210), 0xBEB, (void *)buttonPics6CFA[a * 2], 1);
+            CursorFrame_FitPictureFromFile(CursorFrameHolder_Access(self + 0x210), 0xBEB, (s32)buttonPics6CFA[a * 2], 1);
             PictureHolder_Access(self + a * 4 + 0x1E4);
             a = (s32)Pane_GetPos();
             Pane_SetPos(CursorFrameHolder_Access(self + 0x210), (void *)a);
@@ -829,19 +820,19 @@ void SeasonOwnPartPanel_RefreshOptions(u8 * self_) {
         SeasonLayout_GetPicturePosition(&v, 0xbeb, (void *)buttonPos6CFA[i]);
         Pane_SetPos(PictureHolder_Access(&self->a[i]), &v);
     }
-    ((O6D0950 *)PlayerRowCellHolder_Access(self->m208))->v48(PlayerTable_GetById(self->mB4));
-    ((O6D0950 *)PlayerRowCellHolder_Access(self->m20C))->v48(PlayerTable_GetById(self->mB6));
+    ((O6D0950 *)PlayerRowCellHolder_Access((s32 *)self->m208))->v48(PlayerTable_GetById(self->mB4));
+    ((O6D0950 *)PlayerRowCellHolder_Access((s32 *)self->m20C))->v48(PlayerTable_GetById(self->mB6));
     ((O6D0950 *)WindowHolder_Access(self->m1D8))->v10(!self->b[0]);
     ((O6D0950 *)PictureHolder_Access(&self->a[1]))->v10(self->b[0]);
     ((O6D0950 *)PictureHolder_Access(&self->a[2]))->v10(self->b[0]);
     ((O6D0950 *)WindowHolder_Access(self->m1DC))->v10(!self->b[3]);
     ((O6D0950 *)PictureHolder_Access(&self->a[4]))->v10(self->b[3]);
     ((O6D0950 *)PictureHolder_Access(&self->a[5]))->v10(self->b[3]);
-    ((O6D0950 *)PlayerRowCellHolder_Access(self->m208))->v10(self->b[3]);
+    ((O6D0950 *)PlayerRowCellHolder_Access((s32 *)self->m208))->v10(self->b[3]);
     ((O6D0950 *)WindowHolder_Access(self->m1E0))->v10(!self->b[6]);
     ((O6D0950 *)PictureHolder_Access(&self->a[7]))->v10(self->b[6]);
     ((O6D0950 *)PictureHolder_Access(&self->a[8]))->v10(self->b[6]);
-    ((O6D0950 *)PlayerRowCellHolder_Access(self->m20C))->v10(self->b[6]);
+    ((O6D0950 *)PlayerRowCellHolder_Access((s32 *)self->m20C))->v10(self->b[6]);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -1051,7 +1042,6 @@ struct S6D123C { u8 p0[0x1CC]; s32 a[3]; s32 b[3]; s32 e[9]; s32 g[2]; };
 struct O6D123C { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct V2_6D123C { f32 x, y; } __attribute__((aligned(16)));
 extern "C" {
-void *Window_New(void *);
 void *WindowHolder_Access(void *);
 void WindowHolder_Set(void *, void *);
 void PictureHolder_Set(void *, void *);
@@ -1088,10 +1078,10 @@ extern "C" void SeasonOwnPartPanel_BuildParts(void *page, void *parent) {
     }
     for (i = 0; i < 2; i++) {
         PlayerRowCellHolder_Set(&((S6D123C *)page)->g[i], SeasonRosterNameRow_New(WindowHolder_Get((u8 *)page + (i + 1) * 4 + 0x1CC), 1));
-        Pane_SetRoot(PlayerRowCellHolder_Access(&((S6D123C *)page)->g[i]), 0);
+        Pane_SetRoot((s32 *)PlayerRowCellHolder_Access((s32 *)(&((S6D123C *)page)->g[i])), 0);
         V2_6D123C v;
         SeasonLayout_GetPicturePosition(&v, 0xBEB, (void *)logoPos6CFA[i]);
-        Pane_SetPos(PlayerRowCellHolder_Access(&((S6D123C *)page)->g[i]), &v);
+        Pane_SetPos((s32 *)PlayerRowCellHolder_Access((s32 *)(&((S6D123C *)page)->g[i])), &v);
     }
     for (i = 0; i < 9; i++) {
         PictureHolder_Set(&((S6D123C *)page)->e[i], Picture_AddEmpty(WindowHolder_Get((u8 *)page + (i / 3) * 4 + 0x1CC)));
@@ -1124,7 +1114,7 @@ void SeasonOwnPartPanel_InitValues(void * s_) {
     s32 i;
 //E
     s32 x, y;
-    a = Season_GetUserTeam();
+    a = (s32)Season_GetUserTeam();
     count = Roster_CountPlayers();
     q = (u8 *)s;
     n = 0;
@@ -1418,7 +1408,7 @@ void Finance_PayDailySalaries(void) {
 
 /* Adds up the salaries of the user's team. */
 s32 Finance_CalcPayroll(void) {
-    s32 a = Season_GetUserTeam();
+    s32 a = (s32)Season_GetUserTeam();
     s32 n = Roster_CountPlayers();
     s32 sum = 0;
     s32 i;

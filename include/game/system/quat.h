@@ -22,6 +22,7 @@ void *Quat_Slerp(void *, void *, void *, f32);
 void Quat_ToMatrix(void *, void *);
 void Quat_FromMatrix(void *, void *);
 void Quat_Create(void *);
+s32 Quat_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -23,6 +23,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/match/menu/match_sub_menu.h"
+#include "engine/gfx/gfx.h"
+#include "engine/system/engine.h"
+#include "game/edit/looks_editor.h"
+#include "game/match/match_heroes_and_sides.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -69,7 +73,6 @@ struct VObj2B485C { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -98,7 +101,6 @@ public:
     virtual ~Del28276C();
 };
 #pragma cplusplus reset
-extern void fn_1_16070(void *, int);
 extern void fn_1_CC7C8(void *, int);
 extern void *fn_1_CC724(void *);
 extern void ControlMenu_BuildPanels(void *);
@@ -106,7 +108,6 @@ extern void ControlMenu_UpdateConnected(void *, int);
 extern void ControlMenu_ShowOptions(void *, int);
 extern s32 SuccessMatch_GetOccasion(void);
 extern u8 *gGameState;
-extern s32 Engine_GetPad(void);
 #pragma cplusplus on
 struct VObjF {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -131,7 +132,6 @@ struct VDelObj {
 #pragma cplusplus on
 struct VObj2809DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 
 
@@ -160,7 +160,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
 
 #pragma use_lmw_stmw on
 
@@ -213,7 +212,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
@@ -326,13 +324,10 @@ void Screen_UpdateLeave(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void *Engine_GetRootNode(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" s32 Input_GetControllerType(s32);
-extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern "C" void Input_SetControllerType(s32, s32);
 
 #pragma cplusplus reset
@@ -781,7 +776,7 @@ extern "C" void ControlMenu_Update(void *arg0) {
     SlideGroup_Update(&self->menu);
     if (self->twoPlayers == 0) {
         s32 ready = 0;
-        if (PadManager_IsMotorEnabled(Engine_GetPad()) == 0 && Node_IsVisible(self->disabled.item[0]) == 0) {
+        if (PadManager_IsMotorEnabled((s32)Engine_GetPad()) == 0 && Node_IsVisible(self->disabled.item[0]) == 0) {
             ready = 1;
         }
         ((VDelObj *)self->label4.item[0])->vf10(ready);
@@ -869,7 +864,7 @@ extern "C" void ControlMenu_Update(void *arg0) {
                 }
             } else if (Input_IsAcceptPressed(0) != 0) {
                 if (Node_IsVisible(self->disabled.item[cur]) != 0 ||
-                    ((s32)ControlPanel_GetOption(self->panel[0][cur]) == 3 && PadManager_IsMotorEnabled(Engine_GetPad()) == 0 && self->device[0] != 2)) {
+                    ((s32)ControlPanel_GetOption(self->panel[0][cur]) == 3 && PadManager_IsMotorEnabled((s32)Engine_GetPad()) == 0 && self->device[0] != 2)) {
                     playSound(0x1003);
                 } else {
                     playSound(0x1001);
@@ -971,7 +966,7 @@ extern "C" void ControlMenu_Update(void *arg0) {
                     }
                 } else if (self->swapped == i && Input_IsAcceptPressed(i) != 0) {
                     if (fn_1_2B1E64((char *)self->panel[i][cur]) != 0 ||
-                        ((s32)ControlPanel_GetOption(self->panel[i][cur]) == 3 && PadManager_IsMotorEnabled(Engine_GetPad()) == 0 && self->device[i] != 2)) {
+                        ((s32)ControlPanel_GetOption(self->panel[i][cur]) == 3 && PadManager_IsMotorEnabled((s32)Engine_GetPad()) == 0 && self->device[i] != 2)) {
                         playSound(0x1003);
                     } else {
                         playSound(0x1001);
@@ -1040,8 +1035,6 @@ struct VObjF;
 extern VObj2B2E14 *PadManager_GetRemote(s32, s32);
 extern s32 MergedPad_GetDeviceKind(void *);
 extern s32 MergedPad_IsGcPadConnected(void *);
-extern s32 Remote_GetDeviceKind(void *);
-extern void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern s32 SuccessMatch_IsSpecialKind(void);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 }
@@ -1079,13 +1072,13 @@ extern "C" void ControlMenu_Confirm(void *arg0) {
                 } else {
                     device = self->device[i];
                 }
-                if (device != 2 && (Remote_GetDeviceKind(PadManager_GetRemote(Engine_GetPad(), i)) == 1 ||
-                                    Remote_GetDeviceKind(PadManager_GetRemote(Engine_GetPad(), i)) == 4)) {
+                if (device != 2 && (Remote_GetDeviceKind(PadManager_GetRemote((s32)Engine_GetPad(), i)) == 1 ||
+                                    Remote_GetDeviceKind(PadManager_GetRemote((s32)Engine_GetPad(), i)) == 4)) {
                     ControllerPrompt_Show(self->notice[i], i, s_deviceKind[device], 2, side);
                     self->waiting = 0;
-                } else if ((device == 0 && MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), i)) == 2) ||
-                           (device == 1 && MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), i)) == 3) ||
-                           (device == 2 && MergedPad_IsGcPadConnected(PadManager_GetMergedPad(Engine_GetPad(), i)) != 0)) {
+                } else if ((device == 0 && MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), i)) == 2) ||
+                           (device == 1 && MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), i)) == 3) ||
+                           (device == 2 && MergedPad_IsGcPadConnected(PadManager_GetMergedPad((s32)Engine_GetPad(), i)) != 0)) {
                     ControllerPrompt_Show(self->notice[i], i, s_deviceKind[device], 0, side);
                 } else {
                     ControllerPrompt_Show(self->notice[i], i, s_deviceKind[device], 5, side);
@@ -1180,7 +1173,6 @@ void fn_1_2B22D0(void) {
 extern "C" {
 extern void *ControllerNotice_New(void *, s32, s32, s32, s32, s32);
 extern void CursorFrame_SetKind(void *, s32);
-extern void *Engine_GetRootNode(void);
 extern void Quad_SetRect(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -1204,9 +1196,9 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
     s32 kind;
     s16 *pos;
     DeviceScreen *self = (DeviceScreen *)arg0;
-    Screen_AttachNode(self->window.item[0], Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self->window.item[0], (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->window.item[0], 0);
-    Screen_AttachNode(self->window.item[1], Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self->window.item[1], (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->window.item[1], 0);
     mirrored = 0;
     if (self->twoPlayers != 0) {
@@ -1241,7 +1233,7 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
                 SurfBuilder_AddFromFile(self->model[i], 0x12D, 0x400E8624);
                 SurfBuilder_AddFromFile(self->model[i], 0x12D, 0x400E86B4);
             }
-            Screen_AttachNode(self->frame.item[i], Screen_GetLayer(self, 0xB));
+            Screen_AttachNode(self->frame.item[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(self->frame.item[i], 0);
             Picture_SetData(self->frame.item[i], SurfBuilder_Build(self->model[i], 1));
             pos = Layout_GetPlace(0x12D, 0x40052378);
@@ -1272,7 +1264,7 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
             if (i == 2) {
                 ((VDelObj *)self->label4.item[i])->vf10(0);
             } else {
-                ((VDelObj *)self->label4.item[i])->vf10(PadManager_IsMotorEnabled(Engine_GetPad()) == 0);
+                ((VDelObj *)self->label4.item[i])->vf10(PadManager_IsMotorEnabled((s32)Engine_GetPad()) == 0);
             }
             Screen_AttachNode(self->disabled.item[i], self->frame.item[i]);
             Pane_SetRoot(self->disabled.item[i], 0);
@@ -1359,7 +1351,6 @@ extern "C" {
 VObj2B2E14 *PadManager_GetGcPad(s32, s32);
 void fn_80010CB8(void *, s32);
 }
-extern "C" void Match_ApplyPlaySettings(void);
 #pragma cplusplus on
 #define MATCH_FLAGS (gHomeRunMode[0xFEC])
 /* Keeps the options of the controllers and applies them to the match. */
@@ -1440,11 +1431,11 @@ extern "C" void ControlMenu_TestRumble(void *arg0, f32 arg1, f32 arg2, s32 arg3,
     v = 255.0f * arg1 / 255.0f;
     lbl_1_bss_EB08.f = v > 1.0f ? 1.0f : v;
     if (arg3 == 2) {
-        fn_80010CB8(PadManager_GetGcPad(Engine_GetPad(), arg4), 1);
-        PadManager_GetGcPad(Engine_GetPad(), arg4)->vf60(&s_rumbleOrder);
+        fn_80010CB8(PadManager_GetGcPad((s32)Engine_GetPad(), arg4), 1);
+        PadManager_GetGcPad((s32)Engine_GetPad(), arg4)->vf60(&s_rumbleOrder);
     } else {
-        fn_80010CB8(PadManager_GetRemote(Engine_GetPad(), arg4), 1);
-        PadManager_GetRemote(Engine_GetPad(), arg4)->vf60(&s_rumbleOrder);
+        fn_80010CB8(PadManager_GetRemote((s32)Engine_GetPad(), arg4), 1);
+        PadManager_GetRemote((s32)Engine_GetPad(), arg4)->vf60(&s_rumbleOrder);
     }
 }
 #pragma cplusplus reset
@@ -1505,12 +1496,12 @@ void ControlMenu_UpdateConnected(void * self_, int idx_) {
         for (i = 0; i < 3; i++) {
             ((V2B3060 *)(self + 0x3A60 + i * 0x100))->vf10(1);
         }
-        if (MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), 0)) == 3) {
+        if (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 0)) == 3) {
             ((V2B3060 *)(self + 0x3B60))->vf10(0);
-        } else if (MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), 0)) == 2) {
+        } else if (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 0)) == 2) {
             ((V2B3060 *)(self + 0x3A60))->vf10(0);
         }
-        if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad(Engine_GetPad(), 0))) {
+        if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad((s32)Engine_GetPad(), 0))) {
             ((V2B3060 *)(self + 0x3C60))->vf10(0);
         }
     } else {
@@ -1518,12 +1509,12 @@ void ControlMenu_UpdateConnected(void * self_, int idx_) {
         for (i = 0; i < 3; i++) {
             ((void (*)(void *, s32))ControllerNotice_SetDisabled)(((S2B3060 *)(self + idx * 0xC + i * 4))->e[0].a, 1);
         }
-        if (MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), idx)) == 3) {
+        if (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), idx)) == 3) {
             ((void (*)(void *, s32))ControllerNotice_SetDisabled)(((S2B3060 *)self)->e[idx].b, 0);
-        } else if (MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), idx)) == 2) {
+        } else if (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), idx)) == 2) {
             ((void (*)(void *, s32))ControllerNotice_SetDisabled)(((S2B3060 *)self)->e[idx].a, 0);
         }
-        if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad(Engine_GetPad(), idx))) {
+        if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad((s32)Engine_GetPad(), idx))) {
             ((void (*)(void *, s32))ControllerNotice_SetDisabled)(((S2B3060 *)self)->e[idx].c, 0);
         }
     }
@@ -1562,16 +1553,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 RumbleOrder s_rumbleOrder = { 0, (void *)&lbl_1_bss_EB08 };
 void *lbl_1_data_6F628[56] = {
     0, 0, (void *)ControlMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

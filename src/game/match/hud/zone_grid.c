@@ -12,6 +12,7 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/save/file_save_block.h"
+#include "game/arrange/uniform_editor.h"
 #pragma cplusplus on
 struct V713B4 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -1018,8 +1019,7 @@ struct O71654 { virtual void v08(); virtual void v0C(); virtual void v10(int); v
     virtual void v38(); virtual void v3C(f32, f32); };
 struct Pt71654 { s16 x; s16 y; };
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" s32 Picture_ResolveData(s32, s32);
-extern "C" void Picture_CopyDrawInfo(void *, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void fn_1_71920(s16 *__restrict, s16 *__restrict);
 struct C71EAC;
 extern "C" void *StretchFrame_New(void *, s32);
@@ -1040,8 +1040,8 @@ extern "C" void ZoneGrid_Build(C71654 *self) {
     ((O71654 *)self->mc0)->v10(1);
     Picture_SetData(self->mc0, SurfBuilder_Build(self->mb4, 1));
     Pane_SetPosXY(self->mc0, 0.0f, 0.0f);
-    Picture_CopyDrawInfo(self->m1f0, Picture_ResolveData(0xF89, 0x40021214));
-    Picture_CopyDrawInfo(self->m1c4, Picture_ResolveData(0xF89, 0x4002125C));
+    Picture_CopyDrawInfo(self->m1f0, (void *)Picture_ResolveData(0xF89, 0x40021214));
+    Picture_CopyDrawInfo(self->m1c4, (void *)Picture_ResolveData(0xF89, 0x4002125C));
     u8 *item;
     u32 i;
     for (i = 0; i < 9; i++) {
@@ -1101,7 +1101,7 @@ typedef union P71A2C { s16 v[2]; s32 w; } P71A2C;
 /* Tells where a square of the board is on the screen. */
 s32 ZoneGrid_GetSquarePos(s32 unused, u32 n)
 {
-    s32 Picture_ResolveData(s32, s32);
+    void *Picture_ResolveData(s32, u32);
     P71A2C pos;
 
     if (n < 9) {
@@ -1211,13 +1211,13 @@ void fn_1_71E2C(u8 *arg0, u8 arg1) {
 }
 
 void fn_1_71E34(void *arg0) {
-    void Pane_GetY(s32);
-    Pane_GetY(M2C_FIELD(arg0, s32 *, 0x38));
+    f32 Pane_GetY(void *);
+    Pane_GetY((void *)M2C_FIELD(arg0, s32 *, 0x38));
 }
 
 void fn_1_71E3C(void *arg0) {
-    void Pane_GetX(s32);
-    Pane_GetX(M2C_FIELD(arg0, s32 *, 0x38));
+    f32 Pane_GetX(void *);
+    Pane_GetX((void *)M2C_FIELD(arg0, s32 *, 0x38));
 }
 
 s32 fn_1_71E44(void *arg0) {

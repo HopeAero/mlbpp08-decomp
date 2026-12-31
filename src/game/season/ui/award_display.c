@@ -14,6 +14,7 @@
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/scroll_window.h"
 #include "game/roster/player_table.h"
+#include "game/ui/number_text.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -59,7 +60,6 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 }
 extern void TimedValue_Create(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, void *);
 extern void *lbl_1_data_14B608[];
 extern void SeasonAnimatedPicture_Build(void *, int, int, int);
 typedef struct W57B000 { s32 a, b, c; } W57B000;
@@ -339,13 +339,12 @@ extern "C" void Pane_SetScaleXY(f32, f32);
 
 #pragma cplusplus reset
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 #pragma cplusplus on
 struct V578A;
 extern "C" V578A *MatchDisplayCounter_Create(void);
 #pragma cplusplus reset
-void MatchDisplayCounter_SetNumberText(void *arg0, s32 arg1);
+void MatchDisplayCounter_SetNumberText(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -384,7 +383,7 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma use_lmw_stmw reset
 
 extern void *Node_AddChild(void *);
-extern void PlayerNameCard_PlaceParts(void *, s32, u32 *);
+extern void PlayerNameCard_PlaceParts(void *, s32, s32 *);
 extern void SeasonLayout_GetPictureSpanByPair(void *, s32, u32 *);
 
 /* Initializes the match panel with four number displays and empty child references. */
@@ -473,14 +472,14 @@ extern "C" void MonthlyAwardDisplay_Build(O3A *arg0) {
     Pane_SetRoot(arg0->f_e4, 0);
     arg0->f_e8 = PlayerNameCard_New(arg0->f_dc);
     Pane_SetRoot(arg0->f_e8, 0);
-    PlayerNameCard_PlaceParts(arg0->f_e8, 0x93C, &ids[8]);
+    PlayerNameCard_PlaceParts(arg0->f_e8, 0x93C, (s32 *)&ids[8]);
     p = (void **)arg0;
     for (i = 0; i < 4; i++) {
         obj = NumberText_Create(arg0->f_dc, 2, 0x10);
         p[0xEC / 4] = obj;
         Pane_SetRoot(obj, 0);
         NumberText_SetAlign(obj, 1);
-        NumberText_SetColor(obj, (void *)3);
+        NumberText_SetColor(obj, 3);
         NumberText_SetValue(obj, 0, 1, 0);
         p++;
     }
@@ -614,7 +613,6 @@ void MonthlyAwardDisplay_DrawPitchingFigures(void *__restrict arg0, void *__rest
     }
 }
 #pragma cplusplus reset
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 /* Shows the batting figures on the award card. */
 extern "C" void MonthlyAwardDisplay_DrawBattingFigures(void *__restrict arg0, void *__restrict arg1) {
     f32 tmp[4] __attribute__((aligned(16)));
@@ -1024,11 +1022,11 @@ void *MatchDisplayCounter_Init(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void TimedValue_Destroy(void *, int);
+extern s32 TimedValue_Destroy(s32, s32);
 /* Destroys the match display counter. */
 s32 MatchDisplayCounter_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
-        TimedValue_Destroy((void *)arg0, 0);
+        TimedValue_Destroy((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
@@ -1045,7 +1043,8 @@ void MatchDisplayCounter_SetColors(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x20) = arg2;
 }
 
-void MatchDisplayCounter_SetNumberText(void *arg0, s32 arg1) {
+void MatchDisplayCounter_SetNumberText(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 

@@ -37,6 +37,7 @@ void LookPreview_ShowPitchingForm(void *, u32);
 void LookPreview_SetNumber(void *, u16);
 void fn_1_107AB8(void *, void *);
 void Roster_ListStarters(void *, u8, void *);
+s32 RosterList_GetPlayers(void *);
 
 #ifdef __cplusplus
 }

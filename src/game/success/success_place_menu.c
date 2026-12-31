@@ -21,6 +21,9 @@
 #include "game/ui/number_text.h"
 #include "engine/gfx/file_loader.h"
 #include "game/success/success_place_steps.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_window.h"
 struct Obj215A88;
 
 extern void Picture_SetAlpha(void *, s32);
@@ -36,10 +39,7 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void SurfBuilder_AddFromFile(s32, s32, s32);
 extern s32 lbl_1_data_5A7A0[];
-extern void Picture_Load(void *, s32, s32);
-extern void Picture_SetPaletteOffset(void *, u8);
 #pragma cplusplus on
 class V1FC75C {
 public:
@@ -55,8 +55,6 @@ struct VObj_1FE2B0 {
 
 #pragma cplusplus reset
 
-extern int SurfBuilder_Create(int);
-extern void SurfBuilder_AddGroup(int, int, int);
 extern void *Picture_AddFromImage(void *, void *, s16 *);
 
 #pragma cplusplus on
@@ -65,11 +63,6 @@ struct V21DA9C {
     virtual void vf10(int); virtual void vf14();
 };
 #pragma cplusplus reset
-extern void SuccessWindow_ShowText(void *, s32, s32, s32);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s16 *Layout_GetPlace(s32, s32);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
 
 #include "item_data.h"
 /* the texts of the places */
@@ -120,7 +113,6 @@ extern const s32 lbl_1_rodata_1A3D0[];
 extern s32 FileLoader_RequestList(void *, void *);
 extern void NameScreen_FillMissing(void *);
 extern void FileLoader_ReleaseList(void *, void *);
-extern void NameKeyboard_Init(void *);
 extern void *lbl_1_data_5A858[];
 u8 lbl_1_bss_B9C8[28];
 u8 lbl_1_bss_B9E4[28];
@@ -229,7 +221,6 @@ struct S1FC120Obj {
 
 #pragma use_lmw_stmw on
 
-extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
 #pragma cplusplus reset
 
@@ -593,7 +584,7 @@ extern "C" void SuccessPlaceMenu_HidePlayer(u8 *arg0) {
 /* Writes the text of the place pointed at. */
 extern "C" void SuccessPlaceMenu_DrawDescription(u8 *arg0) {
     s32 idx = SuccessPlaceMenu_GetSelected((Obj215A88 *)arg0) - 7;
-    SuccessWindow_ShowText(*(void **)(arg0 + 0xEC), (s32)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
+    SuccessWindow_ShowText(*(void **)(arg0 + 0xEC), (void *)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
     (*(V1FC75C **)(arg0 + 0xEC))->vf10(1);
 }
 /* Opens and closes the box of the description. */
@@ -676,9 +667,9 @@ extern "C" void SuccessPlaceMenu_DrawCursor(u8 *arg0) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0x38) = 0;
     }
-    *(s32 *)(arg0 + 0x38) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(s32 *)(arg0 + 0x38), 0x103D, lbl_1_data_5A508[(s8)arg0[0x42]]);
-    Picture_SetData(*(s32 *)(arg0 + 0x3C), SurfBuilder_Build(*(s32 *)(arg0 + 0x38), 1));
+    *(s32 *)(arg0 + 0x38) = (s32)SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup((void *)(*(s32 *)(arg0 + 0x38)), 0x103D, lbl_1_data_5A508[(s8)arg0[0x42]]);
+    Picture_SetData((void *)(*(s32 *)(arg0 + 0x3C)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
     Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)((s8)arg0[0x40] * 0x3C + 0x12), 21.0f);
     (*(V1FC75C **)(arg0 + 0x3C))->vf10(1);
     if (*(s32 *)(arg0 + 0xA4) != 0) {
@@ -809,10 +800,10 @@ extern "C" void SuccessPlaceMenu_DrawIcon(void *arg0, s32 i, s32 k) {
             p->spr[i] = 0;
         }
         p->spr[i] = (V *)SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup((s32)(p->spr[i]), (s32)(0x103D), (s32)(t->a));
-        SurfBuilder_AddFromFile((s32)(p->spr[i]), (s32)(0x103D), (s32)(t->b));
-        SurfBuilder_AddFromFileAt((s32)(p->spr[i]), (s32)(0x103D), (s32)(t->c), (s32)(-1), (s32)(-2));
-        Picture_SetData((s32)(p->w[i]), (s32)((void *)SurfBuilder_Build((s32)(p->spr[i]), (s32)(1))));
+        SurfBuilder_AddGroup((void *)((p->spr[i])), (s32)(0x103D), (s32)(t->a));
+        SurfBuilder_AddFromFile((void *)((p->spr[i])), (s32)(0x103D), (s32)(t->b));
+        SurfBuilder_AddFromFileAt((void *)((p->spr[i])), (s32)(0x103D), (s32)(t->c), (s32)(-1), (s32)(-2));
+        Picture_SetData((void *)((p->w[i])), (void *)(((void *)SurfBuilder_Build((void *)((p->spr[i])), (s32)(1)))));
         c = t->c;
         Picture_Load(p->m[i], 0x103D, c);
         p->m[i]->v10(0);
@@ -939,7 +930,7 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0xF0) = 0;
     }
-    *(s32 *)(arg0 + 0xF0) = SurfBuilder_Create(0x40);
+    *(s32 *)(arg0 + 0xF0) = (s32)SurfBuilder_Create(0x40);
     pos[0] = 0;
     pos[1] = 0;
     SuccessPlaceMenu_AddMapMark(arg0, 0, pos);
@@ -952,7 +943,7 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
         kind = idx != 0 ? 1 : 4;
         SuccessPlaceMenu_AddMapMark(arg0, kind, Layout_GetPlace(0x103D, lbl_1_data_5A7CC[idx]));
     }
-    Picture_SetData(*(s32 *)(arg0 + 0xF4), SurfBuilder_Build(*(s32 *)(arg0 + 0xF0), 1));
+    Picture_SetData((void *)(*(s32 *)(arg0 + 0xF4)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xF0)), 1)));
     Pane_SetPosXY(*(void **)(arg0 + 0xF4), 0.0f, -54.0f);
 }
 #pragma cplusplus reset
@@ -965,7 +956,7 @@ void SuccessPlaceMenu_SetMapPicture(void *arg0, s32 arg1, s32 arg2) {
 
 /* Adds a mark to the map. */
 void SuccessPlaceMenu_AddMapMark(u8 *arg0, s32 arg1, s16 *arg2) {
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0xF0), 0x103D, lbl_1_data_5A7A0[arg1], arg2[0], arg2[1]);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0xF0)), 0x103D, lbl_1_data_5A7A0[arg1], arg2[0], arg2[1]);
 }
 
 #pragma cplusplus on
@@ -1302,13 +1293,13 @@ void NameScreen_FillMissing(void *arg0) {
 extern void *PlayerTable_GetById(u16);
 extern s32 Roster_GetTeamSlot(u8, s32);
 extern void Player_Unpack(void *, void *);
-extern void Player_ReadRosterEntry(void *, s32);
+extern void Player_ReadRosterEntry(void *, void *);
 /* Picks a major league player at random. */
 void NameScreen_PickRealPlayer(void *arg0, void *arg1) {
     s32 a = Random_GetBelow(0x1E) + 1;
     s32 b = Random_GetBelow(Roster_CountTeamPlayers(a));
     Player_Unpack(arg1, PlayerTable_GetById(Roster_GetTeamPlayerIdAt(a, (s16)b)));
-    Player_ReadRosterEntry(arg1, Roster_GetTeamSlot(a, (s16)b));
+    Player_ReadRosterEntry(arg1, (void *)(Roster_GetTeamSlot(a, (s16)b)));
 }
 
 Unk8003E330 *NameScreen_Create(Unk8003E330 *);

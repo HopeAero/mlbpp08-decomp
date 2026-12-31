@@ -23,19 +23,19 @@
 #include "game/ui/stretch_frame.h"
 #include "game/menu/team_picker.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 extern "C" void TeamPlayerStatsMenu_SortAndFillPlayerRows(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
 void TeamPlayerStatsMenu_SetActiveListFocus(void *arg0, s32 arg1);
 extern void CursorFrame_SetStill(void *, s32);
 extern void *StatsRowList_GetCursor(void *, s32);
 
-extern void Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct VDel5557D4 { virtual void vf08(int); };
 struct V555FC0 {
@@ -83,7 +83,6 @@ extern void *PlayerTable_GetById();
 extern s8 PackedPlayer_IsRookie(void);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
-extern s32 SeasonTeamPicker_GetTeam(void *);
 
 void fn_1_14348(void *);
 
@@ -246,7 +245,7 @@ void TeamPlayerStatsMenu_New(s32 arg0) {
     void *p = Memory_New(0x5B40);
     void *q = p ? TeamPlayerStatsMenu_Create(p) : p;
     if (q != 0) {
-        Task_Start(q, arg0, -1);
+        Task_Start(q, (void *)arg0, -1);
     }
 }
 
@@ -626,7 +625,7 @@ s32 TeamPlayerStatsMenu_IsRosterPlayerRookie(void) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
 extern "C" {
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void *TeamPitchList_New(void *, void *);
@@ -643,26 +642,26 @@ public:
 #pragma use_lmw_stmw on
 /* Creates a statistics category panel with its own artwork and list controls. */
 extern "C" void TeamPlayerStatsMenu_BuildCategoryPanel(Screen555 *self, s32 kind) {
-    self->tab[kind] = Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0xC1E, tabTex555[kind], tabPos555[kind]);
+    self->tab[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xC1E, tabTex555[kind], tabPos555[kind]);
     if (self->single == 0 && kind == 0) {
         ((List555 *)self->tab[kind])->show(0);
     }
-    self->tabCover[kind] = Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0xC1E, tabTex555[3], 0);
+    self->tabCover[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xC1E, tabTex555[3], 0);
     ((List555 *)self->tabCover[kind])->show(0);
     if (kind == 0) {
-        self->pitcherList = TeamPlayerInfoList_New(self, Screen_GetLayer(self, 9));
+        self->pitcherList = TeamPlayerInfoList_New(self, (void *)Screen_GetLayer(self, 9));
         Pos555 pos;
         SeasonLayout_GetPicturePosition(&pos, 0xC1E, listPos555);
         ((List555 *)self->pitcherList)->setPos(&pos);
         self->list[0] = self->pitcherList;
     } else if (kind == 1) {
-        self->fielderList = TeamPitchList_New(self, Screen_GetLayer(self, 9));
+        self->fielderList = TeamPitchList_New(self, (void *)Screen_GetLayer(self, 9));
         Pos555 pos;
         SeasonLayout_GetPicturePosition(&pos, 0xC1E, listPos555);
         ((List555 *)self->fielderList)->setPos(&pos);
         self->list[1] = self->fielderList;
     } else if (kind == 2) {
-        self->abilityList = TeamPlayerStatsList_New(self, Screen_GetLayer(self, 9));
+        self->abilityList = TeamPlayerStatsList_New(self, (void *)Screen_GetLayer(self, 9));
         Pos555 pos;
         SeasonLayout_GetPicturePosition(&pos, 0xC1E, listPos555);
         ((List555 *)self->abilityList)->setPos(&pos);
@@ -726,7 +725,7 @@ extern "C" void TeamPlayerStatsMenu_BuildPlayerStatsControls(Screen555 *self) {
     TeamPlayerStatsMenu_BuildCategoryPanel(self, 1);
     TeamPlayerStatsMenu_BuildCategoryPanel(self, 2);
     TeamPlayerStatsMenu_BuildCategoryPanel(self, 0);
-    self->team = SeasonTeamPicker_New(self, Screen_GetLayer(self, 9), 0xF);
+    self->team = SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 9), 0xF);
     Point555 teamPos;
     SeasonLayout_GetPicturePosition(&teamPos, 0xC1E, teamPos555);
     TeamPicker_SetPos(self->team, &teamPos);
@@ -737,7 +736,7 @@ extern "C" void TeamPlayerStatsMenu_BuildPlayerStatsControls(Screen555 *self) {
         SeasonLayout_GetIntegerBounds(&gap, 0xC1E, tabPos555[0], tabPos555[1]);
         step.x = Rect_GetWidth(&gap);
         step.y = 0.0f;
-        self->marker[i] = CursorFrame_New(Screen_GetLayer(self, 0xC), 0);
+        self->marker[i] = CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
         Pane_SetRoot(self->marker[i], 0);
         CursorFrame_FitPictureFromFile(self->marker[i], 0xC1E, tabTex555[0], 1);
         if (self->single == 0) {

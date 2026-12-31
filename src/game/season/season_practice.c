@@ -9,15 +9,15 @@
 #include "game/season/season_practice_data.h"
 #include "game/season/ui/season_practice_board.h"
 #include "game/season/expansion_roster_lists.h"
+#include "engine/2d/pane.h"
+#include "engine/2d/picture.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/team_growth_sources.h"
 extern s32 SeasonAutoPractice_Choose(void *, s32, s32);
 extern s32 Growth_MirrorPitchForLefty(void *, s32);
-extern void *Player_GetValueByKey(void *, s32);
-extern s32 Growth_GetLevelCost(void *, void *);
 extern void *SeasonPracticeManager_GetRecord(void *, u32);
 int GrowthIndexList_Clear(void *arg0);
-extern int GrowthIndexList_FreeBlocks(void *);
 extern s32 SeasonPractice_GetGrowthSetId(void *);
-extern void GrowthIndexList_Add(void *, void *);
 typedef struct { u32 a, b, c; } Pmf6BE45C;
 void SeasonPracticeArrow_StepIdle(void);
 void SeasonPracticeArrow_StepShrink(u8 *);
@@ -38,11 +38,6 @@ Pmf6BE45C lbl_1_data_161D94 = { 0, 0xFFFFFFFF, (u32)SeasonPracticeArrow_StepWait
 Pmf6BE45C lbl_1_data_161DA0 = { 0, 0xFFFFFFFF, (u32)SeasonPracticeArrow_StepJump };
 Pmf6BE45C lbl_1_data_161DAC = { 0, 0xFFFFFFFF, (u32)SeasonPracticeArrow_StepShrink };
 extern void *lbl_1_data_161DB8[];
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetScaleY(void *, f32);
-extern void Pane_AddScaleY(void *, f32);
-extern f32 Pane_GetScaleY(void *);
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -68,9 +63,7 @@ public:
     virtual void f40(s32);
 };
 #pragma cplusplus reset
-extern void Pane_SetRoot(void *, int);
 
-extern void *Pane_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -125,7 +118,6 @@ extern "C" void SeasonPracticeArrow_Start(VObjB *);
 
 #pragma dont_inline reset
 
-extern void *Pane_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -361,8 +353,6 @@ extern "C" void *SeasonPracticeArrow_New(void *arg0) {
 
 extern Pmf6BE45C lbl_1_data_161D7C;
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
-extern "C" void *Pane_GetPos(void *);
-extern "C" void Picture_SetLinearFilter(void *, s32);
 #pragma cplusplus on
 extern "C" void SeasonPracticeArrow_Build(u8 *arg0) {
     void *obj;
@@ -425,7 +415,6 @@ extern "C" void SeasonPracticeArrow_StepWait(u8 *arg0) {
 }
 
 extern "C" f64 sin(f64);
-extern "C" f32 Pane_GetY(void *);
 
 extern "C" void SeasonPracticeArrow_StepJump(u8 *arg0) {
     f32 y;
@@ -467,7 +456,7 @@ extern "C" void SeasonPractice_SetupNewPlayer(u16 arg0) {
         if (i < 0x16) {
             o = Growth_GetValueKey(i);
             id = Growth_MirrorPitchForLefty((void *)arg0, i);
-            w = Growth_GetLevelCost(o, Player_GetValueByKey(o, arg0));
+            w = Growth_GetLevelCost(o, (s32)((void *)Player_GetValueByKey((s32)o, arg0)));
             w = w / 2;
         }
         Growth_SetValue(tbl, id, w);
@@ -488,9 +477,7 @@ void SeasonPractice_ListRaisedValues(void *arg0, void *arg1) {
     }
 }
 
-extern int GrowthIndexList_FreeBlocks(void *);
 extern s32 SeasonPractice_GetGrowthSetId(void *);
-extern void GrowthIndexList_Add(void *, void *);
 int GrowthIndexList_Clear(void *arg0) {
     return GrowthIndexList_FreeBlocks(arg0);
 }
@@ -526,13 +513,8 @@ extern void *SeasonPracticeManager_GetRecord(void *, u32);
 
 #pragma cplusplus reset
 
-extern s32 Pane_TryCast(s32, void *, s32 *);
-extern void Pane_GetLocalRect(f32 *);
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
-extern void Pane_ClearChanged(void *);
-extern void Pane_StartClip(void *);
-extern void Pane_EndClip(void *);
 void *lbl_1_data_161DB8[16] = {
     0, 0, (void *)SeasonPracticeArrow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonPracticeArrow_Update, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

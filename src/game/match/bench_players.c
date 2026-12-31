@@ -11,6 +11,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/mii/mii_teams.h"
 #include "game/stadium/stadium.h"
+#include "game/match/state/exhibition_match_state.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -41,7 +42,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern f32 *Model_GetPosition(void *);
 extern double atan2(double, double);
 typedef struct { f32 x, y; } Vec2f317408;
-extern Vec2f317408 *Stadium_GetDugoutSpot(void *, int);
 struct EntrantList;
 extern void BenchPlayers_SeatTeam(struct EntrantList *, u32);
 #pragma cplusplus on
@@ -1457,7 +1457,6 @@ typedef struct EntrantList {
 extern "C" {
 EntrantPlace *Stadium_GetBenchSeats(void *, s32);
 void *__construct_new_array(void *, void *, void *, u32, s32);
-EntrantSource *MatchCrew_GetBenchPlayer(void *, s32, s32);
 void *BenchPlayers_CopyLook(void *, EntrantLook *, EntrantSource *);
 void Model_SetGloveShape(void *, s32);
 EntrantVec *Vec4_SetFromVec3(EntrantVec *, const f32 *, f32);
@@ -1503,13 +1502,13 @@ extern "C" void BenchPlayers_Build(EntrantList *self, u32 id, void *b, s32 c, s3
                                                (void *)Player_Create, (void *)Player_Destroy, sizeof(EntrantLook), count);
     }
     for (j = 0; j < self->count; j++) {
-        BenchPlayers_CopyLook(self, &self->items[j], MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), side2, j));
+        BenchPlayers_CopyLook(self, &self->items[j], (EntrantSource *)MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), side2, j));
     }
     for (i = 0; i < self->count; i++) {
         EntrantSource *x;
         EntrantVec v50, v40, v30, v20, v10;
         self->objs[i] = (Entrant *)DressedFieldModel_New(b, c);
-        x = MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), side2, i);
+        x = (EntrantSource *)MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), side2, i);
         self->objs[i]->Set(5, id, (s32)x->look);
         Model_SetGloveShape(self->objs[i], 0);
         Look_ApplyPlayer(self->objs[i], &self->items[i]);
@@ -1530,7 +1529,7 @@ extern "C" void BenchPlayers_Build(EntrantList *self, u32 id, void *b, s32 c, s3
 #pragma cplusplus reset
 
 void BenchPlayers_SetSide(void *arg0, s32 arg1) {
-    Vec2f317408 v = *Stadium_GetDugoutSpot(Ballpark_GetStadium(), 0);
+    Vec2f317408 v = *(Vec2f317408 *)Stadium_GetDugoutSpot(Ballpark_GetStadium(), 0);
     if ((arg1 != 0 && v.x > 0.0f) || (arg1 == 0 && v.x < 0.0f)) {
         BenchPlayers_SeatTeam(arg0, *(s32 *)(gMatch + 0x19EFC));
     } else {
@@ -1595,7 +1594,7 @@ extern "C" void BenchPlayers_SeatFromReplay(EntrantList *self, s32 flag, Entrant
     s32 i;
     s32 j;
 
-    v = *Stadium_GetDugoutSpot(((void *(*)(void))(u32)Ballpark_GetStadium)(), 0);
+    v = *(Vec2f317408 *)Stadium_GetDugoutSpot(((void *(*)(void))(u32)Ballpark_GetStadium)(), 0);
     if ((flag && v.x > 0.0f) || (!flag && v.x < 0.0f)) {
         id = *(u32 *)(gMatch + 0x19EFC);
         seeds = Stadium_GetBenchSeats(((void *(*)(void))(u32)Ballpark_GetStadium)(), 0);
@@ -1652,12 +1651,12 @@ extern "C" void BenchPlayers_SeatTeam(EntrantList *self, u32 id) {
     }
     self->total = n;
     for (j = 0; j < self->total; j++) {
-        BenchPlayers_CopyLook(self, &self->items[j], MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), side2, j));
+        BenchPlayers_CopyLook(self, &self->items[j], (EntrantSource *)MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), side2, j));
     }
     for (s32 i = 0; i < self->total; i++) {
         EntrantSource *x;
         EntrantVec v40, v30, v20, v10;
-        x = MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), side2, i);
+        x = (EntrantSource *)MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), side2, i);
         self->objs[i]->Set(4, id, (s32)x->look);
         Look_ApplyPlayer(self->objs[i], &self->items[i]);
         Model_SetPosition(self->objs[i], Vec4_SetFromVec3(&v40, seeds[i].pos, 1.0f));

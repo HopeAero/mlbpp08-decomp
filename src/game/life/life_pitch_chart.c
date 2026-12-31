@@ -10,6 +10,7 @@
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
 #include "game/ui/glyph_text.h"
+#include "engine/file/file_data.h"
 void Pane_SetPos(void *);
 void *LifePitchChart_Create(void *);
 void PitchChart_AttachTo(void *, void *);
@@ -301,7 +302,6 @@ extern "C" void LifePitchChart_UpdateColors(void *arg0) {
 }
 #pragma pop
 
-extern "C" s32 FileData_LoadPalette(s32, s32);
 
 #pragma use_lmw_stmw on
 void LifePitchChart_Build(void *arg0, void *arg1) {
@@ -330,7 +330,7 @@ void LifePitchChart_Build(void *arg0, void *arg1) {
             Screen_AttachNode(self + 0x2AF0 + i * 0x100, self + 0x1BC0);
             Pane_SetRoot(self + 0x2AF0 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0x2AF0 + i * 0x100, 0);
-            *(s32 *)(self + 0x2AE8) = FileData_LoadPalette(0x29F, 0x40096EC0);
+            *(s32 *)(self + 0x2AE8) = (s32)FileData_LoadPalette(0x29F, 0x40096EC0);
             *(s32 *)(self + 0x2AE0) = 1;
             *(void **)(self + 0x2AE4) = self + 0x2AE8;
         }
@@ -498,7 +498,7 @@ extern "C" void LifePitchChart_SetPlayer(Panel4055 *self, Player4055 *player) {
             Screen_AttachNode(&self->name[i], self->caption);
             Picture_SetAutoPos(&self->name[i], 0);
             Pane_SetRoot(&self->name[i], 0);
-            self->color = FileData_LoadPalette(0x29F, 0x40096EC0);
+            self->color = (s32)FileData_LoadPalette(0x29F, 0x40096EC0);
             self->colors.count = 1;
             self->colors.list = &self->color;
             self->name[i].show(0);

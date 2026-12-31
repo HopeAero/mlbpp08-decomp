@@ -18,6 +18,8 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/gfx/file_loader.h"
 #include "game/match/menu/batter_stats_panel.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
 #pragma cplusplus on
 class Fn51F124Del { public: virtual ~Fn51F124Del(); };
 #pragma cplusplus reset
@@ -50,12 +52,9 @@ struct V51F334 {
 extern s32 gProfileRecordScenes[7];
 extern s32 gProfileRecordHelp[7];
 void __construct_array(void *, void *, void *, s32, s32);
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 s32 Scene_LoadCursor(void *, s32, s32);
 extern void *lbl_1_data_144D18[];
 
-s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw on
 
@@ -272,9 +271,6 @@ void fn_1_51F5EC(void) {
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void *Screen_GetLayer(void *, s32);
-s16 *Layout_GetPlace(s32, void *);
-void Picture_Load(void *, s32, s32);
 void *HelpBox_New(void *, s32, s32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
@@ -310,38 +306,38 @@ extern "C" void ProfileRecordsMenu_BuildParts(void *arg0) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    self->panel = (Part51F5F0 *)Screen_CreatePanel(Screen_GetLayer(self, 5), 0);
+    self->panel = (Part51F5F0 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
     Pane_SetRoot(self->panel, 0);
     self->panel->setSize(458.0f, 237.0f);
-    pos = Layout_GetPlace(0xC5B, (void *)0x40000070);
+    pos = Layout_GetPlace(0xC5B, 0x40000070);
     Pane_SetPosXY(self->panel, pos[0], pos[1]);
-    self->helpPanel = (Part51F5F0 *)Screen_CreatePanel(Screen_GetLayer(self, 5), 1);
+    self->helpPanel = (Part51F5F0 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 1);
     Pane_SetRoot(self->helpPanel, 0);
     self->helpPanel->setSize(431.0f, 209.0f);
-    pos = Layout_GetPlace(0xC5B, (void *)0x40000074);
+    pos = Layout_GetPlace(0xC5B, 0x40000074);
     Pane_SetPosXY(self->helpPanel, pos[0], pos[1]);
     {
         u32 texture[3] = { 0x400004A0, 0x400004E8, 0x40000530 };
         void *image;
         for (u8 i = 0; i < 3; i++) {
             image = self->image[i];
-            Screen_AttachNode(image, Screen_GetLayer(self, 5));
+            Screen_AttachNode(image, (void *)Screen_GetLayer(self, 5));
             Pane_SetRoot(image, 0);
             Picture_Load(image, 0xC5B, texture[i]);
         }
     }
-    self->help = (Part51F5F0 *)HelpBox_New(Screen_GetLayer(self, 4), 0x100, 0x30);
+    self->help = (Part51F5F0 *)HelpBox_New((void *)Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(self->help, 0);
     HelpBox_SetLines(self->help, 2);
-    pos = Layout_GetPlace(0xC5B, (void *)0x40000078);
+    pos = Layout_GetPlace(0xC5B, 0x40000078);
     Pane_SetPosXY(self->help, pos[0], pos[1]);
     ((void (*)(void *, void *))HelpBox_SetText)(self->help, ((void *(*)(s32))Profile_GetText)(gProfileRecordHelp[((s32 (*)(void *))ListCursor_GetIndex)(self->list)]));
-    pos = Layout_GetPlace(0xC5B, (void *)0x4000007C);
+    pos = Layout_GetPlace(0xC5B, 0x4000007C);
     self->x = pos[0];
     self->y = pos[1];
-    self->stepX = Layout_GetPlace(0xC5B, (void *)0x40000080)[0] - self->x;
-    self->stepY = Layout_GetPlace(0xC5B, (void *)0x40000084)[1] - self->y;
-    self->cursor = (Part51F5F0 *)CursorFrame_New(Screen_GetLayer(self, 5), 0);
+    self->stepX = Layout_GetPlace(0xC5B, 0x40000080)[0] - self->x;
+    self->stepY = Layout_GetPlace(0xC5B, 0x40000084)[1] - self->y;
+    self->cursor = (Part51F5F0 *)CursorFrame_New((void *)Screen_GetLayer(self, 5), 0);
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_SetKind(self->cursor, 0);
     CursorFrame_SetSize(self->cursor, 202.0f, 43.0f);
@@ -362,11 +358,7 @@ void *ProfilePitcherRecordMenu_New(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 extern u8 lbl_1_data_144E64[];
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Fader_Create(void *);
-void *Fader_Destroy(void *, s32);
 }
 #pragma push
 #pragma dont_inline off
@@ -506,17 +498,6 @@ extern "C" void Screen_UpdateLeave(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
 s32 gProfileRecordScenes[7] = { 119, 124, 120, 121, 122, 123, 125 };
 s32 gProfileRecordHelp[7] = { 10, 11, 12, 13, 14, 15, 16 };
 void *lbl_1_data_144D18[56] = {

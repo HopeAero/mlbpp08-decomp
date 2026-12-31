@@ -12,8 +12,9 @@
 #include "game/stadium/firework_burst.h"
 #include "game/stadium/fireworks.h"
 #include "game/stadium/stadium.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
-extern void Task_Kill(void *);
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -31,7 +32,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 
 extern void *lbl_1_data_165B90[];
 extern u8 *gMatch;
-extern s32 Memory_New(s32);
 extern void* gStadium[];
 #pragma cplusplus on
 struct FieldVec {
@@ -46,8 +46,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
@@ -220,7 +218,7 @@ extern "C" f32 PlayCamera_GetDistance(void *);
 
 /* Creates Angel Stadium (Anaheim) when that stadium is chosen. */
 s32 AngelStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x890);
+    s32 result = (s32)Memory_New(0x890);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_165B90);
@@ -231,7 +229,7 @@ s32 AngelStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD((void *)result, u8 *, 0x884) = 0;
         M2C_FIELD((void *)result, u8 *, 0x885) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

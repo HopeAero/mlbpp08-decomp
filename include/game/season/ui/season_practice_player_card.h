@@ -33,6 +33,8 @@ void SeasonPracticePickList_Clear(void *);
 s32 SeasonPracticeEntryMap_GetNode(s32 *);
 s32 *SeasonPracticeEntryMap_CopyPosition(s32 *, s32 *);
 void SeasonPracticePlayerCard_StartSlide(void *, s32);
+void SeasonPracticeRoster_DisbandGroup(void *, void *);
+u8 SeasonPracticeRoster_IsPickedAt(void *, void *, s32);
 
 #ifdef __cplusplus
 }

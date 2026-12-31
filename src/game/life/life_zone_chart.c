@@ -9,6 +9,7 @@
 #include "game/roster/player_card.h"
 #include "game/season/condition_and_rotation.h"
 #include "game/ui/scroll_window.h"
+#include "engine/file/file_data.h"
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_AddText(void *, s32, u32, s32, u32);
 extern void *lbl_1_data_132470[];
@@ -349,7 +350,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus on
 
-extern "C" s32 FileData_LoadPalette(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
@@ -817,7 +817,7 @@ void LifeZoneChart_Build(Panel400ED8 *self, void *arg1, void *arg2) {
         setPictureMode400ED8(self->digit[i], 1);
     }
     for (i = 0; i < 3; i++) {
-        self->iconTex[i] = FileData_LoadPalette(0x29F, iconTex400ED8[i]);
+        self->iconTex[i] = (s32)FileData_LoadPalette(0x29F, iconTex400ED8[i]);
         self->icon[i].n = 1;
         self->icon[i].p = &self->iconTex[i];
     }

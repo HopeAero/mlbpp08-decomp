@@ -17,6 +17,9 @@
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/glyph_text.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/menu/album_card.h"
+#include "game/menu/name_keyboard.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
@@ -40,14 +43,12 @@ void ShopCardOffer_Build(void *);
 extern u8 gUnlockedExtras[];
 void ShopCardOffer_SayWelcome(void *);
 void ShopCardOffer_ShowPoster(void *);
-extern void SlideGroup_AddFullScreen(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 void ShopCardOffer_SayOffer(void *);
 void ShopCardOffer_SetStep(void *, s32);
 void ShopCardOffer_HidePoster(void *);
 void *ShopTalk_Create(void *);
 void *SlideGroup_Create(void *);
-void *SlideGroup_Destroy(void *, s32);
 void *ShopNewCards_Create(void *);
 void ShopNewCards_Build(void *);
 extern void *lbl_1_data_1637C8[];
@@ -151,17 +152,12 @@ public:
 #pragma cplusplus reset
 void ShopNotices_AddWindows();
 s32 ShopCardPlaceList_GetCount(void *arg0);
-s32 SlideGroup_IsOver(void *);
 void SlideGroup_Update(void *);
-void SlideGroup_Reset(void *);
 void Pane_Draw(void);
 int ShopNewCards_HasEnoughDoubles(void *arg0);
 void ShopNewCards_UpdateInput(void *arg0);
 void ShopNewCards_ShowList(void *arg0);
 void ShopNewCards_EndSlide(void *arg0);
-#pragma cplusplus on
-extern "C" void ShopCardList_ShowTeam(s32);
-#pragma cplusplus reset
 
 typedef struct D8008_Node {
     u8 pad0[8];
@@ -394,7 +390,7 @@ void ShopCardOffer_Accept(void *arg0) {
     }
 }
 
-extern s32 TextWindow_GetState(s32);
+extern s32 TextWindow_GetState(void *);
 s32 ShopTalk_IsTextOver(void *arg0);
 void ShopCardOffer_CloseTalk(void *);
 s32 ShopTalk_GetWindow(void *arg0);
@@ -404,7 +400,7 @@ static inline s32 Get6D5E38(void *arg0) {
 }
 /* Tells whether the text of a talk of the shop has been written to the end. */
 s32 ShopTalk_IsTextOver(void *__restrict arg0) {
-    return TextWindow_GetState(Get6D5E38(arg0)) == 3;
+    return TextWindow_GetState((void *)Get6D5E38(arg0)) == 3;
 }
 
 #pragma dont_inline on
@@ -425,14 +421,13 @@ void ShopCardOffer_Cancel(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern s32 Shop_GetText(s32);
-extern void TextWindow_SetText(s32, s32, s32, s32, s32);
+extern void TextWindow_SetText(void *, u16 *, s32, s32, s32);
 #pragma cplusplus on
 /* Writes "Welcome!" in the window of the shop. */
 extern "C" void ShopCardOffer_SayWelcome(void *arg0) {
-    s32 v = Shop_GetText(0);
+    s32 v = (s32)Shop_GetText(0);
     ((VObj_6D5BE0 *)ShopTalk_GetWindow(arg0))->vf1C();
-    TextWindow_SetText(ShopTalk_GetWindow(arg0), v, 0x1F, 0, 0);
+    TextWindow_SetText((void *)ShopTalk_GetWindow(arg0), (u16 *)v, 0x1F, 0, 0);
 }
 #pragma cplusplus reset
 
@@ -444,9 +439,9 @@ s32 ShopTalk_GetWindow(void *arg0) {
 #pragma cplusplus on
 /* Writes the offer of a pack of baseball cards in the window of the shop. */
 extern "C" void ShopCardOffer_SayOffer(void *arg0) {
-    s32 v = Shop_GetText(0x13);
+    s32 v = (s32)Shop_GetText(0x13);
     ((VObj_6D5BE0 *)ShopTalk_GetWindow(arg0))->vf1C();
-    TextWindow_SetText(ShopTalk_GetWindow(arg0), v, 0x1F, 0, 0);
+    TextWindow_SetText((void *)ShopTalk_GetWindow(arg0), (u16 *)v, 0x1F, 0, 0);
 }
 
 #pragma cplusplus reset
@@ -599,7 +594,7 @@ extern "C" void ShopNewCards_Start(void *arg0, VObj_6D6414 *arg1) {
         ShopCardList_AddCard(*(s32 *)((u8 *)arg0 + 0x104), e[0], e[1]);
         CardList_GoNext(it);
     }
-    ShopCardList_ShowTeam(*(s32 *)((u8 *)arg0 + 0x104));
+    ShopCardList_ShowTeam((void *)(*(s32 *)((u8 *)arg0 + 0x104)));
     ShopNewCards_SayTotals(arg0);
 }
 #pragma cplusplus reset
@@ -762,10 +757,7 @@ void ShopNewCards_UpdateInput(void *arg0) {
 extern s32 ShopTalk_GetWindow(void *);
 extern void ShopNewCards_SetStep(void *, s32);
 extern int ShopNewCards_HasEnoughDoubles(void *);
-extern void GlyphText_AddString(void *, void *);
 extern s32 Text_FormatNumber(s32);
-extern void Text_Copy(void *, s32);
-extern void Text_SetColor(void *, s32);
 typedef struct { u16 a; u16 b; } Str6D684C;
 __declspec(section ".rodata") static Str6D684C lbl_1_rodata_44CB8 = { 0xD001, 0xFFFF };
 #pragma legacy_struct_alignment on
@@ -777,37 +769,37 @@ extern "C" void ShopNewCards_SayTotals(void *self) {
     s32 e;
     s32 g;
     u8 *s = (u8 *)self;
-    s32 a = Shop_GetText(0x15);
-    s32 b = Shop_GetText(0x16);
-    s32 c = Shop_GetText(0x17);
-    s32 d = Shop_GetText(0x18);
+    s32 a = (s32)Shop_GetText(0x15);
+    s32 b = (s32)Shop_GetText(0x16);
+    s32 c = (s32)Shop_GetText(0x17);
+    s32 d = (s32)Shop_GetText(0x18);
     union { Str6D684C s; u16 text[4]; } str;
     u8 buf[0x1C0];
     u8 num[0x20];
     u8 *p;
-    e = Shop_GetText(0x19);
-    g = Shop_GetText(0x1A);
+    e = (s32)Shop_GetText(0x19);
+    g = (s32)Shop_GetText(0x1A);
     str.s = lbl_1_rodata_44CB8;
     GlyphText_Create(buf);
-    GlyphText_AddString(buf, (void *)a);
+    GlyphText_AddString(buf, (u16 *)((void *)a));
     p = *(u8 **)(s + 0xE4);
-    Text_Copy(num, Text_FormatNumber(*(s32 *)(p + 0x224) + *(s32 *)(p + 0x228)));
+    Text_Copy(num, (void *)(Text_FormatNumber(*(s32 *)(p + 0x224) + *(s32 *)(p + 0x228))));
     Text_SetColor(num, 0x6000);
-    GlyphText_AddString(buf, num);
+    GlyphText_AddString(buf, (u16 *)num);
     p = *(u8 **)(s + 0xE4);
-    if (*(s32 *)(p + 0x224) + *(s32 *)(p + 0x228) > 1) GlyphText_AddString(buf, (void *)c);
-    else GlyphText_AddString(buf, (void *)b);
-    GlyphText_AddString(buf, (void *)d);
-    Text_Copy(num, Text_FormatNumber(*(s32 *)(*(u8 **)(s + 0xE4) + 0x220)));
+    if (*(s32 *)(p + 0x224) + *(s32 *)(p + 0x228) > 1) GlyphText_AddString(buf, (u16 *)((void *)c));
+    else GlyphText_AddString(buf, (u16 *)((void *)b));
+    GlyphText_AddString(buf, (u16 *)((void *)d));
+    Text_Copy(num, (void *)(Text_FormatNumber(*(s32 *)(*(u8 **)(s + 0xE4) + 0x220))));
     Text_SetColor(num, 0x2000);
-    GlyphText_AddString(buf, num);
-    GlyphText_AddString(buf, (void *)e);
-    GlyphText_AddString(buf, (void *)g);
-    if (ShopNewCards_HasEnoughDoubles(s)) GlyphText_AddString(buf, &str);
+    GlyphText_AddString(buf, (u16 *)num);
+    GlyphText_AddString(buf, (u16 *)((void *)e));
+    GlyphText_AddString(buf, (u16 *)((void *)g));
+    if (ShopNewCards_HasEnoughDoubles(s)) GlyphText_AddString(buf, (u16 *)&str);
     ShopWallet_AddDoubles(((void *(*)(void))ShopWallet_Get)(), *(s32 *)(*(u8 **)(s + 0xE4) + 0x220));
     ((O6D684C *)ShopTalk_GetWindow(s))->f();
     g = (s32)GlyphText_GetString(buf);
-    TextWindow_SetText(ShopTalk_GetWindow(s), g, 0x1F, 0, 0);
+    TextWindow_SetText((void *)ShopTalk_GetWindow(s), (u16 *)g, 0x1F, 0, 0);
     ShopNewCards_SetStep(s, 1);
     GlyphText_Destroy(buf, -1);
 }
@@ -827,10 +819,10 @@ class O6D6A28 { public: virtual void v0(); virtual void v1(); virtual void v2();
 #pragma cplusplus on
 /* Writes how many new cards were given in exchange for the doubles. */
 extern "C" void ShopNewCards_SayFromDoubles(void *self) {
-    s32 a = Shop_GetText(0x1B);
-    s32 b = Shop_GetText(0x1C);
-    s32 c = Shop_GetText(0x1D);
-    s32 d = Shop_GetText(0x1E);
+    s32 a = (s32)Shop_GetText(0x1B);
+    s32 b = (s32)Shop_GetText(0x1C);
+    s32 c = (s32)Shop_GetText(0x1D);
+    s32 d = (s32)Shop_GetText(0x1E);
     u8 buf[0x1C0];
     u8 num[0x20];
     s32 n;
@@ -842,19 +834,19 @@ extern "C" void ShopNewCards_SayFromDoubles(void *self) {
         s32 max = *(s32 *)(p + 0x224) + *(s32 *)(p + 0x228);
         if (n > max) n = max;
     }
-    if (n > 1) GlyphText_AddString(buf, (void *)b);
-    else GlyphText_AddString(buf, (void *)a);
-    Text_Copy(num, Text_FormatNumber(n));
+    if (n > 1) GlyphText_AddString(buf, (u16 *)((void *)b));
+    else GlyphText_AddString(buf, (u16 *)((void *)a));
+    Text_Copy(num, (void *)Text_FormatNumber(n));
     Text_SetColor(num, 0x2000);
-    GlyphText_AddString(buf, num);
-    if (n > 1) GlyphText_AddString(buf, (void *)d);
-    else GlyphText_AddString(buf, (void *)c);
+    GlyphText_AddString(buf, (u16 *)num);
+    if (n > 1) GlyphText_AddString(buf, (u16 *)((void *)d));
+    else GlyphText_AddString(buf, (u16 *)((void *)c));
     n = Shop_GetDoubles(((void *(*)(void))ShopWallet_Get)()) % 100;
     ShopWallet_SetDoubles(((void *(*)(void))ShopWallet_Get)(), n);
     o = (void *)ShopTalk_GetWindow(self);
     ((O6D6A28 *)o)->f();
     a = (s32)GlyphText_GetString(buf);
-    TextWindow_SetText(ShopTalk_GetWindow(self), a, 0x1F, 0, 0);
+    TextWindow_SetText((void *)ShopTalk_GetWindow(self), (u16 *)a, 0x1F, 0, 0);
     ShopNewCards_SetStep(self, 2);
     GlyphText_Destroy(buf, -1);
 }

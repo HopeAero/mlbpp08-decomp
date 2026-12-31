@@ -46,6 +46,11 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/glyph_text.h"
 #include "game/ui/rotation_badge.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/team_setup_scene.h"
+#include "game/roster/player_pack.h"
+#include "game/save/password.h"
+#include "game/season/menu/season_team_picker.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -141,11 +146,10 @@ extern s32 SeasonOptions_GetCpuPitchMark(void);
 extern s32 SeasonOptions_GetCpuPitchDisplay(void);
 extern s32 SeasonOptions_IsCpuStrikeZoneHidden(void);
 extern s32 SeasonOptions_IsCpuCatchMarkHidden(void);
-extern void Screen_SetState(void *, int);
 extern void SeasonOriginalTeamMenu_PrepareExpansionTeam();
 extern void OriginalTeamMenu_Init(void);
 extern void *OriginalTeamMenu_GetModeData(void *);
-extern void OriginalTeamMenu_SetMode(void *, int);
+extern void OriginalTeamMenu_SetMode(s32 *, s32);
 extern int PlaceRecord_GetCampSite(void);
 extern void fn_1_674F80(void *, s32);
 extern void *PitcherRoleMap_Destroy(void *, int);
@@ -176,8 +180,8 @@ extern void Match_SetStadium(s32);
 extern s32 SeasonOptions_IsConditionHidden(void);
 extern void fn_1_7B450(s32);
 extern void Match_SetOptionPreset(s32, s32);
-extern s32 PreMatchMenu_GetFlags(void *);
-extern void PreMatchMenu_SetPresetIconVisible(s32, s32);
+extern void *PreMatchMenu_GetFlags(void *);
+extern void PreMatchMenu_SetPresetIconVisible(void *, s32);
 extern void PreMatchMenu_BuildHelp(void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
 #pragma cplusplus on
@@ -213,7 +217,6 @@ extern void *Text_GetSeasonText(s32, s32);
 s32 PageArrows_GetPreviousIndex(s32);
 extern void* lbl_1_bss_22930[];
 s32 Season_GetYearIndex(void);
-void YearTitle_Show(s32, s32);
 #pragma cplusplus on
 struct VObj6778EC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -298,9 +301,8 @@ extern void LineupSnapshotMap_MarkNewTreeEntry(T673 *, N673 *);
 void *LineupSnapshotMap_InitTreeEntry(void *, void *, void *, s32, s32, s32, s32);
 void *Season_GetUserTeam(void);
 extern void *SeasonBattingOrderMenu_Create(void *);
-s32 PageArrows_GetIndex(s32);
+s32 PageArrows_GetIndex(void *);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 extern void *PlayerTable_GetById(u32);
 extern u8 PackedPlayer_GetMainPosition(void *);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
@@ -318,12 +320,9 @@ extern void OfficeMenu_ChangePanel(void *);
 extern void OfficeMenu_SetStep(void *, s32);
 typedef struct { u16 a; u8 b; u8 c; } S4;
 
-extern void RosterList_GetPlayers(void *);
 void* SeasonMessage_GetQueue(void);
 void SeasonScreen_Refresh(void *);
-void fn_1_14348(void);
 extern void *memset(void *, int, unsigned long);
-void fn_1_17308(void *);
 
 typedef struct D8008_Node {
     u8 pad0[0x8];
@@ -371,7 +370,6 @@ typedef struct Unk8003E330 {
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
 void LineupSnapshotMap_CopyKeyedValue(void *, void *, void *);
 void *SeasonPitcherRoleMenu_Create(void *);
 extern Unk8003E330 *SeasonFormationMenu_Create(Unk8003E330 *, s32);
@@ -449,7 +447,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -522,15 +519,12 @@ extern void BackupMatchRoster_Destroy(void *, int);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 void SeasonScreen_Refresh(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *Season_GetUserTeam(void);
 
 #pragma cplusplus reset
@@ -592,12 +586,9 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
@@ -628,7 +619,6 @@ struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 
 void Screen_GoToNextScene(void *);
 
-
 #pragma dont_inline on
 
 extern s32 Input_IsRightPressed(s32);
@@ -639,7 +629,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -709,12 +698,9 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern s32 Roster_CountPlayers(void *);
 extern s32 Season_GetToday(void);
 
-extern void *Screen_GetLayer(void *, int);
-
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *Season_GetCalendar(void);
 
 #pragma cplusplus reset
@@ -731,7 +717,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 
 #pragma cplusplus reset
 
-
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -743,7 +728,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -760,7 +744,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -782,16 +765,10 @@ static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
 
 #pragma dont_inline reset
 
-extern void *TeamWordmark_GetSeasonFile(void *, int);
-
 #pragma cplusplus on
 struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
-
-extern void fn_1_14340(void);
-
-extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -861,7 +838,6 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -886,7 +862,7 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Contract_GetYearsWithTeam(u32);
+extern "C" s32 Contract_GetYearsWithTeam(void *);
 extern "C" u8 Roster_GetSlotLevel(void *);
 #pragma push
 #pragma ppc_iro_level 1
@@ -986,9 +962,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
@@ -1146,7 +1119,6 @@ extern void MatchOptionsMenu_UpdateInput(void *);
 extern void MatchOptionsMenu_UpdateRowLocks(void *, s32);
 extern void MatchResult_Build(void *);
 extern void MatchResult_Refresh(void *);
-extern void MenuScreen_Refresh(void *);
 extern void OrderMenu_Build(void *);
 extern void OrderMenu_BuildHelp(void *);
 extern void OrderMenu_BuildParts(void *);
@@ -1323,14 +1295,6 @@ extern void StrategyMenu_Build(void *);
 extern void StrategyMenu_LoadFiles(void *);
 extern void StrategyMenu_Refresh(void *);
 extern void StrategyMenu_Update(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14344(void);
 extern void GameSummary_Build(void *);
 extern void GameSummary_Accept(void *);
 extern void GameSummary_Cancel(void *);
@@ -1408,7 +1372,7 @@ typedef struct RosterItem664 {
     u8 mode;      /* +0xA */
 } RosterItem664;
 extern "C" L672E_Dst *Lineup_GetSavedWithoutDh(void *);
-extern "C" L672E_Dst *Lineup_GetSavedWithDh(void *);
+extern "C" u16 *Lineup_GetSavedWithDh(void *);
 
 #pragma cplusplus reset
 
@@ -1417,10 +1381,7 @@ extern "C" L672E_Dst *Lineup_GetSavedWithDh(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, int);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 void SeasonScreen_OpenHelpOverlay(void *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
@@ -1589,7 +1550,6 @@ void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
@@ -1875,7 +1835,6 @@ void SeasonFielderRoleMenu_GetRosterCount(u8 *arg0) {
 
 extern void FielderRoleMenu_KeepRoles(void *);
 extern void *Roster_GetSlot(void *, s32);
-extern void Player_GetRoleSettings(void *, s32);
 #pragma cplusplus on
 struct VObj67233C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -1907,7 +1866,7 @@ extern "C" void SeasonFielderRoleMenu_SaveFielderRoles(VObj67233C *arg0) {
     n = arg0->vfF0();
     for (i = 0; i < n; i++) {
         if (arg0->vfF4(p)) {
-            Player_GetRoleSettings(Roster_GetSlot(*(void **)((u8 *)arg0 + 0x126F4), i), p);
+            Player_GetRoleSettings(Roster_GetSlot(*(void **)((u8 *)arg0 + 0x126F4), i), (void *)p);
         }
         p += 0xE4;
     }
@@ -2045,7 +2004,7 @@ extern void *SeasonBattingOrderMenu_Create(void *);
 void SeasonBattingOrderMenu_RequestFiles(void *arg0) {
     void *p;
     BattingOrderMenu_LoadFiles();
-    p = TeamWordmark_GetSeasonFile(Season_GetUserTeam(), 0);
+    p = (void *)TeamWordmark_GetSeasonFile(Season_GetUserTeam(), 0);
     Scene_AddFile(Scene_GetManager(), (s32)p);
     Screen_SetState(arg0, 2);
 }
@@ -2126,7 +2085,7 @@ extern "C" u32 SeasonBattingOrderMenu_GetHighlightedInjury(VObj672 *arg0) {
 #pragma cplusplus reset
 
 void *PlayerTable_GetById(u32);
-s32 Contract_GetYearsWithTeam(u32);
+s32 Contract_GetYearsWithTeam(void *);
 void PlayerSheet_SetInjury(void *, u8);
 #pragma cplusplus on
 struct VObj672A20 {
@@ -2153,7 +2112,7 @@ extern "C" void SeasonBattingOrderMenu_ShowRowPlayerCard(u8 *arg0, s32 arg1, u8 
     void *b = Roster_GetSlot(obj, Roster_FindPlayer(obj, id));
     u32 *p = (u32 *)Player_GetConditionData(id);
     void *d = ((VObj672A20 *)Season_GetMode())->vf10(a);
-    u8 c = Contract_GetYearsWithTeam(id);
+    u8 c = Contract_GetYearsWithTeam((void *)id);
     PlayerCard_SetPackedPlayerWithContract(h, a, b, d, c, Contract_GetSalary(id));
     if (Condition_GetInjuryType(p)) {
         u32 v = Condition_GetInjury(p);
@@ -2169,7 +2128,7 @@ extern "C" void SeasonBattingOrderMenu_ShowSheetPlayer(u8 *arg0, u8 arg1) {
     void *a = PlayerTable_GetById(id);
     void *b = Roster_GetSlot(obj, Roster_FindPlayer(obj, id));
     u32 *p = (u32 *)Player_GetConditionData(id);
-    u8 c = Contract_GetYearsWithTeam(id);
+    u8 c = Contract_GetYearsWithTeam((void *)id);
     PlayerSheet_SetPlayer(fn_1_E4E08(arg0), a, b, c);
     if (p != 0 && Condition_GetInjuryType(p)) {
         u32 v = Condition_GetInjury(p);
@@ -2205,8 +2164,7 @@ typedef struct LineupPair672 {
     LineupPlayer672 value;
 } LineupPair672;
 u32 Roster_GetSlotPlayerId(void *);
-void Player_UnpackWithRosterEntry(void *, void *, void *);
-void OrderEntry_Copy(void *, LineupRow672 *);
+void OrderEntry_Copy(void *, u8 *);
 void *LineupSnapshotMap_Create(void *);
 void *LineupSnapshotMap_Destroy(void *, int);
 void LineupSnapshotMap_InsertRecord(void *, void *, void *, void *);
@@ -2250,7 +2208,7 @@ void LineupMenu_LoadSeasonTeam(u32 *ids) {
     edit = Arrange_GetEditedSlot();
     memset(edit, 0, 0x2448);
     lineupA = Lineup_GetSavedWithoutDh(team);
-    lineupB = Lineup_GetSavedWithDh(team);
+    lineupB = (L672E_Dst *)Lineup_GetSavedWithDh(team);
     n = Roster_CountPlayers(team);
     LineupSnapshotMap_Create(&map);
     card = edit + 0x7C;
@@ -2290,7 +2248,7 @@ void LineupMenu_LoadSeasonTeam(u32 *ids) {
             eA.pos = lineupA->a;
             eA.flag = lineupA->b;
         }
-        OrderEntry_Copy(row, &eA);
+        OrderEntry_Copy(row, (u8 *)&eA);
         lineupA++;
         row += 3;
     }
@@ -2307,7 +2265,7 @@ void LineupMenu_LoadSeasonTeam(u32 *ids) {
             eB.pos = lineupB->a;
             eB.flag = lineupB->b;
         }
-        OrderEntry_Copy(row, &eB);
+        OrderEntry_Copy(row, (u8 *)&eB);
         lineupB++;
         row += 3;
     }
@@ -2753,7 +2711,7 @@ void* SeasonSecondOrderMenu_Destroy(void* arg0, int arg1) {
 void SeasonSecondOrderMenu_RequestFiles(void *arg0) {
     void *p;
     BattingOrderMenu_LoadFiles();
-    p = TeamWordmark_GetSeasonFile(Season_GetUserTeam(), 0);
+    p = (void *)TeamWordmark_GetSeasonFile(Season_GetUserTeam(), 0);
     Scene_AddFile(Scene_GetManager(), (s32)p);
     Screen_SetState(arg0, 2);
 }
@@ -2826,7 +2784,7 @@ extern "C" void SeasonSecondOrderMenu_ShowRowPlayerCard(u8 *arg0, s32 arg1, u8 a
     void *b = Roster_GetSlot(obj, Roster_FindPlayer(obj, id));
     u32 *p = (u32 *)Player_GetConditionData(id);
     void *d = ((VObj672A20 *)Season_GetMode())->vf10(a);
-    u8 c = Contract_GetYearsWithTeam(id);
+    u8 c = Contract_GetYearsWithTeam((void *)id);
     PlayerCard_SetPackedPlayerWithContract(h, a, b, d, c, Contract_GetSalary(id));
     if (Condition_GetInjuryType(p)) {
         u32 v = Condition_GetInjury(p);
@@ -2842,7 +2800,7 @@ extern "C" void SeasonSecondOrderMenu_ShowSheetPlayer(u8 *arg0, u8 arg1) {
     void *a = PlayerTable_GetById(id);
     void *b = Roster_GetSlot(obj, Roster_FindPlayer(obj, id));
     u32 *p = (u32 *)Player_GetConditionData(id);
-    u8 c = Contract_GetYearsWithTeam(id);
+    u8 c = Contract_GetYearsWithTeam((void *)id);
     PlayerSheet_SetPlayer(fn_1_E4E08(arg0), a, b, c);
     if (p != 0 && Condition_GetInjuryType(p)) {
         u32 v = Condition_GetInjury(p);
@@ -2990,7 +2948,7 @@ void SeasonPitcherRoleMenu_SavePitcherRoles(u8 *arg0) {
     for (PitcherRoleMap_GetFirstPosition(&it, arg0 + 0x6994); PitcherRoleMap_GetEndPosition(&end, arg0 + 0x6994), PitcherRoleMap_ArePositionsDifferent(&it, &end); PitcherRoleMap_AdvancePosition(&it)) {
         PitcherRoleMap_GetRecordAtPosition(&it);
         a = PitcherRoleMap_GetRecordAtPosition(&it);
-        Player_GetRoleSettings(*(void **)(PitcherRoleMap_GetRecordAtPosition(&it) + 0xc), *(s32 *)(a + 8));
+        Player_GetRoleSettings(*(void **)(PitcherRoleMap_GetRecordAtPosition(&it) + 0xc), (void *)(*(s32 *)(a + 8)));
     }
     n = 0;
     for (i = 0; i < 0x2c; i++) {
@@ -3425,8 +3383,8 @@ typedef struct { u8 pad[0xC0]; void (*f)(void *, int, int); } Vt675904;
 typedef struct Obj675904 { Vt675904 *vt; } Obj675904;
 
 void* Season_GetUserTeam(void);
-extern void* Team_GetTactics(void*);
-void SeasonStrategyMenu_GetSettings(void) { Team_GetTactics(Season_GetUserTeam()); }
+extern void *Team_GetTactics(s32);
+void SeasonStrategyMenu_GetSettings(void) { Team_GetTactics((s32)Season_GetUserTeam()); }
 
 /* Opens the original team setup screen. */
 void *SeasonOriginalTeamMenu_New(void *arg0) {
@@ -3473,7 +3431,7 @@ extern "C" void SeasonOriginalTeamMenu_Init(void *arg0) {
     if (Scene_GetPrevious() == 0xC1) {
         SeasonOriginalTeamMenu_PrepareExpansionTeam(arg0);
     }
-    OriginalTeamMenu_SetMode(OriginalTeamMenu_GetModeData(arg0), 1);
+    OriginalTeamMenu_SetMode((s32 *)OriginalTeamMenu_GetModeData(arg0), 1);
     Season_GetPlaceRecord((s32)SeasonSetup_GetExpansionChoice(SeasonSetup_Get()) + 0x1E);
     if (PlaceRecord_GetCampSite() == 2) {
         fn_1_674F80(OriginalTeamMenu_GetModeData(arg0), 0);
@@ -3484,7 +3442,6 @@ extern "C" void SeasonOriginalTeamMenu_Init(void *arg0) {
 
 #pragma cplusplus reset
 
-extern u8 *ExpansionTeams_GetTeam(void *, u8 *);
 extern void Arrange_SetEditedSlot(void);
 extern u8 *Arrange_GetBackupTeam(void);
 extern void PlaceRecord_CopyArrange(s32, u8 *);
@@ -3594,7 +3551,7 @@ void SeasonMatchOptionsMenu_RequestFiles(void *arg0) {
 #pragma legacy_struct_alignment on
 typedef struct { u8 b[0x19]; } C675320;
 void *memset(void *, int, u32);
-C675320 *SeasonOptions_GetControls(void);
+u8 *SeasonOptions_GetControls(void);
 void MatchOptionsMenu_Init(void);
 void Match_SetOptions(s32, void *);
 /* Initializes the Season match options. */
@@ -3630,7 +3587,7 @@ void SeasonMatchOptionsMenu_Init(void) {
     buf[16] = SeasonOptions_IsCpuStrikeZoneHidden();
     buf[18] = 1;
     buf[19] = 0;
-    cfg = *SeasonOptions_GetControls();
+    cfg = *(C675320 *)SeasonOptions_GetControls();
     Match_SetOptions(0, &cfg);
     Match_SetOptions(1, buf);
 }
@@ -3682,7 +3639,7 @@ void SeasonMatchOptionsMenu_ApplyMatchControls(void *arg0) {
     buf[16] = SeasonOptions_IsCpuStrikeZoneHidden();
     buf[18] = 1;
     buf[19] = 0;
-    cfg = *SeasonOptions_GetControls();
+    cfg = *(C675320 *)SeasonOptions_GetControls();
     MatchOptionsMenu_ReadLockedOptions(arg0, 0, &cfg);
     MatchOptionsMenu_ReadLockedOptions(arg0, 1, buf);
     Match_SetOptionsAtStart(0, &cfg);
@@ -3730,7 +3687,7 @@ extern void Team_SetTactics(void *, void *);
 /* Initializes the pre-game batting order. */
 void SeasonPreMatchOrderMenu_Init(void *arg0) {
     u8 *p = Arrange_GetBackupTeam();
-    memcpy(p + 0x39, Team_GetTactics(Season_GetUserTeam()), 8);
+    memcpy(p + 0x39, Team_GetTactics((s32)Season_GetUserTeam()), 8);
     OrderMenu_Init(arg0);
     OrderMenu_SetMinorsTabVisible(OrderMenu_GetFlags(arg0), 0);
 }
@@ -3854,7 +3811,7 @@ void SeasonPreMatchMenu_Init(void *arg0) {
     Match_SetStadium(((s8 *)gGameState)[0x1F]);
     fn_1_7B450(SeasonOptions_IsConditionHidden() != 0);
     Match_SetOptionPreset(0, SeasonOptions_GetControlPreset());
-    PreMatchMenu_SetPresetIconVisible(PreMatchMenu_GetFlags(arg0), 1);
+    PreMatchMenu_SetPresetIconVisible((void *)PreMatchMenu_GetFlags(arg0), 1);
 }
 
 /* Clears the controls from the Season pre-game screen. */
@@ -3862,16 +3819,16 @@ void SeasonPreMatchMenu_Release(void) {
     PreMatchMenu_Release();
 }
 
-extern s32 LineupBackup_Get(void);
-extern void Match_BackupLineups(s32);
+extern void *LineupBackup_Get(void);
+extern void Match_BackupLineups(void *);
 extern s32 Season_IsInPeriod(void *, s32, s32);
 /* Starts the game or opens the lineup or match options. */
 int SeasonPreMatchMenu_SelectOption(void *arg0, int arg1) {
     int ret = 0;
     switch (arg1) {
     case 0:
-        if (LineupBackup_Get() != 0) {
-            Match_BackupLineups(LineupBackup_Get());
+        if ((s32)LineupBackup_Get() != 0) {
+            Match_BackupLineups((void *)LineupBackup_Get());
         }
         if (ModeMatch_HasWinner(ModeMatch_Get()) == 0) {
             ((struct VObjC0 *)arg0)->vfC0((void *)0x19B, 0);
@@ -4106,16 +4063,14 @@ int SeasonPitcherMenu_GoBack(void *arg0) {
 #pragma cplusplus on
 /* Creates the pitcher rotation and bullpen name rows. */
 extern "C" void SeasonPitcherMenu_BuildRotationRows(void *arg0) {
-    extern void *Screen_GetLayer(void *, int);
     extern void *PlayerRow_New(void *, void *, s32, s32);
-    extern void PlayerRow_SetRolePictureFromFile(void *, s32, s32);
     extern s16 PlayerPlate_GetHeight(void);
     struct List {
         virtual void vf08() = 0; virtual void vf0C() = 0; virtual void vf10(void *) = 0;
     };
     f32 title[4] __attribute__((aligned(16)));
     f32 row[4] __attribute__((aligned(16)));
-    void *h = Screen_GetLayer(arg0, 0xA);
+    void *h = (void *)Screen_GetLayer(arg0, 0xA);
     s32 i;
 
     Math_ClearVec4(title);
@@ -4146,7 +4101,7 @@ void SeasonPitcherMenu_FillPitcherRoster(void *arg0) {
     extern void *Roster_GetSlot(void *, s32);
     extern u8 Roster_GetSlotLevel(void *);
     extern u16 Roster_GetPlayerIdAt(void *, s32, s32);
-    extern void *Player_FindConditionEntry(u16);
+    extern u8 *Player_FindConditionEntry(void *);
     extern u8 Roster_GetSlotPitcherRole(void *);
     extern u8 Rotation_FindPitcher(void *, u16);
     extern void SeasonPitcherMenu_AppendConditionEntry(void *, u16, u8, u8);
@@ -4159,7 +4114,7 @@ void SeasonPitcherMenu_FillPitcherRoster(void *arg0) {
         void *b = Roster_GetSlot(a, i);
         if (Roster_GetSlotLevel(b) == 1) {
             u16 id = Roster_GetPlayerIdAt(a, i, 1);
-            void *c = Player_FindConditionEntry(id);
+            void *c = (void *)Player_FindConditionEntry((void *)id);
             if (Roster_GetSlotPitcherRole(b) == 0) {
                 u8 d = Rotation_FindPitcher(a, id);
                 SeasonPitcherMenu_AppendConditionEntry(arg0, id, Condition_GetFatigue((u8 *)c + 4), d);
@@ -4172,7 +4127,7 @@ void SeasonPitcherMenu_FillPitcherRoster(void *arg0) {
 
 u8 AllStar_CountLeaguePlayers(s32);
 u16 AllStar_GetPlayerId(s32, s32);
-void *Player_FindConditionEntry(u16);
+u8 *Player_FindConditionEntry(void *);
 void SeasonPitcherMenu_AppendConditionEntry(void *, u16, u8, u8);
 int SeasonPitcherConditionList_GetStorageCount(void *);
 s32 *SeasonPitcherConditionList_GetStorageEntry(void *, s32);
@@ -4186,7 +4141,7 @@ void SeasonPitcherMenu_BuildConditionList(void *arg0) {
     s32 i;
     for (i = 0; i < n; i++) {
         u16 id = AllStar_GetPlayerId(p, i);
-        Player_FindConditionEntry(id);
+        Player_FindConditionEntry((void *)id);
         SeasonPitcherMenu_AppendConditionEntry(arg0, id, 0, 0);
     }
 }
@@ -4217,9 +4172,6 @@ extern void PitcherMenu_FillRow(void *, void *, void *);
 extern u8 *Match_GetSide(s32);
 extern u16 Match_GetRowPlayerId(void *, s32);
 extern int Rotation_GetTurn(void *);
-extern void *PlayerRow_GetStaminaBar(void *);
-extern void *PlayerRow_GetRotationBadge(void *);
-extern void StaminaBar_SetFatigue(void *, s32);
 extern void RotationBadge_SetNumber(void *, u32);
 #define FN676860_ARG2 s32
 #pragma cplusplus on
@@ -4256,15 +4208,15 @@ extern "C" void SeasonPitcherMenu_RefreshPitcherRow(void *arg0, void *arg1, u16 
     n = Rotation_GetTurn(Season_GetUserTeam());
     e = (u8 *)SeasonPitcherMenu_FindConditionEntry((u8 *)arg0, id);
     if (e != 0) {
-        StaminaBar_SetFatigue(PlayerRow_GetStaminaBar(arg1), e[2]);
+        StaminaBar_SetFatigue((u8 *)((void *)PlayerRow_GetStaminaBar(arg1)), e[2]);
         ((VB *)PlayerRow_GetStaminaBar(arg1))->v10(1);
         s = e[3];
         if (s != 0) {
-            RotationBadge_SetNumber(PlayerRow_GetRotationBadge(arg1), s);
+            RotationBadge_SetNumber((void *)PlayerRow_GetRotationBadge(arg1), s);
             if (e[3] == n + 1) {
-                RotationBadge_SetHighlighted(PlayerRow_GetRotationBadge(arg1), 1);
+                RotationBadge_SetHighlighted((void *)PlayerRow_GetRotationBadge(arg1), 1);
             } else {
-                RotationBadge_SetHighlighted(PlayerRow_GetRotationBadge(arg1), 0);
+                RotationBadge_SetHighlighted((void *)PlayerRow_GetRotationBadge(arg1), 0);
             }
             ((VB *)PlayerRow_GetRotationBadge(arg1))->v10(1);
         } else {
@@ -4759,14 +4711,13 @@ extern "C" void AnnualResultsMenu_Fill(Obj6778EC *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void YearTitle_Show(s32, s32);
 /* Shows the results of the year under the cursor. */
 extern "C" void AnnualResultsMenu_ChangePage(Obj659BE4 *self) {
-    s32 a = PageArrows_GetIndex((s32)self->a2BA8[self->i2BE4]);
+    s32 a = PageArrows_GetIndex((void *)self->a2BA8[self->i2BE4]);
     s32 b = PageArrows_GetPreviousIndex((s32)self->a2BA8[self->i2BE4]);
     self->a2BB0[b]->vf10(0);
     self->a2BB0[a]->vf10(1);
-    YearTitle_Show((s32)self->a2BA8[self->i2BE4], a);
+    YearTitle_Show((void *)self->a2BA8[self->i2BE4], a);
 }
 #pragma cplusplus reset
 

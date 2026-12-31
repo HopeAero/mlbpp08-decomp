@@ -231,7 +231,6 @@ class Cls5E4CC0 { public:
     virtual s32 vf170(s32);
 };
 extern "C" s32 SpeechFiles_AreLoaded(void *);
-extern "C" void SpeechFiles_Request(void *, s32);
 extern "C" void Script_Destroy(void *, s32);
 extern "C" void *CardEntryList_Destroy(void *, s32);
 class Cls5E4A04 { public:
@@ -1366,7 +1365,7 @@ void ScriptCmd_ShowLine(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void TextWindow_SetText(void *, s32, s32, s32, s32);
+extern "C" void TextWindow_SetText(void *, u16 *, s32, s32, s32);
 extern "C" void Script_ShowLine(void *arg0, int arg1) {
     if (arg1 != 0) {
         ((Cls5E4A04 *)Script_GetWindow(arg0))->vf1C();
@@ -1376,7 +1375,7 @@ extern "C" void Script_ShowLine(void *arg0, int arg1) {
     (*(Cls5E4CC0 **)((u8 *)arg0 + 0x64))->vfFC(a);
     (*(Cls5E4CC0 **)((u8 *)arg0 + 0x64))->vf104(a);
     b = Script_GetText((Obj5D644C *)arg0, b);
-    TextWindow_SetText(Script_GetWindow(arg0), b, a, 1, 0);
+    TextWindow_SetText(Script_GetWindow(arg0), (u16 *)b, a, 1, 0);
     Script_SetWaiting(arg0, 1);
 }
 #pragma cplusplus reset
@@ -1703,7 +1702,7 @@ extern "C" void fn_1_5E4C78(u8 *arg0) {
 
 extern "C" void ScriptCmd_LoadPlace(u8 *arg0) {
     s32 r = (*(Cls5E4CC0 **)(arg0 + 0x64))->vf170(Script_GetArg(arg0, 1));
-    SpeechFiles_Request(*(void **)(arg0 + 0x68), r);
+    SpeechFiles_Request(*(void **)(arg0 + 0x68), (u32 *)r);
     Script_SetWaiting(arg0, 1);
 }
 

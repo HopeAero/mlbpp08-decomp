@@ -27,6 +27,10 @@
 #include "game/season/injuries_and_player_worth.h"
 #include "game/season/ui/season_character.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "game/edit/looks_editor.h"
 extern void Traits_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -65,8 +69,6 @@ typedef struct Obj22B1C {
 } Obj22B1C;
 extern s32 lbl_1_data_29E8[];
 extern s32 PlayerNumberList_GetByte(void *arg0, s32 arg1);
-extern void fn_1_16070(void *, s32);
-extern void fn_1_10C98(void *, s32);
 #pragma cplusplus on
 class VObjD0 {
 public:
@@ -104,7 +106,6 @@ public:
 extern void *lbl_1_data_2A0C[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *PlayerNumberList_FindByte(void *, s32);
-extern void Task_Start(s32, s32, s32);
 
 extern void *NumberList_DestroyLink(void*, int);
 #pragma cplusplus on
@@ -145,8 +146,6 @@ public:
     virtual void v130(int);
 };
 #pragma cplusplus reset
-extern void Screen_SetState(void *, s32);
-extern s32 Screen_GetLayer(void *, s32);
 extern void NumberList_FreeLink(void*);
 void NumberList_ClearLinks(void *);
 void NumberList_InitPlace(int *, int);
@@ -181,7 +180,7 @@ void *PitcherRoleMenu_New(void *arg0) {
     if (p != 0) {
         p = PitcherRoleMenu_Create(p);
     }
-    Task_Start((s32)p, (s32)arg0, -1);
+    Task_Start((void *)p, (void *)arg0, -1);
     return p;
 }
 /* pictures and places of the screen */
@@ -432,9 +431,7 @@ void PitcherRoleMenu_LoadFiles(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void *Traits_CopyFromPlayer(void *, void *);
-extern "C" void Traits_Assign(void *, void *);
 extern "C" u32 Traits_GetPitcherRole(void *);
-extern "C" void Traits_SetPitcherRole(s32, void *);
 extern "C" void NumberList_AddLink(void *, void *);
 extern "C" s32 NumberList_GetCount(void *);
 #pragma use_lmw_stmw on
@@ -558,7 +555,7 @@ extern "C" void PitcherRoleMenu_Build(u8 *self) {
             v->idx[n] = i;
             v->vals[n] = val;
             Traits_CopyFromPlayer(&s, v->objs[n]);
-            Traits_Assign(&slots[n], &s);
+            Traits_Assign((s32)&slots[n], &s);
             n++;
             Traits_Destroy(&s, -1);
         }
@@ -577,7 +574,7 @@ extern "C" void PitcherRoleMenu_Build(u8 *self) {
             Traits_CopyFromPlayer(&s, v->m68(id));
             if (Traits_GetPitcherRole(&s) != 0) {
                 ((void (*)(void *, s32))Traits_SetPitcherRole)(&s, 0);
-            Traits_Assign(self + 0x3d88 + v->m67(id) * 0x14, &s);
+            Traits_Assign((s32)(self + 0x3d88 + v->m67(id) * 0x14), &s);
             }
                 s32 k = v->m67(q[j]);
                 NumberList_AddLink(self + 0x40f8, &k);
@@ -645,7 +642,6 @@ s32 NumberList_GetCount(void *arg0) {
 
 /* Draws the pitcher role screen again with its scroll bar. */
 void PitcherRoleMenu_Refresh(void *arg0) {
-    void MenuScreen_Refresh(void *);
     MenuScreen_Refresh(arg0);
     MessageWindow_Open(M2C_FIELD(arg0, void **, 0x2ac0), 1, 1);
 }
@@ -665,15 +661,14 @@ extern "C" void PitcherRoleMenu_DropPitcher(S23420 *);
 extern "C" s32 Window_IsMoving(void *);
 extern "C" s32 NumberList_GetCount(void *);
 extern "C" s32 NumberList_GetAt(void *, u32);
-extern "C" void Screen_SetState(void *, s32);
 extern "C" int Player_IsUsed(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" { s32 ListCursor_DidMove(void *); void Screen_Update(void *); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(void *);  s32 ListCursor_MoveLeft(void *); s32 ListCursor_MoveRight(void *); s32 Engine_GetSound(void); void Sound_PlayEffect(s32, s32);  }
+extern "C" { s32 ListCursor_DidMove(void *); void Screen_Update(void *); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(void *);  s32 ListCursor_MoveLeft(void *); s32 ListCursor_MoveRight(void *);    }
 class V206FC { public: virtual void vf8(); virtual void vfC(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual s32 vfB8(s32); virtual s32 vfBC(); virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4(); virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124(); virtual void vf128(); virtual void vf12C(); virtual void vf130(s32); virtual void vf134(); virtual void vf138(); virtual void vf13C(); };
 class B206FC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); };
 typedef struct { u8 d[0x18]; } R206FC;
-#define SND206FC(id) Sound_PlayEffect(Engine_GetSound(), id)
+#define SND206FC(id) Sound_PlayEffect((void *)Engine_GetSound(), id)
 #define S8240 ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x2944)
 #define V206 ((V206FC *)self)
 #define I(o) (*(s32 *)(self + (o)))
@@ -1354,7 +1349,7 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
     extern void PlayerCard_SetPlayer(void *, void *);
     extern void PlayerCard_SetInjury(void *, u8);
     extern void PlayerCard_SetFilled(void *, s32);
-    extern u32 Contract_GetYearsWithTeam(u16);
+    extern s32 Contract_GetYearsWithTeam(void *);
     extern void PlayerSheet_ShowPlayer(void *, void *);
     extern void PlayerSheet_SetInjury(void *, u8);
     s32 v, k;
@@ -1372,7 +1367,7 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
                 if (Player_GetConditionData(self->id[k])) v = Condition_GetInjury();
             }
             if (Match_IsSeasonMode()) {
-                u32 x = Contract_GetYearsWithTeam(self->id[k]);
+                u32 x = Contract_GetYearsWithTeam((void *)self->id[k]);
                 SeasonPlayerCard_SetPlayer(self->obj, self->a[k]);
                 PlayerCard_SetFilled(self->obj, 1);
                 PlayerCard_SetVisible(self->obj, 1);
@@ -1632,7 +1627,6 @@ extern "C" void NumberList_AddLink(void *, void *);
 extern "C" s32 NumberList_GetCount(void *);
 extern "C" void Traits_Destroy(void *, s32);
 extern "C" u32 Traits_GetPitcherRole(void *);
-extern "C" void Traits_SetPitcherRole(s32, void *);
 /* Reads again the roles and the order of the starters from the team. */
 extern "C" void PitcherRoleMenu_LoadRoles(V22F44 *obj) {
     S22F44 *self = (S22F44 *)obj;
@@ -1656,7 +1650,7 @@ extern "C" void PitcherRoleMenu_LoadRoles(V22F44 *obj) {
             self->idx[n] = i;
             self->id[n] = id;
             Traits_CopyFromPlayer(&s, self->rec[n]);
-            Traits_Assign(&self->names[n], &s);
+            Traits_Assign((s32)&self->names[n], &s);
             n++;
             Traits_Destroy(&s, -1);
         }
@@ -1672,7 +1666,7 @@ extern "C" void PitcherRoleMenu_LoadRoles(V22F44 *obj) {
         Traits_CopyFromPlayer(&t, obj->v118(k));
         if (Traits_GetPitcherRole(&t)) {
             ((void (*)(void *, s32))Traits_SetPitcherRole)(&t, 0);
-            Traits_Assign(&self->names[obj->v114(k)], &t);
+            Traits_Assign((s32)&self->names[obj->v114(k)], &t);
         }
         s32 m = obj->v114(list[i]);
         NumberList_AddLink(&self->l[0], &m);
@@ -1692,9 +1686,6 @@ extern "C" void PitcherRoleMenu_LoadRoles(V22F44 *obj) {
 #pragma pop
 #pragma cplusplus on
 extern "C" void Player_SetTraits(void *, void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" u8 fn_1_16EA4(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void *Traits_Copy(void *, void *);
@@ -1839,11 +1830,10 @@ u8 Player_GetPitcherRole(void *arg0) {
     return Traits_GetPitcherRole((char *)arg0 + 0x7C);
 }
 
-extern void Traits_SetPitcherRole(s32, void *);
 void Player_SetPitcherRole(void *arg0, void *arg1);
 /* Sets the usual job of a pitcher: starter, reliever, closer and so on. */
 void Player_SetPitcherRole(void *arg0, void *arg1) {
-    Traits_SetPitcherRole((s32)((char *)arg0 + 0x7C), arg1);
+    Traits_SetPitcherRole((void *)(((char *)arg0 + 0x7C)), arg1);
 }
 #pragma push
 #pragma cplusplus on
@@ -1874,7 +1864,6 @@ extern "C" s32 NumberList_GetCount(void *);
 extern "C" s32 NumberList_GetAt(void *, u32);
 extern "C" void PitcherRoleMenu_RemoveStarter(void *, s32);
 extern "C" u32 Traits_GetPitcherRole(void *);
-extern "C" void Traits_SetPitcherRole(s32, void *);
 /* Puts the picked pitcher in the role and place chosen, and orders the groups again. */
 extern "C" void PitcherRoleMenu_DropPitcher(S23420 *self) {
     s32 cur;
@@ -1972,7 +1961,7 @@ extern "C" void PitcherRoleMenu_ResetRoles(VObj2373C *obj) {
         ids[i] = id;
         record = records + id * 0xE4;
         Traits_CopyFromPlayer(name, record);
-        Traits_SetPitcherRole((s32)name, 0);
+        Traits_SetPitcherRole((void *)name, 0);
         Traits_Copy(copy, name);
         Player_SetTraits(record, copy);
         Traits_Destroy(copy, -1);
@@ -2040,7 +2029,6 @@ s32 PitcherRoleMenu_FindPlayer(void *arg0, s32 arg1) {
 extern void *lbl_1_data_2A00[];
 int Player_IsUsed(void *);
 u8 Player_GetMainPosition(void *);
-u8 fn_1_16EA4(void *);
 void PlayerNumberList_InitBlock(void *);
 
 #pragma optimize_for_size on
@@ -2201,17 +2189,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 void *lbl_1_data_2870[4] = { 0, 0, (void *)PlayerNumberList_Destroy, 0 };
 void *lbl_1_data_2880[80] = {
     0, 0, (void *)PitcherRoleMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

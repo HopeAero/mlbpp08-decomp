@@ -30,6 +30,8 @@
 #include "game/match/at_bat/broken_bat.h"
 #include "game/roster/player_pack.h"
 #include "game/stadium/ballpark.h"
+#include "game/match/announcer.h"
+#include "game/sound/commentary_task.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -752,10 +754,8 @@ static const s32 s_ballCall[3] = { 0x2021, 0x2023, 0x2025 };
 /* Calls a ball and adds it to the count. */
 void AtBat_AddBall(void)
 {
-  extern s32 CommentaryTask_Get();
   extern void CommentaryTask_CallBall(s32);
   unsigned short new_var;
-  extern void Announcer_CallForcedRun(void *);
   gMatch[0x1B]++;
   (*((u16 *) ((*((u8 **) (gMatch + 0x19FAC))) + 6)))++;
   if (SuccessMatch_IsChallenge() == 0)
@@ -792,9 +792,9 @@ void AtBat_AddBall(void)
         }
       }
     }
-    if (CommentaryTask_Get() != 0)
+    if ((s32)CommentaryTask_Get() != 0)
     {
-      CommentaryTask_CallBall(CommentaryTask_Get());
+      CommentaryTask_CallBall((s32)CommentaryTask_Get());
     }
     if (((Announcer_Get() != 0) && (Bases_CountOccupied() == 3)) && (gMatch[0x1B] == 4))
     {
@@ -958,10 +958,7 @@ void AtBat_CallPitch(void) {
 }
 #pragma fp_contract reset
 #pragma fp_contract off
-extern void CommentaryTask_CallHitByPitch(s32);
 extern u8 Bases_HasScoringRunner(void);
-extern s32 CommentaryTask_Get();
-extern void Announcer_CallForcedRun(void *);
 /* whether the pitch hits the batter: feet, body or head */
 s32 AtBat_CheckHitByPitch(void) {
     s32 hit = 0;
@@ -1013,8 +1010,8 @@ s32 AtBat_CheckHitByPitch(void) {
                     }
                 }
                 Sound_PlayEffect(Engine_GetSound(), 0x2029);
-                if (CommentaryTask_Get() != 0) {
-                    CommentaryTask_CallHitByPitch(CommentaryTask_Get());
+                if ((s32)CommentaryTask_Get() != 0) {
+                    CommentaryTask_CallHitByPitch((void *)CommentaryTask_Get());
                 }
                 if (Announcer_Get() != 0 && Bases_CountOccupied() == 3) {
                     Announcer_CallForcedRun(Announcer_Get());
@@ -1034,7 +1031,6 @@ s32 AtBat_CheckHitByPitch(void) {
     return hit;
 }
 #pragma fp_contract reset
-extern s8 Player_GetCatcherTrait(void *);
 static const s8 s_calmBonus[8] = { 3, 1, -1, -2, -3, 0, 0, 0 };
 /* how shaken the pitcher is after what has happened to him: 0 to 3 */
 void Pitcher_CalcPressure(void *arg0) {

@@ -14,6 +14,8 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
+#include "game/success/success_item.h"
+#include "game/success/success_match.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -355,7 +357,6 @@ extern "C" u8 Player_GetMainPosition(void *);
 
 
 extern void* gSuccessMain[];
-extern s32 SuccessStatusPanel_Get();
 M2C_UNK SuccessStatusPanel_Close();
 
 #pragma cplusplus on
@@ -674,7 +675,6 @@ s32 SuccessMain_UpdateExit(void *arg0) {
     return 0;
 }
 
-extern s32 SuccessStatusPanel_Open(void *);
 extern void SuccessStatusPanel_Show(void);
 extern u8 lbl_1_bss_BA58[232];
 /* Closes the main screen. */
@@ -692,9 +692,9 @@ void SuccessMain_Release(void) {
 
 /* Shows the plate with the player's abilities. */
 void SuccessMain_ShowAbilityPlate(void *arg0) {
-    s32 result = SuccessStatusPanel_Get();
+    s32 result = (s32)SuccessStatusPanel_Get();
     if (result == 0) {
-        result = SuccessStatusPanel_Open(M2C_FIELD(arg0, void **, 0x5C));
+        result = (s32)SuccessStatusPanel_Open(M2C_FIELD(arg0, void **, 0x5C));
     }
     if (result != 0) {
         SuccessStatusPanel_Show();
@@ -704,8 +704,7 @@ void SuccessMain_ShowAbilityPlate(void *arg0) {
 /* Hides the plate with the player's abilities. */
 void SuccessMain_HideAbilityPlate(void) {
     M2C_UNK SuccessStatusPanel_Close();
-    s32 SuccessStatusPanel_Get();
-    if (SuccessStatusPanel_Get() != 0) {
+    if ((s32)SuccessStatusPanel_Get() != 0) {
         SuccessStatusPanel_Close();
     }
 }
@@ -1217,11 +1216,7 @@ s32 SuccessMain_GetMarkedCommand(u8 *arg0) {
 }
 
 extern u8 lbl_1_data_463D0[16];
-extern void *SuccessBoostMenu_Open(void *, s32);
-extern void *SuccessItemMenu_Open(void *, s32, s32);
-extern void *SuccessItemMenu_Get(void);
-extern void *SuccessEquipMenu_Open(void *, s32);
-extern void *SuccessEquipMenu_Get(void);
+extern void *SuccessBoostMenu_Open(void *, void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -1234,7 +1229,7 @@ extern "C" s32 SuccessMain_RunCommand(u8 *arg0) {
         if (*(s8 *)(arg0 + 0x31A) == 0) {
             SuccessMain_HideParts(arg0);
             ((void (*)(void *))SuccessMain_HideAbilityPlate)(arg0);
-            *(void **)(arg0 + 0x60) = SuccessBoostMenu_Open(arg0, SuccessStage_GetFaceLayer(*(void **)(arg0 + 0x5C)));
+            *(void **)(arg0 + 0x60) = SuccessBoostMenu_Open(arg0, (void *)(SuccessStage_GetFaceLayer(*(void **)(arg0 + 0x5C))));
         } else if (SuccessBoostMenu_Get() == 0) {
             SuccessMain_ShowParts(arg0);
             SuccessMain_ShowAbilityPlate(arg0);
@@ -1244,7 +1239,7 @@ extern "C" s32 SuccessMain_RunCommand(u8 *arg0) {
     case 5:
         if (*(s8 *)(arg0 + 0x31A) == 0) {
             SuccessMain_HideParts(arg0);
-            *(void **)(arg0 + 0x60) = SuccessItemMenu_Open(arg0, SuccessStage_GetFaceLayer(*(void **)(arg0 + 0x5C)), 0);
+            *(void **)(arg0 + 0x60) = SuccessItemMenu_Open(arg0, (void *)(SuccessStage_GetFaceLayer(*(void **)(arg0 + 0x5C))), 0);
         } else if (SuccessItemMenu_Get() == 0) {
             SuccessMain_ShowParts(arg0);
             return 1;
@@ -1253,7 +1248,7 @@ extern "C" s32 SuccessMain_RunCommand(u8 *arg0) {
     case 6:
         if (*(s8 *)(arg0 + 0x31A) == 0) {
             SuccessMain_HideParts(arg0);
-            *(void **)(arg0 + 0x60) = SuccessEquipMenu_Open(arg0, SuccessStage_GetFaceLayer(*(void **)(arg0 + 0x5C)));
+            *(void **)(arg0 + 0x60) = SuccessEquipMenu_Open(arg0, (void *)(SuccessStage_GetFaceLayer(*(void **)(arg0 + 0x5C))));
         } else if (SuccessEquipMenu_Get() == 0) {
             SuccessMain_ShowParts(arg0);
             return 1;

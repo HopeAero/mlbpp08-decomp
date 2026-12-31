@@ -6,6 +6,7 @@
 #include "game/anim/umpire_anim_and_dressing.h"
 #include "game/model/model.h"
 #include "game/sound/commentary_queue.h"
+#include "engine/file/file_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -37,7 +38,6 @@ extern void *lbl_1_data_26B08[8];
 typedef struct Obj175DBC {
     void *vt; u8 pad4[0x34]; s32 count; s32 *views;
 } Obj175DBC;
-extern void *FileData_LoadPalette(void *, s32);
 extern void *ModelFiles_Get(void);
 extern void ModelFiles_ReleaseMemory(void);
 extern void ModelFiles_ReleaseList(void *, s32);
@@ -169,7 +169,6 @@ void File_RequestList(void *arg0, void *arg1);
 void FilePool_IsReady(void *arg0);
 void FilePool_Load(void *arg0, void *arg1, s32 arg2);
 void BattingForm_Set(void *arg0);
-void *BattingForm_GetFile(void *arg0);
 extern const s32 lbl_1_rodata_12F38[5];
 const s32 lbl_1_rodata_12F38[5] = { 1996, 2963, 2232, 2233, 0 };
 const s32 lbl_1_rodata_12F4C[5] = { 1996, 2963, 2232, 2233, 0 };
@@ -190,7 +189,7 @@ void MotionFiles_LoadBattingForm(Unk175BC4 *arg0, s32 arg1, s32 arg2)
 {
     Unk175BC4Elem *p = &arg0->battingForms[arg2];
     BattingForm_Set(p);
-    FilePool_Load(arg0->battingPool, BattingForm_GetFile(p), arg2);
+    FilePool_Load(arg0->battingPool, (void *)BattingForm_GetFile(p), arg2);
 }
 
 /* Whether the batting form of a place is loaded. */
@@ -200,13 +199,12 @@ void MotionFiles_IsBattingFormReady(u8 *arg0, s32 arg1)
 }
 
 void PitchingForm_Set(void *arg0);
-void *PitchingForm_GetFile(void *arg0);
 /* Loads a pitching form in one of the four places. */
 void MotionFiles_LoadPitchingForm(u8 *arg0, s32 arg1, s32 arg2)
 {
     Unk175BC4Elem *p = &((Unk175BC4Elem *)(arg0 + 0x550))[arg2];
     PitchingForm_Set(p);
-    FilePool_Load(arg0 + 0x238, PitchingForm_GetFile(p), arg2);
+    FilePool_Load(arg0 + 0x238, (void *)PitchingForm_GetFile(p), arg2);
 }
 
 /* Whether the pitching form of a place is loaded. */
@@ -407,7 +405,7 @@ void PieceSlot_SetPalette(void *arg0, void *arg1, s32 arg2) {
     ((void **)arg0)[1] = arg1;
     ((s32 *)arg0)[2] = arg2;
     if (arg1 != 0) {
-        ((void **)arg0)[3] = FileData_LoadPalette(arg1, arg2);
+        ((void **)arg0)[3] = FileData_LoadPalette((s32)arg1, arg2);
     } else {
         ((s32 *)arg0)[3] = arg2;
     }

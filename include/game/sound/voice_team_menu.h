@@ -38,6 +38,7 @@ void VoiceTeamMenu_Init(void *);
 void PackedPlayer_Copy(void *, void *);
 void *LeagueTeamRoster_Destroy(void *, s32);
 void *PlayerPointerList_Destroy(void *, s32);
+void LeagueTeamRoster_Fill(void *, void *);
 
 #ifdef __cplusplus
 }

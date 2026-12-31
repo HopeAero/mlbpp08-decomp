@@ -22,6 +22,7 @@ void ModelRender_EndModel(void);
 void ModelRender_DrawModel(void *, void *);
 s32 Task_OnMessage(void *, void *);
 void *TaskNode_Destroy(void *, s32);
+void Task_Update(void *);
 
 #ifdef __cplusplus
 }

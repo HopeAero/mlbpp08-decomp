@@ -52,6 +52,12 @@
 #include "game/sound/commentary_queue.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/credits_screen.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/match/match_load.h"
+#include "game/match/player_change_list.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/match/walked_in_run_scene.h"
+#include "game/replay/replay_camera.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -402,21 +408,12 @@ void *PlateGroup_GetPitcher(void *);
 void *PlateGroup_GetCatcher(void *);
 void *PlateGroup_GetUmpire(void *);
 s32 PlateGroup_GetWindupKind(void *);
-void Replay_StoreFielderLook(void *, s32);
 f32 Field_GetMoundHeight(void *);
-void *MatchLoad_Get(void);
-void *MatchLoad_GetCrew(void *);
-s32 Look_GetFaceModel(void *);
-s32 Look_GetTeamUniform(void *, void *);
 void *MatchCrew_GetHomeUmpire(void *);
 void *MatchCrew_GetFirstUmpire(void *);
 void *MatchCrew_GetSecondUmpire(void *);
 void *MatchCrew_GetThirdUmpire(void *);
-void *MatchCrew_GetTeamFirstCoach(void *, s32);
-void *MatchCrew_GetTeamThirdCoach(void *, s32);
-void *MatchCrew_GetBenchPlayer(void *, s32, s32);
-s32 Look_GetSpecialUniform(s32, s32);
-Score_52CE5C *Stadium_GetDugoutSpot(void *, s32);
+u8 *Look_GetSpecialUniform(s32, s32);
 void Replay_SelectRecording(u8 *);
 s32 AtBatScene_GetLightSet(void *);
 s32 fn_1_52D594(void *__restrict, void *__restrict);
@@ -676,7 +673,7 @@ extern "C" void Replay_StartRecording(Replay_52C8A4 *self) {
         if (i == 0) {
             Replay_StoreCatcherLook(self->data->fielders + i, PlateGroup_GetCatcher(AtBatScene_GetPlateGroup(AtBatScene_Get())));
         } else {
-            Replay_StoreFielderLook(self->data->fielders + i, (s32)AtBatScene_GetFielder(AtBatScene_Get(), (u8)i));
+            Replay_StoreFielderLook(self->data->fielders + i, (void *)((s32)AtBatScene_GetFielder(AtBatScene_Get(), (u8)i)));
         }
     }
     for (i = 0; i < 3; i++) {
@@ -706,47 +703,47 @@ extern "C" void Replay_StartRecording(Replay_52C8A4 *self) {
     self->data->u6090 = MATCH_52CE5C->batting[5];
     self->data->u6094 = PlateGroup_GetWindupKind(AtBatScene_GetPlateGroup(AtBatScene_Get()));
     {
-        void *plays = MatchLoad_GetCrew(MatchLoad_Get());
+        void *plays = MatchLoad_GetCrew((void *)MatchLoad_Get());
         Team_52CE5C *team;
         void *info;
         team = MATCH_52CE5C->teamA;
         for (i = 0; i < MATCH_52CE5C->extra + 9; i++) {
             info = team->players[team->order[i].player].info;
             self->data->nameA[i] = Look_GetFaceModel(info);
-            self->data->numberA[i] = Look_GetTeamUniform(info, team);
+            self->data->numberA[i] = (s32)Look_GetTeamUniform((u32)info, (u8 *)team);
         }
         team = MATCH_52CE5C->teamB;
         for (i = 0; i < MATCH_52CE5C->extra + 9; i++) {
             info = team->players[team->order[i].player].info;
             self->data->nameB[i] = Look_GetFaceModel(info);
-            self->data->numberB[i] = Look_GetTeamUniform(info, team);
+            self->data->numberB[i] = (s32)Look_GetTeamUniform((u32)info, (u8 *)team);
         }
         self->data->namePlay[0] = Look_GetFaceModel(MatchCrew_GetHomeUmpire(plays));
         self->data->namePlay[1] = Look_GetFaceModel(MatchCrew_GetFirstUmpire(plays));
         self->data->namePlay[2] = Look_GetFaceModel(MatchCrew_GetSecondUmpire(plays));
         self->data->namePlay[3] = Look_GetFaceModel(MatchCrew_GetThirdUmpire(plays));
-        self->data->namePlay[4] = Look_GetFaceModel(MatchCrew_GetTeamFirstCoach(plays, self->data->text[5]));
-        self->data->namePlay[5] = Look_GetFaceModel(MatchCrew_GetTeamThirdCoach(plays, self->data->text[5]));
-        self->data->image[0] = Look_GetSpecialUniform(0, 0);
-        self->data->image[1] = Look_GetSpecialUniform(0, 0);
-        self->data->image[2] = Look_GetSpecialUniform(0, 0);
-        self->data->image[3] = Look_GetSpecialUniform(0, 0);
-        self->data->numberPlay[0] = Look_GetTeamUniform(MatchCrew_GetTeamFirstCoach(plays, self->data->text[5]), MATCH_52CE5C->batting);
-        self->data->numberPlay[1] = Look_GetTeamUniform(MatchCrew_GetTeamThirdCoach(plays, self->data->text[5]), MATCH_52CE5C->batting);
+        self->data->namePlay[4] = Look_GetFaceModel((void *)MatchCrew_GetTeamFirstCoach((u8 *)plays, self->data->text[5]));
+        self->data->namePlay[5] = Look_GetFaceModel((void *)MatchCrew_GetTeamThirdCoach((u8 *)plays, self->data->text[5]));
+        self->data->image[0] = (s32)Look_GetSpecialUniform(0, 0);
+        self->data->image[1] = (s32)Look_GetSpecialUniform(0, 0);
+        self->data->image[2] = (s32)Look_GetSpecialUniform(0, 0);
+        self->data->image[3] = (s32)Look_GetSpecialUniform(0, 0);
+        self->data->numberPlay[0] = (s32)Look_GetTeamUniform((u32)((void *)MatchCrew_GetTeamFirstCoach((u8 *)plays, self->data->text[5])), (u8 *)MATCH_52CE5C->batting);
+        self->data->numberPlay[1] = (s32)Look_GetTeamUniform((u32)((void *)MatchCrew_GetTeamThirdCoach((u8 *)plays, self->data->text[5])), (u8 *)MATCH_52CE5C->batting);
     }
     {
         f32 across = 1.0f; /* dead value: the original keeps this 1.0 among its constants */
-        Score_52CE5C side = *Stadium_GetDugoutSpot(((void *(*)(void *))Ballpark_GetStadium)(Stadium_Get()), 0);
+        Score_52CE5C side = *(Score_52CE5C *)Stadium_GetDugoutSpot(((void *(*)(void *))Ballpark_GetStadium)(Stadium_Get()), 0);
         across = side.a;
         if (across > 0.0f) {
             for (s32 i = 0; i < 7; i++) {
-                fn_1_52D594(self->data->near + i, MatchCrew_GetBenchPlayer(MatchLoad_GetCrew(MatchLoad_Get()), 1, i));
-                fn_1_52D594(self->data->far + i, MatchCrew_GetBenchPlayer(MatchLoad_GetCrew(MatchLoad_Get()), 0, i));
+                fn_1_52D594(self->data->near + i, MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), 1, i));
+                fn_1_52D594(self->data->far + i, MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), 0, i));
             }
         } else {
             for (s32 i = 0; i < 7; i++) {
-                fn_1_52D594(self->data->near + i, MatchCrew_GetBenchPlayer(MatchLoad_GetCrew(MatchLoad_Get()), 0, i));
-                fn_1_52D594(self->data->far + i, MatchCrew_GetBenchPlayer(MatchLoad_GetCrew(MatchLoad_Get()), 1, i));
+                fn_1_52D594(self->data->near + i, MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), 0, i));
+                fn_1_52D594(self->data->far + i, MatchCrew_GetBenchPlayer(MatchLoad_GetCrew((void *)MatchLoad_Get()), 1, i));
             }
         }
     }
@@ -1170,7 +1167,6 @@ typedef struct { u8 pad0[0x35990]; A52E358 a[9]; B52E358 c[4]; u8 pad35DE4[0x35E
 /* The ball was hit: notes who is on the field for the second part of the recording. */
 void Replay_StartHitPart(void * self_) {
     u8 * self = (u8 *)self_;
-    extern void Replay_StoreFielderLook(void *, s32);
     extern void Replay_StoreHitRunnerLook(void *, s32);
     extern void Replay_StoreOnDeckLook(void *, s32);
     extern void Replay_StoreCoachLook(void *, s32);
@@ -1179,7 +1175,7 @@ void Replay_StartHitPart(void * self_) {
     *(s32 *)(self + 0x140) = 1;
     *(u16 *)(*(u8 **)(self + 0x48) + 0x36052) = *(u16 *)(self + 0x148);
     for (i = 0; i < 9; i++) {
-        Replay_StoreFielderLook(((G52E358 *)*(u8 **)(self + 0x48))->a + i, ((C52E358 *)((s32 (*)())Play_GetScene)())->f0[i]);
+        Replay_StoreFielderLook(((G52E358 *)*(u8 **)(self + 0x48))->a + i, (void *)(((C52E358 *)((s32 (*)())Play_GetScene)())->f0[i]));
     }
     for (i = 0; i < 4; i++) {
         Replay_StoreHitRunnerLook(((G52E358 *)*(u8 **)(self + 0x48))->c + i, ((C52E358 *)((s32 (*)())Play_GetScene)())->d0[i]);
@@ -1264,7 +1260,6 @@ void Replay_StartPlayback(u8 *self, s32 a, u8 b) {
 typedef struct Replay_52C8A4 Replay_52C8A4;
 void Replay_ChangeToHitPart(Replay_52C8A4 *self);
 void Replay_UpdateSteps(u8 *);
-u8 *Input_GetPad(s32);
 void *PadManager_GetRemote(void *, s32);
 #pragma cplusplus  on
 class Pad52E674_c { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual s32 vf18(s32); };
@@ -1272,7 +1267,6 @@ class Pad52E674_c { public: virtual void vf08(); virtual void vf0C(); virtual vo
 #pragma inline_depth(8)
 static inline s32 Btn52E674(void *p, s32 n) { return ((Pad52E674_c *)p)->vf18(n); }
 #pragma cplusplus reset
-void ReplayCamera_Update(u8 *, u8 *, void *);
 void Replay_HideUnseenModels(u8 *);
 static u32 lbl_1_data_145590 = 2;
 extern u32 lbl_1_bss_1E828[];
@@ -1307,7 +1301,7 @@ void Replay_UpdatePlayback(void * self_) {
         switch (*(s32 *)(self + 0x13C)) {
         case 1:
         case 2: {
-            if ((*(u32 *)(Input_GetPad(0) + 0x14) & 0x3C1) || (*(u32 *)(Input_GetPad(1) + 0x14) & 0x3C1)) {
+            if ((*(u32 *)((u8 *)Input_GetPad(0) + 0x14) & 0x3C1) || (*(u32 *)((u8 *)Input_GetPad(1) + 0x14) & 0x3C1)) {
                 ((void (*)(u8 *, u8))(Replay_StartClosing))(self, 0);
             }
             if (gGameState[0x2B8] == 0 || gGameState[0x2B9] == 0) {
@@ -1329,7 +1323,7 @@ void Replay_UpdatePlayback(void * self_) {
                 n = 1;
                 break;
             }
-            if (*(u32 *)(Input_GetPad(n) + 0x14) & 0x3C1) {
+            if (*(u32 *)((u8 *)Input_GetPad(n) + 0x14) & 0x3C1) {
                 ((void (*)(u8 *, u8))(Replay_StartClosing))(self, 0);
             }
             if (gGameState[0x2B8] == 0 || gGameState[0x2B9] == 0) {
@@ -1464,11 +1458,6 @@ extern "C" {
 extern u32 lbl_1_bss_1E828[];
 extern void *lbl_1_bss_1E9B0;
 void Model_SetShadowMode(void *, s32);
-void fn_1_2AD784(void *, s32);
-void Replay_RestorePitcherMotion(u8 *, void *, s32);
-void Replay_RestoreBatterMotion(void *, void *, s32, s32, s32);
-void Replay_RestorePlateUmpireMotion(void *, void *, s32);
-void Replay_RestoreCatcherMotion(void *, void *, s32);
 void Node3D_SetPosition(void *, void *);
 void BenchPlayers_SeatFromReplay(void *, s32, void *);
 void BenchPlayers_UpdateClipping(void *);
@@ -1487,7 +1476,7 @@ extern "C" void Replay_UpdatePitchModels(void *arg0) {
             self->models[14]->show(1);
             Model_SetShadowMode(self->models[1], 2);
             if (Stadium_Get() != 0 && SCENE_52EC84 != 0) {
-                fn_1_2AD784(SCENE_52EC84, 0);
+                fn_1_2AD784((u8 *)SCENE_52EC84, 0);
             }
             Replay_TurnMenBehindPlate((u8 *)self);
         } else if (self->cut < self->frame) {
@@ -1495,16 +1484,16 @@ extern "C" void Replay_UpdatePitchModels(void *arg0) {
         }
     }
     if (self->kind == 0 && GLOBAL_52CE5C->mode == 2) {
-        fn_1_2AD784(SCENE_52EC84, 0);
+        fn_1_2AD784((u8 *)SCENE_52EC84, 0);
     }
     if (self->kind == 1 || self->kind == 2) {
         Ballpark_EndHighView(Stadium_Get());
         Stadium_ShowOutside(SCENE_52EC84);
-        fn_1_2AD784(SCENE_52EC84, 0);
+        fn_1_2AD784((u8 *)SCENE_52EC84, 0);
     }
-    Replay_RestorePitcherMotion(KEYA_52EC84->pitcher, self->models[0], self->u198);
+    Replay_RestorePitcherMotion(KEYA_52EC84->pitcher, self->models[0], (void *)self->u198);
     Replay_RestoreBatterPlace(KEYA_52EC84->batter, self->models[1]);
-    Replay_RestoreBatterMotion(TICKA_52EC84, self->models[1], self->u18C, self->u190, self->u194);
+    Replay_RestoreBatterMotion(TICKA_52EC84, self->models[1], (void *)self->u18C, (void *)self->u190, (void *)self->u194);
     fn_1_537B38(TICKA_52EC84->swing, self->models[1]);
     for (i = 0; i < 8; i++) {
         Replay_RestoreFielder(KEYA_52EC84->fielders + i, self->models[i + 2]);
@@ -1512,9 +1501,9 @@ extern "C" void Replay_UpdatePitchModels(void *arg0) {
     for (i = 0; i < 3; i++) {
         Replay_RestoreRunner(KEYA_52EC84->runners + i, self->models[i + 10]);
     }
-    Replay_RestorePlateUmpireMotion(KEYA_52EC84->catcher, self->models[13], self->u1A0);
+    Replay_RestorePlateUmpireMotion(KEYA_52EC84->catcher, self->models[13], (void *)self->u1A0);
     Replay_RestoreCatcherPlace(KEYA_52EC84->umpire, self->models[14]);
-    Replay_RestoreCatcherMotion(TICKA_52EC84->umpire, self->models[14], self->u19C);
+    Replay_RestoreCatcherMotion(TICKA_52EC84->umpire, self->models[14], (void *)self->u19C);
     for (i = 0; i < 4; i++) {
         Replay_RestoreBaseUmpire(KEYA_52EC84->umpires + i, self->models[i + 31]);
     }
@@ -1676,7 +1665,7 @@ extern "C" void Replay_ChangeToHitPart(Replay_52C8A4 *self) {
         Ballpark_SetFieldView(Stadium_Get(), 0);
     }
     if (Stadium_Get() != 0 && VIEW_52F4DC != 0) {
-        fn_1_2AD784(VIEW_52F4DC, 0);
+        fn_1_2AD784((u8 *)VIEW_52F4DC, 0);
     }
     slot = (Model_52C8A4 **)self;
     for (s32 i = 0; i < 9; i++, slot++) {
@@ -1842,7 +1831,7 @@ extern "C" void Replay_BuildScene(void *arg0) {
         p = Scene_Init(p);
     }
     M2C_FIELD(arg0, void **, 0x5C) = p;
-    p = MatchLoad_GetLayer(MatchLoad_Get(), 2);
+    p = MatchLoad_GetLayer((void *)MatchLoad_Get(), 2);
     Screen_AttachNode(M2C_FIELD(arg0, void **, 0x5C), p);
 
     p = Memory_New(0x2C0);
@@ -1931,7 +1920,6 @@ s32 PlatePitcherModel_Init(void *, void *);
 void Model_SetAccessory1(void *, s32);
 void Model_SetAccessory2(void *, s32);
 void *PlateBatterModel_Create(void *);
-void Anim_SetPoseChange(void *, void *);
 void *FielderModel_Create(void *);
 s32 FielderModel_Init(void *, void *);
 void *RunnerModel_Create(void *);
@@ -1976,7 +1964,7 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
     if (self->kind == 2) {
         Model_SetShadowMode(self->models[1], 2);
     } else if (Stadium_Get() != 0 && SCENE_52EC84 != 0) {
-        fn_1_2AD784(SCENE_52EC84, 1);
+        fn_1_2AD784((u8 *)SCENE_52EC84, 1);
     }
     for (s32 i = 0; i < 8; i++) {
         man = (Model_52C8A4 *)Memory_New(0x1C30);
@@ -2004,7 +1992,7 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         Model_SetPosition(man, Math_SetVec4(pos, 0.0f, 0.0f, 30.534781f));
         Model_SetRotation(man, Math_SetVec4(angle, 0.0f, 3.1415927f, 0.0f));
         man->show(Replay_AreMenBehindPlateShown(self));
-        MatchLoad_GetCrew(MatchLoad_Get());
+        MatchLoad_GetCrew((void *)MatchLoad_Get());
         Replay_RestorePlateUmpireLook(self->data->umpires, man);
     }
     {
@@ -2100,7 +2088,7 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 void *FieldBat_Create(void *);
-void FieldBat_Init(void *, void *);
+s32 FieldBat_Init(void *, s32);
 void Anim_SetWaistUnmirrored(void *, s32);
 void Model_SetRoleAndGear(void *, s32);
 void *FieldCoachModel_Create(void *);
@@ -2125,7 +2113,7 @@ extern "C" void Replay_BuildHitModels(void *arg0) {
     p = Memory_New(0x140);
     if (p != 0) p = FieldBat_Create(p);
     self->ball[1] = p;
-    FieldBat_Init(p, self->group70);
+    FieldBat_Init(p, (s32)self->group70);
     FieldBat_SetVisible(self->ball[1], 0);
     for (s32 i = 0; i < 9; i++) {
         p = Memory_New(0x1C30);
@@ -2159,7 +2147,7 @@ extern "C" void Replay_BuildHitModels(void *arg0) {
     p = Memory_New(0x140);
     if (p != 0) p = FieldBat_Create(p);
     self->ball[0] = p;
-    FieldBat_Init(p, self->group70);
+    FieldBat_Init(p, (s32)self->group70);
     FieldBat_SetVisible(self->ball[0], 0);
     Replay_RestoreLooseBat(self->data->ball, self->ball[0]);
     self->held = 0;
@@ -3068,23 +3056,17 @@ void Replay_WaitCrewUniforms(Obj5324 *arg0) {
 void Replay_StartShowing(u8 *arg0) {
     extern void Replay_BuildScene(void *);
     extern void Replay_BuildPitchModels(void *);
-    extern s32 MotionFiles_GetBattingForm(void *, s32);
-    extern s32 MotionFiles_GetBatterShared(void *);
-    extern s32 MotionFiles_GetBatterExtra(void *);
-    extern s32 MotionFiles_GetPitchingForm(void *, s32);
-    extern s32 MotionFiles_GetCatcherMotions(void *);
-    extern s32 MotionFiles_GetUmpireMotions(void *);
 
     Replay_BuildScene(arg0);
     ReplayCamera_Start(arg0);
     Replay_SetPitchLights(arg0);
     Replay_BuildPitchModels(arg0);
-    fn_1_531CEC(arg0, MotionFiles_GetBattingForm(MotionFiles_Get(), *(s32 *)(*(u8 **)(arg0 + 0x48) + 0x36090)));
-    fn_1_531CF4(arg0, MotionFiles_GetBatterShared(MotionFiles_Get()));
-    fn_1_531CFC(arg0, MotionFiles_GetBatterExtra(MotionFiles_Get()));
-    fn_1_531D04(arg0, MotionFiles_GetPitchingForm(MotionFiles_Get(), *(s32 *)(*(u8 **)(arg0 + 0x48) + 0x36094)));
-    fn_1_531D0C(arg0, MotionFiles_GetCatcherMotions(MotionFiles_Get()));
-    fn_1_531D14(arg0, MotionFiles_GetUmpireMotions(MotionFiles_Get()));
+    fn_1_531CEC(arg0, (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), *(s32 *)(*(u8 **)(arg0 + 0x48) + 0x36090)));
+    fn_1_531CF4(arg0, (s32)MotionFiles_GetBatterShared(MotionFiles_Get()));
+    fn_1_531CFC(arg0, (s32)MotionFiles_GetBatterExtra(MotionFiles_Get()));
+    fn_1_531D04(arg0, (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), *(s32 *)(*(u8 **)(arg0 + 0x48) + 0x36094)));
+    fn_1_531D0C(arg0, (s32)MotionFiles_GetCatcherMotions(MotionFiles_Get()));
+    fn_1_531D14(arg0, (s32)MotionFiles_GetUmpireMotions(MotionFiles_Get()));
     Replay_EndLoading(arg0);
     if (((u8 *)gMatch)[0x3B3] != 0 && *(void **)(arg0 + 0x160) != 0) {
         ReplaySign_Close(*(void **)(arg0 + 0x160));

@@ -23,6 +23,8 @@
 #include "game/match/walked_in_run_scene.h"
 #include "game/roster/player_card.h"
 #include "game/season/ui/travel_map.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
 const f32 lbl_1_rodata_231A8_t[29] = {
     0.0f, 0.0f, -0.2f, 0.5f, 0.5f, 0.3f, 0.5f, 0.7f, 0.5f, 0.6f, 0.5f, 0.4f, 0.0f, 0.0f, 0.0f, -0.3f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, -0.5f, -0.5f, -0.5f, -0.5f, -0.4f, 0.0f, 0.0f, 0.0f
 };
@@ -174,7 +176,6 @@ int Match_IsSeasonMode(void);
 int Match_IsLeagueMode(void);
 int QuickPlay_IsShown(void);
 void MiniMatch_ShowCall(int, int);
-f32 Math_SinFloat(f32);
 void MiniMatch_AddFielderMark(int, int);
 void MiniMatch_SetBatterHurtPose(void);
 void MiniMatch_AnimateRunner(int);
@@ -184,7 +185,6 @@ extern f32 Math_GetAbsolute(f32);
 extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern f32 MiniMatch_GetPitchSideBreak(void);
 extern u8 Player_GetThrowingHand(void *);
-extern s8 Player_GetOwnPitchSideBreak(u8 *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -953,14 +953,13 @@ void MiniMatch_CopyFielderPlaces(void) {
 /* Small field: rolls whether a pitch that got away goes at the batter, by the pitcher's control. */
 s32 MiniMatch_RollHitByPitch(void) {
     extern u8 *gAtBat;
-    u8 Player_GetControl(s32);
     s32 Rand_Range(s32);
     s32 v;
     s32 r;
     if (!(gAtBat[0x37715] & 2) || gAtBat[0x375D7] != 0 || gAtBat[0x37857] != 0) {
         return 0;
     }
-    v = Player_GetControl(*(s32 *)(gMatch + 0x19FA0));
+    v = Player_GetControl((void *)(*(s32 *)(gMatch + 0x19FA0)));
     v = 100 - v / 3;
     r = Rand_Range(100);
     return r < v / 20;
@@ -1248,7 +1247,6 @@ void MiniMatch_RollTakePitch(void) {
 #pragma opt_lifetimes reset
 /* Small field: a good contact hitter lays off balls and goes for strikes. */
 u32 MiniMatch_CorrectSwingChoice(u32 kind) {
-    extern u8 Player_GetContact(u8 *);
     extern s32 Rand_Range(s32);
     s16 odds;
     Pitch_IsTakenStrike();
@@ -1457,11 +1455,9 @@ static inline s16 swingEnd28A118(s16 v) { if (Trait_IsToughOutActive() && lbl_1_
 #pragma fp_contract off
 /* Small field: works out what a swing does: miss, or speed, height and direction of the hit. */
 u8 MiniMatch_ResolveSwing(void) {
-    extern u8 Player_GetOrigin(void *);
     extern s32 Rand_Range(s32);
     extern f32 Pitch_GetHitSpeedBonus(u8, u8);
     extern u8 Pitch_GetArrivalStep(s32);
-    extern u8 Player_GetContact(u8 *);
     extern f32 Bat_AddPitchPull(f32);
     extern f32 Bat_RollQuickSwingAngle(f32, f32);
     extern void Bat_SetHitAngles(f32, f32);
@@ -1833,7 +1829,6 @@ f32 Math_SinDegrees(f32 arg0) {
 const u8 chance28B27C[8] = { 50, 80, 85, 87, 90, 93, 96, 99 };
 /* Small field: works out a bunt: missed, good or bad, and where it goes. */
 u8 MiniMatch_ResolveBunt(void) {
-    extern u8 Player_GetContact(u8 *);
     extern u8 Player_GetRunSpeed(void *);
     extern s32 Rand_Range(s32);
     extern void Bat_SetHitAngles(f32, f32);
@@ -2330,10 +2325,9 @@ void MiniMatch_CalcBreakFrame(void) {
     extern u8 *gMatch;
     extern u8 *gMiniMatch;
     extern u8 lbl_1_rodata_2321C[];
-    extern s32 Player_GetOwnPitchLateness(s32);
     s8 val;
     if (gAtBat[0x37711] >= 0x1c) {
-        val = Player_GetOwnPitchLateness(*(s32 *)(gMatch + 0x19FA0)) + 3;
+        val = Player_GetOwnPitchLateness((u8 *)(*(s32 *)(gMatch + 0x19FA0))) + 3;
         if (val > 7) {
             val = 7;
         }
@@ -5199,7 +5193,6 @@ typedef struct Bases29367C {
 } Bases29367C;
 /* Small field: shows the batter and the runners of the at-bat while the player has control. */
 void MiniMatch_ShowAtBatRunners(void) {
-    extern u8 Player_GetRecordTeam(void *);
     u8 i;
     if (M2C_FIELD(gAtBat + 0x30000, void **, 0x7C60) == 0) {
         return;

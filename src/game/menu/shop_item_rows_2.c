@@ -358,7 +358,7 @@ s32 ShopItemRow_GetItem(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
 }
 #pragma opt_lifetimes off
-extern s32 ShopItem_GetSubgroup(void *);
+extern s32 ShopItem_GetSubgroup(u32);
 extern s32 ShopCart_IsGroupOwned(void *, s32);
 void ShopItemRow_Refresh(void *self) {
     s32 ShopWallet_CanAfford(void *, s32);
@@ -401,7 +401,7 @@ void ShopItemRow_Refresh(void *self) {
             if ((u8)((s32 (*)(void *, void *))ShopCart_GetAmount)(ShopCart_Get(), *(void **)((u8 *)self + 0xDC)) != 0) ShopItemRow_ShowSoldMark(self);
             break;
         case 2:
-            v = ShopItem_GetSubgroup(*(void **)((u8 *)self + 0xDC));
+            v = ShopItem_GetSubgroup((u32)(*(void **)((u8 *)self + 0xDC)));
             if (v != -1 && ShopCart_IsGroupOwned(ShopCart_Get(), v)) ShopItemRow_ShowSoldMark(self);
             break;
         }

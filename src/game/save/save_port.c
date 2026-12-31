@@ -8,8 +8,8 @@
 #include "game/save/save_block.h"
 #include "game/save/save_jobs.h"
 #include "engine/gfx/home_menu.h"
+#include "engine/file/file_data.h"
 
-extern s32 FileData_LoadPalette(s32, s32);
 struct L5D0D0_Node;
 #pragma cplusplus on
 class V5FEB0 {
@@ -131,7 +131,7 @@ static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
         p = (u8 *)ButtonIcon_GetKindData(*(u32 *)(arg0 + 0x1E0));
         if ((u32)arg1 < p[4]) {
             arg0[0x1E4] = arg1;
-            *(s32 *)(arg0 + 0x1F8) = FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
+            *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
         }
     }
 }
@@ -539,7 +539,6 @@ extern "C" void *SavePort_Create(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void SaveWindow_Destroy(void *, s32);
 /* Puts away the way in to the saved game. */
 void *SavePort_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {

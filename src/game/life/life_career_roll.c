@@ -15,7 +15,11 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/screen_shade.h"
 #include "game/arrange/uniform_editor.h"
-extern void fn_1_E4D1C(void *);
+#include "game/edit/looks_editor.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_history.h"
+#include "game/match/game_root.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -29,8 +33,6 @@ void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 
 void SeasonScreen_Refresh(void *);
-void fn_1_17308(void *);
-void Screen_SetState(void *, int);
 void SeasonScreen_Build(void);
 /* the files of the page, zero at the end */
 extern const s32 pageFiles419F5C[8] ;
@@ -216,15 +218,8 @@ typedef struct {
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void LoadingSign_Show(s32);
-extern void Screen_SetState(void *, int);
 #define CALL41A004(s) ((V41A004 *)(s))->vC0(0x198, 0)
 extern "C" void LifeCareerRoll_Update(S41A004 *self);
-extern "C" void MenuScreen_BuildBackground(void *);
-extern "C" void MenuScreen_BuildParts(void *);
-extern "C" void MenuScreen_HideSheet(void *);
-extern "C" void MenuScreen_OpenSheet(void *);
-extern "C" void MenuScreen_ShowSheet(void *);
 extern "C" void Screen_EndSheet(void *);
 extern "C" void Screen_ForgetChild(void *, void *);
 extern "C" void Screen_GoToNextScene(void *);
@@ -236,17 +231,6 @@ extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_Init(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
 const s32 pageFiles419F5C[8] = { 4386, 3994, 4170, 3943, 4180, 4181, 3989, 0 };
 
 /* Makes the history go up slowly, faster while down is held, and leaves at the end. */
@@ -288,7 +272,6 @@ extern "C" void LifeCareerRoll_Update(S41A004 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *TodayParkPicture_New(void *);
 extern "C" void TodayParkPicture_Show(void *, s32, s32);
 extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page);
@@ -301,13 +284,13 @@ extern "C" void LifeCareerRoll_Build(void *arg0) {
     s32 i;
     u16 r;
 
-    *(void **)((u8 *)arg0 + 0x3560) = TodayParkPicture_New(Screen_GetLayer(arg0, 1));
+    *(void **)((u8 *)arg0 + 0x3560) = TodayParkPicture_New((void *)Screen_GetLayer(arg0, 1));
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x3560), 0);
     TodayParkPicture_Show(*(void **)((u8 *)arg0 + 0x3560), *(s32 *)((u8 *)arg0 + 0x2C10), 1);
-    *(void **)((u8 *)arg0 + 0x3564) = ScreenShade_Add(Screen_GetLayer(arg0, 1));
+    *(void **)((u8 *)arg0 + 0x3564) = ScreenShade_Add((void *)Screen_GetLayer(arg0, 1));
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x3564), 0);
     (*(C41Show **)((u8 *)arg0 + 0x3564))->show(1);
-    *(void **)((u8 *)arg0 + 0x2C14) = Picture_AddEmpty(Screen_GetLayer(arg0, 13));
+    *(void **)((u8 *)arg0 + 0x2C14) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2C14), 0);
     *(s32 *)((u8 *)arg0 + 0x2BA0) = 0;
     *(u16 *)((u8 *)arg0 + 0x2B9C) = ((u32)*(u16 *)((u8 *)arg0 + 0x2B98) >> 4) + 1;
@@ -362,11 +345,9 @@ extern "C" void Pane_SetPos(void *, void *);
 /* Builds a block of 16 lines of the history, each with its date. */
 extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
     extern void SeasonLayout_GetPicturePosition(f32 *, s32, u32);
-    extern V41A3A8 *NumberText_Create(void *, s32, s32);
     extern void NumberText_SetValue(void *, s32, s32, s32);
     extern void NumberText_SetSymbol(void *, s32);
     extern void NumberText_SetAlign(void *, s32);
-    extern V41A3A8 *LifeHistoryLine_Create(void *, void *, s32);
     extern void LifeHistoryLine_SetPosXY(void *, f32, f32);
     Obj41A3A8 *self = (Obj41A3A8 *)arg0;
     Vec41A3A8 v1;
@@ -394,7 +375,7 @@ extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
         mon = p->mon;
         day = p->day;
         for (j = 0; j < 5; j++) {
-            self->cell[side][i][j] = NumberText_Create(self->mgr, 0xc, 0x10);
+            self->cell[side][i][j] = (V41A3A8 *)NumberText_Create(self->mgr, 0xc, 0x10);
             Pane_SetRoot(self->cell[side][i][j], 0);
             SeasonLayout_GetPicturePosition(v4.v, 0x1122, cellPosition41A3A8[j]);
             Pane_SetPos(self->cell[side][i][j], v4.v);
@@ -406,7 +387,7 @@ extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
         NumberText_SetValue(self->cell[side][i][2], mon, 1, 0);
         NumberText_SetSymbol(self->cell[side][i][3], 0xb);
         NumberText_SetValue(self->cell[side][i][4], day, 1, 0);
-        self->row[side][i] = LifeHistoryLine_Create(self->mgr, p, 1);
+        self->row[side][i] = (V41A3A8 *)LifeHistoryLine_Create(self->mgr, p, 1);
         LifeHistoryLine_SetPosXY(self->row[side][i], v1.v[0], v1.v[1] + (f32)self->pos);
         if (LifeHistoryLine_GetLineCount((u8 *)self->row[side][i]) == 1) h = v2.v[1];
         else h = v3.v[1];
@@ -418,7 +399,6 @@ extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
 
-void *Screen_GetLayer(void *, s32);
 void SeasonLayout_GetPicturePosition(f32 *, s32, u32);
 /* Tells whether a fact of the history takes one line or more. */
 u8 LifeHistoryLine_GetLineCount(u8 *arg0) {
@@ -427,13 +407,11 @@ u8 LifeHistoryLine_GetLineCount(u8 *arg0) {
 
 #pragma cplusplus on
 struct C41B { virtual void p0(); virtual void p1(); virtual void s2(s32); virtual void p3(); virtual void p4(); virtual void s5(s32); virtual void p6(); virtual void p7(); virtual void s8(f32, f32); virtual void v0(s32); virtual void v1(s32); virtual void v2(f32, f32); };
-extern "C" void LifeStatsKind_Clear(void *);
-extern "C" void *LifeStatsTable_New(void *, void *, void *);
 /* Builds the statistics of the whole career that come after the history. */
 extern "C" void LifeCareerRoll_BuildStats(u8 *arg0) {
     s32 buf[2];
     f32 pos[4] __attribute__((aligned(16)));
-    *(void **)(arg0 + 0x2C18) = Picture_AddEmpty(Screen_GetLayer(arg0, 13));
+    *(void **)(arg0 + 0x2C18) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
     Pane_SetRoot(*(void **)(arg0 + 0x2C18), 0);
     (*(C41B **)(arg0 + 0x2C18))->s2(0);
     LifeStatsKind_Clear(buf);
@@ -444,7 +422,6 @@ extern "C" void LifeCareerRoll_BuildStats(u8 *arg0) {
     (*(C41B **)(arg0 + 0x3568))->s8(pos[0], pos[1]);
 }
 
-extern "C" s32 LifeStatsTable_GetHeight(void *);
 /* Places the statistics of the career under the last line and shows them. */
 extern "C" void LifeCareerRoll_ShowStats(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
@@ -455,7 +432,7 @@ extern "C" void LifeCareerRoll_ShowStats(u8 *arg0) {
         f32 f = Pane_GetY(*(void **)(arg0 + 0x2C14));
         Pane_SetY(*(void **)(arg0 + 0x2C18), (f32)*(s32 *)(arg0 + 0x2BA0) + f);
     }
-    *(s32 *)(arg0 + 0x2BA0) += LifeStatsTable_GetHeight(*(void **)(arg0 + 0x3568));
+    *(s32 *)(arg0 + 0x2BA0) += (s32)LifeStatsTable_GetHeight(*(void **)(arg0 + 0x3568));
 }
 #pragma cplusplus reset
 
@@ -470,7 +447,7 @@ extern "C" void LifeCareerRoll_BuildEndSign(u8 *arg0);
 /* Builds the last part, under the statistics. */
 extern "C" void LifeCareerRoll_BuildEndSign(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
-    *(C41A **)(arg0 + 0x2C1C) = (C41A *)Picture_AddEmpty(Screen_GetLayer(arg0, 13));
+    *(C41A **)(arg0 + 0x2C1C) = (C41A *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
     Pane_SetRoot(*(void **)(arg0 + 0x2C1C), 0);
     (*(C41A **)(arg0 + 0x2C1C))->v2(0);
     *(void **)(arg0 + 0x356C) = LifeProfileSheet_New(*(void **)(arg0 + 0x2C1C), 1);

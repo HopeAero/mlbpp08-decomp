@@ -245,9 +245,10 @@ void *Finance_GetBonusLevelRule(s32 arg0) {
     return (void *)&lbl_1_rodata_41DE0[arg0];
 }
 
-extern void* Finance_GetEventBonusRule(s32);
+extern void *Finance_GetEventBonusRule(void *);
 /* Gets the rule for a match-event bonus category. */
-void* Finance_GetEventBonusRule(s32 arg0) {
+void* Finance_GetEventBonusRule(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return (void *)&lbl_1_rodata_41FC0[arg0];
 }
 

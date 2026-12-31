@@ -272,7 +272,6 @@ Unk8003E330* fn_1_489DF0(register Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void GrowthPolicy_Destroy(void*, int);
 void* fn_1_489E2C(void* arg0, int arg1) {
  if (arg0 != 0) { GrowthPolicy_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }

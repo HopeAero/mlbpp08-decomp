@@ -21,6 +21,9 @@
 #include "engine/2d/palette_anim.h"
 #include "game/match/at_bat/broken_bat.h"
 #include "game/match/game_root.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_window.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -81,7 +84,6 @@ extern "C" void SuccessTabButtons_Remove(void *, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
 
@@ -375,7 +377,6 @@ extern "C" void SuccessBoostMenu_DestroyParts(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
 const f32 lbl_1_rodata_18B38[1] = { 0.0f };
 
 /* Slides the boost screen in or out sideways. */
@@ -490,8 +491,6 @@ extern s32 lbl_1_data_598D8[];
 extern s32 lbl_1_data_59990[];
 extern void SuccessBoostMenu_DrawPlate(void *, s32, s32, s32, s32, s32);
 extern void SuccessBoostMenu_DrawNamePicture(void *, s32, s32, void *, s32, s32, s32);
-extern void Picture_Load(void *, s32, s32);
-extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
 extern u8 Player_GetPower(void *);
 extern u8 Player_GetRunSpeed(void *);
@@ -514,15 +513,7 @@ extern "C" void SuccessBoostMenu_ShowHighlight(Obj20ABB0 *);
 #pragma cplusplus reset
 extern void SuccessBoostMenu_DrawHighlight(void *, s32);
 
-extern int SurfBuilder_Create(int);
-extern void SurfBuilder_AddGroup(int, int, int);
 
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern void SuccessWindow_ShowText(void *, s32, s32, s32);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s16 *Layout_GetPlace(s32, s32);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
 
 #include "item_data.h"
 extern s8 lbl_1_bss_B934[2];
@@ -536,8 +527,6 @@ extern void SuccessBoostMenu_CalcBatting(void *, s32);
 extern void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern u8 Ability_GetLetter(s32, u16);
 extern s8 lbl_1_bss_B978[];
-extern void SuccessWindow_DrawButton(s32, void *, s32, s32);
-extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
 extern s32 SuccessBoostMenu_AddBonus(s32 idx, s32 a, s32 b, s32 c);
 extern u8 lbl_1_bss_B958[];
 extern u8 lbl_1_bss_B954[];
@@ -574,12 +563,7 @@ struct Unk21E318 {
 extern void SuccessBoostMenu_Refresh(void *, s32);
 
 extern void SuccessBlinkWindow_InitBlinks(void *);
-extern u8 SuccessBlinkWindow_IsBlinkOn(u8 *, s32);
-extern void SuccessBlinkWindow_SetBlinkGroup(u8 *, s32, s32, void *, s32, s32, u8);
-extern void SuccessBlinkWindow_SetBlinkOn(u8 *, s32, u8);
-extern void SuccessBlinkWindow_StartBlink(u8 *, s32, s32, u8, u8);
 extern void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
-extern void SuccessBlinkWindow_UpdateBlinks(void *);
 extern void* SuccessGamble_Destroy(void* arg0, int arg1);
 extern void SuccessGamble_Release(void *arg0);
 extern void SuccessGamble_Update(void *arg0);
@@ -639,7 +623,6 @@ extern "C" int Input_IsUpPressed(int);
 struct S1FC120Obj {
     virtual ~S1FC120Obj();
 };
-extern "C" s32 Text_CountLetters(const u16 *);
 extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 
@@ -660,7 +643,6 @@ extern "C" {
 
 #pragma use_lmw_stmw on
 
-extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
 
@@ -755,11 +737,11 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
         }
         ((S209294 *)self)->icon[0] = (V209294 *)SurfBuilder_Create(0x40);
         if ((*(u8 **)&gGameState)[0x2b8] <= 1) {
-            SuccessWindow_DrawButton(0, ((S209294 *)self)->icon[0], 0xd, 8);
-            SuccessWindow_DrawButton(1, ((S209294 *)self)->icon[0], 0x1d5, 8);
+            SuccessWindow_DrawButton(0, (s32)(((S209294 *)self)->icon[0]), 0xd, 8);
+            SuccessWindow_DrawButton(1, (s32)(((S209294 *)self)->icon[0]), 0x1d5, 8);
         } else {
-            SuccessWindow_DrawButton(0, ((S209294 *)self)->icon[0], 0x12, 8);
-            SuccessWindow_DrawButton(1, ((S209294 *)self)->icon[0], 0x1d2, 8);
+            SuccessWindow_DrawButton(0, (s32)(((S209294 *)self)->icon[0]), 0x12, 8);
+            SuccessWindow_DrawButton(1, (s32)(((S209294 *)self)->icon[0]), 0x1d2, 8);
         }
         SuccessWindow_DrawPictureList(((S209294 *)self)->face[0], (s32)((S209294 *)self)->icon[0], 0x943, lbl_1_data_59458[((S209294 *)self)->x74]);
         ((S209294 *)self)->v24();
@@ -775,7 +757,7 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
         }
         ((S209294 *)self)->icon[i] = (V209294 *)SurfBuilder_Create(0x40);
     }
-    SuccessWindow_DrawButton(3, ((S209294 *)self)->icon[3], 0x1a, !((S209294 *)self)->x75 ? 0x98 : 0x78);
+    SuccessWindow_DrawButton(3, (s32)(((S209294 *)self)->icon[3]), 0x1a, !((S209294 *)self)->x75 ? 0x98 : 0x78);
     y = !((S209294 *)self)->x75 ? 0xb8 : 0x98;
     SuccessBoostMenu_DrawPoints((int)self, 3, ((S209294 *)self)->x325a, 0x8b, y, 0);
     SuccessBoostMenu_DrawPoints((int)self, 3, ((S209294 *)self)->x325c, 0xcf, y, 0);
@@ -808,7 +790,7 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
     SuccessBoostMenu_PickDescription((u8 *)self);
     for (i = 3; i < 9; i++) {
         if (((S209294 *)self)->xc8 & (1 << i)) {
-            Picture_SetData((s32)((S209294 *)self)->face[i], SurfBuilder_Build((s32)((S209294 *)self)->icon[i], 1));
+            Picture_SetData((void *)((s32)((S209294 *)self)->face[i]), (void *)((s32)SurfBuilder_Build((void *)((s32)((S209294 *)self)->icon[i]), 1)));
             ((S209294 *)self)->face[i]->v10(1);
         }
     }
@@ -1099,13 +1081,13 @@ extern "C" void SuccessBoostMenu_DrawGridCell(void *arg0, s32 id, s32 st, s32 x,
 /* Draws one picture on a layer of the boost screen. */
 void SuccessBoostMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0xC8);
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x7C + arg1 * 4), 0x943, lbl_1_data_59800[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x7C + arg1 * 4)), 0x943, lbl_1_data_59800[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws a digit or small sign on a layer of the boost screen. */
 void SuccessBoostMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x7C), 0x943, lbl_1_data_598D8[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x7C)), 0x943, lbl_1_data_598D8[arg2], arg3, arg4);
 }
 
 /* Draws the letter grade of an ability, shifted for longer numbers. */
@@ -1115,7 +1097,7 @@ void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     } else if (arg5 >= 10) {
         arg3 -= 2;
     }
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x7C), 0x109B, lbl_1_data_59990[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x7C)), 0x109B, lbl_1_data_59990[arg2], arg3, arg4);
 }
 
 /* Draws an amount of points up to 999. */
@@ -1213,12 +1195,12 @@ void SuccessBoostMenu_BuildScrollBar(u8 *arg0) {
     arg0[0x1B0] = 0;
     arg0[0x1B1] = 1;
     for (i = 0; i < 2; i++) {
-        *(s32 *)(p + 0x1A0) = SurfBuilder_Create(0x40);
+        *(s32 *)(p + 0x1A0) = (s32)SurfBuilder_Create(0x40);
         *(void **)(p + 0x1A8) = Picture_AddEmpty(*(void **)(arg0 + 0xA0));
         p += 4;
     }
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x1A4), 0x943, lbl_1_data_59800[7], 0, 0);
-    Picture_SetData(*(s32 *)(arg0 + 0x1AC), SurfBuilder_Build(*(s32 *)(arg0 + 0x1A4), 1));
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x1A4)), 0x943, lbl_1_data_59800[7], 0, 0);
+    Picture_SetData((void *)(*(s32 *)(arg0 + 0x1AC)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x1A4)), 1)));
     a = Layout_GetPlace(0x943, 0x40021F04);
     b = Layout_GetPlace(0x943, 0x40021F08);
     *(f32 *)(arg0 + 0x1B4) = b[1] - a[1];
@@ -1245,9 +1227,9 @@ extern "C" void SuccessBoostMenu_DrawArrows(void *obj) {
     u8 *p = arg0;
     s32 i;
     if ((s8)arg0[0x75] == 0) {
-        SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x1A0), 0x943, lbl_1_data_59800[lbl_1_data_599BC[(s8)arg0[0x1B1]]], 0, 4);
-        SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x1A0), 0x943, lbl_1_data_59800[(lbl_1_data_599BC + (s8)arg0[0x1B1])[2]], 0, 0);
-        Picture_SetData(*(s32 *)(arg0 + 0x1A8), SurfBuilder_Build(*(s32 *)(arg0 + 0x1A0), 1));
+        SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x1A0)), 0x943, lbl_1_data_59800[lbl_1_data_599BC[(s8)arg0[0x1B1]]], 0, 4);
+        SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x1A0)), 0x943, lbl_1_data_59800[(lbl_1_data_599BC + (s8)arg0[0x1B1])[2]], 0, 0);
+        Picture_SetData((void *)(*(s32 *)(arg0 + 0x1A8)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x1A0)), 1)));
         Pane_SetY(*(void **)(arg0 + 0x1A8), (-48.0f));
         for (i = 0; i < 2; i++) {
             (*(V1FC75C **)(p + 0x1A8))->vf10(1);
@@ -2761,12 +2743,6 @@ s16 markPos20A95C[6][2] = {
     { 26, 337 },
     { 26, 367 },
 };
-extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Picture_Load(void *, s32, s32);
-extern "C" int SurfBuilder_Create(int);
-extern "C" void SurfBuilder_AddGroup(int, int, int);
-extern "C" s32 SurfBuilder_Build(s32, s32);
-extern "C" void Picture_SetData(s32, s32);
 /* Draws the cursor of the list or of the question when leaving. */
 extern "C" void SuccessBoostMenu_DrawCursor(S20A95C *self) {
     s32 vis = 0;
@@ -2803,8 +2779,8 @@ extern "C" void SuccessBoostMenu_DrawCursor(S20A95C *self) {
                 self->x38 = 0;
             }
             self->x38 = (V20A95C *)SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup((int)self->x38, 0x943, pictureNodes20A95C[self->x42 + 5]);
-            Picture_SetData((s32)self->x3c, SurfBuilder_Build((s32)self->x38, 1));
+            SurfBuilder_AddGroup((void *)((int)self->x38), 0x943, pictureNodes20A95C[self->x42 + 5]);
+            Picture_SetData((void *)self->x3c, (void *)((s32)SurfBuilder_Build((void *)self->x38, 1)));
             Pane_SetPosXY(self->x3c, markPos20A95C[self->x40][0], markPos20A95C[self->x40][1]);
             vis = 1;
         }
@@ -2894,8 +2870,8 @@ extern "C" void SuccessBoostMenu_DrawHighlight(void *obj, s32 arg1) {
         self->res[arg1] = 0;
     }
     self->res[arg1] = (VDel213ECC *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup((s32)self->res[arg1], 0x943, lbl_1_data_59800[(arg1 ? 11 : 12) + self->type * 2]);
-    Picture_SetData(self->spr[arg1], SurfBuilder_Build((s32)self->res[arg1], 1));
+    SurfBuilder_AddGroup((void *)self->res[arg1], 0x943, lbl_1_data_59800[(arg1 ? 11 : 12) + self->type * 2]);
+    Picture_SetData((void *)self->spr[arg1], (void *)((s32)SurfBuilder_Build((void *)self->res[arg1], 1)));
     Pane_SetPosXY((void *)self->spr[arg1], (f32)self->x, 68.0f);
     Node_SetAlpha((void *)self->spr[arg1], arg1 ? self->alpha : 0.5f);
 }
@@ -2962,12 +2938,12 @@ extern "C" void SuccessBoostMenu_UpdateDescription(u8 *arg0) {
             delete obj;
             *(S1FC120Obj **)(arg0 + 0x170) = 0;
         }
-        *(s32 *)(arg0 + 0x170) = SurfBuilder_Create(0x40);
+        *(s32 *)(arg0 + 0x170) = (s32)SurfBuilder_Create(0x40);
         mgr = SuccessStage_Get();
         if (mgr != 0) {
             SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0x174), *(void **)(arg0 + 0x170), wide, 0xE, x);
         }
-        SuccessWindow_ShowText(*(void **)(arg0 + 0x178), *(s32 *)(arg0 + 0x180), 0x28, x + 0x12 - wide * 2);
+        SuccessWindow_ShowText(*(void **)(arg0 + 0x178), (void *)(*(s32 *)(arg0 + 0x180)), 0x28, x + 0x12 - wide * 2);
     }
 }
 
@@ -2980,8 +2956,8 @@ extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0x15C) = 0;
     }
-    *(s32 *)(arg0 + 0x15C) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x15C), 0x943, lbl_1_data_59800[0x30], 0, 0);
+    *(s32 *)(arg0 + 0x15C) = (s32)SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x15C)), 0x943, lbl_1_data_59800[0x30], 0, 0);
     for (i = 0; i < 3; i++) {
         s32 v;
         s16 *p;
@@ -2993,9 +2969,9 @@ extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
             v = 0x40040000 - 0x6648;
         }
         p = Layout_GetPlace(0x943, v);
-        SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0x15C), 0x943, lbl_1_data_598D8[i + 0x1E], p[0], p[1] - 4);
+        SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x15C)), 0x943, lbl_1_data_598D8[i + 0x1E], p[0], p[1] - 4);
     }
-    Picture_SetData(*(s32 *)(arg0 + 0x160), SurfBuilder_Build(*(s32 *)(arg0 + 0x15C), 1));
+    Picture_SetData((void *)(*(s32 *)(arg0 + 0x160)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x15C)), 1)));
     (*(Unk1FEB54 **)(arg0 + 0x160))->vf10(1);
 }
 #pragma cplusplus reset

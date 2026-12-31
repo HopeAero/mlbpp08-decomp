@@ -9,6 +9,8 @@
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/stadium.h"
 #include "game/match/field/play_scene.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -33,7 +35,6 @@ extern void Angle_WrapVec3(void *);
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -47,8 +48,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
@@ -270,7 +269,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -381,7 +380,7 @@ extern "C" {
 
 /* Creates Citizens Bank Park (Philadelphia) when that stadium is chosen. */
 s32 CitizensBankPark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x870);
+    s32 result = (s32)Memory_New(0x870);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_166B58);
@@ -392,7 +391,7 @@ s32 CitizensBankPark_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(u32 *)(result + 0x868) = 0;
         *(u8 *)(result + 0x86C) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -625,13 +624,13 @@ s32 fn_1_706194(s32 arg0, s32 arg1) {
 extern void *lbl_1_data_166C10[];
 /* Creates PNC Park (Pittsburgh) when that stadium is chosen. */
 s32 PncPark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_166C10);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_166C10) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

@@ -10,6 +10,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/window_box.h"
 #include "engine/2d/picture_group.h"
+#include "engine/2d/picture.h"
+#include "game/screen.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -51,8 +53,6 @@ extern void *lbl_1_data_1A1F0[];
 extern u8 *Match_GetSide(s32);
 extern void Anim_SetMoverMirrored(s32 *, s32);
 extern void Pane_Draw(void *);
-extern void *Picture_Create(void *);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -191,10 +191,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void *Picture_Destroy(void *, s32);
-extern void Picture_SetAutoPos(void*, s32);
-extern void Picture_SetData(void*, s32);
-extern void Picture_Load(void*, s32, s32);
 
 extern u8 *gMatch;
 
@@ -371,7 +367,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void *Picture_Destroy(void *, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -535,7 +530,6 @@ extern "C" void *Label_Add(void *, s32, s32);
 
 #pragma scheduling reset
 
-extern void *Picture_Destroy(void *, s32);
 
 #pragma opt_propagation off
 
@@ -759,7 +753,8 @@ static inline void side111B40(s32 self, s32 side) {
     ProfileMatch_AddTeamRecord(self, side);
 }
 /* Adds the match that ended to the profiles: win, loss or draw, players, pitches and team. */
-void ProfileMatch_AddResult(s32 self) {
+void ProfileMatch_AddResult(void *self_) {
+    s32 self = (s32)self_;
     s32 second; s32 first; s32 mode; first = ProfileTable_GetSideRecord(0); second = ProfileTable_GetSideRecord(1); mode = Match_GetControlMode();
     if (mode == 0) {
         if (first != 0) {
@@ -1184,8 +1179,8 @@ typedef struct { u16 a; u8 b, c, d, e; } G11390C;
 typedef struct { u32 total; u32 f[9]; u32 s[2][3]; } Row11390C;
 typedef struct { Row11390C r[5]; } Side11390C;
 typedef struct { u32 t0, t4; u32 pair[2][2]; Side11390C side[2]; } S11390C;
-u16 *fn_1_7EABC();
-u16 *fn_1_7EAD8();
+u8 *fn_1_7EABC(s32);
+u8 *fn_1_7EAD8(s32, s32);
 u8 *fn_1_7EB18(s32, s32, s32, s32);
 u8 *fn_1_7EB7C(s32, s32, s32);
 static inline u32 get11390C(G11390C *g, s32 j) {
@@ -1209,14 +1204,14 @@ void ProfileMatch_AddBattedBalls(s32 a0, void *totals, s32 src)
     s32 m;
     s32 n;
     u16 *p;
-    p = fn_1_7EABC(src);
+    p = (u16 *)fn_1_7EABC(src);
     self->t0 += p[1];
     self->t4 += p[0];
     if (self->t0 > 99999) self->t0 = 99999;
     if (self->t4 > 99999) self->t4 = 99999;
     for (i = 0; i < 2; i++) {
         u32 *e = self->pair[i];
-        p = fn_1_7EAD8(src, i);
+        p = (u16 *)fn_1_7EAD8(src, i);
         e[0] += p[1];
         e[1] += p[0];
         if (e[0] > 99999) e[0] = 99999;
@@ -1270,7 +1265,7 @@ void *ProfileCard_Create(s32 arg0) {
         *(void **)(p + 0x6E0) = 0;
         *(void **)(p + 0x6E4) = 0;
     }
-    Screen_AttachNode(p, arg0);
+    Screen_AttachNode(p, (void *)arg0);
     ProfileCard_Build(p);
     return p;
 }
@@ -1384,7 +1379,8 @@ extern "C" void ProfileCard_Show(u8 *self, s32 idx) {
 extern const s32 lbl_1_rodata_F430[][720];
 #pragma cplusplus on
 /* Writes a name on the card of a profile. */
-extern "C" void ProfileCard_SetName(u8 *arg0, s32 arg1) {
+extern "C" void ProfileCard_SetName(u8 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     (*(VObj1140B8 **)(arg0 + 0x6E8))->vf10(1);
     (*(VObj1140B8 **)(arg0 + 0x6E8))->vf40(arg1);
 }
@@ -1411,7 +1407,6 @@ public:
 };
 struct F1141CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
-void Picture_SetData(void *, s32);
 void *Label_Add(void *, s32, s32);
 }
 extern const s32 lbl_1_rodata_14CE8;
@@ -1421,38 +1416,38 @@ extern "C" void ProfileCard_Build(void *arg0) {
     F1141CC v;
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
-    Screen_AttachNode(self + 0xE0, (s32)self);
+    Screen_AttachNode(self + 0xE0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xE0, 0);
     Picture_Load(self + 0xE0, 0xC5C, idPane);
     *(void **)(self + 0x6E0) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(self + 0x6E0), 0xC5C, idFrameAnim);
-    Screen_AttachNode(self + 0x1E0, (s32)self);
+    Screen_AttachNode(self + 0x1E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1E0, 0);
-    Picture_SetData(self + 0x1E0, (s32)SurfBuilder_Build(*(void **)(self + 0x6E0), 1));
+    Picture_SetData(self + 0x1E0, (void *)((s32)SurfBuilder_Build(*(void **)(self + 0x6E0), 1)));
     ((V1141CC *)(self + 0x1E0))->vf10(0);
     Layout_LoadPoint(&v, 0xC5C, idCursorPos);
     *(void **)(self + 0x6E8) = Label_Add(self, 0x20, (u16)lbl_1_rodata_14CE8);
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(self + 0x6E8), 0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0x6E8), v.x, v.y);
-    Screen_AttachNode(self + 0x3E0, (s32)self);
+    Screen_AttachNode(self + 0x3E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x3E0, 0);
     Picture_Load(self + 0x3E0, 0xC5C, idTitle);
     Layout_LoadPoint(&v, 0xC5C, idTitlePos);
-    Screen_AttachNode(self + 0x4E0, (s32)self);
+    Screen_AttachNode(self + 0x4E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x4E0, 0);
     Picture_Load(self + 0x4E0, 0xC5C, idRow[0]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x4E0, v.x, v.y);
     Layout_LoadPoint(&v, 0xC5C, idPromptPos);
-    Screen_AttachNode(self + 0x5E0, (s32)self);
+    Screen_AttachNode(self + 0x5E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x5E0, 0);
     Picture_Load(self + 0x5E0, 0x647, idPrompt[0]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x5E0, v.x, v.y);
     ((V1141CC *)(self + 0x5E0))->vf10(0);
     *(void **)(self + 0x6E4) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(self + 0x6E4), 0xC5C, idMarkAnim);
-    Screen_AttachNode(self + 0x2E0, (s32)self);
+    Screen_AttachNode(self + 0x2E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2E0, 0);
-    Picture_SetData(self + 0x2E0, (s32)SurfBuilder_Build(*(void **)(self + 0x6E4), 1));
+    Picture_SetData(self + 0x2E0, (void *)((s32)SurfBuilder_Build(*(void **)(self + 0x6E4), 1)));
     ((V1141CC *)(self + 0x2E0))->vf10(0);
 }
 #pragma cplusplus reset

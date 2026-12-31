@@ -289,7 +289,7 @@ extern "C" {
 s32 Match_GetControlMode(void);
 u32 Player_GetPitchType(Pitcher_C52F4 *, u32);
 void *Text_GetLanguage(void);
-void Surf_SetQuadX(void *, s32, s16, s16);
+void Surf_SetQuadX(void *, s32, s32, s16);
 void Surf_SetQuadY(void *, s32, s16, s16);
 void PitchHint_DrawName(Panel_C52F4 *);
 void PitchHint_DrawKind(Panel_C52F4 *);
@@ -353,7 +353,7 @@ static inline void stretch_C5578(Panel_C52F4 *self) {
     Surf_SetQuadX(self->back, 1, 0, width);
     Surf_SetQuadY(self->back, 1, 0, 0x2C);
     Surf_SetQuadUv(self->back, 2, 0x14, 0, 0x26, 0x2C);
-    Surf_SetQuadX(self->back, 2, width, width + 0x12);
+    Surf_SetQuadX(self->back, 2, (s16)width, width + 0x12);
     Surf_SetQuadY(self->back, 2, 0, 0x2C);
 }
 /* puts one letter in the row and says how far the next one is */
@@ -512,7 +512,7 @@ extern "C" void PitchHint_DrawKind(Panel_C52F4 *self) {
     Surf_SetQuadX(self->back, 1, 0, x);
     Surf_SetQuadY(self->back, 1, 0, 0x2C);
     Surf_SetQuadUv(self->back, 2, 0x14, 0, 0x26, 0x2C);
-    Surf_SetQuadX(self->back, 2, x, x + 0x12);
+    Surf_SetQuadX(self->back, 2, (s16)x, x + 0x12);
     Surf_SetQuadY(self->back, 2, 0, 0x2C);
     centre_C5578(self);
     if (game_C52F4[0x375D8] == 1) {

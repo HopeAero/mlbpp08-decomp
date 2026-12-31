@@ -64,6 +64,7 @@ void SeasonStats_StoreRoster(void *, void *, void *, void *);
 void Season_AddLineupFlags(void *, s32);
 s32 Season_HasArrangeUniform(void *);
 void SpringCamp_GetSite_631194(s32);
+void SortTable_SetEntry(void *, u32, s32, void *);
 
 #ifdef __cplusplus
 }

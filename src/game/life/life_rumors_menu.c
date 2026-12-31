@@ -302,13 +302,13 @@ void LifeRumorsMenu_Build(S436C08 *self) {
     extern int TabPanel_SetTabTexts();
     extern void *TabPanel_GetPage(void *, s32);
     extern void Window_AddPanelByPair(void *, s32, void *, s32, void *);
-    extern int PageScrollList_New();
+    extern void *PageScrollList_New(void *, void *, void *);
     extern void ScrollListBase_SetExtraRows(void *, s32);
     extern int LifeRumor_GetText();
     extern int Label_Add();
     extern void Window_SetImmediateDraw(void *, s32);
     extern int Window_AddPictureAtXY();
-    extern int PageScrollList_InitByIds();
+    extern void PageScrollList_InitByIds(void *, s32, s32, s32, void *);
     extern int ScrollListBase_AddScrollBarByIds();
     extern int PageScrollList_SetClipRect();
     extern const s32 gLifeRumorsTabTexts[5][4];

@@ -546,7 +546,6 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Announcer_CallOuts(void *);
 
 #pragma dont_inline on
 

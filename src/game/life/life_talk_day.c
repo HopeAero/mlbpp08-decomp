@@ -17,6 +17,11 @@
 #include "game/season/schedule_maker.h"
 #include "game/season/team_news.h"
 #include "game/life/life_real_player_menu.h"
+#include "game/edit/form_menu.h"
+#include "game/life/life_school_panel.h"
+#include "game/roster/player_table.h"
+#include "game/season/performance_score.h"
+#include "game/season/roster_plan.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2B928[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2B92C[] = { 416, 450, 0xFFFF };
@@ -79,7 +84,6 @@ public:
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern s32 LifeText_GetName(s32, s32);
 extern void *lbl_1_data_13ADFC[];
 extern void *lbl_1_data_13ADF0[];
 extern void *fn_1_46CD94(void *);
@@ -141,7 +145,6 @@ s32 Season_GetDayOfMonth(void);
 
 #pragma dont_inline reset
 
-void *IdList_Destroy(void *, int);
 
 #pragma dont_inline on
 
@@ -203,7 +206,6 @@ s32 Schedule_GetWinnerTeam(void *);
 void *PlayerTable_GetById(u16);
 s32 Season_GetYearIndex(void);
 s32 Life_GetPlayerId(void);
-s32 Player_GetAbsence(u16);
 s32 Season_IsAllStarDay(void *);
 s32 Season_IsInPeriod(void *, s32, s32);
 void Life_AddMoney(s32);
@@ -214,7 +216,7 @@ s32 LifeSeason_GetStartKind(void);
 u32 Season_GetStopDate(void *, s32);
 u8 PackedPlayer_GetMainPosition(void *);
 s32 LifeSeason_GetOakley(void);
-s32 Roster_IsPlayerInMajors(u16);
+s32 Roster_IsPlayerInMajors(void *);
 
 #pragma dont_inline on
 
@@ -224,7 +226,6 @@ s32 Roster_IsPlayerInMajors(u16);
 s32 LifeTalk_PickTeammate(s32 lower, s32 same, s32 higher) {
     u32 fn_1_107A00(s32, s32, s32);
     s32 Roster_GetTeamSize(void);
-    extern void *IdList_Create(void *);
     extern u32 PackedPlayer_GetProYears(void *);
     extern int List_AddPlayerId(void *, u16 *);
     extern s32 fn_1_873A4(void *);
@@ -280,13 +281,10 @@ int fn_1_46A640(int* arg0) { return arg0[1]; }
 #pragma dont_inline on
 /* Picks a teammate by chance with some conditions and without repeating another. */
 s32 LifeTalk_PickTeammateLike(s32 team, u16 exclude, u32 byRecord, s32 filter, s32 checkNumber, u16 *out) {
-    extern void *IdList_Create(void *);
     extern u32 fn_1_107A00(s32, s32, s32);
     extern u32 PackedPlayer_GetProYears(void *);
-    extern s32 Roster_IsPlayerInMinors(u16);
     extern int List_AddPlayerId(void *, u16 *);
     extern s32 fn_1_873A4(void *);
-    extern u16 *fn_1_87FE8(void *, u32);
     u8 list[0xA0];
     u16 id;
     s32 count;
@@ -312,10 +310,10 @@ s32 LifeTalk_PickTeammateLike(s32 team, u16 exclude, u32 byRecord, s32 filter, s
             }
         }
         if (filter) {
-            if (byRecord && Roster_IsPlayerInMinors(id)) {
+            if (byRecord && Roster_IsPlayerInMinors((void *)id)) {
                 ok = 0;
             }
-            if (!byRecord && Roster_IsPlayerInMajors(id)) {
+            if (!byRecord && Roster_IsPlayerInMajors((void *)id)) {
                 ok = 0;
             }
         }
@@ -327,7 +325,7 @@ s32 LifeTalk_PickTeammateLike(s32 team, u16 exclude, u32 byRecord, s32 filter, s
         IdList_Destroy(list, -1);
         return 0;
     }
-    *out = *fn_1_87FE8(list, Random_GetBelow(fn_1_873A4(list)));
+    *out = *(u16 *)fn_1_87FE8(list, Random_GetBelow(fn_1_873A4(list)));
     IdList_Destroy(list, -1);
     return 1;
 }
@@ -341,7 +339,6 @@ extern int fn_1_46AA00(void *arg0);
 /* Chooses which player talks to him: a friend of the team first, and if he is Oakley, older or younger. */
 s32 LifeTalk_PickSpeaker(u16 *out, u8 *result, s32 team) {
     extern s32 Life_FindClubIndex(u8);
-    extern s32 PlayerTable_GetRecordTeam(u16);
     extern u32 PackedPlayer_GetProYears(void *);
     extern s32 LifeContact_GetKind(void *);
     extern u32 LifeContact_GetId(void *);
@@ -365,7 +362,7 @@ s32 LifeTalk_PickSpeaker(u16 *out, u8 *result, s32 team) {
         q = LifeContactBook_GetAt(LifeContactBook_Get(), i);
         if (LifeContact_GetKind(q) == 1) {
             v = LifeContact_GetId(q);
-            if (team == Life_FindClubIndex((u8)PlayerTable_GetRecordTeam((u16)v)) && flags == Roster_IsPlayerInMajors((u16)v)) {
+            if (team == Life_FindClubIndex((u8)PlayerTable_GetRecordTeam((void *)((u16)v))) && flags == Roster_IsPlayerInMajors((void *)((u16)v))) {
                 tmp = (u16)v;
                 ((void (*)(void *, u32 *))fn_1_46AA00)(list, &tmp);
             }
@@ -484,10 +481,8 @@ void fn_1_46C834(void);
 s32 *fn_1_46C838(void *, u32);
 int Schedule_IsGameTeam(void *, int, int);
 u32 Life_GetFanCount(void);
-s32 PackedPlayer_CalcAgeOnDate(s32, s32, s32, void *);
 s32 Life_GetSpouse(void);
 s32 *Life_GetFamilyMember(s32);
-s32 LifeDayFlags_IsWeddingDay(void *);
 s32 Life_GetFiancee(void);
 void Life_Retire(void);
 void LifeTalk_GreetTeam(void);
@@ -512,7 +507,7 @@ s32 Season_CalcEventDate(void *, s32, s32);
 u32 fn_1_107A00(s32, s32, s32);
 u32 PackedPlayer_GetId(void *);
 u32 LifeContact_GetId(void *);
-s32 Player_GetTeam(u16);
+void *Player_GetTeam(void *);
 u32 fn_1_4A39B8(void);
 void fn_1_4A39A0(s32);
 u32 fn_1_4A3E84(void);
@@ -580,7 +575,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
     u32 result = Life_IsPlayerInMajors();
     u32 state = Life_GetFanCount();
     Season_GetYearIndex();
-    s32 active = Player_GetAbsence((u16)Life_GetPlayerId());
+    s32 active = Player_GetAbsence((void *)((u16)Life_GetPlayerId()));
     if (LifeDayFlags_IsDebut(LifeDay_GetFlags())) {
         void *player = Life_GetPlayerRecord();
         Season_GetCalendar();
@@ -613,7 +608,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
         s32 found = 0;
         if (kind >= 6 && contact <= 11) {
             LifeTalk_QueueGirlTalk(0xbc, 0);
-            LifeTalk_SetText(0, LifeText_GetName(2, contact - 6));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(2, contact - 6));
             found = 1;
         } else if (kind >= 100 && contact <= 106) {
             LifeTalk_QueueGirlTalk(0xbc, 0);
@@ -647,9 +642,9 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 }
             }
             fn_1_46C7DC(list, -1);
-        } else if (LifeDayFlags_IsWeddingDay(LifeDay_GetFlags())) {
+        } else if (LifeDayFlags_IsWeddingDay((u32 *)LifeDay_GetFlags())) {
             LifeTalk_QueueGirlTalk(0xc3, 0);
-            LifeTalk_SetText(0, LifeText_GetName(2, Life_GetFiancee() - 6));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(2, Life_GetFiancee() - 6));
         } else {
             LifeTalk_QueueGirlTalk(0xc4, 0);
         }
@@ -810,7 +805,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 if (!Life_GetSpouse() && adjust) {
                     LifeContact_AddTrust(entry, 3);
                     LifeTalk_QueueGirlTalk(0x2dd, 0);
-                    if (index != 6) LifeTalk_SetText(0, LifeText_GetName(2, index));
+                    if (index != 6) LifeTalk_SetText(0, (s32)LifeText_GetName(2, index));
                     else LifeTalk_SetText(0, LifeContact_GetPersonName(Life_GetSpouse()));
                 }
             } else {
@@ -852,7 +847,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 if (!Life_GetSpouse() && adjust) {
                     LifeContact_AddTrust(entry, -3);
                     LifeTalk_QueueGirlTalk(0x2de, 0);
-                    if (index != 6) LifeTalk_SetText(0, LifeText_GetName(2, index));
+                    if (index != 6) LifeTalk_SetText(0, (s32)LifeText_GetName(2, index));
                     else LifeTalk_SetText(0, LifeContact_GetPersonName(Life_GetSpouse()));
                 }
             }
@@ -892,7 +887,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
         if (!Life_GetSpouse()) {
             LifeContact_AddTrust(entry, -3);
             LifeTalk_QueueGirlTalk(0x2de, 0);
-            if (index != 6) LifeTalk_SetText(0, LifeText_GetName(2, index));
+            if (index != 6) LifeTalk_SetText(0, (s32)LifeText_GetName(2, index));
             else LifeTalk_SetText(0, LifeContact_GetPersonName(Life_GetSpouse()));
         }
         }
@@ -907,7 +902,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 void *entry = LifeContactBook_GetAt(LifeContactBook_Get(), 6);
                 LifeContact_AddTrust(entry, 3);
                 LifeTalk_QueueGirlTalk(0xdd, 0);
-                LifeTalk_SetText(0, LifeText_GetName(2, 0));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(2, 0));
                 LifeContact_SetDaysSinceTalk((char *)entry, 0);
             }
         } else if (b[7] > 3 || b[10] > 1 || b[11] > 3) {
@@ -916,7 +911,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
             void *entry = LifeContactBook_GetAt(LifeContactBook_Get(), 6);
             LifeContact_AddTrust(entry, 3);
             LifeTalk_QueueGirlTalk(0xdd, 0);
-            LifeTalk_SetText(0, LifeText_GetName(2, 0));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(2, 0));
             LifeContact_SetDaysSinceTalk((char *)entry, 0);
         }
     }
@@ -959,7 +954,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
         for (u32 i = 0; i < rosterSize; i++) {
             u32 candidate = fn_1_107A00(team, Random_GetRange(0, rosterSize), 44);
             player = PlayerTable_GetById((u16)candidate);
-            if (result == Roster_IsPlayerInMajors((u16)candidate) && id != (u16)PackedPlayer_GetId(player))
+            if (result == Roster_IsPlayerInMajors((void *)((u16)candidate)) && id != (u16)PackedPlayer_GetId(player))
                 ((void (*)(void *, void **))fn_1_46C8D0)(list, &player);
         }
         if (fn_1_46C8D4(list)) {
@@ -988,7 +983,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
             void *entry = LifeContactBook_GetAt(LifeContactBook_Get(), i);
             if (LifeContact_GetKind(entry) == 1) {
                 teammate = PlayerTable_GetById((u16)LifeContact_GetId(entry));
-                if (team == Player_GetTeam((u16)LifeContact_GetId(entry)) && (u8)number < (u8)PackedPlayer_GetProYears(teammate)) {
+                if (team == (s32)Player_GetTeam((void *)((u16)LifeContact_GetId(entry))) && (u8)number < (u8)PackedPlayer_GetProYears(teammate)) {
                     excluded = LifeSeason_GetOakley();
                     u16 candidate = LifeContact_GetId(entry);
                     if (candidate != excluded) fn_1_46CB64(list, &teammate);
@@ -1029,7 +1024,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 LifeTalk_SetText(0, (s32)name);
             }
             LifeTalk_QueueGirlTalk(0xd5, 0);
-            LifeTalk_SetText(0, LifeText_GetName(5, 4));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(5, 4));
             LifeContact_AddPerson(20, 1, 5, 1);
         }
         fn_1_46C9D4(list, -1);
@@ -1714,12 +1709,10 @@ s32 *fn_1_46D79C(void *arg0, u32 arg1) {
 #pragma use_lmw_stmw on
 /* Picks an older teammate by chance. */
 s32 LifeTalk_PickVeteran(s32 team, u16 skip, s32 mode, u16 *out) {
-    extern void *IdList_Create(void *);
     extern u32 fn_1_107A00(s32, s32, s32);
     extern u32 PackedPlayer_GetProYears(void *);
     extern int List_AddPlayerId(void *, u16 *);
     extern s32 fn_1_873A4(void *);
-    extern u16 *fn_1_87FE8(void *, u32);
     u8 list[0xA0];
     u16 id;
     s32 n;
@@ -1756,7 +1749,7 @@ s32 LifeTalk_PickVeteran(s32 team, u16 skip, s32 mode, u16 *out) {
         IdList_Destroy(list, -1);
         return 0;
     }
-    *out = *fn_1_87FE8(list, Random_GetBelow(fn_1_873A4(list)));
+    *out = *(u16 *)fn_1_87FE8(list, Random_GetBelow(fn_1_873A4(list)));
     IdList_Destroy(list, -1);
     return 1;
 }
@@ -1894,7 +1887,7 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
                 LifeTalk_QueueGirlTalk(0x13F, 0);
             } else if (!LifeContactBook_FindPerson(LifeContactBook_Get(), 21)) {
                 LifeTalk_QueueGirlTalk(0x11A, 0);
-                LifeTalk_SetText(0, LifeText_GetName(5, 5));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(5, 5));
             }
         } else if (day == Season_GetStopDate(Season_GetCalendar(), 15)) {
             if (mode == 0) {
@@ -1927,12 +1920,12 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
                     u16 rival;
                     if (LifeTalk_FindLineupPlayerAt((void *)team, self, role, &rival, 0) >= 9) {
                         LifeTalk_QueueStory(0x165, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(7, role - 1));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(7, role - 1));
                     } else {
                         LifeTalk_QueueStory(0x164, 0);
                         fn_1_4649B0(0, rival);
                     }
-                    LifeTalk_SetText(0, LifeText_GetName(7, role - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(7, role - 1));
                     break;
                 }
                 default: {
@@ -2038,7 +2031,6 @@ int Schedule_IsGameTeam(void *a, int b, int c);
 u32 fn_1_46E34C(void *p) {
     return (*(u32 *)((u8 *)p + 4) >> 28) & 1;
 }
-u16 *fn_1_87FE8(void *, u32);
  int TradeMove_Copy(); void fn_1_4A3D10(u8); u32 fn_1_4A3D28(void);  
 typedef struct {
     u8 p0[0x1E];
@@ -2052,7 +2044,6 @@ typedef struct { u8 b[0xA0]; } L46E360;
 /* Introduces the new player to the team at his first camp. */
 void LifeTalk_GreetTeam(void) {
     s32 fn_1_873A4(void *);
-    void *IdList_Create(void *);
     s32 r30;
     u16 r29;
     u32 r31;
@@ -2073,7 +2064,7 @@ void LifeTalk_GreetTeam(void) {
         if ((u32)i < Season_CalcEventDate(Season_GetCalendar(), 0, -1) + 7) {
             for (i = 0; i < cnt; i++) {
                 TradeMove_Copy(&st, TeamNews_GetTrade(r30, i));
-                if (st.id != 0 && st.x20 == Season_GetShortYear() && st.x24 == 0x2B && r30 == Player_GetTeam(st.id)) {
+                if (st.id != 0 && st.x20 == Season_GetShortYear() && st.x24 == 0x2B && r30 == (s32)Player_GetTeam((void *)st.id)) {
                     List_AddPlayerId(&list, &st.id);
                 }
             }
@@ -2091,12 +2082,12 @@ void LifeTalk_GreetTeam(void) {
                             p = fn_1_107A00(r30, i, 0x2C);
                             if (p != r29) {
                                 for (j = 0; j < ((s32 (*)())fn_1_873A4)(&list); j++) {
-                                    if (p == *fn_1_87FE8(&list, j)) break;
+                                    if (p == *(u16 *)fn_1_87FE8(&list, j)) break;
                                 }
                                 if (j == ((s32 (*)())fn_1_873A4)(&list)) List_AddPlayerId(&list2, &p);
                             }
                         }
-                        sel = *fn_1_87FE8(&list2, Random_GetBelow(((s32 (*)())fn_1_873A4)(&list2)));
+                        sel = *(u16 *)fn_1_87FE8(&list2, Random_GetBelow(((s32 (*)())fn_1_873A4)(&list2)));
                         if (sel == (u16)LifeSeason_GetOakley()) {
                             LifeTalk_QueueStory(0x174, 0);
                         } else {
@@ -2106,15 +2097,15 @@ void LifeTalk_GreetTeam(void) {
                                 LifeTalk_QueueStory(0x174, 0);
                             }
                         }
-                        LifeTalk_SetPlayer(0, *fn_1_87FE8(&list, n));
+                        LifeTalk_SetPlayer(0, *(u16 *)fn_1_87FE8(&list, n));
                         LifeTalk_SetPlayer(1, sel);
                         IdList_Destroy(&list2, -1);
                     }
                     LifeTalk_QueueStory(0x176, 0);
-                    LifeTalk_SetNumber(0, Season_GetTeamOfPlayer(*fn_1_87FE8(&list, n)));
-                    fn_1_4649B0(0, *fn_1_87FE8(&list, n));
-                    LifeTalk_SetPlayer(0, *fn_1_87FE8(&list, n));
-                    LifeTalk_SetText(0, LifeText_GetName(7, PackedPlayer_GetMainPosition(PlayerTable_GetById(*fn_1_87FE8(&list, n))) - 1));
+                    LifeTalk_SetNumber(0, Season_GetTeamOfPlayer(*(u16 *)fn_1_87FE8(&list, n)));
+                    fn_1_4649B0(0, *(u16 *)fn_1_87FE8(&list, n));
+                    LifeTalk_SetPlayer(0, *(u16 *)fn_1_87FE8(&list, n));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(7, PackedPlayer_GetMainPosition(PlayerTable_GetById(*(u16 *)fn_1_87FE8(&list, n))) - 1));
                 }
                 LifeTalk_QueueStory(0x178, 0);
             }

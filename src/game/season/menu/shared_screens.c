@@ -43,6 +43,15 @@
 #include "engine/math/vec.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/skip_message_window.h"
+#include "game/season/ui/draft_picks_panel.h"
+#include "game/season/ui/passing_picture.h"
+#include "game/season/ui/season_picture.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -87,8 +96,6 @@ struct CObj53EA30 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(s
 extern void SeasonScreen_Init(void *);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
 extern ScreenCallback lbl_1_data_151150[];
-extern s32 Season_GetCalendar(void);
-extern void *SeasonMessage_GetQueue(void);
 extern void *MessageQueue_GetFirstId(void);
 extern s32 MessageQueue_GetFirstKind(void);
 extern void SpeechWindows_Open(void *, void *, s32, s32);
@@ -198,7 +205,7 @@ class Cls5E53C8 { public:
 #pragma cplusplus reset
 s32 PageArrows_GetIndex(void *);
 void StandingsTable_Fill(void *, s32, s32);
-extern s32 Season_IsEventDay(s32, s32, u32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
 static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) {
@@ -237,14 +244,12 @@ class Obj5DCA60 { public:
     virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
     virtual void vfE8(); virtual void vfEC(); virtual void *vfF0(); virtual void *vfF4(void *, s32);
 };
-extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+extern "C" void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 extern "C" void BracketMenu_ShowRoundPicture(void *);
 extern "C" void BracketScreen_AddSimulatorMarks(void *, void *);
-extern "C" void BracketScreen_ShowWholeBracket(void *);
+extern "C" void BracketScreen_ShowWholeBracket(u8 *);
 extern "C" s32 lbl_1_data_151458[2];
 #pragma cplusplus reset
-s32 Postseason_GetRound(void);
-s32 Postseason_IsSeriesClosed(s32);
 #pragma cplusplus on
 class Cls5D928C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int, int); };
 #pragma cplusplus reset
@@ -256,20 +261,17 @@ static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
 }
 extern void *Screen_GetLayer(void *, int);
-extern void *SeasonPicture_New(void *, void *);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
 extern void *Player_GetTeam(void *);
 extern void SeasonPicture_SetKind(void *, void *, void *);
-extern void SeasonPicture_SetVisible(void *, int);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern u32 SeasonOptionBits_IsDraftOn(u32 *);
 extern u32 SeasonOptionBits_AreFreeAgentsOn(u32 *);
 extern s32 Season_PickDayEvent(void *);
 extern void SeasonScreen_FinishWithSound(void *, s32, s32);
-extern void *SeasonPicture_GetFile(void *);
-extern void Scene_AddFile(void *, void *);
+extern void Scene_AddFile(void *, s32);
 extern const s32 lbl_1_rodata_3D4E0[];
 extern void *fn_1_E4D1C(void *);
 extern void fn_1_16070(void *, int);
@@ -382,8 +384,6 @@ typedef struct {
 } Unk5DDD88_Obj;
 extern void *lbl_1_data_1517B0[];
 extern void *lbl_1_data_1517BC[];
-extern void SkipMessageWindow_SetText(s32, s32);
-extern void Window_StartOpening(s32);
 extern s32 *IntListIter_Get(void **);
 extern int IntList_PopBack(void *);
 extern int IntList_IsEmpty(void *);
@@ -401,7 +401,7 @@ extern Unk5DD540_vec lbl_1_data_151738;
 s32 PlayoffSkipMenu_ShowUserResult(void *);
 s32 BracketScreen_IsSecondFadeDone(void *);
 void BracketScreen_SkipSimulation(void *);
-extern void *Schedule_GetSlot(s32, s32);
+extern void *Schedule_GetSlot(void *, s32);
 extern s32 Schedule_IsGameState(void *, s32);
 #pragma cplusplus on
 class Obj5DDF38 {
@@ -416,13 +416,11 @@ public:
 #pragma cplusplus reset
 extern s32 Scene_AreFilesLoaded(void *);
 extern void *BracketMenu_GetParkFiles(void *);
-extern void TodayParkPicture_AddTodaysFiles(void *);
 extern s32 BracketScreen_IsSimulatorIdle(void *);
 extern void BracketScreen_StartMoves(void *);
 
 extern Unk8003E330* AllStarVoteMenu_Create(Unk8003E330*);
 
-extern void Task_Start(void *, s32, s32);
 #pragma cplusplus on
 class Obj5DB7E4 {
 public:
@@ -440,7 +438,6 @@ public:
 
 /* Raise boost when crossing 3 (x1.75) or 6 (x1.20) years of service, then
    scale it by the current-salary band table (gSalaryRaises). */
-extern u16 Contract_GetPastServiceTime(void *);
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -587,7 +584,6 @@ static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 *Season_GetTeamList();
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -1101,7 +1097,7 @@ void *AllStarVoteMenu_New(s32 arg0) {
         p = AllStarVoteMenu_Create(p);
     }
     if (p != 0) {
-        Task_Start(p, arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -1119,7 +1115,6 @@ extern "C" void AllStarVoteMenu_Init(Obj5E0628 *arg0) {
 void AllStarVoteMenu_RequestFiles(void *arg0) {
     extern struct Rod8 lbl_1_rodata_3D448;
     extern const s32 lbl_1_rodata_3D438[];
-    extern void *TeamWordmark_GetSeasonFile(void *, s32);
     extern void *Season_GetTeamLogoFile(void *, s32);
     extern void SeasonScreen_RequestCommonFiles(void *);
     struct Rod8 s = lbl_1_rodata_3D448;
@@ -1130,10 +1125,10 @@ void AllStarVoteMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_3D438), 1);
     p = s.e;
     for (i = 0; i < 2; i++) {
-        r = TeamWordmark_GetSeasonFile(*p, 0);
-        Scene_AddFile(Scene_GetManager(), r);
+        r = (void *)TeamWordmark_GetSeasonFile(*p, 0);
+        Scene_AddFile(Scene_GetManager(), (s32)r);
         r = Season_GetTeamLogoFile(*p, 0);
-        Scene_AddFile(Scene_GetManager(), r);
+        Scene_AddFile(Scene_GetManager(), (s32)r);
         p++;
     }
     SeasonScreen_RequestCommonFiles(arg0);
@@ -1404,7 +1399,7 @@ extern "C" s32 AllStarVoteMenu_GetVoteStage(void *arg0, s32 arg1) {
     res = 9;
     best = -1;
     for (i = 0; i < 11; i++) {
-        s32 d = Season_CalcOffsetDate(Season_GetCalendar(), t.e[i].v[arg1]);
+        s32 d = Season_CalcOffsetDate((s32)Season_GetCalendar(), t.e[i].v[arg1]);
         if (d >= best && cur >= d) {
             res = t.e[i].v[2];
             best = d;
@@ -1427,10 +1422,10 @@ extern "C" s32 AllStarVoteMenu_GetVoteStage(void *arg0, s32 arg1) {
 s32 AllStarVoteMenu_GetVotePhase(void) {
     s32 a = Season_GetToday();
     s32 r = 0;
-    if (a >= Season_CalcOffsetDate(Season_GetCalendar(), 0xC)) {
+    if (a >= Season_CalcOffsetDate((s32)Season_GetCalendar(), 0xC)) {
         r = 1;
     }
-    if (a >= Season_CalcOffsetDate(Season_GetCalendar(), 0x11)) {
+    if (a >= Season_CalcOffsetDate((s32)Season_GetCalendar(), 0x11)) {
         r = 2;
     }
     return r;
@@ -1909,23 +1904,17 @@ void TalkScreen_FadeOut(void *arg0, void *arg1, f32 arg2) {
 }
 
 void TalkScreen_StartCall(void *arg0) {
-    extern void TalkCalls_Start(s32);
-    TalkCalls_Start(M2C_FIELD(arg0, s32 *, 0x2BB4));
+    TalkCalls_Start((void *)M2C_FIELD(arg0, s32 *, 0x2BB4));
 }
 
-void TalkCalls_End(s32);
 void TalkScreen_EndCall(void *arg0) {
-    extern void TalkCalls_End(s32);
-    TalkCalls_End(M2C_FIELD(arg0, s32 *, 0x2BB4));
+    TalkCalls_End((void *)M2C_FIELD(arg0, s32 *, 0x2BB4));
 }
 
-void TalkCalls_IsDone(s32);
 void TalkScreen_IsCallDone(void *arg0) {
-    extern void TalkCalls_IsDone(s32);
-    TalkCalls_IsDone(M2C_FIELD(arg0, s32 *, 0x2BB4));
+    TalkCalls_IsDone((void *)M2C_FIELD(arg0, s32 *, 0x2BB4));
 }
 
-void TalkCalls_Start(s32);
 void TalkScreen_PushInsert(void *arg0) {
     ((void (*)(s32))InsertHost_Push)(M2C_FIELD(arg0, s32 *, 0x2BB0));
 }
@@ -1995,7 +1984,7 @@ void *DayEventScreen_New(void *arg0) {
         p = DayEventScreen_Create(p);
     }
     if (p != 0) {
-        Task_Start(p, (s32)arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -2010,7 +1999,6 @@ typedef struct S5DB2F4 { u8 p0[0x2ba8]; s32 x2ba8; u8 p1[4]; u16 x2bb0; } S5DB2F
 /* Chooses which special event is shown today, such as the draft or the winter meetings. */
 s32 Season_PickDayEvent(void *arg0) {
     void SeasonOptions_AreFreeAgentsOn(void);
-    void Draft_WasHeld(void);
     void SeasonOptions_IsDraftOn(void);
     s32 SpringCamp_GetSite();
     u32 SeasonOptions_IsImprovementOn(void);
@@ -2023,25 +2011,25 @@ s32 Season_PickDayEvent(void *arg0) {
     team = Season_GetToday();
     if (((s32 (*)(s32, s32))Season_FindOpeningDay)(2, 3) == (s32)Season_GetToday()) {
         set_5DB2F4(0, 0x3c0f);
-    } else if (Season_IsEventDay(Season_GetCalendar(), 0, team)) {
+    } else if (Season_IsEventDay((void *)Season_GetCalendar(), 0, team)) {
         if (Season_GetUserLeague() == 0) {
             self->x2ba8 = 1;
         } else {
             self->x2ba8 = 2;
         }
         self->x2bb0 = 0x3c1b;
-    } else if (Season_IsEventDay(Season_GetCalendar(), 5, team)) {
+    } else if (Season_IsEventDay((void *)Season_GetCalendar(), 5, team)) {
         if (Season_GetUserLeague() == 0) {
             self->x2ba8 = 3;
         } else {
             self->x2ba8 = 4;
         }
         self->x2bb0 = 0x3c1c;
-    } else if (Season_IsEventDay(Season_GetCalendar(), 0xc, team)) {
+    } else if (Season_IsEventDay((void *)Season_GetCalendar(), 0xc, team)) {
         set_5DB2F4(5, 0x3c1e);
-    } else if (C5DB2F4(SeasonOptions_IsImprovementOn)() && Season_IsEventDay(Season_GetCalendar(), 0x1f, team)) {
+    } else if (C5DB2F4(SeasonOptions_IsImprovementOn)() && Season_IsEventDay((void *)Season_GetCalendar(), 0x1f, team)) {
         set_5DB2F4(8, 0x3c15);
-    } else if (Season_IsStartOfMonth(Season_GetCalendar(), 3, team)) {
+    } else if (Season_IsStartOfMonth((s32)Season_GetCalendar(), 3, team)) {
         switch (((s32 (*)(void *))SpringCamp_GetSite)(Season_GetUserTeam())) {
         case 2:
             self->x2ba8 = 6;
@@ -2051,21 +2039,21 @@ s32 Season_PickDayEvent(void *arg0) {
             break;
         }
         self->x2bb0 = 0x3c15;
-    } else if (Season_IsEventDay(Season_GetCalendar(), 0x17, team)) {
+    } else if (Season_IsEventDay((void *)Season_GetCalendar(), 0x17, team)) {
         set_5DB2F4(0xd, 0x3c19);
-    } else if (Season_IsRuleDay(Season_GetCalendar(), 1, team)) {
+    } else if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, team)) {
         set_5DB2F4(9, 0x3c0f);
-    } else if (Season_IsRuleDay(Season_GetCalendar(), 0, team) && C5DB2F4(SeasonOptions_IsDraftOn)() && !C5DB2F4(Draft_WasHeld)()) {
+    } else if (Season_IsRuleDay((s32)Season_GetCalendar(), 0, team) && C5DB2F4(SeasonOptions_IsDraftOn)() && !C5DB2F4(Draft_WasHeld)()) {
         if (C5DB2F4(Match_IsSeasonMode)()) {
             set_5DB2F4(0xa, 0x3c17);
         }
-    } else if (Season_IsEventDay(Season_GetCalendar(), 0x3a, team)) {
+    } else if (Season_IsEventDay((void *)Season_GetCalendar(), 0x3a, team)) {
         set_5DB2F4(0xb, 0x3c0f);
     }
     if (Season_GetYearIndex() < lbl_1_bss_2096C - 1) {
-        if (Season_IsEventDay(Season_GetCalendar(), 0x18, team)) {
+        if (Season_IsEventDay((void *)Season_GetCalendar(), 0x18, team)) {
             set_5DB2F4(0xc, 0x3c19);
-        } else if (C5DB2F4(SeasonOptions_AreFreeAgentsOn)() && Season_IsEventDay(Season_GetCalendar(), 0x1c, team)) {
+        } else if (C5DB2F4(SeasonOptions_AreFreeAgentsOn)() && Season_IsEventDay((void *)Season_GetCalendar(), 0x1c, team)) {
             set_5DB2F4(0xe, 0x3c19);
         }
     }
@@ -2095,16 +2083,14 @@ void DayEventScreen_RequestFiles(void *arg0) {
     } else {
         fn_1_230268(arg0);
         Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_3D4E0), 1);
-        p = SeasonPicture_GetFile(*(void **)((u8 *)arg0 + 0x2BA8));
-        Scene_AddFile(Scene_GetManager(), p);
+        p = (void *)SeasonPicture_GetFile((s32)(*(void **)((u8 *)arg0 + 0x2BA8)));
+        Scene_AddFile(Scene_GetManager(), (s32)p);
     }
 }
 
 extern void SeasonScreen_Refresh(void *);
 extern void SeasonScreen_UpdateSceneAudio(void *);
-extern void SeasonPicture_StartEnter(void *);
 extern s32 SeasonPicture_IsMoving(void *);
-extern void SeasonPicture_StartLeave(void *);
 extern s32 Input_IsAcceptPressed(s32);
 struct Rod12b { u32 a, b, c; };
 extern void *lbl_1_data_151034[];
@@ -2210,7 +2196,7 @@ struct Rod12 { u32 a, b, c; };
 extern __declspec(section ".rodata") s32 lbl_1_rodata_3D508[];
 extern ScreenCallback lbl_1_data_151358[];
 extern void *StandingsTable_GetList(void *);
-extern void *StandingsTable_GetHeading(void *);
+extern s32 StandingsTable_GetHeading(void *);
 extern void SeasonScreen_AddListTransition(void *, void *, s32);
 extern void DayGamesBoard_SetDate(void *);
 extern void SeasonScreen_AddConfiguredHelpButtons(void *, void *);
@@ -2255,7 +2241,6 @@ void DayGamesMenu_RequestFiles(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void Screen_AddTitleAt(void *, s32, s32, f32, f32);
-extern "C" void AcceptPrompt_SetPos(void *, void *);
 extern "C" void DayGamesMenu_Build(void *arg0) {
     extern s32 lbl_1_data_151140[];
     s32 *tbl = lbl_1_data_151140;
@@ -2486,7 +2471,7 @@ void *LeagueStandingsMenu_New(s32 arg0) {
         p = LeagueStandingsMenu_Create(p);
     }
     if (p != 0) {
-        Task_Start(p, arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -2558,9 +2543,9 @@ void LeagueStandingsMenu_StartEnter(void *arg0) {
     void *p;
     fn_1_14340(arg0);
     SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(*(void **)((u8 *)arg0 + 0x2BA0)), 1);
-    p = StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
+    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
     SlideGroup_Add(Screen_GetTransitions(arg0), p);
-    p = StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
+    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
     SlideGroup_Start(Screen_GetTransitions(arg0), p, 1, 2, 0, 5);
 }
 
@@ -2568,9 +2553,9 @@ void LeagueStandingsMenu_StartLeave(void *arg0) {
     void *p;
     fn_1_14330(arg0);
     SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(*(void **)((u8 *)arg0 + 0x2BA0)), 2);
-    p = StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
+    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
     SlideGroup_Add(Screen_GetTransitions(arg0), p);
-    p = StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
+    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
     SlideGroup_Start(Screen_GetTransitions(arg0), p, 2, 2, 0, 5);
 }
 
@@ -2708,13 +2693,13 @@ extern "C" void BracketMenu_Build(Obj5DCA60 *arg0) {
     Math_ClearVec4(a);
     SeasonLayout_GetPicturePosition(b, 0x714, lbl_1_data_151458[0]);
     Math_CopyVec4_F118(a, b);
-    *(void **)((u8 *)arg0 + 0x2CBC) = Picture_AddFromFileAt(Screen_GetLayer(arg0, 7), 0x714, lbl_1_data_151448[1], a[0], a[1]);
+    *(void **)((u8 *)arg0 + 0x2CBC) = Picture_AddFromFileAt(Screen_GetLayer(arg0, 7), 0x714, (void *)lbl_1_data_151448[1], a[0], a[1]);
     Picture_SetAutoPos(*(void **)((u8 *)arg0 + 0x2CBC), 0);
     BracketMenu_ShowRoundPicture(arg0);
     *(void **)((u8 *)arg0 + 0x2CB8) = arg0->vfF4(Screen_GetLayer(arg0, 1), *((u8 *)arg0 + 0x2CC0) == 0);
     BracketScreen_AddSimulatorMarks(*(void **)((u8 *)arg0 + 0x2CB8), arg0->vfF0());
     if (*((u8 *)arg0 + 0x2CC0) != 0) {
-        BracketScreen_ShowWholeBracket(*(void **)((u8 *)arg0 + 0x2CB8));
+        BracketScreen_ShowWholeBracket((u8 *)(*(void **)((u8 *)arg0 + 0x2CB8)));
     }
 }
 #pragma cplusplus reset
@@ -2736,7 +2721,7 @@ void BracketMenu_ShowRoundPicture(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     s32 i;
     Math_ClearVec4(v);
-    i = Postseason_GetRound();
+    i = (s32)Postseason_GetRound();
     if (Postseason_IsSeriesClosed(6) != 0) {
         i = 3;
     }
@@ -2957,7 +2942,7 @@ void PlayoffSkipMenu_RequestFiles(void *arg0) {
     BracketMenu_RequestFiles(arg0);
     fn_1_DA864(Scene_GetManager(), &s);
     p = Season_GetTeamLogoFile(Season_GetUserTeam(), 0);
-    Scene_AddFile(Scene_GetManager(), p);
+    Scene_AddFile(Scene_GetManager(), (s32)p);
 }
 
 #pragma cplusplus reset
@@ -3036,7 +3021,6 @@ class V5DD1E8 { public:
 };
 extern "C" void BracketMenu_SetShowWhole(void *, u8);
 extern "C" s32 PlayoffSkipMenu_IsTodayUnplayed(void);
-extern "C" void BracketLines_Hide(void *);
 extern "C" void *fn_1_61A6E8(void *);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void DayAdvance_FlushMessages(u8 *, s32);
@@ -3059,7 +3043,7 @@ extern "C" void PlayoffSkipMenu_Build(u8 *me) {
     void *p;
     BracketMenu_SetShowWhole(me, 0);
     BracketMenu_Build((Obj5DCA60 *)me);
-    if (PlayoffSkipMenu_IsTodayUnplayed() && Season_IsEventDay(Season_GetCalendar(), 0, Season_GetToday())) {
+    if (PlayoffSkipMenu_IsTodayUnplayed() && Season_IsEventDay((void *)Season_GetCalendar(), 0, Season_GetToday())) {
         BracketLines_Hide(BracketMenu_GetBracket(me));
     }
     p = fn_1_61A6E8(((void *(*)(void *, s32))Screen_GetLayer)(me, 0xD));
@@ -3102,7 +3086,7 @@ extern void *lbl_1_data_151714[];
 extern void *lbl_1_data_151720[];
 extern s32 BracketScreen_AreMovesRunning(void *);
 extern s32 PlayoffSkipMenu_IsTodayUnplayed(void);
-extern void fn_1_61A828(s32, s32);
+extern void fn_1_61A828(void *, s32);
 void PlayoffSkipMenu_ShowAcceptPrompt(void *arg0) { ((void (*)(void *))AcceptPrompt_SetVisible)(*(void **)((u8 *)arg0 + 0x2CD8)); }
 
 void PlayoffSkipMenu_BeginDay(void *);
@@ -3126,10 +3110,7 @@ public:
 };
 extern "C" void BracketMenu_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Season_GetSkipTarget(void);
-extern "C" void SkipTarget_SetDay(void *, s32);
 extern "C" void BracketScreen_ShowStopMark(void *);
-extern "C" s32 PassingPicture_IsMoving(s32);
 #pragma dont_inline on
 extern "C" void PlayoffSkipMenu_Update(Obj5DD454 *arg0) {
     BracketMenu_Update(arg0);
@@ -3139,7 +3120,7 @@ extern "C" void PlayoffSkipMenu_Update(Obj5DD454 *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         arg0->unk2E19 = 1;
     }
-    if (PassingPicture_IsMoving(arg0->unk2CC8) == 0) {
+    if (PassingPicture_IsMoving((void *)arg0->unk2CC8) == 0) {
         (arg0->*(arg0->pmf))();
     }
 }
@@ -3165,7 +3146,6 @@ void PlayoffSkipMenu_StepWaitParks(void *arg0) {
 }
 
 extern void *lbl_1_data_1516D8[];
-extern s32 TodayParkPicture_FreeOthers(void *);
 #pragma dont_inline on
 void PlayoffSkipMenu_StepFreeParks(void *arg0) {
     if (TodayParkPicture_FreeOthers(BracketMenu_GetParkFiles(arg0)) != 0) {
@@ -3192,16 +3172,16 @@ extern void BracketScreen_StartFades(void*);
 void PlayoffSkipMenu_StartFades(void *arg0) { BracketScreen_StartFades(((void *(*)(void *))BracketMenu_GetBracket)(arg0)); }
 
 extern void *lbl_1_data_1516F0[];
-extern void fn_1_62FAEC(s32);
+extern void fn_1_62FAEC(void *);
 void PlayoffSkipMenu_StepBegin(void *arg0) {
-    fn_1_62FAEC(*(s32 *)((char *)arg0 + 0x2CE0));
+    fn_1_62FAEC((void *)(*(s32 *)((char *)arg0 + 0x2CE0)));
     *(Unk5DD540_vec *)((char *)arg0 + 0x2CCC) = (*(Unk5DD540_vec *)lbl_1_data_1516F0);
 }
 
 extern Unk5DD540_vec lbl_1_data_1516FC;
-extern s32 fn_1_62FAF8(s32);
+extern s32 fn_1_62FAF8(void *);
 void PlayoffSkipMenu_StepWaitBegin(void *arg0) {
-    if (fn_1_62FAF8(*(s32 *)((char *)arg0 + 0x2CE0)) == 0) {
+    if (fn_1_62FAF8((void *)(*(s32 *)((char *)arg0 + 0x2CE0))) == 0) {
         *(Unk5DD540_vec *)((char *)arg0 + 0x2CCC) = lbl_1_data_1516FC;
     }
 }
@@ -3231,8 +3211,8 @@ void PlayoffSkipMenu_StepWaitFadeAndMoves(void *arg0) {
         if (BracketScreen_AreMovesRunning(((void *(*)(void *))BracketMenu_GetBracket)(arg0)) == 0) {
             if (PlayoffSkipMenu_IsTodayUnplayed() != 0) {
                 u32 v = Season_GetToday();
-                if (Season_IsEventDay(Season_GetCalendar(), 0, v) != 0) {
-                    fn_1_61A828(*(s32 *)((u8 *)arg0 + 0x2CC8), 0);
+                if (Season_IsEventDay((void *)Season_GetCalendar(), 0, v) != 0) {
+                    fn_1_61A828((void *)(*(s32 *)((u8 *)arg0 + 0x2CC8)), 0);
                 }
             }
             *(Unk5DD540_vec *)((u8 *)arg0 + 0x2CCC) = (*(Unk5DD540_vec *)lbl_1_data_151720);
@@ -3333,7 +3313,6 @@ void PlayoffSkipMenu_StepWaitDayAdvance(void *arg0) {
 
 extern void *lbl_1_data_151798[];
 extern void *lbl_1_data_1517A4[];
-void *Season_GetChangeFlags(void);
 s32 DayEvents_HasAnyUser(void *);
 void DayEvents_Clear(void *);
 void PlayoffSkipMenu_StepCheckEvents(void *arg0) {
@@ -3356,8 +3335,8 @@ void PlayoffSkipMenu_StepNextMessage(Unk5DDD88_Obj *arg0) {
         arg0->vec = (*(Unk5DD540_vec *)lbl_1_data_1517B0);
     } else {
         IntList_Last(it, &arg0->unk2CF0);
-        SkipMessageWindow_SetText(arg0->unk2CEC, *IntListIter_Get(it));
-        Window_StartOpening(arg0->unk2CEC);
+        SkipMessageWindow_SetText((u8 *)arg0->unk2CEC, *IntListIter_Get(it));
+        Window_StartOpening((void *)arg0->unk2CEC);
         IntList_PopBack(&arg0->unk2CF0);
         arg0->vec = (*(Unk5DD540_vec *)lbl_1_data_1517BC);
     }
@@ -3429,7 +3408,6 @@ extern s32 Schedule_IsGameState(void *, s32);
 s32 fn_1_5DE0BC(void) { return 7; }
 
 #pragma cplusplus on
-extern "C" s32 SkipTarget_IsPassed(void *);
 #pragma cplusplus on
 extern "C" void PlayoffSkipMenu_StepCheckEnd(Obj5DD5F0 *arg0) {
     s32 v;
@@ -3450,7 +3428,7 @@ extern "C" void PlayoffSkipMenu_StepCheckEnd(Obj5DD5F0 *arg0) {
 #pragma cplusplus reset
 
 s32 PlayoffSkipMenu_IsTodayUnplayed(void) {
-    return Schedule_IsGameState(Schedule_GetSlot(Season_GetToday(), 0), 2) == 0;
+    return Schedule_IsGameState(Schedule_GetSlot((void *)Season_GetToday(), 0), 2) == 0;
 }
 
 #pragma cplusplus reset
@@ -3477,12 +3455,12 @@ void PlayoffSkipMenu_BeginDay(void *arg0) {
     BracketScreen_StartFades(((void *(*)(void *))BracketMenu_GetBracket)(arg0));
     if (PlayoffSkipMenu_IsTodayUnplayed() != 0) {
         u32 v = Season_GetToday();
-        if (Season_IsEventDay(Season_GetCalendar(), 5, v) != 0) {
-            fn_1_61A828(*(s32 *)((u8 *)arg0 + 0x2CC8), 1);
+        if (Season_IsEventDay((void *)Season_GetCalendar(), 5, v) != 0) {
+            fn_1_61A828((void *)(*(s32 *)((u8 *)arg0 + 0x2CC8)), 1);
         } else {
             v = Season_GetToday();
-            if (Season_IsEventDay(Season_GetCalendar(), 0xC, v) != 0) {
-                fn_1_61A828(*(s32 *)((u8 *)arg0 + 0x2CC8), 2);
+            if (Season_IsEventDay((void *)Season_GetCalendar(), 0xC, v) != 0) {
+                fn_1_61A828((void *)(*(s32 *)((u8 *)arg0 + 0x2CC8)), 2);
             }
         }
     }

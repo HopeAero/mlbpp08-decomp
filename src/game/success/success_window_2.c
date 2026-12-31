@@ -3,9 +3,9 @@
 #include "engine/file/surf_builder.h"
 #include "item_data.h"
 #include "game/match/hud/wind_panel.h"
+#include "engine/2d/picture_group.h"
 extern u8 lbl_1_bss_BA58[];
 extern void *Button_Create(void *, void *);
-extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Pane_SetPos(void *, void *);
 extern const f32 lbl_1_rodata_184A0;
 extern const f32 lbl_1_rodata_184A4;
@@ -379,7 +379,7 @@ void *SuccessPage_CreateButton(void *arg0, void *arg1, void *arg2, void *arg3, v
     if (arg4 != 0) {
         v[0] = v[1] = v[2] = 0.0f;
         v[3] = 1.0f;
-        Layout_LoadPoint(v, arg1, arg4);
+        Layout_LoadPoint(v, (s32)arg1, (s32)arg4);
         Pane_SetPos(r, v);
     }
     return r;

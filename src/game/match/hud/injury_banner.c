@@ -19,6 +19,9 @@
 #include "game/ui/panel.h"
 #include "game/ui/team_logo.h"
 #include "engine/gfx/camera.h"
+#include "game/roster/player_code.h"
+#include "game/screen.h"
+#include "game/season/ui/season_team_logo.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -133,11 +136,9 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_B620[];
 extern void *lbl_1_data_B5C0[];
-void Screen_DetachNode(void *);
 void ScorePanel_Build(void *, void *);
 void *ScorePanel_Create(void *);
 extern void *lbl_1_bss_78D8[];
@@ -609,7 +610,6 @@ struct Screen_A2EE8 {
     virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *);
 };
 extern "C" {
-u16 *Text_GetShortenedName(u16 *);
 void *memcpy(void *, const void *, u32);
 }
 #pragma dont_inline off
@@ -695,7 +695,7 @@ extern "C" void InjuryBanner_ShowTreatment(Banner_A2EE8 *self, u16 *name, u32 ki
                 word[letters++] = Letter_A2EE8(name, i) - lbl_1_rodata_14CEC;
             }
         } else if (lbl_1_rodata_14CEE == (lbl_1_rodata_14CEE & letter)) {
-            from = Text_GetShortenedName(name);
+            from = (u16 *)Text_GetShortenedName(name);
             for (at = 0; lbl_1_rodata_14CF4 != (lbl_1_rodata_14CF4 & from[at]); at++) {
                 word[letters++] = from[at];
             }
@@ -817,7 +817,7 @@ extern "C" void InjuryBanner_ShowResult(Banner_A2EE8 *self, u16 *name, s32 kind,
                 word[letters++] = Letter_A2EE8(name, i) - lbl_1_rodata_14CEC;
             }
         } else if (lbl_1_rodata_14CEE == (lbl_1_rodata_14CEE & letter)) {
-            from = Text_GetShortenedName(name);
+            from = (u16 *)Text_GetShortenedName(name);
             for (at = 0; lbl_1_rodata_14CF4 != (lbl_1_rodata_14CF4 & from[at]); at++) {
                 word[letters++] = from[at];
             }
@@ -931,8 +931,6 @@ void fn_1_A3D88(void) {}
 
 void fn_1_A3D8C(void) { lbl_1_bss_78D0[0] = 0; }
 
-void *Fade_Create(void *);
-s32 fn_1_85C1C(void *);
 /* Creates the layer in front of everything, with the fades of the screen. */
 void *FrontLayer_New(void *arg0) {
     void *p = Memory_New(0x40);
@@ -946,15 +944,15 @@ void *FrontLayer_New(void *arg0) {
             q = Scene_Init(q);
         }
         M2C_FIELD(p, void **, 0x38) = q;
-        Screen_AttachNode(M2C_FIELD(p, void **, 0x38), (s32)Engine_GetRootNode());
+        Screen_AttachNode(M2C_FIELD(p, void **, 0x38), (void *)Engine_GetRootNode());
         cam = Memory_New(0x2c0);
         if (cam != 0) {
             cam = Camera_Create(cam);
         }
-        Screen_AttachNode(cam, (s32)M2C_FIELD(p, void **, 0x38));
+        Screen_AttachNode(cam, (void *)M2C_FIELD(p, void **, 0x38));
         Camera_SetClearsDepth(cam, 0);
         M2C_FIELD(p, void **, 0x3c) = Fade_Create(p);
-        fn_1_85C1C(M2C_FIELD(p, void **, 0x38));
+        fn_1_85C1C((s32)M2C_FIELD(p, void **, 0x38));
     }
     lbl_1_bss_78D8[0] = p;
     Task_Start(p, arg0, -1);
@@ -1131,7 +1129,6 @@ extern "C" void ScorePanel_Hide(void *arg0) {
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
 int TeamLogo_ShowArrangeTeam();
-int SeasonTeamLogo_SetMatchTeam();
 #pragma cplusplus on
 class V_A4358 { public: virtual void a(); virtual void b(); virtual void set(s32); };
 extern "C" {
@@ -1146,7 +1143,7 @@ void ScorePanel_Build(void * self_, void * arg_) {
     s32 arg = (s32)arg_;
     s32 i;
 
-    Screen_AttachNode(self + 0x10, arg);
+    Screen_AttachNode(self + 0x10, (void *)arg);
     ((V_A4358 *)(self + 0x10))->set(0);
     u8 *arr[2] = {*(u8 **)(*(u8 **)&lbl_1_bss_12068 + 8), *(u8 **)(*(u8 **)&lbl_1_bss_12068 + 0xC)};
     s32 v[2] = {*arr[0], *arr[1]};
@@ -1175,7 +1172,7 @@ void ScorePanel_Build(void * self_, void * arg_) {
         NumberText_SetAlign(((S_A4358 *)self)->b[i], 1);
         NumberText_SetValue(((S_A4358 *)self)->b[i], 0, 1, 0);
     }
-    Screen_AttachNode(self + 0x100, (s32)(self + 0x10));
+    Screen_AttachNode(self + 0x100, (void *)((self + 0x10)));
     Pane_SetRoot(self + 0x100, 0);
     Picture_Load(self + 0x100, 0x78, 0x40043F2C);
 }

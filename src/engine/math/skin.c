@@ -4,6 +4,7 @@
 #include "engine/math/mtx.h"
 #include "engine/math/skin.h"
 #include "engine/model/shape.h"
+#include "engine/memory.h"
 
 
 #pragma push
@@ -242,39 +243,34 @@ void AnimChannels_Create(void *arg0) {
 }
 
 s32 fn_800570A0(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
     if (arg0 != 0) {
-        if (arg1 > 0) Memory_Delete(arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
 s32 fn_800570E0(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
     if (arg0 != 0) {
-        if (arg1 > 0) Memory_Delete(arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
 s32 fn_80057120(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
     if (arg0 != 0) {
-        if (arg1 > 0) Memory_Delete(arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
 s32 fn_80057160(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
     if (arg0 != 0) {
-        if (arg1 > 0) Memory_Delete(arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
 s32 AnimChannels_Destroy(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
     void fn_8005B294(s32, s32);
     if (arg0 != 0) {
         s32 *p = (s32 *)(arg0 + 0x14C);
@@ -283,18 +279,17 @@ s32 AnimChannels_Destroy(s32 arg0, s32 arg1) {
             *p = 0;
         }
         if (arg1 > 0) {
-            Memory_Delete(arg0);
+            Memory_Delete((void *)arg0);
         }
     }
     return arg0;
 }
 
 s32 SkinBase_Destroy(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
     void __destroy_arr(s32, s32 (*)(s32, s32), s32, s32);
     if (arg0 != 0) {
         __destroy_arr(arg0 + 0x50, AnimChannels_Destroy, 0x150, 2);
-        if (arg1 > 0) Memory_Delete(arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
@@ -487,7 +482,6 @@ static inline void Ctor577B8(u8 *p) {
 void *gSkinSharedMatrix;
 void *gSkin;
 void *Skin_Get(void) {
-    void *Memory_New(u32);
     void __construct_array(void *, void (*)(void *), s32 (*)(s32, s32), s32, s32);
     extern void *lbl_8015694C[];
     extern void *lbl_80156940[];
@@ -516,7 +510,6 @@ void *Skin_Get(void) {
 }
 
 s32 Skin_Destroy(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
     void fn_8005B294(s32, s32);
     void __destroy_arr(s32, s32 (*)(s32, s32), s32, s32);
     s32 sub;
@@ -532,7 +525,7 @@ s32 Skin_Destroy(s32 arg0, s32 arg1) {
         if (arg0 != 0) {
             __destroy_arr(arg0 + 0x50, AnimChannels_Destroy, 0x150, 2);
         }
-        if (arg1 > 0) Memory_Delete(arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }

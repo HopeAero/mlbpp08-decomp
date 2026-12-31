@@ -279,12 +279,12 @@ void LifePlayerNameMenu_FillMissing(void *arg0) {
 extern void *PlayerTable_GetById(u16);
 extern s32 Roster_GetTeamSlot(u8, s32);
 extern void Player_Unpack(void *, void *);
-extern void Player_ReadRosterEntry(void *, s32);
+extern void Player_ReadRosterEntry(void *, void *);
 void LifePlayerNameMenu_PickRealPlayer(void *arg0, void *arg1) {
     s32 a = Random_GetBelow(0x1E) + 1;
     s32 b = Random_GetBelow(Roster_CountTeamPlayers(a));
     Player_Unpack(arg1, PlayerTable_GetById(Roster_GetTeamPlayerIdAt(a, (s16)b)));
-    Player_ReadRosterEntry(arg1, Roster_GetTeamSlot(a, (s16)b));
+    Player_ReadRosterEntry(arg1, (void *)(Roster_GetTeamSlot(a, (s16)b)));
 }
 
 extern void KeyboardScreen_ReceiveKey(void *, void *);

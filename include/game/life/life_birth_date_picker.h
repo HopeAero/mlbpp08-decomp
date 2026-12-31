@@ -19,6 +19,7 @@ void ChangeArrow_Start(void *);
 void *LifeBackdrop_New(void *, void *);
 void LifeBackdrop_SetPicture(void *, s32);
 void LifeStoryPicture_SetPicture(void *, s32);
+s32 LifeBackdrop_FindHouse(void *, s32);
 
 #ifdef __cplusplus
 }

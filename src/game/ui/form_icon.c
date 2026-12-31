@@ -10,6 +10,10 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/form_icon.h"
 #include "game/save/file_save_block.h"
+#include "engine/2d/pane.h"
+#include "engine/system/task.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_code.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -47,7 +51,6 @@ struct V70AA4 {
     virtual void v38(); virtual void v3C(s32);
 };
 #pragma cplusplus reset
-extern void *fn_1_159C0(void *);
 #pragma cplusplus on
 struct VObj70CCC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
@@ -62,7 +65,6 @@ struct V6E0F0 {
     virtual void v18(); virtual s32 v1C();
 };
 #pragma cplusplus reset
-extern void *Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct B6887C { char pad[0x38]; };
 struct C6707C : B6887C {
@@ -866,7 +868,6 @@ static inline s32 IsC6FE7C(u8 *p)
 
 #pragma function_align reset
 
-extern void *Pane_Create(void *);
 extern void *lbl_1_data_88B0[];
 #pragma cplusplus on
 
@@ -896,7 +897,6 @@ extern "C" void *FormIcon_New(void *arg0, s32 arg1) {
 
 extern "C" void *FormIcon_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_88B0[];
-    void *Pane_Destroy(void *, s32);
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
         *(void **)arg0 = ((u8 *)lbl_1_data_88B0);
@@ -934,11 +934,7 @@ void FormIcon_Draw(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetScaleY(void *, f32);
 extern "C" void *AnimPicture_CreateIn(void *, void *);
-extern "C" void fn_1_159B8(void *, s32, s32);
-extern "C" void *fn_1_159C8(void *);
 #pragma cplusplus on
 /* the pictures of the face, by number */
 s32 faces70CCC[10] = { 0x40075FA4, 0x40075FFC, 0x40076054, 0x400760AC, 0x40076104, 0x4007615C, 0x400761B4, 0x400761FC, 0x400842CC, 0x40084324 };
@@ -952,14 +948,14 @@ extern "C" void FormIcon_Build(u8 *arg0, void *arg1) {
     Pane_SetScaleY(arg0 + 0xE0, depth70CCC);
     *(void **)(arg0 + 0x1C0) = AnimPicture_CreateIn(*(void **)(arg0 + 0x1C8), arg0 + 0xE0);
     fn_1_159B8(*(void **)(arg0 + 0x1C0), 0x1F, faces70CCC[0]);
-    PictureAnim_SetLoop(fn_1_159C0(*(void **)(arg0 + 0x1C0)), 1);
-    PictureAnim_SetPlaying(fn_1_159C0(*(void **)(arg0 + 0x1C0)), 1);
+    PictureAnim_SetLoop((void *)fn_1_159C0(*(void **)(arg0 + 0x1C0)), 1);
+    PictureAnim_SetPlaying((void *)fn_1_159C0(*(void **)(arg0 + 0x1C0)), 1);
     Picture_SetLinearFilter(fn_1_159C8(*(void **)(arg0 + 0x1C0)), 1);
     Pane_SetRoot(*(void **)(arg0 + 0x1C0), 0);
     *(void **)(arg0 + 0x1C4) = AnimPicture_CreateIn(*(void **)(arg0 + 0x1C8), arg0 + 0xE0);
     fn_1_159B8(*(void **)(arg0 + 0x1C4), 0x1F, overlays70CCC[0]);
-    PictureAnim_SetLoop(fn_1_159C0(*(void **)(arg0 + 0x1C4)), 1);
-    PictureAnim_SetSpeed(fn_1_159C0(*(void **)(arg0 + 0x1C4)), 0.2f);
+    PictureAnim_SetLoop((void *)fn_1_159C0(*(void **)(arg0 + 0x1C4)), 1);
+    PictureAnim_SetSpeed((void *)fn_1_159C0(*(void **)(arg0 + 0x1C4)), 0.2f);
     Pane_SetRoot(*(void **)(arg0 + 0x1C4), 0);
     ((VObj70CCC *)*(void **)(arg0 + 0x1C4))->vf10(0);
 }
@@ -973,8 +969,6 @@ void FormIcon_SetForm(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" u32 *Match_GetRules(void);
-extern "C" f32 *Pane_GetPos(void *);
 extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 extern "C" void FormIcon_SetPicture(void *arg0, s32 arg1) {
@@ -982,25 +976,25 @@ extern "C" void FormIcon_SetPicture(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     f32 *src;
 
-    if (Match_IsSuccessMode() ? 0 : (*Match_GetRules() >> 18) & 1) {
+    if (Match_IsSuccessMode() ? 0 : (*(u32 *)Match_GetRules() >> 18) & 1) {
         arg1 = 7;
     }
     if (*(s32 *)(self + 0x300) != arg1) {
-        src = Pane_GetPos(*(void **)(self + 0x1C0));
+        src = (f32 *)Pane_GetPos(*(void **)(self + 0x1C0));
         v[0] = src[0];
         v[1] = src[1];
         v[2] = src[2];
         v[3] = src[3];
         fn_1_159B8(*(void **)(self + 0x1C0), 0x1F, faces70CCC[arg1]);
         Pane_SetPos(*(void **)(self + 0x1C0), v);
-        PictureAnim_SetSpeed(fn_1_159C0(*(void **)(self + 0x1C0)), 1.0f);
+        PictureAnim_SetSpeed((void *)fn_1_159C0(*(void **)(self + 0x1C0)), 1.0f);
         if (*(void **)(self + 0x1C4) != 0) {
             ((VObj70CCC *)*(void **)(self + 0x1C4))->vf10(0);
         }
         if (arg1 == 8) {
-            PictureAnim_SetSpeed(fn_1_159C0(*(void **)(self + 0x1C0)), 0.4f);
+            PictureAnim_SetSpeed((void *)fn_1_159C0(*(void **)(self + 0x1C0)), 0.4f);
         } else if (arg1 == 9) {
-            PictureAnim_SetSpeed(fn_1_159C0(*(void **)(self + 0x1C0)), 0.2f);
+            PictureAnim_SetSpeed((void *)fn_1_159C0(*(void **)(self + 0x1C0)), 0.2f);
             if (*(void **)(self + 0x1C4) != 0) {
                 ((VObj70CCC *)*(void **)(self + 0x1C4))->vf10(1);
             }
@@ -1016,23 +1010,21 @@ s32 FormIcon_GetPicture(void *arg0) {
 }
 
 void FormIcon_SetPlaying(u8 *arg0, s32 arg1) {
-    PictureAnim_SetPlaying(fn_1_159C0(*(void **)(arg0 + 0x1C0)), arg1);
+    PictureAnim_SetPlaying((void *)fn_1_159C0(*(void **)(arg0 + 0x1C0)), arg1);
 }
 
 s32 FormIcon_GetFrame(u8 *arg0) {
     f32 frame = 0.0f;
-    frame = PictureAnim_GetTime(fn_1_159C0(*(void **)(arg0 + 0x1C0)));
+    frame = PictureAnim_GetTime((void *)fn_1_159C0(*(void **)(arg0 + 0x1C0)));
     return (s32)frame;
 }
 
 void FormIcon_SetFrame(u8 *arg0, s32 arg1) {
-    PictureAnim_SetTime(fn_1_159C0(*(void **)(arg0 + 0x1C0)), (f32)arg1);
+    PictureAnim_SetTime((void *)fn_1_159C0(*(void **)(arg0 + 0x1C0)), (f32)arg1);
 }
 #pragma cplusplus on
 struct V71028 { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 struct S71028 { u8 pad0[0x1D0]; V71028 *m1d0; u8 pad1d4[0xC]; u8 m1e0[0x100]; s32 m2e0; s32 m2e4; u8 m2e8; u8 pad[3]; u32 m2ec; s32 m2f0; };
-extern "C" void Pane_SetY(void *, f32);
-extern "C" void *fn_1_159C0(void *);
 extern "C" void FormIcon_UpdateChange(void *arg0) {
     S71028 *self = (S71028 *)arg0;
     const f32 frames = 30.0f;
@@ -1056,10 +1048,10 @@ extern "C" void FormIcon_UpdateChange(void *arg0) {
             ((V71028 *)self->m1e0)->v10(0);
             V71028 *p = self->m1d0;
             p->v10(1);
-            PictureAnim_SetPlaying(fn_1_159C0(p), 1);
+            PictureAnim_SetPlaying((void *)fn_1_159C0(p), 1);
             fn_1_159B8(p, 0x1F, overlays70CCC[1]);
-            PictureAnim_SetSpeed(fn_1_159C0(p), 0.8f);
-            PictureAnim_SetTime(fn_1_159C0(p), 0.0f);
+            PictureAnim_SetSpeed((void *)fn_1_159C0(p), 0.8f);
+            PictureAnim_SetTime((void *)fn_1_159C0(p), 0.0f);
             self->m2ec = 0;
             self->m2f0++;
         }
@@ -1072,8 +1064,8 @@ extern "C" void FormIcon_UpdateChange(void *arg0) {
         if (++self->m2ec > 0xd) {
             V71028 *p = self->m1d0;
             fn_1_159B8(p, 0x1F, overlays70CCC[2]);
-            PictureAnim_SetSpeed(fn_1_159C0(p), 1.0f);
-            PictureAnim_SetTime(fn_1_159C0(p), 0.0f);
+            PictureAnim_SetSpeed((void *)fn_1_159C0(p), 1.0f);
+            PictureAnim_SetTime((void *)fn_1_159C0(p), 0.0f);
             self->m2ec = 0;
             self->m2f0++;
         }
@@ -1107,19 +1099,14 @@ void *ZoneGrid_New(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
     if (p == 0) {
         return 0;
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 
 #pragma cplusplus on
 
-extern "C" s32 Pane_TryCast(s32, void *, s32 *);
-extern "C" void Pane_GetLocalRect(f32 *);
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_UpdateMatrix(void *);
-extern "C" void Pane_ClearChanged(void *);
-extern "C" void Pane_StartClip(void *);
-extern "C" void Pane_EndClip(void *);
 const s32 lbl_1_rodata_4500[4] = { 30, 3, 13, 8 };
 void *lbl_1_data_88B0[16] = {
     0, 0, (void *)FormIcon_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)FormIcon_Draw, (void *)Pane_Update,

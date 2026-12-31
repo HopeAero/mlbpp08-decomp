@@ -10,6 +10,9 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
 #include "game/ui/number_text.h"
+#include "engine/math/math.h"
+#include "game/screen.h"
+#include "game/system/mode_checks_and_memory.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -32,8 +35,6 @@ struct VObjB8094Cls {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern s32 Match_IsHomeRunMode(void);
-extern s32 Match_IsPracticeMode(void);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -54,7 +55,6 @@ public:
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern const f32 lbl_1_rodata_51D8[];
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -118,7 +118,7 @@ extern "C" void *PitchName_New(s32 arg0, u8 arg1) {
     *(void **)(obj + 8) = FileData_LoadTexture(0x78, 0x40004060);
     *(void **)(obj + 0xC) = FileData_LoadPalette(0x78, 0x400060C0);
     *(u8 **)(obj + 0x10) = (u8 *)Surf_Create(2, obj + 4, 1, obj + 0xC, 0x12);
-    Screen_AttachNode(obj + 0x20, arg0);
+    Screen_AttachNode(obj + 0x20, (void *)arg0);
     Picture_SetAutoPos(obj + 0x20, 0);
     Picture_SetData(obj + 0x20, *(u8 **)(obj + 0x10) + 0x1C);
     ((VObjB8094Cls *)(obj + 0x20))->vf10(0);
@@ -166,7 +166,6 @@ typedef struct {
     u8 underlined;          /* 0x130 */
     u16 width;              /* 0x132 */
 } NameLabel_8930C;
-extern s8 *fn_1_295A28(u8);
 extern void Surf_SetQuadCount(void *, s32);
 extern void Surf_SetQuadX(void *, s32, s32, s16);
 extern void Surf_SetQuadY(void *, s32, s16, s16);
@@ -209,16 +208,16 @@ void PitchName_Refresh(NameLabel_8930C *self) {
         name = (s8 *)(*(u8 **)(*(u8 **)&gMatch + 0x19FA0) + 0xB5);
     } else if ((u8)pitch == 1 || (u8)pitch == 0x1B) {
         if (*(s8 *)Text_GetLanguage() == 0) {
-            name = fn_1_295A28(1);
+            name = (s8 *)fn_1_295A28(1);
         } else {
-            name = fn_1_295A28(0x1B);
+            name = (s8 *)fn_1_295A28(0x1B);
         }
     } else {
         u8 known = pitch;
         if (known > 0x19) {
             known = 1;
         }
-        name = fn_1_295A28(known);
+        name = (s8 *)fn_1_295A28((u8)known);
     }
     width = 0;
     if (name[8] != 0 && name[8] != 0x55) {
@@ -401,8 +400,6 @@ extern "C" void PitchCount_Show(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 extern void Math_SetFourOnes(f32 *arg0);
-extern s32 SuccessMatch_IsSpecialNow(void);
-extern void Color_SetFromInts(f32 *, s32, s32, s32, s32);
 extern void Node_SetColor(void *, void *);
 typedef struct S89B80 {
     u8 p0[0x38];
@@ -432,7 +429,7 @@ void PitchCount_Build(void * self_, void * arg1_) {
     SurfBuilder_AddFromFileAtPlace(self->res, 0x78, 0x40009F20, 0x78, 0x400065FC);
     SurfBuilder_AddFromFileAtPlace(self->res, 0x78, 0x40009F68, 0x78, 0x400065F8);
     SurfBuilder_AddFromFileAtPlace(self->res, 0x78, 0x40009ED8, 0x78, 0x40006600);
-    Screen_AttachNode(self->obj, arg1);
+    Screen_AttachNode(self->obj, (void *)arg1);
     Picture_SetData(self->obj, SurfBuilder_Build(self->res, 1));
     v = Layout_GetPlace(0x78, 0x40006604);
     self->x[0] = v[0];

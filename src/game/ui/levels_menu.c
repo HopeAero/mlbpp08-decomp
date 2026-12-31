@@ -26,6 +26,12 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/season/injuries_and_player_worth.h"
+#include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/season/ui/season_change_gauge.h"
+#include "game/ui/page_scroll_list.h"
 void ScrollList_SetCursorStill(void *, s32);
 typedef struct { s32 a, b, c; } L5BB54_Vec;
 struct T54863C { s32 a, b, c; };
@@ -71,8 +77,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void WindowHolder_Init(void *, s32);
 extern void CursorFrameHolder_Init(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern s32 YesNoWindow_IsWaiting(s32);
-extern s32 YesNoWindow_ReadAnswer(s32);
 extern void LevelsMenu_SetState(void *, s32);
 extern int CursorFrameHolder_Get(int *);
 void *fn_1_549734(void *);
@@ -92,7 +96,6 @@ public:
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 class VObj54819C { public: virtual ~VObj54819C(); };
 #pragma cplusplus reset
-extern void *Screen_GetLayer(void *, s32);
 extern void MenuButtonHolder_Set(void *, void *);
 typedef struct L54A58C_Pair { u32 a, b; } L54A58C_Pair;
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
@@ -207,7 +210,6 @@ static inline void *q5425F8_at(Q542A8C_It *p) {
 }
 
 extern s32 lbl_1_data_15A84[];
-extern int ScrollListBase_GetIndex();
 extern void *lbl_1_data_1466E0[];
 void MenuButtonHolder_Init(int *arg0, int arg1);
 void *LevelsMenu_Create(void *);
@@ -256,7 +258,6 @@ extern "C" void Screen_Update(void *);
 #pragma cplusplus on
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void fn_1_14348(void);
 
 #pragma dont_inline on
 
@@ -265,7 +266,6 @@ extern "C" void PictureHolder_Set(void *, void *);
 extern "C" void Window_AddPicture(void *, void *, u32, void *, u32);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern "C" void Window_SetImmediateDraw(void *, s32);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" s32 WindowHolder_Access(...);
 extern "C" void WindowHolder_Set(void *, void *);
 class VCell540D94;
@@ -277,7 +277,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
 #pragma cplusplus reset
 
-extern int ScrollListBase_GetIndex(void *);
 
 #pragma dont_inline reset
 
@@ -330,7 +329,6 @@ static inline void Dtor541364(List541364 *p, s32 *vt, s32 *headVt) {
 
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, int);
 
 #pragma inline_depth(8)
 #pragma cplusplus on
@@ -613,7 +611,6 @@ static inline f32 abs545BF4(f32 x) { if (x >= lbl_1_rodata_36F68) return x; retu
 #pragma cplusplus on
 extern "C" int ListCursor_GetIndex(void *);
 extern "C" void *ScrollListBase_GetSlide(void *);
-extern "C" int ScrollListBase_GetIndex(void *);
 
 #pragma cplusplus reset
 
@@ -627,7 +624,6 @@ static inline s32 abs54683C(s32 n) { return (n >> 31 ^ n) - (n >> 31); }
 extern int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
-extern "C" void ScrollListBase_GetScrollPos(void *);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
@@ -823,7 +819,6 @@ extern "C" void LevelsMenu_OnOpen(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_1_17308(void *);
 #pragma cplusplus reset
 /* Hides the top button cursor as the roster level screen closes. */
 extern "C" void LevelsMenu_OnLeave(void *arg0) {
@@ -1144,8 +1139,8 @@ extern "C" void LevelsMenu_WaitWarningClose(u8 *arg0) {
 
 /* Waits for the player's Yes or No answer to confirm roster changes. */
 extern "C" void LevelsMenu_WaitConfirmYesNo(u8 *arg0) {
-    if (YesNoWindow_IsWaiting((s32)YesNoWindowHolder_Get(arg0 + 0x2BA8)) == 0) {
-        if (YesNoWindow_ReadAnswer((s32)YesNoWindowHolder_Get(arg0 + 0x2BA8)) != 0) {
+    if (YesNoWindow_IsWaiting((void *)YesNoWindowHolder_Get(arg0 + 0x2BA8)) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)YesNoWindowHolder_Get(arg0 + 0x2BA8)) != 0) {
             ((int (*)(void *, int))LevelsMenu_ApplyAndExit)(arg0, 0);
         } else {
             ((void (*)(void *, int))CursorFrame_SetStill)(CursorFrameHolder_Access(arg0 + 0x2E04), 0);
@@ -1201,7 +1196,6 @@ extern s32 lbl_1_data_1465BC[];
 int ListCursor_GetIndex(void *);
 
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
-void *PlayerCard_GetNode(void *);
 void Pane_SetPos(void *, void *);
 
 void CursorFrame_SetStill(void *, s32);
@@ -1221,7 +1215,7 @@ extern "C" void LevelsMenu_UpdatePreviewCard(void *self, s32 i, s32 flag) {
         if (i != 0) {
             Buf5492F4 buf;
             SeasonLayout_GetPicturePosition(&buf, (void *)0xC5F, lbl_1_data_1465BC[2]);
-            Pane_SetPos(PlayerCard_GetNode(((Owner5492F4 *)self)->icon[0]), &buf);
+            Pane_SetPos((void *)PlayerCard_GetNode(((Owner5492F4 *)self)->icon[0]), &buf);
             ((void (*)(void *, s32))CursorFrame_SetStill)((void *)CursorFrameHolder_Access(&((Owner5492F4 *)self)->marker), 1);
             ((Cell5492F4 *)PictureHolder_Access(&((Owner5492F4 *)self)->nameBox))->v2(0);
             (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((Owner5492F4 *)self)->frameBox))->v2(0);
@@ -1232,7 +1226,7 @@ extern "C" void LevelsMenu_UpdatePreviewCard(void *self, s32 i, s32 flag) {
             (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((Owner5492F4 *)self)->frameBox))->v2(0);
             ((Cell5492F4 *)PictureHolder_Access(&((Owner5492F4 *)self)->nameBox))->v2(0);
             SeasonLayout_GetPicturePosition(&buf, (void *)0xC5F, lbl_1_data_1465BC[1]);
-            Pane_SetPos(PlayerCard_GetNode(((Owner5492F4 *)self)->icon[0]), &buf);
+            Pane_SetPos((void *)PlayerCard_GetNode(((Owner5492F4 *)self)->icon[0]), &buf);
             ((void (*)(void *, s32))CursorFrame_SetStill)((void *)CursorFrameHolder_Access(&((Owner5492F4 *)self)->marker), 0);
         }
     }
@@ -1255,12 +1249,12 @@ extern "C" void LevelsMenu_SwapSelected(u8 *arg0) {
     s32 it0;
     s32 it1;
     LevelList_GetFirst(&it0, arg0 + 0x2D50);
-    for (int i = 0; i < ScrollListBase_GetIndex(*(void **)(arg0 + 0x2E0C)); i++) {
+    for (int i = 0; i < (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2E0C)); i++) {
         s32 tmp;
         LevelListIter_PostIncrement(&tmp, (void **)&it0, 0);
     }
     LevelList_GetFirst(&it1, arg0 + 0x2D70);
-    for (int i = 0; i < ScrollListBase_GetIndex(*(void **)(arg0 + 0x2E10)); i++) {
+    for (int i = 0; i < (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2E10)); i++) {
         s32 tmp;
         LevelListIter_PostIncrement(&tmp, (void **)&it1, 0);
     }
@@ -1628,7 +1622,6 @@ void LevelsMenu_OnAfterConfirm(void) {
 }
 
 #pragma cplusplus on
-extern "C" void Roster_GetPlayerSlot(u16);
 extern "C" void LevelsMenu_UpdateButtons(void *);
 /* Refills a column's visible rows, appends an empty slot if space remains, and updates roster counters. */
 extern "C" void LevelsMenu_RedrawColumn(u8 *arg0, int arg1) {
@@ -1642,7 +1635,7 @@ extern "C" void LevelsMenu_RedrawColumn(u8 *arg0, int arg1) {
     for (LevelList_GetFirst(&it, arg0 + 0x2D50 + arg1 * 0x20); LevelList_GetEnd(&end, arg0 + 0x2D50 + arg1 * 0x20), LevelList_IsNotEnd(&it, &end); LevelList_GoNext(&it)) {
         bool isPitcher;
         u8 flag;
-        Roster_GetPlayerSlot(((S549738 *)LevelList_GetRow(&it))->a);
+        Roster_GetPlayerSlot((void *)(((S549738 *)LevelList_GetRow(&it))->a));
         isPitcher = PackedPlayer_GetMainPosition(PlayerTable_GetById(((S549738 *)LevelList_GetRow(&it))->a)) == 1;
         if (isPitcher) nPitchers++;
         if (!isPitcher) nFielders++;
@@ -1724,7 +1717,7 @@ void LevelsMenu_BuildButtons(u8 *arg0) {
     s32 i;
     *(L54A58C_Pair *)local10 = *(L54A58C_Pair *)cursorRects54A58C;
     for (i = 0; i < 2; i++) {
-        MenuButtonHolder_Set(p, SeasonButton_New(Screen_GetLayer(arg0, 0xC), i));
+        MenuButtonHolder_Set(p, SeasonButton_New((void *)Screen_GetLayer(arg0, 0xC), i));
         Pane_SetRoot((void *)MenuButtonHolder_Access(p), 0);
         SeasonLayout_GetPicturePosition(local20, (void *)0xC5F, *q);
         Pane_SetPos((void *)MenuButtonHolder_Access(p), local20);
@@ -1739,10 +1732,9 @@ void LevelsMenu_SetButtonDisabled(u8 *arg0, s32 arg1, s32 arg2) {
     Menu_SetButtonDisabled((void *)MenuButtonHolder_Access((int *)(arg0 + arg1 * 4 + 0x2DCC)), arg2);
 }
 
-extern void *Pane_GetPos(int);
 /* Gets the screen position of either the Confirm or Reset button. */
 void LevelsMenu_GetButtonPos(void *arg0, u8 *arg1, s32 arg2) {
-    Math_CopyPoint(arg0, Pane_GetPos(MenuButtonHolder_AccessConst((int *)(arg1 + arg2 * 4 + 0x2DCC))));
+    Math_CopyPoint(arg0, Pane_GetPos((void *)(MenuButtonHolder_AccessConst((int *)(arg1 + arg2 * 4 + 0x2DCC)))));
 }
 
 extern void CursorFrame_SetSizeKind(void *, s32);
@@ -1780,7 +1772,6 @@ void LevelsMenu_SetColumnMax(u8 *arg0, s32 arg1, s32 arg2) {
 
 extern void MenuButtonHolder_Set(void *, void *);
 extern void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
-extern void *PlayerCard_GetNode(void *);
 extern void CursorFrameHolder_Set(void *, void *);
 /* Records the starting number of players in each of the two columns. */
 void LevelsMenu_SetInitialCounts(void *arg0, s32 arg1, s32 arg2) {
@@ -1810,8 +1801,8 @@ void LevelsMenu_BuildPreviewCards(void *arg0) {
     u8 *p = (u8 *)arg0 + 0x2BA0;
     s32 i;
     for (i = 0; i < 2; i++, q += 4, p += 4) {
-        *(void **)(q + 0x2B98) = SeasonPlayerCard_New(arg0, Screen_GetLayer(arg0, 9), 1, 0, 0);
-        CursorFrameHolder_Set(p, CursorFrame_New(PlayerCard_GetNode(*(void **)(q + 0x2B98)), 0));
+        *(void **)(q + 0x2B98) = SeasonPlayerCard_New(arg0, (void *)Screen_GetLayer(arg0, 9), 1, 0, 0);
+        CursorFrameHolder_Set(p, CursorFrame_New((void *)PlayerCard_GetNode(*(void **)(q + 0x2B98)), 0));
         Pane_SetRoot(CursorFrameHolder_Access(p), 0);
         CursorFrame_SetSizeKind(CursorFrameHolder_Access(p), 7);
     }
@@ -2124,15 +2115,6 @@ extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_Init(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 s32 lbl_1_data_1465B8 = 0x40000b70;
 s32 lbl_1_data_1465BC[3] = { 0x400001ac, 0x400001b4, 0x400001b0 };
 void *lbl_1_data_1465C8[70] = {

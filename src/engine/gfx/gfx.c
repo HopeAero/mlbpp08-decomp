@@ -3,6 +3,8 @@
 #include "engine/scene/node.h"
 #include "engine/2d/sprite.h"
 #include "engine/file/depth_clear.h"
+#include "engine/memory.h"
+#include "engine/system/engine.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -156,16 +158,12 @@ typedef struct Unk800423CC {
     Unk800423CCEntry *entries;
     s32 cursor;
 } Unk800423CC;
-s32 Memory_Free(s32);
-void Memory_DeleteArray(void *);
 
 void *memset(void *, int, unsigned long);
 
-extern s32 Engine_GetGraphics(void);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
-extern void *Memory_NewArray(u32);
 extern void KPADSetPosParam(void*, f32, f32);
 extern void KPADSetHoriParam(void*, f32, f32);
 extern void KPADSetDistParam(void*, f32, f32);
@@ -182,7 +180,6 @@ void* Remote_Create(void* arg0) {
 }
 
 extern void Pad_Destroy(void*, int);
-extern void Memory_Delete(void*);
 s32 Remote_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         Pad_Destroy((void *)arg0, 0);
@@ -537,10 +534,10 @@ Unk800423CC *DisplayListBuffer_Destroy(Unk800423CC *arg0, s32 arg1) {
     s32 offset;
     if (arg0 != NULL) {
         arg0->vtbl = ((u8 *)lbl_80155D58);
-        Gfx_WaitDrawDone(Engine_GetGraphics());
+        Gfx_WaitDrawDone((s32)Engine_GetGraphics());
         if (arg0->entries != 0) {
             for (i = 0, offset = 0; i < (u32)arg0->count; offset += 12, i++) {
-                Memory_Free(M2C_FIELD((u8 *)arg0->entries + offset, s32 *, 4));
+                Memory_Free((void *)(M2C_FIELD((u8 *)arg0->entries + offset, s32 *, 4)));
             }
             if (arg0->entries != 0) {
                 Memory_DeleteArray(arg0->entries);
@@ -561,10 +558,10 @@ typedef struct Buf_80042204 { u8 b0; u8 b1; void *data; s32 unk8; } Buf_80042204
 typedef struct Ring_80042204 { u8 pad0[4]; u32 count; u32 index; u32 size; Buf_80042204 *bufs; void *current; } Ring_80042204;
 static inline void Release_80042204(Ring_80042204 *p) {
     u32 i;
-    Gfx_WaitDrawDone(Engine_GetGraphics());
+    Gfx_WaitDrawDone((s32)Engine_GetGraphics());
     if (p->bufs != 0) {
         for (i = 0; i < p->count; i++) {
-            Memory_Free((s32)p->bufs[i].data);
+            Memory_Free((void *)p->bufs[i].data);
         }
         if (p->bufs != 0) {
             Memory_DeleteArray(p->bufs);
@@ -577,10 +574,6 @@ static inline void Release_80042204(Ring_80042204 *p) {
     }
 }
 s32 DisplayListBuffer_Init(void *arg0, u32 count, u32 size) {
-    s32 Engine_GetGraphics(void);
-    s32 Memory_Free(s32);
-    void *Heap_Alloc(void *, s32, s32);
-    void Memory_DeleteArray(void *);
     extern u8 gMem1Heap[];
     Ring_80042204 *p = arg0;
     u32 i;
@@ -608,10 +601,10 @@ s32 DisplayListBuffer_Init(void *arg0, u32 count, u32 size) {
 
 void DisplayListBuffer_Release(Unk800423CC *arg0) {
     u32 i;
-    Gfx_WaitDrawDone(Engine_GetGraphics());
+    Gfx_WaitDrawDone((s32)Engine_GetGraphics());
     if (arg0->entries != 0) {
         for (i = 0; i < arg0->count; i++) {
-            Memory_Free(arg0->entries[i].data);
+            Memory_Free((void *)arg0->entries[i].data);
         }
         if (arg0->entries != 0) {
             Memory_DeleteArray(arg0->entries);
@@ -642,7 +635,8 @@ s32 DisplayListBuffer_GetWriteCursor(Unk800423CC *arg0) {
     return arg0->cursor;
 }
 
-void DisplayListBuffer_EndWrite(Unk800423CC *arg0, u32 arg1) {
+void DisplayListBuffer_EndWrite(Unk800423CC *arg0, void *arg1_) {
+    u32 arg1 = (u32)arg1_;
     Unk800423CCEntry *entry = &arg0->entries[arg0->index];
     u32 start = entry->data;
     if (start > arg1 || arg1 >= arg0->size + start) return; if (arg0->cursor == arg1) return; entry->length = arg1 - arg0->cursor; arg0->cursor = arg1; arg0->entries[arg0->index].ready = 1;
@@ -859,7 +853,7 @@ extern "C" {
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { s32 Engine_GetGraphics(void); extern u8 gMem1Heap[]; }
+extern "C" {  extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
 

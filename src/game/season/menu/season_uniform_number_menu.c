@@ -25,6 +25,10 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/match/hud/count_panel.h"
+#include "game/season/menu/season_player_edit.h"
+#include "game/ui/page_scroll_list.h"
 extern void *lbl_1_data_146918[];
 extern void *PlayerTable_GetById(u16);
 extern s32 PageArrows_GetIndex(void *);
@@ -68,7 +72,6 @@ public:
 };
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 #pragma cplusplus reset
-extern void *Screen_GetLayer(void *, s32);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ListCursor_SetIndex(void *, s32);
 extern int ListCursor_GetIndex(void *);
@@ -179,7 +182,6 @@ static inline void *q5425F8_at(Q542A8C_It *p) {
     return node->items[p->idx & 63];
 }
 
-extern int ScrollListBase_GetIndex();
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -229,7 +231,6 @@ typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 typedef struct Unk54CB10Tbl { Unk54CB10 e[3]; } Unk54CB10Tbl;
 void SeasonUniformNumberMenu_InstallEditingStepMethod(void *, Unk54CB10);
 s32 SeasonUniformNumberMenu_GetSelectedRosterIndex(void *);
-extern void fn_1_14348(void);
 
 #pragma dont_inline on
 
@@ -241,7 +242,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
 #pragma cplusplus reset
 
-extern int ScrollListBase_GetIndex(void *);
 
 #pragma dont_inline reset
 
@@ -420,7 +420,6 @@ static inline f32 abs545BF4(f32 x) { if (x >= lbl_1_rodata_36F68) return x; retu
 
 #pragma cplusplus on
 extern "C" int ListCursor_GetIndex(void *);
-extern "C" int ScrollListBase_GetIndex(void *);
 
 #pragma cplusplus reset
 
@@ -444,7 +443,6 @@ extern int ListCursor_GetIndex(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void fn_1_17308(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -522,8 +520,7 @@ extern "C" void Input_IsNextTabPressed(void *);
 #pragma cplusplus reset
 #pragma dont_inline off
 #pragma inline_depth(8)
-int SeasonPlayerEdit_GetSession();
-static inline s32 get54BA60(void) { return SeasonPlayerEdit_GetSession(); }
+static inline s32 get54BA60(void) { return (s32)SeasonPlayerEdit_GetSession(); }
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -972,7 +969,7 @@ extern "C" void SeasonUniformNumberMenu_UpdateNumberEditor(u8 *self)
         ((VtObj548 *)self)->vf100(SeasonUniformNumberMenu_GetSelectedRosterIndex(self), value);
         NumberText_SetUniformNumber(*(void **)(self + 0x30D8), value, 0);
         NumberText_SetUniformNumber(*(void **)(self + 0x30DC), value, 0);
-        NumberText_SetUniformNumber(*(void **)(self + 0x2FD4 + ScrollListBase_GetIndex(*(void **)(self + 0x2E6C)) * 4), value, 0);
+        NumberText_SetUniformNumber(*(void **)(self + 0x2FD4 + (s32)ScrollListBase_GetIndex(*(void **)(self + 0x2E6C)) * 4), value, 0);
         ((void (*)(void *, s32))ScrollList_SetCursorStill)(*(void **)(self + 0x2E6C), 0);
         (*(O54CBD4 **)(self + 0x2FD0))->v10(0);
         SeasonUniformNumberMenu_RefreshResetButton(self);
@@ -1042,8 +1039,7 @@ extern "C" void SeasonUniformNumberMenu_ChangeSelectedDigit(u8 *self, s32 up)
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Team_CountRetiredNumbers(void *);
-extern "C" void Team_GetRetiredNumbers(void *, s32 *);
+extern "C" void Team_GetRetiredNumbers(s32, s32 *);
 extern "C" s32 Math_CountDecimalDigits(s32 arg0);
 #pragma use_lmw_stmw on
 #pragma function_align 4
@@ -1121,7 +1117,7 @@ extern "C" void SeasonUniformNumberMenu_ApplyRosterNumbers(VtObj548 *arg0, s32 *
 
 /* Finds the roster entry whose number is being edited. */
 extern "C" s32 SeasonUniformNumberMenu_GetSelectedRosterIndex(void *arg0) {
-    s32 r = ScrollListBase_GetIndex(*(void **)((u8 *)arg0 + 0x2E6C));
+    s32 r = (s32)ScrollListBase_GetIndex(*(void **)((u8 *)arg0 + 0x2E6C));
     if (PageArrows_GetIndex(*(void **)((u8 *)arg0 + 0x2E58)) == 1) {
         r += *(s32 *)((u8 *)arg0 + 0x2CDC);
     }
@@ -1293,8 +1289,6 @@ void TabbedScrollList_InitHeaderByIds(void *, void *, s32, void *, s32, s32, s32
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 void *SeasonRosterNameRow_New(void *, s32);
-void *ScrollListBase_GetLayerNode(void *, s32);
-void ScrollListBase_AddRowNode(void *, void *, s32);
 void *TabPanel_New(void *, s32, s32);
 void TabPanel_SetTabPictures(void *, s32, s32 *, s32);
 void fn_1_A433C(void *, s32);
@@ -1335,11 +1329,11 @@ extern "C" void SeasonUniformNumberMenu_BuildRosterAndNumberPanel(void *arg0) {
     Screen54DC *self = (Screen54DC *)arg0;
     self->numbers = self->getNumbers();
     s32 used[21] = { 0 };
-    s32 count = Team_CountRetiredNumbers(self->numbers);
-    Team_GetRetiredNumbers(self->numbers, used);
+    s32 count = Team_CountRetiredNumbers((s32)self->numbers);
+    Team_GetRetiredNumbers((s32)self->numbers, used);
     Point54DC markPos, usedPos, rowPos, gap, origin;
     Point54DC usedSize, bigPos, smallPos, arrowPos, rowEnd, digitSize, corner, cornerX, cornerY, helpPos;
-    self->panel = TabbedScrollList_New(self, Screen_GetLayer(self, 9));
+    self->panel = TabbedScrollList_New(self, (void *)Screen_GetLayer(self, 9));
     self->texts = (Widget54DC *)Window_New(ScrollListBase_GetLayerNode(self->panel, 1));
     Window_SetImmediateDraw(self->texts, 0);
     Pane_SetRoot(self->texts, 0);
@@ -1430,7 +1424,7 @@ extern "C" void SeasonUniformNumberMenu_BuildRosterAndNumberPanel(void *arg0) {
     }
     ScrollListBase_AddScrollBarByIds(self->panel, 0xBAD, tabPos54C, 1);
     TabbedScrollList_InitHeaderByIds(self->panel, self->cursors[0], 0xBAD, arrowPos54C, 2, 0, 0);
-    self->help = (Widget54DC *)HelpBox_New(Screen_GetLayer(self, 0xB), 0x100, 0x30);
+    self->help = (Widget54DC *)HelpBox_New((void *)Screen_GetLayer(self, 0xB), 0x100, 0x30);
     Pane_SetRoot(self->help, 0);
     SeasonLayout_GetPicturePosition(&helpPos, (void *)0xBAD, helpText54C);
     Pane_SetPos(self->help, &helpPos);
@@ -1510,16 +1504,6 @@ extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_Init(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 void *lbl_1_data_146918[102] = {
     0, 0, (void *)SeasonUniformNumberMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)SeasonUniformNumberMenu_Release, (void *)SeasonScreen_Init,

@@ -82,6 +82,8 @@ s32 Life_StoreItem(void *);
 u16 *LifeStats_GetVersusPlayer(u16);
 s32 LifeGrowth_LearnFromPlayer(void *, u8);
 s32 LifeGrowth_LearnPitchesFromPlayer(void *, u8);
+void *LifeStats_GetVersusClub(s32, void *);
+void LifeStats_SetVersusClub(s32, void *, void *);
 
 #ifdef __cplusplus
 }

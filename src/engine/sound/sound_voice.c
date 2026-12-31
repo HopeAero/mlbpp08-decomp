@@ -7,6 +7,7 @@
 #include "engine/sound/sound_engine.h"
 #include "engine/sound/sound_load.h"
 #include "engine/sound/sound_sequence.h"
+#include "engine/sound/sound_work.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -266,7 +267,6 @@ static inline s32 fn_800352B4_busy(s32 id) {
 
 extern s32 gSoundPadSpeakers;
 
-void *SoundWork_Alloc(s32);
 void DCFlushRange(void *, u32);
 s32 AICheckInit(void);
 void AIInit(s32);
@@ -288,7 +288,7 @@ void Sound_InitLibrary(void) {
         AIInit(0);
     }
     if (AXIsInit() == 0) {
-        AXInitSpecifyMem(55, SoundWork_Alloc(55 * 744));
+        AXInitSpecifyMem(55, (void *)SoundWork_Alloc(55 * 744));
         SoundWork_Alloc(55 * 180);
         MIXInitSpecifyMem();
     }

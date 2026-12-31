@@ -27,6 +27,7 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/pitch_name_keyboard.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -284,7 +285,6 @@ void Pane_SetPos(void *, void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Color_Copy(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, int, void *);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Pane_SetPos(void *, void *);
@@ -1421,7 +1421,6 @@ extern void Sound_CheckPlaying(void *, s32);
 void fn_1_67D95C(void) {
 }
 #pragma cplusplus on
-extern "C" void Color_SetAlpha(void *, f32);
 extern "C" void SeasonAdvanceButton_GetFullButtonPosition(void *arg0, s32 arg1);
 extern "C" void SeasonAdvanceButton_GetSmallButtonPosition(void *arg0, s32 arg1);
 extern "C" f32 SeasonAdvanceButton_GetSlideDistance(s32 arg0);
@@ -1452,7 +1451,7 @@ struct Button_67D960 {
 };
 struct Color_67D960 {
     f32 r, g, b, a;
-    Color_67D960(const Quad_67D960 &from) { Color_Copy(this, (void *)&from); }
+    Color_67D960(const Quad_67D960 &from) { Color_Copy((f32 *)this, (f32 *)((void *)&from)); }
 } __attribute__((aligned(16)));
 #define PLACE_67D960(kind) (((Quad_67D960 (*)(s32))SeasonAdvanceButton_GetFullButtonPosition)(kind))
 #define SMALL_PLACE_67D960(kind) (((Quad_67D960 (*)(s32))SeasonAdvanceButton_GetSmallButtonPosition)(kind))

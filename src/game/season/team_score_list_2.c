@@ -179,7 +179,7 @@ typedef struct Unk5BD834 {
     u32 pad : 12;
 } Unk5BD834;
 
-extern void *Stats_CalcRate(u32, u32);
+extern s32 Stats_CalcRate(s32, s32);
 
 f32 TeamRecord_CalcGamesBehind(s32 arg0, s32 arg1) {
     Unk5BD834 *q;
@@ -301,7 +301,7 @@ void *fn_1_5BE630(void *arg0) {
         c += StatKind_GetSeasonValue(0x4f, id);
     }
     sum = a + c;
-    return Stats_CalcRate(sum, sum + b);
+    return (void *)Stats_CalcRate((u32)sum, (u32)(sum + b));
 }
 #pragma use_lmw_stmw reset
 #pragma dont_inline on

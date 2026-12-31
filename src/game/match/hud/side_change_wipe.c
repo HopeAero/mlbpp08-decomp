@@ -20,6 +20,7 @@
 #include "game/roster/player_card.h"
 #include "engine/gfx/camera.h"
 #include "game/match/hud/replay_wipe.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
@@ -385,7 +386,6 @@ Made_BB0DC madeEmblems_BB0DC[38] = {
     { 0xf11, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
     { 0xf12, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
 };
-extern "C" Color_BB0DC *Math_SetFourFloats(Color_BB0DC *, f32, f32, f32, f32);
 extern "C" Color_BB0DC *Math_SetVec4(Color_BB0DC *, f32, f32, f32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
@@ -402,10 +402,10 @@ extern "C" void SideChangeWipe_Update(Presentation_BB0DC *self) {
     self->fading = 0;
     if (self->finished == 0 && self->time <= 80.0f) {
         f32 alpha1 = SideChangeWipe_GetProgress(self, 0.0f, 20.0f);
-        { Color_BB0DC color; Quad_SetCornerColor(&self->back, 0, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
-        { Color_BB0DC color; Quad_SetCornerColor(&self->back, 1, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
-        { Color_BB0DC color; Quad_SetCornerColor(&self->back, 2, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
-        { Color_BB0DC color; Quad_SetCornerColor(&self->back, 3, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
+        { Color_BB0DC color; Quad_SetCornerColor(&self->back, 0, (Color_BB0DC *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
+        { Color_BB0DC color; Quad_SetCornerColor(&self->back, 1, (Color_BB0DC *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
+        { Color_BB0DC color; Quad_SetCornerColor(&self->back, 2, (Color_BB0DC *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
+        { Color_BB0DC color; Quad_SetCornerColor(&self->back, 3, (Color_BB0DC *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
         Node_SetChildrenAlpha(&self->title, alpha1);
         Node_SetAlpha(&self->upper, alpha1);
         Node_SetAlpha(&self->lower, alpha1);
@@ -454,10 +454,10 @@ extern "C" void SideChangeWipe_Update(Presentation_BB0DC *self) {
         f32 done5 = SideChangeWipe_GetProgress(self, 50.0f, 80.0f);
         if (0.0f != done5) {
             value = 1.0f - done5;
-            { Color_BB0DC color; Quad_SetCornerColor(&self->back, 0, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
-            { Color_BB0DC color; Quad_SetCornerColor(&self->back, 1, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
-            { Color_BB0DC color; Quad_SetCornerColor(&self->back, 2, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
-            { Color_BB0DC color; Quad_SetCornerColor(&self->back, 3, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
+            { Color_BB0DC color; Quad_SetCornerColor(&self->back, 0, (Color_BB0DC *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
+            { Color_BB0DC color; Quad_SetCornerColor(&self->back, 1, (Color_BB0DC *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
+            { Color_BB0DC color; Quad_SetCornerColor(&self->back, 2, (Color_BB0DC *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
+            { Color_BB0DC color; Quad_SetCornerColor(&self->back, 3, (Color_BB0DC *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
             Node_SetChildrenAlpha(&self->title, value);
             Node_SetAlpha(&self->upper, value);
             Node_SetAlpha(&self->lower, value);
@@ -513,10 +513,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     self->camera.show(0);
     Screen_AttachNode(&self->back, (void *)&self->camera);
     Quad_SetRect(&self->back, (Color_BB0DC *)Math_SetRect(&rect, 0.0f, 0.0f, 512.0f, 448.0f));
-    Quad_SetCornerColor(&self->back, 0, Math_SetFourFloats(&back0, 0.0f, 0.2f, 0.4f, 1.0f));
-    Quad_SetCornerColor(&self->back, 1, Math_SetFourFloats(&back1, 0.0f, 0.2f, 0.4f, 1.0f));
-    Quad_SetCornerColor(&self->back, 2, Math_SetFourFloats(&back2, 0.0f, 0.2f, 0.4f, 1.0f));
-    Quad_SetCornerColor(&self->back, 3, Math_SetFourFloats(&back3, 0.0f, 0.2f, 0.4f, 1.0f));
+    Quad_SetCornerColor(&self->back, 0, (Color_BB0DC *)Math_SetFourFloats(&back0, 0.0f, 0.2f, 0.4f, 1.0f));
+    Quad_SetCornerColor(&self->back, 1, (Color_BB0DC *)Math_SetFourFloats(&back1, 0.0f, 0.2f, 0.4f, 1.0f));
+    Quad_SetCornerColor(&self->back, 2, (Color_BB0DC *)Math_SetFourFloats(&back2, 0.0f, 0.2f, 0.4f, 1.0f));
+    Quad_SetCornerColor(&self->back, 3, (Color_BB0DC *)Math_SetFourFloats(&back3, 0.0f, 0.2f, 0.4f, 1.0f));
     Screen_AttachNode(&self->title, (void *)&self->camera);
     Pane_SetPosXY(&self->title, 256.0f, 224.0f);
     self->titleImage = (Image_BB0DC *)SurfBuilder_Create(0x40);
@@ -540,10 +540,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->ray[i], (void *)&self->camera);
         for (j = 0; j < 4; j++) {
-            rayA = *Math_SetFourFloats(&a0, 1.0f, 1.0f, 1.0f, 0.5f);
-            rayB = *Math_SetFourFloats(&b0, 1.0f, 1.0f, 1.0f, 1.0f);
-            rayC = *Math_SetFourFloats(&c0, 1.0f, 1.0f, 1.0f, 0.5f);
-            rayD = *Math_SetFourFloats(&d0, 1.0f, 1.0f, 1.0f, 1.0f);
+            rayA = *(Color_BB0DC *)Math_SetFourFloats(&a0, 1.0f, 1.0f, 1.0f, 0.5f);
+            rayB = *(Color_BB0DC *)Math_SetFourFloats(&b0, 1.0f, 1.0f, 1.0f, 1.0f);
+            rayC = *(Color_BB0DC *)Math_SetFourFloats(&c0, 1.0f, 1.0f, 1.0f, 0.5f);
+            rayD = *(Color_BB0DC *)Math_SetFourFloats(&d0, 1.0f, 1.0f, 1.0f, 1.0f);
             self->rayQuad[i][j] = (Image_BB0DC *)TexQuad_New(&self->ray[i], image, palette, 0x22, &rayD, &rayC, &rayB, &rayA);
             TexQuad_SetIgnoreParent(self->rayQuad[i][j], 0);
             TexQuad_SetSize(self->rayQuad[i][j], 10.0f, 128.0f);
@@ -557,10 +557,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     palette = FileData_LoadPalette(0x84F, 0x4000E6C0);
     Screen_AttachNode(&self->halo, (void *)&self->camera);
     for (j = 0; j < 4; j++) {
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color_BB0DC *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color_BB0DC *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color_BB0DC *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->haloQuad[j] = (Image_BB0DC *)TexQuad_New(&self->halo, image, palette, 0x24, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_SetIgnoreParent(self->haloQuad[j], 0);
         TexQuad_SetSize(self->haloQuad[j], 128.0f, 128.0f);
@@ -573,10 +573,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     Screen_AttachNode(&self->ring, (void *)&self->camera);
     for (j = 0; j < 4; j++) {
         Color_BB0DC d, c, b, a;
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color_BB0DC *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color_BB0DC *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color_BB0DC *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->ringQuad[j] = (Image_BB0DC *)TexQuad_New(&self->ring, image, palette, 0x24, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_SetIgnoreParent(self->ringQuad[j], 0);
         TexQuad_SetSize(self->ringQuad[j], 108.0f, 108.0f);
@@ -591,10 +591,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     Screen_AttachNode(&self->plate, (void *)&self->camera);
     for (j = 0; j < 3; j++) {
         Color_BB0DC d, c, b, a;
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color_BB0DC *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color_BB0DC *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color_BB0DC *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->plateQuad[j] = (Image_BB0DC *)TexQuad_New(&self->plate, image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_SetIgnoreParent(self->plateQuad[j], 0);
         TexQuad_SetSize(self->plateQuad[j], size[j][0], size[j][1]);
@@ -630,10 +630,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
         palette = FileData_LoadPalette(madeEmblems_BB0DC[12].file, madeEmblems_BB0DC[12].palette[away]);
             {
                 Color_BB0DC d, c, b, a;
-                cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerB = *(Color_BB0DC *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerC = *(Color_BB0DC *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerD = *(Color_BB0DC *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
                 self->emblemQuad = (Image_BB0DC *)TexQuad_New(&self->emblem, image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
                 TexQuad_SetIgnoreParent(self->emblemQuad, 0);
                 TexQuad_SetSize(self->emblemQuad, emblemSize_BB0DC[0], emblemSize_BB0DC[1]);
@@ -644,10 +644,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
         palette = FileData_LoadPalette(leagueEmblems_BB0DC[emblem - 0x43].file, leagueEmblems_BB0DC[emblem - 0x43].palette);
             {
                 Color_BB0DC d, c, b, a;
-                cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerB = *(Color_BB0DC *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerC = *(Color_BB0DC *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerD = *(Color_BB0DC *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
                 self->emblemQuad = (Image_BB0DC *)TexQuad_New(&self->emblem, image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
                 TexQuad_SetIgnoreParent(self->emblemQuad, 0);
                 TexQuad_SetSize(self->emblemQuad, emblemSize_BB0DC[0], emblemSize_BB0DC[1]);
@@ -660,10 +660,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
         palette = FileData_LoadPalette(madeEmblems_BB0DC[pattern].file, madeEmblems_BB0DC[pattern].palette[color]);
             {
                 Color_BB0DC d, c, b, a;
-                cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerB = *(Color_BB0DC *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerC = *(Color_BB0DC *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerD = *(Color_BB0DC *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
                 self->emblemQuad = (Image_BB0DC *)TexQuad_New(&self->emblem, image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
                 TexQuad_SetIgnoreParent(self->emblemQuad, 0);
                 TexQuad_SetSize(self->emblemQuad, emblemSize_BB0DC[0], emblemSize_BB0DC[1]);
@@ -679,10 +679,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
         }
             {
                 Color_BB0DC d, c, b, a;
-                cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerB = *(Color_BB0DC *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerC = *(Color_BB0DC *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerD = *(Color_BB0DC *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
                 self->emblemQuad = (Image_BB0DC *)TexQuad_New(&self->emblem, image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
                 TexQuad_SetIgnoreParent(self->emblemQuad, 0);
                 TexQuad_SetSize(self->emblemQuad, emblemSize_BB0DC[0], emblemSize_BB0DC[1]);
@@ -694,10 +694,10 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     Screen_AttachNode(&self->leaf, (void *)&self->camera);
     for (i = 0; i < 9; i++) {
         Color_BB0DC d, c, b, a;
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color_BB0DC *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color_BB0DC *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color_BB0DC *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->leafQuad[i] = (Image_BB0DC *)TexQuad_New(&self->leaf, image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_SetIgnoreParent(self->leafQuad[i], 0);
         TexQuad_SetSize(self->leafQuad[i], leaves_BB0DC[i].width, leaves_BB0DC[i].height);

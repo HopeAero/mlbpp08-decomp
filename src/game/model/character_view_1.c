@@ -4,6 +4,10 @@
 #include "engine/model/texture_set.h"
 #include "game/anim/umpire_anim_and_dressing.h"
 #include "game/model/model_files.h"
+#include "engine/model/model_node.h"
+#include "game/anim/character_view_anim.h"
+#include "game/model/model.h"
+#include "game/profile/profile_match.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -546,7 +550,6 @@ typedef struct BitPacker8300 {
 
 #pragma dont_inline reset
 
-extern s32 CharacterView_GetPoseRow(void *);
 
 #pragma dont_inline on
 
@@ -811,8 +814,6 @@ extern s32 CharacterView_GetPoseRow(void *);
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_StepBegin(void *);
-extern "C" void UmpireAnim_StepRunGesture(void *);
 typedef struct Pmf_144ABC { s32 delta; s32 index; void (*fn)(); } Pmf_144ABC;
 typedef struct Step_144ABC { Pmf_144ABC v; const char *name; } Step_144ABC;
 #pragma explicit_zero_data on
@@ -834,14 +835,6 @@ Pmf_144ABC s_144ABC_src1 = { 0, -1, (void (*)())UmpireAnim_StepRunGesture };
 #pragma cplusplus on
 /* What runs a list of steps: the owner, the step each level starts with, the level, and what is running at each one. */
 struct StepRun { s32 unk0; void *anim; u8 pad8[0x18]; void *owner; s32 first[3]; s32 level; s32 step[3]; void *table[3]; s32 count[3]; };
-extern "C" void UmpireAnim_RunReady(void *);
-extern "C" void UmpireAnim_RunStrike(void *);
-extern "C" void UmpireAnim_RunBall(void *);
-extern "C" void UmpireAnim_RunHitByPitch(void *);
-extern "C" void UmpireAnim_RunCloseBall(void *);
-extern "C" void UmpireAnim_RunLastStrike(void *);
-extern "C" void UmpireAnim_RunFoul(void *);
-extern "C" void UmpireAnim_RunHomeRun(void *);
 typedef struct Pmf_144D10 { s32 delta; s32 index; void (*fn)(); } Pmf_144D10;
 typedef struct Step_144D10 { Pmf_144D10 v; const char *name; } Step_144D10;
 #pragma explicit_zero_data on
@@ -882,8 +875,6 @@ static Pmf_144F18 s_144F18_src2 = { 0, -1, (void (*)())UmpireAnim_EndReady };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_WaitStrike(void *);
-extern "C" void UmpireAnim_WaitStrikeReturn(void *);
 typedef struct Pmf_145244 { s32 delta; s32 index; void (*fn)(); } Pmf_145244;
 typedef struct Step_145244 { Pmf_145244 v; const char *name; } Step_145244;
 #pragma explicit_zero_data on
@@ -905,9 +896,6 @@ static Pmf_145244 s_145244_src4 = { 0, -1, (void (*)())UmpireAnim_EndStrike };
 #pragma scheduling on
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_StartBall(void *);
-extern "C" void UmpireAnim_WaitBall(void *);
-extern "C" void UmpireAnim_WaitBallReturn(void *);
 typedef struct Pmf_145A20 { s32 delta; s32 index; void (*fn)(); } Pmf_145A20;
 typedef struct Step_145A20 { Pmf_145A20 v; const char *name; } Step_145A20;
 #pragma explicit_zero_data on
@@ -927,9 +915,6 @@ static Pmf_145A20 s_145A20_src4 = { 0, -1, (void (*)())UmpireAnim_EndBall };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_StartHitByPitch(void *);
-extern "C" void UmpireAnim_WaitHitByPitch(void *);
-extern "C" void UmpireAnim_WaitHitByPitchReturn(void *);
 typedef struct Pmf_1461FC { s32 delta; s32 index; void (*fn)(); } Pmf_1461FC;
 typedef struct Step_1461FC { Pmf_1461FC v; const char *name; } Step_1461FC;
 #pragma explicit_zero_data on
@@ -949,8 +934,6 @@ static Pmf_1461FC s_1461FC_src4 = { 0, -1, (void (*)())UmpireAnim_EndHitByPitch 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_HoldCloseBall(void *);
-extern "C" void UmpireAnim_WaitCloseBall(void *);
 typedef struct Pmf_1469D8 { s32 delta; s32 index; void (*fn)(); } Pmf_1469D8;
 typedef struct Step_1469D8 { Pmf_1469D8 v; const char *name; } Step_1469D8;
 #pragma explicit_zero_data on
@@ -969,8 +952,6 @@ static Pmf_1469D8 s_1469D8_src3 = { 0, -1, (void (*)())UmpireAnim_EndCloseBall }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_HoldLastStrike(void *);
-extern "C" void UmpireAnim_WaitLastStrike(void *);
 typedef struct Pmf_146FA4 { s32 delta; s32 index; void (*fn)(); } Pmf_146FA4;
 typedef struct Step_146FA4 { Pmf_146FA4 v; const char *name; } Step_146FA4;
 #pragma explicit_zero_data on
@@ -989,8 +970,6 @@ static Pmf_146FA4 s_146FA4_src3 = { 0, -1, (void (*)())UmpireAnim_EndLastStrike 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_HoldFoul(void *);
-extern "C" void UmpireAnim_WaitFoul(void *);
 typedef struct Pmf_147570 { s32 delta; s32 index; void (*fn)(); } Pmf_147570;
 typedef struct Step_147570 { Pmf_147570 v; const char *name; } Step_147570;
 #pragma explicit_zero_data on
@@ -1009,8 +988,6 @@ static Pmf_147570 s_147570_src3 = { 0, -1, (void (*)())UmpireAnim_EndFoul };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_HoldHomeRun(void *);
-extern "C" void UmpireAnim_WaitHomeRun(void *);
 typedef struct Pmf_147B3C { s32 delta; s32 index; void (*fn)(); } Pmf_147B3C;
 typedef struct Step_147B3C { Pmf_147B3C v; const char *name; } Step_147B3C;
 #pragma explicit_zero_data on
@@ -1050,7 +1027,6 @@ Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 en
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
 #pragma inline_depth(8)
-void Math_CopyColor(void *, void *);
 #define SET(i, c) ((void (*)(void *, s32, void *))PaletteCopy_SetColor)(obj, i, &(c))
 #define GRAD(s, e) for (k = (s) + 1; k < (e); k++) { Rgba8 t = ((Rgba8 (*)(void *, C4, s32, C4, s32, s32))Math_BlendColor)(self, hi.w, s, lo.w, e, k); SET(k, t); }
 #define ID(off) (((s32 *)(self + (off)))[idx])
@@ -1136,10 +1112,6 @@ static inline Rgba8 blendCopies1498A0(const Rgba8 *from, s32 start, const Rgba8 
 
 #pragma fp_contract reset
 
-extern void Model_LoadFace(u8 *);
-extern void Model_LoadUniform(u8 *);
-extern void *ModelFiles_IsMenuFaceReady(void *, s16 *);
-extern void *ModelFiles_IsMenuUniformReady(void *, s16 *);
 
 static inline void FinishLoad1C08(u8 *data) {
     if (data[0x1C08] != 0) {
@@ -1206,8 +1178,6 @@ extern void Model_SetAccessory2(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 Look_GetBatModel(void *);
-extern "C" s32 Look_GetGloveModel(void *);
 #pragma opt_optimizecontrolflow off
 #pragma opt_propagation off
 #define P (self + 0x1F70)
@@ -1219,20 +1189,10 @@ typedef struct { C14BF54 c[3]; } R14BF54;
 extern R14BF54 lbl_1_data_1DC18[];
 extern f32 poseTable[];
 struct O14BF54 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(f32); };
-extern "C" void CharacterViewModel_SetRole(void *, s32);
-extern "C" void Model_SetLifeCharacter(void *, s32);
-extern "C" void CharacterViewModel_SetBatType(void *, u32);
-extern "C" void Model_SetGloveColor(void *, u32);
-extern "C" void CharacterViewAnim_SetPose(void *, s32);
-extern "C" void CharacterViewAnim_SetBattingForm(void *, s32, s32);
-extern "C" void CharacterViewAnim_SetPitchingForm(void *, s32, s32);
-extern "C" void CharacterViewModel_SetSide(void *, s32);
+extern "C" void Model_SetGloveColor(void *, s32);
 extern "C" void Model_SetExpression(void *, s32);
-extern "C" void CharacterViewAnim_StartPose(void *);
-extern "C" void *FileData_LoadModel(void *, void *);
 extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void Node3D_SetChanged(void *, s32);
-extern "C" s32 Anim_IsMoverMirrored(void *);
 extern "C" void Model_SetShadowMode(void *, s32);
 extern "C" void Model_SetRotation(void *, void *);
 static inline V14BF54 *make4_14BF54(V14BF54 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; return v; }
@@ -1269,14 +1229,14 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
     case 2:
         CharacterViewModel_SetRole(P, 2);
         Model_SetLifeCharacter(P, -1);
-        Model_SetGloveColor(P, ((u32 (*)(void *))Look_GetGloveModel)(data));
+        Model_SetGloveColor(P, (u32)(((u32 (*)(void *))Look_GetGloveModel)(data)));
         Model_SetAccessory1(P, 0);
         Model_SetAccessory2(P, 0);
         break;
     case 3:
         CharacterViewModel_SetRole(P, 5);
         Model_SetLifeCharacter(P, -1);
-        Model_SetGloveColor(P, ((u32 (*)(void *))Look_GetGloveModel)(data));
+        Model_SetGloveColor(P, (u32)(((u32 (*)(void *))Look_GetGloveModel)(data)));
         break;
     case 4:
         CharacterViewModel_SetRole(P, 0xB);
@@ -1303,7 +1263,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
         Model_SetLifeCharacter(P, 6);
         break;
     }
-    CharacterViewAnim_SetPose(self + 0x4790, ST);
+    CharacterViewAnim_SetPose(self + 0x4790, (void *)ST);
     switch (ST) {
     case 0x12:
         CharacterViewAnim_SetBattingForm(self + 0x4790, *(u16 *)(data + 0x5C), *(s32 *)(self + 0x3C));
@@ -1356,7 +1316,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
             void *x;
             Screen_AttachNode(self + 0x4240, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x38);
-            ModelNode_SetModel(self + 0x4240, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
+            ModelNode_SetModel(self + 0x4240, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
             Node3D_SetChanged(self + 0x4240, 1);
         } else {
             Screen_DetachNode(self + 0x4240);
@@ -1366,7 +1326,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
             void *x;
             Screen_AttachNode(self + 0x4350, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x3C);
-            ModelNode_SetModel(self + 0x4350, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
+            ModelNode_SetModel(self + 0x4350, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
             Node3D_SetChanged(self + 0x4350, 0);
         } else {
             Screen_DetachNode(self + 0x4350);
@@ -1375,7 +1335,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
             void *x;
             Screen_AttachNode(self + 0x4460, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x40);
-            ModelNode_SetModel(self + 0x4460, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
+            ModelNode_SetModel(self + 0x4460, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
             Node3D_SetChanged(self + 0x4460, 0);
         } else {
             Screen_DetachNode(self + 0x4460);
@@ -1385,7 +1345,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
             void *x;
             Screen_AttachNode(self + 0x4350, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x48);
-            ModelNode_SetModel(self + 0x4350, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
+            ModelNode_SetModel(self + 0x4350, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
             Node3D_SetChanged(self + 0x4350, 0);
         } else {
             Screen_DetachNode(self + 0x4350);
@@ -1394,7 +1354,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
             void *x;
             Screen_AttachNode(self + 0x4460, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x4C);
-            ModelNode_SetModel(self + 0x4460, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
+            ModelNode_SetModel(self + 0x4460, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
             Node3D_SetChanged(self + 0x4460, 0);
         } else {
             Screen_DetachNode(self + 0x4460);
@@ -1405,9 +1365,9 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
         Screen_AttachNode(self + 0x4570, (void *)(self + 0x4200));
         if (Anim_IsMoverMirrored(self + 0x4790) == 0 || (x = *(void **)(D + 0x50)) == 0) {
             x = *(void **)(D + 0x44);
-            ModelNode_SetModel(self + 0x4570, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
+            ModelNode_SetModel(self + 0x4570, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
         } else {
-            ModelNode_SetModel(self + 0x4570, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
+            ModelNode_SetModel(self + 0x4570, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
         }
         Node3D_SetChanged(self + 0x4570, 0);
     } else {
@@ -1417,7 +1377,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
             void *x;
             Screen_AttachNode(self + 0x4680, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x54);
-            ModelNode_SetModel(self + 0x4680, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
+            ModelNode_SetModel(self + 0x4680, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
             Node3D_SetChanged(self + 0x4680, 0);
         } else {
             Screen_DetachNode(self + 0x4680);

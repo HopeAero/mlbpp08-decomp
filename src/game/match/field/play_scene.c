@@ -45,6 +45,15 @@
 #include "game/roster/player_card.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/credits_screen.h"
+#include "engine/model/model_node.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/match/game_root.h"
+#include "game/match/match_load.h"
+#include "game/match/side_change_scene.h"
+#include "game/model/match_looks.h"
+#include "game/model/model_files.h"
+#include "game/quick_play/quick_play_screen.h"
+#include "game/screen.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void PlayScene_SetFielderPartMotion(void *, s32, s32, s32, s32, s32);
@@ -125,19 +134,16 @@ extern void PitchName_Refresh(void *);
 extern void PitchName_SetPos(void *, f32, f32);
 extern void *PitchSpeed_New(void *);
 extern void *RemoteRunSign_New(void *, void *);
-extern void *MatchLoad_Get(void);
-extern void *MatchLoad_GetCrew(void *);
 extern void *Effect_NewSet(void *);
-extern s32 Ballpark_GetNode(void *);
-extern void Effect_SetParent(void *, s32);
+extern void *Ballpark_GetNode(void *);
+extern void Effect_SetParent(void *, void *);
 extern void ModelNode_SetRenderState(void *, void *);
 extern void Model_SetRotation(void *, void *);
 extern void FieldModel_StartMotion(void *, int, int, int);
 extern void fn_1_167454(void *, s32);
 extern void ModelDetail_AddModel(void *, void *);
 extern void Model_SetFace(void *, s32);
-extern s32 Look_GetSpecialUniform(s32, s32);
-extern void Model_SetUniform(void *, s32);
+extern void Model_SetUniform(void *, void *);
 extern void Model_SetRoleAndGear(void *, s32);
 extern void Look_DressForMatch(void *, void *, s32);
 extern void *FielderModel_Create(void *);
@@ -162,7 +168,6 @@ struct VoiceObj3789D4 { virtual void release(); };
 
 extern void Node3D_SetChanged(void *, s32);
 extern void *ModelNode_Init(void);
-extern void Screen_AttachNode(void *, s32);
 extern void SceneObject_SetShape(void *, s32, s32);
 
 extern void PlayScene_SetUmpireMotionAt(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -619,14 +624,11 @@ void (*gCallTextSteps[5])(void) = {(Step377C64)Play_StartCallText, (Step377C64)P
 extern void *gPlayScene[];
 extern void *lbl_1_data_127A64[];
 extern u8 Practice_GetUniformClash(void);
-extern void Team_HasOwnUniform(s32 value);
+extern s32 Team_HasOwnUniform(u8 *);
 extern s32 MatchLoad_GetLayer(void *, s32);
 extern void Camera_SetFarPlane(void *arg0, f32 arg1);
 extern s32 ModelSet_Init(void *, void *, void *);
-extern s32 GameRoot_GetScreenLayer(void);
 extern void PlayScene_SetLights(void *arg0);
-extern void *ModelDetail_Create(void *);
-extern void ModelDetail_SetCamera(void *, void *);
 typedef struct Self377C64 {
     void *vt;
     u8 pad04[0x34];
@@ -707,7 +709,7 @@ void *PlayScene_Create(void *arg0, s32 mode) {
             Match_IsPracticeMode();
             if (Practice_GetUniformClash() != 0) {
                 if (Practice_GetUniformClash() == 1) {
-                    Team_HasOwnUniform(M2C_FIELD(gMatch, s32 *, 0x19EF0));
+                    Team_HasOwnUniform((u8 *)M2C_FIELD(gMatch, s32 *, 0x19EF0));
                 } else {
                     Practice_GetUniformClash();
                 }
@@ -770,13 +772,13 @@ void *PlayScene_Create(void *arg0, s32 mode) {
         p = Scene_Init(p);
     }
     self->unk48 = p;
-    Screen_AttachNode(self->unk48, MatchLoad_GetLayer(MatchLoad_Get(), 2));
+    Screen_AttachNode(self->unk48, (void *)(MatchLoad_GetLayer((void *)MatchLoad_Get(), 2)));
     p = Memory_New(0x2C0);
     if (p != 0) {
         p = Camera_Create(p);
     }
     self->unk4C = p;
-    Screen_AttachNode(p, (s32)self->unk48);
+    Screen_AttachNode(p, (void *)self->unk48);
     Camera_SetLookAt(self->unk4C, Math_SetVec4(pos, 0.0f, 2210.0f, 1820.0f), Math_SetVec4(at, 0.0f, -2210.0f, -2500.0f), Math_SetVec4(up, 0.0f, 1.0f, 0.0f));
     self->unk8C = 17.0f;
     Camera_SetFov(self->unk4C, 3.1415927f * (self->unk8C / 180.0f));
@@ -790,19 +792,19 @@ void *PlayScene_Create(void *arg0, s32 mode) {
         p = Node_Init(p);
     }
     self->unk50 = p;
-    Screen_AttachNode(p, (s32)self->unk48);
+    Screen_AttachNode(p, (void *)self->unk48);
     p = Memory_New(0x40);
     if (p != 0) {
         p = Node_Init(p);
     }
     self->unk58 = p;
-    Screen_AttachNode(p, (s32)self->unk48);
+    Screen_AttachNode(p, (void *)self->unk48);
     p = Memory_New(0x40);
     if (p != 0) {
         p = Node_Init(p);
     }
     self->unk54 = p;
-    Screen_AttachNode(p, (s32)self->unk48);
+    Screen_AttachNode(p, (void *)self->unk48);
     p = Memory_New(0x1990);
     if (p != 0) {
         p = ModelSet_Create(p);
@@ -814,20 +816,20 @@ void *PlayScene_Create(void *arg0, s32 mode) {
         p = Scene_Init(p);
     }
     self->unk40 = p;
-    Screen_AttachNode(self->unk40, GameRoot_GetScreenLayer());
+    Screen_AttachNode(self->unk40, (void *)GameRoot_GetScreenLayer());
     p = Memory_New(0x2C0);
     if (p != 0) {
         p = Camera_Create(p);
     }
     self->unk64 = p;
-    Screen_AttachNode(p, (s32)self->unk40);
+    Screen_AttachNode(p, (void *)self->unk40);
     Camera_SetLookAt(self->unk64, Math_SetVec4(pos2, 0.0f, 0.0f, 0.0f), Math_SetVec4(at2, 0.0f, 0.0f, 1.0f), Math_SetVec4(up2, 0.0f, 1.0f, 0.0f));
     Camera_SetNearPlane(self->unk64, lbl_1_data_127828);
     Camera_SetFarPlane(self->unk64, lbl_1_data_127824);
     Camera_SetClearsDepth(self->unk64, 1);
     PlayScene_SetLights(self);
     self->root = ModelDetail_Create(self);
-    ModelDetail_SetCamera(self->root, self->unk4C);
+    ModelDetail_SetCamera(self->root, (s32)self->unk4C);
     return self;
 }
 
@@ -1089,9 +1091,7 @@ void PlayScene_UpdateAll(u8 *arg0) {
     PlayScene_FixOnDeckBat(arg0);
 }
 
-extern void *ModelNode_GetRenderState(void *);
 extern s32 Ballpark_IsRoofClosed(void *);
-extern s32 fn_1_2AB80C(void *);
 #pragma cplusplus on
 extern "C" void fn_1_3789D4(u8 *arg0) {
     void *handle;
@@ -1099,7 +1099,7 @@ extern "C" void fn_1_3789D4(u8 *arg0) {
 
     if (M2C_FIELD(arg0, s32 *, 0x80) != 0 && M2C_FIELD(arg0, void **, 0x9C) != 0 && Stadium_Get() != 0
         && (Ballpark_IsRoofClosed(Stadium_Get()) != 0 || fn_1_2AB80C(Stadium_Get()) == 0xD)) {
-        handle = ModelNode_GetRenderState(M2C_FIELD(arg0, void **, 0x9C));
+        handle = (void *)ModelNode_GetRenderState(M2C_FIELD(arg0, void **, 0x9C));
         if (M2C_FIELD(gField, f32 *, 0x3218) >= 20.0f) {
             if (RenderState_GetDepthCompare(handle) != 3) {
                 voice = (VoiceObj3789D4 *)RenderState_Create();
@@ -1393,7 +1393,7 @@ extern "C" void PlayScene_UpdateMotions(u8 *arg0) {
 /* Makes the models of the field: ball and shadow, players, umpires, coaches, bats, marks and the panels of the
    play. */
 void PlayScene_CreateModels(Obj3797F0 *arg0) {
-    void *data = MatchLoad_GetCrew(MatchLoad_Get());
+    void *data = MatchLoad_GetCrew((void *)MatchLoad_Get());
     void *state, *state4, *state5;
     s32 index;
     s32 i, count, numObjects;
@@ -1402,7 +1402,7 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
     if (arg0->mode == 0) {
         arg0->unk150 = Effect_NewSet(arg0);
         if (Stadium_Get()) {
-            Effect_SetParent(arg0->unk150, Ballpark_GetNode(Stadium_Get()));
+            Effect_SetParent(arg0->unk150, (void *)((s32)Ballpark_GetNode(Stadium_Get())));
         }
     }
     ((Setup3797F0)PlayScene_CreateProp)(arg0, 0, arg0->unk58, 12, 0x40003400, 0.0f, 0.25f, -18.44f, 1);
@@ -1428,7 +1428,7 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
     Node_SetAlpha(arg0->obj98[0], Model_GetRoundShadowOpacity());
     Node_SetDrawPass(arg0->obj98[0], 5);
     releaseState3797F0(state);
-    ((Setup3797F0)PlayScene_CreateProp)(arg0, 1, Ballpark_GetNode(Stadium_Get()), 12, 0x400045E0, 0.0f, 0.25f, -18.44f, 1);
+    ((Setup3797F0)PlayScene_CreateProp)(arg0, 1, (s32)Ballpark_GetNode(Stadium_Get()), 12, 0x400045E0, 0.0f, 0.25f, -18.44f, 1);
     if (Match_IsHomeRunMode()) {
         PlayScene_SetPropScale(arg0, arg0->obj98[1], 0.626958f);
     } else {
@@ -1484,7 +1484,7 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
         Anim_UpdateBlend(fn_1_B9BD0(arg0->objE0[index]), 0);
         fn_1_167454(arg0->objE0[index], 1);
         Model_SetFace(arg0->objE0[index], 0xF6);
-        Model_SetUniform(arg0->objE0[index], Look_GetSpecialUniform(0, 0));
+        Model_SetUniform(arg0->objE0[index], (void *)Look_GetSpecialUniform(0, 0));
         ModelDetail_AddModel(arg0->root, arg0->objE0[index]);
     }
     Model_SetRoleAndGear(arg0->objE0[0], 6);
@@ -1674,7 +1674,6 @@ int PlayScene_IsReady(u8 *arg0) {
     return *(int *)(arg0 + 0x80);
 }
 extern void Model_SetCatcherGear(void *, s32);
-extern s32 Look_GetGloveModel(s32);
 extern void Model_SetGloveColor(void *, s32);
 extern void Model_SetSide(void *, s32);
 extern void Model_SetAccessory1(void *, s32);
@@ -1692,7 +1691,7 @@ void PlayScene_DressFielder(void *arg0, u8 arg1) {
         Match_IsPracticeMode();
         if (Practice_GetUniformClash() != 0) {
             if (Practice_GetUniformClash() == 1) {
-                Team_HasOwnUniform(M2C_FIELD(gMatch, s32 *, 0x19EF0));
+                Team_HasOwnUniform((u8 *)M2C_FIELD(gMatch, s32 *, 0x19EF0));
             } else {
                 Practice_GetUniformClash();
             }
@@ -1703,7 +1702,7 @@ void PlayScene_DressFielder(void *arg0, u8 arg1) {
                 Model_SetCatcherGear(self->objF0[arg1], 0);
             }
             Look_DressForMatch(self->objF0[arg1], (void *)M2C_FIELD((u8 *)gField + arg1 * 0x150, s32 *, 0x2B4), M2C_FIELD(gMatch, s32 *, 0x19EF4));
-            Model_SetGloveColor(self->objF0[arg1], Look_GetGloveModel(M2C_FIELD((u8 *)gField + arg1 * 0x150, s32 *, 0x2B4)));
+            Model_SetGloveColor(self->objF0[arg1], Look_GetGloveModel((void *)(M2C_FIELD((u8 *)gField + arg1 * 0x150, s32 *, 0x2B4))));
             if ((M2C_FIELD((u8 *)gField + arg1 * 0x150, s16 *, 0x2F4) & 0x20) == 0) {
                 Model_SetSide(self->objF0[arg1], 0);
                 Anim_SetMirrored(fn_1_B9BD0(self->objF0[arg1]), 0);
@@ -1748,7 +1747,7 @@ void PlayScene_DressRunner(void *arg0, u8 arg1) {
         Match_IsPracticeMode();
         if (Practice_GetUniformClash() != 0) {
             if (Practice_GetUniformClash() == 1) {
-                Team_HasOwnUniform(M2C_FIELD(gMatch, s32 *, 0x19EF0));
+                Team_HasOwnUniform((u8 *)M2C_FIELD(gMatch, s32 *, 0x19EF0));
             } else {
                 Practice_GetUniformClash();
             }
@@ -1807,7 +1806,7 @@ void PlayScene_DressOnDeckBatter(void *arg0) {
         Match_IsPracticeMode();
         if (Practice_GetUniformClash() != 0) {
             if (Practice_GetUniformClash() == 1) {
-                Team_HasOwnUniform(M2C_FIELD(gMatch, s32 *, 0x19EF0));
+                Team_HasOwnUniform((u8 *)M2C_FIELD(gMatch, s32 *, 0x19EF0));
             } else {
                 Practice_GetUniformClash();
             }
@@ -1848,7 +1847,7 @@ void PlayScene_CreateProp(void *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4) {
         p = ModelNode_Init();
     }
     *(void **)((char *)arg0 + arg1 * 4 + 0x98) = p;
-    Screen_AttachNode(p, arg2);
+    Screen_AttachNode(p, (void *)arg2);
     SceneObject_SetShape(p, arg3, arg4);
     Node_SetDrawPass(p, 5);
 }
@@ -2336,7 +2335,8 @@ struct Self37BC20 {
     VObj37BC20 *objF0[9];
 };
 /* Puts the mark over the head of the fielder the player controls. */
-extern "C" void PlayScene_PlaceCursor(void *arg0, s32 arg1, s32 arg2) {
+extern "C" void PlayScene_PlaceCursor(void *arg0, void *arg1_, s32 arg2) {
+    s32 arg1 = (s32)arg1_;
     Self37BC20 *self = (Self37BC20 *)arg0;
     f32 pos[4] __attribute__((aligned(16)));
     f32 tmp[4] __attribute__((aligned(16)));
@@ -2557,7 +2557,7 @@ extern "C" void PlayScene_ReplaceProp(void *arg0, u8 arg1, s32 arg2, u32 arg3) {
         obj = (Sprite37C38C *)ModelNode_Init();
     }
     *slot = obj;
-    Screen_AttachNode(obj, ((Holder37C38C *)arg0)->unk54);
+    Screen_AttachNode(obj, (void *)(((Holder37C38C *)arg0)->unk54));
     SceneObject_SetShape(obj, arg2, arg3);
     Node_SetDrawPass(obj, 5);
     Math_CopyVec4_F118(obj->pos, pos);
@@ -2632,7 +2632,7 @@ void PlayScene_SetLights(void *arg0) {
             p = AmbientLight_Init(p);
         }
         M2C_FIELD(arg0, void **, 0x68) = p;
-        Screen_AttachNode(p, M2C_FIELD(arg0, s32 *, 0x48));
+        Screen_AttachNode(p, (void *)M2C_FIELD(arg0, s32 *, 0x48));
     }
     Node_SetColor(M2C_FIELD(arg0, void **, 0x68), Math_SetFourFloats(a, e[0], e[1], e[2], 1.0f));
     if (M2C_FIELD(arg0, void **, 0x6c) == 0) {
@@ -2641,7 +2641,7 @@ void PlayScene_SetLights(void *arg0) {
             p = DirectionalLight_Init(p);
         }
         M2C_FIELD(arg0, void **, 0x6c) = p;
-        Screen_AttachNode(p, M2C_FIELD(arg0, s32 *, 0x48));
+        Screen_AttachNode(p, (void *)M2C_FIELD(arg0, s32 *, 0x48));
     }
     Node_SetColor(M2C_FIELD(arg0, void **, 0x6c), Math_SetFourFloats(b, e[3], e[4], e[5], 1.0f));
     Vec4_Set(M2C_FIELD(arg0, u8 **, 0x6c) + 0x40, e[6], e[7], e[8], 1.0f);
@@ -2652,7 +2652,7 @@ void PlayScene_SetLights(void *arg0) {
             p = DirectionalLight_Init(p);
         }
         M2C_FIELD(arg0, void **, 0x70) = p;
-        Screen_AttachNode(p, M2C_FIELD(arg0, s32 *, 0x48));
+        Screen_AttachNode(p, (void *)M2C_FIELD(arg0, s32 *, 0x48));
     }
     Node_SetColor(M2C_FIELD(arg0, void **, 0x70), Math_SetFourFloats(c, e[9], e[10], e[11], 1.0f));
     Vec4_Set(M2C_FIELD(arg0, u8 **, 0x70) + 0x40, e[12], e[13], e[14], 1.0f);
@@ -5491,7 +5491,8 @@ f32 Anim_GetThrowReleaseFrame(s32 arg0) {
     }
 }
 /* Gives the frame at which the first part of a throwing motion ends. */
-f32 Anim_GetThrowFirstPhaseEnd(s32 arg0) {
+f32 Anim_GetThrowFirstPhaseEnd(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     switch (arg0) {
     case 0x4:
         return 0.0f;
@@ -5622,7 +5623,8 @@ f32 Anim_GetThrowFirstPhaseEnd(s32 arg0) {
     }
 }
 /* Gives the frame at which the second part of a throwing motion ends. */
-f32 Anim_GetThrowSecondPhaseEnd(s32 arg0) {
+f32 Anim_GetThrowSecondPhaseEnd(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     switch (arg0) {
     case 0x7:
         return 0.0f;
@@ -5750,7 +5752,6 @@ f32 Anim_GetThrowSecondPhaseEnd(s32 arg0) {
         return 16.0f;
     }
 }
-extern void *StadiumMesh_Get(void);
 extern s32 StadiumMesh_MoveBall(void *, void *, s32);
 extern void Vec_Scale(void *, void *, f32);
 extern void PlayScene_PutBallInHand(u8 *arg0, u8 arg1, s32 arg2);
@@ -6705,14 +6706,13 @@ void *PlayScene_HidePlayerName(void *arg0) {
 }
 
 void PlayScene_SetPlayerName(void *, s32, s32);
-extern void MiniMatch_NoteNamedPlayer(s32);
 /* Shows the name of the fielder or the runner on the screen. */
 void Hud_SetPlayerName(s32 arg0, s32 arg1) {
     if (Play_GetScene() != 0) {
         PlayScene_SetPlayerName(Play_GetScene(), arg0, arg1);
     }
     if (QuickPlay_IsActive() != 0) {
-        MiniMatch_NoteNamedPlayer(arg0);
+        MiniMatch_NoteNamedPlayer((void *)arg0);
     }
 }
 
@@ -7232,7 +7232,7 @@ void fn_1_3868E4(void *arg0)
 void PlayScene_StartRunsCard(void *arg0) {
     extern void *gMatch;
     extern void *Hud_GetScoreCard(void);
-    extern void ScoreCard_Start(void *, s32, u8);
+    extern void ScoreCard_Start(void *, s32, s32);
     extern void PlayScene_HideHomeRunDistance(void *);
     s32 i;
     s32 n;
@@ -7243,7 +7243,7 @@ void PlayScene_StartRunsCard(void *arg0) {
                 n++;
             }
         }
-        ScoreCard_Start(Hud_GetScoreCard(), 1, n);
+        ScoreCard_Start(Hud_GetScoreCard(), 1, (u8)n);
     }
     PlayScene_HideHomeRunDistance(arg0);
 }
@@ -7335,7 +7335,6 @@ void Camera_ProjectToScreen(const f32 *arg0, f32 *arg1) {
 }
 
 extern void *fn_1_386D0C(u8 *arg0);
-extern s32 Camera_GetOffset(void *arg0);
 extern void *Camera_GetViewMatrix(u8 *arg0);
 
 #pragma opt_propagation off
@@ -7538,9 +7537,8 @@ extern "C" void PlayScene_CullCharacters(u8 *arg0) {
 
 /* Makes the scene of the play for a normal match. */
 void Play_CreateMatchScene(void) {
-    extern s32 fn_1_2AB800(void);
     extern void *Play_CreateScene(s32, s32, s32);
-    Play_CreateScene(0, fn_1_2AB800(), -1);
+    Play_CreateScene(0, (s32)fn_1_2AB800(), -1);
 }
 
 extern void Anim_GetStride(void *, f32 *, f32 *);

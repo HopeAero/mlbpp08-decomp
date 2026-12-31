@@ -18,6 +18,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "engine/system/task.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -44,7 +45,7 @@ extern "C" void Screen_Update();
 #pragma cplusplus reset
 #pragma cplusplus on
 class VObjDel551BE8 { public: virtual void v08(s32); };
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus reset
 extern s32 *lbl_1_data_147224[];
 typedef struct E5537E8 { s32 a; s32 b; u8 c; } E5537E8;
@@ -71,7 +72,6 @@ void PlayerEditMap_GetEndPosition(int *, void *);
 void PlayerEditMap_FindPlayerPosition(int *, void *, void *);
 void SeasonPlayerEdit_CopyEditRecord(void *, void *);
 void SeasonPlayerEdit_ApplyBackupToRoster(void *, int);
-extern void Task_Start(void *, s32, s32);
 extern void *lbl_1_data_1470D0[];
 void *SearchCategoryMenu_Create(void *);
 #pragma cplusplus on
@@ -164,7 +164,7 @@ void *SearchCategoryMenu_New(s32 arg0) {
         p = SearchCategoryMenu_Create(p);
     }
     if (p != 0) {
-        Task_Start(p, arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -252,23 +252,23 @@ s32 lbl_1_data_1470C8[2] = { 0x40000118, 0x4000011C };
 extern "C" void SearchCategoryMenu_Build(u8 *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
-    *(void **)(arg0 + 0x2B98) = Window_New(Screen_GetLayer(arg0, 5));
+    *(void **)(arg0 + 0x2B98) = Window_New((void *)Screen_GetLayer(arg0, 5));
     Pane_SetRoot(*(void **)(arg0 + 0x2B98), 0);
     Window_AddTextArray(*(void **)(arg0 + 0x2B98), 0x93C, lbl_1_data_147088, 1, 0, 0);
-    *(void **)(arg0 + 0x2B9C) = Window_New(Screen_GetLayer(arg0, 4));
+    *(void **)(arg0 + 0x2B9C) = Window_New((void *)Screen_GetLayer(arg0, 4));
     Pane_SetRoot(*(void **)(arg0 + 0x2B9C), 0);
     Window_AddTextArray(*(void **)(arg0 + 0x2B9C), 0x93C, lbl_1_data_147090, 4, 0, 0);
-    *(void **)(arg0 + 0x2BA0) = SeasonHelpArrows_New(Screen_GetLayer(arg0, 5));
+    *(void **)(arg0 + 0x2BA0) = SeasonHelpArrows_New((void *)Screen_GetLayer(arg0, 5));
     Pane_SetRoot(*(void **)(arg0 + 0x2BA0), 0);
     PageArrows_MoveIconsToLayout(*(void **)(arg0 + 0x2BA0), 0x93C, lbl_1_data_1470C0);
     SeasonHelpArrows_SetButtonPositions(*(void **)(arg0 + 0x2BA0), 0x93C, lbl_1_data_1470C8);
     (*(V555FC0 **)(arg0 + 0x2BA0))->vf3C(6);
-    *(void **)(arg0 + 0x2BA4) = Picture_AddEmpty(Screen_GetLayer(arg0, 5));
+    *(void **)(arg0 + 0x2BA4) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 5));
     Pane_SetRoot(*(void **)(arg0 + 0x2BA4), 0);
     Picture_SetAutoPos(*(void **)(arg0 + 0x2BA4), 0);
     SeasonLayout_GetPicturePosition(pos, 0x93C, lbl_1_data_1470B8[0]);
     Pane_SetPos(*(void **)(arg0 + 0x2BA4), pos);
-    *(void **)(arg0 + 0x2BA8) = MonthlyAwardsTabs_New(arg0, Screen_GetLayer(arg0, 4));
+    *(void **)(arg0 + 0x2BA8) = MonthlyAwardsTabs_New(arg0, (void *)Screen_GetLayer(arg0, 4));
     MonthlyAwardsTabs_FillMonths(*(void **)(arg0 + 0x2BA8));
     ArrangeSearchFilterMenu_RefreshTabDescription(arg0);
 }
@@ -448,7 +448,8 @@ int PlayerEditMap_GetRecordAtPosition(int* arg0) { return *arg0; }
 void SeasonPlayerEdit_ApplyVoiceToRecord(void *, void *, void *);
 
 /* Stores the chosen voice for a player. */
-void SeasonPlayerEdit_SetVoice(u8 *arg0, u16 arg1, s32 arg2) {
+void SeasonPlayerEdit_SetVoice(u8 *arg0, u16 arg1, void *arg2_) {
+    s32 arg2 = (s32)arg2_;
     int it;
     int end;
     PlayerEditMap_FindPlayerPosition(&it, arg0 + 4, &arg1);
@@ -1001,7 +1002,7 @@ void AbilitySearchMenu_New(s32 arg0) {
         p = AbilitySearchMenu_Create(p);
     }
     if (p != 0) {
-        Task_Start(p, arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
 }
 

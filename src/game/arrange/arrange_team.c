@@ -9,6 +9,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/edit/look_preview.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "game/match/match_task.h"
 extern void Traits_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void* Arrange_GetEditedSlot(void);
@@ -64,20 +65,17 @@ struct VObj08 {
 #pragma use_lmw_stmw on
 extern "C" void Traits_Destroy(void *, s32);
 extern "C" u32 Traits_GetPitcherRole(void *);
-extern "C" void Traits_SetPitcherRole(s32, void *);
 
 #pragma use_lmw_stmw reset
 #pragma pop
 
 u32 Traits_GetPitcherRole(void *);
 
-extern void Traits_SetPitcherRole(s32, void *);
 
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" u32 Traits_GetPitcherRole(void *);
-extern "C" void Traits_SetPitcherRole(s32, void *);
 
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -731,7 +729,7 @@ void Arrange_FixRotation(void *arg0) {
         }
         g->list[g->count] = best;
         g->count++;
-        Traits_SetPitcherRole((s32)g->pl[best].traits, 0);
+        Traits_SetPitcherRole((void *)g->pl[best].traits, 0);
     }
 }
 #pragma inline_depth()
@@ -1433,7 +1431,6 @@ extern "C" void *RankedPlayerList_DestroyBlock(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern "C" void __register_global_object(void *, void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_1_2CE88(void) {

@@ -87,6 +87,8 @@ void *Screen_Destroy(void *, s32);
 void Scene_RequestNoHistory(void *, s32);
 void SlideGroup_CopyBox(void *, void *);
 void SlideGroup_MovePiece(void *, void *);
+void NameKeyboard_Init(void *);
+void Screen_AddLoadedPictureAt(void *, void *, s32, f32, f32);
 
 #ifdef __cplusplus
 }

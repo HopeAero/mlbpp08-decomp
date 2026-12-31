@@ -20,6 +20,9 @@
 #include "game/season/ui/season_character.h"
 #include "game/season/ui/player_rating_display.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/day_simulator.h"
+#include "game/season/performance_score.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -58,9 +61,6 @@ extern void *lbl_1_data_15E740[5];
 void *GrowthResultList_Create(void *);
 extern void* gTeamGrowth[];
 extern void TeamGrowthBase_Init(void);
-extern u8 Roster_CountMajorsPitchers(s32);
-extern s32 Roster_CountFitFielders(s32);
-s32 Season_GetUserTeam(void);
 int GrowthDetailRowList_AddBlock(void *);
 void *TeamGrowthBase_Create(void *);
 extern void *lbl_1_data_15E644[3];
@@ -627,9 +627,9 @@ void TeamGrowth_ApplyPoints(void *arg0);
 void TeamGrowth_Init(u8 *arg0) {
     s32 a;
     TeamGrowthBase_Init();
-    a = Season_GetUserTeam();
-    *(s32 *)(arg0 + 0x1EA28) = Roster_CountMajorsPitchers(a);
-    *(s32 *)(arg0 + 0x1EA2C) = (u8)Roster_CountFitFielders(a);
+    a = (s32)Season_GetUserTeam();
+    *(s32 *)(arg0 + 0x1EA28) = Roster_CountMajorsPitchers((void *)a);
+    *(s32 *)(arg0 + 0x1EA2C) = (u8)Roster_CountFitFielders((void *)a);
 }
 
 s32 TeamGrowth_HasSaved(u8 *arg0) {
@@ -659,7 +659,7 @@ extern s32 fn_1_107A00(void *, s32, s32);
 extern void *GrowthSource_FindPlayer(void *, u16);
 extern void *SeasonPracticeManager_Get(void);
 extern void *SeasonPracticeManager_GetRecord(void *, u16);
-extern void Growth_SetValue(void *, s32, void *);
+extern void Growth_SetValue(void *, s32, s32);
 
 #pragma cplusplus on
 struct Obj68A530_Sub {
@@ -711,7 +711,7 @@ void TeamGrowth_SaveValues(u8 *arg0) {
             void *o;
             self->m1EA04 = i;
             o = SeasonPracticeManager_GetRecord(SeasonPracticeManager_Get(), self->m1EA00);
-            Growth_SetValue(o, self->m1EA04, (void *)obj[self->m1EA04 + 27]);
+            Growth_SetValue(o, self->m1EA04, (s32)obj[self->m1EA04 + 27]);
         }
         self->m1E9FC++;
     }
@@ -725,9 +725,8 @@ extern "C" {
     void *PlayerTable_GetById(void *);
     s32 SeasonPractice_GetKind(s32);
     u8 Growth_GetValue(void *, s32);
-    s32 Growth_MirrorPitchForLefty(u16, s32);
+    s32 Growth_MirrorPitchForLefty(void *, s32);
     void *Growth_GetValueKey(s32);
-    void *Player_GetValueByKey(void *, u16);
     s32 Growth_ConvertPoints(s32, void *, void *, s32 *, s32 *, s32 *);
     void GrowthSource_RemovePlayer(void *, u16);
     void GrowthSource_AddPlayer(void *, u16, void *);
@@ -772,8 +771,8 @@ extern "C" void TeamGrowth_ApplyPoints(void *arg0) {
             self->m1EA14 = self->m1EA18 + val;
             self->m1EA1C = self->m1EA14 - self->m1EA18;
             self->m1EA24 = 0;
-            self->m1EA0C = Growth_GetValueKey(Growth_MirrorPitchForLefty(self->m1EA00, self->m1EA04));
-            self->m1EA10 = Player_GetValueByKey(self->m1EA0C, self->m1EA00);
+            self->m1EA0C = Growth_GetValueKey(Growth_MirrorPitchForLefty((void *)self->m1EA00, self->m1EA04));
+            self->m1EA10 = (void *)Player_GetValueByKey((s32)self->m1EA0C, (u16)self->m1EA00);
             out_val = 0;
             ret = Growth_ConvertPoints(self->m1EA14, self->m1EA0C, self->m1EA10, &self->m1EA20, &out_val, &self->m1EA24);
             self->m1EA14 = out_val;
@@ -796,10 +795,7 @@ extern "C" void TeamGrowth_ApplyPoints(void *arg0) {
 #pragma cplusplus reset
 extern s32 Pitch_KmhToMph(u32 arg0);
 extern int Math_LimitBottom(int a, int b);
-extern void Player_SetValueByKey(s32 arg0, s32 arg1, s32 arg2);
 extern s32 lbl_1_data_15E480[];
-extern s32 PlayerValue_IsGraded(s32 arg0);
-extern s32 PlayerValue_GetGradeLetter(s32 arg0, s32 arg1);
 extern void GrowthResultList_Add(void *arg0);
 extern void GrowthResult_Init(s32 *, s32, s32, s32);
 #pragma push
@@ -1066,9 +1062,9 @@ int TeamGrowth_ConvertToFielder(void *arg0, void *arg1, void *arg2) {
 extern int Growth_GetChosenTrait(void *);
 extern void *GrowthTraitCheck_Create(void *);
 extern int fn_1_63BACC(u8);
-extern int Growth_GetTraitGrade(u8, u16, int);
-extern int GrowthTraitCheck_CanGain(void *, u8, u16);
-extern int Growth_GiveTrait(u8, u16, int);
+extern s32 Growth_GetTraitGrade(u8, void *, s32);
+extern void *GrowthTraitCheck_CanGain(void *, u8, void *);
+extern s32 Growth_GiveTrait(u8, void *, s32);
 extern void GrowthTraitCheck_Destroy(void *, int);
 void TeamGrowth_ApplyTrait(void *arg0) {
     s32 s[10];
@@ -1079,14 +1075,14 @@ void TeamGrowth_ApplyTrait(void *arg0) {
     v = Growth_GetChosenTrait(*(void **)((char *)arg0 + 0x1E9F4));
     GrowthTraitCheck_Create(obj);
     s[7] = fn_1_63BACC(v);
-    s[8] = Growth_GetTraitGrade(v, *(u16 *)((char *)arg0 + 0x1EA00), 1);
-    if (GrowthTraitCheck_CanGain(obj, v, *(u16 *)((char *)arg0 + 0x1EA00)) == 0) {
+    s[8] = Growth_GetTraitGrade(v, (void *)(*(u16 *)((char *)arg0 + 0x1EA00)), 1);
+    if ((s32)GrowthTraitCheck_CanGain(obj, v, (void *)(*(u16 *)((char *)arg0 + 0x1EA00))) == 0) {
         ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
         GrowthTraitCheck_Destroy(obj, -1);
         ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
         return;
     }
-    s[8] = Growth_GiveTrait(v, *(u16 *)((char *)arg0 + 0x1EA00), 1);
+    s[8] = Growth_GiveTrait(v, (void *)(*(u16 *)((char *)arg0 + 0x1EA00)), 1);
     s[1] = 1;
     ((void (*)(void *, void *))GrowthResultList_Add)((char *)arg0 + *(s32 *)((char *)arg0 + 0x1E9FC) * 0xa20 + 0x2c64, s);
     List_AddPlayerId((char *)arg0 + 0x1EA34, (char *)arg0 + 0x1EA00);

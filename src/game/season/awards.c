@@ -11,6 +11,8 @@
 #include "game/sound/commentary_task.h"
 #include "game/match/hud/intro_card.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/ui/season_character.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -27,7 +29,7 @@ typedef struct DraftGen {
     unsigned char one;
 } DraftGen;
 s32 MonthlyAward_GetAverage(void *);
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 extern s32 gPostseasonMvpFigures[12];
 #pragma cplusplus on
@@ -45,7 +47,7 @@ extern s16 AwardScore_CalcReliever(u16, s32);
 extern void Awards_Give(s32, u16);
 extern void PlayerList_FillFromTeam(void *, s32, s32, s32, s32, s32);
 extern int PlayerRanking_Create();
-extern void PlayerRanking_CopyPlayers(void *, s32);
+extern void PlayerRanking_CopyPlayers(void *, void *);
 extern s32 PlayerSearch_GetResultList(void *);
 extern int PlayerRanking_SetScore();
 extern void PlayerRanking_SortByScore(void *, s32);
@@ -95,7 +97,6 @@ struct Obj5DAE4C {
 };
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
-extern s32 Player_IsSeasonBattingQualified(void *);
 extern u32 Player_GetSeasonHits(void *);
 #pragma cplusplus on
 class VObj5D1604 { public:
@@ -103,7 +104,7 @@ class VObj5D1604 { public:
     virtual void vf18(); virtual void vf1C(s32, s32);
 };
 #pragma cplusplus reset
-extern s32 Team_GetLeague(s32);
+extern s32 Team_GetLeague(void *);
 u32 Player_GetSeasonAtBats(void *);
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
@@ -188,8 +189,6 @@ extern u16 Contract_GetPastServiceTime(void *);
    Contract_CalcTeamRate (mirrored around 100 when the sum is negative), then
    Contract_ScaleByAtBats, bonuses, and the cap curve with rating range +-400. */
 
-extern s32 Player_IsSeasonPitchingQualified(void *);
-
 u32 Player_GetSeasonAverage(void *);
 
 #pragma dont_inline on
@@ -200,11 +199,6 @@ u32 Player_GetSeasonAverage(void *);
 
 #pragma dont_inline reset
 
-extern int Player_CalcSeasonFieldingPercentage(u32);
-
-s32 Player_CalcSeasonWalksPerNine(void *);
-s32 Player_CalcSeasonAverageAgainst(void *);
-s32 Player_CalcSeasonHomeRunsPerNine(void *);
 void Player_GetSeasonStrikeoutsPerNine(void);
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
@@ -344,7 +338,6 @@ struct Obj5C9D58 {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *PlayerFilter_Get(void);
 static inline void refresh5CACD0(void *self) { ((VObj5D1604 *)self)->vf10(); }
 static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter_Get())->vf10(team); }
 #pragma cplusplus reset
@@ -425,8 +418,6 @@ s32 fn_1_5D0D20(s32, int);
 
 #pragma use_lmw_stmw reset
 void *PlayerScoreList_Destroy(void *, s32);
-u16 PlayerScoreEntry_GetPlayerId(void *);
-void *PlayerScoreList_GetEntry(void *, s32);
 void PlayerRanking_SetPlayers(void *, void *);
 s32 PlayerRanking_GetPlayer(void *, s32);
 void *PlayerScoreEntry_Init(void *, u16, s32);
@@ -575,7 +566,7 @@ extern "C" void Awards_GiveFieldingAwards(void *self, u32 arg1) {
         }
         PlayerRanking_SetPlayers(objbuf, &big);
         for (u32 k = 0; k < n; k++) {
-            ((void (*)(void *, u32, int))PlayerRanking_SetScore)(objbuf, k, Player_CalcSeasonFieldingPercentage(PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(&big, k))));
+            ((void (*)(void *, u32, int))PlayerRanking_SetScore)(objbuf, k, Player_CalcSeasonFieldingPercentage(PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry((u8 *)&big, (s32)k))));
         }
         ((void (*)(void *, s32))PlayerRanking_SortByScore)(objbuf, 0);
 
@@ -599,7 +590,7 @@ typedef struct { s32 v[7]; } Tabc5CECBC;
 __declspec(section ".rodata") static Tabc5CECBC lbl_1_rodata_3D2C4 = { { 17, 16, 20, 18, 19, 21, 15 } };
 #pragma legacy_struct_alignment on
 extern "C" {
-int LeagueBests_CalcBatterScore(void *, void *, s32);
+u32 LeagueBests_CalcBatterScore(void *, s32, s32);
 }
 extern "C" void Awards_GiveBattingAwards(void *self, u32 arg1) {
     B5CE9E0 big;
@@ -652,7 +643,7 @@ extern "C" void Awards_GiveBattingAwards(void *self, u32 arg1) {
         }
         PlayerRanking_SetPlayers(objbuf, &big);
         for (u32 k = 0; k < n; k++) {
-            s32 player = ((s32 (*)(void *))PlayerScoreEntry_GetPlayerId)(PlayerScoreList_GetEntry(&big, k));
+            s32 player = ((s32 (*)(void *))PlayerScoreEntry_GetPlayerId)(PlayerScoreList_GetEntry((u8 *)&big, (s32)k));
             ((void (*)(void *, u32, int))PlayerRanking_SetScore)(objbuf, k, (int)((void *(*)(void *, u16, s32))LeagueBests_CalcBatterScore)(self, player, 0));
         }
         ((void (*)(void *, s32))PlayerRanking_SortByScore)(objbuf, 0);
@@ -686,11 +677,11 @@ void Awards_GiveBestBatter(void *arg0, u32 arg1) {
         PlayerRanking_SortByStat(buf, 1, 0, 0);
         count = 100;
     } else {
-        PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(obj));
+        PlayerRanking_CopyPlayers(buf, (void *)PlayerSearch_GetResultList(obj));
     }
     for (i = 0; i < count; ++i) {
         u16 id = ((u16 (*)(void *, s32))PlayerRanking_GetPlayer)(buf, i);
-        PlayerRanking_SetScore(buf, i, LeagueBests_CalcBatterScore(arg0, (void *)id, 0));
+        PlayerRanking_SetScore(buf, i, LeagueBests_CalcBatterScore(arg0, (s32)id, 0));
     }
     PlayerRanking_SortByScore(buf, 0);
     {
@@ -713,7 +704,7 @@ void Awards_GiveBestPitcher(void *arg0, u32 arg1) {
     PlayerSearch_SetPositionFilter(obj, 0);
     count = PlayerSearch_ApplyFiltered(obj);
     PlayerRanking_Create((s32)buf);
-    PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(obj));
+    PlayerRanking_CopyPlayers(buf, (void *)PlayerSearch_GetResultList(obj));
     for (i = 0; i < count; ++i) {
         u16 id = ((u16 (*)(void *, s32))PlayerRanking_GetPlayer)(buf, i);
         PlayerRanking_SetScore(buf, i, LeagueBests_CalcPitcherScore(arg0, (void *)id, 0));
@@ -739,7 +730,7 @@ void Awards_GiveBestReliever(void *arg0, u32 arg1) {
     PlayerSearch_SetPositionFilter(obj, 0);
     count = PlayerSearch_ApplyFiltered(obj);
     PlayerRanking_Create((s32)buf);
-    PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(obj));
+    PlayerRanking_CopyPlayers(buf, (void *)PlayerSearch_GetResultList(obj));
     for (i = 0; i < count; ++i) {
         PlayerRanking_SetScore(buf, i, ((s32 (*)(u16, s32))AwardScore_CalcReliever)((u16)PlayerRanking_GetPlayer(buf, i), 0));
     }
@@ -768,7 +759,7 @@ void Awards_GiveBestRookie(void *arg0, u32 arg1) {
     count = PlayerSearch_ApplyFiltered(obj);
     if (count != 0) {
         PlayerRanking_Create((s32)buf);
-        PlayerRanking_CopyPlayers(buf, PlayerSearch_GetResultList(obj));
+        PlayerRanking_CopyPlayers(buf, (void *)PlayerSearch_GetResultList(obj));
         for (i = 0; i < count; ++i) {
             u16 id = ((u16 (*)(void *, s32))PlayerRanking_GetPlayer)(buf, i);
             PlayerRanking_SetScore(buf, i, AwardScore_CalcRookie(arg0, (void *)id));
@@ -816,13 +807,13 @@ void AwardScore_CalcMvp(void *arg0, void *arg1) {
 
 s32 AwardScore_CalcMvpBatter(void *arg0, void *arg1, s32 arg2)
 {
-    s32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 0), 100, Player_GetSeasonHits(arg1), 50);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 3), 0, Player_GetSeasonSteals(arg1), 50);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 1), 0, Player_GetSeasonHomeRuns(arg1), 50);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 2), 20, Player_GetSeasonRunsBattedIn(arg1), 50);
+    s32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 0), 100, Player_GetSeasonHits(arg1), 50);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 3), 0, Player_GetSeasonSteals(arg1), 50);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 1), 0, Player_GetSeasonHomeRuns(arg1), 50);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 2), 20, Player_GetSeasonRunsBattedIn(arg1), 50);
     if (Player_IsSeasonBattingQualified(arg1) != 0) {
-        r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 4), 270, Player_GetSeasonAverage(arg1), 100);
-        r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 5), 600, Player_GetSeasonOps(arg1), 100);
+        r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 4), 270, Player_GetSeasonAverage(arg1), 100);
+        r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 5), 600, Player_GetSeasonOps(arg1), 100);
     }
     r = (u32)(r * AwardScore_CalcClubRate((s32)arg1)) / 100;
     return r + AwardScore_CalcBattingTitles((s32)arg1);
@@ -986,7 +977,7 @@ extern "C" s32 AwardScore_CalcBattingTitles(s32 arg0) {
     s32 n = 0;
     s32 v;
     if (Season_IsOffSeason((Obj5D64D4 *)Season_GetCalendar()) != 0) {
-        v = Team_GetLeague(((VCls5CFFD0 *)Season_GetMode())->vf24(arg0));
+        v = Team_GetLeague((void *)(((VCls5CFFD0 *)Season_GetMode())->vf24(arg0)));
         if (Leaders_IsPlayerIn(0x0, v, arg0) != 0) {
             n = 0x14;
         }
@@ -1007,7 +998,7 @@ extern "C" s32 AwardScore_CalcPitchingTitles(s32 arg0) {
     s32 n = 0;
     s32 v;
     if (Season_IsOffSeason((Obj5D64D4 *)Season_GetCalendar()) != 0) {
-        v = Team_GetLeague(((VCls5CFFD0 *)Season_GetMode())->vf24(arg0));
+        v = Team_GetLeague((void *)(((VCls5CFFD0 *)Season_GetMode())->vf24(arg0)));
         if (Leaders_IsPlayerIn(4, v, arg0) != 0) {
             n = 0x14;
         }
@@ -1051,7 +1042,7 @@ extern s32 MonthStats_GetWins(void *);
 extern s32 MonthStats_GetSaves(void *);
 extern s32 MonthStats_GetLosses(void *);
 extern s32 MonthStats_GetBlownSaves(void *);
-extern s32 MonthStats_GetEra(void *);
+extern s32 MonthStats_GetEra(s32);
 extern s32 MonthStats_GetStrikeouts(void *);
 void MonthlyAward_RunRelievers(void) {
     MonthlyAward_PickReliever();
@@ -1098,7 +1089,7 @@ s32 MonthlyAward_CalcRelieverScore(void *arg0) {
     }
     have = MonthStats_GetLosses(arg0) * 0x14;
     have += MonthStats_GetBlownSaves(arg0) * 0x14;
-    have += (u32)MonthStats_GetEra(arg0) / 5;
+    have += (u32)MonthStats_GetEra((s32)arg0) / 5;
     if ((u32)have > (u32)need) {
         return 1;
     }
@@ -1161,22 +1152,20 @@ extern u32 MonthStats_GetHits(s32);
 extern u32 MonthStats_GetSteals(s32);
 extern u32 MonthStats_GetHomeRuns(s32);
 extern u32 MonthStats_GetRunsBattedIn(s32);
-extern s32 Player_IsMonthBattingQualified(s32);
 s32 MonthlyAward_CalcBatterScore(s32 arg0, s32 arg1) {
-    s32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 0), 15, MonthStats_GetHits(arg1), 50);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 3), 0, MonthStats_GetSteals(arg1), 60);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 1), 0, MonthStats_GetHomeRuns(arg1), 60);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 2), 5, MonthStats_GetRunsBattedIn(arg1), 60);
-    if (Player_IsMonthBattingQualified(arg1)) {
-        r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 4), 270, MonthlyAward_GetAverage((void *)arg1), 70);
+    s32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 0), 15, MonthStats_GetHits(arg1), 50);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 3), 0, MonthStats_GetSteals(arg1), 60);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 1), 0, MonthStats_GetHomeRuns(arg1), 60);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 2), 5, MonthStats_GetRunsBattedIn(arg1), 60);
+    if (Player_IsMonthBattingQualified((void *)arg1)) {
+        r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 4), 270, MonthlyAward_GetAverage((void *)arg1), 70);
     }
     return r;
 }
 
 #pragma dont_inline reset
 extern u32 MonthStats_GetGames(void *);
-extern s32 MonthStats_GetStarts(void *);
-extern s32 Player_IsMonthPitchingQualified(void *);
+extern u32 MonthStats_GetStarts(s32);
 /* points of a player for the second place of the list */
 s32 MonthlyAward_CalcPitcherScore(void *arg0, s32 arg1, s32 arg2) {
     s32 MonthlyAward_GetEra(void *arg0);
@@ -1186,16 +1175,16 @@ s32 MonthlyAward_CalcPitcherScore(void *arg0, s32 arg1, s32 arg2) {
     if (power == 0) {
         return 0;
     }
-    other = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 6), 0, MonthStats_GetStarts((void *)arg1), 40);
-    total = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 7), 0, power, 40);
+    other = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 6), 0, MonthStats_GetStarts((s32)arg1), 40);
+    total = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 7), 0, power, 40);
     total = other > total ? other : total;
-    total += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 8), 2, MonthStats_GetWins((void *)arg1), 80);
-    total += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)arg0, 10), 5, MonthStats_GetSaves((void *)arg1), 80);
+    total += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 8), 2, MonthStats_GetWins((void *)arg1), 80);
+    total += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)arg0), 10), 5, MonthStats_GetSaves((void *)arg1), 80);
     if (Player_IsMonthPitchingQualified((void *)arg1) != 0) {
-        total += PerformanceScore_CalcPointsLowerBetter(LeagueBests_GetValue((s32)arg0, 9), 400, MonthlyAward_GetEra((void *)arg1), 100);
+        total += PerformanceScore_CalcPointsLowerBetter(LeagueBests_GetValue((s32 *)((s32)arg0), 9), 400, MonthlyAward_GetEra((void *)arg1), 100);
     } else {
         u32 share = 100;
-        s32 limit = LeagueBests_GetValue((s32)arg0, 7) * 3 / 4;
+        s32 limit = LeagueBests_GetValue((s32 *)((s32)arg0), 7) * 3 / 4;
         if (limit != 0) {
             share = power * 100 / limit;
         }
@@ -1205,19 +1194,19 @@ s32 MonthlyAward_CalcPitcherScore(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 MonthStats_GetOuts(void *);
-extern s32 MonthStats_GetAverage(void *);
+extern s32 MonthStats_GetAverage(s32);
 s32 MonthlyAward_GetAverage(void *);
 void MonthlyAward_RunLeagueRookies(void *, s32);
 void WeeklyAward_PickPlayers(void *, s32);
 void MonthlyAward_FillBests(void *, s32);
 void MonthlyAward_PickRookie(void *, s32);
 s32 MonthlyAward_GetAverage(void *arg0) {
-    return MonthStats_GetAverage(arg0);
+    return MonthStats_GetAverage((s32)arg0);
 }
 
 s32 MonthlyAward_GetEra(void *arg0) {
     if (MonthStats_GetOuts(arg0)) {
-        return MonthStats_GetEra(arg0);
+        return MonthStats_GetEra((s32)arg0);
     }
     return 9999;
 }
@@ -1259,7 +1248,7 @@ extern "C" void MonthlyAward_FillBests(void *out, s32 arg1) {
     PlayerList_FillFromTeam(&l.obj, arg1, 0, 1, 1, 1);
     PlayerSearch_ResetFilters(&l.obj);
     PlayerSearch_Apply(&l.obj);
-    PlayerRanking_CopyPlayers(&l.buf, PlayerSearch_GetResultList(&l.obj));
+    PlayerRanking_CopyPlayers(&l.buf, (void *)PlayerSearch_GetResultList(&l.obj));
     for (i = 0; i < 12; i++) {
         if (gMonthlyRookieFigures[i] == -1) {
             continue;
@@ -1302,7 +1291,7 @@ extern "C" void MonthlyAward_PickRookie(void *self, s32 p) {
     }
     ((int (*)(void *, s32))PlayerRanking_SortByScore)(a, 0);
     PlayerRanking_Create(b);
-    PlayerRanking_CopyPlayers(b, PlayerSearch_GetResultList(a));
+    PlayerRanking_CopyPlayers(b, (void *)PlayerSearch_GetResultList(a));
     n = ((int (*)(void *))PlayerRanking_GetCount)(b);
     for (i = 0; i < n; i++) {
         id = PlayerRanking_GetPlayer(b, i);
@@ -1339,7 +1328,7 @@ void* fn_1_5D0CE4(void* arg0) {
     return result;
 }
 
-extern void PerformanceScore_Destroy(void *, int);
+extern s32 PerformanceScore_Destroy(void *, s32);
 s32 fn_1_5D0D20(s32 arg0, int arg1) {
     if (arg0 != 0) {
         PerformanceScore_Destroy((void *)arg0, 0);
@@ -1396,7 +1385,7 @@ void WeeklyAward_PickPlayers(void *out_, s32 arg1) {
     PlayerList_FillFromTeam(&l.obj, arg1, 0, 1, 1, 1);
     fn_1_58BFB0(&l.obj, 1);
     PlayerSearch_Apply(&l.obj);
-    PlayerRanking_CopyPlayers(&l.b2, PlayerSearch_GetResultList(&l.obj));
+    PlayerRanking_CopyPlayers(&l.b2, (void *)PlayerSearch_GetResultList(&l.obj));
     PlayerRanking_FillFromLeague(&l.b1, arg1);
     for (i = 0; i < 6; i++) {
         if (lbl_1_rodata_3D2E0[i] == -1) {
@@ -1456,27 +1445,27 @@ s32 WeeklyCandidate_CompareDown(s32 *arg0, s32 *arg1) {
 }
 
 extern u32 WeekStats_GetHits(s32);
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 extern u32 WeekStats_GetSteals(s32);
 extern u32 WeekStats_GetHomeRuns(s32);
 extern u32 WeekStats_GetRunsBattedIn(s32);
 extern s32 WeeklyAward_GetAverage(void *);
 s32 WeeklyAward_CalcBatterScore(s32 arg0, s32 arg1) {
-    s32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 0), 3, WeekStats_GetHits(arg1), 50);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 3), 0, WeekStats_GetSteals(arg1), 60);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 1), 0, WeekStats_GetHomeRuns(arg1), 60);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 2), 1, WeekStats_GetRunsBattedIn(arg1), 60);
-    return r + PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 4), 300, WeeklyAward_GetAverage((void *)arg1), 70);
+    s32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 0), 3, WeekStats_GetHits(arg1), 50);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 3), 0, WeekStats_GetSteals(arg1), 60);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 1), 0, WeekStats_GetHomeRuns(arg1), 60);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 2), 1, WeekStats_GetRunsBattedIn(arg1), 60);
+    return r + PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 4), 300, WeeklyAward_GetAverage((void *)arg1), 70);
 }
 
-extern u32 WeekStats_GetStrikeouts(void *);
-extern u32 WeekStats_GetStarts(void *);
-extern u32 WeekStats_GetWins(void *);
-extern long WeekStats_GetEra(void *self);
+extern u32 WeekStats_GetStrikeouts(s32);
+extern u32 WeekStats_GetStarts(s32);
+extern u32 WeekStats_GetWins(s32);
+extern s32 WeekStats_GetEra(void *);
 extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
-extern u32 WeekStats_GetLosses(void *);
-extern u32 WeekStats_GetSaves(void *);
+extern u32 WeekStats_GetLosses(s32);
+extern u32 WeekStats_GetSaves(s32);
 u32 WeeklyAward_CalcPitcherScore(void *arg0, void *arg1) {
     u32 total;
     u32 cost;
@@ -1484,31 +1473,29 @@ u32 WeeklyAward_CalcPitcherScore(void *arg0, void *arg1) {
     if (WeekStats_GetGames(arg1) == 0) {
         return 0;
     }
-    total = WeekStats_GetStrikeouts(arg1) * 2;
-    if (WeekStats_GetStarts(arg1) != 0) {
-        total += WeekStats_GetWins(arg1) * 50;
+    total = WeekStats_GetStrikeouts((s32)arg1) * 2;
+    if (WeekStats_GetStarts((s32)arg1) != 0) {
+        total += WeekStats_GetWins((s32)arg1) * 50;
         total += PerformanceScore_CalcPointsLowerBetter(0, 200, WeekStats_GetEra(arg1), 100);
-        cost = WeekStats_GetLosses(arg1) * 50;
+        cost = WeekStats_GetLosses((s32)arg1) * 50;
         return total >= cost ? total - cost : 0;
     }
-    total += WeekStats_GetSaves(arg1) * 25;
-    total += WeekStats_GetWins(arg1) * 25;
+    total += WeekStats_GetSaves((s32)arg1) * 25;
+    total += WeekStats_GetWins((s32)arg1) * 25;
     total += PerformanceScore_CalcPointsLowerBetter(0, 100, WeekStats_GetEra(arg1), 50);
-    cost = WeekStats_GetLosses(arg1) * 50;
+    cost = WeekStats_GetLosses((s32)arg1) * 50;
     return total >= cost ? total - cost : 0;
 }
 
-extern s32 Player_IsWeekBattingQualified(void *);
-extern s32 WeekStats_GetAverage(void *);
+extern s32 WeekStats_GetAverage(s32);
 s32 WeeklyAward_GetAverage(void *arg0) {
     if (Player_IsWeekBattingQualified(arg0)) {
-        return WeekStats_GetAverage(arg0);
+        return WeekStats_GetAverage((s32)arg0);
     }
     return 0;
 }
 
 extern s32 WeekStats_GetOuts(void *);
-extern s32 WeekStats_GetEra(void *);
 s32 WeeklyAward_GetEra(void *arg0) {
     if (WeekStats_GetOuts(arg0)) {
         return WeekStats_GetEra(arg0);

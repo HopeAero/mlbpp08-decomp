@@ -11,6 +11,9 @@
 #include "game/roster/player_code.h"
 #include "game/ui/label_and_slides.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/2d/picture.h"
+#include "game/screen.h"
+#include "game/season/ui/season_screen.h"
 extern void *Password_Create(void *);
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -63,13 +66,9 @@ public:
     virtual void vf3C(void *, s32);
 };
 #pragma cplusplus reset
-extern s32 SeasonTuning_GetValue(s32, s32);
 extern u8 lbl_1_data_199D0[];
 extern u32 gFrameCount;
-extern void Picture_SetPaletteOffset(void *, u8);
 extern void Pane_Draw(void *);
-extern void *Picture_Create(void *);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -235,9 +234,6 @@ struct SeqVecRef {
 #pragma cplusplus reset
 extern u16 Player_GetSavedNameLetter(void *, s32);
 extern void *memset(void *, int, u32);
-extern void *Picture_Destroy(void *, s32);
-extern void Picture_SetData(void*, s32);
-extern void Picture_Load(void*, s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -386,7 +382,7 @@ void *LayerGroup_Create(void *arg0, s32 arg1) {
             }
             slot = (void **)((u8 *)arg0 + off + 0xE0);
             *slot = p;
-            Screen_AttachNode(p, (s32)arg0);
+            Screen_AttachNode(p, (void *)arg0);
             ((s32 (*)(void *, int))Pane_SetRoot)(*slot, 0);
         } else {
             *(void **)((u8 *)arg0 + off + 0xE0) = NULL;
@@ -1203,7 +1199,6 @@ struct Del104D90 {
 };
 extern void *lbl_1_data_199D4[];
 extern "C" void *Password_Destroy(void *, int);
-extern "C" void *Picture_Destroy(void *, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -1334,13 +1329,13 @@ static inline void Copy105310(A105310 *dst, A105310 *s, B105310 *q) {
 /* Loads the frame and fill graphics for a stamina bar widget. */
 void StaminaBar_Build(u8 *self, s32 arg1) {
     A105310 *s;
-    Screen_AttachNode(self, arg1);
+    Screen_AttachNode(self, (void *)arg1);
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
     Picture_Load(self, 0x647, 0x40072808);
-    Screen_AttachNode(self + 0x100, (s32)self);
+    Screen_AttachNode(self + 0x100, (void *)self);
     s = (A105310 *)Picture_ResolveData(0x647, 0x40072850);
     Copy105310((A105310 *)(self + 0x200), s, (B105310 *)(self + 0x22C));
-    Picture_SetData(self + 0x100, (s32)(self + 0x200));
+    Picture_SetData(self + 0x100, (void *)((self + 0x200)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x100, 0);
     Picture_SetPaletteOffset(self + 0x100, 0);
 }
@@ -1358,7 +1353,7 @@ void StaminaBar_SetPercent(u8 *arg0, u8 arg1) {
 
 /* Sets a stamina bar fill length from a pitcher's current fatigue value. */
 void StaminaBar_SetFatigue(u8 *arg0, s32 arg1) {
-    s32 v = SeasonTuning_GetValue(3, 0);
+    s32 v = (s32)SeasonTuning_GetValue(3, 0);
     u8 t = (v - arg1) * 100 / v;
     s16 d;
     s16 *p;
@@ -1391,9 +1386,9 @@ extern "C" void PasswordGrid_Build(void *arg0) {
     SurfBuilder_AddGroup(self->sprites, 0x60E, 0x400142D8);
     SurfBuilder_AddGroup(self->sprites, 0x60E, 0x4001476C);
     SurfBuilder_AddGroup(self->sprites, 0x60E, 0x40014E14);
-    Screen_AttachNode(self->cursor, (s32)self);
+    Screen_AttachNode(self->cursor, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self->cursor, 0);
-    Picture_SetData(self->cursor, (s32)SurfBuilder_Build(self->sprites, 1));
+    Picture_SetData(self->cursor, (void *)SurfBuilder_Build(self->sprites, 1));
     for (i = 0; i < 235; i++) {
         s32 column;
         self->letters[i] = Label_Add(self, 1, 1);
@@ -1440,9 +1435,7 @@ extern "C" void *StaminaBar_New(void *arg0) {
 
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_UpdateMatrix(void *);
-extern "C" s32 Picture_TryCast(s32, void *, s32 *);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void *);
 extern u8 lbl_1_data_19888[144];
 void *lbl_1_data_19830[16] = {
     0, 0, (void *)LayerGroup_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

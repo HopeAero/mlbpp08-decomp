@@ -8,6 +8,10 @@
 #include "engine/gfx/file_loader.h"
 #include "game/match/match_setup.h"
 #include "game/menu/team_setup_scene.h"
+#include "game/arrange/arrange_team.h"
+#include "game/roster/player_code.h"
+#include "game/stadium/ballpark.h"
+#include "game/ui/team_logo.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -36,7 +40,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
 extern "C" s32 Match_IsSuccessMode(void);
 #pragma cplusplus reset
-extern u32 Input_GetControllerType(s32);
 extern void *lbl_1_data_A700[];
 extern u8 *gMatch;
 extern u8 *gGameState;
@@ -239,8 +242,6 @@ void Match_RequestHudFiles(void) {
     extern s32 Match_IsHomeRunMode(void);
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern void *Text_GetLanguage(void);
-    extern u32 Input_GetControllerType(s32);
     extern u32 Match_GetTeamEmblemFile(s32);
     extern void Match_RequestTeamNameFiles(void);
     u32 a;
@@ -310,7 +311,6 @@ u32 Match_GetTeamEmblemFile(s32 arg0) {
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsLifeMode(void);
     extern u32 Season_GetMatchTeamLogoFile(u8 *);
-    extern u32 TeamLogo_GetFile(u8);
     u8 *base = gMatch + arg0 * 0x89C;
     u8 *p = base + 0x6D8;
     void *q;
@@ -320,10 +320,10 @@ u32 Match_GetTeamEmblemFile(s32 arg0) {
     }
     q = *(void **)(p + 0x894);
     if (q != 0 && fn_1_9CE74(q) != 0) {
-        r = TeamLogo_GetFile(p[0]);
+        r = (u32)TeamLogo_GetFile((u8)p[0]);
         return r;
     }
-    r = TeamLogo_GetFile(*(u8 *)p);
+    r = (u32)TeamLogo_GetFile((u8)(*(u8 *)p));
     return r;
 }
 #pragma optimization_level reset
@@ -434,12 +434,10 @@ void QuickPlay_RequestStadium(s32 arg0) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLeagueMode(void);
     extern void Ballpark_Create(s32, s32, s32);
-    extern s32 Stadium_Get(void);
-    extern void Ballpark_Request(s32, s32, s32);
     s32 x = *(s8*)(gGameState + 0x1F);
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0) {
         Ballpark_Create(arg0, 1, -1);
-        Ballpark_Request(Stadium_Get(), x, 0);
+        Ballpark_Request((void *)Stadium_Get(), x, 0);
     }
 }
 
@@ -493,16 +491,14 @@ s32 QuickPlay_UpdateLoading(s32 arg0) {
 s32 QuickPlay_StartAfterLoading(s32 arg0) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLeagueMode(void);
-    extern s32 Stadium_Get(void);
     extern s32 fn_1_9D474(void *);
-    extern void Ballpark_IsReady(s32, s32);
     extern void QuickPlay_StartMatch(void);
     s32 ok = 1;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0) {
         if (fn_1_9D474((void *)Stadium_Get()) != 4) {
             ok = 0;
         } else if (fn_1_9D474((void *)Stadium_Get()) == 4) {
-            Ballpark_IsReady(Stadium_Get(), 0);
+            Ballpark_IsReady((void *)Stadium_Get(), 0);
         }
     }
     if (ok != 0) {
@@ -551,8 +547,6 @@ void Match_ReleaseHudFiles(void) {
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsLifeMode(void);
     extern void FileLoader_ReleaseList(void *, s32);
-    extern s32 Stadium_Get(void);
-    extern void Ballpark_FreeStadium(s32);
     s32 *lists = (s32 *)lbl_1_data_A700;
     s32 id;
     u32 *ids;
@@ -579,8 +573,8 @@ void Match_ReleaseHudFiles(void) {
         FileLoader_Release(Engine_GetFiles(), first);
         FileLoader_Release(Engine_GetFiles(), ids[1]);
     }
-    if ((Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0) && Stadium_Get() != 0) {
-        Ballpark_FreeStadium(Stadium_Get());
+    if ((Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0) && (s32)Stadium_Get() != 0) {
+        Ballpark_FreeStadium((void *)Stadium_Get());
     }
 }
 #pragma opt_common_subs reset
@@ -615,13 +609,11 @@ void Match_LoadTeamEmblems(void) {
 }
 extern s32 lbl_1_data_A830[];
 typedef struct { s32 a[2]; } P9D690;
-s32 Match_GetIconTeam(s32);
 s32 MiniMan_GetUniformFile(s32);
 s32 MiniMan_GetOtherUniformFile();
 
 /* Makes the list of the files of the stadium and the emblems of both teams for quick play. */
 void QuickPlay_ListTeamFiles(void) {
-    void *Text_GetLanguage(void);
     s32 Match_IsLeagueMode(void);
     s32 Match_IsSeasonMode(void);
     s32 Match_IsLifeMode(void);
@@ -650,7 +642,7 @@ void QuickPlay_ListTeamFiles(void) {
         in.a[0] = lbl_1_bss_12060;
         in.a[1] = lbl_1_bss_12064;
         for (i = 0; i < 2; i++) {
-            out[i] = Match_GetIconTeam(in.a[i]);
+            out[i] = Match_GetIconTeam((u8 *)in.a[i]);
         }
         if (Team_IsAllStar(out[0]) || Team_IsAllStar(out[1])) {
             for (j = 0; j < 0x1E; j++) {
@@ -672,7 +664,6 @@ void QuickPlay_ListTeamFiles(void) {
     }
 }
 
-extern void *Text_GetLanguage(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset

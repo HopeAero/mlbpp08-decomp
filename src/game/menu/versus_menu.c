@@ -23,8 +23,11 @@
 #include "game/arrange/batting_order_menu.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/match/menu/batter_stats_panel.h"
-extern void *Match_GetCustomOptions(s32);
-extern void *Match_GetCpuCustomOptions(void);
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "game/profile/profile_table.h"
+extern s8 *Match_GetCustomOptions(s32);
+extern s8 *Match_GetCpuCustomOptions(void);
 extern s32 Match_GetControlMode(void);
 extern void VersusMenu_ResetSlides(char *arg0, s32 arg1);
 extern void HelpBox_SetText(void *, void *);
@@ -78,8 +81,6 @@ extern u8 *gGameState;
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 
-extern void *Picture_Create(void *);
-extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
 
@@ -114,7 +115,6 @@ extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
 
 #pragma dont_inline on
 
@@ -173,7 +173,6 @@ extern void *Engine_GetSound(void);
 #pragma dont_inline reset
 
 
-void *ProfileTable_GetSideRecord(s32);
 
 #pragma dont_inline on
 
@@ -195,7 +194,6 @@ struct PtmfHolder714A14 {
 
 #pragma dont_inline reset
 
-extern s32 Engine_GetPad(void);
 extern void **PadManager_GetGcPad(s32, s32);
 
 #pragma dont_inline on
@@ -363,22 +361,18 @@ extern void ListCursor_SetVisibleColumns(void *, s32);
 extern void ListCursor_SetVisibleRows(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern s32 Scene_GetPrevious(void *);
-extern void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern void VersusMenu_StoreChoices(Obj758954 *);
 extern void VersusMenu_PlaceCursor(void *, s32, s32, u8);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void ProfileTable_SetSideSlot(s32, s32);
 extern s32 ListCursor_GetVisibleRows(void *);
-extern s16 *Layout_GetPlace(s32 id, s32 key);
 extern void VersusMenu_ClearMode(void);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern s32 ListCursor_GetIndex(void *);
 extern s32 Label_GetWidth(void *);
-extern void *ProfileTable_GetRecord(s32);
 extern s32 Node_IsVisible(void *);
 u16 Label_GetHeight(u8 *);
 /* Pane ids and positions of this screen, by player count (f2948), side or row. */
@@ -448,7 +442,6 @@ extern const s32 lbl_1_rodata_4D3E8[3];
 extern "C" void *lbl_1_data_169270[];
 extern "C" void *ListCursor_Create(void *);
 extern "C" void *ListCursor_Destroy(void *, s32);
-extern "C" void *Picture_Destroy(void *, s32);
 extern "C" void *Slide_Create(void *);
 extern "C" void *Slide_Destroy(void *, s32);
 extern "C" void *SlideGroup_Create(void *);
@@ -556,10 +549,10 @@ extern "C" Obj758954 *VersusMenu_Create(Obj758954 *self) {
         } else {
             OBJ758954_AT(self, off)->f294C[0] = 1;
         }
-        if (ProfileTable_GetSideRecord(side) != 0) {
-            if (ProfileRecord_IsUsed(ProfileTable_GetSideRecord(side)) != 0) {
+        if ((void *)ProfileTable_GetSideRecord(side) != 0) {
+            if (ProfileRecord_IsUsed((void *)ProfileTable_GetSideRecord(side)) != 0) {
                 kind = &OBJ758954_AT(self, off)->f2A34[0];
-                *kind = ProfileRecord_GetSlot(ProfileTable_GetSideRecord(side));
+                *kind = ProfileRecord_GetSlot((void *)ProfileTable_GetSideRecord(side));
                 ListCursor_SetIndex(SLOT758954_AT(self, slotOff), *kind);
             } else {
                 OBJ758954_AT(self, off)->f2A34[0] = 0xFF;
@@ -806,13 +799,13 @@ extern "C" void VersusMenu_UpdateControllerJoin(Obj758954 *self) {
     case 2:
         if (Input_IsAcceptPressed(1) != 0) {
             Sound_Post(0x1001);
-            if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad(Engine_GetPad(), 1)) != 0) {
-                if (((Pane758954 *)PadManager_GetGcPad(Engine_GetPad(), 1))->vf14(6) != 0) {
+            if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad((s32)Engine_GetPad(), 1)) != 0) {
+                if (((Pane758954 *)PadManager_GetGcPad((s32)Engine_GetPad(), 1))->vf14(6) != 0) {
                     self->f6770 = 3;
                     goto picked;
                 }
             }
-            switch (MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), 1))) {
+            switch (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 1))) {
             case 1:
                 self->f6770 = 0;
                 break;
@@ -1011,7 +1004,7 @@ extern "C" void VersusMenu_UpdateModeChoice(void *arg0) {
             ((Pane758954 *)self->f3FF0[1])->vf10(0);
             ((Pane758954 *)&self->f4000[1])->vf10(1);
             ListCursor_SetIndex(&self->slot[1], 5);
-            Picture_Load(&self->f4790[1], 0xD6, (void *)0x400020D4);
+            Picture_Load(&self->f4790[1], 0xD6, 0x400020D4);
             ScrollBar_SetPosition((void *)self->f4E10[1], ListCursor_GetFirstRow(&self->slot[1]) + ListCursor_GetVisibleRows(&self->slot[1]) - 1, 1);
             ((Obj757964 *)&self->f4D10[1])->vf10(8, 0.0f, -(56.0f * ListCursor_GetFirstRow(&self->slot[1])) - Pane_GetY(&self->f4E20[1]));
             ((Obj757964 *)&self->f4D10[1])->vf24();
@@ -1038,10 +1031,10 @@ extern "C" void VersusMenu_UpdateModeChoice(void *arg0) {
         ((void (*)(void *, f32, f32))Pane_SetPosXY)((void *)self->f6734, pos[0], pos[1]);
         ((Pane758954 *)&self->f2E10)->vf10(0);
         if (s_75AEF4_overlay[self->f2948] != 0) {
-            Picture_Load(&self->f2E10, 0xD6, s_75AEF4_overlay[self->f2948]);
+            Picture_Load(&self->f2E10, 0xD6, (s32)s_75AEF4_overlay[self->f2948]);
             ((Pane758954 *)&self->f2E10)->vf10(1);
         }
-        Picture_Load(&self->f2D10, 0xD6, s_75AEF4_bg[self->f2948]);
+        Picture_Load(&self->f2D10, 0xD6, (s32)s_75AEF4_bg[self->f2948]);
         HelpBox_SetText((void *)self->f66B0, Text_GetMatchSetupText(s_75AEF4_name0[self->f2948]));
     }
 }
@@ -1176,7 +1169,7 @@ extern "C" void VersusMenu_UpdateSideChoice(void *arg0) {
                     self->f2A32[i] = 0;
                     ((Pane758954 *)&self->f4990[i])->vf10(0);
                     changed[i] = 1;
-                    team = ProfileTable_GetSideRecord(i);
+                    team = (void *)ProfileTable_GetSideRecord(i);
                     if (team != 0) {
                         ListCursor_SetIndex(&self->slot[i], ProfileRecord_GetSlot(team));
                     } else {
@@ -1223,10 +1216,10 @@ extern "C" void VersusMenu_UpdateSideChoice(void *arg0) {
                 VersusMenu_PlaceCursor(self, i, 1, 1);
                 ((Pane758954 *)&self->f43C0[i])->vf10(1);
                 if (ListCursor_GetIndex(&self->slot[i]) != 5) {
-                    Picture_Load(&self->f4790[i], 0xD6, (void *)lbl_1_data_1691F0[ListCursor_GetIndex(&self->slot[i])]);
+                    Picture_Load(&self->f4790[i], 0xD6, (s32)((void *)lbl_1_data_1691F0[ListCursor_GetIndex(&self->slot[i])]));
                     ((Pane758954 *)&self->f4790[i])->vf10(1);
                 } else {
-                    Picture_Load(&self->f4790[i], 0xD6, (void *)0x400020D4);
+                    Picture_Load(&self->f4790[i], 0xD6, 0x400020D4);
                 }
             }
             ((Pane758954 *)&self->f3210[i])->vf10(Node_IsVisible(&self->f4990[i]) == 0);
@@ -1286,23 +1279,18 @@ public:
 };
 #pragma cplusplus reset
 extern void *HelpBox_New(void *obj, s32, s32);
-extern void Picture_SetData(void *obj, void *);
 extern void Screen_AddHelpButton(void *obj, s32, s32);
 extern s32 lbl_1_rodata_14CE8;
 extern void *Label_Add(void *, s32, u16);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern s16 *Layout_GetArea(s32, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void *Engine_GetRootNode(void);
 extern void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" s32 Label_GetWidth(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" void Quad_SetRect(void *, void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 /* A 16-byte aligned vector (rectangle or colour). The alignment must sit on the type: on the locals it
    turns off loop strength reduction for the whole function. */
@@ -1331,14 +1319,14 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     Screen_AddTitle(self, 214, 0x40001240);
     Screen_AttachNode(&self->f2D10, (void *)Screen_GetLayer(self, 1));
     Pane_SetRoot(&self->f2D10, 0);
-    Picture_Load(&self->f2D10, 214, s_75AEF4_bg[self->f2948]);
+    Picture_Load(&self->f2D10, 214, (s32)s_75AEF4_bg[self->f2948]);
     Screen_AttachNode(&self->f2A70[0], (void *)Screen_GetLayer(self, 12));
     Screen_AttachNode(&self->f2A70[1], (void *)Screen_GetLayer(self, 12));
     Screen_AttachNode(&self->f2A70[2], (void *)Screen_GetLayer(self, 12));
     Screen_AttachNode(&self->f2E10, &self->f2A70[0]);
     Pane_SetRoot(&self->f2E10, 0);
     if (s_75AEF4_overlay[self->f2948] != 0) {
-        Picture_Load(&self->f2E10, 214, s_75AEF4_overlay[self->f2948]);
+        Picture_Load(&self->f2E10, 214, (s32)s_75AEF4_overlay[self->f2948]);
     }
     ((Pane75AEF4 *)&self->f2E10)->vf10(s_75AEF4_overlay[self->f2948] && (self->f2938 && self->f2948 != 1) != 0);
     self->f66B0 = (s32)HelpBox_New(&self->f2A70[2], 128, 60);
@@ -1356,7 +1344,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     for (s32 i = 0; i < self->f2A3C; i++) {
         Screen_AttachNode(&self->f2F10[i], &self->f2A70[1]);
         Pane_SetRoot(&self->f2F10[i], 0);
-        Picture_Load(&self->f2F10[i], 214, s_75AEF4_tabs[i]);
+        Picture_Load(&self->f2F10[i], 214, (s32)s_75AEF4_tabs[i]);
         if (Input_GetControllerType(0) == 0) {
             pos = Layout_GetPlace(214, s_75AEF4_tabPos[i]);
         } else {
@@ -1386,7 +1374,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         for (s32 j = 0; j < 4; j++) {
             Screen_AttachNode(&self->f33D0Side[i][j], &self->f3210[i]);
             Pane_SetRoot(&self->f33D0Side[i][j], 0);
-            Picture_Load(&self->f33D0Side[i][j], 214, s_75AEF4_cols[j]);
+            Picture_Load(&self->f33D0Side[i][j], 214, (s32)s_75AEF4_cols[j]);
             pos = Layout_GetPlace(214, s_75AEF4_colPos[i][j]);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->f33D0Side[i][j], pos[0], pos[1]);
             ((Pane75AEF4 *)&self->f33D0Side[i][j])->vf10(0);
@@ -1403,7 +1391,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         self->f3FF0[i] = (s32)Label_Add(&self->f3DF0[i], 128, size);
         Pane_SetRoot((void *)self->f3FF0[i], 0);
         if (ListCursor_GetIndex(&self->slot[i]) != 5) {
-            ((Pane75AEF4 *)self->f3FF0[i])->vf40(ProfileRecord_GetName(ProfileTable_GetSideRecord(i)));
+            ((Pane75AEF4 *)self->f3FF0[i])->vf40(ProfileRecord_GetName((void *)ProfileTable_GetSideRecord(i)));
             ((Pane75AEF4 *)self->f3FF0[i])->vf10(1);
         } else {
             ((Pane75AEF4 *)self->f3FF0[i])->vf10(0);
@@ -1449,7 +1437,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
             SurfBuilder_AddGroupAt((void *)self->f5A70[i][j], 214, 0x40002564, x[i], (y[i] + j * height[i]));
             Screen_AttachNode(&self->f5AA0Side[i][j], &self->f4E20[i]);
             Pane_SetRoot(&self->f5AA0Side[i][j], 0);
-            Picture_Load(&self->f5AA0Side[i][j], 214, SurfBuilder_Build((void *)self->f5A70[i][j], 1));
+            Picture_Load(&self->f5AA0Side[i][j], 214, (s32)(SurfBuilder_Build((void *)self->f5A70[i][j], 1)));
             if (ProfileRecord_IsUsed(ProfileTable_GetRecord(j)) != 0) {
                 ((Pane75AEF4 *)&self->f5AA0Side[i][j])->vf10(0);
             } else {
@@ -1565,9 +1553,9 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         Pane_SetX(&self->f4790[i], pos[0] + x[i]);
         Pane_SetY(&self->f4790[i], pos[1] + (y[i] + 3.0f * height[i]));
         if (ListCursor_GetIndex(&self->slot[i]) != 5) {
-            Picture_Load(&self->f4790[i], 214, (void *)lbl_1_data_1691F0[ListCursor_GetIndex(&self->slot[i])]);
+            Picture_Load(&self->f4790[i], 214, (s32)((void *)lbl_1_data_1691F0[ListCursor_GetIndex(&self->slot[i])]));
         } else {
-            Picture_Load(&self->f4790[i], 214, (void *)0x400020D4);
+            Picture_Load(&self->f4790[i], 214, 0x400020D4);
         }
     }
     pos = Layout_GetPlace(214, 0x4000023C);
@@ -1731,14 +1719,14 @@ void VersusMenu_ClearMode(void) {
 void SaveScreen_UnpackMatchOptions(void *arg0) {
     typedef struct Rec25 { u8 b[25]; } Rec25;
     typedef struct Setup75CD48 { Rec25 side[2]; Rec25 rules; } Setup75CD48;
-    extern void *Match_GetCustomOptions(s32);
-    extern void *Match_GetCpuCustomOptions(void);
+    extern s8 *Match_GetCustomOptions(s32);
+    extern s8 *Match_GetCpuCustomOptions(void);
     Setup75CD48 *src = arg0;
     Rec25 *dst;
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        dst = Match_GetCustomOptions(i);
+        dst = (void *)Match_GetCustomOptions(i);
         dst->b[0] = src->side[i].b[0];
         dst->b[1] = src->side[i].b[1];
         dst->b[2] = src->side[i].b[2];
@@ -1765,7 +1753,7 @@ void SaveScreen_UnpackMatchOptions(void *arg0) {
         dst->b[23] = src->side[i].b[23];
         dst->b[24] = src->side[i].b[24];
     }
-    dst = Match_GetCpuCustomOptions();
+    dst = (void *)Match_GetCpuCustomOptions();
     dst->b[0] = src->rules.b[0];
     dst->b[1] = src->rules.b[1];
     dst->b[2] = src->rules.b[2];

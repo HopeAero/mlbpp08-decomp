@@ -338,9 +338,9 @@ extern "C" void fn_1_7113E0(void *, s32);
 extern "C" void TextPicture_SetStyle(void *, s32);
 extern "C" s32 TextPicture_SetSize(void *, u32, u32);
 extern "C" void TextPicture_SetGlyphSize(void *, s32, s32);
-extern "C" void TextPicture_DrawText(Img711110 *, u16, u16, u16, u16, const u16 *);
+extern "C" s32 TextPicture_DrawText(void *, u16, u16, u16, u16, u16 *);
 extern "C" void *TextPicture_GetTexture(void *);
-extern "C" s32 TextPicture_MakePalette(void *, s32, s32, s32 *);
+extern "C" void *TextPicture_MakePalette(void *, s32, s32, s32 *);
 extern "C" Pane800156D8 *ModelNode_GetModel(void *);
 extern "C" void StadiumBoard_DrawInningNumbers(Board7072E8 *, s32);
 extern "C" void StadiumBoard_DrawInningRuns(Board7072E8 *, s32, s32, s32, s32);
@@ -550,7 +550,7 @@ extern "C" void StadiumBoard_Clear(Board7072E8 *self) {
         for (j = 0; j < 10; j++) {
             s32 x = j * 24 + 2;
             s32 y = i * 24;
-            TextPicture_DrawText(self->img[2], x, y, x + 24, y + 23, blank);
+            TextPicture_DrawText(self->img[2], x, y, x + 24, y + 23, (u16 *)blank);
         }
     }
 }
@@ -635,9 +635,9 @@ extern "C" void StadiumBoard_RefreshForReplay(Board7072E8 *self, u8 *const *team
             s32 x = i * 24 + 2;
             s32 y = j * 24;
             if (half < halves) {
-                TextPicture_DrawText(self->img[2], x, y, x + 24, y + 23, textNumber7072E8(runs[j]));
+                TextPicture_DrawText(self->img[2], x, y, x + 24, y + 23, (u16 *)textNumber7072E8(runs[j]));
             } else {
-                TextPicture_DrawText(self->img[2], x, y, x + 24, y + 23, blank.code);
+                TextPicture_DrawText(self->img[2], x, y, x + 24, y + 23, (u16 *)blank.code);
             }
             half++;
         }
@@ -718,7 +718,7 @@ extern "C" void StadiumBoard_UpdatePictures(Board7072E8 *self, s32 all) {
         }
         if (found) {
             *from = TextPicture_GetTexture(img);
-            *to = TextPicture_MakePalette(img, 0, 0, col);
+            *to = (s32)TextPicture_MakePalette(img, 0, 0, col);
             found = 0;
         }
         from += 2;
@@ -757,7 +757,7 @@ extern "C" void StadiumBoard_AttachPiece(Board7072E8 *self, void *pane) {
         }
         if (found) {
             *from = TextPicture_GetTexture(img);
-            *to = TextPicture_MakePalette(img, 0, 2, col);
+            *to = (s32)TextPicture_MakePalette(img, 0, 2, col);
             found = 0;
         }
         from += 2;
@@ -780,9 +780,9 @@ extern "C" void StadiumBoard_DrawTeamNames(Board7072E8 *self, const u16 *a, cons
         for (i = 0; i < 10; i++) {
             s[i] = a[i];
         }
-        TextPicture_DrawText(self->img[0], 0, 0, 0x40, 0x1C, s);
+        TextPicture_DrawText(self->img[0], 0, 0, 0x40, 0x1C, (u16 *)s);
     } else {
-        TextPicture_DrawText(self->img[0], 0, 0, 0x40, 0x1C, a);
+        TextPicture_DrawText(self->img[0], 0, 0, 0x40, 0x1C, (u16 *)a);
     }
     if (cutB) {
         u16 s[12];
@@ -790,9 +790,9 @@ extern "C" void StadiumBoard_DrawTeamNames(Board7072E8 *self, const u16 *a, cons
         for (i = 0; i < 10; i++) {
             s[i] = b[i];
         }
-        TextPicture_DrawText(self->img[1], 0, 0, 0x40, 0x1C, s);
+        TextPicture_DrawText(self->img[1], 0, 0, 0x40, 0x1C, (u16 *)s);
     } else {
-        TextPicture_DrawText(self->img[1], 0, 0, 0x40, 0x1C, b);
+        TextPicture_DrawText(self->img[1], 0, 0, 0x40, 0x1C, (u16 *)b);
     }
 }
 #pragma function_align reset
@@ -824,9 +824,9 @@ extern "C" void StadiumBoard_DrawInningNumbers(Board7072E8 *self, s32 inning) {
             w -= 4.0f;
         }
         if (last < no) {
-            TextPicture_DrawText(self->img[2], x, 0x60, x + w, 0x77, blank.code);
+            TextPicture_DrawText(self->img[2], x, 0x60, x + w, 0x77, (u16 *)blank.code);
         } else {
-            TextPicture_DrawText(self->img[2], x, 0x60, x + w, 0x77, textNumber7072E8(no));
+            TextPicture_DrawText(self->img[2], x, 0x60, x + w, 0x77, (u16 *)textNumber7072E8(no));
         }
         no++;
     }
@@ -873,7 +873,7 @@ extern "C" void StadiumBoard_DrawInningRuns(Board7072E8 *self, s32 team, s32 inn
         done = 1;
     }
     if (done) {
-        TextPicture_DrawText(self->img[2], x, y, x + w, y + 23, text);
+        TextPicture_DrawText(self->img[2], x, y, x + w, y + 23, (u16 *)text);
     }
 }
 #pragma function_align reset
@@ -900,7 +900,7 @@ extern "C" void StadiumBoard_ClearInnings(Board7072E8 *self) {
                 x = i * 24 + 2;
                 y = 48;
             }
-            TextPicture_DrawText(self->img[2], x, y, x + 24, y + 23, blank);
+            TextPicture_DrawText(self->img[2], x, y, x + 24, y + 23, (u16 *)blank);
         }
     }
 }
@@ -922,7 +922,7 @@ extern "C" void StadiumBoard_DrawRuns(Board7072E8 *self, s32 col, s32 n) {
         w -= 4.0f;
     }
     sprintf(s, "%d", n);
-    TextPicture_DrawText(self->img[2], x, 0x30, x + w, 0x47, textNumber7072E8(n));
+    TextPicture_DrawText(self->img[2], x, 0x30, x + w, 0x47, (u16 *)textNumber7072E8(n));
 }
 #pragma function_align reset
 #pragma use_lmw_stmw reset
@@ -941,7 +941,7 @@ extern "C" void StadiumBoard_DrawHits(Board7072E8 *self, s32 col, s32 n) {
         w -= 4.0f;
     }
     sprintf(s, "%d", n);
-    TextPicture_DrawText(self->img[2], x, 0x30, x + w, 0x47, textNumber7072E8(n));
+    TextPicture_DrawText(self->img[2], x, 0x30, x + w, 0x47, (u16 *)textNumber7072E8(n));
 }
 #pragma function_align reset
 #pragma use_lmw_stmw reset
@@ -958,7 +958,7 @@ extern "C" void StadiumBoard_DrawErrors(Board7072E8 *self, s32 col, s32 n) {
         x += 2.0f;
         w -= 4.0f;
     }
-    TextPicture_DrawText(self->img[2], x, 0x30, x + w, 0x47, textNumber7072E8(n));
+    TextPicture_DrawText(self->img[2], x, 0x30, x + w, 0x47, (u16 *)textNumber7072E8(n));
 }
 #pragma function_align reset
 #pragma use_lmw_stmw reset
@@ -969,9 +969,9 @@ extern "C" void StadiumBoard_DrawErrors(Board7072E8 *self, s32 col, s32 n) {
 #pragma function_align 4
 /* Writes strikes, balls and outs on the scoreboard, and keeps them. */
 extern "C" void StadiumBoard_DrawCount(Board7072E8 *self, s32 strikes, s32 balls, s32 outs) {
-    TextPicture_DrawText(self->img[2], 0x4A, 0x48, 0x62, 0x5F, textNumber7072E8(balls));
-    TextPicture_DrawText(self->img[2], 0x62, 0x48, 0x7A, 0x5F, textNumber7072E8(strikes));
-    TextPicture_DrawText(self->img[2], 0x7A, 0x48, 0x92, 0x5F, textNumber7072E8(outs));
+    TextPicture_DrawText(self->img[2], 0x4A, 0x48, 0x62, 0x5F, (u16 *)textNumber7072E8(balls));
+    TextPicture_DrawText(self->img[2], 0x62, 0x48, 0x7A, 0x5F, (u16 *)textNumber7072E8(strikes));
+    TextPicture_DrawText(self->img[2], 0x7A, 0x48, 0x92, 0x5F, (u16 *)textNumber7072E8(outs));
     self->strikes = strikes;
     self->balls = balls;
     self->outs = outs;

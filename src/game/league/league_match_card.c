@@ -180,7 +180,7 @@ extern int League_IsSeasonKind(void);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 extern f32 lbl_1_rodata_28DD8[];
 extern const f32 lbl_1_rodata_28DDC[];
@@ -584,7 +584,7 @@ extern "C" {
 void *Picture_AddFromFile(void *, s32, u32, s32); 
 void NumberText_SetAlign(void *, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);  
-  void NumberText_SetValue(s32, s32, s32, s32);
+  void NumberText_SetValue(void *, s32, s32, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 
@@ -1333,7 +1333,7 @@ void LeagueNumberInput_SetValue(void* arg0, s32 arg1) {
         arg1 = *(s32*)(p + 0x58);
     }
     *(s32*)(p + 0x50) = arg1;
-    NumberText_SetValue(*(s32*)(p + 0x64), arg1, 1, 0);
+    NumberText_SetValue((void *)(*(s32*)(p + 0x64)), arg1, 1, 0);
 }
 
 extern void* LeagueNumberInput_Create(void*);

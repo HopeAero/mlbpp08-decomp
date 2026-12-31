@@ -1,7 +1,7 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "game/menu/match_options_menu.h"
-extern void *OptionList_Find(void *, void *);
+#include "game/life/life_match_teams.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF

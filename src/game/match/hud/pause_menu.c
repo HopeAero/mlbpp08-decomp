@@ -27,8 +27,10 @@
 #include "game/match/menu/match_sub_menu.h"
 #include "game/sound/commentary_task.h"
 #include "game/success/success_congrats.h"
+#include "game/match/hud/practice_guide.h"
+#include "game/ui/window_box.h"
 
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void* PauseMenu_Create(void*, int);
 
 extern u8 *gMatch;
@@ -618,7 +620,6 @@ void PauseMenu_UpdateChoice(void * self_) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void WindowBox_SetScale(void *, f32, f32);
 /* Starts to open a window that grows. */
 void Window_StartOpening(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x17c) = 1;
@@ -711,8 +712,6 @@ extern "C" void PauseMenu_WaitQuestionClose(u8 *arg0) {
 }
 
 #pragma dont_inline on
-extern "C" u16 PracticeGuide_GetPageCount(u16);
-extern "C" s32 PracticeGuide_GetPicture(u16, u16, s32);
 /* Waits until the window with the explanation of the practice is open and writes its first page. */
 extern "C" void PauseMenu_WaitGuideOpen(void *self) {
     u8 *arg0 = (u8 *)self;
@@ -722,10 +721,10 @@ extern "C" void PauseMenu_WaitGuideOpen(void *self) {
         u16 id = *(u16 *)(Match_GetPracticeSettings() + 6);
         *(u16 *)(arg0 + 0x50) = 0;
         *(u16 *)(arg0 + 0x52) = PracticeGuide_GetPageCount(id);
-        (*(VCallObjC4DAC **)(arg0 + 0x374))->vf40(PracticeGuide_GetPicture(id, *(u16 *)(arg0 + 0x50), fn_1_79B98(0)));
+        (*(VCallObjC4DAC **)(arg0 + 0x374))->vf40((s32)PracticeGuide_GetPicture(id, *(u16 *)(arg0 + 0x50), fn_1_79B98(0)));
         (*(VObjArg **)(arg0 + 0x374))->vf10(1);
-        NumberText_SetValue(*(s32 *)(arg0 + 0x460), *(u16 *)(arg0 + 0x50) + 1, 1, 0);
-        NumberText_SetValue(*(s32 *)(arg0 + 0x468), *(u16 *)(arg0 + 0x52), 1, 0);
+        NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x460)), *(u16 *)(arg0 + 0x50) + 1, 1, 0);
+        NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x468)), *(u16 *)(arg0 + 0x52), 1, 0);
         ((VObjArg *)(arg0 + 0x380))->vf10(1);
         StepState_Set(arg0 + 0x44, 6);
     }
@@ -741,8 +740,8 @@ extern "C" void PauseMenu_UpdateGuide(void *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         if (++*(u16 *)(arg0 + 0x50) < *(u16 *)(arg0 + 0x52)) {
             u16 id = *(u16 *)(Match_GetPracticeSettings() + 6);
-            (*(VCallObjC4DAC **)(arg0 + 0x374))->vf40(PracticeGuide_GetPicture(id, *(u16 *)(arg0 + 0x50), fn_1_79B98(0)));
-            NumberText_SetValue(*(s32 *)(arg0 + 0x460), *(u16 *)(arg0 + 0x50) + 1, 1, 0);
+            (*(VCallObjC4DAC **)(arg0 + 0x374))->vf40((s32)PracticeGuide_GetPicture(id, *(u16 *)(arg0 + 0x50), fn_1_79B98(0)));
+            NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x460)), *(u16 *)(arg0 + 0x50) + 1, 1, 0);
         } else {
             Window_StartClosing(*(void **)(arg0 + 0x370));
             StepState_Set(arg0 + 0x44, 7);
@@ -844,7 +843,6 @@ struct ChoiceScreenC7968 {
     WidgetC7968 *answerMark; // 0x470
 };
 
-extern "C" WidgetC7968 *WindowBox_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 /* Creates the menu of the pause of an Exhibition match. */
 extern "C" void PauseMenu_BuildExhibition(void *arg0) {
@@ -859,7 +857,7 @@ extern "C" void PauseMenu_BuildExhibition(void *arg0) {
     CursorFrame_SetKind(self->title, 1);
     CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004ACDC, 0);
 
-    self->questionWindow = WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
+    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
@@ -950,7 +948,7 @@ extern "C" void PauseMenu_BuildStamina(void *arg0) {
     CursorFrame_SetKind(self->title, 1);
     CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004ACDC, 0);
 
-    self->questionWindow = WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
+    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
@@ -1008,7 +1006,7 @@ extern "C" void PauseMenu_BuildWatched(void *arg0) {
     CursorFrame_SetKind(self->title, 1);
     CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004ACDC, 0);
 
-    self->questionWindow = WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
+    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
@@ -1066,7 +1064,7 @@ extern "C" void PauseMenu_BuildRemote(void *arg0) {
     CursorFrame_SetKind(self->title, 1);
     CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004ACDC, 0);
 
-    self->questionWindow = WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
+    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
@@ -1154,7 +1152,7 @@ extern "C" void PauseMenu_BuildHomeRun(void *arg0) {
     CursorFrame_SetKind(self->title, 1);
     CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004AD48, 0);
 
-    self->questionWindow = WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
+    self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
@@ -1214,7 +1212,7 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
     CursorFrame_SetKind(self->title, 1);
     CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004AD48, 0);
 
-    self->pageWindow = WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
+    self->pageWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->pageWindow, 0);
     self->pageWindow->SetSize(496.0f, 130.0f);
     Window_SetStyle(self->pageWindow, 1);
@@ -1236,7 +1234,7 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
         self->pageNumbers[i] = NumberText_Create(&self->pageNode, 1, 1);
         Pane_SetRoot(self->pageNumbers[i], 0);
         Pane_SetX(self->pageNumbers[i], 10.0f * i);
-        NumberText_SetValue((s32)self->pageNumbers[i], 0, 1, 0);
+        NumberText_SetValue((void *)self->pageNumbers[i], 0, 1, 0);
     }
     NumberText_SetSymbol(self->pageNumbers[1], 0xD);
 }

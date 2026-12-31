@@ -15,6 +15,10 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_window.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -53,17 +57,10 @@ struct VObj_1FE2B0 {
 
 #pragma cplusplus reset
 
-extern int SurfBuilder_Create(int);
 
 extern void SuccessAbilityList_Init(void *);
 extern u32 lbl_1_data_543A0[6];
 extern u32 lbl_1_data_543B8[42];
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern void SuccessWindow_ShowText(void *, s32, s32, s32);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s16 *Layout_GetPlace(s32, s32);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
 
 #include "item_data.h"
 extern s32 SuccessStatusPanel_AddBonus(s8 *obj, s32 idx, s32 a, s32 b, s32 c);
@@ -82,7 +79,6 @@ extern void Player_HasPullHitterTrait(void *arg0, void *arg1);
 extern u8 Ability_GetLetter(s32, u16);
 extern s32 lbl_1_data_53C2C;
 extern void SuccessStatusPanel_DrawNumber(void *arg0, s32 a, s32 v, s32 w, s32 x, s32 y, s32 d);
-extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
 extern void SuccessAbilityList_DrawBattingPage(u8 *arg0);
 extern void Picture_SetPalettes(void *, void *);
 extern u8 *Picture_GetData(void *);
@@ -196,7 +192,6 @@ extern void SuccessAbilityList_DestroyParts(void *);
 struct S1FC120Obj {
     virtual ~S1FC120Obj();
 };
-extern "C" s32 Text_CountLetters(const u16 *);
 extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 
@@ -273,7 +268,6 @@ s32 lbl_1_data_53FE8[29] = {
 s32 lbl_1_data_5405C[5] = { 0x40013080, 0x40031E80, 0x40031EC0, 0x40031F00, 0x40031F40 };
 }
 
-extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" u8 Player_GetAptitude(void *, s32);
 
 #pragma use_lmw_stmw on
@@ -591,7 +585,7 @@ void SuccessStatusPanel_DrawPitching(void * self_) {
 
 /* Draws one picture of the breaking ball chart. */
 extern "C" void SuccessStatusPanel_DrawPitchPicture(u8 *arg0, s32 arg1) {
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0xB0), 0x109B, arg1, 0x148, *(s16 *)(arg0 + 0x150));
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0xB0)), 0x109B, arg1, 0x148, *(s16 *)(arg0 + 0x150));
     *(u16 *)(arg0 + 0x14E) |= 0x20;
 }
 
@@ -624,7 +618,7 @@ extern "C" void SuccessStatusPanel_DrawPitchName(u8 *arg0, s32 arg1, s32 arg2, s
     if (arg3 >= 28) {
         arg3 = 27;
     }
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x9C), 0x109B, lbl_1_data_53FE8[arg3], pos[0] + 0x149, *(s16 *)(arg0 + 0x150) + pos[1]);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), 0x109B, lbl_1_data_53FE8[arg3], pos[0] + 0x149, *(s16 *)(arg0 + 0x150) + pos[1]);
     *(u16 *)(arg0 + 0x14E) |= 1 << arg1;
 }
 
@@ -649,10 +643,10 @@ extern "C" void SuccessStatusPanel_DrawPitchLevel(Obj1FDAE8 *self, s32 idx, s32 
         i = 0;
         while (i < count) {
             if (ids[i] == 0) break;
-            SurfBuilder_AddFromFileAt((s32)self->res[idx], 0x109B, ids[i++], 0x148, self->y);
+            SurfBuilder_AddFromFileAt((void *)self->res[idx], 0x109B, ids[i++], 0x148, self->y);
         }
         if (i != 0) {
-            Picture_SetData((s32)self->spr[idx], SurfBuilder_Build((s32)self->res[idx], 1));
+            Picture_SetData((void *)self->spr[idx], (void *)((s32)SurfBuilder_Build((void *)self->res[idx], 1)));
             self->spr[idx]->v10(1);
             SuccessStatusPanel_UpdatePitchColors(self);
         }
@@ -928,7 +922,6 @@ extern "C" u32 SuccessAbilityList_Slide(void *arg0, int arg1) {
     return r != 0;
 }
 
-extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
 extern "C" void SuccessAbilityList_ShowPage(u8 *);
@@ -991,7 +984,7 @@ extern "C" void SuccessAbilityList_LoadColors(u8 *arg0) {
     s32 *b = (s32 *)(arg0 + 0x148);
     s32 i;
     for (i = 0; i < 3; i++) {
-        a[0x52] = FileData_LoadPalette(0x10BC, lbl_1_data_54480[i]);
+        a[0x52] = (s32)FileData_LoadPalette(0x10BC, lbl_1_data_54480[i]);
         a++;
         *(s32 *)(q + 0x130) = 1;
         *(s32 **)(q + 0x134) = b;
@@ -1001,7 +994,6 @@ extern "C" void SuccessAbilityList_LoadColors(u8 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void SuccessAbilityList_ShowLayer(u8 *arg0, s32 arg1);
-extern "C" s32 SuccessWindow_GetButtonPicture(s32);
 extern u8 *gGameState[];
 extern "C" void SuccessAbilityList_DrawAtLayout(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 /* Draws one of the four pages: pitching, batting, fielding or other. */
@@ -1053,11 +1045,11 @@ extern "C" void SuccessAbilityList_ShowPage(u8 *arg0) {
     }
     SuccessAbilityList_DrawAtLayout((u8 *)p, 0, id, 0x400106D8);
     if ((*(u8 **)&gGameState)[0x2B8] <= 1) {
-        SurfBuilder_AddFromFileAt((s32)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(0)), 0x15, 0x48);
-        SurfBuilder_AddFromFileAt((s32)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(1)), 0x1CF, 0x48);
+        SurfBuilder_AddFromFileAt((void *)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(0)), 0x15, 0x48);
+        SurfBuilder_AddFromFileAt((void *)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(1)), 0x1CF, 0x48);
     } else {
-        SurfBuilder_AddFromFileAt((s32)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(0)), 0x1A, 0x48);
-        SurfBuilder_AddFromFileAt((s32)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(1)), 0x1CC, 0x48);
+        SurfBuilder_AddFromFileAt((void *)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(0)), 0x1A, 0x48);
+        SurfBuilder_AddFromFileAt((void *)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(1)), 0x1CC, 0x48);
     }
     SuccessAbilityList_ShowLayer((u8 *)p, 0);
     for (j = 0; j < 40; j++) {
@@ -1116,35 +1108,35 @@ extern "C" void SuccessAbilityList_PlacePlate(u8 *arg0, s32 arg1, s32 arg2, s32 
 #pragma cplusplus reset
 /* Draws one picture of its own set on a layer. */
 void SuccessAbilityList_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + arg1 * 4 + 0x100), 0x10BC, lbl_1_data_543A0[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0x10BC, lbl_1_data_543A0[arg2], arg3, arg4);
 }
 
 /* Draws one picture of the common set on a layer. */
 void SuccessAbilityList_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + arg1 * 4 + 0x100), 0xEF5, lbl_1_data_543A0[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0xEF5, lbl_1_data_543A0[arg2], arg3, arg4);
 }
 
 /* Draws a small piece of its own set on a layer. */
 void SuccessAbilityList_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x100), 0x10BC, lbl_1_data_543B8[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0x10BC, lbl_1_data_543B8[arg2], arg3, arg4);
 }
 
 /* Draws the plate of an illness or a growth type. */
 void SuccessAbilityList_DrawStatePlate(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x100), 0xEF5, lbl_1_data_543B8[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0xEF5, lbl_1_data_543B8[arg2], arg3, arg4);
 }
 
 /* Draws a small piece at a place of the layout. */
 void SuccessAbilityList_DrawAtLayout(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s16 *p = Layout_GetPlace(0x10BC, arg3);
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x100), 0x10BC, lbl_1_data_543B8[arg2], p[0], p[1]);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0x10BC, lbl_1_data_543B8[arg2], p[0], p[1]);
 }
 
 #pragma cplusplus on
 /* Puts what was drawn on a layer in its window and shows it. */
 extern "C" void SuccessAbilityList_ShowLayer(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + arg1 * 4;
-    Picture_SetData(*(s32 *)(p + 0x118), SurfBuilder_Build(*(s32 *)(p + 0x100), 1));
+    Picture_SetData((void *)(*(s32 *)(p + 0x118)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(p + 0x100)), 1)));
     ((Unk1FEB54 *)*(void **)(p + 0x118))->vf10(1);
 }
 
@@ -1217,12 +1209,12 @@ extern "C" void SuccessAbilityList_UpdateDescription(void *self) {
             delete obj;
             *(S1FC120Obj **)(arg0 + 0x1D4) = 0;
         }
-        *(s32 *)(arg0 + 0x1D4) = SurfBuilder_Create(0x40);
+        *(s32 *)(arg0 + 0x1D4) = (s32)SurfBuilder_Create(0x40);
         mgr = SuccessStage_Get();
         if (mgr != 0) {
             SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0x1D8), *(void **)(arg0 + 0x1D4), wide, 0xE, 0x13E);
         }
-        SuccessWindow_ShowText(*(void **)(arg0 + 0x1DC), *(s32 *)(arg0 + 0x240), 0x26, 0x14F - wide);
+        SuccessWindow_ShowText(*(void **)(arg0 + 0x1DC), (void *)(*(s32 *)(arg0 + 0x240)), 0x26, 0x14F - wide);
     }
 }
 #pragma cplusplus reset
@@ -1267,7 +1259,7 @@ extern "C" void SuccessAbilityList_UpdateSwitchHitter(void *arg)
             delete obj;
             *(S1FC120Obj **)(entry + 0x100) = 0;
         }
-        *(s32 *)(entry + 0x100) = SurfBuilder_Create(0x40);
+        *(s32 *)(entry + 0x100) = (s32)SurfBuilder_Create(0x40);
         entry += 4;
     }
     SuccessAbilityList_DrawHittingZone(arg0, *(s8 *)(arg0 + 0x249));
@@ -1392,7 +1384,7 @@ extern "C" void SuccessAbilityList_DrawHittingZone(u8 *arg0, s32 mode) {
     for (i = 1; i <= 4; i++) {
         if (bits & (1 << i)) {
             V *w = ((S *)arg0)->x118[i];
-            Picture_SetData((s32)w, SurfBuilder_Build((s32)((S *)arg0)->x100[i], 1));
+            Picture_SetData((void *)w, (void *)((s32)SurfBuilder_Build((void *)((s32)((S *)arg0)->x100[i]), 1)));
             if (i != 1) {
                 Picture_SetPalettes(w, (u8 *)arg0 + (i - 2) * 8 + 0x130);
             }

@@ -27,6 +27,8 @@
 #include "game/ui/stretch_frame.h"
 #include "game/arrange/home_stadium_menu.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "game/edit/looks_editor.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
@@ -45,7 +47,7 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 void PlayerSheet_SetFilled(void *, s32);
-void PlayerSheet_ShowPlayer(void *, s32);
+void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
 struct VCls2CD238 {
     virtual void vf08();
@@ -71,7 +73,6 @@ struct S2CD238 {
     u16 values[0xEC];
 };
 #pragma cplusplus reset
-extern void fn_1_E4D1C(void *);
 
 #pragma cplusplus on
 struct VCls2D4A68 {
@@ -86,7 +87,6 @@ struct VObj2D59C8 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void Screen_SetState(void *, s32);
 extern void PlayerSheet_SetInputLocked(void *, int);
 #pragma cplusplus on
 struct VCls2CC2C4 {
@@ -107,11 +107,8 @@ struct VCls2CC2C4 {
 #pragma cplusplus reset
 extern void *__construct_array(void *, void *, void *, s32, s32);
 
-extern void MenuScreen_Build(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void MenuScreen_Init(void *);
 
-extern void *MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
     if (*pp != 0) {
         if (*pp != 0) {
@@ -168,7 +165,6 @@ struct S2C54CC { u8 pad[0x4860]; N2C54CC n[8]; };
 #pragma optimization_level reset
 
 extern void *PasswordInputMenu_Create(void *);
-extern void fn_1_16070(void *, s32);
 
 #pragma dont_inline on
 
@@ -363,17 +359,13 @@ extern void PasswordInputMenu_DecLength(u8 *);
 extern void PasswordInputMenu_SetChar(u8 *, s32, u16);
 extern void PasswordInputMenu_InsertChar(u8 *, s32, u16);
 extern void PasswordInputMenu_DeleteChar(u8 *, s32);
-extern void *Screen_GetLayer(void *, s32);
 extern void Panel_SetPalette(void *, s32);
 extern void *Label_Add(void *, s32, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void CursorFrame_SetKind(void *, s32);
-extern void Screen_AddHelpItem(void *, s32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void *fn_1_10D1C(void *);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-extern void *PlayerSheet_GetNode(void *);
 extern void fn_1_DB74(void *, s32);
 }
 /* The characters of the keyboard: three pages of six rows of 14, each page closed by its own entry. */
@@ -489,12 +481,6 @@ void PasswordInputMenu_StartSave(u8 *);
 void PasswordInputMenu_WaitSave(u8 *);
 void PasswordInputMenu_OpenNameScreen(u8 *);
 void PasswordInputMenu_WaitNameScreen(u8 *);
-extern void MenuScreen_BuildBackground(void *);
-extern void MenuScreen_BuildParts(void *);
-extern void MenuScreen_CompilePictures(void *);
-extern void MenuScreen_HideSheet(void *);
-extern void MenuScreen_OpenSheet(void *);
-extern void MenuScreen_ShowSheet(void *);
 extern void PasswordInputMenu_Update(u8 *arg0);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
@@ -506,17 +492,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 extern void fn_1_2CC348(void);
 extern void fn_1_2CC34C(void);
 u8 lbl_1_data_73480[512] = {
@@ -1110,7 +1085,7 @@ extern "C" void PasswordInputMenu_WaitCardSlideIn(u8 *arg0) {
         PlayerSheet_SetVisible(*(void **)(arg0 + 0x3EC4), 1);
         PlayerSheet_SetAllowPageSwitch(*(void **)(arg0 + 0x3EC4), 1);
         PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x3EC4), 0);
-        PlayerSheet_ShowPlayer(*(void **)(arg0 + 0x3EC4), (s32)(arg0 + 0x437C));
+        PlayerSheet_ShowPlayer(*(void **)(arg0 + 0x3EC4), (void *)((arg0 + 0x437C)));
         PlayerSheet_SetFilled(*(void **)(arg0 + 0x3EC4), 1);
         *(s32 *)(arg0 + 0x3FB0) = 0;
     }
@@ -1123,7 +1098,7 @@ extern "C" void PasswordInputMenu_UpdatePreview(u8 *arg0) {
     } else if (Input_IsCancelPressed(0) != 0) {
         *(s32 *)(arg0 + 0x2938) = 8;
     } else if (Input_IsNextTabPressed(0) != 0) {
-        PlayerSheet_ShowPlayer(*(void **)(arg0 + 0x3EC4), (s32)(arg0 + 0x437C));
+        PlayerSheet_ShowPlayer(*(void **)(arg0 + 0x3EC4), (void *)((arg0 + 0x437C)));
         PlayerSheet_SetFilled(*(void **)(arg0 + 0x3EC4), 1);
     }
 }
@@ -1161,18 +1136,18 @@ void fn_1_2CC34C(void) {
 extern "C" void PasswordInputMenu_Build(Keyboard2C9BAC *self) {
     s16 *at;
     s32 i;
-    Screen_AttachNode(&self->root, Screen_GetLayer(self, 5));
+    Screen_AttachNode(&self->root, (void *)Screen_GetLayer(self, 5));
     Pane_SetRoot(&self->root, 0);
     Screen_AttachNode(&self->frameLayer, &self->root);
     Pane_SetRoot(&self->frameLayer, 0);
-    Screen_AttachNode(&self->barLayer, Screen_GetLayer(self, 7));
+    Screen_AttachNode(&self->barLayer, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(&self->barLayer, 0);
-    Screen_AttachNode(&self->textLayer, Screen_GetLayer(self, 7));
+    Screen_AttachNode(&self->textLayer, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(&self->textLayer, 0);
-    Screen_AttachNode(&self->keyLayer, Screen_GetLayer(self, 11));
+    Screen_AttachNode(&self->keyLayer, (void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(&self->keyLayer, 0);
     Pane_SetPosXY(&self->keyLayer, 0.0f, 0.0f);
-    Screen_AttachNode(&self->cardLayer, Screen_GetLayer(self, 7));
+    Screen_AttachNode(&self->cardLayer, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(&self->cardLayer, 0);
     self->cardLayer.show(0);
     for (i = 0; i < 7; i++) {
@@ -1283,12 +1258,12 @@ extern "C" void PasswordInputMenu_Build(Keyboard2C9BAC *self) {
     YesNoWindow_SetText(self->question, DataMenu_GetText(0x36), 1, 1, 0x19);
     self->question->show(0);
     fn_1_4C488(self->question, 0);
-    self->saver = ((void *(*)(void *, void *))PlayerSaveList_New)(self, Screen_GetLayer(self, 7));
+    self->saver = ((void *(*)(void *, void *))PlayerSaveList_New)(self, (void *)Screen_GetLayer(self, 7));
     self->card = PlayerSheet_CreateIn(self, &self->cardLayer);
     PlayerSheet_SetFilled(self->card, 0);
     PlayerSheet_SetInputLocked(self->card, 1);
     PlayerSheet_SetAllowPageSwitch(self->card, 1);
-    Pane_SetRoot(PlayerSheet_GetNode(self->card), 0);
+    Pane_SetRoot((void *)PlayerSheet_GetNode(self->card), 0);
     PlayerSheet_SetVisible(self->card, 1);
     fn_1_DB74(self->card, 0);
 }

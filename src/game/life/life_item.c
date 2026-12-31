@@ -15,6 +15,9 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_career.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_position_panel.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -46,8 +49,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 extern void *lbl_1_data_13C494[];
 #pragma use_lmw_stmw on
-extern u16 *Life_GetEquippedItem(s32);
-extern void Life_ClearEquippedItem(s32);
 
 typedef struct Blob70 { s32 w[27]; } Blob70;
 typedef struct V3I485 { s32 x, y, z; } V3I485;
@@ -62,8 +63,6 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 
-extern u16 Life_GetHistoryCount(void);
-extern void *Life_GetHistoryEntry(s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -211,7 +210,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus on
 
-extern "C" u16 Life_GetPlayerId(void);
 #pragma opt_optimizecontrolflow off
 
 #pragma opt_optimizecontrolflow reset
@@ -224,7 +222,6 @@ extern "C" u16 Life_GetPlayerId(void);
 
 #pragma opt_optimizecontrolflow reset
 
-extern u16 Life_GetPlayerId(void);
 
 #pragma dont_inline on
 
@@ -247,8 +244,6 @@ extern u16 Life_GetPlayerId(void);
 
 #pragma dont_inline reset
 
-extern u16 Life_GetRumorCount(void);
-extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -325,7 +320,6 @@ static inline int hi48F8AC(s32 k) { return k > 0x40; }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern u8 Life_GetPracticeBonusDays(s32);
 extern void Life_AddPracticeBonusDays(s32, s32);
 extern void Life_AddEnergy(s32);
 #pragma opt_lifetimes off
@@ -358,9 +352,6 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern void *Life_GetHomeItem(s32);
-extern u16 *Life_GetEquippedItem(s32);
-extern s32 Life_CountHomeItems(void);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -403,7 +394,7 @@ static inline void A(L490130 *list) {
 static inline void B(L490130 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xac) if ((s32)*e <= 0xb0) {
                 Push490130(list, e);
             }
@@ -475,7 +466,7 @@ static inline void A(L490340 *list) {
 static inline void B(L490340 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB1) if ((s32)*e <= 0xB4) {
                 Push490340(list, e);
             }
@@ -547,7 +538,7 @@ static inline void A(L490B94 *list) {
 static inline void B(L490B94 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0x3C) if ((s32)*e <= 0x40) {
                 Push490B94(list, e);
             }
@@ -619,7 +610,7 @@ static inline void A(L490DA4 *list) {
 static inline void B(L490DA4 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB5) if ((s32)*e <= 0xB9) {
                 Push490DA4(list, e);
             }
@@ -647,7 +638,6 @@ static inline void B(L490DA4 *list) {
 
 #pragma optimize_for_size reset
 
-extern s32 LifeItem_GetPicture(s32);
 typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #define LIST491E1C(FILL) \
@@ -657,7 +647,7 @@ typedef struct { u8 d[0x120]; } Vec491E1C;
         FILL(&v, Life_IsAtHome()); \
         for (k = 0; k < fn_1_469FD0(&v); k++) { \
             ev.id = *(u16 *)*((void **(*)(void *, u32))LifeItemList_GetAt)(&v, k); \
-            ev.v = LifeItem_GetPicture(ev.id); \
+            ev.v = (s32)LifeItem_GetPicture(ev.id); \
             ev.p = *((void **(*)(void *, u32))LifeItemList_GetAt)(&v, k); \
             LifeChoiceList_CopyName((int)self, ev.name, ((u16 *(*)(s32))LifeItem_GetName)(*(u16 *)*((void **(*)(void *, u32))LifeItemList_GetAt)(&v, k))); \
             LifeChoiceEntryList_PushBack(self + 0x154, (Blob70 *)&ev); \
@@ -799,15 +789,7 @@ typedef struct {
 } S493C9C;
 extern "C" {
 extern void SurfBuilder_AddSurfAt(void *, void *, s32, s32);
-extern s32 LifeItem_GetPicture(s32);
-extern s32 LifeItem_GetBatColorLayer(void);
-extern s32 LifeItem_GetGloveColorLayer(void);
-extern s32 LifeItem_GetSpikesLayer(void);
-extern s32 LifeItem_GetWristbandColorLayer(void);
-extern s32 LifeItem_GetBatPalette(s32);
-extern s32 LifeItem_GetGlovePalette(s32);
-extern s32 LifeItem_GetWristbandPalette(s32);
-extern void Picture_SetPalettes(void *, P493FB8 *);
+extern void Picture_SetPalettes(void *, void *);
 extern void LifeItemIcon_SetUses(u8 *, s32);
 extern void LifeItemIcon_SetUsesVisible(u8 *, u8);
 extern int LifeItem_ShowsUses(void *);
@@ -818,26 +800,26 @@ void LifeItemIcon_SetItem(S493C9C *self, s32 d)
 {
     SurfBuilder_Clear(self->xf4);
     LifeItemIcon_SetUsesVisible((u8 *)self, 1);
-    SurfBuilder_AddFromFile(self->xf4, 0xf90, LifeItem_GetPicture(d));
+    SurfBuilder_AddFromFile(self->xf4, 0xf90, (s32)LifeItem_GetPicture(d));
     if (((int (*)(s32))LifeItem_GetFlags)(d) & 0x10) {
-        Picture_Load(self->x100, 0xf90, LifeItem_GetBatColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, LifeItem_GetBatPalette(0));
+        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetBatColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetBatPalette(0));
         self->n108 = 1;
         self->p10c = &self->x104;
         Picture_SetPalettes(self->x100, (P493FB8 *)&self->n108);
         self->x100->v10(1);
     } else if (((int (*)(s32))LifeItem_GetFlags)(d) & 0x20) {
-        Picture_Load(self->x100, 0xf90, LifeItem_GetGloveColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, LifeItem_GetGlovePalette(0));
+        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetGloveColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetGlovePalette(0));
         self->n108 = 1;
         self->p10c = &self->x104;
         Picture_SetPalettes(self->x100, (P493FB8 *)&self->n108);
         self->x100->v10(1);
     } else if (((int (*)(s32))LifeItem_GetFlags)(d) & 0x40) {
-        SurfBuilder_AddFromFile(self->xf4, 0xf90, LifeItem_GetSpikesLayer());
+        SurfBuilder_AddFromFile(self->xf4, 0xf90, (s32)LifeItem_GetSpikesLayer());
     } else if (((int (*)(s32))LifeItem_GetFlags)(d) & 0x80) {
-        Picture_Load(self->x100, 0xf90, LifeItem_GetWristbandColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, LifeItem_GetWristbandPalette(0));
+        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetWristbandColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetWristbandPalette(0));
         self->n108 = 1;
         self->p10c = &self->x104;
         Picture_SetPalettes(self->x100, (P493FB8 *)&self->n108);
@@ -894,26 +876,26 @@ void LifeItemIcon_SetOwnItem(S493FB8 *self, D493FB8 *d)
     SurfBuilder_Clear(self->xf4);
     self->x100->v10(0);
     self->xf8->v10(0);
-    SurfBuilder_AddFromFile(self->xf4, 0xf90, LifeItem_GetPicture(d->h0));
+    SurfBuilder_AddFromFile(self->xf4, 0xf90, (s32)LifeItem_GetPicture(d->h0));
     if (((int (*)(s32))LifeItem_GetFlags)(d->h0) & 0x10) {
-        Picture_Load(self->x100, 0xf90, LifeItem_GetBatColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, LifeItem_GetBatPalette(d->b2));
+        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetBatColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetBatPalette(d->b2));
         self->x108.n = 1;
         self->x108.p = &self->x104;
         Picture_SetPalettes(self->x100, &self->x108);
         self->x100->v10(1);
     } else if (((int (*)(s32))LifeItem_GetFlags)(d->h0) & 0x20) {
-        Picture_Load(self->x100, 0xf90, LifeItem_GetGloveColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, LifeItem_GetGlovePalette(d->b2));
+        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetGloveColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetGlovePalette(d->b2));
         self->x108.n = 1;
         self->x108.p = &self->x104;
         Picture_SetPalettes(self->x100, &self->x108);
         self->x100->v10(1);
     } else if (((int (*)(s32))LifeItem_GetFlags)(d->h0) & 0x40) {
-        SurfBuilder_AddFromFile(self->xf4, 0xf90, LifeItem_GetSpikesLayer());
+        SurfBuilder_AddFromFile(self->xf4, 0xf90, (s32)LifeItem_GetSpikesLayer());
     } else if (((int (*)(s32))LifeItem_GetFlags)(d->h0) & 0x80) {
-        Picture_Load(self->x100, 0xf90, LifeItem_GetWristbandColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, LifeItem_GetWristbandPalette(d->b2));
+        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetWristbandColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetWristbandPalette(d->b2));
         self->x108.n = 1;
         self->x108.p = &self->x104;
         Picture_SetPalettes(self->x100, &self->x108);
@@ -932,8 +914,6 @@ void LifeItemIcon_SetOwnItem(S493FB8 *self, D493FB8 *d)
 }
 #pragma cplusplus reset
 
-extern void *Life_GetHomeItem(s32);
-extern void Life_SetHomeItem(s32, void *);
 #pragma cplusplus on
 /* Writes the number of uses on the picture of an article. */
 extern "C" void LifeItemIcon_SetUses(u8 *arg0, s32 arg1) {
@@ -1066,7 +1046,6 @@ u32 Math_GetSmallerUnsigned(u32 a, u32 b) {
     return b;
 }
 
-extern void LifeItemEntry_Clear(void *);
 void LifeHome_SortItems(void);
 int LifeItem_WearsOut(void *arg0);
 /* Tidies the house: joins articles of the same kind and puts them in order. */
@@ -1077,10 +1056,10 @@ void LifeHome_TidyUp(void) {
     u8 *q;
     u8 sum;
     for (i = 0; i < 0x4F; i++) {
-        p = Life_GetHomeItem(i);
+        p = (void *)Life_GetHomeItem(i);
         if (*(u16 *)p != 0 && LifeItem_WearsOut((void *)*(u16 *)p) == 0 && p[3] < 0xF) {
             for (j = i + 1; j < 0x50; j++) {
-                q = Life_GetHomeItem(j);
+                q = (void *)Life_GetHomeItem(j);
                 if (*(u16 *)q == *(u16 *)p && q[3] < 0xF) {
                     sum = p[3] + q[3];
                     if (sum > 0xF) {
@@ -1088,7 +1067,7 @@ void LifeHome_TidyUp(void) {
                         q[3] = sum - 0xF;
                     } else {
                         p[3] = sum;
-                        LifeItemEntry_Clear(q);
+                        LifeItemEntry_Clear((u16 *)q);
                     }
                 }
             }
@@ -1116,8 +1095,8 @@ void LifeHome_SortItems(void) {
     while (i >= 0) {
         last = -1;
         for (j = 1; j <= i; j++) {
-            a = Life_GetHomeItem(j - 1);
-            b = Life_GetHomeItem(j);
+            a = (void *)Life_GetHomeItem(j - 1);
+            b = (void *)Life_GetHomeItem(j);
             if (LifeItem_IsAfter(a, b)) {
                 last = j - 1;
                 LifeItem_Copy(&tmp1, a);
@@ -1142,7 +1121,7 @@ void LifeItem_Copy(void *__restrict dst, void *__restrict src)
 s32 LifeEquipment_RollBatBreak(void) {
     u16 *p;
 
-    p = Life_GetEquippedItem(0);
+    p = (u16 *)Life_GetEquippedItem(0);
     if (Life_GetDayStats()[0xDC] != 0) {
         if (((u8 *)p)[3] == 0) {
             Life_ClearEquippedItem(0);
@@ -1183,7 +1162,7 @@ s32 LifeEquipment_RollGloveBreak(void) {
     if (s[0x18] == 0 && s[0x19] == 0) {
         return 0;
     }
-    p = Life_GetEquippedItem(1);
+    p = (u16 *)Life_GetEquippedItem(1);
     if (*p != 0x4B) {
         chance = 0;
         switch (*p) {
@@ -1210,7 +1189,7 @@ s32 LifeEquipment_RollSpikesBreak(void) {
     u16 *p;
     u32 chance;
 
-    p = Life_GetEquippedItem(2);
+    p = (u16 *)Life_GetEquippedItem(2);
     if (*p != 0x4B) {
         chance = 0;
         switch (*p) {

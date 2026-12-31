@@ -6,6 +6,8 @@
 #include "engine/model/model_node.h"
 #include "engine/model/shadow.h"
 #include "game/model/piece_textures.h"
+#include "engine/gfx/render_state.h"
+#include "game/screen.h"
 
 typedef struct Obj16693C {
     u8 pad0[0x2f0];
@@ -13,7 +15,7 @@ typedef struct Obj16693C {
     f32 v300[4];
 } Obj16693C;
 
-extern void Node3D_SetLocalMatrix(void *, int);
+extern void Node3D_SetLocalMatrix(void *, void *);
 extern void Node3D_SetChanged(void *, int);
 extern void *ModelNode_Init(void *);
 #pragma cplusplus on
@@ -25,9 +27,8 @@ struct VObj16683C {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Node3D_SetChanged(void *, int);
-extern "C" void ModelNode_SetModel(void *, s32);
+extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void Screen_AttachNode(void *, s32);
 struct VObj166C44 {
     virtual void vf08();
     virtual void vf0C();
@@ -49,9 +50,6 @@ struct Obj166C44 : VObj16683C {
     u8 pad[0x110 - 4];
     VObj166C44 m;
 };
-extern "C" VObj16683C *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void RenderState_SetCulling(void *, int);
 extern "C" void ModelNode_SetShaderMode(void *, int);
 extern "C" const f32 lbl_1_rodata_12E18[];
 #pragma cplusplus reset
@@ -70,10 +68,11 @@ extern "C" void MenuBall_SetVisible(VObj16683C *arg0, int arg1) {
 }
 #pragma cplusplus reset
 /* Puts the ball of the menus where a hand is. */
-void MenuBall_SetTransform(void *arg0, int arg1) {
-    Node3D_SetLocalMatrix(arg0, arg1);
+void MenuBall_SetTransform(void *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
+    Node3D_SetLocalMatrix(arg0, (void *)arg1);
     Node3D_SetChanged(arg0, 0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, arg1);
+    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)arg1);
 }
 
 /* Tells at which height the shadow of the ball of the menus is put. */
@@ -135,7 +134,7 @@ void MenuBall_SetPosition(Obj16693C *arg0, void *arg1) {
     Mtx_SetIdentity(mtx);
     Mtx_RotateZYXVec(mtx, &arg0->v300);
     Mtx_SetTranslation(mtx, &arg0->v2f0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (int)mtx);
+    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)((int)mtx));
 }
 
 /* Moves the ball of the menus and its shadow a little from where it is. */
@@ -156,7 +155,7 @@ void MenuBall_Move(Obj16693C *arg0, s32 arg1) {
     Mtx_SetIdentity(mtx);
     Mtx_RotateZYXVec(mtx, &arg0->v300);
     Mtx_SetTranslation(mtx, &arg0->v2f0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (int)mtx);
+    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)((int)mtx));
 }
 
 /* Turns the ball of the menus and its shadow. */
@@ -177,7 +176,7 @@ void MenuBall_SetRotation(Obj16693C *arg0, s32 arg1) {
     Mtx_SetIdentity(mtx);
     Mtx_RotateZYXVec(mtx, &arg0->v300);
     Mtx_SetTranslation(mtx, &arg0->v2f0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (int)mtx);
+    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)((int)mtx));
 }
 
 /* Turns the ball of the menus a little more from how it is. */
@@ -198,7 +197,7 @@ void MenuBall_Rotate(Obj16693C *arg0, s32 arg1) {
     Mtx_SetIdentity(mtx);
     Mtx_RotateZYXVec(mtx, &arg0->v300);
     Mtx_SetTranslation(mtx, &arg0->v2f0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (int)mtx);
+    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)((int)mtx));
 }
 
 #pragma dont_inline reset
@@ -221,8 +220,8 @@ void *MenuBall_Destroy(void *arg0, s32 arg1) {
 extern "C" int MenuBall_Init(Obj166C44 *arg0, s32 arg1, s32 arg2) {
     VObj16683C *p;
     ((void (*)(void *))Screen_AttachNode)(arg0);
-    ModelNode_SetModel(arg0, (s32)FileData_LoadModel(0xC04, 0x40001A68));
-    p = RenderState_Create();
+    ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0xC04, 0x40001A68));
+    p = (VObj16683C *)RenderState_Create();
     RenderState_SetLighting(p, 1);
     RenderState_SetCulling(p, 1);
     ModelNode_SetRenderState(arg0, p);
@@ -232,7 +231,7 @@ extern "C" int MenuBall_Init(Obj166C44 *arg0, s32 arg1, s32 arg2) {
     ModelNode_SetShaderMode(arg0, 1);
     arg0->vf10(1);
     Node3D_SetChanged(arg0, 0);
-    Screen_AttachNode(&arg0->m, arg2);
+    Screen_AttachNode(&arg0->m, (void *)arg2);
     arg0->m.vf40(0xC04, 0x40004E90);
     Node_SetAlpha(&arg0->m, (*(f32 *)lbl_1_rodata_12E18));
     Shadow_SetProjected(&arg0->m, 1);

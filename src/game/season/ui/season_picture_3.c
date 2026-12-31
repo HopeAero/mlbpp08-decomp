@@ -73,7 +73,7 @@ extern void *SeasonPictureBand_New(void *);
 struct VObjV08 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void SeasonPictureBand_SetPlace(void *, s32);
-extern void SeasonPictureFigure_SetLeaving(void *, u8);
+extern void SeasonPictureFigure_SetLeaving(u8 *, s32);
 extern void *SeasonPictureBandHolder_Destroy(void *, int);
 extern void *SeasonPictureLightsHolder_Destroy(void *, int);
 void SeasonPictureLightsHolder_InitNull(s32 *arg0);
@@ -294,7 +294,7 @@ extern "C" void SeasonPicturePanel_SetKind(u8 *arg0, int arg1) {
 #pragma cplusplus reset
 void SeasonPicturePanel_SetLeaving(u8 *arg0, s32 arg1) {
     *(u8 *)(arg0 + 0x180) = arg1;
-    SeasonPictureFigure_SetLeaving(arg0, arg1);
+    SeasonPictureFigure_SetLeaving((u8 *)arg0, (u8)arg1);
     if (*(u8 *)(arg0 + 0x180) != 0) {
         *(f32 *)(arg0 + 0x170) = 1.0f; *(f32 *)(arg0 + 0x174) = 0.0f;
     } else {

@@ -27,6 +27,7 @@ void *SuccessBoostMenu_Get(void);
 void *SuccessAutoBoost_Create(void *);
 s32 SuccessAutoBoost_Run(void *);
 void SuccessParam_StartWeek(void *);
+s32 SuccessAutoBoost_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

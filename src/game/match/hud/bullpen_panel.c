@@ -8,6 +8,7 @@
 #include "game/roster/player_card.h"
 #include "game/save/save_block.h"
 #include "game/life/life_trait_panel.h"
+#include "game/screen.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -82,7 +83,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern u8 *gMatch;
 void PitchChart_AttachTo(void *, void *);
@@ -176,7 +176,8 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma fp_contract reset
 
 /* Creates the panel with the two pitchers who are warming up. */
-void *BullpenPanel_New(void *arg0, s32 arg1) {
+void *BullpenPanel_New(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     void *p = Memory_NewInHeap(0x250, 1);
     if (p != 0) {
         s32 z;
@@ -310,13 +311,13 @@ void BullpenPanel_Build(void *self_) {
     s16 *pos;
     S915A4 *self = (S915A4 *)self_;
 
-    Screen_AttachNode((u8 *)self + 0x40, self->parent);
+    Screen_AttachNode((u8 *)self + 0x40, (void *)self->parent);
     vis915A4((u8 *)self + 0x40);
     self->snd = SurfBuilder_Create(0x40);
     for (p = lbl_1_data_95A0; *p != 0; p++) {
         SurfBuilder_AddGroup(self->snd, 0x78, *p);
     }
-    Screen_AttachNode((u8 *)self + 0x130, (s32)((u8 *)self + 0x40));
+    Screen_AttachNode((u8 *)self + 0x130, (void *)(((u8 *)self + 0x40)));
     Pane_SetRoot((u8 *)self + 0x130, 0);
     Picture_SetData((u8 *)self + 0x130, SurfBuilder_Build(self->snd, 1));
     col = lbl_1_rodata_14CF4;

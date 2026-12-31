@@ -29,6 +29,11 @@
 #include "game/ui/number_text.h"
 #include "game/arrange/fielder_select_menu.h"
 #include "game/match/hud/formation_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_info_menus.h"
+#include "game/save/save_jobs.h"
+#include "game/save/saved_player_browser.h"
+#include "game/ui/blinker.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -241,8 +246,6 @@ static inline s32 Ovl1E8Ok(void) {
     return 0;
 }
 
-
-extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -277,7 +280,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma optimize_for_size on
 
@@ -286,11 +288,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma use_lmw_stmw reset
 
 #pragma optimize_for_size reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -331,7 +328,6 @@ extern void *PlayerTable_GetById();
 
 void *Roster_GetTeamSlot(u32 arg0, u32 arg1);
 
-
 #pragma peephole off
 
 #pragma peephole reset
@@ -343,7 +339,6 @@ void *Roster_GetTeamSlot(u32 arg0, u32 arg1);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
 
 extern s8 *gGameState;
 
@@ -1132,7 +1127,6 @@ static inline u8 *GetTableEntry328CA4(u8 *table, s32 index) {
 
 #pragma pop
 
-
 /* Fills a slot from the team member at batting-order position `order`. */
 static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
     Match_FillSlot(dst, team, (team + order * 6)[8]);
@@ -1146,7 +1140,6 @@ static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
 
 extern s32 Match_IsLeagueMode(void);
 extern s32 Season_IsAllStarDay(void *);
-extern s32 *League_GetSaveData(void);
 extern u8 *gMatchSeasonTotals;
 
 static inline s32 IsOffline32BA68(void) {
@@ -1164,7 +1157,7 @@ static inline s32 HasBonus32BA68(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) {
+        if (*(s32 *)League_GetSaveData() == 1) {
             return 0;
         }
         return 1;
@@ -1183,7 +1176,7 @@ static inline s32 Flag32B2D4(void) {
         if (Season_IsAllStarDay(Season_GetCalendar()) != 0) return 0;
         return 1;
     } else if (Match_IsLeagueMode() != 0) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -1202,7 +1195,7 @@ static inline s32 Flag32B464(void) {
         if (Season_IsAllStarDay(Season_GetCalendar()) != 0) return 0;
         return 1;
     } else if (Match_IsLeagueMode() != 0) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -1220,7 +1213,6 @@ static inline s32 Flag32B464(void) {
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
-extern s32 *League_GetSaveData(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[8]; u16 v; u8 padA[0x48]; } Player_32BBE0;
 typedef struct { Player_32BBE0 p[0x2C]; } Team_32BBE0;
@@ -1235,7 +1227,7 @@ static inline s32 IsBonus_32BBE0(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -1248,7 +1240,6 @@ static inline s32 IsBonus_32BBE0(void) {
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
-extern s32 *League_GetSaveData(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[0xA]; u16 v; u8 padC[0x46]; } Player_32BDB8;
 typedef struct { Player_32BDB8 p[0x2C]; } Team_32BDB8;
@@ -1263,7 +1254,7 @@ static inline s32 IsBonus_32BDB8(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -1736,7 +1727,7 @@ typedef struct {
 typedef struct { u8 d[0xB0]; } Big32F0E8;
 typedef struct { u32 a; u32 b; } Small32F0E8;
 typedef struct { u8 x0; u8 x1; u16 a[10]; u8 x16; u8 pad17; u16 x18; u8 x1a; u8 x1b; u8 pad1c[4]; s32 x20; u8 x24; } Info32F0E8;
-extern u8 *Lineup_GetPlayerInRow(u8, s16);
+extern void *Lineup_GetPlayerInRow(s32, s16);
 extern s32 Lineup_GetStarterCount(u8);
 extern void Match_BuildMlbTeam(s32, u8);
 extern void Match_BuildTeamFromList(u8, void *, u16, void *);
@@ -1785,7 +1776,7 @@ void HomeRunMode_SetPlayer(s32 arg0, s32 arg1, void *arg2) {
 
         Match_BuildMlbTeam(1, arg0);
         n = Roster_CountTeamPlayers(arg0);
-        p = Lineup_GetPlayerInRow(0, arg1);
+        p = (u8 *)Lineup_GetPlayerInRow(0, arg1);
         memset(ents, 0, sizeof(ents));
         for (i = 0; i < n; i++) {
             ents[i].b0 = 1;
@@ -1863,7 +1854,7 @@ void HomeRunMode_SetPlayer(s32 arg0, s32 arg1, void *arg2) {
             u8 m = Lineup_GetStarterCount(i);
             s32 k;
             for (k = 0; k < m; k++) {
-                Player_SetRecordTeam(*(void **)(Lineup_GetPlayerInRow(i, k) + 0xC), h);
+                Player_SetRecordTeam(*(void **)((u8 *)Lineup_GetPlayerInRow((u8)i, k) + 0xC), h);
             }
         }
         gMatch[0x6D9] = h;
@@ -2036,12 +2027,11 @@ static inline void vB32FC74(void *o, s32 a, s32 b) { ((B32FC74 *)o)->mC0(a, b); 
 #pragma cplusplus reset
 void Picture_SetPalettes(void *, void *);
 void YesNoWindow_Open(void *, s32, s32);
-u32 Engine_GetFrameCount(void);
 /* Handles the first screen of Home Run mode: play, records, save, erase and options. */
 void HomeRunMenu_Update(u8 *self) {
     s16 *p;
     Screen_Update(self);
-    if ((Engine_GetFrameCount() >> 3) & 1) {
+    if (((u32)Engine_GetFrameCount() >> 3) & 1) {
         Picture_SetPalettes(self + 0x3c60, self + 0x3d88);
     } else {
         Picture_SetPalettes(self + 0x3c60, self + 0x3d90);
@@ -2121,8 +2111,6 @@ void HomeRunMenu_Update(u8 *self) {
 typedef struct V3303DC V3303DC;
 void fn_1_3303DC(V3303DC *arg0);
 void HomeRunSave_Pack(void);
-s32 HomeRunSave_GetBuffer(void);
-void MainSavePort_StartWrite(void *, s32, s32, s32);
 void fn_1_32EDD4(void);
 void HomeRunMenu_ShadeOptions(u8 *);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -2147,7 +2135,7 @@ void HomeRunMenu_UpdateSave(u8 *self) {
     case 1:
         *(s32 *)(self + 0x293c) = 2;
         HomeRunSave_Pack();
-        MainSavePort_StartWrite(*(void **)(self + 0x2938), 7, HomeRunSave_GetBuffer(), 0x149a);
+        MainSavePort_StartWrite(*(void **)(self + 0x2938), 7, (void *)HomeRunSave_GetBuffer(), 0x149a);
         break;
     case 2:
         if (SavePort_IsBusy(*(void **)(self + 0x2938)) == 0) {
@@ -2257,7 +2245,6 @@ struct S330568 {
 };
 extern "C" {
  void Screen_AddHelpButton(void *, s32, s32); 
- void *Screen_GetLayer(void *, s32); 
 void NumberText_SetAlign(void *, s32); void *NumberText_CreateWithStyle(void *, void *, u8); void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 }
@@ -2288,7 +2275,7 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     Screen_AddPicture(self, 0x33F, b[2], 1);
     for (i = 0; i < 3; i++) {
         Picture_Load(self->x2950[i], 0x33F, b[3 + i]);
-        Screen_AttachNode(self->x2950[i], Screen_GetLayer(self, 0xA));
+        Screen_AttachNode(self->x2950[i], (void *)Screen_GetLayer(self, 0xA));
         Pane_SetRoot(self->x2950[i], 0);
         V(self->x2950[i])->vf10(1);
     }
@@ -2296,7 +2283,7 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     for (i = 0; i < 5; i++) {
         s16 *p = Layout_GetPlace(0x33F, self->x3d60[i]);
         Picture_Load(self->x2c60[i], 0x33F, 0x400006B4);
-        Screen_AttachNode(self->x2c60[i], Screen_GetLayer(self, 0xB));
+        Screen_AttachNode(self->x2c60[i], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(self->x2c60[i], 0);
         V(self->x2c60[i])->vf10(1);
         Pane_SetPosXY(self->x2c60[i], p[0], p[1]);
@@ -2314,7 +2301,7 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
         } else {
             Picture_Load(self->x3160[i], 0x33F, b[6 + i]);
         }
-        Screen_AttachNode(self->x3160[i], Screen_GetLayer(self, 0xB));
+        Screen_AttachNode(self->x3160[i], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(self->x3160[i], 0);
         V(self->x3160[i])->vf10(1);
     }
@@ -2323,13 +2310,13 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
         Picture_Load(self->x3660[0], 0x33F, 0x400959AC);
         Picture_Load(self->x3660[1], 0x33F, 0x400959F4);
         for (i = 0; i < 2; i++) {
-            Screen_AttachNode(self->x3660[i], Screen_GetLayer(self, 0xB));
+            Screen_AttachNode(self->x3660[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(self->x3660[i], 0);
             if (n == 0) V(self->x3660[i])->vf10(0);
             else V(self->x3660[i])->vf10(1);
         }
     }
-    Screen_AttachNode(self->x3b60, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self->x3b60, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->x3b60, 0);
     V(self->x3b60)->vf10(1);
     s32 e[2] = { 2, 3 };
@@ -2350,7 +2337,7 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
         Pane_SetPosXY(self->x3c60, p[0], p[1]);
         V(self->x3c60)->vf10(0);
     }
-    Screen_AttachNode(self->x3a60, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self->x3a60, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->x3a60, 0);
     V(self->x3a60)->vf10(1);
     HomeRunMenu_ShadeOptions((u8 *)self);
@@ -2367,19 +2354,19 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     s32 f[3] = { 5, 5, 6 };
     for (i = 0; i < 3; i++) {
         s16 *p;
-        self->x2c50[i] = (O330568 *)NumberText_CreateWithStyle(Screen_GetLayer(self, 0xD), &st, f[i]);
+        self->x2c50[i] = (O330568 *)NumberText_CreateWithStyle((void *)Screen_GetLayer(self, 0xD), &st, f[i]);
         Pane_SetRoot(self->x2c50[i], 0);
         NumberText_SetAlign(self->x2c50[i], 1);
         p = Layout_GetPlace(0x33F, a[10 + i]);
         Pane_SetPosXY(self->x2c50[i], p[0], p[1]);
         self->x2c50[i]->vf10(1);
-        Screen_AttachNode(self->x2c50[i], Screen_GetLayer(self, 0xA));
+        Screen_AttachNode(self->x2c50[i], (void *)Screen_GetLayer(self, 0xA));
     }
     NumberText_SetValue(self->x2c50[0], *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18), 1, 0);
     NumberText_SetValue(self->x2c50[1], (s32)(3.2808f * HomeRunMode_GetRanking()[0x1A]), 1, 0);
     NumberText_SetValue(self->x2c50[2], *(s32 *)(HomeRunMode_GetPointsRow(0) + 0x20), 1, 0);
     for (i = 0; i < 3; i++) self->x2c50[i]->vf10(1);
-    for (i = 0; i < 2; i++) self->x3da0[i] = YesNoWindow_Add(Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
+    for (i = 0; i < 2; i++) self->x3da0[i] = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
     YesNoWindow_SetText(self->x3da0[0], HomeRunMenu_GetText(1), 1, 1, 0x19);
     YesNoWindow_SetText(self->x3da0[1], HomeRunMenu_GetText(0), 1, 1, 0x19);
 }
@@ -2424,4 +2411,3 @@ V12D s_2F63B4_src3 = { 0, -1, 1 };
 V12D s_2F63B4_src4 = { 0, -1, 1 };
 V12D s_2F63B4_src5 = { 0, -1, 1 };
 extern s32 Season_IsAllStarDay(void *);
-extern s32 *League_GetSaveData(void);

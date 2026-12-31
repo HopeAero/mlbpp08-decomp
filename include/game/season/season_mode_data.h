@@ -12,6 +12,8 @@ void RenewalPlayerList_AppendRow(u8 *, void *);
 void *SeasonRosterWork_New(void *);
 void DayWork_ResetAdvanceChoices(void);
 void *SeasonModeData_Create(void *);
+void *SeasonTeamFilter_Init(void *);
+void *SeasonCalendar_Create(void *);
 
 #ifdef __cplusplus
 }

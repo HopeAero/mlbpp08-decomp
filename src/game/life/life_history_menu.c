@@ -26,6 +26,7 @@
 #include "game/life/life_ability_history_menu.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
 #pragma cplusplus on
 class VDel437404 {
 public:
@@ -74,7 +75,6 @@ extern void *lbl_1_data_136300[1];
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
 #endif
-extern "C" void Picture_Load(void *, void *, void *);
 class V43A200 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -225,7 +225,7 @@ void LifeHistoryMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern s32 PageArrows_GetIndex(s32);
+extern s32 PageArrows_GetIndex(void *);
 extern s32 PageArrows_GetPreviousIndex(s32);
 extern void LifeHistoryMenu_SlidePages(void *, s32, s32);
 extern void LifeCareerSheetMenu_Update(void);
@@ -248,13 +248,13 @@ void LifeHistoryMenu_BuildStep(u8 *arg0) {
 extern "C" s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 extern "C" void LifeHistoryMenu_Update(u8 *self) {
     if (self[0x4C00] != 0) {
-        s32 index = PageArrows_GetIndex(*(s32 *)(self + 0x2BC4));
+        s32 index = PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)));
         LifeHistoryMenu_SlidePages(self, PageArrows_GetPreviousIndex(*(s32 *)(self + 0x2BC4)), index);
     } else {
         LifeCareerSheetMenu_Update();
         if (Input_IsNextTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf48() != 0) {
-                Picture_Load(*(void **)(self + 0x2BC0), (void *)0x1056, (void *)namePictures437A18[PageArrows_GetIndex(*(s32 *)(self + 0x2BC4))]);
+                Picture_Load(*(void **)(self + 0x2BC0), 0x1056, (s32)namePictures437A18[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)))]);
                 Pane_SetPos(*(void **)(self + 0x2BC0), self + 0x4530);
                 *(s32 *)(self + 0x2BB8) = 0;
                 self[0x4C00] = 1;
@@ -262,7 +262,7 @@ extern "C" void LifeHistoryMenu_Update(u8 *self) {
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf44() != 0) {
-                Picture_Load(*(void **)(self + 0x2BC0), (void *)0x1056, (void *)namePictures437A18[PageArrows_GetIndex(*(s32 *)(self + 0x2BC4))]);
+                Picture_Load(*(void **)(self + 0x2BC0), 0x1056, (s32)namePictures437A18[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)))]);
                 Pane_SetPos(*(void **)(self + 0x2BC0), self + 0x4530);
                 *(s32 *)(self + 0x2BB8) = 1;
                 self[0x4C00] = 1;

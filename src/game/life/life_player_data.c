@@ -20,6 +20,8 @@
 #include "game/match/hud/edge_marks.h"
 #include "game/match/hud/formation_menu.h"
 #include "game/save/save_port.h"
+#include "game/life/life_career.h"
+#include "game/season/season_setup_and_calendar.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -31,7 +33,7 @@ struct Pair497930 {
     }
 };
 #pragma cplusplus reset
-extern int Season_IsInPeriod(int, int, int);
+extern s32 Season_IsInPeriod(void *, s32, s32);
 #pragma cplusplus on
 struct It483 {
     char *list;
@@ -53,7 +55,6 @@ typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 struct Rod12 { u32 a, b, c; };
 extern void *lbl_1_data_13C694[];
 #pragma use_lmw_stmw on
-extern u16 *Life_GetEquippedItem(s32);
 
 typedef struct Blob70 { s32 w[27]; } Blob70;
 typedef struct V3I485 { s32 x, y, z; } V3I485;
@@ -81,9 +82,6 @@ typedef struct Unk496D30 { s32 a, b, c; } Unk496D30;
 typedef struct Tbl496D30 { Unk496D30 e[10]; } Tbl496D30;
 extern void *const lbl_1_rodata_2D9E8[];
 extern void LifePastFile_CopyStep(void *, Unk496D30 *);
-extern u16 Life_GetHistoryCount(void);
-extern void *Life_GetHistoryEntry(s32);
-extern void *Season_GetModeData(void);
 #include "unk8003E330.h"
 #include "pair.h"
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
@@ -101,7 +99,6 @@ extern void LifePastFile_SetStep(void *, int);
 extern s32 PastSavePort_New(void *, s32);
 extern void *LifePastFile_Create(void *, s32);
 extern void *LifePastFile_CreateCareers(void *);
-extern s32 Season_GetCalendar(void);
 static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 {
     u16 n = Life_GetHistoryCount();
@@ -225,7 +222,6 @@ struct It483C3C {
 
 #pragma cplusplus on
 
-extern "C" u16 Life_GetPlayerId(void);
 #pragma opt_optimizecontrolflow off
 
 #pragma opt_optimizecontrolflow reset
@@ -238,7 +234,6 @@ extern "C" u16 Life_GetPlayerId(void);
 
 #pragma opt_optimizecontrolflow reset
 
-extern u16 Life_GetPlayerId(void);
 
 #pragma dont_inline on
 
@@ -261,8 +256,6 @@ extern u16 Life_GetPlayerId(void);
 
 #pragma dont_inline reset
 
-extern u16 Life_GetRumorCount(void);
-extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -369,9 +362,6 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern u16 *Life_GetHomeItem(s32);
-extern u16 *Life_GetEquippedItem(s32);
-extern s32 Life_CountHomeItems(void);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -414,7 +404,7 @@ static inline void A(L490130 *list) {
 static inline void B(L490130 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xac) if ((s32)*e <= 0xb0) {
                 Push490130(list, e);
             }
@@ -486,7 +476,7 @@ static inline void A(L490340 *list) {
 static inline void B(L490340 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB1) if ((s32)*e <= 0xB4) {
                 Push490340(list, e);
             }
@@ -558,7 +548,7 @@ static inline void A(L490B94 *list) {
 static inline void B(L490B94 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0x3C) if ((s32)*e <= 0x40) {
                 Push490B94(list, e);
             }
@@ -630,7 +620,7 @@ static inline void A(L490DA4 *list) {
 static inline void B(L490DA4 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB5) if ((s32)*e <= 0xB9) {
                 Push490DA4(list, e);
             }
@@ -713,7 +703,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-extern u16 *Life_GetHomeItem(s32);
 
 
 #pragma optimize_for_size on
@@ -799,7 +788,6 @@ void LifeMode_WaitData(void *arg0) {
 }
 
 extern void LifeData_CloseContacts(void);
-extern void Season_FreeManagers(void);
 void fn_1_4968AC(void) {
 }
 
@@ -834,26 +822,26 @@ void* LifeGameTime_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SeasonGameTime_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-extern int Season_DateOrToday(void *);
-extern void Schedule_GetSlot(int, int);
+extern s32 Season_DateOrToday(s32);
+extern void *Schedule_GetSlot(void *, s32);
 extern int Schedule_IsDayGame(void);
-extern int Schedule_GetUserGameTime(void *, int);
+extern s32 Schedule_GetUserGameTime(s32, s32);
 enum Answer496988 { ANSWER_NONE_496988, ANSWER_BUSY_496988, ANSWER_FREE_496988 };
 /* Tells if the MLB Life player has a match that day, and if it is by day or at night. */
 int LifeGameTime_Get(void *arg0, void *arg1) {
-    int id = Season_DateOrToday(arg1);
+    int id = Season_DateOrToday((s32)arg1);
     u16 player = Life_GetPlayerId();
-    if (Life_IsPlayerInMinors() != 0 && Season_IsInPeriod(Season_GetCalendar(), 8, id) == 0) {
+    if (Life_IsPlayerInMinors() != 0 && Season_IsInPeriod((void *)Season_GetCalendar(), 8, id) == 0) {
         return ANSWER_NONE_496988;
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 1, id) != 0) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, id) != 0) {
         if (AllStar_IsPlayerSelected(player) != 0) {
-            Schedule_GetSlot(id, 0);
+            Schedule_GetSlot((void *)id, 0);
             return Schedule_IsDayGame() != 0 ? ANSWER_BUSY_496988 : ANSWER_FREE_496988;
         }
         return ANSWER_NONE_496988;
     }
-    return Schedule_GetUserGameTime(arg0, id);
+    return Schedule_GetUserGameTime((s32)arg0, id);
 }
 
 /* Opens the file with the retired players of MLB Life, to read it or to write it. */
@@ -940,7 +928,7 @@ void LifePastFile_Start(void *arg0) {
 
 void fn_1_496CA8(void) {}
 
-extern void PastSavePort_StartRead(void *, void *, int);
+extern s32 PastSavePort_StartRead(void *, void *, s32);
 extern void LifePastFile_NoteRead(u8 *);
 
 extern void LifePastFile_SetStep(void *, int);

@@ -13,6 +13,7 @@ s32 PieceTextures_Init(u8 *, s32, s32, s32);
 void TextureSwap_Create(void *);
 void *TextureSwap_Destroy(void *, s32);
 void TextureSwap_SetPalettes(void *, s32, s32);
+void TextureSwap_SetPictures(void *, void *, s32);
 
 #ifdef __cplusplus
 }

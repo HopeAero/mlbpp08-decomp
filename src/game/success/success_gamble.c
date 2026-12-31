@@ -10,6 +10,9 @@
 #include "game/success/success_stage.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/file/surf_builder.h"
+#include "game/screen.h"
+#include "game/success/success_window.h"
 
 extern void Picture_SetAlpha(void *, s32);
 typedef void (*VF214AF8)(void *, int);
@@ -40,19 +43,12 @@ public:
 
 #pragma cplusplus reset
 
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
-extern int SurfBuilder_Create(int);
-extern int Picture_AddFromImage(int, int, int);
+extern void *Picture_AddFromImage(void *, void *, s16 *);
 
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern void SuccessWindow_ShowText(void *, s32, s32, s32);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
 
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 extern void fn_1_1F044C(void *, s32, void *);
 extern s32 SuccessGamble_UpdateWheel(void *);
 #pragma cplusplus on
@@ -105,7 +101,6 @@ static u8 s_217968_2[0x14];
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -153,7 +148,6 @@ extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 
 #pragma cplusplus on
 
-extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -161,7 +155,6 @@ extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
 extern "C" void AbilityPlate_Show(s32, s32, s32, s32, s32);
 
@@ -396,10 +389,9 @@ struct Self20D748 {
     void *f200;
 };
 extern "C" {
-int Picture_AddFromImage(int, int, int);
+void *Picture_AddFromImage(void *, void *, s16 *);
 void fn_1_1F044C(void *, s32, void *);
 void Picture_SetAlpha(void *, s32);
-void Picture_SetClipSides(void *, s32, s32, s32, s32);
 void SuccessGamble_DrawStake(void *);
 void SuccessGamble_BuildTopPicture(void *);
 void SuccessGamble_DrawAnswers(void *);
@@ -408,9 +400,6 @@ struct Obj20E510;
 void SuccessGamble_BuildStripes(Obj20E510 *);
 void SuccessGamble_BuildSign(u8 *);
 void SuccessGamble_BuildWheel(void *);
-void Screen_AttachNode(void *, s32);
-int SurfBuilder_Create(int);
-s32 SurfBuilder_Build(s32, s32);
 }
 extern u8 *gMatch;
 extern "C" s32 SuccessGamble_GetKind(void);
@@ -424,9 +413,9 @@ extern "C" void SuccessGamble_Build(Self20D748 *self) {
         }
         self->fFC[i] = (Obj20D748 *)p;
         if (i == 6) {
-            Screen_AttachNode(self->fFC[i], *(s32 *)(gMatch + 0x1A0AC) + 0x540);
+            Screen_AttachNode(self->fFC[i], (void *)(*(s32 *)(gMatch + 0x1A0AC) + 0x540));
         } else {
-            Screen_AttachNode(self->fFC[i], self->fEC);
+            Screen_AttachNode(self->fFC[i], (void *)self->fEC);
         }
         Pane_SetRoot(self->fFC[i], 1);
     }
@@ -437,7 +426,7 @@ extern "C" void SuccessGamble_Build(Self20D748 *self) {
     Picture_SetAlpha(self->f118, 0x96);
     self->f11C = (void *)SurfBuilder_Create(0x40);
     fn_1_1F044C(self->f11C, 0x940, modePictures[((s32 (*)(Self20D748 *))SuccessGamble_GetKind)(self)]);
-    self->f120 = Picture_AddFromImage(*(s32 *)((u8 *)self + 0x100), SurfBuilder_Build((s32)self->f11C, 1), 0);
+    self->f120 = (s32)Picture_AddFromImage((void *)(*(s32 *)((u8 *)self + 0x100)), (void *)((s32)SurfBuilder_Build((void *)self->f11C, 1)), 0);
     SuccessGamble_BuildTopPicture(self);
     for (i = 0; i < 2; i++) {
         self->f128[i] = Picture_AddEmpty(*(void **)((u8 *)self + 0x100));
@@ -458,7 +447,7 @@ extern "C" void SuccessGamble_Build(Self20D748 *self) {
     SuccessGamble_BuildWheel(self);
     self->f184 = (void *)SurfBuilder_Create(0x40);
     fn_1_1F044C(self->f184, 0x940, basePictures[0]);
-    self->f188 = Picture_AddFromImage(self->f110, SurfBuilder_Build((s32)self->f184, 1), 0);
+    self->f188 = (s32)Picture_AddFromImage((void *)self->f110, (void *)((s32)SurfBuilder_Build((void *)self->f184, 1)), 0);
     SuccessGamble_BuildSign((u8 *)self);
     self->v20(*(s32 *)((u8 *)self + 0x100), self->f3C);
     for (i = 0; i < 7; i++) {
@@ -1044,7 +1033,7 @@ extern "C" s32 SuccessGamble_UpdateMessage(u8 *arg0) {
             delete obj;
             *(S1FC120Obj **)(arg0 + 0x1F0) = 0;
         }
-        *(s32 *)(arg0 + 0x1F0) = SurfBuilder_Create(0x40);
+        *(s32 *)(arg0 + 0x1F0) = (s32)SurfBuilder_Create(0x40);
         mgr = SuccessStage_Get();
         if (mgr != 0) {
             SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0x1F4), *(void **)(arg0 + 0x1F0), 0, 0xE, 0x84);
@@ -1058,7 +1047,7 @@ extern "C" s32 SuccessGamble_UpdateMessage(u8 *arg0) {
                 name = (u8 *)stretchText;
             }
         }
-        SuccessWindow_ShowText(*(void **)(arg0 + 0x1F8), (s32)name, textLefts[*(s8 *)(arg0 + 0x1ED)], 0x94);
+        SuccessWindow_ShowText(*(void **)(arg0 + 0x1F8), (void *)name, textLefts[*(s8 *)(arg0 + 0x1ED)], 0x94);
         *(s16 *)(arg0 + 0x1EE) = 1;
         SuccessGamble_FadeMessage(arg0);
         (*(s8 *)(arg0 + 0x1EC))++;

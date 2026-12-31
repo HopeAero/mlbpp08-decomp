@@ -13,6 +13,12 @@
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/stadium.h"
 #include "engine/math/mtx.h"
+#include "engine/gfx/render_state.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/memory.h"
+#include "engine/system/engine.h"
+#include "engine/system/model_textures.h"
+#include "engine/system/task.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -37,7 +43,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -51,10 +56,7 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-void *PieceMesh_Destroy(void *, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -131,7 +133,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void *PieceMesh_Init(void *);
 extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -232,13 +233,13 @@ extern void *lbl_1_data_165C48[];
 
 /* Creates Dodger Stadium (Los Angeles) when that stadium is chosen. */
 s32 DodgerStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_165C48);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_165C48) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -311,7 +312,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -353,22 +354,12 @@ static inline void Show6FFEC0(Self6FFEC0 *self, s32 on) {
     }
 }
 extern "C" {
-extern void TextureTable_SetTextures(void *, void *);
-extern void TextureTable_SetPalettes(void *, void *);
-extern s32 PieceMesh_SetPieceCount(void *, s32);
+extern s32 TextureTable_SetTextures(void *, void *);
+extern s32 TextureTable_SetPalettes(void *, void *);
 extern void Node3D_SetPosition(void *, const V6FFEC0 &);
 extern void ModelNode_SetShader(void *, void *);
-extern void *PieceMesh_GetPiece(void *, s32);
-extern O6FFEC0 *RenderState_Create(void);
-extern void RenderState_SetDepthWrite(void *, s32);
-extern void RenderState_SetDepthCompare(void *, s32);
-extern void RenderState_SetLighting(void *, s32);
-extern void RenderState_SetBlend(void *, s32);
-extern void RenderState_SetBlendMode(void *, s32);
 extern void ModelNode_SetRenderState(void *, void *);
 extern void MeshVertex_Init(void *);
-extern O6FFEC0 *NullTextures_Get(void);
-extern S6FFEC0 *Engine_GetGraphics(void);
 extern s32 MeshPiece_AddVertex(void *, void *);
 extern void *memset(void *, int, unsigned long);
 }
@@ -405,14 +396,14 @@ extern "C" s32 LensFlare_Build(Self6FFEC0 *self) {
         self->unk370 = 0;
     }
     {
-        void *m = PieceMesh_GetPiece(self->ringGeometry, 0);
+        void *m = (void *)PieceMesh_GetPiece(self->ringGeometry, 0);
         MeshPiece_SetTexture(m, 0);
         MeshPiece_AllocVertices(m, 0, 0x28);
     }
     Node3D_SetChanged(self->rings, 0);
     ((O6FFEC0 *)self->rings)->vf10(1);
     {
-        O6FFEC0 *a = RenderState_Create();
+        O6FFEC0 *a = (O6FFEC0 *)RenderState_Create();
         RenderState_SetDepthWrite(a, 0);
         RenderState_SetDepthCompare(a, 3);
         RenderState_SetLighting(a, 0);
@@ -432,15 +423,15 @@ extern "C" s32 LensFlare_Build(Self6FFEC0 *self) {
     Screen_AttachNode(self->veil, self->group);
     Node3D_SetPosition(self->veil, V6FFEC0(0.0f, 0.0f, 0.0f));
     ModelNode_SetShader(self->veil, self->veilGeometry);
-    O6FFEC0 *b = NullTextures_Get();
+    O6FFEC0 *b = (O6FFEC0 *)NullTextures_Get();
     ((void (*)(void *, void *))ModelNode_SetTextureSet)(self->veil, b);
     if (b != 0) b->vf08();
-    m2 = PieceMesh_GetPiece(self->veilGeometry, 0);
+    m2 = (void *)PieceMesh_GetPiece(self->veilGeometry, 0);
     MeshPiece_SetTexture(m2, -1);
     MeshPiece_AllocVertices(m2, 0, 4);
-    S6FFEC0 *s = Engine_GetGraphics();
+    S6FFEC0 *s = (S6FFEC0 *)Engine_GetGraphics();
     f32 w = (f32)(s32)((f32)s->w / s->sx);
-    s = Engine_GetGraphics();
+    s = (S6FFEC0 *)Engine_GetGraphics();
     f32 h = (f32)(s32)((f32)s->h / s->sy);
 
     pts[0].x = -w;
@@ -463,7 +454,7 @@ extern "C" s32 LensFlare_Build(Self6FFEC0 *self) {
     Node3D_SetChanged(self->veil, 0);
     ((O6FFEC0 *)self->veil)->vf10(1);
     {
-        O6FFEC0 *a = RenderState_Create();
+        O6FFEC0 *a = (O6FFEC0 *)RenderState_Create();
         RenderState_SetDepthWrite(a, 0);
         RenderState_SetDepthCompare(a, 3);
         RenderState_SetLighting(a, 0);
@@ -583,7 +574,7 @@ extern "C" void LensFlare_Place(Self7004E8 *self, const V7004E8 *pos) {
     f32 len = Vec_GetLength(&p);
     V7004E8 n(*Vec_NormalizeSelf(&p));
     Vec_ScaleSelf(&n, -1.0f);
-    void *g = PieceMesh_GetPiece(self->ringGeometry, 0);
+    void *g = (void *)PieceMesh_GetPiece(self->ringGeometry, 0);
     MeshPiece_Reset(g);
     scale = 0.4f + 1.4f * ((256.0f - len) / 256.0f);
     s32 j;

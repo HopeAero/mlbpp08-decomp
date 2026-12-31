@@ -43,6 +43,11 @@ void *RemoteSaveBlock_Create(void *, void *);
 void *RemoteSaveBlock_Get(void *);
 s32 fn_1_650F8(void *);
 s32 FileSaveLayout_GetBannerSize(void *);
+s32 MainSaveBlock_SetRead(void *, s32, void *, s32);
+s32 MainSaveBlock_SetQuietRead(void *, s32, void *, s32);
+s32 MainSaveBlock_SetWrite(void *, s32, void *, s32);
+s32 MainSaveBlock_SetDirectWrite(void *, s32, void *, s32);
+void *SlotSaveBlock_Create(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -347,7 +347,8 @@ extern "C" void LifeSeason_SetStartKind(s32 arg0) { ((Fn5FF500Bits *)((char *)Se
 s32 LifeSeason_GetStartKind(void) { return ((Fn5FF500Bits *)((char *)Season_GetState() + 0xc))->f26; }
 
 /* Notes if the days are going by without playing them. */
-extern "C" void LifeSeason_SetSkipping(u32 arg0) { ((Fn5FF500Bits *)((char *)Season_GetState() + 0xc))->f29 = arg0; }
+extern "C" void LifeSeason_SetSkipping(void *arg0_) {
+    u32 arg0 = (u32)arg0_; ((Fn5FF500Bits *)((char *)Season_GetState() + 0xc))->f29 = arg0; }
 
 /* Tells if the days are going by without playing them. */
 extern "C" u32 LifeSeason_IsSkipping(void) { return ((Fn5FF500Bits *)((char *)Season_GetState() + 0xc))->f29; }

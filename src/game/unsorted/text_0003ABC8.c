@@ -1,12 +1,12 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/arrange/team_strength.h"
+#include "game/match/match_task.h"
 
 extern void *gSearchedPlayers[];
 extern void *lbl_1_data_3980[];
 extern u8 lbl_1_bss_6F78[];
-extern void SearchedPlayers_Destroy(void *, s32);
-extern void *__register_global_object(void *, void *, void *);
 void fn_1_3ABC8(void) {
     gSearchedPlayers[0] = ((u8 *)lbl_1_data_3980);
     gSearchedPlayers[1] = 0;

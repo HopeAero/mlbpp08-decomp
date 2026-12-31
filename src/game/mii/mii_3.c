@@ -6,6 +6,7 @@
 #include "game/life/life_match_teams.h"
 #include "game/mii/mii_team.h"
 #include "game/match/lineup_sort.h"
+#include "game/match/state/exhibition_match_state.h"
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -96,7 +97,6 @@ extern u8 *gGameState;
 extern u8 *gMatch;
 extern void Lineup_RollConditions(u8 *, u8 *, u32, u8 *);
 extern void Lineup_BuildAuto();
-extern void Lineup_SetTeam();
 void MiiTeam_FillLineup(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4);
 /* Prepares one side of the match with a team of Miis. */
 void Match_BuildMiiTeam(s32 arg0, s32 arg1, s32 arg2) {
@@ -330,7 +330,6 @@ extern s32 fn_1_DB800(void *);
 __declspec(noinline) s32 fn_1_DB800(void *p) { return (*(u32 *)((u8 *)p + 0xE0) >> 17) & 1; }
 
 extern s32 RFLGetModelBufferSize(s32, s32);
-extern s32 PaletteCopy_Load(void *, void *);
 #pragma scheduling reset
 /* Gets the memory for the head and the picture of a Mii. */
 s32 MiiSlot_CreateMemory(void *arg0, s32 arg1, s32 arg2) {

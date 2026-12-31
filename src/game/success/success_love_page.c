@@ -17,6 +17,8 @@
 #include "game/match/game_root.h"
 #include "game/match/hud/wind_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
+#include "engine/file/surf_builder.h"
 
 #pragma cplusplus on
 struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
@@ -29,11 +31,8 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(int, int, int);
 extern void *Picture_AddFromImage(void *, void *, s16 *);
 
-extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
 const s32 lbl_1_rodata_1A130[2] = { 0x104C, 0 };
@@ -231,7 +230,6 @@ public:
 #pragma dont_inline reset
 
 extern void *Button_Create(void);
-extern void Layout_LoadPoint(f32 *, void *, void *);
 
 extern u32 SuccessAssessmentPage_Slide(void*, int);
 
@@ -293,8 +291,8 @@ extern "C" void SuccessAssessmentPage_Build(void *arg0) {
     Pane_SetRoot(p->xF0, 1);
     p->x11C = Layout_GetArea(lbl_1_rodata_1A130[0], lbl_1_data_5A3B8[0]);
     p->x120 = p->x11C[2];
-    Layout_LoadPoint(a, (void *)lbl_1_rodata_1A130[0], (void *)lbl_1_data_5A3A8[0]);
-    Layout_LoadPoint(b, (void *)lbl_1_rodata_1A130[0], (void *)lbl_1_data_5A3A8[1]);
+    Layout_LoadPoint(a, (s32)lbl_1_rodata_1A130[0], (s32)lbl_1_data_5A3A8[0]);
+    Layout_LoadPoint(b, (s32)lbl_1_rodata_1A130[0], (s32)lbl_1_data_5A3A8[1]);
     SuccessAssessmentPage_GetOffset(p, c, b, a);
     p->x123 = 1;
     for (i = 0; i < 5; i++) {
@@ -314,12 +312,12 @@ extern "C" void SuccessAssessmentPage_Build(void *arg0) {
     }
     for (i = 0; i < 2; i++) {
         p->x10C[i] = (s32)SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(p->x10C[i], lbl_1_rodata_1A130[0], lbl_1_data_5A394[0]);
-        SurfBuilder_AddGroup(p->x10C[i], lbl_1_rodata_1A130[0], lbl_1_data_5A394[i + 1]);
-        p->x114[i] = (V *)((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)p->xF0, SurfBuilder_Build(p->x10C[i], 1), 0);
+        SurfBuilder_AddGroup((void *)p->x10C[i], lbl_1_rodata_1A130[0], lbl_1_data_5A394[0]);
+        SurfBuilder_AddGroup((void *)p->x10C[i], lbl_1_rodata_1A130[0], lbl_1_data_5A394[i + 1]);
+        p->x114[i] = (V *)((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)p->xF0, (s32)SurfBuilder_Build((void *)p->x10C[i], 1), 0);
     }
-    Layout_LoadPoint(a, (void *)lbl_1_rodata_1A130[0], (void *)lbl_1_data_5A3A8[2]);
-    Layout_LoadPoint(b, (void *)lbl_1_rodata_1A130[0], (void *)lbl_1_data_5A3A8[3]);
+    Layout_LoadPoint(a, (s32)lbl_1_rodata_1A130[0], (s32)lbl_1_data_5A3A8[2]);
+    Layout_LoadPoint(b, (s32)lbl_1_rodata_1A130[0], (s32)lbl_1_data_5A3A8[3]);
     if (p->x124 == 0) {
         p->x114[0]->v10(0);
         b[0] += (f32)(p->x120 * 0x28) / 100.0f;

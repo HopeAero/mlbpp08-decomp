@@ -19,6 +19,10 @@
 #include "game/life/life_career.h"
 #include "game/life/life_player.h"
 #include "game/season/roster_and_period_stats.h"
+#include "game/screen.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
@@ -27,8 +31,7 @@ struct DtorBAD98 { virtual void vf08(s32); };
 void *PauseStats_Create(void *);
 void PauseStats_Build(void *, void *);
 
-extern void Screen_AttachNode(void *, s32);
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 extern u8 *gMatch;
@@ -41,7 +44,6 @@ extern u32 SeasonPitching_GetWins(void*);
 unsigned int SeasonStats_CalcAverage(unsigned int* arg0);
 unsigned int SeasonStats_GetAtBats(unsigned int* arg0);
 extern void *SeasonStats_GetHits(void *);
-extern void *Stats_CalcRate(void *, u32);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 MatchLoad_Get();
@@ -140,11 +142,8 @@ extern s32 *pagesHere_BCCAC[8] ;
 extern s32 *pagesOther_BCCAC[8] ;
 extern s32 pageNames_BCCAC[20] ;
 extern "C" void *lbl_1_data_10AF8[];
-extern "C" s32 Season_GetCalendar(void);
-extern "C" s32 Season_IsAllStarDay(s32);
-extern "C" s32 Season_IsWorldSeriesTime(s32);
-extern "C" s32 Season_IsPostseason(s32);
-extern "C" s32 Season_IsRegularSeason(s32);
+extern "C" s32 Season_IsAllStarDay(void *);
+extern "C" s32 Season_IsRegularSeason(void *);
 #pragma push
 #pragma function_align 4
 /* Prepares the panel of numbers and the list of its pages, by the part of the year. */
@@ -184,16 +183,16 @@ extern "C" void *PauseStats_Create(void *arg0) {
     Pane_Create(&self->help);
     Picture_Create(&self->helpText);
     StepState_Set(self->chooser, 0);
-    if (Season_IsAllStarDay(Season_GetCalendar()) != 0) {
+    if (Season_IsAllStarDay((void *)Season_GetCalendar()) != 0) {
         batter = 1;
         pitcher = 5;
-    } else if (Season_IsWorldSeriesTime(Season_GetCalendar()) != 0) {
+    } else if (Season_IsWorldSeriesTime((void *)Season_GetCalendar()) != 0) {
         batter = 3;
         pitcher = 7;
-    } else if (Season_IsPostseason(Season_GetCalendar()) != 0) {
+    } else if (Season_IsPostseason((void *)Season_GetCalendar()) != 0) {
         batter = 2;
         pitcher = 6;
-    } else if (Season_IsRegularSeason(Season_GetCalendar()) != 0) {
+    } else if (Season_IsRegularSeason((void *)Season_GetCalendar()) != 0) {
         batter = 0;
         pitcher = 4;
     }
@@ -363,7 +362,7 @@ public:
 extern "C" void PauseStats_RefreshBatter(void *);
 extern "C" void PauseStats_RefreshPitcher(void *);
 extern "C" void PauseStats_UpdatePlace(void *);
-extern "C" void NumberText_SetValue(s32, s32, s32, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 /* Waits for the pause and then writes the batter or the pitcher and his numbers. */
 void PauseStats_UpdateHidden(void * self_) {
@@ -374,7 +373,7 @@ void PauseStats_UpdateHidden(void * self_) {
         PauseStats_UpdatePlace(self);
         if (gMatch[0x25] == 1) {
             if (self[0x35] == 0) {
-                NumberText_SetValue(*(s32 *)(self + 0x250), (*(u8 **)(gMatch + 0x20000 - 0x6110))[5] + 1, 1, 0);
+                NumberText_SetValue((void *)(*(s32 *)(self + 0x250)), (*(u8 **)(gMatch + 0x20000 - 0x6110))[5] + 1, 1, 0);
                 (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(gMatch + 0x20000 - 0x60F0));
                 FormIcon_SetPicture(*(void **)(self + 0x258), *(u8 *)(gMatch + 0x20000 - 0x60F5));
                 v = 2;
@@ -491,7 +490,7 @@ struct Name_BD804 : Part_BCCAC {
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetPlaying(void *, s32);
-extern "C" u32 *Match_GetRules(void);
+extern "C" void *Match_GetRules(void);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
 struct Colors_BD804 { u16 v[6]; };
 __declspec(section ".rodata") static Colors_BD804 nameColors_BD804 = { { 0xDF, 0xF0, 0xE8, 0xE8, 0xF4, 0xFFFF } };
@@ -505,20 +504,20 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
     s32 controller;
     s32 owner = (s32)parent;
     Panel_BCCAC *self = (Panel_BCCAC *)arg0;
-    Screen_AttachNode(&self->body, owner);
+    Screen_AttachNode(&self->body, (void *)owner);
     self->body.show(0);
-    Screen_AttachNode(&self->head, (s32)&self->body);
+    Screen_AttachNode(&self->head, (void *)&self->body);
     Pane_SetRoot(&self->head, 0);
     self->headImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->headImage, 0x78, 0x40008D78);
-    Screen_AttachNode(&self->headSprite, (s32)&self->head);
+    Screen_AttachNode(&self->headSprite, (void *)&self->head);
     Pane_SetRoot(&self->headSprite, 0);
     Picture_SetData(&self->headSprite, SurfBuilder_Build(self->headImage, 1));
     self->uniformNumber = NumberText_Create(&self->head, 6, 1);
     Pane_SetRoot(self->uniformNumber, 0);
     place = Layout_GetPlace(0x78, 0x40006580);
     Pane_SetPosXY(self->uniformNumber, place[0], place[1]);
-    NumberText_SetValue((s32)self->uniformNumber, 1, 1, 0);
+    NumberText_SetValue((void *)self->uniformNumber, 1, 1, 0);
     {
         Colors_BD804 colors = nameColors_BD804;
         self->name = (Part_BCCAC *)PlayerPlate_New(&self->head, 1);
@@ -532,7 +531,7 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
     place = Layout_GetPlace(0x78, 0x4000658C);
     Pane_SetPosXY(self->mark, place[0], place[1]);
     FormIcon_SetPlaying(self->mark, 0);
-    self->mark->show((*Match_GetRules() >> 18 & 1) ^ 1);
+    self->mark->show((*(u32 *)Match_GetRules() >> 18 & 1) ^ 1);
     self->bodyImage = SurfBuilder_Create(0x40);
     if (self->pitching == 0) {
         SurfBuilder_AddGroup(self->bodyImage, 0x1117, 0x400015B8);
@@ -541,7 +540,7 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
         SurfBuilder_AddGroup(self->bodyImage, 0x1117, 0x400020E8);
         SurfBuilder_AddGroup(self->bodyImage, 0x1117, 0x400022D0);
     }
-    Screen_AttachNode(&self->bodySprite, (s32)&self->body);
+    Screen_AttachNode(&self->bodySprite, (void *)&self->body);
     Pane_SetRoot(&self->bodySprite, 0);
     Picture_SetData(&self->bodySprite, SurfBuilder_Build(self->bodyImage, 1));
     for (i = 0; i < 5; i++) {
@@ -561,28 +560,28 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
             }
         }
         NumberText_SetColor(self->numbers[i], 3);
-        NumberText_SetValue((s32)self->numbers[i], 0, 1, 0);
+        NumberText_SetValue((void *)self->numbers[i], 0, 1, 0);
     }
-    Screen_AttachNode(&self->noRecord, (s32)&self->bodySprite);
+    Screen_AttachNode(&self->noRecord, (void *)&self->bodySprite);
     Pane_SetRoot(&self->noRecord, 0);
     Picture_Load(&self->noRecord, 0x1117, 0x4000230C);
     self->noRecord.show(0);
-    Screen_AttachNode(&self->noSaves, (s32)&self->bodySprite);
+    Screen_AttachNode(&self->noSaves, (void *)&self->bodySprite);
     Pane_SetRoot(&self->noSaves, 0);
     Picture_Load(&self->noSaves, 0x1117, 0x40002354);
     self->noSaves.show(0);
     self->titleImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->titleImage, 0x1117, 0x400025BC);
-    Screen_AttachNode(&self->title, (s32)&self->body);
+    Screen_AttachNode(&self->title, (void *)&self->body);
     Pane_SetRoot(&self->title, 0);
     Picture_SetData(&self->title, SurfBuilder_Build(self->titleImage, 1));
-    Screen_AttachNode(&self->window, (s32)&self->title);
+    Screen_AttachNode(&self->window, (void *)&self->title);
     Pane_SetRoot(&self->window, 0);
-    Screen_AttachNode(&self->pageName, (s32)&self->window);
+    Screen_AttachNode(&self->pageName, (void *)&self->window);
     Pane_SetRoot(&self->pageName, 0);
     Pane_SetClipping(&self->pageName, 1);
     Picture_Load(&self->pageName, 0x1117, pageNames_BCCAC[self->page]);
-    Screen_AttachNode(&self->oldPageName, (s32)&self->window);
+    Screen_AttachNode(&self->oldPageName, (void *)&self->window);
     Pane_SetRoot(&self->oldPageName, 0);
     Pane_SetClipping(&self->oldPageName, 1);
     Picture_Load(&self->oldPageName, 0x1117, 0x400025F8);
@@ -626,11 +625,11 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
             place = Layout_GetPlace(0x1117, 0x40000148);
             SurfBuilder_AddSurfAtPos(self->arrowImage, Input_GetButtonPicture(9, 0), place);
         }
-        Screen_AttachNode(&self->arrows, (s32)&self->title);
+        Screen_AttachNode(&self->arrows, (void *)&self->title);
         Pane_SetRoot(&self->arrows, 0);
         Picture_SetData(&self->arrows, SurfBuilder_Build(self->arrowImage, 1));
     }
-    Screen_AttachNode(&self->help, owner);
+    Screen_AttachNode(&self->help, (void *)owner);
     self->help.show(0);
     self->helpButton = ButtonPicture_New(&self->help);
     Pane_SetRoot(self->helpButton, 0);
@@ -642,7 +641,7 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
         place = Layout_GetPlace(0x1117, 0x400000D0);
     }
     Pane_SetPosXY(self->helpButton, place[0], place[1]);
-    Screen_AttachNode(&self->helpText, (s32)&self->help);
+    Screen_AttachNode(&self->helpText, (void *)&self->help);
     Pane_SetRoot(&self->helpText, 0);
     Picture_Load(&self->helpText, 0x1117, 0x40001270);
     place = Layout_GetPlace(0x1117, 0x40000190);
@@ -665,9 +664,9 @@ extern "C" u16 Match_GetPlayerAtBats(void *, u8);
 extern "C" u16 Match_GetPlayerHits(void *, u8);
 extern "C" u16 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
-extern "C" u32 Player_GetSeasonHits(u16);
-extern "C" u32 Player_GetSeasonHomeRuns(u16);
-extern "C" u32 Player_GetSeasonRunsBattedIn(u16);
+extern "C" u32 Player_GetSeasonHits(void *);
+extern "C" u32 Player_GetSeasonHomeRuns(void *);
+extern "C" u32 Player_GetSeasonRunsBattedIn(void *);
 extern "C" u32 LifeStats_GetAllStarStat(s32, s16);
 extern "C" u32 LifeStats_GetPostseasonStat(s32, s16);
 extern "C" u32 LifeStats_GetWorldSeriesStat(s32, s16);
@@ -722,9 +721,9 @@ extern "C" void PauseStats_RefreshBatter(void *arg0) {
         id = *(u16 *)(team + player * 0x2C + 0xF8);
         average = RECORD(Player_GetSeasonAverage)(id);
         second = RECORD(Player_GetSeasonAtBats)(id);
-        third = Player_GetSeasonHits(id);
-        fourth = Player_GetSeasonHomeRuns(id);
-        fifth = Player_GetSeasonRunsBattedIn(id);
+        third = Player_GetSeasonHits((void *)id);
+        fourth = Player_GetSeasonHomeRuns((void *)id);
+        fifth = Player_GetSeasonRunsBattedIn((void *)id);
         break;
     case 2:
         second = LifeStats_GetAllStarStat(1, Season_GetYearIndex());
@@ -760,10 +759,10 @@ extern "C" void PauseStats_RefreshBatter(void *arg0) {
         break;
     }
     NumberText_SetAverage(self->numbers[0], average, 0);
-    NumberText_SetValue((s32)self->numbers[1], second > 999 ? 999 : second, 1, 0);
-    NumberText_SetValue((s32)self->numbers[2], third > 999 ? 999 : third, 1, 0);
-    NumberText_SetValue((s32)self->numbers[3], fourth > 999 ? 999 : fourth, 1, 0);
-    NumberText_SetValue((s32)self->numbers[4], fifth > 999 ? 999 : fifth, 1, 0);
+    NumberText_SetValue((void *)self->numbers[1], second > 999 ? 999 : second, 1, 0);
+    NumberText_SetValue((void *)self->numbers[2], third > 999 ? 999 : third, 1, 0);
+    NumberText_SetValue((void *)self->numbers[3], fourth > 999 ? 999 : fourth, 1, 0);
+    NumberText_SetValue((void *)self->numbers[4], fifth > 999 ? 999 : fifth, 1, 0);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -774,7 +773,7 @@ u32 Player_GetSeasonAverage(void *arg0) { return SeasonStats_CalcAverage((unsign
 /* Works out the batting average from the record of a season. */
 unsigned int SeasonStats_CalcAverage(unsigned int* arg0) {
     unsigned int v = SeasonStats_GetAtBats(arg0);
-    return (unsigned int)Stats_CalcRate(SeasonStats_GetHits(arg0), v);
+    return (unsigned int)Stats_CalcRate((s32)SeasonStats_GetHits(arg0), (u32)v);
 }
 
 unsigned int SeasonStats_GetPlateAppearances(unsigned int* arg0);
@@ -822,7 +821,6 @@ extern "C" void Player_GetSeasonWins(u16);
 extern "C" void Player_GetSeasonLosses(u16);
 extern "C" void Player_GetSeasonSaves(u16);
 extern "C" void Player_GetSeasonEra(void);
-extern "C" int Stats_CalcCappedRate(int, int);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
@@ -909,18 +907,18 @@ extern "C" void PauseStats_RefreshPitcher(void *arg0) {
     }
     NumberText_SetEra(self->numbers[0], average, 0);
     if (games == 0xFFFF) {
-        NumberText_SetValue((s32)self->numbers[1], 999, 1, 1);
+        NumberText_SetValue((void *)self->numbers[1], 999, 1, 1);
     } else {
-        NumberText_SetValue((s32)self->numbers[1], games > 999 ? 999 : games, 1, 0);
+        NumberText_SetValue((void *)self->numbers[1], games > 999 ? 999 : games, 1, 0);
     }
     if (wins == 0xFFFF || losses == 0xFFFF) {
         self->numbers[2]->show(0);
         self->numbers[3]->show(0);
         self->noRecord.show(1);
     } else {
-        NumberText_SetValue((s32)self->numbers[2], wins > 99 ? 99 : wins, 1, 0);
+        NumberText_SetValue((void *)self->numbers[2], wins > 99 ? 99 : wins, 1, 0);
         self->numbers[2]->show(1);
-        NumberText_SetValue((s32)self->numbers[3], losses > 99 ? 99 : losses, 1, 0);
+        NumberText_SetValue((void *)self->numbers[3], losses > 99 ? 99 : losses, 1, 0);
         self->numbers[3]->show(1);
         self->noRecord.show(0);
     }
@@ -928,7 +926,7 @@ extern "C" void PauseStats_RefreshPitcher(void *arg0) {
         self->numbers[4]->show(0);
         self->noSaves.show(1);
     } else {
-        NumberText_SetValue((s32)self->numbers[4], saves > 999 ? 999 : saves, 1, 0);
+        NumberText_SetValue((void *)self->numbers[4], saves > 999 ? 999 : saves, 1, 0);
         self->numbers[4]->show(1);
         self->noSaves.show(0);
     }
@@ -965,7 +963,6 @@ void Player_GetSeasonEra(void) { SeasonPitching_CalcEra(Player_GetSeasonStatsByI
 int SeasonPitching_GetEarnedRuns(void *arg0);
 int SeasonPitching_GetOuts(void *arg0);
 int Math_LimitTop(int a, int b);
-extern int Stats_CalcCappedRate(int, int);
 /* Works out the earned run average from the record of a season, 99.99 at most. */
 int SeasonPitching_CalcEra(void *arg0) {
     int a = SeasonPitching_GetEarnedRuns(arg0);
@@ -1104,11 +1101,8 @@ s32 PauseStats_GetNumberPlace(void *arg0, s32 type, s32 idx) {
 /* Tells whether the match has a panel of numbers for the pause. */
 s32 PauseStats_IsAllowed(void) {
     extern u8 lbl_1_bss_12068[];
-    s32 Season_IsWorldSeriesTime();
-    s32 Season_IsPostseason();
-    s32 Season_IsAllStarDay();
-    s32 Season_GetCalendar();
-    s32 Season_IsRegularSeason();
+    s32 Season_IsAllStarDay(void *);
+    s32 Season_IsRegularSeason(void *);
     if (Match_IsLifeMode() != 0) {
         if (((s32 (*)(void *))Season_IsRegularSeason)(((void *(*)(void))Season_GetCalendar)()) != 0
             || ((s32 (*)(void *))Season_IsAllStarDay)(((void *(*)(void))Season_GetCalendar)()) != 0

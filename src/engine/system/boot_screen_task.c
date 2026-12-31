@@ -3,6 +3,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
+#include "engine/system/task.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -264,7 +265,6 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation reset
 
-M2C_UNK Task_Start(s32, s32, M2C_UNK);
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -402,7 +402,7 @@ void *BootScreenTask_New(void *arg0) {
         *(s32 *)((u8 *)p + 0x3C) = 0;
     }
     if (p != 0) {
-        p = (void *)Task_Start((s32)p, (s32)arg0, -1);
+        p = (void *)Task_Start((void *)p, (void *)arg0, -1);
     }
     return p;
 }

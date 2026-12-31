@@ -91,7 +91,7 @@ int fn_1_69B610(int *);
 void SeasonMatchBonus_UpdateBonusLevel(void *, struct L69B618_State *, s32, s32);
 s32 SeasonMatchBonus_HasEventFlag(void *, s32);
 void SeasonMatchBonusMap_FindCursor(void *, void *, void *);
-extern unsigned short *ModeData_GetDefaultContract(int);
+extern u8 *ModeData_GetDefaultContract(s32);
 void SeasonTeamSetupSort_SortKeys(void *, void *);
 void SeasonTeamSetupSort_QuickSortKeys(s32 *, s32 *, void *);
 void *memset(void *, int, unsigned long);
@@ -153,7 +153,6 @@ struct V69F5D0 {
 
 /* Finds a supplemental reward in the earnings breakdown. */
 
-extern void *Finance_GetEventBonusRule(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -1395,7 +1394,7 @@ void SeasonSetup_CalcTeamPayrolls(u8 *arg0) {
             n = Roster_CountTeamPlayers((u8)i);
             for (j = 0; j < n; j++) {
                 int v = Roster_GetTeamPlayerIdAt((u8)i, (short)j);
-                unsigned short *e = ModeData_GetDefaultContract(v & 0xFFFF);
+                unsigned short *e = (unsigned short *)ModeData_GetDefaultContract(v & 0xFFFF);
                 int s = *p + e[1];
                 *p = s;
                 p[0x20] = s;
@@ -1408,7 +1407,7 @@ void SeasonSetup_CalcTeamPayrolls(u8 *arg0) {
 }
 
 int SeasonTeamSetupList_AppendRow(void *arg0, void *arg1);
-extern unsigned short *ModeData_GetDefaultContract(int);
+extern u8 *ModeData_GetDefaultContract(s32);
 void SeasonTeamSetupSort_SortKeys(void *, void *);
 void SeasonTeamSetupSort_QuickSortKeys(s32 *, s32 *, void *);
 /* Sorts the team setup key range. */

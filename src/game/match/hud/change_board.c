@@ -17,6 +17,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/season_team_cell.h"
 void *fn_1_ABE4C(void *arg0, int arg1);
 #pragma cplusplus on
 struct VTitleA9D48 {
@@ -95,9 +97,8 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 }
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void PositionBadge_SetPosition(void *, void *);
+extern void PositionBadge_SetPosition(void *, u8);
 extern void __destroy_arr(void *, void *, s32, s32);
-void Screen_InsertNode(void *, void *, s32);
 typedef struct { u8 b[0xA4]; } A92A4Arg;
 void PitchChart_AttachTo(void *, void *);
 
@@ -290,8 +291,7 @@ static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
 #pragma legacy_struct_alignment reset
 #pragma push
 #pragma inline_depth(8)
-void GradeIcon_ShowPlayerValue(void *, s32, s32);
-void PositionBadge_SetPosition(void *, void *);
+void PositionBadge_SetPosition(void *, u8);
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
 class V9BBF0 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
@@ -445,7 +445,6 @@ static inline void V10_A4974(void *o, int a) { ((VA4974 *)o)->v10(a); }
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 Match_IsLifeMode(void);
-extern "C" void SeasonTeamCell_SetMatchTeam(void *, u8 *);
 
 #pragma use_lmw_stmw on
 
@@ -822,8 +821,6 @@ void fn_1_A9D44(void) {
 extern s32 Player_GetBattingAverage(s32);
 extern s32 Player_GetHomeRuns(s32);
 extern s32 Player_GetRunsBattedIn(s32);
-extern void *GradeIcon_CreateIn(void *);
-extern void GradeIcon_ShowPlayerValue(void *, s32, s32);
 extern s32 ChangeList_GetKind(void *, u8);
 extern s32 ChangeList_GetLeaving(void *, u8);
 extern s32 ChangeList_GetEntering(void *, u8);
@@ -832,8 +829,8 @@ extern u8 ChangeList_GetNewPosition(u8 *, s32);
 extern s32 ChangeList_IsLeavingInjured(u8 *, s32);
 extern u8 ChangeList_GetOldPosition(u8 *, s32);
 extern u8 fn_1_AB514(u8 *);
-extern s32 Player_GetRunSpeed(s32);
-extern s32 Player_GetSavedNameLetter(s32, s32);
+extern u8 Player_GetRunSpeed(void *);
+extern u16 Player_GetSavedNameLetter(void *, s32);
 extern void *Math_SetPoint(void *, f32, f32);
 extern void Vec_Subtract(void *, void *, void *);
 #pragma cplusplus on
@@ -1014,7 +1011,7 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             Pane_SetPosXY(self->portrait[i][1], xy[0], xy[1]);
             xy = Layout_GetPlace(0x78, 0x400D522C);
             Pane_AddPosXY(self->portrait[i][1], xy[0], xy[1]);
-            GradeIcon_ShowPlayerValue(self->portrait[i][1], data, 2);
+            GradeIcon_ShowPlayerValue(self->portrait[i][1], (void *)data, 2);
             self->number4[i][1] = NumberText_Create(&self->row[i][1], 2, 2);
             Pane_SetRoot(self->number4[i][1], 0);
             NumberText_SetAlign(self->number4[i][1], 1);
@@ -1022,18 +1019,18 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             Pane_SetPosXY(self->number4[i][1], xy[0], xy[1]);
             xy = Layout_GetPlace(0x78, 0x400D5230);
             Pane_AddPosXY(self->number4[i][1], xy[0], xy[1]);
-            NumberText_SetValue(self->number4[i][1], (u8)Player_GetRunSpeed(data), 1, 0);
+            NumberText_SetValue(self->number4[i][1], (u8)Player_GetRunSpeed((void *)data), 1, 0);
             NumberText_SetColor(self->number4[i][1], 3);
         }
         self->name[i][1] = PlayerPlate_New(&self->row[i][1], 1);
         Pane_SetRoot(self->name[i][1], 0);
         ((V9183CObj *)(self->name[i][1]))->vf44((void *)ChangeList_GetEntering(self->list, i));
         if (ChangeList_IsEnteringMarked(self->list, (u8)i)) {
-            if (!(u16)Player_GetSavedNameLetter(ChangeList_GetEntering(self->list, i), j)) continue;
+            if (!(u16)Player_GetSavedNameLetter((void *)ChangeList_GetEntering(self->list, i), j)) continue;
             {
                 u16 right[10] = {0};
                 for (j = 0; j < 10; j++) {
-                    right[j] = (Player_GetSavedNameLetter(ChangeList_GetEntering(self->list, i), j) & 0x1FFF) | 0x2000;
+                    right[j] = (Player_GetSavedNameLetter((void *)ChangeList_GetEntering(self->list, i), j) & 0x1FFF) | 0x2000;
                 }
                 PlayerPlate_SetName(self->name[i][1], right);
             }
@@ -1054,7 +1051,7 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             Pane_SetRoot(self->icon[i][1], 0);
             if (ChangeList_GetNewPosition(self->list, (u8)i)) {
                 u8 icon = ChangeList_GetNewPosition(self->list, (u8)i);
-                PositionBadge_SetPosition(self->icon[i][1], (void *)icon);
+                PositionBadge_SetPosition(self->icon[i][1], (u8)((void *)icon));
             } else {
                 ((V9183CObj *)(self->icon[i][1]))->vf10(0);
             }
@@ -1141,7 +1138,7 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             Pane_SetPosXY(self->portrait[i][0], xy[0], xy[1]);
             xy = Layout_GetPlace(0x78, 0x400D522C);
             Pane_AddPosXY(self->portrait[i][0], xy[0], xy[1]);
-            GradeIcon_ShowPlayerValue(self->portrait[i][0], id, 2);
+            GradeIcon_ShowPlayerValue(self->portrait[i][0], (void *)id, 2);
             self->number4[i][0] = NumberText_Create(&self->row[i][0], 2, 2);
             Pane_SetRoot(self->number4[i][0], 0);
             NumberText_SetAlign(self->number4[i][0], 1);
@@ -1149,7 +1146,7 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             Pane_SetPosXY(self->number4[i][0], xy[0], xy[1]);
             xy = Layout_GetPlace(0x78, 0x400D5230);
             Pane_AddPosXY(self->number4[i][0], xy[0], xy[1]);
-            NumberText_SetValue(self->number4[i][0], (u8)Player_GetRunSpeed(id), 1, 0);
+            NumberText_SetValue(self->number4[i][0], (u8)Player_GetRunSpeed((void *)id), 1, 0);
             NumberText_SetColor(self->number4[i][0], 3);
         }
         self->name[i][0] = PlayerPlate_New(&self->row[i][0], 1);
@@ -1158,8 +1155,8 @@ extern "C" void ChangeBoard_Build(void *arg0) {
         if (ChangeList_IsLeavingInjured(self->list, (u8)i)) {
             u16 left[10] = {0};
             for (j = 0; j < 10; j++) {
-                if ((u16)Player_GetSavedNameLetter(ChangeList_GetLeaving(self->list, i), j))
-                    left[j] = (Player_GetSavedNameLetter(ChangeList_GetLeaving(self->list, i), j) & 0x1FFF) | 0x2000;
+                if ((u16)Player_GetSavedNameLetter((void *)ChangeList_GetLeaving(self->list, i), j))
+                    left[j] = (Player_GetSavedNameLetter((void *)ChangeList_GetLeaving(self->list, i), j) & 0x1FFF) | 0x2000;
             }
             PlayerPlate_SetName(self->name[i][0], left);
         }
@@ -1178,7 +1175,7 @@ extern "C" void ChangeBoard_Build(void *arg0) {
         Pane_SetRoot(self->icon[i][0], 0);
         if (ChangeList_GetOldPosition(self->list, (u8)i)) {
             u8 icon = ChangeList_GetOldPosition(self->list, (u8)i);
-            PositionBadge_SetPosition(self->icon[i][0], (void *)icon);
+            PositionBadge_SetPosition(self->icon[i][0], (u8)((void *)icon));
         } else {
             ((V9183CObj *)(self->icon[i][0]))->vf10(0);
         }

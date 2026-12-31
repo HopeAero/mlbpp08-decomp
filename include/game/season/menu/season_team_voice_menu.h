@@ -22,6 +22,7 @@ s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
 s32 SeasonLayout_GetMarkerHeightByPair(void *, void *);
 s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void SeasonLayout_GetGridCellPosition(void *, void *, void *, s32, s32);
+void SeasonLayout_CalcNumberOverlayPosition(void *, void *, void *, void *);
 
 #ifdef __cplusplus
 }

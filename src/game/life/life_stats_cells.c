@@ -744,9 +744,6 @@ static inline void *at_4D78E4(Texts4D78E4 *list, u32 index) {
 #pragma inline_max_size(2000)
 #pragma inline_max_total_size(10000)
 #pragma cplusplus on
-extern "C" void RowWidget_AddCells(void *, s32, void *, s32);
-extern "C" void RowWidget_Flush(void *, s32);
-extern "C" void RowWidget_ShowStrip(void *, s32, s32);
 extern "C" void CellStrip_AddCellsFrom(void *, void *, s32);
 /* a cell: what it holds, its colour and its width */
 struct Point4D73E0 {

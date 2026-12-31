@@ -13,13 +13,14 @@
 #include "game/ui/label_and_slides.h"
 #include "game/system/file_set.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/roster/player_code.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void);
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetColumn(void *);
 extern void PackedPlayer_SetThrowingHand(void *, u8);
 extern void PackedPlayer_SetBattingSide(void *, u8);
 extern void fn_1_4C05E4(void);
@@ -92,13 +93,11 @@ void LifeInputPanel_Release(void *);
 void *LifeAdvantagePanel_Create(void *);
 void *PanelPictureList_Init(void *);
 extern void *lbl_1_data_132738[];
-void *ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void *LifeInputPanel_Destroy(void *, s32);
 void *LifeHandPanel_Create(void *);
 void *LifeInputPanel_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *ListCursor_Create(void *);
 extern void *lbl_1_data_132760[];
 extern void *lbl_1_data_1326C8[];
 void *PanelPictureList_Create(void *);
@@ -309,11 +308,9 @@ extern "C" void LifeAdvantagePanel_Open(void *arg0) {
     LifeInputPanel_SetState(arg0, 2);
 }
 
-extern "C" int ListCursor_GetIndex(void *);
 extern "C" int LifeAdvantagePanel_GetTraitAt(void *, int);
-extern "C" void Life_SetTrait(void *, u8);
+extern "C" void Life_SetTrait(s32, u8);
 extern "C" int PanelPictureList_Push(s32 *, s32 *);
-extern "C" s32 ListCursor_GetVisibleRow(void *);
 struct fn_1_402570_cls {
     virtual void vf08();
     virtual void vf0C();
@@ -354,7 +351,7 @@ extern "C" void LifeAdvantagePanel_PlaceCursor(u8 *arg0);
 extern "C" void LifeAdvantagePanel_GoToChosen(void *self_);
 extern "C" void LifeAdvantagePanel_StartScroll(u8 *arg0);
 extern "C" void LifeAdvantagePanel_MarkTaken(void *);
-extern "C" void Life_SetTrait(void *, u8);
+extern "C" void Life_SetTrait(s32, u8);
 extern "C" void LifeInputPanel_SetChanged(void *, s32);
 extern "C" void LifeInputPanel_SetState(void *, s32);
 extern "C" void fn_1_4C05E4(void);
@@ -364,8 +361,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" int ListCursor_GetIndex(void *);
-extern "C" s32 ListCursor_GetLastVisibleRow(void *);
 extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
@@ -433,11 +428,11 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             }
         } else if (Input_IsCancelPressed(0) != 0) {
-            Life_SetTrait(*(void **)(self + 0x82c), 0);
+            Life_SetTrait((s32)(*(void **)(self + 0x82c)), 0);
             LifeInputPanel_SetChanged(self, 1);
             if (*(s32 *)(self + 0x82c) == 1) {
                 *(s32 *)(self + 0x82c) = 0;
-                Life_SetTrait((void *)1, 0);
+                Life_SetTrait(1, 0);
                 LifeAdvantagePanel_GoToChosen(self);
                 LifeAdvantagePanel_MarkTaken(self);
                 v->m25();
@@ -460,7 +455,7 @@ extern "C" void fn_1_402020(void) {
 extern "C" void LifeAdvantagePanel_SetTrait(u8 *arg0) {
     LifeInputPanel_KeepChoice(arg0);
     int r = LifeAdvantagePanel_GetTraitAt(arg0, ListCursor_GetIndex(arg0 + 0x7b0));
-    Life_SetTrait(*(void **)(arg0 + 0x82c), r);
+    Life_SetTrait((s32)(*(void **)(arg0 + 0x82c)), r);
 }
 #pragma opt_common_subs off
 #pragma fp_contract off
@@ -473,21 +468,14 @@ struct V402074 {
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 struct B402074 { f32 v[4]; } __attribute__((aligned(16)));
-extern "C" V4031EC_134 *Screen_CreatePanel(void *, s32);
 extern "C" void *LifeInputPanel_GetGroup(void *);
 extern "C" void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
 extern "C" void PanelPictureList_Append(s32 *, s32 *);
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern "C" void LifeInputPanel_Build(void *);
-extern "C" V4031EC_840 *CursorFrame_New(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void ListCursor_SetColumns(void *, s32);
-extern "C" void ListCursor_SetVisibleRows(void *, s32);
 extern "C" void ListCursor_SetScrollByLine(void *, s32);
 extern "C" void LifeInputPanel_SetStepCount(void *, s32);
 typedef struct {
@@ -519,7 +507,7 @@ extern "C" void LifeAdvantagePanel_Build(S402074 *self) {
 
     LifeInputPanel_Build(self);
     self->x81C = 0x22;
-    self->x134 = Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
+    self->x134 = (V4031EC_134 *)Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
     Pane_SetRoot(self->x134, 0);
     SeasonLayout_GetPicturePosition(a.v, 0xFA3, 0x400F52A8);
     SeasonLayout_GetPicturePosition(b.v, 0xFA3, 0x400F52AC);
@@ -576,7 +564,7 @@ extern "C" void LifeAdvantagePanel_Build(S402074 *self) {
             ((V402074 *)self->x520[j])->vf10(0);
         }
     }
-    self->x7AC = CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
+    self->x7AC = (V4031EC_840 *)CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
     Pane_SetRoot(self->x7AC, 0);
     CursorFrame_FitPictureFromFile(self->x7AC, 0xFA3, 0x400F685C, 1);
     ((V402074 *)self->x7AC)->vf10(0);
@@ -634,9 +622,6 @@ struct ScrollMove4027A0 {
 #pragma dont_inline off
 extern "C" int Life_GetTrait(s32);
 extern "C" u8 LifeAdvantagePanel_FindTrait(void *arg0, u8 arg1);
-extern "C" void ListCursor_SetIndex(void *, u8);
-extern "C" s32 ListCursor_GetCount(void *);
-extern "C" s32 ListCursor_GetRow(void *);
 /* Moves the list of advantages to the one chosen before, or to the start. */
 void LifeAdvantagePanel_GoToChosen(void * self_) {
     u8 * self = (u8 *)self_;
@@ -645,7 +630,7 @@ void LifeAdvantagePanel_GoToChosen(void * self_) {
     s32 n;
     s32 r = Life_GetTrait(*(s32 *)(self + 0x82C)) & 0xFF;
     if (r) {
-        ListCursor_SetIndex(self + 0x7B0, ((s32 (*)(void *, s32))LifeAdvantagePanel_FindTrait)(self, r));
+        ListCursor_SetIndex(self + 0x7B0, (u8)(((s32 (*)(void *, s32))LifeAdvantagePanel_FindTrait)(self, r)));
         flag = 1;
     } else if (*(s32 *)(self + 0x82C) == 0) {
         ListCursor_SetIndex(self + 0x7B0, 0);
@@ -988,7 +973,6 @@ extern "C" void LifeHandPanel_Release(void *arg0) {
 
 extern s32 PackedPlayer_GetBattingSide(void);
 extern s32 PackedPlayer_GetThrowingHand(s32);
-extern void ListCursor_SetIndex(void *, u8);
 /* Runs one frame of the panel of hands. */
 void LifeHandPanel_RunStep(void *arg0) {
     LifeInputPanel_Update(arg0);
@@ -1023,12 +1007,8 @@ extern "C" {
     extern s32 lbl_1_data_132748[6];
     void LifeInputPanel_Build(void *);
     void *LifeInputPanel_GetGroup(void *);
-    V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
     u32 __cvt_fp2unsigned(f32);
-    void ListCursor_InitGrid(void *, s32, s32, s32, s32);
-    V4031EC_840 *CursorFrame_New(void *, s32);
-    void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 }
 /* Builds the panel of hands: frame, title, six choices in three columns and cursor. */
 extern "C" void LifeHandPanel_Build(Obj4031EC *self) {
@@ -1042,7 +1022,7 @@ extern "C" void LifeHandPanel_Build(Obj4031EC *self) {
     V4031EC_840 *o840;
 
     LifeInputPanel_Build(self);
-    o134 = Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
+    o134 = (V4031EC_134 *)Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
     self->unk134 = o134;
     Pane_SetRoot(o134, 0);
     SeasonLayout_GetPicturePosition(v0, 0xFA3, 0x400828A4);
@@ -1071,7 +1051,7 @@ extern "C" void LifeHandPanel_Build(Obj4031EC *self) {
     }
 
     ListCursor_InitGrid(self->unk844, 6, 3, 1, 0);
-    o840 = CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
+    o840 = (V4031EC_840 *)CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
     self->unk840 = o840;
     Pane_SetRoot(o840, 0);
     CursorFrame_FitPictureFromFile(self->unk840, 0xFA3, 0x40082B24, 1);
@@ -1096,7 +1076,7 @@ void LifeHandPanel_Open(void *arg0) {
     a = PackedPlayer_GetBattingSide();
     b = PackedPlayer_GetThrowingHand((s32)c);
     b = a + b * 3;
-    ListCursor_SetIndex((u8 *)arg0 + 0x844, b);
+    ListCursor_SetIndex((u8 *)arg0 + 0x844, (u8)b);
     LifeInputPanel_SetState(arg0, 2);
 }
 

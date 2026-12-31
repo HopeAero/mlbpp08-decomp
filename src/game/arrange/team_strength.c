@@ -7,6 +7,7 @@
 #include "game/arrange/strength_chart.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_table.h"
+#include "game/menu/boot_scene.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -79,7 +80,8 @@ struct O3C7DC {
 };
 #pragma cplusplus reset
 /* Frees the list of players found with the search. */
-int SearchedPlayers_Destroy(int arg0, int arg1) {
+int SearchedPlayers_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -369,13 +371,13 @@ static inline u8 Get3BD50(Elem3BD50 *e, s32 k) {
 static inline s32 Total3BD50(s32 *c) {
     return (c[0] + c[2]) + (c[1] + c[3]);
 }
-extern "C" s32 *EditTeam_CountGroups(u8 *arg0);
+extern "C" void *EditTeam_CountGroups(void *);
 #pragma cplusplus on
 static inline u32 ClampLevel3BD50(u32 type, u32 lv) { if (type == 0) lv = 0; else if (lv > 7) lv = 7; return lv; }
 static inline Pitch3BD50 *PitchSlot3BD50(Elem3BD50 *e, u8 k) { if (k < 1) k = 1; if (k > 12) k = 12; return &e->pitch[k]; }
 /* Works out the twenty averages of a team: pitching and batting, for the starters and for everybody. */
 extern "C" void TeamStrength_CalcAverages(Out3BD50 *out, u8 *list, u8 *idsB, s32 nB, u8 *idsA, s32 nA) {
-    s32 *c = EditTeam_CountGroups(list);
+    s32 *c = (s32 *)EditTeam_CountGroups(list);
     s32 t0 = 0;
     s32 s0 = 0;
     s32 t1 = 0;
@@ -639,8 +641,6 @@ extern "C" void TeamStrength_CalcClub(u8 *);
 #pragma dont_inline off
 extern "C" {
 extern "C" void *Team_GetByListPlace(s32);
-extern "C" int Team_IsClub(void *);
-extern "C" int Team_IsArrange(void *);
 extern "C" u8 *Arrange_GetTeam(void *);
 extern void *lbl_1_data_39A8[];
 extern void *lbl_1_data_39C0[];
@@ -696,8 +696,8 @@ extern "C" void StrengthTable_Fill(List3CA60 *self) {
         void *id = Team_GetByListPlace(i);
         e.id = id;
         e.Init();
-        if (Team_IsClub(id)) TeamStrength_CalcClub((u8 *)&e);
-        else if (Team_IsArrange(id)) TeamStrength_CalcArrange((u8 *)&e);
+        if (Team_IsClub((s32)id)) TeamStrength_CalcClub((u8 *)&e);
+        else if (Team_IsArrange((s32)id)) TeamStrength_CalcArrange((u8 *)&e);
         Add3CA60(self, e);
     }
     for (s32 j = 0x21; j <= 0x40; j++) {
@@ -706,8 +706,8 @@ extern "C" void StrengthTable_Fill(List3CA60 *self) {
             void *id = Team_GetByListPlace(j);
             e.id = id;
             e.Init();
-            if (Team_IsClub(id)) TeamStrength_CalcClub((u8 *)&e);
-            else if (Team_IsArrange(id)) TeamStrength_CalcArrange((u8 *)&e);
+            if (Team_IsClub((s32)id)) TeamStrength_CalcClub((u8 *)&e);
+            else if (Team_IsArrange((s32)id)) TeamStrength_CalcArrange((u8 *)&e);
             Add3CA60(self, e);
         }
     }

@@ -17,6 +17,9 @@
 #include "engine/gfx/camera.h"
 #include "game/match/field/play_scene.h"
 #include "game/model/model_set.h"
+#include "engine/system/scene.h"
+#include "game/match/announcer.h"
+#include "game/match/match_load.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -33,8 +36,6 @@ extern void FileList_AddFile(void *, s32);
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern void *Ballpark_GetStadium(void);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-extern void *MatchLoad_Get(void);
-extern void *MatchLoad_GetCrew(void *);
 extern void Model_SetRotation(void *, void *);
 
 
@@ -89,7 +90,7 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-extern void FieldScene_Create(void *, void *);
+extern void *FieldScene_Create(void *, s32);
 extern void RecordedCamera_Create(void *);
 extern void *lbl_1_data_126384[];
 #pragma cplusplus on
@@ -118,7 +119,7 @@ extern "C" void *InjuryScene_Create(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     u8 *p;
     s32 i;
-    FieldScene_Create(self, arg1);
+    FieldScene_Create(self, (s32)arg1);
     *(void **)self = ((u8 *)lbl_1_data_126384);
     RecordedCamera_Create(self + 0x1A10);
     p = self + 0x1AD0;
@@ -182,7 +183,7 @@ extern void InjuryScene_ShowWholeField(void *);
 
 extern void InjuryBanner_ShowTreatment(void *, s32, s32, s32);
 extern f32 Fade_GetOpacity(void);
-extern void Fade_UncoverFrom(s32, s32, s32, s32);
+extern s32 Fade_UncoverFrom(s32, s32, s32, s32);
 static inline s32 noFlags339F08(void) {
     u8 *p = (u8 *)gMatch;
     if (p[0x1E] == 0 && p[0x1A] == 0 && p[0x1B] == 0 && p[0x1C] == 0) {
@@ -331,7 +332,7 @@ void InjuryScene_Build(void *arg0) {
     Stadium_SetCrowdLevel(((void *(*)(void))Ballpark_GetStadium)(), 0);
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(((void *(*)(void))Ballpark_GetStadium)());
-    self->unk1A00 = MatchLoad_GetCrew(MatchLoad_Get());
+    self->unk1A00 = MatchLoad_GetCrew((void *)MatchLoad_Get());
     RecordedCamera_Load(self->cameraMove, 0xB8D, 0x40003374);
     ModelSet_Init(self->unk70, self->unk48, 0);
     for (i = 0; i < 15; i++) {
@@ -384,7 +385,6 @@ extern s32 SceneMan_SetupMember(void *, s32, void *, s32);
 extern Vec4_339BD4 *FieldScene_GetSpot(s32);
 extern void SceneMan_SetPosition(void *, void *, s32);
 extern void SceneMan_FacePlace(void *, void *);
-extern u8 *Scene_GetCamera(void *, s32);
 extern void PlayCamera_GetPlace(void *, void *, s32);
 
 static inline void setVec_33A010(Vec4_339BD4 *v, f32 x, f32 y, f32 z, f32 w) {
@@ -418,7 +418,7 @@ void InjuryScene_ShowWholeField(void *arg0) {
             SceneMan_SetVisible(self->models[i], 1);
         }
     }
-    camera = Scene_GetCamera(self->cameras, 0);
+    camera = (u8 *)Scene_GetCamera(self->cameras, 0);
     PlayCamera_GetPlace(((u8 *(*)(void))(u32)Ballpark_GetStadium)() + 0x40, camera + 0x40, 9);
     angle.x = 0.0f;
     angle.y = 0.0f;
@@ -438,7 +438,6 @@ extern u8 lbl_1_bss_1344C;
 extern void SceneMan_Dress(void *, s32, void *, void *);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern void SceneMan_Update(void *);
-extern void CommentaryTask_CallInjury(void *, void *);
 s32 InjuryScene_ChooseMotion(void *, u32, u8);
 void InjuryScene_PlaceGroup(Scene_339BD4 *, Vec4_339BD4 *);
 void InjuryScene_FindNearestMen(Scene_339BD4 *);
@@ -672,9 +671,7 @@ void InjuryScene_FindSpot(Scene_339BD4 *self, u8 *player, Team_339BD4 *team) {
 extern f32 *Ballpark_GetBattingDugout(void *);
 extern f32 *Ballpark_GetFieldingDugout(void *);
 extern void BenchPlayers_Build(void *, void *, void *, s32, s32);
-extern void CommentaryTask_CallInjuredLeaves(void *, void *);
 extern void CommentaryTask_CallInjuredStays(void *, void *);
-extern void Announcer_CallInjuredLeaving(void *);
 #pragma cplusplus on
 typedef struct Vec2_33AB18 { f32 x, y; } Vec2_33AB18;
 typedef struct PointT_33AB18 {
@@ -724,7 +721,7 @@ extern "C" void InjuryScene_ShowResult(Scene_339BD4 *self, u8 *player, s32 enter
     }
     InjuryScene_FindSpot(self, player, team);
 
-    u8 *camera = Scene_GetCamera(self->cameras, 0);
+    u8 *camera = (u8 *)Scene_GetCamera(self->cameras, 0);
     f32 side = 1.0f;
     Vec2_33AB18 spot;
     if (MATCH_339BD4->batting == team) {
@@ -921,12 +918,12 @@ extern "C" void InjuryScene_Update(Scene_339BD4 *self) {
     if (self->state == 1 || self->state == 2) {
         if (self->state == 1) {
             RecordedCamera_Advance(self->cameraMove);
-            RecordedCamera_Apply(self->cameraMove, Scene_GetCamera(self->cameras, 0));
+            RecordedCamera_Apply(self->cameraMove, (u8 *)Scene_GetCamera(self->cameras, 0));
         }
         if (self->frame >= self->frames) {
             self->state = 3;
         }
-        Camera_SaveProjection(Scene_GetCamera(self->cameras, 0));
+        Camera_SaveProjection((u8 *)Scene_GetCamera(self->cameras, 0));
         for (s32 i = 0; i < 3; i++) {
             if (self->models[i] != 0) {
                 SceneMan_Update(self->models[i]);
@@ -962,14 +959,14 @@ extern "C" void InjuryScene_Update(Scene_339BD4 *self) {
             self->state = 5;
         }
         if (self->frame >= 100) {
-            Camera_SaveProjection(Scene_GetCamera(self->cameras, 0));
+            Camera_SaveProjection((u8 *)Scene_GetCamera(self->cameras, 0));
             SceneMan_Update(self->models[0]);
         }
         self->frame++;
     }
     stadium = gStadium;
     if (stadium != 0) {
-        CameraDirector_UseCamera(stadium, Scene_GetCamera(self->cameras, 0));
+        CameraDirector_UseCamera(stadium, (u8 *)Scene_GetCamera(self->cameras, 0));
     }
 }
 #pragma fp_contract reset

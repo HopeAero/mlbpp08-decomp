@@ -5,6 +5,8 @@
 #include "game/model/model_set.h"
 #include "game/stadium/ballpark.h"
 #include "game/mii/mii_teams.h"
+#include "game/anim/anim.h"
+#include "game/sound/commentary_queue.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -71,7 +73,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern s32 FieldModel_GetMotion(void *, s32, s32);
-extern f32 Anim_GetFrame(void *, s32, s32);
 #pragma cplusplus on
 struct Vec4A16 {
     f32 x, y, z, w;
@@ -391,8 +392,6 @@ void Replay_StorePlateUmpireMotion(s16 *arg0, u8 *arg1) {
 }
 
 extern s32 PlateMotion_GetNumber(u16);
-extern s32 PitchingForm_GetMotion(void *, u16);
-extern s32 PitchingForm_GetFile(void *);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 extern void PlateModel_NoteMotion(void *, s32, u16, s32, s32);
 extern void Model_SetExpression(void *, s32);
@@ -403,7 +402,7 @@ void Replay_RestorePitcherMotion(u16 *__restrict arg0, u8 *arg1, void *arg2)
     s32 v;
     if (id != 0xFFFF) {
         if (id != (u16)PlateModel_GetMotion(arg1, 0, 2)) {
-            s32 a = PitchingForm_GetMotion(arg2, PlateMotion_GetNumber(id));
+            s32 a = PitchingForm_GetMotion(arg2, (u16)PlateMotion_GetNumber(id));
             Anim_StartMotion(arg1 + 0x250, PitchingForm_GetFile(arg2), a, 0, 2);
             v = PlateMotion_GetNumber(arg0[0]);
             PlateModel_NoteMotion(arg1, 1, (u16)v, 0, 2);
@@ -413,8 +412,6 @@ void Replay_RestorePitcherMotion(u16 *__restrict arg0, u8 *arg1, void *arg2)
     Model_SetExpression(arg1, ((u8 *)arg0)[4]);
 }
 
-extern s32 UmpireMotions_GetMotion(void *, u16);
-extern s32 UmpireMotions_GetFile(void *);
 /* Gives the umpire behind the plate the motion and the expression of the recording. */
 void Replay_RestorePlateUmpireMotion(u16 *__restrict arg0, u8 *arg1, void *arg2)
 {
@@ -422,7 +419,7 @@ void Replay_RestorePlateUmpireMotion(u16 *__restrict arg0, u8 *arg1, void *arg2)
     s32 v;
     if (id != 0xFFFF) {
         if (id != (u16)PlateModel_GetMotion(arg1, 0, 2)) {
-            s32 a = UmpireMotions_GetMotion(arg2, PlateMotion_GetNumber(id));
+            s32 a = (s32)UmpireMotions_GetMotion(arg2, (u16)PlateMotion_GetNumber(id));
             Anim_StartMotion(arg1 + 0x250, UmpireMotions_GetFile(arg2), a, 0, 2);
             v = PlateMotion_GetNumber(arg0[0]);
             PlateModel_NoteMotion(arg1, 1, (u16)v, 0, 2);
@@ -460,7 +457,6 @@ struct Vec4_533B0C {
 } __attribute__((aligned(16)));
 static inline void Pack533B0C(s16 *o, f32 v, f32 s) { *o = v * s; }
 extern "C" void *Model_GetPosition(void *);
-extern "C" f32 *Anim_GetHeadTurn(void *);
 extern "C" u8 Model_GetExpression(void *);
 /* Keeps the place, the expression and the look of the batter. */
 extern "C" void Replay_StoreBatterPlace(s16 *arg0, u8 *arg1) {
@@ -484,7 +480,6 @@ struct Vec4_533C34 {
     inline Vec4_533C34(f32 a, f32 b, f32 c) { x = a; y = b; z = c; w = 1.0f; }
 } __attribute__((aligned(16)));
 static inline f32 Unpack100_533C34(s16 v) { return v / 100.0f; }
-extern "C" void Anim_SetHeadTurn(void *, void *);
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetExpression(void *, s32);
 #pragma ppc_iro_level 0
@@ -540,7 +535,6 @@ struct Obj_533F24 {
 static inline void Pack533F24(s16 *o, f32 v, f32 s) { *o = v * s; }
 extern "C" void *Model_GetPosition(void *);
 extern "C" void *Model_GetRotation(void *);
-extern "C" f32 Anim_GetFrame(void *, s32, s32);
 /* Keeps the place, the turn and the motion of a man of the field before the hit. */
 extern "C" void Replay_StoreMan(s16 *out, Obj_533F24 *obj) {
     Vec4_533F24 a;
@@ -788,7 +782,6 @@ struct Obj_534B78 {
 };
 static inline void Pack534B78(s16 *o, f32 v, f32 s) { *o = v * s; }
 extern "C" void *Model_GetPosition(void *);
-extern "C" f32 *Anim_GetHeadTurn(void *);
 /* Keeps the place, the turn and the look of a man of the field after the hit. */
 extern "C" void Replay_StoreHitMan(s16 *out, u8 *obj) {
     Vec4_534B78 a;
@@ -808,7 +801,6 @@ extern "C" void Replay_StoreHitMan(s16 *out, u8 *obj) {
 #pragma pop
 
 extern void Model_SetRotation(void *, void *);
-extern void Anim_SetHeadTurn(void *, void *);
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
@@ -819,7 +811,6 @@ struct Vec4_534D2C {
     inline Vec4_534D2C(f32 a, f32 b, f32 c) { x = a; y = b; z = c; w = 1.0f; }
 } __attribute__((aligned(16)));
 static inline f32 Unpack100_534D2C(s16 v) { return v / 100.0f; }
-extern "C" void Anim_SetHeadTurn(void *, void *);
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetRotation(void *, void *);
 #pragma ppc_iro_level 0
@@ -851,7 +842,6 @@ struct Vec4_534EE0 {
     inline Vec4_534EE0(f32 a, f32 b, f32 c) { x = a; y = b; z = c; w = 1.0f; }
 } __attribute__((aligned(16)));
 static inline f32 Unpack100_534EE0(s16 v) { return v / 100.0f; }
-extern "C" void Anim_SetHeadTurn(void *, void *);
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetRotation(void *, void *);
 #pragma ppc_iro_level 0
@@ -882,7 +872,6 @@ struct Vec4_535094 {
     inline Vec4_535094(f32 a, f32 b, f32 c) { x = a; y = b; z = c; w = 1.0f; }
 } __attribute__((aligned(16)));
 static inline f32 Unpack100_535094(s16 v) { return v / 100.0f; }
-extern "C" void Anim_SetHeadTurn(void *, void *);
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetRotation(void *, void *);
 #pragma ppc_iro_level 0
@@ -947,7 +936,6 @@ void Replay_GetManPlace(const s16 *__restrict in, f32 *__restrict out) {
     out[2] = in[2] / 10.0f;
 }
 
-extern f32 *Anim_GetHeadTurn(void *);
 /* Keeps the look and the motion of the men who do not leave their place: the next batter and the coaches. */
 void Replay_StoreStandingMan(s16 *arg0, struct V5355C8 *arg1) {
     u8 *p = (u8 *)arg1 + 0x250;
@@ -967,7 +955,6 @@ struct Vec4_5356B0 {
     inline Vec4_5356B0(f32 a, f32 b, f32 c) { x = a; y = b; z = c; w = 1.0f; }
 } __attribute__((aligned(16)));
 static inline f32 Unpack100_5356B0(s16 v) { return v / 100.0f; }
-extern "C" void Anim_SetHeadTurn(void *, void *);
 struct Anim_5356B0 { u16 id, frame; };
 static inline void Set_5356B0(u8 *obj, const Anim_5356B0 *p, s32 a, s32 b) {
     if (p->id == 0xFFFF) {
@@ -998,7 +985,6 @@ struct Vec4_5357F4 {
     inline Vec4_5357F4(f32 a, f32 b, f32 c) { x = a; y = b; z = c; w = 1.0f; }
 } __attribute__((aligned(16)));
 static inline f32 Unpack100_5357F4(s16 v) { return v / 100.0f; }
-extern "C" void Anim_SetHeadTurn(void *, void *);
 struct Anim_5357F4 { u16 id, frame; };
 static inline void Set_5357F4(u8 *obj, const Anim_5357F4 *p, s32 a, s32 b) {
     if (p->id == 0xFFFF) {
@@ -1220,8 +1206,6 @@ struct Model_5362E0 { u16 id0; s16 frame0; u16 id1; s16 frame1; s16 blend; s16 w
 static inline void Pack_5362E0(s16 *o, f32 v, f32 s) { *o = v * s; }
 extern "C" f32 *Node3D_GetPosition(void *);
 extern "C" f32 *Node3D_GetRotation(void *);
-extern "C" f32 Anim_GetShare(void *);
-extern "C" void *Anim_GetPoseChange(void *);
 extern "C" s32 PlateMotion_IsOwnForm(u16);
 extern "C" s32 PlateMotion_IsFromExtraFile(u16);
 extern "C" void *PlateBatterModel_GetBat(void *);
@@ -1235,7 +1219,7 @@ extern "C" void Replay_StoreBatterMotion(Model_5362E0 *out, u8 *obj) {
     void *p;
     f32 *v;
     out->blend = Pack100_5362E0(Anim_GetShare(obj + 0x250));
-    m = Anim_GetPoseChange(obj + 0x250);
+    m = (void *)Anim_GetPoseChange(obj + 0x250);
     out->w[0] = Pack100_5362E0(SwingReach_GetSide(m));
     out->w[1] = Pack100_5362E0(SwingReach_GetHeight(m));
     out->w[2] = Pack100_5362E0(SwingReach_GetFrontShare(m));
@@ -1305,18 +1289,8 @@ extern "C" void PlateModel_NotePartMotion(void *, s32, u16, s32);
 extern "C" void PlateModel_NoteLegsAndTrunk(void *, s32, u16, u16);
 extern "C" void PlateModel_NoteExtraMotion(void *, u16, s32, s32);
 extern "C" void BatModel_SetState(void *, s32);
-extern "C" void Anim_StartTwoMotions(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void Anim_FadeToMotion(void *, s32, s32, f32, s32);
 extern "C" void Anim_FadeToLegsAndTrunk(void *, s32, s32, f32, s32, s32);
-extern "C" s32 Anim_IsMirrored(void *);
-extern "C" void Anim_SetShare(void *, f32);
-extern "C" void SwingReach_SetAim(void *, s32, f32, f32, f32, f32);
-extern "C" s32 BatterSharedMotions_GetFile(void *);
-extern "C" s32 BatterSharedMotions_GetMotion(void *, s32);
-extern "C" s32 BatterExtraMotions_GetFile(void *);
-extern "C" s32 BatterExtraMotions_GetMotion(void *, s32);
-extern "C" s32 BattingForm_GetFile(void *);
-extern "C" s32 BattingForm_GetMotion(void *, s32);
 static inline void SetPos_5366AC(void *p, const s16 *in) {
     Vec4_5366AC v;
     v.x = in[0] / 10.0f;
@@ -1333,7 +1307,7 @@ static inline void SetRot_5366AC(void *p, const s16 *in) {
 }
 static inline f32 Unpack100_5366AC(s16 v) { return v / 100.0f; }
 static inline void Blend_5366AC(void *m, u8 *obj, f32 a, f32 b, f32 c, f32 d) {
-    SwingReach_SetAim(m, Anim_IsMirrored(obj + 0x250), a, b, c, d);
+    SwingReach_SetAim(m, (void *)Anim_IsMirrored(obj + 0x250), a, b, c, d);
 }
 #pragma ppc_iro_level 0
 /* Gives the batter the motions, the mix, the reach and the bat of the recording. */
@@ -1341,7 +1315,7 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
     void *m;
     u8 *q1, *q2, *q3, *q4, *q5, *q6, *q7, *q8, *q9, *q10;
     void *p;
-    m = Anim_GetPoseChange(obj + 0x250);
+    m = (void *)Anim_GetPoseChange(obj + 0x250);
     PoseChange_SetOn(m, 0);
     if (in->id0 == 0xFFFF) {
         (void)obj;
@@ -1413,7 +1387,7 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
         if (in->id1 == 0xFFFF) {
             if (in->id0 != F53C_5366AC(obj, 0, 2)) {
                 q8 = obj + 0x250;
-                Anim_StartMotion(q8, BatterExtraMotions_GetFile(c), BatterExtraMotions_GetMotion(c, F200_5366AC(in->id0)), 0, 2);
+                Anim_StartMotion(q8, BatterExtraMotions_GetFile(c), (s32)BatterExtraMotions_GetMotion(c, F200_5366AC(in->id0)), 0, 2);
                 PlateModel_NoteExtraMotion(obj, F200_5366AC(in->id0), 0, 2);
             }
             Anim_SetFrame(in->frame0 / 100.0f, obj + 0x250, 0, 2);
@@ -1424,14 +1398,14 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
         if (in->id1 == 0xFFFF) {
             if (in->id0 != F53C_5366AC(obj, 0, 2)) {
                 q9 = obj + 0x250;
-                Anim_StartMotion(q9, BatterSharedMotions_GetFile(b), BatterSharedMotions_GetMotion(b, F200_5366AC(in->id0)), 0, 2);
+                Anim_StartMotion(q9, BatterSharedMotions_GetFile(b), (s32)BatterSharedMotions_GetMotion(b, F200_5366AC(in->id0)), 0, 2);
                 PlateModel_NoteMotion(obj, 0, F200_5366AC(in->id0), 0, 2);
             }
             Anim_SetFrame(in->frame0 / 100.0f, obj + 0x250, 0, 2);
         } else {
             if (in->id0 != F53C_5366AC(obj, 0, 2) || in->id1 != F53C_5366AC(obj, 1, 2)) {
                 q10 = obj + 0x250;
-                Anim_StartTwoMotions(q10, BatterSharedMotions_GetFile(b), BatterSharedMotions_GetMotion(b, F200_5366AC(in->id0)), 2, BatterSharedMotions_GetFile(b), BatterSharedMotions_GetMotion(b, F200_5366AC(in->id1)), 2);
+                Anim_StartTwoMotions(q10, BatterSharedMotions_GetFile(b), (s32)BatterSharedMotions_GetMotion(b, F200_5366AC(in->id0)), 2, BatterSharedMotions_GetFile(b), (s32)BatterSharedMotions_GetMotion(b, F200_5366AC(in->id1)), 2);
                 PlateModel_NoteTwoMotions(obj, 0, F200_5366AC(in->id0), 2, F200_5366AC(in->id1), 2);
                 Anim_SetShare(q10, in->blend / 100.0f);
             }
@@ -1455,8 +1429,6 @@ extern "C" void Replay_RestoreBatterMotion(const Model_5366AC *in, u8 *obj, void
 #pragma ppc_iro_level reset
 #pragma pop
 
-extern f32 Anim_GetFourWayShare(void *);
-extern f32 Anim_GetFourWayCross(void *);
 extern s32 PlateMotion_IsFourWay(s32);
 /* Keeps every frame the catcher's motion, or the four he mixes to reach the ball, and his expression. */
 void Replay_StoreCatcherMotion(u8 *arg0, u8 *arg1) {
@@ -1480,25 +1452,20 @@ void Replay_StoreCatcherMotion(u8 *arg0, u8 *arg1) {
 #define F200_537418 ((u16 (*)(u16))PlateMotion_GetNumber)
 #define F53C_537418 ((u16 (*)(void *, s32, s32))PlateModel_GetMotion)
 struct Pose_537418 { u8 flag; u16 id[4]; u16 frame; u8 u, v; };
-extern "C" s32 CatcherMotions_GetFile(void *);
-extern "C" s32 CatcherMotions_GetMotion(void *, s32);
-extern "C" void Anim_StartFourMotions(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void PlateModel_NoteFourMotions(void *, s32, u16, s32, u16, s32, u16, s32, u16, s32);
-extern "C" void Anim_SetFourWayShare(void *, f32);
-extern "C" void Anim_SetFourWayCross(void *, f32);
 
 /* Gives the catcher the motion, or the four mixed ones, of the recording. */
 extern "C" void Replay_RestoreCatcherMotion(const Pose_537418 *in, u8 *obj, void *a) {
     if (in->id[0] != 0xFFFF) {
         if (PlateMotion_IsFourWay(in->id[0]) != 0) {
-            Anim_StartFourMotions(obj + 0x250, CatcherMotions_GetFile(a), CatcherMotions_GetMotion(a, F200_537418(in->id[0])), 2, CatcherMotions_GetFile(a), CatcherMotions_GetMotion(a, F200_537418(in->id[1])), 2, CatcherMotions_GetFile(a), CatcherMotions_GetMotion(a, F200_537418(in->id[2])), 2, CatcherMotions_GetFile(a), CatcherMotions_GetMotion(a, F200_537418(in->id[3])), 2);
+            Anim_StartFourMotions(obj + 0x250, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[0])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[1])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[2])), 2, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(in->id[3])), 2);
             PlateModel_NoteFourMotions(obj, 0, F200_537418(in->id[0]), 2, F200_537418(in->id[1]), 2, F200_537418(in->id[2]), 2, F200_537418(in->id[3]), 2);
             Anim_SetFourWayShare(obj + 0x250, in->u / 100.0f);
             Anim_SetFourWayCross(obj + 0x250, in->v / 100.0f);
         } else {
             u32 id = in->id[0];
             if (id != F53C_537418(obj, 0, 2)) {
-                Anim_StartMotion(obj + 0x250, CatcherMotions_GetFile(a), CatcherMotions_GetMotion(a, F200_537418(id)), 0, 2);
+                Anim_StartMotion(obj + 0x250, CatcherMotions_GetFile(a), (s32)CatcherMotions_GetMotion(a, F200_537418(id)), 0, 2);
                 PlateModel_NoteMotion(obj, 0, F200_537418(id), 0, 2);
             }
             Anim_SetFrame(in->frame / 100.0f, obj + 0x250, 0, 2);
@@ -1569,7 +1536,6 @@ void Replay_StoreRunnerMotion(s16 *arg0, u8 *arg1) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" s32 Motion_IsNeverMirrored(u16);
-extern "C" void Anim_SetMirrored(void *, int);
 /* Gives a runner the motion of the recording; the arrivals of a home run always begin at the plate and are never
    turned around. */
 extern "C" void Replay_RestoreRunnerMotion(const u16 *in, u8 *obj) {
@@ -1700,7 +1666,6 @@ void Replay_RestoreBatterLook(void *arg0, void *arg1) {
     extern void *PlateBatterModel_GetBat(void *);
     extern void BatModel_SetType(void *, s32);
     extern void BatModel_SetSide(void *, s32);
-    extern void Anim_SetMirrored(void *, int);
     Model_ApplyLook(arg1, arg0);
     BatModel_SetType(PlateBatterModel_GetBat(arg1), M2C_FIELD(arg0, s32 *, 0x54));
     if (M2C_FIELD(arg0, s32 *, 0x4) == 0) {
@@ -1727,7 +1692,6 @@ void Replay_StoreCatcherLook(void *arg0, void *arg1) {
 /* Dresses a fielder of the replay. */
 void Replay_RestoreFielderLook(void *arg0, void *arg1) {
     extern void Model_ApplyLook(void *, void *);
-    extern void Anim_SetMirrored(void *, int);
     Model_ApplyLook(arg1, arg0);
     if (M2C_FIELD(arg0, s32 *, 0x4) == 0) {
         Anim_SetMirrored((u8 *)arg1 + 0x250, 0);
@@ -1739,7 +1703,6 @@ void Replay_RestoreFielderLook(void *arg0, void *arg1) {
 /* Dresses the catcher of the replay. */
 void Replay_RestoreCatcherLook(void *arg0, void *arg1) {
     extern void Model_ApplyLook(void *, void *);
-    extern void Anim_SetMirrored(void *, int);
     Model_ApplyLook(arg1, arg0);
     if (M2C_FIELD(arg0, s32 *, 0x4) == 0) {
         Anim_SetMirrored((u8 *)arg1 + 0x250, 0);
@@ -1769,7 +1732,6 @@ void Replay_StoreHitRunnerLook(void *arg0, void *arg1) {
 /* Dresses a runner of the replay, never turned around. */
 void Replay_RestoreRunnerLook(void *arg0, u8 *arg1) {
     extern void Model_ApplyLook(void *, void *);
-    extern void Anim_SetMirrored(void *, int);
     Model_ApplyLook(arg1, arg0);
     Anim_SetMirrored(arg1 + 0x250, 0);
 }
@@ -1934,7 +1896,7 @@ struct Vec4_538690 {
 } __attribute__((aligned(16)));
 extern "C" void *fn_1_16CB4C(void *);
 extern "C" void FieldBat_SetShape(void *, s32);
-extern "C" void FieldBat_SetType(void *, s32);
+extern "C" void FieldBat_SetType(void *, void *);
 /* Puts the bat the batter let go where the recording says. */
 extern "C" void Replay_RestoreLooseBat(const s16 *in, void *obj) {
     void *p = fn_1_16CB4C(obj);
@@ -1950,7 +1912,7 @@ extern "C" void Replay_RestoreLooseBat(const s16 *in, void *obj) {
     b.z = in[5] / 1000.0f;
     Node3D_SetRotation(p, &b);
     FieldBat_SetShape(obj, *(const s32 *)&in[6]);
-    FieldBat_SetType(obj, *(const s32 *)&in[8]);
+    FieldBat_SetType(obj, (void *)(*(const s32 *)&in[8]));
 }
 #pragma pop
 #pragma push

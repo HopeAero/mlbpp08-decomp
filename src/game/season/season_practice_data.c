@@ -32,6 +32,10 @@
 #include "game/season/injuries_and_player_worth.h"
 #include "game/ui/glyph_text.h"
 #include "game/ui/label_and_slides.h"
+#include "game/season/day_simulator.h"
+#include "game/season/season_data_base.h"
+#include "game/season/ui/season_picture.h"
+#include "game/success/success_item.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -89,8 +93,6 @@ extern void *PictureHolder_Destroy(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *NumberTextHolder_Access(void *);
-extern void *fn_1_63BAEC(void *);
-extern s32 Growth_HasTrait(void *, s32);
 extern u32 PackedPlayer_GetPitchType(void *, u32);
 extern void NumberText_SetSymbol(void *, s32);
 typedef struct S6ADC34 { u8 pad0[0x18]; void *f18; u16 f1C; u16 f1E; u8 pad20[0x58]; s32 f78; } S6ADC34;
@@ -269,7 +271,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern int Season_GetUserTeam(void);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma opt_common_subs off
@@ -491,12 +492,9 @@ typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 #pragma cplusplus reset
 
-extern void PaletteWindowHolder_Init(void *, s32);
 extern void *lbl_1_data_160760[];
 extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
-extern void PaletteWindowHolder_Set(void *, void *);
-extern void *PaletteWindowHolder_Access(void *);
 extern void SeasonFriendshipFaceHolder_Set(void *, void *);
 extern void *SeasonFriendshipFaceHolder_Access(void *);
 u32 lbl_1_data_160708[2][3] = { { 0x400007EC, 0, 0 }, { 0x4000097C, 0x40000A0C, 0x400009C4 } };
@@ -510,14 +508,13 @@ void *SeasonFriendshipPlayer_Create(u8 *arg0) {
     Pane_Create(arg0);
     *(u8 **)arg0 = ((u8 *)lbl_1_data_160760);
     PlayerPlateHolder_Init(arg0 + 0xDC, 0);
-    PaletteWindowHolder_Init(arg0 + 0xE0, 0);
+    PaletteWindowHolder_Init((s32 *)(arg0 + 0xE0), 0);
     SeasonFriendshipFaceHolder_Init((int *)(arg0 + 0xE4), 0);
     *(s32 *)(arg0 + 0xE8) = 0;
     return arg0;
 }
 
 extern void *SeasonFriendshipFaceHolder_Destroy(void *, int);
-extern void *PaletteWindowHolder_Destroy(void *, s32);
 u8 *SeasonFriendshipPlayer_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         SeasonFriendshipFaceHolder_Destroy(arg0 + 0xE4, -1);
@@ -999,7 +996,8 @@ void SeasonPracticeManager_SetPractice(s32 self, s32 id, s32 a, s32 b, u32 c, s3
 #pragma use_lmw_stmw reset
 
 void FriendshipEntry_Copy(S3 *dst, const S3 *src);
-int SeasonPracticeManager_HasPlayer(s32 arg0, s16 arg1) {
+int SeasonPracticeManager_HasPlayer(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     int found;
     int end;
     s16 key;
@@ -1084,7 +1082,7 @@ void SeasonPracticeManager_Load(u8 *self, s32 flag) {
     void SeasonPracticeRecordMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
     void SeasonPracticeManager_AddTeamFriendships(s32 arg0);
     u8 *n = fn_1_6CC6CC();
-    s32 team = Season_GetUserTeam();
+    s32 team = (s32)Season_GetUserTeam();
     s32 cnt = Roster_CountPlayers();
     s32 i;
     u8 *p;
@@ -1309,11 +1307,6 @@ void SeasonPracticeGroupMap_GetEnd(int *);
 void SeasonPracticeGroupMap_Find(int *, void *, void *);
 int SeasonPracticeGroupMap_ArePositionsEqual(void *, void *);
 int SeasonPracticeGroupMap_GetNode(int *);
-extern void ShortBag_GetFirst(void *, int);
-extern u16 *ShortBag_GetValue(void *);
-extern void *ShortBag_MoveNext(void *);
-extern void ShortBag_GetEnd(void *, int);
-extern int ShortBag_IsOtherPlace(void *, void *);
 
 int SeasonPracticeFreeList_RemoveLast(void *arg0) {
     return SeasonPracticeFreeList_DropLast(arg0);
@@ -1341,9 +1334,9 @@ int SeasonPracticeManager_GetTeacher(s32 p, u16 id) {
         return 0;
     }
     list = SeasonPracticeGroupMap_GetNode(t18) + 4;
-    ShortBag_GetFirst(t14, list);
-    for (; ShortBag_GetEnd(t0c, list), ShortBag_IsOtherPlace(t14, t0c); ShortBag_MoveNext(t14)) {
-        v = *ShortBag_GetValue(t14);
+    ShortBag_GetFirst(t14, (void *)list);
+    for (; ShortBag_GetEnd(t0c, (void *)list), ShortBag_IsOtherPlace(t14, t0c); ShortBag_MoveNext(t14)) {
+        v = *(u16 *)ShortBag_GetValue(t14);
         a = (u8 *)SeasonPracticeManager_GetRecord(p, v);
         if (SeasonPracticeRecord_IsGroupLeader(a) != 0) {
             return v;
@@ -1356,9 +1349,6 @@ void SeasonPracticeGroupMap_Insert(void *, void *, void *, void *);
 void SeasonPracticeGroupMap_GetEnd(int *);
 void SeasonPracticeGroupMap_Find(int *, void *, void *);
 void SeasonPracticeRecord_SetGroup(u8 *, u8, s32);
-void *ShortBag_Create(void *);
-void *ShortBag_Destroy(void *, s32);
-void ShortBag_Add(void *, void *);
 int SeasonPracticeGroupMap_ArePositionsEqual(void *, void *);
 int SeasonPracticeGroupMap_ArePositionsEqual(void *arg0, void *arg1) {
     return *(s32 *)arg0 == *(s32 *)arg1;
@@ -1387,9 +1377,6 @@ void SeasonPracticeManager_JoinGroup(u8 *arg0, u8 arg1, s32 arg2, u32 arg3) {
         ShortBag_Add((u8 *)SeasonPracticeGroupMap_GetNode(sp14) + 4, &spA);
     }
 }
-extern void ShortBag_Clear(void *);
-extern s32 ShortBag_GetCount(void *);
-extern s32 ShortBag_IsEmpty(void *);
 void SeasonPracticeManager_LeaveGroup(void * self, u16 id) {
     void SeasonPracticeRecord_ClearGroup(u8 *arg0);
     u8 *o = (u8 *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)(((u8 *)self), id);
@@ -1405,19 +1392,19 @@ void SeasonPracticeManager_LeaveGroup(void * self, u16 id) {
             ((void (*)(void *, void *))ShortBag_GetFirst)(&p, o);
             if ((u32)ShortBag_GetCount(o) == 2) {
                 while (((void (*)(void *, void *))ShortBag_GetEnd)(&e1, o), ShortBag_IsOtherPlace(&p, &e1)) {
-                    u16 v = *ShortBag_GetValue(&p);
+                    u16 v = *(u16 *)ShortBag_GetValue(&p);
                     if (v != id) SeasonPracticeRecord_ClearGroup((u8 *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)(((u8 *)self), v));
                     ShortBag_MoveNext(&p);
                 }
                 ShortBag_Clear(o);
             } else {
                 while (((void (*)(void *, void *))ShortBag_GetEnd)(&e2, o), ShortBag_IsOtherPlace(&p, &e2)) {
-                    if (id == *ShortBag_GetValue(&p)) {
+                    if (id == *(u16 *)ShortBag_GetValue(&p)) {
                         ShortBag_RemoveAt(&r, o, ShortBag_CopyPlace(&t, &p));
                         if (a && !ShortBag_IsEmpty(o)) {
                             ((void (*)(void *, void *))ShortBag_GetFirst)(&b2, o);
                             ShortBag_SetPlace(&p, &b2);
-                            SeasonPracticeRecord_SetGroupLeader((void *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)(((u8 *)self), *ShortBag_GetValue(&p)), 1);
+                            SeasonPracticeRecord_SetGroupLeader((void *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)(((u8 *)self), *(u16 *)ShortBag_GetValue(&p)), 1);
                         }
                         break;
                     }
@@ -1458,7 +1445,7 @@ void SeasonPracticeGroupMap_SetPosition(int *, int);
 s32 SeasonPracticeGroupTree_Destroy(s32 arg0, int arg1);
 void *SeasonPracticeGroupTree_Insert();
 void SeasonPracticeManager_AddTeamFriendships(s32 arg0) {
-    int a = Season_GetUserTeam();
+    int a = (s32)Season_GetUserTeam();
     int n = Roster_CountPlayers();
     int i;
     for (i = 0; i < n; i++) {
@@ -2306,7 +2293,6 @@ void SeasonPracticeRecordTree_Rebalance(D8008_Tree *tree, D8008_Node *node)
     }
 }
 
-void *ShortBag_CreateCopy(void *, void *);
 void *SeasonPracticeGroupTree_CreatePair(u8 *arg0, u8 *arg1, void *arg2);
 void *SeasonPracticeRecordTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2);
 void SeasonPracticeRecordTree_FreeNodes(D8008_Tree *tree, D8008_Node *node)
@@ -2371,7 +2357,7 @@ void *SeasonPracticeRecordTree_SetPair(void *arg0, const u16 *arg1, const s32 *a
 
 extern void *lbl_1_data_160920[];
 void Growth_CreateRecord(void *);
-void Growth_DestroyRecord(void *, s32);
+s32 Growth_DestroyRecord(void *, s32);
 void FriendshipEntry_Create(void *);
 int FriendshipEntry_Destroy(int, int);
 void *SeasonPracticeGroupTree_DestroyPair(void *arg0, int arg1) {
@@ -2692,7 +2678,7 @@ void PracticeGrowth_AddDay(u8 *arg0) {
 
     SeasonAutoPractice_Open();
     Friendship_RaiseInGroups();
-    a = Season_GetUserTeam();
+    a = (s32)Season_GetUserTeam();
     n = Roster_GetTeamSize(a, 0x2c);
     for (i = 0; i < n; i++) {
         GrowthValues_Reset(arg0 + 0x20);
@@ -2804,7 +2790,7 @@ void PracticeGrowth_CalcTrait(S6ADC34 *arg0) {
     arg0->f78 = PracticeGrowth_CalcPoints(arg0);
     if (arg0->f1E != 0) {
         void *o = fn_1_63BAEC(arg0->f18);
-        if (Growth_HasTrait(o, arg0->f1E) != 0) {
+        if (Growth_HasTrait((s32)o, (void *)arg0->f1E) != 0) {
             arg0->f78 += PracticeGrowth_CalcPoints(arg0);
         }
     }

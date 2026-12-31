@@ -3,16 +3,11 @@
 #include "engine/model/projected_shadow_shader.h"
 #include "engine/file/disc_queue.h"
 #include "engine/system/task.h"
+#include "engine/gfx/gfx.h"
 typedef struct { f32 r, g, b, a; } Color80060C60;
 static Color80060C60 lbl_802B5910 = {0}; static Color80060C60 lbl_802B5920[2] = {0}; static Color80060C60 lbl_802B5940 = {0};
 extern s32 gGraphics;
 extern u8 gModelRenderSurfaceLighting;
-void Gfx_SetAmbientColor(s32, Color80060C60 *);
-Color80060C60 *Gfx_GetAmbientColor(s32);
-void Gfx_SetLightColor(s32, u32, Color80060C60 *);
-Color80060C60 *Gfx_GetLightColor(s32, u32);
-void fn_80045CE4(s32, Color80060C60 *);
-Color80060C60 *fn_80045D08(s32);
 static inline void copy80060C60(Color80060C60 *d, const Color80060C60 *s) {
     d->r = s->r;
     d->g = s->g;
@@ -23,18 +18,18 @@ void ModelRender_SetSurfaceLighting(s32 arg0) {
     u32 i;
 
     if (gModelRenderSurfaceLighting != 0 && arg0 == 0) {
-        Gfx_SetAmbientColor(gGraphics, &lbl_802B5910);
+        Gfx_SetAmbientColor((void *)gGraphics, (f32 *)&lbl_802B5910);
         for (i = 0; i < 2; i++) {
-            Gfx_SetLightColor(gGraphics, i, &lbl_802B5920[i]);
+            Gfx_SetLightColor((void *)gGraphics, i, &lbl_802B5920[i]);
         }
-        fn_80045CE4(gGraphics, &lbl_802B5940);
+        fn_80045CE4((void *)gGraphics, &lbl_802B5940);
     }
     if (gModelRenderSurfaceLighting == 0 && arg0 != 0) {
-        copy80060C60(&lbl_802B5910, Gfx_GetAmbientColor(gGraphics));
+        copy80060C60(&lbl_802B5910, (Color80060C60 *)Gfx_GetAmbientColor(gGraphics));
         for (i = 0; i < 2; i++) {
-            copy80060C60(&lbl_802B5920[i], Gfx_GetLightColor(gGraphics, i));
+            copy80060C60(&lbl_802B5920[i], (Color80060C60 *)Gfx_GetLightColor((u8 *)gGraphics, i));
         }
-        copy80060C60(&lbl_802B5940, fn_80045D08(gGraphics));
+        copy80060C60(&lbl_802B5940, (Color80060C60 *)fn_80045D08(gGraphics));
     }
     gModelRenderSurfaceLighting = arg0;
 }

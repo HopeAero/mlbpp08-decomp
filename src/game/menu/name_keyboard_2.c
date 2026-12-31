@@ -18,6 +18,7 @@
 #include "game/arrange/arrange_search_mode.h"
 #include "game/match/hud/edge_marks.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
 
 #pragma cplusplus on
 class VObjC0_22 {
@@ -341,7 +342,6 @@ void *Screen_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void *Fader_Destroy(void *, s32);
 extern "C" void *ScreenBase_Destroy(void *, s32);
 extern "C" void *SlideGroup_Destroy(void *, int);
 #pragma use_lmw_stmw on
@@ -748,10 +748,9 @@ void Scene_RequestNoHistory(void *arg0, s32 arg1) {
 extern "C" void ScreenBase_ShowSheetLayer(void);
 extern "C" void ScreenBase_HideSheetLayer(void);
 extern "C" void ScreenBase_ShowMainLayers(void);
-extern "C" void Task_Update(s32);
 /* While a player's sheet is open, closes it with A or B. */
 extern "C" void Screen_UpdateSheet(VObj230B18 *arg0) {
-    Task_Update(fn_1_E4DE8(arg0));
+    Task_Update((void *)fn_1_E4DE8(arg0));
     if (Input_IsAcceptPressed(0) != 0 || Input_IsCancelPressed(0) != 0) {
         arg0->vf6C();
         Screen_SetState(arg0, 0xA);
@@ -824,7 +823,8 @@ void Screen_AddLoadedPicture(void *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Puts a picture already found on a layer of a screen, at a given place. */
-void Screen_AddLoadedPictureAt(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
+void Screen_AddLoadedPictureAt(void *arg0, void *arg1_, s32 arg2, f32 farg0, f32 farg1) {
+    s32 arg1 = (s32)arg1_;
     SurfBuilder_AddSurfAt(Screen_GetPictureList(arg0, arg2), arg1, (s16)farg0, (s16)farg1);
 }
 

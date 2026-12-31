@@ -26,6 +26,8 @@
 #include "game/menu/fielder_menu.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
+#include "game/edit/looks_editor.h"
 #pragma cplusplus on
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 #pragma cplusplus reset
@@ -36,9 +38,9 @@ extern void PitchMark_SetType();
 void PitchMark_SetDirection(void *, s32);
 s32 ResultScreenFlags_HasTeamCell(u8 *arg0);
 void *ResultScreen_GetFlags(void *);
-extern s32 Match_GetSide(s32);
-extern u32 Match_GetHomeTeam(void);
-extern u32 Match_GetAwayTeam(void);
+extern u8 *Match_GetSide(s32);
+extern void *Match_GetHomeTeam(void);
+extern void *Match_GetAwayTeam(void);
 extern void LineupMenu_BuildParts(void *);
 extern void ResultScreen_BuildTeamCell(void *);
 extern u8 gPitchBreakSteps[];
@@ -123,7 +125,6 @@ struct ObjVtD0 {
 };
 #pragma cplusplus reset
 
-extern void Layout_LoadPoint(void *, s32, void *);
 extern s32 PitchResult_GetTypePicture(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_40050[];
@@ -337,13 +338,13 @@ void PitchTypeRow_Build(void *arg0) {
     Picture_Load(arg0, 0x8DE, lbl_1_data_3FF84);
     *(void **)(p + 0xF4) = Picture_AddFromFile(arg0, 0x8DE, PitchResult_GetTypePicture(1), lbl_1_data_3FF88[0]);
     *(void **)(p + 0xF8) = PitchMark_New(arg0, 0, 0);
-    Layout_LoadPoint(pos, 0x8DE, (void *)0x4006CB30);
+    Layout_LoadPoint(pos, 0x8DE, 0x4006CB30);
     Pane_SetPosXY(*(void **)(p + 0xF8), pos[0], pos[1]);
     Pane_SetRoot(*(void **)(p + 0xF8), 0);
     *(void **)(p + 0xFC) = NumberText_Create(arg0, 1, 0x10);
     NumberText_SetColor(*(void **)(p + 0xFC), 0);
     NumberText_SetAlign(*(void **)(p + 0xFC), 1);
-    Layout_LoadPoint(pos, 0x8DE, (void *)0x4006CB34);
+    Layout_LoadPoint(pos, 0x8DE, 0x4006CB34);
     Pane_SetPosXY(*(void **)(p + 0xFC), pos[0], pos[1]);
     Pane_SetRoot(*(void **)(p + 0xFC), 0);
     NumberText_SetValue(*(void **)(p + 0xFC), 0, 1, 0);
@@ -558,14 +559,13 @@ struct S1A88E8 {
 extern u32 lbl_1_data_3FF80[];
 extern u32 lbl_1_rodata_14CE8;
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void Layout_LoadPoint(void *, s32, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" s32 PitchResult_GetTypePicture(s32);
 extern "C" s32 Input_IsWiiRemote(s32);
 extern "C" void ButtonIcon_SetSynced(void *, u8);
 extern "C" s32 Input_GetButtonPicture(s32, s32);
-extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+extern "C" void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void *PitchMark_New(void *, s32, s32);
@@ -574,17 +574,17 @@ extern "C" void PitchReplayPanel_Build(void *self) {
     V1A88E8 pos;
     Math_ClearVec4(&pos);
     ((S1A88E8 *)self)->mDC = Picture_AddFromFile(self, 0x8de, d[7], 0);
-    Layout_LoadPoint(&pos, 0x8de, (void *)0x4006CB58);
+    Layout_LoadPoint(&pos, 0x8de, 0x4006CB58);
     ((S1A88E8 *)self)->mF4 = (O1A88E8 *)PlayerPlate_New(self, 1);
     Pane_SetRoot(((S1A88E8 *)self)->mF4, 0);
     Pane_SetPosXY(((S1A88E8 *)self)->mF4, pos.x, pos.y);
     ((S1A88E8 *)self)->mF4->v4C(0, 3, 6);
-    Layout_LoadPoint(&pos, 0x8de, (void *)0x4006CB68);
+    Layout_LoadPoint(&pos, 0x8de, 0x4006CB68);
     ((S1A88E8 *)self)->mF8 = (O1A88E8 *)PlayerPlate_New(self, 1);
     Pane_SetRoot(((S1A88E8 *)self)->mF8, 0);
     Pane_SetPosXY(((S1A88E8 *)self)->mF8, pos.x, pos.y);
     ((S1A88E8 *)self)->mF8->v4C(0, 0, 6);
-    Layout_LoadPoint(&pos, 0x8de, (void *)d[5]);
+    Layout_LoadPoint(&pos, 0x8de, (s32)d[5]);
     ((S1A88E8 *)self)->mF0 = Label_Add(self, 0x80, lbl_1_rodata_14CE8);
     Pane_SetRoot(((S1A88E8 *)self)->mF0, 0);
     Pane_SetX(((S1A88E8 *)self)->mF0, pos.x);
@@ -595,23 +595,23 @@ extern "C" void PitchReplayPanel_Build(void *self) {
     s32 k = Input_IsWiiRemote(0);
     s32 i;
     for (i = 0; i < 2; i++) {
-        Layout_LoadPoint(&pos, 0x8de, (void *)a.at[i][k].pos);
+        Layout_LoadPoint(&pos, 0x8de, (s32)a.at[i][k].pos);
         ((S1A88E8 *)self)->mFC[i] = (O1A88E8 *)Screen_CreateButtonIcon(self, a.at[i][k].index);
         Pane_SetRoot(((S1A88E8 *)self)->mFC[i], 0);
         Pane_SetPosXY(((S1A88E8 *)self)->mFC[i], pos.x, pos.y);
         ((S1A88E8 *)self)->mFC[i]->v10(1);
         ButtonIcon_SetSynced(((S1A88E8 *)self)->mFC[i], 1);
-        Layout_LoadPoint(&pos, 0x8de, (void *)b.at[i][k].pos);
+        Layout_LoadPoint(&pos, 0x8de, (s32)b.at[i][k].pos);
         s32 q = Input_GetButtonPicture(b.at[i][k].index, 0);
-        ((S1A88E8 *)self)->mE8[i] = Picture_AddFromFileAt(self, 0x1F, q, pos.x, pos.y);
+        ((S1A88E8 *)self)->mE8[i] = Picture_AddFromFileAt(self, 0x1F, (void *)q, pos.x, pos.y);
     }
-    Layout_LoadPoint(&pos, 0x8de, (void *)d[6]);
+    Layout_LoadPoint(&pos, 0x8de, (s32)d[6]);
     ((S1A88E8 *)self)->m104 = NumberText_Create(self, 0, 0x10);
     Pane_SetPosXY(((S1A88E8 *)self)->m104, pos.x, pos.y);
     Pane_SetRoot(((S1A88E8 *)self)->m104, 0);
     NumberText_SetAlign(((S1A88E8 *)self)->m104, 1);
     NumberText_SetValue(((S1A88E8 *)self)->m104, 999, 1, 0);
-    Layout_LoadPoint(&pos, 0x8de, (void *)0x4006CB60);
+    Layout_LoadPoint(&pos, 0x8de, 0x4006CB60);
     ((S1A88E8 *)self)->m108 = PitchMark_New(self, 0, 0);
     Pane_SetRoot(((S1A88E8 *)self)->m108, 0);
     Pane_SetPosXY(((S1A88E8 *)self)->m108, pos.x, pos.y);
@@ -620,7 +620,6 @@ extern "C" void PitchReplayPanel_Build(void *self) {
 
 extern s32 PitchResult_GetTypePicture(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern s32 Text_GetPlateResultWord(u8);
 void ButtonIcon_SetSynced(void *arg0, u8 arg1) {
     *((u8 *)arg0 + 0x1ED) = arg1;
 }
@@ -639,7 +638,7 @@ void PitchReplayPanel_SetNumber(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void PitchReplayPanel_SetResult(void *arg0, u16 arg1) {
-    (*(ObjVt40 **)((char *)arg0 + 0xF0))->vf40(Text_GetPlateResultWord(arg1));
+    (*(ObjVt40 **)((char *)arg0 + 0xF0))->vf40((s32)Text_GetPlateResultWord(arg1));
 }
 #pragma cplusplus reset
 
@@ -918,7 +917,7 @@ extern "C" s32 PitchReplayPanel_GetBatterPlate(void *arg0);
 extern "C" void PitchPlotResult_GetBreakStep(void *arg0, u8 arg1, s32 arg2, u8 *arg3, u8 *arg4);
 extern "C" s32 Player_GetThrowingHand(void *);
 extern "C" s32 Player_GetPitchType(void *, s32);
-extern "C" s32 Match_GetSide(s32);
+extern "C" u8 *Match_GetSide(s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct R65 { u8 pad[0x2C]; } R65;
@@ -1135,7 +1134,7 @@ int PitchPlotResult_SwitchTeam(void *arg0) {
 struct O1A9D58 { virtual void v08(); virtual void v0C(); virtual void v10(int); u8 pad[0xFC]; };
 struct S1A9D58 { u8 pad0[0x3240]; O1A9D58 obj[2]; u8 gfx[0x100]; void *h; };
 struct D1A9D58 { u32 v[2]; };
-extern "C" void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern "C" void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern "C" void PitchPlotResult_BuildTypeTable(void *);
 extern "C" void PitchPlotResult_BuildReplayPanel(void *);
@@ -1230,7 +1229,6 @@ void PitchPlotResult_FillTeamTypes(void * arg0_) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern void Layout_LoadPoint(void *, s32, void *);
 extern void *PitchTypeTable_New();
 void PitchTypeRow_ShowType(void *arg0, int arg1) {
     (*(struct Obj7FC4 **)((char *)arg0 + 0xF4))->vf10(arg1);
@@ -1254,7 +1252,7 @@ extern "C" void PitchTypeRow_ShowType(void *arg0, int arg1);
 extern "C" void PitchTypeRow_SetMark(void *arg0);
 struct Abilities1AA370 { u8 rank[14]; };
 extern "C" struct Abilities1AA370 PitchCounts_Copy(const struct Abilities1AA370 *src);
-extern "C" s32 Match_GetSide(s32);
+extern "C" u8 *Match_GetSide(s32);
 struct E1AA1C8 { u8 h[0x104]; struct { void *p; u8 b[0x28]; } e[4]; };
 struct B1AA1C8 { u8 b[14]; };
 static inline void call368(void *w, s32 k, s32 r) {
@@ -1314,7 +1312,7 @@ struct Abilities1AA370 PitchCounts_Copy(const struct Abilities1AA370 *src) {
 void PitchPlotResult_BuildTypeTable(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x8DE, (void *)0x4006CAF0);
+    Layout_LoadPoint(pos, 0x8DE, 0x4006CAF0);
     PitchResult_GetPartsPane(arg0);
     M2C_FIELD(arg0, void **, 0x3548) = PitchTypeTable_New();
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3548), pos[0], pos[1]);
@@ -1331,7 +1329,7 @@ struct VS1AA4AC { virtual void p0(); virtual void p1(); virtual void p2(); virtu
 struct VW1AA4AC { virtual void p0(); virtual void p1(); virtual void v10(s32); };
 extern "C" void *PitchMark_New(void *arg0, s32 arg1, s32 arg2);
 extern "C" void PitchMark_KeepPlace(void *arg0, f32 arg1, f32 arg2);
-extern "C" s32 Match_GetSide(s32);
+extern "C" u8 *Match_GetSide(s32);
 #pragma dont_inline off
 static inline void call803C(void *w, s32 k, s32 r) {
     PitchMark_SetType(w, (u8)k, (u8)r);
@@ -1423,7 +1421,7 @@ void PitchPlotResult_CalcMarkPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 
     *outY = py;
 }
 #pragma fp_contract reset
-extern s32 Match_GetSide(s32);
+extern u8 *Match_GetSide(s32);
 extern void ResultScreen_BuildTeamCell(void *);
 void PitchPlotResult_GetBreakStep(void *arg0, u8 arg1, s32 arg2, u8 *arg3, u8 *arg4) {
     s32 i = arg1 * 2;
@@ -1465,7 +1463,6 @@ void ResultScreenFlags_Init(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void ResultScreen_Init(void *arg0) {
-    extern void fn_1_16070(void *, s32);
     extern void *fn_1_1B450(void *);
     extern void LineupMenuFlags_SetHeader(void *, s32);
     extern void LineupMenuFlags_SetControlTag(void *, s32);
@@ -1525,13 +1522,13 @@ s32 ResultScreenFlags_HasTeamCell(u8 *arg0) {
 s32 ResultScreen_GetTeamSide(void *arg0, s32 arg1) {
     u32 ret = 0;
     if (arg1 == 0) {
-        if (Match_GetHomeTeam() == Match_GetSide(0)) {
+        if ((u32)Match_GetHomeTeam() == (s32)Match_GetSide(0)) {
             ret = 0;
         } else {
             ret = 1;
         }
     } else if (arg1 == 1) {
-        ret = Match_GetAwayTeam() != Match_GetSide(0);
+        ret = (u32)Match_GetAwayTeam() != (s32)Match_GetSide(0);
     }
     return ret;
 }
@@ -1542,7 +1539,6 @@ void ResultScreen_SetSeasonStats(void *arg0, u8 arg1) {
 
 extern s32 lbl_1_data_40220;
 extern s32 lbl_1_data_40224;
-extern void *Screen_GetLayer(void *, s32);
 extern s32 TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 #pragma cplusplus on
 struct ObjVtE0R {
@@ -1567,10 +1563,10 @@ extern "C" void ResultScreen_BuildTeamCell(void *arg0) {
     s32 a;
     Screen_AddPictureGroup(arg0, 0x7CB, lbl_1_data_40220, 5);
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x7CB, (void *)lbl_1_data_40224);
+    Layout_LoadPoint(pos, 0x7CB, (s32)lbl_1_data_40224);
     a = ((ObjVtE0R *)arg0)->vfDC();
     b = ((ObjVtE0R *)arg0)->vfE0();
-    *(s32 *)((char *)arg0 + 0x2B38) = TeamCell_CreateForMatch(Screen_GetLayer(arg0, 5), b, a, 2, pos[0], pos[1]);
+    *(s32 *)((char *)arg0 + 0x2B38) = TeamCell_CreateForMatch((void *)Screen_GetLayer(arg0, 5), b, a, 2, pos[0], pos[1]);
 }
 #pragma cplusplus reset
 
@@ -1585,7 +1581,6 @@ void *PitchingBoxScore_New(void *arg0) {
 
 extern u8 LineupMenu_GetTeam(void *);
 extern void LineupMenu_UpdateSheet(void *);
-extern void MenuScreen_Refresh(void *);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_GoToNextScene(void *);
@@ -1595,17 +1590,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 extern void *ResultScreen_Destroy(void *, s32);
 extern void PitchResult_LoadFiles(void *);
 extern void PitchResult_Build(void *);

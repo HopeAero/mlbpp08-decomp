@@ -14,6 +14,9 @@
 #include "game/model/piece_textures.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/model/texture_set.h"
+#include "game/model/uniform_painter.h"
+#include "game/screen.h"
 s32 lbl_1_data_25FC8[] = {
     0x4002C720, 0x4002C760, 0x4002C7A0, 0x4002C7E0, 0x4002C820, 0x4002C860, 0x4002C8A0
 };
@@ -96,7 +99,7 @@ extern void BatModel_Init(u8 *, s32, s32);
 extern void *DressedModel_Destroy(void*, int);
 extern u8 lbl_1_data_26178[];
 int Model_AreFacesOn(void);
-extern void Node3D_SetLocalMatrix(void *, int);
+extern void Node3D_SetLocalMatrix(void *, void *);
 extern void Node3D_SetChanged(void *, int);
 extern void *ModelNode_Init(void *);
 extern u32 lbl_1_data_26410[14];
@@ -171,12 +174,10 @@ struct Obj16D83C {
     u8 unk1C;
 };
 extern "C" void Node3D_SetChanged(void *, int);
-extern "C" void ModelNode_SetModel(void *, s32);
-extern "C" VObj16683C *TextureSet_Create(void);
+extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" void TextureSet_AddHook(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" VObj16683C *RenderState_Create(void);
 extern "C" void RenderState_SetLighting(void *, int);
 extern "C" void RenderState_SetCulling(void *, int);
@@ -213,8 +214,6 @@ extern int Node3D_GetScale(void *);
 extern int Node3D_GetRotation(void *);
 extern int Node3D_GetPosition(void *);
 extern Vec16FA40 Mtx_MakeTRS(int, int, int);
-extern int MotionClips_GetFile(void);
-extern int MotionClips_GetEntry(int);
 extern u32 *FileData_GetAddress(int, int);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 extern void *lbl_1_data_263B8[];
@@ -359,7 +358,7 @@ extern void *Look_Destroy(void *arg0, s32 arg1);
 extern void* MiiFaceModel_Destroy(void* arg0, int arg1);
 extern int Model_IsVisible(void *);
 extern void Model_Refresh(u8 *p);
-extern void Model_SetShadowDirection(void *arg0, s32 arg1);
+extern void Model_SetShadowDirection(void *, void *);
 extern void Model_SetShadowVisible(void *self, s32 arg1);
 extern void *PieceModel_Destroy(void *arg0, s32 arg1);
 extern void *PieceSet_Destroy(void *arg0, int arg1);
@@ -609,7 +608,8 @@ void Model_SetFace(void *arg0, s32 arg1) {
 }
 
 /* Puts a uniform on a character. */
-void Model_SetUniform(void *arg0, s32 arg1) {
+void Model_SetUniform(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x1BC0) = arg1;
     if (M2C_FIELD(arg0, u8 *, 0x1BD5) != 0) {
         PieceLoader_AddUniform(PieceLoader_Get(), arg0);
@@ -1892,8 +1892,8 @@ void Model_LoadFace(u8 *arg0) {
         PieceSlot_SetPalette(arg0 + 0x1C0, NULL, 0);
     }
 }
-extern int Uniform_GetChestNumberPlace(s32);
-extern int Uniform_GetChestLetterPlace(s32);
+extern void *Uniform_GetChestNumberPlace(s32);
+extern void *Uniform_GetChestLetterPlace(s32);
 /* The uniform: shirt, trousers, cap, numbers and their colours, from the team's descriptor. */
 void Model_LoadUniform(u8 *p) {
     if (*(s32 **)(p + 0x1BC0) != 0) {
@@ -1913,9 +1913,9 @@ void Model_LoadUniform(u8 *p) {
         PieceSlot_SetPicture(p + 0xBC, (void *)0x6A1, (*(s32 **)(p + 0x1BC0))[11]);
         PieceSlot_SetPalette(p + 0xDC, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[12]);
         PieceSlot_SetPalette(p + 0x1A0, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[14]);
-        style = Uniform_GetChestLetterPlace((*(s32 **)(p + 0x1BC0))[15]);
+        style = (s32)Uniform_GetChestLetterPlace((*(s32 **)(p + 0x1BC0))[15]);
         Look_SetChestLetterPlace((char *)p + 0x44, style);
-        style = Uniform_GetChestNumberPlace((*(s32 **)(p + 0x1BC0))[15]);
+        style = (s32)Uniform_GetChestNumberPlace((*(s32 **)(p + 0x1BC0))[15]);
         Look_SetChestNumberPlace((char *)(p + 0x44), style);
     }
 }
@@ -2880,28 +2880,28 @@ extern "C" void Model_DressMii(register u8 *arg0)
 }
 #pragma cplusplus reset
 
-extern void fn_1_DB790(int, int);
-extern int MiiSlot_GetColors(int);
+extern void fn_1_DB790(void *, s32);
+extern s32 MiiSlot_GetColors(void *);
 /* Gives a Mii the expression closest to the one asked for and gets its colours. */
 void Model_LoadMiiExpression(u8 *arg0) {
     int o = Look_GetMii((char *)(arg0 + 0x44));
     switch (*(u32 *)(arg0 + 0x1BB4)) {
-    case 0: fn_1_DB790(o, 0); break;
-    case 1: fn_1_DB790(o, 0); break;
-    case 2: fn_1_DB790(o, 0); break;
-    case 3: fn_1_DB790(o, 2); break;
-    case 4: fn_1_DB790(o, 3); break;
-    case 5: fn_1_DB790(o, 0); break;
-    case 6: fn_1_DB790(o, 0); break;
-    case 7: fn_1_DB790(o, 4); break;
-    case 8: fn_1_DB790(o, 2); break;
-    case 9: fn_1_DB790(o, 6); break;
-    case 10: fn_1_DB790(o, 5); break;
-    case 11: fn_1_DB790(o, 1); break;
-    case 12: fn_1_DB790(o, 1); break;
-    case 13: fn_1_DB790(o, 0); break;
+    case 0: fn_1_DB790((void *)o, 0); break;
+    case 1: fn_1_DB790((void *)o, 0); break;
+    case 2: fn_1_DB790((void *)o, 0); break;
+    case 3: fn_1_DB790((void *)o, 2); break;
+    case 4: fn_1_DB790((void *)o, 3); break;
+    case 5: fn_1_DB790((void *)o, 0); break;
+    case 6: fn_1_DB790((void *)o, 0); break;
+    case 7: fn_1_DB790((void *)o, 4); break;
+    case 8: fn_1_DB790((void *)o, 2); break;
+    case 9: fn_1_DB790((void *)o, 6); break;
+    case 10: fn_1_DB790((void *)o, 5); break;
+    case 11: fn_1_DB790((void *)o, 1); break;
+    case 12: fn_1_DB790((void *)o, 1); break;
+    case 13: fn_1_DB790((void *)o, 0); break;
     }
-    PieceSlot_SetPalette(arg0 + 0x1C0, 0, MiiSlot_GetColors(o));
+    PieceSlot_SetPalette(arg0 + 0x1C0, 0, MiiSlot_GetColors((void *)o));
 }
 void Piece_Create(void **);
 extern void *lbl_1_data_26398[];
@@ -3169,7 +3169,7 @@ void FieldModel_StartMotion(void *arg0, int arg1, int arg2, int arg3) {
     int a;
     int b;
     a = MotionClips_GetFile();
-    b = MotionClips_GetEntry(arg1);
+    b = (s32)MotionClips_GetEntry(arg1);
     if ((FileData_GetAddress(a, b)[1] & 0xF) == 1) {
         arg3 = 0;
     } else {
@@ -3197,7 +3197,7 @@ void FieldModel_AddMotion(void *arg0, int arg1, int arg2, int arg3) {
     int a;
     int b;
     a = MotionClips_GetFile();
-    b = MotionClips_GetEntry(arg1);
+    b = (s32)MotionClips_GetEntry(arg1);
     if ((FileData_GetAddress(a, b)[1] & 0xF) == 0) {
         arg3 = 2;
     }
@@ -3292,7 +3292,7 @@ void *FieldBat_Destroy(void *arg0, s32 arg1) {
 extern "C" int FieldBat_Init(VObj16683C *arg0, s32 arg1) {
     VObj16683C *p;
     ((void (*)(void *))Screen_AttachNode)(arg0);
-    ModelNode_SetModel(arg0, (s32)FileData_LoadModel(0x6A1, 0x4002E7EC));
+    ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
     p = RenderState_Create();
     RenderState_SetLighting(p, 1);
     RenderState_SetCulling(p, 1);
@@ -3303,7 +3303,7 @@ extern "C" int FieldBat_Init(VObj16683C *arg0, s32 arg1) {
     ModelNode_SetShaderMode(arg0, 1);
     arg0->vf10(1);
     Node3D_SetChanged(arg0, 0);
-    p = TextureSet_Create();
+    p = (VObj16683C *)TextureSet_Create();
     ModelNode_SetTextureSet(arg0, p);
     TextureSet_AddHook(p, (u8 *)arg0 + 0x110);
     if (p != 0) {
@@ -3346,16 +3346,16 @@ void FieldBat_SetShape(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x134) = arg1;
     switch (arg1) {
     case 0:
-        ModelNode_SetModel(arg0, (s32)FileData_LoadModel(0x6A1, 0x4002E7EC));
+        ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
         break;
     case 1:
-        ModelNode_SetModel(arg0, (s32)FileData_LoadModel(0x6A1, 0x40040074));
+        ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x40040074));
         break;
     case 2:
-        ModelNode_SetModel(arg0, (s32)FileData_LoadModel(0x6A1, 0x400422D4));
+        ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x400422D4));
         break;
     case 3:
-        ModelNode_SetModel(arg0, (s32)FileData_LoadModel(0x6A1, 0x4003AE70));
+        ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x4003AE70));
         break;
     }
 }
@@ -3366,7 +3366,8 @@ s32 FieldBat_GetShape(void *arg0) {
 }
 
 /* Gives the bat of the plays in the field the colours of one of the 13 bats. */
-void FieldBat_SetType(u8 *arg0, int arg1) {
+void FieldBat_SetType(u8 *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
     *(int *)(arg0 + 0x138) = arg1;
     *(void **)(arg0 + 0x130) = FileData_LoadPalette(0x6A1, lbl_1_data_26410[arg1]);
     TextureSwap_SetPalettes(arg0 + 0x110, (s32)(arg0 + 0x130), 1);
@@ -3378,8 +3379,9 @@ int FieldBat_GetType(u8 *arg0) {
 }
 
 /* Puts the bat of the plays in the field in a hand, with its place and turn. */
-void FieldBat_SetTransform(void *arg0, int arg1) {
-    Node3D_SetLocalMatrix(arg0, arg1);
+void FieldBat_SetTransform(void *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
+    Node3D_SetLocalMatrix(arg0, (void *)arg1);
 }
 
 extern void *lbl_1_data_26448[];
@@ -3543,11 +3545,13 @@ void *BodyModel_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Loads the body of a character and ties it to the painter of uniforms. */
-extern "C" int BodyModel_Init(u8 *arg0, s32 arg1, s32 arg2, int arg3, int arg4) {
+extern "C" int BodyModel_Init(u8 *arg0, void *arg1_, s32 arg2, int arg3, void *arg4_) {
+    s32 arg1 = (s32)arg1_;
+    int arg4 = (int)arg4_;
     VObj16683C *p;
-    Screen_AttachNode(arg0, arg1);
-    ModelNode_SetModel(arg0, arg2);
-    p = TextureSet_Create();
+    Screen_AttachNode(arg0, (void *)arg1);
+    ModelNode_SetModel(arg0, (void *)arg2);
+    p = (VObj16683C *)TextureSet_Create();
     ModelNode_SetTextureSet(arg0, p);
     TextureSet_AddHook(p, arg0 + 0x148);
     PieceTextures_Init(arg0 + 0x148, 0, arg3, arg4);
@@ -3576,7 +3580,7 @@ extern void MiiHeadModel_Attach(void *);
 extern void *lbl_1_data_26628[24];
 extern void *BatModel_Destroy(void *, s32);
 extern int Model_Init(void *);
-extern s32 ModelSet_GetShadowLayer(void *);
+extern void *ModelSet_GetShadowLayer(void *);
 extern s32 ModelSet_GetModelLayer(void *);
 extern s32 BatModel_Attach(void *, s32, s32, s32);
 extern void Model_SetDetail(void *, s32);
@@ -3616,7 +3620,7 @@ extern void BatModel_SetShadow(void *, s32);
 int CharacterViewModel_Init(u8 *arg0, void *arg1) {
     s32 a;
     Model_Init(arg0);
-    a = ModelSet_GetShadowLayer(arg1);
+    a = (s32)ModelSet_GetShadowLayer(arg1);
     BatModel_Attach(arg0 + 0x1C20, ModelSet_GetModelLayer(arg1), a, 1);
     Model_SetDetail(arg0, 0);
     if (*(s32 *)(arg0 + 0x1B78) == 0) {
@@ -3699,7 +3703,7 @@ void BatModel_SetShadowDirection(void *arg0);
 /* Tells which way the light comes from for the character of a menu scene and its bat. */
 void CharacterViewModel_SetShadowDirection(void *arg0, s32 arg1) {
     BatModel_SetShadowDirection((u8 *)arg0 + 0x1C20);
-    Model_SetShadowDirection(arg0, arg1);
+    Model_SetShadowDirection(arg0, (void *)arg1);
 }
 
 /* Creates one of the loose pieces of a character: head, hand, hair, glasses. */
@@ -3726,12 +3730,14 @@ void *PieceModel_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* Loads a loose piece of a character and tells which kind it is. */
-extern "C" int PieceModel_Init(u8 *arg0, s32 arg1, s32 arg2, int arg3, int arg4, int arg5) {
+extern "C" int PieceModel_Init(u8 *arg0, void *arg1_, s32 arg2, int arg3, int arg4, void *arg5_) {
+    s32 arg1 = (s32)arg1_;
+    int arg5 = (int)arg5_;
     VObj16683C *p;
-    Screen_AttachNode(arg0, arg1);
-    ModelNode_SetModel(arg0, arg2);
+    Screen_AttachNode(arg0, (void *)arg1);
+    ModelNode_SetModel(arg0, (void *)arg2);
     Node3D_SetChanged(arg0, 0);
-    p = TextureSet_Create();
+    p = (VObj16683C *)TextureSet_Create();
     ModelNode_SetTextureSet(arg0, p);
     TextureSet_AddHook(p, arg0 + 0x104);
     PieceTextures_Init(arg0 + 0x104, arg3, arg4, arg5);
@@ -4559,7 +4565,7 @@ void *MenuBatterModel_Destroy(u8 *arg0, int arg1) {
 int MenuBatterModel_Init(u8 *arg0, void *arg1) {
     s32 a;
     Model_Init(arg0);
-    a = ModelSet_GetShadowLayer(arg1);
+    a = (s32)ModelSet_GetShadowLayer(arg1);
     BatModel_Attach(arg0 + 0x1C20, ModelSet_GetModelLayer(arg1), a, 1);
     Model_SetDetail(arg0, 1);
     if (*(s32 *)(arg0 + 0x1B78) == 0) {
@@ -4647,7 +4653,7 @@ void MenuBatterModel_SetShadowHeight(void *arg0, f32 arg1) {
 /* Tells which way the light comes from for the character of a menu and its bat. */
 void MenuBatterModel_SetShadowDirection(void *arg0, s32 arg1) {
     BatModel_SetShadowDirection((u8 *)arg0 + 0x1C20);
-    Model_SetShadowDirection(arg0, arg1);
+    Model_SetShadowDirection(arg0, (void *)arg1);
 }
 
 /* Creates the figure that shows the uniform being edited. */
@@ -4944,7 +4950,7 @@ extern "C" void *BatModel_Destroy(void *self, s32 arg1) {
 #pragma dont_inline on
 /* Hangs a bat from the scene and loads its models. */
 s32 BatModel_Attach(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    Screen_AttachNode(arg0, arg1);
+    Screen_AttachNode(arg0, (void *)arg1);
     BatModel_Init(arg0, arg2, arg3);
     return 1;
 }
@@ -5046,8 +5052,8 @@ s32 BatModel_GetType(void *arg0) {
 #pragma dont_inline on
 /* Puts the bat and its shadow in a place, such as the hands. */
 void BatModel_SetTransform(void *arg0, void *arg1) {
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x40, (int)arg1);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x2A0, (int)arg1);
+    Node3D_SetLocalMatrix((u8 *)arg0 + 0x40, (void *)((int)arg1));
+    Node3D_SetLocalMatrix((u8 *)arg0 + 0x2A0, (void *)((int)arg1));
 }
 #pragma dont_inline reset
 #pragma auto_inline reset
@@ -5086,9 +5092,9 @@ void BatModel_UpdateBrokenShadow(u8 *arg0) {
         b = Node3D_GetRotation(arg0 + 0x150);
         c = Node3D_GetPosition(arg0 + 0x150);
         v = Mtx_MakeTRS(c, b, a);
-        Node3D_SetLocalMatrix(arg0 + 0x150, (int)&v);
+        Node3D_SetLocalMatrix(arg0 + 0x150, (void *)((int)&v));
         Node3D_SetChanged(arg0 + 0x150, 0);
-        Node3D_SetLocalMatrix(arg0 + 0x470, (int)&v);
+        Node3D_SetLocalMatrix(arg0 + 0x470, (void *)((int)&v));
     }
 }
 

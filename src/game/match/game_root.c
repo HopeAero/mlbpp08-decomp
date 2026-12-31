@@ -36,6 +36,7 @@
 #include "engine/model/shape.h"
 #include "game/mii/mii.h"
 #include "game/roster/player_code.h"
+#include "engine/model/loading_sign.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -754,7 +755,7 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
     s32 MainFlowTask_New();
     s32 fn_1_A3CB8();
     s32 FileLoader_GetBuffer();
-    s32 FileLoader_Request();
+    s32 FileLoader_Request(void *, s32);
     extern const s32 lbl_1_rodata_9B08[];
     extern void *gGameData;
     s32 FileLoader_GetFileSize(void *, s32);
@@ -901,9 +902,6 @@ s32 fn_1_B8AC8(u8 *arg0) {
     return 1;
 }
 
-extern void *LoadingSign_Create(void *, void *);
-extern void LoadingSign_Start(void *);
-extern void LoadingSign_Hide(void *);
 void fn_1_B8B24(u8 *arg0) {
     if (*(void **)(arg0 + 0x200) != 0) {
         Task_Kill(*(void **)(arg0 + 0x200));
@@ -917,7 +915,7 @@ void LoadingSign_Show(s32 arg0) {
     if (p != 0) {
         if (arg0 != 0) {
             if (*(void **)(p + 0x4B4) == 0) {
-                *(void **)(gGameRoot[0] + 0x4B4) = LoadingSign_Create(p, p + 0x180);
+                *(void **)(gGameRoot[0] + 0x4B4) = LoadingSign_Create(p, (s32)(p + 0x180));
             } else {
                 LoadingSign_Start(*(void **)(p + 0x4B4));
             }
@@ -1038,7 +1036,11 @@ void fn_1_B8EB8(void) {}
 
 #pragma use_lmw_stmw on
 /* Creates the little windows that show the runners on base while the pitch is thrown. */
-void *RunnerBoxes_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *RunnerBoxes_New(void *arg0, void *arg1_, void *arg2_, void *arg3_, void *arg4_) {
+    s32 arg1 = (s32)arg1_;
+    s32 arg2 = (s32)arg2_;
+    s32 arg3 = (s32)arg3_;
+    s32 arg4 = (s32)arg4_;
     void *p = Memory_NewInHeap(0xC1C0, 1);
     if (p != 0) {
         p = RunnerBoxes_Create(p);

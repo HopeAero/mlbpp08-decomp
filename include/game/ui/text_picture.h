@@ -31,6 +31,7 @@ s32 TextPicture_AllocBuffers(void *, u32);
 void fn_1_713200(void *);
 s32 TextPicture_DrawText(void *, u16, u16, u16, u16, u16 *);
 u8 Team_GetCity(u8);
+s8 *StadiumTree_FindVisible(void *, void *);
 
 #ifdef __cplusplus
 }

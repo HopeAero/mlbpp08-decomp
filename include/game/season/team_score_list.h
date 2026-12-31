@@ -55,6 +55,29 @@ void TirednessRules_AddMatchFatigue(void *);
 void TeamRanking_PickWeakerCategory(void *, s32, s32, s32 *, s32);
 void TirednessRules_TakeMatchEnergy(void *, void *);
 void Player_GetEnergyBonus(s32);
+void TeamName_Show(void *, void *, s32, s32);
+s32 TeamRecord_CountLast10Wins(void *);
+s32 TeamRecord_CountLast10Losses(void *);
+s32 TeamRecord_GetWinStreak(void *);
+void TeamRecord_AddHomeWin(void *);
+void TeamRecord_AddHomeLoss(void *);
+s32 TeamRecord_GetHomeLosses(void *);
+void TeamRecord_AddRoadWin(void *);
+void TeamRecord_AddRoadLoss(void *);
+s32 TeamRecord_GetRoadLosses(void *);
+u32 TeamRecord_GetLossStreak(void *);
+s32 TeamRecord_GetLongestWinStreak(void *);
+s32 TeamRecord_GetLongestLossStreak(void *);
+s32 TeamRecord_GetScoredFirstWins(void *);
+u32 TeamRecord_GetComebackWins(void *);
+u32 TeamRecord_GetComebackLosses(void *);
+u32 TeamRecord_GetWalkOffWins(void *);
+u32 TeamRecord_GetWalkOffLosses(void *);
+s32 TeamRecord_GetShutoutWins(void *);
+s32 TeamRecord_GetOneRunWins(void *);
+s32 TeamRecord_GetOneRunLosses(void *);
+s32 TeamRecord_GetExtraInningWins(void *);
+s32 TeamRecord_GetExtraInningLosses(void *);
 
 #ifdef __cplusplus
 }

@@ -18,8 +18,10 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/offense_row.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
 
-u32 *Match_GetRules(void);
+void *Match_GetRules(void);
 
 #pragma cplusplus on
 class VObj251F60 {
@@ -82,11 +84,9 @@ void OffenseSubMenu_FillRow(void *, s32, u8);
 }
 #endif
 
-void Picture_SetAutoPos(void *, s32);
-void Picture_SetData(void *, s32);
 static inline void fn_1_254354_set(void *arg0, s32 arg1) {
     Picture_SetAutoPos(arg0, 0);
-    Picture_SetData(arg0, arg1);
+    Picture_SetData(arg0, (void *)arg1);
 }
 
 void *OffenseSubMenu_Init(void);
@@ -192,7 +192,6 @@ extern "C" s32 PinchHitterMenu_SelectOption(VObj251F60 *arg0, s32 arg1) {
 
 extern "C" {
 extern u32 lbl_1_data_64A68[4];
-extern void *Screen_GetLayer(void *, s32);
 }
 #pragma cplusplus on
 /* Builds the bench list plus the top panel showing the current batter at the plate. */
@@ -204,13 +203,13 @@ extern "C" void PinchHitterMenu_BuildParts(void *arg0) {
     OffenseSubMenu_BuildParts(arg0);
     Math_ClearVec4(a);
     Layout_LoadPoint(a, 0x6D8, tbl[0]);
-    *(void **)(self + 0x3548) = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 0);
+    *(void **)(self + 0x3548) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(*(void **)(self + 0x3548), 0);
     ((VObj252274 *)*(void **)(self + 0x3548))->v3C(499.0f, 68.0f);
     Pane_SetPosXY(*(void **)(self + 0x3548), a[0], a[1]);
     Math_ClearVec4(b);
     Layout_LoadPoint(b, 0x6D8, tbl[1]);
-    *(void **)(self + 0x354C) = OffenseRow_New(Screen_GetLayer(arg0, 0xC), arg0);
+    *(void **)(self + 0x354C) = OffenseRow_New((void *)Screen_GetLayer(arg0, 0xC), arg0);
     Pane_SetRoot(*(void **)(self + 0x354C), 0);
     Pane_SetPosXY(*(void **)(self + 0x354C), b[0], b[1]);
     Screen_AddPicture(arg0, 0x6D8, tbl[2], 0xC);
@@ -234,7 +233,7 @@ extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
     Math_ClearVec4(pos[3]);
     Math_ClearVec4(pos[4]);
     Math_ClearVec4(pos[5]);
-    if (((*Match_GetRules() >> 6) & 1) == 0) {
+    if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
         Layout_LoadPoint(pos[0], 0x6D8, 0x40000150);
         Layout_LoadPoint(pos[1], 0x6D8, 0x40000154);
         Layout_LoadPoint(pos[2], 0x6D8, 0x40000158);
@@ -262,19 +261,19 @@ extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
     }
     for (i = 0; i < 6; i++) {
         void *image;
-        Screen_AttachNode(self + 0x2B40 + i * 0x100, Screen_GetLayer(arg0, 0xC));
+        Screen_AttachNode(self + 0x2B40 + i * 0x100, (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(self + 0x2B40 + i * 0x100, 0);
         image = PauseLineup_GetButtonPicture(ids[i]);
         if (image != 0) {
-            Picture_SetData(self + 0x2B40 + i * 0x100, (s32)image);
+            Picture_SetData(self + 0x2B40 + i * 0x100, (void *)image);
             Pane_SetPosXY(self + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
         } else {
             ((VObj2543C8 *)(self + 0x2B40 + i * 0x100))->v10(0);
         }
     }
-    Screen_AttachNode(self + 0x3140, Screen_GetLayer(arg0, 0xC));
+    Screen_AttachNode(self + 0x3140, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(self + 0x3140, 0);
-    Picture_SetData(self + 0x3140, (s32)PauseLineup_GetButtonPicture(0xA));
+    Picture_SetData(self + 0x3140, (void *)PauseLineup_GetButtonPicture(0xA));
     Pane_SetPosXY(self + 0x3140, pos[5][0], pos[5][1]);
     if (MatchSub_HasPinchHitter() != 0) {
         OffenseSubMenu_SetResetEnabled(arg0, 1);
@@ -282,7 +281,7 @@ extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
         OffenseSubMenu_SetResetEnabled(arg0, 0);
     }
     ListCursor_InitLine(self + 0x325C, 6, 1, 0);
-    if (((*Match_GetRules() >> 6) & 1) == 0) {
+    if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
         fn_1_82174(self + 0x325C, 0);
         ListCursor_DisableEntry(self + 0x325C, 4);
     }
@@ -469,7 +468,7 @@ s32 PinchHitterMenu_CanSub(void *arg0, s32 arg1) {
 u8 MatchSub_GetBenchRow(u8);
 void *Match_GetRowPlayer(void *, u8);
 s32 Match_GetGameMode(void);
-s32 Contract_GetYearsWithTeam(u16);
+s32 Contract_GetYearsWithTeam(void *);
 /* Loads the highlighted bench player into the full player sheet overlay. */
 void PinchHitterMenu_PrepareSheet(void *arg0) {
     void *p;
@@ -478,7 +477,7 @@ void PinchHitterMenu_PrepareSheet(void *arg0) {
     p = Match_GetRowPlayer(p, MatchSub_GetBenchRow(M2C_FIELD(arg0, s32 *, 0x32D0) + M2C_FIELD(arg0, s32 *, 0x3528)));
     c = 0;
     if (Match_GetGameMode() == 1) {
-        c = Contract_GetYearsWithTeam(*(u16 *)p);
+        c = Contract_GetYearsWithTeam((void *)(*(u16 *)p));
     }
     OffenseSubMenu_ShowSheetForPlayer(arg0, p, c);
 }
@@ -497,15 +496,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 u32 lbl_1_data_64A68[4] = { 0x400000c4, 0x400000cc, 0x40000828, 0x400007e0 };
 void *lbl_1_data_64A78[74] = {
     0, 0, (void *)PinchHitterMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

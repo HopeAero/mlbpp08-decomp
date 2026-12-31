@@ -11,6 +11,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/glyph_text.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -39,7 +41,7 @@ typedef struct { s32 a, b, c; } V69A5F8Tab;
 #ifdef __cplusplus
 #else
 #endif
-extern void *FinanceDisplay_New(void *, s32);
+extern void *FinanceDisplay_New(void *, void *);
 #pragma cplusplus on
 struct F7D0V { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(s32); };
 #pragma cplusplus reset
@@ -62,7 +64,6 @@ extern void GlyphText_AppendNumber(void *, s32, s32);
 extern void *Text_GetSeasonText(s32, s32);
 extern void *fn_1_55BD60(void *);
 extern void *memcpy(void *, const void *, u32);
-extern void *SeasonHelpArrows_Create(void *);
 extern void PostMatchIncome_ResetBreakdown(void *);
 typedef struct { u8 pad0[4]; u16 pitches; u8 pad6[6]; u8 xC; u8 xD; u8 xE; u8 xF; u8 x10; u8 x11; } Field_69B1EC;
 typedef struct { u8 pad0[7]; u8 x7; u8 x8; u8 x9; u8 xA; u8 padB[6]; u8 x11; u8 x12; u8 pad13[3]; u8 x16; u8 pad17[2]; u8 x19; } Bat_69B1EC;
@@ -74,7 +75,6 @@ extern void Finance_SetLevelBonusState(s32, s32, s32);
 extern void *lbl_1_data_15F828[];
 void *PostMatchIncome_CreateCalculationContext(void);
 void **SeasonMatchBonusManager_Init(void **arg0);
-extern void FinanceDisplay_FillMonthlyLedger(s32, s32, s32);
 extern void *lbl_1_data_15F740[];
 void *memset(void *, int, unsigned long);
 #pragma cplusplus on
@@ -237,7 +237,6 @@ void SeasonMatchBonusManager_FormatLevelBonusText(void *arg0, s32 arg1, s32 dst,
 }
 
 extern s32 Finance_IsEventBonusEarned(void *);
-extern void *Finance_GetEventBonusRule(void *);
 #pragma dont_inline on
 /* Formats an event bonus description or its unavailable text. */
 void SeasonMatchBonusManager_FormatEventBonusText(void *arg0, void *dst, s32 count) {
@@ -331,7 +330,7 @@ extern "C" void FinanceReportPage_Build(void *arg0) {
     }
     q = &local20.a;
     for (i = 0; i < 3; i++) {
-        void *r = FinanceDisplay_New(*(void **)((u8 *)arg0 + 0xE8), i);
+        void *r = FinanceDisplay_New(*(void **)((u8 *)arg0 + 0xE8), (void *)i);
         *(void **)((u8 *)arg0 + 0xDC) = r;
         Pane_SetRoot(r, 0);
         SeasonLayout_GetPicturePosition(local10, 0x949, *q);
@@ -352,18 +351,17 @@ void FinanceDisplay_ShowMonthlyReports(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *p = arg0;
     s32 i = 0;
     for (; i < 3; i++) {
-        FinanceDisplay_FillMonthlyLedger(p[0xDC / 4], arg1, arg2);
+        FinanceDisplay_FillMonthlyLedger((void *)p[0xDC / 4], arg1, (void *)arg2);
         p++;
     }
 }
 
-extern void FinanceDisplay_FillYearlyLedger(void *, s32);
 /* Fills all three report sections with the chosen year’s finances. */
 void FinanceDisplay_ShowYearlyReports(u8 *arg0, s32 arg1) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 3; i++, p += 4) {
-        FinanceDisplay_FillYearlyLedger(*(void **)(p + 0xDC), arg1);
+        FinanceDisplay_FillYearlyLedger(*(void **)(p + 0xDC), (void *)arg1);
     }
 }
 
@@ -478,7 +476,6 @@ public:
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-extern void *SeasonHelpArrows_Destroy(void *, s32);
 void *FinanceReportTitle_Create(void **arg0, s32 arg1) {
     SeasonHelpArrows_Create(arg0);
     arg0[0] = ((u8 *)lbl_1_data_15F828);
@@ -524,9 +521,6 @@ extern "C" void *FinanceReportTitle_New(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" s32 lbl_1_data_15F790[];
-extern "C" void SeasonHelp_SetControllerButton(void *);
-extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
 extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void Window_AddPicture(void *, s32, void *, s32, s32);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
@@ -536,8 +530,8 @@ extern "C" void FinanceReportTitle_Build(void *arg0) {
     u8 *d = ((u8 *)lbl_1_data_15F790);
     u8 local10[16] __attribute__((aligned(16)));
     SeasonHelp_SetControllerButton(arg0);
-    PageArrows_MoveIconsToLayout(arg0, 0x949, d + 0x78);
-    SeasonHelpArrows_SetButtonPositions(arg0, 0x949, d + 0x80);
+    PageArrows_MoveIconsToLayout(arg0, 0x949, (s32 *)(d + 0x78));
+    SeasonHelpArrows_SetButtonPositions(arg0, 0x949, (s32 *)(d + 0x80));
     *(void **)(p + 0x160) = Window_New(arg0);
     Pane_SetRoot(*(void **)(p + 0x160), 0);
     Window_SetImmediateDraw(*(void **)(p + 0x160), 0);
@@ -696,12 +690,8 @@ void *PostMatchIncome_SummarizeMatchEvents(void *self_, const Team_69B1EC *ours,
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void SeasonHelpArrows_PlayTabSound(void);
-extern void *SeasonHelpArrows_SyncIconVisibility(void *);
 extern void PageArrows_MoveLeft(void);
 extern void PageArrows_MoveRight(void);
-extern void PageArrows_SetIndex(void *, s32);
-extern void SeasonHelpArrows_InitCount(void *, s32);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);

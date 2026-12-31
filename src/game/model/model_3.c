@@ -9,6 +9,11 @@
 #include "game/model/piece_textures.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/model_node.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/model_set.h"
+#include "game/screen.h"
 
 extern void *lbl_1_data_26920[];
 extern void *PlateModel_Create(void*);
@@ -59,17 +64,11 @@ struct VObj1705D8 {
     virtual void vf50(int);
 };
 extern "C" void Node3D_SetChanged(void *, int);
-extern "C" void ModelNode_SetModel(void *, s32);
+extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" void TextureSet_AddHook(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void Screen_AttachNode(void *, s32);
-extern "C" VObj16683C *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void RenderState_SetCulling(void *, int);
 extern "C" void ModelNode_SetShaderMode(void *, int);
-extern "C" void *FileData_LoadModel(s32, s32);
-extern "C" void RenderState_SetBlend(void *, int);
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_12E48[];
 
@@ -84,14 +83,10 @@ extern void *BatModel_Destroy(void *, s32);
 extern void BatModel_Update(u8 *arg0);
 extern u8 DressedModel_IsShadowOn(u8 *arg0);
 extern void DressedModel_SetVisible(void *self, int arg1);
-extern f32 Model_GetShadowHeight(f32 *);
-extern u8 Model_IsShadowShown(u8 *);
 extern int Model_IsVisible(void *);
 extern void Model_Refresh(u8 *p);
-extern void Model_SetShadowDirection(void *arg0, s32 arg1);
-extern void Model_SetShadowHeight(f32 *, f32);
+extern void Model_SetShadowDirection(void *, void *);
 extern void Model_SetShadowVisible(void *self, s32 arg1);
-extern void Model_ShowShadow(u8 *, u8);
 extern void* PlateCatcherModel_Destroy(void* arg0, int arg1);
 extern void PlateCatcherModel_SetVisible(void *arg0, int arg1);
 extern void* PlateModel_Destroy(void* arg0, int arg1);
@@ -159,8 +154,6 @@ static inline void setCatcherGear(u8 *p, s32 value) {
 /* Applies what changed since the last frame: gear, then head, then uniform. */
 void Model_Refresh(u8 *p);
 
-extern void *FileData_LoadModel(s32, s32);
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -169,10 +162,6 @@ extern void *FileData_LoadModel(s32, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadModel(s32, s32);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -183,7 +172,6 @@ extern "C" void *FileData_LoadModel(s32, s32);
 
 extern void *BatModel_Destroy(void *, s32);
 extern int Model_Init(void *);
-extern s32 ModelSet_GetShadowLayer(void *);
 extern s32 BatModel_Attach(void *, s32, s32, s32);
 extern void Model_SetDetail(void *, s32);
 extern void Model_SetShadowMode(void *, s32);
@@ -309,7 +297,7 @@ extern "C" void BatModel_SetOpacity(u8 *arg0, f32 alpha) {
     VObj16683C *p;
     if (alpha < 1.0f) {
         if (arg0[0x291] == 0) {
-            p = RenderState_Create();
+            p = (VObj16683C *)RenderState_Create();
             RenderState_SetLighting(p, 1);
             RenderState_SetCulling(p, 1);
             RenderState_SetBlend(p, 1);
@@ -320,7 +308,7 @@ extern "C" void BatModel_SetOpacity(u8 *arg0, f32 alpha) {
             arg0[0x291] = 1;
         }
     } else if (arg0[0x291] != 0) {
-        p = RenderState_Create();
+        p = (VObj16683C *)RenderState_Create();
         RenderState_SetLighting(p, 1);
         RenderState_SetCulling(p, 1);
         ModelNode_SetRenderState(arg0 + 0x40, p);
@@ -368,16 +356,15 @@ public:
 #define BAT(at) ((BatPart *)(self + (at)))
 extern "C" {
 void ModelNode_SetShader(void *, void *);
-void *ModelNode_GetModel(void *);
 }
 
 /* Readies the bat: the right-handed and left-handed models, a shadow for each, and, if asked, the reflection. */
 extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
-    Screen_AttachNode(self + 0x40, (s32)self);
-    ModelNode_SetModel(self + 0x40, (s32)FileData_LoadModel(0x6A1, 0x40036C4C));
-    Screen_AttachNode(self + 0x150, (s32)self);
-    ModelNode_SetModel(self + 0x150, (s32)FileData_LoadModel(0x6A1, 0x4004D0F4));
-    void *fade = RenderState_Create();
+    Screen_AttachNode(self + 0x40, (void *)self);
+    ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40036C4C));
+    Screen_AttachNode(self + 0x150, (void *)self);
+    ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(0x6A1, 0x4004D0F4));
+    void *fade = (VObj16683C *)RenderState_Create();
     RenderState_SetLighting(fade, 1);
     RenderState_SetCulling(fade, 1);
     ModelNode_SetRenderState(self + 0x40, fade);
@@ -398,14 +385,14 @@ extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
     if (colour) {
         ((Dropped16FC48 *)colour)->drop();
     }
-    Screen_AttachNode(self + 0x2A0, light);
+    Screen_AttachNode(self + 0x2A0, (void *)light);
     BAT(0x2A0)->setModel(0x6A1, 0x40052DD0);
     Node_SetAlpha(self + 0x2A0, 0.5f);
     Shadow_SetProjected(self + 0x2A0, 1);
     Shadow_SetGroundHeight(self + 0x2A0, 0.0f);
     Shadow_SetFlatten(self + 0x2A0, 1);
     Node3D_SetChanged(self + 0x2A0, 0);
-    Screen_AttachNode(self + 0x470, light);
+    Screen_AttachNode(self + 0x470, (void *)light);
     BAT(0x470)->setModel(0x6A1, 0x40053E3C);
     Node_SetAlpha(self + 0x470, 0.5f);
     Shadow_SetProjected(self + 0x470, 0);
@@ -424,10 +411,10 @@ extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
         AdditiveShader_SetPalette(*(void **)(self + 0x648), palette);
         ModelNode_SetShader(self + 0x40, *(void **)(self + 0x644));
         ModelNode_SetShader(self + 0x150, *(void **)(self + 0x648));
-        AdditiveShader_SetModel(*(void **)(self + 0x644), ModelNode_GetModel(self + 0x40));
-        *(void **)(self + 0x64C) = ModelNode_GetModel(self + 0x40);
-        AdditiveShader_SetModel(*(void **)(self + 0x648), ModelNode_GetModel(self + 0x150));
-        *(void **)(self + 0x650) = ModelNode_GetModel(self + 0x150);
+        AdditiveShader_SetModel(*(void **)(self + 0x644), (void *)ModelNode_GetModel(self + 0x40));
+        *(void **)(self + 0x64C) = (void *)ModelNode_GetModel(self + 0x40);
+        AdditiveShader_SetModel(*(void **)(self + 0x648), (void *)ModelNode_GetModel(self + 0x150));
+        *(void **)(self + 0x650) = (void *)ModelNode_GetModel(self + 0x150);
     }
 }
 #pragma cplusplus reset
@@ -443,38 +430,38 @@ extern "C" void BatModel_RefreshModel(u8 *self) {
     switch (*(s32 *)(self + 0x284)) {
     case 0:
         if (*(s32 *)(self + 0x288) == 0) {
-            ModelNode_SetModel(self + 0x40, (s32)FileData_LoadModel(0x6A1, 0x40036C4C));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40036C4C));
         } else {
-            ModelNode_SetModel(self + 0x40, (s32)FileData_LoadModel(0x6A1, 0x4002E7EC));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
         }
         BAT(0x2A0)->setModel(0x6A1, 0x40052DD0);
         break;
     case 1:
         if (*(s32 *)(self + 0x288) == 0) {
-            ModelNode_SetModel(self + 0x40, (s32)FileData_LoadModel(0x6A1, 0x4004AE94));
-            ModelNode_SetModel(self + 0x150, (s32)FileData_LoadModel(0x6A1, 0x4004D0F4));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4004AE94));
+            ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(0x6A1, 0x4004D0F4));
         } else {
-            ModelNode_SetModel(self + 0x40, (s32)FileData_LoadModel(0x6A1, 0x40040074));
-            ModelNode_SetModel(self + 0x150, (s32)FileData_LoadModel(0x6A1, 0x400422D4));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40040074));
+            ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(0x6A1, 0x400422D4));
         }
         BAT(0x2A0)->setModel(0x6A1, 0x40054C58);
         break;
     case 2:
         if (*(s32 *)(self + 0x288) == 0) {
-            ModelNode_SetModel(self + 0x40, (s32)FileData_LoadModel(0x6A1, 0x40045C90));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40045C90));
         } else {
-            ModelNode_SetModel(self + 0x40, (s32)FileData_LoadModel(0x6A1, 0x4003AE70));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4003AE70));
         }
         BAT(0x2A0)->setModel(0x6A1, 0x40052DD0);
         break;
     }
-    if (*(void **)(self + 0x644) && *(void **)(self + 0x64C) != ModelNode_GetModel(self + 0x40)) {
-        AdditiveShader_SetModel(*(void **)(self + 0x644), ModelNode_GetModel(self + 0x40));
-        *(void **)(self + 0x64C) = ModelNode_GetModel(self + 0x40);
+    if (*(void **)(self + 0x644) && *(void **)(self + 0x64C) != (void *)ModelNode_GetModel(self + 0x40)) {
+        AdditiveShader_SetModel(*(void **)(self + 0x644), (void *)ModelNode_GetModel(self + 0x40));
+        *(void **)(self + 0x64C) = (void *)ModelNode_GetModel(self + 0x40);
     }
-    if (*(void **)(self + 0x648) && *(void **)(self + 0x650) != ModelNode_GetModel(self + 0x150)) {
-        AdditiveShader_SetModel(*(void **)(self + 0x648), ModelNode_GetModel(self + 0x150));
-        *(void **)(self + 0x650) = ModelNode_GetModel(self + 0x150);
+    if (*(void **)(self + 0x648) && *(void **)(self + 0x650) != (void *)ModelNode_GetModel(self + 0x150)) {
+        AdditiveShader_SetModel(*(void **)(self + 0x648), (void *)ModelNode_GetModel(self + 0x150));
+        *(void **)(self + 0x650) = (void *)ModelNode_GetModel(self + 0x150);
     }
     ((BatHolder *)self)->show((self[0x64] >> 6) & 1);
 }
@@ -505,14 +492,12 @@ void *PlateBatterModel_Destroy(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 ModelSet_GetBatLayer(void *);
-extern "C" void Model_SetShiny(void *, void *);
 /* Readies the batter of the at-bat: full detail, bat in his hands and sharp shadow. */
 extern "C" int PlateBatterModel_Init(u8 *arg0, void *arg1, s32 arg2) {
     s32 a;
     Model_Init(arg0);
-    a = ModelSet_GetShadowLayer(arg1);
-    BatModel_Attach(arg0 + 0x1C30, ModelSet_GetBatLayer(arg1), a, arg2);
+    a = (s32)ModelSet_GetShadowLayer(arg1);
+    BatModel_Attach(arg0 + 0x1C30, (s32)ModelSet_GetBatLayer(arg1), a, arg2);
     Model_SetDetail(arg0, 0);
     Model_SetRoleAndGear(arg0, 1);
     if (*(s32 *)(arg0 + 0x1B78) == 0) {
@@ -522,7 +507,7 @@ extern "C" int PlateBatterModel_Init(u8 *arg0, void *arg1, s32 arg2) {
     }
     Model_SetShadowMode(arg0, 3);
     ((VObj1705D8 *)arg0)->vf50(1);
-    Model_SetShiny(arg0, (void *)arg2);
+    Model_SetShiny(arg0, (s32)arg2);
     return 1;
 }
 #pragma cplusplus reset
@@ -610,7 +595,7 @@ void PlateBatterModel_SetShadowHeight(void *arg0, f32 arg1) {
 /* Tells which way the light comes from for the batter and his bat. */
 void PlateBatterModel_SetShadowDirection(void *arg0, s32 arg1) {
     BatModel_SetShadowDirection((u8 *)arg0 + 0x1C30);
-    Model_SetShadowDirection(arg0, arg1);
+    Model_SetShadowDirection(arg0, (void *)arg1);
 }
 
 /* Creates the catcher of the at-bat. */

@@ -21,6 +21,7 @@ void MessageWindow_Cleanup(void *);
 void MessageWindow_SetPicture(void *, s32);
 void MessageWindow_Accept(void *);
 void MessageWindow_Cancel(void *);
+void MessageWindow_SetSize(void *, f32, f32);
 
 #ifdef __cplusplus
 }

@@ -13,6 +13,8 @@ s32 fn_1_6837A0(s32, s32);
 void PlayerRatingDisplay_SetComparisonMarkerVisible(void *, s32);
 void PlayerRatingDisplay_StartChange(void *);
 void PlayerRatingDisplay_FinishChange(void *);
+void PlayerRatingDisplay_SetRatingMode(void *, s32, void *, void *, s32);
+void PlayerRatingDisplay_ShowRatingFraction(void *, void *, void *, void *);
 
 #ifdef __cplusplus
 }

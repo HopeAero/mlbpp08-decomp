@@ -20,21 +20,20 @@
 #include "engine/gfx/file_loader.h"
 #include "engine/gfx/home_menu.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/pane.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/ui/screen_shade.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 
-extern void *Pane_Destroy(void *, s32);
 
 extern void FileLoader_ReleaseList(void *, void *);
 extern void ScreenBase_Release(void *);
-extern s32 Layout_GetWidth(void);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Picture_ResolveData(s32, u32);
 extern u8 *gAtBat;
 extern u8 *gMatch;
 
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 
 struct P25E {
@@ -305,7 +304,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
 extern "C" {
-extern void Pane_SetPosXY(void *, f32, f32);
 }
 
 #pragma cplusplus reset
@@ -448,7 +446,6 @@ static inline s32 isForm27903Cb(u16 code, const u16 *forms) {
 
 #pragma cplusplus on
 extern "C" void *ScreenBase_Create(void *);
-extern "C" void *Pane_Create(void *);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *lbl_1_data_6DB10[];
 /* a line of the window that asks for a number */
@@ -635,19 +632,14 @@ typedef struct {
     u8 p4[0x780 - 0x775];
     Vc27A2C4 *x780;
 } S27A2C4;
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void ScreenBase_Build(void *);
-extern "C" Vc27A2C4 *ScreenShade_Add(void *);
-extern "C" Vc27A2C4 *Screen_CreateButtonIcon(void *, s32);
 extern "C" void Popup_Build(S27A2C4 *self)
 {
     s32 i;
     u8 *o;
     ScreenBase_Build(self);
-    self->x760 = ScreenShade_Add(self->x410);
+    self->x760 = (Vc27A2C4 *)ScreenShade_Add(self->x410);
     self->x760->v10(0);
     self->x500 = (Vc27A2C4 *)WindowBox_New(self->x410, 5);
     o = (u8 *)self->x500;
@@ -677,7 +669,7 @@ extern "C" void Popup_Build(S27A2C4 *self)
         self->x750 = t->r->x1 - t->r->x0;
         self->x754 = t->r->y1 - t->r->y0;
     }
-    self->x780 = Screen_CreateButtonIcon(self->x410, 10);
+    self->x780 = (Vc27A2C4 *)Screen_CreateButtonIcon(self->x410, 10);
     self->x780->v10(0);
     HomeMenu_SetBlocked(1);
     self->x774 = 0;
@@ -759,10 +751,7 @@ public:
 /* the message window: up to 16 lines, a yes/no question, a number or up to 3 options */
 extern "C" {
 void Quad_SetCornerColor(void *, s32, void *);
-Vec_27A51C *Pane_GetPos(void *);
 void Pane_SetPos(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetX(void *, f32);
 }
 struct Popup_27A51C {
     u8 pad0[0x50];
@@ -807,7 +796,7 @@ struct Popup_27A51C {
         if (asksYesNo) {
             Vec_27A51C pos;
             f32 left = onYes ? -26.0f : 56.0f;
-            pos = *Pane_GetPos(yesNoLine);
+            pos = *(Vec_27A51C *)Pane_GetPos(yesNoLine);
             pos.x += left;
             Pane_SetPos(cursor, &pos);
         }
@@ -1033,7 +1022,6 @@ extern "C" void Popup_UpdateInput(Popup_27A51C *self) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-s32 Layout_GetWidth(void);
 }
 /* opens the window with room for the text and gives back where the text starts */
 extern "C" void Popup_OpenWindow(Popup_27A51C *self, Vec_27A51C *pos, s32 columns, s32 lines, s32 width) {
@@ -1068,14 +1056,13 @@ extern "C" void Popup_OpenWindow(Popup_27A51C *self, Vec_27A51C *pos, s32 column
 #pragma fp_contract off
 extern "C" {
 void Panel_GetCornerSizes(void *, void *, s32);
-void Pane_SetScaleX(void *, f32);
 }
 inline f32 smaller_27B1C4(const f32 &a, const f32 &b) { return a < b ? a : b; }
 /* puts the two decorated edges above and below the window, not wider than the window */
 extern "C" void Popup_PlaceEdges(Popup_27A51C *self) {
     Vec_27A51C middle;
     Vec_27A51C size, top, bottom;
-    middle = *Pane_GetPos(self->window);
+    middle = *(Vec_27A51C *)Pane_GetPos(self->window);
     WindowBox_GetCurrentSize(self->window, &size);
     Panel_GetCornerSizes(&top, &bottom, self->window->style);
     Vec_27A51C pos;
@@ -1148,7 +1135,6 @@ void *PopupLine_Destroy(void *, int);
 void Popup_SetButtonWords(void *, u16 *, void *);
 void Popup_SetRemoteNumber(void *, u16 *, u32);
 void Popup_OpenWindow(Popup_27A51C *, Vec_27A51C *, s32, s32, s32);
-void Pane_AddX(void *, f32);
 }
 static inline void copyText_27B42C(u16 *to, const u16 *from) {
     while (*from != 0xFFFF) *to++ = *from++;
@@ -1243,7 +1229,7 @@ extern "C" void Popup_BuildLines(Popup_27A51C *self, s32 message, s32 form) {
             self->asksNumber = 1;
         } else if (line->flags & 0x10) {
             Pane_AddX(out, 32.0f);
-            Vec_27A51C pos = *Pane_GetPos(out);
+            Vec_27A51C pos = *(Vec_27A51C *)Pane_GetPos(out);
             self->optionPos[self->optionCount] = pos;
             self->optionCount++;
         }

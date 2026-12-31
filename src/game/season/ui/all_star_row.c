@@ -45,7 +45,7 @@ extern void __destroy_arr(void *, void *, int, int);
 extern void *lbl_1_data_150098[];
 void PlaceNumberHolder_Init(int *, int);
 void *AllStarRow_Create(void *);
-extern void PlayerNameCard_PlaceParts(void *, void *, void *);
+extern void PlayerNameCard_PlaceParts(void *, s32, s32 *);
 extern void *WindowHolder_Access(void *);
 int PlayerRowHolder_Get(int *arg0);
 #pragma cplusplus on
@@ -537,7 +537,7 @@ void AllStarRow_Build(void *self_) {
     show5C47E8(PictureHolder_Access(self + 0xe0), 0);
     ((void (*)(void *, void *))PlayerRowHolder_Set)(self + 0xf4, PlayerNameCard_New((void *)NodeHolder_Get((int *)(self + 0xdc))));
     Pane_SetRoot((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), 0);
-    PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), (void *)0x9d2, iconPlaces_150060[0]);
+    PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), 0x9d2, (s32 *)iconPlaces_150060[0]);
     NumberTextHolder_Set(self + 0xf0, NumberText_Create((void *)NodeHolder_Get((int *)(self + 0xdc)), 0, 0x10));
     Pane_SetRoot(NumberTextHolder_Access(self + 0xf0), 0);
     NumberText_SetAlign(NumberTextHolder_Access(self + 0xf0), 1);
@@ -633,7 +633,7 @@ int AllStarRow_ShowPlayer(void *self_, int unused, int info_) {
     Window_AddPicture(WindowHolder_Access(self + 0xf8), 0x9d2, nameText, 0x9d2, namePlace_150050);
     Window_FlushBatch(WindowHolder_Access(self + 0xf8));
     show5C47E8(NodeHolder_Access(self + 0xdc), 1);
-    PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), (void *)0x9d2, iconPlaces_150060[1]);
+    PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), 0x9d2, (s32 *)iconPlaces_150060[1]);
     PlayerNameCard_ShowRecordWithPosition(((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), info);
     show5C47E8((void *)PlaceNumberHolder_Access((void *)(self + 0xfc)), 0);
     t = numberPlaces_150080[0];

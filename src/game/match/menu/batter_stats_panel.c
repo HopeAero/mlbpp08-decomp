@@ -10,8 +10,9 @@
 #include "game/roster/pitch_chart.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/ui/batter_grade_row.h"
 
-extern void Math_ClearVec4(void *);
 
 extern void *lbl_1_data_65398[18];
 #pragma cplusplus on
@@ -180,16 +181,13 @@ public:
 };
 /* Populates the batter game-stats panel with AB/H/HR/RBI numbers and up to eight plate-appearance results. */
 extern "C" void BatterStatsPanel_Fill(u8 *self, s32 a1, u8 *rec, s32 a3) {
-    extern void BatterGradeRow_SetPlayer(void *, s32, s32);
     extern void NumberText_SetValue(void *, s32, s32, s32);
-    extern u16 *Text_GetPlateResultWord(u8);
-    extern u16 *Text_Append(u16 *, u16 *);
     s32 len;
     s32 total;
     s32 i;
     u16 *name;
     (*(V25E6F0 **)(self + 0x1e0))->v44();
-    BatterGradeRow_SetPlayer(*(void **)(self + 0x1e4), a1, a3);
+    BatterGradeRow_SetPlayer(*(void **)(self + 0x1e4), (void *)a1, (void *)a3);
     NumberText_SetValue(*(void **)(self + 0x1ec), rec[0xb], 1, 0);
     NumberText_SetValue(*(void **)(self + 0x1f0), rec[0xc], 1, 0);
     NumberText_SetValue(*(void **)(self + 0x1f4), rec[0x16], 1, 0);

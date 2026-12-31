@@ -28,6 +28,7 @@
 #include "game/ui/scroll_window.h"
 #include "game/roster/packed_player.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/menu/skip_days_menu.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -134,8 +135,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *SeasonOptions_IsDraftOn(void);
-extern void *Draft_Get(void);
-extern void *Draft_GetBoard(void *);
 
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -485,7 +484,7 @@ void *NumberTextHolder_Access(void *);
 void NumberText_SetAlign(void *, s32);
 s32 fn_1_873A4(void *);
 u16 *fn_1_87ED4(void *, s32);
-void PlayerNameCard_ShowPlayer(void *, u16);
+void PlayerNameCard_ShowPlayer(void *, void *);
 void TeamName_ShowTeam(void *, s32);
 void *PlayerRowHolder_Get(void *);
 void Window_AddText(void *, u32, s32, s32, s32);
@@ -600,7 +599,7 @@ extern "C" void TradePanel_Build(void *arg0) {
             Pane_SetPos(WindowHolder_Access(&self->frame[j + i * 3]), &cell);
             ((V5F07A8 *)WindowHolder_Access(&self->frame[j + i * 3]))->vf10(1);
             u16 *name = fn_1_87ED4(&data->side[i], j);
-            PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->card[j + i * 3]), *name);
+            PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->card[j + i * 3]), (void *)*name);
         }
         NumberText_SetValue(NumberTextHolder_Access(&self->number[i]), data->side[i].count, 1, 0);
         ((V5F07A8 *)NumberTextHolder_Access(&self->number[i]))->vf10(Match_IsSeasonMode());
@@ -656,7 +655,7 @@ void Draft_GetUserPicks(u8 *arg0, u16 *arg1, s32 *arg2) {
         arg1[1] = 0;
         *arg2 = 0;
         for (i = 0; i < 2; i++) {
-            u16 r = Draft_GetUserPick(Draft_GetBoard(Draft_Get()), i);
+            u16 r = Draft_GetUserPick((void *)Draft_GetBoard(Draft_Get()), i);
             arg1[*arg2] = r;
             if (r != 0) {
                 *arg0 = 1;

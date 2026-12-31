@@ -20,6 +20,9 @@ void *SeasonStretchEffect_New(void *);
 void *RowWidget_New(void *);
 void StandingsCalc_SortTeams(void *, void *, u32);
 s32 StandingsCalc_CalcMagicNumber(void *, u8 *, s32);
+void RowWidget_Flush(void *, s32);
+void RowWidget_ShowStrip(void *, s32, s32);
+void RowWidget_AddCells(void *, s32, void *, s32);
 
 #ifdef __cplusplus
 }

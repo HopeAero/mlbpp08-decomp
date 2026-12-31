@@ -24,6 +24,8 @@
 #include "game/ui/stretch_frame.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
+#include "game/season/ui/team_player_info_list.h"
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
@@ -38,7 +40,7 @@ class V557C4CB { public:
     virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
     virtual void v68(); virtual void v6C(); virtual void v70(void *);
 };
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void ScrollListBase_SetBlockShoulder(void *, s32);
 #pragma cplusplus reset
@@ -46,7 +48,6 @@ extern void CursorFrame_SetStill(void *, s32);
 
 extern void *lbl_1_data_1476B4[];
 extern u32 lbl_1_data_1476B0;
-extern void Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct VObj557588 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -84,10 +85,6 @@ extern void SlideGroup_Update(void *);
 extern void PlayerRankingsMenu_SwitchRankingCategory(void *, s32);
 extern void PlayerRankingsMenu_FillRankedPlayers(void *);
 extern void PlayerRankingsMenu_SetRankingFocus(void *, s32);
-extern s32 RankingColumn_GetCount(s32);
-extern u8 *RankingColumn_Get(s32, s32);
-extern void RankingColumn_SetBestAndWorst(s32, s32, s32, s32);
-extern s32 SeasonTeamPicker_GetTeam(void *);
 extern void PlayerRankingsMenu_ApplyTeamSelection(void *, s32);
 #pragma cplusplus on
 struct V557B48 {
@@ -279,7 +276,7 @@ void PlayerRankingsMenu_New(s32 arg0) {
     void *p = Memory_New(0x4750);
     void *q = p ? PlayerRankingsMenu_Create(p, 0, 0) : p;
     if (q != 0) {
-        Task_Start(q, arg0, -1);
+        Task_Start(q, (void *)arg0, -1);
     }
 }
 
@@ -651,7 +648,7 @@ void PlayerRankingsMenu_RefreshTabStatistics(void *self, s32 arg1) {
     u8 *arg0 = self;
     s32 count;
     s32 i;
-    count = RankingColumn_GetCount(arg1);
+    count = (s32)RankingColumn_GetCount(arg1);
     for (i = 0; i < count; i++) {
         s32 a = *(s32 *)RankingColumn_Get(arg1, i);
         PlayerRanking_SortByStat(arg0 + 0x2C1C, a, *(s32 *)(arg0 + 0x4704), 0);
@@ -678,13 +675,12 @@ extern "C" void PlayerRankingsMenu_SwitchRankingCategory(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void GridScrollList_SetCursorStill(void *, s32);
 /* Switches focus between the rankings list and team selector. */
 void PlayerRankingsMenu_SetRankingFocus(void *arg0, s32 arg1) {
     u8 *p = arg0;
     s32 i = 0;
     for (; i < 3; i++) {
-        GridScrollList_SetCursorStill(*(void **)(p + 0x4730), arg1);
+        GridScrollList_SetCursorStill(*(void **)(p + 0x4730), (void *)arg1);
         CursorFrame_SetStill(*(void **)(p + 0x473C), arg1);
         p += 4;
     }
@@ -787,7 +783,7 @@ void PlayerRankingsMenu_FillRankedPlayers(void * self_) {
 #pragma pop
 
 extern void *SeasonMessagePanel_SetMessageText(void *, void *);
-extern void HelpBox_SetText(void *, s32);
+extern void HelpBox_SetText(void *, void *);
 #pragma cplusplus on
 /* Shows guidance for the selected ranking statistic. */
 extern "C" void PlayerRankingsMenu_RefreshStatisticHelp(V557B48 *arg0) {
@@ -800,7 +796,7 @@ extern "C" void PlayerRankingsMenu_RefreshStatisticHelp(V557B48 *arg0) {
         if (m == 0) {
             SeasonMessagePanel_SetMessageText(*(u8 **)(self + 0x4728), ((void *(*)(int))StatText_Get)(1));
         } else if (m == 1) {
-            HelpBox_SetText(*(void **)(self + 0x472C), (s32)((void *(*)(int))StatText_Get)(1));
+            HelpBox_SetText(*(void **)(self + 0x472C), (void *)((s32)((void *(*)(int))StatText_Get)(1)));
         }
         *(s32 *)(self + 0x4708) = b[1];
     }
@@ -829,9 +825,9 @@ typedef struct { f32 x, y, z, w; } Point556 __attribute__((aligned(16)));
 /* Creates the tab picture and controls for one ranking category. */
 extern "C" void PlayerRankingsMenu_BuildRankingTab(Screen556 *self, s32 kind, s32 visible, s32 *columns, s32 place) {
     Pos556 pos;
-    self->tab[kind] = Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0x7F, tabTex556[kind], tabPos556[place]);
+    self->tab[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x7F, tabTex556[kind], tabPos556[place]);
     ((V557C4CA *)self->tab[kind])->v10(visible);
-    self->list[kind] = PlayerRankingList_New(self, Screen_GetLayer(self, 9), columns);
+    self->list[kind] = PlayerRankingList_New(self, (void *)Screen_GetLayer(self, 9), columns);
     SeasonLayout_GetPicturePosition(&pos, 0x7F, listPos556);
     ((V557C4CB *)self->list[kind])->v70(&pos);
     ScrollListBase_SetBlockShoulder(self->list[kind], 1);
@@ -872,8 +868,7 @@ void *PresetPlayerRankingsMenu_Create(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void *Screen_GetLayer(void *, s32);
-void LeagueTeamPicker_AddTeam(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 void *HelpBox_New(void *, s32, s32);
 s32 Rect_GetWidth(void *);
 void *LeagueTeamPicker_New(void *, void *, s32);
@@ -881,7 +876,6 @@ void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
 void PlayerRankingsMenu_SetStep(void *, s32);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 void SeasonMessagePanel_SetCharacter(void *, s32);
-s32 SeasonTeamPicker_GetTeam(void *);
 s32 League_GetTeamCount(void);
 void PlayerRankingsMenu_SwitchRankingCategory(void *, s32);
 void PlayerRankingsMenu_ApplyTeamSelection(void *, s32);
@@ -936,24 +930,24 @@ extern "C" void PlayerRankingsMenu_BuildRankingControls(void *arg) {
     Screen556 *self = (Screen556 *)arg;
     n = ((Panel556 *)self)->vF0();
     if (self->teamKind == 0) {
-        self->team = SeasonTeamPicker_New(self, Screen_GetLayer(self, 9), 0xF);
+        self->team = SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 9), 0xF);
         Point556 pos;
         SeasonLayout_GetPicturePosition(&pos, 0x7F, teamPos);
         TeamPicker_SetPos(self->team, &pos);
         SeasonTeamPicker_AddTeamsAndGroups(self->team);
     } else if (self->teamKind == 1) {
-        self->team = LeagueTeamPicker_New(self, Screen_GetLayer(self, 9), 0xF);
+        self->team = LeagueTeamPicker_New(self, (void *)Screen_GetLayer(self, 9), 0xF);
         Point556 pos;
         SeasonLayout_GetPicturePosition(&pos, 0x7F, teamPos);
         TeamPicker_SetPos(self->team, &pos);
         for (s32 i = 0; i < League_GetTeamCount(); i++) {
-            LeagueTeamPicker_AddTeam(self->team, i);
+            LeagueTeamPicker_AddTeam(self->team, (void *)i);
         }
         TeamPicker_AddToLeague(self->team, 2, 0x9B);
         TeamPicker_SetIndex(self->team, 0);
     }
     for (s32 i = 0; i < 3; i++) {
-        self->marker[i] = CursorFrame_New(Screen_GetLayer(self, 0xC), 0);
+        self->marker[i] = CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
         Pane_SetRoot(self->marker[i], 0);
         Math_ClearVec4(&step);
         Point556 gap;
@@ -966,14 +960,14 @@ extern "C" void PlayerRankingsMenu_BuildRankingControls(void *arg) {
         TabbedScrollList_InitHeader(self->list[i], self->marker[i], &pos, &step, n, 0, 0);
     }
     if (self->helpKind == 0) {
-        self->help = SeasonMessagePanel_New(self, Screen_GetLayer(self, 0xD));
+        self->help = SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 0xD));
         Point556 pos;
         SeasonLayout_GetPicturePosition(&pos, 0x7F, helpPos);
         Pane_SetPos(self->help, &pos);
         SeasonMessagePanel_SetCharacter(self->help, 3);
         ((Panel556 *)self->help)->p10(0);
     } else if (self->helpKind == 1) {
-        self->message = HelpBox_New(Screen_GetLayer(self, 0xD), 0x100, 0x30);
+        self->message = HelpBox_New((void *)Screen_GetLayer(self, 0xD), 0x100, 0x30);
         Pane_SetRoot(self->message, 0);
         ((Panel556 *)self->message)->p10(0);
         Point556 pos;
@@ -999,7 +993,7 @@ void PlayerRankingsMenu_OpenWithPreset(s32 arg0) {
     void *p = Memory_New(0x4750);
     void *q = p ? PresetPlayerRankingsMenu_Create(p) : p;
     if (q != 0) {
-        Task_Start(q, arg0, -1);
+        Task_Start(q, (void *)arg0, -1);
     }
 }
 

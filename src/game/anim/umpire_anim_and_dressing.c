@@ -5,6 +5,7 @@
 #include "game/anim/pitcher_anim.h"
 #include "game/anim/anim.h"
 #include "game/model/model.h"
+#include "game/sound/commentary_queue.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -85,8 +86,6 @@ typedef struct { u8 pad0[0x20]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; vo
 #define S23D38_DST { S23D38_SRC, 0 }
 typedef struct { char pad[0x14]; int motion; int nextMotion; int timer; int pad2; int arr[3]; int idx; } Fn1476D4S;
 extern s32 Anim_Advance(void *, s32, s32, s32, f32);
-extern s32 UmpireMotions_GetMotion(void *, s32);
-extern s32 UmpireMotions_GetFile(void *);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 typedef struct Counter3B { void *unk0; void *anim; u8 pad8[0x14]; s32 timer; u8 pad20[4]; s32 count[3]; s32 index; } Counter3B;
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
@@ -792,7 +791,7 @@ extern "C" void UmpireAnim_RunReady(StepRun *arg0) {
 void UmpireAnim_StartReady(s32 *arg0) {
     s32 i;
     s32 r;
-    r = UmpireMotions_GetMotion((void *)arg0[4], 0);
+    r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 0);
     Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
     PlateModel_NoteMotion((void *)arg0[3], 0, 0, 0, 2);
     arg0[5] = arg0[6];
@@ -861,7 +860,7 @@ extern "C" void UmpireAnim_RunStrike(StepRun *arg0) {
 void UmpireAnim_StartStrike(s32 *arg0) {
     s32 r;
     s32 i;
-    r = UmpireMotions_GetMotion((void *)arg0[4], 1);
+    r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 1);
     Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
     PlateModel_NoteMotion((void *)arg0[3], 0, 1, 0, 2);
     arg0[5] = arg0[6];
@@ -890,7 +889,7 @@ void UmpireAnim_StartStrikeReturn(s32 *arg0) {
     s32 r;
     s32 i;
     if (arg0[7] <= 0) {
-        r = UmpireMotions_GetMotion((void *)arg0[4], 2);
+        r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 2);
         Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
         PlateModel_NoteMotion((void *)arg0[3], 0, 2, 0, 2);
         arg0[5] = 2;
@@ -966,7 +965,7 @@ void UmpireAnim_EndStrike(void) {}
 /* Starts the umpire's gesture for a ball. */
 void UmpireAnim_StartBall(Unk145BA0 *arg0) {
     s32 i;
-    s32 a = UmpireMotions_GetMotion(arg0->motions, 3);
+    s32 a = (s32)UmpireMotions_GetMotion(arg0->motions, 3);
     Anim_StartMotion(arg0->anim, UmpireMotions_GetFile(arg0->motions), a, 0, 2);
     PlateModel_NoteMotion(arg0->model, 0, 3, 0, 2);
     arg0->motion = arg0->nextMotion;
@@ -994,7 +993,7 @@ void UmpireAnim_StartBallReturn(s32 *arg0) {
     s32 r;
     s32 i;
     if (arg0[7] <= 0) {
-        r = UmpireMotions_GetMotion((void *)arg0[4], 4);
+        r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 4);
         Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
         PlateModel_NoteMotion((void *)arg0[3], 0, 4, 0, 2);
         arg0[5] = 4;
@@ -1070,7 +1069,7 @@ void UmpireAnim_EndBall(void) {}
 /* Starts the umpire's gesture for a batter hit by the pitch. */
 void UmpireAnim_StartHitByPitch(Unk145BA0 *arg0) {
     s32 i;
-    s32 a = UmpireMotions_GetMotion(arg0->motions, 5);
+    s32 a = (s32)UmpireMotions_GetMotion(arg0->motions, 5);
     Anim_StartMotion(arg0->anim, UmpireMotions_GetFile(arg0->motions), a, 0, 2);
     PlateModel_NoteMotion(arg0->model, 0, 5, 0, 2);
     arg0->motion = arg0->nextMotion;
@@ -1098,7 +1097,7 @@ void UmpireAnim_StartHitByPitchReturn(s32 *arg0) {
     s32 r;
     s32 i;
     if (arg0[7] <= 0) {
-        r = UmpireMotions_GetMotion((void *)arg0[4], 4);
+        r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 4);
         Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
         PlateModel_NoteMotion((void *)arg0[3], 0, 4, 0, 2);
         arg0[5] = 6;
@@ -1185,7 +1184,7 @@ void UmpireAnim_StartCloseBall(s32 *arg0) {
     s32 r;
     s32 i;
     if (arg0[7] <= 0) {
-        r = UmpireMotions_GetMotion((void *)arg0[4], 7);
+        r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 7);
         Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
         PlateModel_NoteMotion((void *)arg0[3], 0, 7, 0, 2);
         arg0[arg0[12] + 9] += 1;
@@ -1270,7 +1269,7 @@ void UmpireAnim_StartLastStrike(s32 *arg0) {
     s32 r;
     s32 i;
     if (arg0[7] <= 0) {
-        r = UmpireMotions_GetMotion((void *)arg0[4], 8);
+        r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 8);
         Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
         PlateModel_NoteMotion((void *)arg0[3], 0, 8, 0, 2);
         arg0[arg0[12] + 9] += 1;
@@ -1358,7 +1357,7 @@ void UmpireAnim_StartFoul(s32 *arg0) {
     s32 r;
     s32 i;
     if (arg0[7] <= 0) {
-        r = UmpireMotions_GetMotion((void *)arg0[4], 9);
+        r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 9);
         Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
         PlateModel_NoteMotion((void *)arg0[3], 0, 9, 0, 2);
         arg0[arg0[12] + 9] += 1;
@@ -1446,7 +1445,7 @@ void UmpireAnim_StartHomeRun(s32 *arg0) {
     s32 r;
     s32 i;
     if (arg0[7] <= 0) {
-        r = UmpireMotions_GetMotion((void *)arg0[4], 10);
+        r = (s32)UmpireMotions_GetMotion((void *)arg0[4], 10);
         Anim_StartMotion((void *)arg0[1], UmpireMotions_GetFile((void *)arg0[4]), r, 0, 2);
         PlateModel_NoteMotion((void *)arg0[3], 0, 10, 0, 2);
         arg0[arg0[12] + 9] += 1;

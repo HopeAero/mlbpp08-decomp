@@ -27,6 +27,16 @@
 #include "game/season/contract.h"
 #include "game/season/ui/roster_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/season/contract_offers.h"
+#include "game/season/menu/draft_prospect_menu.h"
+#include "game/season/season_save.h"
+#include "game/season/ui/offer_dialog.h"
+#include "game/season/ui/player_move_list.h"
+#include "game/season/ui/season_own_part_panel.h"
+#include "game/ui/scroll_window.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -96,13 +106,10 @@ extern void Screen_SetState(void *, int);
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void SearchSession_SetMode(void *, int);
-extern void SeasonTradeState_Open(void);
 extern u32 PlayerTable_GetMainPosition(u16);
-extern s32 Finance_CalcPayroll(void);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void *Window_New(void *);
 typedef struct Unk556F1C_Entry {
     s32 unk0;
     s32 unk4;
@@ -120,7 +127,6 @@ extern void RosterRow_Copy(void *, void *);
 extern void Pane_SetPos(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
 extern void SeasonScreen_Init(void *);
-extern void *WinterFreeAgents_Get(void);
 extern void *RosterRowList_Destroy(void *, s32);
 extern void *Season_GetCalendar(void);
 #pragma cplusplus on
@@ -148,7 +154,6 @@ extern void FreeAgentMenu_BuildSigningControls(void *);
 extern void FreeAgentMenu_BuildRosterTabs(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Screen_AddTitleAt(void *, f32, f32, int, int);
-extern u8 *SeasonTradeState_GetSearch(void);
 
 #pragma cplusplus on
 struct VObjC0 {
@@ -176,20 +181,15 @@ struct Obj6813 {
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
-void *SeasonTradeState_Get(void);
-s32 YesNoWindow_IsWaiting(s32);
-s32 YesNoWindow_ReadAnswer(s32);
-void CursorFrame_SetStill(s32, s32);
+void CursorFrame_SetStill(void *, s32);
 extern void Screen_SetState(void *, int);
 void SeasonScreen_RequestCommonFiles(void *);
 void SeasonScreen_Build(void *);
 extern s32 YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern void fn_1_4C488(s32, s32);
 extern s32 CandidateList_GetSelectedIndex(void *);
 extern void CandidateList_SetCursorStill();
 extern void *PlayerTable_GetById(u32);
 extern u8 PackedPlayer_GetMainPosition(void);
-extern void OfferDialog_ShowPlayer(void *, void *);
 extern s32 Roster_GetTeamSize(void *, s32);
 extern void Trade_SwapPlayers(void *, void *, u16, s32, u16, s32);
 extern void *Roster_GetManager(void);
@@ -276,7 +276,7 @@ extern "C" void SlideGroup_Add(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern "C" void YesNoWindow_SetText(s32, void *, s32, s32, s32);
+extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline on
 
@@ -369,7 +369,6 @@ extern u32 lbl_1_data_157DB0[];
 extern void RosterEventReviewMenu_SetListFocus(void *, s32);
 extern void RosterEventReviewMenu_FillEventRows(void *, void *);
 extern void *TabbedRowList_GetCursor(void *);
-extern void *SeasonTeamPicker_GetTeam(void *);
 
 extern void *RosterRowList_Create(void *);
 
@@ -458,21 +457,20 @@ extern "C" void RosterEventReviewMenu_HandleReviewInput(u8 *arg0) {
 void RosterEventReviewMenu_FinishTeamChange(u8 *arg0) {
     if (TeamPicker_IsMoving(*(void **)(arg0 + 0x10000 - 0x32B8)) == 0) {
         RosterEventReviewMenu_SetListFocus(arg0, 0);
-        RosterEventReviewMenu_FillEventRows(arg0, SeasonTeamPicker_GetTeam(*(void **)(arg0 + 0x10000 - 0x32B8)));
+        RosterEventReviewMenu_FillEventRows(arg0, (void *)SeasonTeamPicker_GetTeam(*(void **)(arg0 + 0x10000 - 0x32B8)));
         RosterEventReviewMenu_SetStep(arg0, 0);
     }
 }
 
 extern s32 SeasonTeamPicker_MatchesTeam(void *, s32, s32);
-extern void PlayerMoveList_AppendMove(void *, s32, s32);
 extern void ScrollList_SetCount(void *, s32, s32);
 s32 RosterRowList_GetCount(int *);
 void RosterRowList_GetRow(void *);
 /* Switches between the event list and team selection controls. */
 void RosterEventReviewMenu_SetListFocus(void *self, s32 arg1) {
     u8 *arg0 = (u8 *)self;
-    CursorFrame_SetStill((s32)TabbedRowList_GetCursor(*(void **)(arg0 + 0x10000 - 0x32B0)), arg1);
-    CursorFrame_SetStill(*(s32 *)(arg0 + 0x10000 - 0x32AC), arg1);
+    CursorFrame_SetStill((void *)((s32)TabbedRowList_GetCursor(*(void **)(arg0 + 0x10000 - 0x32B0))), arg1);
+    CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x10000 - 0x32AC)), arg1);
     TeamPicker_SetInactive(*(void **)(arg0 + 0x10000 - 0x32B8), arg1);
 }
 
@@ -518,7 +516,6 @@ void RosterRowList_GetRow(void *arg0) {
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) B64CD78;
 class V64CD78 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void f28(void *); };
 typedef struct { u8 pad[0xCD48]; void *x32b8; void *x32b4; V64CD78 *x32b0; void *x32ac; } S64CD78;
-extern "C" V64CD78 *PlayerMoveList_New(void *, void *);
 extern "C" void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -541,7 +538,7 @@ extern "C" void RosterEventReviewMenu_BuildReviewControls(void *self_) {
     Pane_SetRoot(self->x32b4, 0);
     SeasonLayout_GetPicturePosition(&b1, 0x944, t[1]);
     Pane_SetPos(self->x32b4, &b1);
-    self->x32b0 = PlayerMoveList_New(self, Screen_GetLayer(self, 9));
+    self->x32b0 = (V64CD78 *)PlayerMoveList_New(self, Screen_GetLayer(self, 9));
     SeasonLayout_GetPicturePosition(&b2, 0x944, t[3]);
     self->x32b0->f28(&b2);
     Math_ClearVec4(&b3);
@@ -577,7 +574,6 @@ void *FreeAgentMenu_New(void *arg0) {
 /* Prepares the free agent signing screen. */
 void *FreeAgentMenu_Create(void *arg0) {
     extern void *lbl_1_data_157FC0[];
-    extern void RosterRow_Create(void *);
     extern void *RosterRowList_Create(void *);
     typedef struct {
         char unk0[0x4C];
@@ -716,7 +712,7 @@ void FreeAgentMenu_StartEnter(u8 *arg0) {
 
 void FreeAgentMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    if (PlayerSearch_GetChosenPlayer(SeasonTradeState_GetSearch()) == 0) {
+    if (PlayerSearch_GetChosenPlayer((u8 *)SeasonTradeState_GetSearch()) == 0) {
         (*(struct VObj64C **)(arg0 + 0x20614))->vf10(1);
     }
 }
@@ -791,7 +787,6 @@ extern "C" void FreeAgentMenu_SetSessionRowCount(u8 *arg0, s32 arg1);
 extern "C" void FreeAgentMenu_SaveOriginalRosterRows(void *self, void *src);
 extern "C" void FreeAgentMenu_RestoreSavedOfferRows(u8 *arg0);
 extern "C" void FreeAgentMenu_FinishSigning(u8 *arg0, s32 arg1);
-extern "C" s32 TabbedScrollList_GetHeaderIndex(void *);
 extern "C" void FreeAgentMenu_MarkSigningCandidate(u8 *arg0);
 extern "C" void FreeAgentMenu_OpenPlayerOfferPanel(void *self);
 extern "C" s32 PlayerSearch_GetMode(void);
@@ -826,7 +821,7 @@ extern "C" void FreeAgentMenu_HandleSigningInput(u8 *self) {
         } else if ((*(V64D5CC **)(self + 0x2061c))->m12() != 0) {
             if (CandidateList_GetTabCount(*(void **)(self + 0x2061c)) != 0) {
                 if (Input_IsAcceptPressed(0) != 0) {
-                    if (((s32 (*)(void *))PlayerSearch_GetMode)(SeasonTradeState_GetSearch()) == 2) {
+                    if (((s32 (*)(void *))PlayerSearch_GetMode)((u8 *)SeasonTradeState_GetSearch()) == 2) {
                         FreeAgentMenu_OpenPlayerOfferPanel(self);
                         Sound_PlayEffect(Engine_GetSound(), 0x100e);
                     } else {
@@ -892,24 +887,19 @@ void FreeAgentMenu_FinishSigningMessage(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 YesNoWindow_IsWaiting(s32);
-extern "C" s32 YesNoWindow_ReadAnswer(s32);
-extern "C" void CursorFrame_SetStill(s32, s32);
+extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 fn_1_81B80(void *);
 extern "C" s32 fn_1_81B84(void *, void *);
 extern "C" void RosterRowList_CursorEnd(void *result, void *vec);
 extern "C" void RosterRowList_CursorBegin(void *result, u32 vec);
-extern "C" void *WinterFreeAgents_Get(void);
-extern "C" void WinterFreeAgents_AnswerOffers(void *);
-extern "C" void SeasonTradeState_Close(void);
 extern "C" void Screen_SetState(void *, int);
 /* Confirms the staged offseason offers and continues to the next screen. */
 extern "C" void FreeAgentMenu_ConfirmOffseasonOffers(u8 *arg0) {
     s32 i;
     s32 begin[2];
     s32 end[2];
-    if (YesNoWindow_IsWaiting(*(s32 *)(arg0 + 0x20618)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(s32 *)(arg0 + 0x20618)) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(*(s32 *)(arg0 + 0x20618))) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)(*(s32 *)(arg0 + 0x20618))) != 0) {
             fn_1_81B80(arg0 + 0x16434);
             for (i = 0; i < *(s32 *)(arg0 + 0x10000 - 0x3FE0); i++) {
                 *(s32 *)(arg0 + i * 0x4C + 0x2BAC) = 0x2C;
@@ -918,12 +908,12 @@ extern "C" void FreeAgentMenu_ConfirmOffseasonOffers(u8 *arg0) {
             RosterRowList_CursorEnd(end, arg0 + 0x16434);
             RosterRowList_CursorBegin(begin, (u32)(arg0 + 0x16434));
             FreeAgentMarket_LoadRows(WinterFreeAgents_Get(), begin, end);
-            WinterFreeAgents_AnswerOffers(WinterFreeAgents_Get());
+            WinterFreeAgents_AnswerOffers((u8 *)WinterFreeAgents_Get());
             SeasonTradeState_Close();
             ((struct VObjC0 *)arg0)->vfC0((void *)0xED, 0);
             Screen_SetState(arg0, 7);
         } else {
-            CursorFrame_SetStill(*(s32 *)(arg0 + 0x20614), 0);
+            CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x20614)), 0);
             FreeAgentMenu_SetStep(arg0, 0);
         }
     }
@@ -986,8 +976,7 @@ void FreeAgentMenu_FinishContractPanelSlide(u8 *arg0) {
 
 extern s32 OfferDialog_GetChoice(void *);
 extern s32 OfferDialog_GetSalary(void *);
-extern s32 OfferDialog_GetYears(void *);
-extern void RosterRow_SetOfferingTeam(u8 *, void *, s32);
+extern void *OfferDialog_GetYears(void *);
 extern void CandidateList_SetSelectedChecked(void *, s32);
 extern void FreeAgentMenu_RefreshResetButton(u8 *);
 extern void FreeAgentMenu_ShowHighlightedPlayer(u8 *);
@@ -999,11 +988,11 @@ void FreeAgentMenu_ApplyOfferChoice(u8 *arg0) {
 
     if (result == 2) {
         *(s32 *)(ent + 4) = OfferDialog_GetSalary(((void **)(arg0 + 0x20608))[arg0[0x10000 - 0x3FE8]]);
-        *(s32 *)(ent + 8) = OfferDialog_GetYears(((void **)(arg0 + 0x20608))[arg0[0x10000 - 0x3FE8]]);
-        RosterRow_SetOfferingTeam(ent, Season_GetUserTeam(), 1);
+        *(s32 *)(ent + 8) = (s32)OfferDialog_GetYears(((void **)(arg0 + 0x20608))[arg0[0x10000 - 0x3FE8]]);
+        RosterRow_SetOfferingTeam(ent, (s32)Season_GetUserTeam(), 1);
         CandidateList_SetSelectedChecked(*(void **)(arg0 + 0x2061C), 1);
     } else if (result == 3) {
-        RosterRow_SetOfferingTeam(ent, Season_GetUserTeam(), 0);
+        RosterRow_SetOfferingTeam(ent, (s32)Season_GetUserTeam(), 0);
         CandidateList_SetSelectedChecked(*(void **)(arg0 + 0x2061C), 0);
     }
     if (result != 0) {
@@ -1015,12 +1004,11 @@ void FreeAgentMenu_ApplyOfferChoice(u8 *arg0) {
 
 extern s32 PlayerSearch_GetMode(void);
 extern void FreeAgentMenu_ApplyInSeasonSignings(void *);
-extern void SeasonTradeState_Close(void);
 extern void YesNoWindow_Open(void *, s32, s32);
 void FreeAgentMenu_FinishSigning(u8 *arg0, s32 arg1) {
     SeasonTradeState_GetSearch();
     if (PlayerSearch_GetMode() == 2) {
-        CursorFrame_SetStill(*(s32 *)(arg0 + 0x20614), 1);
+        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x20614)), 1);
         YesNoWindow_Open(*(void **)(arg0 + 0x20618), 1, 1);
         FreeAgentMenu_SetStep(arg0, 1);
     } else {
@@ -1178,8 +1166,6 @@ extern "C" void *PlayerTable_GetById(u32);
 extern "C" A64E0DC *Season_GetMode(void);
 extern "C" void PlayerCard_SetFilled(void *, s32);
 extern "C" void SeasonPlayerCard_ShowById(void *, u16);
-extern "C" s32 RosterRow_IsOfferingTeam(void *, void *);
-extern "C" void *RosterRow_CountOfferingTeams(void *);
 extern "C" void *Player_GetTeam(void *);
 extern "C" u8 *FreeAgentMenu_FindHighlightedOfferRow(u8 *);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
@@ -1204,10 +1190,10 @@ extern "C" void FreeAgentMenu_ShowHighlightedPlayer(u8 *self) {
             p = PlayerTable_GetById(id);
             NumberText_SetValue(*(void **)(self + 0x20000 + 0x5D4), Season_GetMode()->v2(p), 1, 0);
             ((B64E0DC *)self)->v59(id);
-            if (RosterRow_IsOfferingTeam(e, Season_GetUserTeam()) != 0) {
-                ((B64E0DC *)self)->v61(*(s32 *)(e + 4), *(s32 *)(e + 8), RosterRow_CountOfferingTeams(e));
+            if (RosterRow_IsOfferingTeam(e, (s32)Season_GetUserTeam()) != 0) {
+                ((B64E0DC *)self)->v61(*(s32 *)(e + 4), *(s32 *)(e + 8), (void *)RosterRow_CountOfferingTeams(e));
             } else {
-                ((B64E0DC *)self)->v61(-1, -1, RosterRow_CountOfferingTeams(e));
+                ((B64E0DC *)self)->v61(-1, -1, (void *)RosterRow_CountOfferingTeams(e));
             }
             SeasonPlayerCard_ShowById(*(void **)(self + 0x20000 + 0x604), id);
             PlayerCard_SetFilled(*(void **)(self + 0x20000 + 0x604), 1);
@@ -1309,11 +1295,8 @@ extern "C" void *CandidateList_UpdateRowCount(void *);
 extern "C" s32 Roster_GetTeamSize(void *, s32);
 extern "C" u16 fn_1_107A00(s32, s32, s32);
 extern "C" u32 PlayerTable_GetMainPosition(u16);
-extern "C" s32 fn_1_6464F8(void *, u8);
-extern "C" s32 Finance_CalcPayroll(void);
 extern "C" void *Season_GetCalendar(void);
-extern "C" void *Season_GetLastSeasonIndex(void *);
-extern "C" s32 Finance_GetTaxLimit(void *);
+extern "C" s32 Season_GetLastSeasonIndex(void *);
 extern "C" void FreeAgentMenu_ShowHighlightedPlayer(u8 *self);
 extern "C" void FreeAgentMenu_RefreshResetButton(u8 *arg0);
 struct E64E5E8 { u8 pad0[0xC]; u16 id; u8 padE[6]; s32 kind; u8 pad18[0x4C - 0x18]; };
@@ -1397,7 +1380,7 @@ extern "C" void FreeAgentMenu_RefreshTotals(void *self_) {
             ids[n] = id;
             n++;
         } else {
-            if (RosterRow_IsOfferingTeam(&self->list[i], ((void *(*)(void *))Season_GetUserTeam)(CandidateList_AddPlayer(S8(0x2061C), id, 0x2C))) != 0) {
+            if (RosterRow_IsOfferingTeam(&self->list[i], (s32)(((void *(*)(void *))Season_GetUserTeam)(CandidateList_AddPlayer(S8(0x2061C), id, 0x2C)))) != 0) {
             CandidateList_CheckRow(S8(0x2061C), i, 1);
             }
             m++;
@@ -1431,7 +1414,7 @@ extern "C" void FreeAgentMenu_RefreshTotals(void *self_) {
     {
         s32 k;
         for (k = 0; k < 9; k++) {
-            RosterPanel_SetCellValue(S8(0x20600), 1, k, fn_1_6464F8(S8(0x2061C), k + 1));
+            RosterPanel_SetCellValue(S8(0x20600), 1, k, fn_1_6464F8((u8 *)S8(0x2061C), (u8)(k + 1)));
         }
         RosterPanel_SetCellValue(S8(0x20600), 1, 9, m);
     }
@@ -1439,7 +1422,7 @@ extern "C" void FreeAgentMenu_RefreshTotals(void *self_) {
         s32 t = self->count(n, ids);
         RosterPanel_SetCellValue(S8(0x20600), 2, 0, t + Finance_CalcPayroll());
     }
-    RosterPanel_SetCellValue(S8(0x20600), 2, 1, Finance_GetTaxLimit(Season_GetLastSeasonIndex(Season_GetCalendar())));
+    RosterPanel_SetCellValue(S8(0x20600), 2, 1, Finance_GetTaxLimit((s32)((void *)Season_GetLastSeasonIndex(Season_GetCalendar()))));
     RosterPanel_SetCellValue(S8(0x20600), 2, 2, Finance_GetMoney());
     FreeAgentMenu_ShowHighlightedPlayer((u8 *)self);
     FreeAgentMenu_RefreshResetButton((u8 *)self);
@@ -1480,7 +1463,7 @@ u32 lbl_1_data_157FA0[6] = {0x4000007C, 0x40000080, 0x40000084, 0x40000088, 0x40
 u32 lbl_1_data_157FB8 = 0x4000006C;
 extern "C" {
  void *CandidateList_New(void *, void *, void *); void Window_AddTextArray(void *, void *, void *, s32, void *, s32 *);
-void *RosterPanel_New(void *); void RosterPanel_SetMode(void *, s32); void *SeasonPlayerCard_New(void *, void *, s32, s32, s32); void *PlayerCard_GetNode(void *);
+void *RosterPanel_New(void *); void RosterPanel_SetMode(void *, s32); void *SeasonPlayerCard_New(void *, void *, s32, s32, s32); 
  void NumberText_SetAlign(void *, s32);  void *OfferDialog_New(void *, void *, s32, s32);
 s32 Rect_GetWidth(void *); 
 }
@@ -1572,9 +1555,9 @@ extern "C" void FreeAgentMenu_BuildSigningControls(void *self) {
     Pane_SetPos(O(0x600), &r5);
     RosterPanel_SetMode(O(0x600), 0);
     O(0x604) = SeasonPlayerCard_New(self, GET(9), 1, 0, 0);
-    SEL(PlayerCard_GetNode(O(0x604)));
+    SEL((void *)PlayerCard_GetNode(O(0x604)));
     RECT(r6, lbl_1_data_157F98);
-    Pane_SetPos(PlayerCard_GetNode(O(0x604)), &r6);
+    Pane_SetPos((void *)PlayerCard_GetNode(O(0x604)), &r6);
     for (i = 0; i < 6; i++) {
         OI(0x5D4) = NumberText_Create(GET(9), 0, 0x10);
         SEL(OI(0x5D4));
@@ -1593,16 +1576,14 @@ extern "C" void FreeAgentMenu_BuildSigningControls(void *self) {
         OfferDialog_GetRoot(OI(0x608))->vf10(0);
     }
     O(0x618) = (void *)YesNoWindow_Add(GET(0xD), 1, 5, 0, 0);
-    fn_1_4C488((s32)O(0x618), 0);
-    YesNoWindow_SetText((s32)O(0x618), Text_GetSeasonText(0x17, 0), 1, 0, 0x19);
+    fn_1_4C488((void *)O(0x618), 0);
+    YesNoWindow_SetText((void *)O(0x618), Text_GetSeasonText(0x17, 0), 1, 0, 0x19);
     O(0x610) = MessageWindow_New(GET(0xD), 1, 5);
     SEL(O(0x610));
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void WinterFreeAgents_New(void);
-extern void fn_1_5F14D4(void);
 extern void RosterSort_SortRows(void *, s32);
 void FreeAgentMenu_SaveStagedOfferRows(void *self, void *src);
 #pragma use_lmw_stmw on
@@ -1621,7 +1602,7 @@ void FreeAgentMenu_LoadFreeAgentRoster(u8 *arg0) {
             *(s32 *)(arg0 + i * 0x4C + 0x2BAC) = 0x2C;
         }
         SeasonTradeState_Open();
-        SearchSession_SetMode(SeasonTradeState_GetSearch(), 2);
+        SearchSession_SetMode((u8 *)SeasonTradeState_GetSearch(), 2);
         FreeAgentMenu_SaveOriginalRosterRows(SeasonTradeState_Get(), arg0 + 0x2B98);
         FreeAgentMenu_SaveStagedOfferRows(SeasonTradeState_Get(), arg0 + 0x2B98);
         FreeAgentMenu_SetSessionRowCount(SeasonTradeState_Get(), n);
@@ -1697,15 +1678,12 @@ public:
     virtual void v57();
     virtual void v58();
 };
-extern "C" void *SeasonTradeState_Get(void);
-extern "C" u8 *SeasonTradeState_GetSearch(void);
 extern "C" void FreeAgentMenu_CopyOriginalRosterRows(void *, void *);
 extern "C" s32 FreeAgentMenu_GetSessionRowCount(u8 *);
 extern "C" void TabbedScrollList_InitHeaderByIds(s32, s32, s32, void *, s32, s32, s32);
 extern "C" void FreeAgentMenu_RefreshTotals(void *);
 extern "C" void FreeAgentMenu_CopySavedOfferRows(void *, void *);
 extern "C" s32 PlayerSearch_GetMode(void);
-extern "C" void ScrollList_SetIndex(s32, s32, s32, s32);
 extern "C" void FreeAgentMenu_ShowHighlightedPlayer(u8 *);
 extern "C" void FreeAgentMenu_SetStep(u8 *, s32);
 extern "C" u8 lbl_1_data_157F88[];
@@ -1719,7 +1697,7 @@ void FreeAgentMenu_BuildRosterTabs(void * self_) {
     ((A64EF10 *)self)->v58();
     FreeAgentMenu_CopyOriginalRosterRows(SeasonTradeState_Get(), self + 0x2B98);
     *(s32 *)(self + 0x10000 - 0x3FE0) = FreeAgentMenu_GetSessionRowCount((u8 *)SeasonTradeState_Get());
-    v = PlayerSearch_GetChosenPlayer(SeasonTradeState_GetSearch());
+    v = PlayerSearch_GetChosenPlayer((u8 *)SeasonTradeState_GetSearch());
     TabbedScrollList_InitHeaderByIds(*(s32 *)(self + 0x20000 + 0x61C), *(s32 *)(self + 0x20000 + 0x614), 0x2A0, lbl_1_data_157F88, 3, 0, v != 0);
     FreeAgentMenu_RefreshTotals(self);
     count = 0;
@@ -1727,11 +1705,11 @@ void FreeAgentMenu_BuildRosterTabs(void * self_) {
     for (i = 0; i < *(s32 *)(self + 0x10000 - 0x3FE0); i++) {
         *(s32 *)(self + i * 4 + 0x10000 - 0x3FDC) = *(s32 *)(self + i * 0x4C + 0x10000 - 0x3034);
         *(s32 *)(self + i * 4 + 0x10000 - 0x380C) = *(s32 *)(self + i * 0x4C + 0x10000 - 0x3038);
-        if (((s32 (*)(void *))PlayerSearch_GetMode)(SeasonTradeState_GetSearch()) == 3 && *(s32 *)(self + i * 0x4C + 0x2BAC) != 0x2C) {
+        if (((s32 (*)(void *))PlayerSearch_GetMode)((u8 *)SeasonTradeState_GetSearch()) == 3 && *(s32 *)(self + i * 0x4C + 0x2BAC) != 0x2C) {
             continue;
         }
         if (v == *(u16 *)(self + i * 0x4C + 0x2BA4)) {
-            ScrollList_SetIndex(*(s32 *)(self + 0x20000 + 0x61C), count, 1, 0);
+            ScrollList_SetIndex((void *)(*(s32 *)(self + 0x20000 + 0x61C)), count, 1, 0);
         }
         count++;
     }
@@ -1819,7 +1797,7 @@ void SeasonSigningMenu_LoadFreeAgentRoster(u8 *arg0) {
             *(s32 *)(arg0 + j * 0x4C + 0x2BAC) = 0x2C;
         }
         SeasonTradeState_Open();
-        SearchSession_SetMode(SeasonTradeState_GetSearch(), 3);
+        SearchSession_SetMode((u8 *)SeasonTradeState_GetSearch(), 3);
         FreeAgentMenu_SaveOriginalRosterRows(SeasonTradeState_Get(), arg0 + 0x2B98);
         FreeAgentMenu_SaveStagedOfferRows(SeasonTradeState_Get(), arg0 + 0x2B98);
         FreeAgentMenu_SetSessionRowCount(SeasonTradeState_Get(), n);

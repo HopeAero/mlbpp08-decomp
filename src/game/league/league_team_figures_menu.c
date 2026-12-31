@@ -35,6 +35,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -200,7 +202,6 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 extern void Pane_SetPos(void *, void *);
-extern void fn_1_14348(void);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
@@ -218,11 +219,7 @@ static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
-extern void fn_1_16070(void *, s32);
 extern void SeasonScreen_Init(void *);
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-#pragma cplusplus reset
 #pragma cplusplus on
 class Obj38C4D4 {
 public:
@@ -261,8 +258,6 @@ typedef struct T12BE48 {
 extern T12BE48 lbl_1_data_12BE48;
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void MatchResult_Init(void);
-extern s32 League_GetFirstTeam(void);
-extern s32 League_GetSecondTeam(void);
 void MatchResult_SetExtraNumber(u8 *arg0, u8 arg1);
 extern s32 StandingsRow_GetTeam(void *);
 typedef struct S3A6 { u8 pad[0x32f8]; void *vt2; } S3A6;
@@ -282,12 +277,9 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void fn_1_17308(void *);
 s32 LeagueAutoPress_IsCancelled(void *);
 s32 LeagueAutoPress_Stop(void *);
 void LeagueAutoPress_Update(void *);
-void fn_1_CD8D4(void *);
-void Screen_SetState(void *, s32);
 void LeagueAutoPress_Start(void *);
 void LeagueInput_SetWait(s32, s32);
 #pragma cplusplus on
@@ -306,7 +298,6 @@ struct Unk38A10C {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void *vfC4();
 };
 #pragma cplusplus reset
-void *Screen_GetLayer(s32, s32);
 
 typedef struct Unk3DD330 {
     s32 unk0;
@@ -450,7 +441,6 @@ extern void *LeagueAutoPress_Create(void *, s32);
 
 #pragma cplusplus on
 extern "C" s32 LeagueInput_IsPressed(s32, s32);
-extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus reset
 
@@ -569,11 +559,6 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-
-#pragma cplusplus reset
-
 extern u8 lbl_1_bss_13610[8];
 
 #pragma dont_inline reset
@@ -585,11 +570,6 @@ extern u8 lbl_1_bss_13610[8];
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma optimize_for_size on
 
@@ -635,12 +615,6 @@ extern "C" {
 #pragma optimize_for_size reset
 
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_17308(void *);
-
-#pragma cplusplus on
-extern "C" void fn_1_17308(void *);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -876,7 +850,6 @@ static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
 
 #pragma cplusplus on
 extern "C" {
-extern void Screen_SetState(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -886,7 +859,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Screen_GetLayer(s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -988,7 +960,6 @@ extern void LeagueTableRowHead_SetTeam(void *, s32);
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-extern "C" void *Screen_GetLayer(s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
 extern "C" void LeagueTableCell_SetBack(void *, s32);
 
@@ -1180,7 +1151,7 @@ void LeagueTeamFiguresMenu_UpdateTabInput(void *arg0) {
     }
 }
 
-extern void TeamFigureList_Fill(s32, s32, void *, s32);
+extern void TeamFigureList_Fill(u8 *, s32, void *, s32);
 __declspec(section ".rodata") static T3A5DA8 teamOrder3A5DA8 = { 1, 0 };
 void LeagueTeamFiguresMenu_FillFigures(void *arg0) {
     T3A5DA8 tmp;
@@ -1191,7 +1162,7 @@ void LeagueTeamFiguresMenu_FillFigures(void *arg0) {
     tmp = teamOrder3A5DA8;
     for (i = 0; i < 2; i++) {
         n = ((s32 (*)(void))League_GetTeamCount)();
-        TeamFigureList_Fill(League_GetStandings(), n, q, *p);
+        TeamFigureList_Fill((u8 *)League_GetStandings(), n, q, *p);
         p++;
         q += 0xC20;
     }
@@ -1218,7 +1189,7 @@ struct Screen3A62B0 {
     u8 teams[2][0xC20];
 };
 #pragma cplusplus reset
-extern void ButtonPicture_SetButton(void *, u32, s32);
+extern void ButtonPicture_SetButton(void *, s32, s32);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
@@ -1235,7 +1206,7 @@ void LeagueTeamFiguresMenu_BuildTabButtons(void *arg0) {
     u32 *flag;
     void *h;
     s32 i;
-    h = Screen_GetLayer((s32)arg0, 0xC);
+    h = (void *)Screen_GetLayer((void *)arg0, 0xC);
     *(void **)(self + 0x2C50) = ((void *(*)(void *))Picture_AddEmpty)(h);
     Pane_SetRoot(*(void **)(self + 0x2C50), 0);
     o = self;
@@ -1250,7 +1221,7 @@ void LeagueTeamFiguresMenu_BuildTabButtons(void *arg0) {
         Pane_SetPos(*(void **)(o + 0x2C5C), a);
         *(void **)(o + 0x2C64) = ButtonPicture_New(h);
         Pane_SetRoot(*(void **)(o + 0x2C64), 0);
-        ButtonPicture_SetButton(*(void **)(o + 0x2C64), *flag, 0);
+        ButtonPicture_SetButton(*(void **)(o + 0x2C64), (u32)*flag, 0);
         SeasonLayout_GetPicturePosition(b, 0xBF9, read12BE48(pos2, ofs + *(s32 *)(self + 0x2C54) * 8));
         Pane_SetPos(*(void **)(o + 0x2C64), b);
         id++;
@@ -1273,7 +1244,7 @@ void LeagueTeamFiguresMenu_BuildTable(void *arg0)
     void *h;
     s32 i;
     s32 j;
-    h = Screen_GetLayer((s32)arg0, 0xB);
+    h = (void *)Screen_GetLayer((void *)arg0, 0xB);
 
     LeagueTableMenu_GetPartPosition(a, (s32)arg0, 2);
     LeagueTableMenu_GetPartPosition(b, (s32)arg0, 3);
@@ -1652,7 +1623,7 @@ void LeagueMatchResult_Init(u8 *arg0) {
     MatchResult_Init();
     x = League_GetStandingsEntry(0);
     LeagueStanding_Copy(&buf, &x);
-    if ((buf >> 24) == League_GetFirstTeam() || (buf >> 24) == League_GetSecondTeam()) {
+    if ((buf >> 24) == (s32)League_GetFirstTeam() || (buf >> 24) == (s32)League_GetSecondTeam()) {
         a = ((u32 (*)(void))League_GetMagicNumber)();
         b = ((u32 (*)(void))League_GetGamesPerTeam)();
         StandingsRow_GetTeam(&buf);
@@ -1845,20 +1816,9 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 extern void GameSummary_Refresh(void *);
 extern void GameSummary_Accept(void *);
 extern void GameSummary_Cancel(void *);
-extern void fn_1_CD8D8(void);
 const s32 lbl_1_rodata_28438[6] = { 0, 1, 2, 3, 4, 5 };
 const Rod28450 lbl_1_rodata_28450 = { { 0, 1, 2, 3, 4, 5 } };
 T12BE48 lbl_1_data_12BE48 = {

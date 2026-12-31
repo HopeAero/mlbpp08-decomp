@@ -7,11 +7,11 @@
 #include "engine/math/math.h"
 #include "engine/math/mtx.h"
 #include "engine/system/module.h"
-void Gfx_SetTextured(void *, s32);
+#include "engine/gfx/gfx.h"
+#include "engine/system/frame_heap.h"
 void Gfx_SetVertexFormat(void *, s32);
 void fn_80053C98(void *);
 void PolygonList_DrawPolygon(void *, void *);
-void *FrameHeap_Alloc(u32);
 void DCInvalidateRange(void *, u32);
 void GXBeginDisplayList(void *, u32);
 u32 GXEndDisplayList(void);
@@ -61,7 +61,6 @@ extern u8 gCameraTypeTag[8];
 int Node_QueryType(int, void*, int*);
 
 void PolygonList_DrawPolygons(void *);
-void Gfx_SetVertexColor(void *, s32);
 void PolygonList_Draw(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x14) > 0) {
         PolygonList_DrawPolygons(arg0);
@@ -168,7 +167,7 @@ extern "C" void PolygonList_DrawPolygons(void *arg0) {
     Gfx_SetVertexFormat(arg0, 0x13);
     entry = (u8 *)M2C_FIELD(arg0, void **, 0x1c);
     size = (M2C_FIELD(arg0, u32 *, 0x14) * 0x78 + 0x5e) & ~31U;
-    buffer = FrameHeap_Alloc(size);
+    buffer = (void *)FrameHeap_Alloc((u32)size);
     if (buffer) {
         DCInvalidateRange(buffer, size);
         GXBeginDisplayList(buffer, size);
@@ -359,7 +358,6 @@ extern void DrawList_SetDepthRange(f32, f32);
 extern void DrawList_SetAddFunc(void (*)(void));
 extern void DrawList_AddByDepth(void);
 extern void DrawList_AddByDistance(void);
-extern void *Gfx_GetMtxStack(s32);
 extern void *MtxStack_Push(void *, void *);
 extern signed long gGraphics;
 #pragma cplusplus on
@@ -382,9 +380,9 @@ extern "C" void Camera_AddToDrawList(u8 *arg0) {
             DrawList_SetDepthRange(*(f32 *)(arg0 + 0x1DC), *(f32 *)(arg0 + 0x1E0));
         }
         DrawList_Add(arg0, 4);
-        MtxStack_Push(Gfx_GetMtxStack(gGraphics), arg0 + 0x154);
+        MtxStack_Push((void *)Gfx_GetMtxStack(gGraphics), arg0 + 0x154);
         ((VObj800546E4 *)arg0)->vf24();
-        MtxStack_Pop(Gfx_GetMtxStack(gGraphics));
+        MtxStack_Pop((void *)Gfx_GetMtxStack(gGraphics));
     }
 }
 #pragma pop
@@ -422,7 +420,8 @@ void Camera_SetOffsetPoint(void *arg0, f32 *arg1) {
     Camera_SetOffset(arg0, arg1[0], arg1[1]);
 }
 
-s32 Camera_GetOffset(s32 arg0) {
+s32 Camera_GetOffset(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return arg0 + 0x260;
 }
 

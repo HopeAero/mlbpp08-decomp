@@ -229,7 +229,6 @@ extern "C" {
 extern void __destroy_new_array(void *, void *);
 extern void *Anim_DestroyPose(u8 *, int);
 extern void *Anim_DestroyBone(u8 *, int);
-extern void Quat_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
 
 #pragma dont_inline reset
@@ -1016,7 +1015,8 @@ void Anim_SetPoseOn(u8* arg0, s32 arg1) {
 #pragma pop
 
 /* Gives a character something that retouches its pose after the motion, such as the reach of a swing. */
-void Anim_SetPoseChange(void *arg0, s32 arg1) {
+void Anim_SetPoseChange(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
 }
 

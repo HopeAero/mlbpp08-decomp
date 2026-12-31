@@ -23,13 +23,17 @@
 #include "game/menu/boot_scene.h"
 #include "game/ui/team_logo.h"
 #include "game/match/hud/replay_wipe.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/ui/season_team_logo.h"
+#include "game/ui/team_wordmark.h"
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern s32 lbl_1_bss_79E0;
-extern void FileSet_FreeAll(s32);
-extern void FileSet_Delete(s32);
-extern s32 FileSet_AreLoaded(s32);
+extern void FileSet_FreeAll(void *);
+extern void FileSet_Delete(void *);
+extern s32 FileSet_AreLoaded(void *);
 
 extern unsigned char *fn_1_C4074(void);
 
@@ -925,7 +929,7 @@ public:
     virtual u8 v5(s32 a, s32 b, s32 c);
 };
 extern "C" VC2AA8 *ModeMatch_Get(void);
-extern "C" s32 MatchTeam_GetSeasonTeam(s32);
+extern "C" s32 MatchTeam_GetSeasonTeam(u8 *);
 extern "C" void fn_1_C2A38(void *, u8, u8, s32, s32, s32, s32, s32, s16, s32);
 /* Creates the number of the game of a playoff series, from 2 to 7. */
 extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
@@ -938,8 +942,8 @@ extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
     Node_SetAlphaTree(self + 0x560, 0.0f);
     *(void **)(self + 0x640) = FileData_LoadTexture(0x6E1, 0x40019160);
     *(void **)(self + 0x644) = FileData_LoadPalette(0x6E1, 0x400393E0);
-    c = ModeMatch_Get()->v4(MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x20000 - 0x6104)), MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x20000 - 0x6108)));
-    n = ModeMatch_Get()->v5(c, MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x20000 - 0x6104)), MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x20000 - 0x6108)));
+    c = ModeMatch_Get()->v4(MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
+    n = ModeMatch_Get()->v5(c, MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
     if ((u32)(u8)n < 2) {
         n = 2;
     }
@@ -1011,13 +1015,9 @@ void MatchTitle_BuildLongDay(u8 *self) {
 #pragma dont_inline reset
 /* builds the two teams: emblem, name, rays and the two rings that open behind */
 #pragma cplusplus on
-extern "C" Color_C1F0C *Math_SetFourFloats(Color_C1F0C *, f32, f32, f32, f32);
 extern "C" void Camera_SetMode(void *, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
-extern "C" void TeamLogo_ShowArrangeTeam(void *, s32);
-extern "C" void TeamWordmark_RefreshArrangeTeam(void *, s32);
-extern "C" void SeasonTeamLogo_SetMatchTeam(void *, u8 *);
-extern "C" void TeamWordmark_ShowMatchTeam(void *, u8 *);
+extern "C" s32 TeamLogo_ShowArrangeTeam(void *, void *);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" u16 fn_1_C2A28(void *);
 extern "C" u16 fn_1_C2A30(void *);
@@ -1073,10 +1073,10 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
         width = fn_1_C2A28(self->rayImage);
         height = fn_1_C2A30(self->rayImage);
         for (j = 0; j < 2; j++) {
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(Color_C1F0C *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(Color_C1F0C *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(Color_C1F0C *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(Color_C1F0C *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->rayQuads[i][j] = TexQuad_New(&self->camera, self->rayImage, self->rayPalette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetTexelRect(self->rayQuads[i][j], 0, 0, width, height);
             TexQuad_SetSize(self->rayQuads[i][j], width, height);
@@ -1090,10 +1090,10 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
         Node3D_SetY(&self->halos[i], 15.0f);
         for (j = 0; j < 4; j++) {
             Color_C1F0C d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(Color_C1F0C *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(Color_C1F0C *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(Color_C1F0C *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(Color_C1F0C *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->haloQuads[i][j] = TexQuad_New(&self->halos[i], image, palette, 0x24, &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(self->haloQuads[i][j], 0);
             TexQuad_SetSize(self->haloQuads[i][j], 128.0f, 128.0f);
@@ -1108,10 +1108,10 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
         Node3D_SetY(&self->rings[i], 15.0f);
         for (j = 0; j < 4; j++) {
             Color_C1F0C d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(Color_C1F0C *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(Color_C1F0C *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(Color_C1F0C *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(Color_C1F0C *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->ringQuads[i][j] = TexQuad_New(&self->rings[i], image, palette, 0x24, &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(self->ringQuads[i][j], 0);
             TexQuad_SetSize(self->ringQuads[i][j], 108.0f, 108.0f);
@@ -1124,8 +1124,8 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
             TeamWordmark_ShowMatchTeam(self->names[i], self->teams[i]);
         } else if (Team_IsArrange(self->teamIds[i]) != 0) {
             s32 made = Arrange_BuildMatchTeam(self->teams[i]);
-            TeamLogo_ShowArrangeTeam(self->emblems[i], made);
-            TeamWordmark_RefreshArrangeTeam(self->names[i], made);
+            TeamLogo_ShowArrangeTeam(self->emblems[i], (void *)made);
+            TeamWordmark_RefreshArrangeTeam(self->names[i], (void *)made);
         } else if (Team_IsMii(self->teamIds[i]) != 0) {
             TeamLogo_ShowDefaultMark(self->emblems[i], self->teamIds[i], gMatch[3] != 0 ? i ^ 1 : i);
             TeamWordmark_SetTeam(self->names[i], self->teamIds[i]);
@@ -1199,16 +1199,16 @@ void MatchTitle_RequestFiles(void) {
     extern s32 lbl_1_bss_79E0;
     extern s32 lbl_1_bss_79E4;
     extern s32 lbl_1_data_10B78[][4];
-    extern s32 FileSet_New(void);
+    extern void *FileSet_New(void);
     extern void Scene_UpdateFileSet(s32, const char *, s32);
-    extern int FileSet_Add(s32, const char *);
+    extern s32 FileSet_Add(s32, s32);
     if (lbl_1_bss_79E0 == 0) {
-        lbl_1_bss_79E0 = FileSet_New();
+        lbl_1_bss_79E0 = (s32)FileSet_New();
         Scene_UpdateFileSet(lbl_1_bss_79E0, (const char *)commonFile_C1758, 0);
-        FileSet_Add(lbl_1_bss_79E0, (const char *)lbl_1_data_10B78[gMatch[4]][0]);
+        FileSet_Add(lbl_1_bss_79E0, (s32)((const char *)lbl_1_data_10B78[gMatch[4]][0]));
         lbl_1_bss_79E4 = MatchTitle_GetKind();
         if (lbl_1_bss_79E4 != 0 && lbl_1_bss_79E4 != 0x18) {
-            FileSet_Add(lbl_1_bss_79E0, (const char *)kindFiles_C1758[lbl_1_bss_79E4]);
+            FileSet_Add(lbl_1_bss_79E0, (s32)((const char *)kindFiles_C1758[lbl_1_bss_79E4]));
         }
     }
 }
@@ -1216,8 +1216,8 @@ void MatchTitle_RequestFiles(void) {
 /* Frees the files of the title of a match. */
 void MatchTitle_FreeFiles(void) {
     if (lbl_1_bss_79E0 != 0) {
-        FileSet_FreeAll(lbl_1_bss_79E0);
-        FileSet_Delete(lbl_1_bss_79E0);
+        FileSet_FreeAll((void *)lbl_1_bss_79E0);
+        FileSet_Delete((void *)lbl_1_bss_79E0);
         lbl_1_bss_79E0 = 0;
     }
 }
@@ -1225,7 +1225,7 @@ void MatchTitle_FreeFiles(void) {
 /* Tells whether the files of the title are in memory. */
 s32 MatchTitle_AreFilesLoaded(void) {
     if (lbl_1_bss_79E0 != 0) {
-        return FileSet_AreLoaded(lbl_1_bss_79E0);
+        return FileSet_AreLoaded((void *)lbl_1_bss_79E0);
     }
     return 1;
 }
@@ -1240,8 +1240,8 @@ struct Calendar_C3DE4 {
 /* Tells which title goes with the match: spring, playoffs, All-Star, a day of the League or a plain one. */
 extern "C" s32 MatchTitle_GetKind(void) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        u32 kind = ((Calendar_C3DE4 *)ModeMatch_Get())->kindOf(MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x20000 - 0x6104)), MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x20000 - 0x6108)));
-        u32 game = ((Calendar_C3DE4 *)ModeMatch_Get())->gameOf(kind, MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x20000 - 0x6104)), MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x20000 - 0x6108)));
+        u32 kind = ((Calendar_C3DE4 *)ModeMatch_Get())->kindOf(MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
+        u32 game = ((Calendar_C3DE4 *)ModeMatch_Get())->gameOf(kind, MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
         switch (kind) {
         case 7:
             return 1;
@@ -1329,7 +1329,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern void TeamLogo_ShowArrangeTeam(void *, s32);
+extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
 
 #pragma dont_inline on
 unsigned char *fn_1_C4074(void) { return League_GetSaveData(); }

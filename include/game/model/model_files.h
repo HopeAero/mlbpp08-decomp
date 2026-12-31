@@ -41,6 +41,13 @@ void ModelFiles_LoadCrewUniform(void *, void *, s32);
 void ModelFiles_IsCrewUniformReady(void *, void *);
 s32 ModelFiles_FindFreeFacePair(void *);
 s32 ModelFiles_FindFreeUniformPair(void *);
+void Model_LoadFiles(void *, s32);
+void ModelFiles_ReleaseList(void *, s32);
+s32 ModelFiles_CreateMemory(void *, s32, s32);
+void *ModelFiles_IsMenuFaceReady(void *, s16 *);
+void *ModelFiles_IsMenuUniformReady(void *, s16 *);
+void ModelFiles_LoadMenuFace(void *, void *, s16 *);
+void *CharacterView_GetPoseRow(void *);
 
 #ifdef __cplusplus
 }

@@ -15,6 +15,9 @@
 #include "game/profile/profile_table.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "engine/file/file_data.h"
+#include "game/profile/profile_record.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -66,7 +69,6 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
     c[3] = a;
 }
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri53FAD0;
 typedef struct { s32 *ptr; s32 w4; s32 w8; u8 bC; } Entry53FD44;
@@ -236,7 +238,6 @@ void ProfileTeamCountMenu_RequestFiles(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 Team_GetByListPlace(s32);
-extern "C" u16 ProfileRecord_GetTeamPlayCount(void *, u8);
 extern "C" void ProfileTeamCountMenu_BuildRow(void *, void *, u8, void *);
 extern "C" void ProfileTeamCountMenu_CopyEntry(void *, const u8 *);
 extern "C" void Screen_EndSheet(void *);
@@ -268,7 +269,7 @@ extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
     Pane_SetRoot(self + 0x2940, 0);
     ((VObj5251C0 *)(self + 0x2940))->vf10(1);
     s16 *ofs = Layout_GetPlace(0xF83, 0x40000070);
-    *(void **)(self + 0x7040) = Screen_CreatePanel((s32)(self + 0x2940), 0);
+    *(void **)(self + 0x7040) = Screen_CreatePanel((void *)((self + 0x2940)), 0);
     Pane_SetRoot(*(void **)(self + 0x7040), 0);
     (*(VObj5251C0 **)(self + 0x7040))->vf3C(492.0f, 352.0f);
     Pane_SetPosXY(*(void **)(self + 0x7040), ofs[0], ofs[1]);
@@ -277,7 +278,7 @@ extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
     for (i = 0; i < 0x20; i++) {
         s32 id = Team_GetByListPlace(i + 1);
         obj->list[i].id = id;
-        obj->list[i].num = ProfileRecord_GetTeamPlayCount(table, id);
+        obj->list[i].num = ProfileRecord_GetTeamPlayCount((u8 *)table, (u8)id);
     }
     for (i = 1; i < 0x20; i++) {
         for (j = i - 1; j >= 0; j--) {
@@ -300,8 +301,7 @@ void ProfileTeamCountMenu_CopyEntry(void *arg0, const u8 *arg1) {
     *(s32 *)((u8 *)arg0 + 4) = *(const s32 *)(arg1 + 4);
 }
 #pragma dont_inline on
-int FileData_LoadPalette();
-int Picture_SetPalettes();
+void Picture_SetPalettes(void *, void *);
 int NumberText_SetAlign();
 int NumberText_CreateWithStyle();
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -334,10 +334,10 @@ void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data
     Screen_AttachNode(w + 0x110, self + 0x2940);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(w + 0x110), (s32)(0));
     VC(w + 0x110);
-    *(s32 *)(w + 0x210) = FileData_LoadPalette(0xf83, 0x400085e0);
+    *(s32 *)(w + 0x210) = (s32)FileData_LoadPalette(0xf83, 0x400085e0);
     *(s32 *)(w + 0x218) = 1;
     *(void **)(w + 0x21c) = w + 0x210;
-    *(s32 *)(w + 0x214) = FileData_LoadPalette(0xf83, 0x40008800);
+    *(s32 *)(w + 0x214) = (s32)FileData_LoadPalette(0xf83, 0x40008800);
     *(s32 *)(w + 0x220) = 1;
     *(void **)(w + 0x224) = w + 0x214;
     if (idx == 0) Picture_SetPalettes(w + 0x110, w + 0x218);

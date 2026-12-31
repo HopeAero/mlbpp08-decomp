@@ -14,6 +14,7 @@
 #include "game/model/model.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/gfx/texture_scroll.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -62,7 +63,7 @@ struct O75460C {
 class V75458CDtor { public: virtual ~V75458CDtor(); };
 struct Row75460C { void (O75460C::*fn)(); };
 extern void *lbl_1_data_168698[];
-extern "C" void fn_1_319FE8(void *, s32);
+extern "C" void fn_1_319FE8(u8 *, s32);
 extern "C" void *CelebrationActor_Create(void *);
 extern "C" void CelebrationCast_Init(O75460C *);
 #pragma cplusplus reset
@@ -306,15 +307,12 @@ typedef struct S7541D4 { void *m[6]; u8 p0[8]; O7541D4 obj[6]; A7541D4 anm[6]; D
 extern "C" {
    void ModelNode_SetModel(void *, void *);
 void ModelNode_SetRenderState(void *, void *); void ModelNode_SetTextureSet(void *, void *);  
-  void TextureReplace_SetTarget(void *, void *); void TextureReplace_SetSource(void *, void *);
-void TextureScroll_SetTexture(void *, void *);  void TextureSet_AddHook(void *, void *);
+  void TextureSet_AddHook(void *, void *);
 extern const f32 lbl_1_rodata_48260[];
 }
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void TextureScroll_Update(void *);
-extern "C" void TextureScroll_SetSpeed(void *, f32, f32);
 #pragma function_align 4
 #pragma opt_propagation off
 struct T753F60 { s32 v[31]; };
@@ -402,7 +400,7 @@ void Pennant_Build(void * self_, void * arg1) {
             set7541D4(&self->desc[j], a, b);
             TextureReplace_SetTarget(&self->anm[j], a);
             TextureReplace_SetSource(&self->anm[j], &self->desc[j]);
-            TextureScroll_SetTexture(&self->obj[j], a);
+            TextureScroll_SetTexture(&self->obj[j], (s32)a);
         }
     }
     {
@@ -410,7 +408,7 @@ void Pennant_Build(void * self_, void * arg1) {
         set7541D4(&self->desc[5], c, FileData_LoadPalette(0x458, 0x40007AA4));
         TextureReplace_SetTarget(&self->anm[5], c);
         TextureReplace_SetSource(&self->anm[5], &self->desc[5]);
-        TextureScroll_SetTexture(&self->obj[5], c);
+        TextureScroll_SetTexture(&self->obj[5], (s32)c);
     }
     {
         c = FileData_LoadTexture(0x458, 0x40010E00);
@@ -488,11 +486,11 @@ extern "C" void CelebrationCast_SetShot(void *self, s32 arg1) {
     arg0->unk54 = 0;
     if (arg0->flag38 != 0) {
         for (i = 0; i < 14; i++) {
-            fn_1_319FE8(arg0->objs[i], 1);
+            fn_1_319FE8((u8 *)arg0->objs[i], 1);
         }
     } else {
         for (i = 0; i < 14; i++) {
-            fn_1_319FE8(arg0->objs[i], 0);
+            fn_1_319FE8((u8 *)arg0->objs[i], 0);
         }
     }
 }
@@ -555,7 +553,7 @@ struct Group754B68 { Model754B68 *model[14]; s32 x38; s32 loop; u8 pad40[8]; s8 
 extern "C" s32 CelebrationCast_FindPlayer(void *, s32, void *);
 struct Model755400;
 extern "C" void CelebrationActor_SetPart(void *, s32, s32, s32);
-extern "C" void DressedFieldModel_SetClip(void *, s32, s32);
+extern "C" void DressedFieldModel_SetClip(u8 *, s32, s32);
 extern "C" void Model_SetExpression(void *, int);
 /* The movement a step asks for. */
 static inline s32 kindOf754B68(s32 type) {
@@ -675,7 +673,7 @@ extern "C" void CelebrationCast_AssignParts(void *arg0, void *arg1, s32 count, s
                 ((Group754B68 *)arg0)->model[i]->alive = alive;
                 CelebrationActor_SetPart((Model755400 *)((Group754B68 *)arg0)->model[i], kind, ((Group754B68 *)arg0)->loop, active);
                 ((Group754B68 *)arg0)->model[i]->show(1);
-                DressedFieldModel_SetClip(((Group754B68 *)arg0)->model[i], 0x458, step[i].clip);
+                DressedFieldModel_SetClip((u8 *)(((Group754B68 *)arg0)->model[i]), 0x458, step[i].clip);
                 ((Group754B68 *)arg0)->model[i]->start(1);
             } else {
                 ((Group754B68 *)arg0)->model[i]->show(0);

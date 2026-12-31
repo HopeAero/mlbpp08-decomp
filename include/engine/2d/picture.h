@@ -26,6 +26,8 @@ void Picture_SetInset(void *, f32);
 void Picture_SetTextures(void *, s32);
 void Picture_SetRenderState(void *, void *);
 void Picture_SetPaletteOffset(void *, u8);
+void *Picture_ResolveTextures(s32, u32);
+void *Picture_ResolvePalettes(s32, u32);
 
 #ifdef __cplusplus
 }

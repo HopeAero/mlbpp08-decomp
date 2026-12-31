@@ -19,14 +19,13 @@
 #include "game/ui/number_text.h"
 #include "game/arrange/uniform_editor.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
+#include "game/ui/stretch_frame.h"
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
-extern void *CursorFrame_New(s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Task_Start(void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonScreen_Build(void *);
 extern void LifeBatterStatsMenu_Build(void *);
@@ -46,7 +45,7 @@ public:
 };
 #pragma cplusplus reset
 
-void CursorFrame_SetStill(s32, s32);
+void CursorFrame_SetStill(void *, s32);
 
 extern const s32 lbl_1_rodata_2A218[];
 extern void SeasonScreen_Init(void *);
@@ -58,7 +57,7 @@ extern "C" void *LifeBatterStatsMenu_New(s32 arg0) {
     if (p != 0) {
         p = LifeBatterStatsMenu_Create(p);
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 
@@ -141,7 +140,7 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void CursorFrame_SetStill(s32, s32);
+extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void LifeBatterStatsMenu_PlaceCursor(u8 *arg0);
 struct A425EA8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
 class S425EA8 { public:
@@ -158,7 +157,7 @@ extern "C" void LifeBatterStatsMenu_Update(u8 *self) {
     if (Input_IsAcceptPressed(0)) {
         if (self[0x30B0]) {
             if (ListCursor_GetIndex(self + 0x30B4) == 1) {
-                CursorFrame_SetStill(*(s32 *)(self + 0x3084), 1);
+                CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), 1);
                 ((A425EA8 *)(self + 0x2F80))->v10(1);
                 self[0x30B0] = 0;
             } else {
@@ -175,7 +174,7 @@ extern "C" void LifeBatterStatsMenu_Update(u8 *self) {
             Screen_SetState(self, 7);
         } else {
             (*(A425EA8 **)(self + 0x3080))->v2C(1);
-            CursorFrame_SetStill(*(s32 *)(self + 0x3084), 0);
+            CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), 0);
             ((A425EA8 *)(self + 0x2F80))->v10(0);
             self[0x30B0] = 1;
         }
@@ -275,11 +274,11 @@ void LifeBatterStatsMenu_Build(void * self_) {
     *(void **)(self + 0x3080) = LifeStatsList_New(self, Screen_GetLayer(self, 0xb), &c);
     v1C4260B4(*(void **)(self + 0x3080), 0);
     v284260B4(*(void **)(self + 0x3080), (const f32 *)&d);
-    *(void **)(self + 0x3084) = CursorFrame_New((s32)(self + 0x2ba0), 0);
+    *(void **)(self + 0x3084) = CursorFrame_New((void *)((self + 0x2ba0)), 0);
     ((s32 (*)())Pane_SetRoot)(*(void **)(self + 0x3084), 0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0x3084), 0xf67, (void *)lbl_1_data_1353F0[0], 1);
+    CursorFrame_FitPictureFromFile(*(void **)(self + 0x3084), 0xf67, (s32)lbl_1_data_1353F0[0], 1);
     v104260B4(*(void **)(self + 0x3084), 0);
-    CursorFrame_SetStill(*(s32 *)(self + 0x3084), 1);
+    CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), 1);
     LifeBatterStatsMenu_PlaceCursor(self);
 }
 #pragma pop
@@ -303,7 +302,7 @@ void *LifeBattingStatsMenu_New(s32 arg0) {
     if (p != 0) {
         p = LifeBattingStatsMenu_Create(p);
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 

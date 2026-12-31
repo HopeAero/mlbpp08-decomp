@@ -11,6 +11,7 @@ extern "C" {
 void *PitcherPanel_New(void *, void *);
 void PitcherPanel_ShowPlayerName(void *, s32);
 void PitcherPanel_SetVisible(void *, s32);
+void PitcherPanel_SetData(void *, s32, void *, s32, u16, u16, s32, s32);
 
 #ifdef __cplusplus
 }

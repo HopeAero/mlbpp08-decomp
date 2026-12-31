@@ -3,9 +3,9 @@
 #include "common.h"
 #include "game/arrange/fielder_select_menu.h"
 #include "game/arrange/pitcher_select_menu.h"
+#include "game/match/match_task.h"
 extern u32 gKeptArrangeTeam[];
 extern u32 lbl_1_bss_4B40[];
-extern void __register_global_object(void *, void *, void *);
 
 void fn_1_328C0(void) {
     KeptTeam_Create(((u8 *)gKeptArrangeTeam));

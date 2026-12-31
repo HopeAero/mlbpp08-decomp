@@ -13,12 +13,15 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/roster/player_code.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_school_panel.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/number_text.h"
 
 
 
 extern void *lbl_1_data_13B098[];
-extern void fn_1_45E880(void *);
-extern void Math_ClearVec4(void *);
 extern void *LifeClubOfferRow_Create(void *);
 extern s32 lbl_1_data_13B0DC;
 #pragma cplusplus on
@@ -81,7 +84,7 @@ void *LifeClubOfferRow_Create(void *arg0) {
     Picture_Create((u8 *)arg0 + 0xE0);
     *(s32 *)((u8 *)arg0 + 0x1E4) = 0;
     RosterRow_Create((u8 *)arg0 + 0x1F0);
-    fn_1_45E880((u8 *)arg0 + 0x23C);
+    fn_1_45E880((s32 *)((u8 *)arg0 + 0x23C));
     *(s32 *)((u8 *)arg0 + 0x248) = 0;
     Picture_Create((u8 *)arg0 + 0x250);
     Math_ClearVec4((u8 *)arg0 + 0x350);
@@ -159,11 +162,7 @@ extern "C" const s32 lbl_1_rodata_14CE8;
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *Math_SetPoint(void *, f32, f32);
-extern "C" void *SeasonTeamCell_New(void *, s32, s32);
 extern "C" void SeasonTeamCell_PlaceAt(void *, void *);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_SetColor(void *, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 
 /* Builds the row with the offer of one club: logo, salary, years and extra promise. */
 extern "C" void LifeClubOfferRow_Build(void *arg0) {
@@ -232,9 +231,6 @@ extern "C" void LifeClubOfferRow_Build(void *arg0) {
 #pragma fp_contract off
 extern void NumberText_SetValue(void *, s32, s32, s32);
 void LifeClubOffer_CopyExtra(s32 *arg0, const s32 *arg1);
-void NumberText_SetWithCommas(u8 *, s32, s32);
-void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-s32 LifeText_GetName();
 #pragma cplusplus on
 class Obj47CEFC {
 public:
@@ -288,7 +284,7 @@ void LifeClubOfferRow_SetOffer(u8 *self, s32 *a, s32 *b) {
     SeasonTeamCell_SetTeam(*(void **)(self + 0x1E4), a[0], 2, 0);
     if (a[1] != 0) {
         vA47CEFC(*(void **)(self + 0x248), 1);
-        w = LifeText_GetName(0x15, a[1]);
+        w = (s32)LifeText_GetName(0x15, a[1]);
         vB47CEFC(*(void **)(self + 0x248), w);
     } else {
         vA47CEFC(*(void **)(self + 0x248), 0);

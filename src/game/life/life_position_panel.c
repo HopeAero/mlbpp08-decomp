@@ -6,6 +6,7 @@
 #include "pair.h"
 #include "engine/gfx/random.h"
 #include "game/season/player_generator.h"
+#include "game/roster/player_pack.h"
 #pragma cplusplus on
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
@@ -75,7 +76,6 @@ typedef struct { void *a; s32 b; s32 c; u8 d, e, f, g; } I4BF8FC;
 const R4BF8FC lbl_1_rodata_2EAD8[5] = { {0,150,0}, {150,200,1}, {200,250,2}, {250,300,3}, {300,500,4} };
 const A4BF8FC lista4BF8FC = { { 0xEA, 0xFC, 0x106, 0x107, 0x100, 0x114, 0xFFFF, 0, 0, 0 } };
 const B4BF8FC listb4BF8FC = { { 0xE0, 0x10F, 0x103, 0xFC, 0x109, 0xFFFF, 0, 0, 0, 0, 0, 0, 0, 0 } };
-extern void PackedPlayer_SetProYears(void *, u8);
 extern void PackedPlayer_SetBirthYear(void *, u16);
 static inline s32 Mode4BF8FC(s32 id) {
     return PlayerTable_IsPitcher((u16)id) ? 1 : 8;
@@ -137,7 +137,7 @@ void Life_CreateRival(void) {
         PackedPlayer_SetLastName(buf, &a);
         PackedPlayer_SetFirstName(buf, &b);
     }
-    { s32 c = PackedPlayer_GetProYears(p); PackedPlayer_SetProYears(buf, c); }
+    { s32 c = PackedPlayer_GetProYears(p); PackedPlayer_SetProYears(buf, (u8)c); }
     PackedPlayer_SetVoiceKey(buf, 0x916D);
     { s32 d = PackedPlayer_GetBirthYear(p); PackedPlayer_SetBirthYear(buf, d); }
     memset(tmp, 0, 8);

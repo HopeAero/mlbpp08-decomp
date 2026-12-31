@@ -1,12 +1,11 @@
 /* Functions from 0x80061D8C to 0x8006280C. */
 #include "common.h"
+#include "engine/memory.h"
 
 
-extern void Memory_Delete(void *);
 
 extern s32 gFrameHeap;
 extern u8 gMem2Heap[];
-extern void *Heap_Alloc(void *, s32, s32);
 void *memset(void *, int, u32);
 
 
@@ -91,16 +90,14 @@ void *FrameHeap_Init(Dbl80061E08 *self, s32 size) {
 #pragma pop
 #pragma optimize_for_size reset
 extern s32 gFrameHeap;
-s32 Memory_New(s32);
 void *FrameHeap_Init(Dbl80061E08 *, s32);
 extern u8 gMem2Heap[];
-extern void *Heap_Alloc(void *, s32, s32);
 void *memset(void *, int, u32);
 void DCStoreRange(s32, s32);
 void FrameHeap_Create(s32 arg0) {
     s32 result;
     if (gFrameHeap == 0) {
-        result = Memory_New(0x2C);
+        result = (s32)Memory_New(0x2C);
         if (result != 0) FrameHeap_Init((Dbl80061E08 *)result, arg0);
     }
 }

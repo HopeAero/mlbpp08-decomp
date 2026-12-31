@@ -7,6 +7,10 @@
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/gfx.h"
+#include "engine/model/skin_model.h"
+#include "game/screen.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -24,12 +28,10 @@ extern const u16 lbl_1_rodata_14CEE;
 extern const u16 lbl_1_rodata_14CF0;
 extern const u16 lbl_1_rodata_14CF2;
 extern const u16 lbl_1_rodata_14CF4;
-extern u32 FileData_LoadPalette(int, u32);
 
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-void Screen_AttachNode(void *, s32);
 struct Rod32_145D8 { s32 w[8]; };
 extern const struct Rod32_145D8 lbl_1_rodata_14C88;
 extern void *lbl_1_data_44F68[];
@@ -91,11 +93,9 @@ extern void Quad_SetCornerColor(void *, s32, void *);
 
 #pragma cplusplus reset
 
-extern void DeferredFree_Add(void *);
 extern void *lbl_1_data_44F18[];
 extern u8 lbl_1_data_41010[15620];
 extern u8 lbl_1_data_44D14[516];
-extern void *FileData_GetAddress(s32, s32);
 static inline void Clr1B4740(void **pp) {
     *pp = 0;
 }
@@ -160,7 +160,7 @@ extern "C" void *BigText_Add(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             return 0;
         }
         if (arg0 != 0) {
-            Screen_AttachNode(p, arg0);
+            Screen_AttachNode(p, (void *)arg0);
         }
     }
     return p;
@@ -427,7 +427,6 @@ extern "C" s32 BigText_SetLetters(u8 *arg0, u16 *arg1, u32 arg2);
 extern const u8 lbl_1_rodata_14C80[8];
 extern const s32 lbl_1_rodata_14CF8;
 extern const s32 lbl_1_rodata_14CFC;
-extern void *Gfx_GetTextures(void *);
 extern void TexSet_InvalidateAll_80053914(void *, void *);
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus on
@@ -573,7 +572,7 @@ extern "C" void BigText_PaintLetters(u8 *arg0, u16 *text, s32 length) {
     row = 0;
     column = 0;
     for (page = 0; page < self->pages; page++) {
-        TexSet_InvalidateAll_80053914(Gfx_GetTextures(Engine_GetGraphics()), (self->buffers[self->current].image + page * 0x2000));
+        TexSet_InvalidateAll_80053914((void *)Gfx_GetTextures((s32)Engine_GetGraphics()), (self->buffers[self->current].image + page * 0x2000));
         self->pageList[page] = &self->pageData[page];
         self->pageData[page].image = (self->buffers[self->current].image + page * 0x2000);
         for (i = 0; i < 16; i++) {
@@ -957,7 +956,7 @@ extern "C" void BigText_LoadColors(u8 *arg0) {
     for (i = 0; i < 8; i++) {
         u32 v = *src;
         dst[0x158 / 4] = v;
-        dst[0x158 / 4] = FileData_LoadPalette(0xED7, v);
+        dst[0x158 / 4] = (u32)FileData_LoadPalette(0xED7, (u32)v);
         src++;
         dst++;
     }
@@ -991,7 +990,7 @@ extern "C" void *Label_Add(s32 arg0, s32 arg1, s32 arg2) {
             return 0;
         }
         if (arg0 != 0) {
-            Screen_AttachNode(p, arg0);
+            Screen_AttachNode(p, (void *)arg0);
         }
     }
     return p;
@@ -1022,7 +1021,6 @@ extern "C" void *Label_Destroy(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-extern "C" void *FileData_LoadTexture(s32, s32);
 #pragma push
 #pragma ppc_iro_level 0
 /* Gets the memory for a line of up to so many letters and its letter pictures. */

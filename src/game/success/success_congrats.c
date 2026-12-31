@@ -22,6 +22,7 @@
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/screen.h"
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
@@ -48,7 +49,6 @@ extern s32 lbl_1_data_47248[];
 extern void *lbl_1_data_47298[];
 extern u8 lbl_1_bss_E850[4];
 extern void *gSuccessCongrats[];
-extern void SuccessPage_Create(void *, void *, void *);
 extern void *SuccessCongrats_Create(void *, void *, u8);
 extern void SuccessCongrats_SetStep(void *, void *);
 extern u8 lbl_1_bss_BA58[];
@@ -56,7 +56,6 @@ extern u8 SuccessEvent_IsFlagSet(s32);
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline on
@@ -184,7 +183,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, arg1);
     if (color != 0) {
@@ -274,7 +273,7 @@ static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void 
     }
     Pane_SetScaleXY(icon, layout->scale, layout->scale);
     fn_1_1B8454_font *font = self->lines[line]->font;
-    Screen_AttachNode(icon, (s32)font);
+    Screen_AttachNode(icon, (void *)font);
     return font;
 }
 static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout *layout, void *icon, s32 pos, s32 row) {
@@ -963,7 +962,7 @@ extern "C" void SuccessCongrats_Build(u8 *arg0) {
         p = ((void *(*)(void *))Pane_Create)(p);
     }
     *(void **)(arg0 + 0x44) = p;
-    Screen_AttachNode(*(void **)(arg0 + 0x44), SuccessPage_GetLayer(arg0));
+    Screen_AttachNode(*(void **)(arg0 + 0x44), (void *)SuccessPage_GetLayer(arg0));
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0x44), 1);
     if (arg0[0x58] != 0) {
         *(void **)(arg0 + 0x48) = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], *(void **)(arg0 + 0x44), 0x40000110, 0);

@@ -28,6 +28,10 @@ void EditSession_Destroy(void);
 void GameData_Restore(void *);
 void *EditSession_Get(void);
 u8 EditSession_IsEdited(void *);
+void Roster_SetArrangeTable(void *);
+void Lineup_SetTeamTable(void *, s32, s32);
+void Lineup_SetArrangeTable(void *);
+void *Lineup_GetSlot(void *, u16, u8, s32);
 
 #ifdef __cplusplus
 }

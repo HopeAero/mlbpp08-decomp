@@ -13,13 +13,13 @@
 #include "engine/2d/picture_group.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/ui/page_scroll_list.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern unsigned int Node_IsVisible(void *);
 extern void TabbedRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);
@@ -96,7 +96,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-s32 ScrollListBase_GetIndex(u8 *);
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -356,7 +355,7 @@ __declspec(section ".rodata") static Tt100_5BFF08 lbl_1_rodata_3CB20 = {{0x40020
 typedef struct V_5BFF08 { f32 x, y, z, w; } __attribute__((aligned(16))) V_5BFF08;
 typedef struct O_5BFF08 { s32 a, b, c, d; u8 x10[0x250 - 0x10]; void *x250, *x254, *x258; V_5BFF08 x260; } O_5BFF08;
 typedef struct S_5BFF08 { u8 p0[0xf08]; void *title; void *panel[11]; void *name[11]; void *picture[11]; void *mark[22]; void *star[22]; void *face[11]; void *number[11]; } S_5BFF08;
-extern void *Rect_GetHeight();
+extern s32 Rect_GetHeight(void *);
 extern s32 Rect_GetWidth(void *);
 extern void *TabbedRowList_SetDisplay(void *, void *);
 extern void TabbedRowList_BuildRows();
@@ -369,7 +368,7 @@ extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_AddPicture(void *, s32, s32, s32, s32);
 extern void Window_FlushBatch(void *);
 extern void NumberText_SetAlign();
-extern void ScrollListBase_ShowPageCounter();
+extern void ScrollListBase_ShowPageCounter(void *, s32, void *);
 #pragma dont_inline on
 void TradeReportList_BuildRows(void *arg0, s32 arg1) {
     S_5BFF08 *self = (S_5BFF08 *)arg0;
@@ -398,16 +397,16 @@ void TradeReportList_BuildRows(void *arg0, s32 arg1) {
     list.c = 0x1e;
     list.d = 0xb;
     ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&ve0, 0x6aa, steps.a[0], steps.a[1]);
-    list.x254 = Rect_GetHeight(&ve0);
+    list.x254 = (void *)Rect_GetHeight(&ve0);
     ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vd0, 0x6aa, steps.a[1], steps.a[2]);
-    list.x250 = Rect_GetHeight(&vd0);
+    list.x250 = (void *)Rect_GetHeight(&vd0);
     for (i = 0; i < 4; i++) {
         ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vc0, 0x6aa, starts.a[i], starts.a[i + 1]);
         f = Rect_GetWidth(&vc0);
         ColumnWidthList_Add(list.x10, &f);
     }
     ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vb0, 0x6aa, area.a[0], area.a[1]);
-    list.x258 = Rect_GetHeight(&vb0);
+    list.x258 = (void *)Rect_GetHeight(&vb0);
     Math_CopyVec4_F118(&list.x260, &c0);
     TabbedRowList_SetDisplay(self, &list);
     TabbedRowList_BuildRows(self, arg1);
@@ -472,7 +471,7 @@ void TradeReportList_ClearReportEntries(void *arg0) {
 
 u16 TradeReportList_GetSelectedPlayer(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0xF04) != 0) {
-        u8 *p = *(u8 **)((u8 *)arg0 + ScrollListBase_GetIndex((u8 *)arg0) * 8 + 0xE14);
+        u8 *p = *(u8 **)((u8 *)arg0 + (s32)ScrollListBase_GetIndex((u8 *)arg0) * 8 + 0xE14);
         if (p[0x15] == 2) {
             return 0;
         }

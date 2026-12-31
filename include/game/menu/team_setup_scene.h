@@ -20,6 +20,8 @@ u32 StadiumPreview_GetFile(s32);
 s32 TeamLogo_GetMatchFile(s32, s32);
 void *PlayerRow_GetRoleIcon(void *);
 void PlayerRow_SetRolePictureFromFile(void *, s32, s32);
+void PlayerRow_SetRolePicture(void *, void *);
+void *TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
 
 #ifdef __cplusplus
 }

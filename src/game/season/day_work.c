@@ -26,6 +26,9 @@
 #include "game/ui/scroll_window.h"
 #include "game/menu/keyboard.h"
 #include "game/season/player_search.h"
+#include "engine/system/task.h"
+#include "game/season/performance_score.h"
+#include "game/season/postseason_and_records.h"
 struct Unk12 { s32 a; s32 b; s32 c; };
 
 #include "unk8003E330.h"
@@ -137,10 +140,10 @@ extern void PlayerSearch_RemoveCandidate(void *, int);
 extern int PlayerRanking_Create();
 extern void *PlayerRanking_Destroy(void *, int);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
-extern s32 Season_GetCalendar(void);
+extern void *Season_GetCalendar(void);
 extern u32 fn_1_5D9AE0(void *);
 extern s32 fn_1_5D9AE8(void *);
-extern s32 LastSeason_GetManager(void);
+extern void *LastSeason_GetManager(void);
 extern void AllStar_ClearVotes(void);
 extern void *SeasonMessage_GetQueue(void);
 #pragma cplusplus on
@@ -202,7 +205,7 @@ extern u8 *ModeData_GetFileCareerStats(void);
 extern u16 gSeasonFirstPlayerId;
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
-extern s32 Season_IsEventDay(s32, s32, u32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
 static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) {
@@ -301,7 +304,6 @@ extern void TeamIdList_Empty(void *);
 extern s32 Season_CountTeams();
 extern void TeamIdList_Add(void *, void *);
 extern void Season_CollectTeams(void *, s32);
-extern void Task_Start(void *, s32, s32);
 extern void *TeamIdList_Destroy(void *, int);
 extern void TeamIdListIter_Next(void *);
 extern int TeamIdListIter_AreDifferent(void *, void *);
@@ -460,7 +462,7 @@ static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
+extern s32 *Season_GetTeamList();
 extern s32 Roster_GetTeamSize(s32, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -582,8 +584,6 @@ s32 Season_GetYearIndex(void);
    who become free agents are kept on a list unless the team would fall below
    1 pitcher / 9 position players (ContractRenewal_CanLosePlayer); when the mode says the team
    re-signs him, the salary is applied and the CPU length from Contract_PickYears. */
-extern s32 Roster_CountFielders(s32);
-extern u8 Roster_CountPitchers(s32);
 extern void *PlayerFilter_Get(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -839,17 +839,12 @@ void DayWork_SetPostseason(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Postseason_StartFirstRound(void *);
-extern "C" void Postseason_StartChampionships(void *);
-extern "C" void Postseason_StartWorldSeries(void *);
 extern "C" void DayWork_EndCampDay(void *);
-extern "C" void *Schedule_GetGame(u32, s32);
+extern "C" s32 Schedule_GetGame(s32, s32);
 extern "C" s32 Schedule_IsGameState(void *, s32);
 extern "C" s32 Schedule_IsWinnerTeam(void *, s32);
 extern "C" void AllStar_SetWinningLeague(s32);
-extern "C" void Standings_Update(void);
 extern "C" void Standings_UpdateMagicNumbers(void);
-extern "C" s32 Postseason_CheckClinches(s32);
 extern "C" void Contract_AddDaysToAll(void *, s32);
 class MsgMgr5D8794 {
 public:
@@ -890,8 +885,8 @@ extern "C" void DayWork_ProcessDay(VObj_5D8664 *arg0) {
    Star Game. */
 extern "C" void DayWork_EndRegularDay(void *arg0) {
     u32 v = Season_GetToday();
-    if (Season_IsRuleDay(Season_GetCalendar(), 1, v) != 0) {
-        void *team = Schedule_GetGame(Season_GetToday(), 0);
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, v) != 0) {
+        void *team = (void *)Schedule_GetGame((u32)Season_GetToday(), 0);
         if (Schedule_IsGameState(team, 0) == 0) {
             s32 cur = Season_GetUserLeague();
             s32 kind = 2;
@@ -969,12 +964,12 @@ void MonthStats_ClearAll(void);
 #pragma dont_inline on
 /* Adds days with the team to every player, and of service to those in the majors. */
 void Contract_AddDaysToAll(void *arg0, s32 arg1) {
-    extern s32 **Season_GetTeamList();
+    extern s32 *Season_GetTeamList();
     extern void *Roster_GetSlot(void *, s32);
     extern void Contract_AddTeamDays(u16, s32);
     extern void Contract_AddServiceDays(u16, s32);
     extern u8 Roster_GetSlotLevel(void *);
-    s32 **p = Season_GetTeamList();
+    s32 **p = (s32 * *)Season_GetTeamList();
     s32 n = Season_CountTeams();
     s32 i;
     for (i = 0; i < n; p++, i++) {
@@ -1020,8 +1015,7 @@ extern "C" void *DayWork_ClosePeriods(fn_1_5D89EC_Obj *arg0, s32 arg1) {
 s32 Season_GetMonth();
 s32 Season_IsStartOfMonth(s32, s32, s32);
 void Season_AdvanceYear(void);
-s32 Roster_GetManager(void);
-void Player_RefreshConditionList(void *);
+void *Roster_GetManager(void);
 void Roster_RefreshPlayerTeams(void);
 void Condition_ResetAllPlayers(void);
 void Postseason_SetGamesToday(s32);
@@ -1055,8 +1049,6 @@ public:
 #pragma cplusplus reset
 void *Growth_GetCpuManager(void);
 void Growth_ImproveCpuTeams(void);
-void Record_AddYearFeats(void);
-void Roster_ClearSeptemberMarks(void);
 void Contract_KeepServiceDays(void *);
 /* On the day the week ends gives its awards. */
 s32 DayWork_ProcessWeekEnd(void) {
@@ -1076,7 +1068,7 @@ s32 DayWork_ProcessWeekEnd(void) {
 s32 Season_ProcessMonthEnd(void *arg0) {
     s32 b, a;
 
-    a = Season_GetMonth(Season_GetCalendar());
+    a = Season_GetMonth((s32)Season_GetCalendar());
     b = Season_GetToday();
     if (Season_IsEndOfMonth((void *)Season_GetCalendar(), a, (unsigned)b) == 0) {
         return 0;
@@ -1195,13 +1187,13 @@ extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 /* Clears last year's results when a new season opens. */
 extern "C" s32 Season_OpenSeason(void) {
     extern s32 Season_IsOpened(void);
-    extern s32 Schedule_CountGames(u32);
+    extern s32 Schedule_CountGames(void *);
     extern void TradeOffer_ClearAll(void);
     extern void Draft_SetHeld(s32);
     extern void PostseasonData_Reset(void);
     extern void AllStar_ClearYear(void);
     extern void AllStar_ClearVotes(void);
-    extern void Season_ClearClubRecords(s32, s32);
+    extern void Season_ClearClubRecords(void *, s32);
     extern void HeadToHead_ClearAll(void);
     extern void SeasonFeats_Clear(void);
     extern void Leaders_Clear(void);
@@ -1209,7 +1201,6 @@ extern "C" s32 Season_OpenSeason(void) {
     extern void MonthlyAward_ClearAll(void);
     extern void WeeklyAward_ClearAll(void);
     extern void Standings_ClearMagicNumbers(void);
-    extern void Standings_Update(void);
     extern void Standings_UpdateMagicNumbers(void);
     extern void Season_ClearPlayedMarks(void);
     extern void Travel_StartSeason(void);
@@ -1220,7 +1211,7 @@ extern "C" s32 Season_OpenSeason(void) {
     }
     v = Season_GetToday();
     if (Season_IsInPeriod((Obj5D644C *)Season_GetCalendar(), 0x10, v) != 0) {
-        Postseason_SetGamesToday(Schedule_CountGames(Season_GetToday()));
+        Postseason_SetGamesToday(Schedule_CountGames((void *)Season_GetToday()));
     }
     TradeOffer_ClearAll();
     Draft_SetHeld(0);
@@ -1230,7 +1221,7 @@ extern "C" s32 Season_OpenSeason(void) {
     AllStar_ClearYear();
     LastSeason_GetManager();
     AllStar_ClearVotes();
-    Season_ClearClubRecords(LastSeason_GetManager(), 0);
+    Season_ClearClubRecords((void *)LastSeason_GetManager(), 0);
     HeadToHead_ClearAll();
     SeasonFeats_Clear();
     Leaders_Clear();
@@ -1262,13 +1253,13 @@ struct C5D8F10 { u8 pad[0x34D0]; virtual void v0(); virtual void v1(); virtual v
 extern "C" s32 Season_ProcessMonthStart(void) {
     s32 b;
     s32 a;
-    a = ((s32 (*)(s32))Season_GetMonth)(Season_GetCalendar());
+    a = ((s32 (*)(s32))Season_GetMonth)((s32)Season_GetCalendar());
     b = Season_GetToday();
-    if (Season_IsStartOfMonth(Season_GetCalendar(), a, b) == 0) return 0;
+    if (Season_IsStartOfMonth((s32)Season_GetCalendar(), a, b) == 0) return 0;
     switch (a) {
     case 1:
         Season_AdvanceYear();
-        ((void (*)(s32))Player_RefreshConditionList)(Roster_GetManager());
+        ((void (*)(s32))Player_RefreshConditionList)((s32)Roster_GetManager());
         ((C5D8F10 *)Roster_GetManager())->v4();
         Roster_RefreshPlayerTeams();
         Schedule_Clear();
@@ -1287,9 +1278,8 @@ void fn_1_5D8FBC(void) {}
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Season_RollDayWeather(u32);
-extern "C" void Postseason_PrepareTiebreakers(s32);
-extern "C" s32 Schedule_CountGames(u32);
+extern "C" void Season_RollDayWeather(void *);
+extern "C" s32 Schedule_CountGames(void *);
 extern "C" void DayWork_StartAllStarDay(void *);
 extern "C" void DayWork_StartSpringDay(void *);
 extern "C" void DayWork_StartCampDay(void *);
@@ -1298,7 +1288,7 @@ extern "C" void DayWork_StartWinterDay(void *);
 extern "C" void Season_StepDay(void *arg0) {
     ((CObj5D1410 *)arg0)->vf0C();
     Season_ClearTeamsPlayed();
-    Season_RollDayWeather(Season_GetToday());
+    Season_RollDayWeather((void *)Season_GetToday());
     switch (Season_GetPhaseAt((Obj5D64D4 *)Season_GetCalendar(), Season_GetToday())) {
     case 0:
         DayWork_StartAllStarDay(arg0);
@@ -1317,10 +1307,10 @@ extern "C" void Season_StepDay(void *arg0) {
         break;
     }
     if (Season_IsInPeriod((Obj5D644C *)Season_GetCalendar(), 0x10, Season_GetToday()) != 0) {
-        Postseason_SetGamesToday(Schedule_CountGames(Season_GetToday()));
+        Postseason_SetGamesToday(Schedule_CountGames((void *)Season_GetToday()));
     }
     if (Season_IsSpringTrainingAt((Obj5D64D4 *)Season_GetCalendar(), Season_GetToday()) != 0) {
-        Postseason_SetGamesToday(Schedule_CountGames(Season_GetToday()));
+        Postseason_SetGamesToday(Schedule_CountGames((void *)Season_GetToday()));
     }
     Season_RefreshCardStats();
 }
@@ -1330,7 +1320,7 @@ extern "C" void Season_StepDay(void *arg0) {
 /* Prepares the day of the All-Star Game: one game only. */
 void DayWork_StartAllStarDay(void *arg0) {
     u32 v = Season_GetToday();
-    if (Season_IsRuleDay(Season_GetCalendar(), 1, v) != 0) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, v) != 0) {
         Condition_ResetAllPlayers();
         Condition_ClearAllFatigue();
         Postseason_SetGamesToday(1);
@@ -1357,7 +1347,7 @@ void DayWork_StartWinterDay(void *arg0) {
     u32 v;
     Postseason_SetGamesToday(0);
     v = Season_GetToday();
-    if (Season_IsEventDay(Season_GetCalendar(), 0x18, v) != 0) {
+    if (Season_IsEventDay((void *)Season_GetCalendar(), 0x18, v) != 0) {
         Contract_TakeYearFromAll();
     }
 }
@@ -1644,24 +1634,24 @@ void CpuTeam_ReleaseExtra(void *arg0) {
     team = RosterPlan_GetShared();
     save = (s32)RosterPlan_GetTeam();
     if ((s8)(Roster_GetTeamSize(save, 0x2C) - 0x2A) > 0) {
-        s8 n = Roster_CountFielders(save) - fn_1_5D9AE0(team) + 1;
+        s8 n = Roster_CountFielders((void *)save) - fn_1_5D9AE0(team) + 1;
         s8 m;
         if (n > 0) {
             CpuTeam_ReleasePlayers(arg0, n, 1);
         }
-        m = Roster_CountPitchers(save) - fn_1_5D9AE8(team) + 1;
+        m = Roster_CountPitchers((void *)save) - fn_1_5D9AE8(team) + 1;
         if (m > 0) {
             CpuTeam_ReleasePlayers(arg0, m, 0);
         }
     }
-    if (Season_GetDaysToRule(Season_GetCalendar(), 0) == 1) {
+    if (Season_GetDaysToRule((s32)Season_GetCalendar(), 0) == 1) {
         if ((s8)(Roster_GetTeamSize(save, 0x2C) - 0x28) > 0) {
-            s8 n = Roster_CountFielders(save) - fn_1_5D9AE0(team);
+            s8 n = Roster_CountFielders((void *)save) - fn_1_5D9AE0(team);
             s8 m;
             if (n > 0) {
                 CpuTeam_ReleasePlayers(arg0, n, 1);
             }
-            m = Roster_CountPitchers(save) - fn_1_5D9AE8(team);
+            m = Roster_CountPitchers((void *)save) - fn_1_5D9AE8(team);
             if (m > 0) {
                 CpuTeam_ReleasePlayers(arg0, m, 0);
             }
@@ -1685,7 +1675,6 @@ s32 CpuTeam_PickReleased(void *, s32);
 enum Filter5D9AF0 { FILTER_NONE_5D9AF0 = 0, FILTER_REST_5D9AF0 = 0xB };
 /* Lets go a number of batters or pitchers of a team of the machine. */
 extern "C" void CpuTeam_ReleasePlayers(void *arg0, u8 arg1, s32 arg2) {
-    extern void Roster_MovePlayerToTeam(s32, s32, u16);
     void *team;
     void *save;
     s32 kind;
@@ -1694,11 +1683,11 @@ extern "C" void CpuTeam_ReleasePlayers(void *arg0, u8 arg1, s32 arg2) {
     save = RosterPlan_GetTeam();
     if (arg2) {
         fn_1_5D9AE0(team);
-        Roster_CountFielders((s32)save);
+        Roster_CountFielders((void *)save);
         kind = 1;
     } else {
         fn_1_5D9AE8(team);
-        Roster_CountPitchers((s32)save);
+        Roster_CountPitchers((void *)save);
         kind = 2;
     }
     PlayerSearch_FillFromTeam(arg0, (s32)save, kind, 0, 1, 1);
@@ -1707,13 +1696,12 @@ extern "C" void CpuTeam_ReleasePlayers(void *arg0, u8 arg1, s32 arg2) {
     ((CObj5D1410 *)arg0)->vf08();
     for (i = 0; i < arg1; i++) {
         s32 id = CpuTeam_PickReleased(arg0, arg2);
-        Roster_MovePlayerToTeam(Roster_GetManager(), 0x20, (u16)id);
+        Roster_MovePlayerToTeam((void *)Roster_GetManager(), 0x20, (u16)id);
         PlayerSearch_RemoveCandidate(arg0, (u16)id);
     }
 }
 #pragma cplusplus reset
 extern s32 PlayerRanking_GetRankedCount(void *);
-extern s32 TradeOffer_HasPlayer(u16);
 extern s32 RosterPlan_GetImportance(void *, u16);
 extern u8 PackedPlayer_GetProYears(void);
 enum Filter5D9BFC { FILTER_FIRST_5D9BFC = 0x19, FILTER_SECOND_5D9BFC = 0x1A };
@@ -1732,7 +1720,7 @@ s32 CpuTeam_PickReleased(void *arg0, s32 arg1) {
     for (i = 0; i < count; i++) {
         id = PlayerRanking_GetPlayer(arg0, i);
         if (((struct CObj5D9BFC *)PlayerFilter_Get())->vf18(id) == 0) continue;
-        if (TradeOffer_HasPlayer(id) != 0) continue;
+        if (TradeOffer_HasPlayer((u16)id) != 0) continue;
         if (fn_1_591B18(id) != 0) continue;
         if (RosterPlan_GetImportance(obj, id) >= 4) continue;
         PlayerTable_GetById((u16)id);
@@ -1765,7 +1753,7 @@ void *fn_1_5D9D88(s32 arg0) {
         p = fn_1_5D9CF4(p);
     }
     if (p != 0) {
-        Task_Start(p, arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }

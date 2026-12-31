@@ -17,6 +17,7 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/roster/player_sheet.h"
+#include "game/edit/looks_editor.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -80,7 +81,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 void ScreenBase_UpdateDone(void *);
 void *fn_1_8830C(void *, u32);
 void *fn_1_87FE8(void *, u32);
-extern u32 ShopItem_GetPitchingForm(void *);
+extern u32 ShopItem_GetPitchingForm(s32);
 extern u32 ShopItem_GetBattingForm(void *);
 extern void *lbl_1_data_91B4[];
 void *IdList_Init(void *);
@@ -276,13 +277,10 @@ u32 s_digits_86874[10] = {
     0x400C8700, 0x400C8748, 0x400C8790, 0x400C87D8, 0x400C8820, 0x400C8868, 0x400C88B0, 0x400C88F8, 0x400C8940, 0x400C8988
 };
 u32 s_kinds_86874[3] = { 0x400C85FC, 0x400C8644, 0x400C868C };
-extern "C" void fn_1_10C98(void *, s32);
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void *fn_1_10D1C(void *);
 extern "C" void LookPreview_Attach(void *, void *, void *, s32);
 extern "C" void LookPreview_SetClip(void *, s32, s32, s32, s32);
 extern "C" void LookPreview_SetCenter(void *, s32, s32);
@@ -314,14 +312,14 @@ extern "C" void FormMenu_Build(void *arg0) {
         Picture_Load(&self->tabs[i], 0xBCB, s_tabs_86874[i]);
         Screen_AttachNode(&self->tabs[i], (void *)Screen_GetLayer(self, 7));
     }
-    self->cursor = (Part_86874 *)CursorFrame_New(Screen_GetLayer(self, 7), 0);
+    self->cursor = (Part_86874 *)CursorFrame_New((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_SetSize(self->cursor, 65.0f, 45.0f);
     Pane_SetPosXY(self->cursor, Pane_GetX(&self->tabs[0]), Pane_GetY(&self->tabs[0]));
 
     /* the list */
     pos = Layout_GetPlace(0xBCB, s_places_86874[0]);
-    self->listFrame = (Part_86874 *)Screen_CreatePanel(Screen_GetLayer(self, 3), 0);
+    self->listFrame = (Part_86874 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(self->listFrame, 0);
     self->listFrame->setSize(206.0f, 351.0f);
     Pane_SetPosXY(self->listFrame, pos[0], pos[1]);
@@ -363,7 +361,7 @@ extern "C" void FormMenu_Build(void *arg0) {
 
     /* the information panel */
     pos = Layout_GetPlace(0xBCB, s_places_86874[2]);
-    self->infoFrame = (Part_86874 *)Screen_CreatePanel(Screen_GetLayer(self, 2), 0);
+    self->infoFrame = (Part_86874 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 2), 0);
     Pane_SetRoot(self->infoFrame, 0);
     self->infoFrame->setSize(275.0f, 309.0f);
     Pane_SetPosXY(self->infoFrame, pos[0], pos[1]);
@@ -455,7 +453,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
-extern "C" void Screen_SetState(void *, s32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" void *Picture_GetData(void *);
 /* reads the buttons, moves the cursor and draws the visible rows */
@@ -629,7 +626,6 @@ extern "C" void FormMenu_Update(Screen_86874 *self) {
 void *fn_1_87ED4(void *arg0, u32 arg1) { return IdList_Get(arg0, arg1); }
 
 extern void LookPreview_Update(void *);
-extern int fn_1_1430C(void *);
 /* Waits until the player has his face and uniform before the list of forms comes in. */
 void FormMenu_UpdateEnter(u8 *arg0) {
     LookPreview_Update(arg0 + 0x2ae0);
@@ -657,7 +653,7 @@ void FormMenu_TryForm(void *arg0, u32 arg1) {
             *(s32 *)(base + 0x2ad0) = *(s32 *)(*(char **)(base + 0x2a1c) + (v << 3) + 4);
         }
         if (*(s32 *)(base + 0x2ac4) == 2) {
-            LookPreview_ShowPitchingForm(base + 0x2ae0, (u16)ShopItem_GetPitchingForm(*(void **)(base + 0x2ad0)));
+            LookPreview_ShowPitchingForm(base + 0x2ae0, (u16)ShopItem_GetPitchingForm((s32)(*(void **)(base + 0x2ad0))));
         } else {
             LookPreview_ShowBattingForm(base + 0x2ae0, ShopItem_GetBattingForm(*(void **)(base + 0x2ad0)));
         }
@@ -714,7 +710,7 @@ int FormMenu_IsPresentForm(void *arg0, int arg1)
             *(s32 *)(base + 0x2AD0) = *(s32 *)(*(char **)(base + 0x2A1C) + (v << 3) + 4);
         }
         if (*(s32 *)(base + 0x2AC4) == 2) {
-            id = (u16)ShopItem_GetPitchingForm(*(void **)(base + 0x2AD0));
+            id = (u16)ShopItem_GetPitchingForm((s32)(*(void **)(base + 0x2AD0)));
             actual = Player_GetPitchingForm((u8 *)EditSession_Get() + 0x24);
             if (actual == id) {
                 return 1;
@@ -832,17 +828,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);

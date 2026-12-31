@@ -39,6 +39,10 @@
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/menu/team_picker.h"
 #include "game/sound/voice_team_menu.h"
+#include "engine/file/file_data.h"
+#include "game/edit/looks_editor.h"
+#include "game/save/save_jobs.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -69,8 +73,6 @@ extern int fn_1_501FE0(int *arg0);
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Screen_SetState(void *, s32);
-extern void fn_1_10C98(void *, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
 extern void Roster_SetFreeAgentTable(void *, s32);
@@ -79,7 +81,6 @@ extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
 extern s32 Player_GetDayGameTrait(void *arg0);
 
-extern void *Screen_CreatePanel(s32, s32);
 extern void Panel_SetPalette(void *, s32);
 extern s8 Player_HasBattlerTrait(void *);
 extern void *EditTraitMenu_Create(void *);
@@ -98,7 +99,6 @@ s8 Player_HasPoorSetPositionTrait(void *arg0);
 s8 Player_GetPinchPitchingTrait(void *arg0);
 s8 Player_GetHeavyBallTrait(void *arg0);
 u8 Player_GetMainPosition();
-void *Screen_GetLayer(void *, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
@@ -118,7 +118,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void fn_1_17308(void *);
 
 #pragma dont_inline on
 
@@ -209,7 +208,6 @@ void PlayerPlate_SetMarkVisible(u8 *);
 
 #pragma dont_inline reset
 
-extern void *FileData_GetAddress(int, void *);
 
 #pragma function_align 4
 
@@ -252,7 +250,6 @@ extern void *FileData_GetAddress(int, void *);
 #pragma use_lmw_stmw reset
 
 #pragma optimize_for_size reset
-void MenuScreen_Refresh(void *);
 
 #pragma dont_inline on
 
@@ -310,8 +307,6 @@ void MenuScreen_Refresh(void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void MenuScreen_Refresh(void *);
-extern "C" void fn_1_17308(void *);
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
@@ -395,7 +390,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma cplusplus reset
 
 extern void *Player_Copy(void *, void *);
-extern s32 fn_1_1310C(void *);
 
 extern void *Player_Copy(void *, void *);
 #pragma use_lmw_stmw on
@@ -744,7 +738,6 @@ s32 Input_IsWiiRemote(s32);
 void ButtonPicture_SetButton(void *, s32, s32);
 void *PlayerPlate_New(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
 void EditNumberMenu_DrawPage(u8 *);
 void EditNumberMenu_DrawList(u8 *);
 void EditNumberMenu_DrawCursor(u8 *);
@@ -845,7 +838,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         self->used = (s32 *)Memory_NewArray(self->usedCount * 4);
         Team_GetRetiredNumbers(team, self->used);
     }
-    self->numberPanel = Screen_CreatePanel((s32)Screen_GetLayer(self, 7), 0);
+    self->numberPanel = Screen_CreatePanel((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->numberPanel, 0);
     Panel_SetPalette(self->numberPanel, 4);
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[2]);
@@ -856,7 +849,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     width -= pos[0];
     height -= pos[1];
     ((Screen_4FF6E8 *)self->numberPanel)->vf3C(width, height);
-    self->teamPanel = Screen_CreatePanel((s32)Screen_GetLayer(self, 7), 0);
+    self->teamPanel = Screen_CreatePanel((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->teamPanel, 0);
     Panel_SetPalette(self->teamPanel, 4);
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[4]);
@@ -870,7 +863,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     for (i3 = 0; i3 < 2; i3++) {
         Pane_SetRoot(self->buttons[i3], 0);
         Picture_Load(self->buttons[i3], 0x29, buttonIds_4FF6E8[i3]);
-        Screen_AttachNode(self->buttons[i3], Screen_GetLayer(self, 7));
+        Screen_AttachNode(self->buttons[i3], (void *)Screen_GetLayer(self, 7));
     }
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[7]);
     Pane_SetPosXY(self->buttons[0], pos[0], pos[1]);
@@ -880,22 +873,22 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         if (labelIds_4FF6E8[i4] != 0) {
             Pane_SetRoot(self->labels[i4], 0);
             Picture_Load(self->labels[i4], 0xBAD, labelIds_4FF6E8[i4]);
-            Screen_AttachNode(self->labels[i4], Screen_GetLayer(self, 7));
+            Screen_AttachNode(self->labels[i4], (void *)Screen_GetLayer(self, 7));
         }
     }
-    self->cursor = CursorFrame_New(Screen_GetLayer(self, 7), 0);
+    self->cursor = CursorFrame_New((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->cursor, 0);
     Pane_SetRoot(self->labels[0], 0);
     Picture_Load(self->labels[0], 0xBAD, labelIds_4FF6E8[0]);
-    Screen_AttachNode(self->labels[0], Screen_GetLayer(self, 7));
-    self->numbers[0] = NumberText_Create(Screen_GetLayer(self, 7), 0, 0x10);
+    Screen_AttachNode(self->labels[0], (void *)Screen_GetLayer(self, 7));
+    self->numbers[0] = NumberText_Create((void *)Screen_GetLayer(self, 7), 0, 0x10);
     Pane_SetRoot(self->numbers[0], 0);
     NumberText_SetAlign(self->numbers[0], 1);
     fn_1_A433C(self->numbers[0], 0x14);
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[20]);
     Pane_SetPosXY(self->numbers[0], pos[0], pos[1]);
     NumberText_SetUniformNumber(self->numbers[0], Player_GetUniformNumber(self->player), 0);
-    self->numbers[1] = NumberText_Create(Screen_GetLayer(self, 7), 4, 0x10);
+    self->numbers[1] = NumberText_Create((void *)Screen_GetLayer(self, 7), 4, 0x10);
     Pane_SetRoot(self->numbers[1], 0);
     NumberText_SetAlign(self->numbers[1], 1);
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[21]);
@@ -903,14 +896,14 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     NumberText_SetUniformNumber(self->numbers[1], Player_GetUniformNumber(self->player), 0);
     Pane_SetRoot(self->digitMark, 0);
     Picture_Load(self->digitMark, 0xBAD, labelIds_4FF6E8[8]);
-    Screen_AttachNode(self->digitMark, Screen_GetLayer(self, 7));
+    Screen_AttachNode(self->digitMark, (void *)Screen_GetLayer(self, 7));
     ((Screen_4FF6E8 *)self->digitMark)->vf10(0);
-    self->picture = HelpBox_New(Screen_GetLayer(self, 6), 0x100, 0x30);
+    self->picture = HelpBox_New((void *)Screen_GetLayer(self, 6), 0x100, 0x30);
     Pane_SetRoot(self->picture, 0);
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[0]);
     Pane_SetPosXY(self->picture, pos[0], pos[1]);
     HelpBox_SetLines(self->picture, 1);
-    self->usedPanel = Screen_CreatePanel((s32)Screen_GetLayer(self, 2), 0);
+    self->usedPanel = Screen_CreatePanel((void *)Screen_GetLayer(self, 2), 0);
     Pane_SetRoot(self->usedPanel, 0);
     Panel_SetPalette(self->usedPanel, 5);
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[6]);
@@ -923,7 +916,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     ((Screen_4FF6E8 *)self->usedPanel)->vf3C(width, height);
     Pane_SetRoot(self->labels[6], 0);
     Picture_Load(self->labels[6], 0xBAD, labelIds_4FF6E8[6]);
-    Screen_AttachNode(self->labels[6], Screen_GetLayer(self, 2));
+    Screen_AttachNode(self->labels[6], (void *)Screen_GetLayer(self, 2));
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[12]);
     numberX5 = pos[0];
     numberY5 = pos[1];
@@ -942,7 +935,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         Pane_SetRoot(self->usedTexts[used], 0);
         Picture_Load(self->usedTexts[used], 0xBAD, labelIds_4FF6E8[7]);
         Pane_SetPosXY(self->usedTexts[used], x5, y5);
-        Screen_AttachNode(self->usedTexts[used], Screen_GetLayer(self, 2));
+        Screen_AttachNode(self->usedTexts[used], (void *)Screen_GetLayer(self, 2));
         self->usedNumbers[used] = NumberText_Create(self->usedTexts[used], 2, 0x10);
         Pane_SetRoot(self->usedNumbers[used], 0);
         NumberText_SetAlign(self->usedNumbers[used], 2);
@@ -958,7 +951,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         }
     }
     if (self->team == 0) {
-        self->rosterPanel = Screen_CreatePanel((s32)Screen_GetLayer(self, 3), 0);
+        self->rosterPanel = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
         Pane_SetRoot(self->rosterPanel, 0);
         Panel_SetPalette(self->rosterPanel, 0);
         Pane_SetPosXY(self->rosterPanel, 11.0f, 106.0f);
@@ -971,16 +964,16 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         self->rosterPanel = 0;
         for (team = 0; team < 14; team++) {
             Pane_SetRoot(self->headings[team], 0);
-            Screen_AttachNode(self->headings[team], Screen_GetLayer(self, 3));
+            Screen_AttachNode(self->headings[team], (void *)Screen_GetLayer(self, 3));
         }
         Pane_SetRoot(self->title, 0);
-        Screen_AttachNode(self->title, Screen_GetLayer(self, 3));
+        Screen_AttachNode(self->title, (void *)Screen_GetLayer(self, 3));
         if (Input_IsWiiRemote(0) == 1) {
             pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[29]);
         } else {
             pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[25]);
         }
-        self->leftButton = ButtonPicture_New(Screen_GetLayer(self, 3));
+        self->leftButton = ButtonPicture_New((void *)Screen_GetLayer(self, 3));
         Pane_SetRoot(self->leftButton, 0);
         Pane_SetPosXY(self->leftButton, pos[0], pos[1]);
         ButtonPicture_SetButton(self->leftButton, 4, 0);
@@ -989,7 +982,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         } else {
             pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[26]);
         }
-        self->rightButton = ButtonPicture_New(Screen_GetLayer(self, 3));
+        self->rightButton = ButtonPicture_New((void *)Screen_GetLayer(self, 3));
         Pane_SetRoot(self->rightButton, 0);
         Pane_SetPosXY(self->rightButton, pos[0], pos[1]);
         ButtonPicture_SetButton(self->rightButton, 5, 0);
@@ -998,7 +991,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         } else {
             pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[27]);
         }
-        self->upArrow = Screen_CreateButtonIcon(Screen_GetLayer(self, 3), 0);
+        self->upArrow = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 3), 0);
         Pane_SetRoot(self->upArrow, 0);
         Pane_SetPosXY(self->upArrow, pos[0], pos[1]);
         if (Input_IsWiiRemote(0) == 1) {
@@ -1006,7 +999,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         } else {
             pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[28]);
         }
-        self->downArrow = Screen_CreateButtonIcon(Screen_GetLayer(self, 3), 1);
+        self->downArrow = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 3), 1);
         Pane_SetRoot(self->downArrow, 0);
         Pane_SetPosXY(self->downArrow, pos[0], pos[1]);
     }
@@ -1027,7 +1020,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         Pane_SetRoot(texts[row], 0);
         Picture_Load(texts[row], 0xBAD, labelIds_4FF6E8[7]);
         Pane_SetPosXY(texts[row], x7, y7);
-        Screen_AttachNode(texts[row], Screen_GetLayer(self, 3));
+        Screen_AttachNode(texts[row], (void *)Screen_GetLayer(self, 3));
         self->rowNumbers[row] = NumberText_Create(texts[row], 2, 0x10);
         Pane_SetRoot(self->rowNumbers[row], 0);
         NumberText_SetAlign(self->rowNumbers[row], 2);
@@ -1051,7 +1044,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     height = Layout_GetPlace(0xBAD, placeIds_4FF6E8[19])[1];
     pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[18]);
     height -= pos[1];
-    self->bar = ScrollBar_Add(self, Screen_GetLayer(self, 3), 8, 8, 7, height, 0, 0, 0.125f);
+    self->bar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 3), 8, 8, 7, height, 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->bar), 0);
     ScrollBar_SetPos(self->bar, pos[0], pos[1]);
     EditNumberMenu_DrawPage((u8 *)self);
@@ -1675,10 +1668,10 @@ struct VObj5024DC {
 void EditSelectMenu_BuildReset(u8 *arg0) {
     Pane_SetRoot(arg0 + 0x2cd0, 0);
     Picture_Load(arg0 + 0x2cd0, 0xbac, lbl_1_data_143390);
-    Screen_AttachNode(arg0 + 0x2cd0, Screen_GetLayer(arg0, 7));
-    *(void **)(arg0 + 0x2de0) = FileData_GetAddress(0x609, (void *)0x40000020);
-    *(void **)(arg0 + 0x2de4) = FileData_GetAddress(0x609, (void *)0x400416A0);
-    *(void **)(arg0 + 0x2de8) = FileData_GetAddress(0x609, (void *)0x40041060);
+    Screen_AttachNode(arg0 + 0x2cd0, (void *)Screen_GetLayer(arg0, 7));
+    *(void **)(arg0 + 0x2de0) = FileData_GetAddress(0x609, 0x40000020);
+    *(void **)(arg0 + 0x2de4) = FileData_GetAddress(0x609, 0x400416A0);
+    *(void **)(arg0 + 0x2de8) = FileData_GetAddress(0x609, 0x40041060);
 }
 
 extern void EditSelectMenu_BuildReset(u8 *arg0);
@@ -1741,7 +1734,7 @@ void EditSelectMenu_BuildTeams(u8 *o) {
     s32 i;
     s32 end;
     s32 j;
-    *(void **)(o + 0x2C00) = ((void *(*)(void *, void *, s32))TeamPicker_CreateIn)(o, Screen_GetLayer(o, 3), 7);
+    *(void **)(o + 0x2C00) = ((void *(*)(void *, void *, s32))TeamPicker_CreateIn)(o, (void *)Screen_GetLayer(o, 3), 7);
     for (i = 1; i <= 30; i++) {
         if (i >= 1 && i <= 14) {
             if (i >= 1 && i <= 5) {
@@ -1832,8 +1825,6 @@ struct S502830 {
 };
 struct D502830 { u8 x0; u8 x1; u8 pad2[2]; s32 x4; u8 pad8[0xc]; s32 x14; s32 x18; u8 pad1c[4]; s32 x20; u8 x24[0xe4]; u8 x108[0xe4]; u8 x1ec[0xe4]; u8 x2d0[4]; };
 extern "C" {
-void Screen_SetState(void *, s32);
-s32 fn_1_1310C(void *);
 void *Player_Copy(void *, void *);
 u8 fn_1_2B5940(void *);
 void PlayerTable_SetMainTable(void *, s32, s32);
@@ -1844,7 +1835,6 @@ s32 Roster_GetTeamSlot(u8, s32);
 
 void Roster_CopySlot(s32 *, const s32 *);
 void *MainSavePort_New(void *, s32);
-void MainSavePort_StartWrite(void *, s32, s32, s32);
 s32 Input_IsAcceptPressed(s32);
 int Player_IsUsed(void *obj);
 extern void *lbl_1_bss_13428;
@@ -1965,7 +1955,7 @@ extern "C" void EditSelectMenu_Update(S502830 *p) {
         p->x2cc0 = MainSavePort_New(p, 0);
     } else if (p->x2ddc == 1) {
         if (SavePort_IsBusy(p->x2cc0) == 0) {
-            MainSavePort_StartWrite(p->x2cc0, 0xd, gGameData, gGameDataSize);
+            MainSavePort_StartWrite(p->x2cc0, 0xd, (void *)gGameData, gGameDataSize);
             p->x2ddc = 2;
         }
     } else {
@@ -2026,7 +2016,7 @@ s32 EditSelectMenu_MoveCursor(S502D94 *p) {
             if (p->x2dd4.b != p->x2940.b) {
                 p->x2dd0 = 1;
                 p->x2dd1 = 1;
-                Screen_AttachNode(p->x2cb4, Screen_GetLayer(p, 7));
+                Screen_AttachNode(p->x2cb4, (void *)Screen_GetLayer(p, 7));
                 ((void (*)(void *, f32, f32))StretchFrame_SetInnerSize)(p->x2cb4, *(f32 *)(tbl + 0x40), *(f32 *)(tbl + 0x44));
                 p->x2940.a = a;
                 p->x2940.b = b;
@@ -2539,16 +2529,16 @@ void EditTraitMenu_ChooseDayGame(void *arg0, void *arg1, int arg2) {
     Player_SetDayGameTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
 }
 
-void Player_SetNightGameTrait(void *arg0, int arg1);
+void Player_SetNightGameTrait(void *, void *);
 /* Sets in the special ability editor whether the player is better or worse in night games. */
 void EditTraitMenu_ChooseNightGame(void *arg0, void *arg1, int arg2) {
-    Player_SetNightGameTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
+    Player_SetNightGameTrait(arg0, (void *)(arg2 == 0 ? 1 : -(arg2 == 1)));
 }
 
-void Player_SetRainTrait(void *arg0, int arg1);
+void Player_SetRainTrait(void *, void *);
 /* Sets in the special ability editor whether the player is better or worse in the rain. */
 void EditTraitMenu_ChooseRain(void *arg0, void *arg1, int arg2) {
-    Player_SetRainTrait(arg0, arg2 == 0 ? 1 : -(arg2 == 1));
+    Player_SetRainTrait(arg0, (void *)(arg2 == 0 ? 1 : -(arg2 == 1)));
 }
 
 void Player_SetGoodEyeTrait(void *arg0, int arg1);
@@ -3144,17 +3134,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 const s32 lbl_1_rodata_34A28[12] = { 1671, 3037, 832, 839, 308, 671, 1673, 1983, 2988, 1545, 0, 0 };
 const f64 lbl_1_rodata_34A58[3] = { 4503601774854144.0, 43980473745408.0, 2473901704832.0 };
 void *lbl_1_data_14328C[55] = {

@@ -11,6 +11,9 @@ extern "C" {
 s32 fn_1_46EAD8(void *, s32);
 void LifeTalk_ChangeAgent(void);
 void LifeTalk_ReviewNight(void);
+void LifeTalk_ReviewPregame(void);
+void LifeTalk_ReviewCampStart(void);
+void LifeTalk_TellContractWeek(void);
 
 #ifdef __cplusplus
 }

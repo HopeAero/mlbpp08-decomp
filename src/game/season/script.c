@@ -19,6 +19,8 @@
 #include "game/season/ui/unsigned_players_panel.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/engine.h"
+#include "game/season/season_dates.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -49,7 +51,6 @@ extern s32 lbl_1_bss_2096C[3]; /* [0]: the number of seasons (10) */
 extern const s32 lbl_1_rodata_3D918[11]; /* events 1-10, 12: news of the first kind */
 extern const s32 lbl_1_rodata_3D944[5];  /* events 13-17: news of the second kind */
 s32 Season_IsStartOfMonth(void *, s32, void *);
-s32 Season_IsPeriodEnd(void *, s32, void *);
 s32 Season_IsOffsetDay(void *, s32, void *);
 s32 Season_GetYearIndex(void);
 void *Contract_CreateRenewalTask(void *);
@@ -123,7 +124,6 @@ public:
 };
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 extern void *lbl_1_data_1528F8[];
-extern "C" u8 *Engine_GetGraphics(void);
 class Obj5E69E4 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -136,7 +136,7 @@ public:
     int f48;
     int f4C, f50, f54;
 };
-extern "C" void TextWindow_SetSkipAllowed(int, int);
+extern "C" void TextWindow_SetSkipAllowed(void *, s32);
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -168,7 +168,7 @@ struct Unk5E61F4 {
 extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *PlayerRowHolder_Get(void *);
-extern void PlayerNameCard_ShowPlayer(void *, int);
+extern void PlayerNameCard_ShowPlayer(void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -294,7 +294,7 @@ extern "C" void FilledRosterPanel_ShowPage(Unk5E61F4 *arg0) {
         void *t;
         ((Unk38EC88Cls *)WindowHolder_Access(&arg0->a[i]))->vf10(1);
         t = SeasonMessageExtraList_GetAt(q, idx);
-        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&arg0->b[i]), *(u16 *)((char *)t + 0x1E));
+        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&arg0->b[i]), (void *)(*(u16 *)((char *)t + 0x1E)));
     }
     for (; i < 15; i++) {
         ((Unk38EC88Cls *)WindowHolder_Access(&arg0->a[i]))->vf10(0);
@@ -346,7 +346,7 @@ void fn_1_5E6984(void *arg0) {}
 #pragma cplusplus on
 extern "C" void Script_Update(Obj5E6988 *arg0) {
     (arg0->*((Obj5E6988Fn *)lbl_1_data_1528F8)[arg0->state])();
-    arg0->f58 += *(f32 *)(Engine_GetGraphics() + 0x2054);
+    arg0->f58 += *(f32 *)((u8 *)Engine_GetGraphics() + 0x2054);
 }
 #pragma cplusplus reset
 
@@ -361,9 +361,9 @@ extern "C" int Script_Open(Obj5E69E4 *arg0, int arg1, int arg2) {
     arg0->f54 = arg2;
     arg0->f4C = 0;
     if (arg0->vf34()) {
-        TextWindow_SetSkipAllowed(arg0->f3C, 1);
+        TextWindow_SetSkipAllowed((void *)arg0->f3C, 1);
     } else {
-        TextWindow_SetSkipAllowed(arg0->f3C, 0);
+        TextWindow_SetSkipAllowed((void *)arg0->f3C, 0);
     }
     arg0->f44 = 1;
     return 1;
@@ -542,7 +542,7 @@ void fn_1_5E6E14(void) {
 
 extern u8 *Season_GetToday(void);
 extern void *Season_GetTomorrow(void);
-extern s32 Season_IsEventDay(void *, s32, void *);
+extern s32 Season_IsEventDay(void *, s32, u32);
 #pragma cplusplus on
 struct V5E6E18 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -551,7 +551,7 @@ struct V5E6E18 {
 /* Does what belongs to the night before a new day; on August 31 it notes who was on each major league team. */
 extern "C" void Season_RunNightEvents(V5E6E18 *arg0) {
     void *p = Season_GetTomorrow();
-    if (Season_IsEventDay(Season_GetCalendar(), 0x3A, p) != 0) {
+    if (Season_IsEventDay(Season_GetCalendar(), 0x3A, (u32)p) != 0) {
         Roster_MarkBeforeSeptember();
     }
     arg0->vf24();
@@ -562,10 +562,10 @@ extern "C" void Season_RunNightEvents(V5E6E18 *arg0) {
    rosters. */
 extern "C" void Season_RunDayEvents(SeasonDay *day) {
     s32 i;
-    if (Season_IsStartOfMonth(Season_GetCalendar(), 4, Season_GetToday()) != 0 || Season_IsPeriodEnd(Season_GetCalendar(), 13, Season_GetToday()) != 0) {
+    if (Season_IsStartOfMonth(Season_GetCalendar(), 4, Season_GetToday()) != 0 || Season_IsPeriodEnd(Season_GetCalendar(), 13, (s32)Season_GetToday()) != 0) {
         LevelTask_Start(day->task3C = Season_CreateLevelTask(day));
     }
-    if (Season_IsEventDay(Season_GetCalendar(), 24, Season_GetToday()) != 0 && Season_GetYearIndex() < lbl_1_bss_2096C[0] - 1) {
+    if (Season_IsEventDay(Season_GetCalendar(), 24, (u32)Season_GetToday()) != 0 && Season_GetYearIndex() < lbl_1_bss_2096C[0] - 1) {
         ContractRenewalTask_Start(day->task38 = Contract_CreateRenewalTask(day));
     }
     if (Season_IsStartOfMonth(Season_GetCalendar(), 11, Season_GetToday()) != 0) {
@@ -599,7 +599,7 @@ extern "C" void Season_RunDayEvents(SeasonDay *day) {
         AllStar_PickTeams(news);
         AllStarPicker_Release(news, -1);
     }
-    if (Season_IsEventDay(Season_GetCalendar(), 55, Season_GetToday()) != 0) {
+    if (Season_IsEventDay(Season_GetCalendar(), 55, (u32)Season_GetToday()) != 0) {
         Roster_UndoSeptember();
     }
     day->Next();
@@ -626,9 +626,9 @@ void Season_GetYesterday(void *arg0) {
     Season_GetPreviousDay(Season_GetCalendar(), Season_GetToday());
 }
 
-extern void *Season_GetNextDay(void *, void *);
+extern s32 Season_GetNextDay(void *, s32);
 void *Season_GetTomorrow(void) {
-    return Season_GetNextDay(Season_GetCalendar(), Season_GetToday());
+    return (void *)Season_GetNextDay(Season_GetCalendar(), (s32)Season_GetToday());
 }
 
 extern void TalkPanel_StepEnter(void *);

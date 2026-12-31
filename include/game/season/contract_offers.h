@@ -37,6 +37,7 @@ void *TraitRuleCheck_Create(void *);
 s32 RosterRow_HasNewTeam(void *);
 void RosterRow_SetOfferingTeam(void *, s32, s32);
 void *PlayerOffers_Create(void *);
+s32 TraitRuleCheck_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

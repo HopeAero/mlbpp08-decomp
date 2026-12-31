@@ -14,6 +14,9 @@ void fn_8004D91C(void *);
 s32 HomeMenu_IsOpen(void);
 void *HomeMenu_Create(void *);
 void HomeMenu_SetBlocked(s8);
+void HomeMenu_SetFilesReady(void *);
+void HomeMenu_Update(void *);
+void HomeMenu_UpdateBlocked(void *);
 
 #ifdef __cplusplus
 }

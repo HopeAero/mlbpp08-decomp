@@ -29,6 +29,14 @@
 #include "game/match/hud/intro_card.h"
 #include "game/season/player_search.h"
 #include "game/season/ui/row_widgets.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/roster/player_table.h"
+#include "game/season/awards.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/schedule_maker.h"
+#include "game/ui/scroll_window.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -100,7 +108,6 @@ extern void *lbl_1_data_15569C[];
 struct Rod12_6155 { u32 a, b, c; };
 extern s32 fn_1_873A4(void *);
 extern s32 Roster_GetOwnPlayersRoom(void *);
-extern void Roster_FixIfInvalid(s32);
 extern void PlayerSearch_ExcludeLifePlayer(void);
 extern void *lbl_1_data_1556CC[];
 s32 Retirement_CalcRoom(void *arg0);
@@ -136,7 +143,6 @@ typedef struct T61CE90 { s16 (*f[19])(void *); } T61CE90;
 extern void *lbl_1_rodata_3F040[];
 typedef struct T61CF08 { s16 (*f[15])(void *); } T61CF08;
 extern void *lbl_1_rodata_3F08C[];
-extern void *TeamList_CreateCopy(void *, void *);
 extern s32 TeamRecord_GetWins(void *);
 #pragma cplusplus on
 struct VObj624D54 {
@@ -167,7 +173,6 @@ extern s32 Retirement_DestroyCounts(s32, int);
 extern s32 Season_GetShortYear(void);
 extern void *Season_GetCalendar(void);
 extern s32 Player_GetSourceId(u16);
-extern s32 *Postseason_GetSeries(s32);
 extern void *PlayerTable_GetById();
 extern void *lbl_1_data_155630[];
 void RecordRankTree_Init(void *arg0);
@@ -298,12 +303,9 @@ extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern "C" u16 PlayerTable_GetUniformNumber(u16);
 
 #pragma cplusplus reset
 
-extern s32 Roster_PickFreeNumber(s32);
-extern void PlayerTable_SetUniformNumber(u16, u16);
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -354,7 +356,6 @@ extern "C" void fn_1_610A34_old(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void* Season_GetTeamOfPlayer(void*);
 
 #pragma use_lmw_stmw on
 
@@ -362,7 +363,6 @@ extern void* Season_GetTeamOfPlayer(void*);
 extern void* Player_GetTeam(void*);
 
 extern void *memcpy(void *, const void *, unsigned long);
-extern void Roster_SetSlotPlayerId(u16 *, u16);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -502,7 +502,6 @@ extern s32 Season_IsTeamPlace(s32);
 
 #pragma dont_inline on
 
-extern s32 Postseason_IsDivisionSeriesSetUp(s32);
 
 #pragma dont_inline reset
 
@@ -681,14 +680,12 @@ extern s32 Roster_CountPlayers(s32);
 #pragma optimization_level reset
 #pragma cplusplus on
 extern "C" void Season_CountLeagueTeams(void);
-extern "C" s32 Postseason_GetQualifierNow(s32);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 #pragma dont_inline off
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-s32 Postseason_GetQualifierNow(s32 x);
 void *Postseason_BreakTie(void *arg0);
 u8* Standings_GetLeagueRow(void *arg0, s32 arg1);
 void Season_CountLeagueTeams(void);
@@ -752,12 +749,10 @@ void TieList_End(void *arg0, void *arg1);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern u8 Postseason_GetFilledPlaces(void);
 typedef struct { s32 val; s32 id; } Cand619260;
 typedef struct { s32 w[6]; } List619260;
 
 void PostseasonSeed_Copy(void *arg0, void *arg1);
-void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
 void (Postseason_SetupDivisionSeries)(s32 side)
@@ -897,7 +892,7 @@ void (Postseason_SetupDivisionSeries)(s32 side)
 #pragma dont_inline reset
 
 #pragma peephole off
-extern void SeasonPlayerRecord_SetPlayerId(void *, s32);
+extern void SeasonPlayerRecord_SetPlayerId(void *, void *);
 #pragma scheduling reset
 #pragma scheduling off
 #pragma peephole reset
@@ -1137,9 +1132,8 @@ s32 Team_GetDivisionPlace(s32 arg0) {
 }
 #pragma function_align reset
 
-extern void *PlayerTable_GetSavedName(void *);
 extern s32 Team_GetGamesLeft(void *);
-extern s32 StandingsRow_IsTeam(void *, void *);
+extern s32 StandingsRow_IsTeam(void *, s32);
 /* Works out how many games a team is behind the leader of its division. */
 f32 Team_CalcGamesBehind(void *arg0) {
     s32 a = Team_GetLeague(arg0);
@@ -1171,7 +1165,7 @@ s32 Team_IsLastInDivision(void *arg0) {
         if (x < Standings_GetRowPlace(p)) {
             x = Standings_GetRowPlace(p);
         }
-        if (StandingsRow_IsTeam(p, arg0) != 0) {
+        if (StandingsRow_IsTeam(p, (s32)arg0) != 0) {
             y = Standings_GetRowPlace(p);
         }
     }
@@ -1200,10 +1194,9 @@ int fn_1_61B1B8(void) {
     return 1;
 }
 
-extern void StandingsCalc_DestroyBase(void *, int);
 s32 fn_1_61B1C0(s32 arg0, int arg1) {
     if (arg0 != 0) {
-        StandingsCalc_DestroyBase((void *)arg0, 0);
+        StandingsCalc_DestroyBase((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
@@ -1270,7 +1263,6 @@ u16 Record_GetYear(u8 *arg0) {
 extern void Record_FillMark(void *, int);
 extern void Leaders_SetCount(s32, s32, u32);
 extern void Leaders_SetPlayer(s32, s32, void *, s32);
-extern void *Record_GetMatchFeatBatter(void *, int);
 extern s32 Record_IsEmpty(void *);
 extern void Record_SetDate(void *);
 extern const u32 lbl_1_rodata_3EF88[];
@@ -1369,12 +1361,6 @@ void Awards_RemovePlayer(s32 arg0, s32 id) {
 }
 #pragma dont_inline reset
 
-extern void *LeaderBoard_New(void);
-extern void *LeaderBoard_Get(void);
-extern void LeaderBoard_Fill(int, int);
-extern u32 LeaderBoard_GetCount(u32, u32);
-extern u8 *LeaderBoard_GetEntry(u32, u32, u32);
-extern void LeaderBoard_Free(void);
 #pragma optimize_for_size on
 /* Works out again the three leaders of each league in ten statistics. */
 void Leaders_Update(void) {
@@ -1390,17 +1376,17 @@ void Leaders_Update(void) {
     for (i = 0; i <= 9; i++) {
         v = lbl_1_rodata_3EF88[i];
         for (j = 0; j <= 1; j++) {
-            n = LeaderBoard_GetCount(j, i);
+            n = LeaderBoard_GetCount((void *)j, (u32)i);
             Leaders_SetCount(v, j, n);
             for (k = 0; k < 3; k++) {
                 u8 buf[0x20];
                 AwardEntry_InitPlayerEntry(buf);
                 if (k < n) {
-                    p = LeaderBoard_GetEntry(j, i, k);
+                    p = (u8 *)LeaderBoard_GetEntry((void *)j, (u32)i, (u32)k);
                     if (!p) {
                         continue;
                     }
-                    SeasonPlayerRecord_SetPlayerId(buf, *(u16 *)p);
+                    SeasonPlayerRecord_SetPlayerId(buf, (void *)(*(u16 *)p));
                     *(u16 *)(buf + 0x1C) = *(s32 *)(p + 0x10);
                 }
                 Leaders_SetPlayer(lbl_1_rodata_3EF88[i], j, buf, k);
@@ -1450,7 +1436,6 @@ void Record_AddCareerFeatBatter(s32 arg0, void *arg1) {
     Record_SetDate(c);
 }
 
-extern void *Record_GetMatchFeatPitcher(void *, int);
 /* Adds a player at the top of one of the other lists of feats, moving the others down. */
 void Record_AddCareerFeatPitcher(s32 arg0, void *arg1) {
     u32 i;
@@ -1470,10 +1455,8 @@ void Record_AddCareerFeatPitcher(s32 arg0, void *arg1) {
     Record_SetDate(c);
 }
 extern void Record_FillFeat(void *, int);
-extern u8 *Record_GetYearFeatBatter(s32 arg0, s32 arg1);
 extern void Record_InsertFeats(u32 arg0, u32 arg1, void *arg2, void *arg3);
-extern u8 *Record_GetYearFeatPitcher(s32, s32);  extern s32 Player_HasTripleCrown(s32, u16); extern s32 Player_HasPitchingCrown(s32, u16); extern s32 Player_Has3030Season(u16); extern s32 Player_Has4040Season(u16);
-extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *); extern void RosterSort_SwapIds(u16 *, u16 *); extern u16 *fn_1_87ED4(void *, s32); extern u32 Player_GetSeasonAverage(u16); 
+extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *); extern void RosterSort_SwapIds(u16 *, u16 *); extern u16 *fn_1_87ED4(void *, s32); extern u32 Player_GetSeasonAverage(void *); 
 typedef struct { u8 b[0xA0]; } List61B934;
 static inline s32 min_61B934(s32 n) {
     s32 r = 10; if (n <= 10) r = n; return r;
@@ -1544,8 +1527,8 @@ void Record_AddYearFeats(void)
         s32 m; s32 j;
         for (m = 1; m < nc; m++) {
             for (j = m - 1; j >= 0; j--) {
-                u32 v = Player_GetSeasonAverage(*(u16 *)fn_1_87ED4(&c, j));
-                if (v >= (u32)Player_GetSeasonAverage(*(u16 *)fn_1_87ED4(&c, j + 1))) break;
+                u32 v = Player_GetSeasonAverage((void *)(*(u16 *)fn_1_87ED4(&c, j)));
+                if (v >= (u32)Player_GetSeasonAverage((void *)(*(u16 *)fn_1_87ED4(&c, j + 1)))) break;
                 RosterSort_SwapIds(fn_1_87ED4(&c, j), fn_1_87ED4(&c, j + 1));
             }
         }
@@ -1554,8 +1537,8 @@ void Record_AddYearFeats(void)
         s32 m; s32 j;
         for (m = 1; m < nb; m++) {
             for (j = m - 1; j >= 0; j--) {
-                u32 v = Player_GetSeasonAverage(*(u16 *)fn_1_87ED4(&b, j));
-                if (v >= (u32)Player_GetSeasonAverage(*(u16 *)fn_1_87ED4(&b, j + 1))) break;
+                u32 v = Player_GetSeasonAverage((void *)(*(u16 *)fn_1_87ED4(&b, j)));
+                if (v >= (u32)Player_GetSeasonAverage((void *)(*(u16 *)fn_1_87ED4(&b, j + 1)))) break;
                 RosterSort_SwapIds(fn_1_87ED4(&b, j), fn_1_87ED4(&b, j + 1));
             }
         }
@@ -1649,8 +1632,6 @@ extern "C" void RecordLinkMap_End(void *arg0);
 extern "C" int RecordLinkMapIter_Equal(void *arg0, void *arg1);
 extern "C" void RecordLinkMap_Find(void *arg0, void *arg1, void *arg2);
 extern "C" void RecordLinkMapIter_Copy(s32 *arg0, s32 *arg1);
-extern "C" u8 *Record_GetCareerPitching(s32, s32);
-extern "C" u8 *Record_GetCareerBatting(s32, s32);
 extern "C" void RecordLinkMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 extern "C" u8 PackedPlayer_GetOrigin(void *);
 extern "C" void RecordLinkMapIter_Set(int* arg0, int arg1);
@@ -1760,8 +1741,6 @@ typedef struct E61C194 { u8 unk0[0x26]; u16 unk26; s32 b0 : 16; s32 kind : 4; s3
 typedef struct Table61C194_1 { s32 v[4]; } Table61C194_1;
 const u32 lbl_1_rodata_3EF88[10] = { 0, 1, 2, 3, 5, 4, 7, 6, 8, 9 };
 __declspec(section ".rodata") static Table61C194_1 lbl_1_rodata_3EFB0 = { {16, 16, 19, 15} };
-u8 *Record_GetSeasonPitching(s32 arg0, s32 arg1);
-u8 *Record_GetSeasonBatting(s32 arg0, s32 arg1);
 /* Marks in the record book that a player is without a club, or that he has one again. */
 void Record_SetFreeAgent(void * arg0_, s32 arg1) {
     u32 arg0 = (u32)arg0_;
@@ -1813,7 +1792,7 @@ int RecordLinkMapIter_GetNode(int* arg0) {
     return *arg0;
 }
 #pragma opt_lifetimes off
-extern void RecordRankMap_Insert(void *, void *, void *, void *); extern void RecordEntryMap_Insert(void *, void *, void *, void *); extern s32 Player_IsSeasonBattingQualified(u16); extern s32 Player_IsSeasonPitchingQualified(u16); extern s32 Player_IsSeasonWinRateQualified(u16); extern s32 Player_IsCareerBattingQualified(u16); extern s32 Player_IsCareerPitchingQualified(u16); extern s32 Player_IsCareerWinRateQualified(u16);
+extern void RecordRankMap_Insert(void *, void *, void *, void *); extern void RecordEntryMap_Insert(void *, void *, void *, void *);      
 extern s32 Memory_Sort(void *, u32, s32, void *); extern void *__construct_new_array(void *, void *, void *, s32, s32);  extern int RecordEntryMapIter_AreDifferent(); extern int RecordRankMap_IsEmpty(); extern void RecordRankMap_End(); extern void RecordEntryMap_End(); extern int RecordEntryMapIter_GetNode(int *); extern int RecordRankMapIter_Equal(void *, void *); extern int RecordRankMapIter_Get(int *);
 extern s32 Record_CompareDescending(u8 *, u8 *); extern s32 Record_CompareAscending(u8 *, u8 *);
 typedef struct { u8 pad[0x26]; u16 key; s32 pad28 : 16; s32 kind : 4; s32 pad28b : 12; u32 top : 4; u32 rest : 28; } P61CFC8;
@@ -1912,24 +1891,24 @@ void Record_UpdateTable(int kind, int team) {
             if (kind == 0) {
                 if (team == 1 || (u32)(team - 6) <= 1) {
                     if (((u32 (*)(s32))TeamRecord_GetGamesPlayed)(t) < 0xa2) continue;
-                    if (Player_IsSeasonBattingQualified(id) == 0) continue;
+                    if (Player_IsSeasonBattingQualified((void *)id) == 0) continue;
                 }
                 Record_CalcSeasonBatting(team, (void *)id, w);
             } else if (kind == 1) {
                 if ((u32)(team - 6) <= 1) {
                     if (((u32 (*)(s32))TeamRecord_GetGamesPlayed)(t) < 0xa2) continue;
                 }
-                if (team == 7 && Player_IsSeasonPitchingQualified(id) == 0) continue;
-                if (team == 6 && Player_IsSeasonWinRateQualified(id) == 0) continue;
+                if (team == 7 && Player_IsSeasonPitchingQualified((void *)id) == 0) continue;
+                if (team == 6 && Player_IsSeasonWinRateQualified((void *)id) == 0) continue;
                 Record_CalcSeasonPitching(team, (void *)id, w);
             } else if (kind == 2) {
                 if (team == 3 || (u32)(team - 8) <= 1) {
-                    if (Player_IsCareerBattingQualified(id) == 0) continue;
+                    if (Player_IsCareerBattingQualified((void *)id) == 0) continue;
                 }
                 Record_CalcCareerBatting(team, (void *)id, w);
             } else if (kind == 3) {
-                if (team == 7 && Player_IsCareerPitchingQualified(id) == 0) continue;
-                if (team == 6 && Player_IsCareerWinRateQualified(id) == 0) continue;
+                if (team == 7 && Player_IsCareerPitchingQualified((void *)id) == 0) continue;
+                if (team == 6 && Player_IsCareerWinRateQualified((void *)id) == 0) continue;
                 Record_CalcCareerPitching(team, (void *)id, w);
             }
             RecordEntryMap_Find(&found, &vec, &id);
@@ -3087,7 +3066,7 @@ s32 Team_ListInterleagueRivals(void *arg0, s32 *arg1) {
     extern void TeamMap_End(void *, void *);
     extern void TeamMap_Find(void *, void *, void *);
     extern int TeamMapIter_NotEqual(void *, void *);
-    extern void Schedule_FindRival(u32, void *, s32 *, s32 *);
+    extern void Schedule_FindRival(u32, s32, s32 *, s32 *);
     extern void TeamMap_Begin(int *, void *);
     extern int TeamMapIter_Get(int *);
     extern int *TeamMapIter_Next(int *);
@@ -3110,7 +3089,7 @@ s32 Team_ListInterleagueRivals(void *arg0, s32 *arg1) {
     for (; day <= last; day++) {
         rival = 0x2C;
         kind = 2;
-        Schedule_FindRival(day, arg0, &rival, &kind);
+        Schedule_FindRival(day, (s32)arg0, &rival, &kind);
         if (Season_IsTeamPlace(rival) != 0) {
             TeamMap_End(&end, set);
             TeamMap_Find(&found, set, &rival);
@@ -3143,13 +3122,14 @@ int *TeamMapIter_Next(int *arg0) {
 }
 
 /* Gives an award of the year to a player in his league. */
-void Awards_Give(void *arg0, void *arg1) {
-    extern void SeasonPlayerRecord_SetPlayerId(void *, s32);
+void Awards_Give(s32 arg0_, void *arg1) {
+    void *arg0 = (void *)arg0_;
+    extern void SeasonPlayerRecord_SetPlayerId(void *, void *);
     extern void *Player_GetTeam(void *);
     extern void Awards_SetWinner(void *, s32, void *);
     u8 buf[0x20];
     AwardEntry_InitPlayerEntry(buf);
-    SeasonPlayerRecord_SetPlayerId(buf, (s32)arg1);
+    SeasonPlayerRecord_SetPlayerId(buf, (void *)arg1);
     Awards_SetWinner(arg0, Team_GetLeague(Player_GetTeam(arg1)), buf);
 }
 
@@ -3234,7 +3214,6 @@ void MonthlyAward_ClearAll(void) {
 }
 
 extern s16 MonthlyAward_GetEra(s32);
-extern s16 MonthlyAward_GetAverage(s32);
 #pragma dont_inline on
 /* Writes a player and his figures of the month in an award. */
 void MonthlyAward_SetFigures(u16 arg0, s32 arg1, s16 *arg2) {
@@ -3245,7 +3224,7 @@ void MonthlyAward_SetFigures(u16 arg0, s32 arg1, s16 *arg2) {
         arg2[17] = MonthStats_GetSaves(arg0);
         arg2[18] = MonthStats_GetStrikeouts(arg0);
     } else {
-        arg2[15] = MonthlyAward_GetAverage(arg0);
+        arg2[15] = MonthlyAward_GetAverage((void *)arg0);
         arg2[16] = MonthStats_GetHomeRuns(arg0);
         arg2[17] = MonthStats_GetRunsBattedIn(arg0);
     }
@@ -3514,10 +3493,10 @@ typedef struct FreeIdEntry {
 } FreeIdEntry;
 extern void Roster_SetSlotPitcherRole(u16 *, s32);
 extern void Player_ClearSeasonData(void *);
-extern void PackedPlayer_SetRunsBattedIn(void *, s32);
+extern void PackedPlayer_SetRunsBattedIn(u8 *, u32);
 extern void PackedPlayer_SetHomeRuns(void *, s32);
-extern void PackedPlayer_SetBattingAverage(void *, s32);
-extern void PackedPlayer_SetEarnedRunAverage(void *, s32);
+extern void PackedPlayer_SetBattingAverage(u8 *, u32);
+extern void PackedPlayer_SetEarnedRunAverage(u8 *, u32);
 extern void PackedPlayer_SetUniformNumber(void *, u16);
 extern u16 PackedPlayer_GetUniformNumber(void *);
 extern void Roster_SetSlotUniformNumber(void *, u16);
@@ -3528,7 +3507,7 @@ extern void Roster_CompactPlace(void *, s32);
 extern s32 Season_IsFreeAgentPlace(s32);
 extern u16 gSeasonLastPlayerId;
 extern u16 Roster_GetSlotUniformNumber(void *);
-extern void Roster_SetSlotTeam(void *, u8);
+extern void Roster_SetSlotTeam(void *, s32);
 void Roster_AfterMove(void *, s32, u16);
 void Roster_GiveUniformNumber(void *, s32, u16);
 void Roster_PickLevelAfterMove(void *, s32, u16);
@@ -3571,10 +3550,10 @@ extern "C" u16 Roster_RegisterPlayer(void *arg0, u16 *arg1, void *arg2, s32 arg3
     Contract_SetYears((void *)ev.id, 1);
     ((VObj620834 *)Season_GetMode())->vf3C(0x20, (void *)ev.id);
     Player_SetTeam((void *)ev.id, 0x20);
-    PackedPlayer_SetRunsBattedIn(pl, 0x3FF);
+    PackedPlayer_SetRunsBattedIn((u8 *)pl, 0x3FF);
     PackedPlayer_SetHomeRuns(pl, 0x3FF);
-    PackedPlayer_SetBattingAverage(pl, 0x3FF);
-    PackedPlayer_SetEarnedRunAverage(pl, 0x3FFF);
+    PackedPlayer_SetBattingAverage((u8 *)pl, 0x3FF);
+    PackedPlayer_SetEarnedRunAverage((u8 *)pl, 0x3FFF);
     if (arg3 != 0) {
         PackedPlayer_SetUniformNumber(pl, 0xFFF);
     } else {
@@ -3619,7 +3598,6 @@ extern "C" s32 Roster_AddFreeAgent(void *arg0, u16 arg1, void *arg2, s32 arg3)
 /* Moves player id to team: to the free-agent pool through Roster_AddFreeAgent, otherwise into the team's
  * slot right after its last one (none when it already has 0x2C). src is the slot to copy (NULL
  * builds a new one). */
-extern "C" int Roster_IsNumberFree(void *arg0, u16 arg1);
 #pragma use_lmw_stmw on
 /* Puts a player in the next empty place of a team, with a uniform number and a level. */
 extern "C" s32 Roster_PutPlayerInTeam(void *arg0, s32 team, u16 id, void *src, s32 arg4)
@@ -3654,7 +3632,7 @@ extern "C" s32 Roster_PutPlayerInTeam(void *arg0, s32 team, u16 id, void *src, s
         Roster_SetSlotUniformNumber(slot, 0xFFF);
         kept = Roster_IsNumberFree((void *)team, Roster_GetSlotUniformNumber(src));
         memcpy(slot, src, 8);
-        Roster_SetSlotTeam(slot, team);
+        Roster_SetSlotTeam(slot, (u8)team);
         if (arg4 != 0 || kept == 0) {
             Roster_SetSlotUniformNumber(slot, 0xFFF);
         } else {
@@ -3663,7 +3641,7 @@ extern "C" s32 Roster_PutPlayerInTeam(void *arg0, s32 team, u16 id, void *src, s
     } else {
         memset(slot, 0, 8);
         Roster_SetSlotPlayerId((u16 *)slot, PackedPlayer_GetId(pl));
-        Roster_SetSlotTeam(slot, team);
+        Roster_SetSlotTeam(slot, (u8)team);
         Roster_SetSlotUniformNumber(slot, 0xFFF);
     }
     if (Roster_GetSlotUniformNumber(slot) == 0xFFF) {
@@ -3937,7 +3915,6 @@ void Roster_PickLevelAfterMove(void *arg0, s32 team, u16 id) {
     }
 }
 
-extern u16 PlayerTable_GetUniformNumber(u16);
 
 /* Gives a free uniform number to a player who has none in his new team. */
 void Roster_GiveUniformNumber(void *arg0, s32 arg1, u16 arg2) {
@@ -3957,7 +3934,7 @@ void Roster_GiveUniformNumber(void *arg0, s32 arg1, u16 arg2) {
         if (found != NULL && PlayerTable_GetUniformNumber(arg2) == 0xFFF) {
             u32 v = Roster_PickFreeNumber(arg1);
             Roster_SetSlotUniformNumber(found, (u16)v);
-            PlayerTable_SetUniformNumber(arg2, (u16)v);
+            PlayerTable_SetUniformNumber((void *)arg2, (u16)v);
         }
     }
 }
@@ -4084,14 +4061,14 @@ extern "C" void Trade_SwapSlots(void *arg0, s32 teamA, s32 slotA, s32 teamB, s32
     memset(b, 0, 8);
     Roster_SetSlotPlayerId((u16 *)a, Roster_GetSlotPlayerId(&copyB));
     Roster_SetSlotLevel((u16 *)a, 2);
-    Roster_SetSlotTeam(a, teamB);
+    Roster_SetSlotTeam(a, (u8)teamB);
     Roster_SetSlotUniformNumber(a, Roster_GetSlotUniformNumber(&copyB));
     if (idA != 0 && teamB <= 0x1F) {
         Player_SetConditionCounter((void *)teamA, idA, 0);
     }
     Roster_SetSlotPlayerId((u16 *)b, Roster_GetSlotPlayerId(&copyA));
     Roster_SetSlotLevel((u16 *)b, 2);
-    Roster_SetSlotTeam(b, teamA);
+    Roster_SetSlotTeam(b, (u8)teamA);
     Roster_SetSlotUniformNumber(b, Roster_GetSlotUniformNumber(&copyA));
     if (idB != 0 && teamA <= 0x1F) {
         Player_SetConditionCounter((void *)teamB, idB, 0);
@@ -4325,11 +4302,11 @@ extern "C" void Retirement_StepAnnounce(u8 *arg0) {
     extern void IdList_Begin(void *, void *);
     extern s32 IdList_IsEmpty(void *);
     extern s32 Match_IsSeasonMode(void);
-    extern u16 *IdListIter_Get(void *);
+    extern void *IdListIter_Get(void *);
     extern void IdListIter_Next(void *);
     extern void IdList_End(void *, void *);
     extern s32 IdListIter_NotEqual(void *, void *);
-    extern void SeasonPlayerRecord_SetPlayerId(void *, s32);
+    extern void SeasonPlayerRecord_SetPlayerId(void *, void *);
     extern s32 PlayerRecordList_Add(void *, void *);
     extern void *lbl_1_data_1556A8[];
     extern void *lbl_1_data_1556B4[];
@@ -4360,20 +4337,20 @@ extern "C" void Retirement_StepAnnounce(u8 *arg0) {
             return;
         }
         for (IdList_Begin(it, arg0 + 0x3C); IdList_End(end, arg0 + 0x3C), IdListIter_NotEqual(it, end) != 0; IdListIter_Next(it)) {
-            u16 id = *IdListIter_Get(it);
+            u16 id = *(u16 *)IdListIter_Get(it);
             if ((s32)Player_GetTeam((void *)id) != 0x20) {
                 AwardEntry_InitPlayerEntry(entry);
-                SeasonPlayerRecord_SetPlayerId(entry, id);
+                SeasonPlayerRecord_SetPlayerId(entry, (void *)id);
                 PlayerRecordList_Add(msg + 0x2BC, entry);
             }
         }
         IdList_Begin(begin2, arg0 + 0x3C);
         IdListIter_Copy(it, begin2);
         for (; IdList_End(end2, arg0 + 0x3C), IdListIter_NotEqual(it, end2) != 0; IdListIter_Next(it)) {
-            u16 id = *IdListIter_Get(it);
+            u16 id = *(u16 *)IdListIter_Get(it);
             if ((s32)Player_GetTeam((void *)id) == 0x20) {
                 AwardEntry_InitPlayerEntry(entry2);
-                SeasonPlayerRecord_SetPlayerId(entry2, id);
+                SeasonPlayerRecord_SetPlayerId(entry2, (void *)id);
                 PlayerRecordList_Add(msg + 0x2BC, entry2);
             }
         }
@@ -4381,7 +4358,7 @@ extern "C" void Retirement_StepAnnounce(u8 *arg0) {
     NumberMap_Create(ids);
     for (IdList_Begin(it2, arg0 + 0x3C); IdList_End(end3, arg0 + 0x3C), IdListIter_NotEqual(it2, end3) != 0; IdListIter_Next(it2)) {
         NumberMap_End(&last, ids);
-        NumberMap_Insert(&found, ids, IdListIter_Get(it2), IdListIter_Get(it2));
+        NumberMap_Insert(&found, ids, (u16 *)IdListIter_Get(it2), (u16 *)IdListIter_Get(it2));
         NumberMap_AreSame(&found, &last);
     }
     *(struct Rod12_6155_ *)(arg0 + 0x25C) = (*(struct Rod12_6155_ *)lbl_1_data_1556B4);
@@ -4393,7 +4370,7 @@ extern "C" void Retirement_RemovePlayer(void *, u16);
 extern "C" void Retirement_RemoveNext(u8 *arg0) {
     extern void IdList_End(void *, void *);
     extern s32 IdListIter_Equal(void *, void *);
-    extern u16 *IdListIter_Get(void *);
+    extern void *IdListIter_Get(void *);
     extern void IdListIter_Next(void *);
     extern void *lbl_1_data_1556C0[];
     s32 tmp[3];
@@ -4402,7 +4379,7 @@ extern "C" void Retirement_RemoveNext(u8 *arg0) {
         arg0[0x270] = 0;
         *(fn_1_1B812C_vec *)(arg0 + 0x25c) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1556C0);
     } else {
-        u16 *p = IdListIter_Get(arg0 + 0x268);
+        u16 *p = (u16 *)IdListIter_Get(arg0 + 0x268);
         Retirement_RemovePlayer(arg0, *p);
         IdListIter_Next(arg0 + 0x268);
     }
@@ -4413,7 +4390,7 @@ extern "C" void Retirement_StepFixRosters(void *arg0) {
     s32 n = Season_CountTeams();
     s32 i;
     for (i = 0; i < n; i++) {
-        Roster_FixIfInvalid(i);
+        Roster_FixIfInvalid((void *)i);
     }
     *(struct Rod12_6155 *)((u8 *)arg0 + 0x25c) = (*(struct Rod12_6155 *)lbl_1_data_1556CC);
 }
@@ -4505,7 +4482,7 @@ void Retirement_PickFreeAgents(void * self_) {
         PlayerList_SortByKey(*(void **)(self + 0x38), 0x17, 1);
         for (i = 0; i < PlayerRanking_GetCount(*(void **)(self + 0x38)); i++) {
             a = PlayerRanking_GetPlayer(*(void **)(self + 0x38), i);
-            if ((s32)Season_GetTeamOfPlayer((void *)a) >= 0x23 && PlayerWorth_Calc((void *)a, 0, 1) < 0xfa) {
+            if ((s32)Season_GetTeamOfPlayer((u16)((void *)a)) >= 0x23 && PlayerWorth_Calc((void *)a, 0, 1) < 0xfa) {
                 List_AddPlayerId(self + 0x3c, &a);
                 PlayerSearch_RemoveCandidate(*(void **)(self + 0x38), a);
             }
@@ -4672,10 +4649,7 @@ s32 gRetirementTask[2];
 #pragma cplusplus reset
 extern u32 Player_GetSeasonHomeRuns(void *);
 extern u32 Player_GetSeasonRunsBattedIn(void *);
-extern u32 Player_GetSeasonRuns(s32);
 extern u32 Player_GetSeasonHits(void *);
-extern s32 Player_CalcSeasonOnBase(u32);
-extern s32 Player_CalcSeasonSlugging(u32);
 extern u32 Player_GetSeasonDoubles(void *);
 extern u32 Player_GetSeasonTriples(void *);
 extern u32 Player_GetSeasonSacrificeBunts(void *);
@@ -4697,7 +4671,6 @@ extern void fn_1_5904A4(void);
 extern void fn_1_590500(void);
 extern void Player_GetSeasonWins(u16);
 extern void Player_GetSeasonLosses(u16);
-extern s32 Player_CalcSeasonWinRate(s32);
 extern void Player_GetSeasonStrikeouts(u16);
 extern void Player_GetSeasonSaves(u16);
 extern void Player_GetSeasonHitsAllowed(void);
@@ -4713,19 +4686,12 @@ __declspec(section ".rodata") void *lbl_1_rodata_3F000[16] = {
     *)Player_GetSeasonWalksAllowed, (void *)Player_GetSeasonHitBatters, (void *)Player_GetSeasonWildPitches, (void *)Player_GetSeasonRunsAllowed
 };
 
-extern u32 Player_GetCareerGames(s32);
 extern s32 Player_GetCareerHomeRuns(u16);
-extern s32 Player_CalcCareerAverage(s32);
 extern s32 Player_GetCareerRunsBattedIn(u16);
-extern u32 Player_GetCareerRuns(s32);
 extern s32 Player_GetCareerHits(u16);
-extern u32 Player_GetCareerSteals(s32);
-extern s32 Player_CalcCareerOnBase(u32);
-extern s32 Player_CalcCareerSlugging(u32);
 extern s32 Player_GetCareerDoubles(u16);
 extern s32 Player_GetCareerTriples(u16);
 extern s32 Player_GetCareerSacrificeBunts(u16);
-extern u32 Player_GetCareerSacrificeFlies(s32);
 extern void fn_1_18C2E0(void);
 __declspec(section ".rodata") void *lbl_1_rodata_3F040[19] = {
     (void *)Player_GetCareerGames, (void *)fn_1_61CE5C, (void *)Player_GetCareerHomeRuns, (void *)Player_CalcCareerAverage, (void
@@ -4735,19 +4701,6 @@ __declspec(section ".rodata") void *lbl_1_rodata_3F040[19] = {
     *)fn_1_61CDF4, (void *)fn_1_61CDC0, (void *)fn_1_61CD8C
 };
 
-extern u32 Player_GetCareerPitchingGames(s32);
-extern u32 Player_GetCareerOuts(s32);
-extern u32 Player_GetCareerCompleteGames(s32);
-extern u32 Player_GetCareerShutouts(s32);
-extern u32 Player_GetCareerLosses(s32);
-extern s32 Player_CalcCareerWinRate(s32);
-extern s32 Player_CalcCareerEra(s32);
-extern u32 Player_GetCareerSaves(s32);
-extern u32 Player_GetCareerHitsAllowed(s32);
-extern u32 Player_GetCareerHomeRunsAllowed(s32);
-extern u32 Player_GetCareerWalksAllowed(s32);
-extern u32 Player_GetCareerHitBatters(s32);
-extern u32 Player_GetCareerRunsAllowed(s32);
 __declspec(section ".rodata") void *lbl_1_rodata_3F08C[15] = {
     (void *)Player_GetCareerPitchingGames, (void *)Player_GetCareerOuts, (void *)Player_GetCareerCompleteGames, (void *)Player_GetCareerShutouts, (void *)Player_GetCareerWins, (void
     *)Player_GetCareerLosses, (void *)Player_CalcCareerWinRate, (void *)Player_CalcCareerEra, (void *)Player_GetCareerStrikeouts, (void

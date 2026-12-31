@@ -6,7 +6,6 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/batter_panel.h"
-#include "game/match/hud/pitcher_panel.h"
 #include "game/menu/name_keyboard.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
@@ -15,6 +14,16 @@
 #include "game/ui/form_icon.h"
 #include "game/ui/number_text.h"
 #include "game/life/life_trait_panel.h"
+#include "game/screen.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *PitcherPanel_New(void *, void *);
+void PitcherPanel_SetVisible(void *, s32);
+void PitcherPanel_ShowPlayerName(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -107,7 +116,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(s32);
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 *gMatch;
@@ -837,7 +845,7 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma push
 #pragma opt_optimizecontrolflow off
 class VA6578 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(u32); virtual void v48(); virtual void v4C(void *, s32, s32); };
-extern "C" s32 MatchLoad_IsOnField(u32);
+extern "C" void *MatchLoad_IsOnField(s32 *);
 extern "C" u16 Match_GetPlayerEra(void *, u8);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 /* Fills the pitcher's panel with name, form, earned run average and strikeouts of the match. */
@@ -871,7 +879,7 @@ extern "C" void PitcherPanel_SetData(u8 *self, s32 a, u16 *arr, s32 b, u16 c, u1
             o->v4C(self + 0x510, self[0x509], 6);
         PlayerPlate_SetForm(*(void **)(self + 0x3F4), self[0x50F]);
         }
-        if (*(void **)(self + 0x3F8) != 0 && MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+        if (*(void **)(self + 0x3F8) != 0 && (s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
             FormIcon_SetPicture(*(void **)(self + 0x3F8), self[0x508]);
         }
     }
@@ -1000,9 +1008,9 @@ __declspec(section ".rodata") static Name_A5978 dummy_A5978 = { { 0xDF, 0xF0, 0x
 extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     s16 *pos;
 
-    Screen_AttachNode(self->root, self->parent);
+    Screen_AttachNode(self->root, (void *)self->parent);
     Pane_SetRoot(self->root, 1);
-    Screen_AttachNode(self->batter, (s32)self->root);
+    Screen_AttachNode(self->batter, (void *)self->root);
     Pane_SetRoot(self->batter, 0);
     if (Match_IsSuccessMode() != 0 && SuccessMatch_IsBattingPractice() != 0) {
         pos = Layout_GetPlace(0x1C7, 0x40000120);
@@ -1022,7 +1030,7 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
         self->batterY = pos[1];
         self->batterX2 = 0.0f;
         self->batterY2 = 0.0f;
-    } else if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    } else if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
             pos = Layout_GetPlace(0x78, 0x40049BC8);
             self->batterX = pos[0];
@@ -1048,7 +1056,7 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     self->batterImages = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->batterImages, 0x78, 0x40009064);
     SurfBuilder_AddGroup(self->batterImages, 0x78, 0x4000911C);
-    Screen_AttachNode(self->batterPicture, (s32)self->batter);
+    Screen_AttachNode(self->batterPicture, (void *)self->batter);
     Pane_SetRoot(self->batterPicture, 0);
     Picture_SetData(self->batterPicture, SurfBuilder_Build(self->batterImages, 1));
     self->average = NumberText_Create(self->batter, 2, 5);
@@ -1064,7 +1072,7 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     pos = Layout_GetPlace(0x78, 0x40006598);
     Pane_SetPosXY(self->homeRuns, pos[0], pos[1]);
 
-    Screen_AttachNode(self->pitcher, (s32)self->root);
+    Screen_AttachNode(self->pitcher, (void *)self->root);
     Pane_SetRoot(self->pitcher, 0);
     if (Match_IsSuccessMode() != 0 && SuccessMatch_IsBattingPractice() != 0) {
         pos = Layout_GetPlace(0x1C7, 0x4000011C);
@@ -1084,7 +1092,7 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
         self->pitcherY = pos[1];
         self->pitcherX2 = 0.0f;
         self->pitcherY2 = 0.0f;
-    } else if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    } else if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
             pos = Layout_GetPlace(0x78, 0x40049BC4);
             self->pitcherX = pos[0];
@@ -1108,12 +1116,12 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     }
     Pane_SetPosXY(self->pitcher, self->pitcherX, self->pitcherY);
     self->pitcherImages = SurfBuilder_Create(0x40);
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         SurfBuilder_AddGroup(self->pitcherImages, 0x78, 0x40008D78);
     } else {
         SurfBuilder_AddGroup(self->pitcherImages, 0x78, 0x40008E7C);
     }
-    Screen_AttachNode(self->pitcherPicture, (s32)self->pitcher);
+    Screen_AttachNode(self->pitcherPicture, (void *)self->pitcher);
     Pane_SetRoot(self->pitcherPicture, 0);
     Picture_SetData(self->pitcherPicture, SurfBuilder_Build(self->pitcherImages, 1));
     self->number = NumberText_Create(self->pitcher, 6, 1);
@@ -1129,7 +1137,7 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
         pos = Layout_GetPlace(0x78, 0x40006588);
         Pane_SetPosXY(self->name, pos[0], pos[1]);
     }
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         self->condition = FormIcon_New(self->pitcher, self->owner);
         Pane_SetRoot(self->condition, 0);
         pos = Layout_GetPlace(0x78, 0x4000658C);
@@ -1143,9 +1151,9 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
         }
     }
 
-    Screen_AttachNode(self->streak, self->parent);
+    Screen_AttachNode(self->streak, (void *)self->parent);
     ((Screen_A5978 *)self->streak)->vf10(0);
-    Screen_AttachNode(self->streakText, (s32)self->streak);
+    Screen_AttachNode(self->streakText, (void *)self->streak);
     Picture_Load(self->streakText, 0x78, 0x4000A7EC);
     self->layout.file = 0x78;
     self->layout.x = 0;

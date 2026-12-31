@@ -30,6 +30,10 @@
 #include "game/match/injury_scene.h"
 #include "game/menu/ability_plate.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/team_picker.h"
+#include "game/roster/player_code.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -60,7 +64,7 @@ extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *memset(void *, int, u32);
 extern void *Lineup_GetPlayerInRow(s32, s16);
-extern void Player_Copy(void *, s32);
+extern void *Player_Copy(void *, void *);
 extern void *lbl_1_data_125E10[];
 #pragma cplusplus on
 struct VObjDel3311A0 { virtual ~VObjDel3311A0(); };
@@ -120,7 +124,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 }
 #pragma cplusplus reset
 
-extern void Screen_SetState(void *, s32);
 extern void PlayerCard_SetInputLocked(void *, u8);
 /* split prep (CpuField_Reset): */
 
@@ -255,7 +258,6 @@ extern "C" void *HomeRunPlayerMenu_Destroy(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void fn_1_10C98(void *, s32);
 #pragma cplusplus on
 extern "C" void fn_1_331350(VObj331350 *arg0) {
     MenuScreen_Init(arg0);
@@ -357,25 +359,18 @@ void PlayerCard_SetPlayer(void *, void *);
 u16 Player_GetSavedNameLetter(void *, s32);
 s32 Player_IsUsed(void *);
 void PlayerSheet_ShowPlayer(void *, void *);
-s32 Match_GetLoadedPlayer(s32);
-s32 Match_IsLoadedPlayerUsed(s32);
 void Match_LoadClubPlayers(s32, u8);
 void HomeRunPlayerMenu_BuildParts(Scene_330FAC *);
 void HomeRunPlayerMenu_FillGrid(Scene_330FAC *);
 void HomeRunPlayerMenu_DrawMinorsLine(Scene_330FAC *, s32);
-void Screen_AddHelpButtonPicture(void *, s32, s32);
+void Screen_AddHelpButtonPicture(void *, s32, void *);
 void Screen_AddHelpButton(void *, s32, s32);
-void *Screen_GetLayer(void *, s32);
 void TeamPicker_SetTeam(void *, s32);
-void TeamPicker_SetPos(void *, void *);
 void *PlayerPlate_New(void *, s32);
 void *StretchFrame_New(void *, s32);
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-void *PlayerCard_GetNode(void *);
 void *PlayerCard_SetPos(void *, f32, f32);
 void *TeamPicker_CreateIn(void *, void *, s32);
-void TeamPicker_AddTeam(void *, s32, s32, s32);
-void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
 }
 #pragma cplusplus reset
 void fn_1_331398(void *arg0) {
@@ -429,7 +424,7 @@ extern "C" void HomeRunPlayerMenu_Update(Scene_330FAC *self) {
         Player_330FAC player;
         Memory_Clear(&player, 0xE4);
         if (self->team >= 1 && self->team <= 30) {
-            Player_Copy(&player, (s32)&self->readPlayer(self->team, self->player));
+            Player_Copy(&player, (void *)&self->readPlayer(self->team, self->player));
             if (Player_IsUsed(&player) == 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 return;
@@ -437,7 +432,7 @@ extern "C" void HomeRunPlayerMenu_Update(Scene_330FAC *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             Screen_SetState(self, 7);
         } else if (self->team >= 0x9C && self->team <= 0x9F) {
-            Player_Copy(&player, (s32)&((Player_330FAC (*)(s32, s32))HomeRunMode_ReadPlayer)(self->team, self->player));
+            Player_Copy(&player, (void *)((s32)&((Player_330FAC (*)(s32, s32))HomeRunMode_ReadPlayer)(self->team, self->player)));
             if (Player_IsUsed(&player) == 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 return;
@@ -447,7 +442,7 @@ extern "C" void HomeRunPlayerMenu_Update(Scene_330FAC *self) {
         } else if (self->team >= 0xA6 && self->team <= 0xAA) {
             s32 page = (self->team - 0xA6) * 40;
             if (Match_IsLoadedPlayerUsed(self->player + page) != 0) {
-                Player_Copy(&player, Match_GetLoadedPlayer(self->player + page));
+                Player_Copy(&player, (void *)Match_GetLoadedPlayer(self->player + page));
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 Screen_SetState(self, 7);
             } else {
@@ -557,7 +552,7 @@ extern "C" void *memset(void *, int, u32);
 extern "C" void HomeRunPlayerMenu_ShowPlayer(Scene_330FAC *self) {
     memset(self->shown, 0, 0xE4);
     if (self->team >= 1 && self->team <= 30) {
-        Player_Copy(self->shown, (s32)&self->readPlayer(self->team, self->player));
+        Player_Copy(self->shown, (void *)&self->readPlayer(self->team, self->player));
         s32 empty = lbl_1_rodata_14CF4;
         if (empty == (empty & Player_GetSavedNameLetter(self->shown, 0))) {
             PlayerCard_SetVisible(self->status, 0);
@@ -569,7 +564,7 @@ extern "C" void HomeRunPlayerMenu_ShowPlayer(Scene_330FAC *self) {
             PlayerSheet_ShowPlayer(fn_1_E4E08(self), self->shown);
         }
     } else if (self->team >= 0x9C && self->team <= 0x9F) {
-        Player_Copy(self->shown, (s32)&((Player_330FAC (*)(s32, s32))HomeRunMode_ReadPlayer)(self->team, self->player));
+        Player_Copy(self->shown, (void *)((s32)&((Player_330FAC (*)(s32, s32))HomeRunMode_ReadPlayer)(self->team, self->player)));
         s32 empty = lbl_1_rodata_14CF4;
         if (empty == (empty & Player_GetSavedNameLetter(self->shown, 0))) {
             PlayerCard_SetVisible(self->status, 0);
@@ -582,7 +577,7 @@ extern "C" void HomeRunPlayerMenu_ShowPlayer(Scene_330FAC *self) {
         }
     } else if (self->team >= 0xA6 && self->team <= 0xAA) {
         s32 page = (self->team - 0xA6) * 40;
-        Player_Copy(self->shown, Match_GetLoadedPlayer(self->player + page));
+        Player_Copy(self->shown, (void *)Match_GetLoadedPlayer(self->player + page));
         if (Match_IsLoadedPlayerUsed(self->player + page) == 0) {
             PlayerCard_SetVisible(self->status, 0);
             PlayerCard_SetInputLocked(self->status, 1);
@@ -667,41 +662,35 @@ s32 HomeRunPlayerMenu_MoveCursor(Grid331E1C *self) {
 }
 #pragma use_lmw_stmw reset
 extern int Input_IsTeamRightPressed(int);
-extern s32 Input_IsGroupRightPressed(void *);
 extern int Input_IsTeamLeftPressed(int);
-extern s32 Input_IsGroupLeftPressed(void *);
-extern int TeamPicker_StartForward(int);
-extern int TeamPicker_StartNextGroup(int);
-extern int TeamPicker_StartBack(int);
-extern int TeamPicker_StartPreviousGroup(int);
-extern int TeamPicker_GetNextTeam(int);
-extern int TeamPicker_GetNextGroupTeam(int);
-extern int TeamPicker_GetPreviousTeam(int);
-extern int TeamPicker_GetPreviousGroupTeam(int);
+extern void TeamPicker_StartForward(void *);
+extern void TeamPicker_StartNextGroup(void *);
+extern void TeamPicker_StartBack(void *);
+extern void TeamPicker_StartPreviousGroup(void *);
 /* Changes the team with the shoulder buttons. */
 int HomeRunPlayerMenu_ReadTeamButtons(char *p)
 {
     if (Input_IsTeamRightPressed(0)) {
-        TeamPicker_StartForward(*(int *)(p + 0x2C00));
-        *(int *)(p + 0x2938) = TeamPicker_GetNextTeam(*(int *)(p + 0x2C00));
+        TeamPicker_StartForward((void *)(*(int *)(p + 0x2C00)));
+        *(int *)(p + 0x2938) = TeamPicker_GetNextTeam((void *)(*(int *)(p + 0x2C00)));
         *(int *)(p + 0x294C) = 2;
         return 1;
     }
     if (Input_IsGroupRightPressed(0)) {
-        TeamPicker_StartNextGroup(*(int *)(p + 0x2C00));
-        *(int *)(p + 0x2938) = TeamPicker_GetNextGroupTeam(*(int *)(p + 0x2C00));
+        TeamPicker_StartNextGroup((void *)(*(int *)(p + 0x2C00)));
+        *(int *)(p + 0x2938) = TeamPicker_GetNextGroupTeam((void *)(*(int *)(p + 0x2C00)));
         *(int *)(p + 0x294C) = 2;
         return 1;
     }
     if (Input_IsTeamLeftPressed(0)) {
-        TeamPicker_StartBack(*(int *)(p + 0x2C00));
-        *(int *)(p + 0x2938) = TeamPicker_GetPreviousTeam(*(int *)(p + 0x2C00));
+        TeamPicker_StartBack((void *)(*(int *)(p + 0x2C00)));
+        *(int *)(p + 0x2938) = TeamPicker_GetPreviousTeam((void *)(*(int *)(p + 0x2C00)));
         *(int *)(p + 0x294C) = 1;
         return 1;
     }
     if (Input_IsGroupLeftPressed(0)) {
-        TeamPicker_StartPreviousGroup(*(int *)(p + 0x2C00));
-        *(int *)(p + 0x2938) = TeamPicker_GetPreviousGroupTeam(*(int *)(p + 0x2C00));
+        TeamPicker_StartPreviousGroup((void *)(*(int *)(p + 0x2C00)));
+        *(int *)(p + 0x2938) = TeamPicker_GetPreviousGroupTeam((void *)(*(int *)(p + 0x2C00)));
         *(int *)(p + 0x294C) = 1;
         return 1;
     }
@@ -729,7 +718,7 @@ extern "C" void HomeRunPlayerMenu_FillGrid(Scene_330FAC *self) {
         cell = (u8 *)self;
         mask = lbl_1_rodata_14CF4;
         for (i = 0; i < self->count; cell += 4, i++) {
-            Player_Copy(&player, (s32)&self->readPlayer(self->team, i));
+            Player_Copy(&player, (void *)&self->readPlayer(self->team, i));
             if (mask == (mask & Player_GetSavedNameLetter(&player, 0))) {
                 (*(Part_330FAC **)(cell + 0x2C14))->setText(0, 17, 6);
             } else {
@@ -747,7 +736,7 @@ extern "C" void HomeRunPlayerMenu_FillGrid(Scene_330FAC *self) {
         self->count = 40;
         empty = (self->team - 0xA6) * 40;
         for (s32 i = 0; i < self->count; empty++, i++) {
-            Player_Copy(&player, Match_GetLoadedPlayer(empty));
+            Player_Copy(&player, (void *)Match_GetLoadedPlayer(empty));
             if (Match_IsLoadedPlayerUsed(empty) == 0) {
                 if (i < 18) {
                     self->cells[i]->setText(0, 15, 6);
@@ -764,7 +753,7 @@ extern "C" void HomeRunPlayerMenu_FillGrid(Scene_330FAC *self) {
     case 0x9C ... 0x9F: {
         empty = lbl_1_rodata_14CF4;
         for (u32 i = 0; i < 40; i++) {
-            Player_Copy(&player, (s32)&((Player_330FAC (*)(s32, s32))HomeRunMode_ReadPlayer)(self->team, i));
+            Player_Copy(&player, (void *)((s32)&((Player_330FAC (*)(s32, s32))HomeRunMode_ReadPlayer)(self->team, i)));
             if (empty == (empty & Player_GetSavedNameLetter(&player, 0))) {
                 self->cells[i]->setText(0, 17, 6);
             } else {
@@ -881,8 +870,8 @@ extern "C" void HomeRunPlayerMenu_BuildParts(Scene_330FAC *self) {
     self->cursor->show(0);
     p = Layout_GetPlace(layouts_330FAC[0], self->gridPlace);
     StretchFrame_SetPos(self->cursor, (f32)p[0], (f32)p[1]);
-    self->status = PlayerCard_CreateIn(self, Screen_GetLayer(self, 9), 0, 1, 0);
-    Pane_SetRoot(PlayerCard_GetNode(self->status), 0);
+    self->status = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 1, 0);
+    Pane_SetRoot((void *)PlayerCard_GetNode(self->status), 0);
     p = Layout_GetPlace(layouts_330FAC[0], places.v[1]);
     PlayerCard_SetPos(self->status, (f32)p[0], (f32)p[1]);
     PlayerCard_SetInputLocked(self->status, 1);
@@ -895,7 +884,7 @@ extern "C" void HomeRunPlayerMenu_BuildParts(Scene_330FAC *self) {
 /* the tabs of the teams: six divisions, the special teams and the pages of made players */
 extern "C" void HomeRunPlayerMenu_AddTeams(Scene_330FAC *self) {
     u32 i;
-    self->tabs = TeamPicker_CreateIn(self, Screen_GetLayer(self, 3), 7);
+    self->tabs = TeamPicker_CreateIn(self, (void *)Screen_GetLayer(self, 3), 7);
     for (i = 1; i <= 5; i++) TeamPicker_AddTeam(self->tabs, 0, 0, Team_GetByListPlace(i));
     for (i = 6; i <= 10; i++) TeamPicker_AddTeam(self->tabs, 0, 1, Team_GetByListPlace(i));
     for (i = 11; i <= 14; i++) TeamPicker_AddTeam(self->tabs, 0, 2, Team_GetByListPlace(i));
@@ -990,10 +979,10 @@ void HomeRunPlayerMenu_ReadPlayer(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     memset(arg0, 0, 0xE4);
     if (arg2 - 0x9C <= 3) {
         HomeRunMode_ReadPlayer(buf, arg2, arg3);
-        Player_Copy(arg0, (s32)buf);
+        Player_Copy(arg0, (void *)buf);
         Player_Destroy(buf, -1);
     } else {
-        Player_Copy(arg0, *(s32 *)((char *)Lineup_GetPlayerInRow(0, (s16)arg3) + 0xC));
+        Player_Copy(arg0, (void *)(*(s32 *)((char *)Lineup_GetPlayerInRow(0, (s16)arg3) + 0xC)));
     }
 }
 
@@ -1049,16 +1038,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_125E10[60] = {
     0, 0, (void *)HomeRunPlayerMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)fn_1_331350, (void *)Screen_AreFilesReady,

@@ -17,6 +17,8 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/stretch_frame.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -74,10 +76,8 @@ typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
 void *CursorFrame_SetStill(void *);
 unsigned int Node_IsVisible(void *);
-extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
-extern void Menu_SetButtonDisabled(void *, void *);
 extern void *lbl_1_data_162078[];
 extern void *lbl_1_data_1620A8[];
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
@@ -146,12 +146,10 @@ struct V6C2D50 { s32 a[4]; } __attribute__((aligned(16)));
 struct F6C2D50 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O6C2D50 { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
-extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void *SeasonButton_New(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void *Picture_AddFromFile(void *, s32, void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void SeasonRegisterHeader_PlaceCursor(void *);
@@ -174,7 +172,7 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
     self->m29C4[1] = Window_New(self->m29C4[0]);
     Pane_SetRoot(self->m29C4[1], 0);
     Window_AddPanelByPair(self->m29C4[1], 0xd2e, lbl_1_data_162090[1], 1, 0);
-    self->m29C4[2] = Window_New(Screen_GetLayer(self, 9));
+    self->m29C4[2] = Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->m29C4[2], 0);
     Window_AddPanelByPair(self->m29C4[2], 0xd2e, lbl_1_data_162090[2], 0, 4);
     ((O6C2D50 *)self->m29C4[2])->v10(0);
@@ -248,7 +246,7 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
 void SeasonRegisterHeader_PlaceCursor(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     s32 i = ListCursor_GetIndex((u8 *)arg0 + 0x2944);
-    CursorFrame_FitPictureFromFile(*(void **)((u8 *)arg0 + 0x29b4), 0xd2e, lbl_1_data_162078[*(s32 *)((u8 *)arg0 + 0x2940)], 1);
+    CursorFrame_FitPictureFromFile(*(void **)((u8 *)arg0 + 0x29b4), 0xd2e, (s32)lbl_1_data_162078[*(s32 *)((u8 *)arg0 + 0x2940)], 1);
     SeasonLayout_GetPicturePosition(v, 0xd2e, lbl_1_data_1620A8[i]);
     Pane_SetPos(*(void **)((u8 *)arg0 + 0x29b4), v);
 }
@@ -260,7 +258,7 @@ extern "C" void SeasonRegisterHeader_SetButtonDisabled(u8 *arg0, s32 arg1, void 
     if (arg1 < 4) {
         void *p = *(void **)(arg0 + arg1 * 4 + 0x29e0);
         if (p != 0) {
-            Menu_SetButtonDisabled(p, arg2);
+            Menu_SetButtonDisabled(p, (s32)arg2);
         } else {
             VObj6C3218 *q = *(VObj6C3218 **)(arg0 + arg1 * 4 + 0x29f0);
             q->vf10(arg2);
@@ -296,7 +294,6 @@ void *SeasonRegisterHeader_SetCursorStill(u8 *arg0, s32 arg1) {
 }
 
 extern void Screen_Update(void *);
-extern s32 CursorFrame_IsBlinking(s32);
 extern void PadManager_GetMergedPad(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
@@ -313,7 +310,7 @@ void SeasonRegisterHeader_SelectButton(u8 *arg0, s32 arg1) {
 void SeasonRegisterHeader_Update(u8 *arg0) {
     s32 hit;
     Screen_Update(arg0);
-    if (CursorFrame_IsBlinking(*(s32 *)(arg0 + 0x29B4)) != 0) {
+    if (CursorFrame_IsBlinking((u8 *)(*(s32 *)(arg0 + 0x29B4))) != 0) {
         PadManager_GetMergedPad(Engine_GetPad(), 0);
         hit = 0;
         if (Input_IsUpPressed(0) != 0) {

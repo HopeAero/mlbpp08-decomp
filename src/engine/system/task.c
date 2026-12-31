@@ -2,12 +2,10 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "engine/system/tex_set.h"
+#include "engine/gfx/gfx.h"
+#include "engine/math/math.h"
 
 extern f32 lbl_8031C088;
-extern void Gfx_SetTextureWrap(void *, s32, s32);
-extern void Gfx_ResetTexCoords(void *);
-extern void Gfx_ResetTexMaps(void *);
-extern void *Gfx_GetTextures(void *);
 
 /* one drawable part of a model: GX vertex arrays plus its display list */
 typedef struct MeshPart80061150 {
@@ -55,7 +53,6 @@ typedef struct Model80061150 {
     /* 0x1C */ Surface80061150 *surfaces;
     /* 0x20 */ void *state;
 } Model80061150;
-extern void Gfx_SetTextured(void *, s32);
 
 extern Model80061150 *gModelRenderModel;
 extern s32 gModelRenderTexCoordCount;
@@ -91,7 +88,6 @@ void ModelRender_BeginModel(void) {
    0x20.. one bit per texture coordinate, 0x2000 normal + binormal + tangent */
 void ModelRender_SetVertexFormat(void *self, u32 flags) {
     extern s32 gModelRenderVertexFlags;
-    extern void Gfx_SetVertexColor(void *, s32);
     extern void GXSetVtxDesc(s32, s32);
     extern void GXClearVtxDesc(void);
     extern void GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
@@ -179,9 +175,6 @@ extern C80061220 lbl_802B5920[2];
 
 static inline void set80061220(C80061220 *c, f32 r, f32 g, f32 b, f32 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
 void ModelRender_SetSurface(void *arg0, void *arg1) {
-    void Math_MultiplyVec4InPlace(C80061220 *, C80061220 *);
-    void Gfx_SetAmbientColor(void *, C80061220 *);
-    void Gfx_SetLightColor(void *, u32, void *);
     M80061220 *mesh = (M80061220 *)arg1;
     s32 count;
     s32 i;
@@ -189,13 +182,13 @@ void ModelRender_SetSurface(void *arg0, void *arg1) {
     if (gModelRenderSurfaceLighting != 0) {
         C80061220 col;
         set80061220(&col, (1.0f/255.0f) * mesh->material.r, (1.0f/255.0f) * mesh->material.g, (1.0f/255.0f) * mesh->material.b, 1.0f);
-        Math_MultiplyVec4InPlace(&col, &lbl_802B5910);
-        Gfx_SetAmbientColor(Engine_GetGraphics(), &col);
+        Math_MultiplyVec4InPlace((f32 *)&col, &lbl_802B5910);
+        Gfx_SetAmbientColor(Engine_GetGraphics(), (f32 *)&col);
         count = 2;
         for (i = 0; i < count; i++) {
             C80061220 light;
             set80061220(&light, (1.0f/255.0f) * mesh->light[0].r, (1.0f/255.0f) * mesh->light[0].g, (1.0f/255.0f) * mesh->light[0].b, (1.0f/255.0f) * mesh->light[0].a);
-            Math_MultiplyVec4InPlace(&light, &lbl_802B5920[i]);
+            Math_MultiplyVec4InPlace((f32 *)&light, &lbl_802B5920[i]);
             Gfx_SetLightColor(Engine_GetGraphics(), i, &light);
         }
     }
@@ -218,15 +211,13 @@ void ModelRender_SetTexture(void *arg0, const s16 *arg1) {
     Gfx_SetTextureWrap(Engine_GetGraphics(), a, b);
     Gfx_ResetTexCoords(Engine_GetGraphics());
     Gfx_ResetTexMaps(Engine_GetGraphics());
-    TexSet_Reload(Gfx_GetTextures(Engine_GetGraphics()), slot);
+    TexSet_Reload((void *)Gfx_GetTextures((s32)Engine_GetGraphics()), slot);
 }
 
-extern void Gfx_LoadMatrixList(void*, s32);
 void ModelRender_LoadMatrixList(s32 arg0, s32 arg1) {
-    Gfx_LoadMatrixList(Engine_GetGraphics(), arg1);
+    Gfx_LoadMatrixList(Engine_GetGraphics(), (u8 *)arg1);
 }
 
-void Gfx_SetVertexColor(void *, s32);
 void ModelRender_EndModel(void) {
     Gfx_SetVertexColor(Engine_GetGraphics(), 0);
 }

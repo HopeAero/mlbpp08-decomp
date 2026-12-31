@@ -14,7 +14,9 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "engine/gfx/file_loader.h"
-void Screen_SetState(void *, s32);
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
+#include "game/profile/profile_record.h"
 /* The files of this page. */
 const s32 gProfileBattingFiles[2] = { 0xD42, 0 };
 #pragma cplusplus on
@@ -26,10 +28,7 @@ void *ProfileBattingMenu_Create(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_Create(void *, void *);
 extern void *lbl_1_data_144AA0[];
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 
-s16 *Layout_GetPlace(s32, void *);
 void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
@@ -328,10 +327,7 @@ GridItem lbl_1_data_1449E0[24] = {
     { 0x400000B0, 0x400A1644 }, { 0x400000B0, 0x400A1648 }, { 0x400000B0, 0x400A164C },
 };
 struct PanelView { virtual void vf08(); virtual void vf0C(); virtual void setVisible(s32 on); };
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_AddPosXY(void *, f32, f32);
 extern "C" void CursorFrame_SetKind(void *, s32);
@@ -345,7 +341,7 @@ extern "C" void ProfileBattingMenu_BuildParts(void *arg0) {
     Screen_AddTitle(self, GRID_FILE, 0x400A2034);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    Screen_AttachNode(self->page, Screen_GetLayer(self, 4));
+    Screen_AttachNode(self->page, (void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(self->page, 0);
     self->background = SurfBuilder_Create(64);
     for (i = 0; !isLast(&lbl_1_data_1448D8[i]); i++) {
@@ -375,27 +371,27 @@ extern "C" void ProfileBattingMenu_BuildParts(void *arg0) {
         Pane_SetRoot(self->numbers[i], 0);
         NumberText_SetAlign(self->numbers[i], 1);
         NumberText_SetValue(self->numbers[i], 0, 1, 0);
-        v = Layout_GetPlace(GRID_FILE, (void *)lbl_1_data_1449E0[i].position);
+        v = Layout_GetPlace(GRID_FILE, (s32)lbl_1_data_1449E0[i].position);
         Pane_SetPosXY(self->numbers[i], v[0], v[1]);
         if (lbl_1_data_1449E0[i].extra != 0) {
-            v = Layout_GetPlace(GRID_FILE, (void *)lbl_1_data_1449E0[i].extra);
+            v = Layout_GetPlace(GRID_FILE, (s32)lbl_1_data_1449E0[i].extra);
             Pane_AddPosXY(self->numbers[i], v[0], v[1]);
         }
     }
-    v = Layout_GetPlace(GRID_FILE, (void *)0x40000080);
+    v = Layout_GetPlace(GRID_FILE, 0x40000080);
     self->columnX = v[0];
     self->columnY = v[1];
-    self->columnStep = Layout_GetPlace(GRID_FILE, (void *)0x40000084)[0] - self->columnX;
+    self->columnStep = Layout_GetPlace(GRID_FILE, 0x40000084)[0] - self->columnX;
     self->cursorX = CursorFrame_New(self->page, 0);
     Pane_SetRoot(self->cursorX, 0);
     CursorFrame_SetKind(self->cursorX, 1);
     CursorFrame_SetSize(self->cursorX, 74.0f, 70.0f);
     Pane_SetX(self->cursorX, self->columnX);
     Pane_SetY(self->cursorX, self->columnY);
-    v = Layout_GetPlace(GRID_FILE, (void *)0x4000009C);
+    v = Layout_GetPlace(GRID_FILE, 0x4000009C);
     self->rowX = v[0];
     self->rowY = v[1];
-    self->rowStep = Layout_GetPlace(GRID_FILE, (void *)0x400000A0)[1] - self->rowY;
+    self->rowStep = Layout_GetPlace(GRID_FILE, 0x400000A0)[1] - self->rowY;
     self->cursorY = CursorFrame_New(self->page, 0);
     Pane_SetRoot(self->cursorY, 0);
     CursorFrame_SetKind(self->cursorY, 0);
@@ -410,7 +406,6 @@ extern "C" void ProfileBattingMenu_BuildParts(void *arg0) {
 /* Survey figures: six general ones and a table of 2 groups by 5 rows. */
 struct SurveyLine { s32 total; s32 answers[9]; s32 a[3]; s32 b[3]; };
 struct SurveyStats { s32 head[6]; SurveyLine rows[2][5]; };
-extern "C" SurveyStats *ProfileRecord_GetBattedBallStats(void *);
 struct SurveyThree { s32 a[3]; s32 b[3]; };
 static inline s32 percentMax(const s32 &part, s32 whole) {
     s32 n = whole != 0 ? 100.0f * part / whole : 0.0f;
@@ -431,7 +426,7 @@ extern "C" void ProfileBattingMenu_ShowStats(void *arg0) {
     SurveyStats *stats;
     s32 total;
     GridScreen *self = (GridScreen *)arg0;
-    stats = ProfileRecord_GetBattedBallStats(self->data);
+    stats = (SurveyStats *)ProfileRecord_GetBattedBallStats((u8 *)self->data);
     total = 0;
     s32 answers[9];
     s32 total5[5] = { 0 };
@@ -584,17 +579,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_144AA0[56] = {
     0, 0, (void *)ProfileBattingMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)ProfileBattingMenu_AreFilesReady, (void *)ProfileBattingMenu_RequestFiles, (void *)Screen_WaitFiles,

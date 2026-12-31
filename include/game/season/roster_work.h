@@ -24,6 +24,7 @@ s32 Season_IsLastDayOf(u32 *, u32);
 u8 *RosterWork_Destroy(void *, s32);
 void RosterWork_StartDay(void *);
 void RosterWork_ResetProgress(void *);
+void Roster_ReplanTeam(void *);
 
 #ifdef __cplusplus
 }

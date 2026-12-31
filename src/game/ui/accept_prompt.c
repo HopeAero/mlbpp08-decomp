@@ -635,13 +635,15 @@ s32 AcceptPrompt_IsVisible(void* arg0) {
     return (M2C_FIELD(arg0, u8*, 0x64) >> 6) & 1;
 }
 
-void AcceptPrompt_SetPosXY(s32 arg0) {
+void AcceptPrompt_SetPosXY(void *arg0_, f32 arg1, f32 arg2) {
+    s32 arg0 = (s32)arg0_;
     Pane_SetPosXY((void*)(arg0 + 0x40));
     Pane_AddPosXY((void*)(arg0 + 0x40), 15.0f, 15.0f);
 }
 
 extern void Pane_SetPos(void*);
-void AcceptPrompt_SetPos(s32 arg0) {
+void AcceptPrompt_SetPos(void *arg0_, void *arg1) {
+    s32 arg0 = (s32)arg0_;
     Pane_SetPos((void*)(arg0 + 0x40));
     Pane_AddPosXY((void*)(arg0 + 0x40), 15.0f, 15.0f);
 }

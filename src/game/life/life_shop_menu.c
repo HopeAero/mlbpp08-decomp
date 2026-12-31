@@ -37,6 +37,12 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/message_window.h"
 #include "game/ui/panel.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_talk_screen.h"
+#include "game/roster/player_code.h"
+#include "game/season/season_dates.h"
+#include "game/season/ui/match_display_counter.h"
+#include "game/success/success_game_over.h"
 /* 16-bit codes of the money texts, ending in 0xFFFF */
 typedef struct { u16 code[11]; } Digits_446370;
 typedef struct { u16 code[2]; } Sign_446370;
@@ -69,12 +75,10 @@ extern void *memset(void *, int, unsigned long);
 void SeasonScreen_Build(void);
 void LifeShop_Build(void *);
 void LifeShop_Open(void *);
-s32 ListCursor_GetIndex(void *);
 extern void *LifeItem_GetName(s32);
 extern void *LifeItem_GetDescription(s32);
 extern s32 LifeItem_GetPrice(s32);
 extern s32 LifeText_FormatDollars(s32);
-extern void Text_Append(void *, void *);
 extern void LifeTextFrame_SetLine(void *, void *, s32);
 void Screen_Update(void *);
 void LifeShop_UpdateItems(void *);
@@ -85,8 +89,6 @@ void LifeShop_ShowItemPage(void *, s32);
 void LifeShop_ShowCarPage(u8 *arg0, void *arg1);
 void LifeShop_ShowHousePage(void *, s32);
 void LifeShop_ShowDonationPage(void *, s32);
-extern void PackedDate_Clear(void *);
-extern void *Screen_GetLayer(void *, int);
 extern void *Label_Add(void *, int, int);
 void LifeCarEntry_Clear(u8 *arg0);
 void LifeShop_RefreshHouses(u8 *arg0);
@@ -102,9 +104,6 @@ struct VObj4491D0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void ScrollBar_Show(void *, s32);
-extern void *ListCursor_GetLastVisibleRow(void *);
-extern void ScrollBar_SetPosition(void *, void *, s32);
-extern void LifeTextFrame_ShowLine(void *, void *, s32);
 void LifeShopItemIter_Init(void *arg0, s32 arg1, s32 arg2);
 void LifeShopCarIter_Init(void *arg0, s32 arg1, s32 arg2);
 extern void *lbl_1_data_1385AC[];
@@ -117,7 +116,6 @@ void *LifeShopItemList_Init(void *);
 void *NumberTextList_Init(void *);
 void *LifeShopIconList_Init(void *);
 void *LifeShopCarList_Init(void *);
-void Screen_SetState(void *, s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -151,13 +149,10 @@ void LifeShop_PlaceCarCursor(void *);
 void LifeShop_PlaceHouseCursor(void *);
 void LifeShop_PlaceDonationCursor(u8 *);
 int LifeShopCarList_GetCount(int *);
-void ListCursor_SetIndex(void *, s32);
 void Life_GetHouseMonthsLeft(void *);
 void LifeShop_DrawHousePage(void *);
 
 
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetColumn(void *);
 extern void LifeShop_ShowCarText(void *);
 extern void LifeShop_ShowHouseText(void *);
 
@@ -202,7 +197,6 @@ void * LifeShop_Create(void * self_) {
     void *LifeShopTab_Create(void *arg0);
     s32 __construct_array();
     void *Slide_Create(void *);
-    void *ListCursor_Create(void *);
     u8 * self = (u8 *)self_;
     s32 a[2], b[2], d[2], e[2];
     ((void (*)(void *))SeasonScreen_Create)(self);
@@ -488,7 +482,6 @@ void LifeShopIconIter_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7C
 #pragma scheduling reset
 /* Deletes the shop of MLB Life. */
 void *LifeShop_Destroy(void *arg0, s32 arg1) {
-    void *ListCursor_Destroy(void *, s32);
     void *LifeMoneyBoxHolder_Destroy(struct VObjDel44E4D4 **, int);
     void __destroy_arr(void *, void *, s32, s32);
     void *Slide_Destroy(void *, s32);
@@ -807,11 +800,7 @@ extern u8 lbl_1_bss_1D618[16];
 extern void Pane_SetRect(void *, void *);
 /* builds everything the menu shows */
 void LifeShop_Build(void *self) {
-    void ListCursor_InitLine(void *, s32, s32, s32);
     void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-    void *fn_1_10D1C(void *);
-    void ScrollBar_SetPos(void *, f32, f32);
-    s32 Input_IsWiiRemote(s32);
     s32 Input_GetButtonPicture(s32, s32);
     void *LifeMoneyBox_New(void *);
     void LifeMoneyBox_SetPictures(void *, s32, void *, void *);
@@ -836,13 +825,13 @@ void LifeShop_Build(void *self) {
     LifeShop_BuildTextBox(self);
     LifeShop_BuildTabs(self);
     ListCursor_InitLine((u8 *)self + 0x2BD4, 4, 1, 0);
-    *(void **)((u8 *)self + 0x2BC8) = Screen_CreatePanel(Screen_GetLayer(self, 11), 1);
+    *(void **)((u8 *)self + 0x2BC8) = Screen_CreatePanel((void *)Screen_GetLayer(self, 11), 1);
     Pane_SetRoot(*(void **)((u8 *)self + 0x2BC8), 0);
     show_4474F4(*(void **)((u8 *)self + 0x2BC8), 0);
-    *(void **)((u8 *)self + 0x2BCC) = Screen_CreatePanel(Screen_GetLayer(self, 11), 1);
+    *(void **)((u8 *)self + 0x2BCC) = Screen_CreatePanel((void *)Screen_GetLayer(self, 11), 1);
     Pane_SetRoot(*(void **)((u8 *)self + 0x2BCC), 0);
     show_4474F4(*(void **)((u8 *)self + 0x2BCC), 0);
-    Screen_AttachNode((u8 *)self + 0x2C40, Screen_GetLayer(self, 11));
+    Screen_AttachNode((u8 *)self + 0x2C40, (void *)Screen_GetLayer(self, 11));
     Pane_SetRoot((u8 *)self + 0x2C40, 0);
     Pane_SetRect((u8 *)self + 0x2C40, lbl_1_bss_1D618);
     Pane_SetRectTransformed((u8 *)self + 0x2C40, 1);
@@ -853,7 +842,7 @@ void LifeShop_Build(void *self) {
     Math_ClearVec4(barEnd);
     Layout_LoadPoint(barTop, 0xF2B, 0x4000023C);
     Layout_LoadPoint(barEnd, 0xF2B, 0x40000240);
-    *(void **)((u8 *)self + 0x2BBC) = ScrollBar_Add(self, Screen_GetLayer(self, 11), (u32)(LifeShopItemList_GetSize((u8 *)self + 0x3AC4) + 1) / 7 + 1, 4, 3, barEnd[1] - barTop[1], 0, 0, 0.125f);
+    *(void **)((u8 *)self + 0x2BBC) = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 11), (u32)(LifeShopItemList_GetSize((u8 *)self + 0x3AC4) + 1) / 7 + 1, 4, 3, barEnd[1] - barTop[1], 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(*(void **)((u8 *)self + 0x2BBC)), 0);
     ScrollBar_SetPos(*(void **)((u8 *)self + 0x2BBC), barTop[0], barTop[1]);
     Math_ClearVec4(leftKey);
@@ -873,20 +862,20 @@ void LifeShop_Build(void *self) {
     }
     Screen_AddPictureAt(self, 0xF2B, Input_GetButtonPicture(4, 0), 11, leftKey[0], leftKey[1]);
     Screen_AddPictureAt(self, 0xF2B, Input_GetButtonPicture(5, 0), 11, rightKey[0], rightKey[1]);
-    *(void **)((u8 *)self + 0x2BC0) = Screen_CreateButtonIcon(Screen_GetLayer(self, 11), 0);
-    *(void **)((u8 *)self + 0x2BC4) = Screen_CreateButtonIcon(Screen_GetLayer(self, 11), 1);
+    *(void **)((u8 *)self + 0x2BC0) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 11), 0);
+    *(void **)((u8 *)self + 0x2BC4) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 11), 1);
     Pane_SetRoot(*(void **)((u8 *)self + 0x2BC0), 0);
     Pane_SetRoot(*(void **)((u8 *)self + 0x2BC4), 0);
     Pane_SetPosXY(*(void **)((u8 *)self + 0x2BC0), leftArrow[0], leftArrow[1]);
     Pane_SetPosXY(*(void **)((u8 *)self + 0x2BC4), rightArrow[0], rightArrow[1]);
-    *(void **)((u8 *)self + 0x2B9C) = CursorFrame_New(Screen_GetLayer(self, 11), 6);
+    *(void **)((u8 *)self + 0x2B9C) = CursorFrame_New((void *)Screen_GetLayer(self, 11), 6);
     Pane_SetRoot(*(void **)((u8 *)self + 0x2B9C), 0);
     show_4474F4(*(void **)((u8 *)self + 0x2B9C), 0);
-    LifeMoneyBoxHolder_Set((u8 *)self + 0x3AC0, LifeMoneyBox_New(Screen_GetLayer(self, 12)));
+    LifeMoneyBoxHolder_Set((u8 *)self + 0x3AC0, LifeMoneyBox_New((void *)Screen_GetLayer(self, 12)));
     LifeMoneyBox_SetPictures(LifeMoneyBoxHolder_Get((u8 *)self + 0x3AC0), 0xF2B, pointTextures_446370, pointPlaces_446370);
-    *(void **)((u8 *)self + 0x2BB4) = YesNoWindow_Add(Screen_GetLayer(self, 13), 1, 5, 0, 0);
+    *(void **)((u8 *)self + 0x2BB4) = YesNoWindow_Add((void *)Screen_GetLayer(self, 13), 1, 5, 0, 0);
     YesNoWindow_SetText(*(void **)((u8 *)self + 0x2BB4), Profile_GetText(1), 1, 1, 25);
-    *(void **)((u8 *)self + 0x2BB8) = MessageWindow_New(Screen_GetLayer(self, 13), 1, 5);
+    *(void **)((u8 *)self + 0x2BB8) = MessageWindow_New((void *)Screen_GetLayer(self, 13), 1, 5);
     MessageWindow_SetText(*(void **)((u8 *)self + 0x2BB8), Profile_GetText(2), 1);
     LifeShop_BuildItems(self);
     LifeShop_BuildCars(self);
@@ -903,7 +892,7 @@ void LifeShop_BuildTextBox(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0xF2B, 0x40000244);
-    *(void **)(arg0 + 0x2B98) = LifeTextFrame_New(Screen_GetLayer(arg0, 4), 0, 0x100, 0x40);
+    *(void **)(arg0 + 0x2B98) = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 4), 0, 0x100, 0x40);
     Pane_SetRoot(*(void **)(arg0 + 0x2B98), 0);
     Pane_SetPosXY(*(void **)(arg0 + 0x2B98), pos[0], pos[1]);
     LifeTextFrame_SetLineCount(*(void **)(arg0 + 0x2B98), 2);
@@ -948,7 +937,7 @@ void LifeShop_BuildTabs(u8 *self) {
     for (i = 0; i < 4; i++) {
         sprites[i].selectedTex = SurfBuilder_Create(0x40);
         SurfBuilder_AddFromFile(sprites[i].selectedTex, 0xF2B, tabs[i].selected);
-        Screen_AttachNode(sprites[i].selected, Screen_GetLayer(self, 11));
+        Screen_AttachNode(sprites[i].selected, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(sprites[i].selected, 0);
         Picture_SetData(sprites[i].selected, SurfBuilder_Build(sprites[i].selectedTex, 1));
     }
@@ -957,12 +946,12 @@ void LifeShop_BuildTabs(u8 *self) {
         sprites[i].frameTex = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(sprites[i].frameTex, 0xF2B, tab->tex.frame);
         SurfBuilder_AddFromFile(sprites[i].frameTex, 0xF2B, tab->normal);
-        Screen_AttachNode(sprites[i].frame, Screen_GetLayer(self, 11));
+        Screen_AttachNode(sprites[i].frame, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(sprites[i].frame, 0);
         Picture_SetData(sprites[i].frame, SurfBuilder_Build(sprites[i].frameTex, 1));
         sprites[i].nameTex = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(sprites[i].nameTex, 0xF2B, tab->tex.name);
-        Screen_AttachNode(sprites[i].name, Screen_GetLayer(self, 11));
+        Screen_AttachNode(sprites[i].name, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(sprites[i].name, 0);
         Picture_SetData(sprites[i].name, SurfBuilder_Build(sprites[i].nameTex, 1));
     }
@@ -1042,8 +1031,6 @@ void LifeShop_AddMoney(void *arg0, s32 arg1) {
 #define IT447EBC (self + 0x3BE4)
 /* Puts one icon per article in the shop of MLB Life, seven per row. */
 int LifeShop_BuildItems(u8 *self) {
-    void ListCursor_SetVisibleRows(void *, s32);
-    void ListCursor_InitGrid(void *, s32, s32, s32, s32);
     void LifeShopIconList_Append(void *arg0);
     void *LifeShopItemIter_Get(void *arg0);
     s32 LifeItemIcon_SetItem();
@@ -1157,7 +1144,7 @@ extern u8 LifeHouse_GetStorageSize(s32);
 extern void *LifeText_Get(s32, s32);
 extern void MessageWindow_SetText(void *, void *, s32);
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-extern u32 LifeItem_GetFlags(s32);
+extern s32 LifeItem_GetFlags(void *);
 extern s32 Life_CountHomeItems(void);
 extern void Life_AddShopSpending(s32);
 typedef struct { u16 item; u8 used; u8 count; } Slot_4481F0;
@@ -1213,7 +1200,7 @@ void LifeShop_UpdateItems(void *arg0) {
                 if (LifeShop_CanBuyItem(*(s32 *)(self + 0x41D4)) == 0) {
                     *(s32 *)(self + 0x3E3C) = 3;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text, LifeText_Get(6, 0));
+                    Text_Append((u16 *)text, (u16 *)LifeText_Get(6, 0));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     break;
@@ -1222,12 +1209,12 @@ void LifeShop_UpdateItems(void *arg0) {
                 if (Life_GetMoney() < *(s32 *)(self + 0x41D8)) {
                     *(s32 *)(self + 0x3E3C) = 3;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text, LifeText_Get(13, 0));
+                    Text_Append((u16 *)text, (u16 *)LifeText_Get(13, 0));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     break;
                 }
-                *(u32 *)(self + 0x41DC) = LifeItem_GetFlags(*(s32 *)(self + 0x41D4));
+                *(u32 *)(self + 0x41DC) = LifeItem_GetFlags((void *)(*(s32 *)(self + 0x41D4)));
                 if (*(u32 *)(self + 0x41DC) & 0x10) {
                     if (Life_GetEquippedItem(0)->item == 0) {
                         *(s32 *)(self + 0x41E4) = 0;
@@ -1236,7 +1223,7 @@ void LifeShop_UpdateItems(void *arg0) {
                         if (Life_CountHomeItems() >= room) {
                             *(s32 *)(self + 0x3E3C) = 3;
                             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                            Text_Append(text, LifeText_Get(6, 1));
+                            Text_Append((u16 *)text, (u16 *)LifeText_Get(6, 1));
                             MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                             MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                             break;
@@ -1251,7 +1238,7 @@ void LifeShop_UpdateItems(void *arg0) {
                         if (Life_CountHomeItems() >= room) {
                             *(s32 *)(self + 0x3E3C) = 3;
                             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                            Text_Append(text, LifeText_Get(6, 1));
+                            Text_Append((u16 *)text, (u16 *)LifeText_Get(6, 1));
                             MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                             MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                             break;
@@ -1266,7 +1253,7 @@ void LifeShop_UpdateItems(void *arg0) {
                         if (Life_CountHomeItems() >= room) {
                             *(s32 *)(self + 0x3E3C) = 3;
                             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                            Text_Append(text, LifeText_Get(6, 1));
+                            Text_Append((u16 *)text, (u16 *)LifeText_Get(6, 1));
                             MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                             MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                             break;
@@ -1283,7 +1270,7 @@ void LifeShop_UpdateItems(void *arg0) {
                         if (Life_CountHomeItems() >= room) {
                             *(s32 *)(self + 0x3E3C) = 3;
                             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                            Text_Append(text, LifeText_Get(6, 1));
+                            Text_Append((u16 *)text, (u16 *)LifeText_Get(6, 1));
                             MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                             MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                             break;
@@ -1304,7 +1291,7 @@ void LifeShop_UpdateItems(void *arg0) {
                         if (Life_CountHomeItems() >= room) {
                             *(s32 *)(self + 0x3E3C) = 3;
                             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                            Text_Append(text, LifeText_Get(6, 1));
+                            Text_Append((u16 *)text, (u16 *)LifeText_Get(6, 1));
                             MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                             MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                             break;
@@ -1316,7 +1303,7 @@ void LifeShop_UpdateItems(void *arg0) {
                     if (Life_CountHomeItems() >= room) {
                         *(s32 *)(self + 0x3E3C) = 3;
                         Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                        Text_Append(text, LifeText_Get(6, 1));
+                        Text_Append((u16 *)text, (u16 *)LifeText_Get(6, 1));
                         MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                         MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                         break;
@@ -1325,15 +1312,15 @@ void LifeShop_UpdateItems(void *arg0) {
                 }
                 *(s32 *)(self + 0x3E3C) = 2;
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
-                Text_Append(text, LifeText_Get(5, 0));
-                Text_Append(text, LifeText_Get(2, *(s32 *)(self + 0x41D4)));
-                Text_Append(text, LifeText_Get(5, 1));
-                Text_Append(text, blank);
+                Text_Append((u16 *)text, (u16 *)LifeText_Get(5, 0));
+                Text_Append((u16 *)text, (u16 *)(LifeText_Get(2, *(s32 *)(self + 0x41D4))));
+                Text_Append((u16 *)text, (u16 *)LifeText_Get(5, 1));
+                Text_Append((u16 *)text, (u16 *)blank);
                 if (*(u8 *)(self + 0x41E0) != 0) {
-                    Text_Append(text, LifeText_Get(5, 2));
-                    Text_Append(text, blank);
+                    Text_Append((u16 *)text, (u16 *)LifeText_Get(5, 2));
+                    Text_Append((u16 *)text, (u16 *)blank);
                 }
-                Text_Append(text, LifeText_Get(5, 3));
+                Text_Append((u16 *)text, (u16 *)LifeText_Get(5, 3));
                 YesNoWindow_SetText(*(void **)(self + 0x2BB4), text, 1, 1, 25);
                 YesNoWindow_OpenQuietly(*(void **)(self + 0x2BB4), 1, 0);
                 LifeShop_PlaceItemCursor(self);
@@ -1415,8 +1402,6 @@ void *LifeShop_GetIcon(void *arg0, void *arg1) {
     return LifeShopIconList_GetSlot(arg0, arg1);
 }
 #pragma cplusplus on
-extern "C" s32 ScrollBar_SetPageRows(void *, s32);
-extern "C" s32 ScrollBar_SetCount(void *, s32);
 extern "C" void *LifeItem_GetPicture(s32);
 struct V448B6C { virtual void p0(); virtual void p1(); virtual void v10(s32); };
 struct P448B6C { s16 x; s16 y; };
@@ -1456,7 +1441,6 @@ int LifeShop_RefreshItems(u8 *self) {
 }
 #pragma dont_inline reset
 
-extern s32 fn_1_83590(void *);
 extern void LifeShop_ShowItemText(void *);
 /* Puts the cursor on the chosen article and writes its data. */
 void LifeShop_PlaceItemCursor(void *p) {
@@ -1481,9 +1465,9 @@ void LifeShop_ShowItemText(void *p) {
         LifeShopItemIter_Copy((s32 *)(arg0 + 0x3BE4), tmp.v);
         LifeShopItemIter_Skip((s32 *)(arg0 + 0x3BE4), ListCursor_GetIndex(arg0 + 0x4160));
         LifeShopItemIter_Get(arg0 + 0x3BE4);
-        Text_Append(buf, LifeItem_GetName(*(s32 *)LifeShopItemIter_Get(arg0 + 0x3BE4)));
-        Text_Append(buf, pat);
-        Text_Append(buf, LifeItem_GetDescription(*(s32 *)LifeShopItemIter_Get(arg0 + 0x3BE4)));
+        Text_Append((u16 *)buf, (u16 *)(LifeItem_GetName(*(s32 *)LifeShopItemIter_Get(arg0 + 0x3BE4))));
+        Text_Append((u16 *)buf, (u16 *)pat);
+        Text_Append((u16 *)buf, (u16 *)(LifeItem_GetDescription(*(s32 *)LifeShopItemIter_Get(arg0 + 0x3BE4))));
         LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), buf, 0);
         LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), (void *)LifeText_FormatDollars(LifeItem_GetPrice(*(s32 *)LifeShopItemIter_Get(arg0 + 0x3BE4)) * 100), 1);
     }
@@ -1542,7 +1526,7 @@ extern "C" void LifeShop_ShowItemPage(void *p, s32 arg1) {
     ((VObj449D40 *)(arg0 + 0x4060))->vf10(arg1);
     (*(VObj449D40 **)(arg0 + 0x2BC8))->vf10(0);
     (*(VObj449D40 **)(arg0 + 0x2BCC))->vf10(0);
-    LifeTextFrame_ShowLine(*(void **)(arg0 + 0x2B98), (void *)arg1, 1);
+    LifeTextFrame_ShowLine(*(void **)(arg0 + 0x2B98), (s32)arg1, 1);
 }
 
 #pragma cplusplus on
@@ -1555,7 +1539,7 @@ extern "C" void LifeShop_StartItemScroll(u8 *arg0) {
         ((VObj4491D0 *)(arg0 + 0x2E00))->vf28();
         ((VObj4491D0 *)(arg0 + 0x2E00))->vf10(0.0f, v, 8);
         ((VObj4491D0 *)(arg0 + 0x2E00))->vf18(arg0 + 0x2D20);
-        ScrollBar_SetPosition(*(void **)(arg0 + 0x2BBC), ListCursor_GetLastVisibleRow(arg0 + 0x4160), 0);
+        ScrollBar_SetPosition(*(void **)(arg0 + 0x2BBC), (s32)ListCursor_GetLastVisibleRow(arg0 + 0x4160), 0);
         *(s32 *)(arg0 + 0x3E3C) = 1;
     }
 }
@@ -1574,8 +1558,6 @@ void LifeShop_BuildCars(u8 *self) {
     s32 LifeShopCarList_GetSize(void *arg0);
     void LifeShopCarIter_Next(s32 *arg0);
     void *LifeShopCarIter_Get(void *arg0);
-    void ListCursor_SetColumns(void *, s32);
-    void ListCursor_InitGrid(void *, s32, s32, s32, s32);
     int LifeShopCarIter_NotEqual(void);
     I4492D0 it;
     I4492D0 end;
@@ -1659,9 +1641,7 @@ typedef struct {
 #pragma legacy_struct_alignment on
 extern s32 Life_CountCars(void);
 extern u8 LifeHouse_GetGarageSize(s32);
-extern s32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
-extern s32 Season_GetDayOfMonth(void *);
 /* the page of goods: moving over them, buying one and the two messages */
 void LifeShop_UpdateCars(void *arg0) {
     void MessageWindow_OpenQuietly(void *, s32, s32);
@@ -1702,7 +1682,7 @@ void LifeShop_UpdateCars(void *arg0) {
                 if (level <= limit) {
                     *(s32 *)(self + 0x4310) = 3;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text, LifeText_Get(0x11, 0));
+                    Text_Append((u16 *)text, (u16 *)LifeText_Get(0x11, 0));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     LifeShop_PlaceCarCursor(self);
@@ -1717,7 +1697,7 @@ void LifeShop_UpdateCars(void *arg0) {
                     if (Life_GetMoney() < *(s32 *)(self + 0x449C)) {
                         *(s32 *)(self + 0x4310) = 3;
                         Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                        Text_Append(text, LifeText_Get(0xD, 0));
+                        Text_Append((u16 *)text, (u16 *)LifeText_Get(0xD, 0));
                         MessageWindow_SetText(*(void **)(self + 0x2BB8), text, 1);
                         MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                         LifeShop_PlaceCarCursor(self);
@@ -1728,11 +1708,11 @@ void LifeShop_UpdateCars(void *arg0) {
                         LifeShopCarList_Begin(&again, (u32)(self + 0x41E8));
                         LifeShopCarIter_Copy((s32 *)(self + 0x4308), again.v);
                         LifeShopCarIter_Skip((s32 *)(self + 0x4308), ListCursor_GetColumn(self + 0x4424));
-                        Text_Append(text, LifeText_Get(0x10, 0));
-                        Text_Append(text, LifeCar_GetName(*(s32 *)LifeShopCarIter_Get(self + 0x4308)));
-                        Text_Append(text, LifeText_Get(0x10, 1));
-                        Text_Append(text, blank);
-                        Text_Append(text, LifeText_Get(0x10, 2));
+                        Text_Append((u16 *)text, (u16 *)LifeText_Get(0x10, 0));
+                        Text_Append((u16 *)text, (u16 *)(LifeCar_GetName(*(s32 *)LifeShopCarIter_Get(self + 0x4308))));
+                        Text_Append((u16 *)text, (u16 *)LifeText_Get(0x10, 1));
+                        Text_Append((u16 *)text, (u16 *)blank);
+                        Text_Append((u16 *)text, (u16 *)LifeText_Get(0x10, 2));
                         YesNoWindow_SetText(*(void **)(self + 0x2BB4), text, 1, 1, 25);
                         YesNoWindow_OpenQuietly(*(void **)(self + 0x2BB4), 1, 0);
                         LifeShop_PlaceCarCursor(self);
@@ -1749,7 +1729,7 @@ void LifeShop_UpdateCars(void *arg0) {
                     bought.kind = *(s32 *)(self + 0x4494);
                     bought.slot = *(s32 *)(self + 0x4498);
                     bought.used = 0;
-                    bought.date.year = Season_GetYear(Season_GetCalendar()) - 1900;
+                    bought.date.year = (s32)Season_GetYear(Season_GetCalendar()) - 1900;
                     bought.date.month = Season_GetMonth(Season_GetCalendar());
                     bought.date.day = Season_GetDayOfMonth(Season_GetCalendar());
                     Life_AddCar(&bought);
@@ -1776,7 +1756,7 @@ void LifeShop_UpdateCars(void *arg0) {
 
 /* Starts an empty car: model, colour and day of purchase. */
 void *LifeCarEntry_Create(u8 *arg0) {
-    PackedDate_Clear(arg0 + 4);
+    PackedDate_Clear((u32 *)(arg0 + 4));
     LifeCarEntry_Clear(arg0);
     return arg0;
 }
@@ -1840,7 +1820,7 @@ void LifeShop_ShowCarText(void *p) {
         LifeShopCarList_Begin(tmp, (u32)(arg0 + 0x41E8));
         LifeShopCarIter_Copy((s32 *)(arg0 + 0x4308), tmp);
         LifeShopCarIter_Skip((s32 *)(arg0 + 0x4308), ListCursor_GetColumn(arg0 + 0x4424));
-        Text_Append(buf, LifeCar_GetName(*(s32 *)LifeShopCarIter_Get(arg0 + 0x4308)));
+        Text_Append((u16 *)buf, (u16 *)(LifeCar_GetName(*(s32 *)LifeShopCarIter_Get(arg0 + 0x4308))));
         LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), buf, 0);
         n = LifeCar_GetPrice(*(s32 *)LifeShopCarIter_Get(arg0 + 0x4308));
         LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), LifeShop_FormatDollars(arg0, n * 100), 1);
@@ -1855,7 +1835,7 @@ extern "C" void LifeShop_ShowCarPage(u8 *arg0, void *arg1) {
     ((VObj449D40 *)(arg0 + 0x4320))->vf10((s32)arg1);
     (*(VObj449D40 **)(arg0 + 0x2BC8))->vf10(0);
     (*(VObj449D40 **)(arg0 + 0x2BCC))->vf10(0);
-    LifeTextFrame_ShowLine(*(void **)(arg0 + 0x2B98), arg1, 1);
+    LifeTextFrame_ShowLine(*(void **)(arg0 + 0x2B98), (s32)arg1, 1);
 }
 #pragma cplusplus reset
 /* Prepares the page of houses: its picture and four texts. */
@@ -1865,7 +1845,7 @@ void LifeShop_BuildHouses(u8 *arg0) {
     *(void **)(arg0 + 0x45B0) = SurfBuilder_Create(0x40);
     p = arg0;
     for (i = 0; i < 4; i++) {
-        void *q = Label_Add(Screen_GetLayer(arg0, 0xB), 0x1E, 0x12C);
+        void *q = Label_Add((void *)Screen_GetLayer(arg0, 0xB), 0x1E, 0x12C);
         *(void **)(p + 0x4628) = q;
         Pane_SetRoot(q, 0);
         p += 4;
@@ -1915,9 +1895,9 @@ void LifeShop_UpdateHouses(void *arg0) {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 5;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text.code, LifeText_Get(21, 0));
-                    Text_Append(text.code, blank);
-                    Text_Append(text.code, LifeText_Get(21, 1));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(21, 0));
+                    Text_Append((u16 *)text.code, (u16 *)blank);
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(21, 1));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     LifeShop_PlaceHouseCursor(self);
@@ -1927,7 +1907,7 @@ void LifeShop_UpdateHouses(void *arg0) {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 5;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text.code, LifeText_Get(12, 0));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(12, 0));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     LifeShop_PlaceHouseCursor(self);
@@ -1938,14 +1918,14 @@ void LifeShop_UpdateHouses(void *arg0) {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 5;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text.code, LifeText_Get(8, 0));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(8, 0));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                     Text_AppendLetters(text.code, blank, 1);
-                    Text_Append(text.code, LifeText_Get(8, 1));
-                    Text_Append(text.code, blank);
-                    Text_Append(text.code, LifeText_Get(8, 2));
-                    Text_Append(text.code, Text_FormatNumber(LifeHouse_GetStorageSize(ListCursor_GetIndex(self + 0x45B4))));
-                    Text_Append(text.code, LifeText_Get(8, 3));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(8, 1));
+                    Text_Append((u16 *)text.code, (u16 *)blank);
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(8, 2));
+                    Text_Append((u16 *)text.code, (u16 *)(Text_FormatNumber(LifeHouse_GetStorageSize(ListCursor_GetIndex(self + 0x45B4)))));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(8, 3));
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     LifeShop_PlaceHouseCursor(self);
                     break;
@@ -1955,9 +1935,9 @@ void LifeShop_UpdateHouses(void *arg0) {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 5;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text.code, LifeText_Get(15, 0));
-                    Text_Append(text.code, blank);
-                    Text_Append(text.code, LifeText_Get(15, 1));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(15, 0));
+                    Text_Append((u16 *)text.code, (u16 *)blank);
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(15, 1));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     LifeShop_PlaceHouseCursor(self);
@@ -2006,19 +1986,19 @@ void LifeShop_UpdateHouses(void *arg0) {
                         *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                         *(s32 *)(self + 0x44A0) = 4;
                         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-                        Text_Append(text.code, LifeText_Get(10, 0));
-                        Text_Append(text.code, blank);
-                        Text_Append(text.code, LifeText_Get(4, *(s32 *)(self + 0x4624)));
-                        Text_Append(text.code, LifeText_Get(10, 1));
-                        Text_Append(text.code, blank);
-                        Text_Append(text.code, LifeText_Get(10, 2));
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(10, 0));
+                        Text_Append((u16 *)text.code, (u16 *)blank);
+                        Text_Append((u16 *)text.code, (u16 *)(LifeText_Get(4, *(s32 *)(self + 0x4624))));
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(10, 1));
+                        Text_Append((u16 *)text.code, (u16 *)blank);
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(10, 2));
                         YesNoWindow_SetText(*(void **)(self + 0x2BB4), text.code, 1, 1, 25);
                         YesNoWindow_OpenQuietly(*(void **)(self + 0x2BB4), 1, 0);
                     } else if (result == 1) {
                         *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                         *(s32 *)(self + 0x44A0) = 5;
                         Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                        Text_Append(text.code, LifeText_Get(13, 0));
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(13, 0));
                         MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                         MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                         LifeShop_PlaceHouseCursor(self);
@@ -2026,7 +2006,7 @@ void LifeShop_UpdateHouses(void *arg0) {
                         *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                         *(s32 *)(self + 0x44A0) = 5;
                         Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                        Text_Append(text.code, LifeText_Get(14, 0));
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(14, 0));
                         MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                         MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                         LifeShop_PlaceHouseCursor(self);
@@ -2038,21 +2018,21 @@ void LifeShop_UpdateHouses(void *arg0) {
                         *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                         *(s32 *)(self + 0x44A0) = 4;
                         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-                        Text_Append(text.code, LifeText_Get(11, 0));
-                        Text_Append(text.code, LifeText_Get(4, *(s32 *)(self + 0x4624)));
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(11, 0));
+                        Text_Append((u16 *)text.code, (u16 *)(LifeText_Get(4, *(s32 *)(self + 0x4624))));
                         if (*(s32 *)(self + 0x4624) != 4) {
-                            Text_Append(text.code, blank);
+                            Text_Append((u16 *)text.code, (u16 *)blank);
                         }
-                        Text_Append(text.code, LifeText_Get(11, 1));
-                        Text_Append(text.code, blank);
-                        Text_Append(text.code, LifeText_Get(11, 2));
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(11, 1));
+                        Text_Append((u16 *)text.code, (u16 *)blank);
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(11, 2));
                         YesNoWindow_SetText(*(void **)(self + 0x2BB4), text.code, 1, 1, 25);
                         YesNoWindow_OpenQuietly(*(void **)(self + 0x2BB4), 1, 0);
                     } else if (result == 1) {
                         *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                         *(s32 *)(self + 0x44A0) = 5;
                         Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                        Text_Append(text.code, LifeText_Get(13, 0));
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(13, 0));
                         MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                         MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                         LifeShop_PlaceHouseCursor(self);
@@ -2060,7 +2040,7 @@ void LifeShop_UpdateHouses(void *arg0) {
                         *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                         *(s32 *)(self + 0x44A0) = 5;
                         Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                        Text_Append(text.code, LifeText_Get(14, 0));
+                        Text_Append((u16 *)text.code, (u16 *)LifeText_Get(14, 0));
                         MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                         MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                         LifeShop_PlaceHouseCursor(self);
@@ -2091,19 +2071,19 @@ void LifeShop_UpdateHouses(void *arg0) {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 4;
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
-                    Text_Append(text.code, LifeText_Get(9, 0));
-                    Text_Append(text.code, blank);
-                    Text_Append(text.code, LifeText_Get(4, *(s32 *)(self + 0x4624)));
-                    Text_Append(text.code, LifeText_Get(9, 1));
-                    Text_Append(text.code, blank);
-                    Text_Append(text.code, LifeText_Get(9, 2));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(9, 0));
+                    Text_Append((u16 *)text.code, (u16 *)blank);
+                    Text_Append((u16 *)text.code, (u16 *)(LifeText_Get(4, *(s32 *)(self + 0x4624))));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(9, 1));
+                    Text_Append((u16 *)text.code, (u16 *)blank);
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(9, 2));
                     YesNoWindow_SetText(*(void **)(self + 0x2BB4), text.code, 1, 1, 25);
                     YesNoWindow_OpenQuietly(*(void **)(self + 0x2BB4), 1, 0);
                 } else if (result == 1) {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 5;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text.code, LifeText_Get(13, 0));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(13, 0));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     LifeShop_PlaceHouseCursor(self);
@@ -2111,7 +2091,7 @@ void LifeShop_UpdateHouses(void *arg0) {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 5;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text.code, LifeText_Get(14, 0));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(14, 0));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     LifeShop_PlaceHouseCursor(self);
@@ -2133,21 +2113,21 @@ void LifeShop_UpdateHouses(void *arg0) {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 4;
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
-                    Text_Append(text.code, LifeText_Get(11, 0));
-                    Text_Append(text.code, LifeText_Get(4, *(s32 *)(self + 0x4624)));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(11, 0));
+                    Text_Append((u16 *)text.code, (u16 *)(LifeText_Get(4, *(s32 *)(self + 0x4624))));
                     if (*(s32 *)(self + 0x4624) != 4) {
-                        Text_Append(text.code, blank);
+                        Text_Append((u16 *)text.code, (u16 *)blank);
                     }
-                    Text_Append(text.code, LifeText_Get(11, 1));
-                    Text_Append(text.code, blank);
-                    Text_Append(text.code, LifeText_Get(11, 2));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(11, 1));
+                    Text_Append((u16 *)text.code, (u16 *)blank);
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(11, 2));
                     YesNoWindow_SetText(*(void **)(self + 0x2BB4), text.code, 1, 1, 25);
                     YesNoWindow_OpenQuietly(*(void **)(self + 0x2BB4), 1, 0);
                 } else {
                     *(s32 *)(self + 0x44A4) = *(s32 *)(self + 0x44A0);
                     *(s32 *)(self + 0x44A0) = 5;
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
-                    Text_Append(text.code, LifeText_Get(13, 0));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(13, 0));
                     MessageWindow_SetText(*(void **)(self + 0x2BB8), text.code, 1);
                     MessageWindow_OpenQuietly(*(void **)(self + 0x2BB8), 1, 0);
                     LifeShop_PlaceHouseCursor(self);
@@ -2247,7 +2227,7 @@ typedef struct {
     s16 cellX, cellY;               /* 0x463C */
 } Menu_44ACD4;
 #define PLACE_44ACD4(n) ((Place_44ACD4 *(*)(s32, s32))Layout_GetPlace)(0xF2B, n)
-extern s32 LifeHouse_GetPicture(s32);
+extern void *LifeHouse_GetPicture(s32);
 extern u32 LifeHouse_GetPrice(s32);
 extern u32 LifeHouse_GetResale(s32);
 extern u16 LifeHouse_GetRent(s32);
@@ -2261,8 +2241,6 @@ extern void *LifeShop_FormatMonthlyPayment(void *, s32);
 #pragma ppc_iro_level 0
 /* draws the page of places again for the step the player is in */
 void LifeShop_DrawHousePage(void *arg0) {
-    void ListCursor_SetIndex(void *, s32);
-    void ListCursor_InitGrid(void *, s32, s32, s32, s32);
     u32 i;
     s32 litFirst;
     Place_44ACD4 *corner;
@@ -2293,7 +2271,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         for (i = 0; i < 6; i++) {
             x = corner->x + self->cellX * ((u8)i / 2);
             y = corner->y + self->cellY * ((u8)i % 2);
-            SurfBuilder_AddFromFileAt(self->board, 0xF91, LifeHouse_GetPicture((u8)i), x, y);
+            SurfBuilder_AddFromFileAt(self->board, 0xF91, (s32)LifeHouse_GetPicture((u8)i), x, y);
             Life_GetHouse();
         }
         ((void (*)(void *, void *))Screen_AttachNode)(self->picture, self->sprite);
@@ -2310,7 +2288,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         self->stepX = (f32)p->x - self->originX;
         p = PLACE_44ACD4(0x40000198);
         self->stepY = (f32)p->y - self->originY;
-        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, 0xF91, LifeHouse_GetPicture(0), 1);
+        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, 0xF91, (s32)LifeHouse_GetPicture(0), 1);
         show_44ACD4(self->mark, 1);
         show_44ACD4(self->arrows[0], 0);
         show_44ACD4(self->arrows[1], 0);
@@ -2326,7 +2304,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         p = PLACE_44ACD4(0x400001C4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF91, LifeHouse_GetPicture(self->kind), x, y);
+        SurfBuilder_AddFromFileAt(self->board, 0xF91, (s32)LifeHouse_GetPicture(self->kind), x, y);
         p = PLACE_44ACD4(0x4000019C);
         x = p->x;
         y = p->y;
@@ -2399,7 +2377,7 @@ void LifeShop_DrawHousePage(void *arg0) {
             show_44ACD4(self->texts[2], 1);
         }
         SurfBuilder_AddFromFile(self->board, 0xF2B, itemTextures_446370[1]);
-        ((void (*)(void *, void *))Screen_AttachNode)(self->picture, Screen_GetLayer(self, 11));
+        ((void (*)(void *, void *))Screen_AttachNode)(self->picture, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(self->picture, 0);
         Picture_SetData(self->picture, SurfBuilder_Build(self->board, 1));
         ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(self->cursor, 2, 2, 0, 0);
@@ -2438,7 +2416,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         p = PLACE_44ACD4(0x400001C4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF91, LifeHouse_GetPicture(self->kind), x, y);
+        SurfBuilder_AddFromFileAt(self->board, 0xF91, (s32)LifeHouse_GetPicture(self->kind), x, y);
         p = PLACE_44ACD4(0x4000019C);
         x = p->x;
         y = p->y;
@@ -2482,7 +2460,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         Pane_AddX(self->texts[1], -Label_GetWidth(self->texts[1]));
         show_44ACD4(self->texts[1], 1);
         SurfBuilder_AddFromFile(self->board, 0xF2B, itemTextures_446370[1]);
-        ((void (*)(void *, void *))Screen_AttachNode)(self->picture, Screen_GetLayer(self, 11));
+        ((void (*)(void *, void *))Screen_AttachNode)(self->picture, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(self->picture, 0);
         Picture_SetData(self->picture, SurfBuilder_Build(self->board, 1));
         ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(self->cursor, 1, 1, 0, 0);
@@ -2515,7 +2493,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         p = PLACE_44ACD4(0x400001C4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF91, LifeHouse_GetPicture(self->kind), x, y);
+        SurfBuilder_AddFromFileAt(self->board, 0xF91, (s32)LifeHouse_GetPicture(self->kind), x, y);
         p = PLACE_44ACD4(0x4000019C);
         x = p->x;
         y = p->y;
@@ -2556,7 +2534,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         Pane_AddX(self->texts[1], -Label_GetWidth(self->texts[1]));
         show_44ACD4(self->texts[1], 1);
         SurfBuilder_AddFromFile(self->board, 0xF2B, itemTextures_446370[4]);
-        ((void (*)(void *, void *))Screen_AttachNode)(self->picture, Screen_GetLayer(self, 11));
+        ((void (*)(void *, void *))Screen_AttachNode)(self->picture, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(self->picture, 0);
         Picture_SetData(self->picture, SurfBuilder_Build(self->board, 1));
         ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(self->cursor, 1, 1, 0, 0);
@@ -2612,44 +2590,44 @@ void LifeShop_ShowHouseText(void *p) {
         u16 blank[] = { 0x1FFE, 0xFFFF };
         u16 zero[] = { 0, 0xFFFF };
         if (*(s32 *)(arg0 + 0x44A0) == 0) {
-            Text_Append(title, LifeText_Get(4, ListCursor_GetIndex(arg0 + 0x45B4)));
-            Text_Append(title, zero);
-            Text_Append(title, zero);
-            Text_Append(title, zero);
-            Text_Append(title, zero);
-            Text_Append(title, Text_FormatNumber(LifeHouse_GetGarageSize(ListCursor_GetIndex(arg0 + 0x45B4))));
-            Text_Append(title, LifeText_Get(7, 2));
-            Text_Append(title, blank);
-            Text_Append(title, LifeText_Get(7, 0));
-            Text_Append(title, Text_FormatNumber(LifeHouse_GetStorageSize(ListCursor_GetIndex(arg0 + 0x45B4))));
-            Text_Append(title, LifeText_Get(7, 1));
+            Text_Append((u16 *)title, (u16 *)(LifeText_Get(4, ListCursor_GetIndex(arg0 + 0x45B4))));
+            Text_Append((u16 *)title, (u16 *)zero);
+            Text_Append((u16 *)title, (u16 *)zero);
+            Text_Append((u16 *)title, (u16 *)zero);
+            Text_Append((u16 *)title, (u16 *)zero);
+            Text_Append((u16 *)title, (u16 *)(Text_FormatNumber(LifeHouse_GetGarageSize(ListCursor_GetIndex(arg0 + 0x45B4)))));
+            Text_Append((u16 *)title, (u16 *)LifeText_Get(7, 2));
+            Text_Append((u16 *)title, (u16 *)blank);
+            Text_Append((u16 *)title, (u16 *)LifeText_Get(7, 0));
+            Text_Append((u16 *)title, (u16 *)(Text_FormatNumber(LifeHouse_GetStorageSize(ListCursor_GetIndex(arg0 + 0x45B4)))));
+            Text_Append((u16 *)title, (u16 *)LifeText_Get(7, 1));
             LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), title, 0);
             if (ListCursor_GetIndex(arg0 + 0x45B4) == 0) {
                 s32 price = LifeHouse_GetRent(0);
-                Text_Append(text, LifeText_Get(0x17, 0));
-                Text_Append(text, LifeShop_FormatDollars(arg0, price * 100));
+                Text_Append((u16 *)text, (u16 *)LifeText_Get(0x17, 0));
+                Text_Append((u16 *)text, (u16 *)LifeShop_FormatDollars(arg0, price * 100));
                 LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), text, 1);
             } else {
                 s32 price = LifeHouse_GetPrice(ListCursor_GetIndex(arg0 + 0x45B4));
                 LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), LifeShop_FormatDollars(arg0, price * 100), 1);
             }
         } else if (*(s32 *)(arg0 + 0x44A0) == 3) {
-            Text_Append(title, LifeText_Get(4, *(s32 *)(arg0 + 0x4624)));
-            Text_Append(title, zero);
-            Text_Append(title, zero);
-            Text_Append(title, zero);
-            Text_Append(title, zero);
-            Text_Append(title, Text_FormatNumber(LifeHouse_GetGarageSize(*(s32 *)(arg0 + 0x4624))));
-            Text_Append(title, LifeText_Get(7, 2));
-            Text_Append(title, blank);
-            Text_Append(title, LifeText_Get(7, 0));
-            Text_Append(title, Text_FormatNumber(LifeHouse_GetStorageSize(*(s32 *)(arg0 + 0x4624))));
-            Text_Append(title, LifeText_Get(7, 1));
+            Text_Append((u16 *)title, (u16 *)(LifeText_Get(4, *(s32 *)(arg0 + 0x4624))));
+            Text_Append((u16 *)title, (u16 *)zero);
+            Text_Append((u16 *)title, (u16 *)zero);
+            Text_Append((u16 *)title, (u16 *)zero);
+            Text_Append((u16 *)title, (u16 *)zero);
+            Text_Append((u16 *)title, (u16 *)(Text_FormatNumber(LifeHouse_GetGarageSize(*(s32 *)(arg0 + 0x4624)))));
+            Text_Append((u16 *)title, (u16 *)LifeText_Get(7, 2));
+            Text_Append((u16 *)title, (u16 *)blank);
+            Text_Append((u16 *)title, (u16 *)LifeText_Get(7, 0));
+            Text_Append((u16 *)title, (u16 *)(Text_FormatNumber(LifeHouse_GetStorageSize(*(s32 *)(arg0 + 0x4624)))));
+            Text_Append((u16 *)title, (u16 *)LifeText_Get(7, 1));
             LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), title, 0);
             if (*(s32 *)(arg0 + 0x4624) == 0) {
                 s32 price = LifeHouse_GetRent(*(s32 *)(arg0 + 0x4624));
-                Text_Append(text, LifeText_Get(0x17, 0));
-                Text_Append(text, LifeShop_FormatDollars(arg0, price * 100));
+                Text_Append((u16 *)text, (u16 *)LifeText_Get(0x17, 0));
+                Text_Append((u16 *)text, (u16 *)LifeShop_FormatDollars(arg0, price * 100));
                 LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), text, 1);
             } else {
                 LifeTextFrame_SetLine(*(void **)(arg0 + 0x2B98), LifeShop_FormatDollars(arg0, (u16)LifeHouse_GetPrice(*(s32 *)(arg0 + 0x4624)) * 100), 1);
@@ -2680,7 +2658,7 @@ extern "C" void LifeShop_ShowHousePage(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, VObj449D40 **, 0x2BC8)->vf10(arg1);
         M2C_FIELD(arg0, VObj449D40 **, 0x2BCC)->vf10(arg1);
     }
-    LifeTextFrame_ShowLine(M2C_FIELD(arg0, void **, 0x2B98), (void *)arg1, 1);
+    LifeTextFrame_ShowLine(M2C_FIELD(arg0, void **, 0x2B98), (s32)arg1, 1);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -2809,7 +2787,7 @@ void LifeShop_BuildDonations(void *arg0) {
     Vec4_44CD60 area2;
     self->textures = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->textures, 0xF2B, 0x400030E4);
-    Screen_AttachNode(self->frame, Screen_GetLayer(self, 11));
+    Screen_AttachNode(self->frame, (void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->frame, 0);
     Picture_SetData(self->frame, SurfBuilder_Build(self->textures, 1));
     Math_ClearVec4(amountPos);
@@ -2823,22 +2801,22 @@ void LifeShop_BuildDonations(void *arg0) {
     Math_SetRect(area0, right[0] - 3.0f * (right[0] - left[0]), 112.0f, right[0], 304.0f);
     Math_SetRect(area1, right[0] - 3.0f * (right[0] - left[0]) - (right[0] - next[0]), 112.0f, right[0] - (right[0] - next[0]), 304.0f);
     Math_SetRect(area2, right[0] - 3.0f * (right[0] - left[0]) - 2.0f * (right[0] - next[0]), 112.0f, right[0] - 2.0f * (right[0] - next[0]), 304.0f);
-    Screen_AttachNode(self->clips[0], Screen_GetLayer(self, 11));
+    Screen_AttachNode(self->clips[0], (void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->clips[0], 0);
     Pane_SetRect(self->clips[0], area0);
     Pane_SetRectTransformed(self->clips[0], 1);
     Pane_SetClipping(self->clips[0], 1);
-    Screen_AttachNode(self->clips[1], Screen_GetLayer(self, 11));
+    Screen_AttachNode(self->clips[1], (void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->clips[1], 0);
     Pane_SetRect(self->clips[1], area1);
     Pane_SetRectTransformed(self->clips[1], 1);
     Pane_SetClipping(self->clips[1], 1);
-    Screen_AttachNode(self->clips[2], Screen_GetLayer(self, 11));
+    Screen_AttachNode(self->clips[2], (void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->clips[2], 0);
     Pane_SetRect(self->clips[2], area2);
     Pane_SetRectTransformed(self->clips[2], 1);
     Pane_SetClipping(self->clips[2], 1);
-    self->amount = LifeAmountInput_New(self, Screen_GetLayer(self, 11), 9, 0, 0);
+    self->amount = LifeAmountInput_New(self, (void *)Screen_GetLayer(self, 11), 9, 0, 0);
     Pane_SetPosXY((void *)LifeAmountInput_GetNode(self->amount), amountPos[0], amountPos[1]);
     fn_1_44D1B4(self->amount, 0);
     self->numbers[0] = NumberText_Create(self->clips[0], 0, 9);
@@ -2894,7 +2872,6 @@ typedef struct {
 extern s32 Life_GetCareerDonations(void);
 extern void Life_AddDonation(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void MatchDisplayCounter_StartCount(void *, s32, s32, s32);
 #pragma legacy_struct_alignment on
 /* the page of points: choosing an amount, the question, and the rolling numbers */
 void LifeShop_UpdateDonations(void *arg0) {
@@ -2928,9 +2905,9 @@ void LifeShop_UpdateDonations(void *arg0) {
             if (answer == 1) {
                 if (LifeAmountInput_GetValue(self->amount) >= 100) {
                     self->state = 2;
-                    Text_Append(text.code, LifeText_Get(0x13, 0));
-                    Text_Append(text.code, blank);
-                    Text_Append(text.code, LifeText_Get(0x13, 1));
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(0x13, 0));
+                    Text_Append((u16 *)text.code, (u16 *)blank);
+                    Text_Append((u16 *)text.code, (u16 *)LifeText_Get(0x13, 1));
                     YesNoWindow_SetText(self->question, text.code, 1, 1, 25);
                     YesNoWindow_OpenQuietly(self->question, 1, 0);
                 } else {
@@ -2957,9 +2934,9 @@ void LifeShop_UpdateDonations(void *arg0) {
                     before = Life_GetCareerDonations();
                     from = before * 100;
                     to = (before + paid) * 100;
-                    MatchDisplayCounter_StartCount(self->counters[0], from, to, 1);
-                    MatchDisplayCounter_StartCount(self->counters[1], from, to, 1);
-                    MatchDisplayCounter_StartCount(self->counters[2], from, to, 1);
+                    MatchDisplayCounter_StartCount(self->counters[0], (void *)from, (void *)to, 1);
+                    MatchDisplayCounter_StartCount(self->counters[1], (void *)from, (void *)to, 1);
+                    MatchDisplayCounter_StartCount(self->counters[2], (void *)from, (void *)to, 1);
                     before += paid;
                     shown = before * 100;
                     NumberText_SetValue(self->numbers[0], shown, 1, 0);
@@ -3040,9 +3017,9 @@ int LifeShop_RefreshDonations(u8 *self) {
     NumberText_SetValue(*(void **)(self + 0x4A00), m, 1, 0);
     NumberText_SetValue(*(void **)(self + 0x4A04), m, 1, 0);
     NumberText_SetValue(*(void **)(self + 0x4A08), m, 1, 0);
-    MatchDisplayCounter_StartCount(*(void **)(self + 0x4A0C), m, m, 1);
-    MatchDisplayCounter_StartCount(*(void **)(self + 0x4A10), m, m, 1);
-    MatchDisplayCounter_StartCount(*(void **)(self + 0x4A14), m, m, 1);
+    MatchDisplayCounter_StartCount(*(void **)(self + 0x4A0C), (void *)m, (void *)m, 1);
+    MatchDisplayCounter_StartCount(*(void **)(self + 0x4A10), (void *)m, (void *)m, 1);
+    MatchDisplayCounter_StartCount(*(void **)(self + 0x4A14), (void *)m, (void *)m, 1);
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -3078,11 +3055,11 @@ void LifeShop_ShowDonationText(void *arg0) {
         u16 blank[] = { 0x1FFE, 0xFFFF };
         switch (*(s32 *)((u8 *)arg0 + 0x4640)) {
         case 0:
-            Text_Append(buf, LifeText_Get(0x12, 0));
+            Text_Append((u16 *)buf, (u16 *)LifeText_Get(0x12, 0));
             LifeTextFrame_SetLine(*(void **)((u8 *)arg0 + 0x2B98), buf, 0);
             break;
         case 1:
-            Text_Append(buf, LifeText_Get(0x14, 0));
+            Text_Append((u16 *)buf, (u16 *)LifeText_Get(0x14, 0));
             LifeTextFrame_SetLine(*(void **)((u8 *)arg0 + 0x2B98), buf, 0);
             break;
         }
@@ -3573,17 +3550,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 const f32 lbl_1_rodata_2AFF8[4] = { 34.0f, 512.0f, 306.0f, 0.0f };
 char lbl_1_data_138484[3] = "%d";
 #pragma explicit_zero_data on

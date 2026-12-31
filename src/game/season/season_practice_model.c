@@ -20,6 +20,7 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/team_growth.h"
 #include "engine/math/mtx.h"
+#include "game/season/day_simulator.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -54,7 +55,7 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
 extern u32 Season_GetToday(void);
 extern s32 Season_IsInPeriod(void *, s32, s32);
 extern void SeasonMatch_ClearResultScratch(void *);
-extern void TeamGrowth_AddSource(void *, s32, s32);
+extern void TeamGrowth_AddSource(void *, s32, void *);
 extern void *MenuBatterModel_Create(void *);
 extern void fn_1_6A08E0(int *, int);
 extern void *PracticeBallHolder_Destroy(void *, s32);
@@ -166,7 +167,7 @@ void SeasonMatch_RecordCompletedGame(void *arg0, s32 arg1, s32 arg2) {
         PostMatchIncome_RecordGameEarnings(SeasonMatchBonusManager_Get(), buf.a, buf.b, buf.c);
         if (SeasonOptions_IsImprovementOn() != 0) {
             TeamGrowth_New();
-            TeamGrowth_AddSource(TeamGrowth_Get(), 6, buf.a);
+            TeamGrowth_AddSource(TeamGrowth_Get(), 6, (void *)buf.a);
         }
         fn_1_7B450(0);
     }
@@ -263,7 +264,6 @@ void SeasonPracticeModel_DressStandardCoach(void *arg0) {
 }
 
 void *memset(void *dst, int val, u32 n);
-extern int Season_GetUserTeam(void);
 extern void Player_SetRecordTeam(void *, u8);
 extern void Model_SetSkinColor(void *, s32);
 extern void Model_SetFace(void *, s32);
@@ -286,7 +286,7 @@ extern "C" void SeasonPracticeModel_DressCoach(void *arg0, int arg1) {
         flag = 1;
     }
     memset((u8 *)arg0 + 0x228C, 0, 0xE4);
-    Player_SetRecordTeam((u8 *)arg0 + 0x228C, Season_GetClubId(Season_GetUserTeam()));
+    Player_SetRecordTeam((u8 *)arg0 + 0x228C, Season_GetClubId((s32)Season_GetUserTeam()));
     Player_SetUniformNumber((u8 *)arg0 + 0x228C, 0xFFF);
     Look_DressForUserTeam(arg0, (u8 *)arg0 + 0x228C);
     SeasonPracticeModel_SetCoachFieldDisplay(arg0);
@@ -316,12 +316,10 @@ extern "C" void SeasonPracticeModel_DressCoach(void *arg0, int arg1) {
 extern void *memset(void *, int, u32);
 extern void *PlayerTable_GetById(void *);
 extern void Player_Unpack(void *, void *);
-extern s32 Look_GetBatModel(void *);
-extern s32 Look_GetGloveModel(void *);
 extern void Model_SetGloveColor(void *, s32);
 extern void MenuBatterModel_SetBatType(void *, s32);
-extern s32 PackedPlayer_GetThrowingHand(void *);
-extern void MenuBatterModel_SetSide(void *, u8);
+extern u8 PackedPlayer_GetThrowingHand(void *);
+extern void MenuBatterModel_SetSide(void *, s32);
 typedef struct S6A0354 { u8 pad[0x228C]; u8 m[0xE4]; } S6A0354;
 #pragma cplusplus on
 extern "C" void SeasonPracticeModel_ApplyPlayerFieldRole(Obj6A041C *arg0, void *arg1, s32 arg2);
@@ -339,7 +337,7 @@ extern "C" void SeasonModel_ShowPlayer(S6A0354 *self, void *arg1, s32 arg2) {
     v = Look_GetBatModel(&self->m);
     Model_SetGloveColor(self, Look_GetGloveModel(&self->m));
     MenuBatterModel_SetBatType(self, v);
-    MenuBatterModel_SetSide(self, PackedPlayer_GetThrowingHand(data));
+    MenuBatterModel_SetSide(self, (u8)PackedPlayer_GetThrowingHand(data));
     SeasonPracticeModel_ApplyPlayerFieldRole((Obj6A041C *)self, arg1, arg2);
     Player_Destroy(tmp, -1);
 }
@@ -437,10 +435,10 @@ void SeasonPracticeModel_SetBallDisplay(void *arg0, s32 arg1) {
 /* Reads how the practice figure is currently showing the ball. */
 s32 SeasonPracticeModel_GetBallDisplayMode(void *arg0, s32 arg1) { return *(s32 *)((u8 *)arg0 + 0x2288) == arg1; }
 
-extern void MenuBall_SetPosition(void *, s32);
+extern void MenuBall_SetPosition(void *, void *);
 /* Places the practice ball at the given spot. */
 void SeasonPracticeModel_SetBallPosition(void *arg0, s32 arg1) {
-    MenuBall_SetPosition(fn_1_6A094C((u8 *)arg0 + 0x2284), arg1);
+    MenuBall_SetPosition(fn_1_6A094C((u8 *)arg0 + 0x2284), (void *)arg1);
 }
 
 extern void MenuBall_Move(void *, s32);
@@ -451,13 +449,15 @@ void SeasonPracticeModel_MoveBall(void *arg0, s32 arg1) {
 
 extern void MenuBall_SetRotation(void *, s32);
 /* Sets the practice ball's orientation. */
-void SeasonPracticeModel_SetBallRotation(void *arg0, s32 arg1) {
+void SeasonPracticeModel_SetBallRotation(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     MenuBall_SetRotation(fn_1_6A094C((u8 *)arg0 + 0x2284), arg1);
 }
 
 extern void MenuBall_Rotate(void *, s32);
 /* Turns the practice ball by the requested amount. */
-void SeasonPracticeModel_RotateBall(void *arg0, s32 arg1) {
+void SeasonPracticeModel_RotateBall(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     MenuBall_Rotate(fn_1_6A094C((u8 *)arg0 + 0x2284), arg1);
 }
 

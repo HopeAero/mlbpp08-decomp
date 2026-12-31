@@ -13,6 +13,7 @@ void Shadow_SetFlatten(void *, s32);
 void Shadow_SetGroundHeight(void *, f32);
 void *Shadow_Init(void *);
 void fn_8000F570(void);
+void Shadow_SetModel(void *, void *);
 
 #ifdef __cplusplus
 }

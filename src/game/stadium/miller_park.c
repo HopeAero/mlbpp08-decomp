@@ -15,6 +15,9 @@
 #include "game/stadium/stadium.h"
 #include "game/save/save_jobs.h"
 #include "game/stadium/stadium_view.h"
+#include "engine/gfx/gfx.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -31,7 +34,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 extern void Angle_WrapVec3(void *);
 
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -45,8 +47,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -247,7 +247,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -279,7 +279,7 @@ extern void *lbl_1_data_165FD8[];
 
 /* Creates the holder of the picture that a waving flag wears. */
 void *FlagPicture_Create(void) {
-    s32 p = Memory_New(0x20);
+    s32 p = (s32)Memory_New(0x20);
     if (p != 0) {
         ModelTextures_Init((void *)p);
         M2C_FIELD(p, void **, 0) = ((u8 *)lbl_1_data_165FD8);
@@ -292,18 +292,18 @@ void *FlagPicture_Create(void) {
     return (void *)p;
 }
 
-void fn_1_702744(void *arg0, s32 arg1) {
+void fn_1_702744(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
 }
 
 extern void ModelTextures_Apply(void *);
-extern void *Gfx_GetTextures(void *);
 extern void TextureSource_AddImages(void *, s32, s32);
 /* Gives the picture of the flag to the drawing. */
 void FlagPicture_Load(void *arg0) {
     void *p;
     ModelTextures_Apply(arg0);
-    TexSet_Reset(Gfx_GetTextures(Engine_GetGraphics()));
+    TexSet_Reset((void *)Gfx_GetTextures((s32)Engine_GetGraphics()));
     p = M2C_FIELD(arg0, void **, 0x1C);
     TextureSource_AddImages(arg0, M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, s32 *, 0xC));
 }
@@ -348,11 +348,11 @@ void *MillerPark_Create(void *arg0, s32 arg1) {
 extern void *MillerPark_Create(void *, s32);
 /* Creates Miller Park (Milwaukee) when that stadium is chosen. */
 s32 MillerPark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x870);
+    s32 result = (s32)Memory_New(0x870);
     if (result != 0) {
         result = (s32)MillerPark_Create((void *)result, arg1);
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -739,7 +739,7 @@ s32 fn_1_7035A8(s32 arg0, int arg1) {
 #pragma dont_inline reset
 /* Creates the Metrodome (Minnesota) when that stadium is chosen. */
 s32 Metrodome_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_1660C8);
@@ -748,7 +748,7 @@ s32 Metrodome_Open(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD((void *)result, u8 *, 0x797) = 0;
         M2C_FIELD((void *)result, u8 *, 0x794) = 1;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -791,13 +791,13 @@ void *fn_1_70376C(void *arg0, s32 arg1) {
 extern void *lbl_1_data_166178[];
 /* Creates the invented stadium of file ml01 when that stadium is chosen. */
 s32 Ml01Stadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_166178);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_166178) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

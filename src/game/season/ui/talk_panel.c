@@ -12,6 +12,8 @@
 #include "game/season/menu/season_team_picker.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/message_queue.h"
+#include "game/season/ui/team_player_info_list.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -125,12 +127,9 @@ extern "C" {
 void EventPanel_Build(void *);
 s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-void *PlayerNameCard_New(void *);
-void *PlayerNameCard_GetWindow(void *);
 void PlayerNameCard_PlaceParts(void *, s32, s32 *);
 void PlayerRowHolder_Set(void *, void *);
 void *PlayerRowHolder_Get(void *);
-u8 *MessageQueue_GetDetails(void *);
 u32 SeasonMessageExtraList_GetCount(void *);
 void Window_AddText(void *, u32, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -159,8 +158,8 @@ extern "C" void RetiredPlayersPanel_Build(void *arg0) {
         for (s32 column = 0; column < 3; column++) {
             PlayerRowHolder_Set(&self->card[n], PlayerNameCard_New(TalkPanel_GetContent(self)));
             Pane_SetRoot(PlayerRowHolder_Get(&self->card[n]), 0);
-            Window_AddText(PlayerNameCard_GetWindow(PlayerRowHolder_Get(&self->card[n])), 0xDAA, image, 0, 0);
-            vis5EEF30(PlayerNameCard_GetWindow(PlayerRowHolder_Get(&self->card[n])), 1);
+            Window_AddText((void *)PlayerNameCard_GetWindow(PlayerRowHolder_Get(&self->card[n])), 0xDAA, image, 0, 0);
+            vis5EEF30((void *)PlayerNameCard_GetWindow(PlayerRowHolder_Get(&self->card[n])), 1);
             PlayerNameCard_PlaceParts(PlayerRowHolder_Get(&self->card[n]), 0xDAA, anims);
             f32 place[4] __attribute__((aligned(16)));
             SeasonLayout_GetPicturePosition(place, 0xDAA, cell);
@@ -170,7 +169,7 @@ extern "C" void RetiredPlayersPanel_Build(void *arg0) {
         }
     }
 
-    s32 last = SeasonMessageExtraList_GetCount(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x2BC) - 1;
+    s32 last = SeasonMessageExtraList_GetCount((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x2BC) - 1;
     TalkPanel_SetPageCount(self, last / 15 + 1);
 }
 #pragma dont_inline reset
@@ -186,10 +185,8 @@ void RetiredPlayersPanel_RequestFiles(void *arg0) {
 }
 const s32 lbl_1_rodata_3DD98[2] = { 0xDAA, 0 };
 
-extern u8 *MessageQueue_GetDetails(void *);
 extern void *PlayerRowHolder_Get(void *);
 extern u32 SeasonMessageExtraList_GetCount(void *);
-extern u8 *MessageQueue_GetDetails();
 #pragma use_lmw_stmw on
 void RetiredPlayersPanel_ShowPage(u8 *arg0);
 #pragma use_lmw_stmw reset

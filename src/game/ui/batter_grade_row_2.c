@@ -4,6 +4,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/screen.h"
 typedef struct Vec4f {
     f32 x;
     f32 y;
@@ -13,7 +14,6 @@ typedef struct Vec4f {
 
 
 extern void* lbl_1_data_16E8[];
-void Screen_AttachNode(void *, s32);
 void* BatterGradeRow_Create(void *);
 #pragma push
 #pragma optimize_for_size on
@@ -258,7 +258,7 @@ extern "C" void* BatterGradeRow_New(s32 arg0, s32 arg1) {
         p = (VObjEEF4*)BatterGradeRow_Create(p);
     }
     if (p != NULL && arg0 != 0) {
-        Screen_AttachNode(p, arg0);
+        Screen_AttachNode(p, (void *)arg0);
     }
     p->vf3C(arg1);
     return p;

@@ -8,6 +8,7 @@
 #include "engine/2d/pane.h"
 #include "game/match/at_bat/bat.h"
 #include "game/system/mode_loader.h"
+#include "engine/file/surf_builder.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -140,12 +141,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -174,7 +169,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -295,7 +289,6 @@ void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -347,8 +340,6 @@ extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline on
@@ -459,7 +450,6 @@ extern void NumberText_SetAlign(void *, s32);
 
 #pragma cplusplus on
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 
 #pragma cplusplus reset
 

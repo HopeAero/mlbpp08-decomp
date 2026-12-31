@@ -189,7 +189,7 @@ extern void CursorFrame_SetSizeKind(void *, int);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
 
@@ -372,7 +372,7 @@ void SeasonScreen_Refresh(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -435,7 +435,7 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma dont_inline on
 
@@ -547,12 +547,12 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 
@@ -940,7 +940,7 @@ typedef struct RosterItem664 {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -1606,7 +1606,7 @@ extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
 extern "C" void *Window_New(void);
@@ -1641,7 +1641,7 @@ extern "C" void SeasonTeamSetupMenu_BuildTeamSelectionPanels(S66D360 *self) {
     n = SeasonSetup_GetTeamCount();
     if (n == 0x20) flag = 0; else flag = 1;
 
-    self->m2C84 = Screen_CreatePanel(Screen_GetLayer(self, 9), 0);
+    self->m2C84 = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m2C84, 0);
     V66D360 a;
     SeasonLayout_GetPicturePosition(&a, 0x7ed, t40[0]);
@@ -1653,7 +1653,7 @@ extern "C" void SeasonTeamSetupMenu_BuildTeamSelectionPanels(S66D360 *self) {
     SeasonLayout_GetIntegerBounds(&c, 0x7ed, t40[0], t40[1]);
     ((O66D360 *)self->m2C84)->v44((f32)Rect_GetHeight(&c));
 
-    self->m2C88 = Screen_CreatePanel(Screen_GetLayer(self, 9), 1);
+    self->m2C88 = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 1);
     Pane_SetRoot(self->m2C88, 0);
     V66D360 d;
     SeasonLayout_GetPicturePosition(&d, 0x7ed, t54[!flag]);
@@ -1665,12 +1665,12 @@ extern "C" void SeasonTeamSetupMenu_BuildTeamSelectionPanels(S66D360 *self) {
     SeasonLayout_GetIntegerBounds(&f, 0x7ed, t54[!flag], t54[2]);
     ((O66D360 *)self->m2C88)->v44((f32)Rect_GetHeight(&f));
 
-    self->m2C8C = Picture_AddFromFile(Screen_GetLayer(self, 9), 0x7ed, listPicture66D360, listPoint[0]);
+    self->m2C8C = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7ed, listPicture66D360, listPoint[0]);
     Screen_GetLayer(self, 9);
     self->m2C98 = Window_New();
     Window_AddText(self->m2C98, 0x7ed, titlePicture, 0x7ed, listPoint[0]);
 
-    self->m2C9C = HelpBox_New(Screen_GetLayer(self, 9), 0x100, 0x30);
+    self->m2C9C = HelpBox_New((void *)Screen_GetLayer(self, 9), 0x100, 0x30);
     Pane_SetRoot(self->m2C9C, 0);
     ((O66D360 *)self->m2C9C)->v10(0);
     HelpBox_SetLines(self->m2C9C, 2);
@@ -1678,8 +1678,8 @@ extern "C" void SeasonTeamSetupMenu_BuildTeamSelectionPanels(S66D360 *self) {
     SeasonLayout_GetPicturePosition(&g, 0x7ed, statusPoint[0]);
     Pane_SetPos(self->m2C9C, &g);
 
-    self->m2C90 = Picture_AddFromFile(Screen_GetLayer(self, 9), 0x7ed, markPictures66D360[0], markPoints66D360[flag]);
-    self->m2C94 = Picture_AddFromFile(Screen_GetLayer(self, 9), 0x7ed, markPictures66D360[1], markPoints66D360[flag + 2]);
+    self->m2C90 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7ed, markPictures66D360[0], markPoints66D360[flag]);
+    self->m2C94 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7ed, markPictures66D360[1], markPoints66D360[flag + 2]);
 
     Screen_GetLayer(self, 9);
     self->m2D20 = SeasonTeamDetails_New();
@@ -1708,13 +1708,13 @@ extern "C" void SeasonTeamSetupMenu_BuildTeamSelectionPanels(S66D360 *self) {
         s32 y = pos.y + (f32)(dy * (i / 10));
         E66D360 *ent = (E66D360 *)SeasonSetup_GetTeam(SeasonSetup_Get(), i);
         void *q = SeasonSetup_GetShownTeam(SeasonSetup_Get(), ent);
-        self->m2CA0[i] = SeasonTeamCell_New(Screen_GetLayer(self, 9), 1, 0);
+        self->m2CA0[i] = SeasonTeamCell_New((void *)Screen_GetLayer(self, 9), 1, 0);
         Pane_SetRoot(self->m2CA0[i], 0);
         Pane_SetPosXY(self->m2CA0[i], x, y);
         SeasonTeamCell_ShowTeamWithNumber(self->m2CA0[i], q, ent->m8, ent->m10, ent->m14);
     }
 
-    self->m2C80 = CursorFrame_New(Screen_GetLayer(self, 9), 0);
+    self->m2C80 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m2C80, 0);
     ((O66D360 *)self->m2C98)->v10(0);
     Window_AddPicture(self->m2D24, 0x7ed, t60[0], 0x7ed, statusPoint[0]);

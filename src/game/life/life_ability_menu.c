@@ -28,21 +28,20 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/life/life_practice_panel.h"
+#include "game/edit/looks_editor.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/sound/commentary_queue.h"
 #pragma cplusplus on
-extern "C" void fn_1_14348(void);
 extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
 void SeasonScreen_Build(void *);
 void SeasonScreen_Init(void *);
 void *LifeAbilityMenu_Create(void *);
-void *Screen_GetLayer(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Pane_SetPos(void *, void *);
-void fn_1_17308(void *);
-void Screen_SetState(void *, s32);
 extern void Screen_Update(void *);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
@@ -220,7 +219,6 @@ u32 PackedPlayer_GetBattingForm(void *);
 u32 PackedPlayer_GetPitchingForm(void *);
 u8 PackedPlayer_GetThrowingHand(void *);
 u8 PackedPlayer_GetBattingSide(void *);
-s32 BattingForm_GetKind(u16);
 s32 PitchingForm_GetKind(u16);
 void SeasonGauge_SetWidthByPictures(void *, s32, s32 *);
 u8 Pitch_KmhToMph(u8);
@@ -243,7 +241,6 @@ u16 PackedPlayer_GetBirthMonth(void *);
 u16 PackedPlayer_GetBirthDay(void *);
 u8 PackedPlayer_GetAptitude(void *, u8);
 u8 Ability_GetGradeById(u16, s32);
-s32 Player_HasAbility(u16, s32, s32);
 void AbilityPlate_Show(void *, s32, u8, s32, s32);
 Place_40D8E8 SeasonLayout_GetGridCellPosition(s32, s32 *, s32, s32);
 void LifeAbilityMenu_BuildPitcherPage(Scene_40D8E8 *, s32);
@@ -646,22 +643,22 @@ extern "C" void LifeAbilityMenu_Build(Scene_40D8E8 *self) {
     s32 i;
     s32 kind;
     for (s32 i = 0; i < 3; i++) {
-        self->orders[i] = (Part_40D8E8 *)Picture_AddFromFile(Screen_GetLayer(self, 12), 0xF7D, orderImages_40D8E8[i], 0);
+        self->orders[i] = (Part_40D8E8 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xF7D, orderImages_40D8E8[i], 0);
         Pane_SetRoot(self->orders[i], 0);
         Pane_SetPos(self->orders[i], &SeasonLayout_GetPicturePosition(0xF7D, orderPlaces_40D8E8[i]));
         self->orders[i]->show(1);
     }
-    self->orderFrame = (Part_40D8E8 *)Picture_AddFromFile(Screen_GetLayer(self, 12), 0xF7D, orderFrameImage_40D8E8, 0);
+    self->orderFrame = (Part_40D8E8 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xF7D, orderFrameImage_40D8E8, 0);
     Pane_SetRoot(self->orderFrame, 0);
     Pane_SetPos(self->orderFrame, &SeasonLayout_GetPicturePosition(0xF7D, orderPlaces_40D8E8[0]));
     self->orderFrame->show(1);
-    self->orderCursor = (Part_40D8E8 *)CursorFrame_New(Screen_GetLayer(self, 12), 0);
+    self->orderCursor = (Part_40D8E8 *)CursorFrame_New((void *)Screen_GetLayer(self, 12), 0);
     Pane_SetRoot(self->orderCursor, 0);
     CursorFrame_FitPictureFromFile(self->orderCursor, 0xF7D, orderImages_40D8E8[0], 1);
     self->orderCursor->show(1);
     Pane_SetPos(self->orderCursor, Pane_GetPos(self->orderFrame));
     self->choice = 0;
-    self->pages = (Pages_40D8E8 *)TabPanel_New(Screen_GetLayer(self, 11), 6, self->page);
+    self->pages = (Pages_40D8E8 *)TabPanel_New((void *)Screen_GetLayer(self, 11), 6, self->page);
     Pane_SetRoot(self->pages, 0);
     SeasonHelpArrows_SetButtonPositions(self->pages, 0xF7C, pageTabs_40D8E8);
     PageArrows_MoveIconsToLayout(self->pages, 0xF7C, pageArrows_40D8E8);
@@ -718,7 +715,7 @@ extern "C" void LifeAbilityMenu_Build(Scene_40D8E8 *self) {
         }
         case 3:
         case 4: {
-            s32 form = BattingForm_GetKind(PackedPlayer_GetBattingForm(self->player));
+            s32 form = BattingForm_GetKind((u16)PackedPlayer_GetBattingForm(self->player));
             self->forms[i] = (Part_40D8E8 *)Picture_AddFromFile(TabPanel_GetPage(self->pages, i), 0x29F, batForms_40D8E8[form], 0);
             break;
         }
@@ -971,7 +968,7 @@ extern "C" void LifeAbilityMenu_BuildPlates(Scene_40D8E8 *self, s32 page) {
         if (page == 5 && i == roleSkill_40D8E8) {
             for (j = 0; j < 10; j++) {
                 s32 id = roleSkills_40D8E8[j];
-                if (id != 0 && Player_HasAbility(Life_GetPlayerId(), id, 0) != 0) {
+                if (id != 0 && Player_HasAbility((void *)Life_GetPlayerId(), id, 0) != 0) {
                     AbilityPlate_Show(plate[i], id, 3, 0, 0);
                     break;
                 }
@@ -981,7 +978,7 @@ extern "C" void LifeAbilityMenu_BuildPlates(Scene_40D8E8 *self, s32 page) {
             pair[0] = (*(s32 * *)((u8 *)skills + offset))[i];
             pair[1] = (*(s32 * *)((u8 *)skillsB + offset))[i];
             for (j = 0; j < 2; j++) {
-                if (pair[j] != 0 && Player_HasAbility(Life_GetPlayerId(), pair[j], 0) != 0) {
+                if (pair[j] != 0 && Player_HasAbility((void *)Life_GetPlayerId(), pair[j], 0) != 0) {
                     AbilityPlate_Show(plate[i], pair[j], 3, 0, 0);
                     break;
                 }
@@ -1185,16 +1182,6 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
 s32 pitchPlaces_40D8E8[3] = { 0x400002d8, 0x400002e0, 0x400002e4 };
 s32 pitchShift_40D8E8[2] = { 0x400002d8, 0x400002dc };
 

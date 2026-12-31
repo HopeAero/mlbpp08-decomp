@@ -30,6 +30,7 @@
 #include "game/match/field/play.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/glyph_text.h"
+#include "game/match/announcer.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -420,17 +421,19 @@ void YesNoWindow_Build(void *arg0) {
 
 void MessageWindow_SetPicture(void *, s32);
 /* Puts a picture as the question, and chooses the first answer pointed at and the gap. */
-void YesNoWindow_SetPicture(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
+void YesNoWindow_SetPicture(void *arg0, void *arg1_, s32 arg2, s32 arg3) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x564) = arg3;
     MessageWindow_SetPicture(arg0, arg1);
     M2C_FIELD(arg0, u8 *, 0x583) = arg2;
 }
 
-void MessageWindow_SetText(void *, s32, s32);
+void MessageWindow_SetText(void *, void *, s32);
 /* Puts a text as the question, and chooses the first answer pointed at and the gap. */
-void YesNoWindow_SetText(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
+void YesNoWindow_SetText(void *arg0, void *arg1_, s32 arg2, s32 arg3, s32 arg4) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x564) = arg4;
-    MessageWindow_SetText(arg0, arg1, arg2);
+    MessageWindow_SetText(arg0, (void *)arg1, arg2);
     M2C_FIELD(arg0, u8 *, 0x583) = arg3;
 }
 
@@ -1332,13 +1335,11 @@ int Ability_HasBlocker(void *arg0) {
 
 /* Tells whether a player of the match is a catcher good at helping his pitcher. */
 int Ability_HasGoodCatcher(void *arg0) {
-    extern s8 Player_GetCatcherTrait(void *);
     return Player_GetCatcherTrait(arg0) == 3;
 }
 
 /* Tells whether a player of the match is a catcher great at helping his pitcher. */
 int Ability_HasGreatCatcher(void *arg0) {
-    extern s8 Player_GetCatcherTrait(void *);
     return Player_GetCatcherTrait(arg0) == 4;
 }
 
@@ -3181,7 +3182,6 @@ void MiniMatch_CallCountEnd(void) {
         gMiniMatch[2]++;
     }
 }
-void Announcer_CallOuts();
 void SuccessMatch_ChangeOwnOutCount(s32, s32);
 u8 Match_IsOver(void);
 #define G gMatch

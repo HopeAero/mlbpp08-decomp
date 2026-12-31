@@ -24,12 +24,15 @@
 #include "game/roster/player_pack.h"
 #include "game/season/all_star_data.h"
 #include "game/ui/glyph_text.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_start_days.h"
+#include "game/season/roster_plan.h"
+#include "game/season/season_dates.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void LifeRumor_AddOnce(s32, s32);
-extern s32 Player_GetAbsence(u16);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -123,7 +126,6 @@ extern void fn_1_4A71C4(void);
 extern void Life_MarkGirlNews(void);
 extern void Life_MarkPurchaseNews(void);
 
-extern s32 Season_GetYear(void *);
 
 #pragma use_lmw_stmw on
 
@@ -499,7 +501,6 @@ inline Work4A3F::Work4A3F() {}
 void Life_ClearDayExp();
 void Life_ThrowWornItems(void);
 extern void *memset(void *, int, u32);
-extern s32 LifeDay_GetFlags();
 extern void LifeDayFlags_StartDay(void *);
 extern u8 *Life_GetDayStats(void);
 extern void *LifeStats_GetStreaks(void);
@@ -602,12 +603,9 @@ void Life_EndDay(void) {
     void Life_UpdateNickname(void);
     s32 LifeTalk_TellTrip();
     s32 LifeGirl_DropForgotten();
-    s32 Season_IsRuleDay(s32, s32, u32);
     s32 LifeGoal_CheckAll();
     s32 Life_CheckAchievements();
     u8 Life_CalcDailyEnergy(void);
-    s32 LifePlan_GetAct(void *, s32);
-    s32 Life_PlanToday(void *);
     s32 Life_TravelWithTeam();
 s32 Life_UpdateMoveRules(void);
     s32 v;
@@ -755,12 +753,12 @@ void Life_RunPayday(void) {
     LifeShop_RefillMedicine();
 }
 
-extern s32 Season_IsEventDay(s32, s32, s32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 extern s32 Season_IsInPeriod(void *, s32, s32);
 void Life_UpdateNickname(void) {
     int a = Life_GetNickname();
     void *b = Life_GetPlayerRecord();
-    if (Season_IsEventDay((s32)Season_GetCalendar(), 0x17, Season_GetToday()) != 0) {
+    if (Season_IsEventDay((void *)Season_GetCalendar(), 0x17, (s32)Season_GetToday()) != 0) {
         if (Life_ChooseNickname() != 0) {
             ((void (*)())Life_SetNickname)();
         }
@@ -770,7 +768,7 @@ void Life_UpdateNickname(void) {
         return;
     }
     if (a == 8) {
-        if (PackedPlayer_GetInjuryTrait(b) < 0 && Player_GetAbsence(Life_GetPlayerId()) == 1) {
+        if (PackedPlayer_GetInjuryTrait(b) < 0 && Player_GetAbsence((void *)Life_GetPlayerId()) == 1) {
             Life_SetNickname(9);
             return;
         }
@@ -893,7 +891,6 @@ extern int MonthlyAward_GetPlayer();
 void Life_CheckAwards(void) {
     s32 Season_GetEventDate(void *, s32);
     void LifeStats_SetAwardBit(u32 *arg0, s32 arg1);
-    s32 Season_IsRuleDay(s32, s32, u32);
     u32 obj[2];
     s32 i;
     s32 h;
@@ -902,7 +899,7 @@ void Life_CheckAwards(void) {
     h = Season_GetYearIndex();
     flag = 0;
     LifeStats_CopyAwards(obj, LifeStats_GetSeasonAwards(h));
-    if (Season_IsEventDay((s32)Season_GetCalendar(), 0x17, Season_GetToday()) != 0) {
+    if (Season_IsEventDay((void *)Season_GetCalendar(), 0x17, (s32)Season_GetToday()) != 0) {
         T1_4A6040 a = lbl_1_rodata_2DB88;
         for (i = 0; i < 8; i++) {
             if (a.e[i].a != 0 && ((s32 (*)(s32, s32, u16))Leaders_IsPlayerIn)(i, Life_GetPlayerLeague(), Life_GetPlayerId()) != 0) {
@@ -938,7 +935,7 @@ void Life_CheckAwards(void) {
         Tri4A6040 *p = c.e;
         s32 k;
         for (k = 0; k < 6; k++, p++) {
-            if (Season_IsEventDay((s32)Season_GetCalendar(), p->c, Season_GetToday()) != 0) {
+            if (Season_IsEventDay((void *)Season_GetCalendar(), p->c, (s32)Season_GetToday()) != 0) {
                 s32 x = MonthlyAward_GetPlayer(p->b, side, Life_GetPlayerLeague());
                 if (((s32 (*)(s32, u16))AwardEntry_IsPlayer)(x, Life_GetPlayerId()) != 0) {
                     Life_AddTitleToday(p->a, 0);
@@ -968,7 +965,7 @@ void Life_CheckAwards(void) {
                 s32 q = Postseason_GetWins(6, 1);
                 if (p >= 4 || q >= 4) {
                     if (Postseason_IsMvp(Life_GetPlayerId()) != 0) {
-                        if (Life_HasTitleInYear(1, Season_GetYear(Season_GetCalendar()) - 1900, 0) == 0) {
+                        if (Life_HasTitleInYear(1, (s32)Season_GetYear(Season_GetCalendar()) - 1900, 0) == 0) {
                             Life_AddTitleToday(1, 0);
                             Life_AddTitleToHistory(1);
                             LifeStats_SetAwardBit(obj, 0);
@@ -1075,7 +1072,7 @@ void Life_CheckMatchFeats(void) {
                 Life_AddTitleToHistory(0x65);
             }
                 if ((u32)Life_GetSeasonStat(0xf, Season_GetYearIndex()) >= 300 && (u32)Life_GetSeasonStat(6, Season_GetYearIndex()) >= 30 && (u32)Life_GetSeasonStat(0xb, Season_GetYearIndex()) >= 30) {
-                    if (Life_HasHistoryEventInYear(0x19, Season_GetYear(Season_GetCalendar()) - 1900, 0) == 0) Life_AddHistoryEvent(0x19, 0);
+                    if (Life_HasHistoryEventInYear(0x19, (s32)Season_GetYear(Season_GetCalendar()) - 1900, 0) == 0) Life_AddHistoryEvent(0x19, 0);
                 }
         }
         for (i = 0; i < 6; i++) {
@@ -1301,20 +1298,17 @@ void Life_RecheckDayEvents(void) {
 
 void LifeDayFlags_SetBabyExpected(s32, s32);
 void Life_MarkBabyExpected(void) {
-    s32 LifeDay_GetFlags();
     void LifeDayFlags_SetBabyExpected(s32, s32);
-    LifeDayFlags_SetBabyExpected(LifeDay_GetFlags(), 1);
+    LifeDayFlags_SetBabyExpected((s32)LifeDay_GetFlags(), 1);
 }
 
 void Life_MarkBirth(void) {
-    s32 LifeDay_GetFlags();
     void LifeDayFlags_SetBabyBorn(s32, s32);
-    LifeDayFlags_SetBabyBorn(LifeDay_GetFlags(), 1);
+    LifeDayFlags_SetBabyBorn((s32)LifeDay_GetFlags(), 1);
     Life_SetBabyDueDay(0);
 }
 
 void Life_MarkWeddingDay(void) {
-    s32 LifeDay_GetFlags();
     void LifeDayFlags_SetWeddingDay(Unk4A6F4C *, s32);
     LifeDayFlags_SetWeddingDay((Unk4A6F4C *)LifeDay_GetFlags(), 1);
     if (Life_GetFiancee() == 6) {
@@ -1328,9 +1322,8 @@ void LifeDayFlags_SetWeddingDay(Unk4A6F4C *arg0, s32 arg1) {
 
 void LifeDayFlags_SetDebut(s32, s32);
 void Life_MarkDebut(void) {
-    s32 LifeDay_GetFlags();
     void LifeDayFlags_SetDebut(s32, s32);
-    LifeDayFlags_SetDebut(LifeDay_GetFlags(), 1);
+    LifeDayFlags_SetDebut((s32)LifeDay_GetFlags(), 1);
 }
 
 void LifeDayFlags_SetDebut(s32 arg0, s32 arg1) {
@@ -1371,9 +1364,8 @@ s32 fn_1_4A70A8(void) {
 
 void fn_1_4A712C(s32, s32);
 void fn_1_4A7104(void) {
-    s32 LifeDay_GetFlags();
     void fn_1_4A712C(s32, s32);
-    fn_1_4A712C(LifeDay_GetFlags(), 1);
+    fn_1_4A712C((s32)LifeDay_GetFlags(), 1);
 }
 
 void fn_1_4A712C(s32 arg0, s32 arg1) {
@@ -1387,9 +1379,8 @@ s32 fn_1_4A713C(void) {
 
 void fn_1_47013C(s32, s32);
 void fn_1_4A7140(void) {
-    s32 LifeDay_GetFlags();
     void fn_1_47013C(s32, s32);
-    fn_1_47013C(LifeDay_GetFlags(), 1);
+    fn_1_47013C((s32)LifeDay_GetFlags(), 1);
 }
 
 s32 fn_1_4A7168(void) {
@@ -1399,9 +1390,8 @@ s32 fn_1_4A7168(void) {
 
 void fn_1_4A71EC(s32, s32);
 void fn_1_4A71C4(void) {
-    s32 LifeDay_GetFlags();
     void fn_1_4A71EC(s32, s32);
-    fn_1_4A71EC(LifeDay_GetFlags(), 1);
+    fn_1_4A71EC((s32)LifeDay_GetFlags(), 1);
 }
 
 void fn_1_4A71EC(s32 arg0, s32 arg1) {
@@ -1419,7 +1409,6 @@ void fn_1_4A7340(void *arg0, int arg1);
 void fn_1_4A7350(void *arg0, int arg1);
 /* Marks on the board the six kinds of notice whose list has something new. */
 void Life_MarkGirlNews(void) {
-    s32 LifeDay_GetFlags();
     s32 i;
     void *v;
     for (i = 0; i < 6; i++) {

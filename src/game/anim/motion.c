@@ -9,6 +9,7 @@
 #include "game/anim/anim.h"
 #include "game/match/field/fielder_catch.h"
 #include "game/stadium/collision_geometry.h"
+#include "game/match/field/play_scene.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -1076,8 +1077,6 @@ static inline f32 Dist3B820C(V3B820C *to, V3B820C *zero, f32 *p, V3B820C *a, V3B
 
 #pragma dont_inline reset
 float Anim_GetThrowReleaseFrame(void *);
-float Anim_GetThrowSecondPhaseEnd(void *);
-float Anim_GetThrowFirstPhaseEnd(void *);
 extern u8 *gField;
 
 /* Moves on the throwing motion of a fielder without skipping the frame where the ball leaves his hand. */
@@ -1186,8 +1185,6 @@ typedef struct Field3BBF78 {
 /* Moves on a throwing motion with one speed for each part: wind-up, arm, release and follow-through. */
 void Motion_AdvanceThrowPhases(float rate0, float rate1, float rate2, float rate3) {
     float Anim_GetThrowReleaseFrame(void *);
-    float Anim_GetThrowFirstPhaseEnd(void *);
-    float Anim_GetThrowSecondPhaseEnd(void *);
     if (((Field3BBF78 *)gField)->started == 0) {
         Fielder3BBF78 *fielder = &((Field3BBF78 *)gField)->fielders[((Field3BBF78 *)gField)->current];
         float a = Anim_GetThrowReleaseFrame(((Field3BBF78 *)gField)->motion);
@@ -3661,7 +3658,6 @@ void Motion_UpdateGoldGloveTakeoutThrow(void) {
 }
 
 float Anim_GetThrowReleaseFrame(void *);
-float Anim_GetThrowFirstPhaseEnd(void *);
 #pragma opt_common_subs off
 static inline void playWhole_3C4FD8(float rate) {
     float f31;
@@ -3693,8 +3689,6 @@ void Motion_UpdateDoublePlayThrow(void) {
     void FieldModel_StartMotion(void *, int, int, int);
     void Anim_SetFrame(void *, s32, s32, f32);
     float Anim_GetThrowReleaseFrame(void *);
-    float Anim_GetThrowFirstPhaseEnd(void *);
-    float Anim_GetThrowSecondPhaseEnd(void *);
     float step = 3.0f;
     float rate1 = 0.35f;
     float rate2 = 2.0f;

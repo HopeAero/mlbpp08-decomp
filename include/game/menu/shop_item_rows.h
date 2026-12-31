@@ -30,6 +30,7 @@ void ShopCart_GetAmount(void);
 u8 ShopCartEntry_GetAmount(u8 *);
 void *ShopSubitemRow_New(s32);
 void *ShopMenu_New(void *);
+void ShopCardList_ShowTeam(void *);
 
 #ifdef __cplusplus
 }

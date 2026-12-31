@@ -9,15 +9,17 @@
 #include "game/ui/grid_scroll_list.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/stats_row_list.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
-extern void StatsRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);
 extern void ScrollRangeList_Begin(void *, void *);
 extern u32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
 extern s32 ScrollRangeListIter_NotEqual(void *, void *);
-extern void PlayerNameCard_ShowPlayer(void *, s32);
+extern void PlayerNameCard_ShowPlayer(void *, void *);
 extern void PlayerNameCard_SetMarkVisible(void *, u8);
 
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
@@ -29,7 +31,6 @@ static inline void push59B9D4(int *s, int v) {
 
 
 extern void *PlayerSearchResultList_Create(u8 *);
-extern s32 Season_GetCalendar(void);
 
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_14D0B0[];
@@ -234,8 +235,6 @@ s32 Rect_GetHeight(const V_5980DC &);
 s32 Rect_GetWidth(const V_5980DC &);
 void ColumnWidthList_Add(void *, const f32 &);
 void StatsListAttachment_Add(void *, const s32 &);
-void *StatsRowList_SetDisplay(void *, void *);
-void StatsRowList_BuildColumns(void *, s32);
 void *StatsRowList_GetHeaderStrip(void *, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *Window_New(void *);
@@ -244,7 +243,7 @@ void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 void Window_FlushBatch(void *);
 void *StatsRowList_GetRowWidget(void *, s32, s32);
 void PlayerNameCard_PlacePartsAt(void *, void *, void *);
-void ScrollListBase_ShowPageCounter(void *, void *, void *);
+void ScrollListBase_ShowPageCounter(void *, s32, void *);
 }
 #pragma dont_inline on
 #pragma legacy_struct_alignment on
@@ -289,7 +288,7 @@ extern "C" void PlayerSearchResultList_BuildColumns(S_5980DC *self, s32 arg1) {
     obj.x274 = Rect_GetWidth(SeasonLayout_GetIntegerBounds(0x279, rowCorners.at[2], rowCorners.at[3]));
     Math_CopyVec4_F118(&obj.x280, &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(0x279, rowCorners.at[2]));
     StatsRowList_SetDisplay(self, &obj);
-    StatsRowList_BuildColumns(self, arg1);
+    StatsRowList_BuildColumns(self, (void *)arg1);
     self->x108c = Picture_AddFromFile(StatsRowList_GetHeaderStrip(self, 0), 0x279, barPicture[0], 0);
     self->x1088 = Window_New(StatsRowList_GetHeaderStrip(self, 1));
     Pane_SetRoot(self->x1088, 0);
@@ -321,7 +320,7 @@ extern "C" void PlayerSearchResultList_BuildColumns(S_5980DC *self, s32 arg1) {
         Pane_SetRoot(self->x10c0[i], 0);
     }
     }
-    ScrollListBase_ShowPageCounter((u8 *)self, (void *)0x279, scrollPlaces.at);
+    ScrollListBase_ShowPageCounter((u8 *)self, 0x279, scrollPlaces.at);
     StatsListDisplay_Destroy(&obj, -1);
 }
 #pragma legacy_struct_alignment reset
@@ -336,7 +335,6 @@ extern "C" void StatsListAttachment_Add(void *arg0, const s32 &arg1) {
 #pragma cplusplus reset
 
 extern void *StatsRowList_GetCursor(void *, s32);
-extern void StatsRowList_Update(void *);
 extern void SearchResultRow_ShowColumns(void *, u32, u32);
 void ScrollRangeList_Last(void *arg0, void *arg1);
 void PlayerSearchResultList_Update(u8 *arg0) {
@@ -382,7 +380,7 @@ void PlayerSearchResultList_DrawVisibleRows(u8 *arg0) {
         s32 a = ScrollRangeListIter_Deref(it)[1];
         s32 b = ScrollRangeListIter_Deref(it)[0];
         u16 v = *(u16 *)(arg0 + b * 2 + 0xF5C);
-        PlayerNameCard_ShowPlayer(*(void **)(arg0 + a * 4 + 0x1090), v);
+        PlayerNameCard_ShowPlayer(*(void **)(arg0 + a * 4 + 0x1090), (void *)v);
         PlayerNameCard_SetMarkVisible(*(void **)(arg0 + a * 4 + 0x1090), *(u8 *)(arg0 + ScrollRangeListIter_Deref(it)[0] + 0x1022));
         SearchResultRow_ShowPlayer(*(void **)(arg0 + a * 4 + 0x10C0), v);
     }
@@ -450,13 +448,12 @@ int Roster_IsIndexInMinors(s32 arg0, s32 arg1) {
     return Roster_GetSlotLevel(Roster_GetSlot()) == 2;
 }
 
-extern s32 Season_HasLargeRosters(s32);
 /* Tells how many players the major league team can have: 25, or 40 in September and the winter. */
 u32 Roster_GetMajorsLimit(void) {
     if (Match_IsLeagueMode() != 0) {
         return 25;
     }
-    return Season_HasLargeRosters(Season_GetCalendar()) ? 40 : 25;
+    return Season_HasLargeRosters((void *)Season_GetCalendar()) ? 40 : 25;
 }
 
 extern s32 ScrollList_IsCursorActive(const void *);

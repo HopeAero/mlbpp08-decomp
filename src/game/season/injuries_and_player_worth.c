@@ -154,7 +154,7 @@ struct VCls24_585A28 {
     virtual void *vf24(void *);
 };
 #pragma cplusplus reset
-extern void TeamNews_AddInjury(void *, void *);
+extern s32 TeamNews_AddInjury(void *, void *);
 extern void *memcpy(void *, const void *, unsigned long);
 
 extern void *Player_FindConditionEntry();
@@ -413,7 +413,8 @@ s32 PlayerValue_IsOutOfRange(s32 arg0, s32 arg1) {
     return ret;
 }
 
-int fn_1_583C54(int arg0, int arg1) {
+int fn_1_583C54(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

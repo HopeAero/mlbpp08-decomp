@@ -25,6 +25,9 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/team_mark.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -51,7 +54,6 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -110,15 +112,12 @@ s32 Input_IsDownPressed(s32);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_CreatePanel(s32, s32);
-void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
 
 }
 #undef F
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -161,18 +160,15 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_CreatePanel(s32, s32);
 #define OB(o) (*(C431E4 **)(p + (o)))
 
 }
 #undef OB
 #pragma cplusplus reset
-
 
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
@@ -184,15 +180,8 @@ s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 void Screen_Update(void *);
 
-
-
-
 void *HelpBox_New(s32, s32, s32);
 void HelpBox_SetText(void *, void *);
-#pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -219,8 +208,6 @@ static inline void Del454B8(void *p) { delete (D454B8 *)p; }
 #pragma dont_inline reset
 
 #pragma inline_depth reset
-
-
 
 #pragma cplusplus on
 
@@ -253,8 +240,6 @@ extern "C" {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void TeamMark_ShowRecord(void *, u8 *);
-extern "C" void TeamMark_ShowTeam(void *, u8 *);
 
 #pragma cplusplus reset
 
@@ -264,9 +249,7 @@ extern "C" void TeamMark_ShowTeam(void *, u8 *);
 
 #pragma dont_inline on
 
-void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -639,9 +622,9 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     Pane_SetRoot(s->o2A40, 0);
     Pane_SetPosXY(s->o2A40, v13[0], v13[1]);
     if (Match_IsSeasonMode() != 0) {
-        TeamMark_ShowRecord(s->o2A40, (u8 *)info);
+        TeamMark_ShowRecord((u8 *)s->o2A40, (u8 *)info);
     } else {
-        TeamMark_ShowTeam(s->o2A40, b88);
+        TeamMark_ShowTeam((u8 *)s->o2A40, b88);
     }
     Layout_LoadPoint(v1, 0x929, lbl_1_data_4428);
     Screen_AttachNode(&s->e56F0, (void *)Screen_GetLayer(self, 0xC));
@@ -666,7 +649,7 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     Pane_SetRoot(fn_1_10D1C(s->o2A44), 0);
     ScrollBar_SetPos(s->o2A44, v14[0], v14[1]);
     TeamMarkMenu_BuildHelp(self);
-    s->o2938 = (O47CAC *)CursorFrame_New(Screen_GetLayer(self, 0xD), 6);
+    s->o2938 = (O47CAC *)CursorFrame_New((void *)Screen_GetLayer(self, 0xD), 6);
     Pane_SetRoot(s->o2938, 0);
     s->o2938->Show(0);
     CursorFrame_SetSize(s->o2938, 107.0f, 20.0f);
@@ -723,8 +706,6 @@ extern "C" void TeamMarkMenu_Refresh(void *self) {
 }
 #pragma cplusplus reset
 
-extern void TeamMark_SetMark(void *, u32);
-extern void TeamMark_SetColor(void *, s32);
 #pragma cplusplus on
 class O488F0 { public: virtual void a(); virtual void b(); virtual void Show(s32 on); };
 /* Shows the chosen mark, with its colour, in the preview. */
@@ -784,17 +765,17 @@ extern "C" void TeamMarkMenu_BuildPanels(u8 *arg0) {
     s32 base = Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0x929, 0x40073680);
-    *(void **)(arg0 + 0x2A24) = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 0);
+    *(void **)(arg0 + 0x2A24) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(*(void **)(arg0 + 0x2A24), 0);
     (*(V46924 **)(arg0 + 0x2A24))->v3C(*(f32 *)(c + 0x110), *(f32 *)(c + 0x114));
     Pane_SetPosXY(*(void **)(arg0 + 0x2A24), v[0], v[1]);
     Layout_LoadPoint(v, 0x929, 0x40073684);
-    *(void **)(arg0 + 0x2A28) = Screen_CreatePanel(base, 0);
+    *(void **)(arg0 + 0x2A28) = Screen_CreatePanel((void *)base, 0);
     Pane_SetRoot(*(void **)(arg0 + 0x2A28), 0);
     (*(V46924 **)(arg0 + 0x2A28))->v3C(*(f32 *)(c + 0x118), *(f32 *)(c + 0x11C));
     Pane_SetPosXY(*(void **)(arg0 + 0x2A28), v[0], v[1]);
     Layout_LoadPoint(v, 0x929, 0x40073688);
-    *(void **)(arg0 + 0x2A2C) = Screen_CreatePanel(base, 1);
+    *(void **)(arg0 + 0x2A2C) = Screen_CreatePanel((void *)base, 1);
     Pane_SetRoot(*(void **)(arg0 + 0x2A2C), 0);
     (*(V46924 **)(arg0 + 0x2A2C))->v3C(*(f32 *)(c + 0x120), *(f32 *)(c + 0x124));
     Pane_SetPosXY(*(void **)(arg0 + 0x2A2C), v[0], v[1]);

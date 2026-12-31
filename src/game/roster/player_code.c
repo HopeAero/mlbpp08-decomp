@@ -10,6 +10,10 @@
 #include "game/roster/player_sheet.h"
 #include "game/season/ui/travel_map.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/gfx.h"
+#include "engine/system/engine.h"
+#include "game/edit/looks_editor.h"
 extern u8 *gAtBat;
 extern void *Player_Copy(void *, void *);
 
@@ -19,7 +23,6 @@ extern u8 lbl_1_data_8B90[];
 extern u8 *gMatch;
 extern u8 *Lineup_GetRow(u8, u16);
 extern u16 *Lineup_GetPlayer(u8, s32);
-extern void Screen_SetState(void *, s32);
 typedef struct Unk78838Inner {
     s16 stamina;
     s16 warmUp;         /* 1000 ready, up to 1400 */
@@ -102,10 +105,8 @@ struct Unk797DCCls {
 extern s32 gMenuButtonMap[18];
 extern int Input_IsHeld(void *, int);
 extern u32 Input_GetControllerType();
-extern s32 Engine_GetPad(void);
 extern s32 PadManager_IsMotorEnabled(void);
 extern u32 *lbl_1_data_8E24[5];
-extern s32 FileData_GetAddress();
 typedef struct Unk8003E330 {
  void* vtable;
  s32 unk4;
@@ -1291,7 +1292,6 @@ s32 Player_HasInvalidData(void *p) {
     u8 fn_1_762D8(u8 *arg0);
     u8 Player_GetFielding(void *);
     u8 Player_GetRunSpeed(void *);
-    u8 fn_1_16EA4(void *);
     if ((u16)((u16 (*)(void *))Player_GetBirthMonth)(p) == 0 || (u16)((u16 (*)(void *))Player_GetBirthMonth)(p) > 0xC) return 1;
     if ((u16)((u16 (*)(void *))Player_GetBirthDay)(p) == 0 || (u16)((u16 (*)(void *))Player_GetBirthDay)(p) > 0x1F) return 1;
     if (((u8 (*)(void *))fn_1_16EA4)(p) == 0) return 1;
@@ -1336,26 +1336,15 @@ u32 Password_IsPlayerInvalid(u8 *p) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 u16 Player_GetUniformNumber(void *);
-u8 Player_GetSkinColor(void *);
 u8 Player_GetAptitude(void *, s32);
 u8 Player_GetThrowingHand(void *);
 u8 Player_GetBattingSide(void *);
 u8 Player_GetPower(void *);
 u8 Player_GetPitchSpeed(void *);
 s32 Player_GetPitchType();
-u32 Player_GetHairStyle(void *);
-u32 Player_GetHairColor(void *);
-u32 Player_GetBeard(void *);
-u32 Player_GetBeardColor(void *);
-u32 Player_GetEarringSide(void *);
-u32 Player_GetEarringColor(void *);
-u32 Player_GetGlasses(void *);
-u32 Player_GetGlassesColor(void *);
-u32 Player_GetFace();
 s32 Player_IsUsed(void *);
 u16 Player_GetSavedNameLetter(void *, s32);
 void Traits_Destroy();
-u8 fn_1_16EA4(void *);
 s32 Player_GetMainPosition();
 s32 Player_HasInvalidData(void *p);
 u8 fn_1_762D8(u8 *arg0);
@@ -1531,10 +1520,10 @@ void (Player_WriteCode)(u8 *self, u8 *d)
     d[0xd4] = Player_GetEarringColor((void *)self);
     d[0xd5] = Player_GetGlasses((void *)self);
     d[0xd6] = Player_GetGlassesColor((void *)self);
-    d[0xd7] = Player_GetFace((void *)self) >>24;
-    d[0xd8] = Player_GetFace((void *)self) >>16;
-    d[0xd9] = Player_GetFace((void *)self) >>8;
-    d[0xda] = Player_GetFace((void *)self);
+    d[0xd7] = (u32)Player_GetFace((void *)self) >>24;
+    d[0xd8] = (u32)Player_GetFace((void *)self) >>16;
+    d[0xd9] = (u32)Player_GetFace((void *)self) >>8;
+    d[0xda] = (u32)Player_GetFace((void *)self);
     }
 }
 #pragma dont_inline reset
@@ -1786,15 +1775,6 @@ extern void Player_SetOwnPitchSpeedKept(void *, s8);
 extern void Player_SetOwnPitchLateness(void *, s8);
 extern void Player_SetOwnPitchSpeedCut(void *, s8);
 extern void fn_1_77C70(void *, u32, u32);
-extern void Player_SetHairStyle(void *, u32);
-extern void Player_SetHairColor(void *, u32);
-extern void Player_SetBeard(void *, u32);
-extern void Player_SetBeardColor(void *, u32);
-extern void Player_SetEarringSide(void *, u32);
-extern void Player_SetEarringColor(void *, u32);
-extern void Player_SetGlasses(void *, u32);
-extern void Player_SetGlassesColor(void *, u32);
-extern void Player_SetFace(void *, s32);
 extern void Player_SetVoiceKey(void *, s32);
 extern void fn_1_77C9C(void *, u32);
 extern void Player_SetEarnedRunAverage(void *, u32);
@@ -2488,7 +2468,6 @@ void* PlainScreen_Destroy(void* arg0, int arg1) {
     return arg0;
 }
 
-extern void Screen_SetState(void *, s32);
 extern void Screen_Release(void);
 extern void fn_1_2301C8(void);
 
@@ -2619,7 +2598,6 @@ struct Unk787D8Cls {
     virtual void vfC8();
     virtual void vfCC();
 };
-extern "C" void Screen_SetState(void *, s32);
 /* Ends the leaving of a screen: asks for the next scene and stops. */
 extern "C" void Screen_EndLeave(Unk787D8Cls *arg0) {
     arg0->vfC8();
@@ -2970,7 +2948,7 @@ s32 Math_ClampInt(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 Text_GetEnglishWord(s32 arg0, s32 arg1) {
     u32 *row = lbl_1_data_8E24[arg0];
-    return FileData_GetAddress(0x1120, row[arg1]);
+    return (s32)FileData_GetAddress(0x1120, row[arg1]);
 }
 
 extern s32 gMenuButtonMap[18];
@@ -3029,7 +3007,7 @@ s32 Input_IsRumbleEnabled(s32 arg0) {
         return 1;
     case 0:
     case 1:
-        Engine_GetPad();
+        (s32)Engine_GetPad();
         return PadManager_IsMotorEnabled();
     case 2:
         return 0;
@@ -3047,18 +3025,18 @@ extern "C" int Input_IsHeld(void *arg0, int arg1) {
     s32 value;
     switch ((s32)Input_GetControllerType()) {
     case 3:
-        object = (Unk793BCCls *)PadManager_GetGcPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk793BCCls *)PadManager_GetGcPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     case 0:
     case 1:
     case 2:
-        object = (Unk793BCCls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0);
+        object = (Unk793BCCls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0);
         break;
     case 5:
-        object = (Unk793BCCls *)PadManager_GetMergedPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk793BCCls *)PadManager_GetMergedPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     default:
-        object = (Unk793BCCls *)PadManager_GetMergedPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk793BCCls *)PadManager_GetMergedPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     }
     value = gMenuButtonMap[arg1];
@@ -3082,18 +3060,18 @@ extern "C" s32 Input_IsPressed(void *arg0, int arg1) {
     s32 value;
     switch ((s32)Input_GetControllerType(arg0)) {
     case 3:
-        object = (Unk7951CCls *)PadManager_GetGcPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk7951CCls *)PadManager_GetGcPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     case 0:
     case 1:
     case 2:
-        object = (Unk7951CCls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0);
+        object = (Unk7951CCls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0);
         break;
     case 5:
-        object = (Unk7951CCls *)PadManager_GetMergedPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk7951CCls *)PadManager_GetMergedPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     default:
-        object = (Unk7951CCls *)PadManager_GetMergedPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk7951CCls *)PadManager_GetMergedPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     }
     value = gMenuButtonMap[arg1];
@@ -3115,18 +3093,18 @@ extern "C" s32 Input_IsReleased(void *arg0, int arg1) {
     s32 value;
     switch ((s32)Input_GetControllerType(arg0)) {
     case 3:
-        object = (Unk7951CCls *)PadManager_GetGcPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk7951CCls *)PadManager_GetGcPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     case 0:
     case 1:
     case 2:
-        object = (Unk7951CCls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0);
+        object = (Unk7951CCls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0);
         break;
     case 5:
-        object = (Unk7951CCls *)PadManager_GetMergedPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk7951CCls *)PadManager_GetMergedPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     default:
-        object = (Unk7951CCls *)PadManager_GetMergedPad(Engine_GetPad(), (s32)arg0);
+        object = (Unk7951CCls *)PadManager_GetMergedPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     }
     value = gMenuButtonMap[arg1];
@@ -3145,7 +3123,6 @@ extern "C" s32 Input_IsReleased(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 extern int Input_IsOppositeHeld(void *, int);
-extern s32 Remote_GetDeviceKind(void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* Tells if a button was pressed, or is held long enough to repeat. */
@@ -3157,8 +3134,8 @@ extern "C" int Input_IsRepeating(void *arg0, int idx) {
     if (Input_IsOppositeHeld(arg0, key) != 0) {
         return 0;
     }
-    a = (Unk797DCCls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0);
-    b = (Unk797DCCls *)PadManager_GetGcPad(Engine_GetPad(), (s32)arg0);
+    a = (Unk797DCCls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0);
+    b = (Unk797DCCls *)PadManager_GetGcPad((s32)Engine_GetPad(), (s32)arg0);
     result = Input_GetControllerType(arg0);
     if (result == 5 && Remote_GetDeviceKind(a) == 2) {
         if ((u32)idx <= 3) {
@@ -3240,18 +3217,18 @@ extern "C" void Input_GetAxis(void *arg0, s32 arg1) {
     void **object;
     switch ((s32)Input_GetControllerType()) {
     case 3:
-        object = PadManager_GetGcPad(Engine_GetPad(), (s32)arg0);
+        object = PadManager_GetGcPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     case 0:
     case 1:
     case 2:
-        object = PadManager_GetRemote(Engine_GetPad(), (s32)arg0);
+        object = PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0);
         break;
     case 5:
-        object = PadManager_GetMergedPad(Engine_GetPad(), (s32)arg0);
+        object = PadManager_GetMergedPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     default:
-        object = PadManager_GetMergedPad(Engine_GetPad(), (s32)arg0);
+        object = PadManager_GetMergedPad((s32)Engine_GetPad(), (s32)arg0);
         break;
     }
     ((Unk79BE0Cls *)object)->vf30(arg1);
@@ -3295,11 +3272,11 @@ extern "C" s32 Input_IsDataPressed(void *arg0) {
     if (state == 0) {
         return Input_IsRepeating(arg0, 0xB);
     } else if (state == 1) {
-        return ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0xF);
+        return ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0xF);
     } else if (state == 3) {
         Unk79BE0Cls *pad;
         s32 active = 0;
-        pad = (Unk79BE0Cls *)PadManager_GetGcPad(Engine_GetPad(), (s32)arg0);
+        pad = (Unk79BE0Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), (s32)arg0);
         if (pad->vf30(2) <= (-0.8f)) {
             active = 1;
         }
@@ -3325,7 +3302,7 @@ extern "C" void Input_IsDeletePressed(void *arg0) {
     if (state == 0) {
         Input_IsRepeating(arg0, 12);
     } else if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0x10);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0x10);
     } else {
         Input_IsPressed(arg0, 9);
     }
@@ -3335,7 +3312,7 @@ extern "C" void fn_1_79E94(void *arg0) {
     if (state == 0) {
         Input_IsRepeating(arg0, 0xb);
     } else if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0xf);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0xf);
     } else {
         Input_IsPressed(arg0, 0xa);
     }
@@ -3345,9 +3322,9 @@ extern "C" void fn_1_79E94(void *arg0) {
 extern "C" void Input_IsNextTabPressed(void *arg0) {
     s32 state = Input_GetControllerType();
     if (state == 0) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(5);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(5);
     } else if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(3);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(3);
     } else {
         Input_IsRepeating(arg0, 6);
     }
@@ -3357,9 +3334,9 @@ extern "C" void Input_IsNextTabPressed(void *arg0) {
 extern "C" void Input_IsPreviousTabPressed(void *arg0) {
     s32 state = Input_GetControllerType();
     if (state == 0) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(4);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(4);
     } else if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(2);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(2);
     } else {
         Input_IsRepeating(arg0, 7);
     }
@@ -3369,9 +3346,9 @@ extern "C" void Input_IsPreviousTabPressed(void *arg0) {
 extern "C" void Input_IsNextRepeating(void *arg0) {
     s32 state = Input_GetControllerType();
     if (state == 0) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(5);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(5);
     } else if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(3);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(3);
     } else {
         Input_IsRepeating(arg0, 6);
     }
@@ -3381,9 +3358,9 @@ extern "C" void Input_IsNextRepeating(void *arg0) {
 extern "C" void Input_IsPreviousRepeating(void *arg0) {
     s32 state = Input_GetControllerType();
     if (state == 0) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(4);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(4);
     } else if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(2);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(2);
     } else {
         Input_IsRepeating(arg0, 7);
     }
@@ -3398,9 +3375,9 @@ extern "C" int Input_IsGroupRightPressed_7A150(void *arg0) {
         return 0;
     }
     if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(1);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(1);
     } else if (state == 2) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0x11);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0x11);
     } else {
         Input_IsRepeating(arg0, 0xd);
     }
@@ -3414,9 +3391,9 @@ extern "C" int Input_IsGroupLeftPressed_7A1F0(void *arg0) {
         return 0;
     }
     if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0);
     } else if (state == 2) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0x12);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0x12);
     } else {
         Input_IsRepeating(arg0, 0xe);
     }
@@ -3436,9 +3413,9 @@ void Input_IsMinusPressed(void *arg0) {
 extern "C" void Input_IsTeamRightPressed(void *arg0) {
     s32 state = Input_GetControllerType();
     if (state == 0) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(5);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(5);
     } else if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(3);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(3);
     } else {
         Input_IsRepeating(arg0, 6);
     }
@@ -3448,9 +3425,9 @@ extern "C" void Input_IsTeamRightPressed(void *arg0) {
 extern "C" void Input_IsTeamLeftPressed(void *arg0) {
     s32 state = Input_GetControllerType();
     if (state == 0) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(4);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(4);
     } else if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(2);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(2);
     } else {
         Input_IsRepeating(arg0, 7);
     }
@@ -3463,9 +3440,9 @@ extern "C" int Input_IsGroupRightPressed(void *arg0) {
         return 0;
     }
     if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(1);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(1);
     } else if (state == 2) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0x11);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0x11);
     } else {
         Input_IsRepeating(arg0, 0xd);
     }
@@ -3478,9 +3455,9 @@ extern "C" int Input_IsGroupLeftPressed(void *arg0) {
         return 0;
     }
     if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0);
     } else if (state == 2) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0x12);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0x12);
     } else {
         Input_IsRepeating(arg0, 0xe);
     }
@@ -3508,9 +3485,9 @@ extern "C" int fn_1_7A51C(void *arg0) {
         return 0;
     }
     if (state == 1) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf18(1);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf18(1);
     } else if (state == 2) {
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf18(0x11);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf18(0x11);
     } else {
         Input_IsPressed(arg0, 0xd);
     }
@@ -3529,9 +3506,9 @@ int fn_1_7A5BC(void *arg0) {
         return 0;
     }
     if (state == 1) {
-        Call7A5BC(PadManager_GetRemote(Engine_GetPad(), (s32)arg0), 1);
+        Call7A5BC(PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0), 1);
     } else if (state == 2) {
-        Call7A5BC(PadManager_GetRemote(Engine_GetPad(), (s32)arg0), 0x11);
+        Call7A5BC(PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0), 0x11);
     } else {
         Input_IsHeld(arg0, 0xd);
     }
@@ -3571,13 +3548,13 @@ public:
 extern "C" int Input_IsFastTextHeld(void) {
     switch ((s32)Input_GetControllerType(0)) {
     case 1:
-        ((Unk7A65CCls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf14(0xf);
+        ((Unk7A65CCls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf14(0xf);
         break;
     case 2:
-        ((Unk7A65CCls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf14(0x12);
+        ((Unk7A65CCls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf14(0x12);
         break;
     case 3:
-        ((Unk7A65CCls *)PadManager_GetGcPad(Engine_GetPad(), 0))->vf14(9);
+        ((Unk7A65CCls *)PadManager_GetGcPad((s32)Engine_GetPad(), 0))->vf14(9);
         break;
     default:
         return 0;
@@ -3588,7 +3565,7 @@ extern "C" int Input_IsFastTextHeld(void) {
 extern "C" int fn_1_7A70C(void) {
     switch ((s32)Input_GetControllerType(0)) {
     case 1:
-        ((Unk7A65CCls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf14(0x10);
+        ((Unk7A65CCls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf14(0x10);
         break;
     case 2:
         Input_IsHeld(0, 0x10);
@@ -3608,18 +3585,18 @@ extern "C" int Input_IsLogPressed(void) {
     switch ((s32)Input_GetControllerType(0)) {
     case 0:
     case 1:
-        return ((Unk7A794Cls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf18(4);
+        return ((Unk7A794Cls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf18(4);
     case 2:
         r = 0;
-        if (((Unk7A794Cls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf18(0xb) != 0 ||
-            ((Unk7A794Cls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf18(0xd) != 0) {
+        if (((Unk7A794Cls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf18(0xb) != 0 ||
+            ((Unk7A794Cls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf18(0xd) != 0) {
             r = 1;
         }
         return r;
     case 3:
         r = 0;
-        if (((Unk7A794Cls *)PadManager_GetGcPad(Engine_GetPad(), 0))->vf18(0xb) != 0 ||
-            ((Unk7A794Cls *)PadManager_GetGcPad(Engine_GetPad(), 0))->vf18(0xd) != 0) {
+        if (((Unk7A794Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), 0))->vf18(0xb) != 0 ||
+            ((Unk7A794Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), 0))->vf18(0xd) != 0) {
             r = 1;
         }
         return r;
@@ -3634,18 +3611,18 @@ extern "C" int Input_IsLogHeld(void) {
     switch ((s32)Input_GetControllerType(0)) {
     case 0:
     case 1:
-        return ((Unk7A8C4Cls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf14(4);
+        return ((Unk7A8C4Cls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf14(4);
     case 2:
         result = 0;
-        if (((Unk7A8C4Cls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf14(0xb) != 0 ||
-            ((Unk7A8C4Cls *)PadManager_GetRemote(Engine_GetPad(), 0))->vf14(0xd) != 0) {
+        if (((Unk7A8C4Cls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf14(0xb) != 0 ||
+            ((Unk7A8C4Cls *)PadManager_GetRemote((s32)Engine_GetPad(), 0))->vf14(0xd) != 0) {
             result = 1;
         }
         return result;
     case 3:
         result = 0;
-        if (((Unk7A8C4Cls *)PadManager_GetGcPad(Engine_GetPad(), 0))->vf14(0xb) != 0 ||
-            ((Unk7A8C4Cls *)PadManager_GetGcPad(Engine_GetPad(), 0))->vf14(0xd) != 0) {
+        if (((Unk7A8C4Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), 0))->vf14(0xb) != 0 ||
+            ((Unk7A8C4Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), 0))->vf14(0xd) != 0) {
             result = 1;
         }
         return result;
@@ -3711,10 +3688,10 @@ void Input_IsHelpPressed(void) {
 extern "C" void fn_1_7AB70(void *arg0) {
     switch ((s32)Input_GetControllerType()) {
     case 0:
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(5);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(5);
         break;
     case 1:
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(3);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(3);
         break;
     default:
         Input_IsRepeating(arg0, 0xf);
@@ -3727,10 +3704,10 @@ extern "C" void fn_1_7AB70(void *arg0) {
 extern "C" void fn_1_7AC04(void *arg0) {
     switch ((s32)Input_GetControllerType()) {
     case 0:
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(4);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(4);
         break;
     case 1:
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(2);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(2);
         break;
     default:
         Input_IsRepeating(arg0, 0x10);
@@ -3744,10 +3721,10 @@ extern "C" int fn_1_7AC98(void *arg0) {
     case 0:
         return 0;
     case 1:
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(1);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(1);
         break;
     case 2:
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0x11);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0x11);
         break;
     default:
         Input_IsRepeating(arg0, 6);
@@ -3761,10 +3738,10 @@ extern "C" int fn_1_7AD3C(void *arg0) {
     case 0:
         return 0;
     case 1:
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0);
         break;
     case 2:
-        ((Unk79E94Cls *)PadManager_GetRemote(Engine_GetPad(), (s32)arg0))->vf20(0x12);
+        ((Unk79E94Cls *)PadManager_GetRemote((s32)Engine_GetPad(), (s32)arg0))->vf20(0x12);
         break;
     default:
         Input_IsRepeating(arg0, 7);
@@ -3792,15 +3769,14 @@ static inline void Send7ADE0(s32 arg0) {
     q[arg0].a = 0;
     q[arg0].p = &lbl_1_bss_7400[arg0];
     if ((s32)Input_GetControllerType(arg0) == 3) {
-        fn_80010CB8(PadManager_GetGcPad(Engine_GetPad(), arg0), 1);
-        ((Unk7ADE0Cls *)PadManager_GetGcPad(Engine_GetPad(), arg0))->vf60(&q[arg0]);
+        fn_80010CB8(PadManager_GetGcPad((s32)Engine_GetPad(), arg0), 1);
+        ((Unk7ADE0Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), arg0))->vf60(&q[arg0]);
     } else {
-        fn_80010CB8(PadManager_GetRemote(Engine_GetPad(), arg0), 1);
-        ((Unk7ADE0Cls *)PadManager_GetRemote(Engine_GetPad(), arg0))->vf60(&q[arg0]);
+        fn_80010CB8(PadManager_GetRemote((s32)Engine_GetPad(), arg0), 1);
+        ((Unk7ADE0Cls *)PadManager_GetRemote((s32)Engine_GetPad(), arg0))->vf60(&q[arg0]);
     }
 }
 #pragma cplusplus on
-extern "C" void MenuScreen_Refresh(void *);
 extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_Build(u8 *);
 extern "C" void Screen_EndSheet(void *);
@@ -3823,17 +3799,6 @@ extern "C" void Screen_UpdateHide(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void *);
 extern "C" void fn_1_230268(void *);
 extern "C" void fn_1_2304A0(void *);
 extern "C" void fn_1_230DD0(void *);
@@ -3862,11 +3827,11 @@ static inline void fn_1_7AEF8_send(s32 arg0) {
     q[arg0].a = 0;
     q[arg0].p = &lbl_1_bss_7400[arg0];
     if ((s32)Input_GetControllerType(arg0) == 3) {
-        fn_80010CB8(PadManager_GetGcPad(Engine_GetPad(), arg0), 1);
-        ((Unk7ADE0Cls *)PadManager_GetGcPad(Engine_GetPad(), arg0))->vf60(&q[arg0]);
+        fn_80010CB8(PadManager_GetGcPad((s32)Engine_GetPad(), arg0), 1);
+        ((Unk7ADE0Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), arg0))->vf60(&q[arg0]);
     } else {
-        fn_80010CB8(PadManager_GetRemote(Engine_GetPad(), arg0), 1);
-        ((Unk7ADE0Cls *)PadManager_GetRemote(Engine_GetPad(), arg0))->vf60(&q[arg0]);
+        fn_80010CB8(PadManager_GetRemote((s32)Engine_GetPad(), arg0), 1);
+        ((Unk7ADE0Cls *)PadManager_GetRemote((s32)Engine_GetPad(), arg0))->vf60(&q[arg0]);
     }
 }
 
@@ -3898,8 +3863,8 @@ int Input_IsOppositeHeld(void * arg0_, int arg1_) {
     s32 arg0 = (s32)arg0_;
     s32 arg1 = (s32)arg1_;
     s32 r = 0;
-    void *a = PadManager_GetRemote(Engine_GetPad(), arg0);
-    void *b = PadManager_GetGcPad(Engine_GetPad(), arg0);
+    void *a = PadManager_GetRemote((s32)Engine_GetPad(), arg0);
+    void *b = PadManager_GetGcPad((s32)Engine_GetPad(), arg0);
     s32 t = Input_GetControllerType(arg0);
     if (arg1 == 0) goto c0;
     if (arg1 == 1) goto c1;
@@ -4560,7 +4525,7 @@ u8 Match_GetRelieverIndex(u8 *arg0, s32 arg1) {
     return p[1];
 }
 
-extern u8 Lineup_GetFirstMinorFielder(u8 arg0);
+extern u8 Lineup_GetFirstMinorFielder(s32);
 extern s32 Lineup_GetPlayerIndex(u8, s16);
 /* Tells which row of the lineup a place of a side's relievers is. */
 u8 Match_GetSideRelieverRow(s32 arg0, u8 arg1) {
@@ -4574,20 +4539,20 @@ u8 Match_GetRelieverRow(u8 *arg0, u8 arg1) {
 
 /* Tells which player is in a place of the fielders a side has in the minors. */
 u8 Match_GetSideMinorFielderIndex(s32 arg0, s32 arg1) {
-    return (u8)Lineup_GetPlayerIndex((u8)arg0, (s16)(arg1 + Lineup_GetFirstMinorFielder(arg0)));
+    return (u8)Lineup_GetPlayerIndex((u8)arg0, (s16)(arg1 + Lineup_GetFirstMinorFielder((u8)arg0)));
 }
 
 /* Tells which player is in a place of the fielders a team has in the minors. */
 u32 Match_GetMinorFielderIndex(u8 *arg0, s32 arg1) {
     s32 side = Unk7D614_Side(arg0);
-    return (u8)Lineup_GetPlayerIndex((u8)side, (s16)(arg1 + Lineup_GetFirstMinorFielder(side)));
+    return (u8)Lineup_GetPlayerIndex((u8)side, (s16)(arg1 + Lineup_GetFirstMinorFielder((u8)side)));
 }
 
-extern u8 Lineup_GetFirstMinorPitcher(u8 arg0);
+extern u8 Lineup_GetFirstMinorPitcher(s32);
 /* Tells which player is in a place of the pitchers a team has in the minors. */
 s32 Match_GetMinorPitcherIndex(u8 *arg0, s32 arg1) {
     s32 side = Unk7D614_Side(arg0);
-    return (u8)Lineup_GetPlayerIndex((u8)side, (s16)(arg1 + Lineup_GetFirstMinorPitcher(side)));
+    return (u8)Lineup_GetPlayerIndex((u8)side, (s16)(arg1 + Lineup_GetFirstMinorPitcher((u8)side)));
 }
 
 /* Gives the record, with his abilities, of the player in a row of a team's lineup. */

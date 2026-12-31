@@ -16,6 +16,9 @@
 #include "game/ui/stretch_frame.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/arrange/uniform_editor.h"
+#include "engine/2d/pane.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/page_scroll_list.h"
 struct Rod12 { u32 a, b, c; };
 struct Pair8 { s32 a, b; };
 struct Rod16 { u32 a, b, c, d; };
@@ -102,7 +105,6 @@ extern "C" void ScrollRangeListIter_Next(void *);
 extern "C" void ScrollRangeList_End(void *, void *);
 extern "C" s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern "C" void ScrollList_AttachRowWidget(void *, void *, void *);
-extern "C" void RowWidget_ShowStrip(void *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -164,11 +166,7 @@ extern "C" void *GridScrollList_GetNode(void *);
 extern "C" VObj5B0018_Self *GridScrollList_GetColumnList(void *);
 extern "C" void GridScrollList_Update(void *);
 extern "C" f32 *ColumnWidthList_GetAt(void *, s32);
-extern "C" void *ScrollListBase_GetContentNode(void *);
-extern "C" void *Pane_GetPos(void *);
 extern "C" s32 StatsRowList_GetRowWidget(void *, u32, u32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" s32 ScrollListBase_GetIndex(void *);
 extern "C" void CursorFrame_SetWidth(void *, f32);
 
 const s32 lbl_1_rodata_3C630[8] = { 1, 2, 3, 4, 6, 5, 8, 7 };
@@ -209,7 +207,7 @@ extern "C" void StatsRowList_Update(VObj5B0018_Self *arg0) {
     }
 
     {
-        s32 idx = ScrollListBase_GetIndex(GridScrollList_GetColumnList(arg0));
+        s32 idx = (s32)ScrollListBase_GetIndex(GridScrollList_GetColumnList(arg0));
         f32 *p = ColumnWidthList_GetAt(self + 0x970, *(s32 *)(self + 0xBBC) + idx);
         CursorFrame_SetWidth(*(void **)(self + 0xF54), *p);
     }
@@ -291,7 +289,7 @@ void *StatsListDisplay_CopyPositioned(void *arg0, void *arg1) {
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" {  void ScrollList_Init(void);   void GridScrollList_Build(void *, void *);  void RowWidget_AddCells(void); void RowWidget_Flush(void *, s32);  void CellStrip_AddCellsFrom(void);   void ScrollListBase_SetClipRect(void); void ScrollListBase_AddScrollBar(void *, void *); void ScrollListBase_AddRowNode(void *, void *, s32); void ScrollNodeList_Push(void); void ScrollListBase_GetRootNode(void *); void ScrollListBase_GetBackNode(void *); void *ScrollListBase_GetScrollBarNode(void *);  void CursorFrame_SetSizeKind(void *, s32); void CursorFrame_SetKind(void *, s32); void CursorFrame_SetHeight(void *, f32); void Pane_SetPos(void *, void *); void Pane_AddX(void *, f32); void Pane_SetRoot(void *, s32);  }
+extern "C" {  void ScrollList_Init(void);   void GridScrollList_Build(void *, void *);     void CellStrip_AddCellsFrom(void);           void CursorFrame_SetSizeKind(void *, s32); void CursorFrame_SetKind(void *, s32); void CursorFrame_SetHeight(void *, f32); void Pane_SetPos(void *, void *);    }
 struct Q5B0470 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct I5B0470 { s32 a; s32 b; f32 v; u8 pad[0x14]; };
 class V5B0470 { public: virtual void v0(); virtual void v1(); virtual void v2(s32 n); virtual void v3(); virtual void v4(); virtual void v5(Q5B0470 *q); };
@@ -679,7 +677,6 @@ extern "C" void *SeasonSlideEffect_New(void *arg0) {
 #pragma cplusplus reset
 
 extern void SeasonAnimatedPicture_UpdateIdle(void *);
-extern void *SeasonAnimatedPicture_GetPicture(void *);
 #pragma cplusplus on
 extern "C" void SeasonSlideEffect_Build(void *arg0) {
     SeasonAnimatedPicture_Build(arg0, 0xD43, 0, 0);
@@ -698,9 +695,7 @@ void SeasonSlideEffect_StepIdle(void) {
 }
 
 extern void SeasonAnimatedPicture_Update(void *);
-extern s32 SeasonAnimatedPicture_GetFader(void *);
 extern s32 SeasonSlideEffect_GetSlide(void *);
-extern void *SeasonAnimatedPicture_GetTimer(void *);
 extern s32 __cvt_fp2unsigned(f32);
 extern f32 lbl_1_bss_1ED80;
 extern const f32 lbl_1_rodata_3C664;
@@ -713,7 +708,7 @@ extern "C" void SeasonSlideEffect_StepMove(void *arg0) {
     ((V5B147C *)SeasonAnimatedPicture_GetFader(arg0))->vf1C();
     ((V5B147C *)SeasonSlideEffect_GetSlide(arg0))->vf1C();
     ((V5B147C *)SeasonAnimatedPicture_GetTimer(arg0))->vf10();
-    f32 f = TimedValue_GetElapsed(SeasonAnimatedPicture_GetTimer(arg0));
+    f32 f = TimedValue_GetElapsed((void *)SeasonAnimatedPicture_GetTimer(arg0));
     if (lbl_1_bss_1ED80 <= f) {
         s32 r = __cvt_fp2unsigned(lbl_1_rodata_3C664);
         ((V5B147C *)SeasonAnimatedPicture_GetFader(arg0))->vf0C(r, lbl_1_rodata_3C668);
@@ -744,7 +739,6 @@ extern "C" void SeasonSlideEffect_StepFadeOut(void *arg0) {
 }
 
 extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 extern "C" void SeasonSlideEffect_StartAnimation(void *arg0) {
     struct Rod16 tmp __attribute__((aligned(16)));
@@ -771,20 +765,13 @@ void SeasonSlideEffect_IsPlaying(void) {
 
 extern f32 lbl_1_data_14F3D0[];
 extern s32 lbl_1_data_14F3D8[2];
-s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 void SeasonSlideEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, (*(s32 *)lbl_1_data_14F3D0), lbl_1_data_14F3D8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
 
 extern void SeasonAnimatedPicture_Draw(void *);
-extern void SeasonSpinEffect_Update(void *);
-extern s32 Pane_TryCast(s32, void *, s32 *);
-extern void Pane_GetLocalRect(f32 *);
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
-extern void Pane_ClearChanged(void *);
-extern void Pane_StartClip(void *);
-extern void Pane_EndClip(void *);
 void *lbl_1_data_14F348[3] = { 0, 0, (void *)CellStripList_DestroyBase };
 void *lbl_1_data_14F354[3] = { 0, 0, (void *)CellStripList_DestroyBlock };
 u32 lbl_1_data_14F360[2] = { 0x40000634, 0 };

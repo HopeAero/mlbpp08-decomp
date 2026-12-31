@@ -212,6 +212,12 @@ void *PlayerGenerator_New(void *, s32);
 void PlayerGenerator_MakePlayers(void *, void *, void *, s32, s32);
 void DayAdvance_SetRunning(void *, s32);
 void fn_1_6063E4(void *, s32);
+void LineupBackup_StoreTeam(void *, void *, void *, void *);
+void MatchRoster_MeasureTeams(void *, s32);
+s32 fn_1_5F9F84(void *, s32);
+s32 GrowthPolicy_Destroy(void *, s32);
+s32 Decline_HasTrait(void *, void *);
+s32 Team_GetGamesLeft(void *);
 
 #ifdef __cplusplus
 }

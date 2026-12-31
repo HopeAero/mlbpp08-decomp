@@ -29,6 +29,10 @@
 #include "game/roster/packed_player.h"
 #include "game/save/save_jobs.h"
 #include "game/save/save_port.h"
+#include "game/season/day_simulator.h"
+#include "game/season/performance_score.h"
+#include "game/season/roster_work.h"
+#include "game/season/ui/season_change_gauge.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -217,8 +221,8 @@ typedef struct Unk5F3978 {
     u32 unk104_3 : 29;
 } Unk5F3978;
 void *SeasonSaveBlock_Init(u8 *arg0);
-extern void SlotSavePort_StartRead(void *, s32, s32, void *);
-extern void SlotSavePort_StartWrite(void *, s32, s32, void *);
+extern s32 SlotSavePort_StartRead(void *, s32, void *, s32);
+extern s32 SlotSavePort_StartWrite(void *, s32, void *, s32);
 extern void *Season_GetCalendar(void);
 void SlotMap_Remove(void *arg0, void *arg1);
 extern void fn_1_5F2EFC(void *, void *);
@@ -273,7 +277,6 @@ extern void SlotTree_Remove(void *, int);
 extern void fn_1_5F32F0(void *, void *, void *);
 extern s32 Season_IsEventDay(void *, s32, u32);
 
-extern s32 Season_GetUserTeam();
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void *EventPanel_Create();
 #pragma cplusplus on
@@ -666,11 +669,9 @@ void WinterFreeAgents_New(void) {
 #pragma inline_depth(8)
 int PlayerIdList_AreDifferent(void);
 void PlayerIdList_GetFirst(void *arg0, u32 arg1);
-extern s32 PlayerTable_IsPitcher(u16);
-extern s32 Roster_CountFielders(s32);
-extern s32 Roster_CountPitchers(s32);
+extern s32 PlayerTable_IsPitcher(void *);
 extern int FreeAgentMapIter_AreDifferent(void *, void *);
-extern int FreeAgentMapIter_GetNode(void *);
+extern s32 FreeAgentMapIter_GetNode(s32 *);
 extern s32 *FreeAgentMapIter_Next(s32 *);
 extern void FreeAgentMap_Insert();
 extern void FreeAgentMap_Clear(void *);
@@ -715,19 +716,19 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
     s32 t8;
     for (i = 0; i < n; i++) {
         s->a[i] = ((int (*)(s32))Roster_CountPlayers)(i);
-        s->b[i] = (u8)Roster_CountFielders(i);
-        s->c[i] = (u8)Roster_CountPitchers(i);
+        s->b[i] = (u8)Roster_CountFielders((void *)i);
+        s->c[i] = (u8)Roster_CountPitchers((void *)i);
     }
     RosterIdList_Create(obj);
     for (FreeAgentMap_Begin(it, self + 0x5D24); FreeAgentMap_End(&end10, self + 0x5D24), FreeAgentMapIter_AreDifferent(it, &end10); FreeAgentMapIter_Next(it)) {
         E5F14F8 *e;
         s32 t;
-        if (v14_5F14F8(PlayerFilter_Get(), *(u16 *)FreeAgentMapIter_GetNode(it)) == 0) continue;
-        e = (E5F14F8 *)(FreeAgentMapIter_GetNode(it) + 4);
+        if (v14_5F14F8(PlayerFilter_Get(), *(u16 *)FreeAgentMapIter_GetNode((s32 *)it)) == 0) continue;
+        e = (E5F14F8 *)(FreeAgentMapIter_GetNode((s32 *)it) + 4);
         if (RosterRow_HasNewTeam(e) != 0) continue;
         if (RosterRow_CountOfferingTeams(e) == 0) continue;
         if (e->from < 0x20) {
-            s32 ok = PlayerTable_IsPitcher(*(u16 *)FreeAgentMapIter_GetNode(it));
+            s32 ok = PlayerTable_IsPitcher((void *)(*(u16 *)FreeAgentMapIter_GetNode((s32 *)it)));
             s32 k = e->from;
             if (ok) {
                 if (s->c[k] <= 1) continue;
@@ -741,16 +742,16 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
             if (s->a[j] >= 0x2C) {
                 RosterRow_SetOfferingTeam(e, v, 0);
             } else if (RosterRow_IsOfferingTeam(e, v)) {
-                if (v10_5F14F8(PlayerFilter_Get(), v) == 0 && RosterRow_CountOfferingTeams((void *)(FreeAgentMapIter_GetNode(it) + 4)) == 1) {
-                    PlayerOffers_RateUserOffer(self, (void *)(FreeAgentMapIter_GetNode(it) + 4), v, 1);
+                if (v10_5F14F8(PlayerFilter_Get(), v) == 0 && RosterRow_CountOfferingTeams((void *)(FreeAgentMapIter_GetNode((s32 *)it) + 4)) == 1) {
+                    PlayerOffers_RateUserOffer(self, (void *)(FreeAgentMapIter_GetNode((s32 *)it) + 4), v, 1);
                 } else {
-                    PlayerOffers_AddTeamOffer(self, (void *)(FreeAgentMapIter_GetNode(it) + 4), v);
+                    PlayerOffers_AddTeamOffer(self, (void *)(FreeAgentMapIter_GetNode((s32 *)it) + 4), v);
                 }
             }
         }
         if (PlayerOffers_PickOffer(self) == 0) continue;
-        RosterIdList_Add(obj, (u16 *)FreeAgentMapIter_GetNode(it));
-        t = PlayerTable_IsPitcher(e->id);
+        RosterIdList_Add(obj, (u16 *)FreeAgentMapIter_GetNode((s32 *)it));
+        t = PlayerTable_IsPitcher((void *)e->id);
         if (e->from < 0x20) {
             S5F14F8 *k = (S5F14F8 *)(self + e->from * 4);
             k->a[0]--;
@@ -769,8 +770,8 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
         s32 p;
         s32 q;
         FreeAgentMap_Find(&it14, self + 0x5D24, PlayerIdList_GetEntry(it28));
-        p = FreeAgentMapIter_GetNode(&it14);
-        q = FreeAgentMapIter_GetNode(&it14);
+        p = FreeAgentMapIter_GetNode((s32 *)&it14);
+        q = FreeAgentMapIter_GetNode((s32 *)&it14);
         FreeAgentMap_Insert(&t0c, self + 0x5D34, q, p + 4);
         fn_1_5F218C(self + 0x5D24, (int *)fn_1_5F1938(&t8, &it14));
     }
@@ -874,7 +875,7 @@ extern "C" void WinterFreeAgents_SignFromRow(VObj5F19A0 *arg0, s32 arg1) {
 
 extern void *OfferRowIter_Get(void *);
 extern void WinterFreeAgents_DropFromOtherTeams(u8 *, s32, u16);
-extern void Contract_SetYears(s32, s32);
+extern void Contract_SetYears(void *, u32);
 extern void Contract_SetNextSalary(s32, s32);
 #pragma cplusplus on
 struct VObj53EA30 {
@@ -890,7 +891,7 @@ extern "C" void WinterFreeAgents_RecordSigning(u8 *arg0, void *arg1) {
     u8 *e;
     s32 team;
     FreeAgentMap_Find(&it, arg0 + 0x5D24, (u8 *)OfferRowIter_Get(arg1) + 0xC);
-    e = (u8 *)FreeAgentMapIter_GetNode(&it);
+    e = (u8 *)FreeAgentMapIter_GetNode((s32 *)&it);
     team = *(s32 *)((u8 *)OfferRowIter_Get(arg1) + 0x14);
     id = *(u16 *)(e + 0x10);
     *(s32 *)(e + 0xC) = *(s32 *)((u8 *)OfferRowIter_Get(arg1) + 8);
@@ -900,7 +901,7 @@ extern "C" void WinterFreeAgents_RecordSigning(u8 *arg0, void *arg1) {
     WinterFreeAgents_DropFromOtherTeams(arg0, team, id);
     if (((VObj53EA30 *)PlayerFilter_Get())->vf10(team) == 0) {
         RosterIdList_Add(arg0 + 0x10000 - 0x6C70, &id);
-        Contract_SetYears(id, *(s32 *)(e + 0xC) & 0xFF);
+        Contract_SetYears((void *)id, (s32)(*(s32 *)(e + 0xC) & 0xFF));
         Contract_SetNextSalary(id, (u16) * (s32 *)(e + 8));
     }
 }
@@ -949,14 +950,12 @@ extern "C" void WinterFreeAgents_FinishMarket(u8 *arg0) {
 extern void *Player_GetTeam(void *);
 extern void *PlayerMover_Get(void);
 extern void PlayerMover_Free(void);
-extern void SeasonPlayerRecord_SetPlayerId(void *item, s32 id);
+extern void SeasonPlayerRecord_SetPlayerId(void *, void *);
 extern void fn_1_5F1ED8(s32 *, s32 *);
-extern s32 Roster_GetPlayerSlot(s32);
 extern int PlayerMover_TakeOut(void *, s32, s32);
-extern void Contract_ApplyNextSalary(s32);
+extern void Contract_ApplyNextSalary(void *);
 extern void PlayerMover_AfterMove(void *, u16, int);
 extern int PlayerMover_PutIn(void *, u16, int);
-extern void Roster_ReplanTeam(s32);
 #pragma cplusplus on
 extern "C" void WinterFreeAgents_ApplySignings(void *self) {
     u8 *arg0 = (u8 *)self;
@@ -969,34 +968,34 @@ extern "C" void WinterFreeAgents_ApplySignings(void *self) {
     s32 beg3;
     int end3;
     for (FreeAgentMap_Begin(&it, arg0 + 0x5D34); FreeAgentMap_End(&end, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
-        i = *(u16 *)(FreeAgentMapIter_GetNode(&it) + 0x10);
+        i = *(u16 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x10);
         s32 t = (s32)Player_GetTeam((void *)i);
-        PlayerMover_TakeOut(r30, i, Roster_GetPlayerSlot(i));
+        PlayerMover_TakeOut(r30, i, (s32)Roster_GetPlayerSlot((void *)i));
         Roster_CompactPlace(Roster_GetManager(), t);
     }
     FreeAgentMap_Begin(&beg2, arg0 + 0x5D34);
     fn_1_5F1ED8(&it, &beg2);
     for (; FreeAgentMap_End(&end2, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end2); FreeAgentMapIter_Next(&it)) {
-        i = *(u16 *)(FreeAgentMapIter_GetNode(&it) + 0x10);
-        s32 f = *(s32 *)(FreeAgentMapIter_GetNode(&it) + 0x18);
+        i = *(u16 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x10);
+        s32 f = *(s32 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x18);
         if (f == 0x2C) f = 0x20;
         PlayerMover_AfterMove(r30, i, f);
     }
     FreeAgentMap_Begin(&beg3, arg0 + 0x5D34);
     fn_1_5F1ED8(&it, &beg3);
     for (; FreeAgentMap_End(&end3, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end3); FreeAgentMapIter_Next(&it)) {
-        i = *(u16 *)(FreeAgentMapIter_GetNode(&it) + 0x10);
-        s32 f = *(s32 *)(FreeAgentMapIter_GetNode(&it) + 0x18);
+        i = *(u16 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x10);
+        s32 f = *(s32 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x18);
         if (f == 0x2C) f = 0x20;
         PlayerMover_PutIn(r30, i, f);
-        Contract_ApplyNextSalary(i);
-        Contract_SetYears(i, *(s32 *)(FreeAgentMapIter_GetNode(&it) + 0xC) & 0xFF);
+        Contract_ApplyNextSalary((void *)i);
+        Contract_SetYears((void *)i, (s32)(*(s32 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0xC) & 0xFF));
     }
     PlayerMover_Free();
     Player_RefreshConditionList(Roster_GetManager());
     Roster_GetManager()->vf18();
     Roster_RefreshPlayerTeams();
-    Roster_ReplanTeam(Season_GetUserTeam());
+    Roster_ReplanTeam((void *)Season_GetUserTeam());
     Roster_GetManager()->vf08(0);
 }
 #pragma cplusplus reset
@@ -1032,10 +1031,10 @@ extern "C" void WinterFreeAgents_EndDay(u8 *arg0) {
     if (Season_IsEventDay(Season_GetCalendar(), 0x1D, ((s32 (*)(void))Season_GetToday)()) != 0) {
         WinterFreeAgents_FinishMarket(arg0);
     }
-    n = Season_GetUserTeam();
+    n = (s32)Season_GetUserTeam();
     i = 0;
     for (FreeAgentMap_Begin(&it, arg0 + 0x5D34); FreeAgentMap_End(&end, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
-        if (n == *(s32 *)(FreeAgentMapIter_GetNode(&it) + 0x18)) {
+        if (n == *(s32 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x18)) {
             i++;
         }
     }
@@ -1052,7 +1051,7 @@ extern "C" void WinterFreeAgents_EndDay(u8 *arg0) {
             FreeAgentMap_Begin(&beg, arg0 + 0x5D34);
             fn_1_5F1ED8(&it, &beg);
             for (; FreeAgentMap_End(&end2, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end2); FreeAgentMapIter_Next(&it)) {
-                u16 id = *(u16 *)FreeAgentMapIter_GetNode(&it);
+                u16 id = *(u16 *)FreeAgentMapIter_GetNode((s32 *)&it);
                 PlayerScoreList_Add(players, PlayerScoreEntry_Init(info, id, 0));
             }
             PlayerRanking_Create(sorter);
@@ -1065,8 +1064,8 @@ extern "C" void WinterFreeAgents_EndDay(u8 *arg0) {
                 FreeAgentMap_End(&end3, arg0 + 0x5D34);
                 if (FreeAgentMapIter_AreSame(&found, &end3) == 0) {
                     AwardEntry_InitPlayerEntry(item);
-                    SeasonPlayerRecord_SetPlayerId(item, key);
-                    *(s32 *)(item + 0x18) = *(s32 *)(FreeAgentMapIter_GetNode(&found) + 0x14);
+                    SeasonPlayerRecord_SetPlayerId(item, (void *)key);
+                    *(s32 *)(item + 0x18) = *(s32 *)(FreeAgentMapIter_GetNode((s32 *)&found) + 0x14);
                     PlayerRecordList_Add(msg + 0x2BC, item);
                 }
             }
@@ -1091,7 +1090,7 @@ void fn_1_5F218C(u8 *, int *);
 void MarketTree_Remove(void *, int);
 void fn_1_5F218C(u8 *arg0, int *arg1)
 {
-    MarketTree_Remove(arg0 + 4, FreeAgentMapIter_GetNode(arg1));
+    MarketTree_Remove(arg0 + 4, FreeAgentMapIter_GetNode((s32 *)arg1));
 }
 
 void MarketMap_Remove(void *arg0, void *arg1) {
@@ -1272,7 +1271,6 @@ void *PlayerMover_Destroy(void *arg0, int arg1) {
 extern void *memcpy(void *, const void *, unsigned long);
 void SlotMap_End(void *arg0, void *arg1);
 void SlotMap_Find(void *arg0, void *arg1, void *arg2);
-void Roster_SetSlotLevel(void *arg0, int arg1);
 void Roster_SetSlotTeam(void *arg0, int arg1);
 void Roster_SetSlotUniformNumber(void *arg0, int arg1);
 int SlotMap_AreDifferent(void *arg0, void *arg1);
@@ -1907,12 +1905,12 @@ void *SeasonSaveBlock_Init(u8 *arg0) {
     return arg0;
 }
 
-extern void SeasonData_ClearLeague(void *);
+extern void *SeasonData_ClearLeague(u8 *);
 void *SeasonData_Clear(void *arg0) {
     Unk5F3AE4 *a;
     Unk5F3B14 *c;
     Unk5F3884 *self = arg0;
-    SeasonData_ClearLeague(self);
+    SeasonData_ClearLeague((u8 *)self);
     SeasonState_Init(&self->state);
     SeasonUserData_Init(self->userData);
     a = self->playerSeasonData;
@@ -2310,9 +2308,9 @@ void SeasonSaveReader_StepWrite(u8 *arg0) {
     SavePort_GetResult(*(void **)(arg0 + 0x3BC));
     if (SavePort_IsBusy(*(void **)(arg0 + 0x3BC)) == 0) {
         if (*(s32 *)(arg0 + 0x44) == 0) {
-            SlotSavePort_StartWrite(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), *(s32 *)(arg0 + 0x60), (void *)0x119888);
+            SlotSavePort_StartWrite(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), (void *)(*(s32 *)(arg0 + 0x60)), 0x119888);
         } else if (*(s32 *)(arg0 + 0x44) == 1) {
-            SlotSavePort_StartWrite(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), *(s32 *)(arg0 + 0x64), (void *)0xF2264);
+            SlotSavePort_StartWrite(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), (void *)(*(s32 *)(arg0 + 0x64)), 0xF2264);
         }
         SeasonSaveReader_SetStep(arg0, 9);
     }
@@ -2370,9 +2368,9 @@ void SeasonSaveReader_StepRead(u8 *arg0) {
     SavePort_GetResult(*(void **)(arg0 + 0x3BC));
     if (SavePort_IsBusy(*(void **)(arg0 + 0x3BC)) == 0) {
         if (*(s32 *)(arg0 + 0x44) == 0) {
-            SlotSavePort_StartRead(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), *(s32 *)(arg0 + 0x60), (void *)0x119888);
+            SlotSavePort_StartRead(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), (void *)(*(s32 *)(arg0 + 0x60)), 0x119888);
         } else if (*(s32 *)(arg0 + 0x44) == 1) {
-            SlotSavePort_StartRead(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), *(s32 *)(arg0 + 0x64), (void *)0xF2264);
+            SlotSavePort_StartRead(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), (void *)(*(s32 *)(arg0 + 0x64)), 0xF2264);
         }
         SeasonSaveReader_SetStep(arg0, 0xC);
     }

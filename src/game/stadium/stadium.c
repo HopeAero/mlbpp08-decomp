@@ -30,6 +30,14 @@
 #include "engine/gfx/camera.h"
 #include "engine/math/vec.h"
 #include "game/menu/boot_scene.h"
+#include "engine/memory.h"
+#include "engine/model/model_node.h"
+#include "engine/model/skin_model.h"
+#include "engine/model/texture_set.h"
+#include "engine/system/scene.h"
+#include "engine/system/task.h"
+#include "game/stadium/sky.h"
+#include "game/ui/text_picture.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -97,10 +105,6 @@ extern u8 gStadiumBackLightColours[17][6];
 extern u8 gStadiumFrontLightColours[17][6];
 
 extern s32 lbl_1_data_1646C0[][6];
-extern s32 Memory_New(s32);
-extern void Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
-extern void *StadiumTree_Destroy(void *, s32);
 extern void *lbl_1_data_164DC0[];
 extern u8 *gReplay;
 extern u8 *gMatch;
@@ -108,7 +112,6 @@ extern s32 Replay_IsBottomHalf(void);
 extern void *lbl_1_data_164E70[];
 extern u8 *gGameState;
 extern void *__construct_new_array(void *, void *, void *, s32, s32);
-extern void *Memory_NewArray(u32);
 typedef struct { s32 x, y, z; } Tri32F;
 #pragma cplusplus on
 class C6EDA7C;
@@ -124,7 +127,6 @@ public:
 #pragma cplusplus reset
 extern u8 *gField;
 extern void Sky_Show(void *, s32);
-extern void *ModelNode_GetTextureSet(void *);
 #pragma cplusplus on
 struct V6E7600 {
     virtual void vf08();
@@ -246,7 +248,6 @@ public:
 #pragma auto_inline reset
 #pragma cplusplus reset
 
-extern void Task_Kill(void *);
 
 #pragma scheduling off
 
@@ -340,7 +341,6 @@ static inline void fn_1_6E5E30_delete_array(void *array) {
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void StadiumTree_Create(void *);
 extern void *memset(void *, int, u32);
 void *StadiumView_Create(Obj6EBDFC *);
 extern void *lbl_1_data_164D10[];
@@ -517,7 +517,6 @@ extern "C" void Stadium_FreeSecondLoad(u8 *arg0) {
 
 extern "C" void FileList_SetLoading(void *, s32);
 extern "C" s32 FileList_IsLoading(void *);
-extern "C" void Task_Update(void *);
 struct fn_1_6E704C_Cls {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -531,8 +530,6 @@ struct fn_1_6E704C_Cls {
 struct VObj6E6CDC { virtual ~VObj6E6CDC(); };
 struct VKeep6E6CDC { virtual void release(); };
 extern "C" void StadiumBoard_Destroy(void *, s32);
-extern "C" void Memory_DeleteArray(void *);
-extern "C" void Task_Kill(void *);
 typedef struct { u8 pad[0x5D4]; VObj6E6CDC *part; } Kept_6E6CDC;
 #define FIELD_6E6CDC(type, off) (*(type *)(arg0 + (off)))
 #define DELETE_6E6CDC(p) if (p) { if (p) { delete (p); (p) = 0; } }
@@ -624,9 +621,7 @@ extern "C" void Stadium_WaitFiles(char* arg0) {
         break;
     }
 }
-extern "C" void SkinModel_CalcPose(void *, s32, f32);
 extern "C" u8 *gAtBat;
-extern "C" s32 Motion_GetLength(s32);
 class VObj6E7140 {
 public:
     virtual void v08(); virtual void v0C();
@@ -660,9 +655,9 @@ extern "C" void Stadium_Update(void *self) {
         end++;
         for (; i < end; i++) {
             f32 length;
-            SkinModel_CalcPose((*(void ***)(arg0 + 0x5F0))[(*(u8 **)(arg0 + 0x79C))[i]], *(s32 *)(arg0 + 0x7B0), (*(f32 **)(arg0 + 0x7A0))[i]);
+            SkinModel_CalcPose((*(void ***)(arg0 + 0x5F0))[(*(u8 **)(arg0 + 0x79C))[i]], (void *)(*(s32 *)(arg0 + 0x7B0)), (*(f32 **)(arg0 + 0x7A0))[i]);
             (*(f32 **)(arg0 + 0x7A0))[i] += *(f32 *)(arg0 + 0x7A4);
-            length = Motion_GetLength(*(s32 *)(arg0 + 0x7B0));
+            length = Motion_GetLength((void *)(*(s32 *)(arg0 + 0x7B0)));
             while ((*(f32 **)(arg0 + 0x7A0))[i] >= length) {
                 (*(f32 **)(arg0 + 0x7A0))[i] -= length;
             }
@@ -678,8 +673,6 @@ extern "C" void Stadium_Update(void *self) {
     Stadium_ShareCamera(arg0 + 0x40);
 }
 #pragma fp_contract reset
-extern "C" void Sky_SetTimeOfDay(void *, s32, s32, s32, s32);
-extern "C" void Sky_GetOutsideTint(void *, f32 *);
 extern "C" void Node_SetColor(void *, void *);
 class VObj6E72D8 {
 public:
@@ -711,7 +704,7 @@ extern "C" void Stadium_RestoreForReplay(void *self, u8 *look) {
     white[3] = 1.0f;
     if (*(void **)(arg0 + 0x698) != 0) {
         Sky_SetTimeOfDay(*(void **)(arg0 + 0x698), COLOUR_6E72D8, TEAM_6E72D8, look[4], look[5]);
-        Sky_GetOutsideTint(*(void **)(arg0 + 0x698), white);
+        Sky_GetOutsideTint((u8 *)(*(void **)(arg0 + 0x698)), white);
     }
     ((VObj6E72D8 *)self)->v80(COLOUR_6E72D8, TEAM_6E72D8, look[4]);
     ((VObj6E72D8 *)self)->v84(COLOUR_6E72D8, TEAM_6E72D8, look[4]);
@@ -806,7 +799,6 @@ extern "C" s32 Stadium_GetBenchSeatCount(u8 *arg0, s32 arg1) {
     return *(s32 *)(arg0 + 0x830);
 }
 
-extern "C" void fn_8001A004(s32, s32);
 /* Gives the place where the next batter of a side waits. */
 extern "C" u8 *Stadium_GetOnDeckSpot(u8 *arg0, s32 arg1) {
     return arg0 + arg1 * 8 + 0x7FC;
@@ -838,7 +830,7 @@ extern "C" void Stadium_SetDistantDrawing(void *arg0, s32 arg1) {
         u8 *base = *(u8 **)((u8 *)arg0 + 0x5F8);
         s32 obj = *(s32 *)(base + off);
         if (obj != 0 && (*(u32 *)(base + off + 4) & 0x80) == 0) {
-            fn_8001A004(obj, arg1);
+            fn_8001A004((void *)obj, arg1);
         }
     }
 }
@@ -846,8 +838,6 @@ extern "C" void Stadium_SetDistantDrawing(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma function_align 4
 class VObj6E7818 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" void Sky_SetAtBatView(void *, s32);
-extern "C" void fn_8001A004(s32, s32);
 #define MODEL(type, off) (*(type *)(arg0 + (off)))
 #define SEEN(i) (MODEL(u8 *, 0x6B8)[i])
 #define PART_AT(at) (*(Part_6E7818 *)(MODEL(u8 *, 0x6B4) + (at)))
@@ -886,7 +876,7 @@ extern "C" void Stadium_SetAtBatView(void *self, s32 level) {
     for (n = 0, at = 0; n < MODEL(s32, 0x600); at += sizeof(Skin_6E7818), n++) {
         Skin_6E7818 *skin = (Skin_6E7818 *)(MODEL(u8 *, 0x5F8) + at);
         if (skin->mode != 0 && !(skin->flags & 0x80)) {
-            fn_8001A004((s32)skin->mode, 0);
+            fn_8001A004((void *)skin->mode, 0);
         }
     }
     if (MODEL(void *, 0x698) != 0) {
@@ -907,7 +897,7 @@ extern "C" void Stadium_SetAtBatView(void *self, s32 level) {
     depth = MODEL(f32, 0x7D0);
     for (k = 0, partAt = 0, modelAt = 0; k < MODEL(s32, 0x600); partAt += sizeof(Part_6E7818), modelAt += 4, k++) {
         if ((PART_AT(partAt).flags & 0x800) && PART_AT(partAt).kind == 0x19) {
-            state = ModelNode_GetTextureSet(*(void **)(MODEL(u8 *, 0x5F0) + modelAt));
+            state = (void *)ModelNode_GetTextureSet(*(void **)(MODEL(u8 *, 0x5F0) + modelAt));
             fn_8005F444(state, 0);
             fn_8005F454(state, -depth);
         }
@@ -1024,7 +1014,7 @@ extern "C" void Stadium_SetFieldView(void *self, s32 far) {
     for (n = 0, at = 0; n < MODEL(s32, 0x600); at += sizeof(Skin_6E7818), n++) {
         Skin_6E7818 *skin = (Skin_6E7818 *)(MODEL(u8 *, 0x5F8) + at);
         if (skin->mode != 0 && !(skin->flags & 0x80)) {
-            fn_8001A004((s32)skin->mode, 1);
+            fn_8001A004((void *)skin->mode, 1);
         }
     }
     if (PlayCamera_IsHighView(arg0 + 0x40) != 0) {
@@ -1052,7 +1042,7 @@ extern "C" void Stadium_SetFieldView(void *self, s32 far) {
     depth = MODEL(f32, 0x7D4);
     for (k = 0, partAt = 0, modelAt = 0; k < MODEL(s32, 0x600); partAt += sizeof(Part_6E7818), modelAt += 4, k++) {
         if ((PART_AT(partAt).flags & 0x800) && PART_AT(partAt).kind == 0x19) {
-            state = ModelNode_GetTextureSet(*(void **)(MODEL(u8 *, 0x5F0) + modelAt));
+            state = (void *)ModelNode_GetTextureSet(*(void **)(MODEL(u8 *, 0x5F0) + modelAt));
             fn_8005F444(state, 0);
             fn_8005F454(state, -depth);
         }
@@ -1123,7 +1113,6 @@ extern "C" void Stadium_SetFieldView(void *self, s32 far) {
 #pragma cplusplus reset
 #undef IDX
 #pragma optimization_level reset
-extern "C" void *ModelNode_GetRenderState(void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 #pragma dont_inline off
 #pragma function_align 4
@@ -1164,7 +1153,7 @@ extern "C" void Stadium_SetHighView(void *self, u8 closeUp) {
     for (i = 0, modelAt = 0, partAt = 0; i < *(s32 *)(arg0 + 0x600); modelAt += 4, partAt += 0x54, i++) {
         model = *(void **)(*(u8 **)(arg0 + 0x5F0) + modelAt);
         id = *(u16 *)(*(u8 **)(arg0 + 0x6B4) + partAt + 0x50);
-        if (ModelNode_GetRenderState(model) != findSkin_6E7ECC(arg0, id)) {
+        if ((void *)ModelNode_GetRenderState(model) != findSkin_6E7ECC(arg0, id)) {
             ModelNode_SetRenderState(model, findSkin_6E7ECC(arg0, id));
             Node_SetAlpha(model, 1.0f);
         }
@@ -1201,7 +1190,7 @@ extern "C" void Stadium_SetHighView(void *self, u8 closeUp) {
 #pragma dont_inline off
 #pragma function_align 4
 static inline void swap_6E80EC(u8 *arg0, void *model, u8 id) {
-    if (ModelNode_GetRenderState(model) != findSkin_6E7ECC(arg0, id)) {
+    if ((void *)ModelNode_GetRenderState(model) != findSkin_6E7ECC(arg0, id)) {
         ModelNode_SetRenderState(model, findSkin_6E7ECC(arg0, id));
         Node_SetAlpha(model, 1.0f);
     }
@@ -1224,7 +1213,7 @@ extern "C" void Stadium_EndHighView(void *self) {
         for (i = 0, modelAt = 0, partAt = 0; i < *(s32 *)(arg0 + 0x600); modelAt += 4, partAt += 0x54, i++) {
             model = model_6E80EC(arg0, modelAt);
             id = (u8)*(u16 *)(*(u8 **)(arg0 + 0x6B4) + partAt + 0x50);
-            if (ModelNode_GetRenderState(model) != findSkin_6E7ECC(arg0, id)) {
+            if ((void *)ModelNode_GetRenderState(model) != findSkin_6E7ECC(arg0, id)) {
                 ModelNode_SetRenderState(model, findSkin_6E7ECC(arg0, id));
                 Node_SetAlpha(model, 1.0f);
             }
@@ -1592,7 +1581,7 @@ extern "C" void Stadium_TintBySky(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     v[3] = 1.0f;
     if (*(void **)(arg0 + 0x698) != 0) {
         Sky_SetTimeOfDay(*(void **)(arg0 + 0x698), arg1, arg2, arg3[0], arg3[2]);
-        Sky_GetOutsideTint(*(void **)(arg0 + 0x698), v);
+        Sky_GetOutsideTint((u8 *)(*(void **)(arg0 + 0x698)), v);
     }
     for (i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
         if (*(u16 *)(*(u8 **)(arg0 + 0x6B4) + i * 0x54 + 0x50) & 0x2000) {
@@ -1680,14 +1669,11 @@ extern "C" void Stadium_LoadTurfDetail(u8 *arg0) {
 extern "C" void *memset(void *, int, u32);
 extern "C" void fn_1_6E962C(void *);
 extern "C" void *ModelNode_Init(void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" s32 ModelNode_GetModel(void *);
 extern "C" void *SharedSkin_Init(void *);
 extern "C" void SharedSkin_SetSource(void *, void *);
 extern "C" void *SkinModel_Init(void *);
-extern "C" void fn_1_702744(void *, void *);
-extern "C" void ModelNode_SetTextureSet(void *, s32);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" void Angle_WrapVec3(void *);
 #define PARK(type, off) (*(type *)(arg0 + (off)))
 /* a part of the ball park, as its file has it */
@@ -1732,7 +1718,7 @@ typedef struct {
     /* 0x608 */ s32 slot;
 } Row_6E8F14;
 static inline void *make_6E8F14(s32 size, void *(*start)(void *)) {
-    void *made = (void *)Memory_New(size);
+    void *made = (void *)Memory_New((s32)size);
     if (made != 0) {
         made = start(made);
     }
@@ -1848,7 +1834,7 @@ extern "C" void Stadium_BuildPieces(void *self) {
         }
         ModelNode_GetModel(model);
         if (PART_6E8F14.flags & 0x800) {
-            state = ModelNode_GetTextureSet(model);
+            state = (void *)ModelNode_GetTextureSet(model);
             fn_8005F444(state, 0);
             fn_8005F454(state, -8.0f);
         }
@@ -1867,7 +1853,7 @@ extern "C" void Stadium_BuildPieces(void *self) {
             if (*(s32 *)(*(u8 **)(ModelNode_GetModel(model) + 0xC) + 8) != 0) {
                 image = FlagPicture_Create();
                 fn_1_702744(image, *(void **)(ModelNode_GetModel(model) + 0xC));
-                ModelNode_SetTextureSet(flag, (s32)image);
+                ModelNode_SetTextureSet(flag, (void *)image);
                 if (image != 0) {
                     ((Image_6E8F14 *)image)->release();
                 }
@@ -1907,10 +1893,7 @@ void fn_1_6E962C(void *arg0) {
 #pragma dont_inline off
 #pragma function_align 4
 extern "C" void *Sky_Open(void *, s32, s32, s32, s32);
-extern "C" void StadiumTree_Load(void *, s32, void *);
-extern "C" void *Scene_Init(void *);
 extern "C" void *LampGlare_Open(void *, s32, void *, s32, void *, s32);
-extern "C" f32 *Scene_GetCamera(void *, s32);
 extern "C" void *Rain_Open(void *, void *, s32);
 extern "C" void Stadium_CreateScoreboard(void *);
 extern "C" void Stadium_CreateFlags(void *);
@@ -2053,7 +2036,7 @@ extern "C" void Stadium_Build(void *self) {
     high[0] -= 20.0f;
     high[2] += 20.0f;
     PlayCamera_SetPlace(arg0 + 0x40, 7, high);
-    StadiumTree_Load(arg0 + 0x780, PARK(s32, 0x7E4), PARK(void *, 0x838));
+    StadiumTree_Load(arg0 + 0x780, PARK(s32, 0x7E4), (s32)PARK(void *, 0x838));
     made = (void *)Memory_New(0x100);
     if (made != 0) {
         made = Scene_Init(made);
@@ -2070,7 +2053,7 @@ extern "C" void Stadium_Build(void *self) {
     if (*(s32 *)(PARK(u8 *, 0x838) + 0x20) != 0) {
         PARK(void *, 0x69C) = LampGlare_Open(arg0, PARK(s32, 0x7E4), PARK(void *, 0x5DC), *(s32 *)(PARK(u8 *, 0x838) + 0x20), PARK(void *, 0x5E8), -1);
         copyView_6E9640((View_6E9640 *)(PARK(u8 *, 0x69C) + 0x40), (View_6E9640 *)(arg0 + 0x3E0));
-        *(void **)(PARK(u8 *, 0x69C) + 0x3C) = Scene_GetCamera(PARK(void *, 0x2DC), 0);
+        *(void **)(PARK(u8 *, 0x69C) + 0x3C) = (f32 *)Scene_GetCamera(PARK(void *, 0x2DC), 0);
     }
     Stadium_CreateScoreboard(arg0);
     ((VObj6E9640 *)self)->v98();
@@ -2136,9 +2119,9 @@ void Stadium_SetPieceDrawMode(u8 *arg0, void *model, u32 flags) {
         return;
     }
     if (flags & 0x80) {
-        fn_8001A004((s32)mode, 1);
+        fn_8001A004((void *)mode, 1);
     } else {
-        fn_8001A004((s32)mode, 0);
+        fn_8001A004((void *)mode, 0);
     }
     if (flags & 0x20) {
         RenderState_SetLighting(mode, 0);
@@ -2332,10 +2315,8 @@ void Stadium_AimVideoBoard(u8 *arg0, s32 kind) {
     }
 }
 #pragma fp_contract reset
-extern s32 TextureSet_Create(void);
-extern void CaptureTexture_SetTarget(void *, void *);
-extern void TextureSet_AddHook(s32, void *);
-extern void ModelNode_SetTextureSet(void *, s32);
+extern void TextureSet_AddHook(void *, void *);
+extern void ModelNode_SetTextureSet(void *, void *);
 #pragma fp_contract off
 #pragma dont_inline off
 /* Makes the video board of the stadium show the picture of the match. */
@@ -2353,7 +2334,7 @@ void Stadium_CreateVideoBoard(u8 *arg0) {
     for (i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
         if ((*(u8 (**)[0x54])(arg0 + 0x6B4))[i][0x52] == 2) {
             if (*(s32 *)(arg0 + 0x694) == 0) {
-                *(s32 *)(arg0 + 0x694) = TextureSet_Create();
+                *(s32 *)(arg0 + 0x694) = (s32)TextureSet_Create();
                 frame[0] = *(s32 *)(arg0 + 0x80C);
                 frame[1] = *(s32 *)(arg0 + 0x810);
                 frame[2] = *(s32 *)(arg0 + 0x814);
@@ -2361,14 +2342,14 @@ void Stadium_CreateVideoBoard(u8 *arg0) {
                 CaptureTexture_SetSource(arg0 + 0x62C, frame);
                 CaptureTexture_SetSize(arg0 + 0x62C, 0x80, 0x40);
                 CaptureTexture_SetTarget(arg0 + 0x62C, image);
-                TextureSet_AddHook(*(s32 *)(arg0 + 0x694), arg0 + 0x62C);
+                TextureSet_AddHook((void *)(*(s32 *)(arg0 + 0x694)), arg0 + 0x62C);
             }
             grey[0] = 0.5019608f;
             grey[1] = 0.5019608f;
             grey[2] = 0.5019608f;
             grey[3] = 1.0f;
             Node_SetColor((*(void ***)(arg0 + 0x5F0))[i], grey);
-            ModelNode_SetTextureSet((*(void ***)(arg0 + 0x5F0))[i], *(s32 *)(arg0 + 0x694));
+            ModelNode_SetTextureSet((*(void ***)(arg0 + 0x5F0))[i], (void *)(*(s32 *)(arg0 + 0x694)));
         }
     }
 }
@@ -2442,7 +2423,6 @@ void Stadium_CreateCrowd(u8 *arg0) {
 
 /* Lists the flags of the stadium and starts each one at a different moment. */
 void Stadium_CreateFlags(void *arg0) {
-    extern s32 Motion_GetLength(s32);
     extern s32 rand(void);
     s32 i;
     u8 n;
@@ -2451,7 +2431,7 @@ void Stadium_CreateFlags(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x7A8) > 0) {
         M2C_FIELD(arg0, f32 **, 0x7A0) = Memory_NewArray(M2C_FIELD(arg0, s32 *, 0x7A8) * 4);
         M2C_FIELD(arg0, u8 **, 0x79C) = Memory_NewArray(M2C_FIELD(arg0, s32 *, 0x7A8));
-        Motion_GetLength(M2C_FIELD(arg0, s32 *, 0x7B0));
+        Motion_GetLength((void *)M2C_FIELD(arg0, s32 *, 0x7B0));
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x7A8); i++) {
             M2C_FIELD(arg0, f32 **, 0x7A0)[i] = rand() % M2C_FIELD(arg0, s32 *, 0x7A8);
         }
@@ -2466,7 +2446,6 @@ void Stadium_CreateFlags(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma fp_contract off
-extern "C" void *ModelNode_GetRenderState(void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 #define WALL(type, off) (*(type *)(arg0 + (off)))
 typedef struct {
@@ -2491,7 +2470,7 @@ static inline void *findSkin_6EAA74(u8 *arg0, u32 flags) {
 }
 
 static inline void putSkin_6EAA74(u8 *arg0, void *model, u16 flags) {
-    if (ModelNode_GetRenderState(model) != findSkin_6EAA74(arg0, (u8)flags)) {
+    if ((void *)ModelNode_GetRenderState(model) != findSkin_6EAA74(arg0, (u8)flags)) {
         ModelNode_SetRenderState(model, findSkin_6EAA74(arg0, (u8)flags));
     }
 }
@@ -2509,7 +2488,7 @@ extern "C" void Stadium_FadeWall(void *self, s32 which) {
     b[0] = b[1] = b[2] = 0.0f;
     b[3] = 1.0f;
     if (kind == 0x11) {
-        if (WALL(s32, 0x7C0) < 0 && WALL(void *, 0x5FC) != 0 && ModelNode_GetRenderState(model) != WALL(void *, 0x5FC)) {
+        if (WALL(s32, 0x7C0) < 0 && WALL(void *, 0x5FC) != 0 && (void *)ModelNode_GetRenderState(model) != WALL(void *, 0x5FC)) {
             ModelNode_SetRenderState(model, WALL(void *, 0x5FC));
         } else if (WALL(s32, 0x7C0) == 0) {
             putSkin_6EAA74(arg0, model, flags);
@@ -2548,7 +2527,7 @@ extern "C" void Stadium_FadeWall(void *self, s32 which) {
         }
     } else {
         if (WALL(s32, 0x7C4) == -1 && WALL(void *, 0x5FC) != 0) {
-            if (ModelNode_GetRenderState(model) != WALL(void *, 0x5FC)) {
+            if ((void *)ModelNode_GetRenderState(model) != WALL(void *, 0x5FC)) {
                 ModelNode_SetRenderState(model, WALL(void *, 0x5FC));
             }
             Node_SetAlpha(model, 0.55f);
@@ -2593,7 +2572,7 @@ extern "C" u32 Stadium_UpdateWallFading(void *self, void *eye) {
     from.y = *(f32 *)(arg0 + 0x284);
     from.z = *(f32 *)(arg0 + 0x288);
     from.w = *(f32 *)(arg0 + 0x28C);
-    place = Scene_GetCamera(*(void **)(arg0 + 0x2DC), 0);
+    place = (f32 *)Scene_GetCamera(*(void **)(arg0 + 0x2DC), 0);
     to.x = place[16];
     to.y = place[17];
     to.z = place[18];
@@ -2710,7 +2689,6 @@ extern "C" u32 Stadium_UpdateWallFading(void *self, void *eye) {
 #pragma cplusplus reset
 #pragma cplusplus on
 class VObj6EB440 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" s8 *StadiumTree_FindVisible(void *, void *);
 extern "C" u32 Stadium_UpdateWallFading(void *, void *);
 extern "C" void Stadium_FadeWall(void *, s32);
 /* shows only the parts of the model that the camera can see */
@@ -2770,7 +2748,7 @@ void Stadium_SetTurfDetail(void *arg0, f32 arg1) {
     for (; i < *(s32 *)((u8 *)arg0 + 0x600); i++) {
         u8 *e = *(u8 **)((u8 *)arg0 + 0x6B4) + off;
         if ((*(u16 *)(e + 0x50) & 0x800) && *(u8 *)(e + 0x52) == 0x19) {
-            void *obj = ModelNode_GetTextureSet(*(void **)(*(u8 **)((u8 *)arg0 + 0x5F0) + off2));
+            void *obj = (void *)ModelNode_GetTextureSet(*(void **)(*(u8 **)((u8 *)arg0 + 0x5F0) + off2));
             fn_8005F444(obj, 0);
             fn_8005F454(obj, -arg1);
         }
@@ -2779,7 +2757,6 @@ void Stadium_SetTurfDetail(void *arg0, f32 arg1) {
     }
 }
 #pragma use_lmw_stmw reset
-extern void Sky_SetAtBatView(void *, s32);
 
 /* Shows what is around the stadium, for the cameras that can see it. */
 void Stadium_ShowOutside(void *arg0) {
@@ -2822,14 +2799,14 @@ void *fn_1_6EB7CC(void *arg0, s32 arg1) {
 
 /* Creates Fenway Park (Boston) when that stadium is chosen. */
 s32 FenwayPark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x870);
+    s32 result = (s32)Memory_New(0x870);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_164DC0);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_164DC0) + 0x1C;
         M2C_FIELD((void *)result, u8 *, 0x860) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -2920,7 +2897,7 @@ s32 fn_1_6EBB78(s32 arg0, int arg1) {
 
 /* Creates the bullpen, a place without stands when that stadium is chosen. */
 s32 BullpenStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_164E70);
@@ -2930,7 +2907,7 @@ s32 BullpenStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
             M2C_FIELD((void *)result, u8 *, 0x797) = 0;
         }
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

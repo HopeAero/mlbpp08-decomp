@@ -11,6 +11,9 @@
 #include "game/model/model_files.h"
 #include "game/roster/player_card.h"
 #include "engine/scene/node3d.h"
+#include "engine/model/model_node.h"
+#include "game/screen.h"
+#include "game/ui/stretch_frame.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -62,14 +65,11 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *FileData_LoadModel(void *, void *);
-extern void *ModelNode_SetModel(void *, void *);
-extern void *ModelNode_Destroy(void *, s32);
+extern void ModelNode_SetModel(void *, void *);
 extern void *lbl_1_data_9B0C[];
 void PitchChart_AttachTo(void *, void *);
 
@@ -309,7 +309,6 @@ void Node3D_SetY(void *, f32);
 void Node3D_SetUniformScale(void *, f32);
 void Node3D_SetChanged(void *, s32);
 void Picture_SetPalettes(void *, void *);
-Sprite934EC *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 }
@@ -373,21 +372,21 @@ extern "C" void Hud_BuildFieldingPracticePanel(void *arg0) {
     } else {
         SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8A04, 0x1C8, 0x400000C4);
     }
-    Screen_AttachNode(&self->base, self->parent);
+    Screen_AttachNode(&self->base, (void *)self->parent);
     Picture_SetData(&self->base, SurfBuilder_Build(self->images, 1));
 
     self->ballImages = SurfBuilder_Create(0x40);
     for (i = 0; i < 14; i++) {
         SurfBuilder_AddFromFile(self->ballImages, 0x1C8, ballTex934EC[i]);
     }
-    Screen_AttachNode(&self->ball, self->parent);
+    Screen_AttachNode(&self->ball, (void *)self->parent);
     Picture_SetData(&self->ball, SurfBuilder_Build(self->ballImages, 1));
-    Screen_AttachNode(&self->needle, self->parent);
+    Screen_AttachNode(&self->needle, (void *)self->parent);
     Picture_Load(&self->needle, 0x1C8, 0x40001934);
-    Screen_AttachNode(&self->needleBg, self->parent);
+    Screen_AttachNode(&self->needleBg, (void *)self->parent);
     Picture_Load(&self->needleBg, 0x1C8, 0x400019A0);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->arrow[i], self->parent);
+        Screen_AttachNode(&self->arrow[i], (void *)self->parent);
         Picture_SetAutoPos(&self->arrow[i], 0);
     }
     if (Input_GetControllerType(0) == 1) {
@@ -404,8 +403,8 @@ extern "C" void Hud_BuildFieldingPracticePanel(void *arg0) {
     Pane_SetPosXY(&self->arrow[0], (f32)pos[0], (f32)pos[1]);
     Pane_SetPosXY(&self->arrow[1], (f32)pos[0], (f32)pos[1]);
 
-    Screen_AttachNode(&self->speed, self->textParent);
-    ModelNode_SetModel(&self->speed, FileData_LoadModel((void *)0xC, (void *)0x400067A0));
+    Screen_AttachNode(&self->speed, (void *)self->textParent);
+    ModelNode_SetModel(&self->speed, FileData_LoadModel(0xC, 0x400067A0));
     Node3D_SetX(&self->speed, 0.0f);
     Node3D_SetY(&self->speed, 5.139f);
     Node3D_SetZ(&self->speed, -7.7085f);
@@ -416,7 +415,7 @@ extern "C" void Hud_BuildFieldingPracticePanel(void *arg0) {
     SurfBuilder_AddGroup(self->runnerImages, 0x1C8, 0x40028D54);
     SurfBuilder_AddGroup(self->runnerImages, 0x1C8, 0x40028EF0);
     SurfBuilder_AddGroup(self->runnerImages, 0x1C8, 0x40029040);
-    Screen_AttachNode(&self->runnerBase, self->parent);
+    Screen_AttachNode(&self->runnerBase, (void *)self->parent);
     Picture_SetData(&self->runnerBase, SurfBuilder_Build(self->runnerImages, 1));
     pos = Layout_GetPlace(0x1C8, 0x400000B0);
     Pane_SetPosXY(&self->runnerBase, (f32)pos[0], (f32)pos[1]);
@@ -431,24 +430,24 @@ extern "C" void Hud_BuildFieldingPracticePanel(void *arg0) {
         self->digits[i][1].ids = self->digitTex;
     }
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(&self->number[i][0], (s32)&self->runnerBase);
+        Screen_AttachNode(&self->number[i][0], (void *)&self->runnerBase);
         Pane_SetRoot(&self->number[i][0], 0);
         Picture_Load(&self->number[i][0], 0x1C8, 0x4002907C);
         pos = Layout_GetPlace(0x1C8, numberPos934EC[i]);
         Pane_SetPosXY(&self->number[i][0], (f32)pos[0], (f32)pos[1]);
         Picture_SetPalettes(&self->number[i][0], &self->digits[i][0]);
-        Screen_AttachNode(&self->number[i][1], (s32)&self->number[i][0]);
+        Screen_AttachNode(&self->number[i][1], (void *)&self->number[i][0]);
         Pane_SetRoot(&self->number[i][1], 0);
         Picture_Load(&self->number[i][1], 0x1C8, 0x400290C4);
         Picture_SetPalettes(&self->number[i][1], &self->digits[i][1]);
-        Screen_AttachNode(&self->plate[i], (s32)&self->runnerBase);
+        Screen_AttachNode(&self->plate[i], (void *)&self->runnerBase);
         Pane_SetRoot(&self->plate[i], 0);
         s32 team = Input_GetControllerType(0);
         Picture_Load(&self->plate[i], 0x1F, plateTex934EC[team][i]);
         pos = Layout_GetPlace(0x1C8, platePos934EC[i]);
         Pane_SetPosXY(&self->plate[i], (f32)pos[0], (f32)pos[1]);
     }
-    self->outs = CursorFrame_New(&self->runnerBase, 0);
+    self->outs = (Sprite934EC *)CursorFrame_New(&self->runnerBase, 0);
     Pane_SetRoot(self->outs, 0);
     CursorFrame_SetKind(self->outs, 2);
     CursorFrame_SetSize(self->outs, 139.0f, 18.0f);

@@ -14,6 +14,7 @@
 #include "game/anim/umpire_anim_and_dressing.h"
 #include "game/life/life_match_teams.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/roster/player_code.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -864,10 +865,9 @@ void ExhibitionMatchState_WaitPanels(u8 *arg0)
 
 /* Creates the cut-in pictures (exhibition). */
 void ExhibitionMatchState_CreateCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern void ExhibitionMatchState_NextStep(void *);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);

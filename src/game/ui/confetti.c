@@ -15,6 +15,7 @@
 #include "engine/system/main.h"
 #include "game/save/password.h"
 #include "engine/gfx/camera.h"
+#include "game/screen.h"
 extern double sin(double);
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
@@ -59,7 +60,6 @@ static inline void advance115034(S115034 *p) {
 extern void DirectionalLight_Destroy(void *);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -485,7 +485,6 @@ struct Paper_1006F4 {
     void renew(PieceIter_1006F4);
 };
 extern "C" {
-void TexQuad_Show(void *, s32);
 void Node3D_SetScale(void *, void *);
 void Confetti_ResetPiece(Piece_1006F4 *, f32, s32);
 extern void Confetti_MovePiece(u8 *);
@@ -711,7 +710,7 @@ struct Colour_1012BC {
 extern "C" {
 void Node_SetColor(void *, void *);
 void Vec_NormalizeSelf(void *);
-void Camera_SetScissor(void *, s32);
+void Camera_SetScissor(void *, void *);
 void *TexQuad_New(void *, void *, void *, s32, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC);
 void TexQuad_SetIgnoreParent(void *, s32);
 void *TexQuad_GetModel(void *);
@@ -766,9 +765,9 @@ static inline bool add_1012BC(PieceList_1006F4 *list, Piece_1006F4 *piece) {
 /* lights, camera and all the pieces of paper */
 extern "C" void Confetti_Build(void *arg0, s32 parent, s32 count, s32 view) {
     Paper_1006F4 *self = (Paper_1006F4 *)arg0;
-    Screen_AttachNode(self->lightA, parent);
+    Screen_AttachNode(self->lightA, (void *)parent);
     Node_SetColor(self->lightA, &Vec_1006F4(0.63f, 0.63f, 0.63f));
-    Screen_AttachNode(self->lightB, parent);
+    Screen_AttachNode(self->lightB, (void *)parent);
     Node_SetColor(self->lightB, &Vec_1006F4(0.4f, 0.4f, 0.4f));
     Vec4_Set(&self->lightDir, -0.37f, -0.81f, -0.46f, 1.0f);
     Vec_NormalizeSelf(&self->lightDir);
@@ -776,15 +775,15 @@ extern "C" void Confetti_Build(void *arg0, s32 parent, s32 count, s32 view) {
     eye = Vec_1006F4(0.0f, 50.0f, 400.0f);
     target = Vec_1006F4(0.0f, 50.0f, -2000.0f);
     up = Vec_1006F4(0.0f, 1.0f, 0.0f);
-    Screen_AttachNode(self->camera, parent);
+    Screen_AttachNode(self->camera, (void *)parent);
     Camera_SetLookAt(self->camera, &eye, &target, &up);
-    Camera_SetScissor(self->camera, view);
-    Screen_AttachNode(self->node, (s32)self->camera);
+    Camera_SetScissor(self->camera, (void *)view);
+    Screen_AttachNode(self->node, (void *)self->camera);
     f32 alpha = 1.5f;
     for (s32 i = 0; i < count; i++) {
         Piece_1006F4 *piece = newPiece_1012BC();
         s32 kind = self->kind;
-        Screen_AttachNode(piece, (s32)self->camera);
+        Screen_AttachNode(piece, (void *)self->camera);
         piece->show(1);
         void *image = FileData_LoadTexture(0xED0, images_1006F4[kind]);
         void *palette = FileData_LoadPalette(0xED0, palettes_1006F4[kind]);
@@ -994,7 +993,7 @@ void *LayerGroup_New(void *arg0, s32 arg1) {
         return NULL;
     }
     if (arg0 != NULL) {
-        Screen_AttachNode(p, (s32)arg0);
+        Screen_AttachNode(p, (void *)arg0);
     }
     return p;
 }

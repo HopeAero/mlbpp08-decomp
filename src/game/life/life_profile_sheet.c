@@ -17,6 +17,8 @@
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_prize_row.h"
+#include "game/life/life_year_row.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct SeqOwner41D334 { u8 pad0; };
@@ -368,7 +370,6 @@ extern "C" void LifeProfileSheet_BuildClubTitle(void *p) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *LifePrizeRow_New(void *arg0, void *arg1, void *arg2);
 #pragma dont_inline on
 /* Adds the row with the name of a prize and how many times it was won. */
 extern "C" void LifeProfileSheet_AddPrizeRow(u8 *arg0, u32 arg1, void *arg2) {
@@ -383,7 +384,6 @@ extern "C" void LifeProfileSheet_AddPrizeRow(u8 *arg0, u32 arg1, void *arg2) {
 extern void LifeYearRowHolder_Set(void *, void *);
 extern void *LifeYearRowHolder_Access(void *);
 #pragma cplusplus on
-extern "C" void *LifeYearRow_New(void *arg0, void *arg1, void *arg2);
 /* Adds a row with up to ten years of a prize. */
 extern "C" void LifeProfileSheet_AddYearRow(void *a0, s32 arg1, void *arg2) {
     u8 *arg0 = (u8 *)a0;

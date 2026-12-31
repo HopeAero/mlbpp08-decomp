@@ -39,6 +39,9 @@ void *LifeItemIcon_New(void *);
 void *fn_1_493458(void *);
 void *Rotation_Create(void *);
 s32 LifeChoiceList_UpdateScroll(void *);
+u32 LifeHouse_GetStorageSize(void *);
+s32 LifeHouse_GetEnergyBonus(void *);
+s32 fn_1_49307C(void *, s32);
 
 #ifdef __cplusplus
 }

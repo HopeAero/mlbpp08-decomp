@@ -25,6 +25,11 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/edit/voice_player_menu.h"
+#include "game/roster/player_pack.h"
+#include "game/season/day_simulator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/ui/season_team_cell.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -54,8 +59,6 @@ extern void SeasonScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 extern void fn_1_CC7C8(void *, s32);
 extern void *VoiceMenu_New(void *, s32);
-extern void *PackedPlayer_GetVoiceKey(void *);
-extern void VoiceMenu_Open(void *, void *);
 #pragma cplusplus on
 struct Obj56562C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -75,14 +78,9 @@ struct Obj56562C {
 #pragma cplusplus reset
 extern void SeasonPlayerVoiceMenu_SetStep(void *, s32);
 extern void *PlayerTable_GetById(u32);
-extern void *PackedPlayer_GetFirstName(void *);
-extern void *PackedPlayer_GetLastName(void *);
-extern void *PackedPlayer_GetSavedName(void *);
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 extern void *lbl_1_data_148F68[];
 extern void YearStatsMenu_RefreshYearDetails(void *);
-extern void *Season_GetUserTeam(void);
-extern void *Season_GetUserLeague(void);
 s32 title565F8C = 0x400000DC;
 static s32 iconText565F8C = 0x400109BC;
 static s32 noText565F8C[10] = { 0x400106A4, 0x400106EC, 0x40010734, 0x4001077C, 0x400107C4, 0x4001080C, 0x40010854, 0x4001089C, 0x400108E4, 0x4001092C };
@@ -145,7 +143,7 @@ extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
 extern s32 Season_GetYearIndex(void);
 extern Unk5674E *Standings_GetDivisionRow(u8, s32, s32);
 extern Unk5674E *Standings_GetLeagueRow(u8, s32);
-extern s32 Season_CountDivisionTeams(s32, s32);
+extern s32 Season_CountDivisionTeams(void *, s32);
 extern s32 Season_CountLeagueTeams(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -481,14 +479,13 @@ void SeasonPlayerVoiceMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 ar
     dst->unk8 = src->unk8;
 }
 
-extern void *VoiceMenu_GetVoice(void *);
 extern void SeasonPlayerEdit_SetVoice(void *, u16, void *);
 #pragma cplusplus on
 /* Stores the player voice choice and closes the voice picker. */
 extern "C" void SeasonPlayerVoiceMenu_FinishVoiceSelection(Unk55D030 *arg0) {
     if (((s32 (*)(void *))VoiceMenu_IsOpen)(*(void **)((u8 *)arg0 + 0x2BA8)) == 0) {
         u16 id = SeasonPlayerEdit_GetSelectedPlayer((u8 *)SeasonPlayerEdit_GetSession());
-        SeasonPlayerEdit_SetVoice(SeasonPlayerEdit_GetSession(), id, VoiceMenu_GetVoice(*(void **)((u8 *)arg0 + 0x2BA8)));
+        SeasonPlayerEdit_SetVoice(SeasonPlayerEdit_GetSession(), id, (void *)VoiceMenu_GetVoice(*(void **)((u8 *)arg0 + 0x2BA8)));
         if (((s32 (*)(void *))VoiceMenu_WasCancelled)(*(void **)((u8 *)arg0 + 0x2BA8)) != 0) {
             arg0->vfC0(0x1A1, 0);
         } else {
@@ -506,7 +503,7 @@ void SeasonPlayerVoiceMenu_CreateVoicePicker(void *arg0) {
 
 /* Sets the picker to the selected player’s current voice. */
 void SeasonPlayerVoiceMenu_LoadCurrentVoice(void *arg0) {
-    void *p = PackedPlayer_GetVoiceKey(PlayerTable_GetById(SeasonPlayerEdit_GetSelectedPlayer((u8 *)SeasonPlayerEdit_GetSession())));
+    void *p = (void *)PackedPlayer_GetVoiceKey(PlayerTable_GetById(SeasonPlayerEdit_GetSelectedPlayer((u8 *)SeasonPlayerEdit_GetSession())));
     VoiceMenu_Open(M2C_FIELD(arg0, void **, 0x2BA8), p);
 }
 
@@ -1007,15 +1004,15 @@ void SeasonSceneAudio_PlaySceneMusic(const S565C48 *self) {
 
 extern s32 Season_GetPlayStyle(void);
 extern void *Season_GetToday(void);
-extern s32 Schedule_HasTeamGame(void *, void *);
+extern s32 Schedule_HasTeamGame(void *, s32);
 extern void *Season_GetCalendar(void);
-extern s32 Season_IsRuleDay(void *, s32, void *);
+extern s32 Season_IsRuleDay(s32, s32, u32);
 s32 SeasonSceneAudio_TryPlayHomeMusic(void *arg0) {
     void *p;
     void *q;
     if (Match_IsSeasonMode() != 0 && Season_GetPlayStyle() != 2) {
         p = Season_GetUserTeam();
-        if (Schedule_HasTeamGame(Season_GetToday(), p) != 0 || (q = Season_GetToday(), Season_IsRuleDay(Season_GetCalendar(), 1, q) != 0)) {
+        if (Schedule_HasTeamGame(Season_GetToday(), (s32)p) != 0 || (q = Season_GetToday(), Season_IsRuleDay((s32)Season_GetCalendar(), 1, (u32)q) != 0)) {
             return 0;
         }
     }
@@ -1196,7 +1193,7 @@ extern void YearStatsMenu_SetStep(void *, s32);
 extern "C" void YearStatsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
     *(void **)((u8 *)arg0 + 0x2DD0) = Season_GetUserTeam();
-    *(void **)((u8 *)arg0 + 0x2DD4) = Season_GetUserLeague();
+    *(void **)((u8 *)arg0 + 0x2DD4) = (void *)Season_GetUserLeague();
     Screen_AddTitle(arg0, 0x6A7, title565F8C);
     ListCursor_SetOrientation((u8 *)arg0 + 0x2D64, 0);
     fn_1_8216C((u8 *)arg0 + 0x2D64, 1);
@@ -1494,11 +1491,10 @@ struct Screen_565F8C {
 };
 extern "C" {
 void *Season_GetCalendar(void);
-s32 Season_GetYear(void *);
+void *Season_GetYear(void *);
 s32 Season_GetMonth(void *);
 s32 TeamHistory_GetLeaguePlace(s32, s32);
 s32 TeamHistory_GetDivisionPlace(s32, s32);
-s32 Postseason_GetTeamResult(s32, void *);
 }
 #pragma use_lmw_stmw on
 /* shows the two teams of the chosen year (and the name of the series); false: that year has none */
@@ -1509,7 +1505,7 @@ extern "C" s32 YearStatsMenu_ShowTeams(Screen_565F8C *self) {
     s32 last;
     u8 month;
     s32 kind;
-    now = Season_GetYear(Season_GetCalendar()) & 0xFFFF;
+    now = (s32)Season_GetYear(Season_GetCalendar()) & 0xFFFF;
     month = Season_GetMonth(Season_GetCalendar());
     self->fullYear = self->year + 2008;
     if (self->fullYear == now && month > 3) {
@@ -1544,7 +1540,7 @@ extern "C" s32 YearStatsMenu_ShowTeams(Screen_565F8C *self) {
     self->pitchOther->show(1);
     last = 0;
     kind = 1;
-    switch (Postseason_GetTeamResult(self->year, self->player)) {
+    switch (Postseason_GetTeamResult(self->year, (s32)self->player)) {
     case 0: last = 1; kind = 1; break;
     case 1: last = 1; kind = 2; break;
     case 2: last = 1; kind = 3; break;
@@ -1601,7 +1597,7 @@ s32 YearStatsMenu_GetDivisionPlace(s32 arg0, s32 arg1) {
     s32 a, b;
     Team_GetLeagueAndDivision(arg1, &a, &b);
     e = (s32 *)Standings_GetDivisionRow(Season_GetYearIndex(), a, b);
-    n = Season_CountDivisionTeams(a, b);
+    n = Season_CountDivisionTeams((void *)a, b);
     for (i = 0; i < n; i++) {
         if (arg1 == (*(s32 *)((u8 *)e + (i << 2)) >> 24)) {
             return *((u8 *)e + (i << 2) + 1);
@@ -1624,7 +1620,7 @@ extern "C" void YearStatsMenu_FillPitching(Screen_565F8C *self) {
     u32 months = 8;
     if (!YearStatsMenu_ShowTeams(self)) {
         months = 0;
-    } else if (self->fullYear == Season_GetYear(Season_GetCalendar())) {
+    } else if (self->fullYear == (s32)Season_GetYear(Season_GetCalendar())) {
         months = (u8)(Season_GetMonth(Season_GetCalendar()) - 3);
     }
     for (u8 i = 0; i < 8; i++) {
@@ -1671,7 +1667,7 @@ extern "C" void YearStatsMenu_FillBatting(Screen_565F8C *self) {
     u32 months = 8;
     if (!YearStatsMenu_ShowTeams(self)) {
         months = 0;
-    } else if (self->fullYear == Season_GetYear(Season_GetCalendar())) {
+    } else if (self->fullYear == (s32)Season_GetYear(Season_GetCalendar())) {
         months = (u8)(Season_GetMonth(Season_GetCalendar()) - 3);
     }
     for (u8 i = 0; i < 8; i++) {
@@ -1713,13 +1709,11 @@ Place_565F8C SeasonLayout_GetColumnFirstCellPosition(s32, s32 *, s32, s32);
 void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
 void Window_AddText(void *, s32, s32, s32, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
-void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSizeVector(void *, Rect_565F8C);
 void NumberText_SetAlign(void *, s32);
-void *SeasonTeamCell_New(void *, s32, u8);
 void SeasonTeamCell_PlaceAt(void *, void *);
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 void SeasonMessagePanel_SetCharacter(void *, s32);
 void *SeasonMessagePanel_SetMessageText(void *, void *);
 void *Text_GetSeasonText(s32, s32);
@@ -1727,7 +1721,7 @@ void *Text_GetSeasonText(s32, s32);
 #pragma fp_contract off
 /* builds the page */
 extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *self) {
-    self->frame = (Part_565F8C *)Window_New(Screen_GetLayer(self, 11));
+    self->frame = (Part_565F8C *)Window_New((void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->frame, 0);
     Window_AddPanelByPair(self->frame, 0x6A7, frames565F8C[0][0], 0, 0);
     Window_AddPanelByPair(self->frame, 0x6A7, frames565F8C[0][1], 1, 0);
@@ -1735,10 +1729,10 @@ extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *self) {
     Place_565F8C place;
     for (s32 i = 0; i < 10; i++) {
         place = SeasonLayout_GetColumnFirstCellPosition(0x6A7, iconPlaces565F8C, i, 5);
-        self->icons[i] = (Part_565F8C *)Picture_AddFromFileAt(self->frame, 0x6A7, iconText565F8C, place.x, place.y);
+        self->icons[i] = (Part_565F8C *)Picture_AddFromFileAt(self->frame, 0x6A7, (void *)iconText565F8C, place.x, place.y);
         Pane_SetRoot(self->icons[i], 0);
         place = SeasonLayout_GetColumnFirstCellPosition(0x6A7, noPlaces565F8C, i, 5);
-        self->numbers[i] = (Part_565F8C *)Picture_AddFromFileAt(self->frame, 0x6A7, noText565F8C[i], place.x, place.y);
+        self->numbers[i] = (Part_565F8C *)Picture_AddFromFileAt(self->frame, 0x6A7, (void *)noText565F8C[i], place.x, place.y);
         Pane_SetRoot(self->numbers[i], 0);
         self->cursorPlaces[i] = SeasonLayout_GetColumnFirstCellPosition(0x6A7, cursorPlaces565F8C, i, 5);
     }
@@ -1752,7 +1746,7 @@ extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *self) {
         self->teamPlaces[i][1] = SeasonLayout_GetPicturePosition(0x6A7, pitchTeamPlaces565F8C[i]);
     }
     self->pagePlace = SeasonLayout_GetPicturePosition(0x6A7, pagePlace565F8C);
-    self->hitPage = (Part_565F8C *)Window_New(Screen_GetLayer(self, 9));
+    self->hitPage = (Part_565F8C *)Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->hitPage, 0);
     Window_AddPanelByPair(self->hitPage, 0x6A7, frames565F8C[1][0], 0, 3);
     Window_AddPanelByPair(self->hitPage, 0x6A7, frames565F8C[1][1], 1, 0);
@@ -1787,7 +1781,7 @@ extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *self) {
     Pane_SetRoot(self->hitTabs, 0);
     PageArrows_MoveIconsToLayout(self->hitTabs, 0x6A7, hitArrows565F8C);
     SeasonHelpArrows_SetButtonPositions(self->hitTabs, 0x6A7, hitTexts565F8C);
-    self->pitchPage = (Part_565F8C *)Window_New(Screen_GetLayer(self, 9));
+    self->pitchPage = (Part_565F8C *)Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->pitchPage, 0);
     Window_AddPanelByPair(self->pitchPage, 0x6A7, frames565F8C[2][0], 0, 2);
     Window_AddPanelByPair(self->pitchPage, 0x6A7, frames565F8C[2][1], 1, 0);
@@ -1820,11 +1814,11 @@ extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *self) {
     Pane_SetRoot(self->pitchTabs, 0);
     PageArrows_MoveIconsToLayout(self->pitchTabs, 0x6A7, pitchArrows565F8C);
     SeasonHelpArrows_SetButtonPositions(self->pitchTabs, 0x6A7, pitchTexts565F8C);
-    self->face = (Part_565F8C *)SeasonTeamCell_New(Screen_GetLayer(self, 12), 2, 1);
+    self->face = (Part_565F8C *)SeasonTeamCell_New((void *)Screen_GetLayer(self, 12), 2, 1);
     Pane_SetRoot(self->face, 0);
     SeasonTeamCell_PlaceAt(self->face, &SeasonLayout_GetPicturePosition(0x6A7, facePlace565F8C));
-    SeasonTeamCell_SetTeam(self->face, self->player, 2, 0);
-    self->help = (Part_565F8C *)SeasonMessagePanel_New(self, Screen_GetLayer(self, 12));
+    SeasonTeamCell_SetTeam(self->face, (s32)self->player, 2, 0);
+    self->help = (Part_565F8C *)SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->help, 0);
     Pane_SetPos(self->help, &SeasonLayout_GetPicturePosition(0x6A7, helpPlace565F8C));
     SeasonMessagePanel_SetCharacter(self->help, 3);

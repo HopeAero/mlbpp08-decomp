@@ -30,6 +30,7 @@
 #include "game/home_run/home_run_menu.h"
 #include "game/match/hud/edge_marks.h"
 #include "game/profile/profile_save_job.h"
+#include "game/ui/number_text.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -107,7 +108,6 @@ struct ObjA8F60 {
     u8 pad[0x2A20 - 4];
     VObjA8F60 *obj;
 };
-extern "C" void MenuScreen_Init(void *);
 #pragma cplusplus reset
 extern void SavedPlayerBrowser_CollectUsed(void *, s32, s32);
 extern void SavedPlayerBrowser_SortPlayers(void *);
@@ -130,7 +130,6 @@ public:
 #pragma cplusplus reset
 extern void Arrange_UnpackTeams(void);
 extern void SavedPlayers_UnpackAllToMatch(void);
-extern void MenuScreen_Build(void *);
 extern void fn_1_CC7C8(void *, int);
 #pragma cplusplus on
 extern "C" {
@@ -143,8 +142,6 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void fn_1_E4D1C(void *);
-extern void *MenuScreen_Destroy(void *, s32);
 
 #pragma cplusplus on
 class Unk2C2D7C {
@@ -175,7 +172,6 @@ public:
     u8 unkF60;
 };
 #pragma cplusplus reset
-extern void *MenuScreen_Create(void *);
 
 typedef struct Unk2C3F2C {
     s32 unk0;
@@ -459,7 +455,6 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void MenuScreen_Init(void *);
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -971,7 +966,6 @@ typedef struct {
     u8 m5A0[0xE0];
 } S2C3530;
 void PlayerSheet_SetInputLocked(void *, s32);
-void *PlayerSheet_GetNode(void *);
 void PlayerSheet_SetAllowPageSwitch(u8 *, u8);
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -989,7 +983,7 @@ void SavedPlayerBrowser_Build(S2C3530 *self, void *arg1) {
     PlayerSheet_SetFilled(self->m2F4 = PlayerSheet_CreateIn(arg1, self->m300), 0);
     PlayerSheet_SetInputLocked(self->m2F4, 1);
     PlayerSheet_SetAllowPageSwitch((u8 *)self->m2F4, 1);
-    Pane_SetRoot(PlayerSheet_GetNode(self->m2F4), 1);
+    Pane_SetRoot((void *)PlayerSheet_GetNode(self->m2F4), 1);
     PlayerSheet_SetVisible(self->m2F4, 0);
     fn_1_DB74(self->m2F4, 0);
     Screen_AttachNode(self->m3E0, self->m300);
@@ -1249,7 +1243,6 @@ void *SaveLoadMenu_New(void *arg0) {
 }
 
 extern void *memset(void *, int, u32);
-extern void MenuScreen_Init(void *);
 extern void fn_1_2C4440(void *);
 extern s32 MenuSavePort_New(void *, int);
 extern u8 lbl_1_data_72FE0[224];

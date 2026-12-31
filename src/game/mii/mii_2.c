@@ -26,6 +26,9 @@
 #include "game/system/mode_loader.h"
 #include "game/ui/blinker.h"
 #include "engine/gfx/file_loader.h"
+#include "engine/gfx/camera.h"
+#include "game/match/game_root.h"
+#include "game/screen.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -217,9 +220,6 @@ int SceneList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(in
 extern void *SceneList_Destroy(void *, int);
 extern void *CursorMap_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
-extern s32 GameRoot_GetScreenLayer(void);
-extern void Camera_SetClearsColor(void *, int);
-extern void Camera_SetClearColor(void *, void *);
 extern const f32 lbl_1_rodata_CF50;
 extern const f32 lbl_1_rodata_CF54;
 /* Puts away the scene manager. */
@@ -236,16 +236,15 @@ void *Scene_DestroyManager(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 class D9AE8Obj { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 /* Prepares the camera with which the moving background of the menus is drawn. */
 extern "C" void Scene_SetupManagerView(void *arg0) {
     char buf[16] __attribute__((aligned(16)));
-    Screen_AttachNode((char *)arg0 + 0x40, GameRoot_GetScreenLayer());
-    Screen_AttachNode((char *)arg0 + 0x140, (s32)((char *)arg0 + 0x40));
+    Screen_AttachNode((char *)arg0 + 0x40, (void *)GameRoot_GetScreenLayer());
+    Screen_AttachNode((char *)arg0 + 0x140, (void *)(((char *)arg0 + 0x40)));
     Camera_SetClearsColor((char *)arg0 + 0x140, 1);
-    Camera_SetClearColor((char *)arg0 + 0x140, Math_SetFourFloats(buf, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF54));
+    Camera_SetClearColor((char *)arg0 + 0x140, (f32 *)Math_SetFourFloats(buf, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF54));
     ((D9AE8Obj *)((char *)arg0 + 0x40))->vf10(0);
 }
 
@@ -469,7 +468,6 @@ void *fn_1_DA150(void *arg0) {
 }
 
 void Scene_CutHistory(void *, int);
-int fn_1_B84E0(void *);
 /* Ends the scene manager: frees its files and stops the save jobs of all the modes. */
 void Scene_CloseManager(void *arg0) {
     FileSet_Delete(*(void **)((char *)arg0 + 0x440));
@@ -502,7 +500,7 @@ extern "C" void Scene_ShowBackground(void *arg0) {
     if (*(void **)((char *)arg0 + 0x414) == 0) {
         *(void **)((char *)arg0 + 0x414) = MenuBackground_New(arg0, (char *)arg0 + 0x140);
         MenuBackground_GetColor(buf);
-        Camera_SetClearColor((char *)arg0 + 0x140, buf);
+        Camera_SetClearColor((char *)arg0 + 0x140, (f32 *)buf);
         ((D9AE8Obj *)((char *)arg0 + 0x40))->vf10(1);
     }
 }
@@ -513,7 +511,7 @@ extern "C" void Scene_HideBackground(void *arg0) {
     if (*(void **)((char *)arg0 + 0x414) != 0) {
         MenuBackground_Finish(*(void **)((char *)arg0 + 0x414));
         *(void **)((char *)arg0 + 0x414) = 0;
-        Camera_SetClearColor((char *)arg0 + 0x140, Math_SetFourFloats(buf, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF54));
+        Camera_SetClearColor((char *)arg0 + 0x140, (f32 *)Math_SetFourFloats(buf, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF50, lbl_1_rodata_CF54));
         ((D9AE8Obj *)((char *)arg0 + 0x40))->vf10(0);
     }
 }
@@ -715,10 +713,9 @@ void Scene_WalkHistory(s32 arg0) {
 extern u8 lbl_1_data_15B68[32];
 extern void fn_1_D9A1C(void *, void *);
 extern void fn_1_D9A2C(void *, void *);
-extern void Scene_UpdateFileSet(s32, void *, s32);
 /* Sets the files a screen needs; what is no longer needed is freed. */
 void Scene_SetFiles(void *arg0, void *arg1, s32 arg2) {
-    Scene_UpdateFileSet(M2C_FIELD(arg0, s32 *, 0x440), arg1, arg2);
+    Scene_UpdateFileSet((u8 *)M2C_FIELD(arg0, s32 *, 0x440), arg1, (s32 *)arg2);
 }
 
 extern void FileSet_AddList(s32);
@@ -731,9 +728,8 @@ void Scene_AddFile(void *arg0, s32 arg1) {
     FileSet_Add(M2C_FIELD(arg0, s32 *, 0x440), arg1);
 }
 
-extern void FileSet_FreeAll(s32);
 void fn_1_DA874(void *arg0) {
-    FileSet_FreeAll(M2C_FIELD(arg0, s32 *, 0x440));
+    FileSet_FreeAll((void *)M2C_FIELD(arg0, s32 *, 0x440));
 }
 
 extern void FileSet_Free(s32);
@@ -746,10 +742,9 @@ void fn_1_DA884(void *arg0) {
     FileSet_FreeOthers(M2C_FIELD(arg0, s32 *, 0x440));
 }
 
-extern void FileSet_AreLoaded(s32);
 /* Tells if every file the screen asked for is already in memory. */
 void Scene_AreFilesLoaded(void *arg0) {
-    FileSet_AreLoaded(M2C_FIELD(arg0, s32 *, 0x440));
+    FileSet_AreLoaded((void *)M2C_FIELD(arg0, s32 *, 0x440));
 }
 
 /* Tells if a file is already in memory. */

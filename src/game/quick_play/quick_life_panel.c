@@ -18,6 +18,9 @@
 #include "game/ui/team_logo.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/season/ui/season_team_logo.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -74,7 +77,7 @@ class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -108,8 +111,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Screen_CreatePanel(s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -381,7 +382,6 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-void Picture_SetData(void *, s32);
 
 #pragma cplusplus on
 
@@ -885,7 +885,6 @@ u8 *Match_GetSide(s32);
 void Pane_SetPos(void *, void *);
 void QuickLifePanel_BuildStadium(u8 *);
 s32 Match_IsFirstTeamHome(void);
-void SeasonTeamLogo_SetMatchTeam(void *, void *);
 void *PlayerPlate_New(void *, s32);
 void *FormIcon_New(void *, void *);
 }
@@ -902,9 +901,9 @@ extern "C" void QuickLifePanel_Build(LineupBoard_511864 *self, void *arg1) {
         Layout_LoadPoint(&topLeft, 0x103F, topLeftIds_511864[i]);
         Layout_LoadPoint(&bottomRight, 0x103F, bottomRightIds_511864[i]);
         if (i < 5) {
-            self->boxes[i] = Screen_CreatePanel((s32)self, 0);
+            self->boxes[i] = Screen_CreatePanel((void *)self, 0);
         } else {
-            self->boxes[i] = Screen_CreatePanel((s32)self, 1);
+            self->boxes[i] = Screen_CreatePanel((void *)self, 1);
         }
         Pane_SetRoot(self->boxes[i], 0);
         Pane_SetPos(self->boxes[i], &topLeft);
@@ -968,7 +967,7 @@ extern "C" void QuickLifePanel_Build(LineupBoard_511864 *self, void *arg1) {
             Pane_SetPosXY(self->positions[i][j], first.x, first.y + j * (second.y - first.y));
         }
     }
-    Picture_SetData(self->frame, (s32)SurfBuilder_Build(self->frameImages, 1));
+    Picture_SetData(self->frame, (void *)SurfBuilder_Build(self->frameImages, 1));
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -1044,7 +1043,7 @@ extern "C" void QuickLifePanel_Refresh(void *arg0) {
             SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, runnerId_511864, pos[0], pos[1]);
         }
     }
-    Picture_SetData(self->bases, (s32)SurfBuilder_Build(self->baseImages, 1));
+    Picture_SetData(self->bases, (void *)SurfBuilder_Build(self->baseImages, 1));
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

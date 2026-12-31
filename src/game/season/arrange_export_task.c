@@ -31,8 +31,13 @@
 #include "game/menu/card_team_menu.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/text_picture.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/roster/player_pack.h"
+#include "game/season/day_simulator.h"
+#include "game/season/player_generator.h"
+#include "game/season/ui/trade_panel.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
-extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
 struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
@@ -90,15 +95,13 @@ s32 ArrangeExportTree_Destroy(s32 arg0, int arg1);
 extern void *lbl_1_data_162C60[];
 void *ExportKeptTree_Insert(D8008_Tree *, void *, void *);
 void *ArrangeExportTree_Insert(D8008_Tree *, void *, void *);
-s32 Season_GetUserTeam(void);
 void ExportKeptTree_DeleteNodes(D8008_Tree *, D8008_Node *);
-extern u32 *IntList_GetAt(void *, int);
+extern s32 *IntList_GetAt(void *, u32);
 void IntList_SwapEntries(void *arg0, int a, int b);
 void ArrangeExportTask_StartSave(u8 *arg0, u8 *arg1);
 void Arrange_StoreTeam(int arg0, void *arg1);
 void PlaceRecord_CopyArrange(s32, void *);
 void *fn_1_2B9FAC(s32);
-void SpringCamp_SetSite(s32, s32);
 int ExpansionPreset_PickCity(int);
 int ExpansionPreset_PickStadium(int);
 
@@ -179,7 +182,6 @@ extern "C" void NumberText_SetAlign(void *, s32);
 
 #pragma cplusplus reset
 
-extern s32 Season_GetUserTeam(void);
 
 #pragma dont_inline on
 
@@ -341,7 +343,6 @@ extern "C" void NumberTextHolder_Set(void *, void *);
 
 void PictureHolder_Init(void *, s32);
 void *PictureHolder_Destroy(void *, s32);
-void TeamNameHolder_Init(void *, s32);
 extern void *lbl_1_data_162BF8[];
 void *SeasonTeamDetails_Create(void *arg0);
 void *ArrangeExportTask_Create(void *);
@@ -372,11 +373,10 @@ void *SeasonTeamDetails_Create(void *arg0) {
     PictureHolder_Init((u8 *)arg0 + 0xF4, 0);
     __construct_array((u8 *)arg0 + 0xF8, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 9);
     SeasonTeamCellHolder_Init((u8 *)arg0 + 0x11C, 0);
-    TeamNameHolder_Init((u8 *)arg0 + 0x120, 0);
+    TeamNameHolder_Init((s32 *)((u8 *)arg0 + 0x120), 0);
     return arg0;
 }
 
-extern void *TeamNameHolder_Destroy(void *, s32);
 extern s32 PlayerTable_GetById();
 void *SeasonTeamDetails_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -403,7 +403,6 @@ s32 numberPos6CC8D8[9] = { 0x400108C0, 0x400108B8, 0x400108BC, 0x400108BC, 0x400
 void PictureHolder_Set(void *, void *);
 void *PictureHolder_Access(void *);
 void TeamNameHolder_Set(void *, void *);
-void *TeamNameHolder_Access(void *);
 s32 Rect_GetHeight(void *);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 void SeasonTeamDetails_Build(u8 *self) {
@@ -455,7 +454,6 @@ typedef struct { u8 b0; u8 b1; u8 b2; u8 pad[5]; f32 f8; u8 pad2[4]; } Info6CCB8
 typedef s32 (*Fn6CCB80)(s32);
 typedef struct { u8 pad[0x20]; s32 x20; } P6CCB80;
 void SeasonTeamCell_ShowTeamWithNumber(void *, s32, s32, s32, s32);
-void TeamName_Show(void *, s32, s32, s32);
 void NumberText_SetFloat(void *, s32, s32, s32, f32);
 int SeasonTeamDetails_GetRankMark(void *, int);
 void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
@@ -471,7 +469,7 @@ void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
         arr[i] = (u16)fns[i](id);
     }
     SeasonTeamCell_ShowTeamWithNumber(SeasonTeamCellHolder_Access(self + 0x11C), a, b, d, 0);
-    TeamName_Show(TeamNameHolder_Access(self + 0x120), a, b, d);
+    TeamName_Show(TeamNameHolder_Access(self + 0x120), (void *)a, b, d);
     Picture_Load(PictureHolder_Access(self + 0xF4), 0x7ED, frames6CC8D8[b][c]);
     SeasonLayout_GetPicturePosition(&v40, 0x7ED, (void *)framePos6CC8D8[0]);
     Pane_SetPos(PictureHolder_Access(self + 0xF4), &v40);
@@ -629,7 +627,7 @@ void ArrangeExportTask_Reset(u8 *arg0) {
     memset(arg0 + 0x40, 0, 0x2448);
     ArrangeExportMap_Clear(arg0 + 0x2488);
     memset(arg0 + 0x2498, 0, 0x2580);
-    *(s32 *)(arg0 + 0x3c) = Season_GetUserTeam();
+    *(s32 *)(arg0 + 0x3c) = (s32)Season_GetUserTeam();
 }
 extern void ArrangeExportMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 #pragma use_lmw_stmw on
@@ -638,7 +636,6 @@ extern void ArrangeExportMap_Insert(void *arg0, void *arg1, void *arg2, void *ar
 #pragma inline_depth(8)
 #pragma opt_propagation off
 extern void *Roster_GetSlot(s32, u32);
-extern void Player_UnpackWithRosterEntry(void *, void *, s32);
 extern void Player_SetId(void *, u16);
 extern s32 Player_GetSourceId(u16);
 typedef struct { u16 pad; u8 idx; u8 pad3; void *p; s32 v; u8 data[0xF0 - 0xC]; } E6CD3C0;
@@ -676,7 +673,7 @@ s32 ArrangeExport_AddPlayer(S6CD3C0 *s, u16 id, s32 x) {
         return 0;
     }
     s->e[n].idx = n;
-    Player_UnpackWithRosterEntry(s->e[n].data, s->e[n].p, s->e[n].v);
+    Player_UnpackWithRosterEntry(s->e[n].data, s->e[n].p, (void *)s->e[n].v);
     Player_SetLevel(s->e[n].data, (u8)x);
     rank = Player_GetSourceId(key);
     Player_SetId(s->e[n].data, rank);
@@ -899,7 +896,7 @@ int ExportKeptMapIter_Equal(void *arg0, void *arg1) {
     return *(s32 *)arg0 == *(s32 *)arg1;
 }
 
-u32 *IntList_AccessAt(void *arg0, int arg1) { return IntList_GetAt(arg0, arg1); }
+u32 *IntList_AccessAt(void *arg0, int arg1) { return (u32 *)IntList_GetAt(arg0, (s32)arg1); }
 
 void IntList_Swap(void *arg0, int a, int b) { IntList_SwapEntries(arg0, a, b); }
 
@@ -1016,13 +1013,9 @@ void ArrangeExport_CopyRotation(u8 *arg0) {
         }
     }
 }
-extern u32 Uniform_GetDefaultChoices(void);
-extern void Uniform_CopyChoices(void *, u32);
 extern void *Team_GetTactics(s32);
-extern void Team_CopyTactics(void *, void *);
 /* Copies the name, logo, uniform and tactics of the season team to the Arrange team being saved. */
 void ArrangeExport_CopyIdentity(u8 *self, s32 x) {
-    s32 Season_GetArrangeRecord(void *);
     s32 Season_IsArrangePlace(s32);
     u8 v;
     s32 i;
@@ -1039,7 +1032,7 @@ void ArrangeExport_CopyIdentity(u8 *self, s32 x) {
         self[0x98] = Team_GetCity(v);
         self[0x9C] = v;
         self[0x97] = 0;
-        for (i = 0; i < 2; i++) Uniform_CopyChoices(self + 0x9E + i * 10, Uniform_GetDefaultChoices());
+        for (i = 0; i < 2; i++) Uniform_CopyChoices((u8 *)(self + 0x9E + i * 10), (u8 *)((u32)Uniform_GetDefaultChoices()));
     }
     if (((s32 (*)())Season_IsArrangePlace)(*(s32 *)(self + 0x3C)) && (self[0x42] < 0x41 || self[0x42] > 0x42)) self[0x2485] = 2;
     else self[0x2485] = 1;
@@ -1087,7 +1080,7 @@ void PlaceRecord_SetExpansionPreset(int arg0, int arg1, s32 arg2) {
     ((u8 *)fn_1_2B9FAC(arg1))[0x16] = a;
     b = ExpansionPreset_PickStadium(0);
     ((u8 *)fn_1_2B9FAC(arg1))[0x1A] = b;
-    SpringCamp_SetSite(arg1, Random_GetBelowSafe(2) + 2);
+    SpringCamp_SetSite((void *)arg1, Random_GetBelowSafe(2) + 2);
 }
 
 int ExpansionPreset_PickCity(int arg0) {
@@ -1222,10 +1215,10 @@ int ArrangeExportTree_GetNext(int arg0) {
 #pragma use_lmw_stmw on
 void IntList_SwapEntries(void *arg0, int a, int b) {
     u32 y, x;
-    x = *IntList_GetAt(arg0, a);
-    y = *IntList_GetAt(arg0, b);
-    *IntList_GetAt(arg0, a) = y;
-    *IntList_GetAt(arg0, b) = x;
+    x = *(u32 *)IntList_GetAt(arg0, (s32)a);
+    y = *(u32 *)IntList_GetAt(arg0, (s32)b);
+    *(u32 *)IntList_GetAt(arg0, (s32)a) = y;
+    *(u32 *)IntList_GetAt(arg0, (s32)b) = x;
 }
 #pragma use_lmw_stmw reset
 void ArrangeExportMapIter_Set(int* arg0, int arg1) { *arg0 = arg1; }

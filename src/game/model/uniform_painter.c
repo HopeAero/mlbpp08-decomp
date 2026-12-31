@@ -9,6 +9,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/system/quat.h"
 #include "game/model/model.h"
+#include "engine/model/skin_model.h"
+#include "game/screen.h"
 
 extern void *gMotionClips[];
 
@@ -53,7 +55,6 @@ typedef struct {
     Sub83A8 sub[2];
 } Bss83A8;
 extern Bss83A8 lbl_1_bss_83A8;
-extern void DeferredFree_Add(void*);
 static inline void Release83A8(Sub83A8 *p) {
     if (p->unk24 != 0) {
         DeferredFree_Add(p->unk24);
@@ -70,19 +71,18 @@ typedef struct {
 } Entry157A5C;
 extern Bss156A0C gCapImage;
 
-void Screen_AttachNode(void *, s32);
 void UniformCanvas_Reset(void *);
 extern s32 gGraphics;
 extern s32 lbl_1_bss_8A2C;
 extern const f32 lbl_8031BDE8;
 extern f32 lbl_1_bss_83C8[4];
 extern f32 lbl_1_bss_83D8[4];
-void *Gfx_GetTextures(s32);
+s32 Gfx_GetTextures(s32);
 void TexSet_LoadImage(void *, void *, s32);
 void TexSet_InvalidateAll_80053914(void *, void *);
-u8 Gfx_GetAlphaUpdate(s32);
-void Gfx_SetAlphaUpdate(s32, u8);
-void Gfx_SetBlendType(s32, s32);
+u8 Gfx_GetAlphaUpdate(void *);
+void Gfx_SetAlphaUpdate(void *, u8);
+void Gfx_SetBlendType(void *, s32);
 void Gfx_SetAlphaCompare(s32, s32, s32, s32, s32, s32);
 /* place, depth, part of the picture, colour */
 void Gfx_DrawTexelRect(s32, f32 *, f32, f32 *, f32 *, s32);
@@ -103,20 +103,20 @@ static inline void Render158110(void *tex, void *pal)
     s32 enable;
     f32 color[4] __attribute__((aligned(16)));
 
-    TexSet_Reset(Gfx_GetTextures(gGraphics));
-    TexSet_LoadPalette(Gfx_GetTextures(gGraphics), tex, 0);
-    TexSet_LoadImage(Gfx_GetTextures(gGraphics), pal, 0);
-    enable = Gfx_GetAlphaUpdate(gGraphics) != 0;
-    Gfx_SetAlphaUpdate(gGraphics, 1);
-    Gfx_SetBlendType(gGraphics, 0);
+    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), tex, 0);
+    TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), pal, 0);
+    enable = Gfx_GetAlphaUpdate((void *)gGraphics) != 0;
+    Gfx_SetAlphaUpdate((void *)gGraphics, 1);
+    Gfx_SetBlendType((void *)gGraphics, 0);
     color[0] = 1.0f;
     pal = color;
     color[1] = 1.0f;
     color[2] = 1.0f;
     color[3] = 1.0f;
     Gfx_DrawTexelRect(gGraphics, lbl_1_bss_83C8, lbl_8031BDE8, lbl_1_bss_83D8, pal, 0);
-    Gfx_SetBlendType(gGraphics, 1);
-    Gfx_SetAlphaUpdate(gGraphics, enable);
+    Gfx_SetBlendType((void *)gGraphics, 1);
+    Gfx_SetAlphaUpdate((void *)gGraphics, enable);
 }
 
 /* Gives the file that holds the motions of the field. */
@@ -146,7 +146,7 @@ void* UniformPaintNode_Destroy(void* arg0, int arg1) {
 
 /* Hangs from the scene the piece that starts or ends the uniform painter. */
 int UniformPaintNode_Init(void *arg0, s32 arg1, s32 arg2) {
-    Screen_AttachNode(arg0, arg1);
+    Screen_AttachNode(arg0, (void *)arg1);
     M2C_FIELD(arg0, s32 *, 0x40) = arg2;
     return 1;
 }
@@ -198,42 +198,42 @@ struct View156C98 { u32 v[6]; };
 struct Color156C98 { f32 x, y, z, w; Color156C98(const Color156C98 &o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
 struct Rect156C98 { s32 x, y, w, h; Rect156C98() {} Rect156C98(const Rect156C98 &o) { x = o.x; y = o.y; w = o.w; h = o.h; } };
 extern "C" {
-View156C98 *Gfx_GetViewport(s32);
-u8 Gfx_GetZCompare(s32);
-u8 Gfx_GetZUpdate(s32);
-s32 Gfx_GetAlphaComp0(s32);
-u8 Gfx_GetAlphaRef0(s32);
-s32 Gfx_GetAlphaOp(s32);
-s32 Gfx_GetAlphaComp1(s32);
-u8 Gfx_GetAlphaRef1(s32);
-s32 Gfx_IsLightingOn(s32);
+s32 Gfx_GetViewport(s32);
+u8 Gfx_GetZCompare(void *);
+u8 Gfx_GetZUpdate(void *);
+s32 Gfx_GetAlphaComp0(void *);
+u8 Gfx_GetAlphaRef0(void *);
+s32 Gfx_GetAlphaOp(void *);
+s32 Gfx_GetAlphaComp1(void *);
+u8 Gfx_GetAlphaRef1(void *);
+s32 Gfx_IsLightingOn(void *);
 s32 Gfx_IsFogEnabled(s32);
-Color156C98 *Gfx_GetTevColor(s32);
-u8 Gfx_GetCopyAntiAlias(s32);
-u8 Gfx_GetCopyVertFilter(s32);
-Rect156C98 *Gfx_GetScissor(s32);
-void Gfx_SetScreenCamera(s32);
-void Gfx_SetZCompare(s32, u8);
-void Gfx_SetLighting(s32, s32);
-void Gfx_SetFogEnable(s32, s32);
-void Gfx_SetZUpdate(s32, u8);
-void Gfx_SetBlendMode(s32, s32, s32, s32, s32);
-void Gfx_SetLinearFilter(s32, s32);
-s32 Gfx_GetLinearFilter(s32);
-void Gfx_SetTevColor(s32, f32 *);
-void Gfx_SetTextured(s32, s32);
-void Gfx_SetCopyAntiAlias(s32, u8);
-void Gfx_SetCopyVertFilter(s32, u8);
-void Gfx_SetScissor(s32, Rect156C98 *);
+s32 Gfx_GetTevColor(s32);
+u8 Gfx_GetCopyAntiAlias(void *);
+u8 Gfx_GetCopyVertFilter(void *);
+s32 Gfx_GetScissor(s32);
+void Gfx_SetScreenCamera(void *);
+void Gfx_SetZCompare(void *, u8);
+void Gfx_SetLighting(void *, s32);
+void Gfx_SetFogEnable(void *, s32);
+void Gfx_SetZUpdate(void *, u8);
+void Gfx_SetBlendMode(void *, s32, s32, s32, s32);
+void Gfx_SetLinearFilter(void *, s32);
+s32 Gfx_GetLinearFilter(void *);
+void Gfx_SetTevColor(void *, f32 *);
+void Gfx_SetTextured(void *, s32);
+void Gfx_SetCopyAntiAlias(void *, u8);
+void Gfx_SetCopyVertFilter(void *, u8);
+void Gfx_SetScissor(void *, void *);
 void GXFlush(void);
 void GXSetTexCopySrc(s32, s32, s32, s32);
 void GXSetTexCopyDst(s32, s32, s32, s32);
 void GXCopyTex(void *, s32);
 void GXPixModeSync(void);
-void Gfx_SetProjection(s32, void *);
-void fn_80046030(s32, void *);
-void fn_80045DF8(s32, void *);
-void Gfx_SetViewport(s32, void *);
+void Gfx_SetProjection(void *, void *);
+void fn_80046030(void *, void *);
+void fn_80045DF8(void *, void *);
+void Gfx_SetViewport(void *, void *);
 void UniformCanvas_PaintShirtBase(void *);
 void UniformPainter_PaintNumber(void *);
 void UniformCanvas_PaintCapBase(void *);
@@ -419,39 +419,39 @@ extern "C" void UniformPainter_PaintShirt(Painter156C98 *p, Entry157A5C *picture
     memcpy(&projection, (void *)(gGraphics + 0x1F8C), 0x40);
     Mtx34_156C98 view = *(Mtx34_156C98 *)(gGraphics + 0x1FCC);
     Mtx34_156C98 model = *(Mtx34_156C98 *)(gGraphics + 0x1F5C);
-    View156C98 port = *Gfx_GetViewport(gGraphics);
-    u8 depthTest = Gfx_GetZCompare(gGraphics);
-    u8 depthWrite = Gfx_GetZUpdate(gGraphics);
-    s32 alpha0 = Gfx_GetAlphaComp0(gGraphics);
-    u8 alpha1 = Gfx_GetAlphaRef0(gGraphics);
-    s32 alpha2 = Gfx_GetAlphaOp(gGraphics);
-    s32 alpha3 = Gfx_GetAlphaComp1(gGraphics);
-    u8 alpha4 = Gfx_GetAlphaRef1(gGraphics);
-    s32 cull = Gfx_IsLightingOn(gGraphics);
+    View156C98 port = *(View156C98 *)Gfx_GetViewport(gGraphics);
+    u8 depthTest = Gfx_GetZCompare((void *)gGraphics);
+    u8 depthWrite = Gfx_GetZUpdate((void *)gGraphics);
+    s32 alpha0 = Gfx_GetAlphaComp0((void *)gGraphics);
+    u8 alpha1 = Gfx_GetAlphaRef0((void *)gGraphics);
+    s32 alpha2 = Gfx_GetAlphaOp((void *)gGraphics);
+    s32 alpha3 = Gfx_GetAlphaComp1((void *)gGraphics);
+    u8 alpha4 = Gfx_GetAlphaRef1((void *)gGraphics);
+    s32 cull = Gfx_IsLightingOn((void *)gGraphics);
     s32 fog = Gfx_IsFogEnabled(gGraphics);
-    Color156C98 tint = *Gfx_GetTevColor(gGraphics);
-    u8 colorWrite = Gfx_GetCopyAntiAlias(gGraphics);
-    u8 alphaWrite = Gfx_GetCopyVertFilter(gGraphics);
-    Rect156C98 clip = *Gfx_GetScissor(gGraphics);
-    Gfx_SetScreenCamera(gGraphics);
-    Gfx_SetZCompare(gGraphics, 0);
+    Color156C98 tint = *(Color156C98 *)Gfx_GetTevColor(gGraphics);
+    u8 colorWrite = Gfx_GetCopyAntiAlias((void *)gGraphics);
+    u8 alphaWrite = Gfx_GetCopyVertFilter((void *)gGraphics);
+    Rect156C98 clip = *(Rect156C98 *)Gfx_GetScissor(gGraphics);
+    Gfx_SetScreenCamera((void *)gGraphics);
+    Gfx_SetZCompare((void *)gGraphics, 0);
     Gfx_SetAlphaCompare(gGraphics, 7, 0, 1, 7, 0);
-    Gfx_SetLighting(gGraphics, 0);
-    Gfx_SetFogEnable(gGraphics, 0);
-    Gfx_SetZUpdate(gGraphics, 0);
-    Gfx_SetAlphaUpdate(gGraphics, 0);
-    Gfx_SetBlendMode(gGraphics, 1, 4, 5, 0);
-    Gfx_SetLinearFilter(gGraphics, 0);
+    Gfx_SetLighting((void *)gGraphics, 0);
+    Gfx_SetFogEnable((void *)gGraphics, 0);
+    Gfx_SetZUpdate((void *)gGraphics, 0);
+    Gfx_SetAlphaUpdate((void *)gGraphics, 0);
+    Gfx_SetBlendMode((void *)gGraphics, 1, 4, 5, 0);
+    Gfx_SetLinearFilter((void *)gGraphics, 0);
     {
         f32 white[4] __attribute__((aligned(16)));
-        Gfx_SetTevColor(gGraphics, set4(white, 1.0f, 1.0f, 1.0f, 1.0f));
+        Gfx_SetTevColor((void *)gGraphics, set4(white, 1.0f, 1.0f, 1.0f, 1.0f));
     }
-    Gfx_SetTextured(gGraphics, 1);
-    Gfx_SetCopyAntiAlias(gGraphics, 0);
-    Gfx_SetCopyVertFilter(gGraphics, 0);
+    Gfx_SetTextured((void *)gGraphics, 1);
+    Gfx_SetCopyAntiAlias((void *)gGraphics, 0);
+    Gfx_SetCopyVertFilter((void *)gGraphics, 0);
     {
         Rect156C98 all;
-        Gfx_SetScissor(gGraphics, setRect(&all, 0, 0, 128, 128));
+        Gfx_SetScissor((void *)gGraphics, setRect(&all, 0, 0, 128, 128));
     }
     GXFlush();
     GXSetTexCopySrc(0, 0, 128, 128);
@@ -468,9 +468,9 @@ extern "C" void UniformPainter_PaintShirt(Painter156C98 *p, Entry157A5C *picture
         f32 color[4] __attribute__((aligned(16)));
         f32 part[4] __attribute__((aligned(16)));
         set4(part, 0.0f, 0.0f, wideOf(picture), highOf(picture));
-        TexSet_Reset(Gfx_GetTextures(gGraphics));
-        TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
-        TexSet_LoadImage(Gfx_GetTextures(gGraphics), picture, 0);
+        TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+        TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
+        TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
         Gfx_DrawTexelRect(gGraphics, sQuad89C8[*(s32 *)(p->who + 0x128)], lbl_8031BDE8, part, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
     GXFlush();
@@ -479,23 +479,23 @@ extern "C" void UniformPainter_PaintShirt(Painter156C98 *p, Entry157A5C *picture
     {
         Target156C98 *made = &sShirtPicture;
         GXCopyTex(made->memory, 0);
-        TexSet_InvalidateAll_80053914(Gfx_GetTextures(gGraphics), made);
+        TexSet_InvalidateAll_80053914((void *)Gfx_GetTextures(gGraphics), made);
         GXPixModeSync();
     }
     ((void (*)(void *))UniformCanvas_RestoreScreen)(p);
-    Gfx_SetProjection(gGraphics, &projection);
-    fn_80046030(gGraphics, &view);
-    fn_80045DF8(gGraphics, &model);
-    Gfx_SetViewport(gGraphics, &port);
-    Gfx_SetZCompare(gGraphics, depthTest);
-    Gfx_SetZUpdate(gGraphics, depthWrite);
+    Gfx_SetProjection((void *)gGraphics, &projection);
+    fn_80046030((void *)gGraphics, &view);
+    fn_80045DF8((void *)gGraphics, &model);
+    Gfx_SetViewport((void *)gGraphics, &port);
+    Gfx_SetZCompare((void *)gGraphics, depthTest);
+    Gfx_SetZUpdate((void *)gGraphics, depthWrite);
     Gfx_SetAlphaCompare(gGraphics, alpha0, alpha1, alpha2, alpha3, alpha4);
-    Gfx_SetLighting(gGraphics, cull);
-    Gfx_SetFogEnable(gGraphics, fog);
-    Gfx_SetTevColor(gGraphics, &tint.x);
-    Gfx_SetCopyAntiAlias(gGraphics, colorWrite);
-    Gfx_SetCopyVertFilter(gGraphics, alphaWrite);
-    Gfx_SetScissor(gGraphics, &clip);
+    Gfx_SetLighting((void *)gGraphics, cull);
+    Gfx_SetFogEnable((void *)gGraphics, fog);
+    Gfx_SetTevColor((void *)gGraphics, &tint.x);
+    Gfx_SetCopyAntiAlias((void *)gGraphics, colorWrite);
+    Gfx_SetCopyVertFilter((void *)gGraphics, alphaWrite);
+    Gfx_SetScissor((void *)gGraphics, &clip);
     if (Look_GetBodyShirtPlace((char *)p->who) >= 0) {
         p->pictures[Look_GetBodyShirtPlace((char *)p->who)].tex = (Bss156A0C *)&sShirtPicture;
     }
@@ -556,39 +556,39 @@ extern "C" void UniformPainter_PaintCap(Painter156C98 *p, Entry157A5C *pictures,
         memcpy(&projection, (void *)(gGraphics + 0x1F8C), 0x40);
         Mtx34_156C98 view = *(Mtx34_156C98 *)(gGraphics + 0x1FCC);
         Mtx34_156C98 model = *(Mtx34_156C98 *)(gGraphics + 0x1F5C);
-        View156C98 port = *Gfx_GetViewport(gGraphics);
-        u8 depthTest = Gfx_GetZCompare(gGraphics);
-        u8 depthWrite = Gfx_GetZUpdate(gGraphics);
-        s32 alpha0 = Gfx_GetAlphaComp0(gGraphics);
-        u8 alpha1 = Gfx_GetAlphaRef0(gGraphics);
-        s32 alpha2 = Gfx_GetAlphaOp(gGraphics);
-        s32 alpha3 = Gfx_GetAlphaComp1(gGraphics);
-        u8 alpha4 = Gfx_GetAlphaRef1(gGraphics);
-        s32 cull = Gfx_IsLightingOn(gGraphics);
+        View156C98 port = *(View156C98 *)Gfx_GetViewport(gGraphics);
+        u8 depthTest = Gfx_GetZCompare((void *)gGraphics);
+        u8 depthWrite = Gfx_GetZUpdate((void *)gGraphics);
+        s32 alpha0 = Gfx_GetAlphaComp0((void *)gGraphics);
+        u8 alpha1 = Gfx_GetAlphaRef0((void *)gGraphics);
+        s32 alpha2 = Gfx_GetAlphaOp((void *)gGraphics);
+        s32 alpha3 = Gfx_GetAlphaComp1((void *)gGraphics);
+        u8 alpha4 = Gfx_GetAlphaRef1((void *)gGraphics);
+        s32 cull = Gfx_IsLightingOn((void *)gGraphics);
         s32 fog = Gfx_IsFogEnabled(gGraphics);
-        Color156C98 tint = *Gfx_GetTevColor(gGraphics);
-        u8 colorWrite = Gfx_GetCopyAntiAlias(gGraphics);
-        u8 alphaWrite = Gfx_GetCopyVertFilter(gGraphics);
-        Rect156C98 clip = *Gfx_GetScissor(gGraphics);
-        Gfx_SetScreenCamera(gGraphics);
-        Gfx_SetZCompare(gGraphics, 0);
+        Color156C98 tint = *(Color156C98 *)Gfx_GetTevColor(gGraphics);
+        u8 colorWrite = Gfx_GetCopyAntiAlias((void *)gGraphics);
+        u8 alphaWrite = Gfx_GetCopyVertFilter((void *)gGraphics);
+        Rect156C98 clip = *(Rect156C98 *)Gfx_GetScissor(gGraphics);
+        Gfx_SetScreenCamera((void *)gGraphics);
+        Gfx_SetZCompare((void *)gGraphics, 0);
         Gfx_SetAlphaCompare(gGraphics, 7, 0, 1, 7, 0);
-        Gfx_SetLighting(gGraphics, 0);
-        Gfx_SetFogEnable(gGraphics, 0);
-        Gfx_SetZUpdate(gGraphics, 0);
-        Gfx_SetAlphaUpdate(gGraphics, 0);
-        Gfx_SetBlendMode(gGraphics, 1, 4, 5, 0);
-        Gfx_SetLinearFilter(gGraphics, 0);
+        Gfx_SetLighting((void *)gGraphics, 0);
+        Gfx_SetFogEnable((void *)gGraphics, 0);
+        Gfx_SetZUpdate((void *)gGraphics, 0);
+        Gfx_SetAlphaUpdate((void *)gGraphics, 0);
+        Gfx_SetBlendMode((void *)gGraphics, 1, 4, 5, 0);
+        Gfx_SetLinearFilter((void *)gGraphics, 0);
         {
             f32 white[4] __attribute__((aligned(16)));
-            Gfx_SetTevColor(gGraphics, set4(white, 1.0f, 1.0f, 1.0f, 1.0f));
+            Gfx_SetTevColor((void *)gGraphics, set4(white, 1.0f, 1.0f, 1.0f, 1.0f));
         }
-        Gfx_SetTextured(gGraphics, 1);
-        Gfx_SetCopyAntiAlias(gGraphics, 0);
-        Gfx_SetCopyVertFilter(gGraphics, 0);
+        Gfx_SetTextured((void *)gGraphics, 1);
+        Gfx_SetCopyAntiAlias((void *)gGraphics, 0);
+        Gfx_SetCopyVertFilter((void *)gGraphics, 0);
         {
             Rect156C98 all;
-            Gfx_SetScissor(gGraphics, setRect(&all, 0, 0, 128, 128));
+            Gfx_SetScissor((void *)gGraphics, setRect(&all, 0, 0, 128, 128));
         }
         GXFlush();
         GXSetTexCopySrc(0, 0, 128, 128);
@@ -600,9 +600,9 @@ extern "C" void UniformPainter_PaintCap(Painter156C98 *p, Entry157A5C *pictures,
             picture = p->capBadge[p->capBadgeNow];
             palette = p->capBadgePalette[p->capBadgePaletteNow];
             f32 color[4] __attribute__((aligned(16)));
-            TexSet_Reset(Gfx_GetTextures(gGraphics));
-            TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
-            TexSet_LoadImage(Gfx_GetTextures(gGraphics), picture, 0);
+            TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+            TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
+            TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
             Gfx_DrawTexelRect(gGraphics, sQuad8A08[0], lbl_8031BDE8, sQuad8A18[0], set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
         }
         GXFlush();
@@ -611,23 +611,23 @@ extern "C" void UniformPainter_PaintCap(Painter156C98 *p, Entry157A5C *pictures,
         {
             made = &sCapPicture;
             GXCopyTex(made->memory, 1);
-            TexSet_InvalidateAll_80053914(Gfx_GetTextures(gGraphics), made);
+            TexSet_InvalidateAll_80053914((void *)Gfx_GetTextures(gGraphics), made);
             GXPixModeSync();
         }
         ((void (*)(void *))UniformCanvas_RestoreScreen)(p);
-        Gfx_SetProjection(gGraphics, &projection);
-        fn_80046030(gGraphics, &view);
-        fn_80045DF8(gGraphics, &model);
-        Gfx_SetViewport(gGraphics, &port);
-        Gfx_SetZCompare(gGraphics, depthTest);
-        Gfx_SetZUpdate(gGraphics, depthWrite);
+        Gfx_SetProjection((void *)gGraphics, &projection);
+        fn_80046030((void *)gGraphics, &view);
+        fn_80045DF8((void *)gGraphics, &model);
+        Gfx_SetViewport((void *)gGraphics, &port);
+        Gfx_SetZCompare((void *)gGraphics, depthTest);
+        Gfx_SetZUpdate((void *)gGraphics, depthWrite);
         Gfx_SetAlphaCompare(gGraphics, alpha0, alpha1, alpha2, alpha3, alpha4);
-        Gfx_SetLighting(gGraphics, cull);
-        Gfx_SetFogEnable(gGraphics, fog);
-        Gfx_SetTevColor(gGraphics, &tint.x);
-        Gfx_SetCopyAntiAlias(gGraphics, colorWrite);
-        Gfx_SetCopyVertFilter(gGraphics, alphaWrite);
-        Gfx_SetScissor(gGraphics, &clip);
+        Gfx_SetLighting((void *)gGraphics, cull);
+        Gfx_SetFogEnable((void *)gGraphics, fog);
+        Gfx_SetTevColor((void *)gGraphics, &tint.x);
+        Gfx_SetCopyAntiAlias((void *)gGraphics, colorWrite);
+        Gfx_SetCopyVertFilter((void *)gGraphics, alphaWrite);
+        Gfx_SetScissor((void *)gGraphics, &clip);
     }
     if (Look_GetHeadShirtPlace(p->who) >= 0 && Look_GetBodyShirtPlace((char *)p->who) >= 0) {
         putPicture(p, Look_GetHeadShirtPlace(p->who), &sShirtPicture);
@@ -675,15 +675,15 @@ extern "C" void UniformCanvas_PaintShirtBase(void *arg0) {
     }
     picture = p->shirt[p->shirtNow];
     palette = p->shirtPalette[p->shirtPaletteNow];
-    Gfx_SetBlendType(gGraphics, 0);
-    TexSet_Reset(Gfx_GetTextures(gGraphics));
-    TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
-    TexSet_LoadImage(Gfx_GetTextures(gGraphics), picture, 0);
-    enable = Gfx_GetAlphaUpdate(gGraphics) != 0;
-    Gfx_SetAlphaUpdate(gGraphics, 1);
+    Gfx_SetBlendType((void *)gGraphics, 0);
+    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
+    TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
+    enable = Gfx_GetAlphaUpdate((void *)gGraphics) != 0;
+    Gfx_SetAlphaUpdate((void *)gGraphics, 1);
     Gfx_DrawTexelRect(gGraphics, lbl_1_bss_83A8.quad83A8, lbl_8031BDE8, lbl_1_bss_83B8, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
-    Gfx_SetBlendType(gGraphics, 1);
-    Gfx_SetAlphaUpdate(gGraphics, enable);
+    Gfx_SetBlendType((void *)gGraphics, 1);
+    Gfx_SetAlphaUpdate((void *)gGraphics, enable);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -721,11 +721,11 @@ extern "C" void UniformPainter_PaintNumber(void *arg0) {
         s32 saved;
         picture = p->digits[p->chestDigit];
         palette = p->digitPalettes[p->chestDigitPalette];
-        saved = Gfx_GetLinearFilter(gGraphics);
-        Gfx_SetLinearFilter(gGraphics, 1);
-        TexSet_Reset(Gfx_GetTextures(gGraphics));
-        TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
-        TexSet_LoadImage(Gfx_GetTextures(gGraphics), picture, 0);
+        saved = Gfx_GetLinearFilter((void *)gGraphics);
+        Gfx_SetLinearFilter((void *)gGraphics, 1);
+        TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+        TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
+        TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
         if (hundreds >= 0) {
             DRAW_DIGIT(sQuad83E8[chest], sQuad87E8[hundreds])
             if (tens >= 0) {
@@ -742,13 +742,13 @@ extern "C" void UniformPainter_PaintNumber(void *arg0) {
         } else if (ones >= 0) {
             DRAW_DIGIT(sQuad8668[chest], sQuad87E8[ones])
         }
-        Gfx_SetLinearFilter(gGraphics, saved);
+        Gfx_SetLinearFilter((void *)gGraphics, saved);
     }
     picture = p->digits[p->digit];
     palette = p->digitPalettes[p->digitPalette];
-    TexSet_Reset(Gfx_GetTextures(gGraphics));
-    TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
-    TexSet_LoadImage(Gfx_GetTextures(gGraphics), picture, 0);
+    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
+    TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
     if (hundreds >= 0) {
         DRAW_DIGIT(sQuad86E8[0], sQuad8888[hundreds])
         if (tens >= 0) {
@@ -784,21 +784,21 @@ extern "C" void UniformCanvas_PaintCapBase(void *arg0) {
     } else {
         palette = p->shirtPalette[p->shirtPaletteNow];
     }
-    TexSet_Reset(Gfx_GetTextures(gGraphics));
-    TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
-    TexSet_LoadImage(Gfx_GetTextures(gGraphics), picture, 0);
-    enable = Gfx_GetAlphaUpdate(gGraphics) != 0;
-    Gfx_SetAlphaUpdate(gGraphics, 1);
-    Gfx_SetBlendType(gGraphics, 0);
+    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
+    TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
+    enable = Gfx_GetAlphaUpdate((void *)gGraphics) != 0;
+    Gfx_SetAlphaUpdate((void *)gGraphics, 1);
+    Gfx_SetBlendType((void *)gGraphics, 0);
     Gfx_DrawTexelRect(gGraphics, lbl_1_bss_83C8, lbl_8031BDE8, lbl_1_bss_83D8, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
-    Gfx_SetBlendType(gGraphics, 1);
-    Gfx_SetAlphaUpdate(gGraphics, enable);
+    Gfx_SetBlendType((void *)gGraphics, 1);
+    Gfx_SetAlphaUpdate((void *)gGraphics, enable);
 }
 #pragma cplusplus reset
 
 extern f32 lbl_1_bss_83B8[4];
-s32 Gfx_GetLinearFilter(s32);
-void Gfx_SetLinearFilter(s32, s32);
+s32 Gfx_GetLinearFilter(void *);
+void Gfx_SetLinearFilter(void *, s32);
 static void InitRect158284(f32 *rect, u32 width, u32 height)
 {
     rect[0] = 0.0f;
@@ -815,16 +815,16 @@ void UniformCanvas_RestoreScreen(void)
     f32 color[4] __attribute__((aligned(16)));
 
     Gfx_SetAlphaCompare(gGraphics, 7, 0, 1, 7, 0);
-    Gfx_SetAlphaUpdate(gGraphics, 1);
-    Gfx_SetBlendType(gGraphics, 0);
+    Gfx_SetAlphaUpdate((void *)gGraphics, 1);
+    Gfx_SetBlendType((void *)gGraphics, 0);
     memset(&desc, 0, 0x24);
     desc.width = 0x80;
     desc.height = 0x80;
     desc.format = 6;
     *(s32 *)desc.pad8 = lbl_1_bss_8A2C;
-    TexSet_InvalidateAll_80053914(Gfx_GetTextures(gGraphics), &desc);
-    TexSet_Reset(Gfx_GetTextures(gGraphics));
-    TexSet_LoadImage(Gfx_GetTextures(gGraphics), &desc, 0);
+    TexSet_InvalidateAll_80053914((void *)Gfx_GetTextures(gGraphics), &desc);
+    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), &desc, 0);
     InitRect158284(rect, 128, 128);
     color[0] = 1.0f;
     color[1] = 1.0f;

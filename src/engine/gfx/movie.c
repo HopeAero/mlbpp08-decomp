@@ -6,6 +6,8 @@
 #include "engine/gfx/movie.h"
 #include "engine/gfx/render_state.h"
 #include "engine/movie/thp_player.h"
+#include "engine/memory.h"
+#include "engine/system/engine.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -122,19 +124,16 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-s32 Memory_Free(s32);
 void Gfx_WaitDrawDone(s32);
 
 
 extern u32 OSGetTick(void);
 
-extern s32 Engine_GetGraphics(void);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
 extern s32 gGraphics;
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 #pragma push
@@ -262,7 +261,7 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { s32 Engine_GetGraphics(void); }
+extern "C" {  }
 #pragma cplusplus reset
 #pragma pop
 
@@ -384,14 +383,13 @@ void *Movie_Destroy(void *arg0, s32 arg1) {
     u32 packed;
     s32 obj;
     extern void *gMovie;
-    void Memory_Delete(void *);
 
     if (arg0 != 0) {
         obj = M2C_FIELD(arg0, s32 *, 4);
         THPPlayer_Stop();
         THPPlayer_Close();
         if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-            Memory_Free(M2C_FIELD(arg0, s32 *, 4));
+            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 4));
             M2C_FIELD(arg0, s32 *, 4) = 0;
         }
         THPPlayer_Quit();
@@ -477,7 +475,7 @@ void Movie_Release(void *arg0) {
     THPPlayer_Stop();
     THPPlayer_Close();
     if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        Memory_Free(M2C_FIELD(arg0, s32 *, 4));
+        Memory_Free((void *)M2C_FIELD(arg0, s32 *, 4));
         M2C_FIELD(arg0, s32 *, 4) = 0;
     }
     THPPlayer_Quit();
@@ -560,7 +558,6 @@ void *MovieView_Create(void *arg0) {
     return arg0;
 }
 
-extern void Memory_Delete(void *);
 #pragma peephole on
 s32 MovieView_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -570,7 +567,8 @@ s32 MovieView_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 #pragma peephole reset
-void MovieView_SetMovie(void *arg0, s32 arg1) {
+void MovieView_SetMovie(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
 }
 
@@ -582,7 +580,7 @@ void MovieView_Draw(void *arg0) {
 
     if (obj != NULL && THPPlayer_GetState() == 2) {
         RenderState_Use(0);
-        base = Engine_GetGraphics();
+        base = (s32)Engine_GetGraphics();
         saved = Gfx_IsLightingOn((void *)gGraphics);
         THPPlayer_DrawCurrentFrame((void *)(base + 0x1E2C), M2C_FIELD(obj, s32 *, 0x24), M2C_FIELD(obj, s32 *, 0x28),
                     M2C_FIELD(obj, s32 *, 0x8), M2C_FIELD(obj, s32 *, 0xC));
@@ -607,8 +605,6 @@ s32 Movie_UpdateLoad(void *arg0, void *arg1) {
     s32 THPPlayer_StartReadComponents(void);
     s32 THPPlayer_UpdateReadComponents(void);
     s32 THPPlayer_EndOpen(s32);
-    s32 Memory_Free(s32);
-    void *Heap_Alloc(void *, s32, s32);
     u32 OSGetTick(void);
     Movie_80051240 *p = arg0;
 
@@ -617,7 +613,7 @@ s32 Movie_UpdateLoad(void *arg0, void *arg1) {
         THPPlayer_Stop();
         THPPlayer_Close();
         if (p->buffer != 0) {
-            Memory_Free((s32)p->buffer);
+            Memory_Free((void *)p->buffer);
             p->buffer = 0;
         }
         p->state = 1;

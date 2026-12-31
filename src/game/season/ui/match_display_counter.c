@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/season/ui/season_number_spinner.h"
+#include "engine/system/task.h"
+#include "game/ui/number_text.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -30,9 +32,7 @@ typedef struct S57B4F8 { char pad[0x18]; void *f18; void *f1c; void *f20; s32 f2
 class V57B5B8 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void vf1c(s32); };
 #pragma cplusplus reset
 extern s32 TimedValue_Advance(void *);
-extern void NumberText_SetWithCommas(u8 *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, void *);
 #pragma cplusplus on
 typedef struct S578Pt { s32 a, b; } S578Pt;
 typedef struct S578Rect { S578Pt p, q; } __attribute__((aligned(16))) S578Rect;
@@ -46,7 +46,6 @@ s32 places_14AE40[3] = { 0x400215F0, 0x400215F4, 0x400215EC };
 s32 mode0Places_14AE50[2] = { 0x400215E0, 0x400215E4 };
 s32 mode1Places_14AE58[2] = { 0x400215E4, 0x400215E8 };
 
-extern void *Task_Start(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -354,9 +353,9 @@ s32 MatchDisplayCounter_Advance(S57B4F8 *arg0) {
         NumberText_SetValue(arg0->f18, n, 1, 0);
     }
     if (n >= 0) {
-        NumberText_SetColor(arg0->f18, arg0->f1c);
+        NumberText_SetColor(arg0->f18, (s32)arg0->f1c);
     } else {
-        NumberText_SetColor(arg0->f18, arg0->f20);
+        NumberText_SetColor(arg0->f18, (s32)arg0->f20);
     }
     return r;
 }
@@ -377,7 +376,7 @@ extern "C" void *NumberSpinner_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
     }
     q = (V57B5B8 *)p;
     if (q != 0) {
-        q = (V57B5B8 *)Task_Start(q, arg0, -1);
+        q = (V57B5B8 *)Task_Start(q, (void *)arg0, -1);
         if (q != 0) {
             q->vf1c(arg1);
         }

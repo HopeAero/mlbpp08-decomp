@@ -25,8 +25,11 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(void *, s32);
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/profile/profile_match.h"
+#include "game/screen.h"
+#include "game/ui/message_window.h"
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
 void PitchResult_ShowChosen(void *);
@@ -34,9 +37,6 @@ void MenuScreen_Refresh(void *);
 void PitchResult_PlaceCursors(void *);
 void *ProfileMatchSave_Create(void *);
 void *MenuScreen_Create(void *);
-void **ProfileMatch_Create(void *);
-s32 ProfileMatch_IsCounted(void *);
-void ProfileMatch_Destroy(void *, s32);
 void *MenuScreen_Destroy(void *, s32);
 void Screen_ShowHelpBar(void *, s32);
 extern void *lbl_1_data_3F9B8[];
@@ -86,10 +86,7 @@ struct Obj1A4CB0 {
 };
 #pragma cplusplus reset
 void Screen_SetState(void *, int);
-void ProfileMatch_AddResult(void *);
-void *Profile_GetText(int);
 void MessageWindow_SetText(void *, void *, int);
-void MessageWindow_Open(void *, int, int);
 void Screen_Update(void);
 void ProfileMatchSave_WaitMessage(void *);
 void ProfileMatchSave_WaitSave(void *);
@@ -131,7 +128,6 @@ void *TableCellList_Destroy(void *, s32);
 #pragma cplusplus on
 struct V1A47AC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
-void *Picture_Destroy(void *, s32);
 
 extern void *TableCellList_DestroyLink(void*, int);
 extern void TableCellList_FreeLink(void*);
@@ -149,7 +145,6 @@ void MenuScreen_Build(void *);
 void Screen_AddHelpItem(void *, s32);
 void *ProfileSaveJob_Start(void *);
 s32 YesNoWindow_Add(s32, s32, s32, s32, s32);
-s32 MessageWindow_New(s32, s32, s32);
 
 #pragma cplusplus on
 struct Obj1A3FA4 {
@@ -197,7 +192,7 @@ extern "C" void *ProfileMatchSave_Create(void *p) {
 
 extern "C" void *ProfileMatchSave_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ProfileMatch_Destroy((u8 *)arg0 + 0x2948, -1);
+        ProfileMatch_Destroy((s32)((u8 *)arg0 + 0x2948), -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -236,7 +231,7 @@ void ProfileMatchSave_Build(void *arg0) {
     Screen_AddHelpItem(arg0, 2);
     ProfileSaveJob_Start(arg0);
     *(s32 *)((u8 *)arg0 + 0x293C) = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
-    *(s32 *)((u8 *)arg0 + 0x2940) = MessageWindow_New(Screen_GetLayer(arg0, 0xD), 1, 5);
+    *(s32 *)((u8 *)arg0 + 0x2940) = (s32)MessageWindow_New((void *)Screen_GetLayer(arg0, 0xD), 1, 5);
     Screen_SetState(arg0, 5);
 }
 
@@ -336,20 +331,18 @@ extern "C" void ProfileMatchSave_WaitAnswer(u8 *arg0) {
 #pragma cplusplus reset
 
 void *TableRow_Create(void *);
-void Screen_AttachNode(void *, s32);
 void TableRow_AttachPicture(void *);
 void *TableRow_New(void *arg0) {
     void *obj = Memory_New(0x220);
     if (obj != 0) {
         obj = TableRow_Create(obj);
     }
-    Screen_AttachNode(obj, (s32)arg0);
+    Screen_AttachNode(obj, (void *)arg0);
     TableRow_AttachPicture(obj);
     return obj;
 }
 
 void *PitchResultColumn_Create(void *);
-void *Picture_Create(void *);
 extern void *lbl_1_data_3FAD4[];
 void *TableRow_Create(void *arg0) {
     Pane_Create(arg0);
@@ -458,7 +451,6 @@ extern "C" void *TableCellList_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Screen_DetachNode(void *);
 extern "C" void TableCellList_ClearPlace(s32 *);
 extern "C" void TableCellList_SetPlace(s32 *, s32 *);
 #pragma dont_inline on
@@ -527,7 +519,7 @@ extern "C" void *TableRow_Destroy(void *arg0, s32 arg1) {
 
 void TableRow_AttachPicture(void *arg0) {
     u8 *self = arg0;
-    Screen_AttachNode(&self[0xE0], (s32)self);
+    Screen_AttachNode(&self[0xE0], (void *)self);
     Pane_SetRoot(&self[0xE0], 0);
 }
 
@@ -537,7 +529,6 @@ s32 StretchBar_GetSurface(s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void TableRow_AddCell(void *arg0, s32 arg1, f32 a, f32 b, f32 c) {
-    extern void *SurfBuilder_Create(s32 size);
     extern void SurfBuilder_AddSurfAt(void *dst, s32 src, s16 x, s16 y);
     void *obj = StretchBar_New(arg0);
     StretchBar_SetAxis(obj, 0);
@@ -596,7 +587,7 @@ extern "C" void TableRow_AddNumber(u8 *arg0, void *arg1) {
     ((Obj1A4CB0 *)(arg0 + 0x200))->vf08();
 }
 extern "C" void TableRow_BuildPicture(u8 *arg0) {
-    Picture_SetData(arg0 + 0xE0, SurfBuilder_Build(*(s32 *)(arg0 + 0x1E0), 1));
+    Picture_SetData(arg0 + 0xE0, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x1E0)), 1)));
     ((Obj1A4CB0 *)(arg0 + 0x1E4))->vf14(0);
 }
 
@@ -813,9 +804,9 @@ extern "C" void PitchResult_Build(Obj1A52DC *arg0) {
 void PitchResult_PlaceParts(void *arg0) {
     fn_1_14348(arg0);
     if (M2C_FIELD(arg0, u8 *, 0x2B3C) != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2B40, Screen_GetLayer(arg0, 9));
+        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 9));
     } else {
-        Screen_AttachNode((char *)arg0 + 0x2B40, Screen_GetLayer(arg0, 11));
+        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
     }
 }
 
@@ -911,7 +902,6 @@ void PitchResult_OnNextTab(void) {
 
 void fn_1_17308(void *);
 s32 Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, s32);
 void PitchResult_ScrollUp(void *);
 s32 PitchResult_HasRowsBelow(void *);
 void PitchResult_PlaceCursors(void *);
@@ -931,9 +921,9 @@ struct V1A5674Sub {
 extern "C" void PitchResult_PlacePartsForExit(void *arg0) {
     fn_1_17308(arg0);
     if (M2C_FIELD(arg0, u8 *, 0x2B3C) != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2B40, Screen_GetLayer(arg0, 9));
+        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 9));
     } else {
-        Screen_AttachNode((char *)arg0 + 0x2B40, Screen_GetLayer(arg0, 11));
+        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
     }
     ((V1A5674Sub *)((char *)arg0 + 0x2FE4))->vf1C(0);
 }
@@ -1034,13 +1024,11 @@ extern const f32 lbl_1_rodata_140D8[];
 }
 extern "C" u8 PlayerRowList_GetAt(void *);
 extern "C" {
-extern "C" void *Match_GetSide(void *);
+extern "C" u8 *Match_GetSide(s32);
 extern "C" void *Match_GetPlayerRecord(void *, s32);
 extern "C" void Match_ListPitchersUsed(void *, void *);
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" s32 PlayerRowList_GetCount(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_3FB9C[];
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec1A5DA0;
@@ -1114,7 +1102,6 @@ public:
 };
 extern "C" u8 lbl_1_bss_92E8[];
 extern "C" void Screen_AddTitle(void *, s32, s32);
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" {
 #pragma dont_inline on
 __declspec(weak) void Math_ClearVec4(void *point) {
@@ -1125,11 +1112,6 @@ __declspec(weak) void Math_ClearVec4(void *point) {
 #pragma dont_inline reset
 }
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" s32 SurfBuilder_Build(s32, s32);
-extern "C" void Picture_SetData(void *, s32);
 extern "C" void Vec_AddSelf(void *, void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -1146,7 +1128,7 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     u8 *dat = ((u8 *)lbl_1_data_3FB70);
     s32 i;
     Screen_AddTitle(self, 0x7CB, D1A5910(0x24));
-    Screen_AttachNode(self + 0x2B40, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self + 0x2B40, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self + 0x2B40, 0);
     Vec1A5910 a;
     Math_ClearVec4(&a);
@@ -1166,12 +1148,12 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     }
     ((Obj1A5910 *)P1A5910(0x3024))->v3C(377.0f, 259.0f);
     Pane_SetPosXY(P1A5910(0x3024), a.x, a.y);
-    Screen_AttachNode(self + 0x2C20, (s32)(self + 0x2B40));
+    Screen_AttachNode(self + 0x2C20, (void *)((self + 0x2B40)));
     Pane_SetRoot(self + 0x2C20, 0);
     Pane_SetRect(self + 0x2C20, lbl_1_bss_92E8);
     Pane_SetRectTransformed(self + 0x2C20, 1);
     Pane_SetClipping(self + 0x2C20, 1);
-    Screen_AttachNode(self + 0x2D00, (s32)(self + 0x2C20));
+    Screen_AttachNode(self + 0x2D00, (void *)((self + 0x2C20)));
     Pane_SetRoot(self + 0x2D00, 0);
     s32 ids[7] = {0x4000013C, 0x40000140, 0x40000144, 0x40000148, 0x4000014C, 0x40000150, 0x40000154};
     P1A5910(0x2FE0) = SurfBuilder_Create(0x40);
@@ -1183,9 +1165,9 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
         Math_CopyVec4_F118(((Pos1A5910 *)self)->pos[i], &v);
     }
     SurfBuilder_AddGroup(P1A5910(0x2FE0), 0x8DE, D1A5910(0x30));
-    Screen_AttachNode(self + 0x2EE0, (s32)(self + 0x2B40));
+    Screen_AttachNode(self + 0x2EE0, (void *)((self + 0x2B40)));
     Pane_SetRoot(self + 0x2EE0, 0);
-    Picture_SetData(self + 0x2EE0, SurfBuilder_Build((s32)P1A5910(0x2FE0), 1));
+    Picture_SetData(self + 0x2EE0, (void *)((s32)SurfBuilder_Build((void *)P1A5910(0x2FE0), 1)));
     Vec1A5910 b;
     Vec1A5910 c;
     Math_ClearVec4(&b);
@@ -1240,9 +1222,9 @@ extern "C" void PitchResult_BuildPitcherList(u8 *self) {
     void *src;
     void *o;
 
-    team = Match_GetSide(((Obj1A5DA0 *)self)->fDC());
+    team = (void *)Match_GetSide((s32)(((Obj1A5DA0 *)self)->fDC()));
     Match_ListPitchersUsed(((Obj1A5DA0 *)self)->fDC(), self + 0x3210);
-    Screen_AttachNode(self + 0x2DE0, (s32)(self + 0x2D00));
+    Screen_AttachNode(self + 0x2DE0, (void *)((self + 0x2D00)));
     Pane_SetRoot(self + 0x2DE0, 0);
     Picture_Load(self + 0x2DE0, 0x8DE, lbl_1_data_3FB9C[0]);
     Math_ClearVec4(&v);
@@ -1462,7 +1444,7 @@ u8 *PitchResult_GetColumn(u8 *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *Match_GetSide(void *);
+extern "C" u8 *Match_GetSide(s32);
 extern "C" void *Match_GetPitchTypeStats(void *, s32, s32, s32, s32, s32);
 extern "C" u8 PitchResult_GetPitcherRow(void *, s32);
 extern "C" s32 PitchResult_SumCounts(void *, Unk1A65B0 *);
@@ -1471,7 +1453,7 @@ extern "C" void PitchResult_ShowPitcher(void *arg0, s32 arg1) {
     Obj1A62A4 *obj = (Obj1A62A4 *)arg0;
     s32 sum;
     u32 key;
-    Match_GetSide(obj->vfDC());
+    Match_GetSide((s32)obj->vfDC());
     key = (u8)PitchResult_GetPitcherRow(arg0, arg1);
     for (arg1 = 0; arg1 < 7; arg1++) {
         sum = PitchResult_SumCounts(arg0, (Unk1A65B0 *)Match_GetPitchTypeStats(obj->vfDC(), key, arg1, 0, 0, 0));

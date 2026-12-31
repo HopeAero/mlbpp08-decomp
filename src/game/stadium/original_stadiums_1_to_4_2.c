@@ -7,13 +7,15 @@
 #include "game/replay/replay_mix.h"
 #include "game/stadium/chase_field.h"
 #include "game/stadium/stadium.h"
+#include "engine/file/file_data.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 extern u32 lbl_1_data_166550[3];
 
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -23,8 +25,6 @@ struct FieldVec {
 #pragma cplusplus reset
 extern u32 lbl_1_data_16655C[3];
 extern void Stadium_SetHighView(void *, s32);
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
@@ -245,11 +245,11 @@ s32 *Org02Stadium_Create(s32 *arg0, s32 arg1) {
 
 /* Creates the invented stadium with the big neon signs (file org02) when that stadium is chosen. */
 s32 Org02Stadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x8F0);
+    s32 result = (s32)Memory_New(0x8F0);
     if (result != 0) {
         result = (s32)Org02Stadium_Create((s32 *)result, arg1);
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -274,10 +274,6 @@ typedef struct {
     u8 sign2Anim[0x18]; H704370 sign2Material; s32 sign2Picture; s32 sign2Palette; s32 sign2Time; s32 sign2Frame; s32 sign2Wait; s32 targetPart;
     u8 sign3Anim[0x18]; H704370 sign3Material; s32 sign3Picture; s32 sign3Palette; s32 sign3Time; s32 sign3Frame; s32 showPart;
 } S704370;
-extern "C" int FileData_LoadTexture(int, int);
-extern "C" int FileData_LoadPalette(int, int);
-extern "C" void TextureReplace_SetSource(void *, void *);
-extern "C" void TextureReplace_SetTarget(void *, int);
 /* Prepares the invented stadium with the big neon signs (file org02) once its files are loaded: three signs with
    moving pictures. */
 extern "C" void Org02Stadium_Build(S704370 *p) {
@@ -291,9 +287,9 @@ extern "C" void Org02Stadium_Build(S704370 *p) {
                 s32 r;
                 p->sign1Material.id = 0x4d415443;
                 p->sign1Material.n = 0x10;
-                p->sign1Picture = FileData_LoadTexture(0x5f, 0x40000b60);
-                p->sign1Palette = FileData_LoadPalette(0x5f, 0x40000b84);
-                TextureReplace_SetTarget(p->sign1Anim, FileData_LoadTexture(0x5f, 0x40001440));
+                p->sign1Picture = (s32)FileData_LoadTexture(0x5f, 0x40000b60);
+                p->sign1Palette = (s32)FileData_LoadPalette(0x5f, 0x40000b84);
+                TextureReplace_SetTarget(p->sign1Anim, (void *)FileData_LoadTexture(0x5f, 0x40001440));
                 TextureReplace_SetSource(p->sign1Anim, &p->sign1Material);
                 r = ((s32 (*)(void))TextureSet_Create)();
                 ((void (*)(s32, void *))TextureSet_AddHook)(r, p->sign1Anim);
@@ -304,9 +300,9 @@ extern "C" void Org02Stadium_Build(S704370 *p) {
                 p->targetPart = i;
                 p->sign2Material.id = 0x4d415443;
                 p->sign2Material.n = 0x10;
-                p->sign2Picture = FileData_LoadTexture(0x5f, 0x40000ee0);
-                p->sign2Palette = FileData_LoadPalette(0x5f, 0x40000f04);
-                TextureReplace_SetTarget(p->sign2Anim, FileData_LoadTexture(0x5f, 0x400014c0));
+                p->sign2Picture = (s32)FileData_LoadTexture(0x5f, 0x40000ee0);
+                p->sign2Palette = (s32)FileData_LoadPalette(0x5f, 0x40000f04);
+                TextureReplace_SetTarget(p->sign2Anim, (void *)FileData_LoadTexture(0x5f, 0x400014c0));
                 TextureReplace_SetSource(p->sign2Anim, &p->sign1Material);
                 r = ((s32 (*)(void))TextureSet_Create)();
                 ((void (*)(s32, void *))TextureSet_AddHook)(r, p->sign2Anim);
@@ -317,11 +313,11 @@ extern "C" void Org02Stadium_Build(S704370 *p) {
                 p->showPart = i;
                 p->sign3Material.id = 0x4d415443;
                 p->sign3Material.n = 0x10;
-                p->sign3Picture = FileData_LoadTexture(0x5f, 0x40001020);
-                p->sign3Palette = FileData_LoadPalette(0x5f, 0x40001044);
+                p->sign3Picture = (s32)FileData_LoadTexture(0x5f, 0x40001020);
+                p->sign3Palette = (s32)FileData_LoadPalette(0x5f, 0x40001044);
                 TextureReplace_SetSource(p->sign3Anim, &p->sign3Material);
                 r = ((s32 (*)(void))TextureSet_Create)();
-                TextureReplace_SetTarget(p->sign3Anim, FileData_LoadTexture(0x5f, 0x40001540));
+                TextureReplace_SetTarget(p->sign3Anim, (void *)FileData_LoadTexture(0x5f, 0x40001540));
                 ((void (*)(s32, void *))TextureSet_AddHook)(r, p->sign3Anim);
                 ((void (*)(void *, s32))ModelNode_SetTextureSet)(p->parts[i], r);
                 if (r != 0) ((C704370 *)r)->v0();
@@ -338,9 +334,6 @@ typedef struct {
     u8 sign2Anim[0x18]; u8 sign2Material[8]; s32 sign2Picture; s32 sign2Palette; s32 sign2Time; s32 sign2Frame; s32 sign2Wait; u8 pad8a0[4];
     u8 sign3Anim[0x18]; u8 sign3Material[8]; s32 sign3Picture; s32 sign3Palette; s32 sign3Time; s32 sign3Frame; u8 pad8d4[4]; u8 showOn;
 } S7045EC;
-extern int FileData_LoadTexture();
-extern int FileData_LoadPalette();
-extern void TextureReplace_SetSource(void *, void *);
 
 u32 lbl_1_data_166508[4] = {0x40000b60, 0x40000c40, 0x40000d20, 0x40000e00};
 static u32 b7045[4] = {0x40000b84, 0x40000c64, 0x40000d44, 0x40000e24};
@@ -354,22 +347,22 @@ extern "C" void Org02Stadium_Update(S7045EC *p) {
     if (p->sign1Time++ > 15) {
         p->sign1Time = 0;
         if (++p->sign1Frame > 3) p->sign1Frame = 0;
-        p->sign1Picture = FileData_LoadTexture(0x5f, lbl_1_data_166508[p->sign1Frame]);
-        p->sign1Palette = FileData_LoadPalette(0x5f, b7045[p->sign1Frame]);
+        p->sign1Picture = (s32)FileData_LoadTexture(0x5f, lbl_1_data_166508[p->sign1Frame]);
+        p->sign1Palette = (s32)FileData_LoadPalette(0x5f, b7045[p->sign1Frame]);
         TextureReplace_SetSource(p->sign1Anim, p->sign1Material);
     }
     if (p->sign2Time++ > p->sign2Wait) {
         p->sign2Time = 0;
         if (++p->sign2Frame > 1) p->sign2Frame = 0;
-        p->sign2Picture = FileData_LoadTexture(0x5f, c7045[p->sign2Frame]);
-        p->sign2Palette = FileData_LoadPalette(0x5f, d7045[p->sign2Frame]);
+        p->sign2Picture = (s32)FileData_LoadTexture(0x5f, c7045[p->sign2Frame]);
+        p->sign2Palette = (s32)FileData_LoadPalette(0x5f, d7045[p->sign2Frame]);
         TextureReplace_SetSource(p->sign2Anim, p->sign2Material);
     }
     if (p->showOn != 0 && p->sign3Time++ > 6) {
         p->sign3Time = 0;
         if (++p->sign3Frame > 2) p->sign3Frame = 0;
-        p->sign3Picture = FileData_LoadTexture(0x5f, e7045[p->sign3Frame]);
-        p->sign3Palette = FileData_LoadPalette(0x5f, f7045[p->sign3Frame]);
+        p->sign3Picture = (s32)FileData_LoadTexture(0x5f, e7045[p->sign3Frame]);
+        p->sign3Palette = (s32)FileData_LoadPalette(0x5f, f7045[p->sign3Frame]);
         TextureReplace_SetSource(p->sign3Anim, p->sign3Material);
     }
 }

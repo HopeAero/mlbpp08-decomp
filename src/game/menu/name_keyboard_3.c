@@ -7,6 +7,7 @@
 #include "engine/math/vec.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/number_text.h"
+#include "game/edit/looks_editor.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -743,8 +744,6 @@ void SlideGroup_FindClippedParts(void *arg0) {
 }
 
 extern void *gPaneTypeId;
-extern s32 Node_GetChild(s32, s32);
-extern s32 Node_CountChildren(s32);
 #pragma cplusplus on
 /* Goes through a piece and all that hangs from it, noting the parts with their own frame. */
 extern "C" void SlideGroup_AddClippedParts(void *arg0, s32 arg1, s32 arg2) {
@@ -758,8 +757,8 @@ extern "C" void SlideGroup_AddClippedParts(void *arg0, s32 arg1, s32 arg2) {
             ClippedParts_Add((char *)arg0 + 0x5c, &sp8);
         }
     }
-    for (arg2 = 0; arg2 < Node_CountChildren(arg1); arg2++) {
-        SlideGroup_AddClippedParts(arg0, Node_GetChild(arg1, arg2), 0);
+    for (arg2 = 0; arg2 < Node_CountChildren((void *)arg1); arg2++) {
+        SlideGroup_AddClippedParts(arg0, (s32)Node_GetChild((void *)arg1, arg2), 0);
     }
 }
 #pragma cplusplus reset

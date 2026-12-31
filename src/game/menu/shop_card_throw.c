@@ -11,6 +11,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/page_scroll_list.h"
 #include "engine/math/mtx.h"
+#include "engine/sound/sound_director.h"
+#include "game/screen.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -95,7 +97,6 @@ public:
     virtual void vf44();
 };
 extern "C" void *ShopCardThrow_Create(void *);
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -408,7 +409,7 @@ extern "C" void *ShopCardThrow_New(s32 arg0) {
         obj = ShopCardThrow_Create(obj);
     }
     if (obj != 0) {
-        Screen_AttachNode(obj, arg0);
+        Screen_AttachNode(obj, (void *)arg0);
         ((VCls44 *)obj)->vf44();
     }
     return obj;
@@ -529,7 +530,6 @@ extern "C" void *ShopCardThrow_Destroy(void *arg0, s32 arg1) {
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" {
-void TexQuad_Show(Quad_6D3A14 *, s32);
 void TexQuad_SetSize(void *, f32, f32);
 void TexQuad_SetTexelRect(Quad_6D3A14 *, s32, s32, s32, s32);
 }
@@ -554,12 +554,12 @@ extern "C" void ShopCardThrow_Build(Cards_6D3A14 *self) {
         TexQuad_SetSize(self->cards[i], 176.0f, 243.0f);
         TexQuad_SetTexelRect(self->cards[i], 0, 0, 176, 243);
     }
-    Screen_AttachNode(&self->back, (s32)self);
+    Screen_AttachNode(&self->back, (void *)self);
     Pane_SetRoot(&self->back, 0);
     Picture_Load(&self->back, 0x680, backPicture_6D3C54);
     self->back.setVisible(0);
     self->backY = Pane_GetY(&self->back);
-    Screen_AttachNode(&self->title, (s32)self);
+    Screen_AttachNode(&self->title, (void *)self);
     Pane_SetRoot(&self->title, 0);
     Picture_Load(&self->title, 0x680, titlePicture_6D3C54);
     self->title.setVisible(0);
@@ -773,7 +773,7 @@ extern "C" s32 ShopCardThrow_Update(Cards_6D3A14 *self) {
 #pragma cplusplus on
 extern "C" {
 Mtx34_6D3A14 *Mtx_ScaleRowsXYZ(Mtx34_6D3A14 *, f32, f32, f32);
-Vec4_6D3A14 *Mtx_MultVec4(Vec4_6D3A14 *, const Mtx34_6D3A14 *, const Vec4_6D3A14 *);
+void Mtx_MultVec4(f32 *, void *, void *);
 void Vec_AddSelf(Vec4_6D3A14 *, const Vec4_6D3A14 *);
 }
 /* Is any part of a card on the screen? */
@@ -802,7 +802,7 @@ extern "C" s32 ShopCardThrow_IsCardOnScreen(Cards_6D3A14 *self, s32 card) {
     s32 i;
     for (i = 0; i < 4; i++) {
         Vec4_6D3A14 v;
-        Mtx_MultVec4(&v, &m, &corners[i]);
+        Mtx_MultVec4((f32 *)&v, &m, &corners[i]);
         copyVec_6D3A14(&at[i], v);
         Vec_AddSelf(&at[i], &place);
     }

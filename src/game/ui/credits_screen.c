@@ -33,6 +33,7 @@
 #include "game/model/model_set.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/credits_items.h"
+#include "game/roster/pitch_list.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -794,7 +795,6 @@ void *CreditsItem_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void Math_SetFourOnes(void *);
 #pragma dont_inline on
 void *CreditsColoredSprite_Create(void *arg0) {
     char *end;
@@ -805,7 +805,7 @@ void *CreditsColoredSprite_Create(void *arg0) {
     p = (char *)arg0 + 0x160;
     end = (char *)arg0 + 0x1A0;
     do {
-        Math_SetFourOnes(p);
+        Math_SetFourOnes((f32 *)p);
         p += 0x10;
     } while (p < end);
     return arg0;
@@ -867,7 +867,7 @@ extern "C" void AmbientLight_Destroy(void *, int);
 extern "C" void DirectionalLight_Destroy(void *);
 extern "C" void *MenuBatterModel_Destroy(void *, s32);
 extern "C" void ModelFiles_ReleaseList(void *, s32);
-extern "C" void ModelFiles_ReleaseMemory(void *);
+extern "C" void ModelFiles_ReleaseMemory(u8 *);
 extern "C" s32 ModelFiles_HasMemory(void *);
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -982,7 +982,7 @@ extern "C" void *CreditsScreen_Destroy(u8 *self, s32 flag) {
             }
         }
         if (ModelFiles_HasMemory(ModelFiles_Get()) != 0) {
-            ModelFiles_ReleaseMemory(ModelFiles_Get());
+            ModelFiles_ReleaseMemory((u8 *)ModelFiles_Get());
         }
         ModelFiles_ReleaseList(ModelFiles_Get(), 3);
         ModelFiles_ReleaseList(ModelFiles_Get(), 7);
@@ -1032,13 +1032,13 @@ extern s32 Season_GetTeamStadium(void *);
 extern void Scene_HideBackground(void *);
 extern s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern void Model_LoadFiles(void *, s32);
-extern void ModelFiles_LoadMenuUniform(void *, s32, s32);
+extern void ModelFiles_LoadMenuUniform(void *, s32 *, s32);
 #pragma cplusplus on
 extern "C" s32 Season_GetTeamStadium(void *);
 extern "C" void Scene_HideBackground(void *);
 extern "C" s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern "C" void Model_LoadFiles(void *, s32);
-extern "C" void ModelFiles_LoadMenuUniform(void *, s32, s32);
+extern "C" void ModelFiles_LoadMenuUniform(void *, s32 *, s32);
 extern "C" void CreditsScreen_LoadFiles(u8 *arg0) {
     s32 type;
 
@@ -1062,7 +1062,7 @@ extern "C" void CreditsScreen_LoadFiles(u8 *arg0) {
     ModelFiles_CreateMemory(ModelFiles_Get(), 2, 4);
     Model_LoadFiles(ModelFiles_Get(), 3);
     *(s32 *)(arg0 + 0x5569C) = CreditsScreen_GetBatterUniform(arg0, Scene_GetPrevious(Scene_GetManager()));
-    ModelFiles_LoadMenuUniform(ModelFiles_Get(), *(s32 *)(arg0 + 0x5569C), 0);
+    ModelFiles_LoadMenuUniform(ModelFiles_Get(), (s32 *)(*(s32 *)(arg0 + 0x5569C)), 0);
     arg0[0x3ECD8] = 1;
     arg0[0x3ECD6] = 1;
     arg0[0x3ECD9] = 1;
@@ -1165,8 +1165,8 @@ extern "C" void CreditsScreen_Update(C2BC744 *self) {
                     CreditsScreen_UpdateItem(self, (u8 *)&self->it[n]);
                 }
                 V2BC744 a, b;
-                Math_SetFourOnes(&a);
-                Math_SetFourOnes(&b);
+                Math_SetFourOnes((f32 *)&a);
+                Math_SetFourOnes((f32 *)&b);
                 Math_CopyFourFloats(&a, &((Cam2BC744 *)&self->cam)->get(0, 0));
                 Math_CopyFourFloats(&b, &((Cam2BC744 *)&self->cam)->get(2, 0));
                 Quad_SetCornerColor((u8 *)self + 0x3b00, 0, &a);
@@ -1174,12 +1174,12 @@ extern "C" void CreditsScreen_Update(C2BC744 *self) {
                 Quad_SetCornerColor((u8 *)self + 0x3b00, 2, &a);
                 Quad_SetCornerColor((u8 *)self + 0x3b00, 3, &b);
                 V2BC744 c, d, e, f, g, h;
-                Math_SetFourOnes(&c);
-                Math_SetFourOnes(&d);
-                Math_SetFourOnes(&e);
-                Math_SetFourOnes(&f);
-                Math_SetFourOnes(&g);
-                Math_SetFourOnes(&h);
+                Math_SetFourOnes((f32 *)&c);
+                Math_SetFourOnes((f32 *)&d);
+                Math_SetFourOnes((f32 *)&e);
+                Math_SetFourOnes((f32 *)&f);
+                Math_SetFourOnes((f32 *)&g);
+                Math_SetFourOnes((f32 *)&h);
                 Math_CopyFourFloats(&d, &((Cam2BC744 *)&self->cam)->get(5, 0));
                 ((void (*)(void *, void *))Node_SetColor)((u8 *)self + 0x39f0, &d);
                 Math_CopyFourFloats(&e, &((Cam2BC744 *)&self->cam)->get(6, 0));
@@ -2104,7 +2104,7 @@ extern "C" void CreditsScreen_FadeShade(u8 *arg0, u8 *arg1)
     f32 zero[4] __attribute__((aligned(16)));
     f32 clear[4] __attribute__((aligned(16)));
 
-    Math_SetFourOnes(color);
+    Math_SetFourOnes((f32 *)color);
     *(f32 *)(arg1 + 0x100) += lbl_1_rodata_2407C[0];
     CreditsScreen_BlendColors(mixed, arg0, *(f32 *)(arg1 + 0x100), arg1 + 0x120, arg1 + 0x130);
     Math_CopyFourFloats(color, mixed);

@@ -55,7 +55,7 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus on
 class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
@@ -184,7 +184,7 @@ void LeagueAutoPress_Update(void *);
 void Screen_SetState(void *, s32);
 void LeagueAutoPress_Start(void *);
 void LeagueInput_SetWait(s32, s32);
-void *Screen_GetLayer(s32, s32);
+s32 Screen_GetLayer(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -434,8 +434,8 @@ s32 LeagueAutoPress_IsOn(u8 *);
 #pragma opt_strength_reduction on
 #pragma dont_inline on
 extern "C" {
-void *Screen_GetLayer(s32, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void NumberText_SetAlign(void *, s32);
-void SeasonLayout_GetPicturePosition(void *, s32, s32);   void NumberText_SetValue(s32, s32, s32, s32);
+s32 Screen_GetLayer(void *, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void NumberText_SetAlign(void *, s32);
+void SeasonLayout_GetPicturePosition(void *, s32, s32);   void NumberText_SetValue(void *, s32, s32, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 
@@ -604,7 +604,7 @@ void LeagueMainMenu_Build(u8 *arg0) {
     LeagueMainMenu_BuildMatchList(arg0);
     LeagueMainMenu_BuildMatchCards(arg0);
     LeagueMainMenu_BuildRanking(arg0);
-    *(void **)(arg0 + 0x2BB4) = YesNoWindow_Add(Screen_GetLayer((s32)arg0, 0xD), 1, 5, 0, 0);
+    *(void **)(arg0 + 0x2BB4) = YesNoWindow_Add((void *)Screen_GetLayer((void *)arg0, 0xD), 1, 5, 0, 0);
     LeagueMainMenu_BuildCursors(arg0);
     LeagueMainMenu_BuildStartWindow(arg0);
     LeagueMainMenu_InitCursor(arg0);
@@ -930,7 +930,7 @@ void LeagueMainMenu_TrySkipToPlayoff(void *arg0) {
 
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 void LeagueMainMenu_BuildCursors(void *arg0) {
-    extern void *Screen_GetLayer(s32, s32);
+    extern s32 Screen_GetLayer(void *, s32);
     extern void Math_SetPoint(void *, f32, f32);
     extern void CursorFrame_SetSize(void *, f32, f32);
     extern void CursorFrame_SetKind(void *, s32);
@@ -938,8 +938,8 @@ void LeagueMainMenu_BuildCursors(void *arg0) {
     void *h[2];
     s32 i;
 
-    h[0] = Screen_GetLayer((s32)arg0, 0xC);
-    h[1] = Screen_GetLayer((s32)arg0, 0xA);
+    h[0] = (void *)Screen_GetLayer((void *)arg0, 0xC);
+    h[1] = (void *)Screen_GetLayer((void *)arg0, 0xA);
     {
     s32 ids[2] = { 0, 1 };
     Math_SetPoint(pos[0], 65.0f, 45.0f);
@@ -1038,7 +1038,7 @@ void LeagueMainMenu_BuildButtons(void *arg0) {
     s32 *b = (s32 *)lbl_1_data_129F84;
     s32 i;
     for (i = 0; i < 5; i++) {
-        void *h = Picture_AddFromFile(Screen_GetLayer((s32)arg0, 0xc), 0x945, *a, 0);
+        void *h = Picture_AddFromFile((void *)Screen_GetLayer((void *)arg0, 0xc), 0x945, *a, 0);
         *(void **)(p + 0x2BCC) = h;
         Pane_SetRoot(h, 0);
         SeasonLayout_GetPicturePosition(buf, 0x93e, *b);
@@ -1062,7 +1062,7 @@ void LeagueMainMenu_BuildDayNumber(u8 *arg0) {
     s32 *t = (s32 *)lbl_1_data_129F70;
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    void *h = Screen_GetLayer((s32)arg0, 0xC);
+    void *h = (void *)Screen_GetLayer((void *)arg0, 0xC);
     *(void **)(arg0 + 0x2BE0) = Picture_AddFromFile(h, 0x945, t[10], 0);
     Pane_SetRoot(*(void **)(arg0 + 0x2BE0), 0);
     SeasonLayout_GetPicturePosition(a, 0x93E, t[11]);
@@ -1077,14 +1077,14 @@ void LeagueMainMenu_BuildDayNumber(u8 *arg0) {
 }
 
 void LeagueMainMenu_SetDayNumber(u8 *arg0, s32 arg1) {
-    NumberText_SetValue(*(s32 *)(arg0 + 0x2BE4), arg1, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x2BE4)), arg1, 1, 0);
 }
 
 void LeagueMainMenu_BuildMatchList(u8 *arg0) {
     extern void *LeagueMatchList_New(void);
     extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
-    Screen_GetLayer((s32)arg0, 0xA);
+    Screen_GetLayer((void *)arg0, 0xA);
     *(void **)(arg0 + 0x2BE8) = LeagueMatchList_New();
     Pane_SetRoot(*(void **)(arg0 + 0x2BE8), 0);
     SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_129FA4);
@@ -1100,7 +1100,7 @@ extern "C" void LeagueMainMenu_BuildMatchCards(void *arg) {
     void *a;
     s32 i;
     u8 *arg0 = (u8 *)arg;
-    a = Screen_GetLayer((s32)arg0, 10);
+    a = (void *)Screen_GetLayer((void *)arg0, 10);
     n = League_GetMatchesPerDay();
     p = arg0;
     for (i = 0; i < n; p += 4, i++) {
@@ -1152,7 +1152,7 @@ extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
     void *a;
     u8 *list;
     s32 i;
-    a = Screen_GetLayer((s32)arg0x, 9);
+    a = (void *)Screen_GetLayer((void *)arg0x, 9);
     Math_ClearVec4(pos);
     *(void **)((u8 *)arg0x + 0x2BF8) = LeagueRankBoard_New((s32)a);
     Pane_SetRoot(*(void **)((u8 *)arg0x + 0x2BF8), 0);
@@ -1267,9 +1267,9 @@ void LeagueMainMenu_AutoPress(void *arg0) {
 }
 
 void LeagueMainMenu_BuildStartWindow(void *arg0) {
-    extern void *Screen_GetLayer(s32, s32);
+    extern s32 Screen_GetLayer(void *, s32);
     extern void *LeagueStartWindow_New(void *, void *);
-    *(void **)((u8 *)arg0 + 0x2C14) = LeagueStartWindow_New(arg0, Screen_GetLayer((s32)arg0, 0xD));
+    *(void **)((u8 *)arg0 + 0x2C14) = LeagueStartWindow_New(arg0, (void *)Screen_GetLayer((void *)arg0, 0xD));
 }
 
 #pragma cplusplus on

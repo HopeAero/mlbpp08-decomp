@@ -18,6 +18,7 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/arrange/uniform_editor.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/roster/pitch_chart.h"
 
 void LifeAmountInput_StepWait(void *);
 void LifeAmountInput_StepChange(void *);
@@ -389,7 +390,6 @@ extern "C" void LifeAmountInput_Close(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void GradeIcon_SetPicture(void *, s32);
 /* Writes the number, kept between its limits. */
 void LifeAmountInput_SetValue(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;
@@ -480,7 +480,6 @@ typedef struct {
 extern void *lbl_1_data_13DF28[];
 void *Picture_AddFromFile(void *, s32, void *, s32);
 void NumberText_SetAlign(void *, s32);
-void *GradeIcon_CreateIn(void *);
 void Pane_SetRect(void *, void *);
 void LifeAmountInput_SetDigitWidth(L4BF290_Obj *, int);
 void LifeAmountInput_SetLimits(L4BF290_Obj *, int, int);

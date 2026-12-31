@@ -18,6 +18,8 @@ void Life_AddTitleToHistory(s32);
 void Life_AddTransferToHistory(s32, u16);
 void Life_AddSigningToHistory(s32, s32);
 s32 Life_HasHistoryEvent(s32, u16);
+void *LifeHelpText_GetTitle(void *, s32);
+void *LifeHelpText_GetBody(void *, s32);
 
 #ifdef __cplusplus
 }

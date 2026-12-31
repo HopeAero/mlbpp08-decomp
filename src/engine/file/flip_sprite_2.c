@@ -7,13 +7,12 @@
 #include "engine/file/flip_sprite.h"
 #include "engine/scene/node3d.h"
 #include "engine/2d/palette_anim.h"
+#include "engine/model/model_node.h"
 
-s32 FileData_LoadModel(s32, s32);
-void ModelNode_SetModel(void *, s32);
+void ModelNode_SetModel(void *, void *);
 
 void *memset(void *, int, u32);
 extern void *lbl_80145F08[];
-extern void *ModelNode_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -102,7 +101,7 @@ void FlipSprite_Load(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg
     s32 *q;
     s32 v;
     Node_Attach((u8 *)arg0 + 0x40, (void *)arg1);
-    ModelNode_SetModel((u8 *)arg0 + 0x40, FileData_LoadModel(arg2, arg3));
+    ModelNode_SetModel((u8 *)arg0 + 0x40, (void *)FileData_LoadModel(arg2, arg3));
     if (arg4 != 0) {
         p = (s32 *)FileData_GetAddress(arg2, arg4);
         q = p;

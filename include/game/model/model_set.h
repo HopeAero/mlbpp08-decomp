@@ -44,6 +44,13 @@ void *ModelSet_Create(void *);
 void *ModelSet_Destroy(void *, s32);
 f32 SwingReach_GetBackShare(void *);
 void CharacterViews_LoadFiles(void *);
+void *MotionFiles_GetBattingForm(void *, s32);
+void *MotionFiles_GetBatterShared(void *);
+void *MotionFiles_GetBatterExtra(void *);
+void *MotionFiles_GetPitchingForm(void *, s32);
+void *MotionFiles_GetCatcherMotions(void *);
+void *MotionFiles_GetUmpireMotions(void *);
+void SwingReach_SetAim(void *, void *, f32, f32, f32, f32);
 
 #ifdef __cplusplus
 }

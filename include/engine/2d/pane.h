@@ -57,6 +57,8 @@ void Pane_EndClip(void *);
 void Pane_SetScissor(void *);
 void Pane_AddRotX(void *, f32);
 void Pane_AddRect(void *, void *);
+void Pane_SetRotX(void *, f32);
+void Pane_SetScale(void *, void *);
 
 #ifdef __cplusplus
 }

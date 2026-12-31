@@ -24,6 +24,7 @@
 #include "game/ui/stretch_frame.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/row_widgets.h"
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -64,7 +65,6 @@ void *TeamIdStore_Create(void *);
 void *StandingsCalc_Get(void);
 void StandingsEntry_Init(F3A1550 *);
 typedef struct Ent3B3668 { u8 a; u32 b; u32 c; u8 d; u8 e; } Ent3B3668;
-extern int StandingsCalc_CalcMagicNumber(void *, int, int);
 extern void fn_1_14348(void *);
 #pragma cplusplus on
 class Obj3A2758 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -114,7 +114,7 @@ void Screen_Update(void *);
 void Screen_SetState(void *, s32);
 s32 ListCursor_MoveUp(void *);
 void LeagueStatsMenu_AfterMove(void *);
-void *Screen_GetLayer(s32, s32);
+s32 Screen_GetLayer(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 #pragma cplusplus on
 struct Unk3A2AB0 {
@@ -611,7 +611,7 @@ extern void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-extern void *Screen_GetLayer(s32, s32);
+extern s32 Screen_GetLayer(void *, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
@@ -644,7 +644,6 @@ extern "C" void League_InitStandings(u32 arg0) {
 #pragma dont_inline off
 extern "C" s32 StandingsSortEntry_Init(s32);
 extern "C" void StandingsEntry_Copy(s32 *, s32 *);
-extern "C" void StandingsCalc_SortTeams(void *, void *, u32);
 extern "C" void League_UpdateStandings(void) {
     extern const s32 lbl_1_rodata_28360[];
     struct Entry {
@@ -712,7 +711,7 @@ u8 League_CalcMagicNumber(void) {
     int a;
     a = League_GetStandings();
     b = ((s32 (*)(void))League_GetTeamCount)();
-    return StandingsCalc_CalcMagicNumber(StandingsCalc_Get(), a, b);
+    return StandingsCalc_CalcMagicNumber(StandingsCalc_Get(), (u8 *)a, b);
 }
 typedef struct { u8 p0[3]; u8 id; u8 p1[0x803 - 4]; u8 wins; u8 p2[0x89c - 0x804]; } Team3A1620;
 typedef struct { u8 p0[0x6d8]; Team3A1620 t[2]; } G3A1620;
@@ -1500,7 +1499,7 @@ extern "C" void LeagueStatsMenu_PressCancel(Unk3A2AB0 *arg0) {
 #pragma cplusplus reset
 
 void LeagueStatsMenu_BuildCursor(void *arg0) {
-    void *p = CursorFrame_New(Screen_GetLayer((s32)arg0, 0xB), 0);
+    void *p = CursorFrame_New((void *)Screen_GetLayer((void *)arg0, 0xB), 0);
     *(void **)((u8 *)arg0 + 0x2BA8) = p;
     Pane_SetRoot(p, 0);
     CursorFrame_SetKind(*(void **)((u8 *)arg0 + 0x2BA8), 0);
@@ -1550,8 +1549,8 @@ void LeagueStatsMenu_BuildButtons(void *arg0) {
     void *h;
     u32 i;
     u32 j;
-    Screen_GetLayer((s32)arg0, 0xC);
-    h = Screen_GetLayer((s32)arg0, 0xB);
+    Screen_GetLayer((void *)arg0, 0xC);
+    h = (void *)Screen_GetLayer((void *)arg0, 0xB);
     Screen_AddTitle(arg0, 0xBF9, a[0]);
     q = arg0;
     b = a + 2;
@@ -1583,7 +1582,7 @@ extern u16 lbl_1_data_12B4D0[];
 void LeagueStatsMenu_BuildHelp(void *arg0) {
     extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
-    void *p = HelpBox_New(Screen_GetLayer((s32)arg0, 0xB), 0x100, 0x30);
+    void *p = HelpBox_New((void *)Screen_GetLayer((void *)arg0, 0xB), 0x100, 0x30);
     *(void **)((u8 *)arg0 + 0x2C48) = p;
     Pane_SetRoot(p, 0);
     SeasonLayout_GetPicturePosition(v, 0xBF9, lbl_1_data_12B4C8[0]);

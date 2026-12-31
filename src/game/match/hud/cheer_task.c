@@ -73,12 +73,6 @@ typedef struct SeqSm6D37BC {
 
 extern u8 *gMatch;
 extern void *SeasonCheer_Pick(void *, void *, void *);
-extern int SeasonCheer_GetWaitTime(void *, void *);
-extern f32 SeasonCheer_GetMotionSpeed(void *, void *);
-extern int SeasonCheer_GetText(void *, void *);
-extern int SeasonCheer_GetMotion(void *, void *);
-extern int SeasonCheer_GetPose(void *, void *);
-extern int SeasonCheer_GetCharacter(void *, void *);
 extern void CheerPanel_SetMessage(void *, f32, int, int, int, int, int);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
@@ -462,7 +456,7 @@ extern "C" void CheerTask_TryShow(u8 *arg0) {
     if (p != 0) {
         a = SeasonCheer_GetWaitTime(SeasonCheer_Get(), p);
         b = SeasonCheer_GetMotionSpeed(SeasonCheer_Get(), p);
-        c = SeasonCheer_GetText(SeasonCheer_Get(), p);
+        c = (s32)SeasonCheer_GetText(SeasonCheer_Get(), p);
         d = SeasonCheer_GetMotion(SeasonCheer_Get(), p);
         e = SeasonCheer_GetPose(SeasonCheer_Get(), p);
         CheerPanel_SetMessage(*(void **)(arg0 + 0x38), b, SeasonCheer_GetCharacter(SeasonCheer_Get(), p), e, d, c, a);

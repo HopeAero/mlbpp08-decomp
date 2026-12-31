@@ -22,6 +22,8 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/league/league_options_menu.h"
 #include "game/life/life_debut_scene.h"
+#include "game/season/season_dates.h"
+#include "game/ui/page_scroll_list.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -158,7 +160,6 @@ typedef struct L643_Ent { s32 a, b, c, d, e, f, g, h, i; } L643_Ent;
 /* The league editor's team slots: 2 leagues x 3 divisions x 7, and how they were on entering the screen. */
 typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]; } L643_Obj;
 extern void MonthlyAward_StorePlayer(s32, s32, s32, void *);
-extern s32 Season_CalcOffsetDate(void *, s32);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void *Season_GetCalendar(void);
 extern s32 Season_GetEventDate(void *, s32);
@@ -229,7 +230,7 @@ extern void TeamIdList_Empty(void);
 extern void TeamIdList_Add(void*, void*);
 extern s32 lbl_1_data_155F90[];
 extern s32 TeamEntry_IsInLeague(void *, void *);
-extern s32 Season_IsInPeriod(void *, s32, void *);
+extern s32 Season_IsInPeriod(void *, s32, s32);
 extern s32 Schedule_HasGame();
 extern void *Schedule_GetSlot(void *, s32);
 extern s32 Schedule_IsGameTeam(void *, s32, s32);
@@ -277,10 +278,8 @@ public:
     virtual void vf4C();
     virtual void vf50(int, int);
 };
-extern "C" void *ScrollListBase_GetLayerNode(void *, int);
 #pragma cplusplus reset
 void CalendarList_MergeSort(void *, void *, s32, s32, s32);
-s32 ScrollListBase_GetIndex(void *);
 void *CalendarRowPtr_GetRow(void *);
 void *CalendarListRow_Create(void *);
 void *CalendarListRow_Destroy(void *, s32);
@@ -1050,7 +1049,7 @@ void (Postseason_SetupDivisionSeries)(s32 side)
 #pragma dont_inline reset
 
 #pragma peephole off
-extern void SeasonPlayerRecord_SetPlayerId(void *, s32);
+extern void SeasonPlayerRecord_SetPlayerId(void *, void *);
 #pragma scheduling reset
 
 #pragma scheduling off
@@ -1587,7 +1586,7 @@ void CalendarList_AddRule(s32 *arg0, s32 arg1, s32 arg2)
 /* Adds to the calendar's list an event counted from the All-Star Game. */
 void CalendarList_AddOffset(s32 *arg0, s32 arg1, s32 arg2)
 {
-    arg0[0] = Season_CalcOffsetDate(Season_GetCalendar(), arg1);
+    arg0[0] = Season_CalcOffsetDate((s32)Season_GetCalendar(), arg1);
     arg0[1] = arg2;
 }
 
@@ -1735,7 +1734,7 @@ extern "C" void CalendarList_SetVisible(L629ADC_VObj *arg0, int arg1) {
 #pragma cplusplus reset
 /* Gives the day before the event chosen in the calendar's list. */
 s32 CalendarList_GetChosenDay(u8 *arg0) {
-    s32 r = CalendarEventRow_GetDay(CalendarRowPtr_GetRow(arg0 + ScrollListBase_GetIndex(arg0) * 4 + 0x8B8)) - 1;
+    s32 r = CalendarEventRow_GetDay(CalendarRowPtr_GetRow(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 4 + 0x8B8)) - 1;
     if (r < 0) {
         r = 0;
     }
@@ -1744,7 +1743,7 @@ s32 CalendarList_GetChosenDay(u8 *arg0) {
 
 extern void Player_SetTitlePlace(void *, s32, s32);
 void CalendarList_IsChosenAhead(u8 *arg0) {
-    CalendarEventRow_IsAhead(CalendarRowPtr_GetRow(arg0 + ScrollListBase_GetIndex(arg0) * 4 + 0x8B8));
+    CalendarEventRow_IsAhead(CalendarRowPtr_GetRow(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 4 + 0x8B8));
 }
 
 #pragma scheduling reset
@@ -2525,7 +2524,8 @@ s32 *LeagueData_GetTeamList(void *p) {
 }
 
 /* Notes for a place of the league which team plays there, in which league and division. */
-void Season_SetTeamInfo(u8 *p, s32 i, u32 a, u32 b, u32 c) {
+void Season_SetTeamInfo(u8 *p, void *i_, s32 a, s32 b, s32 c) {
+    s32 i = (s32)i_;
     L62B140_Word *w = (L62B140_Word *)(p + i * 4 + 0x80);
     w->hi = c;
     w->mid = b;
@@ -3014,7 +3014,8 @@ void MonthlyAward_StorePlayer(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 
 /* Gives the player or the pitcher of the month of a league. */
-u8 *MonthlyAward_GetPlayer(s32 arg0, s32 arg1, s32 arg2) {
+u8 *MonthlyAward_GetPlayer(void *arg0_, s32 arg1, s32 arg2) {
+    s32 arg0 = (s32)arg0_;
     return (u8 *)League_GetAwards((s32)Season_GetLeague((int)arg2)) + arg1 * 0xf0 + arg0 * 0x28;
 }
 
@@ -3026,7 +3027,8 @@ void MonthlyAward_StoreRookie(s32 arg0, s32 arg1, void *arg2) {
 }
 
 /* Gives the rookie of the month of a league. */
-u8 *MonthlyAward_GetRookie(s32 arg0, s32 arg1) {
+u8 *MonthlyAward_GetRookie(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     return (u8 *)League_GetAwards((s32)Season_GetLeague((int)arg1)) + arg0 * 0x28 + 0x1e0;
 }
 
@@ -3038,7 +3040,8 @@ void MonthlyAward_StoreReliever(s32 arg0, void *arg1) {
 }
 
 /* Gives the relief pitcher of the month. */
-u8 *MonthlyAward_GetReliever(s32 arg0) {
+u8 *MonthlyAward_GetReliever(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return (u8 *)League_GetAwards((s32)Season_GetLeague(0)) + arg0 * 0x28 + 0x2d0;
 }
 
@@ -3250,7 +3253,7 @@ void *Schedule_FindTeamGame(void *arg0, s32 arg1) {
     void *obj = Season_GetLeagueData();
     u32 i;
     void *p;
-    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, arg0) == 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, (s32)arg0) == 0) {
         return 0;
     }
     for (i = 0; i < 0x10; i++) {
@@ -3269,7 +3272,7 @@ s32 Schedule_CountGames(void *arg0) {
     void *obj;
     s32 n;
     u32 i;
-    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, arg0) == 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, (s32)arg0) == 0) {
         return 0;
     }
     obj = Season_GetLeagueData();
@@ -3291,7 +3294,7 @@ s32 Schedule_GetDayWinner(void *arg0, s32 arg1) {
     void *obj;
     u32 i;
     void *p;
-    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, arg0) == 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, (s32)arg0) == 0) {
         return 2;
     }
     obj = Season_GetLeagueData();
@@ -3309,7 +3312,7 @@ s32 Schedule_DidTeamWin(void *arg0, s32 arg1) {
     void *obj;
     u32 i;
     void *p;
-    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, arg0) == 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, (s32)arg0) == 0) {
         return 1;
     }
     obj = Season_GetLeagueData();
@@ -3331,7 +3334,7 @@ void Season_RollDayWeather(void *arg0) {
     s32 v;
     u32 i;
     void *p;
-    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, arg0) != 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, (s32)arg0) != 0) {
         obj = Season_GetLeagueData();
         for (i = 0; i < 0x10; i++) {
             p = Schedule_FindInTable(obj, arg0, i);
@@ -3350,7 +3353,7 @@ s32 Schedule_GetWeather(void *arg0, s32 arg1) {
     void *obj;
     u32 i;
     void *p;
-    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, arg0) == 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0x10, (s32)arg0) == 0) {
         return 0;
     }
     obj = Season_GetLeagueData();
@@ -3589,7 +3592,9 @@ s32 AllStar_CountPlayers(s32 arg0) {
 }
 
 /* Writes a player in the table of votes of a position. */
-void AllStar_StoreCandidate(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+void AllStar_StoreCandidate(void *arg0_, s32 arg1, void *arg2_, void *arg3) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg2 = (s32)arg2_;
     extern void *AllStar_CopyCandidate(void *, void *);
     u8 *p = LeagueData_GetAllStar(Season_GetLeagueData());
     p += arg0 * 0x6E0;
@@ -3634,7 +3639,7 @@ u8 *AllStar_GetCandidate(s32 arg0, s32 arg1, s32 arg2) {
 
 /* Notes the most valuable player of the All-Star Game and gives the user points if he is his. */
 void AllStar_SetMvp(void *arg0) {
-    SeasonPlayerRecord_SetPlayerId(LeagueData_GetAllStar(Season_GetLeagueData()) + 0x18EC, (s32)arg0);
+    SeasonPlayerRecord_SetPlayerId(LeagueData_GetAllStar(Season_GetLeagueData()) + 0x18EC, (void *)arg0);
     if (Match_IsSeasonMode() != 0 && (s32)Player_GetTeam(arg0) == (s32)Season_GetUserTeam()) {
         SeasonTrophies_AddAllStarMvp();
     }

@@ -6,6 +6,8 @@
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/screen.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -21,10 +23,8 @@ void *WindPanel_Create(u8 *, s32);
 struct VObjC9C88 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma cplusplus reset
 
-extern void Screen_AttachNode(void *, s32);
 extern s32 lbl_1_data_13F00[];
-extern void AnimatedSprite_SetData(s32, s32, s32, s32, s32);
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 AnimatedSprite_New(s32, void *);
 extern void fn_1_21CC4(s32, f32);
 extern void NumberText_SetAlign(void *, s32);
@@ -70,8 +70,8 @@ extern void *lbl_1_data_13F28[];
 extern s32 lbl_1_data_13F20[];
 extern void PictureGroup_Load(s32);
 extern s32 PictureGroup_New(s32);
-extern void PictureGroup_SetParent(s32, void *);
-extern void PictureGroup_SetRoot(s32, s32);
+extern void PictureGroup_SetParent(void *, void *);
+extern void PictureGroup_SetRoot(void *, s32);
 #pragma scheduling reset
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -184,15 +184,15 @@ s32 lbl_1_data_13F24 = 0x400065E4;
 void WindPanel_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     s16 *pos;
-    Screen_AttachNode(p + 0xE0, (s32)p);
+    Screen_AttachNode(p + 0xE0, (void *)p);
     Pane_SetRoot(p + 0xE0, 0);
     *(s32 *)(p + 0x1C0) = AnimatedSprite_New(*(s32 *)(p + 0xDC), p + 0xE0);
     Pane_SetRoot((void *)*(s32 *)(p + 0x1C0), 0);
-    AnimatedSprite_SetData(*(s32 *)(p + 0x1C0), 0x78, tblC9B6C[0], 0x78, idC9B6C);
+    AnimatedSprite_SetData((u8 *)(*(s32 *)(p + 0x1C0)), 0x78, tblC9B6C[0], 0x78, idC9B6C);
     fn_1_21CC4(*(s32 *)(p + 0x1C0), 0.5f);
     *(void **)(p + 0x1C4) = NumberText_Create(p + 0xE0, 1, 1);
     Pane_SetRoot(*(void **)(p + 0x1C4), 0);
-    NumberText_SetValue(*(s32 *)(p + 0x1C4), 0, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)(p + 0x1C4)), 0, 1, 0);
     NumberText_SetAlign(*(void **)(p + 0x1C4), 1);
     pos = Layout_GetPlace(0x78, lbl_1_data_13F24);
     Pane_SetPosXY(*(void **)(p + 0x1C4), (f32)pos[0], (f32)pos[1]);
@@ -204,11 +204,10 @@ void WindPanel_Build(void *arg0) {
 extern "C" void WindPanel_SetWind(u8 *arg0, s32 arg1, u8 arg2) {
     extern s32 lbl_1_data_13F00[];
     extern s32 lbl_1_data_13F20[];
-    extern void AnimatedSprite_SetData(s32, s32, s32, s32, s32);
-    extern void NumberText_SetValue(s32, s32, s32, s32);
+    extern void NumberText_SetValue(void *, s32, s32, s32);
     ((VObjC9C88 *)(arg0 + 0xe0))->v10(arg1 != 0);
-    AnimatedSprite_SetData(*(s32 *)(arg0 + 0x1c0), 0x78, lbl_1_data_13F00[arg2], 0x78, lbl_1_data_13F20[0]);
-    NumberText_SetValue(*(s32 *)(arg0 + 0x1c4), arg1, 1, 0);
+    AnimatedSprite_SetData((u8 *)(*(s32 *)(arg0 + 0x1c0)), 0x78, lbl_1_data_13F00[arg2], 0x78, lbl_1_data_13F20[0]);
+    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x1c4)), arg1, 1, 0);
 }
 #pragma cplusplus reset
 
@@ -240,10 +239,10 @@ void *Button_Create(s32 arg0, s32 arg1) {
         *(s32 *)(p + 0xdc) = 0;
     }
     if (p != NULL) {
-        Screen_AttachNode(p, arg1);
+        Screen_AttachNode(p, (void *)arg1);
         *(s32 *)(p + 0xdc) = PictureGroup_New(arg0);
-        PictureGroup_SetParent(*(s32 *)(p + 0xdc), p);
-        PictureGroup_SetRoot(*(s32 *)(p + 0xdc), 0);
+        PictureGroup_SetParent((void *)(*(s32 *)(p + 0xdc)), p);
+        PictureGroup_SetRoot((void *)(*(s32 *)(p + 0xdc)), 0);
     }
     return p;
 }

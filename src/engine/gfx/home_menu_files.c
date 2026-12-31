@@ -3,6 +3,8 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/gfx/file_loader.h"
+#include "engine/file/file_data.h"
+#include "engine/system/task.h"
 typedef struct { s32 a, b, c; } Rec12_E2C8;
 #include "unk8003E330.h"
 
@@ -49,7 +51,7 @@ typedef void (PtmfHolder::*FadeMethod)(s32);
 
 #pragma cplusplus reset
 
-s32 Memory_Free(s32);
+void Memory_Free(void *);
 
 typedef struct Unk8004E52C {
     s32 unk0;
@@ -247,21 +249,20 @@ void *HomeMenuFiles_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 Memory_New(M2C_UNK);
-M2C_UNK Task_Start(s32, s32, M2C_UNK);
+void *Memory_New(u32);
 
 s32 HomeMenuFiles_Start(s32 arg0) {
     s32 HomeMenuFiles_Create();
     s32 temp_r3;
     s32 var_r31;
 
-    temp_r3 = Memory_New(0x94);
+    temp_r3 = (s32)Memory_New(0x94);
     var_r31 = temp_r3;
     if (temp_r3 != 0) {
         var_r31 = HomeMenuFiles_Create();
     }
     if (var_r31 != 0) {
-        Task_Start(var_r31, arg0, -1);
+        Task_Start((void *)var_r31, (void *)arg0, -1);
     }
     return var_r31;
 }
@@ -276,7 +277,6 @@ s32 HomeMenuFiles_IsLoaded(void *arg0) {
 }
 
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1) {
-    s32 *FileData_GetAddress(s32, s32);
     Unk8004E52C result;
     Unk8004E52C record;
     Unk8004E52C record2;
@@ -284,7 +284,7 @@ Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1) {
     record = arg0->entries[arg1];
     result.unk0 = (s32)FileData_GetAddress(record.unk0, record.unk4);
     record2 = arg0->entries[arg1];
-    size = *FileData_GetAddress(record2.unk0, record2.unk8);
+    size = *(s32 *)FileData_GetAddress(record2.unk0, record2.unk8);
     result.unk4 = size;
     if (size & 31) {
         size += 32 - (size & 31);
@@ -294,10 +294,9 @@ Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1) {
 }
 
 s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *arg0, s32 arg1) {
-    s32 *FileData_GetAddress(s32, s32);
     Unk8004E52C record;
     record = arg0->entries[arg1];
-    return *FileData_GetAddress(record.unk0, record.unk8);
+    return *(s32 *)FileData_GetAddress(record.unk0, record.unk8);
 }
 
 #pragma cplusplus on
@@ -362,7 +361,7 @@ void HomeMenuFiles_UpdateDone(void) {
 
 }
 
-s32 Memory_Free(s32);
+void Memory_Free(void *);
 
 int *MtxStack_Create(int *arg0){*arg0=0;memset((char*)arg0+4,0,12);return arg0;}
 
@@ -370,7 +369,7 @@ void *MtxStack_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         int a = *(int *)((char *)arg0 + 8);
         if (a != 0) {
-            Memory_Free(a);
+            Memory_Free((void *)a);
             *(int *)((char *)arg0 + 8) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
@@ -378,7 +377,7 @@ void *MtxStack_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-int MtxStack_Alloc(void *arg0,int arg1){extern unsigned char gMem1Heap[];int value;value=*(int*)((char*)arg0+8);if(value){Memory_Free(value);*(int*)((char*)arg0+8)=0;}value=Heap_Alloc(gMem1Heap,arg1*0x30,0x20);*(int*)((char*)arg0+8)=value;if(!value)return 0;MTXInitStack((char*)arg0+4,arg1);*(int*)arg0=arg1;return 1;}
+int MtxStack_Alloc(void *arg0,int arg1){extern unsigned char gMem1Heap[];int value;value=*(int*)((char*)arg0+8);if(value){Memory_Free((void *)value);*(int*)((char*)arg0+8)=0;}value=Heap_Alloc(gMem1Heap,arg1*0x30,0x20);*(int*)((char*)arg0+8)=value;if(!value)return 0;MTXInitStack((char*)arg0+4,arg1);*(int*)arg0=arg1;return 1;}
 
 void *MTXPush(void *);
 void *MtxStack_Push(void *arg0, void *arg1) { extern void *MTXPush(void *); return MTXPush((char *)arg0 + 4); }

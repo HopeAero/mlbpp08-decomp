@@ -30,6 +30,15 @@
 #include "game/life/life_stats_panel.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_sheet.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/life/life_talk_free_day.h"
+#include "game/life/life_talk_match.h"
+#include "game/life/life_talk_night.h"
+#include "game/life/life_talk_screen.h"
+#include "game/model/model_set.h"
+#include "game/season/injuries_and_player_worth.h"
 typedef struct S371C { int pad; int a[3]; int n; } S371C;
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
@@ -42,9 +51,7 @@ void *LifeMenu_Create(void *);
 s32 LifeMenu_GetBackdrop(void);
 void *LifeBackdrop_GetFile(s32);
 s32 LifeChoiceList_GetPictureFile(s32);
-void Screen_SetState(void *, s32);
 void *LifeCommandBarHolder_Get(void *);
-void LifeCommandBar_Draw(void *);
 void LifeMenuSteps_GoNextOuter(void *);
 extern void *lbl_1_data_135CE8[];
 void LifeCommandBarHolder_Init(int *, int);
@@ -54,12 +61,9 @@ void YesNoWindowHolder_Init(int *, int);
 void LifeNoticeListHolder_Init(int *, int);
 void LifeChoiceListHolder_Init(int *, int);
 void LifeMenuSteps_SetOwner(int *, int);
-void LifePlayerBoxHolder_Init(void *, int);
-void LifeBackdropHolder_Init(void *, int);
 void LifeMenuSteps_Create(s32 *);
 void *SlideGroup_Create(void *);
 s32 CharacterViews_WaitFiles(void *);
-void CharacterViews_LoadFiles(void *);
 void LifeCareerSheetMenu_Release(u8 *);
 
 #pragma cplusplus on
@@ -143,16 +147,15 @@ void LifeMenu_WaitFigureFiles(u8 *);
 void LifeMenu_WaitScreenFiles(u8 *);
 
 void* SeasonScreen_Init(void);
-extern void fn_1_4C7988(void*);
 /* Starts the home menu of MLB Life. */
 void *LifeMenu_Create(void *arg0) {
     u8 *p = arg0;
     SeasonScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_135CE8);
     LifeCommandBarHolder_Init((int *)(p + 0x2BA8), 0);
-    LifePlayerBoxHolder_Init(p + 0x2BAC, 0);
+    LifePlayerBoxHolder_Init((s32 *)(p + 0x2BAC), 0);
     LifeStatsPanelHolder_Init((int *)(p + 0x2BB0), 0);
-    LifeBackdropHolder_Init(p + 0x2BB4, 0);
+    LifeBackdropHolder_Init((s32 *)(p + 0x2BB4), 0);
     LifeDayPlanHolder_Init((int *)(p + 0x2BB8), 0);
     YesNoWindowHolder_Init((int *)(p + 0x2BBC), 0);
     LifeNoticeListHolder_Init((int *)(p + 0x2BC0), 0);
@@ -180,7 +183,6 @@ void *LifeMenu_Destroy(void *arg0, int arg1) {
     extern void *LifeDayPlanHolder_Destroy(void *, int);
     extern void *LifeBackdropHolder_Destroy(void *, int);
     extern void *LifeStatsPanelHolder_Destroy(void *, int);
-    extern void *LifePlayerBoxHolder_Destroy(void *, s32);
     extern void *LifeCommandBarHolder_Destroy(void *, int);
     if (arg0 != 0) {
         LifeMenuSteps_Destroy((int)((u8 *)arg0 + 0x2CD8), -1);
@@ -242,12 +244,8 @@ struct V434E34 {
 };
 extern "C" V434E34 *fn_1_62B6A4(void);
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, s32);
-void LifePlayerBoxHolder_Set(void *, void *);
-void *LifePlayerBoxHolder_Get(void *);
 extern s32 Life_GetPlayerId(void);
 s32 PlayerTable_GetById(u16);
-s32 Season_GetTeamOfPlayer(u16);
 s32 Life_GetShownCondition(void);
 u8 Life_GetConditionTrend(void);
 extern s32 Roster_IsPlayerInMajors(u16);
@@ -255,11 +253,11 @@ u8 Life_GetEnergy(void);
 u8 Life_GetFatigue(void);
 s32 Life_GetMoney(void);
 extern void *Season_GetCalendar(void);
-s32 Season_GetYear(void *);
+void *Season_GetYear(void *);
 s32 Season_GetMonth(void *);
 s32 Season_GetDayOfMonth(void *);
 s32 Season_GetWeekday(void *);
-u8 PackedPlayer_GetMainPosition(s32);
+u8 PackedPlayer_GetMainPosition(void *);
 void *LifeStatsPanel_New(void *, s32);
 void LifeMenu_SetStatsPanel(void *, void *);
 void *LifeMenu_GetStatsPanel(void *);
@@ -268,11 +266,7 @@ u32 Life_GetFanCount(void);
 s16 Season_GetYearIndex(void);
 s32 Life_GetSeasonStat(s32, s32);
 s32 Life_GetMinorsStat(s32);
-s32 Life_PlanToday(void *);
-s32 LifePlan_GetAct(void *, s32);
-s32 LifePlan_IsSplit(void *);
 u32 fn_1_4A3A3C(void);
-u32 *LifeDay_GetFlags(void);
 u32 LifeDayFlags_IsWeddingDay(u32 *);
 u32 fn_1_434230(u32 *);
 s32 Season_GetToday(void);
@@ -280,20 +274,15 @@ s32 Season_IsInPeriod(void *, s32, s32);
 void LifeDayPlanHolder_Set(void *, void *);
 s32 Season_IsAllStarDay(void *);
 s32 Season_GetTodaysRival(void);
-s32 Schedule_HasTeamGame(s32, s32);
-s32 Schedule_GetWeather(s32, s32);
+s32 Schedule_HasTeamGame(void *, s32);
+s32 Schedule_GetWeather(void *, s32);
 s32 Travel_GetPlace(void);
 s32 LifeDayPlan_GetCityPicture(s32);
 void *LifeDayPlanHolder_Get(void *);
 void LifeCommandBarHolder_Set(void *, void *);
-void LifeCommandBar_FillMain(void *, s32);
 s32 Scene_HasCursor(void *, s32);
-void *Scene_LoadCursor(void *, s32, s32);
-void LifeCommandBar_SelectOption(void *, void *);
-void LifeCommandBar_PlaceMark(void *);
-void *LifeBackdrop_New(void *, s32);
-void LifeBackdropHolder_Set(void *, void *);
-void *LifeBackdropHolder_Get(void *);
+s32 Scene_LoadCursor(void *, s32, s32);
+void *LifeBackdrop_New(void *, void *);
 void LifeNoticeListHolder_Set(void *, void *);
 void *LifeNoticeListHolder_Get(void *);
 s32 Life_IsDebutPlanned(void);
@@ -302,7 +291,6 @@ s32 Season_IsRegularSeason(void *);
 u16 Life_GetDebutDay(void);
 s32 Team_IsMagicNumberLit(s32);
 s32 Team_GetMagicNumber(s32);
-u32 *Player_GetConditionData(u16);
 void fn_1_434248(void *);
 void *LifeChoiceList_New(void *, void *, s32);
 void LifeChoiceListHolder_Set(void *, void *);
@@ -327,7 +315,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         Scene_ShowBackground(Scene_GetManager());
     }
     {
-        LifePlayerBoxHolder_Set(arg0 + 0x2BAC, LifePlayerBox_New(Screen_GetLayer(arg0, 12), arg0));
+        LifePlayerBoxHolder_Set(arg0 + 0x2BAC, LifePlayerBox_New((void *)Screen_GetLayer(arg0, 12), arg0));
         ((Widget433320 *)LifePlayerBoxHolder_Get(arg0 + 0x2BAC))->vf10(1);
 
         {
@@ -341,7 +329,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
             params[5] = Life_GetEnergy();
             params[6] = Life_GetFatigue();
             params[7] = Life_GetMoney();
-            params[8] = Season_GetYear(Season_GetCalendar());
+            params[8] = (s32)Season_GetYear(Season_GetCalendar());
             params[9] = Season_GetMonth(Season_GetCalendar());
             params[10] = Season_GetDayOfMonth(Season_GetCalendar());
             params[11] = Season_GetWeekday(Season_GetCalendar());
@@ -350,8 +338,8 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         pos = Layout_GetPlace(0x1092, 0x40000030);
         Pane_SetPosXY(LifePlayerBoxHolder_Get(arg0 + 0x2BAC), pos[0], pos[1]);
 
-        if (PackedPlayer_GetMainPosition(PlayerTable_GetById(Life_GetPlayerId())) == 1) {
-            LifeMenu_SetStatsPanel(arg0 + 0x2BB0, LifeStatsPanel_New(Screen_GetLayer(arg0, 11), 0));
+        if (PackedPlayer_GetMainPosition((void *)(PlayerTable_GetById(Life_GetPlayerId()))) == 1) {
+            LifeMenu_SetStatsPanel(arg0 + 0x2BB0, LifeStatsPanel_New((void *)Screen_GetLayer(arg0, 11), 0));
             if (Roster_IsPlayerInMajors(Life_GetPlayerId())) {
                 s32 data[7];
                 data[0] = Life_GetSalary();
@@ -374,7 +362,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
                 LifeStatsPanel_SetValues(LifeMenu_GetStatsPanel(arg0 + 0x2BB0), data);
             }
         } else {
-            LifeMenu_SetStatsPanel(arg0 + 0x2BB0, LifeStatsPanel_New(Screen_GetLayer(arg0, 11), 1));
+            LifeMenu_SetStatsPanel(arg0 + 0x2BB0, LifeStatsPanel_New((void *)Screen_GetLayer(arg0, 11), 1));
             if (Roster_IsPlayerInMajors(Life_GetPlayerId())) {
                 s32 data[7] = {0};
                 data[0] = Life_GetSalary();
@@ -421,7 +409,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         first = 0;
         break;
     case 4:
-        if (fn_1_4A3A3C() || LifeDayFlags_IsWeddingDay(LifeDay_GetFlags()) || fn_1_434230(LifeDay_GetFlags())) {
+        if (fn_1_4A3A3C() || LifeDayFlags_IsWeddingDay((u32 *)LifeDay_GetFlags()) || fn_1_434230((u32 *)LifeDay_GetFlags())) {
             first = 13;
         } else {
             first = 11;
@@ -452,7 +440,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
             second = 0;
             break;
         case 4:
-            if (fn_1_4A3A3C() || LifeDayFlags_IsWeddingDay(LifeDay_GetFlags()) || fn_1_434230(LifeDay_GetFlags())) {
+            if (fn_1_4A3A3C() || LifeDayFlags_IsWeddingDay((u32 *)LifeDay_GetFlags()) || fn_1_434230((u32 *)LifeDay_GetFlags())) {
                 second = 13;
             } else {
                 second = 11;
@@ -472,7 +460,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         second = first;
     }
 
-    LifeDayPlanHolder_Set(arg0 + 0x2BB8, LifeDayPlan_New(Screen_GetLayer(arg0, 9)));
+    LifeDayPlanHolder_Set(arg0 + 0x2BB8, LifeDayPlan_New((void *)Screen_GetLayer(arg0, 9)));
     id = ((VObj434248 *)Season_GetMode())->vf28();
     if (first == 0 || second == 0 || first == 1 || second == 1) {
         if (Season_IsAllStarDay(Season_GetCalendar())) {
@@ -489,8 +477,8 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         }
     }
     value = 0;
-    if (Schedule_HasTeamGame(Season_GetToday(), id)) {
-        value = Schedule_GetWeather(Season_GetToday(), id);
+    if (Schedule_HasTeamGame((void *)Season_GetToday(), id)) {
+        value = Schedule_GetWeather((void *)Season_GetToday(), id);
     }
     Info433320 info = {0};
     info.first = first;
@@ -504,7 +492,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
     pos = Layout_GetPlace(0x1092, 0x40000050);
     Pane_SetPosXY(LifeDayPlanHolder_Get(arg0 + 0x2BB8), pos[0], pos[1]);
 
-    LifeCommandBarHolder_Set(arg0 + 0x2BA8, LifeCommandBar_New(Screen_GetLayer(arg0, 13), arg0));
+    LifeCommandBarHolder_Set(arg0 + 0x2BA8, LifeCommandBar_New((void *)Screen_GetLayer(arg0, 13), arg0));
     pos = Layout_GetPlace(0x1092, 0x4000003C);
     Pane_SetRoot(LifeCommandBarHolder_Get(arg0 + 0x2BA8), 0);
     Pane_SetPosXY(LifeCommandBarHolder_Get(arg0 + 0x2BA8), pos[0], pos[1]);
@@ -552,25 +540,25 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
     }
 
     if (Scene_HasCursor(Scene_GetManager(), 0x14F)) {
-        void *resource = Scene_LoadCursor(Scene_GetManager(), 0x14F, 1);
+        void *resource = (void *)Scene_LoadCursor(Scene_GetManager(), 0x14F, 1);
         LifeCommandBar_SelectOption(LifeCommandBarHolder_Get(arg0 + 0x2BA8), resource);
     }
     LifeCommandBar_Draw(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
     LifeCommandBar_PlaceMark(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
 
-    LifeBackdropHolder_Set(arg0 + 0x2BB4, LifeBackdrop_New(Screen_GetLayer(arg0, 8), LifeMenu_GetBackdrop()));
+    LifeBackdropHolder_Set(arg0 + 0x2BB4, LifeBackdrop_New((void *)Screen_GetLayer(arg0, 8), (void *)LifeMenu_GetBackdrop()));
     pos = Layout_GetPlace(0x1092, 0x40000038);
     Pane_SetPosXY(LifeBackdropHolder_Get(arg0 + 0x2BB4), pos[0], pos[1]);
 
     s32 current = ((VObj434248 *)Season_GetMode())->vf28();
-    LifeNoticeListHolder_Set(arg0 + 0x2BC0, LifeNoticeList_New(Screen_GetLayer(arg0, 8)));
+    LifeNoticeListHolder_Set(arg0 + 0x2BC0, LifeNoticeList_New((void *)Screen_GetLayer(arg0, 8)));
     pos = Layout_GetPlace(0x1092, 0x40000048);
     Pane_SetPosXY(LifeNoticeListHolder_Get(arg0 + 0x2BC0), pos[0], pos[1]);
 
     s32 state2[3];
     Entry433320 entry;
     if (Life_IsDebutPlanned()) {
-        if (LifeDayFlags_IsDebut(LifeDay_GetFlags())) {
+        if (LifeDayFlags_IsDebut((u32 *)LifeDay_GetFlags())) {
             entry.type = 2;
             LifeNoticeList_SetNotice(LifeNoticeListHolder_Get(arg0 + 0x2BC0), entry);
         } else {
@@ -607,7 +595,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         entry.value = Team_GetMagicNumber(current);
         LifeNoticeList_SetNotice(LifeNoticeListHolder_Get(arg0 + 0x2BC0), entry);
     }
-    s32 count = (*Player_GetConditionData(Life_GetPlayerId()) >> 16) & 0xFF;
+    s32 count = (*(u32 *)Player_GetConditionData((u16)Life_GetPlayerId()) >> 16) & 0xFF;
     if (count > 0) {
         entry.type = 5;
         entry.value = count;
@@ -618,14 +606,14 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
     entry.value = result;
     LifeNoticeList_SetNotice(LifeNoticeListHolder_Get(arg0 + 0x2BC0), entry);
 
-    Screen_AttachNode(arg0 + 0x2BD0, Screen_GetLayer(arg0, 13));
+    Screen_AttachNode(arg0 + 0x2BD0, (void *)Screen_GetLayer(arg0, 13));
     Pane_SetRoot(arg0 + 0x2BD0, 0);
     LifeChoiceListHolder_Set(arg0 + 0x2CCC, LifeChoiceList_New(arg0 + 0x2BD0, arg0, 11));
     ((Widget433320 *)(arg0 + 0x2BD0))->vf10(0);
     SlideGroup_Add(arg0 + 0x2CB0, arg0 + 0x2BD0);
     pos = Layout_GetPlace(0x1092, 0x40000044);
     Pane_SetPosXY(LifeChoiceListHolder_Get(arg0 + 0x2CCC), pos[0], pos[1]);
-    YesNoWindowHolder_Set(arg0 + 0x2BBC, YesNoWindow_Add(Screen_GetLayer(arg0, 13), 1, 5, 0, 0));
+    YesNoWindowHolder_Set(arg0 + 0x2BBC, YesNoWindow_Add((void *)Screen_GetLayer(arg0, 13), 1, 5, 0, 0));
     fn_1_4C488(YesNoWindowHolder_Get(arg0 + 0x2BBC), 0);
     LifeMenu_SetState(arg0, 0);
     SeasonScreen_Build(arg0);
@@ -645,7 +633,6 @@ void LifeMenu_LoadFigure(void *);
 void Screen_RunState(void *);
 void SeasonScreen_Refresh(void *);
 void TalkLog_SetActive(void *, s32);
-void *CharacterViews_GetView(void *, s32);
 void Screen_Update(void *);
 
 #pragma cplusplus on
@@ -688,11 +675,6 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDeletePressed(s32);
-void LifeCommandBar_MoveRight(void *);
-void LifeCommandBar_MoveLeft(void *);
-s32 LifeCommandBar_GetMainOption(void *);
-void LifeCommandBar_OpenFirstGroup(void *, s32);
-void LifeCommandBar_OpenSecondGroup(void *, s32);
 void LifeCommandBar_SetLevel(void *, s32);
 
 extern s32 LifeDayFlags_IsDebut(void*);
@@ -795,7 +777,6 @@ extern "C" void LifeMenu_UpdateCommands(u8 *arg0) {
 
 void LifeSceneQueue_Add(void *, s32);
 s32 Season_IsPostseason(void *);
-void fn_1_17308(void *);
 
 #pragma cplusplus on
 struct VDel436128 { virtual void vf08(int); };
@@ -807,10 +788,9 @@ void LifeCommandBar_SetLevel(void *arg0, s32 arg1) {
 }
 void *YesNoWindowHolder_Get(void *arg0);
 void *LifeText_Get();
-void YesNoWindow_SetText();
+void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void YesNoWindow_Open(void *, s32, s32);
 void TalkLog_SetEnabled(void *, s32);
-void Screen_SetState(void *, s32);
 void LifeMenu_UpdateExit(void *self);
 #pragma cplusplus on
 class Obj434BF0 {
@@ -951,15 +931,7 @@ public:
     virtual void v108();
 };
 /* Does what the option chosen on the daily menu of MLB Life says. */
-extern "C" u32 LifeCommandBar_GetChosen(void *);
-extern "C" void LifeTalk_CheckMedicineSickness(void);
-extern "C" void LifeTalk_ReviewPregame(void);
-extern "C" void LifeTalk_ReviewCampStart(void);
-extern "C" void LifeTalk_TellContractWeek(void);
 extern "C" void LifeTalk_TellFreeAgentWeek(void);
-extern "C" void LifeTalk_TellWedding(void);
-extern "C" void LifeTalk_Rest(void);
-extern "C" void LifeTalk_PracticeAlone(void);
 extern "C" s32 Life_PopNextScene(void *);
 extern "C" void Scene_SaveCursor(void *, s32, s32);
 void LifeMenu_Choose(u8 * arg0_) {
@@ -1351,9 +1323,8 @@ void LifeMenu_UpdateHobbyList(u8 *self) {
 
 void LifeMenu_SetHandler(void *arg0, Unk435214 arg1);
 s32 Season_IsCampTime(void);
-void *Life_GetHouse(void);
+s32 Life_GetHouse(void);
 s32 LifeBackdrop_FindHouse(void *, s32);
-s32 CharacterViews_Create(void *, s32);
 void LifeMenuSteps_Run(void *, void *, s32);
 void LifeMenuSteps_GoNext(void *);
 /* Changes what the home menu is doing: options or list of hobbies. */
@@ -1391,7 +1362,7 @@ s32 LifeMenu_GetBackdrop(void) {
         }
     } else {
         x = LifeSeason_GetDayPart();
-        ret = LifeBackdrop_FindHouse(Life_GetHouse(), x);
+        ret = LifeBackdrop_FindHouse((void *)Life_GetHouse(), x);
     }
     return ret;
 }
@@ -1435,7 +1406,7 @@ void LifeMenu_LoadFigure(void *arg0) {
 #pragma use_lmw_stmw reset
 /* Creates the place for the figure of the player. */
 void LifeMenu_CreateFigure(u8 *arg0) {
-    *(s32 *)(arg0 + 0x2CD4) = CharacterViews_Create(arg0, 1);
+    *(s32 *)(arg0 + 0x2CD4) = (s32)CharacterViews_Create(arg0, 1);
     LifeMenuSteps_GoNext(arg0 + 0x2CD8);
 }
 
@@ -1460,9 +1431,7 @@ void LifeMenu_RequestFigureFiles(u8 *arg0) {
 }
 
 void *LifeCommandBarHolder_Get(void *);
-void LifeCommandBar_Draw(void *);
 s32 CharacterViews_WaitFiles(void *);
-void CharacterViews_LoadFiles(void *);
 /* Waits for the files of the figure of the home menu. */
 void LifeMenu_WaitFigureFiles(u8 *arg0) {
     if (CharacterViews_WaitFiles(*(void **)(arg0 + 0x2CD4))) {
@@ -1481,11 +1450,10 @@ void LifeMenu_WaitScreenFiles(u8 *arg0) {
 
 /* Builds the figure of the player beside his statistics, in his present uniform. */
 void LifeMenu_BuildFigure(u8 *arg0) {
-    extern void CharacterViews_CreateAll(void *, void *);
     extern void CharacterView_SetFrameKind(void *, s32);
     extern u32 LifeStatsPanel_GetFacePlace(void *);
     extern void CharacterView_SetPlace(void *, f32, f32);
-    extern void Player_Unpack(void *, s32);
+    extern void Player_Unpack(void *, void *);
     extern void Player_SetRecordTeam(void *, u8);
     extern void CharacterView_SetPose(void *, s32, void *);
     struct {
@@ -1497,7 +1465,7 @@ void LifeMenu_BuildFigure(u8 *arg0) {
     s32 flag;
     u16 v;
 
-    CharacterViews_CreateAll(*(void **)(arg0 + 0x2CD4), Screen_GetLayer(arg0, 11));
+    CharacterViews_CreateAll(*(void **)(arg0 + 0x2CD4), (s32)Screen_GetLayer(arg0, 11));
     obj = CharacterViews_GetView(*(void **)(arg0 + 0x2CD4), 0);
     CharacterView_SetFrameKind(obj, 0);
     r = LifeStatsPanel_GetFacePlace(LifeMenu_GetStatsPanel(arg0 + 0x2BB0));
@@ -1506,7 +1474,7 @@ void LifeMenu_BuildFigure(u8 *arg0) {
     CharacterView_SetPlace(obj, ((PackedPos *)label.pos)->x, ((PackedPos *)label.pos)->y);
     CharacterView_SetVisible(obj, 0);
     Player_Create(label.text);
-    Player_Unpack(label.text, PlayerTable_GetById(Life_GetPlayerId()));
+    Player_Unpack(label.text, (void *)(PlayerTable_GetById(Life_GetPlayerId())));
     flag = Roster_IsPlayerInMajors(Life_GetPlayerId());
     v = Player_GetRecordTeam(label.text);
     if (flag == 0) {
@@ -1897,17 +1865,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_135CE8[68] = {
     0, 0, (void *)LifeMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)LifeMenu_RunFrame,
     (void *)LifeMenu_Release, (void *)LifeMenu_Init, (void *)SeasonScreen_AreFilesReady,

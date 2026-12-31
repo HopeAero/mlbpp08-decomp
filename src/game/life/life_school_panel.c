@@ -14,19 +14,15 @@
 #include "game/roster/player_code.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
 };
 #pragma cplusplus reset
-extern void SurfBuilder_Clear(void *);
 extern s32 lbl_1_data_133318[14];
-extern void SurfBuilder_AddFromFile(void *, void *, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus on
 class VObj408E18 {
 public:
@@ -62,7 +58,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern const f64 lbl_1_rodata_29388;
 extern void LifeInputPanel_Build(void *);
 extern void *LifeInputPanel_GetGroup(void *);
-extern void Picture_Load(void *, s32, void *);
 extern void LifeSchoolPanel_PlaceCursor(void *);
 extern u32 lbl_1_data_133238[4];
 #pragma cplusplus on
@@ -94,7 +89,6 @@ extern void LifeInputPanel_Release(void *);
 extern void *LifeInputPanel_Destroy(void *, s32);
 extern void *LifeInputPanel_Create(void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void *Picture_Destroy(void *, s32);
 extern void *lbl_1_data_133248[];
 #include "pair.h"
 typedef struct {
@@ -108,7 +102,6 @@ typedef struct {
 
 extern const Data60AB0 lbl_1_rodata_292C0[];
 void *LifeText_GetName(s32, s32);
-void *SurfBuilder_Create(s32);
 extern void *lbl_1_data_133350[];
 extern void PitchChart_AttachTo(void *, void *);
 #pragma cplusplus on
@@ -289,7 +282,7 @@ extern "C" void LifeSchoolPanel_Build(Obj408EA8 *self) {
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->unk134, v0[0], v0[1]);
     Screen_AttachNode(self->unk140, (void *)LifeInputPanel_GetGroup(self));
     Pane_SetRoot(self->unk140, 0);
-    Picture_Load(self->unk140, 0xFA3, (void *)0x4005180C);
+    Picture_Load(self->unk140, 0xFA3, 0x4005180C);
     SeasonLayout_GetPicturePosition(a, 0xFA3, (void *)0x40051670);
     SeasonLayout_GetPicturePosition(b, 0xFA3, (void *)0x40051674);
     Vec_Subtract(d, b, a);
@@ -297,7 +290,7 @@ extern "C" void LifeSchoolPanel_Build(Obj408EA8 *self) {
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(self->unk240[i], (void *)LifeInputPanel_GetGroup(self));
         Pane_SetRoot(self->unk240[i], 0);
-        Picture_Load(self->unk240[i], 0xFA3, (void *)lbl_1_data_133238[i]);
+        Picture_Load(self->unk240[i], 0xFA3, (s32)lbl_1_data_133238[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(
             self->unk240[i],
             a[0] + d[0] * (f32)i,
@@ -469,7 +462,7 @@ extern "C" void *LifePortraitFrame_Destroy(VObj4094E4Hold *arg0, s32 arg1) {
 extern s32 lbl_1_data_1332B8[2];
 extern s32 lbl_1_data_1332C0[6];
 #pragma cplusplus on
-extern "C" void Picture_SetPalettes(void *, s32 *);
+extern "C" void Picture_SetPalettes(void *, void *);
 /* Builds the frame of a portrait in its colour, with or without the name strip. */
 extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2) {
     D6A40_Del *p;
@@ -485,9 +478,9 @@ extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2) {
     Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
     SurfBuilder_Clear(*(void **)(arg0 + 0x1E0));
-    SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), (void *)0x105E, lbl_1_data_1332B8[0]);
+    SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), 0x105E, lbl_1_data_1332B8[0]);
     if (arg2 != 0) {
-        SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), (void *)0x105E, lbl_1_data_1332B8[1]);
+        SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), 0x105E, lbl_1_data_1332B8[1]);
     }
     Picture_SetData(arg0 + 0xE0, SurfBuilder_Build(*(void **)(arg0 + 0x1E0), 1));
     *(u8 *)(arg0 + 0x1E4) = arg2;
@@ -599,7 +592,7 @@ extern "C" void LifeCutIn_Update(u8 *p) {
         SurfBuilder_Clear(*(void **)(p + 0x1F0));
         q = lbl_1_data_133318;
         for (i = 0; i <= n; q++, i++) {
-            SurfBuilder_AddFromFile(*(void **)(p + 0x1F0), (void *)0x10F4, *q);
+            SurfBuilder_AddFromFile(*(void **)(p + 0x1F0), 0x10F4, *q);
         }
         Picture_SetData(p + 0xF0, SurfBuilder_Build(*(void **)(p + 0x1F0), 1));
     }

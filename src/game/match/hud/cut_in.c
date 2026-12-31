@@ -12,6 +12,8 @@
 #include "engine/system/scene.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/gfx/camera.h"
+#include "engine/file/file_data.h"
+#include "engine/model/model_node.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -94,8 +96,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void *FileData_LoadModel(void *, void *);
-extern void *ModelNode_SetModel(void *, void *);
+extern void ModelNode_SetModel(void *, void *);
 extern s32 __ptmf_cmpr(void *, void *);
 
 #pragma cplusplus on
@@ -537,7 +538,6 @@ struct Screen_A1BA4 {
 };
 extern "C" {
 void Camera_SetFov(void *, f32);
-s32 *FileData_GetAddress(s32, s32);
 void ModelNode_SetRenderState(void *, void *);
 void CutIn_UnpackCurves(CutIn_A1BA4 *);
 }
@@ -549,7 +549,7 @@ static inline Point_A1BA4 *SetPoint_A1BA4(Point_A1BA4 *point, f32 x, f32 y, f32 
     return point;
 }
 static inline void SetShape_A1BA4(Node_A1BA4 *model, s32 file, s32 id) {
-    ModelNode_SetModel(model, FileData_LoadModel((void *)file, (void *)id));
+    ModelNode_SetModel(model, FileData_LoadModel((s32)file, (s32)id));
 }
 /* builds the scene of the cut-in: camera, light, models and curves; 0 if there is no memory */
 extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
@@ -708,20 +708,20 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
     if (self->set == 0) {
         self->modelFile = 0x67C;
         self->curveFile = 0x67D;
-        self->sources = (u8 (*)[2])FileData_GetAddress(0x67C, 0x4001F8D0);
-        models = FileData_GetAddress(self->modelFile, 0x4001F850);
-        curves = FileData_GetAddress(self->curveFile, 0x40028780);
+        self->sources = (u8 (*)[2])(s32 *)FileData_GetAddress(0x67C, 0x4001F8D0);
+        models = (s32 *)FileData_GetAddress(self->modelFile, 0x4001F850);
+        curves = (s32 *)FileData_GetAddress(self->curveFile, 0x40028780);
     } else if (self->set == 1) {
         self->modelFile = 0x67E;
         self->curveFile = 0x67F;
-        self->sources = (u8 (*)[2])FileData_GetAddress(0x67E, 0x400185C0);
-        models = FileData_GetAddress(self->modelFile, 0x40018540);
-        curves = FileData_GetAddress(self->curveFile, 0x400125A0);
+        self->sources = (u8 (*)[2])(s32 *)FileData_GetAddress(0x67E, 0x400185C0);
+        models = (s32 *)FileData_GetAddress(self->modelFile, 0x40018540);
+        curves = (s32 *)FileData_GetAddress(self->curveFile, 0x400125A0);
         self->camera->y = 0.0f;
         self->camera->z = 33.0f;
     }
-    self->modelList = FileData_GetAddress(self->modelFile, models[self->sources[self->number][0]]);
-    self->curveList = FileData_GetAddress(self->curveFile, curves[self->sources[self->number][1]]);
+    self->modelList = (s32 *)FileData_GetAddress(self->modelFile, models[self->sources[self->number][0]]);
+    self->curveList = (s32 *)FileData_GetAddress(self->curveFile, curves[self->sources[self->number][1]]);
     for (s32 i = 0; i < 16; i++) {
         self->modelIds[i] = 0;
     }
@@ -819,7 +819,7 @@ void CutIn_UnpackCurves(CutIn_A1BA4 *self) {
     s32 frame;
     for (i = 0; i < 16; i++) {
         if (self->curveList[i] != 0) {
-            self->curves[i] = FileData_GetAddress(self->curveFile, self->curveList[i]);
+            self->curves[i] = (s32 *)FileData_GetAddress(self->curveFile, self->curveList[i]);
         } else {
             self->curves[i] = 0;
             break;

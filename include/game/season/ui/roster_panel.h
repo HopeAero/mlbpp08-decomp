@@ -28,6 +28,7 @@ f32 TeamHistory_GetPower(s32, u8);
 f32 TeamHistory_GetRunSpeed(s32, u8);
 f32 TeamHistory_GetArmStrength(s32, u8);
 f32 TeamHistory_GetFielding(s32, u8);
+s32 Finance_IsEventBonusEarned(void *);
 
 #ifdef __cplusplus
 }

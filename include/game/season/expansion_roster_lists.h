@@ -41,6 +41,7 @@ void fn_1_6842E4(void *);
 void *Growth_GetRecord(s32);
 s32 Growth_GetChosenBattingForm(void *);
 s32 Growth_GetChosenPitchingForm(void *);
+s32 Growth_DestroyRecord(void *, s32);
 
 #ifdef __cplusplus
 }

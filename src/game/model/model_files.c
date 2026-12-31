@@ -1,6 +1,10 @@
 /* Functions from 0x001795E8 to 0x00181CE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/model/shape.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/system/engine.h"
+#include "game/model/character_view.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -47,7 +51,7 @@ extern void Memory_Delete();
 extern void File_InitRequest(void *);
 extern void File_DestroyRequest();
 extern void *FilePool_Create(void *);
-extern void FilePool_Destroy(void *, s32);
+extern s32 FilePool_Destroy(s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_26DB0[];
@@ -103,8 +107,8 @@ void *ModelFiles_Destroy(void *arg0, s32 arg1) {
         }
         lbl_1_bss_90E0[0] = 0;
         File_DestroyRequest((u8 *)arg0 + 0x478, -1);
-        FilePool_Destroy((u8 *)arg0 + 0x24C, -1);
-        FilePool_Destroy((u8 *)arg0 + 0x38, -1);
+        FilePool_Destroy((s32)((u8 *)arg0 + 0x24C), -1);
+        FilePool_Destroy((s32)((u8 *)arg0 + 0x38), -1);
         File_DestroyRequest((u8 *)arg0 + 0x34, -1);
         File_DestroyRequest((u8 *)arg0 + 0x30, -1);
         __destroy_arr((u8 *)arg0 + 0x10, File_DestroyRequest, 4, 8);
@@ -116,8 +120,6 @@ void *ModelFiles_Destroy(void *arg0, s32 arg1) {
 /* Keeps memory from the start for the four basic files of pieces. */
 s32 ModelFiles_ReserveBasics(u8 *arg0) {
     extern u8 gMem2Heap[32];
-    extern s32 Engine_GetFiles();
-    extern s32 FileLoader_GetFileSize(s32, s32);
     s32 *p = (s32 *)sFileList8;
     s32 v;
     *(s32 *)(arg0 + 0x474) = 0;
@@ -126,7 +128,7 @@ s32 ModelFiles_ReserveBasics(u8 *arg0) {
         if (v == 0) {
             break;
         }
-        *(s32 *)(arg0 + 0x474) += (FileLoader_GetFileSize(Engine_GetFiles(), v) + 0xFFF) & ~0x7FF;
+        *(s32 *)(arg0 + 0x474) += (FileLoader_GetFileSize((void *)Engine_GetFiles(), v) + 0xFFF) & ~0x7FF;
         p++;
     }
     *(void **)(arg0 + 0x470) = Heap_AllocFromTail(gMem2Heap, *(s32 *)(arg0 + 0x474), 0x800);
@@ -297,17 +299,16 @@ void ModelFiles_ReleaseMemory(u8 *arg0) {
 }
 
 /* Loads the file of a face in a free place, for a character of a menu. */
-void ModelFiles_LoadMenuFace(void *arg0, void *arg1, s32 arg2) {
-    extern void FilePool_Load(void *, s32, s32);
-    extern s32 *Look_GetFaceEntry(void *);
-    FilePool_Load((u8 *)arg0 + 0x38, *Look_GetFaceEntry(arg1), arg2);
+void ModelFiles_LoadMenuFace(void *arg0, void *arg1, s16 *arg2_) {
+    s32 arg2 = (s32)arg2_;
+    extern void FilePool_Load(void *, void *, s32);
+    FilePool_Load((u8 *)arg0 + 0x38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), arg2);
     M2C_FIELD(arg0, void ***, 0x460)[arg2] = arg1;
     M2C_FIELD(arg0, u32 *, 0x468) |= 1 << (arg2 / 2);
 }
 
 extern void *FilePool_IsReady();
-extern void FilePool_Load(void *, s32, s32);
-extern s32 *Look_GetFaceEntry(void *);
+extern void FilePool_Load(void *, void *, s32);
 /* Whether the face of a place of a menu is loaded. */
 void *ModelFiles_IsMenuFaceReady(void *arg0, s16 *arg1) {
     return FilePool_IsReady((u8 *)arg0 + 0x38);
@@ -315,8 +316,8 @@ void *ModelFiles_IsMenuFaceReady(void *arg0, s16 *arg1) {
 
 /* Loads the file of a uniform in a free place, for a character of a menu. */
 void ModelFiles_LoadMenuUniform(void *arg0, s32 *arg1, s32 arg2) {
-    extern void FilePool_Load(void *, s32, s32);
-    FilePool_Load((u8 *)arg0 + 0x24C, *arg1, arg2);
+    extern void FilePool_Load(void *, void *, s32);
+    FilePool_Load((u8 *)arg0 + 0x24C, (void *)*arg1, arg2);
     M2C_FIELD(arg0, s32 ***, 0x464)[arg2] = arg1;
     M2C_FIELD(arg0, u32 *, 0x46C) |= 1 << (arg2 / 2);
 }
@@ -329,7 +330,7 @@ void *ModelFiles_IsMenuUniformReady(void *arg0, s16 *arg1) {
 /* Loads the face of a player in his place: ten for each team. */
 void ModelFiles_LoadPlayerFace(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     s32 idx = arg3 + arg2 * 10;
-    FilePool_Load((u8 *)arg0 + 0x38, *Look_GetFaceEntry(arg1), idx);
+    FilePool_Load((u8 *)arg0 + 0x38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), idx);
     (*(s32 ***)((u8 *)arg0 + 0x460))[idx] = arg1;
 }
 
@@ -342,7 +343,7 @@ void *ModelFiles_IsPlayerFaceReady(void *arg0, s32 arg1, s32 arg2) {
 /* Loads the uniform of a player in his place: ten for each team. */
 void ModelFiles_LoadPlayerUniform(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     s32 idx = arg3 + arg2 * 10;
-    FilePool_Load((u8 *)arg0 + 0x24C, *arg1, idx);
+    FilePool_Load((u8 *)arg0 + 0x24C, (void *)*arg1, idx);
     (*(s32 ***)((u8 *)arg0 + 0x464))[idx] = arg1;
 }
 
@@ -354,7 +355,7 @@ void *ModelFiles_IsPlayerUniformReady(void *arg0, s32 arg1, s32 arg2) {
 /* Loads the face of an umpire or coach, or of someone of a scene, in its place. */
 void ModelFiles_LoadCrewFace(void *arg0, s32 *arg1, s32 arg2) {
     s32 idx = arg2 + 0x14;
-    FilePool_Load((u8 *)arg0 + 0x38, *Look_GetFaceEntry(arg1), idx);
+    FilePool_Load((u8 *)arg0 + 0x38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), idx);
     (*(s32 ***)((u8 *)arg0 + 0x460))[idx] = arg1;
 }
 
@@ -365,9 +366,9 @@ void *ModelFiles_IsCrewFaceReady(void *arg0, s32 arg1) {
 
 /* Loads the clothes of an umpire or coach, or of someone of a scene, in its place. */
 void ModelFiles_LoadCrewUniform(void *arg0, s32 *arg1, s32 arg2) {
-    extern void FilePool_Load(void *, s32, s32);
+    extern void FilePool_Load(void *, void *, s32);
     s32 idx = arg2 + 0x14;
-    FilePool_Load((u8 *)arg0 + 0x24C, *arg1, idx);
+    FilePool_Load((u8 *)arg0 + 0x24C, (void *)*arg1, idx);
     (*(s32 ***)((u8 *)arg0 + 0x464))[idx] = arg1;
 }
 
@@ -423,7 +424,8 @@ void ModelFiles_IsBasicsReady(void *arg0) {
 }
 
 /* Gets what each pose of the characters of the menus is made of. */
-void *CharacterView_GetPoseRow(s32 arg0) {
+void *CharacterView_GetPoseRow(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     extern u8 gMenuPoses[4200];
     return gMenuPoses + arg0 * 100;
 }
@@ -461,13 +463,12 @@ int PictureSlot_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
-extern void *FileData_LoadTexture(void *, s32);
 /* Gives a piece of a character its picture. */
 void PieceSlot_SetPicture(void *arg0, void *arg1, s32 arg2) {
     ((void **)arg0)[1] = arg1;
     ((s32 *)arg0)[2] = arg2;
     if (arg1 != 0) {
-        ((void **)arg0)[3] = FileData_LoadTexture(arg1, arg2);
+        ((void **)arg0)[3] = FileData_LoadTexture((s32)arg1, arg2);
     } else {
         ((s32 *)arg0)[3] = arg2;
     }

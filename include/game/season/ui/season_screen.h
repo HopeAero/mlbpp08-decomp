@@ -26,6 +26,7 @@ void SeasonScreen_AddListTransition(void *, void *, s32);
 void SeasonScreen_GetSceneHelpMode(void);
 u8 *SeasonScreen_GetCommonFileList(void);
 u8 *SeasonScreen_GetExtraFileList(void);
+void SeasonFileList_AddFileId(void *, void *);
 
 #ifdef __cplusplus
 }

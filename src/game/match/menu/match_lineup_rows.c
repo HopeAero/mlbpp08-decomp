@@ -3,7 +3,6 @@
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
-#include "game/match/menu/match_lineup_rows.h"
 #include "game/match/menu/match_sub_menu.h"
 #include "engine/gfx/random.h"
 #include "game/anim/menu_pitcher_anim.h"
@@ -14,6 +13,14 @@
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
 #include "engine/math/mtx.h"
+#include "game/model/model.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void fn_1_25B288(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 class Cls25AF94 {
@@ -39,14 +46,9 @@ static inline void SafeDelete25BB70(VDel25BB70 *&p) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_650F0[];
-extern void *MenuBatterModel_Create(void *);
-extern void *Model_CreateBall(void *);
-extern void MenuBatterModel_Init(void *, s32);
 extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void Model_SetFieldRole(void *, s32);
 extern void Anim_SetMoverMirrored(void *, s32);
-extern s32 MenuBall_Init(void *, s32, s32);
-extern void MenuBall_SetShadowHeight(void *, f32);
 #pragma cplusplus on
 struct Unk25B084Src { u8 pad[0x5E]; u16 unk5E; };
 class Unk25B084 {
@@ -66,7 +68,10 @@ extern "C" void fn_1_25B158(void *, s32);
 
 #pragma cplusplus on
 /* Creates one of the two players shown in the small 3D scene of the field positions, with his ball. */
-extern "C" void *LineupMenu_CreateFielder(Cls25AF94 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void *LineupMenu_CreateFielder(Cls25AF94 *self, void *arg1_, void *arg2_, void *arg3_, s32 arg4) {
+    s32 arg1 = (s32)arg1_;
+    s32 arg2 = (s32)arg2_;
+    s32 arg3 = (s32)arg3_;
     u8 *p = (u8 *)self;
     MenuBatterModel_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_650F0);
@@ -77,7 +82,7 @@ extern "C" void *LineupMenu_CreateFielder(Cls25AF94 *self, s32 arg1, s32 arg2, s
     *(u8 *)(p + 0x261C) = 0;
     *(s32 *)(p + 0x2620) = 0;
     *(s32 *)(p + 0x2628) = 0;
-    MenuBatterModel_Init(self, arg1);
+    MenuBatterModel_Init((u8 *)self, (void *)arg1);
     Model_SetLoadsOwnFiles(self, 0);
     Model_SetFieldRole(self, 2);
     MenuPitcherAnim_SetModel(p + 0x25A4, self);
@@ -109,10 +114,6 @@ extern "C" void fn_1_25B084(Unk25B084 *self, Unk25B084Src *arg1, s32 arg2) {
 #pragma cplusplus reset
 extern "C" void Model_GetBoneTransform(void *, void *, s32);
 extern "C" void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
-extern "C" void MenuBall_SetTransform(void *, void *);
-extern "C" void MenuBall_SetVisible(void *, s32);
-extern "C" void MenuBall_SetShadowOn(void *, s32);
-extern "C" void MenuBall_SetPosition(void *, void *);
 extern "C" void fn_1_25B158(void *arg0, s32 arg1) {
     u8 b[0x10] __attribute__((aligned(16)));
     u8 a[0x30] __attribute__((aligned(16)));
@@ -142,15 +143,9 @@ extern "C" void fn_1_25B158(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 extern void Look_DressForMatch();
-extern s32 Look_GetGloveModel(void *);
-extern void MenuBall_Move(void *, s32);
-extern void MenuBall_SetRotation(void *, s32);
-extern void MenuBall_Rotate(void *, s32);
 extern void Model_SetGloveColor(void *, s32);
 extern void Model_SetAccessory1(void *, s32);
 extern void Model_SetAccessory2(void *, s32);
-extern void Model_DressPlayer(u8 *);
-extern void MenuBatterModel_SetSide(void *, s32);
 extern void Anim_SetFrame(void *, s32, s32, f32);
 extern void PitchingForm_GetKind();
 #pragma dont_inline off
@@ -175,11 +170,8 @@ const T025B288 lbl_1_rodata_20718 = { { -0.16f, -0.13f, -0.075f, 0.1f } };
 #define O25 (self + 0x25A4)
 void Anim_SetMoverMirrored(void *, s32);
 void fn_1_25B158(void *arg0, s32 arg1);
-void MenuBall_SetShadowOn(void *, s32);
-void MenuBall_SetShadowHeight(void *, f32);
 void Model_GetBoneTransform(void *, void *, s32);
 void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
-void MenuBall_SetTransform(void *, void *);
 void fn_1_25B288(u8 *self) {
     if (*(u8 **)(self + 0x2628) != 0 && W(0x2620) != 0) {
         if (W(0x2620) == 1) {
@@ -294,13 +286,7 @@ void fn_1_25B288(u8 *self) {
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 
-extern u8 DressedModel_IsShadowOn(u8 *);
-extern void MenuBatterModel_SetShadowDirection(void *, s32);
-extern void MenuBatterModel_SetShadowHeight(void *, f32);
-extern void MenuBatterModel_SetShadowVisible(void *, s32);
-extern void MenuBatterModel_SetVisible(void *, s32);
 extern s32 Model_IsVisible(void *);
-extern void Model_Refresh(u8 *);
 extern void Node_Update(void *);
 void *lbl_1_data_650F0[24] = {
     0, 0, (void *)BullpenPitcherModel_Destroy, (void *)Node_QueryType, (void *)MenuBatterModel_SetVisible,

@@ -111,7 +111,8 @@ void Node_SetColor(f32 *__restrict arg0, f32 *__restrict arg1) {
 }
 #pragma dont_inline reset
 
-s32 Node_GetColor(s32 arg0) {
+s32 Node_GetColor(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return arg0 + 0x30;
 }
 

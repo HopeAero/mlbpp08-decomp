@@ -1,6 +1,9 @@
 /* Functions from 0x80056074 to 0x80056D6C. */
 #include "common.h"
 #include "engine/math/math.h"
+#include "engine/memory.h"
+#include "engine/system/engine.h"
+#include "game/match/match_task.h"
 
 #pragma cplusplus on
 
@@ -12,7 +15,6 @@ struct Obj80040E14 {
     virtual s32 vf18(s32 key);
 };
 
-extern "C" s32 Engine_GetPad(void);
 extern "C" void **PadManager_GetMergedPad(s32, s32);
 extern "C" s32 Buttons_GetPadButton(u32);
 #pragma cplusplus reset
@@ -138,7 +140,6 @@ s32 Buttons_GetPadButton(u32 arg0) {
 
 s32 Buttons_Destroy(s32, int);
 void **Buttons_Get(void) {
-    void __register_global_object(void *, void *, void *);
     extern void *lbl_80156930[];
     extern u32 lbl_802B5730[];
     extern s8 lbl_8031AE98;
@@ -154,10 +155,9 @@ void **Buttons_Get(void) {
 
 #pragma dont_inline on
 s32 Buttons_Destroy(s32 arg0, int arg1) {
-    void Memory_Delete(s32);
     if (arg0 != 0) {
         Buttons_DestroyBase(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
@@ -168,7 +168,7 @@ extern "C" s32 Buttons_GetHeld(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     Obj80040E14 *object;
     s32 index;
-    object = (Obj80040E14 *)PadManager_GetMergedPad(Engine_GetPad(), arg1);
+    object = (Obj80040E14 *)PadManager_GetMergedPad((s32)Engine_GetPad(), arg1);
     for (index = 0; (u32)index < 14U; ++index) {
         s32 key = Buttons_GetPadButton(index);
         s32 value = object->vf14(key);
@@ -180,7 +180,7 @@ extern "C" u32 Buttons_GetPressed(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     Obj80040E14 *object;
     s32 index;
-    object = (Obj80040E14 *)PadManager_GetMergedPad(Engine_GetPad(), arg1);
+    object = (Obj80040E14 *)PadManager_GetMergedPad((s32)Engine_GetPad(), arg1);
     for (index = 0; (u32)index < 14U; ++index) {
         s32 key = Buttons_GetPadButton(index);
         s32 value = object->vf18(key);
@@ -199,10 +199,10 @@ void Blowfish_Create(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1048) = 1;
 }
 
-s32 Blowfish_Destroy(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
+s32 Blowfish_Destroy(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     if (arg0 != 0) {
-        if (arg1 > 0) Memory_Delete(arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }

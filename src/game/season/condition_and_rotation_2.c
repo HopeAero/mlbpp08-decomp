@@ -30,6 +30,8 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/season/ui/stats_row_list.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/form_menu.h"
+#include "game/season/ui/season_screen.h"
 /* Which of the numbers of a player go in the columns. */
 static const u8 pitcherColumns[11] = { 2, 8, 3, 9, 7, 4, 10, 5, 11, 6, 12 };
 static const u8 batterColumns[11] = { 6, 12, 5, 11, 7, 4, 10, 3, 9, 2, 8 };
@@ -51,7 +53,6 @@ extern u16 Rotation_GetPitcher(void *, s32);
 extern u8 Rotation_GetTurn(void *);
 extern u16 Rotation_PickFillInStarter(void *);
 u16 Rotation_GetStarterAt(void *arg0, s32 arg1);
-extern void *IdList_Create(void *);
 void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_14B900[];
 #pragma cplusplus on
@@ -96,7 +97,7 @@ extern void ScrollListBase_SetPosition(void *, void *);
 extern void ScrollListBase_SetVisible(void *, void *);
 extern u8 PlayerTable_GetBattingSide(void *);
 extern u8 PlayerTable_GetThrowingHand(void *);
-extern u8 PlayerTable_GetStamina(u16);
+extern u8 PlayerTable_GetStamina(void *);
 extern void *TeamPitchList_Destroy(void *arg0, s32 arg1);
 #pragma cplusplus on
 struct Page57F618;
@@ -383,7 +384,6 @@ extern u16 Roster_GetSlotPlayerId();
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-extern s32 SeasonTuning_GetValue(s32, s32);
 
 extern void *lbl_1_data_14B860[];
 extern void ConditionRules_InitBase(void*);
@@ -503,7 +503,7 @@ void Condition_ResetAllPlayers(void)
 }
 
 void Condition_GetCycleStep(s32 arg0, s32 arg1) {
-    s32 m = SeasonTuning_GetValue(2, 0);
+    s32 m = (s32)SeasonTuning_GetValue(2, 0);
     s32 x = arg1 % m + arg0 % m;
     x = x % m;
     SeasonTuning_GetValue(4, x);
@@ -532,7 +532,7 @@ class Roster57DABC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 isKept(u16 id);
 };
-extern "C" s32 Condition_GetEnergy(void *);
+extern "C" void *Condition_GetEnergy(void *);
 extern "C" void Condition_AddForm(void *, s32);
 extern "C" int Math_ClampIntInRange_57DCA0(int lo, int hi, int v);
 extern "C" void ConditionMap_CreateSnapshot(void *);
@@ -563,7 +563,7 @@ extern "C" void ConditionRules_UpdateDay(ConditionRules57DABC *self) {
             condition = ((s32 (*)(void *))Condition_GetForm)(man);
             if (condition <= 4) {
                 cycle = ((s32 (*)(u16, s32))Condition_GetCycleStep)(*(u16 *)ConditionMap_GetEntryAtPosition(&it), today);
-                bonus = Condition_GetEnergyBonus(Condition_GetEnergy(man));
+                bonus = Condition_GetEnergyBonus((s32)Condition_GetEnergy(man));
                 roll = Random_GetBelow(rollSize);
                 ChangeLimits *limits = &changeLimits[condition];
                 chance = &cycleChances[cycle];
@@ -1245,7 +1245,7 @@ void Condition_ClearAllFatigue(void)
 
 extern s32 fn_1_5C1688(void *);
 extern void Condition_LowerFatigue(void *, s32);
-extern s32 PlayerTable_IsFielder(u16);
+extern s32 PlayerTable_IsFielder(void *);
 extern u8 PlayerTable_GetPitcherRole(u16);
 extern void fn_1_5C1694(void *, int);
 #pragma dont_inline on
@@ -1264,12 +1264,12 @@ void FatigueRules_LowerAllFatigue(void)
         if (key != 0) {
             p = *(u8 **)(ConditionMap_GetEntryAtPosition(&it) + 4) + 4;
             if (fn_1_5C1688(p) >= 5) {
-                v = SeasonTuning_GetValue(3, 1);
+                v = (s32)SeasonTuning_GetValue(3, 1);
             } else {
-                v = SeasonTuning_GetValue(3, 0);
+                v = (s32)SeasonTuning_GetValue(3, 0);
             }
             Condition_LowerFatigue(p, v);
-            if (PlayerTable_IsFielder(key)) {
+            if (PlayerTable_IsFielder((void *)key)) {
                 fn_1_5C1668(p, 0);
             } else if (!PlayerTable_GetPitcherRole(key)) {
                 fn_1_5C1668(p, 0);
@@ -2040,11 +2040,10 @@ void StarterScore_AddCondition(u16 *arg0) {
 }
 
 void StarterScore_AddStamina(s32 *arg0) {
-    u8 v = PlayerTable_GetStamina(*(u16 *)arg0);
+    u8 v = PlayerTable_GetStamina((void *)(*(u16 *)arg0));
     arg0[1] += (s32)(v * 10) / 255;
 }
 #pragma cplusplus on
-extern "C" void *IdList_Destroy(void *, int);
 extern "C" void PlayerSlotMap_Find(void *arg0, void *arg1, void *arg2);
 extern "C" void PlayerSlotMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 extern "C" void *PlayerSlotMap_Destroy(void *arg0, int arg1);
@@ -2201,13 +2200,12 @@ void IdListIter_Set(s32 *arg0, s32 arg1, s32 arg2) {
     arg0[1] = arg2;
 }
 
-extern void *IdList_Get(void *, void *);
 void *IdListIter_Get();
 void *IdListIter_Get(void *arg0) {
     register void *base = arg0;
     register void *field = *(void **)((u8 *)arg0 + 4);
     register void *value = *(void **)base;
-    return IdList_Get(field, value);
+    return IdList_Get(field, (u32)value);
 }
 
 void IdListIter_Next(s32 *arg0) {

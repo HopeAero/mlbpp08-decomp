@@ -7,6 +7,7 @@
 #include "game/life/life_career.h"
 #include "game/life/life_trait_panel.h"
 #include "game/roster/pitch_chart.h"
+#include "game/life/life_people.h"
 
 typedef struct L4BD37C_Ent { s32 unk0; s32 unk4; u8 unk8; s32 unkC; u32 unk10; } L4BD37C_Ent;
 const L4BD37C_Ent gLifePitchingColumns[35] = {
@@ -63,7 +64,9 @@ extern void *lbl_1_data_13DC68[];
 struct V4BD48C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(int, int, int); };
 #pragma cplusplus reset
 
-const L4BD37C_Ent *LifeStatsGrid_GetColumn(u32 arg0, s32 arg1) {
+const L4BD37C_Ent *LifeStatsGrid_GetColumn(void *arg0_, void *arg1_) {
+    u32 arg0 = (u32)arg0_;
+    s32 arg1 = (s32)arg1_;
     switch (arg0) {
     case 1: return &gLifePitchingColumns[arg1];
     case 3: case 4: case 8: case 9: case 10: return &lbl_1_rodata_2E618[arg1];
@@ -113,7 +116,6 @@ void* LifeContactPlate_Destroy(void* arg0, int arg1) {
 #pragma cplusplus on
 extern "C" void *PlayerTable_GetById(u16);
 extern "C" void PlayerPlate_SetName(void *, u16 *);
-extern "C" u16 *LifeContact_GetName(s32 *);
 #pragma cplusplus on
 #pragma legacy_struct_alignment on
 extern "C" void LifeContactPlate_ShowContact(void *self, s32 *item) {
@@ -142,7 +144,7 @@ extern "C" void LifeContactPlate_ShowContact(void *self, s32 *item) {
             u16 names[] = { 0xF59, 0xFFFF };
             PlayerPlate_SetName(self, names);
         } else {
-            PlayerPlate_SetName(self, LifeContact_GetName(item));
+            PlayerPlate_SetName(self, (u16 *)LifeContact_GetName(item));
         }
         PlayerPlate_SetForm(self, 6);
     }

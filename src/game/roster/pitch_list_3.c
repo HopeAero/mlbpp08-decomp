@@ -3,6 +3,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
+#include "game/screen.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -46,7 +47,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_9464[];
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 
 #pragma cplusplus on
@@ -120,7 +120,7 @@ extern "C" void *PitchSpeed_New(s32 arg0) {
     *(void **)(obj + 8) = FileData_LoadTexture(0x78, 0x40004060);
     *(void **)(obj + 0xC) = FileData_LoadPalette(0x78, 0x400060C0);
     *(u8 **)(obj + 0x10) = (u8 *)Surf_Create(2, obj + 4, 1, obj + 0xC, 4);
-    Screen_AttachNode(obj + 0x20, arg0);
+    Screen_AttachNode(obj + 0x20, (void *)arg0);
     Picture_SetAutoPos(obj + 0x20, 0);
     Picture_SetData(obj + 0x20, *(u8 **)(obj + 0x10) + 0x1C);
     ((VObjB8094Cls *)(obj + 0x20))->vf10(0);

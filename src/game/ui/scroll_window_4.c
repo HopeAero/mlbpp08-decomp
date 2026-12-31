@@ -7,6 +7,8 @@
 #include "game/system/file_set.h"
 #include "game/ui/levels_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/pane.h"
+#include "game/ui/stretch_frame.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -73,7 +75,7 @@ extern "C" int ScrollList_IsBusy(Unk546C10 *);
 #pragma cplusplus reset
 
 extern int ScrollListBase_GetCount(void *);
-extern int ScrollListBase_GetIndex();
+extern void *ScrollListBase_GetIndex(void *);
 extern void ScrollList_SetIndex(void *, int, int, int);
 int fn_1_54592C();
 int ScrollNodeList_GetSize();
@@ -107,7 +109,7 @@ extern "C" void fn_1_547984(void);
 #pragma cplusplus reset
 
 extern int ScrollListBase_GetCount(void *);
-extern int ScrollListBase_GetIndex(void *);
+extern void *ScrollListBase_GetIndex(void *);
 extern void ScrollList_SetIndex(void *, int, int, int);
 #pragma dont_inline reset
 
@@ -122,10 +124,8 @@ extern void ScrollList_SetIndex(void *, int, int, int);
 
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
@@ -182,7 +182,6 @@ extern "C" void ScrollList_SetWrapBottom(u8 *, int);
 #pragma cplusplus reset
 
 extern unsigned int Node_IsVisible(void *);
-extern s32 CursorFrame_IsBlinking(u8 *);
 void ListCursor_SetCount(void *, s32);
 
 #pragma cplusplus on
@@ -278,8 +277,6 @@ extern "C" void ScrollListBase_GetStepAt(u8 *, void *, void *);
 extern "C" int ScrollRangeList_Clear(void *arg0);
 #pragma inline_depth(8)
 #pragma dont_inline off
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
 static inline f32 abs545BF4(f32 x) { if (x >= 0.0f) return x; return -x; }
 
 /* Builds the list of data indices and visual slots currently visible in the scroll window. */
@@ -351,7 +348,7 @@ extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" int ListCursor_GetIndex(void *);
 extern "C" void *ScrollListBase_GetSlide(void *);
 extern "C" s32 ScrollListBase_GetTotalLines(u8 *);
-extern "C" int ScrollListBase_GetIndex(void *);
+extern "C" void *ScrollListBase_GetIndex(void *);
 extern "C" void ScrollList_SetIndex(void *, int, int, int);
 extern "C" void ScrollList_UpdateEdgeFlags(u8 *);
 extern "C" int ScrollNodeList_IsEmpty(void *);
@@ -382,7 +379,7 @@ extern "C" void ScrollList_SetCount(u8 *arg0, s32 arg1, s32 arg2) {
         if (ListCursor_GetIndex(arg0 + 0x38) >= arg1) {
             ScrollList_SetIndex(arg0, arg1 - 1, 0, 1);
         } else {
-            ScrollList_SetIndex(arg0, ScrollListBase_GetIndex(arg0), 0, 1);
+            ScrollList_SetIndex(arg0, (s32)ScrollListBase_GetIndex(arg0), 0, 1);
         }
         ScrollList_UpdateEdgeFlags(arg0);
         if (*(void **)(arg0 + 0xA8) != 0) {
@@ -447,7 +444,7 @@ extern "C" void ScrollList_UpdateAtBottomFlag(void *arg0, s32 arg1);
 extern "C" void ScrollList_UpdateAtTopFlag(void *arg0);
 extern const f32 lbl_1_rodata_36F78[];
 extern "C" s32 Vec_ScaleSelf(...);
-extern "C" void ScrollListBase_CalcOffset(void *, void *, s32);
+extern "C" void ScrollListBase_CalcOffset(void *, s32, void *);
 extern "C" void *ScrollListBase_GetPrevIndex(void *);
 struct V546110 { virtual void v0(); virtual void v1(); virtual void a(f32, f32, s32); virtual void v3(); virtual void b(void *); virtual void c(); };
 /* Shifts the top visible line and starts the smooth slide animation. */
@@ -459,7 +456,7 @@ extern "C" void ScrollList_StartScroll(u8 *self, s32 n, s32 flag) {
         else *(s32 *)(self + 0x1e0) += n;
         ((void (*)(void *))ScrollListBase_GetPrevIndex)(self);
         ((void (*)(void *))ScrollListBase_GetIndex)(self);
-        if (n > 1) ScrollListBase_CalcOffset(self, (void *)n, (s32)pos);
+        if (n > 1) ScrollListBase_CalcOffset(self, (s32)n, (void *)pos);
         else if (!flag) ((void (*)(void *, s32, void *))ScrollListBase_GetStepAt)(self, *(s32 *)(self + 0x1e0) - 1, pos);
         else ((void (*)(void *, s32, void *))ScrollListBase_GetStepAt)(self, *(s32 *)(self + 0x1e0), pos);
         if (!flag) ((void (*)(void *, f32))Vec_ScaleSelf)(pos, *(f32 *)((u8 *)lbl_1_rodata_36F78));
@@ -484,17 +481,16 @@ extern "C" void ScrollList_StartScroll(u8 *self, s32 n, s32 flag) {
 
 /* Calculates the pixel offset of the current top visible line. */
 void ScrollList_GetTopOffset(u8 *arg0, s32 arg1) {
-    extern void ScrollListBase_CalcOffset(void *, void *, s32);
-    ScrollListBase_CalcOffset(arg0, *(void **)(arg0 + 0x1E0), arg1);
+    extern void ScrollListBase_CalcOffset(void *, s32, void *);
+    ScrollListBase_CalcOffset(arg0, (s32)(*(void **)(arg0 + 0x1E0)), (void *)arg1);
 }
 
 extern s32 ListCursor_GetColumn(void *);
 extern s32 ListCursor_GetRow(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void ScrollList_UpdateVisibleNodes(void *, s32);
 /* Moves the cursor frame to the selected item and refreshes row visibility and the scroll bar. */
 void ScrollList_UpdateCursorPos(void *arg0, s32 arg1) {
-    extern void ScrollListBase_CalcOffset(void *, void *, s32);
+    extern void ScrollListBase_CalcOffset(void *, s32, void *);
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
@@ -505,13 +501,13 @@ void ScrollList_UpdateCursorPos(void *arg0, s32 arg1) {
     Math_ClearVec4(c);
     ScrollList_GetTopOffset(arg0, (s32)c);
     if (*(s32 *)((u8 *)arg0 + 0xA4) == 0) {
-        ScrollListBase_CalcOffset(arg0, (void *)first, (s32)a);
-        ScrollListBase_CalcOffset(arg0, (void *)last, (s32)b);
+        ScrollListBase_CalcOffset(arg0, (s32)first, (void *)a);
+        ScrollListBase_CalcOffset(arg0, (s32)last, (void *)b);
         Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x884), *(f32 *)((u8 *)arg0 + 0x890) + a[0],
                     *(f32 *)((u8 *)arg0 + 0x894) + b[1] - c[1]);
     } else {
-        ScrollListBase_CalcOffset(arg0, (void *)first, (s32)a);
-        ScrollListBase_CalcOffset(arg0, (void *)last, (s32)b);
+        ScrollListBase_CalcOffset(arg0, (s32)first, (void *)a);
+        ScrollListBase_CalcOffset(arg0, (s32)last, (void *)b);
         Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x884), *(f32 *)((u8 *)arg0 + 0x890) + a[0] - c[0],
                     *(f32 *)((u8 *)arg0 + 0x894) + b[1]);
     }
@@ -560,9 +556,9 @@ s32 ScrollList_GetVisibleSlot(s32 *arg0) { return arg0[0x229]; }
 
 /* Moves the highlight so the cursor lands on a chosen visible row slot. */
 void ScrollList_SetVisibleSlot(u8 *arg0, s32 arg1, s32 arg2) {
-    extern int ScrollListBase_GetIndex(void *);
+    extern void *ScrollListBase_GetIndex(void *);
     s32 d = arg1 - *(s32 *)(arg0 + 0x8A4);
-    ScrollList_SetIndex(arg0, d + ScrollListBase_GetIndex(arg0), arg2, 1);
+    ScrollList_SetIndex(arg0, d + (s32)ScrollListBase_GetIndex(arg0), arg2, 1);
 }
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -782,7 +778,6 @@ extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 
-extern void ScrollBar_EnableArrows(void *, s32);
 /* Enables or disables the scroll bar arrows when the list can scroll. */
 void ScrollList_SetScrollArrows(void *arg0, s32 arg1) {
     if (ScrollList_NeedsScroll(arg0) != 0 || arg1 != 0) {
@@ -889,7 +884,7 @@ extern "C" s32 ScrollListBase_GetCrossPos(void *arg0);
 class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
 struct C547050 { u8 b0 : 1, b1 : 1, y : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct S547050 { u8 p0[0x1E4]; s32 m1e4; u8 p1[0x884 - 0x1E8]; V547050 *p884; u8 p2[0x8A0 - 0x888]; s32 m8a0, m8a4, m8a8; C547050 c, d, e; };
-extern "C" { void ScrollListBase_MovePrevLine(void *); void ScrollListBase_MovePrevCross(void *); void ScrollListBase_MoveNextCross(void *); void ScrollListBase_MoveNextLine(void *); s32 ScrollListBase_MapDirection(void *, s32); s32 ScrollListBase_IsInputBlocked(void *); s32 Input_IsHeld(void *, s32); s32 Input_IsPressed(void *, s32); s32 Input_IsRepeating(void *, s32); }
+extern "C" { void ScrollListBase_MovePrevLine(void *); void ScrollListBase_MovePrevCross(void *); void ScrollListBase_MoveNextCross(void *); void ScrollListBase_MoveNextLine(void *); s32 ScrollListBase_MapDirection(u8 *, s32); s32 ScrollListBase_IsInputBlocked(u8 *); s32 Input_IsHeld(void *, s32); s32 Input_IsPressed(void *, s32); s32 Input_IsRepeating(void *, s32); }
 #define CNT547050() (((s32 (*)(void *))ScrollListBase_GetScrollPos)(self))
 #define V_547050 ((V547050 *)ScrollListBase_GetSlide(self))
 /* Processes directional input, holding, wrapping, sliding, and sound effects for a scrolling list. */
@@ -931,27 +926,27 @@ extern "C" void ScrollList_UpdateInput(void *self)
         return;
     }
     ((S547050 *)self)->d.b1 = Node_IsVisible(((S547050 *)self)->p884);
-    if (((V547050 *)self)->vf38() && ((S547050 *)self)->e.b0 && !ScrollListBase_IsInputBlocked(self)) {
+    if (((V547050 *)self)->vf38() && ((S547050 *)self)->e.b0 && !ScrollListBase_IsInputBlocked((u8 *)self)) {
     ((S547050 *)self)->m1e4 = ScrollListBase_CountLines(self, 0);
     a = ListCursor_GetIndex((u8 *)self + 0x38);
     x = ScrollListBase_GetCrossPos(self);
     y = CNT547050();
-    if (!Input_IsHeld(0, ScrollListBase_MapDirection(self, 0))) {
+    if (!Input_IsHeld(0, ScrollListBase_MapDirection((u8 *)self, 0))) {
         ((S547050 *)self)->e.y = 0;
     }
-    if (!Input_IsHeld(0, ScrollListBase_MapDirection(self, 1))) {
+    if (!Input_IsHeld(0, ScrollListBase_MapDirection((u8 *)self, 1))) {
         ((S547050 *)self)->e.b3 = 0;
     }
     if (ScrollList_RecordMove(self, a)) {
         ((V547050 *)self)->vf5C(((s32 (*)(void *))ScrollListBase_GetIndex)(self));
     }
-    if (Input_IsHeld(0, ScrollListBase_MapDirection(self, 0)) && !CNT547050() && ((S547050 *)self)->e.y) {
+    if (Input_IsHeld(0, ScrollListBase_MapDirection((u8 *)self, 0)) && !CNT547050() && ((S547050 *)self)->e.y) {
         return;
     }
-    if (Input_IsHeld(0, ScrollListBase_MapDirection(self, 1)) && y == ((S547050 *)self)->m1e4 - 1 && ((S547050 *)self)->e.b3) {
+    if (Input_IsHeld(0, ScrollListBase_MapDirection((u8 *)self, 1)) && y == ((S547050 *)self)->m1e4 - 1 && ((S547050 *)self)->e.b3) {
         return;
     }
-    if (Input_IsPressed(0, ScrollListBase_MapDirection(self, 3))) {
+    if (Input_IsPressed(0, ScrollListBase_MapDirection((u8 *)self, 3))) {
         ScrollListBase_MovePrevCross(self);
         ScrollList_RecordMove(self, a);
         if (!ScrollList_IsCrossAxisSame(self, x)) {
@@ -961,7 +956,7 @@ extern "C" void ScrollList_UpdateInput(void *self)
     x = ListCursor_GetIndex((u8 *)self + 0x38);
     y = ScrollListBase_GetCrossPos(self);
     z = CNT547050();
-    if (Input_IsPressed(0, ScrollListBase_MapDirection(self, 2))) {
+    if (Input_IsPressed(0, ScrollListBase_MapDirection((u8 *)self, 2))) {
         ScrollListBase_MoveNextCross(self);
         ScrollList_RecordMove(self, x);
         if (!ScrollList_IsCrossAxisSame(self, y)) {
@@ -973,7 +968,7 @@ extern "C" void ScrollList_UpdateInput(void *self)
     z = CNT547050();
     w = 0;
     if (!((S547050 *)self)->c.b0 && ((S547050 *)self)->m8a8 == 1 && ((S547050 *)self)->m8a4 == 1 && ((S547050 *)self)->m1e4 > ScrollListBase_GetVisibleLines(self)) {
-        if (Input_IsHeld(0, ScrollListBase_MapDirection(self, 0))) {
+        if (Input_IsHeld(0, ScrollListBase_MapDirection((u8 *)self, 0))) {
             w = 1;
             if (!CNT547050() && !((S547050 *)self)->d.b4) {
                 ((S547050 *)self)->p884->vf10(0);
@@ -986,7 +981,7 @@ extern "C" void ScrollList_UpdateInput(void *self)
             }
                 ((S547050 *)self)->e.y = 1;
         }
-    } else if (Input_IsRepeating(0, ScrollListBase_MapDirection(self, 0))) {
+    } else if (Input_IsRepeating(0, ScrollListBase_MapDirection((u8 *)self, 0))) {
         ((S547050 *)self)->e.y = 1;
         w = 1;
         if (!CNT547050() && !((S547050 *)self)->d.b4) {
@@ -1018,7 +1013,7 @@ extern "C" void ScrollList_UpdateInput(void *self)
     }
     if (!w) {
         if (!((S547050 *)self)->c.b1 && (k = ((S547050 *)self)->m8a0, ((S547050 *)self)->m8a4 == k) && ((S547050 *)self)->m8a8 == k && ((S547050 *)self)->m1e4 > ScrollListBase_GetVisibleLines(self)) {
-            if (Input_IsHeld(0, ScrollListBase_MapDirection(self, 1))) {
+            if (Input_IsHeld(0, ScrollListBase_MapDirection((u8 *)self, 1))) {
                 if (z == ((S547050 *)self)->m1e4 - 1 && !((S547050 *)self)->d.b5) {
                     ((S547050 *)self)->p884->vf10(0);
                     return;
@@ -1030,7 +1025,7 @@ extern "C" void ScrollList_UpdateInput(void *self)
                 }
                     ((S547050 *)self)->e.b3 = 1;
             }
-        } else if (Input_IsRepeating(0, ScrollListBase_MapDirection(self, 1))) {
+        } else if (Input_IsRepeating(0, ScrollListBase_MapDirection((u8 *)self, 1))) {
             ((S547050 *)self)->e.b3 = 1;
             if (z == ((S547050 *)self)->m1e4 - 1 && !((S547050 *)self)->d.b5) {
                 ((S547050 *)self)->p884->vf10(0);

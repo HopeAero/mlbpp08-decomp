@@ -5,6 +5,7 @@
 #include "game/match/cpu_sub_team.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/team_score_list.h"
+#include "game/league/league_team_entry_menu.h"
 
 extern u32 Bases_GetMask(void);
 /* How well each kind of pitcher (row) does each pitching job (column). */
@@ -587,7 +588,6 @@ extern s32 Match_IsLeagueMode(void);
 extern s8 Traits_GetRecovery(void *);
 extern s32 Season_IsRegularSeason(void *);
 extern s32 Season_IsAllStarDay(void *);
-extern u32 LeagueTeam_GetGamesPlayed(s32);
 /* Tells whether a pitcher has already appeared in too many of the team's matches this season. */
 s32 CpuSub_IsPitcherOverworked(void *arg) {
     u8 *self = (u8 *)arg;
@@ -600,7 +600,7 @@ s32 CpuSub_IsPitcherOverworked(void *arg) {
             n = TeamRecord_GetGamesPlayed(p[3]);
         }
     } else if (Match_IsLeagueMode() != 0) {
-        n = LeagueTeam_GetGamesPlayed(p[3]);
+        n = LeagueTeam_GetGamesPlayed((void *)p[3]);
     } else {
         return 0;
     }

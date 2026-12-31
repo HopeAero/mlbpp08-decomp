@@ -12,6 +12,7 @@
 #include "game/match/injury_scene.h"
 #include "game/quick_play/mini_match.h"
 #include "game/stadium/ballpark.h"
+#include "game/match/announcer.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -23,7 +24,6 @@ static inline s32 fn_1_368894_chk(s32 i) {
 }
 extern void *gStadium;
 extern void Hud_ShowHitSign(s32 arg0, s32 arg1);
-extern void Announcer_CallHitSign(void *a);
 extern u8 **lbl_1_bss_12068;
 extern void Hud_DrawScorePanel(s32, s32, s32);
 

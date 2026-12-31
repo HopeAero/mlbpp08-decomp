@@ -95,7 +95,7 @@ struct Obj56562C {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void *Screen_GetLayer();
+extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
@@ -715,7 +715,6 @@ extern "C" void Window_AddPanelByPair(void *self, s32 a, void *b, s32 d, void *e
 extern "C" void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 extern "C" void Window_AddPicture(void *, void *, u32, void *, u32);
 extern "C" void NumberText_SetFloat(void *, s32, f32, s32, s32);
-extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_);
 extern "C" void TeamName_ShowTeam(void *arg0, s32 arg1);
 /* Shows the record holders for the selected season batting or pitching statistic. */
 extern "C" void SeasonRecordBookMenu_FillRecordCategory(void *self_) {
@@ -883,7 +882,7 @@ typedef struct S561 {
 } S561;
 extern "C" {
 void *Picture_AddFromFile(void *, void *, void *, s16 *);
-void *Picture_AddFromFileAt(void *, void *, void *, f32, f32);
+void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 void NumberText_SetAlign(void);
 s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
@@ -1057,7 +1056,7 @@ extern "C" void SeasonRecordBookMenu_BuildRecordBook(void *self_) {
 
 #pragma cplusplus off
 void fn_1_5625C0(void *arg0) {
-    void *r = HelpPane_New(arg0, Screen_GetLayer(arg0, 0xB), 0);
+    void *r = HelpPane_New(arg0, (void *)Screen_GetLayer(arg0, 0xB), 0);
     M2C_FIELD(arg0, void **, 0x2B98) = r;
 }
 #pragma cplusplus reset

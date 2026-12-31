@@ -5,6 +5,9 @@
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/firework_burst.h"
 #include "game/stadium/fireworks.h"
+#include "engine/2d/update_task.h"
+#include "engine/math/buttons.h"
+#include "engine/system/task.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -40,7 +43,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -111,7 +113,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void UpdateTask_Create(s32);
 extern void *lbl_1_data_1659B8[];
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -157,7 +158,7 @@ extern "C" s32 Fireworks_Open(s32 arg0, s32 arg1, s32 arg2) {
     u8 *p = (u8 *)Memory_New(0xF0);
     if (p != 0) {
         Q6FBA00 *q;
-        UpdateTask_Create((s32)p);
+        UpdateTask_Create((void *)p);
         *(u8 **)p = ((u8 *)lbl_1_data_1659B8);
         *(s32 *)(p + 0x38) = arg1;
         *(s32 *)(p + 0x3C) = arg2;
@@ -183,7 +184,7 @@ extern "C" s32 Fireworks_Open(s32 arg0, s32 arg1, s32 arg2) {
         ok = 1;
 done:
         if (ok != 0) {
-            p = (u8 *)Task_Start((s32)p, arg0, -1);
+            p = (u8 *)Task_Start((void *)p, (void *)arg0, -1);
         } else {
             if (p != 0) {
                 if (p != 0) {
@@ -259,9 +260,8 @@ typedef struct { u32 a, b, c, d; } __attribute__((aligned(16))) W6FD148;
 extern "C" {
     void Vec_Add(void *, void *, void *);
     void Announcer_PlayFireworks(void);
-    u32 Buttons_Get(void);
-    u32 Buttons_GetHeld(u32, s32, s32);
-    u32 Buttons_GetPressed(u32, s32, s32);
+    s32 Buttons_GetHeld(void *, s32, s32);
+    u32 Buttons_GetPressed(void *, s32, s32);
 }
 static inline bool free_6FD148(u8 *o) { return !((bool *)o)[0x16C]; }
 #define rnd_6FD148() (1.0f - 0.002f * (f32)(rand_6FD148() % 1000))
@@ -297,8 +297,8 @@ static inline void burst_6FD148(u8 *self) {
 /* Moves the fireworks one frame and lights a new burst, with its sound, when it is time. */
 extern "C" void Fireworks_Update(void *arg0) {
     u8 *self = (u8 *)arg0;
-    u32 a = Buttons_GetPressed(Buttons_Get(), 0, 0);
-    u32 b = Buttons_GetHeld(Buttons_Get(), 0, 0);
+    u32 a = Buttons_GetPressed((void *)((u32)Buttons_Get()), 0, 0);
+    u32 b = Buttons_GetHeld((void *)((u32)Buttons_Get()), 0, 0);
     s32 i;
 
     if (self[0xE0]) {
@@ -326,8 +326,6 @@ extern "C" void Fireworks_Update(void *arg0) {
 
 #pragma optimize_for_size on
 
-extern s32 UpdateTask_TryCast(s32, void *, s32 *);
-extern s32 UpdateTask_OnMessage(void *, void *);
 void *lbl_1_data_1659B8[8] = {
     0, 0, (void *)Fireworks_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)Fireworks_Update,
     (void *)Fireworks_Release, 0

@@ -13,6 +13,9 @@
 #include "engine/2d/picture_group.h"
 #include "game/menu/ability_plate.h"
 #include "game/season/player_generator.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/arrange_team.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -88,7 +91,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern u8 *gMatch;
 extern int Match_IsSuccessMode(void);
-extern void Picture_Load(void *, s32, s32);
 extern int MiniMan_GetUniformFile(int);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -112,7 +114,7 @@ struct Cls510518 {
 extern s32 fn_1_233064(void *, s32, void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -146,7 +148,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Picture_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -416,8 +417,6 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-s32 FileData_LoadPalette(s32, s32);
-void Picture_SetData(void *, s32);
 
 #pragma cplusplus on
 
@@ -660,7 +659,7 @@ extern "C" s32 Match_IsSeasonMode(void);
 
 #pragma cplusplus reset
 
-extern void *Picture_ResolveData(s32, void *);
+extern void *Picture_ResolveData(s32, u32);
 
 #pragma cplusplus on
 struct V50DE { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -696,7 +695,8 @@ extern f32 lbl_1_rodata_35918[8];
 #pragma cplusplus reset
 
 /* Prepares one of the little men of the small field. */
-u8 *MiniMan_Create(u8 *arg0, s32 arg1, u8 arg2, f32 a, f32 b) {
+u8 *MiniMan_Create(u8 *arg0, void *arg1_, s32 arg2, f32 a, f32 b) {
+    s32 arg1 = (s32)arg1_;
     *(void **)arg0 = ((u32 *)lbl_1_data_143ED8);
     *(s32 *)(arg0 + 4) = arg1;
     arg0[0x20] = arg2;
@@ -795,15 +795,15 @@ void MiniMan_Build(void *arg0, f32 a, f32 b) {
         Picture_Load(o->runnerMark, 0x2A4, 0x40000F68);
         Call51060C(o->runnerMark);
         {
-            p = Picture_ResolveData(0x2A4, (void *)0x400E4A88);
-            MiniMan_SetPictures((u8 *)o, Picture_ResolveData(0x2A4, (void *)0x400D2F64), p);
+            p = Picture_ResolveData(0x2A4, 0x400E4A88);
+            MiniMan_SetPictures((u8 *)o, Picture_ResolveData(0x2A4, 0x400D2F64), p);
         }
     } else {
         void *tex = Layout_ResolveRows(0x2A4, 0x4011F220);
         o->count = fn_1_233064(&o->items[o->count], 4, tex, o->x4);
         {
-            p = Picture_ResolveData(0x2A4, (void *)0x400FD8D0);
-            MiniMan_SetPictures((u8 *)o, Picture_ResolveData(0x2A4, (void *)0x400D2F64), p);
+            p = Picture_ResolveData(0x2A4, 0x400FD8D0);
+            MiniMan_SetPictures((u8 *)o, Picture_ResolveData(0x2A4, 0x400D2F64), p);
         }
     }
     Pane_SetPosXY(o->items[0], a, b);
@@ -870,7 +870,6 @@ void MiniMan_Mirror(u8 *self) {
 /* Gives a little man the two pictures of his movement. */
 void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2) {
     extern void *memcpy(void *, const void *, unsigned long);
-    extern void Picture_SetData(void *, s32);
     extern void MiniMan_AlignPictures(void *);
     typedef struct { s32 key; u8 pad[0x18]; } Item;
     typedef struct { u8 pad0[0x16]; u16 count; Item *items; u8 pad1C[0x10]; } Desc;
@@ -896,14 +895,14 @@ void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2) {
         self->keysA[i] = ((Desc *)arg1)->items[i].key;
     }
     self->descA.items = self->itemsA;
-    Picture_SetData((void *)self->handleA, (s32)&self->descA);
+    Picture_SetData((void *)self->handleA, (void *)&self->descA);
     memcpy(&self->descB, srcB, sizeof(Desc));
     for (i = 0; i < self->descB.count; i++) {
         memcpy(&self->itemsB[i], &srcB->items[i], sizeof(Item));
         self->keysB[i] = srcB->items[i].key;
     }
     self->descB.items = self->itemsB;
-    Picture_SetData((void *)self->handleB, (s32)&self->descB);
+    Picture_SetData((void *)self->handleB, (void *)&self->descB);
     MiniMan_AlignPictures(self);
 }
 #pragma pop
@@ -998,14 +997,11 @@ extern u8 lbl_1_data_143E90[];
 extern u8 lbl_1_data_143E9C[];
 #pragma use_lmw_stmw on
 extern "C" {
-s32 Match_GetIconTeam(void *);
 void Picture_SetPalettes(void *, void *);
 s32 MiniMan_GetBodyPalette(s32);
 s32 MiniMan_GetCapPalette(s32);
-void PaletteCopy_Load(void *, s32);
 s32 fn_80016374(void *);
-void Picture_SetPaletteOffset(void *, u8);
-void Picture_LoadPalettes(void *, s32, s32);
+void Picture_LoadPalettes(void *, s32, void *);
 void MiniMan_SetUniformColors(u8 *, void *, s32, s32, s32, s32);
 }
 u8 lbl_1_data_143E90[12] = { 21, 0, 0, 0, 0, 5, 5, 5, 0, 0, 0, 0 };
@@ -1022,19 +1018,19 @@ extern "C" void Hud_ShowPlayerIcon(u8 *self, u8 *player, s32 batting, s32 left) 
     if (Match_IsSuccessMode() != 0 || Match_IsLifeMode() != 0) {
         return;
     }
-    club = Match_GetIconTeam(batting != 0 ? *(void **)(gMatch + 0x20000 - 0x6110) : *(void **)(gMatch + 0x20000 - 0x610C));
+    club = Match_GetIconTeam((u8 *)(batting != 0 ? *(void **)(gMatch + 0x20000 - 0x6110) : *(void **)(gMatch + 0x20000 - 0x610C)));
     if (Team_IsAllStar(club) != 0) {
         club = LineupPlayer_GetIconClub(player);
     }
     if (Team_IsClub(club) != 0) {
         picture = MiniMan_GetBodyPalette(club);
-        Picture_LoadPalettes(*(void **)(self + 0x10), MiniMan_GetUniformFile(club), picture);
+        Picture_LoadPalettes(*(void **)(self + 0x10), MiniMan_GetUniformFile(club), (void *)picture);
         picture = MiniMan_GetCapPalette(club);
-        Picture_LoadPalettes(*(void **)(self + 0xC), MiniMan_GetUniformFile(club), picture);
+        Picture_LoadPalettes(*(void **)(self + 0xC), MiniMan_GetUniformFile(club), (void *)picture);
     } else {
         if (self[0x1EC] == 0) {
-            PaletteCopy_Load(self + 0x1C4, FileData_LoadPalette(0x349, 0x40000820));
-            PaletteCopy_Load(self + 0x19C, FileData_LoadPalette(0x349, 0x40001040));
+            PaletteCopy_Load(self + 0x1C4, (void *)FileData_LoadPalette(0x349, 0x40000820));
+            PaletteCopy_Load(self + 0x19C, (void *)FileData_LoadPalette(0x349, 0x40001040));
             self[0x1EC] = 1;
         }
         MiniMan_SetUniformColors(self, player, batting, left, club, 0);

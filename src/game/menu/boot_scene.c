@@ -35,30 +35,27 @@
 #include "engine/gfx/home_menu.h"
 #include "game/arrange/fielder_select_menu.h"
 #include "game/save/save_port.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
-extern s32 Team_GetLeague(s32);
+extern s32 Team_GetLeague(void *);
 
 typedef struct O7142C0 { void *vt; u8 pad[0x44]; void *vt48; u8 pad4C[8]; s32 unk54; s32 unk58; } O7142C0;
 
-extern void Task_Kill(void *);
 
 extern u8 *gMatch;
-extern s32 Memory_New(s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
     p[1] = a;
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
         *slot = 0;
     }
 }
-extern void Memory_Free(void *);
 
 #pragma function_align 4
 
@@ -191,7 +188,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -644,7 +641,7 @@ extern "C" s32 Season_GetRivalry(u8 a, u8 b) {
     s32 x, y;
     if (Match_IsSeasonMode() == 0 && Match_IsLifeMode() == 0) return 8;
     if (!((Obj7139FC *)ModeMatch_Get())->Has(a) || !((Obj7139FC *)ModeMatch_Get())->Has(b)) return 8;
-    if (Team_GetLeague(a) == Team_GetLeague(b)) return 8;
+    if (Team_GetLeague((void *)a) == Team_GetLeague((void *)b)) return 8;
     x = ((s32 (*)(s32))Season_GetClubId)(a);
     y = ((s32 (*)(s32))Season_GetClubId)(b);
     if ((x == 0x19 && y == 9) || (x == 9 && y == 0x19)) r = 0;
@@ -1071,14 +1068,14 @@ u32 Team_GetByListPlace(u32 arg0) {
 
 /* Creates the first scene of the game. */
 s32 BootScene_New(s32 arg0) {
-    s32 p = Memory_New(0x5c);
+    s32 p = (s32)Memory_New(0x5c);
     if (p != 0) {
         p = BootScene_Create(p);
     }
     if (p == 0) {
         return 0;
     }
-    Task_Start(p, arg0, -1);
+    Task_Start((void *)p, (void *)arg0, -1);
     return p;
 }
 

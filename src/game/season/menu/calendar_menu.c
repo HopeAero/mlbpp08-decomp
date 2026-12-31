@@ -26,6 +26,8 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/season/season_dates.h"
 #include "game/ui/glyph_text.h"
+#include "game/edit/looks_editor.h"
+#include "game/season/ui/calendar_month.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -98,7 +100,6 @@ static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) {
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
 }
-extern void *Screen_GetLayer(void *, int);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
 extern void *Player_GetTeam(void *);
@@ -819,8 +820,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void fn_1_14340(void);
-extern void fn_1_14330(void);
 #pragma cplusplus on
 class VObj5DF48C { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
@@ -1044,8 +1043,6 @@ public:
     u8 slide[0x2BE0 - 0x2BC4];
     void *dayAdvance;
 };
-extern "C" void *CalendarMonth_New(void *, void *);
-extern "C" void CalendarMonth_SetMonthRange(void *, s32, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern "C" void CalendarMenu_Build(Obj5DE6C4 *arg0) {
     void *p;
@@ -1055,16 +1052,16 @@ extern "C" void CalendarMenu_Build(Obj5DE6C4 *arg0) {
         p = Pane_Create(p);
     }
     arg0->monthPane = p;
-    Screen_AttachNode(arg0->monthPane, Screen_GetLayer(arg0, 0xB));
+    Screen_AttachNode(arg0->monthPane, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0->monthPane, 0);
     arg0->calendarMonth = CalendarMonth_New(arg0, arg0->monthPane);
     CalendarMonth_SetMonthRange(arg0->calendarMonth, arg0->vfF8(), arg0->vfFC());
-    arg0->calendarList = CalendarList_New(arg0, Screen_GetLayer(arg0, 0xB));
+    arg0->calendarList = CalendarList_New(arg0, (void *)Screen_GetLayer(arg0, 0xB));
     CalendarList_SetVisible(arg0->calendarList, 0);
     SlideGroup_Add(arg0->slide, ScrollListBase_GetLayerNode(arg0->calendarList, 0));
-    arg0->yesNoWindow = YesNoWindow_Add(Screen_GetLayer(arg0, 0xC), 1, 5, 0, 0);
+    arg0->yesNoWindow = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xC), 1, 5, 0, 0);
     fn_1_4C488(arg0->yesNoWindow, 0);
-    arg0->messageWindow = MessageWindow_New(Screen_GetLayer(arg0, 0xC), 1, 5);
+    arg0->messageWindow = MessageWindow_New((void *)Screen_GetLayer(arg0, 0xC), 1, 5);
     Pane_SetRoot(arg0->messageWindow, 0);
     arg0->dayAdvance = arg0->vfF4();
 }
@@ -1116,7 +1113,6 @@ struct Obj5DECAC {
 typedef void (Obj5DECAC::*Obj5DECAC_PMF)();
 extern "C" {
     void SlideGroup_Update(void *);
-    void CalendarMonth_SetActive(void *, s32);
     void ScrollList_SetCursorStill(void *, s32);
 }
 #pragma cplusplus on
@@ -1135,9 +1131,6 @@ public:
 extern "C" {
 void *Text_GetSeasonText(s32, s32);
 void MessageWindow_SetText(void *, void *, s32);
-s32 CalendarMonth_CanSkipToChosenDay(void *);
-s32 CalendarMonth_IsCursorOnDay(void *, s32);
-s32 CalendarMonth_GetChosenDate(void *);
 s32 Input_IsDeletePressed(s32);
 void CalendarMenu_SetSkipQuestion(void *, s32);
 void YesNoWindow_Open(void *, s32, s32);
@@ -1154,7 +1147,7 @@ extern "C" void CalendarMenu_UpdateMonthView(u8 *self) {
     if (Input_IsCancelPressed(0) != 0) {
         SeasonScreen_FinishWithSound(self, 0, 1);
     } else if (Input_IsDeletePressed(0) != 0) {
-        if (CalendarMonth_IsCursorOnDay(*(void **)(self + 0x2BB4), 0) != 0) {
+        if (CalendarMonth_IsCursorOnDay((u8 *)(*(void **)(self + 0x2BB4)), 0) != 0) {
             (*(Btn5DE97C **)(self + 0x2BB8))->q10(0);
             CalendarMonth_SetActive(*(void **)(self + 0x2BB4), 0);
             ((void (*)(void *, s32))CalendarBaseMenu_ShowGamesPane)(self, 1);
@@ -1294,7 +1287,6 @@ extern "C" void CalendarMenu_UpdateListView(u8 *self) {
 }
 #pragma cplusplus reset
 
-extern "C" void Screen_SetState(void *, s32);
 extern "C" void CalendarMenu_WaitListSkipAnswer(Obj5DE6C4 *arg0) {
     if (YesNoWindow_IsWaiting(arg0->yesNoWindow) == 0) {
         if (YesNoWindow_ReadAnswer(arg0->yesNoWindow) != 0) {
@@ -1318,7 +1310,6 @@ extern "C" void CalendarMenu_WaitListSkipAnswer(Obj5DE6C4 *arg0) {
 extern "C" void CalendarMenu_WaitMonthSkipAnswer(Obj5DE6C4 *arg0) {
     extern u32 Season_GetToday(void);
     extern s32 Season_GetYearIndex(void);
-    extern s32 CalendarMonth_GetChosenDate(void *);
     if (YesNoWindow_IsWaiting(arg0->yesNoWindow) == 0) {
         if (YesNoWindow_ReadAnswer(arg0->yesNoWindow) != 0) {
             if (Season_IsInPeriod((Obj5D644C *)Season_GetCalendar(), 0xE, Season_GetToday()) != 0) {
@@ -1385,16 +1376,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 void *lbl_1_data_1519C4[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateMonthView };
 void *lbl_1_data_1519D0[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateListView };
 void *lbl_1_data_1519DC[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateMonthView };

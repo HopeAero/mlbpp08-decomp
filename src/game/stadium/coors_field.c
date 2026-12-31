@@ -8,20 +8,19 @@
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/firework_burst.h"
 #include "game/stadium/stadium.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Memory_New(s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
     p[1] = a;
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
 extern void *lbl_1_data_165520[];
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -50,13 +49,13 @@ extern void *lbl_1_data_1655D0[];
 
 /* Creates Jacobs Field (Cleveland) when that stadium is chosen. */
 s32 JacobsField_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_165520);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_165520) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -100,7 +99,7 @@ s32 fn_1_6F6BAC(s32 arg0, s32 arg1) {
 
 /* Creates Coors Field (Colorado) when that stadium is chosen. */
 s32 CoorsField_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x850);
+    s32 result = (s32)Memory_New(0x850);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_1655D0);
@@ -108,7 +107,7 @@ s32 CoorsField_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(u32 *)(result + 0x83C) = 0;
         *(u8 *)(result + 0x840) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

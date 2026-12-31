@@ -28,6 +28,7 @@
 #include "game/season/menu/season_lineup_menus.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/offer_dialog.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -92,13 +93,12 @@ class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void *lbl_1_data_15BFE8[];
 extern void SearchSession_SetMode(void *, int);
-extern void SeasonTradeState_Open(void);
 extern void SeasonSceneQueue_Clear();
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
 void *ListCursor_Destroy(void *, s32);
-void *SeasonSceneQueue_PopScene();
+s32 SeasonSceneQueue_PopScene(void *);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -120,7 +120,6 @@ public:
 #pragma cplusplus reset
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
-extern u8 *SeasonTradeState_GetSearch(void);
 
 #pragma cplusplus on
 struct VObjC0 {
@@ -149,7 +148,6 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
-void *SeasonTradeState_Get(void);
 s32 ListCursor_GetIndex(void *);
 extern void TalkLog_SetEnabled(void *, s32);
 extern void Screen_SetState(void *, int);
@@ -193,7 +191,7 @@ extern void CursorFrame_SetSizeKind(void *, int);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
 
@@ -271,7 +269,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void SeasonTradeState_Close(void);
 
 #pragma use_lmw_stmw on
 
@@ -355,7 +352,7 @@ void SeasonScreen_Refresh(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -418,7 +415,7 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma dont_inline on
 
@@ -528,13 +525,13 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
-extern "C" s32 Season_CountDivisionTeams(s32, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
+extern "C" s32 Season_CountDivisionTeams(void *, s32);
 
 #pragma cplusplus reset
 
@@ -919,7 +916,7 @@ typedef struct RosterItem664 {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -1298,7 +1295,7 @@ void *TradeTeamMenu_Create(u8 *arg0) {
     memset(arg0 + 0x2D74, 0, 0xA8);
     if (SeasonTradeState_Get() == 0) {
         SeasonTradeState_Open();
-        SearchSession_SetMode(SeasonTradeState_GetSearch(), 1);
+        SearchSession_SetMode((u8 *)SeasonTradeState_GetSearch(), 1);
     }
     return arg0;
 }
@@ -1441,7 +1438,7 @@ struct VObj6717CC {
     virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual s32 vf54();
 };
 #pragma cplusplus reset
-extern s32 TradeOffer_IsFromUser(s32);
+extern s32 TradeOffer_IsFromUser(void *);
 extern void SeasonSceneQueue_QueueOfficeReturn();
 /* Opens a new, outgoing or incoming trade for the highlighted club. */
 void TradeTeamMenu_SelectTradePartner(u8 *arg0) {
@@ -1476,7 +1473,7 @@ void TradeTeamMenu_SelectTradePartner(u8 *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         } else if (t != 0x2C) {
             SeasonTradeState_SetPartnerTeam(SeasonTradeState_Get(), t);
-            if (TradeOffer_IsUserPending() != 0 && TradeOffer_IsFromUser(t) != 0) {
+            if (TradeOffer_IsUserPending() != 0 && TradeOffer_IsFromUser((void *)t) != 0) {
                 ((struct VObjC0 *)arg0)->vfC0((void *)0x119, 0);
             } else if (TradeOffer_IsToUser((void *)t) != 0) {
                 ((struct VObjC0 *)arg0)->vfC0((void *)0x11A, 0);
@@ -1496,7 +1493,7 @@ void TradeTeamMenu_SelectTradePartner(u8 *arg0) {
         SeasonSceneQueue_QueueOfficeReturn();
         SeasonModeTask_Get();
         p = SeasonModeTask_GetSceneQueue();
-        ((struct VObjC0 *)arg0)->vfC0(SeasonSceneQueue_PopScene(p), 0);
+        ((struct VObjC0 *)arg0)->vfC0((void *)SeasonSceneQueue_PopScene(p), 0);
         Screen_SetState(arg0, 7);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsHelpPressed() != 0) {
@@ -1534,7 +1531,7 @@ extern "C" void TradeTeamMenu_FillDivisionTeams(S671AEC *self) {
     s32 t180[3] = { 0x40000100, 0x40000104, 0x40000108 };
     s32 t18[2] = { 0x40000110, 0x40000118 };
     s32 t10[2] = { 0x40000114, 0x4000011C };
-    self->m2C1C = ((void *(*)(void *))Window_New)(Screen_GetLayer(self, 9));
+    self->m2C1C = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->m2C1C, 0);
     ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, 0x368, t38, 0, 2);
     ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, 0x368, t30, 0, 0);
@@ -1556,37 +1553,37 @@ extern "C" void TradeTeamMenu_FillDivisionTeams(S671AEC *self) {
             Math_CopyVec4_F118(&mark[0], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *, void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t10[0]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t180[0]))));
             Math_CopyVec4_F118(&mark[1], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *, void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t10[1]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t180[0]))));
         }
-        self->m2C24[i] = ((void *(*)(void *, s32, s32))SeasonTeamCell_New)(Screen_GetLayer(self, 9), 1, 0);
+        self->m2C24[i] = ((void *(*)(void *, s32, s32))SeasonTeamCell_New)((void *)Screen_GetLayer(self, 9), 1, 0);
         Pane_SetRoot(self->m2C24[i], 0);
         Pane_SetPos(self->m2C24[i], &pos);
-        self->m2CCC[i] = Picture_AddFromFile(Screen_GetLayer(self, 9), 0x368, t40[0], 0);
+        self->m2CCC[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x368, t40[0], 0);
         Pane_SetRoot(self->m2CCC[i], 0);
         ((O671AEC *)self->m2CCC[i])->v10(0);
         Pane_SetPos(self->m2CCC[i], &mark[0]);
-        self->m2D74[i] = Picture_AddFromFile(Screen_GetLayer(self, 9), 0x368, t40[1], 0);
+        self->m2D74[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x368, t40[1], 0);
         Pane_SetRoot(self->m2D74[i], 0);
         ((O671AEC *)self->m2D74[i])->v10(0);
         Pane_SetPos(self->m2D74[i], &mark[1]);
     }
-    self->m2C20 = CursorFrame_New(Screen_GetLayer(self, 9), 0);
+    self->m2C20 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m2C20, 0);
     for (s32 k = 0; k < 6; k++) {
         bool team = k >= 3 ? true : false;
         s32 sub = k % 3;
         s32 *list = Season_GetDivisionTeams(team, sub);
-        s32 n = Season_CountDivisionTeams(team, sub);
+        s32 n = Season_CountDivisionTeams((void *)team, sub);
         s32 j;
         for (j = 0; j < 7; j++) {
             s32 id;
             s32 idx = j + k * 7;
             if (j < n) {
                 id = *list;
-                if (TradeOffer_IsUserPending() && !TradeOffer_IsToUser((void *)*list) && !TradeOffer_IsFromUser(*list)) {
+                if (TradeOffer_IsUserPending() && !TradeOffer_IsToUser((void *)*list) && !TradeOffer_IsFromUser((void *)*list)) {
                     ((O671AEC *)self->m2C24[idx])->v50(1);
                 } else if ((s32)Season_GetUserTeam() == *list) {
                     ((O671AEC *)self->m2C24[idx])->v50(1);
                 }
-                if (TradeOffer_IsUserPending() && TradeOffer_IsFromUser(*list)) {
+                if (TradeOffer_IsUserPending() && TradeOffer_IsFromUser((void *)*list)) {
                     ((O671AEC *)self->m2CCC[idx])->v10(1);
                 } else if (TradeOffer_IsToUser((void *)*list)) {
                     ((O671AEC *)self->m2D74[idx])->v10(1);

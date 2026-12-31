@@ -109,6 +109,13 @@ void SaveStep_OnDone(void *, s32);
 void *WriteStep_Destroy(void *, s32);
 void WriteStep_OnDone(void *, s32);
 void WriteStep_OnBegin(void *, void *);
+void ButtonBar_Finish(void *);
+void SaveBlock_CalcChecksum(void *, u8 *, s32, void *);
+s32 SaveBlock_IsChecksumGood(void *, u8 *, s32, s32);
+void SaveLayout_ClearPath(void *);
+s32 SaveHandler_Destroy(void *, s32);
+s32 SaveLayout_Destroy(void *, s32);
+s32 FileStates_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

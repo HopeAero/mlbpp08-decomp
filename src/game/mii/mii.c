@@ -9,6 +9,8 @@
 #include "game/mii/mii_team.h"
 #include "game/roster/pitch_chart.h"
 #include "engine/gfx/file_loader.h"
+#include "engine/system/engine.h"
+#include "game/screen.h"
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -24,7 +26,6 @@ u16 RFLGetMiddleDBStoredSize(void *arg0);
 #define E64_OBJ_DEF
 #endif
 extern void *memset(void *, int, u32);
-extern void *Engine_GetFiles(void);
 void MiiSlot_FreeMemory(u8 *arg0);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_15C90[];
@@ -56,7 +57,6 @@ extern void *lbl_1_data_15CB0[];
 #pragma dont_inline reset
 
 
-extern void Screen_AttachNode(void *, s32);
 #define I(o) (*(s32 *)(self + (o)))
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -81,7 +81,6 @@ extern void Screen_AttachNode(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void* Engine_GetFiles(void);
 
 #pragma dont_inline on
 
@@ -184,9 +183,7 @@ s32 Mii_IsConsoleFavorite(void *arg0, u16 arg1) {
     return 0;
 }
 
-extern s32 Engine_GetPad(void);
 extern s32 PadManager_GetRemote(s32, s32);
-extern s32 Remote_GetDeviceKind(s32);
 extern s32 RFLLoadControllerAsync(s32);
 /* Starts to read the Miis kept in a Wii Remote. */
 s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
@@ -205,9 +202,9 @@ s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
         }
         break;
     }
-    r = PadManager_GetRemote(Engine_GetPad(), arg1);
+    r = PadManager_GetRemote((s32)Engine_GetPad(), arg1);
     *(s32 *)(arg0 + arg1 * 4 + 0x2B78) = 2;
-    r = Remote_GetDeviceKind(r);
+    r = Remote_GetDeviceKind((void *)r);
     if ((u32)(r - 1) > 2) {
         return 0;
     }
@@ -353,12 +350,10 @@ extern s32 gGraphics;
 extern void GXFlush(void);
 extern void GXDisableBreakPt(void);
 typedef struct ClearColorDC19C { u8 r, g, b, a; } ClearColorDC19C;
-extern u8 Gfx_GetCopyVertFilter(s32);
 extern void GXSetCopyClear(ClearColorDC19C, u32);
 extern void GXSetCopyClamp(s32);
 extern void GXSetCopyFilter(u8, void *, u8, void *);
 extern void GXSetPixelFmt(void *, s32);
-extern void Gfx_ClearBuffers(s32, s32, s32, f32 *, s32, f32);
 extern void GXSetDrawSync(u16);
 extern u16 GXReadDrawSync(void);
 extern void Thread_Yield(void);
@@ -403,18 +398,18 @@ void Mii_RestoreDrawing(void *arg0) {
     clear.a = 0;
     GXSetCopyClear(clear, 0xFFFFFF);
     gfx = (u8 *)gGraphics;
-    if (Gfx_GetCopyVertFilter((s32)gfx)) {
+    if (Gfx_GetCopyVertFilter((void *)gfx)) {
         GXSetCopyClamp(3);
     } else {
         GXSetCopyClamp(0);
     }
-    GXSetCopyFilter(gfx[0x1E45], gfx + 0x1E46, Gfx_GetCopyVertFilter(gGraphics), gfx + 0x1E5E);
+    GXSetCopyFilter(gfx[0x1E45], gfx + 0x1E46, Gfx_GetCopyVertFilter((void *)gGraphics), gfx + 0x1E5E);
     GXSetPixelFmt(*(void **)((u8 *)gGraphics + 0x1ED4), 0);
     color[0] = lbl_1_rodata_E370;
     color[1] = lbl_1_rodata_E370;
     color[2] = lbl_1_rodata_E370;
     color[3] = lbl_1_rodata_E374;
-    Gfx_ClearBuffers(gGraphics, 1, 1, color, 1, lbl_1_rodata_E374);
+    Gfx_ClearBuffers((void *)gGraphics, 1, 1, color, 1, lbl_1_rodata_E374);
     GXSetDrawSync(0x6954);
     GXFlush();
     while (GXReadDrawSync() == 0x6954) {
@@ -810,7 +805,7 @@ void* MiiHeadModel_Destroy(void* arg0, int arg1) {
 #pragma scheduling reset
 /* Hangs a Mii's head from a part of the scene. */
 int MiiHeadModel_Attach(void *arg0, s32 arg1, s32 arg2) {
-    Screen_AttachNode(arg0, arg1);
+    Screen_AttachNode(arg0, (void *)arg1);
     M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
     return 1;
 }

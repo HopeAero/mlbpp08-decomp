@@ -81,7 +81,7 @@ public:
 #pragma cplusplus reset
 
 extern void *lbl_1_data_14A868[];
-extern void *SeasonAnimatedPicture_GetTimer();
+extern s32 SeasonAnimatedPicture_GetTimer(void *);
 #pragma cplusplus on
 class Unk53CD88 {
 public:
@@ -499,7 +499,7 @@ extern "C" void SeasonEchoEffect_StepIdle(void) {
 }
 
 extern "C" void SeasonEchoEffect_StepGrowEcho(void *arg0) {
-    f32 scale = TimedValue_GetCurrentValue(SeasonAnimatedPicture_GetTimer(arg0));
+    f32 scale = TimedValue_GetCurrentValue((void *)SeasonAnimatedPicture_GetTimer(arg0));
     ((void (*)(void *, f32, f32))Pane_SetScaleXY)(*(void **)((u8 *)arg0 + 0x108), scale, scale);
     Node_SetAlpha(*(void **)((u8 *)arg0 + 0x108), 1.0f - TimedValue_GetProgress((u8 *)SeasonAnimatedPicture_GetTimer(arg0)));
     if (((Unk573A64 *)SeasonAnimatedPicture_GetTimer(arg0))->vf14() == 0) {
@@ -571,7 +571,8 @@ void **MatchRosterBase_Create(void **arg0) {
     return arg0;
 }
 
-int MatchRosterBase_Destroy(int arg0, int arg1) {
+int MatchRosterBase_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

@@ -22,11 +22,16 @@
 #include "game/ui/team_wordmark.h"
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/batter_stats_panel.h"
+#include "game/arrange/color_number_label.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/team_mark.h"
+#include "game/edit/looks_editor.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/stretch_frame.h"
 
-extern s32 Arrange_GetHelpText(s32);
-extern void HelpBox_SetText(void *, s32);
+extern void HelpBox_SetText(void *, void *);
 extern void Math_ClearVec4(f32 *);
-extern void *Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 class V4C48C {
 public:
@@ -119,11 +124,9 @@ void NumberText_SetValue(void *, s32, s32, s32);
 void TeamPanel_SetName(void *, void *);
 void TeamPanel_SetInitial(void *, s32);
 void TeamPanel_SetInitialColor(void *, s32);
-void TeamNameMenu_SetOnKeyboard(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void TeamNameMenu_DeleteLetter(void *);
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -154,7 +157,6 @@ void TeamPanel_SetName(void *, void *);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V4B1F0 __attribute__((aligned(16)));
 extern "C" {
-void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
 
@@ -186,7 +188,6 @@ extern u32 lbl_1_data_4A20;
 extern s32 lbl_1_data_4A24[];
 #pragma cplusplus on
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
 u8 *Arrange_GetEditedSlot(void);
@@ -201,7 +202,7 @@ void Math_ClearVec4(f32 *);
 extern "C" void TeamNameMarkMenu_Build(void *self_) {
     void *h;
     void *self = self_;
-    h = Screen_GetLayer(self, 0xC);
+    h = (void *)Screen_GetLayer(self, 0xC);
     TeamNameMarkMenu_BuildPanels(self);
     Screen_AddPictureGroup(self, 0x929, 0x400014BC, 0xC);
     Screen_AddPictureGroup(self, 0x929, 0x400016A4, 0xC);
@@ -226,15 +227,15 @@ extern "C" void TeamNameMarkMenu_Build(void *self_) {
     TeamNameMarkMenu_BuildHelp(self);
     s32 ids[3] = { 0x40042E90, 0x40042E48, 0x40042E00 };
     for (s32 i = 0; i < 3; i++) {
-        Screen_AttachNode(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, Screen_GetLayer(self, 0xC));
+        Screen_AttachNode(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, (void *)Screen_GetLayer(self, 0xC));
         Pane_SetRoot(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, 0);
         Picture_Load(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, 0x929, ids[i]);
     }
-    *(void **)((u8 *)self + 0x2938) = CursorFrame_New((s32)h, 6);
+    *(void **)((u8 *)self + 0x2938) = CursorFrame_New((void *)h, 6);
     Pane_SetRoot(*(void **)((u8 *)self + 0x2938), 0);
     CursorFrame_SetSize(*(void **)((u8 *)self + 0x2938), 130.0f, 34.0f);
     (*(Obj4C1EC **)((u8 *)self + 0x2938))->v10(0);
-    *(void **)((u8 *)self + 0x3DE0) = YesNoWindow_Add(Screen_GetLayer(self, 0xC), 1, 5, 0, 0);
+    *(void **)((u8 *)self + 0x3DE0) = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xC), 1, 5, 0, 0);
     YesNoWindow_SetText(*(void **)((u8 *)self + 0x3DE0), (const f32 *)rd_4C1EC, 1, 1, 0x19);
     (*(Obj4C1EC **)((u8 *)self + 0x3DE0))->v10(0);
     fn_1_4C488(*(void **)((u8 *)self + 0x3DE0), 0);
@@ -259,10 +260,10 @@ void fn_1_4C488(void *arg0, s32 arg1) {
 /* Creates the panels of the Team Name/Mark screen. */
 extern "C" void TeamNameMarkMenu_BuildPanels(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    void *p = Screen_GetLayer(arg0, 5);
+    void *p = (void *)Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0x929, 0x400000C0);
-    M2C_FIELD(arg0, void **, 0x3D48) = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 0);
+    M2C_FIELD(arg0, void **, 0x3D48) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3D48), 0);
     M2C_FIELD(arg0, V4C48C **, 0x3D48)->v3C(496.0f, 345.0f);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3D48), v[0], v[1]);
@@ -294,7 +295,7 @@ struct S4C600 {
 /* Builds the eight options of Team Name/Mark and greys out those that cannot be used. */
 extern "C" void TeamNameMarkMenu_BuildRows(void *self) {
     S4C600 *s = (S4C600 *)self;
-    void *v = Screen_GetLayer(self, 0xC);
+    void *v = (void *)Screen_GetLayer(self, 0xC);
 
     Tbl4C600 t = lbl_1_rodata_33F0;
     s32 i;
@@ -326,7 +327,7 @@ void TeamNameMarkMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x929, 0x400000FC);
-    *(void **)((u8 *)arg0 + 0x3D44) = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    *(void **)((u8 *)arg0 + 0x3D44) = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x3D44), 0);
     Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x3D44), pos[0], pos[1]);
     HelpBox_SetLines(*(void **)((u8 *)arg0 + 0x3D44), 1);
@@ -340,7 +341,7 @@ __declspec(section ".rodata") static T4C84C lbl_1_rodata_3410 = { { 12, 13, 14, 
 /* Changes the help line for the option under the cursor. */
 void TeamNameMarkMenu_DrawHelp(void *arg0, s32 arg1) {
     T4C84C ids = lbl_1_rodata_3410;
-    HelpBox_SetText(*(void **)((u8 *)arg0 + 0x3D44), Arrange_GetHelpText(ids.v[arg1]));
+    HelpBox_SetText(*(void **)((u8 *)arg0 + 0x3D44), (void *)Arrange_GetHelpText(ids.v[arg1]));
 }
 #pragma legacy_struct_alignment reset
 #pragma dont_inline reset
@@ -365,10 +366,7 @@ class VObj4CF14Sub {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
-extern "C" void *MarkNameLabel_Create(void *, s32);
 extern "C" u8 *Arrange_GetEditedRecord(void);
-extern "C" void *TeamFlag_CreateIn(void *);
-extern "C" void *ColorNumberLabel_Create(void *);
 extern "C" s32 TeamWordmark_CreateIn(...);
 typedef struct { f32 x, y; } V4C938 __attribute__((aligned(16)));
 extern "C" s32 lbl_1_data_4A18[];
@@ -449,16 +447,7 @@ extern void Math_ClearVec4(f32 *);
 extern void TeamPanel_SetName(void *, void *);
 extern void TeamPanel_SetInitial(void *, s32);
 extern void TeamPanel_SetInitialColor(void *, s32);
-extern "C" void TeamWordmark_RefreshArrangeTeam(void *, void *);
-extern "C" void ColorNumberLabel_SetNumber(void *, s32);
-extern "C" void ColorNumberLabel_SetNone(void *);
-extern "C" s32 Match_IsSeasonMode(void);
-extern "C" void TeamFlag_ShowRecord(void *, void *);
-extern "C" void TeamMark_ShowRecord(u8 *, u8 *);
-extern "C" void TeamFlag_ShowSlot(void *, void *);
-extern "C" void TeamMark_ShowTeam(u8 *, u8 *);
 extern "C" s32 TeamLogo_ShowArrangeTeam(void *, void *);
-extern "C" void MarkNameLabel_ShowTeam(void *, void *);
 typedef struct { f32 x, y; } V4CCEC __attribute__((aligned(16)));
 #pragma dont_inline on
 class O4CCEC { public: virtual void a(); virtual void b(); virtual void Show(s32 on); };
@@ -477,10 +466,10 @@ extern "C" void TeamNameMarkMenu_Refresh(void *self) {
     if (q[0x1B] & 0x10) ColorNumberLabel_SetNumber(*(void **)(s + 0x3DC8), q[0x19] + 1);
     else ColorNumberLabel_SetNone(*(void **)(s + 0x3DC8));
     if (Match_IsSeasonMode()) {
-        TeamFlag_ShowRecord(*(void **)(s + 0x3DD0), q);
+        TeamFlag_ShowRecord(*(void **)(s + 0x3DD0), (u8 *)q);
         TeamMark_ShowRecord(*(u8 **)(s + 0x3DD4), q);
     } else {
-        TeamFlag_ShowSlot(*(void **)(s + 0x3DD0), p);
+        TeamFlag_ShowSlot(*(void **)(s + 0x3DD0), (u8 *)p);
         TeamMark_ShowTeam(*(u8 **)(s + 0x3DD4), p);
     }
     if (q[0x1B] & 2) Layout_LoadPoint((f32 *)&v, 0x929, 0x40000114);
@@ -613,36 +602,16 @@ s32 lbl_1_data_4A18[2] = { 0x40042820, 0x40042828 };
 u32 lbl_1_data_4A20 = 0x40042830;
 s32 lbl_1_data_4A24[3] = { 0x40042834, 0x4004282c, 0 };
 
-extern void *TeamNameMarkMenu_Destroy(void *, s32);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_RunState(void *);
-extern void TeamNameMarkMenu_Release(u8 *);
-extern void TeamNameMarkMenu_Init(void *);
-extern void TeamNameMarkMenu_LoadFiles(void *);
 extern void Screen_WaitFiles(void *);
-extern void TeamNameMarkMenu_BuildStep(void *);
-extern void TeamNameMarkMenu_Update(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_EndSheet(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_Suspend(void *);
 extern void Screen_Resume(void *);
-extern void fn_1_14348(void);
-extern void fn_1_14344(void);
-extern void TeamNameMarkMenu_RefreshStep(void *);
-extern void fn_1_14340(void);
-extern void fn_1_1433C(void);
-extern void fn_1_17308(void *);
-extern void fn_1_14338(void);
-extern void fn_1_14334(void);
-extern void fn_1_14330(void);
-extern s32 TeamNameMarkMenu_SelectOption(void *, s32);
-extern s32 fn_1_14320(void *);
 extern void Screen_GoToNextScene(void *);
-extern void fn_1_1431C(void);
-extern void *fn_1_10CA0(void *);
-extern void TeamNameMarkMenu_LoadCursor(void *);
 void *lbl_1_data_4A30[58] = {
     0, 0, (void *)TeamNameMarkMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void
     *)Screen_RunState, (void *)TeamNameMarkMenu_Release, (void *)TeamNameMarkMenu_Init, (void
@@ -667,7 +636,6 @@ extern void Node_DrawEntry(void *);
 extern void Node_DrawChildren(void *);
 extern void Pane_UpdateMatrix(void *);
 extern void Picture_GetLocalRect(void);
-extern s32 NameText_Init(void *, s32, u16);
 void *lbl_1_data_4B18[20] = {
     0, 0, (void *)TeamNameText_Destroy, (void *)Picture_TryCast, (void *)fn_1_4D364, (void *)Pane_Draw, (void
     *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void

@@ -5,6 +5,7 @@
 #include "engine/file/depth_clear.h"
 #include "engine/math/mtx.h"
 #include "engine/sound/sound_director.h"
+#include "engine/gfx/gfx.h"
 
 #pragma cplusplus on
 class Node8001B81C {
@@ -907,7 +908,7 @@ public:
 extern "C" {
 f32 *Mtx_RotateZYXVec(void *, void *);
 void Mtx_Translate(void *, void *);
-void Mtx_ScaleColumns(void *, void *);
+void Mtx_ScaleColumns(void *, f32 *);
 void Mtx_Concat2(void *, void *, void *);
 Vec_8001BD08 gPaneOrigin;
 }
@@ -918,7 +919,7 @@ extern "C" void Pane_UpdateMatrix(Node8001BD08 *self) {
         Mtx_TranslateLocal(self->matrix, &gPaneOrigin);
         Mtx_RotateZYXVec(self->matrix, &self->rotation);
         Mtx_Translate(self->matrix, &self->position);
-        Mtx_ScaleColumns(self->matrix, &self->scale);
+        Mtx_ScaleColumns(self->matrix, (f32 *)&self->scale);
         self->depth = self->position.z;
         self->changed = 1;
     } else {
@@ -940,7 +941,7 @@ extern "C" void Pane_UpdateMatrix(Node8001BD08 *self) {
                     Mtx_SetIdentity(self->matrix);
                     Mtx_RotateZYXVec(self->matrix, &self->rotation);
                     Mtx_Translate(self->matrix, &self->position);
-                    Mtx_ScaleColumns(self->matrix, &self->scale);
+                    Mtx_ScaleColumns(self->matrix, (f32 *)&self->scale);
                     self->depth = self->position.z;
                     Mtx_Concat2(self->matrix, ((Node8001BD08 *)out)->matrix, self->matrix);
                     self->depth = ((Node8001BD08 *)out)->depth + self->position.z;
@@ -991,14 +992,13 @@ void Pane_StartClip(void *arg0) {
 
 extern s32 gGraphics;
 extern s32 Node_GetDrawPass(void);
-extern void Gfx_SetScissor(s32, void *);
 void Pane_EndClip(void *arg0) {
     if (((u8) M2C_FIELD(arg0, u8 *, 0xA8) >> 5U) & 1) {
-        Gfx_SetScissor(gGraphics, (u8 *)arg0 + 0x90);
+        Gfx_SetScissor((void *)gGraphics, (u8 *)arg0 + 0x90);
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0xA0) != 0 && Node_GetDrawPass() != 5) {
-        Gfx_SetScissor(gGraphics, (u8 *)arg0 + 0x90);
+        Gfx_SetScissor((void *)gGraphics, (u8 *)arg0 + 0x90);
     }
 }
 #pragma push
@@ -1020,12 +1020,9 @@ struct Node_8001C004 {
 };
 extern "C" void Pane_SetScissor(void *arg0) {
     extern s32 gGraphics;
-    extern Scissor_8001C004 *Gfx_GetScissor(s32);
-    extern s32 Gfx_LayoutToScreenX(s32);
-    extern s32 Gfx_LayoutToScreenY(s32);
     Node_8001C004 *self = (Node_8001C004 *)arg0;
     if (self->clips) {
-        self->saved = *Gfx_GetScissor(gGraphics);
+        self->saved = *(Scissor_8001C004 *)Gfx_GetScissor(gGraphics);
         Scissor_8001C004 area;
         area.x0 = 0;
         area.y0 = 0;
@@ -1035,9 +1032,9 @@ extern "C" void Pane_SetScissor(void *arg0) {
         area.y0 = Gfx_LayoutToScreenY((s32)self->top);
         area.x1 = Gfx_LayoutToScreenX((s32)self->right);
         area.y1 = Gfx_LayoutToScreenY((s32)self->bottom);
-        Gfx_SetScissor(gGraphics, &area);
+        Gfx_SetScissor((void *)gGraphics, &area);
     } else if (self->clipParent != 0 && Node_GetDrawPass() != 5) {
-        self->saved = *Gfx_GetScissor(gGraphics);
+        self->saved = *(Scissor_8001C004 *)Gfx_GetScissor(gGraphics);
         Scissor_8001C004 area;
         area.x0 = 0;
         area.y0 = 0;
@@ -1047,7 +1044,7 @@ extern "C" void Pane_SetScissor(void *arg0) {
         area.y0 = Gfx_LayoutToScreenY((s32)self->clipParent->top);
         area.x1 = Gfx_LayoutToScreenX((s32)self->clipParent->right);
         area.y1 = Gfx_LayoutToScreenY((s32)self->clipParent->bottom);
-        Gfx_SetScissor(gGraphics, &area);
+        Gfx_SetScissor((void *)gGraphics, &area);
     }
 }
 #pragma pop

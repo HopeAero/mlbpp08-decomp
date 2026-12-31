@@ -9,6 +9,9 @@
 #include "game/success/success_shop.h"
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_stage.h"
 
 /* a picture and the place where it is drawn */
 
@@ -27,14 +30,10 @@ public:
     virtual ~Obj1F01B0();
 };
 #pragma cplusplus reset
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(void *, s32);
 
 extern void *SuccessBlinkWindow_Destroy(void *, int);
 extern MenuCallback lbl_1_data_52A58[];
 extern void SuccessItemMenu_PlaceMessage(void *);
-extern s32 SuccessStage_Get(void);
 #pragma cplusplus on
 class Obj1EF804 {
 public:
@@ -52,7 +51,6 @@ public:
     virtual void vf40(); virtual void vf44(s32, s32 = 0);
 };
 #pragma cplusplus reset
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma cplusplus on
 class Obj1EBD04 {
 public:
@@ -61,7 +59,6 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 class VObj1E9440 {
 public:
@@ -163,7 +160,7 @@ extern "C" int Input_IsAcceptPressed(int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
+extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -377,7 +374,6 @@ extern "C" {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -519,7 +515,7 @@ extern "C" void SuccessItemMenu_Refresh(void *p) {
     }
     for (i = 1; i <= 3; i++) {
         if (arg0[0xCC] & (1 << i)) {
-            Picture_SetData(*(void **)(arg0 + i * 4 + 0x84), SurfBuilder_Build(*(s32 *)(arg0 + i * 4 + 0x6C), 1));
+            Picture_SetData(*(void **)(arg0 + i * 4 + 0x84), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + i * 4 + 0x6C)), 1)));
             on = 1;
         } else {
             on = 0;
@@ -694,7 +690,7 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
             off = 3;
         }
         ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(0xEF5), (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x50), (s32)(0xC4));
-        Picture_SetData(*(V **)(p + 0x98), ((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(*(V **)(p + 0x80)), (s32)(1)));
+        Picture_SetData(*(V **)(p + 0x98), (void *)(((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(*(V **)(p + 0x80)), (s32)(1))));
         (*(V **)(p + 0x98))->v10(1);
         SuccessItem_ShowIcon(*(V **)(p + 0xC0), id, 0x26, 0xC6);
     } else {
@@ -727,7 +723,7 @@ extern "C" void SuccessItemMenu_DrawCursor(u8 *arg0) {
         }
         *(void **)(arg0 + 0x38) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(*(void **)(arg0 + 0x38), 0xEF5, lbl_1_data_505D0[(s8)arg0[0x42]]);
-        Picture_SetData(*(void **)(arg0 + 0x3C), SurfBuilder_Build(*(s32 *)(arg0 + 0x38), 1));
+        Picture_SetData(*(void **)(arg0 + 0x3C), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
         idx = (s8)arg0[0x40] * 2;
         Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
         flag = 1;
@@ -738,14 +734,13 @@ extern "C" void SuccessItemMenu_DrawCursor(u8 *arg0) {
 #pragma cplusplus on
 /* Builds the hidden window that asks whether to discard. */
 extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0) {
-    extern s32 SuccessStage_Get();
     s32 mgr;
 
     *(void **)(arg0 + 0xA0) = Picture_AddEmpty(*(void **)(arg0 + 0x84));
     *(void **)(arg0 + 0x9C) = SurfBuilder_Create(0x40);
-    mgr = SuccessStage_Get();
+    mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
-        SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0xA0), *(void **)(arg0 + 0x9C), 0, 0xE, 5);
+        SuccessWindow_SetHelpBox((void *)mgr, *(void **)(arg0 + 0xA0), *(void **)(arg0 + 0x9C), 0, 0xE, 5);
     }
     ((Obj1EBD04 *)*(void **)(arg0 + 0xA0))->vf10(0);
     *(void **)(arg0 + 0xAC) = SuccessWindow_CreateText(*(void **)(arg0 + 0xA0), 0x1A, 0x1A, 0);
@@ -755,7 +750,7 @@ extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0) {
     *(void **)(arg0 + 0xC4) = SurfBuilder_Create(0x40);
     *(void **)(arg0 + 0xC8) = Picture_AddEmpty(*(void **)(arg0 + 0x84));
     SurfBuilder_AddFromFile(*(void **)(arg0 + 0xC4), 0xEF5, 0x4000C704);
-    Picture_SetData(*(void **)(arg0 + 0xC8), SurfBuilder_Build(*(s32 *)(arg0 + 0xC4), 1));
+    Picture_SetData(*(void **)(arg0 + 0xC8), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xC4)), 1)));
     ((Obj1EBD04 *)*(void **)(arg0 + 0xC8))->vf10(0);
     arg0[0xE4] = 0;
 }
@@ -765,7 +760,7 @@ extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0) {
 
 /* Draws one picture at a place of the bag. */
 extern "C" void SuccessItemMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x6C + arg1 * 4), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
     arg0[0xCC] = arg0[0xCC] | (1 << arg1);
 }
 
@@ -903,7 +898,6 @@ extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0) {
 #pragma opt_propagation off
 /* Shows what the item did, or that it cannot be used now. */
 extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result) {
-    extern s32 SuccessStage_Get();
     u8 *arg0 = (u8 *)p;
     u8 *data = (u8 *)lbl_1_data_505D0;
     const u16 *text;
@@ -941,9 +935,9 @@ extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result) {
         *(s16 *)(arg0 + 0xF0) = 0xFD;
         wide = 1;
     }
-    mgr = SuccessStage_Get();
+    mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
-        SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0xA8), *(void **)(arg0 + 0xA4), wide, 0xE, 6);
+        SuccessWindow_SetHelpBox((void *)mgr, *(void **)(arg0 + 0xA8), *(void **)(arg0 + 0xA4), wide, 0xE, 6);
     }
     SuccessWindow_ShowText(*(void **)(arg0 + 0xB0), (void *)text, *(s16 *)(arg0 + 0xEE) + 0x26, *(s16 *)(arg0 + 0xF0));
     SuccessItemMenu_PlaceMessage(arg0);

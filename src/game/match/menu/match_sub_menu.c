@@ -29,6 +29,7 @@
 #include "game/model/model.h"
 #include "game/ui/number_text.h"
 #include "game/match/menu/fielding_sub_menu.h"
+#include "engine/gfx/camera.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -805,10 +806,10 @@ extern s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern s32 MotionFiles_HasMemory(void *);
 extern s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
 extern void Model_LoadFiles(void *, s32);
-extern void ModelFiles_ReleaseMemory(void *);
+extern void ModelFiles_ReleaseMemory(u8 *);
 extern void ModelFiles_ReleaseList(void *, s32);
-extern void MotionFiles_ReleaseMemory(void *);
-extern void ModelFiles_ReleaseAll(void *);
+extern void MotionFiles_ReleaseMemory(u8 *);
+extern void ModelFiles_ReleaseAll(u8 *);
 #pragma cplusplus on
 struct S24A65C {
     u8 pad0[0x38];
@@ -1350,14 +1351,14 @@ extern "C" void BullpenStage_Cleanup(S24A65C *arg0) {
         arg0->f38 = 0;
     }
     if (arg0->f61 != 0 && ModelFiles_HasMemory(ModelFiles_Get()) != 0) {
-        ModelFiles_ReleaseMemory(ModelFiles_Get());
+        ModelFiles_ReleaseMemory((u8 *)ModelFiles_Get());
     }
     ModelFiles_ReleaseList(ModelFiles_Get(), 4);
     if (arg0->f62 != 0 && MotionFiles_HasMemory(MotionFiles_Get()) != 0) {
-        MotionFiles_ReleaseMemory(MotionFiles_Get());
+        MotionFiles_ReleaseMemory((u8 *)MotionFiles_Get());
     }
     if (arg0->f60 != 0 && ModelFiles_HasBasics(ModelFiles_Get()) != 0) {
-        ModelFiles_ReleaseAll(ModelFiles_Get());
+        ModelFiles_ReleaseAll((u8 *)ModelFiles_Get());
     }
 }
 
@@ -1405,16 +1406,11 @@ struct Stage24A824 {
 };
 extern "C" {
 s32 ModelSet_Init(void *, void *, void *);
-void Camera_SetLookAt(void *, void *, void *, void *);
-void Camera_SetChanged(void *, s32);
 void Camera_SetFov(void *, f32);
-void Camera_SetClearsDepth(void *, s32);
-void Camera_SetCenteredScissor(void *, s32);
 void Node_SetColor(void *, void *);
 void Vec_NormalizeSelf(V4_24A824 *);
 void *ModelSet_GetModelLayer(void *);
 void *ModelSet_GetShadowLayer(void *);
-u8 *LineupMenu_CreateFielder(void *, void *, void *, void *, s32);
 void Model_SetPosition(void *, void *);
 void Model_SetRotation(void *, void *);
 }
@@ -1466,7 +1462,7 @@ extern "C" void BullpenStage_Build(Stage24A824 *self, s32 parent, s32 view) {
     SetFar24A824(self->camera, 11000.0f);
     Camera_SetFov(self->camera, 0.727972f);
     Camera_SetClearsDepth(self->camera, 0);
-    Camera_SetCenteredScissor(self->camera, view);
+    Camera_SetCenteredScissor(self->camera, (void *)view);
     self->camera->vf18();
     Screen_AttachNode(self->lightA, self->root);
     {
@@ -1521,10 +1517,9 @@ void BullpenStage_Update(u8 *arg0) {
     }
 }
 
-extern void fn_1_25B084(void *, s32, s32);
 /* Assigns a pitcher (or clears the slot) on one of the two 3D bullpen models. */
 void BullpenStage_SetPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    fn_1_25B084(((void **)(arg0 + 0x1B64))[arg1], arg2, arg3);
+    fn_1_25B084(((void **)(arg0 + 0x1B64))[arg1], (void *)arg2, arg3);
 }
 
 extern void AmbientLight_Destroy(void *, s32);

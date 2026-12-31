@@ -136,6 +136,9 @@ void PlayScene_SetSlowTagMotion(void *, u8);
 void PlayScene_SetCoachRunMotion(void *, u8);
 void Hud_UpdateFlightDistance(u16);
 void PlayScene_StartSplash(void *, f32, f32, f32);
+void PlayScene_PlaceCursor(void *, void *, s32);
+f32 Anim_GetThrowFirstPhaseEnd(void *);
+f32 Anim_GetThrowSecondPhaseEnd(void *);
 
 #ifdef __cplusplus
 }

@@ -23,6 +23,7 @@
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/match/menu/match_sub_menu.h"
 #include "game/save/save_jobs.h"
+#include "game/edit/looks_editor.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -54,7 +55,6 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri2E4E38;
-extern void *Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
@@ -200,7 +200,6 @@ static inline s32 Ovl1E8Ok(void) {
 }
 
 
-extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -287,7 +286,6 @@ struct V2E2480 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus reset
@@ -812,7 +810,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    Screen_AttachNode(self + 0x2940, Screen_GetLayer(self, 7));
+    Screen_AttachNode(self + 0x2940, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(self + 0x2940, 0);
     Picture_Load(self + 0x2940, 0x69D, panelTex_2EB5EC);
     P(0x2A40) = SurfBuilder_Create(0x40);
@@ -821,7 +819,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
             SurfBuilder_AddFromFile(P(0x2A40), 0x69D, anims_2EB5EC[i]);
         }
     }
-    Screen_AttachNode(self + 0x2A50, Screen_GetLayer(self, 0xA));
+    Screen_AttachNode(self + 0x2A50, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2A50, 0);
     Picture_SetData(self + 0x2A50, SurfBuilder_Build(P(0x2A40), 1));
     {
@@ -838,7 +836,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         u8 *b = self + 0x2DF0 + i * 0xE0;
         u8 *c = self + 0x3090 + i * 0x100;
         s16 *q;
-        Screen_AttachNode(a, Screen_GetLayer(self, 0xA));
+        Screen_AttachNode(a, (void *)Screen_GetLayer(self, 0xA));
         Pane_SetRoot(a, 0);
         Pane_SetRectTransformed(a, 1);
         Pane_SetClipping(a, 1);
@@ -856,7 +854,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
     if (self[0x35D0] == 0 && ((u8 *)gGameState)[0xE] != 0) {
         P(0x33B0) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(P(0x33B0), 0x69D, 0x40000CDC);
-        Screen_AttachNode(self + 0x33C0, Screen_GetLayer(self, 0xA));
+        Screen_AttachNode(self + 0x33C0, (void *)Screen_GetLayer(self, 0xA));
         Pane_SetRoot(self + 0x33C0, 0);
         Picture_SetData(self + 0x33C0, SurfBuilder_Build(P(0x33B0), 1));
         ((V2EC1D4 *)(self + 0x33C0))->v2(1);
@@ -887,7 +885,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         if (n != 0) {
             P(0x34C0) = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(P(0x34C0), 0x69D, 0x40000CDC);
-            Screen_AttachNode(self + 0x34D0, Screen_GetLayer(self, 0xA));
+            Screen_AttachNode(self + 0x34D0, (void *)Screen_GetLayer(self, 0xA));
             Pane_SetRoot(self + 0x34D0, 0);
             Picture_SetData(self + 0x34D0, SurfBuilder_Build(P(0x34C0), 1));
             Pane_SetY(self + 0x34D0, 43.0f);
@@ -905,7 +903,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         *(f32 *)(self + 0x35E4) = (f32)q[0] - *(f32 *)(self + 0x35DC);
         *(f32 *)(self + 0x35E8) = (f32)q[1] - *(f32 *)(self + 0x35E0);
     }
-    P(0x3390) = CursorFrame_New(Screen_GetLayer(self, 0xA), 6);
+    P(0x3390) = CursorFrame_New((void *)Screen_GetLayer(self, 0xA), 6);
     if (self[0x35EC] != 0) {
         CursorFrame_SetSizeKind(P(0x3390), 6);
         Pane_SetX(P(0x3390), *(f32 *)(self + 0x35D4));
@@ -921,7 +919,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
     {
         s32 v[2] = { 2, 3 };
         for (i = 0; i < 6; i++) {
-            void *o = Screen_CreateButtonIcon(Screen_GetLayer(self, 0xA), v[i % 2]);
+            void *o = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xA), v[i % 2]);
             s16 *q;
             ((S2EC1D4 *)self)->arrow[i] = o;
             Pane_SetRoot(o, 0);
@@ -937,7 +935,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         ButtonIcon_SetDisabled(P(0x33A4), 1);
         ButtonIcon_SetDisabled(P(0x33A8), 1);
     }
-    P(0x33AC) = HelpBox_New(Screen_GetLayer(self, 0xB), 0x80, 0x3C);
+    P(0x33AC) = HelpBox_New((void *)Screen_GetLayer(self, 0xB), 0x80, 0x3C);
     Pane_SetRoot(P(0x33AC), 0);
     HelpBox_SetHeight(P(0x33AC), 0xAA);
     HelpBox_SetLineSpacing(P(0x33AC), -3);
@@ -987,7 +985,8 @@ void DisplayStyle_Restore(void *arg0) {
     memcpy(gGameState + 0x158, arg0, 4);
 }
 
-void PlayerTable_SetMainTable(u32 arg0, u32 arg1, u32 arg2) {
+void PlayerTable_SetMainTable(void *arg0_, s32 arg1, s32 arg2) {
+    u32 arg0 = (u32)arg0_;
     u32 *p = (u32 *)&lbl_1_bss_11EC8;
     p[2] = arg0;
     p[1] = arg1;
@@ -1063,7 +1062,8 @@ void *PlayerTable_GetById(id) u16 id; {
     return ret;
 }
 
-void Roster_SetTeamTable(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+void Roster_SetTeamTable(void *arg0_, s32 arg1, s32 arg2, s32 arg3) {
+    u32 arg0 = (u32)arg0_;
     u32 *p = (u32 *)&lbl_1_bss_11EF8;
     p[4] = arg0;
     p[2] = arg2;
@@ -1075,11 +1075,13 @@ void Roster_SetTableFromTeam65(u32 arg0) {
     lbl_1_bss_11F0C = arg0;
 }
 
-void Roster_SetArrangeTable(u32 arg0) {
+void Roster_SetArrangeTable(void *arg0_) {
+    u32 arg0 = (u32)arg0_;
     lbl_1_bss_11F14 = arg0;
 }
 
-void Roster_SetFreeAgentTable(u32 arg0, u32 arg1) {
+void Roster_SetFreeAgentTable(void *arg0_, s32 arg1) {
+    u32 arg0 = (u32)arg0_;
     lbl_1_bss_11F18 = arg0;
     lbl_1_bss_11F04 = arg1;
 }
@@ -1122,14 +1124,16 @@ void *Roster_GetTeamSlot(teamId, slot) u8 teamId; u32 slot; {
     return ret;
 }
 
-void Lineup_SetTeamTable(u32 arg0, u32 arg1, u32 arg2) {
+void Lineup_SetTeamTable(void *arg0_, s32 arg1, s32 arg2) {
+    u32 arg0 = (u32)arg0_;
     u32 *p = (u32 *)&lbl_1_bss_11EF8;
     p[11] = arg0;
     p[10] = arg1;
     p[9] = arg2;
 }
 
-void Lineup_SetArrangeTable(u32 arg0) {
+void Lineup_SetArrangeTable(void *arg0_) {
+    u32 arg0 = (u32)arg0_;
     lbl_1_bss_11F30[0] = arg0;
 }
 
@@ -1180,7 +1184,8 @@ void *Lineup_GetTeamOrders(teamId, slot) u8 teamId; u32 slot; {
 }
 #pragma opt_propagation reset
 /* Gives one place of a batting order of a team. */
-void *Lineup_GetSlot(u32 arg0, u16 arg1, s32 arg2, u32 arg3) {
+void *Lineup_GetSlot(void *arg0_, u16 arg1, u8 arg2, s32 arg3) {
+    u32 arg0 = (u32)arg0_;
     void *ret = 0;
     u8 *p = 0;
     if (lbl_1_bss_11F1C[0] == 0) {
@@ -1289,16 +1294,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_7413C[55] = {
     0, 0, (void *)DisplayStyleMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)DisplayStyleMenu_LoadFiles,

@@ -84,6 +84,7 @@ void *SeasonPictureLogo_Destroy(void *, s32);
 void SeasonPicture_SetVisible(void *, s32);
 void fn_1_5EBA6C(void *);
 void SeasonPictureFrame_StartLine(void *, s32);
+void *SeasonPicture_New(void *, void *);
 
 #ifdef __cplusplus
 }

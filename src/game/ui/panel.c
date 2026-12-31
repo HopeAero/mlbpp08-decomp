@@ -10,6 +10,7 @@
 #include "game/sound/commentary.h"
 #include "game/sound/commentary_queue.h"
 #include "engine/2d/picture_group.h"
+#include "engine/file/file_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -475,7 +476,7 @@ public:
 };
 extern "C" {
 void *memset(void *, int, unsigned long);
-u8 *Picture_ResolveData(s32, s32);
+void *Picture_ResolveData(s32, u32);
 void Picture_SetData(void *, void *);
 void Panel_SetPalette(u8 *, s32);
 }
@@ -489,7 +490,7 @@ extern "C" s32 Panel_Init(Frame_19D0B4 *self) {
     ids = (s32 *)Panel_GetKindInfo(self->kind);
     if (!ids) return 0;
     if (!self->allocate(9)) return 0;
-    colours = ((Sheet_19D0B4 *)Picture_ResolveData(ids[0], ids[1]))->colours;
+    colours = ((Sheet_19D0B4 *)Picture_ResolveData(ids[0], (s32)ids[1]))->colours;
     if (!colours) return 0;
     memset(self->sprites, 0, (self->count + 1) * sizeof(Sprite_19D0B4));
     memset(&self->header, 0, sizeof(self->header));
@@ -507,7 +508,7 @@ extern "C" s32 Panel_Init(Frame_19D0B4 *self) {
     Picture_SetData(self, &self->header);
     for (i = 0; i < 9; i++) {
         Sprite_19D0B4 *sprite = &self->sprites[i];
-        Sheet_19D0B4 *sheet = (Sheet_19D0B4 *)Picture_ResolveData(ids[0], ids[i + 1]);
+        Sheet_19D0B4 *sheet = (Sheet_19D0B4 *)Picture_ResolveData(ids[0], (s32)ids[i + 1]);
         sprite->texture[0] = sheet->sprites->texture[0];
         sprite->texture[1] = sheet->sprites->texture[1];
         sprite->texture[2] = sheet->sprites->texture[2];
@@ -654,8 +655,7 @@ extern "C" void Panel_SetOpacity(Frame_19D0B4 *self, f32 solid) {
 }
 #pragma cplusplus reset
 
-extern u8 *Picture_ResolveData(s32, s32);
-extern s32 FileData_LoadPalette(s32, s32);
+extern void *Picture_ResolveData(s32, u32);
 void Panel_SetPalette(u8 *arg0, s32 arg1) {
     u8 *p = Panel_GetKindInfo(*(u32 *)(arg0 + 0x144));
     s32 *t;
@@ -668,7 +668,7 @@ void Panel_SetPalette(u8 *arg0, s32 arg1) {
         if (arg1 != 0) {
             return;
         }
-        r = *(s32 **)(Picture_ResolveData(*(s32 *)(p + 0x0), *(s32 *)(p + 0x4)) + 0x20);
+        r = *(s32 **)((u8 *)Picture_ResolveData(*(s32 *)(p + 0x0), (s32)(*(s32 *)(p + 0x4))) + 0x20);
         if (r == NULL) {
             return;
         }
@@ -681,7 +681,7 @@ void Panel_SetPalette(u8 *arg0, s32 arg1) {
             return;
         }
         *(s32 *)(arg0 + 0x130) = ((s32 *)t[1])[arg1];
-        *(s32 *)(arg0 + 0x130) = FileData_LoadPalette(*(s32 *)(p + 0x0), *(s32 *)(arg0 + 0x130));
+        *(s32 *)(arg0 + 0x130) = (s32)FileData_LoadPalette(*(s32 *)(p + 0x0), *(s32 *)(arg0 + 0x130));
     }
     *(s32 *)(arg0 + 0x128) = 1;
     *(s32 **)(arg0 + 0x12C) = (s32 *)(arg0 + 0x130);
@@ -854,13 +854,13 @@ static inline s32 Measure19DE38(f32 *first, f32 *last, u32 kind) {
     s32 *ids = (s32 *)Panel_GetKindInfo(kind);
     if (!ids) return 0;
     if (first) {
-        sheet = (Sheet_19D0B4 *)Picture_ResolveData(ids[0], ids[1]);
+        sheet = (Sheet_19D0B4 *)Picture_ResolveData(ids[0], (s32)ids[1]);
         if (!sheet) return 0;
         first[0] = sheet->sprites->right - sheet->sprites->left;
         first[1] = sheet->sprites->bottom - sheet->sprites->top;
     }
     if (last) {
-        sheet = (Sheet_19D0B4 *)Picture_ResolveData(ids[0], ids[9]);
+        sheet = (Sheet_19D0B4 *)Picture_ResolveData(ids[0], (s32)ids[9]);
         if (!sheet) return 0;
         last[0] = sheet->sprites->right - sheet->sprites->left;
         last[1] = sheet->sprites->bottom - sheet->sprites->top;
@@ -922,11 +922,11 @@ u8 *Panel_GetKindInfo(u32 arg0) {
 }
 
 void *PictureModel_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
-    extern u8 *Picture_ResolveData(s32, s32);
+    extern void *Picture_ResolveData(s32, u32);
     extern void *PictureModel_Create(void *, u8 *, s32, f32, f32);
     extern void PictureModel_Build(void *);
     void *p;
-    u8 *q = Picture_ResolveData(arg1, arg2);
+    u8 *q = (u8 *)Picture_ResolveData(arg1, (s32)arg2);
     if (*(u16 *)(q + 0x14) != 4) {
         return 0;
     }

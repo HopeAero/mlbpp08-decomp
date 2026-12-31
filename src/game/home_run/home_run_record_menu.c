@@ -22,6 +22,7 @@
 #include "game/ui/stretch_frame.h"
 #include "game/life/life_trait_panel.h"
 #include "game/match/injury_scene.h"
+#include "game/edit/looks_editor.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -67,7 +68,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 }
 #pragma cplusplus reset
 
-extern void Screen_SetState(void *, s32);
 s32 HomeRunRecordMenu_ChangeRankingOrder(u8 *arg0);
 s32 HomeRunRecordMenu_ChangeToClubs(u8 *arg0);
 void *HomeRunRecordMenu_ChangeToRanking(u8 *arg0);
@@ -290,7 +290,6 @@ Player_3335B4 *HomeRunMode_GetClubRow(s32);
 Player_3335B4 *HomeRunMode_GetClubPointsRow(s32);
 u8 *HomeRunMode_GetPlayerData(void);
 void Pane_SetRect(void *, void *);
-void *Screen_GetLayer(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void *NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -1740,7 +1739,7 @@ extern "C" void HomeRunRecordMenu_BuildParts(Scene_3335B4 *self) {
     StretchFrame_SetPos(self->cursor, place[0], place[1]);
     s16 *top = Layout_GetPlace(0x342, 0x40000064);
     s16 *bottom = Layout_GetPlace(0x342, 0x40000068);
-    self->scrollBar = ScrollBar_Add(self, Screen_GetLayer(self, 11), self->batterCount, 4, 3, bottom[1] - top[1], 0, 1, 0.125f);
+    self->scrollBar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 11), self->batterCount, 4, 3, bottom[1] - top[1], 0, 1, 0.125f);
     ScrollBar_SetPos(self->scrollBar, top[0], top[1]);
     ScrollBar_Show(self->scrollBar, 0);
     if (self->batterCount > 0) {
@@ -1801,15 +1800,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_1260B8[56] = {
     0, 0, (void *)HomeRunRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady,

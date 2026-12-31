@@ -10,6 +10,8 @@
 #include "game/stadium/chase_field.h"
 #include "game/stadium/lamp_glare.h"
 #include "game/stadium/stadium_view.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 /* Where each of the six panels starts, and how far it moves in a frame (3000 frames in all). */
 static const f32 slideTable[6][2] = {
     { -790.1264f, -0.26337546f },
@@ -24,10 +26,7 @@ static const f32 slideTable[6][2] = {
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
 
 extern s32 lbl_1_data_1646C0[][6];
-extern s32 Memory_New(s32);
 extern void *lbl_1_data_164BA8[];
-extern void Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void *Stadium_Create(void *, s32);
 extern void *Stadium_Destroy(void *, s32);
 extern void Stadium_Build(void);
@@ -38,7 +37,6 @@ extern u8 *gMatch;
 extern void *lbl_1_data_1648F8[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *__construct_new_array(void *, void *, void *, s32, s32);
-extern void *Memory_NewArray(u32);
 extern void Crowd_Update(void *);
 extern s32 CrowdPicture_Create(s32);
 extern void *CrowdPiece_Create(void *);
@@ -56,7 +54,6 @@ public:
 #pragma cplusplus reset
 extern u32 lbl_1_data_164600[4];
 extern u32 *gShopWallet;
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct PtmfOwner;
 typedef void (PtmfOwner::*PtmfFn)(void);
@@ -230,7 +227,7 @@ extern "C" {
 
 /* Creates Chase Field (Arizona) when that stadium is chosen. */
 s32 ChaseField_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x860);
+    s32 result = (s32)Memory_New(0x860);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_1648F8);
@@ -241,7 +238,7 @@ s32 ChaseField_Open(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD((void *)result, u8 *, 0x85D) = 0;
         M2C_FIELD((void *)result, u8 *, 0x797) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -577,13 +574,13 @@ void *fn_1_6E5B28(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 /* Creates Turner Field (Atlanta) when that stadium is chosen. */
 s32 TurnerField_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_1649A8);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_1649A8) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -667,7 +664,6 @@ void *Crowd_Create(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline reset
 
 extern void __destroy_new_array(s32, void *);
-extern void *Task_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 void *CrowdPicture_Destroy(register void *arg0, register int arg1);
 
@@ -721,12 +717,12 @@ void *Crowd_Create(void *, s32, s32);
 #pragma use_lmw_stmw on
 /* Creates the crowd of the stadium. */
 s32 Crowd_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 p = Memory_New(0x60);
+    s32 p = (s32)Memory_New(0x60);
     if (p != 0) {
         p = (s32)Crowd_Create((void *)p, arg1, arg2);
     }
     if (p == 0) return 0;
-    Task_Start(p, arg0, arg3);
+    Task_Start((void *)p, (void *)arg0, arg3);
     Crowd_SetMood(p, 0);
     return p;
 }
@@ -781,7 +777,7 @@ extern "C" {
 G6E611C *ModelNode_GetModel(void *);
 V6E611C *TextureSet_Create(void *);
 void ModelNode_SetTextureSet(void *, void *);
-void TextureReplace_SetTarget(void *, u32);
+void TextureReplace_SetTarget(void *, void *);
 void TextureSet_AddHook(void *, void *);
 void TextureReplace_SetSource(void *, void *);
 extern u32 lbl_1_data_164AD8[];
@@ -819,12 +815,12 @@ extern "C" void Crowd_AddPiece(O6E611C *self, void *a1, s32 type) {
         found = 0;
         for (n = (N6E611C *)(void *)list; n->key != 0; n++) {
             if (n->key == key) {
-                TextureReplace_SetTarget(s, *(s32 *)&self->x50);
+                TextureReplace_SetTarget(s, (void *)(*(s32 *)&self->x50));
                 found = 1;
                 break;
             }
             if (n->key == self->x58) {
-                TextureReplace_SetTarget(s, self->x58);
+                TextureReplace_SetTarget(s, (void *)self->x58);
                 found = 1;
                 break;
             }
@@ -845,12 +841,12 @@ extern "C" void Crowd_AddPiece(O6E611C *self, void *a1, s32 type) {
         found2 = 0;
         for (; list->key != 0; list++) {
             if (list->key == self->x54) {
-                TextureReplace_SetTarget(s, *(s32 *)&self->x54);
+                TextureReplace_SetTarget(s, (void *)(*(s32 *)&self->x54));
                 found2 = 1;
                 break;
             }
             if (list->key == self->x5c) {
-                TextureReplace_SetTarget(s, self->x5c);
+                TextureReplace_SetTarget(s, (void *)self->x5c);
                 found2 = 1;
                 break;
             }
@@ -932,7 +928,6 @@ extern void Stadium_UpdateScoreboard(void *, s32, s32);
 extern void Stadium_WaitFiles(void *);
 extern s32 fn_1_6E67EC(s32 arg0, int arg1);
 extern void fn_1_6E82F4(void);
-extern s32 Task_QueryType(s32, void *, s32 *);
 extern u8 lbl_1_data_164A58[24];
 extern u8 lbl_1_data_164A70[20];
 extern u8 lbl_1_data_164A84[20];
@@ -1019,13 +1014,13 @@ void Crowd_SetMood(s32 arg0, s32 arg1) {
 extern void *lbl_1_data_164BC0[];
 /* Creates Camden Yards (Baltimore) when that stadium is chosen. */
 s32 CamdenYards_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_164BC0);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_164BC0) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

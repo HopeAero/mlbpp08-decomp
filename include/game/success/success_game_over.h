@@ -25,6 +25,8 @@ void ScrollBar_SetLength(void *, s32);
 void TableSlide_Update(void *);
 void TableSlide_ScrollAcross(void *, f32, f32);
 void TableSlide_ScrollDown(void *, f32, f32);
+void ScrollBar_EnableArrows(void *, s32);
+void Slide_SetForgetsAtEnd(void *, s32);
 
 #ifdef __cplusplus
 }

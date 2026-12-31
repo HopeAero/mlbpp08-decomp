@@ -18,6 +18,8 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/system/sound.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/model/model_node.h"
+#include "game/ui/blinker.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -227,7 +229,6 @@ extern "C" const Spin_263084 gPitchSpins[28] = {
     { { 0.0f, 1.0f, 0.0f }, 1.5707964f, { -1.0f, 0.0f, 0.0f }, 0.40840703f },
     { { 0.0f, 0.0f, 1.0f }, 0.0f, { 0.0f, 0.0f, 1.0f }, 0.47123894f },
 };
-extern "C" void *fn_1_2359B4(void *, void *, void *, void *);
 extern "C" Vec_263084 Vec_Scale(const void *, f32);
 extern "C" void fn_1_235AB0(void *, Vec_263084);
 extern "C" void Pitch_RedrawStrikeZoneFrame(u8 *);
@@ -474,7 +475,6 @@ extern "C" void Pitch_HideMarks(u8 *self) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *ModelNode_GetRenderState(void *);
 extern "C" void Math_CopyQuat(f32 *__restrict arg0, f32 *__restrict arg1);
 /* turns the ball the way this pitch starts and chooses its model */
 extern "C" void Pitch_InitArrivalMark(Ball_263084 *self) {
@@ -503,16 +503,16 @@ extern "C" void Pitch_InitArrivalMark(Ball_263084 *self) {
     if (MATCH_263084->options->option->bigBall) {
         if ((u32)(GAME_263084->mode - 1) <= 1) {
             SceneObject_SetShape(ball, 0xC, 0x40007320);
-            RenderState_SetCulling(ModelNode_GetRenderState(ball), 0);
+            RenderState_SetCulling((void *)ModelNode_GetRenderState(ball), 0);
             AtBatScene_ScaleModel(self, ball, 1.15f);
         } else {
             SceneObject_SetShape(ball, 0xC, 0x40007A20);
-            RenderState_SetCulling(ModelNode_GetRenderState(ball), 0);
+            RenderState_SetCulling((void *)ModelNode_GetRenderState(ball), 0);
             AtBatScene_ScaleModel(self, ball, 0.85f);
         }
     } else {
         SceneObject_SetShape(ball, 0xC, 0x400095C0);
-        RenderState_SetCulling(ModelNode_GetRenderState(ball), 1);
+        RenderState_SetCulling((void *)ModelNode_GetRenderState(ball), 1);
         AtBatScene_ScaleModel(self, ball, 0.37129274f);
     }
 }
@@ -536,7 +536,6 @@ void *Math_DestroyQuat(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" u32 Engine_GetFrameCount(void);
 extern "C" void QuatObj_GetMatrix(void *, const void *);
 extern "C" void Mtx_Translate(void *, void *);
 extern "C" void Mtx_ScaleColumns(void *, f32 *);
@@ -564,13 +563,13 @@ extern "C" void Pitch_MoveArrivalMark(Ball_263084 *self) {
     Option_263084 *option = MATCH_263084->options->option;
     if (option->bigBall) {
         if ((u32)(GAME_263084->mode - 1) <= 1) {
-            if (Engine_GetFrameCount() & 2) {
+            if ((u32)Engine_GetFrameCount() & 2) {
                 SceneObject_SetShape(ball, 0xC, 0x40007320);
             } else {
                 SceneObject_SetShape(ball, 0xC, 0x40006FC0);
             }
         } else {
-            if (Engine_GetFrameCount() & 2) {
+            if ((u32)Engine_GetFrameCount() & 2) {
                 SceneObject_SetShape(ball, 0xC, 0x40007A20);
             } else {
                 SceneObject_SetShape(ball, 0xC, 0x40007680);

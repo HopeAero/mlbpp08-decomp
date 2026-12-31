@@ -30,6 +30,15 @@
 #include "game/life/life_real_player_menu.h"
 #include "game/life/life_talk_day.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_family_menu.h"
+#include "game/life/life_start_days.h"
+#include "game/life/life_talk_screen.h"
+#include "game/season/day_simulator.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_screen.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -50,12 +59,9 @@ public:
 #pragma cplusplus on
 struct V489164 { virtual s32 vf08(s32); };
 #pragma cplusplus reset
-extern void *fn_1_62B6A4(void);
-extern int Season_IsInPeriod(int, int, int);
+extern s32 Season_IsInPeriod(void *, s32, s32);
 extern s32 Season_GetToday(void);
-extern s32 Schedule_FindTeamGame(s32, s32);
-extern s32 Schedule_IsGameState(s32, s32);
-extern s32 Season_GetUserTeam(void);
+extern s32 Schedule_IsGameState(void *, s32);
 #pragma cplusplus on
 struct It483 {
     char *list;
@@ -69,7 +75,6 @@ extern s32 PlayerTable_GetById(u16);
 extern void *PackedPlayer_GetSavedName(void);
 extern s32 LifeContact_GetPersonName(s32);
 #pragma cplusplus on
-extern "C" u8 *Life_GetFamilyMember(s32);
 extern const u8 lbl_1_rodata_2C2C8[];
 #pragma cplusplus reset
 extern void LifeGirl_GetName(int);
@@ -93,7 +98,6 @@ typedef struct Unk4A2A2C {
     u32 unk0_4 : 4;
     u32 unk0_8 : 24;
 } Unk4A2A2C;
-extern u32 *Life_GetGirlRecord(s32);
 extern s32 LifeGirl_IsLosingPatience(s32, void *);
 typedef struct Unk4A2CB4 {
     u32 year : 8;
@@ -130,12 +134,9 @@ struct Obj47F8B4 {
     virtual void vfB8(void *); virtual void vfBC(void *); virtual void vfC0(void *, s32);
 };
 #pragma cplusplus reset
-extern void *Life_PopNextScene();
+extern s32 Life_PopNextScene(void *);
 extern void LifeSceneQueue_Add(void *, s32);
 extern void Screen_Build(void);
-extern s32 Life_PlanToday(void *);
-extern u16 Life_GetHistoryCount(void);
-extern void *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13BB40[];
 extern void *PlainScreen_Create(void *);
 #include "unk8003E330.h"
@@ -152,11 +153,10 @@ struct Obj48E {
     virtual void vf10();
 };
 #pragma cplusplus reset
-extern s32 Season_GetCalendar(void);
-extern s32 Season_HasGamesNow(s32);
-extern s32 Season_GetYear(s32);
-extern s32 Season_GetMonth(s32);
-extern s32 Season_GetDayOfMonth(s32);
+extern s32 Season_HasGamesNow(void *);
+extern void *Season_GetYear(void *);
+extern s32 Season_GetMonth(void *);
+extern s32 Season_GetDayOfMonth(void *);
 static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 {
     u16 n = Life_GetHistoryCount();
@@ -195,13 +195,6 @@ typedef struct Flag487 {
     u32 f : 1;
     u32 rest : 18;
 } Flag487;
-extern void LifeContactInfo_Create(Ev487 *);
-s32 Life_GetFiancee(void);
-s32 Life_GetSpouse(void);
-s32 Life_GetHouse(void);
-s32 Life_GetRank(void);
-u32 Life_IsDating(s32);
-s32 Life_CountCars(void);
 extern void LifeContactBook_Add(void *, void *);
 extern void *LifeMatchSetup_Create(void *);
 extern s8 lbl_1_bss_1D870;
@@ -515,7 +508,6 @@ static inline s32 levelRow486A70(u8 level) {
     else if (3 < level && level <= 8) return 1;
     else return 2;
 }
-extern "C" u16 Life_GetAgent(void);
 extern "C" s32 LifeContact_GetAge(s32 *arg0);
 extern "C" s32 LifeContact_GetFace(void *self);
 extern "C" void Vec_Subtract(void *, void *, void *);
@@ -812,7 +804,7 @@ s32 LifeContact_GetPersonName(s32 arg0) {
         LifeGirl_GetName(arg0 - 6);
         break;
     case 100: case 101: case 102: case 103: case 104: case 105: case 106:
-        Text_TrimEnd((u16 *)(Life_GetFamilyMember(arg0 - 100) + 4), 10);
+        Text_TrimEnd((u16 *)((u8 *)Life_GetFamilyMember(arg0 - 100) + 4), 10);
         break;
     case 12: case 13: case 14: case 15:
         LifeText_GetName(4, arg0 - 12);
@@ -853,7 +845,6 @@ s32 LifePerson_GetAge(u16 arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void PackedDate_Clear(void *);
 extern "C" u16 PackedPlayer_GetBirthYear(void *);
 extern "C" s32 PackedPlayer_GetBirthMonth(void *);
 extern "C" s32 PackedPlayer_GetBirthDay(void *);
@@ -862,7 +853,7 @@ struct Date487954 {
     u32 month : 4;
     u32 day : 5;
     u32 pad : 15;
-    Date487954() { PackedDate_Clear(this); }
+    Date487954() { PackedDate_Clear((u32 *)this); }
 };
 extern "C" s32 LifeReviewScene_ChooseTalks(struct Obj47F8B4 *arg0);
 extern "C" void LifeRoster_CheckOpeningOrder(void *arg0, s32 id, s32 flag, u8 *ok);
@@ -943,8 +934,6 @@ extern "C" Date487954 *LifeContact_GetBirthDate(s32 *arg0) {
 
 extern "C" void *LifeAgent_GetBirthDate(s32);
 extern "C" Date489 *LifeGirl_GetBirthDate(int);
-extern "C" void PackedDate_Copy(void *, void *);
-extern "C" u16 Life_GetPlayerId(void);
 #pragma opt_optimizecontrolflow off
 /* Gives the birth date of a person of MLB Life who is not a player. */
 extern "C" Date489 *LifePerson_GetBirthDate(s32 arg0) {
@@ -954,7 +943,7 @@ extern "C" Date489 *LifePerson_GetBirthDate(s32 arg0) {
         return (Date489 *)LifeAgent_GetBirthDate(arg0 - 1);
     }
     if (arg0 >= 6 && arg0 <= 11) {
-        PackedDate_Copy(&date, LifeGirl_GetBirthDate(arg0 - 6));
+        PackedDate_Copy((s32 *)&date, (s32 *)LifeGirl_GetBirthDate(arg0 - 6));
         if (arg0 == 9) {
             obj = PlayerTable_GetById(Life_GetPlayerId());
             if (obj != 0) {
@@ -964,7 +953,7 @@ extern "C" Date489 *LifePerson_GetBirthDate(s32 arg0) {
         return (Date489 *)&date;
     }
     if (arg0 >= 100 && arg0 <= 106) {
-        return (Date489 *)(Life_GetFamilyMember(arg0 - 100) + 0x18);
+        return (Date489 *)((u8 *)Life_GetFamilyMember(arg0 - 100) + 0x18);
     }
     return 0;
 }
@@ -972,16 +961,15 @@ extern "C" Date489 *LifePerson_GetBirthDate(s32 arg0) {
 #pragma cplusplus reset
 /* Works out how old someone is today from the birth date. */
 s32 Life_CalcAgeToday(Date489 *p) {
-    s32 age = Season_GetYear(Season_GetCalendar()) - (p->year + 1901);
-    if (p->month < Season_GetMonth(Season_GetCalendar())) {
+    s32 age = (s32)Season_GetYear((void *)Season_GetCalendar()) - (p->year + 1901);
+    if (p->month < Season_GetMonth((void *)Season_GetCalendar())) {
         age++;
-    } else if (p->month == Season_GetMonth(Season_GetCalendar()) && p->day <= Season_GetDayOfMonth(Season_GetCalendar())) {
+    } else if (p->month == Season_GetMonth((void *)Season_GetCalendar()) && p->day <= Season_GetDayOfMonth((void *)Season_GetCalendar())) {
         age++;
     }
     return age;
 }
 
-u16 LifeSeason_GetOakley(void);
 #pragma dont_inline on
 /* Each day counts one more for every contact; every two weeks a player friend trusts him one less, and leaves at
    0. */
@@ -1021,14 +1009,14 @@ void LifeContact_AddPerson(s32 id, s32 data, s32 flagbyte, s32 flag) {
     void Life_AddMeetingToHistory(s16 arg0);
     void Life_AddChildToHistory(s16 arg0);
     Ev487 ev;
-    LifeContactInfo_Create(&ev);
+    LifeContactInfo_Create((u8 *)&ev);
     ev.a = 2;
     ev.b = data;
     ev.c = id;
     ev.d = flagbyte;
-    ev.date.year = Season_GetYear(Season_GetCalendar()) - 0x76C;
-    ev.date.month = Season_GetMonth(Season_GetCalendar());
-    ev.date.day = Season_GetDayOfMonth(Season_GetCalendar());
+    ev.date.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 0x76C;
+    ev.date.month = Season_GetMonth((void *)Season_GetCalendar());
+    ev.date.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     LifeContactBook_Add(LifeContactBook_Get(), &ev);
     if (flag != 0) {
         if (id >= 0x64 && id <= 0x6A) {
@@ -1061,14 +1049,14 @@ void LifeGirl_SetMet(Flag487 *p, s32 v) {
 /* Adds a player to the contacts of MLB Life, with a first trust. */
 void LifeContact_AddPlayer(u16 arg0, u8 arg1) {
     Ev487 ev;
-    LifeContactInfo_Create(&ev);
+    LifeContactInfo_Create((u8 *)&ev);
     ev.a = 1;
     ev.b = 1;
     ev.c = arg0;
     ev.d = arg1;
-    ev.date.year = Season_GetYear(Season_GetCalendar()) - 1900;
-    ev.date.month = Season_GetMonth(Season_GetCalendar());
-    ev.date.day = Season_GetDayOfMonth(Season_GetCalendar());
+    ev.date.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+    ev.date.month = Season_GetMonth((void *)Season_GetCalendar());
+    ev.date.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     LifeContactBook_Add(LifeContactBook_Get(), &ev);
 }
 s32 LifeContact_GetFace(void *self) {
@@ -1089,7 +1077,7 @@ s32 LifeContact_GetFace(void *self) {
             return ((s32 (*)(void))LifeFace_GetTeammate)();
         } else if (100 <= t && t <= 106) {
             {
-                u8 *e = Life_GetFamilyMember(t - 100);
+                u8 *e = (u8 *)Life_GetFamilyMember(t - 100);
                 u8 k = *(s32 *)e;
                 if (k == 3) {
                     return ((s32 (*)(u8))LifeFace_GetWife)(e[0x1C]);
@@ -1147,7 +1135,6 @@ void* LifeMatchSetup_Destroy(void* arg0, int arg1) {
 extern void fn_1_78780(void *);
 extern s32 Life_HasMinorsMatchToday(s32);
 extern void *LifeMatch_New(void *);
-extern u16 Life_GetPlayerId(void);
 #pragma cplusplus on
 extern "C" void LifeMatchSetup_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -1197,33 +1184,32 @@ void LifeMatchSetup_SetupGame(u8 *arg0) {
 }
 typedef struct { u32 p0 : 24; u32 f24 : 1; u32 p1 : 2; u32 f27 : 2; u32 p2 : 3; } Bits4883C0;
 typedef struct { s8 b[0x20]; } Rec4883C0;
-extern s32 LifeSeason_GetSettings(void);
-extern s32 fn_1_4D8718(s32);
+extern s32 fn_1_4D8718(void *);
 extern Bits4883C0 *Match_GetRules(void);
 extern void Match_SetOptionPreset(s32, s32);
-extern Rec4883C0 *Match_GetOptions(s32);
+extern s8 *Match_GetOptions(s32);
 extern s32 LifeSettings_GetAutoDifficulty(s32);
-extern s32 fn_1_4D856C(s32);
-extern s32 fn_1_4D8588(s32);
-extern s32 fn_1_4D85A4(s32);
-extern s32 LifeSettings_GetCpuPitchingLevel(s32);
-extern s32 LifeSettings_GetCpuRunningLevel(s32);
-extern s32 LifeSettings_GetCpuBattingLevel(s32);
-extern s32 LifeSettings_GetCpuFieldingLevel(s32);
-extern s32 LifeSettings_GetBattingCursor(s32);
-extern s32 LifeSettings_GetBattingCursorVariant(s32);
-extern s32 LifeSettings_GetPitchCursor(s32);
-extern s32 fn_1_4D86C8(s32);
-extern s32 LifeSettings_GetPitchDisplay(s32);
-extern s32 LifeSettings_IsStrikeZoneShown(s32);
-extern s32 LifeSettings_GetPitchMark(s32);
-extern s32 fn_1_4D8750(s32);
+extern s32 fn_1_4D856C(void *);
+extern s32 fn_1_4D8588(void *);
+extern s32 fn_1_4D85A4(void *);
+extern u32 LifeSettings_GetCpuPitchingLevel(void *);
+extern u32 LifeSettings_GetCpuRunningLevel(void *);
+extern u32 LifeSettings_GetCpuBattingLevel(void *);
+extern u32 LifeSettings_GetCpuFieldingLevel(void *);
+extern u32 LifeSettings_GetBattingCursor(void *);
+extern u32 LifeSettings_GetBattingCursorVariant(void *);
+extern u32 LifeSettings_GetPitchCursor(void *);
+extern u32 fn_1_4D86C8(void *);
+extern u32 LifeSettings_GetPitchDisplay(void *);
+extern s32 LifeSettings_IsStrikeZoneShown(void *);
+extern s32 LifeSettings_GetPitchMark(void *);
+extern s32 fn_1_4D8750(void *);
 extern s32 Season_GetStopDate(s32, s32);
 
 void LifeSettings_ApplyToMatch(void)
 {
-    s32 v = LifeSeason_GetSettings();
-    s32 x = fn_1_4D8718(v);
+    s32 v = (s32)LifeSeason_GetSettings();
+    s32 x = fn_1_4D8718((void *)v);
     Rec4883C0 *p;
     Rec4883C0 *q;
     s32 y;
@@ -1231,18 +1217,18 @@ void LifeSettings_ApplyToMatch(void)
     Match_GetRules()->f24 = 0;
     Match_SetOptionPreset(0, 3);
     Match_SetOptionPreset(1, 3);
-    p = Match_GetOptions(0);
-    p->b[1] = fn_1_4D8588(v);
-    p->b[0] = fn_1_4D856C(v);
-    p->b[2] = fn_1_4D85A4(v);
-    p->b[0xc] = LifeSettings_GetBattingCursor(v);
-    p->b[0x17] = LifeSettings_GetBattingCursorVariant(v);
-    p->b[0x15] = LifeSettings_GetPitchCursor(v);
-    p->b[0x14] = fn_1_4D86C8(v);
-    p->b[0xf] = LifeSettings_GetPitchDisplay(v);
-    p->b[0x10] = !LifeSettings_IsStrikeZoneShown(v);
-    p->b[0x16] = LifeSettings_GetPitchMark(v);
-    p->b[0x11] = fn_1_4D8750(v);
+    p = (Rec4883C0 *)Match_GetOptions(0);
+    p->b[1] = fn_1_4D8588((void *)v);
+    p->b[0] = fn_1_4D856C((void *)v);
+    p->b[2] = fn_1_4D85A4((void *)v);
+    p->b[0xc] = LifeSettings_GetBattingCursor((void *)v);
+    p->b[0x17] = LifeSettings_GetBattingCursorVariant((void *)v);
+    p->b[0x15] = LifeSettings_GetPitchCursor((void *)v);
+    p->b[0x14] = fn_1_4D86C8((void *)v);
+    p->b[0xf] = LifeSettings_GetPitchDisplay((void *)v);
+    p->b[0x10] = !LifeSettings_IsStrikeZoneShown((void *)v);
+    p->b[0x16] = LifeSettings_GetPitchMark((void *)v);
+    p->b[0x11] = fn_1_4D8750((void *)v);
     p->b[0xb] = 10;
     p->b[5] = 2;
     if (LifeSettings_GetAutoDifficulty(v) == 2) {
@@ -1251,32 +1237,32 @@ void LifeSettings_ApplyToMatch(void)
     } else {
         p->b[6] = 2;
     }
-    q = Match_GetOptions(1);
+    q = (Rec4883C0 *)Match_GetOptions(1);
     y = Season_GetToday();
-    if (Season_IsInPeriod(Season_GetCalendar(), 7, y)) {
+    if (Season_IsInPeriod((void *)Season_GetCalendar(), 7, y)) {
         s32 n = 0;
-        if (y == Season_GetStopDate(Season_GetCalendar(), 0x10)) n = 0;
-        else if (y == Season_GetStopDate(Season_GetCalendar(), 0x11)) n = 1;
-        else if (y == Season_GetStopDate(Season_GetCalendar(), 0x12)) n = 2;
-        else if (y == Season_GetStopDate(Season_GetCalendar(), 0x13)) n = 3;
+        if (y == Season_GetStopDate((s32)Season_GetCalendar(), 0x10)) n = 0;
+        else if (y == Season_GetStopDate((s32)Season_GetCalendar(), 0x11)) n = 1;
+        else if (y == Season_GetStopDate((s32)Season_GetCalendar(), 0x12)) n = 2;
+        else if (y == Season_GetStopDate((s32)Season_GetCalendar(), 0x13)) n = 3;
         q->b[4] = Math_GetSmallerInt_4886B0(4, n + 1);
         q->b[6] = Math_GetSmallerInt_4886B0(4, n + 1);
         q->b[0xa] = Math_GetSmallerInt_4886B0(4, n);
         q->b[8] = Math_GetSmallerInt_4886B0(4, n);
     } else if (Life_IsPlayerInMinors()) {
-        q->b[4] = LifeSettings_GetCpuRunningLevel(v);
-        q->b[6] = LifeSettings_GetCpuFieldingLevel(v);
-        q->b[0xa] = LifeSettings_GetCpuPitchingLevel(v);
-        q->b[8] = LifeSettings_GetCpuBattingLevel(v);
+        q->b[4] = LifeSettings_GetCpuRunningLevel((void *)v);
+        q->b[6] = LifeSettings_GetCpuFieldingLevel((void *)v);
+        q->b[0xa] = LifeSettings_GetCpuPitchingLevel((void *)v);
+        q->b[8] = LifeSettings_GetCpuBattingLevel((void *)v);
         if (q->b[4] > 0) q->b[4]--;
         if (q->b[6] > 0) q->b[6]--;
         if (q->b[0xa] > 0) q->b[0xa]--;
         if (q->b[8] > 0) q->b[8]--;
     } else {
-        q->b[4] = LifeSettings_GetCpuRunningLevel(v);
-        q->b[6] = LifeSettings_GetCpuFieldingLevel(v);
-        q->b[0xa] = LifeSettings_GetCpuPitchingLevel(v);
-        q->b[8] = LifeSettings_GetCpuBattingLevel(v);
+        q->b[4] = LifeSettings_GetCpuRunningLevel((void *)v);
+        q->b[6] = LifeSettings_GetCpuFieldingLevel((void *)v);
+        q->b[0xa] = LifeSettings_GetCpuPitchingLevel((void *)v);
+        q->b[8] = LifeSettings_GetCpuBattingLevel((void *)v);
     }
 }
 
@@ -1341,7 +1327,7 @@ s32 LifeReviewScene_ChooseTalks(struct Obj47F8B4 *arg0) {
         LifeSceneQueue_Add(LifeSceneQueue_Get(), 0x197);
     }
     LifeTalk_ReviewDay();
-    arg0->vfC0(Life_PopNextScene(LifeSceneQueue_Get()), 0);
+    arg0->vfC0((void *)Life_PopNextScene(LifeSceneQueue_Get()), 0);
     return 1;
 }
 
@@ -1365,7 +1351,7 @@ void LifeRoster_SetupTodaysMatch(void *arg0) {
 }
 
 extern s32 Season_GetYearIndex(void);
-extern u16 *Lineup_GetSavedWithDh(s32);
+extern u16 *Lineup_GetSavedWithDh(void *);
 extern u16 *Lineup_GetSavedWithoutDh(s32);
 /* Tells if the saved batting order can be used: only in the first months and if he is in it. */
 void LifeRoster_CheckOpeningOrder(void *arg0, s32 id, s32 flag, u8 *ok) {
@@ -1378,19 +1364,19 @@ void LifeRoster_CheckOpeningOrder(void *arg0, s32 id, s32 flag, u8 *ok) {
     if (*ok == 0) {
         return;
     }
-    if (id != Season_GetUserTeam()) {
+    if (id != (s32)Season_GetUserTeam()) {
         return;
     }
     if (Season_GetYearIndex() > 0) {
         *ok = 0;
         return;
     }
-    if ((u32)(Season_GetMonth(Season_GetCalendar()) - 3) > 3) {
+    if ((u32)(Season_GetMonth((void *)Season_GetCalendar()) - 3) > 3) {
         *ok = 0;
         return;
     }
     if (flag != 0) {
-        q = Lineup_GetSavedWithDh(id);
+        q = Lineup_GetSavedWithDh((void *)id);
     } else {
         q = Lineup_GetSavedWithoutDh(id);
     }
@@ -1431,7 +1417,7 @@ typedef struct L488F2C_Slot {
 } L488F2C_Slot;
 extern s32 MatchRoster_FillSpringTeam(void *);
 extern s32 fn_1_48906C(void *);
-extern s32 PlayerTable_IsPitcher(u16);
+extern s32 PlayerTable_IsPitcher(void *);
 extern s32 MatchRoster_FillAllStars(void);
 extern void Roster_GetSlotPitcherRole(void);
 extern s32 Player_IsFitToPlay(u16);
@@ -1455,10 +1441,8 @@ static inline s32 v20_488AE0(void *o, u16 n) { return ((V488AE0 *)o)->v20(n); }
 static inline s32 v0C_488AE0(void *o, s32 n) { return ((O488AE0 *)o)->v0C(n); }
 #pragma cplusplus reset
 
-s32 Life_ChooseBattingOrder(s32);
-s32 SeasonTuning_GetValue(s32, s32);
+s32 Life_ChooseBattingOrder(void *);
 s32 Player_GetFatigue(u16, s32);
-s32 StatKind_GetSeasonValue(s32, u16);
 
 static inline u16 cur488AE0(void) { return Life_GetPlayerId(); }
 static inline s32 is488AE0(u16 a, u16 b) { return a == b; }
@@ -1470,7 +1454,7 @@ s32 LifeRoster_MarkPlayable(S488AE0 *self, u8 *p, s32 n) {
     s32 b;
 
     count = MatchRoster_FillTeam();
-    if (n != Season_GetUserTeam()) {
+    if (n != (s32)Season_GetUserTeam()) {
         return count;
     }
     for (i = 0; i < count; i++) {
@@ -1482,7 +1466,7 @@ s32 LifeRoster_MarkPlayable(S488AE0 *self, u8 *p, s32 n) {
                     if (Life_CanStartToday()) {
                         self->e[i].w.f2 = 1;
                         self->e[i].w.f3 = 1;
-                        self->e[i].w.f9 = Life_ChooseBattingOrder(p[6] != 0);
+                        self->e[i].w.f9 = Life_ChooseBattingOrder((void *)(p[6] != 0));
                         self->e[i].w.f13 = 1;
                     } else {
                         self->e[i].w.f2 = 0;
@@ -1492,7 +1476,7 @@ s32 LifeRoster_MarkPlayable(S488AE0 *self, u8 *p, s32 n) {
                 LifeDay_GetFlags();
                 if (LifeDayFlags_IsDebut()) {
                     fn_1_57CC58(ModeMatch_Get(), 0);
-                    if (PlayerTable_IsPitcher(id)) {
+                    if (PlayerTable_IsPitcher((void *)id)) {
                         if (!self->e[i].w.f2) {
                             void *o;
                             Life_GetPlayerSlot();
@@ -1523,11 +1507,11 @@ s32 LifeRoster_MarkPlayable(S488AE0 *self, u8 *p, s32 n) {
                     self->e[i].w.f3 = 1;
                     Life_GetPlayerSlot();
                     b = ((s32 (*)(void))Roster_GetSlotPitcherRole)();
-                    a = SeasonTuning_GetValue(3, 7);
+                    a = (s32)SeasonTuning_GetValue(3, 7);
                     if (Player_GetFatigue(id, 0) <= a && !self->e[i].w.f2 && Player_IsFitToPlay(id)) {
                         if ((u8)(b + 0xfa) <= 1) {
                             a = TeamRecord_GetGamesPlayed(n) / 3;
-                            if (StatKind_GetSeasonValue(0x24, id) < a && !Random_GetBelow(3)) {
+                            if (StatKind_GetSeasonValue(0x24, (void *)id) < a && !Random_GetBelow(3)) {
                                 self->e[i].w.c = 2;
                                 self->e[i].w.d = 7;
                             }
@@ -1591,7 +1575,7 @@ s32 LifeRoster_FillSpringTeam(u8 *arg0, s32 arg1, s32 arg2) {
     s32 n;
     s32 i;
     n = MatchRoster_FillSpringTeam(arg0);
-    if (arg2 != Season_GetUserTeam()) {
+    if (arg2 != (s32)Season_GetUserTeam()) {
         return n;
     }
     p = arg0;
@@ -1607,7 +1591,7 @@ s32 LifeRoster_FillSpringTeam(u8 *arg0, s32 arg1, s32 arg2) {
         if (id == Life_GetPlayerId()) {
             arg2 = PlayerTable_GetById(id);
             if (slot->busy == 0) {
-                if (PlayerTable_IsPitcher(id) != 0) {
+                if (PlayerTable_IsPitcher((void *)id) != 0) {
                     if (fn_1_48906C(arg0) == 0) {
                         slot->mode = 2;
                         slot->count = 6;
@@ -1640,7 +1624,6 @@ extern "C" s32 fn_1_48906C(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern s32 LifePlan_GetAct(void *, s32);
 s32 fn_1_4890B8(void) {
     return 0;
 }
@@ -1649,7 +1632,7 @@ s32 fn_1_4890B8(void) {
 /* Tells if a player can take part today; the MLB Life one only if he plays the match himself. */
 void *LifeRoster_CanPlayerTakePart(void *arg0) {
     u8 buf[16];
-    if (Season_HasGamesNow(Season_GetCalendar()) == 0) {
+    if (Season_HasGamesNow((void *)Season_GetCalendar()) == 0) {
         return (void *)1;
     }
     if ((u32)arg0 == Life_GetPlayerId()) {
@@ -1677,24 +1660,24 @@ extern "C" s32 Life_HasMinorsMatchToday(s32 arg0) {
     s32 a = Season_GetToday();
     s32 r;
     s32 t;
-    if (Season_IsInPeriod(Season_GetCalendar(), 0, a) == 0) {
+    if (Season_IsInPeriod((void *)Season_GetCalendar(), 0, a) == 0) {
         return 0;
     }
     if (Life_IsPlayerInMajors() != 0) {
         return 0;
     }
-    if (Season_IsInPeriod(Season_GetCalendar(), 8, a) == 0) {
+    if (Season_IsInPeriod((void *)Season_GetCalendar(), 8, a) == 0) {
         return 0;
     }
     r = ((V489164 *)fn_1_62B6A4())->vf08(a);
     if (r == 0) {
         return 0;
     }
-    t = Schedule_FindTeamGame(a, Season_GetUserTeam());
+    t = (s32)Schedule_FindTeamGame((void *)a, (s32)Season_GetUserTeam());
     if (t == 0) {
         return 0;
     }
-    if (Schedule_IsGameState(t, 2) != 0) {
+    if (Schedule_IsGameState((void *)t, 2) != 0) {
         return 0;
     }
     if (arg0 == 0 && r != 1) {
@@ -1713,7 +1696,7 @@ void* fn_1_489278(void* arg0) {
     return result;
 }
 
-extern void fn_1_5F9F84(void*, int);
+extern s32 fn_1_5F9F84(void *, s32);
 void* fn_1_4892B4(void* arg0, int arg1) {
  if (arg0 != 0) { fn_1_5F9F84(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -1832,7 +1815,7 @@ s32 LifeGirl_RateDate(u16 arg0, s32 arg1) {
 s32 LifeGirl_RateEveningDate(u16 arg0, s32 arg1) {
     s32 idx = arg0 - 6;
     s32 ret;
-    u32 v = *Life_GetGirlRecord(idx);
+    u32 v = *(u32 *)Life_GetGirlRecord(idx);
     if (arg1 == (s32)((v << 4) >> 28) || arg1 == (s32)(v >> 28)) {
         ret = 3;
     } else {
@@ -1996,8 +1979,8 @@ s32 LifeGirl_IsLosingPatience(s32 team, void *arg1) {
         limits.d = src->d;
         limits.e = src->e;
         limits.f = src->f;
-        year = Season_GetYear(Season_GetCalendar()) - 1900;
-        month = Season_GetMonth(Season_GetCalendar());
+        year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+        month = Season_GetMonth((void *)Season_GetCalendar());
         date = (PackedDate *)(player + 0xC);
         limit = &(&limits.a)[team - 6];
         months = year - date->year;
@@ -2023,16 +2006,13 @@ void LifeGirl_DropForgotten(void) {
             if (q != 0) {
                 LifeContactBook_Remove(LifeContactBook_Get(), q);
             }
-            *Life_GetGirlRecord(idx) |= 0x10000;
+            *(u32 *)Life_GetGirlRecord(idx) |= 0x10000;
         }
         i++;
     } while (i <= 11);
 }
 
-extern s32 Life_GetSpouse(void);
-extern u32 *Life_GetGirlRecord(s32);
 extern s32 LifeGirl_IsLosingPatience(s32, void *);
-extern void Life_AddRumorEntry(void *);
 /* After the wedding takes the other girls out of the contacts. */
 void LifeGirl_DropAllButWife(void) {
     void *q;
@@ -2045,14 +2025,13 @@ void LifeGirl_DropAllButWife(void) {
             if (q != 0) {
                 LifeContactBook_Remove(LifeContactBook_Get(), q);
             }
-            *Life_GetGirlRecord(idx) |= 0x10000;
-            *Life_GetGirlRecord(idx) |= 0x8000;
+            *(u32 *)Life_GetGirlRecord(idx) |= 0x10000;
+            *(u32 *)Life_GetGirlRecord(idx) |= 0x8000;
         }
         i++;
     } while (i <= 11);
 }
 
-extern s32 Life_GetFiancee(void);
 /* After the yes to the proposal takes the other girls out of the contacts. */
 void LifeGirl_DropAllButFiancee(void) {
     void *q;
@@ -2065,8 +2044,8 @@ void LifeGirl_DropAllButFiancee(void) {
             if (q != 0) {
                 LifeContactBook_Remove(LifeContactBook_Get(), q);
             }
-            *Life_GetGirlRecord(idx) |= 0x10000;
-            *Life_GetGirlRecord(idx) |= 0x8000;
+            *(u32 *)Life_GetGirlRecord(idx) |= 0x10000;
+            *(u32 *)Life_GetGirlRecord(idx) |= 0x8000;
         }
         i++;
     } while (i <= 11);
@@ -2078,16 +2057,14 @@ void LifeRumor_AddToday(u16 arg0, u16 arg1) {
     entry.year = 0;
     entry.month = 0;
     entry.day = 0;
-    entry.year = Season_GetYear(Season_GetCalendar()) - 1900;
-    entry.month = Season_GetMonth(Season_GetCalendar());
-    entry.day = Season_GetDayOfMonth(Season_GetCalendar());
+    entry.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+    entry.month = Season_GetMonth((void *)Season_GetCalendar());
+    entry.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     entry.id = arg0;
     entry.unk6 = arg1;
     Life_AddRumorEntry(&entry);
 }
 
-extern u16 Life_GetRumorCount(void);
-extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -2118,9 +2095,9 @@ void LifeRumor_AddOnce(s32 arg0, u32 arg1) {
         entry.year = 0;
         entry.month = 0;
         entry.day = 0;
-        entry.year = Season_GetYear(Season_GetCalendar()) - 1900;
-        entry.month = Season_GetMonth(Season_GetCalendar());
-        entry.day = Season_GetDayOfMonth(Season_GetCalendar());
+        entry.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+        entry.month = Season_GetMonth((void *)Season_GetCalendar());
+        entry.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
         entry.id = arg0;
         entry.unk6 = arg1;
         Life_AddRumorEntry(&entry);

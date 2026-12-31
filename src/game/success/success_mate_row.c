@@ -14,8 +14,12 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/at_bat/broken_bat.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/roster/player_code.h"
+#include "game/screen.h"
+#include "game/success/success_auto_boost.h"
 
-extern void SurfBuilder_Clear(void *);
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -23,7 +27,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void *Player_Destroy(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern u8 Player_GetTrajectory(u8 *);
 extern u8 Player_GetPower(void *);
 extern u8 Player_GetRunSpeed(void *);
@@ -31,7 +34,6 @@ extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchSpeed(void *);
 extern void *lbl_1_data_53358[];
 extern void Player_Copy(void *);
-extern u8 *Text_GetLanguage(void);
 extern void SuccessMateRow_Build(void *);
 extern s32 SuccessMate_Create(s32);
 extern void SuccessMateRow_Init(void *);
@@ -47,12 +49,7 @@ public:
 
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
 
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
 
 #include "item_data.h"
 extern void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1);
@@ -62,7 +59,6 @@ extern s32 sprintf(char *, const char *, ...);
 extern s32 Pitch_KmhToMph(u8);
 extern void Picture_LoadKeepTextures(void *, s32, s32);
 extern void Player_SetMainPosition(void *, s32);
-extern s32 Player_GetAbilityLevel(void *, s32);
 extern u16 SuccessMate_GetCharacter(u8 *arg0);
 extern u8 SuccessMate_GetCondition(u8 *arg0);
 extern void FormIcon_SetPlaying(void *, s32);
@@ -197,7 +193,7 @@ next:
 
         while ((*list)[i] != 0) {
             id = ((const s32 *)*list)[i];
-            r = Player_GetAbilityLevel(obj, id);
+            r = Player_GetAbilityLevel((u8 *)obj, id);
             if (flag == 0) {
                 switch (id) {
                 case 0x1f: case 0x36: case 0x38: case 0x39: case 0x3a: case 0x3c: case 0x42: case 0x43: case 0x48: case 0x49:
@@ -221,7 +217,7 @@ next:
     }
     if (flag != 0 && count < max) {
         for (i = 0; lbl_1_data_532D0[i] != 0; i++) {
-            r = Player_GetAbilityLevel(obj, lbl_1_data_532D0[i]);
+            r = Player_GetAbilityLevel((u8 *)obj, lbl_1_data_532D0[i]);
             if (r != 3) {
                 out1[count] = lbl_1_data_532D0[i];
                 out2[count] = r;
@@ -250,7 +246,7 @@ extern "C" void * SuccessMateRow_Create(void * arg0, s32 src_, s32 kind, s32 unu
     *(s32 *)((u8 *)arg0 + 0x208) = kind;
     SuccessMate_Copy((u8 *)arg0 + 0x104, (u8 *)src);
     ((u8 *)arg0)[0x230] = 0;
-    ((u8 *)arg0)[0xFC] = *Text_GetLanguage();
+    ((u8 *)arg0)[0xFC] = *(u8 *)Text_GetLanguage();
     SuccessMateRow_Build(arg0);
     return arg0;
 }
@@ -453,13 +449,12 @@ extern "C" void *SuccessMateRow_Destroy(void *arg0, s32 arg1) {
 /* Makes a row of the list for a team mate. */
 void *SuccessMateRow_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void *SuccessMateRow_Create(void *, s32, s32, s32, s32);
-    extern void Screen_AttachNode(void *, s32);
     void *p = Memory_New(0x240);
     if (p != 0) {
         p = SuccessMateRow_Create(p, arg0, arg1, arg2, arg3);
     }
     if (p != 0 && arg2 != 0) {
-        Screen_AttachNode(p, arg2);
+        Screen_AttachNode(p, (void *)arg2);
     }
     return p;
 }
@@ -524,7 +519,6 @@ extern "C" void SuccessMateRow_Build(void *arg0) {
 #pragma cplusplus reset
 
 extern void *SuccessMateRow_Create(void *, s32, s32, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 extern s32 SuccessPlayer_Create(s32 arg0);
 extern void *SuccessMate_Destroy(void *, s32);
 extern void* SuccessPlayer_Destroy(void* arg0, int arg1);
@@ -602,9 +596,9 @@ extern "C" void SuccessMateRow_ShowPlayer(void *arg0, void *src, s32 kind) {
     if (n > 5) {
         n = 0;
     }
-    SurfBuilder_AddFromFileAt((s32)p->xE0, 0x10AF, lbl_1_data_53030[n], 0x41, 0x28);
-    SurfBuilder_AddFromFileAt((s32)p->xE0, 0x10AF, lbl_1_data_53048[n], 0x54, 0x28);
-    Picture_LoadKeepTextures(p->xF0, 0x10AF, SurfBuilder_Build((s32)p->xE0, 1));
+    SurfBuilder_AddFromFileAt((void *)p->xE0, 0x10AF, lbl_1_data_53030[n], 0x41, 0x28);
+    SurfBuilder_AddFromFileAt((void *)p->xE0, 0x10AF, lbl_1_data_53048[n], 0x54, 0x28);
+    Picture_LoadKeepTextures(p->xF0, 0x10AF, (s32)SurfBuilder_Build((void *)p->xE0, 1));
     found = 0;
     SurfBuilder_Clear(p->xE4);
     if (Player_GetRecordTeam(p->x104) == 0x43) {
@@ -624,16 +618,16 @@ extern "C" void SuccessMateRow_ShowPlayer(void *arg0, void *src, s32 kind) {
     }
     if (found != 0) {
         n = Player_GetSkinColor(p->x104);
-        SurfBuilder_AddGroupAt((s32)p->xE4, 0x10AE, lbl_1_data_53118[n][p->x230], v.x, v.y);
+        SurfBuilder_AddGroupAt((void *)p->xE4, 0x10AE, lbl_1_data_53118[n][p->x230], v.x, v.y);
     } else {
         for (i = 0; i < 8; i++) {
             if (lbl_1_data_530B8[i].kind == Player_GetRecordTeam(p->x104) && lbl_1_data_530B8[i].id == SuccessMate_GetCharacter(p->x104)) {
-                SurfBuilder_AddGroupAt((s32)p->xE4, 0x10AE, lbl_1_data_530B8[i].pic, v.x, v.y);
+                SurfBuilder_AddGroupAt((void *)p->xE4, 0x10AE, lbl_1_data_530B8[i].pic, v.x, v.y);
                 break;
             }
         }
     }
-    Picture_SetData((s32)p->xE8, SurfBuilder_Build((s32)p->xE4, 1));
+    Picture_SetData((void *)p->xE8, (void *)((s32)SurfBuilder_Build((void *)p->xE4, 1)));
     p->xF8[0] = 1;
     p->xF8[1] = (s32)p->xF4;
 }
@@ -672,7 +666,7 @@ extern "C" void SuccessMateRow_DrawPitching(void *arg0, s32 pic) {
     u8 *s;
     s32 j;
     s32 x;
-    SurfBuilder_AddFromFileAt(pic, 0x10AF, 0x4000E5F0, 0x1D, 0);
+    SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, 0x4000E5F0, 0x1D, 0);
     d = Pitch_KmhToMph(Player_GetPitchSpeed(p->x104));
     sprintf((char *)buf, "%3d", (u8)d);
     s = buf;
@@ -680,12 +674,12 @@ extern "C" void SuccessMateRow_DrawPitching(void *arg0, s32 pic) {
         x = i * 12;
         if (*s != ' ') {
             d = *s - '0';
-            SurfBuilder_AddFromFileAt(pic, 0x10AF, lbl_1_data_53090[d], x + 0x88, 0x1E);
+            SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, lbl_1_data_53090[d], x + 0x88, 0x1E);
         }
     }
-    SurfBuilder_AddFromFileAt(pic, 0x10AF, lbl_1_data_53060[Ability_GetLetter(3, Player_GetControl(p->x104))], 0xBE, 0x22);
+    SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, lbl_1_data_53060[Ability_GetLetter(3, Player_GetControl(p->x104))], 0xBE, 0x22);
     k = Ability_GetLetter(4, Player_GetStamina(p->x104));
-    SurfBuilder_AddFromFileAt(pic, 0x10AF, lbl_1_data_53060[k], 0xE8, 0x22);
+    SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, lbl_1_data_53060[k], 0xE8, 0x22);
     sprintf((char *)buf, "%1d", Player_GetPitchLevel(p->x104, 7));
     for (i = 0; i < 6; i++) {
         if (Player_GetThrowingHand(p->x104) == 1) {
@@ -697,7 +691,7 @@ extern "C" void SuccessMateRow_DrawPitching(void *arg0, s32 pic) {
         }
         if (i != 0 && b > 0) {
             sprintf((char *)buf, "%02d", b + a * 10);
-            SurfBuilder_AddFromFileAt(pic, 0x10AF, lbl_1_data_53190[i], 0x1E, 0);
+            SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, lbl_1_data_53190[i], 0x1E, 0);
         } else {
             if (i == 0) {
                 a = b;
@@ -706,14 +700,14 @@ extern "C" void SuccessMateRow_DrawPitching(void *arg0, s32 pic) {
                 }
             }
             sprintf((char *)buf, "%2d", a);
-            SurfBuilder_AddFromFileAt(pic, 0x10AF, lbl_1_data_53178[i], 0x1E, 0);
+            SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, lbl_1_data_53178[i], 0x1E, 0);
         }
         s = buf;
         x = 0;
         for (j = 0; j < 2; j++, s++) {
             if (*s != ' ') {
                 d = *s - '0';
-                SurfBuilder_AddFromFileAt(pic, 0x10AF, lbl_1_data_53090[d], x + (i * 28 + 0x10C), 0x20);
+                SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, lbl_1_data_53090[d], x + (i * 28 + 0x10C), 0x20);
                 x += 15;
             } else {
                 x += 7;
@@ -734,14 +728,14 @@ void SuccessMateRow_DrawBatting(void *arg0, s32 pic) {
     s32 i;
     s32 n;
     s32 v = 0;
-    SurfBuilder_AddFromFileAt(pic, 0x10AF, 0x4000E3A0, 0x1D, 0);
+    SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, 0x4000E3A0, 0x1D, 0);
     n = Player_GetTrajectory(self + 0x104);
     sprintf((char *)buf, "%1d", n + 1);
-    SurfBuilder_AddFromFileAt(pic, 0x10AF, lbl_1_data_53090[buf[0] - '0'], 0x9E, 0x20);
+    SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, lbl_1_data_53090[buf[0] - '0'], 0x9E, 0x20);
     if ((u32)n > 3) {
         n = 0;
     }
-    SurfBuilder_AddFromFileAt(pic, 0x10AF, lbl_1_data_53080[n], 0x88, 0x22);
+    SurfBuilder_AddFromFileAt((void *)pic, 0x10AF, lbl_1_data_53080[n], 0x88, 0x22);
     for (i = 0; i < 6; i++) {
         if (i == 0) goto c0;
         if (i == 1) goto c1;
@@ -791,7 +785,7 @@ extern "C" void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1) {
     s32 arr1[6];
     s32 arr2[6];
 
-    SurfBuilder_AddFromFileAt(arg1, 0x10AF, 0x4000E734, 0x1D, 0);
+    SurfBuilder_AddFromFileAt((void *)arg1, 0x10AF, 0x4000E734, 0x1D, 0);
     for (i = 0; i < 6; i++) {
         (*(V1FC75C **)(arg0 + i * 4 + 0x218))->vf10(0);
     }

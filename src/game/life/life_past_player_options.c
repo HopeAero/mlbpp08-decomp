@@ -9,11 +9,10 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/panel.h"
 #include "game/ui/batter_grade_row.h"
-extern void *Picture_Create(void *);
+#include "engine/2d/picture.h"
+#include "engine/2d/picture_group.h"
 extern void __construct_array(void *, void *, void *, int, int);
-extern void Picture_Load(void *, s32, void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void *Picture_Destroy(void *, s32);
 #include "pair.h"
 
 extern void *lbl_1_data_133744[];
@@ -101,10 +100,8 @@ typedef struct { s32 a; s32 b; u8 c; u8 d[2]; u8 e; u8 f; u8 pad[0x33]; } __attr
 
 #pragma pop
 
-extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 
-void *Picture_Destroy(void *, s32);
 void __destroy_arr(void *, void *, int, int);
 
 #pragma legacy_struct_alignment on
@@ -114,7 +111,6 @@ void __destroy_arr(void *, void *, int, int);
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 
-extern void Layout_LoadPoint(void *, void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -208,9 +204,9 @@ extern "C" void LifePastPlayerOptions_BuildLabels(void *arg0) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
-    Layout_LoadPoint(&a, (void *)slotFile40D, (void *)gridPos40D[0]);
-    Layout_LoadPoint(&b, (void *)slotFile40D, (void *)gridPos40D[1]);
-    Layout_LoadPoint(&c, (void *)slotFile40D, (void *)gridPos40D[2]);
+    Layout_LoadPoint(&a, (s32)slotFile40D, (s32)gridPos40D[0]);
+    Layout_LoadPoint(&b, (s32)slotFile40D, (s32)gridPos40D[1]);
+    Layout_LoadPoint(&c, (s32)slotFile40D, (s32)gridPos40D[2]);
     step.x = b.x - a.x;
     step.y = c.y - a.y;
     ((void (*)(void *, void *))(Math_CopyVec4_F118))(&cur, &a);
@@ -227,7 +223,7 @@ extern "C" void LifePastPlayerOptions_BuildLabels(void *arg0) {
     for (j = 0; j < 8; j++) {
         Pane_SetRoot(self + 0x170 + (u16)j * 256, 0);
         ((void (*)(void *, void *))(Screen_AttachNode))(self + 0x170 + (u16)j * 256, self);
-        Picture_Load(self + 0x170 + (u16)j * 256, slotFile40D, (void *)slotTexts40D[(u16)j]);
+        Picture_Load(self + 0x170 + (u16)j * 256, slotFile40D, (s32)slotTexts40D[(u16)j]);
         Pane_SetPos(self + 0x170 + (u16)j * 256, self + 0xE0 + (u16)j * 16);
         ((VObj40D4FC *)(self + 0x170 + (u16)j * 256))->vf10(1);
     }
@@ -247,10 +243,10 @@ extern "C" void LifePastPlayerOptions_BuildFrames(u8 *arg0) {
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
-    Layout_LoadPoint(&a, (void *)slotFile40D, (void *)boxAPos40D[0]);
-    Layout_LoadPoint(&b, (void *)slotFile40D, (void *)boxAPos40D[1]);
-    Layout_LoadPoint(&c, (void *)slotFile40D, (void *)boxBPos40D[0]);
-    Layout_LoadPoint(&d, (void *)slotFile40D, (void *)boxBPos40D[1]);
+    Layout_LoadPoint(&a, (s32)slotFile40D, (s32)boxAPos40D[0]);
+    Layout_LoadPoint(&b, (s32)slotFile40D, (s32)boxAPos40D[1]);
+    Layout_LoadPoint(&c, (s32)slotFile40D, (s32)boxBPos40D[0]);
+    Layout_LoadPoint(&d, (s32)slotFile40D, (s32)boxBPos40D[1]);
     *(void **)(arg0 + 0x160) = (Screen_CreatePanel)(arg0, 0);
     Pane_SetRoot(*(void **)(arg0 + 0x160), 0);
     (*(VObj40D6F0 **)(arg0 + 0x160))->vf3C(b.x - a.x, b.y - a.y);

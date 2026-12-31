@@ -23,6 +23,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/screen.h"
+#include "game/ui/panel.h"
 extern u32 lbl_1_data_13E458[][4];
 struct Rod12_4BFE { u32 a, b, c; };
 extern void LifeInputPanel_SetChanged(void *, int);
@@ -128,7 +130,6 @@ extern "C" void fn_1_CC7C8(void *, int);
 extern "C" void MenuScreen_SetHelpBarMark(u8 *, u8);
 extern "C" void Movie_Release(void *);
 extern "C" void Movie_InitPlayer(void *);
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void Camera_SetMode(void *, int);
 extern "C" void MovieView_SetMovie(void *, void *);
 extern "C" Unk4BFEA0 *fn_1_CC724(void *);
@@ -236,10 +237,10 @@ __declspec(section ".rodata") struct Rod12_4BFE lbl_1_rodata_2EB5C = { 31, 1607,
 extern "C" void LifeOpeningMovie_Build(u8 *arg0) {
     MenuScreen_Build(arg0);
     Movie_InitPlayer(arg0 + 0x2D50);
-    Screen_AttachNode(arg0 + 0x2990, Screen_GetLayer(arg0, 13));
-    Screen_AttachNode(arg0 + 0x2A90, (s32)(arg0 + 0x2990));
+    Screen_AttachNode(arg0 + 0x2990, (void *)Screen_GetLayer(arg0, 13));
+    Screen_AttachNode(arg0 + 0x2A90, (void *)((arg0 + 0x2990)));
     Camera_SetMode(arg0 + 0x2A90, 3);
-    Screen_AttachNode(arg0 + 0x2940, (s32)(arg0 + 0x2990));
+    Screen_AttachNode(arg0 + 0x2940, (void *)((arg0 + 0x2990)));
     MovieView_SetMovie(arg0 + 0x2940, arg0 + 0x2D50);
     fn_1_CC724(arg0)->vf10(1);
     Screen_SetState(arg0, 6);
@@ -511,10 +512,10 @@ s32 LifeInputPanel_SetPoint(void* arg0) {
     return Pane_SetPos((u8*)arg0 + 0x40);
 }
 
-extern s32 Pane_GetPos(void*);
+extern void *Pane_GetPos(void *);
 /* Gives the place of a panel of the new player. */
 s32 LifeInputPanel_GetPoint(void* arg0) {
-    return Pane_GetPos((u8*)arg0 + 0x40);
+    return (s32)Pane_GetPos((u8*)arg0 + 0x40);
 }
 
 extern s32 Pane_GetX(void*);
@@ -530,8 +531,6 @@ s32 LifeInputPanel_GetY(void* arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
-extern "C" Unk4C0398 *Screen_CreatePanel(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 /* Builds the frame of one of the panels of the new player. */
 extern "C" void LifeInputPanel_Build(Unk4C0398 *self) {
@@ -539,7 +538,7 @@ extern "C" void LifeInputPanel_Build(Unk4C0398 *self) {
     f32 a[2];
     ((void (*)(void *))Screen_AttachNode)((u8 *)self + 0x40);
     ((void (*)(void *, s32))Pane_SetRoot)((u8 *)self + 0x40, 0);
-    self->frame = Screen_CreatePanel((u8 *)self + 0x40, 0);
+    self->frame = (Unk4C0398 *)Screen_CreatePanel((u8 *)self + 0x40, 0);
     ((void (*)(void *, s32))Pane_SetRoot)(self->frame, 0);
     SeasonLayout_GetPicturePosition(b, 0xFA3, 0x40051678);
     SeasonLayout_GetPicturePosition(a, 0xFA3, 0x4005167C);
@@ -745,7 +744,6 @@ Unk8003E330* LifeClinchNews_Create(Unk8003E330* arg0) {
     return result;
 }
 
-extern void PostseasonCheck_Destroy(void *, int);
 /* Deletes the part that notes who qualifies for the postseason, for the news of MLB Life and what it holds. */
 s32 LifeClinchNews_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -880,7 +878,6 @@ extern "C" void LifePositionPanel_Release(void *arg0) {
 
 #pragma cplusplus reset
 
-void Screen_AttachNode(void *, s32);
 void LifePositionPanel_PlaceCursor(u8 *);
 #pragma optimization_level 3
 #pragma cplusplus on
@@ -935,7 +932,7 @@ extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {
     SeasonLayout_GetPicturePosition(v1, 0xFA3, 0x40092FB8);
     self->p134->vf3c(v1[0] - v0[0], v1[1] - v0[1]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->p134, v0[0], v0[1]);
-    Screen_AttachNode(self->sub, (s32)((s32 (*)(s32))LifeInputPanel_GetGroup)((s32)(self)));
+    Screen_AttachNode(self->sub, (void *)((s32)((s32 (*)(s32))LifeInputPanel_GetGroup)((s32)(self))));
     ((void (*)(void *, s32))Pane_SetRoot)(self->sub, 0);
     Picture_Load(self->sub, 0xFA3, 0x400934E4);
     SeasonLayout_GetPicturePosition(v2, 0xFA3, 0x40092FA0);
@@ -945,7 +942,7 @@ extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {
     SeasonLayout_GetPicturePosition(v4, 0xFA3, 0x40092FA8);
     self->h = __cvt_fp2unsigned(v4[1] - self->x[1]);
     for (i = 0; i < 9; i++) {
-        Screen_AttachNode(self->s[i], (s32)((s32 (*)(s32))LifeInputPanel_GetGroup)((s32)(self)));
+        Screen_AttachNode(self->s[i], (void *)((s32)((s32 (*)(s32))LifeInputPanel_GetGroup)((s32)(self))));
         ((void (*)(void *, s32))Pane_SetRoot)(self->s[i], 0);
         Picture_Load(self->s[i], 0xFA3, lbl_1_data_13E788[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->s[i], self->x[0] + (f32)(self->w * (i % 3)), self->x[1] + (f32)(self->h * (i / 3)));

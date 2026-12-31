@@ -18,6 +18,8 @@
 #include "game/season/ui/weekly_award_row.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/ui/label_and_slides.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -99,7 +101,7 @@ extern void ScrollRangeList_End(void *, void *);
 extern s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
-extern s32 Player_GetTeam(u16);
+extern void *Player_GetTeam(void *);
 extern void TeamName_ShowTeam(void *, s32);
 #pragma cplusplus on
 struct V685AD4 {
@@ -219,15 +221,13 @@ u32 lbl_1_data_15E0E8[3] = { 0x40018758, 0x40018754, 0x4001875C };
 extern const u32 lbl_1_rodata_41490[6] ;
 extern "C" {
 void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-void *Rect_GetHeight(void *);
+s32 Rect_GetHeight(void *);
 s32 Rect_GetWidth(void *);
 void *TabbedRowList_SetDisplay(void *, void *);
-void TabbedRowList_BuildRows(void *, s32);
 void *TabbedRowList_GetPanel(void *);
 void *Window_New(void *);
 void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 V685738 *TabbedRowList_GetRow(void *, s32);
-V685738 *Node_AddChild(void *);
 void *SeasonRosterNameRow_New(void *, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, u32);
 void Window_AddPicture(void *, s32, u32, s32, s32);
@@ -274,11 +274,11 @@ extern "C" void PlayerMoveList_Build(void *self_, s32 arg1) {
     obj.d = 0xb;
     {
         SeasonLayout_GetIntegerBounds(&a0, 0x944, 0x40018730, 0x40018744);
-        obj.x254 = Rect_GetHeight(&a0);
+        obj.x254 = (void *)Rect_GetHeight(&a0);
     }
     {
         SeasonLayout_GetIntegerBounds(&a1, 0x944, 0x40018744, 0x40018748);
-        obj.x250 = Rect_GetHeight(&a1);
+        obj.x250 = (void *)Rect_GetHeight(&a1);
     }
     for (s32 i = 0; i < 4; i++) {
         SeasonLayout_GetIntegerBounds(&a2, 0x944, lbl_1_rodata_41490[i], lbl_1_rodata_41490[i + 1]);
@@ -288,18 +288,18 @@ extern "C" void PlayerMoveList_Build(void *self_, s32 arg1) {
     {
         B685738 a3;
         SeasonLayout_GetIntegerBounds(&a3, 0x944, 0x4001874C, 0x40018750);
-        obj.x258 = Rect_GetHeight(&a3);
+        obj.x258 = (void *)Rect_GetHeight(&a3);
     }
     Math_CopyVec4_F118(&obj.v260, &b0);
     TabbedRowList_SetDisplay(self_, &obj);
     S685738 *self = (S685738 *)self_;
-    TabbedRowList_BuildRows(self, arg1);
+    TabbedRowList_BuildRows(self, (void *)arg1);
     self->x1AD8 = Window_New(TabbedRowList_GetPanel(self));
     ((s32(*)(s32, s32))Pane_SetRoot)((s32)self->x1AD8, 0);
     Window_AddPictureArray(self->x1AD8, 0x944, lbl_1_data_15E0C0, 3, 0, 0);
     for (s32 i = 0; i < 11; i++) {
         V685738 *p = TabbedRowList_GetRow(self, i);
-        self->x1ADC[i] = Node_AddChild(p);
+        self->x1ADC[i] = (V685738 *)Node_AddChild(p);
         self->x1ADC[i]->f10(0);
         self->x1B08[i] = SeasonRosterNameRow_New(p, 1);
         ((s32(*)(s32, s32))Pane_SetRoot)((s32)self->x1B08[i], 0);
@@ -364,8 +364,8 @@ extern "C" void PlayerMoveList_DrawVisibleRows(Obj685AD4 *arg0) {
             s32 row = ScrollRangeListIter_Deref(it)[1];
             arg0->rows[row]->vf10(1);
             arg0->names[row]->vf48(PlayerTable_GetById(id));
-            SeasonTeamCell_SetTeam(arg0->numbers[row][0], Player_GetTeam(id), 2, 0);
-            TeamName_ShowTeam(arg0->signs[row][0], Player_GetTeam(id));
+            SeasonTeamCell_SetTeam(arg0->numbers[row][0], (s32)Player_GetTeam((void *)id), 2, 0);
+            TeamName_ShowTeam(arg0->signs[row][0], (s32)Player_GetTeam((void *)id));
             SeasonTeamCell_SetTeam(arg0->numbers[row][1], value, 2, 0);
             TeamName_ShowTeam(arg0->signs[row][1], value);
         }

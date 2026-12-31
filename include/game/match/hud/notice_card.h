@@ -11,6 +11,7 @@ extern "C" {
 void NoticeCard_ShowNext(void *, s32);
 void BatterPanel_SetFromQuickPlay(void *);
 s32 QuickPlay_IsAtOnce(void);
+void *NoticeCard_Create(void *, void *);
 
 #ifdef __cplusplus
 }

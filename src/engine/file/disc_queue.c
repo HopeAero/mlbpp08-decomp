@@ -3,6 +3,7 @@
 #include "engine/2d/picture.h"
 #include "engine/2d/picture_group.h"
 #include "engine/file/surf.h"
+#include "engine/memory.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -42,8 +43,6 @@ static inline Entry80233B80 *FindEntry80233B80(s32 id) {
 
 void *memset(void *, int, u32);
 extern void *lbl_80145EC8[];
-extern void Memory_Delete(void*);
-extern void Memory_DeleteArray(void*);
 
 extern void *lbl_80145EA4[];
 extern void *lbl_80145EB0[];
@@ -178,7 +177,6 @@ static inline s32 RoundF80009708(f32 v) {
 #pragma dont_inline reset
 
 struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
-s32 Memory_NewInHeap(s32, s32);
 s32 *DiscQueue_Get(void) {
     void *memset(void *, int, u32);
     extern volatile s32 gDiscQueueFlags;
@@ -376,7 +374,8 @@ void DiscQueue_CancelHandle(void *arg0, s32 *handle) {
 typedef struct { s32 state; s32 id; u8 pad8[0xC]; s32 nextCommand; s32 waits; s32 offset; s32 size; s32 firstSize; s32 remaining; s32 chunkSize; s32 destination; u8 pad34[0x18]; s32 discEntry; u8 pad50[0x40]; u8 path[0xC0]; } E78D4;
 #pragma push
 #pragma always_inline on
-s32 DiscQueue_StartRead(void *a, s32 id, s32 c, u32 d, s32 e, void *f, u32 g, s32 h) {
+s32 DiscQueue_StartRead(void *a, s32 id, s32 c, s32 d, void *e_, void *f, s32 g, s32 h, s32 arg8, s32 arg9) {
+    s32 e = (s32)e_;
     void *memcpy(void *, const void *, u32);
     E78D4 *entry = (E78D4 *)FindEntry80233B80(id);
 
@@ -843,7 +842,7 @@ void Node_InsertAt(void *arg0, void *arg1, s32 arg2) {
 }
 
 void *SurfBuilder_Create(s32 arg0) {
-    s32 result = Memory_NewInHeap(0x1DC, 1);
+    s32 result = (s32)Memory_NewInHeap(0x1DC, 1);
     if (result != 0) result = (s32)SurfBuilder_Init((struct Sprite_800083DC *)result, arg0);
     if (result == 0) result = 0;
     return (void *)result;
@@ -877,7 +876,6 @@ typedef struct Sprite_800083DC {
 #pragma function_align 4
 class Block_800083DC { public: virtual void Delete(s32); };
 struct Link_800083DC { void *vtbl; Link_800083DC *next; };
-extern "C" void *Memory_NewArrayInHeap(s32, s32);
 static inline void Init_800083DC(Queue_800083DC *q, void *vtbl, void *headVtbl) {
     q->vtbl = vtbl; q->size = 0; q->blocks = 1; q->used = 0; q->head.vtbl = headVtbl; q->head.prev = (Node_800083DC *)&q->head; q->head.next = (Node_800083DC *)&q->head;
 }
@@ -928,7 +926,6 @@ extern "C" Sprite_800083DC *SurfBuilder_Init(Sprite_800083DC *self, s32 capacity
 #pragma cplusplus reset
 #pragma pop
 
-extern void Memory_Delete(void *);
 extern void *lbl_80145EBC[];
 extern void *lbl_80145EC8[];
 #pragma cplusplus on
@@ -1137,7 +1134,8 @@ static inline void PushOffset8A8C(s32 *arg0, s16 x, s16 y) {
     }
 }
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddSurfAt(s32 *arg0, s32 arg1, s16 x, s16 y) {
+extern "C" void SurfBuilder_AddSurfAt(s32 *arg0, void *arg1_, s32 x, s32 y) {
+    s32 arg1 = (s32)arg1_;
     if (arg1 != 0) {
         PushOffset8A8C(arg0, x, y);
         if (arg1 != 0) {
@@ -1165,10 +1163,10 @@ extern "C" void SurfBuilder_AddSurfAtPos(s32 *arg0, s32 arg1, s16 *__restrict po
 #pragma pop
 
 #pragma cplusplus on
-extern "C" s32 Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void SurfBuilder_AddFromFile(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *n;
-    s32 e = Picture_ResolveData(arg1, arg2);
+    s32 e = (s32)Picture_ResolveData(arg1, (s32)arg2);
     if (e != 0) {
         if (arg0[2] == 0) {
             ((u8 *)arg0)[0x1CC] = *(u16 *)(e + 0x14) & 1;
@@ -1199,7 +1197,7 @@ extern "C" void SurfBuilder_AddFromFile(s32 *arg0, s32 arg1, s32 arg2) {
 #pragma optimize_for_size off
 #pragma cplusplus on
 extern "C" void SurfBuilder_AddFromFileAt(s32 *arg0, s32 a, s32 b, s16 x, s16 y) {
-    PushAt8A8C(arg0, Picture_ResolveData(a, b), x, y);
+    PushAt8A8C(arg0, (s32)Picture_ResolveData(a, (s32)b), x, y);
 }
 #pragma cplusplus reset
 #pragma pop
@@ -1214,7 +1212,7 @@ static inline void PushPosXY8A8C(s32 *arg0, s32 e, s16 *p) {
 }
 #pragma cplusplus on
 extern "C" void SurfBuilder_AddFromFileAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 dd) {
-    PushPosXY8A8C(arg0, Picture_ResolveData(a, b), Layout_GetPlace(c, dd));
+    PushPosXY8A8C(arg0, (s32)Picture_ResolveData(a, (s32)b), Layout_GetPlace(c, dd));
 }
 #pragma cplusplus reset
 #pragma pop
@@ -1659,11 +1657,10 @@ typedef struct Surf8000A594 {
     SurfPair8000A594 pairA;
     SurfPair8000A594 pairB;
 } Surf8000A594;
-void *Memory_NewArrayInHeap(s32, s32);
 #pragma push
 #pragma use_lmw_stmw on
 s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 result = Memory_NewInHeap(0x58, 1);
+    s32 result = (s32)Memory_NewInHeap(0x58, 1);
     if (result != 0) result = (s32)Surf_Init((Surf8000A594 *)result, arg0, arg1, arg2, arg3, arg4);
     return result;
 }
@@ -1678,7 +1675,6 @@ s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
 
-extern void Memory_Delete(void*);
 
 #pragma push
 #pragma ppc_iro_level 0

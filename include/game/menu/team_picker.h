@@ -60,6 +60,7 @@ void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
 void *TeamPicker_Show(void *, s32);
 void TeamPicker_SetPos(void *, void *);
 void fn_1_2419D8(void *, s32);
+void LeagueTeamPicker_AddTeam(void *, void *);
 
 #ifdef __cplusplus
 }

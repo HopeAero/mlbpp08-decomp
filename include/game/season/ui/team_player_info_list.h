@@ -19,6 +19,7 @@ void *PlayerPool_Create(void *);
 void PlayerPool_SetAll(void *);
 void PlayerNameCard_ShowEmpty(void *);
 s32 TeamPlayerInfoList_GetSelectedPlayer(void *);
+void PlayerPool_SetLeague(void *, void *);
 
 #ifdef __cplusplus
 }

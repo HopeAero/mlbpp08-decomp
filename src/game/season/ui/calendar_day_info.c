@@ -19,6 +19,7 @@
 #include "game/ui/scroll_window.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/season_team_cell.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -60,7 +61,6 @@ static inline s32 WeekEndDay(s32 week) {
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -544,7 +544,6 @@ extern s32 (*fn_1_613134(void))[8];
 #pragma use_lmw_stmw on
 struct V613D8C { s32 v[4]; } __attribute__((aligned(16)));
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *SeasonTeamCell_New(void *arg0, s32 arg1, u8 arg2);
 
 #pragma pop
 #pragma cplusplus reset
@@ -1537,7 +1536,7 @@ extern "C" void CalendarDayInfo_SetTeam(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, 
     self->unk118->vf10(0);
     other = arg1 == 0;
     self->unkE8[arg1]->vf10(1);
-    SeasonTeamCell_SetTeam(self->unkE8[arg1], (void *)arg2, 2, 0);
+    SeasonTeamCell_SetTeam(self->unkE8[arg1], (s32)arg2, 2, 0);
     self->unkF8[arg1]->vf10(1);
     TeamName_ShowTeam(self->unkF8[arg1], arg2);
     NumberText_SetValue(self->unk108[arg1][0], arg3, 1, 0);
@@ -1557,7 +1556,7 @@ extern "C" void CalendarDayInfo_ShowRecord(u8 *arg0, s32 arg1, s32 arg2, s32 arg
     ((VObj625740 *)self->unk100)->vf10(0);
     self->unk118->vf10(0);
     self->unkE8[arg1]->vf10(1);
-    SeasonTeamCell_SetTeam(self->unkE8[arg1], (void *)arg2, 2, 0);
+    SeasonTeamCell_SetTeam(self->unkE8[arg1], (s32)arg2, 2, 0);
     self->unkF8[arg1]->vf10(1);
     TeamName_ShowTeam(self->unkF8[arg1], arg2);
     NumberText_SetValue(self->unk108[arg1][0], arg3, 1, 0);

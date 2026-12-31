@@ -55,7 +55,6 @@ typedef struct Unk5ED1A8 {
 extern u32 lbl_1_data_153888[];
 extern f32 TimedValue_GetProgress(u8 *);
 extern u32 lbl_1_data_153838[][2];
-extern void Pane_SetRotX(void *, f32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 

@@ -37,6 +37,9 @@ void fn_1_D890C(void *, void *);
 void fn_1_D8AA4(void *, void *);
 void *fn_1_D8B7C(void *, s32);
 void *fn_1_D8C84(void *, s32);
+void Scene_UpdateFileSet(u8 *, void *, s32 *);
+void FileSet_FreeAll(void *);
+s32 FileSet_AreLoaded(void *);
 
 #ifdef __cplusplus
 }

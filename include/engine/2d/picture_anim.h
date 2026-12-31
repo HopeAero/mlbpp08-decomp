@@ -22,6 +22,8 @@ void PictureAnim_SetLoop(void *, s32);
 s32 Sound_IsLoading(void *);
 s32 fn_80020208(void *);
 void *PictureAnim_ResolveData(s32, u32);
+void PictureAnim_SetData(void *, void *);
+void PictureAnim_SetPicture(void *, void *);
 
 #ifdef __cplusplus
 }

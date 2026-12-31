@@ -18,6 +18,8 @@
 #include "game/ui/scroll_window.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/season_own_part_panel.h"
+#include "game/screen.h"
+#include "game/season/day_simulator.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -36,7 +38,6 @@ typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
 static inline void Call6D2448(Tbl6D2448 *t, s32 i) { t->fn[i](); }
 static inline void RunPlayer6D2448(s32 team, int *entry, Tbl6D2448 *t, s32 i) { if (entry[3] == team) Call6D2448(t, i); }
-extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 /* torn down by SeasonRegisterHeader_Release: it owns every VObjDel44E4D4 it points to */
@@ -107,7 +108,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 
-s32 Season_GetUserTeam(void);
 
 #pragma cplusplus on
 class VCls40 {
@@ -134,7 +134,6 @@ public:
     virtual void vf0C();
     virtual void vf10(int);
 };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 extern s32 fn_1_107A00(s32, s32, s32);
 
@@ -370,7 +369,7 @@ extern "C" void *RosterPanel_New(s32 arg0)
     if (p != 0) {
         p = RosterPanel_Create(p);
     }
-    Screen_AttachNode(p, arg0);
+    Screen_AttachNode(p, (void *)arg0);
     ((VCls40 *)p)->vf3C();
     return p;
 }
@@ -487,7 +486,6 @@ extern void RosterPanel_ShowPage(u8 *, s32);
 #pragma use_lmw_stmw on
 /* Shows the totals of the user's team: players by position, payroll, tax limit and money. */
 void RosterPanel_ShowTotals(u8 *arg0) {
-    extern s32 Season_GetUserTeam(void);
     extern s32 fn_1_107A00(s32, s32, s32);
     extern s32 Roster_GetTeamSize(s32, s32);
     extern u32 PlayerTable_GetMainPosition(u16);
@@ -498,7 +496,7 @@ void RosterPanel_ShowTotals(u8 *arg0) {
     s32 n;
     s32 j;
 
-    team = Season_GetUserTeam();
+    team = (s32)Season_GetUserTeam();
     SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(arg0 + 0x238), team, 2, 0);
     count = Roster_GetTeamSize(team, 0x2C);
     for (i = 0; i < 9; i++) {
@@ -601,7 +599,6 @@ extern "C" void PositionBadgeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg
     *arg0 = arg1;
 }
 
-extern "C" s32 *Season_GetUserInfo(void);
 #pragma dont_inline on
 extern "C" void *fn_1_6CBF68(void) { return Season_GetUserInfo(); }
 #pragma dont_inline reset
@@ -622,7 +619,8 @@ void Finance_SetEventBonusEarned(s32 n, s32 on) {
 }
 #pragma opt_optimizecontrolflow reset
 
-s32 Finance_IsEventBonusEarned(s32 arg0) {
+s32 Finance_IsEventBonusEarned(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     if (0 <= arg0 && arg0 <= 0x13) {
         if ((1 << arg0) & ((u32 *)fn_1_6CBF68())[0x30 / 4]) {
             return 1;

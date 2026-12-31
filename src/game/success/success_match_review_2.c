@@ -10,6 +10,9 @@
 #include "game/success/success_window.h"
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
+#include "engine/gfx/file_loader.h"
+#include "game/ui/team_logo.h"
+#include "game/ui/team_wordmark.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -46,9 +49,7 @@ extern u8 lbl_1_bss_BA58[];
 extern void *gSuccessVersus[];
 extern const s32 lbl_1_rodata_1A448[];
 extern const s32 lbl_1_rodata_1A458[];
-extern void *TeamLogo_GetFile(void *);
-extern void *TeamWordmark_GetFile(void *);
-extern void FileLoader_Request(void *, void *);
+extern s32 FileLoader_Request(void *, s32);
 extern void FileLoader_Release(void *, void *);
 extern void SuccessVersus_DestroyParts(void *);
 M2C_UNK SuccessVersus_UpdateParts(void *);
@@ -362,10 +363,10 @@ s32 SuccessVersus_LoadFiles(void *arg0) {
     s32 i;
     S21B8F4 *s = (S21B8F4 *)arg0;
     for (i = 0; i < 2; i++) {
-        s->unk160[i] = TeamLogo_GetFile(s->unk1D4[i]);
-        FileLoader_Request(Engine_GetFiles(), s->unk160[i]);
-        s->unk174[i].unk0 = TeamWordmark_GetFile(s->unk1D4[i]);
-        FileLoader_Request(Engine_GetFiles(), s->unk174[i].unk0);
+        s->unk160[i] = TeamLogo_GetFile((s32)s->unk1D4[i]);
+        FileLoader_Request(Engine_GetFiles(), (s32)s->unk160[i]);
+        s->unk174[i].unk0 = (void *)TeamWordmark_GetFile((s32)s->unk1D4[i]);
+        FileLoader_Request(Engine_GetFiles(), (s32)s->unk174[i].unk0);
     }
     FileList_Load(((u8 *)lbl_1_rodata_1A448));
     FileList_Load(((u8 (*)[8])lbl_1_rodata_1A458)[s->unk1C5]);
@@ -374,16 +375,15 @@ s32 SuccessVersus_LoadFiles(void *arg0) {
 
 #pragma cplusplus reset
 
-extern s32 FileLoader_IsLoaded(void *, void *);
 /* Waits for the files and builds the versus screen. */
 s32 SuccessVersus_WaitFiles(void *arg0) {
     s32 i;
     S21B8F4 *s = (S21B8F4 *)arg0;
     for (i = 0; i < 2; i++) {
-        if (FileLoader_IsLoaded(Engine_GetFiles(), s->unk160[i]) == 0) {
+        if (FileLoader_IsLoaded(Engine_GetFiles(), (s32)s->unk160[i]) == 0) {
             return 0;
         }
-        if (FileLoader_IsLoaded(Engine_GetFiles(), s->unk174[i].unk0) == 0) {
+        if (FileLoader_IsLoaded(Engine_GetFiles(), (s32)s->unk174[i].unk0) == 0) {
             return 0;
         }
     }

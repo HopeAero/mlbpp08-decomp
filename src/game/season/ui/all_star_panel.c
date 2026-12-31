@@ -8,6 +8,7 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/all_star_row.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/ui/page_scroll_list.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -15,7 +16,6 @@ extern void *PageScrollList_New(void *, void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern s32 lbl_1_data_150120[8];
-extern void *ScrollListBase_GetContentNode(void *);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
@@ -92,7 +92,6 @@ void __construct_array(void *, void *, void *, int, int);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void ScrollListBase_AddRowNode(void *, int, int);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -720,11 +719,11 @@ extern "C" void AllStarPanel_Fill(S5C56C8 *self, s32 a, s32 b) {
             It5C56C8 it;
             It5C56C8 end;
             if (((int (*)(void *))AllStarRowList_IsEmpty)(list) == 0) {
-                ScrollListBase_AddRowNode((*(O5C56C8 **)((u8 *)self + 0x100)), AllStarHeadingHolder_Get((int *)ids), 0);
+                ScrollListBase_AddRowNode((*(O5C56C8 **)((u8 *)self + 0x100)), (void *)(AllStarHeadingHolder_Get((int *)ids)), 0);
                 (*(O5C56C8 **)((u8 *)self + 0x100))->v1C((u8 *)self + 0xF0);
             }
             for (((void (*)(void *, void *))AllStarRowList_Begin)(&it, list); ((void (*)(void *, void *))AllStarRowList_End)(&end, list), ((int (*)(void *, void *))AllStarRowListIter_NotEqual)(&it, &end); ((void (*)(void *))AllStarRowListIter_Next)(&it)) {
-                ScrollListBase_AddRowNode((*(O5C56C8 **)((u8 *)self + 0x100)), *((s32 *(*)(void *))AllStarRowListIter_Get)(&it), 0);
+                ScrollListBase_AddRowNode((*(O5C56C8 **)((u8 *)self + 0x100)), (void *)(*((s32 *(*)(void *))AllStarRowListIter_Get)(&it)), 0);
                 (*(O5C56C8 **)((u8 *)self + 0x100))->v1C((u8 *)self + 0xE0);
             }
         }

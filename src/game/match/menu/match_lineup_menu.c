@@ -32,6 +32,8 @@
 #include "engine/2d/picture_group.h"
 #include "game/roster/player_sheet.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
+#include "game/match/hud/inning_board.h"
 extern const s32 gMatchLineupMenuFiles[13];
 /* Graphics archives of the in-match lineup screen, ended by 0. */
 const s32 gMatchLineupMenuFiles[13] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x64C, 0x689, 0xD5, 0x219, 0x29F, 0x7BF, 0x463, 0 };
@@ -199,7 +201,6 @@ s32 MatchLineupMenu_CanEditSubs(void) {
     return 1;
 }
 
-void Task_Start(void *, s32, s32);
 void *MatchLineupMenu_Create(void *);
 /* Creates the in-match both-teams lineup and box score overview screen. */
 void *MatchLineupMenu_New(s32 arg0) {
@@ -207,7 +208,7 @@ void *MatchLineupMenu_New(s32 arg0) {
     if (p != 0) {
         p = MatchLineupMenu_Create(p);
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 
@@ -429,7 +430,7 @@ extern "C" void MatchLineupMenu_OnLeave(Unk25C8AC *arg0) {
 extern "C" s32 Input_IsDownPressed(void *);
 extern "C" s32 Input_IsUpPressed(void *);
 extern "C" s32 Input_IsRightPressed(void *);
-extern "C" u32 *Match_GetRules(void);
+extern "C" void *Match_GetRules(void);
 extern "C" s32 Input_IsLeftPressed(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void MatchLineupSide_ResetScroll(void *arg0);
@@ -734,7 +735,7 @@ extern "C" void MatchLineupMenu_MoveDown(Unk25C8AC *arg0) {
 extern "C" void MatchLineupMenu_MoveRight(Unk25C8AC *arg0) {
     if (MatchLineupMenu_GetActiveSide(arg0) == 0) {
         arg0->unk35AC = 0;
-        if (((*Match_GetRules() >> 6) & 1) == 0) {
+        if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
             ListCursor_SetIndex(arg0->unk3540, rowOfChoice25C75C[arg0->unk35B0]);
         } else {
             ListCursor_SetIndex(arg0->unk3540, shortRowOfChoice25C75C[arg0->unk35B0]);
@@ -748,7 +749,7 @@ extern "C" void MatchLineupMenu_MoveRight(Unk25C8AC *arg0) {
 extern "C" void MatchLineupMenu_MoveLeft(Unk25C8AC *arg0) {
     if (MatchLineupMenu_GetActiveSide(arg0) == 1) {
         arg0->unk35AC = 0;
-        if (((*Match_GetRules() >> 6) & 1) == 0) {
+        if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
             ListCursor_SetIndex(arg0->unk3540, rowOfChoice25C75C[arg0->unk35B0]);
         } else {
             ListCursor_SetIndex(arg0->unk3540, shortRowOfChoice25C75C[arg0->unk35B0]);
@@ -802,7 +803,6 @@ struct Vec25C908 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Side25C908 { u8 p0[0x3914]; V25C908 list; };
 struct Arr25C908 { u8 p0[0x35C0]; V25C908 *arr[2]; };
 extern "C" s32 MatchLineupMenu_GetActiveSide(Unk25C8AC *arg0);
-extern "C" void InningBoard_Show(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
@@ -850,11 +850,11 @@ struct Unk25CB44Rec { u16 unk0; u8 pad2[4]; u8 unk6; };
 
 extern "C" u8 *Match_GetSide(s32);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
-extern "C" Unk25CB44Rec *Match_GetRowPlayer(void *, u8);
+extern "C" void *Match_GetRowPlayer(void *, u8);
 extern "C" void *Match_GetRowBattingRecord(void *, u8);
-extern "C" s32 Contract_GetYearsWithTeam(u16);
+extern "C" s32 Contract_GetYearsWithTeam(void *);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" void PlayerSheet_SetInjury(void *, u8);
+extern "C" void PlayerSheet_SetInjury(void *, void *);
 extern "C" u8 MatchLineupMenu_GetFocusedRow(Unk25C8AC *arg0);
 extern "C" s32 Match_GetGameMode(void);
 
@@ -869,18 +869,18 @@ extern "C" void MatchLineupMenu_UpdateBatterStats(Unk25C8AC *arg0) {
     u8 t;
     p = Match_GetSide(MatchLineupMenu_GetActiveSide(arg0));
     idx = MatchLineupMenu_GetFocusedRow(arg0);
-    rec = Match_GetRowPlayer(p, idx);
+    rec = (Unk25CB44Rec *)Match_GetRowPlayer(p, idx);
     b = Match_MakeRowDisplayPlayer(p, (void *)idx);
     c = Match_GetRowBattingRecord(p, idx);
     M2C_FIELD(arg0, Unk25CB44Sub **, 0x35C8)->vf10(1);
     M2C_FIELD(arg0, Unk25CB44Sub **, 0x35C8)->vf40(b, c, rec->unk6);
     if (Match_GetGameMode() == 1) {
-        t = Contract_GetYearsWithTeam(rec->unk0);
+        t = Contract_GetYearsWithTeam((void *)rec->unk0);
         PlayerSheet_ShowPlayerWithYears(fn_1_E4E08(arg0), b, t);
     } else {
         PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), b);
     }
-    PlayerSheet_SetInjury(fn_1_E4E08(arg0), rec->unk6);
+    PlayerSheet_SetInjury(fn_1_E4E08(arg0), (void *)rec->unk6);
 }
 #pragma use_lmw_stmw reset
 
@@ -984,7 +984,6 @@ public:
     virtual void f1C(s32 a);
 };
 extern "C" s32 Match_EstimateLength(void);
-extern "C" void fn_1_1B332C(void *, s32);
 extern "C" u8 Match_GetBattingSide(void);
 extern "C" void MatchLineupMenu_BuildSideLists(u8 *);
 #pragma opt_strength_reduction off

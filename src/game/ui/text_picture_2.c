@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/ui/big_text.h"
+#include "game/season/season_setup_and_calendar.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -14,7 +15,6 @@ s32 fn_1_7132E8(s32);
 #endif
 
 extern s32 Match_GetGameMode_6D3988(void);
-extern s32 Team_GetLeague(s32);
 
 
 struct TextImage711110;
@@ -1014,7 +1014,7 @@ extern "C" void *fn_1_71327C(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 s32 fn_1_7132E8(s32 arg0) {
-    return Team_GetLeague(arg0);
+    return Team_GetLeague((void *)arg0);
 }
 
 /* Tells the real league of a club outside Season and MLB Life: 0 American, 1 National, 2 none. */

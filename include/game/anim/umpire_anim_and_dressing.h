@@ -62,6 +62,35 @@ void UmpireAnim_Update(void *);
 void UmpireAnim_SetModel(void *, void *, void *);
 s32 Look_GetCatcherGear(void *);
 s32 UmpireAnim_Start(void *, s32);
+void UmpireAnim_StepBegin(void *);
+void UmpireAnim_StepRunGesture(void *);
+void UmpireAnim_RunReady(void *);
+void UmpireAnim_RunStrike(void *);
+void UmpireAnim_WaitStrike(void *);
+void UmpireAnim_WaitStrikeReturn(void *);
+void UmpireAnim_RunBall(void *);
+void UmpireAnim_StartBall(void *);
+void UmpireAnim_WaitBall(void *);
+void UmpireAnim_WaitBallReturn(void *);
+void UmpireAnim_RunHitByPitch(void *);
+void UmpireAnim_StartHitByPitch(void *);
+void UmpireAnim_WaitHitByPitch(void *);
+void UmpireAnim_WaitHitByPitchReturn(void *);
+void UmpireAnim_RunCloseBall(void *);
+void UmpireAnim_HoldCloseBall(void *);
+void UmpireAnim_WaitCloseBall(void *);
+void UmpireAnim_RunLastStrike(void *);
+void UmpireAnim_HoldLastStrike(void *);
+void UmpireAnim_WaitLastStrike(void *);
+void UmpireAnim_RunFoul(void *);
+void UmpireAnim_HoldFoul(void *);
+void UmpireAnim_WaitFoul(void *);
+void UmpireAnim_RunHomeRun(void *);
+void UmpireAnim_HoldHomeRun(void *);
+void UmpireAnim_WaitHomeRun(void *);
+void Math_CopyColor(void *, void *);
+s32 Look_GetBatModel(void *);
+s32 Look_GetGloveModel(void *);
 
 #ifdef __cplusplus
 }

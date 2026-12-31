@@ -167,7 +167,7 @@ static inline void *q5425F8_at(Q542A8C_It *p) {
 }
 
 extern void *lbl_1_data_146720[];
-extern int ScrollListBase_GetIndex();
+extern void *ScrollListBase_GetIndex(void *);
 u16 SeasonPlayerEdit_GetSelectedPlayer(u8 *arg0);
 
 #pragma cplusplus reset
@@ -209,7 +209,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
 #pragma cplusplus reset
 
-extern int ScrollListBase_GetIndex(void *);
+extern void *ScrollListBase_GetIndex(void *);
 
 #pragma dont_inline reset
 
@@ -378,7 +378,7 @@ static inline f32 abs545BF4(f32 x) { if (x >= lbl_1_rodata_36F68) return x; retu
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" int ScrollListBase_GetIndex(void *);
+extern "C" void *ScrollListBase_GetIndex(void *);
 
 #pragma cplusplus reset
 
@@ -817,7 +817,7 @@ extern "C" void SeasonPlayerEditSelectMenu_RefreshRoster(void *self) {
     }
     ScrollList_SetCount(*(u8 **)(arg0 + 0x2c0c), a, 4);
     if (((VObj54BD74B *)*(void **)(arg0 + 0x2c0c))->vf38() != 0) {
-        *(u16 *)(arg0 + 0x2ba4) = *(u16 *)(arg0 + (b + ScrollListBase_GetIndex(*(void **)(arg0 + 0x2c0c))) * 2 + 0x2bac);
+        *(u16 *)(arg0 + 0x2ba4) = *(u16 *)(arg0 + (b + (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2c0c))) * 2 + 0x2bac);
     }
 }
 #pragma cplusplus reset

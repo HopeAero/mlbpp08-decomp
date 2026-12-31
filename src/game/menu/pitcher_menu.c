@@ -22,23 +22,21 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/roster/player_code.h"
+#include "game/screen.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 struct VDelF7B88 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *PlayerNumberList_Destroy(void *, s32);
-extern void *ListCursor_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_18D44[];
 extern void PitcherPick_Init(void *);
-extern void *ListCursor_Create(void *);
-extern void *PlayerNumberList_Create(void *);
 extern void PitcherMenu_InitOptionFlags(u8 *);
 extern s32 PitcherMenu_GetFocusedIndex(void *);
-extern u8 *PlayerNumberList_GetAt(void *, s32);
-extern u8 Match_GetSideRowPlayerIndex(s32, u8);
-extern u32 *Match_GetRules(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -61,8 +59,6 @@ struct ObjF6EF4 {
     virtual void vfD8(); virtual s32 vfDC(); virtual s32 vfE0();
 };
 extern "C" void *fn_1_1B450(void *);
-extern "C" s32 Match_GetSide(s32);
-extern "C" s32 Input_GetSidePort(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 
@@ -77,7 +73,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void LineupMenu_SetCardVisible(void *, s32, s32);
 
@@ -89,7 +84,6 @@ extern "C" void LineupMenu_SetCardVisible(void *, s32, s32);
 
 #pragma dont_inline on
 
-s32 Match_GetSide(s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -223,7 +217,7 @@ void *PitcherMenu_Create(void *arg0) {
     *(int *)((u8 *)arg0 + 0x313C) = 0;
     *(int *)((u8 *)arg0 + 0x3140) = 0;
     *(int *)((u8 *)arg0 + 0x3144) = 0;
-    *((u8 *)arg0 + 0x31AD) = (*Match_GetRules() >> 5) & 1;
+    *((u8 *)arg0 + 0x31AD) = (*(u32 *)Match_GetRules() >> 5) & 1;
     *(int *)((u8 *)arg0 + 0x2E44) = 0;
     *(int *)((u8 *)arg0 + 0x2E48) = 0;
     *(int *)((u8 *)arg0 + 0x2E4C) = 0;
@@ -343,12 +337,7 @@ struct OwnerF8100 {
     void *first;
     ListF8100 list;
 };
-extern "C" u8 Lineup_CountStarters(s32);
-extern "C" u8 Match_GetRowPosition(s32, u8);
 extern "C" u8 Player_GetMainPosition(s32);
-extern "C" u8 Match_CountTeamRelievers(s32);
-extern "C" u8 Match_GetRelieverIndex(s32, s32);
-extern "C" void ScrollBar_SetCount(s32, s32);
 extern "C" s32 Match_GetRowPlayerRecord(s32, void *);
 /* Refreshes the cursors and player cards on the pitcher lineup screen. */
 extern "C" void PitcherMenu_Refresh(F77F4Obj *arg0) {
@@ -382,10 +371,7 @@ struct ObjF7E34 {
     virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
     virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
 };
-extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, f32, s32, s32, s32, s32);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
-extern "C" s8 *Text_GetLanguage(void);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" u8 lbl_1_bss_82A8[];
 extern "C" u8 lbl_1_bss_82B8[];
@@ -394,22 +380,22 @@ extern "C" void PitcherMenu_BuildParts(F77F4Obj *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x33, 0x400481B8);
-    *(void **)((u8 *)arg0 + 0x2E40) = Screen_CreatePanel(Screen_GetLayer(arg0, 3), 0);
+    *(void **)((u8 *)arg0 + 0x2E40) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 3), 0);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2E40), 0);
     (*(ObjF7E34 **)((u8 *)arg0 + 0x2E40))->vf3C(268.0f, 328.0f);
     Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2E40), pos[0], pos[1]);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         Screen_AddPictureGroup(arg0, 0x33, lbl_1_data_18D38, 0xA);
     } else {
         Screen_AddPictureGroup(arg0, 0x33, lbl_1_data_18D3C, 0xA);
     }
     Screen_AddPictureGroup(arg0, 0x33, lbl_1_data_18D34, 0xA);
-    Screen_AttachNode((u8 *)arg0 + 0x2E80, Screen_GetLayer(arg0, 0xA));
+    Screen_AttachNode((u8 *)arg0 + 0x2E80, (void *)Screen_GetLayer(arg0, 0xA));
     Pane_SetRoot((u8 *)arg0 + 0x2E80, 0);
     Pane_SetRect((u8 *)arg0 + 0x2E80, lbl_1_bss_82A8);
     Pane_SetRectTransformed((u8 *)arg0 + 0x2E80, 1);
     Pane_SetClipping((u8 *)arg0 + 0x2E80, 1);
-    Screen_AttachNode((u8 *)arg0 + 0x2F60, (s32)((u8 *)arg0 + 0x2E80));
+    Screen_AttachNode((u8 *)arg0 + 0x2F60, (void *)(((u8 *)arg0 + 0x2E80)));
     Pane_SetRoot((u8 *)arg0 + 0x2F60, 0);
     arg0->vfEC();
     arg0->vfE8();
@@ -449,14 +435,14 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
 #pragma opt_loop_invariants off
 /* Lists the pitchers that can take the mound: the current one, the other starters who pitch and the bullpen. */
 extern "C" void PitcherMenu_FillList(F77F4Obj *arg0) {
-    s32 p = Match_GetSide(arg0->vfD4());
+    s32 p = (s32)Match_GetSide(arg0->vfD4());
 
     arg0->unk3144 = 0;
     PlayerNumberList_ClearAll(arg0->unk314C);
     ((OwnerF8100 *)arg0)->list.vf1C(0);
-    s32 n = Lineup_CountStarters(p);
+    s32 n = Lineup_CountStarters((u8 *)p);
     for (s32 i = 0; i < n; i++) {
-        if (Match_GetRowPosition(p, i) == 1) {
+        if (Match_GetRowPosition((void *)p, i) == 1) {
             u8 id;
             arg0->vfF8(((OwnerF8100 *)arg0)->first, i);
             id = i;
@@ -466,7 +452,7 @@ extern "C" void PitcherMenu_FillList(F77F4Obj *arg0) {
     }
     s32 count = 0;
     for (s32 j = 0; j < n; j++) {
-        if (Match_GetRowPosition(p, j) != 1 && Player_GetMainPosition(((s32 (*)(s32, u8))Match_GetRowPlayerRecord)(p, j)) == 1) {
+        if (Match_GetRowPosition((void *)p, j) != 1 && Player_GetMainPosition(((s32 (*)(s32, u8))Match_GetRowPlayerRecord)(p, j)) == 1) {
             u8 id;
             arg0->vfF8(((OwnerF8100 *)arg0)->list.vf14(count), j);
             count++;
@@ -474,10 +460,10 @@ extern "C" void PitcherMenu_FillList(F77F4Obj *arg0) {
             PlayerNumberList_Add(arg0->unk314C, &id);
         }
     }
-    s32 m = Match_CountTeamRelievers(p);
+    s32 m = Match_CountTeamRelievers((u8 *)p);
     for (s32 k = 0; k < m; k++) {
         void *item = ((OwnerF8100 *)arg0)->list.vf14(count);
-        s32 slot = Match_GetRelieverIndex(p, k);
+        s32 slot = Match_GetRelieverIndex((u8 *)p, k);
         s16 player = Lineup_FindRowOfPlayer(arg0->vfD4(), slot);
         u8 id;
         arg0->vfF8(item, player);
@@ -486,7 +472,7 @@ extern "C" void PitcherMenu_FillList(F77F4Obj *arg0) {
         PlayerNumberList_Add(arg0->unk314C, &id);
     }
     arg0->unk3144 = count;
-    ScrollBar_SetCount(*(s32 *)((u8 *)arg0 + 0x2E50), count);
+    ScrollBar_SetCount((void *)(*(s32 *)((u8 *)arg0 + 0x2E50)), count);
 }
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
@@ -497,17 +483,15 @@ extern "C" void PitcherMenu_FillList(F77F4Obj *arg0) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 Match_GetSide(s32);
 extern "C" u8 Match_GetRowForm(s32, void *);
 extern "C" F8318Obj *PlayerRow_GetPlate(void *);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" int PitcherPick_IsActive(void *);
 extern "C" int PitcherPick_GetIndex(int *);
 extern "C" void PitcherMenu_RefreshCards(F77F4Obj *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
 /* Displays a pitcher's name and condition icon in a pitcher list row. */
 extern "C" void PitcherMenu_FillRow(F77F4Obj *arg0, F8318Obj *arg1, void *arg2) {
-    s32 p = Match_GetSide(arg0->vfD4());
+    s32 p = (s32)Match_GetSide(arg0->vfD4());
     s32 a = Match_GetRowPlayerRecord(p, arg2);
     s32 b = Match_GetRowForm(p, arg2);
     PlayerRow_GetPlate(arg1)->vf3C(a);
@@ -596,13 +580,13 @@ extern "C" void PitcherMenu_RefreshCards(F77F4Obj *arg0) {
     LineupMenu_SetCardVisible((u8 *)arg0, 0, 0);
     LineupMenu_SetCardVisible((u8 *)arg0, 1, 0);
     if (arg0->unk3048 == 1) {
-        a = *PlayerNumberList_GetAt(arg0->unk314C, PitcherMenu_GetFocusedIndex(arg0));
+        a = *(u8 *)PlayerNumberList_GetAt(arg0->unk314C, PitcherMenu_GetFocusedIndex(arg0));
         a = Match_GetSideRowPlayerIndex(arg0->vfD4(), a);
         LineupMenu_SetCardVisible((u8 *)arg0, 0, 1);
         LineupMenu_ShowCardPlayer(arg0, 0, a);
         LineupMenu_ShowSheetPlayer(arg0, a);
         if (PitcherPick_IsActive(arg0->unk3040)) {
-            b = *PlayerNumberList_GetAt(arg0->unk314C, PitcherPick_GetIndex((int *)arg0->unk3040));
+            b = *(u8 *)PlayerNumberList_GetAt(arg0->unk314C, PitcherPick_GetIndex((int *)arg0->unk3040));
             b = Match_GetSideRowPlayerIndex(arg0->vfD4(), b);
             LineupMenu_SetCardVisible((u8 *)arg0, 1, 1);
             LineupMenu_ShowCardPlayer(arg0, 1, b);
@@ -615,7 +599,6 @@ s32 lbl_1_data_18D40 = 0x400492c4;
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
 extern "C" void PlayerRow_SetRolePictureFromFile(void *, s32, s32);
 extern "C" s16 PlayerPlate_GetHeight();
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" u8 PitcherMenu_IsMinorsEnabled(u8 *arg0);
 extern "C" u8 *PitcherMenu_GetOptionFlags(u8 *arg0);
 extern "C" void LineupMenu_BuildParts(void *);
@@ -686,7 +669,7 @@ extern "C" void PitcherMenu_BuildTopButtons(u8 *arg0) {
         count = 2;
     }
     for (i = 0; i < count; i++) {
-        Screen_AttachNode(arg0 + 0x2B40 + i * 0x100, Screen_GetLayer(arg0, 12));
+        Screen_AttachNode(arg0 + 0x2B40 + i * 0x100, (void *)Screen_GetLayer(arg0, 12));
         Pane_SetRoot(arg0 + 0x2B40 + i * 0x100, 0);
         Picture_SetData(arg0 + 0x2B40 + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
         Pane_SetPosXY(arg0 + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
@@ -714,10 +697,8 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
-s32 ListCursor_GetIndex(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void ListCursor_SetIndex(void *, s32);
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void LineupMenu_RestoreBackup(void *);
@@ -788,10 +769,9 @@ extern "C" void PitcherMenu_UpdateTopButtons(F77F4Obj *arg0) {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" void PitcherMenu_MoveUp(F77F4Obj *);
 extern "C" void PitcherMenu_MoveDown(F77F4Obj *);
 struct F92E0_Obj;
@@ -809,7 +789,7 @@ extern "C" void PitcherMenu_UpdateList(ObjF6EF4 *arg0) {
         PitcherMenu_MoveUp((F77F4Obj *)arg0);
     } else if (Input_IsDownPressed(p)) {
         PitcherMenu_MoveDown((F77F4Obj *)arg0);
-    } else if (Input_IsDataPressed(p)) {
+    } else if (Input_IsDataPressed((void *)p)) {
         arg0->vf64();
     }
 }
@@ -933,7 +913,6 @@ void PitcherPick_Clear(void *arg0) {
     M2C_FIELD(arg0, u8 *, 4) = 0;
 }
 
-extern void ListCursor_SetIndex(void *, s32);
 extern void PitcherMenu_ScrollToTop(void *, s32);
 /* Stores the index of the picked-up pitcher. */
 void PitcherPick_Set(void *arg0, s32 arg1) {
@@ -1008,14 +987,13 @@ struct F92E0_Obj {
     F92E0_Sub sub;
 };
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void ScrollBar_SetPosition(s32, s32, s32);
 /* Starts sliding the bullpen list up by one row. */
 extern "C" void PitcherMenu_ScrollUp(F92E0_Obj *arg0) {
     f32 v = PlayerPlate_GetHeight();
     arg0->sub.vf28();
     arg0->sub.vf10(8, 0.0f, v);
     arg0->sub.vf18((u8 *)arg0 + 0x2F60);
-    ScrollBar_SetPosition(M2C_FIELD(arg0, s32 *, 0x2E50), --M2C_FIELD(arg0, s32 *, 0x313C) + 7, 0);
+    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2E50), --M2C_FIELD(arg0, s32 *, 0x313C) + 7, 0);
     M2C_FIELD(arg0, s32 *, 0x3048) = 2;
     M2C_FIELD(arg0, s32 *, 0x304C) = 1;
 }
@@ -1027,7 +1005,7 @@ extern "C" void PitcherMenu_ScrollDown(F92E0_Obj *arg0) {
     arg0->sub.vf10(8, 0.0f, v);
     arg0->sub.vf18((u8 *)arg0 + 0x2F60);
     M2C_FIELD(arg0, s32 *, 0x313C)++;
-    ScrollBar_SetPosition(M2C_FIELD(arg0, s32 *, 0x2E50), M2C_FIELD(arg0, s32 *, 0x313C) + 7, 0);
+    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2E50), M2C_FIELD(arg0, s32 *, 0x313C) + 7, 0);
     M2C_FIELD(arg0, s32 *, 0x3048) = 2;
     M2C_FIELD(arg0, s32 *, 0x304C) = 1;
 }
@@ -1042,7 +1020,7 @@ extern "C" void PitcherMenu_ScrollToTop(void *p, s32 arg1) {
         arg0->sub.vf10(8, 0.0f, v);
         arg0->sub.vf18((u8 *)arg0 + 0x2F60);
         M2C_FIELD(arg0, s32 *, 0x313C) = 0;
-        ScrollBar_SetPosition(M2C_FIELD(arg0, s32 *, 0x2E50), 7, 0);
+        ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2E50), 7, 0);
         M2C_FIELD(arg0, s32 *, 0x3048) = 2;
         M2C_FIELD(arg0, s32 *, 0x304C) = arg1;
         i = 0;
@@ -1089,13 +1067,12 @@ s32 PitcherMenu_GetFocusedIndex(void *arg0) {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" u8 *PlayerNumberList_GetAt(void *, s32);
 extern "C" s32 PitcherMenu_CanSwap(void *, u8, u8);
 extern "C" void Lineup_SwapPlayers(s32, s16, s16, s32);
 /* Swaps the picked pitcher and the highlighted pitcher in the team lineup. */
 extern "C" s32 PitcherMenu_ApplySwap(F77F4Obj *arg0) {
-    u8 a = *PlayerNumberList_GetAt(arg0->unk314C, PitcherMenu_GetFocusedIndex(arg0));
-    u8 b = *PlayerNumberList_GetAt(arg0->unk314C, PitcherPick_GetIndex((int *)arg0->unk3040));
+    u8 a = *(u8 *)PlayerNumberList_GetAt(arg0->unk314C, PitcherMenu_GetFocusedIndex(arg0));
+    u8 b = *(u8 *)PlayerNumberList_GetAt(arg0->unk314C, PitcherPick_GetIndex((int *)arg0->unk3040));
     if (PitcherMenu_CanSwap(arg0, a, b)) {
         Lineup_SwapPlayers((u8)arg0->vfD4(), a, b, 1);
         return 1;

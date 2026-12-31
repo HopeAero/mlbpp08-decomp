@@ -15,6 +15,12 @@
 #include "engine/math/math.h"
 #include "game/stadium/collision_geometry.h"
 #include "game/stadium/stadium.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/memory.h"
+#include "engine/model/texture_table.h"
+#include "engine/system/task.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -36,7 +42,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -50,10 +55,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
-void *PieceMesh_Destroy(void *, s32);
-void *Task_Destroy(void *, s32);
 #pragma cplusplus on
 struct Glare_700A5C;
 extern "C" Glare_700A5C *LampGlare_Create(Glare_700A5C *, s32, s32, s32, s32);
@@ -70,7 +71,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
         *slot = 0;
     }
 }
-extern void *FileData_GetAddress(s32, s32);
 extern void *memset(void *, int, u32);
 
 #pragma function_align 4
@@ -137,7 +137,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void *PieceMesh_Init(void *);
 extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -264,7 +263,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -361,9 +360,7 @@ struct Glare_700A5C {
 };
 extern "C" {
 void Task_Init(void *);
-void *FileData_GetAddress(s32, s32);
 extern void *lbl_1_data_165CF8[];
-void *PieceMesh_Init(void *);
 void *ModelNode_Init(void *);
 }
 static inline s32 screenWidth_700A5C() { return ((Screen_700A5C *)Engine_GetGraphics())->width; }
@@ -423,12 +420,12 @@ extern "C" void *LampGlare_Destroy(u8 *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 /* Creates the glare of the floodlights. */
 s32 LampGlare_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 p = Memory_New(0x530);
+    s32 p = (s32)Memory_New(0x530);
     if (p != 0) {
         p = (s32)LampGlare_Create((struct Glare_700A5C *)p, arg1, arg2, arg3, arg4);
     }
     if (p != 0) {
-        Task_Start(p, arg0, arg5);
+        Task_Start((void *)p, (void *)arg0, arg5);
     }
     return p;
 }
@@ -459,24 +456,11 @@ extern "C" s32 LampGlare_RunStep(V700D2C *arg0, s32 *arg1) {
 #pragma function_align 4
 extern "C" {
 s32 Match_IsLifeMode(void);
-s32 FileData_LoadTexture(s32, s32);
-s32 FileData_LoadPalette(s32, s32);
-Shared_700A5C *TextureTable_Create(s32);
-void TextureTable_SetTextures(void *, void *);
-void TextureTable_SetPalettes(void *, void *);
-s32 PieceMesh_SetPieceCount(void *, s32);
+s32 TextureTable_SetTextures(void *, void *);
+s32 TextureTable_SetPalettes(void *, void *);
 void Node3D_SetPosition(void *, const Vec_700A5C &);
 void ModelNode_SetShader(void *, void *);
-Shared_700A5C *RenderState_Create(void);
-void RenderState_SetDepthWrite(void *, s32);
-void RenderState_SetDepthCompare(void *, s32);
-void RenderState_SetDepthTest(void *, s32);
-void RenderState_SetLighting(void *, s32);
-void RenderState_SetBlend(void *, s32);
-void RenderState_SetBlendMode(void *, s32);
-void RenderState_SetCulling(void *, s32);
 void ModelNode_SetRenderState(void *, void *);
-void *PieceMesh_GetPiece(void *, s32);
 void MeshVertex_Init(void *);
 void *memset(void *, int, u32);
 }
@@ -498,16 +482,16 @@ extern "C" s32 LampGlare_Build(Glare_700A5C *self) {
     *(Vec_700A5C *)&self->places[3] = Vec_700A5C(size, size, 0.0f);
     memset(self->images, 0, sizeof(self->images));
     memset(self->palettes, 0, sizeof(self->palettes));
-    self->images[0] = FileData_LoadTexture(0x12, 0x4000B4E0);
-    self->palettes[0] = FileData_LoadPalette(0x12, 0x4000B504);
-    self->material = TextureTable_Create(1);
+    self->images[0] = (s32)FileData_LoadTexture(0x12, 0x4000B4E0);
+    self->palettes[0] = (s32)FileData_LoadPalette(0x12, 0x4000B504);
+    self->material = (Shared_700A5C *)TextureTable_Create(1);
     TextureTable_SetTextures(self->material, self->images);
     TextureTable_SetPalettes(self->material, self->palettes);
     PieceMesh_SetPieceCount(self->geometry, 1);
     Screen_AttachNode(&self->model, (void *)self->scene);
     Node3D_SetPosition(&self->model, Vec_700A5C(0.0f, 0.0f, 0.0f));
     ModelNode_SetShader(&self->model, self->geometry);
-    Shared_700A5C *mode = RenderState_Create();
+    Shared_700A5C *mode = (Shared_700A5C *)RenderState_Create();
     RenderState_SetDepthWrite(mode, 0);
     RenderState_SetDepthCompare(mode, 3);
     RenderState_SetDepthTest(mode, 0);
@@ -523,7 +507,7 @@ extern "C" s32 LampGlare_Build(Glare_700A5C *self) {
         self->material->release();
         self->material = 0;
     }
-    void *mesh = PieceMesh_GetPiece(self->geometry, 0);
+    void *mesh = (void *)PieceMesh_GetPiece(self->geometry, 0);
     MeshPiece_SetTexture(mesh, 0);
     MeshPiece_AllocVertices(mesh, 0, (self->lampCount + 2) * 4);
     f32 corners[4][2] = { { 0.0f, 1.0f }, { 0.0f, 0.0f }, { 1.0f, 0.0f }, { 1.0f, 1.0f } };
@@ -608,7 +592,7 @@ extern "C" s32 LampGlare_Update(Glare_700A5C *self) {
     u8 *stadium;
     s32 k;
     if (self->shown == 0) return 1;
-    mesh = PieceMesh_GetPiece(self->geometry, 0);
+    mesh = (void *)PieceMesh_GetPiece(self->geometry, 0);
     MeshPiece_Reset(mesh);
     Camera_GetProjection(self->camera, self->projection);
     Camera_GetViewport(self->camera, self->viewport);
@@ -741,7 +725,6 @@ s32 Ballpark_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern s32 Task_QueryType(s32, void *, s32 *);
 void *lbl_1_data_165CF8[8] = {
     0, 0, (void *)LampGlare_Destroy, (void *)Task_QueryType, (void *)LampGlare_RunStep, (void *)LampGlare_Build,
     (void *)LampGlare_Update, (void *)LampGlare_Release

@@ -77,7 +77,7 @@ struct Obj56562C {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void *SeasonAnimatedPicture_GetTimer();
+extern s32 SeasonAnimatedPicture_GetTimer(void *);
 #pragma cplusplus on
 class Unk53CD88 {
 public:
@@ -531,7 +531,7 @@ extern "C" void SeasonFloatEffect_StepGrow(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void SeasonFloatEffect_StepRise(void *arg0) {
-    f32 f = TimedValue_GetElapsed(SeasonAnimatedPicture_GetTimer(arg0));
+    f32 f = TimedValue_GetElapsed((void *)SeasonAnimatedPicture_GetTimer(arg0));
     if (lbl_1_data_14A908[0] <= f) {
         s32 r = __cvt_fp2unsigned(lbl_1_bss_1EA30);
         ((Unk573B00 *)SeasonAnimatedPicture_GetFader(arg0))->vf0C(r, 0.0f);

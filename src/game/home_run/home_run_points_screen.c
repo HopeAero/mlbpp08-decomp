@@ -10,11 +10,11 @@
 #include "game/ui/number_text.h"
 #include "game/ui/points_screen.h"
 #include "game/match/injury_scene.h"
+#include "game/arrange/home_stadium_menu.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-extern u32 *HomeRunMode_GetCurrentResult(void);
 #pragma cplusplus on
 struct VObjC333464 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -121,7 +121,7 @@ void *HomeRunPointsScreen_Create(void *arg0) {
 
 s32 HomeRunPointsScreen_GetPoints(void) {
     extern u8 *gAtBat;
-    return *(u16 *)(gAtBat + 0x37C0E) * 30 + *HomeRunMode_GetCurrentResult() / 20;
+    return *(u16 *)(gAtBat + 0x37C0E) * 30 + *(u32 *)HomeRunMode_GetCurrentResult() / 20;
 }
 
 #pragma cplusplus on

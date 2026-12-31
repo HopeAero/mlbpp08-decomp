@@ -5,6 +5,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/2d/picture_anim.h"
+#include "game/screen.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 struct V143C8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
@@ -36,7 +38,6 @@ public:
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_2020[];
-void Screen_AttachNode(void *, s32);
 
 extern void *lbl_1_data_1FC8[];
 extern void *lbl_1_data_2008[];
@@ -793,7 +794,7 @@ extern "C" void *AnimPicture_CreateIn(void *arg0, s32 arg1) {
         M2C_FIELD(obj, s32 *, 0x1E0) = 0;
     }
     if (obj != 0) {
-        Screen_AttachNode(obj, arg1);
+        Screen_AttachNode(obj, (void *)arg1);
         ((V15834 *)obj)->vf3C(arg0);
     }
     return obj;
@@ -813,15 +814,12 @@ void *AnimPicture_Destroy(void *arg0, s32 arg1) {
 /* Makes a moving picture start to play, repeating. */
 void AnimPicture_Start(s32 arg0, void *arg1) {
     s32 PictureAnim_New(void *);
-    void PictureAnim_SetPicture(s32, void *);
-    void PictureAnim_SetLoop(s32, s32);
-    void PictureAnim_SetPlaying(s32, s32);
-    Screen_AttachNode((void *)(arg0 + 0xE0), arg0);
+    Screen_AttachNode((void *)(arg0 + 0xE0), (void *)arg0);
     Pane_SetRoot((void *)(arg0 + 0xE0), 0);
     *(s32 *)(arg0 + 0x1E0) = PictureAnim_New(arg1);
-    PictureAnim_SetPicture(*(s32 *)(arg0 + 0x1E0), (void *)(arg0 + 0xE0));
-    PictureAnim_SetLoop(*(s32 *)(arg0 + 0x1E0), 1);
-    PictureAnim_SetPlaying(*(s32 *)(arg0 + 0x1E0), 1);
+    PictureAnim_SetPicture((void *)(*(s32 *)(arg0 + 0x1E0)), (void *)(arg0 + 0xE0));
+    PictureAnim_SetLoop((void *)(*(s32 *)(arg0 + 0x1E0)), 1);
+    PictureAnim_SetPlaying((void *)(*(s32 *)(arg0 + 0x1E0)), 1);
 }
 
 void fn_1_159B8(void *arg0, s32 arg1, s32 arg2) {

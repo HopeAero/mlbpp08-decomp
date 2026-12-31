@@ -171,7 +171,7 @@ extern "C" void *PracticeHelp_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus off
 #pragma function_align 4
-void Input_GetButtonPicture(void *, void *);
+void Input_GetButtonPicture(s32, void *);
 /* Puts the picture of the reminder, with the button of the controller in use. */
 void PracticeHelp_Build(void *arg0) {
     u8 *p = arg0;

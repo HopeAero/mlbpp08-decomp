@@ -10,6 +10,7 @@
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
+#include "game/screen.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -95,7 +96,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 }
 #pragma cplusplus reset
 extern void *lbl_1_data_AA14[];
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void ReplayOverlay_UpdateTitle(void *);
@@ -467,27 +467,27 @@ void ReplayOverlay_Build(void * self_, s32 parent) {
     s16 *p;
     s16 *q;
     if (*(s32 *)(self + 0x38) == 0) {
-        Screen_AttachNode(self + 0x40, parent);
+        Screen_AttachNode(self + 0x40, (void *)parent);
         Picture_Load(self + 0x40, 0x64A, 0x400108B0);
         Node_SetAlpha(self + 0x40, *(f32 *)(self + 0x548));
         *(void **)(self + 0x3C) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(*(void **)(self + 0x3C), 0x64A, 0x40010808);
-        Screen_AttachNode(self + 0x140, parent);
+        Screen_AttachNode(self + 0x140, (void *)parent);
         Picture_SetData(self + 0x140, SurfBuilder_Build(*(void **)(self + 0x3C), 1));
         Pane_SetX(self + 0x140, 800.0f);
     }
-    Screen_AttachNode(self + 0x240, parent);
+    Screen_AttachNode(self + 0x240, (void *)parent);
     if (*(u32 *)(self + 0x38) <= 1) {
         Picture_Load(self + 0x240, 0x64A, 0x40010844);
     } else {
         Picture_Load(self + 0x240, 0x78, 0x40009E24);
     }
-    Screen_AttachNode(self + 0x340, parent);
+    Screen_AttachNode(self + 0x340, (void *)parent);
     Picture_Load(self + 0x340, 0x78, 0x400D7C50);
     p = Layout_GetPlace(0x78, 0x400D7BA4);
     Pane_SetX(self + 0x340, p[0]);
     Pane_SetY(self + 0x340, p[1]);
-    Screen_AttachNode(self + 0x440, (s32)(self + 0x340));
+    Screen_AttachNode(self + 0x440, (void *)((self + 0x340)));
     Pane_SetRoot(self + 0x440, 0);
     if (Input_GetControllerType(0) == 0) {
         Picture_Load(self + 0x440, 0x1F, 0x400A8A94);
@@ -602,7 +602,7 @@ void *HomeRunPanel_New(void *arg0) {
     if (p == 0) {
         return 0;
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     HomeRunPanel_Build(p);
     return p;
 }
@@ -759,15 +759,15 @@ void HomeRunPanel_Build(void *self_) {
     s16 *pos;
     SA11A0 *self = (SA11A0 *)self_;
 
-    Screen_AttachNode(self->xE0, (s32)self);
+    Screen_AttachNode(self->xE0, (void *)self);
     Pane_SetRoot(self->xE0, 0);
     self->x1C0 = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->x1C0, 0x5A8, 0x4000021C);
     SurfBuilder_AddFromFile(self->x1C0, 0x5A8, 0x40000264);
-    Screen_AttachNode(self->x1D0, (s32)self->xE0);
+    Screen_AttachNode(self->x1D0, (void *)self->xE0);
     Pane_SetRoot(self->x1D0, 0);
     Picture_SetData(self->x1D0, SurfBuilder_Build(self->x1C0, 1));
-    Screen_AttachNode(self->x2D0, (s32)self->xE0);
+    Screen_AttachNode(self->x2D0, (void *)self->xE0);
     Pane_SetRoot(self->x2D0, 0);
     Picture_Load(self->x2D0, 0x5A8, 0x400002AC);
     self->x3D0.a = 0x78;

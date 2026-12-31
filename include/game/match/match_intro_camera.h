@@ -14,6 +14,8 @@ s32 MatchIntroCamera_Update(void *, void *);
 void MatchIntroCamera_StartSecondView(void *);
 void MatchIntroCamera_StartLineupView(void *);
 void *MatchIntroCamera_StartMoundView(void *);
+void *MatchIntroCamera_Destroy(void *, s32);
+void MatchIntroCamera_Apply(void *, void *);
 
 #ifdef __cplusplus
 }

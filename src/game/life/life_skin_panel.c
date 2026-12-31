@@ -35,9 +35,13 @@
 #include "game/success/success_window.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/pane.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/life/life_position_panel.h"
+#include "game/screen.h"
+#include "game/season/season_setup_and_calendar.h"
 extern void *lbl_1_data_13ED28[];
 extern void PackedPlayer_SetSkinColor(void *, u8);
-extern void LifeInputPanel_SetChanged(void *, int);
 extern u8 PackedPlayer_GetSkinColor(void);
 extern const f32 lbl_1_rodata_2F5F8;
 extern void LifeSkinPanel_StepCreateModels(void *);
@@ -148,15 +152,12 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void Camera_SetMode(void *, int);
 #pragma cplusplus reset
 
-extern void *Pane_Create(void *);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -166,7 +167,6 @@ extern void Camera_Destroy(void *, s32);
 
 #pragma dont_inline reset
 
-void *Pane_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -185,16 +185,11 @@ void *Pane_Destroy(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 
-extern void Pane_SetPosXY(void *, f32, f32);
 
-extern s32 Pane_GetPos(void*);
 
-extern f32 Pane_GetY(void *);
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -227,8 +222,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-void LifeInputPanel_Open(void *);
-void fn_1_4C05E8(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -269,7 +262,6 @@ s32 ListCursor_MoveRight(void *);
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void *Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -345,9 +337,8 @@ extern "C" void *Season_GetToday(void);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
-extern "C" s32 Schedule_HasTeamGame(s32, s32);
+extern "C" s32 Schedule_HasTeamGame(void *, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
 extern "C" V4C7F20 *fn_1_CD824(void);
 #pragma push
@@ -366,7 +357,7 @@ static inline s32 L4C7F20_CountDays(void) {
             if (Season_IsInPeriod(Season_GetCalendar(), 8, day) == 0) {
                 return -1;
             }
-            if (day >= limit && Schedule_HasTeamGame(day, team) != 0) {
+            if (day >= limit && Schedule_HasTeamGame((void *)day, team) != 0) {
                 return count;
             }
             count++;
@@ -439,8 +430,6 @@ extern "C" void *LifeSkinPanel_New(void *arg0, void *arg1) {
 #pragma cplusplus reset
 /* Gives the panel that asks for the skin colour of the new player its starting values. */
 void *LifeSkinPanel_Create(void *arg0) {
-    void *Pane_Create(void *);
-    void *Pane_Destroy(void *, s32);
     void Camera_Destroy(void *, s32);
     void AmbientLight_Destroy(void *, s32);
     void DirectionalLight_Destroy(void *, s32);
@@ -543,8 +532,6 @@ extern "C" void LifeSkinPanel_RunStep(void *arg0) {
 extern "C" void LifeSkinPanel_PlaceCursor(u8 *arg0);
 extern "C" void *ScrollBar_Add(void *, void *, void *, void *, void *, void *, void *, void *, f32);
 extern "C" s32 __cvt_fp2unsigned(...);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" s32 LifeInputPanel_GetGroup(...);
 extern "C" void LifeInputPanel_Build(void *);
@@ -573,16 +560,16 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     SeasonLayout_GetPicturePosition(&d, 0xFA3, 0x400411FC);
     s->x134->v3C(d.x - c.x, d.y - c.y);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(s->x134, c.x, c.y);
-    Screen_AttachNode(self + 0x140, ((s32 (*)(void *))LifeInputPanel_GetGroup)(self));
+    Screen_AttachNode(self + 0x140, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x140, 0);
     Picture_Load(self + 0x140, 0xFA3, 0x40041320);
-    Screen_AttachNode(self + 0x240, ((s32 (*)(void *))LifeInputPanel_GetGroup)(self));
+    Screen_AttachNode(self + 0x240, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x240, 0);
     V4CCA9C e;
     ((void (*)(void *, void *))Pane_SetRect)(self + 0x240, ((void *(*)(V4CCA9C *, f32, f32, f32, f32))Math_SetRect)(&e, c.x, c.y, d.x, d.y));
     ((void (*)(void *, s32))Pane_SetClipping)(self + 0x240, 1);
     ((void (*)(void *, s32))Pane_SetRectTransformed)(self + 0x240, 1);
-    Screen_AttachNode(self + 0x920, (s32)(self + 0x240));
+    Screen_AttachNode(self + 0x920, (void *)((self + 0x240)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x920, 0);
     V4CCA9C f;
     SeasonLayout_GetPicturePosition(&f, 0xFA3, 0x40041208);
@@ -594,7 +581,7 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     SeasonLayout_GetPicturePosition(&h, 0xFA3, 0x40041210);
     s->xb14 = ((s32 (*)(f32))__cvt_fp2unsigned)(h.y - s->xb04);
     for (i = 0; i < 6; i++) {
-        Screen_AttachNode(self + (u8)i * 0x100 + 0x320, (s32)(self + 0x920));
+        Screen_AttachNode(self + (u8)i * 0x100 + 0x320, (void *)((self + 0x920)));
         ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0x100 + 0x320, 0);
         Picture_Load(self + (u8)i * 0x100 + 0x320, 0xFA3, 0x4004138C);
         s32 n = (u8)i;
@@ -609,7 +596,7 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     ((void (*)(void *, void *))Math_CopyVec4_F118)(&b, &j2);
     for (i = 0; i < 4; i++) {
         V4CCA9C k;
-        Screen_AttachNode(self + (u8)i * 0xE0 + 0xB20, ((s32 (*)(void *))LifeInputPanel_GetGroup)(self));
+        Screen_AttachNode(self + (u8)i * 0xE0 + 0xB20, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
         ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0xE0 + 0xB20, 0);
         ((void (*)(void *, void *))Pane_SetRect)(self + (u8)i * 0xE0 + 0xB20, ((void *(*)(V4CCA9C *, f32, f32, f32, f32))Math_SetRect)(&k, a.x, a.y, b.x, b.y));
         ((void (*)(void *, s32))Pane_SetClipping)(self + (u8)i * 0xE0 + 0xB20, 1);
@@ -641,7 +628,7 @@ extern "C" void LifeSkinPanel_HideCursor(u8 *arg0) {
     (*(Obj4CCFCC **)(arg0 + 0xA88))->vf10();
 }
 
-extern "C" void LifeInputPanel_SetState(char *p, int v);
+extern "C" void LifeInputPanel_SetState(void *, s32);
 /* Opens the panel of the skin colour at the present one. */
 extern "C" void LifeSkinPanel_Open(void *arg0) {
     LifeInputPanel_Open(arg0);
@@ -658,7 +645,6 @@ public:
 extern "C" void LifeSkinPanel_StartScroll(u8 *);
 extern "C" void LifeSkinPanel_KeepChoice(u8 *);
 extern "C" void LifeSkinPanel_PlaceCursor(u8 *);
-extern "C" void fn_1_4C05E4(void);
 #pragma dont_inline on
 /* Handles the panel of the skin colour. */
 extern "C" void LifeSkinPanel_Update(Obj4C0E90 *self) {
@@ -780,7 +766,7 @@ void LifeSkinPanel_KeepChoice(u8 *arg0) {
 }
 
 extern void *lbl_1_data_13ED58[];
-void Model_SetSkinColor(void *, void *);
+void Model_SetSkinColor(void *, s32);
 #pragma use_lmw_stmw on
 /* Shows the 3D players with the skin colours of the row in view. */
 void LifeSkinPanel_ShowModels(void *arg0) {
@@ -799,7 +785,7 @@ void LifeSkinPanel_ShowModels(void *arg0) {
         end = 6;
     }
     for (u8 j = 0, k = start; k < end; k++, j++) {
-        Model_SetSkinColor(&self->slot[j], lbl_1_data_13ED58[k]);
+        Model_SetSkinColor(&self->slot[j], (s32)lbl_1_data_13ED58[k]);
         self->slot[j].vf10(1);
     }
 }
@@ -844,13 +830,9 @@ static inline s32 b_4CD708(u8 v) { if (!v) return 0; return 1; }
 extern void Camera_SetMode(void *, int);
 extern void *Math_SetVec4(void *, f32, f32, f32);
 extern void Camera_SetEye(void *, void *);
-extern void Camera_SetTarget(void *, void *);
-extern void Camera_SetUp(void *, void *);
+extern void Camera_SetTarget(void *, f32 *);
+extern void Camera_SetUp(void *, f32 *);
 extern void Camera_SetFov(void *, f32);
-extern void Math_CopyPoint(void *, s32);
-extern void *Pane_GetRect(void *);
-extern s32 Layout_GetWidth(void);
-extern s32 Layout_GetHeight(void);
 extern s32 Screen_GetPixelWidth(void *);
 extern s32 Screen_GetPixelHeight(void *);
 extern void Node_SetColor(void *, void *);
@@ -895,14 +877,14 @@ void LifeSkinPanel_StepCreateModels(void *arg0) {
     V4CD708 t10;
 
     for (i = 0; i < 4; i++) {
-        Screen_AttachNode(&s->b[(u8)i], (s32)&s->a[(u8)i]);
-        Screen_AttachNode(&s->c[(u8)i], (s32)&s->b[(u8)i]);
+        Screen_AttachNode(&s->b[(u8)i], (void *)&s->a[(u8)i]);
+        Screen_AttachNode(&s->c[(u8)i], (void *)&s->b[(u8)i]);
         Camera_SetMode(&s->c[(u8)i], 1);
         Camera_SetEye(&s->c[(u8)i], Math_SetVec4(&t70, 0.0f, 11.4f, 138.0f));
-        Camera_SetTarget(&s->c[(u8)i], Math_SetVec4(&t60, 0.0f, 11.4f, 0.0f));
-        Camera_SetUp(&s->c[(u8)i], Math_SetVec4(&t50, 0.0f, 1.0f, 0.0f));
+        Camera_SetTarget(&s->c[(u8)i], (f32 *)Math_SetVec4(&t60, 0.0f, 11.4f, 0.0f));
+        Camera_SetUp(&s->c[(u8)i], (f32 *)Math_SetVec4(&t50, 0.0f, 1.0f, 0.0f));
         Camera_SetFov(&s->c[(u8)i], 0.38397247f);
-        Math_CopyPoint(&vA0, Pane_GetPos(&s->a[(u8)i]));
+        Math_CopyPoint(&vA0, (void *)((s32)Pane_GetPos(&s->a[(u8)i])));
         Math_CopyRect(&v90, Pane_GetRect(&s->a[(u8)i]));
         SeasonLayout_GetPicturePosition(&v80, 0xFA3, 0x4000011C);
         x = (v90.v[2] - v90.v[0]) / 2.0f + (vA0.v[0] + (v80.v[0] + (f32)-(Layout_GetWidth() / 2)));
@@ -911,17 +893,17 @@ void LifeSkinPanel_StepCreateModels(void *arg0) {
         rx = (f32)Layout_GetWidth() / w;
         w = (f32)Screen_GetPixelHeight(Engine_GetGraphics());
         Camera_SetOffset(&s->c[(u8)i], x * rx, y * ((f32)Layout_GetHeight() / w));
-        Screen_AttachNode(&s->d[(u8)i], (s32)&s->b[(u8)i]);
+        Screen_AttachNode(&s->d[(u8)i], (void *)&s->b[(u8)i]);
         Node_SetColor(&s->d[(u8)i], Math_SetFourFloats(&t40, 0.63f, 0.63f, 0.63f, 1.0f));
-        Screen_AttachNode(&s->e[(u8)i * 2], (s32)&s->b[(u8)i]);
+        Screen_AttachNode(&s->e[(u8)i * 2], (void *)&s->b[(u8)i]);
         Node_SetColor(&s->e[(u8)i * 2], Math_SetFourFloats(&t30, 0.4f, 0.4f, 0.4f, 1.0f));
         Vec4_Set(&s->e[(u8)i * 2].x40, -0.37f, -0.81f, -0.46f, 1.0f);
         Vec_NormalizeSelf(&s->e[(u8)i * 2].x40);
-        Screen_AttachNode(&s->e[(u8)i * 2 + 1], (s32)&s->b[(u8)i]);
+        Screen_AttachNode(&s->e[(u8)i * 2 + 1], (void *)&s->b[(u8)i]);
         Node_SetColor(&s->e[(u8)i * 2 + 1], Math_SetFourFloats(&t20, 0.35f, 0.35f, 0.35f, 1.0f));
         Vec4_Set(&s->e[(u8)i * 2 + 1].x40, -0.23f, -0.4f, -0.89f, 1.0f);
         Vec_NormalizeSelf(&s->e[(u8)i * 2 + 1].x40);
-        Screen_AttachNode(&s->g[(u8)i], (s32)&s->b[(u8)i]);
+        Screen_AttachNode(&s->g[(u8)i], (void *)&s->b[(u8)i]);
         ModelSet_Init(&s->h[(u8)i], &s->g[(u8)i], 0);
         info = Life_GetNewPlayer();
         if ((u8)((s32 (*)(void *))PackedPlayer_GetRecordTeam)(info) < 1 || (u8)((s32 (*)(void *))PackedPlayer_GetRecordTeam)(info) > 0x1E) {
@@ -932,7 +914,7 @@ void LifeSkinPanel_StepCreateModels(void *arg0) {
         Model_SetPosition(&s->o[(u8)i], Math_SetVec4(&t10, 0.0f, 0.0f, 0.0f));
         Model_SetFieldRole(&s->o[(u8)i], 0xB);
         Model_SetUniform(&s->o[(u8)i], Uniform_GetClubUniform((u8)((s32 (*)(void *))PackedPlayer_GetRecordTeam)(info) - 1, (u16)PackedPlayer_GetUniformNumber(info)));
-        Model_SetSkinColor(&s->o[(u8)i], (void *)lbl_1_data_13ED58[(u8)i]);
+        Model_SetSkinColor(&s->o[(u8)i], (s32)lbl_1_data_13ED58[(u8)i]);
         Model_SetFace(&s->o[(u8)i], 0xF6);
         Model_SetExpression(&s->o[(u8)i], 0);
         Model_SetAccessory1(&s->o[(u8)i], 0);
@@ -1070,11 +1052,9 @@ extern "C" void LifeDaySimulator_WaitReady(u8 *arg0) {
 
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
-extern "C" void *Schedule_FindTeamGame(void *, void *);
-extern "C" void *Schedule_GetGameTeam(void *, s32);
+extern "C" s32 Schedule_GetGameTeam(void *, s32);
 extern "C" void fn_1_62F084(void);
 extern "C" void *DaySimulator_SetupTeams(void);
-extern "C" void LifeMatch_SetupGame(void *, void *, void *, void *);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
@@ -1088,9 +1068,9 @@ extern "C" s32 LifeDaySimulator_FindNextGame(void *arg0, void **arg1, void **arg
     if (*((u8 *)arg0 + 0x78) != 0) {
         return (s32)DaySimulator_FindNextGame();
     }
-    b = Schedule_FindTeamGame(Season_GetToday(), Season_GetUserTeam());
-    *arg1 = Schedule_GetGameTeam(b, 0);
-    *arg2 = Schedule_GetGameTeam(b, 1);
+    b = Schedule_FindTeamGame(Season_GetToday(), (s32)Season_GetUserTeam());
+    *arg1 = (void *)Schedule_GetGameTeam(b, 0);
+    *arg2 = (void *)Schedule_GetGameTeam(b, 1);
     return 0;
 }
 
@@ -1145,21 +1125,7 @@ void LifeDaySimulator_SetupTeams(void *arg0, void *arg1, void *arg2) {
 #pragma cplusplus on
 
 extern "C" void DaySimulator_Update(void *);
-extern "C" s32 LifeInputPanel_GetPoint(void *);
-extern "C" s32 LifeInputPanel_GetX(void *);
-extern "C" s32 LifeInputPanel_GetY(void *);
-extern "C" u8 LifeInputPanel_IsAccepted(u8 *);
-extern "C" u8 LifeInputPanel_IsCancelled(u8 *);
-extern "C" s32 LifeInputPanel_IsVisible(void *);
-extern "C" void LifeInputPanel_NextStep(u8 *);
-extern "C" void LifeInputPanel_PreviousStep(u8 *);
 extern "C" void LifeInputPanel_RunState(void *);
-extern "C" void LifeInputPanel_SetAccepted(u8 *, u8);
-extern "C" void LifeInputPanel_SetCancelled(u8 *, u8);
-extern "C" s32 LifeInputPanel_SetLevel(void *);
-extern "C" s32 LifeInputPanel_SetPoint(void *);
-extern "C" s32 LifeInputPanel_SetPos(void *);
-extern "C" void LifeInputPanel_SetVisible(void *, s32);
 extern "C" void DayGames_Update(void *);
 void *lbl_1_data_13ED28[12] = {
     0, 0, (void *)LifeDayGames_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DayGames_Update, (void *)DayGames_End,

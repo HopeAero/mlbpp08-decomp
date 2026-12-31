@@ -22,6 +22,8 @@
 #include "game/season/injuries_and_player_worth.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
+#include "game/sound/voice_team_menu.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -385,7 +387,6 @@ s32 Rect_GetWidth(void *);
 void Math_SetPoint(void *, f32, f32);
 void SeasonLayout_GetPictureSpan(void *, void *, s32, s32);
 
-void Layout_LoadPoint(void *, void *, s32);
 s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
 s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
@@ -393,7 +394,7 @@ void NumberText_SetAlign(void *, s32);
 /* Finds where a picture belongs on a Season screen. */
 void SeasonLayout_GetPicturePosition(void *arg0, void *arg1, s32 arg2) {
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, arg1, arg2);
+    Layout_LoadPoint(arg0, (s32)arg1, arg2);
 }
 
 /* Finds the size between two picture markers supplied together. */
@@ -422,8 +423,8 @@ void SeasonLayout_GetIntegerBounds(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, arg1, arg2);
-    Layout_LoadPoint(b, arg1, arg3);
+    Layout_LoadPoint(a, (s32)arg1, arg2);
+    Layout_LoadPoint(b, (s32)arg1, arg3);
     Math_SetIntRect(arg0, (s32)a[0], (s32)a[1], (s32)b[0], (s32)b[1]);
 }
 
@@ -439,13 +440,14 @@ void SeasonLayout_GetPictureBounds(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, arg1, arg2);
-    Layout_LoadPoint(b, arg1, arg3);
+    Layout_LoadPoint(a, (s32)arg1, arg2);
+    Layout_LoadPoint(b, (s32)arg1, arg3);
     Math_SetRect(arg0, a[0], a[1], b[0], b[1]);
 }
 
 /* Measures the horizontal distance between a pair of markers. */
-s32 SeasonLayout_GetMarkerWidthByPair(void *arg0, s32 *arg1) {
+s32 SeasonLayout_GetMarkerWidthByPair(s32 arg0_, s32 *arg1) {
+    void *arg0 = (void *)arg0_;
     return SeasonLayout_GetMarkerWidth(arg0, arg1[0], arg1[1]);
 }
 
@@ -456,8 +458,8 @@ s32 SeasonLayout_GetMarkerWidth(void *arg0, s32 arg1, s32 arg2) {
     f32 d;
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, arg0, arg1);
-    Layout_LoadPoint(b, arg0, arg2);
+    Layout_LoadPoint(a, (s32)arg0, arg1);
+    Layout_LoadPoint(b, (s32)arg0, arg2);
     d = b[0] - a[0];
     return d >= lbl_1_rodata_39FE8[0] ? d : -d;
 }
@@ -474,8 +476,8 @@ s32 SeasonLayout_GetMarkerHeight(void *arg0, s32 arg1, s32 arg2) {
     f32 d;
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, arg0, arg1);
-    Layout_LoadPoint(b, arg0, arg2);
+    Layout_LoadPoint(a, (s32)arg0, arg1);
+    Layout_LoadPoint(b, (s32)arg0, arg2);
     d = b[1] - a[1];
     return d >= lbl_1_rodata_39FE8[0] ? d : -d;
 }
@@ -501,7 +503,8 @@ s32 SeasonLayout_MeasureFirstPictureHeight(void *arg0) {
 }
 #pragma dont_inline on
 /* Computes where to place a number over a strip of pictures. */
-void SeasonLayout_CalcNumberOverlayPosition(f32 *out, void *p, u8 *obj, s32 n) {
+void SeasonLayout_CalcNumberOverlayPosition(f32 *out, void *p, u8 *obj, void *n_) {
+    s32 n = (s32)n_;
     s16 NumberText_GetSpacing(u8 *arg0);
     s32 NumberText_GetDefaultSpacing();
     s16 a;
@@ -537,9 +540,9 @@ void SeasonLayout_GetGridCellPosition(f32 *arg0, void *arg1, s32 *arg2, s32 arg3
     Math_ClearVec4(down);
     Math_ClearVec4(right);
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(origin, arg1, arg2[0]);
-    Layout_LoadPoint(right, arg1, arg2[1]);
-    Layout_LoadPoint(down, arg1, arg2[2]);
+    Layout_LoadPoint(origin, (s32)arg1, arg2[0]);
+    Layout_LoadPoint(right, (s32)arg1, arg2[1]);
+    Layout_LoadPoint(down, (s32)arg1, arg2[2]);
     arg0[0] = origin[0] + (right[0] - origin[0]) * (arg3 % arg4);
     arg0[1] = origin[1] + (down[1] - origin[1]) * (arg3 / arg4);
 }
@@ -553,9 +556,9 @@ void SeasonLayout_GetColumnFirstCellPosition(f32 *arg0, void *arg1, s32 *arg2, s
     Math_ClearVec4(down);
     Math_ClearVec4(right);
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(origin, arg1, arg2[0]);
-    Layout_LoadPoint(right, arg1, arg2[1]);
-    Layout_LoadPoint(down, arg1, arg2[2]);
+    Layout_LoadPoint(origin, (s32)arg1, arg2[0]);
+    Layout_LoadPoint(right, (s32)arg1, arg2[1]);
+    Layout_LoadPoint(down, (s32)arg1, arg2[2]);
     arg0[0] = origin[0] + (right[0] - origin[0]) * (arg3 / arg4);
     arg0[1] = origin[1] + (down[1] - origin[1]) * (arg3 % arg4);
 }
@@ -661,35 +664,20 @@ void SeasonTeamVoiceMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_149C48[64];
-void *VoiceTeamMenu_Create(void *, s32);
-void *VoiceTeamMenu_Destroy(void *, s32);
 extern void *SeasonTeamVoiceMenu_Destroy(void *arg0, s32 arg1);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_RunState(void *);
-extern void VoiceTeamMenu_Release(u8 *);
-extern void VoiceTeamMenu_Init(void *);
-extern void VoiceTeamMenu_LoadFiles(void *);
 extern void Screen_WaitFiles(void *);
-extern void VoiceTeamMenu_Build(void *);
-extern void VoiceTeamMenu_Update(void *);
 extern void Screen_UpdateLeave(void *);
 extern void LineupMenu_UpdateSheet(void *);
 extern void Screen_EndSheet(void *);
-extern void VoiceTeamMenu_UpdateHidden(void *);
 extern void Screen_Suspend(void *);
 extern void Screen_Resume(void *);
-extern void VoiceTeamMenu_Refresh(void *);
-extern void VoiceTeamMenu_ReturnFromVoiceMenu(void *);
-extern void VoiceTeamMenu_StartLeave(u8 *);
-extern s32 VoiceTeamMenu_SelectOption(void *);
 extern void Screen_GoToNextScene(void *);
 extern void LineupMenu_BuildParts(void *);
 extern u8 LineupMenu_GetTeam(void *);
 extern void SeasonTeamVoiceMenu_LoadRosterCopies();
-extern void VoiceTeamMenu_BuildButton(u8 *);
-extern void VoiceTeamMenu_Confirm(u8 *);
 extern void SeasonTeamVoiceMenu_ApplyVoiceEdits(void *arg0);
-extern void VoiceTeamMenu_DiscardVoices(void *);
 extern void SeasonTeamVoiceMenu_ShowRosterPlayerCard(u8 *arg0, void *arg1, s32 arg2);
 void *lbl_1_data_149C48[64] = {
     0, 0, (void *)SeasonTeamVoiceMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
@@ -730,7 +718,7 @@ void *SeasonTeamVoiceMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 s32 Roster_CountPlayers(void *);
-void PackedPlayer_SetVoiceKey(void *, void *);
+void PackedPlayer_SetVoiceKey(void *, u32);
 void **SeasonTeamVoiceMenu_GetPlayerVoiceChoices(void *, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -753,7 +741,7 @@ extern "C" void SeasonTeamVoiceMenu_ApplyVoiceEdits(void *arg0) {
     for (i = 0; i < n; i++) {
         v = (Vec56FEEC *)SeasonTeamVoiceMenu_GetPlayerVoiceChoices(arg0, i);
         if (v->rbegin() != v->rend()) {
-            PackedPlayer_SetVoiceKey(PlayerTable_GetById(*(u16 *)(p + 0x11E9C)), v->begin());
+            PackedPlayer_SetVoiceKey(PlayerTable_GetById(*(u16 *)(p + 0x11E9C)), (u32)v->begin());
         }
         p += 2;
     }
@@ -765,21 +753,19 @@ extern "C" void SeasonTeamVoiceMenu_ApplyVoiceEdits(void *arg0) {
 class VObj570080 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(void *); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void *vf24(u32); };
 #pragma cplusplus reset
 extern s32 Roster_FindPlayer(void *, u32);
-extern s32 Contract_GetYearsWithTeam(u32);
+extern s32 Contract_GetYearsWithTeam(void *);
 extern s32 Contract_GetSalary(void *);
 extern void PlayerCard_SetPackedPlayerWithContract(void *, void *, void *, void *, u8, u16);
 extern void PlayerCard_SetInjury(void *, u8);
 extern u8 PackedPlayer_GetMainPosition(void *);
 extern void PlayerCard_SetSide(void *, s32);
-void *VoiceChoiceList_GetAt(void *, s32);
 /* Retrieves the voice choices stored for one player. */
 void **SeasonTeamVoiceMenu_GetPlayerVoiceChoices(void *arg0, s32 arg1) {
-    return VoiceChoiceList_GetAt((u8 *)arg0 + 0x3134, arg1);
+    return (void *)VoiceChoiceList_GetAt((u8 *)arg0 + 0x3134, (s32)arg1);
 }
 
 extern u16 Roster_GetPlayerIdAt(void *, s32, s32);
 extern void *Roster_GetSlot(void *, s32);
-extern void VoiceTeamMenu_AddPlayer(void *, void *);
 #pragma use_lmw_stmw on
 typedef struct { u8 b[0xE4]; } Item56FF88;
 typedef struct {
@@ -803,7 +789,7 @@ void SeasonTeamVoiceMenu_LoadRosterCopies(Obj56FF88 *self) {
     for (j = 0; j < n; j++) {
         void *info = PlayerTable_GetById(self->ids[j]);
         Player_UnpackWithRosterEntry(&self->items[j], Roster_GetSlot(team, j), info);
-        VoiceTeamMenu_AddPlayer(self, (u8 *)self + 0xF76C + j * 0xE4);
+        VoiceTeamMenu_AddPlayer((u8 *)self, (u8 *)self + 0xF76C + j * 0xE4);
     }
 }
 
@@ -817,7 +803,7 @@ extern "C" void SeasonTeamVoiceMenu_ShowRosterPlayerCard(u8 *arg0, void *arg1, s
     void *b = Roster_GetSlot(obj, Roster_FindPlayer(obj, id));
     u32 *p = (u32 *)((u32 (*)(u32))Player_GetConditionData)(id);
     void *d = ((VObj570080 *)Season_GetMode())->vf10(a);
-    u8 c = Contract_GetYearsWithTeam(id);
+    u8 c = Contract_GetYearsWithTeam((void *)id);
     PlayerCard_SetPackedPlayerWithContract(arg1, a, b, d, c, Contract_GetSalary((void *)id));
     if (Condition_GetInjuryType(p)) {
         u32 v = ((u32 (*)(u32 *))Condition_GetInjury)(p);

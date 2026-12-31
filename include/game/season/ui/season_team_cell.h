@@ -11,6 +11,7 @@ extern "C" {
 void *SeasonTeamCell_New(void *, s32, u8);
 void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 void SeasonTeamCell_ShowRecordTeam(void *, void *);
+void SeasonTeamCell_SetMatchTeam(void *, u8 *);
 
 #ifdef __cplusplus
 }

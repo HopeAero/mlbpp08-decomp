@@ -29,6 +29,10 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/pane.h"
+#include "engine/2d/picture_group.h"
+#include "engine/file/file_data.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -47,7 +51,6 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     }
     return mode == 3 ? b : 0;
 }
-extern void Layout_LoadPoint(void *, void *, void *);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -89,13 +92,11 @@ extern "C" s32 Screen_GetLayer(void *, int);
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_140894[3];
-extern void *Pane_Create(void *);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -115,13 +116,7 @@ extern void *Pane_Create(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
-
-extern void Pane_SetPosXY(void *, f32, f32);
-
 extern void Pane_SetPos(void *, void *);
-
-extern s32 Pane_GetPos(void*);
 
 #pragma dont_inline on
 
@@ -273,14 +268,6 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void *Pane_Create(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" s32 Layout_GetWidth(void);
-extern "C" s32 Layout_GetHeight(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
@@ -316,10 +303,8 @@ struct Vec4D0774 {
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
-
-extern "C" void *Picture_AddEmpty(s32);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void Life_GetSeasonStat(void *, void *);
+extern "C" void Life_GetSeasonStat(s32, void *);
 
 #pragma cplusplus reset
 
@@ -336,7 +321,6 @@ void LifeTextFrame_SetLine(void *, void *, int);
 #pragma switch_tables off
 
 #pragma switch_tables reset
-
 
 extern u8 lbl_1_data_13F2D8[12];
 
@@ -422,7 +406,6 @@ extern "C" extern u8 lbl_1_data_140858[];
 extern "C" extern u8 lbl_1_data_140864[];
 extern "C" extern u8 lbl_1_data_13F1F4[12];
 extern "C" extern u8 lbl_1_data_13F1E8[12];
-extern "C" void *Pane_Create(void *);
 class Thing4D6674 { public: virtual ~Thing4D6674(); };
 /* list of things in linked blocks of 64 */
 #define LIST_4D6674(NAME, T, VT, BLOCKVT, OUTERVT) \
@@ -651,7 +634,6 @@ static inline void *at_4D78E4(Texts4D78E4 *list, u32 index) {
 
 #pragma cplusplus on
 extern "C" {
-
 
 }
 #define ATTACH4D7(p, layer) ((void (*)(void *, s32))Pane_SetRoot)(p, layer)
@@ -1116,10 +1098,9 @@ void LifeStartMenu_BuildParts(void *arg0) {
     LifeStartMenu_BuildText(arg0);
 }
 
-extern void *Picture_AddEmpty(s32);
 /* Puts the background picture of the first menu. */
 void LifeStartMenu_BuildBackground(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x2CD4) = Picture_AddEmpty(Screen_GetLayer(arg0, 1));
+    *(void **)((u8 *)arg0 + 0x2CD4) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1));
     Picture_Load(*(void **)((u8 *)arg0 + 0x2CD4), titleIds4DB678[0], lbl_1_data_140FB8);
 }
 
@@ -1131,12 +1112,8 @@ struct V4DB870 {
 struct Obj4DB678 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" {
 extern "C" s32 Screen_GetLayer(void *, int);
-extern "C" void *Picture_AddEmpty(s32);
 extern "C" void PaletteCycler_SetActive(void *, s32);
-extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Layout_LoadPoint(void *, void *, void *);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 }
@@ -1182,13 +1159,13 @@ void LifeStartMenu_BuildMark(void * self_) {
             ((void (*)(void *, void *))Math_CopyVec4_F118)(self + 0x2C10 + (u8)i * 16, u);
         }
     }
-    *(void **)(self + 0x2CD0) = Picture_AddEmpty(Screen_GetLayer(self, 9));
+    *(void **)(self + 0x2CD0) = Picture_AddEmpty((void *)Screen_GetLayer(self, 9));
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(self + 0x2CD0), 0);
     Picture_Load(*(void **)(self + 0x2CD0), titleIds4DB678[0], lbl_1_data_140FBC);
     *(void **)(self + 0x2D04) = PaletteCycler_New(self, 2);
-    s32 r = FileData_LoadPalette(titleIds4DB678[0], 0x40062EE0);
+    s32 r = (s32)FileData_LoadPalette(titleIds4DB678[0], 0x40062EE0);
     PaletteCycler_SetPalette(*(void **)(self + 0x2D04), 0, r);
-    r = FileData_LoadPalette(titleIds4DB678[0], 0x40062EA0);
+    r = (s32)FileData_LoadPalette(titleIds4DB678[0], 0x40062EA0);
     PaletteCycler_SetPalette(*(void **)(self + 0x2D04), 1, r);
     PaletteCycler_BindPicture(*(void **)(self + 0x2D04), *(void **)(self + 0x2CD0));
     PaletteCycler_SetActive(*(void **)(self + 0x2D04), 1);
@@ -1210,7 +1187,7 @@ extern "C" void LifeStartMenu_BuildPanels(void *arg0) {
     u16 i;
     for (i = 0; i < 3; i++) {
         p = (u8 *)arg0 + i * 4;
-        *(void **)(p + 0x2CF8) = Picture_AddEmpty(Screen_GetLayer(arg0, 9));
+        *(void **)(p + 0x2CF8) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 9));
         Picture_Load(*(void **)(p + 0x2CF8), titleIds4DB678[0], *(s32 *)((u8 *)lbl_1_data_140FC8 + i * 4));
         (*(V4DB870 **)(p + 0x2CF8))->v10(1);
     }
@@ -1226,9 +1203,9 @@ extern "C" void LifeStartMenu_BuildButtons(void *arg0) {
 
     for (i = 0; i < 6; i++) {
         p = (u8 *)arg0 + i * 4;
-        *(void **)(p + 0x2CE0) = Picture_AddEmpty(Screen_GetLayer(arg0, 9));
+        *(void **)(p + 0x2CE0) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 9));
         Picture_Load(*(void **)(p + 0x2CE0), titleIds4DB678[0], *(s32 *)((u8 *)lbl_1_data_140FD8 + i * 4));
-        ((void (*)(void *, s32))Math_CopyVec4_F118)((u8 *)arg0 + i * 16 + 0x2C70, Pane_GetPos(*(void **)(p + 0x2CE0)));
+        ((void (*)(void *, s32))Math_CopyVec4_F118)((u8 *)arg0 + i * 16 + 0x2C70, (s32)Pane_GetPos(*(void **)(p + 0x2CE0)));
     }
     if (n == 0x141 || n == 0x14B || n == 0x140) {
         for (u8 j = 0; j < 3; j++) {
@@ -1255,7 +1232,7 @@ extern "C" void LifeStartMenu_BuildShades(void *arg0) {
     u8 i;
     for (i = 0; i < 2; i++) {
         p = (u8 *)arg0 + i * 4;
-        *(void **)(p + 0x2CD8) = Picture_AddEmpty(Screen_GetLayer(arg0, 9));
+        *(void **)(p + 0x2CD8) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 9));
         Picture_Load(*(void **)(p + 0x2CD8), titleIds4DB678[0], *(s32 *)((u8 *)lbl_1_data_140FC0 + i * 4));
     }
     (*(V4DB870 **)((u8 *)arg0 + 0x2CD8))->v10(*((u8 *)arg0 + 0x2B9D) == 0);
@@ -1275,8 +1252,8 @@ extern "C" void LifeStartMenu_BuildText(void *p) {
     void *obj;
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, (void *)titleIds4DB678[0], (void *)lbl_1_data_140FF8[0]);
-    Layout_LoadPoint(b, (void *)titleIds4DB678[0], (void *)lbl_1_data_140FF8[1]);
+    Layout_LoadPoint(a, (s32)titleIds4DB678[0], (s32)lbl_1_data_140FF8[0]);
+    Layout_LoadPoint(b, (s32)titleIds4DB678[0], (s32)lbl_1_data_140FF8[1]);
     obj = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
     *(void **)(arg0 + 0x2BA0) = obj;
     ((void (*)(void *, s32))Pane_SetRoot)(obj, 0);

@@ -28,12 +28,18 @@
 #include "engine/2d/picture_group.h"
 #include "game/arrange/uniform_editor.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_code.h"
+#include "game/ui/blinker.h"
+#include "game/ui/panel.h"
 
 struct T4EC000Table { u32 w[31]; };
 struct T4EC000Args { u32 w[13]; };
 #pragma cplusplus on
 extern "C" {
-void TeamWordmark_SetTeam(void *, void *);
+void TeamWordmark_SetTeam(void *, s32);
 }
 #pragma cplusplus reset
 typedef struct {
@@ -82,10 +88,6 @@ class VCls4E6554 { public:
 };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *ListCursor_Destroy(void *, s32);
-extern void Screen_SetState(void *, s32);
-extern void fn_1_16070(void *, s32);
-extern void fn_1_10C98(void *, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
 extern void Roster_SetFreeAgentTable(void *, s32);
@@ -95,7 +97,7 @@ extern void *lbl_1_bss_1343C;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -129,11 +131,7 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Screen_CreatePanel(s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void *Picture_Destroy(void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -143,7 +141,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 
 u8 Player_GetMainPosition(void *);
-void *Screen_GetLayer(void *, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
@@ -180,7 +177,6 @@ public:
     s32 unk2940;
 };
 #pragma cplusplus reset
-extern void fn_1_17308(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
 
@@ -212,14 +208,6 @@ extern s32 Scene_LoadCursor(void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-extern "C" void *ListCursor_Create(void *);
-
-#pragma cplusplus reset
-
-extern s32 ListCursor_GetVisibleRow(void *);
 
 #pragma dont_inline on
 
@@ -297,8 +285,6 @@ typedef struct Entry4E2724 {
 
 #pragma dont_inline reset
 
-extern void *FileData_GetAddress(int, void *);
-
 #pragma function_align 4
 
 #pragma cplusplus on
@@ -349,7 +335,6 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 #pragma use_lmw_stmw reset
 
 #pragma optimize_for_size reset
-void MenuScreen_Refresh(void *);
 
 #pragma dont_inline on
 
@@ -421,7 +406,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void *Picture_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -453,11 +437,7 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-void Picture_SetData(void *, s32);
-
 #pragma cplusplus on
-extern "C" void MenuScreen_Refresh(void *);
-extern "C" void fn_1_17308(void *);
 extern "C" void *CardPlayerMenu_Create(void *);
 
 extern "C" void *CardPlayerMenu_New(void *arg0) {
@@ -469,7 +449,6 @@ extern "C" void *CardPlayerMenu_New(void *arg0) {
     return p;
 }
 extern void *lbl_1_data_141EA4[];
-extern "C" void *Blinker_Create(void *);
 void * CardPlayerMenu_Create(void * self_) {
 
     u8 * self = (u8 *)self_;
@@ -619,10 +598,7 @@ struct RosterScreen_4EB6F4 {
     void *panelLayout;      /* 0x3888 */
     void *panelColors;      /* 0x388C */
 };
-extern "C" void *Blinker_Destroy(void *, s32);
-extern "C" void *Picture_Destroy(void *, s32);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void *ListCursor_Destroy(void *, s32);
 extern "C" void *lbl_1_data_141EA4[];
 #define FREE_4EB978(part) if (part != 0) { delete part; part = 0; }
 #define AT_4EB978(offset) ((RosterScreen_4EB6F4 *)((u8 *)self + (offset)))
@@ -742,7 +718,6 @@ extern "C" void CardPlayerMenu_RequestFiles(u8 *arg0) {
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" void *FileData_GetAddress(int, void *);
 extern "C" void PlayerTable_SetMainTable(void *, s32, s32);
 extern "C" void Roster_SetTeamTable(void *, s32, s32, s32);
 extern "C" void Roster_SetFreeAgentTable(void *, s32);
@@ -750,11 +725,6 @@ extern "C" s32 CardPlayerMenu_GetLeague(u8 *);
 extern "C" void Lineup_InitRequest(void *);
 extern "C" void fn_1_3FE010(s32, u8, void *);
 extern "C" s32 CardPlayerMenu_GetPlayer(void *, s16);
-extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void fn_1_8216C(void *, s32);
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" void ListCursor_SetColumns(void *, s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *);
 /* how the team is prepared before it is shown */
 struct TeamSetup_4EC10C { u8 ownTeam; u8 unk1; u8 mode; u8 full; };
@@ -769,9 +739,9 @@ extern "C" void CardPlayerMenu_Build(RosterScreen_4EB6F4 *self) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpItem(self, 4);
-    self->panelFile = FileData_GetAddress(0x609, (void *)0x40000020);
-    self->panelLayout = FileData_GetAddress(0x609, (void *)0x400416A0);
-    self->panelColors = FileData_GetAddress(0x609, (void *)0x40041060);
+    self->panelFile = FileData_GetAddress(0x609, 0x40000020);
+    self->panelLayout = FileData_GetAddress(0x609, 0x400416A0);
+    self->panelColors = FileData_GetAddress(0x609, 0x40041060);
     PlayerTable_SetMainTable(self->panelFile, 0xB0, 0);
     Roster_SetTeamTable(self->panelLayout, 8, 0x28, 0);
     Roster_SetFreeAgentTable(self->panelColors, 0xC8);
@@ -862,7 +832,6 @@ extern "C" void CardPlayerMenu_StartLeave(char *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
-extern "C" void Blinker_Update(void *);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
@@ -872,11 +841,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
-extern "C" s32 ListCursor_GetCount(void *);
-extern "C" s32 ListCursor_GetPerLine(void *);
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" s32 ListCursor_GetRow(void *);
-extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
@@ -894,7 +858,7 @@ extern "C" void CardPlayerMenu_Update(RosterScreen_4EB6F4 *self) {
 
     Screen_Update(self);
     moved = 0;
-    Blinker_Update(self->blinker);
+    Blinker_Update((s32)self->blinker);
     if (Input_IsAcceptPressed(0) != 0) {
         s32 slot;
         if (self->list == 0) {
@@ -1031,10 +995,8 @@ extern "C" s32 CardPlayerMenu_GoBack(Obj4E7CC8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 typedef struct { f32 x, y, z, w; } Point_4ECCC8 __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
-extern "C" void TeamWordmark_SetTeam(void *, void *);
+extern "C" void TeamWordmark_SetTeam(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
@@ -1042,35 +1004,32 @@ extern "C" void PlayerPlate_SetMarkVisible(u8 *, s32);
 extern "C" u8 CardPlayerMenu_GetRowPosition(void *, s16);
 extern "C" void PositionBadge_SetPosition(void *, u8);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
-extern "C" s32 Input_IsWiiRemote(s32);
 extern "C" void Blinker_Add(void *, void *, s32, s32);
 extern "C" void Blinker_SetFade(void *, s32);
 extern "C" s32 Scene_LoadCursor(void *, s32, s32);
 extern "C" s32 Scene_HasCursor(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Picture_SetData(void *, s32);
 extern s32 boardPiece_4ECCC8;
 #define PLACE_4ECCC8(part, file, id) pos = Layout_GetPlace(file, id); Pane_SetPosXY(part, pos[0], pos[1])
 #define ATTACH_4ECCC8(layer, parent) Screen_AttachNode(layer, parent); Pane_SetRoot(layer, 0)
-#define PICTURE_4ECCC8(layer, image) Picture_SetData(layer, (s32)SurfBuilder_Build(image, 1))
+#define PICTURE_4ECCC8(layer, image) Picture_SetData(layer, (void *)SurfBuilder_Build(image, 1))
 /* builds the screen: the board with the starting ten, and the two pages on the right */
 #pragma function_align 4
 extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
     s16 *pos;
 
     Screen_AddPicture(self, 0x3DF, 0x40000AB0, 8);
-    self->background = (Node_4EB6F4 *)Screen_CreatePanel((s32)Screen_GetLayer(self, 8), 4);
+    self->background = (Node_4EB6F4 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 4);
     Pane_SetRoot(self->background, 0);
     self->background->setScale(78.0f, 65.0f);
     PLACE_4ECCC8(self->background, 0x3DF, 0x400000F0);
     self->emblem = (Node_4EB6F4 *)TeamCell_Create(self->background, self->team, 2);
     Pane_SetRoot(self->emblem, 0);
     PLACE_4ECCC8(self->emblem, 0x1F, 0x40091500);
-    self->teamName = (Node_4EB6F4 *)TeamWordmark_CreateIn(Screen_GetLayer(self, 8), 2, 0);
+    self->teamName = (Node_4EB6F4 *)TeamWordmark_CreateIn((void *)Screen_GetLayer(self, 8), 2, 0);
     Pane_SetRoot(self->teamName, 0);
     PLACE_4ECCC8(self->teamName, 0x3DF, 0x400000F4);
-    TeamWordmark_SetTeam(self->teamName, (void *)self->team);
-    self->board = (Node_4EB6F4 *)Screen_CreatePanel((s32)Screen_GetLayer(self, 10), 0);
+    TeamWordmark_SetTeam(self->teamName, (s32)self->team);
+    self->board = (Node_4EB6F4 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 10), 0);
     Pane_SetRoot(self->board, 0);
     if (self->teamKind == 0) {
         self->board->setScale(184.0f, 333.0f);
@@ -1091,7 +1050,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         y = pos[1];
         step = Layout_GetPlace(0x3DF, 0x40000120)[1] - y;
         for (i = 0; i < self->starterCount; i++) {
-            self->orderNumbers[i] = (Node_4EB6F4 *)NumberText_Create(Screen_GetLayer(self, 10), 6, 0x10);
+            self->orderNumbers[i] = (Node_4EB6F4 *)NumberText_Create((void *)Screen_GetLayer(self, 10), 6, 0x10);
             Pane_SetRoot(self->orderNumbers[i], 0);
             NumberText_SetValue(self->orderNumbers[i], i + 1, 1, 0);
             Pane_SetPosXY(self->orderNumbers[i], x, y + step * i);
@@ -1110,7 +1069,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         y = pos[1];
         step = Layout_GetPlace(0x3DF, 0x40000128)[1] - y;
         for (i = 0; i < self->starterCount; i++) {
-            self->starterNames[i] = (Node_4EB6F4 *)PlayerPlate_New(Screen_GetLayer(self, 10), 1);
+            self->starterNames[i] = (Node_4EB6F4 *)PlayerPlate_New((void *)Screen_GetLayer(self, 10), 1);
             Pane_SetRoot(self->starterNames[i], 0);
             Pane_SetPosXY(self->starterNames[i], x, y + step * i);
             self->starterNames[i]->setPlayer((void *)CardPlayerMenu_GetPlayer(self, self->starters[i]));
@@ -1120,7 +1079,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
             }
         }
     }
-    ATTACH_4ECCC8(self->starterLayer, Screen_GetLayer(self, 10));
+    ATTACH_4ECCC8(self->starterLayer, (void *)Screen_GetLayer(self, 10));
     PICTURE_4ECCC8(self->starterLayer, self->starterImage);
     {
         s16 x;
@@ -1132,7 +1091,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         y = pos[1];
         step = Layout_GetPlace(0x3DF, 0x40000130)[1] - y;
         for (i = 0; i < self->starterCount; i++) {
-            self->starterMarks[i] = (Node_4EB6F4 *)PositionBadge_New(Screen_GetLayer(self, 10));
+            self->starterMarks[i] = (Node_4EB6F4 *)PositionBadge_New((void *)Screen_GetLayer(self, 10));
             Pane_SetRoot(self->starterMarks[i], 0);
             Pane_SetPosXY(self->starterMarks[i], x, y + step * i);
             PositionBadge_SetPosition(self->starterMarks[i], CardPlayerMenu_GetRowPosition(self, self->starters[i]));
@@ -1162,7 +1121,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
                 }
             }
         }
-        ATTACH_4ECCC8(self->starterShadeLayer, Screen_GetLayer(self, 10));
+        ATTACH_4ECCC8(self->starterShadeLayer, (void *)Screen_GetLayer(self, 10));
         if (shades != 0) {
             PICTURE_4ECCC8(self->starterShadeLayer, self->starterShade);
             Node_SetAlpha(self->starterShadeLayer, 0.5f);
@@ -1170,7 +1129,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
     }
 
     s32 i;
-    ATTACH_4ECCC8(&self->benchGroup, Screen_GetLayer(self, 9));
+    ATTACH_4ECCC8(&self->benchGroup, (void *)Screen_GetLayer(self, 9));
     self->benchImage = (Node_4EB6F4 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->benchImage, 0x3DF, 0x4000178C);
     SurfBuilder_AddGroup(self->benchImage, 0x3DF, 0x4000154C);
@@ -1260,7 +1219,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
     }
     self->benchGroup.show(1);
 
-    ATTACH_4ECCC8(&self->bullpenGroup, Screen_GetLayer(self, 9));
+    ATTACH_4ECCC8(&self->bullpenGroup, (void *)Screen_GetLayer(self, 9));
     self->bullpenImage = (Node_4EB6F4 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->bullpenImage, 0x3DF, 0x40001744);
     SurfBuilder_AddGroup(self->bullpenImage, 0x3DF, 0x40001650);
@@ -1351,18 +1310,18 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
     }
     self->bullpenGroup.show(0);
 
-    self->cursor = (Node_4EB6F4 *)CursorFrame_New(Screen_GetLayer(self, 13), 1);
+    self->cursor = (Node_4EB6F4 *)CursorFrame_New((void *)Screen_GetLayer(self, 13), 1);
     Pane_SetRoot(self->cursor, 0);
     self->cursor->show(0);
-    ATTACH_4ECCC8(self->starterFrameLayer, Screen_GetLayer(self, 13));
+    ATTACH_4ECCC8(self->starterFrameLayer, (void *)Screen_GetLayer(self, 13));
     if (starterFrames != 0) {
         PICTURE_4ECCC8(self->starterFrameLayer, self->starterFrames);
     }
-    ATTACH_4ECCC8(self->benchFrameLayer, Screen_GetLayer(self, 13));
+    ATTACH_4ECCC8(self->benchFrameLayer, (void *)Screen_GetLayer(self, 13));
     if (benchFrames != 0) {
         PICTURE_4ECCC8(self->benchFrameLayer, self->benchFrames);
     }
-    ATTACH_4ECCC8(self->bullpenFrameLayer, Screen_GetLayer(self, 13));
+    ATTACH_4ECCC8(self->bullpenFrameLayer, (void *)Screen_GetLayer(self, 13));
     if (bullpenFrames != 0) {
         PICTURE_4ECCC8(self->bullpenFrameLayer, self->bullpenFrames);
     }
@@ -1420,7 +1379,6 @@ s32 CardPlayerMenu_GetLeague(u8 *arg0) {
     return r;
 }
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
 struct V4EE11C { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" s32 CardPlayerMenu_SetPage(u8 *self, u32 v) {
     s32 r = 0;
@@ -1453,7 +1411,6 @@ extern "C" s32 CardPlayerMenu_SetPage(u8 *self, u32 v) {
 }
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 s32 CardPlayerMenu_GetPlayer(void *arg0, s16 arg1) {
     return M2C_FIELD(Lineup_GetPlayerInRow(0, arg1), s32 *, 0xC);
 }
@@ -1492,16 +1449,6 @@ extern "C" void Screen_Suspend(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
 const f32 lbl_1_rodata_338B0[2] = { 0.0f, 1.0f };
 s32 boardPiece_4ECCC8 = 0x40000e18;
 void *lbl_1_data_141EA4[55] = {

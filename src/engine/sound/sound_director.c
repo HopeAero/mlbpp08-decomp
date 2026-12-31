@@ -11,6 +11,9 @@
 #include "engine/sound/sound_work.h"
 #include "engine/scene/node.h"
 #include "engine/sound/sound_voice.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/model_node.h"
 extern const f32 lbl_8031BC50[1];
 extern const f32 lbl_8031BC60[1];
 extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
@@ -688,11 +691,9 @@ extern "C" void *TexQuad_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const Vec4A
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *FileData_LoadTexture(s32, s32);
-extern "C" void *FileData_LoadPalette(void *, s32);
 extern "C" void *TexQuad_NewFromFile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, const Vec4A8002 *arg5, const Vec4A8002 *arg6, const Vec4A8002 *arg7, const Vec4A8002 *arg8) {
     s32 a = (s32)FileData_LoadTexture(arg1, arg2);
-    s32 b = (s32)FileData_LoadPalette((void *)arg1, arg3);
+    s32 b = (s32)FileData_LoadPalette((s32)arg1, arg3);
     Vec4A8002 d;
     Vec4A8002 c;
     Vec4A8002 b2;
@@ -719,7 +720,6 @@ extern "C" void *TexQuad_NewFromFile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32
 #pragma opt_unroll_loops off
 #pragma opt_common_subs off
 #pragma function_align 4
-extern "C" void *PieceMesh_Init(void *);
 extern "C" void *ModelNode_Init(void *);
 extern "C" void TexQuad_Build(void *);
 extern void *(*lbl_8014EC70[4])(void *, s32);
@@ -767,8 +767,6 @@ extern "C" void *TexQuad_Create(void *self, s32 arg1, s32 tex, s32 arg3, s32 fla
 #pragma cplusplus on
 extern "C" void *TexQuad_Destroy(void *arg0, s32 arg1) {
     extern void *(*lbl_8014EC70[4])(void *, s32);
-    void ModelNode_Destroy(s32, s32);
-    void PieceMesh_Destroy(s32, s32);
     VObj8031ABD8 *p;
     if (arg0 != NULL) {
         p = M2C_FIELD(arg0, VObj8031ABD8 **, 0x158);
@@ -782,8 +780,8 @@ extern "C" void *TexQuad_Destroy(void *arg0, s32 arg1) {
             p->v08();
             M2C_FIELD(arg0, void **, 0x270) = NULL;
         }
-        ModelNode_Destroy((s32)arg0 + 0x160, -1);
-        PieceMesh_Destroy((s32)arg0 + 0x140, -1);
+        ModelNode_Destroy((void *)((s32)arg0 + 0x160), -1);
+        PieceMesh_Destroy((void *)((s32)arg0 + 0x140), -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -798,11 +796,9 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
 };
 extern "C" {
-void TextureTable_SetTextures(void *, void *);
-void TextureTable_SetPalettes(void *, void *);
-s32 PieceMesh_SetPieceCount(void *, s32);
+s32 TextureTable_SetTextures(void *, void *);
+s32 TextureTable_SetPalettes(void *, void *);
 void TexQuad_CalcCorners(u8 *, s32, f32, f32);
-void *PieceMesh_GetPiece(u8 *, s32);
 void MeshPiece_Reset(void);
 void MeshPiece_Build(void *);
 s32 MeshPiece_AddVertex(void *, void *);
@@ -852,7 +848,7 @@ extern "C" void TexQuad_Build(void *obj) {
     Node3D_SetPosition(((u8 *)obj) + 0x160, setVec8002370C(vec, lbl_8031BC70, lbl_8031BC70, lbl_8031BC70, lbl_8031BC74));
     ModelNode_SetShader(((u8 *)obj) + 0x160, ((u8 *)obj) + 0x140);
     ModelNode_SetTextureSet(((u8 *)obj) + 0x160, M2C_FIELD(((u8 *)obj), void **, 0x158));
-    r = PieceMesh_GetPiece(((u8 *)obj) + 0x140, 0);
+    r = (void *)PieceMesh_GetPiece(((u8 *)obj) + 0x140, 0);
     MeshPiece_SetTexture(r, 0);
     MeshPiece_AllocVertices(r, 0, 4);
     ((void (*)(void *))MeshPiece_Reset)(r);
@@ -937,11 +933,10 @@ extern "C" void TexQuad_CalcCorners(u8 *arg0, s32 flags, f32 w, f32 h) {
 
 #pragma cplusplus reset
 void Node3D_SetIgnoreParent(s32);
-void Node_SetColor(s32, f32 *);
-void ModelNode_Destroy(s32, s32);
-void PieceMesh_Destroy(s32, s32);
+void Node_SetColor(void *, void *);
 extern void *(*lbl_8014EC70[4])(void *, s32);
-void TexQuad_SetIgnoreParent(s32 arg0) {
+void TexQuad_SetIgnoreParent(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     Node3D_SetIgnoreParent(arg0 + 0x160);
 }
 
@@ -957,7 +952,6 @@ void TexQuad_SetImage(void *arg0, void *arg1) {
 }
 
 void TexQuad_LoadImage(void *arg0, s32 arg1, s32 arg2) {
-    void *FileData_LoadTexture(s32, s32);
     void *temp_r3;
     f32 height;
     f32 width;
@@ -976,13 +970,14 @@ void TexQuad_SetPalette(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x130) = arg1;
 }
 
-void TexQuad_LoadPalette(void *arg0, void *arg1, s32 arg2) {
-    void *FileData_LoadPalette(void *, s32);
-    TexQuad_SetPalette(arg0, (s32)FileData_LoadPalette(arg1, arg2));
+void TexQuad_LoadPalette(void *arg0, s32 arg1_, s32 arg2) {
+    void *arg1 = (void *)arg1_;
+    TexQuad_SetPalette(arg0, (s32)FileData_LoadPalette((s32)arg1, arg2));
 }
 
 #pragma cplusplus on
-extern "C" void TexQuad_Show(s32 arg0) {
+extern "C" void TexQuad_Show(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     ((VObj8031ABD8 *)(arg0 + 0x160))->v10();
 }
 #pragma cplusplus reset
@@ -1007,17 +1002,17 @@ static inline f32 *Vec4_SetPoint(f32 *v, f32 x, f32 y, f32 z) {
 
 extern void MeshVertex_SetUV(u8 *, f32, f32);
 extern void MeshVertex_SetPosition(f32 *, f32 *);
-extern void *PieceMesh_GetPiece(u8 *, s32);
 extern void MeshPiece_Reset(void);
 extern void MeshPiece_Build(void *);
 extern s32 MeshPiece_AddVertex(void *, void *);
-void TexQuad_SetColor(s32 arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void TexQuad_SetColor(void *arg0_, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    s32 arg0 = (s32)arg0_;
     f32 vec[4] __attribute__((aligned(16)));
     vec[0] = farg0;
     vec[1] = farg1;
     vec[2] = farg2;
     vec[3] = farg3;
-    Node_SetColor(arg0 + 0x160, vec);
+    Node_SetColor((void *)(arg0 + 0x160), vec);
 }
 
 #pragma cplusplus on
@@ -1034,7 +1029,7 @@ extern "C" void TexQuad_SetSize(u8 *arg0, f32 w, f32 h) {
     MeshVertex_SetPosition(quad->vertices[1], Vec4_SetPoint(topRight, M2C_FIELD(arg0, f32 *, 0x290), M2C_FIELD(arg0, f32 *, 0x284), M2C_FIELD(arg0, f32 *, 0x288)));
     MeshVertex_SetPosition(quad->vertices[2], Vec4_SetPoint(bottomRight, M2C_FIELD(arg0, f32 *, 0x290), M2C_FIELD(arg0, f32 *, 0x294), M2C_FIELD(arg0, f32 *, 0x288)));
     MeshVertex_SetPosition(quad->vertices[3], Vec4_SetPoint(bottomLeft, M2C_FIELD(arg0, f32 *, 0x280), M2C_FIELD(arg0, f32 *, 0x294), M2C_FIELD(arg0, f32 *, 0x288)));
-    r = PieceMesh_GetPiece(arg0 + 0x140, 0);
+    r = (void *)PieceMesh_GetPiece(arg0 + 0x140, 0);
     MeshPiece_Reset();
     for (i = 0; i < 4; i++) {
         MeshPiece_AddVertex(r, (u8 *)quad->vertices[i]);
@@ -1051,7 +1046,7 @@ void TexQuad_SetUV(u8 *arg0, f32 a, f32 b, f32 c, f32 d) {
     MeshVertex_SetUV(arg0 + 0x60, c, d);
     MeshVertex_SetUV(arg0 + 0xA0, c, b);
     MeshVertex_SetUV(arg0 + 0xE0, a, b);
-    r = PieceMesh_GetPiece(arg0 + 0x140, 0);
+    r = (void *)PieceMesh_GetPiece(arg0 + 0x140, 0);
     MeshPiece_Reset();
     p = arg0 + 0x20;
     for (i = 0; i < 4; i++) {
@@ -1073,7 +1068,7 @@ void TexQuad_SetTexelRect(u8 *arg0, u32 a, u32 b, u32 c, u32 d) {
     MeshVertex_SetUV(arg0 + 0x60, x1, y1);
     MeshVertex_SetUV(arg0 + 0xA0, x1, y0);
     MeshVertex_SetUV(arg0 + 0xE0, x0, y0);
-    r = PieceMesh_GetPiece(arg0 + 0x140, 0);
+    r = (void *)PieceMesh_GetPiece(arg0 + 0x140, 0);
     MeshPiece_Reset();
     p = arg0 + 0x20;
     for (i = 0; i < 4; i++) {
@@ -1083,9 +1078,9 @@ void TexQuad_SetTexelRect(u8 *arg0, u32 a, u32 b, u32 c, u32 d) {
     MeshPiece_Build(r);
 }
 
-void ModelNode_GetRenderState(s32);
-void TexQuad_GetRenderState(s32 arg0) {
-    ModelNode_GetRenderState(arg0 + 0x160);
+void TexQuad_GetRenderState(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
+    ModelNode_GetRenderState((void *)(arg0 + 0x160));
 }
 
 s32 TexQuad_GetModel(s32 arg0) {
@@ -1106,7 +1101,8 @@ f32 Angle_WrapOnce(f32 farg0) {
 }
 
 void Node3D_SetMode(s32);
-void TexQuad_SetMode(s32 arg0) {
+void TexQuad_SetMode(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     Node3D_SetMode(arg0 + 0x160);
 }
 
@@ -1218,7 +1214,8 @@ u8 *SoundDirector_GetMatchSetup(void) {
     return gSoundMatchSetup;
 }
 
-void SoundDirector_SetMatchSetup(s32 arg0) {
+void SoundDirector_SetMatchSetup(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     M2C_UNK memcpy(u8 *, s32, M2C_UNK);
     extern u8 gSoundMatchSetup[36];
     memcpy(gSoundMatchSetup, arg0, 0x24);

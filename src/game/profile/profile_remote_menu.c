@@ -27,12 +27,14 @@
 #include "game/match/hud/zone_grid.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/save/save_port.h"
-void Screen_SetState(void *, s32);
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
+#include "game/profile/profile_table.h"
+#include "game/ui/message_window.h"
 extern void *lbl_1_data_145128[];
 void ProfileStepList_ClearLinks(void *);
 s32 ProfileStepList_DestroyEnd(s32, int);
 void Screen_AddHelpButton(void *, s32, s32);
-s32 ProfileTable_GetRecord(s32);
 s32 ProfileRecord_IsUsed(void);
 void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -41,15 +43,11 @@ struct V5236F8 { virtual void vf08(); virtual s32 vf0C(); };
 struct V52373C { virtual void vf08(int); };
 struct V522EF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 #pragma cplusplus reset
-void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 extern void *lbl_1_data_145030[];
 void *ProfileRecord_Create(void *);
 void *ProfileStepList_CreateItems(void *);
 
-s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw on
 
@@ -376,10 +374,8 @@ struct Screen_522644 {
 };
 extern "C" {
 extern const u32 lbl_1_rodata_14CE8;
-void *Screen_GetLayer(void *, s32);
 void *StretchFrame_New(void *, s32);
 void Panel_SetPalette(void *, s32);
-void Picture_SetData(void *, void *);
 void *Label_Add(void *, s32, u16);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
@@ -387,7 +383,7 @@ void *TransferWindow_New(void *, s32);
 void *RemoteSavePort_New(void *, s32);
 void *HelpBox_New(void *, s32, s32);
 }
-#define PLACE_522644(code) Layout_GetPlace(0xF2F, (void *)(code))
+#define PLACE_522644(code) Layout_GetPlace(0xF2F, (s32)((code)))
 #pragma fp_contract off
 extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     s16 *from;
@@ -406,7 +402,7 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     self->slotStep = at[1] - self->slotAt.y;
     fn_1_71920(&nameAt, PLACE_522644(0x400000B0));
     Screen_AddPictureGroup(self, 0xF2F, 0x40000740, 0xC);
-    self->menuCursor = (Panel_522644 *)StretchFrame_New(Screen_GetLayer(self, 0xC), 0);
+    self->menuCursor = (Panel_522644 *)StretchFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
     Pane_SetRoot(self->menuCursor, 0);
     StretchFrame_SetInnerSize(self->menuCursor, 65.0f, 45.0f);
     self->menuCursor->show(1);
@@ -414,7 +410,7 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     ListCursor_InitLine(self->menu, 4, 1, 0);
     from = PLACE_522644(0x400000A0);
     to = PLACE_522644(0x400000A4);
-    self->frame = (Panel_522644 *)Screen_CreatePanel(Screen_GetLayer(self, 4), 0);
+    self->frame = (Panel_522644 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 4), 0);
     Pane_SetRoot(self->frame, 0);
     self->frame->resize(to[0] - from[0], to[1] - from[1]);
     Pane_SetPosXY(self->frame, from[0], from[1]);
@@ -427,24 +423,24 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
             SurfBuilder_AddFromFile(self->grid[i], 0xF2F, 0x400007E8);
             SurfBuilder_AddFromFile(self->grid[i], 0xF2F, 0x4000089C);
             SurfBuilder_AddFromFile(self->grid[i], 0xF2F, numbers[i]);
-            Screen_AttachNode(&self->image[i], Screen_GetLayer(self, 0xB));
+            Screen_AttachNode(&self->image[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(&self->image[i], 0);
             self->image[i].show(1);
             Picture_SetData(&self->image[i], SurfBuilder_Build(self->grid[i], 1));
             Pane_SetPosXY(&self->image[i], self->slotAt.x, (f32)self->slotAt.y + self->slotStep * (f32)i);
-            self->name[i] = (Panel_522644 *)Label_Add(Screen_GetLayer(self, 0xB), 0xA, lbl_1_rodata_14CE8);
+            self->name[i] = (Panel_522644 *)Label_Add((void *)Screen_GetLayer(self, 0xB), 0xA, lbl_1_rodata_14CE8);
             Pane_SetRoot(self->name[i], 0);
             self->name[i]->show(1);
             Pane_SetPosXY(self->name[i], (f32)nameAt.x + Pane_GetX(&self->image[i]), (f32)nameAt.y + Pane_GetY(&self->image[i]) - 2.0f);
             self->emptyGrid[i] = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(self->emptyGrid[i], 0xF2F, 0x40000B70);
-            Screen_AttachNode(&self->emptyImage[i], Screen_GetLayer(self, 0xB));
+            Screen_AttachNode(&self->emptyImage[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(&self->emptyImage[i], 0);
             Picture_SetData(&self->emptyImage[i], SurfBuilder_Build(self->emptyGrid[i], 1));
             Pane_SetPosXY(&self->emptyImage[i], self->slotAt.x, (f32)self->slotAt.y + self->slotStep * (f32)i);
         }
     }
-    self->slotCursor = (Panel_522644 *)CursorFrame_New(Screen_GetLayer(self, 0xB), 0);
+    self->slotCursor = (Panel_522644 *)CursorFrame_New((void *)Screen_GetLayer(self, 0xB), 0);
     Pane_SetRoot(self->slotCursor, 0);
     CursorFrame_SetSize(self->slotCursor, 424.0f, 42.0f);
     self->slotCursor->show(1);
@@ -452,7 +448,7 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     CursorFrame_SetKind(self->slotCursor, 3);
     ListCursor_InitLine(self->slots, 5, 0, 0);
     ProfileSaveJob_Start(self);
-    self->dialog = (Panel_522644 *)TransferWindow_New(Screen_GetLayer(self, 0xD), 2);
+    self->dialog = (Panel_522644 *)TransferWindow_New((void *)Screen_GetLayer(self, 0xD), 2);
     self->dialog->show(1);
     Pane_SetPosXY(self->dialog, 0.0f, 0.0f);
     self->card = RemoteSavePort_New(self, 0);
@@ -460,7 +456,7 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     self->showNames(1);
     self->showCursors(0);
     self->buffer = (u8 *)Memory_NewArrayInHeap(0xD48, 1);
-    self->window = (Panel_522644 *)HelpBox_New(Screen_GetLayer(self, 0xB), 0x100, 0x30);
+    self->window = (Panel_522644 *)HelpBox_New((void *)Screen_GetLayer(self, 0xB), 0x100, 0x30);
     Pane_SetRoot(self->window, 0);
     self->window->show(1);
     HelpBox_SetLines(self->window, 2);
@@ -472,9 +468,8 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
 #pragma cplusplus reset
 
 void Screen_AddHelpButton(void *, s32, s32);
-s32 ProfileTable_GetRecord(s32);
 s32 ProfileRecord_IsUsed(void);
-extern void *ProfileRecord_GetName(s32);
+extern void *ProfileRecord_GetName(void *);
 #pragma cplusplus on
 struct V522D78 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #define V5(x) virtual void x##0(); virtual void x##1(); virtual void x##2(); virtual void x##3(); virtual void x##4();
@@ -502,9 +497,9 @@ extern "C" void ProfileRemoteMenu_ShowNames(u8 *arg0, s32 arg1) {
     u32 i;
     p = arg0;
     for (i = 0; i < 5; i++) {
-        s32 r = ProfileTable_GetRecord(i);
+        s32 r = (s32)ProfileTable_GetRecord(i);
         if (ProfileRecord_IsUsed() != 0) {
-            (*(V522E30A **)(p + 0x2E60))->vf40(ProfileRecord_GetName(r));
+            (*(V522E30A **)(p + 0x2E60))->vf40(ProfileRecord_GetName((void *)r));
         } else {
             (*(V522E30A **)(p + 0x2E60))->vf40(Profile_GetText(2));
         }
@@ -794,7 +789,6 @@ s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(void *);
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
-void Screen_SetState(void *, s32);
 }
 #define SOUND_5237C0(id) Sound_PlayEffect(Engine_GetSound(), id)
 /* the four entries of the menu: accept, go back, left and right */
@@ -835,12 +829,10 @@ extern "C" void ProfileRemoteMenu_Update(Screen_522644 *self) {
 struct Save_523A2C { u8 b[0x10D4]; };
 extern "C" {
 void *memset(void *, int, unsigned long);
-void MessageWindow_SetSize(void *, f32, f32);
 void TransferWindow_SetKind(void *, s32);
 void TransferWindow_OpenRemoteChoice(void *, s32, s32);
 s32 TransferWindow_IsAccepted(void *);
 u16 TransferWindow_GetChoice(void *);
-void ProfileTable_SelectRecord(s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 void TransferWindow_SetProfileTitle(void *, s32, s32);
@@ -856,10 +848,8 @@ s32 RemoteSavePort_StartQuietRead(void *, s32, void *, s32);
 s32 RemoteSavePort_StartRead(void *, s32, void *, s32);
 s32 RemoteSavePort_StartWrite(void *, s32, void *, s32);
 void *ProfileRecord_Create(void *);
-void ProfileTable_SetRecord(void *, s32);
 void *ProfileRecord_Destroy(void *, s32);
 void ProfileRecord_Copy(void *, void *);
-void ProfileTable_SetDirty(s32);
 }
 #define FIRST_523A2C(step) ((void (*)(Steps_522644 *, const s32 &))ProfileStepList_AddFirst)(&self->steps, step)
 #define NEXT_523A2C() ProfileStepList_RemoveFirst(&self->steps)
@@ -1303,18 +1293,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 void *lbl_1_data_145030[62] = {
     0, 0, (void *)ProfileRemoteMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)ProfileRemoteMenu_RequestFiles,

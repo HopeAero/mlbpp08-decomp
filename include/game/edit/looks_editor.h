@@ -80,6 +80,7 @@ void TeamListsMenu_Build(void *);
 void TeamListsMenu_Refresh(void *);
 void fn_1_16660(void *);
 void fn_1_159B8(void *, s32, s32);
+void *Fader_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

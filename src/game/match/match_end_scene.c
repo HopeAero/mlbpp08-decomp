@@ -16,6 +16,8 @@
 #include "game/stadium/ballpark.h"
 #include "game/model/model_set.h"
 #include "game/stadium/stadium.h"
+#include "game/match/announcer.h"
+#include "game/match/field_scene.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -45,7 +47,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern double atan2(double, double);
 
-extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, int);
 #pragma cplusplus on
 struct Pm31F530 { };
@@ -875,7 +876,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 #pragma use_lmw_stmw reset
 
 extern void *gScoreCard[];
-extern void FieldScene_Release(void *);
 
 #pragma cplusplus on
 
@@ -1168,7 +1168,7 @@ void MatchEndScene_RequestFiles(void *arg0) {
 }
 
 extern s32 MatchLooks_IsSceneDone(void *);
-extern void MatchLooks_StartForScene(void *, void *, void *, s32, s32);
+extern void MatchLooks_StartForScene(void *, s32, s32, s32, s32);
 /* Waits for the files and dresses the first two men of the bench of the side at bat. */
 void MatchEndScene_WaitFiles(u8 *arg0) {
     u8 *s;
@@ -1178,7 +1178,7 @@ void MatchEndScene_WaitFiles(u8 *arg0) {
             s = *(u8 **)(gMatch + 0x20000 - 0x6110);
             *(s32 *)(arg0 + 0x1B60) = *(s32 *)(s + s[0x44] * 0x2C + 0x104);
             *(s32 *)(arg0 + 0x1B64) = *(s32 *)(s + s[0x4A] * 0x2C + 0x104);
-            MatchLooks_StartForScene(((void *(*)(void))MatchLooks_Get)(), arg0 + 0x1B60, s, 0, 0);
+            MatchLooks_StartForScene(((void *(*)(void))MatchLooks_Get)(), (s32)(arg0 + 0x1B60), (s32)s, 0, 0);
             arg0[0x1B74] = 1;
         } else if (FileList_IsLoading(*(void **)(arg0 + 0x1A04)) == 0) {
             *(s32 *)(arg0 + 0x38) = 3;
@@ -1188,9 +1188,8 @@ void MatchEndScene_WaitFiles(u8 *arg0) {
 /* Builds the scene of the end of the match: people, camera and the card of the score. */
 void MatchEndScene_Build(u8 *p) {
     void *SceneParty_Create(void *arg0);
-    extern void ModelSet_Init(void *, s32, s32);
+    extern s32 ModelSet_Init(void *, void *, void *);
     extern void Hud_StartRunsCard(void);
-    extern void Announcer_CallRunsCard(void *);
     extern void MatchEndScene_PlaceMen(struct Scene31D *);
     extern void SceneParty_Setup(void *, void *, s32, s32, s32);
     extern void MatchEndCamera_Setup(void *, s32);
@@ -1204,7 +1203,7 @@ void MatchEndScene_Build(u8 *p) {
     ((s32 (*)())Stadium_SetCrowdLevel)(Ballpark_GetStadium(), 0);
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
-    ModelSet_Init(p + 0x70, *(s32 *)(p + 0x48), 0);
+    ModelSet_Init(p + 0x70, (void *)(*(s32 *)(p + 0x48)), 0);
     Hud_StartRunsCard();
     if (Announcer_Get() != 0) Announcer_CallRunsCard(Announcer_Get());
     if (*(s32 *)(p + 0x1a0c) == 5) {
@@ -1228,12 +1227,10 @@ void MatchEndScene_Build(u8 *p) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void FieldScene_Update(void *);
 extern "C" void SceneMan_SetVisible(void *, s32);
 extern "C" void SceneMan_Update(void *);
 extern "C" void Camera_SaveProjection(void *);
 extern "C" Spot31D Ballpark_GetDugoutSpot(void *, s32);
-extern "C" void CameraDirector_UseCamera(void *, void *);
 extern "C" void ScoreCard_Start(void *, s32, s32);
 static inline s32 playing31D(Camera31D *camera) {
     if (MatchEndCamera_IsPlaying((u8 *)camera) == 0) {
@@ -1275,7 +1272,7 @@ static inline void walkOut31D(Scene31D *self) {
 extern "C" void MatchEndScene_Update(Scene31D *self) {
     s32 i;
 
-    FieldScene_Update(self);
+    FieldScene_Update((u8 *)self);
     self->frame++;
     if (self->party != 0) {
         SceneParty_Update((u8 *)self->party);
@@ -1446,10 +1443,6 @@ void *MatchEndScene_Destroy(void *arg0, s32 arg1) {
 }
 
 const f32 lbl_1_rodata_2636C[3] = { 200.0f, 50.0f, 0.0f };
-extern void FieldScene_RunState(void *);
-extern s32 FieldScene_CreateCamera(void *, void *);
-extern s32 FieldScene_CreateLights(u8 *, void *);
-extern void FieldScene_UpdateLeave(void *);
 extern int FieldScene_CreateNodes();
 void *lbl_1_data_1256C8[16] = {
     0, 0, (void *)MatchEndScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

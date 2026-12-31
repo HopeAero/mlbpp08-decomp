@@ -16,6 +16,7 @@
 #include "game/replay/replay.h"
 #include "game/roster/player_card.h"
 #include "game/stadium/stadium_mesh.h"
+#include "game/match/field/play_scene.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -329,7 +330,6 @@ extern f32 gLowHitPushX;
 extern f32 gLowHitPushZ;
 s8 Traits_HasPowerHitter(void *);
   void CommentaryTask_CallOverthrow(void *, s32);
-void Play_RaiseDust(f32, f32);
 void Play_RecordError(u8);
 void Ball_EscapeFromCatcher(void);
 void Ball_HandleOverthrow(void);
@@ -345,7 +345,6 @@ void Ball_PredictNextFrames(void);
 void StadiumMesh_MoveBall(void *, Probe *, s32);
 f32 Vec_GetLength(void *);
 Vec *Vec_NormalizeSelf(Vec *);
-void PlayScene_StartSplash(void *, f32, f32, f32);
 extern void *gReplay;
 void *memcpy(void *, const void *, u32);
 void *memset(void *, s32, u32);
@@ -358,7 +357,6 @@ void Vec_Cross(Vec *, const Vec *, const Vec *);
 extern Vec lbl_802B59B0;
 void Ball_LeaveField(u32);
 s32 abs(s32);
-void Play_MoveBallToHand(void);
 u8 Pitch_GetFinalStep(s32);
 u8 Bat_GetHitSector(void);
 void Ball_CalcHitCurve(void);
@@ -373,7 +371,6 @@ s32 Ball_CalcBaseCoverWait(void);
 f32 Ball_GetThrowSpeedLoss(void);
 void Ball_LeaveHand(void);
 s32 Traits_GetThrowing(void *);
-void Fielder_ShowTroubleMark(u8);
 extern f32 gBasePositions[][2];
 extern f32 gLegSpeeds[];
 }
@@ -1298,7 +1295,7 @@ void Ball_GiveToFielder(void) {
 /* The runner who goes to a base, or -1. */
 s32 Bases_FindRunnerGoingTo(u8 base) { return runnerTo(base); }
 
-static inline void blame(void) { Fielder_ShowTroubleMark(field->thrower->number - 1); }
+static inline void blame(void) { Fielder_ShowTroubleMark((u8)(field->thrower->number - 1)); }
 static inline void setError(u8 base, u8 kind) {
     if (field->chargedError == 0) {
         s32 i = runnerTo(base);

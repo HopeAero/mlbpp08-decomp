@@ -6,6 +6,7 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/wind_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -203,7 +204,6 @@ extern void Pane_SetRect(void *, void *);
 #pragma dont_inline reset
 
 extern void *Button_Create(void);
-extern void Layout_LoadPoint(f32 *, void *, void *);
 
 #pragma cplusplus on
 struct VObj_214050 {
@@ -279,7 +279,7 @@ extern "C" void SuccessLovePage_Build(void *arg0) {
             }
         }
         p->xF8[i] = ((void *(*)(void *, void *))Button_Create)(p, p->xF0);
-        Layout_LoadPoint(&a.x, (void *)0x104B, (void *)s5A46C[i]);
+        Layout_LoadPoint(&a.x, 0x104B, (s32)s5A46C[i]);
         if ((i == 0 && p->x121 != 0) || (i == 1 && p->x122 != 0) || (i == 2 && p->x123 != 0)) {
             ((void (*)(void *, s32, s32))Button_SetPicture)(p->xF8[i], 0x104B, s5A454[i]);
         } else {
@@ -301,7 +301,7 @@ extern "C" void SuccessLovePage_Build(void *arg0) {
             p->x110[i]->v10(0);
         }
         p->x104[i] = ((void *(*)(void *, void *))Button_Create)(p, p->xF0);
-        Layout_LoadPoint(&a.x, (void *)0x104B, (void *)s5A478[i]);
+        Layout_LoadPoint(&a.x, 0x104B, (s32)s5A478[i]);
         if ((i == 0 && p->x121 != 0) || (i == 1 && p->x122 != 0) || (i == 2 && p->x123 != 0)) {
             ((void (*)(void *, s32, s32))Button_SetPicture)(p->x104[i], 0x104B, lbl_1_data_5A418[i][k]);
         } else {

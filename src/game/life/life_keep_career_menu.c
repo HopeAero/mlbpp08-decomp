@@ -17,6 +17,11 @@
 #include "game/life/life_position_panel.h"
 #include "game/season/ui/season_screen.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "engine/2d/picture_group.h"
+#include "game/life/life_career_card.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/ui/label_and_slides.h"
 
 extern u8 lbl_1_data_134918[68];
 extern u8 lbl_1_data_134958[240];
@@ -36,15 +41,11 @@ public:
 extern "C" void *LifeData_Get(void);
 extern "C" void LifeData_UseCurrentPlayer(void);
 extern "C" void LifeCareers_ClearAll(void);
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void *LifeCareerCard_New(void *, u32);
 extern "C" void LifeCareerCardHolder_Set(void *, void *);
 extern "C" VObj41893C *LifeCareerCardHolder_Get(void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" VObj41893C *Picture_AddEmpty(void *);
-extern "C" void Picture_Load(void *, void *, void *);
-extern "C" void Layout_LoadPoint(void *, void *, void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern void *lbl_1_data_134914;
@@ -280,10 +281,8 @@ void LifeKeepCareerMenu_SetHandler(void *__restrict arg0, Ptmf arg1) {
 #pragma dont_inline on
 /* Waits until the kept careers are read and shows them on the cards. */
 void LifeKeepCareerMenu_WaitLoad(void *self_) {
-    void LifeCareerCard_ShowCareer(void *, s32, void *, s32);
-    void *LifePastFile_GetCareer(void *, s32);
     s32 fn_1_416E0C();
-    u8 fn_1_416E00(void *);
+    u8 fn_1_416E00(u8 *);
     s32 LifeAlbumLoader_HasCareers();
     s32 LifeAlbumLoader_HasSucceeded(void *);
     s32 LifeAlbumLoader_IsDone(void *);
@@ -320,10 +319,9 @@ void LifeKeepCareerMenu_WaitLoad(void *self_) {
 /* Lets the user choose the place for the career, or leave without keeping it. */
 void LifeKeepCareerMenu_UpdateChoice(void * self_) {
     void LifeKeepCareerMenu_PlaceCursor(void *self);
-    void LifeCareerCard_ShowCareer(void *, s32, void *, s32);
     void SeasonScreen_OpenHelpOverlay(void *);
     void YesNoWindow_Open(void *, s32, s32);
-    s32 YesNoWindow_SetText();
+    void YesNoWindow_SetText(void *, void *, s32, s32, s32);
     s32 LifePastFile_StartSave();
     s32 LifeData_KeepRetiredPlayer();
     s32 LifeData_GetPastPlayer();
@@ -395,10 +393,8 @@ void LifeKeepCareerMenu_UpdateChoice(void * self_) {
 #pragma dont_inline reset
 
 s32 LifeAlbumLoader_IsDone(void *);
-u8 fn_1_416E00(void *);
+u8 fn_1_416E00(u8 *);
 s32 LifeAlbumLoader_HasSucceeded(void *);
-void *LifePastFile_GetCareer(void *, s32);
-void LifeCareerCard_ShowCareer(void *, s32, void *, s32);
 s32 fn_1_419530(void *);
 #pragma dont_inline on
 #pragma cplusplus on
@@ -410,14 +406,14 @@ extern "C" void LifeKeepCareerMenu_WaitSave(void *self) {
     if (LifePastFile_IsOpen() != 0) {
         if (LifeAlbumLoader_IsDone(LifePastFile_Get()) != 0) {
             p = LifePastFile_Get();
-            arg0->pad2BE1[0] = fn_1_416E00(p);
+            arg0->pad2BE1[0] = fn_1_416E00((u8 *)p);
             if (LifeAlbumLoader_HasSucceeded(p) != 0) {
                 v = LifePastFile_GetCareer(p, 0);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C68), 0, v, arg0->pad2BE1[0]);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C68), 0, (u8 *)v, arg0->pad2BE1[0]);
                 v = LifePastFile_GetCareer(p, 1);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C6C), 1, v, arg0->pad2BE1[0]);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C6C), 1, (u8 *)v, arg0->pad2BE1[0]);
                 v = LifePastFile_GetCareer(p, 2);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C70), 2, v, arg0->pad2BE1[0]);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C70), 2, (u8 *)v, arg0->pad2BE1[0]);
                 ((VObj419544 *)arg0)->vC0(5, 0);
                 Screen_SetState(arg0, 7);
             } else {
@@ -488,8 +484,8 @@ void LifeKeepCareerMenu_InitCursor(void *self) {
 void LifeKeepCareerMenu_CalcPlaces(void *self) {
     Obj41893C *arg0 = self;
     f32 t;
-    Layout_LoadPoint(arg0->m2BB0, lbl_1_data_1348F8[0], lbl_1_data_134950[0]);
-    Layout_LoadPoint(arg0->m2BC0, lbl_1_data_1348F8[0], lbl_1_data_134950[1]);
+    Layout_LoadPoint(arg0->m2BB0, (s32)lbl_1_data_1348F8[0], (s32)lbl_1_data_134950[0]);
+    Layout_LoadPoint(arg0->m2BC0, (s32)lbl_1_data_1348F8[0], (s32)lbl_1_data_134950[1]);
     arg0->m2BD0[0] = arg0->m2BB0[0];
     t = (*(const f32 *)lbl_1_rodata_29FA8) * arg0->m2BC0[1];
     arg0->m2BD0[1] = t - arg0->m2BB0[1];
@@ -517,9 +513,9 @@ void LifeKeepCareerMenu_BuildParts(void *arg0) {
 /* Adds the title of the screen to keep a career. */
 extern "C" void LifeKeepCareerMenu_BuildTitle(void *arg0) {
     VObj41893C *obj;
-    obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+    obj = (VObj41893C *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     M2C_FIELD(arg0, VObj41893C **, 0x2C5C) = obj;
-    Picture_Load(obj, lbl_1_data_1348F8[0], lbl_1_data_134944);
+    Picture_Load(obj, (s32)lbl_1_data_1348F8[0], (s32)lbl_1_data_134944);
     M2C_FIELD(arg0, VObj41893C **, 0x2C5C)->v10(1);
 }
 #pragma cplusplus reset
@@ -531,10 +527,10 @@ extern "C" void LifeKeepCareerMenu_BuildExitButton(void *arg0) {
     void **tbl = lbl_1_data_1348F8;
     VObj41893C *obj;
     Math_ClearVec4(buf);
-    Layout_LoadPoint(buf, tbl[7], tbl[21]);
-    obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+    Layout_LoadPoint(buf, (s32)tbl[7], (s32)tbl[21]);
+    obj = (VObj41893C *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     M2C_FIELD(arg0, VObj41893C **, 0x2C60) = obj;
-    Picture_Load(obj, tbl[6], tbl[20]);
+    Picture_Load(obj, (s32)tbl[6], (s32)tbl[20]);
     Pane_SetPos(M2C_FIELD(arg0, VObj41893C **, 0x2C60), buf);
     M2C_FIELD(arg0, VObj41893C **, 0x2C60)->v10(1);
 }
@@ -544,7 +540,7 @@ extern "C" void LifeKeepCareerMenu_BuildExitButton(void *arg0) {
 /* Adds the yes or no window of the screen to keep a career. */
 extern "C" void LifeKeepCareerMenu_BuildQuestion(void *arg0) {
     void *obj;
-    obj = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    obj = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
     M2C_FIELD(arg0, void **, 0x2C64) = obj;
     fn_1_4C488(obj, 0);
 }
@@ -553,7 +549,7 @@ extern "C" void LifeKeepCareerMenu_BuildQuestion(void *arg0) {
 extern "C" void LifeKeepCareerMenu_BuildCards(void *arg0) {
     u32 i;
     for (i = 0; i < 3; i++) {
-        LifeCareerCardHolder_Set((u8 *)arg0 + 0x2C68 + i * 4, LifeCareerCard_New(Screen_GetLayer(arg0, 8), i));
+        LifeCareerCardHolder_Set((u8 *)arg0 + 0x2C68 + i * 4, LifeCareerCard_New((void *)Screen_GetLayer(arg0, 8), (void *)i));
         Pane_SetPos(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C68 + i * 4), (u8 *)arg0 + 0x2BB0 + i * 0x10);
         LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C68 + i * 4)->v10(1);
     }
@@ -566,15 +562,15 @@ extern "C" void LifeKeepCareerMenu_BuildCursors(void *arg0) {
     const f32 *k = lbl_1_rodata_29F70;
     VObj41893C *obj;
     Math_ClearVec4(buf);
-    obj = (VObj41893C *)CursorFrame_New(Screen_GetLayer(arg0, 0xD), 0);
+    obj = (VObj41893C *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     M2C_FIELD(arg0, VObj41893C **, 0x2C54) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPos(M2C_FIELD(arg0, VObj41893C **, 0x2C54), (u8 *)arg0 + 0x2BB0);
     CursorFrame_SetSize(M2C_FIELD(arg0, VObj41893C **, 0x2C54), k[15], k[16]);
     CursorFrame_SetStill(M2C_FIELD(arg0, VObj41893C **, 0x2C54), 1);
     M2C_FIELD(arg0, VObj41893C **, 0x2C54)->v10(1);
-    Layout_LoadPoint(buf, lbl_1_data_134914, lbl_1_data_13494C);
-    obj = (VObj41893C *)CursorFrame_New(Screen_GetLayer(arg0, 0xD), 0);
+    Layout_LoadPoint(buf, (s32)lbl_1_data_134914, (s32)lbl_1_data_13494C);
+    obj = (VObj41893C *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     M2C_FIELD(arg0, VObj41893C **, 0x2C58) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPos(M2C_FIELD(arg0, VObj41893C **, 0x2C58), buf);

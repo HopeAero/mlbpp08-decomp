@@ -5,12 +5,47 @@
 #include "engine/memory.h"
 #include "game/match/match_load.h"
 #include "game/match/state/exhibition_match_state.h"
-#include "game/anim/umpire_anim_and_dressing.h"
 #include "game/league/league_team_entry_menu.h"
 #include "game/menu/keyboard.h"
 #include "game/model/character_view.h"
 #include "game/model/model.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/edit/looks_editor.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *CharacterView_Create(void *, s32, s32);
+void CharacterView_SetVisible(void *, u8);
+void Look_ApplyPlayer(void *, void *);
+void Look_DressForClub(void *, void *, s32);
+void Look_DressForUserTeam(void *, void *);
+s32 Look_GetCameramanFace(void);
+u8 *Look_GetCameramanUniform(void);
+s32 Look_GetCatcherGear(void *);
+s32 Look_GetFaceModel(void *);
+void *Look_GetSkinPalette(s32);
+void *Look_GetTeamUniform(u32, u8 *);
+void *UniformPainter_Get(void);
+void *UniformPainter_GetUniform(void *, s32);
+void UniformPainter_MakeLetterColors(u8 *, s32);
+void UniformPainter_MakeNumberColors(u8 *, s32);
+void UniformPainter_Paint(void *, s32);
+void UniformPainter_SetBrim(u8 *, s32, s32);
+void UniformPainter_SetCap(u8 *, s32, s32);
+void UniformPainter_SetInitial(u8 *, s32, s32);
+void UniformPainter_SetLetterColor(void *, s32, s32);
+void UniformPainter_SetLineColor(u8 *, s32, s32);
+void UniformPainter_SetLineType(u8 *, s32, s32);
+void UniformPainter_SetLower(void *, s32, s32);
+void UniformPainter_SetNumberColor(void *, s32, s32);
+void UniformPainter_SetNumberOutline(u8 *, s32, s32);
+void UniformPainter_SetSleeves(void *, s32, s32);
+void UniformPainter_SetUpper(void *, s32, s32);
+void Uniform_BuildForMatch(void);
+void Uniform_BuildForUserTeam(void);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct Obj115034 { int unk0; };
 typedef void (Obj115034::*Fn115034)();
@@ -948,7 +983,7 @@ void *PieceLoader_Create(void *arg0) {
 }
 
 extern s32 ModelFiles_FindFreeFacePair(void *);
-extern void ModelFiles_LoadMenuFace(void *, s32, s16 *);
+extern void ModelFiles_LoadMenuFace(void *, void *, s16 *);
 extern void *ModelFiles_IsMenuFaceReady(void *, s16 *);
 extern void *ModelFiles_IsMenuUniformReady(void *, s16 *);
 
@@ -1006,7 +1041,7 @@ void PieceLoader_AddFace(u8 *arg0, u8 *arg1) {
         node = next;
     }
     if (*(s32 *)Look_GetFaceEntry(*(s32 *)(arg1 + 0x1BBC)) != 0) {
-        ModelFiles_LoadMenuFace(ModelFiles_Get(), *(s32 *)(arg1 + 0x1BBC),
+        ModelFiles_LoadMenuFace(ModelFiles_Get(), (void *)(*(s32 *)(arg1 + 0x1BBC)),
                     *(s16 **)(arg1 + 0x1C00) + *(s32 *)(arg1 + 0x1BF8));
         arg1[0x1C08] = 1;
     } else {
@@ -1017,7 +1052,7 @@ void PieceLoader_AddFace(u8 *arg0, u8 *arg1) {
 }
 #pragma optimize_for_size reset
 extern s32 ModelFiles_FindFreeUniformPair(void *);
-extern void ModelFiles_LoadMenuUniform(void *, s32 *, s16 *);
+extern void ModelFiles_LoadMenuUniform(void *, s32 *, s32);
 #pragma optimize_for_size on
 /* Puts a character in the queue to receive his uniform, or dresses him at once if it is ready. */
 void PieceLoader_AddUniform(u8 *arg0, u8 *arg1) {
@@ -1045,7 +1080,7 @@ void PieceLoader_AddUniform(u8 *arg0, u8 *arg1) {
     }
     p = *(s32 **)(arg1 + 0x1BC0);
     if (*p != 0) {
-        ModelFiles_LoadMenuUniform(ModelFiles_Get(), p, *(s16 **)(arg1 + 0x1C04) + *(s32 *)(arg1 + 0x1BFC));
+        ModelFiles_LoadMenuUniform(ModelFiles_Get(), p, (s32)(*(s16 **)(arg1 + 0x1C04) + *(s32 *)(arg1 + 0x1BFC)));
         arg1[0x1C09] = 1;
     } else {
         Model_LoadUniform(arg1);
@@ -1226,8 +1261,6 @@ void *Look_GetTeamUniform(u32 id, u8 *data) {
 extern u16 Player_GetId(void);
 u32 Player_GetSpecialIndex();
 Obj14A844 *Look_GetSpecialCharacter();
-u8 Player_GetSkinColor(void *);
-s32 Player_GetFace(void *);
 /* Picks the face of a player, with the own ones of the special characters. */
 s32 Look_GetFaceModel(void *arg0) {
     Obj14A844 *p;
@@ -1245,7 +1278,7 @@ s32 Look_GetFaceModel(void *arg0) {
     switch ((s32)v) {
     case -1:
         if (Model_AreFacesOn() != 0) {
-            return Player_GetFace(arg0);
+            return (s32)Player_GetFace(arg0);
         }
         return 0xF6;
     case 15:
@@ -1345,7 +1378,6 @@ void Look_DressForClub(void *arg0, void *arg1, s32 arg2) {
     extern u8 *Uniform_GetMinorLeagueUniform(s32, s32);
     extern u8 *Look_GetSpecialUniform(s32, s32);
     extern void Model_SetGlasses(void *, s32);
-    extern u32 Player_GetGlasses(void *);
     extern s32 lbl_1_data_1DB08[];
     u32 idx = Player_GetRecordTeam(arg1);
     void *r = 0;
@@ -1509,14 +1541,6 @@ typedef struct { s32 pad[0x4C]; s32 t130[12]; s32 t160[16]; s32 t1a0[16]; s32 t1
 /* Gives a character the look written in a player's record: face, hair, beard, glasses, gear and number. */
 void Look_ApplyPlayer(void *self, void *id) {
     s32 Look_IsEyeBlackAllowed(void);
-    u32 Player_GetEarringSide(void *);
-    u32 Player_GetGlasses(void *);
-    u32 Player_GetBeard(void *);
-    u32 Player_GetHairStyle(void *);
-    u32 Player_GetEarringColor(void *);
-    u32 Player_GetGlassesColor(void *);
-    u32 Player_GetBeardColor(void *);
-    u32 Player_GetHairColor(void *);
     u8 Player_GetAccessory2(void *);
     u8 Player_GetAccessory1(u8 *);
     u16 Player_GetUniformNumber(void *);
@@ -1799,7 +1823,7 @@ s32 Look_IsEyeBlackAllowed(void) {
     return 1;
 }
 
-extern s32 Player_GetTeam(u16);
+extern void *Player_GetTeam(void *);
 typedef struct { u16 id; u8 pad2[0xA]; u32 key; u8 pad10[0x1C]; } E14BD34;
 /* Gets the team a guest player really belongs to, to give him that uniform. */
 s32 Look_GetGuestTeam(u32 arg0, u8 *arg1) {
@@ -1814,7 +1838,7 @@ s32 Look_GetGuestTeam(u32 arg0, u8 *arg1) {
     if (e->id == 0) {
         return 0x2C;
     }
-    return Player_GetTeam(e->id);
+    return (s32)Player_GetTeam((void *)e->id);
 }
 
 /* Creates the scene that shows a single character in a menu. */

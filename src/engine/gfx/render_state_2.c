@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "engine/file/disc_queue.h"
+#include "engine/gfx/gfx.h"
 
 extern void *lbl_8031AB78;
 #pragma cplusplus on
@@ -581,36 +582,6 @@ extern "C" void *RenderState_Destroy(void *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 extern "C" {
-u8 Gfx_GetZCompLoc(void *);
-s32 Gfx_GetBlendType(void *);
-s32 Gfx_GetBlendSrc(void *);
-s32 Gfx_GetBlendDst(void *);
-s32 Gfx_GetBlendOp(void *);
-u8 Gfx_GetColorUpdate(void *);
-u8 Gfx_GetAlphaUpdate(void *);
-u8 Gfx_GetZCompare(void *);
-s32 Gfx_GetZFunc(void *);
-u8 Gfx_GetZUpdate(void *);
-u32 Gfx_GetCullMode(void *);
-s32 Gfx_GetAlphaComp0(void *);
-u8 Gfx_GetAlphaRef0(void *);
-s32 Gfx_GetAlphaOp(void *);
-s32 Gfx_GetAlphaComp1(void *);
-u8 Gfx_GetAlphaRef1(void *);
-s32 Gfx_IsTextured(s32);
-u8 Gfx_IsVertexColorOn(void *);
-s32 Gfx_IsLightingOn(void *);
-u8 Gfx_IsFogEnabled(void *);
-M2C_UNK Gfx_SetLighting(s32, u8);
-M2C_UNK Gfx_SetTextured(s32, u8);
-M2C_UNK Gfx_SetVertexColor(s32, u8);
-M2C_UNK Gfx_SetColorUpdate(s32, u8);
-M2C_UNK Gfx_SetAlphaUpdate(s32, u8);
-M2C_UNK Gfx_SetZMode(s32, u8, s32, u8);
-M2C_UNK Gfx_SetCullMode(s32, s32);
-M2C_UNK Gfx_SetZCompLoc(s32, u8);
-M2C_UNK Gfx_SetFogEnable(s32, u8);
-M2C_UNK Gfx_SetBlendMode(s32, s32, s32, s32, s32);
 M2C_UNK Gfx_SetAlphaCompare(s32, s32, u8, s32, s32, u8);
 extern s32 gGraphics;
 }
@@ -665,33 +636,33 @@ extern "C" void RenderState_Begin(void *arg0) {
     self->savedAlphaOperation = Gfx_GetAlphaOp((void *)gGraphics);
     self->savedAlphaCompare1 = Gfx_GetAlphaComp1((void *)gGraphics);
     self->savedAlphaReference1 = Gfx_GetAlphaRef1((void *)gGraphics);
-    self->savedTextured = Gfx_IsTextured(gGraphics);
+    self->savedTextured = Gfx_IsTextured((void *)gGraphics);
     self->savedVertexColor = Gfx_IsVertexColorOn((void *)gGraphics);
     self->savedLighting = Gfx_IsLightingOn((void *)gGraphics);
     self->savedFog = Gfx_IsFogEnabled((void *)gGraphics);
     if (self->blends || self->testsAlpha) {
-        Gfx_SetZCompLoc(gGraphics, 0);
+        Gfx_SetZCompLoc((void *)gGraphics, 0);
     } else {
-        Gfx_SetZCompLoc(gGraphics, 1);
+        Gfx_SetZCompLoc((void *)gGraphics, 1);
     }
     if (self->blends) {
         switch (self->blendKind) {
         case 0:
-            Gfx_SetBlendMode(gGraphics, 1, 4, 5, 0);
+            Gfx_SetBlendMode((void *)gGraphics, 1, 4, 5, 0);
             break;
         case 1:
-            Gfx_SetBlendMode(gGraphics, 1, 4, 1, 0);
+            Gfx_SetBlendMode((void *)gGraphics, 1, 4, 1, 0);
             break;
         }
     } else {
-        Gfx_SetBlendMode(gGraphics, 0, 1, 0, 0);
+        Gfx_SetBlendMode((void *)gGraphics, 0, 1, 0, 0);
     }
     if (self->writesColor) {
-        Gfx_SetColorUpdate(gGraphics, 1);
-        Gfx_SetAlphaUpdate(gGraphics, 1);
+        Gfx_SetColorUpdate((void *)gGraphics, 1);
+        Gfx_SetAlphaUpdate((void *)gGraphics, 1);
     } else {
-        Gfx_SetColorUpdate(gGraphics, 0);
-        Gfx_SetAlphaUpdate(gGraphics, 0);
+        Gfx_SetColorUpdate((void *)gGraphics, 0);
+        Gfx_SetAlphaUpdate((void *)gGraphics, 0);
     }
     if (self->testsDepth) {
         s32 compare = 4;
@@ -701,16 +672,16 @@ extern "C" void RenderState_Begin(void *arg0) {
         case 2: compare = 3; break;
         case 3: compare = 7; break;
         }
-        Gfx_SetZMode(gGraphics, 1, compare, writesDepth);
+        Gfx_SetZMode((void *)gGraphics, 1, compare, writesDepth);
     } else if (writesDepth) {
-        Gfx_SetZMode(gGraphics, 1, 7, 1);
+        Gfx_SetZMode((void *)gGraphics, 1, 7, 1);
     } else {
-        Gfx_SetZMode(gGraphics, 0, 0, 0);
+        Gfx_SetZMode((void *)gGraphics, 0, 0, 0);
     }
     if (self->oneSided) {
-        Gfx_SetCullMode(gGraphics, 2);
+        Gfx_SetCullMode((void *)gGraphics, 2);
     } else {
-        Gfx_SetCullMode(gGraphics, 0);
+        Gfx_SetCullMode((void *)gGraphics, 0);
     }
     if (self->testsAlpha) {
         s32 compare = 0;
@@ -728,38 +699,28 @@ extern "C" void RenderState_Begin(void *arg0) {
     } else {
         Gfx_SetAlphaCompare(gGraphics, 7, 255, 1, 7, 255);
     }
-    Gfx_SetTextured(gGraphics, 1);
-    Gfx_SetVertexColor(gGraphics, 0);
-    Gfx_SetLighting(gGraphics, self->lighting);
-    Gfx_SetFogEnable(gGraphics, self->fog);
+    Gfx_SetTextured((void *)gGraphics, 1);
+    Gfx_SetVertexColor((void *)gGraphics, 0);
+    Gfx_SetLighting((void *)gGraphics, (u8)self->lighting);
+    Gfx_SetFogEnable((void *)gGraphics, (u8)self->fog);
 }
 #pragma cplusplus reset
 #pragma pop
 
 void RenderState_End(void *arg0) {
-    M2C_UNK Gfx_SetLighting(s32, u8);
-    M2C_UNK Gfx_SetTextured(s32, u8);
-    M2C_UNK Gfx_SetVertexColor(s32, u8);
-    M2C_UNK Gfx_SetColorUpdate(s32, u8);
-    M2C_UNK Gfx_SetAlphaUpdate(s32, u8);
-    M2C_UNK Gfx_SetZMode(s32, u8, s32, u8);
-    M2C_UNK Gfx_SetCullMode(s32, s32);
-    M2C_UNK Gfx_SetZCompLoc(s32, u8);
-    M2C_UNK Gfx_SetFogEnable(s32, u8);
-    M2C_UNK Gfx_SetBlendMode(s32, s32, s32, s32, s32);
     M2C_UNK Gfx_SetAlphaCompare(s32, s32, u8, s32, s32, u8);
     extern s32 gGraphics;
-    Gfx_SetZCompLoc(gGraphics, M2C_FIELD(arg0, u8 *, 0x1C));
-    Gfx_SetBlendMode(gGraphics, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0x2C));
-    Gfx_SetColorUpdate(gGraphics, M2C_FIELD(arg0, u8 *, 0x30));
-    Gfx_SetAlphaUpdate(gGraphics, M2C_FIELD(arg0, u8 *, 0x31));
-    Gfx_SetZMode(gGraphics, M2C_FIELD(arg0, u8 *, 0x32), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, u8 *, 0x38));
-    Gfx_SetCullMode(gGraphics, M2C_FIELD(arg0, s32 *, 0x3C));
+    Gfx_SetZCompLoc((void *)gGraphics, M2C_FIELD(arg0, u8 *, 0x1C));
+    Gfx_SetBlendMode((void *)gGraphics, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0x2C));
+    Gfx_SetColorUpdate((void *)gGraphics, M2C_FIELD(arg0, u8 *, 0x30));
+    Gfx_SetAlphaUpdate((void *)gGraphics, M2C_FIELD(arg0, u8 *, 0x31));
+    Gfx_SetZMode((void *)gGraphics, M2C_FIELD(arg0, u8 *, 0x32), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, u8 *, 0x38));
+    Gfx_SetCullMode((void *)gGraphics, M2C_FIELD(arg0, s32 *, 0x3C));
     Gfx_SetAlphaCompare(gGraphics, M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, u8 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, u8 *, 0x50));
-    Gfx_SetTextured(gGraphics, M2C_FIELD(arg0, u8 *, 0x51));
-    Gfx_SetVertexColor(gGraphics, M2C_FIELD(arg0, u8 *, 0x52));
-    Gfx_SetLighting(gGraphics, M2C_FIELD(arg0, u8 *, 0x53));
-    Gfx_SetFogEnable(gGraphics, M2C_FIELD(arg0, u8 *, 0x54));
+    Gfx_SetTextured((void *)gGraphics, (u8)M2C_FIELD(arg0, u8 *, 0x51));
+    Gfx_SetVertexColor((void *)gGraphics, (u8)M2C_FIELD(arg0, u8 *, 0x52));
+    Gfx_SetLighting((void *)gGraphics, (u8)M2C_FIELD(arg0, u8 *, 0x53));
+    Gfx_SetFogEnable((void *)gGraphics, (u8)M2C_FIELD(arg0, u8 *, 0x54));
 }
 
 void fn_8001A720(void) {

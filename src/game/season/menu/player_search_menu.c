@@ -9,6 +9,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/season/ui/season_number_spinner.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -24,9 +26,6 @@ extern void ScrollNodeList_Begin(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void SeasonNumberSpinner_RefreshDigitCursor(s32);
-extern void *NumberSpinner_GetValue(void *);
-extern void NumberSpinner_SetValue(void *, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
@@ -418,7 +417,7 @@ void PlayerSearchRangeList_HandleRowInput(u8 *arg0) {
         if (r == 0) {
             CursorFrame_SetStill(*(void **)(arg0 + 0x8D0), 1);
             PlayerSearchRangeList_SetStep(arg0, 2);
-            SeasonNumberSpinner_RefreshDigitCursor(*(s32 *)(arg0 + (arg0[0x8C4] << 2) + 0x8D4));
+            SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)(arg0 + (arg0[0x8C4] << 2) + 0x8D4)));
         } else if (r == 1) {
             *(s32 *)(arg0 + 0x8C8) = 3;
             PlayerSearchRangeList_SetStep(arg0, 0);
@@ -448,7 +447,7 @@ extern "C" void PlayerSearchRangeList_HandleSpinnerInput(u8 *arg0) {
     state = SeasonNumberSpinner_GetEditResult(*(void **)(arg0 + *(bool *)(arg0 + 0x8C4) * 4 + 0x8D4));
     if (state == 3) {
         *(bool *)(arg0 + 0x8C4) = !*(bool *)(arg0 + 0x8C4);
-        SeasonNumberSpinner_RefreshDigitCursor(*(s32 *)(arg0 + *(bool *)(arg0 + 0x8C4) * 4 + 0x8D4));
+        SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)(arg0 + *(bool *)(arg0 + 0x8C4) * 4 + 0x8D4)));
     } else if (state == 1) {
         *(s32 *)(arg0 + 0x8C8) = 1;
         PlayerSearchRangeList_SetStep(arg0, 0);
@@ -471,7 +470,6 @@ void PlayerSearchRangeList_StartChoice(u8 *arg0) {
     PlayerSearchRangeList_SetStep(arg0, 1);
 }
 
-extern void NumberSpinner_SetValue(void *, s32);
 void PlayerSearchRangeList_SetValues(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg2 == -1) {
         NumberSpinner_SetValue(*(void **)(arg0 + 0x8d4), 0);
@@ -482,13 +480,12 @@ void PlayerSearchRangeList_SetValues(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void *NumberSpinner_GetValue(void *);
 void *PlayerSearchRangeList_GetMinValue(u8 *arg0) {
-    return NumberSpinner_GetValue(*(void **)(arg0 + 0x8d4));
+    return (void *)NumberSpinner_GetValue(*(void **)(arg0 + 0x8d4));
 }
 
 void *PlayerSearchRangeList_GetMaxValue(u8 *arg0) {
-    return NumberSpinner_GetValue(*(void **)(arg0 + 0x8d8));
+    return (void *)NumberSpinner_GetValue(*(void **)(arg0 + 0x8d8));
 }
 
 extern void ScrollList_Build(void *);
@@ -547,10 +544,6 @@ extern void Window_AddText(void *, s32, u32, s32, s32);
 extern void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 extern void Vec_Add(void *, void *, void *);
 extern void *NumberSpinner_New(void *, void *, s32, s32, s32);
-extern void *NumberSpinner_GetNode(void *);
-extern void fn_1_404828(void *, s32);
-extern void SeasonNumberSpinner_SetDigitSpacing(void *, s32);
-extern void SeasonNumberSpinner_SetValueRange(void *, s32, s32);
 extern u8 Pitch_KmhToMph(u8);
 extern void ScrollListBase_AddRowNode(void *, void *, s32);
 extern void ScrollList_InitByIds(void *, void *, s32, void *, s32, s32, s32);
@@ -667,8 +660,8 @@ extern "C" void PlayerSearchMenu_BuildFilterRow(void *arg0) {
             Math_CopyVec4_F118(&place, (void *)&sum_59E480(placeOf_59E480(sOrigins[0]), placeOf_59E480(sCounterSpots[(u32)(i + 6)])));
         }
         self->counters[i] = NumberSpinner_New(self, ScrollListBase_GetRootNode(self), kind, style, 1);
-        moveTo_59E480(NumberSpinner_GetNode(self->counters[i]), place);
-        SeasonNumberSpinner_SetDigitSpacing(self->counters[i], 22);
+        moveTo_59E480((void *)NumberSpinner_GetNode(self->counters[i]), place);
+        SeasonNumberSpinner_SetDigitSpacing((u8 *)self->counters[i], 22);
         fn_1_404828(self->counters[i], 1);
         if (self->mode == 2) {
             SeasonNumberSpinner_SetValueRange(self->counters[i], 60, 18);

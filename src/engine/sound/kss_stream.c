@@ -5,6 +5,7 @@
 #include "engine/sound/sound_load.h"
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_voice.h"
+#include "engine/sound/sound_work.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -629,7 +630,6 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 extern s32 gSoundPaused;
 M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
-s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 
 /* Which bank a phrase belongs to. */
 static inline void Phrase_GetCategory(s32 id, s32 *cat) {
@@ -1211,7 +1211,6 @@ void KssStream_StartFadeOut(u32 index, u32 ms, s32 flags, s32 second) {
 #pragma use_lmw_stmw on
 void *KssStream_Create(u32 index, s32 voice, s8 *buffer, const void *config) {
     extern void *gKssStreams[4];
-    extern void *SoundWork_Alloc(s32);
     KssStream *s;
     KssConfig *cfg = (KssConfig *)config;
     s32 size;
@@ -1219,7 +1218,7 @@ void *KssStream_Create(u32 index, s32 voice, s8 *buffer, const void *config) {
 
     if (index > 3) return NULL;
     if (KssStream_IsValid(gKssStreams[index])) return NULL;
-    s = SoundWork_Alloc(sizeof(KssStream));
+    s = (void *)SoundWork_Alloc(sizeof(KssStream));
     if (s == NULL) return NULL;
     memset(s, 0, sizeof(KssStream));
     if (cfg == NULL) {
@@ -1246,7 +1245,7 @@ void *KssStream_Create(u32 index, s32 voice, s8 *buffer, const void *config) {
     s->magic = 0x5A5A5A5A;
     s->magic2 = 0x8A8A8A8A;
     s->f8e4 = (s32)SoundWork_Alloc(s->indexSlots << 11);
-    s->f8e8 = SoundWork_Alloc(s->indexSlots * 8);
+    s->f8e8 = (void *)SoundWork_Alloc(s->indexSlots * 8);
     if (s->f8e4 == 0 || s->f8e8 == NULL) return NULL;
     for (i = 0; i < s->indexSlots; i++) {
         ((KssIndexSlot *)s->f8e8)[i].key = 0xFFFF;
@@ -1254,7 +1253,7 @@ void *KssStream_Create(u32 index, s32 voice, s8 *buffer, const void *config) {
     }
     size = s->f8fc * s->blocks;
     if (s->readAhead != 0) size += s->f8fc * 2;
-    s->f878 = SoundWork_Alloc(size);
+    s->f878 = (void *)SoundWork_Alloc(size);
     s->f87c = (s32)s->f878;
     s->f880 = (s32)s->f878 + s->f8fc;
     if (s->f878 == NULL) return NULL;
@@ -1812,7 +1811,6 @@ void KssStream_EndPhrase(KssStream *s) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 s32 KssStream_StartPhraseRead(KssStream *s, s32 second) {
-    s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     s32 KssStream_StartBlockRead(void *, s32, s32, s32, s32);
     s32 KssStream_GetPhraseSector(s32);
     char path[0xC8];
@@ -1862,7 +1860,6 @@ s32 KssStream_StartPhraseRead(KssStream *s, s32 second) {
 
 #pragma use_lmw_stmw on
 s32 KssStream_StartBlockRead(void *arg0, s32 id, s32 second, s32 size, s32 sectors) {
-    s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     KssStream *s = (KssStream *)arg0;
     char path[0xC0];
     s32 dest;
@@ -2079,7 +2076,6 @@ static inline s32 KssStream_FindIndexSlot(KssStream *s, u32 key) {
 #pragma push
 #pragma use_lmw_stmw on
 void KssStream_StartIndexRead(KssStream *s, s32 id) {
-    s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
     char path[0xC8];
     s32 bank;

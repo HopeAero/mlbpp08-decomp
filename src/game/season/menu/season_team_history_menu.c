@@ -20,6 +20,7 @@
 #include "game/ui/stretch_frame.h"
 #include "game/menu/team_picker.h"
 #include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -39,7 +40,7 @@ static inline void cp573174(void *dst, void *src) {
 }
 
 extern void SeasonScreen_Init(void *);
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
@@ -74,7 +75,6 @@ s32 batPlaces56D284[10] = { 0x4013B328, 0x4013B32C, 0x4013B330, 0x4013B334, 0x40
 s32 armPlaces56D284[8] = { 0x4013BDC8, 0x4013BDCC, 0x4013BDD0, 0x4013BDD4, 0x4013BDD8, 0x4013BDDC, 0x4013BDE0, 0x4013BDC4 };
 s32 batHelpPlace56D284 = 0x4013B320;
 s32 armHelpPlace56D284 = 0x4013BDC0;
-extern void *Season_CountTeams(void);
 #pragma cplusplus on
 struct Screen_56D284;
 extern "C" void SeasonTeamHistoryMenu_BuildHistoryViews(Screen_56D284 *);
@@ -84,7 +84,6 @@ extern void SeasonTeamHistoryMenu_FillHistoryWinRate(void *);
 extern void SeasonTeamHistoryMenu_SetStep(void *, s32);
 extern void SeasonTeamHistoryMenu_InstallStepMethod(void *, Unk55CDA8 *);
 extern void *const lbl_1_rodata_39F20[];
-extern s32 SeasonTeamPicker_GetTeam(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 class Unk56093C {
@@ -172,7 +171,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma dont_inline reset
 
-extern void *Season_GetCalendar(void);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -448,7 +446,7 @@ typedef struct Unk56D7AC {
 extern "C" void SeasonTeamHistoryMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, 0x6A7, title56D284);
-    *(void **)((u8 *)arg0 + 0x2BA8) = Season_CountTeams();
+    *(void **)((u8 *)arg0 + 0x2BA8) = (void *)Season_CountTeams();
     SeasonTeamHistoryMenu_BuildHistoryViews((Screen_56D284 *)arg0);
     *(s32 *)((u8 *)arg0 + 0x2BD4) = *(s32 *)((u8 *)arg0 + 0x2BD0);
     SeasonTeamHistoryMenu_FillHistorySummary(arg0);
@@ -696,10 +694,10 @@ void SeasonTeamHistoryMenu_GoBack(void *arg0) {
 #pragma cplusplus on
 enum Digits_56D284 { NARROW_56D284 = 0, WIDE_56D284 = 10 };
 extern "C" {
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
 void Window_AddText(void *, s32, s32, s32, s32);
-void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void *SeasonTeamWordmark_New(void *, void *, void *);
@@ -709,23 +707,23 @@ extern "C" void SeasonTeamHistoryMenu_BuildHistoryViews(Screen_56D284 *self) {
     for (s32 i = 0; i < 2; i++) {
         Place_56D284 place;
         place = SeasonLayout_GetPicturePosition(0x6A7, tabPlaces56D284[i]);
-        self->tabs[i] = (Part_56D284 *)Picture_AddFromFileAt(Screen_GetLayer(self, 12), 0x6A7, tabTexts56D284[i], place.x, place.y);
+        self->tabs[i] = (Part_56D284 *)Picture_AddFromFileAt((void *)Screen_GetLayer(self, 12), 0x6A7, (void *)tabTexts56D284[i], place.x, place.y);
         Pane_SetRoot(self->tabs[i], 0);
-        self->tabBacks[i] = (Part_56D284 *)Picture_AddFromFileAt(Screen_GetLayer(self, 12), 0x6A7, tabBack56D284, place.x, place.y);
+        self->tabBacks[i] = (Part_56D284 *)Picture_AddFromFileAt((void *)Screen_GetLayer(self, 12), 0x6A7, (void *)tabBack56D284, place.x, place.y);
         Pane_SetRoot(self->tabBacks[i], 0);
         self->tabBacks[i]->show(0);
     }
-    self->cursor = (Part_56D284 *)CursorFrame_New(Screen_GetLayer(self, 12), 0);
+    self->cursor = (Part_56D284 *)CursorFrame_New((void *)Screen_GetLayer(self, 12), 0);
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_FitPictureFromFile(self->cursor, 0x6A7, tabBack56D284, 1);
     Pane_SetPos(self->cursor, Pane_GetPos(self->tabs[self->tab]));
-    self->teamPicker = (Part_56D284 *)SeasonTeamPicker_New(self, Screen_GetLayer(self, 12), 15);
+    self->teamPicker = (Part_56D284 *)SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 12), 15);
     TeamPicker_SetPos(self->teamPicker, &SeasonLayout_GetPicturePosition(0x6A7, menuPlace56D284));
     SeasonTeamPicker_AddAllTeams(self->teamPicker);
     self->shown = Season_GetUserTeam();
     SeasonTeamPicker_SetTeam(self->teamPicker, self->userTeam);
     self->pagePlace = SeasonLayout_GetPicturePosition(0x6A7, pagePlace56D284);
-    self->pages[0] = (Part_56D284 *)Window_New(Screen_GetLayer(self, 4));
+    self->pages[0] = (Part_56D284 *)Window_New((void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(self->pages[0], 0);
     Pane_SetPos(self->pages[0], &self->pagePlace);
     Window_AddPanelByPair(self->pages[0], 0x6A7, batFrames56D284[0], 0, 0);
@@ -745,7 +743,7 @@ extern "C" void SeasonTeamHistoryMenu_BuildHistoryViews(Screen_56D284 *self) {
     Pane_SetRoot(self->summaryWordmark, 0);
     Pane_SetPos(self->summaryWordmark, &SeasonLayout_GetPicturePosition(0x6A7, batHelpPlace56D284));
     SeasonTeamWordmark_SetTeam(self->summaryWordmark, self->userTeam, 0);
-    self->pages[1] = (Part_56D284 *)Window_New(Screen_GetLayer(self, 4));
+    self->pages[1] = (Part_56D284 *)Window_New((void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(self->pages[1], 0);
     Pane_SetPos(self->pages[1], &self->pagePlace);
     Window_AddPanelByPair(self->pages[1], 0x6A7, armFrames56D284[0], 0, 3);

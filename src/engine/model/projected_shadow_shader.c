@@ -7,6 +7,7 @@
 #include "engine/system/tex_set.h"
 #include "engine/file/disc_queue.h"
 #include "engine/system/task.h"
+#include "engine/gfx/gfx.h"
 
 extern void *DefaultRender_Destroy(void *, s32);
 void *DefaultRender_Init(void *);
@@ -35,28 +36,8 @@ int fn_8000DD08(int arg0, void *arg1, int *arg2) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK Gfx_ResetTevStages(s32);
-extern "C" s32 Gfx_AddTevStage(s32);
-extern "C" M2C_UNK Gfx_ResetTexMaps(s32);
-extern "C" s32 Gfx_AddTexMap(s32);
-extern "C" M2C_UNK Gfx_ResetTexCoords(s32);
-extern "C" M2C_UNK fn_800451D8(s32);
-extern "C" M2C_UNK Gfx_SetLighting(s32, M2C_UNK);
-extern "C" M2C_UNK Gfx_SetZMode(s32, u8, s32, u8);
-extern "C" u8 Gfx_GetZCompare(s32);
-extern "C" s32 Gfx_GetZFunc(s32);
-extern "C" u8 Gfx_GetZUpdate(s32);
-extern "C" M2C_UNK Gfx_SetZCompLoc(s32, M2C_UNK);
 extern "C" M2C_UNK Gfx_SetAlphaCompare(s32, s32, u8, s32, s32, u8);
-extern "C" s32 Gfx_GetAlphaComp0(s32);
-extern "C" u8 Gfx_GetAlphaRef0(s32);
-extern "C" s32 Gfx_GetAlphaOp(s32);
-extern "C" s32 Gfx_GetAlphaComp1(s32);
-extern "C" u8 Gfx_GetAlphaRef1(s32);
 extern "C" M2C_UNK Gfx_SetZTexture(s32, s32, s32, s32);
-extern "C" s32 Gfx_GetZTextureOp(s32);
-extern "C" s32 Gfx_GetZTextureFormat(s32);
-extern "C" s32 Gfx_GetZTextureBias(s32);
 extern "C" M2C_UNK GXInitTexObj(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK GXInitTexObjLOD(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
 extern "C" s32 GXGetTexObjFmt(M2C_UNK *);
@@ -88,32 +69,32 @@ extern "C" void fn_8000DD28(VObj80060B68 *arg0, void *arg1) {
 
     gCurrentModelRender = (void **)arg0;
     lbl_8031AFC4 = arg1;
-    fn_800451D8(gGraphics);
-    Gfx_ResetTexMaps(gGraphics);
-    Gfx_ResetTexCoords(gGraphics);
-    Gfx_ResetTevStages(gGraphics);
+    fn_800451D8((void *)gGraphics);
+    Gfx_ResetTexMaps((void *)gGraphics);
+    Gfx_ResetTexCoords((void *)gGraphics);
+    Gfx_ResetTevStages((void *)gGraphics);
     GXInitTexObj(lbl_80236620, lbl_80236640, 4, 4, 0x13, 0, 0, 0);
     GXInitTexObjLOD(lbl_80236620, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f);
-    texMap = Gfx_AddTexMap(gGraphics);
+    texMap = Gfx_AddTexMap((void *)gGraphics);
     Texture_SetCacheRegion(texMap, lbl_80236620);
     GXLoadTexObj(lbl_80236620, texMap);
-    zTextureOp = Gfx_GetZTextureOp(gGraphics);
-    zTextureFormat = Gfx_GetZTextureFormat(gGraphics);
-    zTextureBias = Gfx_GetZTextureBias(gGraphics);
+    zTextureOp = Gfx_GetZTextureOp((void *)gGraphics);
+    zTextureFormat = Gfx_GetZTextureFormat((void *)gGraphics);
+    zTextureBias = Gfx_GetZTextureBias((void *)gGraphics);
     Gfx_SetZTexture(gGraphics, 2, GXGetTexObjFmt(lbl_80236620), 0xFFFE00);
-    zEnable = Gfx_GetZCompare(gGraphics);
-    zFunc = Gfx_GetZFunc(gGraphics);
-    zUpdate = Gfx_GetZUpdate(gGraphics);
-    Gfx_SetZMode(gGraphics, 1U, 1, 1U);
-    Gfx_SetZCompLoc(gGraphics, 0);
-    comp0 = Gfx_GetAlphaComp0(gGraphics);
-    ref0 = Gfx_GetAlphaRef0(gGraphics);
-    alphaOp = Gfx_GetAlphaOp(gGraphics);
-    comp1 = Gfx_GetAlphaComp1(gGraphics);
-    ref1 = Gfx_GetAlphaRef1(gGraphics);
+    zEnable = Gfx_GetZCompare((void *)gGraphics);
+    zFunc = Gfx_GetZFunc((void *)gGraphics);
+    zUpdate = Gfx_GetZUpdate((void *)gGraphics);
+    Gfx_SetZMode((void *)gGraphics, 1U, 1, 1U);
+    Gfx_SetZCompLoc((void *)gGraphics, 0);
+    comp0 = Gfx_GetAlphaComp0((void *)gGraphics);
+    ref0 = Gfx_GetAlphaRef0((void *)gGraphics);
+    alphaOp = Gfx_GetAlphaOp((void *)gGraphics);
+    comp1 = Gfx_GetAlphaComp1((void *)gGraphics);
+    ref1 = Gfx_GetAlphaRef1((void *)gGraphics);
     Gfx_SetAlphaCompare(gGraphics, 7, 0U, 0, 7, 0U);
-    Gfx_SetLighting(gGraphics, 0);
-    stage = Gfx_AddTevStage(gGraphics);
+    Gfx_SetLighting((void *)gGraphics, 0);
+    stage = Gfx_AddTevStage((void *)gGraphics);
     GXSetTevOrder(stage, 0, 0, 4);
     GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
     GXSetTevColorIn(stage, 0xF, 0xF, 0xF, 2);
@@ -121,7 +102,7 @@ extern "C" void fn_8000DD28(VObj80060B68 *arg0, void *arg1) {
     GXSetTevAlphaIn(stage, 7, 7, 7, 1);
     arg0->vf24(M2C_FIELD(arg1, s32 *, 4));
     Gfx_SetZTexture(gGraphics, zTextureOp, zTextureFormat, zTextureBias);
-    Gfx_SetZMode(gGraphics, zEnable, zFunc, zUpdate);
+    Gfx_SetZMode((void *)gGraphics, zEnable, zFunc, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, comp0, ref0, alphaOp, comp1, ref1);
     gCurrentModelRender = 0;
 }

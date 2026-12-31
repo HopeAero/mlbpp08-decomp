@@ -25,6 +25,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/edit/looks_editor.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -90,7 +91,6 @@ struct ObjA8F60 {
     u8 pad[0x2A20 - 4];
     VObjA8F60 *obj;
 };
-extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -107,7 +107,6 @@ public:
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-extern "C" void fn_1_10C98(void *, s32);
 #pragma cplusplus reset
 extern void ListCursor_SetIndex(void *, s32);
 extern void PlayerSheet_ShowPlayer(void *, void *);
@@ -168,7 +167,7 @@ struct VDelObj {
 extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
-extern void PlayerCard_SetPlayer(void *, s32);
+extern void PlayerCard_SetPlayer(void *, void *);
 
 
 typedef struct Unk28FA58Elem {
@@ -450,7 +449,7 @@ static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 
 
 void Screen_UpdateLeave(void *);
-u8 *Match_GetPracticeSettings(void);
+s8 *Match_GetPracticeSettings(void);
 
 extern void CursorFrame_SetStill(void *, s32);
 extern void ScrollBar_Show(void *, s32);
@@ -460,7 +459,6 @@ extern void ScrollBar_Show(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
@@ -472,12 +470,11 @@ extern "C" void ListCursor_SetVisibleRows(void *, s32);
 extern "C" void ListCursor_SetScrollByLine(void *, s32);
 extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void *fn_1_10D1C(void *);
 extern "C" f32 ScrollBar_SetPosX(void *, f32);
 extern "C" f32 ScrollBar_SetPosY(void *, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" void *PlayerCard_GetNode(void *);
+extern "C" s32 PlayerCard_GetNode(void *);
 extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
@@ -512,7 +509,7 @@ extern u8 lbl_1_data_6E970[];
 extern u8 lbl_1_data_6E970[];
 void __construct_array(void *, void *, void *, s32, s32);
 void *ListCursor_Create(void *);
-void Player_Copy(void *, s32);
+void *Player_Copy(void *, void *);
 void RosterSort_SortTeam(s32, void *, s32 *);
 s32 Scene_GetPrevious(void *);
 s32 Scene_GetCurrent(void *);
@@ -663,7 +660,7 @@ inline Screen29C5C4::Screen29C5C4() : optionCursor(0), moving(0), target(0.0f), 
             current = i;
         }
         player[total] = first + i;
-        Player_Copy(&sort.item[total], PracticeBatterMenu_GetPlayerData(this, first + i));
+        Player_Copy(&sort.item[total], (void *)PracticeBatterMenu_GetPlayerData(this, first + i));
         starters++;
         total++;
     }
@@ -673,7 +670,7 @@ inline Screen29C5C4::Screen29C5C4() : optionCursor(0), moving(0), target(0.0f), 
     for (i = 0; i < Lineup_GetBenchCount(0) + Lineup_GetRelieverCount(0); i++) {
         if (benchers >= 17) break;
         player[total] = last + i;
-        Player_Copy(&sort.item[total], PracticeBatterMenu_GetPlayerData(this, last + i));
+        Player_Copy(&sort.item[total], (void *)PracticeBatterMenu_GetPlayerData(this, last + i));
         benchers++;
         total++;
     }
@@ -683,7 +680,7 @@ inline Screen29C5C4::Screen29C5C4() : optionCursor(0), moving(0), target(0.0f), 
     for (i = 0; i < Lineup_GetMinorFielderCount(0) + Lineup_GetMinorPitcherCount(0); i++) {
         if (pitchers >= 19) break;
         player[total] = last + i;
-        Player_Copy(&sort.item[total], PracticeBatterMenu_GetPlayerData(this, last + i));
+        Player_Copy(&sort.item[total], (void *)PracticeBatterMenu_GetPlayerData(this, last + i));
         pitchers++;
         total++;
     }
@@ -708,7 +705,7 @@ inline Screen29C5C4::Screen29C5C4() : optionCursor(0), moving(0), target(0.0f), 
     if (Scene_GetPrevious(Scene_GetManager()) == 0x30) {
         replay = 1;
         state = 5;
-        u8 *game = Match_GetPracticeSettings();
+        u8 *game = (u8 *)Match_GetPracticeSettings();
         ListCursor_SetIndex(&options, game[10] != 1);
         ListCursor_SetIndex(&list, Scene_LoadCursor(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager()), 0));
     }
@@ -1057,8 +1054,7 @@ void Lineup_SwapPlayers(s32, s16, s16, s32);
 void *Lineup_GetPlayerInRow(s32, s16);
 s32 Match_GetUniformKind(s32);
 void fn_1_77A10(void *, u8);
-u8 *Match_GetPracticeSettings(void);
-void Screen_SetState(void *, s32);
+s8 *Match_GetPracticeSettings(void);
 s32 Player_IsUsed(void *);
 void PlayerSheet_ShowPlayer(void *, void *);
 }
@@ -1152,7 +1148,7 @@ extern "C" void PracticePitchingMenu_Update(void *arg0) {
                     fn_1_77A10(player->data, side);
                 }
             }
-            u8 *game = Match_GetPracticeSettings();
+            u8 *game = (u8 *)Match_GetPracticeSettings();
             game[1] = ListCursor_GetIndex(&self->list.item[0]);
             game[4] = ListCursor_GetIndex(&self->list.item[1]);
             ((Control29ED50 *)self)->leave(0x199, 0);
@@ -1222,25 +1218,23 @@ extern "C" void PracticePitchingMenu_OnClose(u8 *arg0) {
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 s32 Match_GetTeam(s32);
 s32 Arrange_GetTeam(s32);
 void *PlayerPlate_New(void *, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
 f32 ScrollBar_SetPosX(void *, f32);
 f32 ScrollBar_SetPosY(void *, f32);
 void ScrollBar_Show(void *, s32);
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-void *PlayerCard_GetNode(void *);
+s32 PlayerCard_GetNode(void *);
 s32 ListCursor_GetFirstRow(void *);
 s32 ListCursor_GetVisibleRows(void *);
 s32 PracticePitchingMenu_GetPlayerData(void *, s16);
 void *PlayerCard_SetPos(void *, f32, f32);
 void PlayerCard_SetSide(void *, s32);
-void PlayerCard_SetPlayer(void *, s32);
+void PlayerCard_SetPlayer(void *, void *);
 void *FormIcon_New(void *, void *);
 void FormIcon_SetPlaying(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);
@@ -1260,7 +1254,7 @@ extern "C" void PracticePitchingMenu_Build(void *arg0) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpItem(self, 4);
-    self->title = (Part29E54C *)Screen_CreatePanel(Screen_GetLayer(self, 7), 4);
+    self->title = (Part29E54C *)Screen_CreatePanel((void *)Screen_GetLayer(self, 7), 4);
     Pane_SetRoot(self->title, 0);
     self->title->setSize(78.0f, 65.0f);
     pos = Layout_GetPlace(0x495, 0x40099D70);
@@ -1283,12 +1277,12 @@ extern "C" void PracticePitchingMenu_Build(void *arg0) {
     self->y[0] = top - 1.0f;
     self->stepX[0] = stepX;
     self->stepY[0] = stepY;
-    self->panel = (Part29E54C *)Screen_CreatePanel(Screen_GetLayer(self, 3), 0);
+    self->panel = (Part29E54C *)Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(self->panel, 0);
     self->panel->setSize(339.0f, 328.0f);
     pos = Layout_GetPlace(0x495, 0x40099D78);
     Pane_SetPosXY(self->panel, pos[0], pos[1]);
-    Screen_AttachNode(&self->clip, Screen_GetLayer(self, 3));
+    Screen_AttachNode(&self->clip, (void *)Screen_GetLayer(self, 3));
     Pane_SetRoot(&self->clip, 0);
     Pane_SetClipping(&self->clip, 1);
     Pane_SetRectTransformed(&self->clip, 1);
@@ -1306,7 +1300,7 @@ extern "C" void PracticePitchingMenu_Build(void *arg0) {
         Pane_SetX(self->card[i], left + stepX * (i % 3));
         Pane_SetY(self->card[i], top + stepY * (i / 3) - 1.0f);
     }
-    self->bar = ScrollBar_Add(self, Screen_GetLayer(self, 3), ListCursor_CountRows(&self->list.item[0], 0), 11, 0, (s16)PlayerPlate_GetHeight() * 11, 0, 0, 0.125f);
+    self->bar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 3), ListCursor_CountRows(&self->list.item[0], 0), 11, 0, (s16)PlayerPlate_GetHeight() * 11, 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->bar), 0);
     pos = Layout_GetPlace(0x495, cardPos29F474[2]);
     ScrollBar_SetPosX(self->bar, 5.0f + (pos[0] + (s16)PlayerPlate_GetWidth()));
@@ -1317,16 +1311,16 @@ extern "C" void PracticePitchingMenu_Build(void *arg0) {
     ScrollBar_Show(self->bar, 1);
 
     /* the detail of the player */
-    self->detail = PlayerCard_CreateIn(self, Screen_GetLayer(self, 9), 0, 0, 0);
-    Pane_SetRoot(PlayerCard_GetNode(self->detail), 0);
+    self->detail = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 0, 0);
+    Pane_SetRoot((void *)PlayerCard_GetNode(self->detail), 0);
     pos = Layout_GetPlace(0x495, 0x40099D74);
     PlayerCard_SetPos(self->detail, pos[0], pos[1]);
-    PlayerCard_SetPlayer(self->detail, PracticePitchingMenu_GetPlayerData(self, self->player[ListCursor_GetIndex(&self->list.item[0])]));
+    PlayerCard_SetPlayer(self->detail, (void *)(PracticePitchingMenu_GetPlayerData(self, self->player[ListCursor_GetIndex(&self->list.item[0])])));
     PlayerCard_SetSide(self->detail, 0);
     PlayerCard_SetVisible(self->detail, 1);
 
     /* the ways to play */
-    Screen_AttachNode(&self->page, Screen_GetLayer(self, 10));
+    Screen_AttachNode(&self->page, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(&self->page, 0);
     self->stylePanel = (Part29E54C *)Screen_CreatePanel(&self->page, 0);
     Pane_SetRoot(self->stylePanel, 0);
@@ -1362,12 +1356,12 @@ extern "C" void PracticePitchingMenu_Build(void *arg0) {
     FormIcon_SetForm(self->style[4], 4);
 
     /* the cursors */
-    self->cursor[0] = (Part29E54C *)CursorFrame_New(Screen_GetLayer(self, 3), 0);
+    self->cursor[0] = (Part29E54C *)CursorFrame_New((void *)Screen_GetLayer(self, 3), 0);
     CursorFrame_SetSizeKind(self->cursor[0], 1);
     Pane_SetRoot(self->cursor[0], 0);
     self->cursor[0]->show(0);
     Pane_SetPosXY(self->cursor[0], left, top);
-    self->cursor[1] = (Part29E54C *)CursorFrame_New(Screen_GetLayer(self, 10), 0);
+    self->cursor[1] = (Part29E54C *)CursorFrame_New((void *)Screen_GetLayer(self, 10), 0);
     Pane_SetRoot(self->cursor[1], 0);
     self->cursor[1]->show(0);
     pos = Layout_GetPlace(0x495, 0x40099D78);
@@ -1404,7 +1398,7 @@ void PracticePitchingMenu_UpdatePlayerCard(void *arg0) {
     if (M2C_FIELD(arg0, s16 *, 0x2F3C) != 1) {
         u16 i = ListCursor_GetIndex(&self[0x2D0C]);
         s32 r = PracticePitchingMenu_GetPlayerData(arg0, M2C_FIELD(self + i * 2, s16 *, 0x2EAC));
-        PlayerCard_SetPlayer(M2C_FIELD(arg0, void **, 0x2D08), r);
+        PlayerCard_SetPlayer(M2C_FIELD(arg0, void **, 0x2D08), (void *)r);
     }
 }
 
@@ -1463,7 +1457,7 @@ void PracticeOptionsMenu_LoadSettings(char *arg0) {
     MatchOptions_CopyBlock(arg0 + 0x31B1, Match_GetPracticeOptions(1));
     Match_SetOptions(0, Match_GetPracticeOptions(0));
     Match_SetOptions(1, Match_GetPracticeOptions(1));
-    p = Match_GetPracticeSettings();
+    p = (u8 *)Match_GetPracticeSettings();
     Match_SetOptionPreset(0, *(u8 *)((int)p + 0xE));
     Match_SetOptionPreset(1, 3);
 }
@@ -1564,7 +1558,7 @@ void PracticeOptionsMenu_ApplySettings(char *arg0) {
     Match_SetOptionsAtStart(1, Match_GetPracticeOptions(1));
     Match_SetOptionPreset(0, MatchOptionsMenu_GetPresetChoice(arg0, 0));
     Match_SetOptionPreset(1, MatchOptionsMenu_GetPresetChoice(arg0, 1));
-    p = Match_GetPracticeSettings();
+    p = (u8 *)Match_GetPracticeSettings();
     if (p[0xE] != Match_GetOptionPreset(0)) {
         arg0[0x31CA] = 1;
     }
@@ -1596,17 +1590,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 u32 cardPos29F474[4] = { 0x40099d7c, 0x40099d80, 0x40099d84, 0x40099d88 };
 u32 styleTexture29F474[5] = { 0x40044e18, 0x40044e60, 0x40044ea8, 0x40044ef0, 0x40044f38 };
 void *lbl_1_data_6EA74[55] = {

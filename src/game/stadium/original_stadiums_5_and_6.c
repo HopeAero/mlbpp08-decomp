@@ -9,6 +9,8 @@
 #include "game/stadium/chase_field.h"
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/stadium.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -24,7 +26,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -38,8 +39,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void *lbl_1_data_1667F0[];
 typedef struct { u32 a, b, c; } Vec3u;
@@ -243,7 +242,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -370,11 +369,11 @@ void *Org05Stadium_Create(void *arg0, s32 arg1) {
 
 /* Creates the invented stadium with the ferris wheel (file org05) when that stadium is chosen. */
 s32 Org05Stadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x890);
+    s32 result = (s32)Memory_New(0x890);
     if (result != 0) {
         result = (s32)Org05Stadium_Create((void *)result, arg1);
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 #pragma dont_inline off
@@ -518,13 +517,13 @@ s32 fn_1_7057F8(s32 arg0, int arg1) {
 extern void *lbl_1_data_1668A0[];
 /* Creates the invented stadium of file org06 when that stadium is chosen. */
 s32 Org06Stadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_1668A0);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_1668A0) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

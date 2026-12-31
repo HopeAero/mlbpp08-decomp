@@ -9,6 +9,10 @@
 #include "engine/model/default_render.h"
 #include "engine/model/model_render.h"
 #include "engine/model/skin_model.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/model_node.h"
+#include "engine/model/projected_shadow_shader.h"
 
 #pragma cplusplus on
 struct VObj_80010A50 {
@@ -41,7 +45,6 @@ struct Obj8000EA88 {
     virtual void release();
 };
 extern "C" {
-    void **ProjectedShadowShader_Create();
     s32 Shadow_CreateRenderStates();
     s32 ModelNode_SetModel(void *);
     void ModelNode_SetRenderState(void *, void *);
@@ -55,7 +58,7 @@ extern "C" s32 Shadow_AttachModel(void *arg0) {
         return 0;
     }
     if (gProjectedShadowShader == 0) {
-        gProjectedShadowShader = ProjectedShadowShader_Create();
+        gProjectedShadowShader = (void * *)ProjectedShadowShader_Create();
     }
     Shadow_CreateRenderStates();
     if ((M2C_FIELD(arg0, u8 *, 0x148) >> 7U) & 1) {
@@ -73,7 +76,8 @@ extern "C" s32 Shadow_AttachModel(void *arg0) {
 }
 #pragma cplusplus reset
 
-void Shadow_SetModel(void *arg0, s32 arg1) {
+void Shadow_SetModel(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x160) = arg1;
 }
 
@@ -270,12 +274,11 @@ typedef struct ShadowNode_8000EEF4 {
     Mtx34_8000EEF4 flattening;
 } ShadowNode_8000EEF4;
 static inline void CopyBones_8000EEF4(ShadowNode_8000EEF4 *self) {
-    Shape_8000EEF4 *ModelNode_GetModel(void *);
     if (self->model != 0) {
         Mtx34_8000EEF4 *source;
         s32 count;
         s32 i;
-        Shape_8000EEF4 *shape = ModelNode_GetModel(self->model);
+        Shape_8000EEF4 *shape = (Shape_8000EEF4 *)ModelNode_GetModel(self->model);
         source = self->model->bones;
         count = shape->skeleton->boneCount;
         for (i = 0; i < count; i++) {
@@ -316,10 +319,7 @@ void Shadow_ClearChanged(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 Node_GetColor(void *);
-extern "C" void Gfx_SetTevColor(s32, s32);
-extern "C" void RenderState_Use(s32);
 extern "C" s32 Node3D_GetWorldMatrix(void *);
-extern "C" void ModelNode_Draw(void *);
 extern "C" s32 gGraphics;
 extern "C" void Shadow_DrawSelf(void *arg0) {
     s32 arg;
@@ -337,8 +337,8 @@ extern "C" void Shadow_DrawSelf(void *arg0) {
         arg = M2C_FIELD(info, s32 *, 0xC);
     }
     ((VObj_8000F6C0 *)arg0)->vf38();
-    Gfx_SetTevColor(gGraphics, Node_GetColor(arg0));
-    RenderState_Use(M2C_FIELD(arg0, s32 *, 0xF4));
+    Gfx_SetTevColor((void *)gGraphics, (f32 *)Node_GetColor(arg0));
+    RenderState_Use((void * *)M2C_FIELD(arg0, s32 *, 0xF4));
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf14(arg);
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf34(Node3D_GetWorldMatrix(arg0));
     if (M2C_FIELD(arg0, s32 *, 0x100) == 1) {
@@ -374,35 +374,26 @@ void Shadow_LoadMatrix(void *arg0) {
 }
 
 s32 Shadow_CreateRenderStates(void) {
-    s32 RenderState_Create(void);
-    void RenderState_SetDepthTest(s32, s32);
-    void RenderState_SetDepthCompare(s32, s32);
-    void RenderState_SetDepthWrite(s32, s32);
-    void RenderState_SetBlend(s32, s32);
-    void RenderState_SetBlendMode(s32, s32);
-    void RenderState_SetLighting(s32, s32);
-    void RenderState_SetCulling(s32, s32);
     extern void **gShadowRenderState;
     extern void **gProjectedShadowRenderState;
     if (gShadowRenderState == 0) {
-        s32 h = RenderState_Create();
-        RenderState_SetBlend(h, 1);
-        RenderState_SetBlendMode(h, 0); RenderState_SetDepthTest(h, 0); RenderState_SetDepthWrite(h, 0); RenderState_SetCulling(h, 1); RenderState_SetLighting(h, 0);
+        s32 h = (s32)RenderState_Create();
+        RenderState_SetBlend((void *)h, 1);
+        RenderState_SetBlendMode((void *)h, 0); RenderState_SetDepthTest((void *)h, 0); RenderState_SetDepthWrite((void *)h, 0); RenderState_SetCulling((void *)h, 1); RenderState_SetLighting((void *)h, 0);
         gShadowRenderState = (void **)h;
     }
     if (gProjectedShadowRenderState == 0) {
-        s32 h = RenderState_Create();
-        RenderState_SetBlend(h, 1);
-        RenderState_SetBlendMode(h, 0); RenderState_SetDepthTest(h, 1); RenderState_SetDepthWrite(h, 1); RenderState_SetDepthCompare(h, 1); RenderState_SetCulling(h, 1); RenderState_SetLighting(h, 0);
+        s32 h = (s32)RenderState_Create();
+        RenderState_SetBlend((void *)h, 1);
+        RenderState_SetBlendMode((void *)h, 0); RenderState_SetDepthTest((void *)h, 1); RenderState_SetDepthWrite((void *)h, 1); RenderState_SetDepthCompare((void *)h, 1); RenderState_SetCulling((void *)h, 1); RenderState_SetLighting((void *)h, 0);
         gProjectedShadowRenderState = (void **)h;
     }
     return 1;
 }
 
-s32 FileData_LoadModel(s32, s32);
 #pragma cplusplus on
 extern "C" void Shadow_LoadModel(VObj_8000F6C0 *arg0, s32 arg1, s32 arg2) {
-    arg0->vf44(FileData_LoadModel(arg1, arg2));
+    arg0->vf44((s32)FileData_LoadModel(arg1, arg2));
 }
 #pragma cplusplus reset
 
@@ -443,8 +434,6 @@ struct Sprite_8000FD3C {
     f32 x, y, z, w;
 };
 extern "C" {
-void RenderState_SetBlend(s32, s32);
-void RenderState_SetBlendMode(s32, s32);
 }
 namespace Pictures_8000FD3C { /* the four corners are white unless the caller says otherwise */
 extern "C" Sprite_8000FD3C *TexQuad_New(void *, void *, void *, s32, Color_8000FD3C = Color_8000FD3C(1.0f, 1.0f, 1.0f, 1.0f), Color_8000FD3C = Color_8000FD3C(1.0f, 1.0f, 1.0f, 1.0f), Color_8000FD3C = Color_8000FD3C(1.0f, 1.0f, 1.0f, 1.0f), Color_8000FD3C = Color_8000FD3C(1.0f, 1.0f, 1.0f, 1.0f));

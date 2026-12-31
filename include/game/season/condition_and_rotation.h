@@ -100,6 +100,7 @@ s32 PlayerSlotMap_GetEntryAtPosition(void *);
 void *PlayerSlotMap_FindTreeEntry(void *, void *);
 void PlayerSlotMap_GetEnd(void *, void *);
 u8 fn_1_57D320(void *, s32);
+void ModeMatch_SetupTeams(void *, void *, void *);
 
 #ifdef __cplusplus
 }

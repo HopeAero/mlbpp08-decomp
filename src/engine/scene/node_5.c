@@ -1,8 +1,8 @@
 /* Functions from 0x80012660 to 0x800127D0. */
 #include "common.h"
+#include "engine/memory.h"
 
 void *ScreenEffect_Destroy(void *, int);
-void Memory_Delete(void *);
 
 
 extern void *lbl_80146688[];
@@ -62,11 +62,10 @@ void *fn_80012660(void *arg0) {
 }
 #pragma dont_inline reset
 void *fn_800126F0(void *arg0, s32 arg1) {
-    M2C_UNK Memory_Free(s32);
     if (arg0 != 0) {
         M2C_FIELD(arg0, u8 **, 0) = ((u8 *)lbl_80146688);
         if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-            Memory_Free(M2C_FIELD(arg0, s32 *, 0x20));
+            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x20));
             M2C_FIELD(arg0, s32 *, 0x20) = 0;
         }
         ScreenEffect_Destroy(arg0, 0);
@@ -76,9 +75,8 @@ void *fn_800126F0(void *arg0, s32 arg1) {
 }
 
 s32 fn_80012774(void *arg0, s32 arg1) {
-    M2C_UNK Memory_Free(s32);
     if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-        Memory_Free(M2C_FIELD(arg0, s32 *, 0x20));
+        Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x20));
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
     }
     M2C_FIELD(arg0, s32 *, 4) = arg1;

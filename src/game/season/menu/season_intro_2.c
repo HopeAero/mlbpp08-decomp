@@ -33,6 +33,7 @@
 #include "game/ui/number_text.h"
 #include "game/season/message_queue.h"
 #include "game/ui/text_window.h"
+#include "game/season/ui/office_panels.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -42,15 +43,11 @@ struct VObjDel649A74 { virtual ~VObjDel649A74(); };
 #pragma cplusplus reset
 
 extern void *OfficeStadiumPicture_New(void *);
-extern void *OfficeHeader_Create(void *);
 extern void Math_SetPoint(void *, f32, f32);
 extern void OfficeStadiumPicture_ShowCurrent(void *);
-extern void OfficeHeader_Refresh(u8 *);
-extern void SpeechBalloon_SetMessage();
-extern void OfficeHeader_SetFunds(void *, s32, s32);
 extern void SeasonCharacter_SetPlace(void *, s32);
 extern void *SeasonMovingCharacter_New(void *);
-extern void SeasonCharacter_SetKindAndFace(void *, s32, s32);
+extern void SeasonCharacter_SetKindAndFace(void *, void *, s32);
 extern void SeasonSceneQueue_Clear();
 int Scene_GetPrevious(void);
 extern void SeasonScreen_GoToScene(void *, s32, s32);
@@ -158,7 +155,7 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
  void* unk74;
 } Unk8003E330;
-extern s32 SeasonCharacter_GetFileList(void);
+extern u8 *SeasonCharacter_GetFileList(void);
 extern void *lbl_1_data_157A1C[];
 extern const s32 lbl_1_rodata_3FD10[];
 Unk8003E330 *fn_1_64A2B0(Unk8003E330 *);
@@ -498,7 +495,7 @@ void SeasonIntro_RequestFiles(void *arg0) {
     Scene_AddFile(Scene_GetManager(), v);
     v = OfficeStadiumPicture_GetCurrentTierFile();
     Scene_AddFile(Scene_GetManager(), v);
-    v = SeasonCharacter_GetFileList();
+    v = (s32)SeasonCharacter_GetFileList();
     fn_1_DA864(Scene_GetManager(), (void *)v);
     SeasonScreen_RequestCommonFiles(arg0);
 }
@@ -515,7 +512,6 @@ void *SeasonIntro_AddIntroMessage(u8 *arg0) {
     return SeasonMessage_Add(arg0, *(void **)(arg0 + 0x2B9C), (void *)3, (void *)1, (void *)1);
 }
 
-void SpeechWindows_SetScreen(void *, void *, s32);
 /* Creates the introduction message for the active setup selection. */
 void *SeasonIntro_CreateIntroMessage(void *arg0) {
     void *p = SpeechWindows_New(arg0);
@@ -531,7 +527,7 @@ void SeasonIntro_BuildCharacters(char *arg0) {
         void *q = SeasonMovingCharacter_New(*(void **)(arg0 + 0x2BA0));
         *(void **)(p + 0x2BC0) = q;
         Pane_SetRoot(q, 0);
-        SeasonCharacter_SetKindAndFace(q, i, 0);
+        SeasonCharacter_SetKindAndFace(q, (void *)i, 0);
         p += 4;
     }
     {
@@ -702,7 +698,7 @@ extern "C" void SeasonIntro_ShowStartingFunds(void *self) {
         Node_SetAlphaTree(*(void **)(p + 0x2BC0), 1.0f);
         p += 4;
     }
-    OfficeHeader_SetFunds(*(void **)(arg0 + 0x2BBC), Finance_GetMoney(), 0);
+    OfficeHeader_SetFunds((u8 *)(*(void **)(arg0 + 0x2BBC)), Finance_GetMoney(), 0);
 }
 
 /* Restores the standard artwork state for the introduction panel. */
@@ -845,9 +841,9 @@ void SeasonIntro_StopEffects(u8 *arg0) {
 }
 
 extern void* SeasonSceneQueue_GetContext(void);
-extern void SeasonSceneQueue_QueueOfficeFollowUp(void*, s32);
+extern void SeasonSceneQueue_QueueOfficeFollowUp(void *, void *);
 void SeasonIntro_QueueOfficeFollowUp(s32 arg0, s32 arg1) {
-    SeasonSceneQueue_QueueOfficeFollowUp(SeasonSceneQueue_GetContext(), arg1);
+    SeasonSceneQueue_QueueOfficeFollowUp(SeasonSceneQueue_GetContext(), (void *)arg1);
 }
 
 int fn_1_64AF60(void) { return 1; }

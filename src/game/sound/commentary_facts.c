@@ -8,6 +8,7 @@
 #include "game/sound/commentary_task.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/match/hud/line_score.h"
+#include "game/quick_play/mini_match_pitch.h"
 /* voice line of each name: with and without the pause */
 const u32 voiceLinesA[298] = {
     0x0, 0x682A, 0x682B, 0x682C, 0x682D, 0x682E, 0x682F, 0x6830, 0x6831, 0x6832, 0x6833, 0x6834,
@@ -239,7 +240,6 @@ u16 Life_GetPlayerId(void *arg0);
 
 #pragma use_lmw_stmw reset
 
-s32 Ability_GetLetter(s32, u16);
 
 
 extern void *gField;
@@ -274,7 +274,6 @@ extern u32 Match_GetBattingPlayer(void);
 #pragma optimize_for_size reset
 
 s32 Commentary_IsPlayerAgainstCpu(void);
-s32 CommentaryFacts_GetTeamVoice(void *, s32);
 extern s32 Commentary_IsOnlyStarterWithoutHit(void *arg0);
 extern s32 Commentary_IsOnlyBatterWithoutHit(void *arg0);
 extern s32 Commentary_GetFullCountRunners(void);
@@ -1040,7 +1039,6 @@ u32 Commentary_GetEntryInningAt(void *arg0, s32 arg1) {
     return ret;
 }
 
-extern s32 CommentaryFacts_GetTeamVoice(void *arg0, s32 arg1);
 extern s32 Commentary_GetPhraseOfList(void *arg0, u32 *arg1, s32 arg2);
 s32 Commentary_GetRunnerName(void *arg0, void *arg1, s32 arg2) {
     return Commentary_GetPlayerName(arg0, Commentary_GetRunner(arg1), arg2);
@@ -1051,16 +1049,17 @@ s32 Commentary_GetPlayerNameThunk(void *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 Commentary_GetTeamNameA(u8 *arg0, s32 arg1) {
-    return Commentary_GetPhraseOfList(arg0, (u32 *)voiceLinesA, CommentaryFacts_GetTeamVoice(Commentary_GetFacts(arg0), arg1));
+    return Commentary_GetPhraseOfList(arg0, (u32 *)voiceLinesA, (s32)CommentaryFacts_GetTeamVoice(Commentary_GetFacts(arg0), (void *)arg1));
 }
 
 s32 Commentary_GetTeamNameB(u8 *arg0, s32 arg1) {
-    return Commentary_GetPhraseOfList(arg0, (u32 *)voiceLinesB, CommentaryFacts_GetTeamVoice(Commentary_GetFacts(arg0), arg1));
+    return Commentary_GetPhraseOfList(arg0, (u32 *)voiceLinesB, (s32)CommentaryFacts_GetTeamVoice(Commentary_GetFacts(arg0), (void *)arg1));
 }
 
 #pragma function_align 4
 #pragma use_lmw_stmw on
-void Commentary_CopyTeamName(u8 *arg0, u32 arg1) {
+void Commentary_CopyTeamName(u8 *arg0, void *arg1_) {
+    u32 arg1 = (u32)arg1_;
     u32 i;
     s32 j;
     u32 *tbl;
@@ -1462,9 +1461,9 @@ void Commentary_UpdateBigMoment(u8 *arg0) {
     } else if (fn_1_18CF54() && fn_1_18AF44() < 2 && (((s16 (*)(u8 *))Commentary_GetFieldingLead)(arg0) == 0 || ((s16 (*)(u8 *))Commentary_GetFieldingLead)(arg0) == 1)) {
         Commentary_SetBigMoment(arg0);
     } else if (fn_1_18CE6C() && fn_1_18CEE0() && fn_1_18CF54() && fn_1_18AF44() < 2 &&
-               (Ability_GetLetter(0, fn_1_191AE0()) <= 2 || Ability_GetLetter(2, fn_1_194BDC()) <= 2)) {
+               (Ability_GetLetter(0, (u16)fn_1_191AE0()) <= 2 || Ability_GetLetter(2, (u16)fn_1_194BDC()) <= 2)) {
         Commentary_SetBigMoment(arg0);
-    } else if (Ability_GetLetter(0, fn_1_191AE0()) > 2 && Ability_GetLetter(2, fn_1_194BDC()) > 2) {
+    } else if (Ability_GetLetter(0, (u16)fn_1_191AE0()) > 2 && Ability_GetLetter(2, (u16)fn_1_194BDC()) > 2) {
         goto L;
     } else if ((fn_1_18CE6C() || fn_1_18CEE0()) && fn_1_1898EC() + 4 > fn_1_18A534()) {
         Commentary_SetBigMoment(arg0);
@@ -1957,7 +1956,6 @@ u8 Commentary_GetMissingCycleHit(void * unused0) {
     return r;
 }
 
-extern int CommentaryFacts_IsFirstYearPlayer(void *, s32);
 s32 Commentary_IsBatterDebut(void *arg0) {
     s32 p;
     u16 c;
@@ -1965,7 +1963,7 @@ s32 Commentary_IsBatterDebut(void *arg0) {
     if (CommentaryFacts_IsRegularSeasonGame(Commentary_GetFacts(arg0)) != 0) {
         if (CommentaryFacts_IsSeasonMode(Commentary_GetFacts(arg0)) != 0 || CommentaryFacts_IsLifeMode(Commentary_GetFacts(arg0)) != 0) {
             p = Commentary_GetBatter();
-            if (CommentaryFacts_IsFirstYearPlayer(Commentary_GetFacts(arg0), p) != 0) {
+            if (CommentaryFacts_IsFirstYearPlayer(Commentary_GetFacts(arg0), (void *)p) != 0) {
                 c = ((u16 (*)(void *))CommentaryFacts_GetBatterId)(Commentary_GetFacts(arg0));
                 if (CommentaryFacts_GetPlateAppearances(Commentary_GetFacts(arg0), c) == 0) {
                     ret = 1;

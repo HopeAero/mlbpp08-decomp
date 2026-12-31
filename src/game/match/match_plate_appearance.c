@@ -1893,7 +1893,7 @@ void Bases_AdvanceOneBase(u8 arg0) {
 /* With a walk or a hit by pitch, moves the batter to first and only the runners he pushes. */
 void Bases_AdvanceForced(void) {
     void SuccessMatch_AddOwnWalkRuns(s32 n);
-    u8 Player_GetThrowingHand(s32);
+    u8 Player_GetThrowingHand(void *);
     void Bases_ScoreRunner(s32 i);
     u8 *g = G2;
     if (g[-0x60b0] == 0xff) {
@@ -1931,14 +1931,14 @@ void Bases_AdvanceEverybody(void) {
     extern u8 *gMatch;
     extern void Stats_AddOne(void *);
     extern u8 Match_IsPinchHitterAtBat(void);
-    extern u8 Player_GetThrowingHand(s32);
+    extern u8 Player_GetThrowingHand(void *);
     extern void Bases_ScoreRunner(s32);
     extern void Bases_AdvanceOneBase(u8);
 
     if (gMatch[0x19F80] != 0xFF) {
         Bases_ScoreRunner(3);
         Stats_AddOne(*(u8 **)(gMatch + 0x19F18) + 0xB);
-        if (Player_GetThrowingHand(*(s32 *)(gMatch + 0x19FA0)) == 1) {
+        if (Player_GetThrowingHand((void *)(*(s32 *)(gMatch + 0x19FA0))) == 1) {
             Stats_AddOne(*(u8 **)(gMatch + 0x19F18) + 0x28);
         }
         if (Bases_CountScoringAtPitch() != 0) {
@@ -1961,14 +1961,14 @@ void Bases_AdvanceRunners(void) {
     extern u8 *gMatch;
     extern void Stats_AddOne(void *);
     extern u8 Match_IsPinchHitterAtBat(void);
-    extern u8 Player_GetThrowingHand(s32);
+    extern u8 Player_GetThrowingHand(void *);
     extern void Bases_ScoreRunner(s32);
     extern void Bases_AdvanceOneBase(u8);
 
     if (gMatch[0x19F80] != 0xFF) {
         Bases_ScoreRunner(3);
         Stats_AddOne(*(u8 **)(gMatch + 0x19F18) + 0xB);
-        if (Player_GetThrowingHand(*(s32 *)(gMatch + 0x19FA0)) == 1) {
+        if (Player_GetThrowingHand((void *)(*(s32 *)(gMatch + 0x19FA0))) == 1) {
             Stats_AddOne(*(u8 **)(gMatch + 0x19F18) + 0x28);
         }
         if (Bases_CountScoringAtPitch() != 0) {

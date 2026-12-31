@@ -27,6 +27,7 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
 extern s32 datePoints44F1D8[2] ;
 extern s32 namePoints44F1D8[2] ;
 
@@ -654,7 +655,7 @@ void LifeOptionsMenu_ClearPictures(void *arg0, u32 *arg1, u16 arg2) {
     }
 }
 
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern const f32 lbl_1_rodata_2B008[6];
 extern void LifeOptionsMenu_InitCursors(void *);
@@ -690,12 +691,11 @@ void LifeOptionsMenu_Build(void *arg0) {
 #pragma cplusplus on
 /* Adds the title of the options. */
 extern "C" void LifeOptionsMenu_BuildTitle(void *arg0) {
-    void *obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+    void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     *(void **)((u8 *)arg0 + 0x351C) = obj;
     Picture_Load(obj, textFile44F1D8[0], backPic44F1D8);
     (*(V44F108 **)((u8 *)arg0 + 0x351C))->v10(1);
 }
-extern "C" void *FileData_LoadPalette(s32, s32);
 /* Takes the colours in which each value of the options is written. */
 void LifeOptionsMenu_LoadColors(void * self_) {
     u8 * self = (u8 *)self_;
@@ -752,7 +752,7 @@ extern "C" void LifeOptionsMenu_BuildButtons(void *arg0) {
     u16 i;
     for (i = 0; i < 4; i++) {
         p = (u8 *)arg0 + i * 4;
-        void *obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+        void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
         *(void **)(p + 0x3528) = obj;
         Picture_Load(obj, textFile44F1D8[0], *(s32 *)((u8 *)tabPics44F1D8 + i * 4));
         Pane_SetPos(*(void **)(p + 0x3528), (u8 *)arg0 + i * 16 + 0x2C90);
@@ -762,7 +762,7 @@ extern "C" void LifeOptionsMenu_BuildButtons(void *arg0) {
 #pragma use_lmw_stmw reset
 /* Adds the dark cover of the accept button, for when nothing was changed. */
 extern "C" void LifeOptionsMenu_BuildOkShade(void *arg0) {
-    void *obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+    void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     *(void **)((u8 *)arg0 + 0x3524) = obj;
     Picture_Load(obj, textFile44F1D8[0], framePic44F1D8);
     Pane_SetPos(*(void **)((u8 *)arg0 + 0x3524), (u8 *)arg0 + 0x2C90);
@@ -771,7 +771,7 @@ extern "C" void LifeOptionsMenu_BuildOkShade(void *arg0) {
 
 /* Adds the window that asks whether to leave MLB Life. */
 extern "C" void LifeOptionsMenu_BuildQuestion(void *arg0) {
-    void *obj = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    void *obj = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
     *(void **)((u8 *)arg0 + 0x3520) = obj;
     YesNoWindow_SetText(*(void **)((u8 *)arg0 + 0x3520), LifeText_Get(0x1D, 0), 1, 0, 0x19);
 }
@@ -804,7 +804,7 @@ extern "C" void LifeOptionsMenu_BuildShades(void *arg0) {
     Page450594 *page = (Page450594 *)arg0;
     for (u32 i = 0; i < 2; i++) {
         page->fontsA[(u16)i] = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-        page->textsA[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->textsA[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slotsA[(u16)i].fonts = &page->fontsA[(u16)i];
         page->slotsA[(u16)i].count = 1;
         Picture_Load(page->textsA[(u16)i], textFile44F1D8[0], bigTextPic44F1D8);
@@ -814,7 +814,7 @@ extern "C" void LifeOptionsMenu_BuildShades(void *arg0) {
     }
     for (u32 i = 0; i < 2; i++) {
         page->fontsB[(u16)i] = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-        page->textsB[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->textsB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slotsB[(u16)i].fonts = &page->fontsB[(u16)i];
         page->slotsB[(u16)i].count = 1;
         Picture_Load(page->textsB[(u16)i], textFile44F1D8[0], bigTextPic44F1D8);
@@ -823,13 +823,13 @@ extern "C" void LifeOptionsMenu_BuildShades(void *arg0) {
         page->textsB[(u16)i]->v10(0);
     }
     for (u32 i = 0; i < 7; i++) {
-        page->picsA[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->picsA[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         Picture_Load(page->picsA[(u16)i], textFile44F1D8[0], markPic44F1D8);
         Pane_SetPos(page->picsA[(u16)i], page->marksA[(u16)i]);
         page->picsA[(u16)i]->v10(0);
     }
     for (u32 i = 0; i < 5; i++) {
-        page->picsB[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->picsB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         Picture_Load(page->picsB[(u16)i], textFile44F1D8[0], markPic44F1D8);
         Pane_SetPos(page->picsB[(u16)i], page->marksB[(u16)i]);
         page->picsB[(u16)i]->v10(0);
@@ -875,7 +875,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     Page4507DC *page = (Page4507DC *)arg0;
     for (u32 i = 0; i < 3; i++) {
         u32 k = i;
-        page->names[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->names[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->names[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -889,7 +889,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 2; i++) {
         u32 k = i + 3;
-        page->teams[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->teams[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->teams[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -903,7 +903,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 4; i++) {
         u32 k = i + 5;
-        page->grades[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->grades[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->grades[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -917,7 +917,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 4; i++) {
         u32 k = i + 9;
-        page->gradesB[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->gradesB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->gradesB[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -931,7 +931,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 2; i++) {
         u32 k = i + 13;
-        page->years[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->years[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->years[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -945,7 +945,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 2; i++) {
         u32 k = i + 15;
-        page->ages[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->ages[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->ages[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -955,7 +955,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 2; i++) {
         u32 k = i + 15;
-        page->agesB[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->agesB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->agesB[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -970,7 +970,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     for (u32 i = 0; i < 5; i++) {
         u32 k = i + 17;
         u8 *row = (u8 *)page + (u16)i * 4;
-        ((Page4507DC *)row)->costs[0] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        ((Page4507DC *)row)->costs[0] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(((Page4507DC *)row)->costs[0], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -983,7 +983,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     for (u32 i = 0; i < 5; i++) {
         u32 k = i + 17;
         u8 *row = (u8 *)page + (u16)i * 4;
-        ((Page4507DC *)row)->costsB[0] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        ((Page4507DC *)row)->costsB[0] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(((Page4507DC *)row)->costsB[0], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -996,7 +996,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     for (u32 i = 0; i < 5; i++) {
         u32 k = i + 17;
         u8 *row = (u8 *)page + (u16)i * 4;
-        ((Page4507DC *)row)->costsC[0] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        ((Page4507DC *)row)->costsC[0] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(((Page4507DC *)row)->costsC[0], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1009,7 +1009,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     for (u32 i = 0; i < 5; i++) {
         u32 k = i + 17;
         u8 *row = (u8 *)page + (u16)i * 4;
-        ((Page4507DC *)row)->costsD[0] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        ((Page4507DC *)row)->costsD[0] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(((Page4507DC *)row)->costsD[0], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1021,7 +1021,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 7; i++) {
         u32 k = i + 22;
-        page->marks[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->marks[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->marks[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1035,7 +1035,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 3; i++) {
         u32 k = i + 29;
-        page->ranks[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->ranks[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->ranks[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1045,7 +1045,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 3; i++) {
         u32 k = i + 32;
-        page->ranksB[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->ranksB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->ranksB[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1059,7 +1059,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 2; i++) {
         u32 k = i + 35;
-        page->signs[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->signs[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->signs[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1073,7 +1073,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 2; i++) {
         u32 k = i + 37;
-        page->signsB[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->signsB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->signsB[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1087,7 +1087,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 2; i++) {
         u32 k = i + 39;
-        page->signsC[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->signsC[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->signsC[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1097,7 +1097,7 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
     }
     for (u32 i = 0; i < 3; i++) {
         u32 k = i + 41;
-        page->ranksC[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 10));
+        page->ranksC[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
         Picture_Load(page->ranksC[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
@@ -1127,7 +1127,7 @@ extern "C" void LifeOptionsMenu_BuildRows(void *arg0) {
     u32 i;
     if (page->hasFace != 0) {
         for (i = 0; i < 14; i++) {
-            page->picsA[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 9));
+            page->picsA[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 9));
             if ((u16)i == 1) {
                 Picture_Load(page->picsA[(u16)i], textFile44F1D8[0], widePics44F1D8[15]);
             } else {
@@ -1138,7 +1138,7 @@ extern "C" void LifeOptionsMenu_BuildRows(void *arg0) {
         }
     } else {
         for (i = 0; i < 10; i++) {
-            page->picsB[(u16)i] = (V44F108 *)Picture_AddEmpty(Screen_GetLayer(page, 9));
+            page->picsB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 9));
             if ((u16)i == 1) {
                 Picture_Load(page->picsB[(u16)i], textFile44F1D8[0], narrowPics44F1D8[10]);
             } else {
@@ -1166,7 +1166,7 @@ void LifeOptionsMenu_BuildCursor(void *arg0) {
     Layout_LoadPoint(a, textFile44F1D8[0], widePoints44F1D8[0]);
     Layout_LoadPoint(c, textFile44F1D8[0], widePoints44F1D8[1]);
     Layout_LoadPoint(b, textFile44F1D8[0], widePoints44F1D8[2]);
-    obj = CursorFrame_New(Screen_GetLayer(arg0, 10), 0);
+    obj = CursorFrame_New((void *)Screen_GetLayer(arg0, 10), 0);
     *(void **)((u8 *)arg0 + 0x3514) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x3514), *(f32 *)((u8 *)arg0 + 0x2FD0), k[1] + *(f32 *)((u8 *)arg0 + 0x2FD4));
@@ -1184,7 +1184,7 @@ extern "C" void LifeOptionsMenu_BuildFrame(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, textFile44F1D8[0], datePoints44F1D8[0]);
     Layout_LoadPoint(b, textFile44F1D8[0], datePoints44F1D8[1]);
-    obj = Screen_CreatePanel(Screen_GetLayer(arg0, 8), 0);
+    obj = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 8), 0);
     *(void **)((u8 *)arg0 + 0x3510) = obj;
     Pane_SetRoot(obj, 0);
     (*(V45171C **)((u8 *)arg0 + 0x3510))->vf3C(b[0] - a[0], b[1] - a[1]);
@@ -1201,7 +1201,7 @@ extern "C" void LifeOptionsMenu_BuildTextBox(void *p) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, textFile44F1D8[0], namePoints44F1D8[0]);
     Layout_LoadPoint(b, textFile44F1D8[0], namePoints44F1D8[1]);
-    obj = LifeTextFrame_New(Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
+    obj = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
     *(void **)(arg0 + 0x3518) = obj;
     Pane_SetRoot(obj, 0);
     (*(V45171C **)(arg0 + 0x3518))->vf3C(b[0] - a[0], b[1] - a[1]);

@@ -3,6 +3,8 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/disc_queue.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
 
 
 #pragma dont_inline on
@@ -108,38 +110,7 @@ typedef struct DepthClear_8000B5D8 {
 #pragma cplusplus on
 struct Color_8000B5D8 { u8 r, g, b, a; };
 extern "C" {
-void RenderState_Use(void *);
-f32 fn_80044A50(s32);
-void Gfx_SetColorChannels(s32, s32);
-void fn_800451D8(s32);
-void fn_80045DF8(s32, void *);
-void Gfx_SetProjection(s32, void *);
-void fn_80046030(s32, void *);
-f32 *Gfx_GetTevColor(s32);
-void Gfx_SetColorUpdate(s32, u8);
-u8 Gfx_GetColorUpdate(s32);
-void Gfx_SetAlphaUpdate(s32, u8);
-u8 Gfx_GetAlphaUpdate(s32);
-void Gfx_SetZMode(s32, u8, s32, u8);
-u8 Gfx_GetZCompare(s32);
-s32 Gfx_GetZFunc(s32);
-u8 Gfx_GetZUpdate(s32);
-void Gfx_SetCullMode(s32, s32);
-void Gfx_SetZCompLoc(s32, u8);
-u8 Gfx_GetZCompLoc(s32);
-void Gfx_SetBlendMode(s32, s32, s32, s32, s32);
-s32 Gfx_GetBlendType(s32);
-s32 Gfx_GetBlendSrc(s32);
-s32 Gfx_GetBlendDst(s32);
-s32 Gfx_GetBlendOp(s32);
 void Gfx_SetAlphaCompare(s32, s32, u8, s32, s32, u8);
-s32 Gfx_GetAlphaComp0(s32);
-u8 Gfx_GetAlphaRef0(s32);
-s32 Gfx_GetAlphaOp(s32);
-s32 Gfx_GetAlphaComp1(s32);
-u8 Gfx_GetAlphaRef1(s32);
-void Gfx_SetClipMode(s32, s32);
-s32 Gfx_GetClipMode(s32);
 u32 Color_GetBytes(f32 *);
 void C_MTXOrtho(Mtx44_8000B5D8 *, f32, f32, f32, f32, f32, f32);
 void GXSetVtxDesc(s32, s32);
@@ -191,47 +162,47 @@ extern "C" void DepthClear_Draw(void *arg0) {
     Mtx44_8000B5D8 ortho;
     Color_8000B5D8 black;
 
-    RenderState_Use(self->renderState);
+    RenderState_Use((void * *)self->renderState);
     memcpy(&savedProjection, &((Renderer_8000B5D8 *)gGraphics)->projection, sizeof(savedProjection));
     savedModelView = ((Renderer_8000B5D8 *)gGraphics)->modelView;
     savedView = ((Renderer_8000B5D8 *)gGraphics)->view;
-    u8 colorUpdate = Gfx_GetColorUpdate(gGraphics);
-    u8 alphaUpdate = Gfx_GetAlphaUpdate(gGraphics);
-    u8 zCompLoc = Gfx_GetZCompLoc(gGraphics);
-    u8 zEnable = Gfx_GetZCompare(gGraphics);
-    s32 zFunc = Gfx_GetZFunc(gGraphics);
-    u8 zUpdate = Gfx_GetZUpdate(gGraphics);
-    s32 alphaComp0 = Gfx_GetAlphaComp0(gGraphics);
-    u8 alphaRef0 = Gfx_GetAlphaRef0(gGraphics);
-    s32 alphaOp = Gfx_GetAlphaOp(gGraphics);
-    s32 alphaComp1 = Gfx_GetAlphaComp1(gGraphics);
-    u8 alphaRef1 = Gfx_GetAlphaRef1(gGraphics);
-    s32 blendMode = Gfx_GetBlendType(gGraphics);
-    s32 blendSrc = Gfx_GetBlendSrc(gGraphics);
-    s32 blendDst = Gfx_GetBlendDst(gGraphics);
-    s32 blendLogic = Gfx_GetBlendOp(gGraphics);
+    u8 colorUpdate = Gfx_GetColorUpdate((void *)gGraphics);
+    u8 alphaUpdate = Gfx_GetAlphaUpdate((void *)gGraphics);
+    u8 zCompLoc = Gfx_GetZCompLoc((void *)gGraphics);
+    u8 zEnable = Gfx_GetZCompare((void *)gGraphics);
+    s32 zFunc = Gfx_GetZFunc((void *)gGraphics);
+    u8 zUpdate = Gfx_GetZUpdate((void *)gGraphics);
+    s32 alphaComp0 = Gfx_GetAlphaComp0((void *)gGraphics);
+    u8 alphaRef0 = Gfx_GetAlphaRef0((void *)gGraphics);
+    s32 alphaOp = Gfx_GetAlphaOp((void *)gGraphics);
+    s32 alphaComp1 = Gfx_GetAlphaComp1((void *)gGraphics);
+    u8 alphaRef1 = Gfx_GetAlphaRef1((void *)gGraphics);
+    s32 blendMode = Gfx_GetBlendType((void *)gGraphics);
+    s32 blendSrc = Gfx_GetBlendSrc((void *)gGraphics);
+    s32 blendDst = Gfx_GetBlendDst((void *)gGraphics);
+    s32 blendLogic = Gfx_GetBlendOp((void *)gGraphics);
 
     C_MTXOrtho(&ortho, -1.0f, 1.0f, -1.0f, 1.0f, 0.0f, 16777215.0f);
-    Gfx_SetProjection(gGraphics, &ortho);
-    fn_80045DF8(gGraphics, &gMtxIdentity);
-    fn_80046030(gGraphics, &gMtxIdentity);
-    Gfx_SetColorUpdate(gGraphics, 0);
-    Gfx_SetAlphaUpdate(gGraphics, 0);
-    Gfx_SetZCompLoc(gGraphics, 0);
-    Gfx_SetZMode(gGraphics, 1, 7, 1);
-    Gfx_SetZCompLoc(gGraphics, 1);
-    Gfx_SetCullMode(gGraphics, 0);
+    Gfx_SetProjection((void *)gGraphics, &ortho);
+    fn_80045DF8((void *)gGraphics, &gMtxIdentity);
+    fn_80046030((void *)gGraphics, &gMtxIdentity);
+    Gfx_SetColorUpdate((void *)gGraphics, 0);
+    Gfx_SetAlphaUpdate((void *)gGraphics, 0);
+    Gfx_SetZCompLoc((void *)gGraphics, 0);
+    Gfx_SetZMode((void *)gGraphics, 1, 7, 1);
+    Gfx_SetZCompLoc((void *)gGraphics, 1);
+    Gfx_SetCullMode((void *)gGraphics, 0);
     Gfx_SetAlphaCompare(gGraphics, 7, 0, 1, 7, 0);
-    Gfx_SetBlendMode(gGraphics, 0, 1, 0, 3);
-    s32 clipMode = Gfx_GetClipMode(gGraphics);
-    Gfx_SetClipMode(gGraphics, 1);
+    Gfx_SetBlendMode((void *)gGraphics, 0, 1, 0, 3);
+    s32 clipMode = Gfx_GetClipMode((void *)gGraphics);
+    Gfx_SetClipMode((void *)gGraphics, 1);
     black.r = 0;
     black.g = 0;
     black.b = 0;
     black.a = 255;
     SetTevColor_8000B5D8(1, black);
-    fn_800451D8(gGraphics);
-    Gfx_SetColorChannels(gGraphics, 1);
+    fn_800451D8((void *)gGraphics);
+    Gfx_SetColorChannels((void *)gGraphics, 1);
     GXSetNumTexGens(0);
     GXSetNumTevStages(1);
     GXSetTevOrder(0, 0xFF, 0xFF, 0xFF);
@@ -248,43 +219,35 @@ extern "C" void DepthClear_Draw(void *arg0) {
     Vertex_8000B5D8(left, bottom, depth);
     Vertex_8000B5D8(left, top, depth);
 
-    Gfx_SetProjection(gGraphics, &savedProjection);
-    fn_80045DF8(gGraphics, &savedModelView);
-    fn_80046030(gGraphics, &savedView);
-    Gfx_SetColorUpdate(gGraphics, colorUpdate);
-    Gfx_SetAlphaUpdate(gGraphics, alphaUpdate);
-    Gfx_SetClipMode(gGraphics, clipMode);
-    Gfx_SetZCompLoc(gGraphics, zCompLoc);
-    Gfx_SetZMode(gGraphics, zEnable, zFunc, zUpdate);
+    Gfx_SetProjection((void *)gGraphics, &savedProjection);
+    fn_80045DF8((void *)gGraphics, &savedModelView);
+    fn_80046030((void *)gGraphics, &savedView);
+    Gfx_SetColorUpdate((void *)gGraphics, colorUpdate);
+    Gfx_SetAlphaUpdate((void *)gGraphics, alphaUpdate);
+    Gfx_SetClipMode((void *)gGraphics, clipMode);
+    Gfx_SetZCompLoc((void *)gGraphics, zCompLoc);
+    Gfx_SetZMode((void *)gGraphics, zEnable, zFunc, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, alphaComp0, alphaRef0, alphaOp, alphaComp1, alphaRef1);
-    Gfx_SetBlendMode(gGraphics, blendMode, blendSrc, blendDst, blendLogic);
-    u32 packed = Color_GetBytes(Gfx_GetTevColor(gGraphics));
+    Gfx_SetBlendMode((void *)gGraphics, blendMode, blendSrc, blendDst, blendLogic);
+    u32 packed = Color_GetBytes((f32 *)Gfx_GetTevColor(gGraphics));
     SetTevPacked_8000B5D8(1, packed);
 }
 #pragma cplusplus reset
 #pragma pop
 
-s32 RenderState_Create(void);
-void RenderState_SetDepthTest(s32, s32);
-void RenderState_SetDepthCompare(s32, s32);
-void RenderState_SetDepthWrite(s32, s32);
-void RenderState_SetBlend(s32, s32);
-void RenderState_SetAlphaTest(s32, s32);
-void RenderState_SetLighting(s32, s32);
-void RenderState_SetFog(s32, s32);
 s32 DepthClear_CreateRenderState(void *arg0) {
     s32 value;
     if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
-        value = RenderState_Create();
+        value = (s32)RenderState_Create();
         M2C_FIELD(arg0, s32 *, 0x40) = value;
         if (value == 0) return 0;
-        RenderState_SetDepthTest(value, 1);
-        RenderState_SetDepthCompare(M2C_FIELD(arg0, s32 *, 0x40), 3);
-        RenderState_SetDepthWrite(M2C_FIELD(arg0, s32 *, 0x40), 1);
-        RenderState_SetBlend(M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetAlphaTest(M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetLighting(M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetFog(M2C_FIELD(arg0, s32 *, 0x40), 0);
+        RenderState_SetDepthTest((void *)value, 1);
+        RenderState_SetDepthCompare((void *)M2C_FIELD(arg0, s32 *, 0x40), 3);
+        RenderState_SetDepthWrite((void *)M2C_FIELD(arg0, s32 *, 0x40), 1);
+        RenderState_SetBlend((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
+        RenderState_SetAlphaTest((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
+        RenderState_SetLighting((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
+        RenderState_SetFog((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
     }
     return 1;
 }

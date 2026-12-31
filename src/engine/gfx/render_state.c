@@ -1,6 +1,7 @@
 /* Functions from 0x80017C54 to 0x800181E4. */
 #include "common.h"
 #include "engine/file/file_data.h"
+#include "engine/memory.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -17,7 +18,6 @@ void TextureReplace_Init(void *);
 extern void *lbl_80146860[];
 extern u8 lbl_80145FF0[];
 extern u8 lbl_80146008[];
-extern void Memory_Delete(void *);
 
 typedef struct Unk80019E60Flags {
     u8 unk0 : 1;
@@ -58,7 +58,6 @@ void *CaptureTexture_Init(void *arg0) {
 
 void *CaptureTexture_Destroy(void *arg0, s32 arg1) {
     void TextureSet_RemoveHook(s32, void *);
-    void Memory_Free(s32);
     s32 value;
     void *next;
     void **prev;
@@ -66,7 +65,7 @@ void *CaptureTexture_Destroy(void *arg0, s32 arg1) {
         value = M2C_FIELD(arg0, s32 *, 0x60);
         M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80146848);
         if (value != 0) {
-            Memory_Free(value);
+            Memory_Free((void *)value);
             M2C_FIELD(arg0, s32 *, 0x60) = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x64) = 0;
@@ -100,10 +99,8 @@ void CaptureTexture_SetSource(void *__restrict arg0, void *__restrict arg1) {
 
 extern u8 gMem1Heap[32];
 void DCFlushRange(void *, u32);
-void *Heap_Alloc(void *, s32, s32);
 u32 GXGetTexBufferSize(u16, u16, s32, s32, s32);
 void CaptureTexture_SetSize(void *arg0, s32 arg1, s32 arg2) {
-    void Memory_Free(s32);
     s32 value;
     u32 size;
     M2C_FIELD(arg0, s32 *, 0x30) = arg1;
@@ -122,7 +119,7 @@ void CaptureTexture_SetSize(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x5F) = 0;
     value = M2C_FIELD(arg0, s32 *, 0x60);
     if (value != 0) {
-        Memory_Free(value);
+        Memory_Free((void *)value);
         M2C_FIELD(arg0, s32 *, 0x60) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
@@ -136,7 +133,8 @@ void CaptureTexture_SetSize(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void CaptureTexture_SetTarget(void *arg0, s32 arg1) {
+void CaptureTexture_SetTarget(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
 }
 
@@ -224,11 +222,13 @@ void *TextureReplace_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void TextureReplace_SetSource(void *arg0, s32 arg1) {
+void TextureReplace_SetSource(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
-void TextureReplace_SetTarget(void *arg0, s32 arg1) {
+void TextureReplace_SetTarget(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
 
@@ -262,7 +262,6 @@ void TextureReplace_Apply(void *arg0, void **arg1, void **arg2) {
 #pragma pop
 
 
-extern void Memory_Delete(void *);
 
 
 #pragma push

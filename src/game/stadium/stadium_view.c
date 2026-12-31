@@ -13,6 +13,8 @@
 #include "game/stadium/chase_field.h"
 #include "game/stadium/stadium.h"
 #include "engine/gfx/camera.h"
+#include "game/match/camera_planes.h"
+#include "game/match/match_load.h"
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
@@ -269,13 +271,11 @@ struct Stage_6EBFAC {
     u8 view[4];                     /* 0x3A0 */
 };
 extern "C" {
-void *MatchLoad_Get(void);
 void *MatchLoad_GetLayer(void *, s32);
 void Camera_SetEye(void *, void *);
-void Camera_SetTarget(void *, const Vec4_6EBFAC *);
+void Camera_SetTarget(void *, f32 *);
 void Camera_SetFov(void *, f32);
 void Vec_Scale(void *, void *, f32);
-void fn_1_7557D8(void *, void *);
 void StadiumView_SetShot(Stage_6EBFAC *, s32);
 void StadiumView_SetLight(Stage_6EBFAC *, s32);
 void Node_SetColor(void *, void *);
@@ -302,7 +302,7 @@ static inline Camera_6EBFAC *newCamera_6EBFAC(void) {
 }
 /* Makes the layers that are missing, with their lights and cameras. */
 extern "C" void StadiumView_CreateLayers(Stage_6EBFAC *self) {
-    void *root = MatchLoad_Get();
+    void *root = (void *)MatchLoad_Get();
     s32 kinds[3] = { 0, 1, 3 };
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -371,7 +371,7 @@ extern "C" void StadiumView_CreateLayers(Stage_6EBFAC *self) {
         } else {
             Vec4_6EBFAC at;
             setVec_6EBFAC(&at, 0.0f, 1.0f, 0.0f, 1.0f);
-            Camera_SetTarget(camera, &at);
+            Camera_SetTarget(camera, (f32 *)&at);
             Vec4_6EBFAC eye;
             setVec_6EBFAC(&eye, 0.0f, 50.0f, -200.0f, 1.0f);
             Camera_SetEye(camera, &eye);

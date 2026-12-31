@@ -1440,7 +1440,7 @@ struct O629068 { virtual void v08(); virtual void v0C(); virtual void v10(s32); 
 struct S629068 { u8 pad0[0x8B0]; void *m8B0; void *m8B4; void *m8B8[31]; };
 extern "C" void CalendarList_Fill(u8 *self);
 extern "C" int CalendarRowPtr_Get(int* arg0);
-extern "C" void ScrollListBase_ShowPageCounter(void *, void *, void *);
+extern "C" void ScrollListBase_ShowPageCounter(void *, s32, void *);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *arg0, void *arg1, void *arg2, s32 arg3);
 extern "C" int CursorFrameHolder_Get_38AA84(int* arg0);
 extern "C" void ScrollList_InitByIds(void *arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6);

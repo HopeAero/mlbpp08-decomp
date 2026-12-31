@@ -50,7 +50,7 @@ extern "C" s32 Node_IsVisible(void *);
 #pragma cplusplus reset
 
 s32 Text_GetSeasonText(s32);
-void HelpBox_SetText(void *, s32);
+void HelpBox_SetText(void *, void *);
 #pragma cplusplus on
 struct fn_1_515DA8_obj {
     u8 pad[0x38];
@@ -76,7 +76,6 @@ typedef struct { s32 a, b, c; } Unk1443E8;
 extern void *lbl_1_data_1443E8[];
 extern void *lbl_1_data_144400[];
 extern void QuickTurnMenu_CopyStep(void *, Unk1443E8 *);
-s32 CursorFrame_IsBlinking(void *);
 void CursorFrame_SetSizeKind(void *, s32);
 void Pane_SetPos(void *, void *);
 void QuickTurnMenu_SetStep(void *, s32);
@@ -172,7 +171,7 @@ extern "C" void QuickTurnMenu_Update(void *arg0) {
     fn_1_515DA8_obj *o = (fn_1_515DA8_obj *)arg0;
     if (*(s32*)((u8*)arg0 + 0xB8) != *(s32*)((u8*)arg0 + 0xBC)) {
         s32 r = Text_GetSeasonText(0x1B);
-        HelpBox_SetText(*(void**)((u8*)arg0 + 0xE4), r);
+        HelpBox_SetText(*(void**)((u8*)arg0 + 0xE4), (void *)r);
         *(s32*)((u8*)arg0 + 0xBC) = *(s32*)((u8*)arg0 + 0xB8);
     }
     (o->*(o->pm))();
@@ -244,7 +243,7 @@ extern "C" void QuickTurnMenu_UpdateButtons(void *arg0) {
 #pragma cplusplus reset
 
 void QuickTurnMenu_UpdateOptions(void* arg0) {
-    if (CursorFrame_IsBlinking(*(void**)((u8*)arg0 + 0xDC)) != 0) {
+    if (CursorFrame_IsBlinking((u8 *)(*(void**)((u8*)arg0 + 0xDC))) != 0) {
         if (SeasonOwnPartPanel_IsReleased(*(void**)((u8*)arg0 + 0xE8)) != 0) {
             ListCursor_SetIndex((u8*)arg0 + 0x48, 0);
             QuickTurnMenu_SetButtonFocus(arg0, 1);

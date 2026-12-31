@@ -58,6 +58,10 @@ s32 fn_80027190(void *, u16 **, s32 *, s32 *, s32);
 void fn_80027198(void *, s32 *);
 void fn_8002719C(void *, s32 *);
 void fn_8002729C(void *);
+void TexQuad_Show(void *, s32);
+void TexQuad_SetColor(void *, f32, f32, f32, f32);
+void TexQuad_SetMode(void *, s32);
+void SoundDirector_SetMatchSetup(void *);
 
 #ifdef __cplusplus
 }

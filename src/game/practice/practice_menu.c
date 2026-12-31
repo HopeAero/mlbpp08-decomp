@@ -17,6 +17,8 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_code.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -44,12 +46,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     }
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-#pragma cplusplus reset
-extern void ListCursor_SetIndex(void *, s32);
-void *Match_GetPracticeOptions(int);
-void Match_SetOptions(int, void *);
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
@@ -67,7 +63,6 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern s32 ListCursor_GetIndex(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -247,15 +242,12 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma cplusplus reset
 
 void Screen_UpdateLeave(void *);
-u8 *Match_GetPracticeSettings(void);
-void *Match_GetRules(void);
 
 #pragma cplusplus on
 
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus reset
@@ -266,7 +258,6 @@ extern "C" void CursorFrame_SetSize(void *, f32, f32);
 
 void Screen_Update(void *);
 
-void Match_SetOptionsAtStart(int, void *);
 #pragma scheduling off
 
 #pragma scheduling reset
@@ -301,7 +292,6 @@ struct VObj2A11C0 {
 #pragma cplusplus reset
 
 extern void *PracticeMenu_Create(void *);
-extern void *ListCursor_Destroy(void *, s32);
 extern void *lbl_1_data_6EF84[];
 /* The match settings word of Match_GetRules, with the two flags of Bits297E7C.b apart. */
 typedef struct Bits2A8078 {
@@ -367,8 +357,6 @@ void *PracticeMenu_New(void *arg0) {
     return p;
 }
 
-extern void *ListCursor_Create(void *);
-extern void ListCursor_InitGrid(void *, s32, s32, s32, s32);
 void *PracticeMenu_Create(void *arg0) {
     S2A8078 *self = (S2A8078 *)arg0;
     u8 *p;
@@ -383,7 +371,7 @@ void *PracticeMenu_Create(void *arg0) {
     self->unk2960 = 0;
     ListCursor_Create(self->cursor);
     ListCursor_InitGrid(self->cursor, 8, 2, 0, 0);
-    p = Match_GetPracticeSettings();
+    p = (u8 *)Match_GetPracticeSettings();
     ListCursor_SetIndex(self->cursor, *(u16 *)(p + 6));
     p[0] = 0;
     p[1] = 0;
@@ -396,7 +384,7 @@ void *PracticeMenu_Create(void *arg0) {
     bits->c = p[0x12];
     bits->f = 0;
     bits->d = 0;
-    q = Match_GetPracticeOptions(1);
+    q = (void *)Match_GetPracticeOptions(1);
     v = p[0xF];
     q[3] = 2;
     q[4] = v;
@@ -407,11 +395,11 @@ void *PracticeMenu_Create(void *arg0) {
     q[9] = 2;
     q[0xA] = v;
     q[0xB] = 10;
-    Match_SetOptions(0, Match_GetPracticeOptions(0));
-    Match_SetOptions(1, Match_GetPracticeOptions(1));
+    Match_SetOptions(0, (void *)Match_GetPracticeOptions(0));
+    Match_SetOptions(1, (void *)Match_GetPracticeOptions(1));
     Match_SetOptionPreset(0, p[0xE]);
-    Match_SetOptionsAtStart(0, Match_GetPracticeOptions(0));
-    Match_SetOptionsAtStart(1, Match_GetPracticeOptions(1));
+    Match_SetOptionsAtStart(0, (void *)Match_GetPracticeOptions(0));
+    Match_SetOptionsAtStart(1, (void *)Match_GetPracticeOptions(1));
     return self;
 }
 
@@ -482,12 +470,12 @@ extern "C" void PracticeMenu_Update(Menu_2A8004 *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         s32 chosen = ListCursor_GetIndex(self->cursor);
         Scene_SaveCursor(Scene_GetManager(), 0x2D, chosen);
-        u8 *settings = Match_GetPracticeSettings();
+        u8 *settings = (u8 *)Match_GetPracticeSettings();
         *(u16 *)(settings + 6) = ListCursor_GetIndex(self->cursor);
         switch (ListCursor_GetIndex(self->cursor)) {
         case 0: case 1: case 2: case 3: case 4: case 5:
-            Match_SetOptions(0, Match_GetPracticeOptions(0));
-            Match_SetOptions(1, Match_GetPracticeOptions(1));
+            Match_SetOptions(0, (void *)Match_GetPracticeOptions(0));
+            Match_SetOptions(1, (void *)Match_GetPracticeOptions(1));
             self->vfC0(0x2E, 0);
             break;
         case 6:
@@ -503,7 +491,7 @@ extern "C" void PracticeMenu_Update(Menu_2A8004 *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         self->vfC0(0x1A1, 0);
         Screen_SetState(self, 7);
-        u8 *settings = Match_GetPracticeSettings();
+        u8 *settings = (u8 *)Match_GetPracticeSettings();
         *(u16 *)(settings + 6) = 8;
         moved = 1;
     }
@@ -565,7 +553,7 @@ extern "C" void PracticeMenu_BuildParts(void *arg0) {
     for (i = 0; i < 8; i++) {
         Screen_AddPicture(self, 0x495, itemTextures_2A8004[i], 12);
     }
-    self->pointer = (VDelObj *)CursorFrame_New(Screen_GetLayer(self, 12), 0);
+    self->pointer = (VDelObj *)CursorFrame_New((void *)Screen_GetLayer(self, 12), 0);
     CursorFrame_SetSize(self->pointer, 111.0f, 42.0f);
     CursorFrame_SetKind(self->pointer, 3);
     Places_2A8748 places = { { 0x40000060, 0x40000064, 0x40000068 } };
@@ -583,7 +571,7 @@ extern "C" void PracticeMenu_BuildParts(void *arg0) {
     Pane_SetY(self->pointer, self->first.y + (item % 2) * self->step.y);
     Pane_SetRoot(self->pointer, 0);
     self->pointer->vf10(0);
-    self->help = (VDelObj *)HelpBox_New(Screen_GetLayer(self, 11), 0x100, 0x35);
+    self->help = (VDelObj *)HelpBox_New((void *)Screen_GetLayer(self, 11), 0x100, 0x35);
     Pane_SetRoot(self->help, 0);
     HelpBox_SetLines(self->help, 2);
     s16 *at = Layout_GetPlace(0x495, helpPlace_2A8004);
@@ -602,17 +590,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_6EF84[55] = {
     0, 0, (void *)PracticeMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)PracticeMenu_Release, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PracticeMenu_LoadFiles,

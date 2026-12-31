@@ -14,6 +14,10 @@
 #include "engine/2d/palette_anim.h"
 #include "game/match/hud/edge_marks.h"
 #include "game/season/search_session_and_feats.h"
+#include "engine/system/task.h"
+#include "game/match/match_load.h"
+#include "game/menu/keyboard.h"
+#include "game/profile/profile_table.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -41,7 +45,6 @@ static inline int Ready7537B4(u8 *p) {
     return a && b;
 }
 
-s32 MatchLoad_Open(s32, void *, s32);
 void *MatchTask_New(void *, int, u32);
 #pragma cplusplus on
 class V77499C {
@@ -73,8 +76,6 @@ static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 void MatchTask_RunSteps(u8 *arg0);
 void MatchTask_SetStepOwner(int *, int);
 void MatchTask_CreateSteps(s32 *);
-void Task_Kill(s32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 extern void *gAtBat[];
@@ -203,7 +204,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-void *ProfileTable_GetSideRecord(s32);
 
 #pragma dont_inline on
 
@@ -455,10 +455,10 @@ static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     } else {
         self->f294C[i] = 1;
     }
-    if (ProfileTable_GetSideRecord(i) != 0) {
-        if (ProfileRecord_IsUsed(ProfileTable_GetSideRecord(i)) != 0) {
+    if ((void *)ProfileTable_GetSideRecord(i) != 0) {
+        if (ProfileRecord_IsUsed((void *)ProfileTable_GetSideRecord(i)) != 0) {
             s32 &kind = self->f2A34[i];
-            kind = ProfileRecord_GetSlot(ProfileTable_GetSideRecord(i));
+            kind = ProfileRecord_GetSlot((void *)ProfileTable_GetSideRecord(i));
             ListCursor_SetIndex(&self->slot[i], kind);
         } else {
             self->f2A34[i] = 0xFF;
@@ -685,8 +685,6 @@ public:
 };
 extern "C" {
 void *MatchTask_Create(s32 *arg0, s32 arg1);
-void *Task_Start(void *, void *, s32);
-void Task_Kill(s32);
 #pragma dont_inline on
 void *MatchTask_New(void *arg0, int arg1, u32 arg2) {
     W77499C *p = (W77499C *)Memory_New(0x78);
@@ -696,7 +694,7 @@ void *MatchTask_New(void *arg0, int arg1, u32 arg2) {
     if (p != 0) {
         if (p->v1C() == 0) {
             if (p != 0) {
-                Task_Kill((s32)p);
+                Task_Kill((void *)p);
             }
             return 0;
         }
@@ -788,7 +786,6 @@ void MatchTask_RunSteps(u8 *arg0) {
 #pragma use_lmw_stmw reset
 
 void MatchTask_NextStep(void *);
-s32 MatchLoad_GetEnd(s32);
 void MatchTask_StepStart(u8 *arg0) {
     MatchTask_NextStep(arg0 + 0x40);
 }
@@ -816,22 +813,22 @@ extern "C" void MatchTask_StepMatch(u8 *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 void MatchTask_OpenMatch(u8 *arg0) {
-    *(s32 *)(arg0 + 0x38) = MatchLoad_Open(*(s32 *)(arg0 + 0x3C), arg0, -1);
+    *(s32 *)(arg0 + 0x38) = (s32)MatchLoad_Open((void *)(*(s32 *)(arg0 + 0x3C)), arg0, -1);
     MatchTask_NextStep(arg0 + 0x40);
 }
 
 void MatchTask_WaitMatch(u8 *arg0) {
-    switch (MatchLoad_GetEnd(*(s32 *)(arg0 + 0x38))) {
+    switch (MatchLoad_GetEnd((void *)(*(s32 *)(arg0 + 0x38)))) {
     case 1:
         if (*(s32 *)(arg0 + 0x38) != 0) {
-            Task_Kill(*(s32 *)(arg0 + 0x38));
+            Task_Kill((void *)(*(s32 *)(arg0 + 0x38)));
             *(s32 *)(arg0 + 0x38) = 0;
         }
         MatchTask_SetLevelStep((s32 *)(arg0 + 0x40), 0, 2);
         break;
     case 2:
         if (*(s32 *)(arg0 + 0x38) != 0) {
-            Task_Kill(*(s32 *)(arg0 + 0x38));
+            Task_Kill((void *)(*(s32 *)(arg0 + 0x38)));
             *(s32 *)(arg0 + 0x38) = 0;
         }
         MatchTask_SetLevelStep((s32 *)(arg0 + 0x40), 0, 3);
@@ -851,7 +848,6 @@ void ModeMatch_StoreMatchResult(void *);
 int fn_1_775068(void);
 void MatchTask_SetStep(s32 *p, s32 val);
 s32 Fade_SetOpacity(f32);
-void League_GetNextMatch(void *, void *);
 extern u8 *gMatch;
 extern u8 *gGameState;
 #pragma dont_inline on
@@ -897,7 +893,7 @@ s2:
             s32 a;
             s32 b;
             u8 *h;
-            League_GetNextMatch(&a, &b);
+            League_GetNextMatch((s32)&a, (s32)&b);
             h = gMatch;
             if ((*(u8 **)(h + 0x78))[3] == a) {
                 ModeMatch_StoreResult(ModeMatch_Get(), *(void **)(h + 0x78), *(void **)(h + 0x7C), 0);
@@ -1041,7 +1037,9 @@ s32 MatchTask_HasStepChanged(void *arg0) {
 }
 #pragma optimize_for_size reset
 
-void __register_global_object(s32 arg0, s32 arg1, void *arg2) {
+void __register_global_object(void *arg0_, void *arg1_, void *arg2) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
     extern void *__global_destructor_chain;
     ((void **)arg2)[0] = __global_destructor_chain;
     ((s32 *)arg2)[1] = arg1;

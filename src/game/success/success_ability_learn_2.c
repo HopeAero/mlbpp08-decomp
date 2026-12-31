@@ -5,6 +5,7 @@
 #include "game/success/success_ability_list.h"
 #include "game/match/match_setup.h"
 #include "game/success/success_settings.h"
+#include "game/roster/player_code.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -15,7 +16,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern void CursorFrame_SetSize(void *, f32, f32);
 
 #include "item_data.h"
-extern s8 Player_GetCatcherTrait(void *);
 extern u8 lbl_1_bss_BA58[];
 
 #pragma dont_inline on

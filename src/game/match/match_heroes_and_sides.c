@@ -21,6 +21,8 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/stadium/ballpark.h"
 #include "game/ui/glyph_text.h"
+#include "game/match/announcer.h"
+#include "game/match/at_bat/at_bat_input.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -1118,7 +1120,7 @@ void SideChange_ChooseAtBatStart(void) {
     lbl_1_bss_12010 = 1;
 }
 #pragma dont_inline reset
-   void Match_StartTiebreak(void);  void Announcer_CallSideChange(void *);
+   void Match_StartTiebreak(void);  
 /* Changes sides: notes the runs, moves the inning on and gives each team its new role. */
 void Match_ChangeSides(void) {
     void Match_ApplyPlaySettings(void);
@@ -1321,7 +1323,7 @@ void Match_PlayEndCheer(void) {
 typedef struct E324BC8 { s32 p; u8 v; u8 f; u8 pad[2]; } E324BC8;
 typedef struct { u8 pad[0x37CCC]; E324BC8 e[4]; } G324BC8;
 #define B gAtBat
-s32 Lineup_GetPreviousSpot(s32);  void SuccessMatch_MarkOwnCharge(void *, s32);
+s32 Lineup_GetPreviousSpot(s32);  
 /* Extra innings with the tiebreak rule: the bases start loaded and with one out. */
 void Match_StartTiebreak(void) {
     s32 a;
@@ -1347,7 +1349,7 @@ void Match_StartTiebreak(void) {
     v = (*(u8 **)(G + 0x19EF4) + n * 6)[8];
     for (k = 1; k < 4; k++) {
         B[k * 8 + 0x37CD0] = v;
-        SuccessMatch_MarkOwnCharge(&((G324BC8 *)B)->e[k], 1);
+        SuccessMatch_MarkOwnCharge((u8 *)(&((G324BC8 *)B)->e[k]), 1);
         ((G324BC8 *)B)->e[k].p = *(s32 *)(gMatch + 0x19F04);
         ((G324BC8 *)B)->e[k].f = 1;
     }
@@ -1378,7 +1380,7 @@ void Screen_StartFadeOut(u32 arg0) {
 
 /* Uncovers the picture in a given number of frames. */
 void Screen_StartFadeIn(s32 arg0) {
-    void Fade_UncoverFrom(int, int, int, int);
+    s32 Fade_UncoverFrom(s32, s32, s32, s32);
     Fade_UncoverFrom(arg0, 0, 0, 0);
 }
 
@@ -1616,7 +1618,6 @@ void Match_PickAllStarMvp(void) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLifeMode(void);
     extern s32 Season_IsAllStarDay(void *);
-    extern void AllStar_SetMvp(s32);
     u8 *team;
     if ((Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) && Season_IsAllStarDay(Season_GetCalendar()) != 0) {
         if (gMatch[0x1A074] != 0xFF && gMatch[0x1A075] != 0xFF) {
@@ -1649,9 +1650,9 @@ void Match_PickAllStarMvp(void) {
         }
         if ((Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) && Season_IsAllStarDay(Season_GetCalendar()) != 0) {
             if (gMatch[0x1A075] != 0xFF) {
-                AllStar_SetMvp(*(u16 *)(*(u8 **)(gMatch + 0x1A070) + gMatch[0x1A075] * 0x2C + 0xF8));
+                AllStar_SetMvp((void *)(*(u16 *)(*(u8 **)(gMatch + 0x1A070) + gMatch[0x1A075] * 0x2C + 0xF8)));
             } else if (gMatch[0x1A085] != 0xFF) {
-                AllStar_SetMvp(*(u16 *)(*(u8 **)(gMatch + 0x1A080) + gMatch[0x1A085] * 0x2C + 0xF8));
+                AllStar_SetMvp((void *)(*(u16 *)(*(u8 **)(gMatch + 0x1A080) + gMatch[0x1A085] * 0x2C + 0xF8)));
             }
         }
     }
@@ -1659,7 +1660,6 @@ void Match_PickAllStarMvp(void) {
 void Match_PickBattingHero(void); void Match_PickPitchingHero(void); void Match_PickAllStarMvp(void);
 /* Picks the best batter and pitcher of the winning team and gives them merit. */
 void Match_PickHeroes(void) {
-    void AllStar_SetMvp(s32);
     s32 Season_IsAllStarDay(void *);
     if (*(s32 *)(gMatch + 0x78) != 0) {
         ((s32 (*)())Memory_ClearBytes)(gMatch + 0x1A070, 0x10);
@@ -2260,7 +2260,7 @@ typedef struct { u16 b0 : 1; u16 b1 : 1; u16 b2 : 1; u16 b3 : 1; u16 b4 : 1; u16
 typedef struct { u8 pad0[0x1c]; u8 x1c; u8 pad1[0x6c7 - 0x1d]; u8 x6c7; u8 pad2[0x6d8 - 0x6c8]; u8 team[0x77a0 - 0x6d8]; u8 tbl[0x19ef0 - 0x77a0]; u8 *p19ef0; u8 *p19ef4; u8 pad3[0x19f08 - 0x19ef8]; u8 x19f08; u8 pad4[0x19f98 - 0x19f09]; u8 x19f98; } G327230;
 typedef struct { u8 pad[0x1a1]; u8 x1a1; u8 x1a2; u8 x1a3; } E327230;
 extern u8 *gMiniMatch;
-In327230 *SuccessMatch_GetPlayChoices(void);
+u8 *SuccessMatch_GetPlayChoices(void);
 #define G ((G327230 *)gMatch)
 #define E ((E327230 *)gMiniMatch)
 
@@ -2295,7 +2295,7 @@ unsigned char Match_CheckOwnPart(void * unused0) {
     if (Match_IsSeasonMode()) {
         in = SeasonOptions_GetOwnPart();
     } else if (Match_IsSuccessMode()) {
-        in = SuccessMatch_GetPlayChoices();
+        in = (In327230 *)SuccessMatch_GetPlayChoices();
     } else if (Match_IsLifeMode()) {
         if (LifeMatch_IsOwnTurn(team)) {
             ret = 0;

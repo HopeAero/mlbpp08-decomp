@@ -128,6 +128,7 @@ s32 Traits_HasPopularPitcher(void *);
 s32 Traits_HasBarehand(void *);
 void Player_SetHomeRuns(void *, u16);
 void Player_SetRunsBattedIn(void *, u16);
+void Traits_SetPitcherRole(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -14,6 +14,9 @@
 #include "game/season/ui/season_practice_pitch_row.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/season/ui/season_practice_player_card.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -182,7 +185,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -197,7 +199,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -209,7 +210,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
@@ -227,11 +227,6 @@ Unk6AE4A4 *SeasonPracticeRoomPanel_New(void *arg0);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
-
-#pragma cplusplus reset
 
 s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
@@ -272,7 +267,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 #pragma cplusplus reset
 
 extern void NumberTextHolder_Init(void *, s32);
-
 
 #pragma cplusplus on
 class Unk6A8774 {
@@ -322,7 +316,6 @@ typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
 extern void PlayerPlateHolder_Init(void *, s32);
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -435,7 +428,6 @@ extern "C" void *PictureHolder_Access(void *);
 
 extern void SeasonPracticeGradeHolder_Init(int *, int);
 extern void *SeasonPracticeGradeHolder_Destroy(void *, int);
-extern void *SeasonPracticePage_Create(void *);
 extern void *lbl_1_data_160A20[];
 void SeasonPracticeGradeHolder_InitNull(void *);
 void SeasonPracticeArrowHolder_InitNull(void *);
@@ -460,7 +452,6 @@ void SeasonPracticeArrowHolder_InitNull(void *arg0) { SeasonPracticeArrowHolder_
 
 void SeasonPracticeGradeHolder_InitNull(void *arg0) { SeasonPracticeGradeHolder_Init(arg0, 0); }
 
-extern void SeasonPracticePage_Destroy(void *, s32);
 void *SeasonPracticeFielderPage_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         __destroy_arr(arg0 + 0x12C, SeasonPracticeArrowHolder_Destroy, 4, 7);
@@ -469,7 +460,7 @@ void *SeasonPracticeFielderPage_Destroy(u8 *arg0, s32 arg1) {
         PictureHolder_Destroy(arg0 + 0xE4, -1);
         PlayerPlateHolder_Destroy(arg0 + 0xE0, -1);
         WindowHolder_Destroy(arg0 + 0xDC, -1);
-        SeasonPracticePage_Destroy(arg0, 0);
+        SeasonPracticePage_Destroy((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -510,7 +501,7 @@ extern "C" Unk6AE4A4 *SeasonPracticeFielderPage_New(void *arg0) {
 extern "C" s32 SeasonPracticeGradeHolder_Access(s32 *arg0);
 class V6AE918 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *); };
 extern "C" {
-u8 Player_GetTrajectory(void *); void GradeIcon_ShowPlayerValue(s32, void *, s32); u8 Player_GetContact(void *); u8 Player_GetPower(void *); u8 Player_GetRunSpeed(void *); u8 Player_GetArmStrength(void *); u8 Player_GetFielding(void *); u8 Player_GetErrorResistance(void *);
+  u8 Player_GetContact(void *); u8 Player_GetPower(void *); u8 Player_GetRunSpeed(void *); u8 Player_GetArmStrength(void *); u8 Player_GetFielding(void *); u8 Player_GetErrorResistance(u8 *);
 u8 Player_GetThrowingHand(void *); u8 Player_GetBattingSide(void *);
 }
 #pragma cplusplus on
@@ -520,7 +511,6 @@ struct V6AE51C { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O6AE51C { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 extern "C" void SeasonPracticeGradeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 extern "C" void PictureHolder_Set(void *, void *);
-extern "C" void SeasonPracticePage_Build(void *);
 extern "C" void PlayerPlateHolder_Set(void *, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
@@ -528,7 +518,6 @@ extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern "C" void Math_SetPoint(void *, f32, f32);
-extern "C" void *GradeIcon_CreateIn(void *);
 extern "C" void *NumberTextHolder_Get(void *);
 extern "C" void Vec_Scale(void *, void *, f32);
 extern "C" void Vec_Subtract(void *, void *, void *);
@@ -614,23 +603,23 @@ extern "C" void SeasonPracticeFielderPage_ShowPlayer(u8 *self, void *arg1) {
     s32 x;
     s32 n;
     ((V6AE918 *)PlayerPlateHolder_Access(self + 0xe0))->v44(arg1);
-    x = Player_GetTrajectory(arg1);
+    x = Player_GetTrajectory((u8 *)arg1);
     NumberText_SetValue(NumberTextHolder_Access(self + 0x110), x + 1, 1, 0);
-    GradeIcon_ShowPlayerValue(SeasonPracticeGradeHolder_Access((s32 *)(self + 0xe8)), arg1, 0xc);
-#define P(f, a, b, c) x = f(arg1); NumberText_SetValue(NumberTextHolder_Access(self + a), x, 1, 0); GradeIcon_ShowPlayerValue(SeasonPracticeGradeHolder_Access((s32 *)(self + b)), arg1, c);
+    GradeIcon_ShowPlayerValue((void *)(SeasonPracticeGradeHolder_Access((s32 *)(self + 0xe8))), arg1, 0xc);
+#define P(f, a, b, c) x = f(arg1); NumberText_SetValue(NumberTextHolder_Access(self + a), x, 1, 0); GradeIcon_ShowPlayerValue((void *)(SeasonPracticeGradeHolder_Access((s32 *)(self + b))), arg1, c);
     P(Player_GetContact, 0x114, 0xec, 0)
     P(Player_GetPower, 0x118, 0xf0, 1)
     P(Player_GetRunSpeed, 0x11c, 0xf4, 2)
     P(Player_GetArmStrength, 0x120, 0xf8, 3)
     P(Player_GetFielding, 0x124, 0xfc, 4)
-    x = Player_GetErrorResistance(arg1);
+    x = Player_GetErrorResistance((u8 *)arg1);
     NumberText_SetValue(NumberTextHolder_Access(self + 0x128), x, 1, 0);
-    GradeIcon_ShowPlayerValue(SeasonPracticeGradeHolder_Access((s32 *)(self + 0x100)), arg1, 5);
+    GradeIcon_ShowPlayerValue((void *)(SeasonPracticeGradeHolder_Access((s32 *)(self + 0x100))), arg1, 5);
     n = Player_GetBattingSide(arg1) + Player_GetThrowingHand(arg1) * 3;
     ((void (*)(void *, s32, s32))Picture_Load)(PictureHolder_Access(self + 0xe4), 0x13a, throwsBatsPictures_6AE51C[n]);
-    GradeIcon_ShowPlayerValue(SeasonPracticeGradeHolder_Access((s32 *)(self + 0x104)), arg1, 0xd);
-    GradeIcon_ShowPlayerValue(SeasonPracticeGradeHolder_Access((s32 *)(self + 0x108)), arg1, 0xe);
-    GradeIcon_ShowPlayerValue(SeasonPracticeGradeHolder_Access((s32 *)(self + 0x10c)), arg1, 0xf);
+    GradeIcon_ShowPlayerValue((void *)(SeasonPracticeGradeHolder_Access((s32 *)(self + 0x104))), arg1, 0xd);
+    GradeIcon_ShowPlayerValue((void *)(SeasonPracticeGradeHolder_Access((s32 *)(self + 0x108))), arg1, 0xe);
+    GradeIcon_ShowPlayerValue((void *)(SeasonPracticeGradeHolder_Access((s32 *)(self + 0x10c))), arg1, 0xf);
 #undef P
 }
 #pragma cplusplus reset
@@ -751,7 +740,6 @@ void SeasonPracticeRoomPanel_SetFull(u8 *arg0, s32 arg1) {
     Window_FlushBatch();
 }
 
-extern void *Screen_AttachNodeAt(void *, void *, s32);
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_160A20[34] = {

@@ -94,7 +94,7 @@ struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(1
 
 #pragma cplusplus reset
 
-extern s32 PackedPlayer_GetThrowingHand(s32);
+extern u8 PackedPlayer_GetThrowingHand(void *);
 
 #pragma cplusplus on
 extern "C" {
@@ -628,7 +628,7 @@ void LifePracticePanel_ShowPitches(void *self_) {
         c = tbl.t[(u8)i];
         a = ((Bits408588 *)fn_1_40888C(*(s32 *)(self + 0x4c0), (u8)(c - 1)))->a;
         b = ((Bits408588 *)fn_1_40888C(*(s32 *)(self + 0x4c0), (u8)(c - 1)))->b;
-        if ((u8)PackedPlayer_GetThrowingHand(*(s32 *)(self + 0xdc)) == 1) {
+        if ((u8)PackedPlayer_GetThrowingHand((void *)(*(s32 *)(self + 0xdc))) == 1) {
             u8 k;
             switch (c) {
             case 6: k = 2; break;

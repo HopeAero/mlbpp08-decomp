@@ -22,6 +22,9 @@
 #include "game/season/ui/travel_map.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 typedef struct { s32 a[4]; } Tbl2D50;
 void *Picture_AddFromFile(s32, s32, s32, s32);
@@ -75,9 +78,7 @@ void Keyboard_SetLetterSet(void *, s32);
 
 void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_3E48[];
-void PageCounter_SetPage(void *, s32);
 extern void *memcpy(void *, const void *, u32);
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -98,7 +99,7 @@ s32 ListCursor_MoveDown(void *);
 
 #pragma function_align reset
 
-s32 TextField_TypeChar(void *, s32);
+s32 TextField_TypeChar(void *, u16 *);
 #pragma cplusplus on
 #pragma inline_depth(0)
 
@@ -108,10 +109,8 @@ s32 TextField_TypeChar(void *, s32);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_CreatePanel(s32, s32);
 void Panel_SetPalette(void *, s32);
-void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
-void *CursorFrame_New(s32, s32);
+void KeyboardScreen_BuildParts(void *, void *, s32, s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
 
@@ -486,11 +485,11 @@ extern "C" int LogoTextMenu_SelectOption(void *arg0) {
     return 1;
 }
 
-extern s32 TextField_TypeChar(void *, s32);
+extern s32 TextField_TypeChar(void *, u16 *);
 #pragma cplusplus on
 /* Adds a letter to the team's logo. */
 extern "C" void LogoTextMenu_TypeLetter(VObj41298 *arg0, s32 arg1) {
-    if (TextField_TypeChar(fn_1_CA6FC(arg0), arg1) != 0) {
+    if (TextField_TypeChar(fn_1_CA6FC(arg0), (u16 *)arg1) != 0) {
         ListCursor_SetIndex((u8 *)arg0 + 0x2B5C, 3);
         arg0->vF0();
         LogoTextMenu_SetOnKeyboard(arg0, 0);
@@ -549,7 +548,7 @@ void LogoTextMenu_ChangeUnderline(void *arg0, u32 arg1) {
         Arrange_GetEditedSlot()[0x56]++;
     }
     Arrange_GetEditedSlot()[0x56] %= 3;
-    PageCounter_SetPage(M2C_FIELD(arg0, void **, 0x3120), Arrange_GetEditedSlot()[0x56] + 1);
+    PageCounter_SetPage((u8 *)M2C_FIELD(arg0, void **, 0x3120), Arrange_GetEditedSlot()[0x56] + 1);
     LogoLetters_ShowRecord(M2C_FIELD(arg0, void **, 0x2BCC), Arrange_GetEditedSlot() + 0x42);
     LogoLetters_SetText(M2C_FIELD(arg0, void **, 0x2BCC), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
     Picture_Load((u8 *)arg0 + 0x2D10, 0x94A, leftTex42[Arrange_GetEditedSlot()[0x56]]);
@@ -567,14 +566,8 @@ void LogoTextMenu_Confirm(void *arg0) {
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_CreatePanel(s32, s32);
 void LogoTextMenu_BuildButtons(u8 *arg0);
 u8 *Arrange_GetEditedSlot(void);
-void *PageCounter_New(void *, s32);
-void PageCounter_SetColor(void *, s32);
-void PageCounter_SetPartPos(void *, s32, f32, f32);
-void PageCounter_SetPage(void *, s32);
-void PageCounter_SetTotal(void *, s32);
 void LogoTextMenu_ChangeUnderline(void *arg0, u32 arg1);
 #define OB(o) (*(C431E4 **)(p + (o)))
 /* Builds the Logo Text screen: preview, keyboard, buttons and underline. */
@@ -585,13 +578,13 @@ void LogoTextMenu_Build(u8 *p) {
 
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, 0x94a, 0x400000e0);
-    o = Screen_CreatePanel(Screen_GetLayer(p, 5), 0);
+    o = Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
     *(void **)(p + 0x2b54) = o;
     Pane_SetRoot(o, 0);
     OB(0x2b54)->m13(466.0f, 48.0f);
     Pane_SetPosXY(OB(0x2b54), v.x, v.y);
     Layout_LoadPoint(&v, 0x94a, 0x400000e4);
-    o = Screen_CreatePanel(Screen_GetLayer(p, 5), 0);
+    o = Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
     *(void **)(p + 0x2b58) = o;
     Pane_SetRoot(o, 0);
     OB(0x2b58)->m13(466.0f, 125.0f);
@@ -606,15 +599,15 @@ void LogoTextMenu_Build(u8 *p) {
     Pane_SetRoot(o, 0);
     LogoLetters_SetMode(OB(0x2bcc), 1);
     Pane_SetPosXY(OB(0x2bcc), v.x, v.y);
-    KeyboardScreen_BuildParts(p, Screen_GetLayer(p, 0xb), 7, 1, 0);
+    KeyboardScreen_BuildParts(p, (void *)Screen_GetLayer(p, 0xb), 7, 1, 0);
     LogoTextMenu_BuildButtons(p);
-    o = CursorFrame_New(Screen_GetLayer(p, 0xb), 6);
+    o = CursorFrame_New((void *)Screen_GetLayer(p, 0xb), 6);
     *(void **)(p + 0x2b50) = o;
     Pane_SetRoot(o, 0);
     CursorFrame_SetSize(OB(0x2b50), 95.0f, 27.0f);
     OB(0x2b50)->m2(0);
     Layout_LoadPoint(&v, 0x94a, 0x400000f0);
-    o = Screen_CreatePanel(Screen_GetLayer(p, 5), 1);
+    o = Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 1);
     *(void **)(p + 0x2d00) = o;
     Panel_SetPalette(o, 0);
     OB(0x2d00)->m13(156.0f, 80.0f);
@@ -651,7 +644,7 @@ void LogoTextMenu_Build(u8 *p) {
     }
     *(s32 *)(p + 0x3124) = Arrange_GetEditedSlot()[0x56] + 1;
     *(s32 *)(p + 0x3128) = 3;
-    PageCounter_SetPage(*(void **)(p + 0x3120), *(s32 *)(p + 0x3124));
+    PageCounter_SetPage((u8 *)(*(void **)(p + 0x3120)), *(s32 *)(p + 0x3124));
     PageCounter_SetTotal(*(void **)(p + 0x3120), *(s32 *)(p + 0x3128));
     LogoTextMenu_ChangeUnderline(p, 0);
 }
@@ -745,7 +738,6 @@ s32 Input_IsCancelPressed(s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma fp_contract off
@@ -768,11 +760,6 @@ extern "C" void Screen_WaitFiles(void *);
 
 #pragma fp_contract reset
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-
-#pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on

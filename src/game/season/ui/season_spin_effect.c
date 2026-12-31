@@ -455,7 +455,6 @@ extern "C" void SeasonSpinEffect_Update(Ptmf593B1C *arg0) {
 
 struct V593B5C { virtual void vf08(); virtual void vf0C(f32); virtual void vf10(); virtual int vf14(); };
 extern "C" void *SeasonAnimatedPicture_GetPicture(void *);
-extern "C" void Pane_SetRotX(void *, f32);
 extern "C" void *lbl_1_data_14CCF4[];
 
 extern "C" void SeasonSpinEffect_StepIdle(void) {
@@ -480,7 +479,6 @@ struct Q593CEC { f32 x, y, z, w; };
 extern "C" void SeasonAnimatedPicture_Finish(void *);
 extern "C" void Vec_Scale2(Q593CEC *, Q593CEC *);
 extern "C" void Vec_Add(void *, void *, void *);
-extern "C" void Pane_SetScale(void *, void *);
 extern "C" Q593CEC lbl_1_bss_1EBE0;
 extern "C" Q593CEC lbl_1_bss_1EBD0;
 extern "C" void *lbl_1_data_14CD0C[];

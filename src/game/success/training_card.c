@@ -7,8 +7,9 @@
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/2d/picture_group.h"
+#include "engine/file/surf_builder.h"
 
-extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class V228A_A { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
@@ -151,10 +152,6 @@ extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 class Trophy3D { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" {
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(int, int, int);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
@@ -193,7 +190,7 @@ extern "C" void TrainingCard_Build(void *arg0) {
     Screen_AttachNode(self + 0xe0, self);
     Pane_SetRoot(self + 0xe0, 0);
     *(void **)(self + 0xdc) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(s32 *)(self + 0xdc), trophyArchives[0], 0x40043E80);
+    SurfBuilder_AddGroup((void *)(*(s32 *)(self + 0xdc)), trophyArchives[0], 0x40043E80);
     Picture_SetData(self + 0xe0, SurfBuilder_Build(*(void **)(self + 0xdc), 1));
     for (s32 i = 0; i < 3; i++) {
         Screen_AttachNode(self + 0x1f0 + i * 0x100, self);
@@ -207,15 +204,15 @@ extern "C" void TrainingCard_Build(void *arg0) {
     } else {
         Picture_SetPaletteOffset(self + 0x2f0, lbl_1_bss_BA58[0x56] << 4);
     }
-    Layout_LoadPoint(b, (void *)trophyArchives[0], (void *)0x40043CA0);
-    Layout_LoadPoint(a, (void *)trophyArchives[0], (void *)trophyJoints[0]);
+    Layout_LoadPoint(b, (s32)trophyArchives[0], 0x40043CA0);
+    Layout_LoadPoint(a, (s32)trophyArchives[0], (s32)trophyJoints[0]);
     Vec_Subtract(diff, a, b);
     pos[0] = diff[0];
     pos[1] = diff[1];
     pos[2] = diff[2];
     pos[3] = diff[3];
     *(void **)(self + 0x1e4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(s32 *)(self + 0x1e4), trophyArchives[0], trophyMotions[self[0x4fb]]);
+    SurfBuilder_AddGroup((void *)(*(s32 *)(self + 0x1e4)), trophyArchives[0], trophyMotions[self[0x4fb]]);
     Picture_SetData(self + 0x3f0, SurfBuilder_Build(*(void **)(self + 0x1e4), 1));
     Pane_SetPos(self + 0x3f0, pos);
     if (self[0x4fb] != 0) {
@@ -273,12 +270,8 @@ extern "C" void TrainingCard_TurnFaceDown(void *arg0) {
 
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" void SurfBuilder_Clear(void *);
 extern "C" void TrainingCard_ShowSuccess(u8 *arg0) {
     extern void Vec_Subtract(void *, void *, void *);
-    extern void SurfBuilder_Clear(void *);
-    extern void SurfBuilder_AddGroup(int, int, int);
-    extern void *SurfBuilder_Build(void *, s32);
     f32 diff[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -298,8 +291,8 @@ extern "C" void TrainingCard_ShowSuccess(u8 *arg0) {
     a[1] = 0.0f;
     a[0] = 0.0f;
     a[3] = 1.0f;
-    Layout_LoadPoint(b, (void *)trophyArchives[0], (void *)0x40043CA0);
-    Layout_LoadPoint(a, (void *)trophyArchives[0], (void *)trophyJoints[0]);
+    Layout_LoadPoint(b, (s32)trophyArchives[0], 0x40043CA0);
+    Layout_LoadPoint(a, (s32)trophyArchives[0], (s32)trophyJoints[0]);
     Vec_Subtract(diff, a, b);
     pos[0] = diff[0];
     pos[1] = diff[1];
@@ -308,7 +301,7 @@ extern "C" void TrainingCard_ShowSuccess(u8 *arg0) {
     Picture_Load(arg0 + 0x1F0, trophyArchives[0], trophyModels[0]);
     Picture_SetPaletteOffset(arg0 + 0x2F0, lbl_1_bss_BA58[0x56] << 4);
     SurfBuilder_Clear(*(void **)(arg0 + 0x1E4));
-    SurfBuilder_AddGroup(*(s32 *)(arg0 + 0x1E4), trophyArchives[0], trophyMotions[0]);
+    SurfBuilder_AddGroup((void *)(*(s32 *)(arg0 + 0x1E4)), trophyArchives[0], trophyMotions[0]);
     Picture_SetData(arg0 + 0x3F0, SurfBuilder_Build(*(void **)(arg0 + 0x1E4), 1));
     Pane_SetPos(arg0 + 0x3F0, pos);
     for (i = 0; i < 3; i++) {
@@ -340,8 +333,8 @@ extern "C" void TrainingCard_ShowFailure(u8 *self) {
     a[1] = 0.0f;
     a[0] = 0.0f;
     a[3] = 1.0f;
-    Layout_LoadPoint(b, (void *)trophyArchives[0], (void *)0x40043CA0);
-    Layout_LoadPoint(a, (void *)trophyArchives[0], (void *)trophyJoints[0]);
+    Layout_LoadPoint(b, (s32)trophyArchives[0], 0x40043CA0);
+    Layout_LoadPoint(a, (s32)trophyArchives[0], (s32)trophyJoints[0]);
     Vec_Subtract(diff, a, b);
     pos[0] = diff[0];
     pos[1] = diff[1];
@@ -350,7 +343,7 @@ extern "C" void TrainingCard_ShowFailure(u8 *self) {
     Picture_Load(self + 0x1f0, trophyArchives[0], trophyModels[1]);
     Picture_SetPaletteOffset(self + 0x2f0, 0x60);
     SurfBuilder_Clear(*(void **)(self + 0x1e4));
-    SurfBuilder_AddGroup(*(s32 *)(self + 0x1e4), trophyArchives[0], trophyMotions[1]);
+    SurfBuilder_AddGroup((void *)(*(s32 *)(self + 0x1e4)), trophyArchives[0], trophyMotions[1]);
     Picture_SetData(self + 0x3f0, SurfBuilder_Build(*(void **)(self + 0x1e4), 1));
     Pane_SetPos(self + 0x3f0, pos);
     for (s32 i = 0; i < 3; i++) {
@@ -399,8 +392,8 @@ extern "C" void TrainingCard_ShowResult(void *arg0) {
         a[1] = 0.0f;
         a[0] = 0.0f;
         a[3] = 1.0f;
-        Layout_LoadPoint(b, (void *)trophyArchives[0], (void *)0x40043CA0);
-        Layout_LoadPoint(a, (void *)trophyArchives[0], (void *)trophyJoints[0]);
+        Layout_LoadPoint(b, (s32)trophyArchives[0], 0x40043CA0);
+        Layout_LoadPoint(a, (s32)trophyArchives[0], (s32)trophyJoints[0]);
         Vec_Subtract(diff, a, b);
         pos[0] = diff[0];
         pos[1] = diff[1];
@@ -409,7 +402,7 @@ extern "C" void TrainingCard_ShowResult(void *arg0) {
         Picture_Load(self + 0x1f0, trophyArchives[0], trophyModels[1]);
         Picture_SetPaletteOffset(self + 0x2f0, 0x60);
         SurfBuilder_Clear(*(void **)(self + 0x1e4));
-        SurfBuilder_AddGroup(*(s32 *)(self + 0x1e4), trophyArchives[0], trophyMotions[1]);
+        SurfBuilder_AddGroup((void *)(*(s32 *)(self + 0x1e4)), trophyArchives[0], trophyMotions[1]);
         Picture_SetData(self + 0x3f0, SurfBuilder_Build(*(void **)(self + 0x1e4), 1));
         Pane_SetPos(self + 0x3f0, pos);
         for (s32 i = 0; i < 3; i++) {
@@ -438,8 +431,8 @@ extern "C" void TrainingCard_ShowResult(void *arg0) {
         a[1] = 0.0f;
         a[0] = 0.0f;
         a[3] = 1.0f;
-        Layout_LoadPoint(b, (void *)trophyArchives[0], (void *)0x40043CA0);
-        Layout_LoadPoint(a, (void *)trophyArchives[0], (void *)trophyJoints[0]);
+        Layout_LoadPoint(b, (s32)trophyArchives[0], 0x40043CA0);
+        Layout_LoadPoint(a, (s32)trophyArchives[0], (s32)trophyJoints[0]);
         Vec_Subtract(diff, a, b);
         pos[0] = diff[0];
         pos[1] = diff[1];
@@ -448,7 +441,7 @@ extern "C" void TrainingCard_ShowResult(void *arg0) {
         Picture_Load(self + 0x1f0, trophyArchives[0], trophyModels[0]);
         Picture_SetPaletteOffset(self + 0x2f0, lbl_1_bss_BA58[0x56] << 4);
         SurfBuilder_Clear(*(void **)(self + 0x1e4));
-        SurfBuilder_AddGroup(*(s32 *)(self + 0x1e4), trophyArchives[0], trophyMotions[0]);
+        SurfBuilder_AddGroup((void *)(*(s32 *)(self + 0x1e4)), trophyArchives[0], trophyMotions[0]);
         Picture_SetData(self + 0x3f0, SurfBuilder_Build(*(void **)(self + 0x1e4), 1));
         Pane_SetPos(self + 0x3f0, pos);
         for (s32 i = 0; i < 3; i++) {

@@ -16,6 +16,8 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/match/game_root.h"
+#include "game/screen.h"
+#include "game/ui/batter_grade_row.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -66,8 +68,6 @@ public:
 };
 #pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
-
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 struct DtorC1370 {
@@ -137,14 +137,10 @@ public:
 };
 #pragma cplusplus reset
 extern void *Keyboard_New();
-extern void Math_ClearVec4(void *);
 const s32 lbl_1_rodata_BFA0[2] = { 0x400001B4, 0x40009BB0 };
 typedef struct { s32 v[2]; } CA648Tbl;
 #pragma dont_inline on
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, s32);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -421,7 +417,7 @@ extern "C" void KeyboardScreen_CreatePanels(void *arg0, void *arg1, s32 arg2) {
     f32 ofs[4] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     if (arg2 != 0) {
-        Math_CopyVec4_F118(pos, arg2);
+        Math_CopyVec4_F118(pos, (void *)arg2);
     } else {
         Layout_LoadPoint(pos, 0x203, 0x40000110);
     }
@@ -525,7 +521,7 @@ void KeyboardScreen_CreateButtonPictures(void *arg0, void *arg1, s32 arg2) {
     q = (u8 *)arg0 + 0x2950;
     p = tmp;
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(q, (s32)arg1);
+        Screen_AttachNode(q, (void *)arg1);
         Pane_SetRoot(q, 0);
         Picture_Load(q, 0x203, *p);
         q += 0x100;
@@ -645,7 +641,7 @@ void *Keyboard_New(s32 arg0, s32 arg1, s32 arg2) {
         p = Keyboard_Create(p, arg1, arg2);
     }
     if (p != 0) {
-        Screen_AttachNode(p, arg0);
+        Screen_AttachNode(p, (void *)arg0);
         Pane_SetRoot(p, 0);
         Keyboard_Build(p);
     }

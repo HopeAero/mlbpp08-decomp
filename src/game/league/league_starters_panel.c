@@ -21,6 +21,8 @@
 #include "game/ui/panel.h"
 #include "game/life/life_trait_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/roster/player_pack.h"
+#include "game/season/ui/season_screen.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -122,7 +124,7 @@ extern u32 lbl_1_data_12A150[3];
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void Vec_Add(void *, void *, void *);
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 extern f32 lbl_1_rodata_28DD8[];
 extern const f32 lbl_1_rodata_28DDC[];
@@ -581,7 +583,7 @@ extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma dont_inline reset
 
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -713,7 +715,7 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma opt_strength_reduction_strict on
-void NumberText_SetValue(s32, s32, s32, s32);
+void NumberText_SetValue(void *, s32, s32, s32);
 typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
@@ -1016,8 +1018,6 @@ extern "C" void LeagueStartersPanel_Start(Obj3A76 *arg0, s32 arg1) {
     LeagueStartersPanel_BuildRows(arg0);
 }
 #pragma cplusplus reset
-s32 SeasonTuning_GetValue(s32, s32);
-s32 PackedPlayer_GetSavedName(void *);
 typedef struct Obj3A76D4 {
     u8 pad0[0xE0];
     s32 list;
@@ -1063,8 +1063,8 @@ void LeagueStartersPanel_LoadDays(void *arg0)
             } else {
                 id = ((s32 (*)(s32, s32))LeagueTeam_GetRotationPitcher)(self->list, (u8)cnt % ((s32 (*)(s32))LeagueTeam_GetRotationCount)(self->list));
                 b = Player_GetFatigue(id, flag);
-                c = SeasonTuning_GetValue(3, 0);
-                if (b > lim * SeasonTuning_GetValue(3, 7)) {
+                c = (s32)SeasonTuning_GetValue(3, 0);
+                if (b > lim * (s32)SeasonTuning_GetValue(3, 7)) {
                     q->state[0] = 3;
                 } else {
                     void *p = ((void *(*)(u16))PlayerTable_GetById)(id);
@@ -1075,7 +1075,7 @@ void LeagueStartersPanel_LoadDays(void *arg0)
                     q->state[0] = 0;
                     self->pct[i] = d * 100 / c;
                     q->pos[0] = Player_GetCondition(id);
-                    q->name[0] = PackedPlayer_GetSavedName(p);
+                    q->name[0] = (s32)PackedPlayer_GetSavedName(p);
                 }
                 cnt++;
             }
@@ -1128,7 +1128,7 @@ extern "C" void *FormIcon_New(void *, void *);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
-extern "C" void NumberText_SetValue(s32, s32, s32, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 extern "C" void Vec_Add(void *, void *, void *);
 struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -1188,7 +1188,7 @@ extern "C" void LeagueStartersPanel_BuildRows(void *arg) {
         Vec_Add(&o5, &pt, &b5);
         Pane_SetPos(((void **)(self + 0x14c))[i], &o5);
         NumberText_SetAlign(((void **)(self + 0x14c))[i], 1);
-        NumberText_SetValue((s32)((void **)(self + 0x14c))[i], *(s32 *)(self + 0xe4) + i, 1, 0);
+        NumberText_SetValue((void *)((s32)((void **)(self + 0x14c))[i]), *(s32 *)(self + 0xe4) + i, 1, 0);
         SurfBuilder_AddFromFileAt(*(void **)(self + 0xf4), 0xbd4, lineTex3A7, pt.x, pt.y);
     }
     Picture_SetData(*(void **)(self + 0xf0), SurfBuilder_Build(*(void **)(self + 0xf4), 1));

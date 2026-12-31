@@ -686,7 +686,6 @@ static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 
 
 #pragma dont_inline reset
 
-extern s32 MotionFiles_GetPitchingForm(void *, s32);
 
 #pragma dont_inline on
 
@@ -912,7 +911,7 @@ void MenuPitcherAnim_SetModel(void *arg0, void *arg1) {
 /* Asks for the motions of a pitching form to show it in a menu. */
 void MenuPitcherAnim_SetForm(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x10) = MotionFiles_GetPitchingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x14));
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x14));
     M2C_FIELD(arg0, u8 *, 0x18) = 0;
     MotionFiles_LoadPitchingForm(MotionFiles_Get(), arg1, M2C_FIELD(arg0, s32 *, 0x14));
 }

@@ -18,6 +18,7 @@ s32 SeasonPractice_IsOwnPitchingForm(s32);
 void SeasonPracticeMen_SetView(void *);
 void SeasonPracticeMen_SetBattingForm(void *, u8, u16);
 void SeasonPracticeMen_SetPlayer(void *, u8, s32);
+void SeasonPracticeMen_SetPractice(void *, s32);
 
 #ifdef __cplusplus
 }

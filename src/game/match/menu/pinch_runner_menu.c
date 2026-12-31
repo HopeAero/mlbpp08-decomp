@@ -19,6 +19,8 @@
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/roster/pitch_chart.h"
 
 void *DefenseSubMenu_Create(void *);
 void *PitchingSubGroupHeader_Create(void *);
@@ -26,7 +28,7 @@ void *PitchingSubWarmupSlot_Create(void *);
 void *PitchingSubWarmupSlot_Destroy(void *, int);
 void *PitchingSubGroupHeader_Destroy(register void *, register int);
 extern u8 lbl_1_data_64D48[440];
-u32 *Match_GetRules(void);
+void *Match_GetRules(void);
 
 #pragma cplusplus on
 class VObj251F60 {
@@ -68,7 +70,7 @@ extern "C" {
 #endif
 u8 MatchSub_GetBenchCount(void);
 u8 MatchSub_GetBenchRow(u8);
-void OffenseSubMenu_FillRow(void *, s32, u8);
+void OffenseSubMenu_FillRow(void *, void *, void *);
 #ifdef __cplusplus
 }
 #endif
@@ -87,11 +89,9 @@ typedef struct SlotMenu252E54 {
     SlotRow252E54 rows[3];
 } SlotMenu252E54;
 
-void Picture_SetAutoPos(void *, s32);
-void Picture_SetData(void *, s32);
 static inline void fn_1_254354_set(void *arg0, s32 arg1) {
     Picture_SetAutoPos(arg0, 0);
-    Picture_SetData(arg0, arg1);
+    Picture_SetData(arg0, (void *)arg1);
 }
 
 void *OffenseSubMenu_Init(void);
@@ -103,7 +103,7 @@ void MatchSub_BuildBenchList(void *, s32);
 extern "C" s32 OffenseSubMenu_SelectOption(VObj251F60 *);
 
 extern "C" {
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 }
 #pragma cplusplus on
 
@@ -155,7 +155,7 @@ extern "C" u8 MatchSub_GetBenchRow(u8);
 u8 MatchSub_GetBenchRow(u8);
 void *Match_GetRowPlayer(void *, u8);
 s32 Match_GetGameMode(void);
-s32 Contract_GetYearsWithTeam(u16);
+s32 Contract_GetYearsWithTeam(void *);
 
 #pragma dont_inline on
 
@@ -195,7 +195,6 @@ void *PinchRunnerMenu_Create(void *arg0) {
     return arg0;
 }
 
-void *Picture_Create(void *);
 /* Initializes one base runner display slot (1st, 2nd, or 3rd base) on the pinch runner screen. */
 void *PinchRunnerBaseSlot_Create(void *arg0) {
     Picture_Create((u8 *)arg0 + 0x10);
@@ -212,7 +211,6 @@ void PinchRunnerPick_Init(void *arg0) {
     M2C_FIELD(arg0, u8 *, 8) = 0;
 }
 
-void *Picture_Destroy(void *, int);
 /* Destroys a base runner display slot on the pinch runner screen. */
 void *PinchRunnerBaseSlot_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -338,16 +336,16 @@ extern "C" void PinchRunnerMenu_BuildParts(void *arg0) {
         Layout_LoadPoint(facePos, 0x6D8, names[i][0]);
         Layout_LoadPoint(markPos, 0x6D8, names[i][1]);
         Layout_LoadPoint(self->rows[i].pos, 0x6D8, names[i][2]);
-        face = PlayerPlate_New(Screen_GetLayer(arg0, 0xC), 1);
+        face = PlayerPlate_New((void *)Screen_GetLayer(arg0, 0xC), 1);
         Pane_SetRoot(face, 0);
         Pane_SetPosXY(face, facePos[0], facePos[1]);
         self->rows[i].face = face;
         sprite = self->rows[i].icon;
-        Screen_AttachNode(sprite, Screen_GetLayer(arg0, 0xC));
+        Screen_AttachNode(sprite, (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(sprite, 0);
-        Picture_SetData(sprite, (s32)Picture_ResolveData(0x6D8, icons[i]));
+        Picture_SetData(sprite, (void *)Picture_ResolveData(0x6D8, icons[i]));
         sprite = self->rows[i].mark;
-        Screen_AttachNode(sprite, Screen_GetLayer(arg0, 0xC));
+        Screen_AttachNode(sprite, (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(sprite, 0);
         Pane_SetPosXY(sprite, markPos[0] + 2.0f, markPos[1]);
     }
@@ -365,7 +363,7 @@ extern "C" void PinchRunnerMenu_BuildTopButtons(void *arg0) {
     Math_ClearVec4(pos[3]);
     Math_ClearVec4(pos[4]);
     Math_ClearVec4(pos[5]);
-    if (((*Match_GetRules() >> 6) & 1) == 0) {
+    if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
         Layout_LoadPoint(pos[0], 0x6D8, 0x40000150);
         Layout_LoadPoint(pos[1], 0x6D8, 0x40000154);
         Layout_LoadPoint(pos[2], 0x6D8, 0x40000158);
@@ -393,19 +391,19 @@ extern "C" void PinchRunnerMenu_BuildTopButtons(void *arg0) {
     }
     for (i = 0; i < 6; i++) {
         void *image;
-        Screen_AttachNode(self + 0x2B40 + i * 0x100, Screen_GetLayer(arg0, 0xC));
+        Screen_AttachNode(self + 0x2B40 + i * 0x100, (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(self + 0x2B40 + i * 0x100, 0);
         image = PauseLineup_GetButtonPicture(ids[i]);
         if (image != 0) {
-            Picture_SetData(self + 0x2B40 + i * 0x100, (s32)image);
+            Picture_SetData(self + 0x2B40 + i * 0x100, (void *)image);
             Pane_SetPosXY(self + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
         } else {
             ((VObj2543C8 *)(self + 0x2B40 + i * 0x100))->v10(0);
         }
     }
-    Screen_AttachNode(self + 0x3140, Screen_GetLayer(arg0, 0xC));
+    Screen_AttachNode(self + 0x3140, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(self + 0x3140, 0);
-    Picture_SetData(self + 0x3140, (s32)PauseLineup_GetButtonPicture(0xA));
+    Picture_SetData(self + 0x3140, (void *)PauseLineup_GetButtonPicture(0xA));
     Pane_SetPosXY(self + 0x3140, pos[5][0], pos[5][1]);
     if (MatchSub_HasPinchRunners() != 0) {
         OffenseSubMenu_SetResetEnabled(arg0, 1);
@@ -413,7 +411,7 @@ extern "C" void PinchRunnerMenu_BuildTopButtons(void *arg0) {
         OffenseSubMenu_SetResetEnabled(arg0, 0);
     }
     ListCursor_InitLine(self + 0x325C, 6, 1, 0);
-    if (((*Match_GetRules() >> 6) & 1) == 0) {
+    if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
         fn_1_82174(self + 0x325C, 0);
         ListCursor_DisableEntry(self + 0x325C, 4);
     }
@@ -445,7 +443,7 @@ extern "C" void PinchRunnerMenu_FillLists(Fn2537CCS *self) {
     self->count = MatchSub_GetBenchCount();
     for (i = 0; i < self->count; i++) {
         u8 b = MatchSub_GetBenchRow(i);
-        OffenseSubMenu_FillRow(self, self->m_list.v14(i), b);
+        OffenseSubMenu_FillRow(self, (void *)self->m_list.v14(i), (void *)b);
     }
     ScrollBar_SetCount(self->m_3520, self->count);
 }
@@ -714,10 +712,6 @@ extern "C" s32 PinchRunnerMenu_TrySub(VObj251F60 *arg0) {
 
 void MatchSub_CanRunnerBeReplaced(s32);
 s32 MatchSub_CanPinchRun(s32);
-void *GradeIcon_GetPlayerPicture(void *, s32);
-s32 GradeIcon_GetPicture(void *);
-void Picture_SetAutoPos(void *, s32);
-void Picture_SetData(void *, s32);
 #pragma dont_inline on
 /* Checks whether the picked base runner can legally be replaced. */
 void PinchRunnerMenu_CanSub(void *arg0) {
@@ -749,7 +743,7 @@ extern "C" void PinchRunnerBaseSlot_SetPlayer(void *arg0, void *arg1) {
     struct Sprite {
         u8 pad0[0x110];
         void setAnimation(s32 id) { Picture_SetAutoPos(this, id); }
-        void setImage(s32 image) { Picture_SetData(this, image); }
+        void setImage(s32 image) { Picture_SetData(this, (void *)image); }
     };
     struct Cell {
         VObj251F60 *owner;
@@ -759,7 +753,7 @@ extern "C" void PinchRunnerBaseSlot_SetPlayer(void *arg0, void *arg1) {
     Cell *cell = (Cell *)arg0;
     s32 image;
     cell->owner->v44();
-    image = GradeIcon_GetPicture(GradeIcon_GetPlayerPicture(arg1, 2));
+    image = (s32)GradeIcon_GetPicture((u32)((void *)GradeIcon_GetPlayerPicture(arg1, 2)));
     cell->sprite.setAnimation(0);
     cell->sprite.setImage(image);
 }
@@ -789,7 +783,7 @@ void PinchRunnerMenu_PrepareSheet(void *arg0) {
     p = Match_GetRowPlayer(p, v);
     c = 0;
     if (Match_GetGameMode() == 1) {
-        c = Contract_GetYearsWithTeam(*(u16 *)p);
+        c = Contract_GetYearsWithTeam((void *)(*(u16 *)p));
     }
     OffenseSubMenu_ShowSheetForPlayer(arg0, p, c);
 }
@@ -818,7 +812,7 @@ void *PitchingSubMenu_Create(void *arg0) {
         *(u8 *)((u8 *)arg0 + 0x3B80) = 1;
     }
     *(u8 *)((u8 *)arg0 + 0x3B81) = 0;
-    *(u8 *)((u8 *)arg0 + 0x3B82) = (*Match_GetRules() >> 6) & 1;
+    *(u8 *)((u8 *)arg0 + 0x3B82) = (*(u32 *)Match_GetRules() >> 6) & 1;
     *(s32 *)((u8 *)arg0 + 0x3B88) = 0;
     *(s32 *)((u8 *)arg0 + 0x3B84) = ((*(u8 *)((u8 *)arg0 + 0x3B82)) ? 7 : 10);
     LineupPick_Set((u8 *)arg0 + 0x31BC, 0, 2);
@@ -948,7 +942,7 @@ extern "C" void PitchingSubMenu_Release(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void Screen_AddHelpButton(void *, s32, s32);
-extern "C" u32 *Match_GetRules(void);
+extern "C" void *Match_GetRules(void);
 extern "C" void Screen_SetState(void *, s32);
 /* Finishes building the pitching change screen and adds context-sensitive help prompts. */
 extern "C" void PitchingSubMenu_Build(VObj251F60 *arg0) {
@@ -956,7 +950,7 @@ extern "C" void PitchingSubMenu_Build(VObj251F60 *arg0) {
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 3);
-    if ((*Match_GetRules() >> 6) & 1) {
+    if ((*(u32 *)Match_GetRules() >> 6) & 1) {
         Screen_AddHelpButton(arg0, 2, 0x12);
     } else {
         Screen_AddHelpItem(arg0, 4);

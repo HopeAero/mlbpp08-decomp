@@ -30,6 +30,7 @@
 #include "game/season/ui/injury_report_list.h"
 #include "game/season/ui/offer_dialog.h"
 #include "game/season/ui/season_shop_list.h"
+#include "engine/file/surf_builder.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -94,7 +95,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -136,15 +136,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" int SurfBuilder_Build(void *, s32);
 
 #pragma cplusplus reset
 
@@ -280,10 +271,6 @@ const u32 halfDayTex696928[2] = { 0x4004f8dc, 0x4004f924 };
 extern "C" {
 void OfficeGameWeather_GetPanelSize(void *);
 void OfficeGameWeather_GetLogoPosition(void *);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-int SurfBuilder_Build(void *, s32);
 }
 extern "C" s32 OfficeGameWeather_Build(void *self_) {
     u32 num;
@@ -309,7 +296,7 @@ extern "C" s32 OfficeGameWeather_Build(void *self_) {
     Screen_AttachNode(p, self);
     Pane_SetRoot(*(void **)(self + 0xec), 0);
     {
-        s32 x = SurfBuilder_Build(*(void **)(self + 0xf0), 1);
+        s32 x = (s32)SurfBuilder_Build(*(void **)(self + 0xf0), 1);
         Picture_Load(*(void **)(self + 0xec), 0x7a, x);
     }
     Layout_LoadPoint(&v2, 0x7a, 0x4004f54c);

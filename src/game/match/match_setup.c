@@ -24,6 +24,7 @@
 #include "game/match/cpu_sub.h"
 #include "game/roster/player_card.h"
 #include "game/ui/glyph_text.h"
+#include "game/league/league_info_menus.h"
 extern s32 Lineup_IsRealPitcherIn(u8 *);
 
 typedef struct { u8 a[13]; u8 m[4][9]; u8 b[14]; } Clr32C940;
@@ -2388,7 +2389,6 @@ void Sound_PlayForPitcher(u32 arg0) {
 
 extern s32 Match_IsLeagueMode(void);
 extern s32 Season_IsAllStarDay(void *);
-extern s32 *League_GetSaveData(void);
 extern u8 *gMatchSeasonTotals;
 
 typedef struct { u8 pad0[2]; u16 unk2; u8 pad4[0x52 - 4]; } Rec32BA68;
@@ -2410,7 +2410,7 @@ static inline s32 HasBonus32BA68(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) {
+        if (*(s32 *)League_GetSaveData() == 1) {
             return 0;
         }
         return 1;
@@ -2447,12 +2447,11 @@ static inline s32 Flag32B2D4(void) {
         if (Season_IsAllStarDay(Season_GetCalendar()) != 0) return 0;
         return 1;
     } else if (Match_IsLeagueMode() != 0) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
 }
-extern void fn_1_4E282C(u8 *, s32, u8);
 typedef struct { u8 a, pa, b; u8 p[0x2D]; } E32B08C;
 typedef struct { u8 p[0xDDD8]; E32B08C t[2][0x28]; } G32B08C;
 typedef struct { u16 outs; u8 pad2[0x12]; u16 runs; u8 pad16[0x16]; } L32B08C;
@@ -2480,7 +2479,7 @@ static inline s32 simple32B08C(void) {
 }
 static inline s32 extra32B08C(void) {
     if (Match_IsSeasonMode() || Match_IsLifeMode()) { if (Season_IsAllStarDay(Season_GetCalendar())) return 0; return 1; }
-    if (Match_IsLeagueMode()) { if (*League_GetSaveData() == 1) return 0; return 1; }
+    if (Match_IsLeagueMode()) { if (*(s32 *)League_GetSaveData() == 1) return 0; return 1; }
     return 0;
 }
 /* Gives a pitcher's earned run average, with this match added. */
@@ -2493,7 +2492,7 @@ u16 Match_GetPlayerEra(u8 *arg0, s32 arg1) {
         s = *(u8 **)(arg0 + arg1 * 0x2C + 0x110);
         return average32B08C(s[8], s[0xA]);
     }
-    fn_1_4E282C(arg0, arg0[0], (u8)arg1);
+    fn_1_4E282C(arg0, (void *)arg0[0], (u8)arg1);
     if (simple32B08C()) {
         u16 v = *(u16 *)(*(u8 **)(gMatch + 0x80) + 0xA0);
         if (v > 0x3FFF) return 0x3FFE;
@@ -2520,7 +2519,7 @@ u16 Match_GetPlayerEra(u8 *arg0, s32 arg1) {
 s32 Match_GetPlayerOutsPitched(u8 *obj, s32 i) {
     s32 team = obj != gMatch + 0x6D8;
     if (Match_IsSuccessMode()) return (*(u8 **)(obj + i * 0x2C + 0x110))[8];
-    fn_1_4E282C(obj, obj[0], (u8)i);
+    fn_1_4E282C(obj, (void *)obj[0], (u8)i);
     if (!Check32B2D4()) {
         u16 id;
         F32B2D4 *p = &((S32B2D4 *)gMatch)->f[team][i];
@@ -2545,7 +2544,7 @@ static inline s32 Flag32B464(void) {
         if (Season_IsAllStarDay(Season_GetCalendar()) != 0) return 0;
         return 1;
     } else if (Match_IsLeagueMode() != 0) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -2554,7 +2553,7 @@ static inline s32 Flag32B464(void) {
 s32 Match_GetPlayerEarnedRuns(u8 *obj, s32 i) {
     s32 team = obj != gMatch + 0x6D8;
     if (Match_IsSuccessMode()) return (*(u8 **)(obj + i * 0x2C + 0x110))[10];
-    fn_1_4E282C(obj, obj[0], (u8)i);
+    fn_1_4E282C(obj, (void *)obj[0], (u8)i);
     if (!Check32B464()) {
         u16 id;
         F32B464 *p = &((S32B464 *)gMatch)->f[team][i];
@@ -2604,7 +2603,7 @@ static inline s32 simple32B628(void) {
 }
 static inline s32 extra32B628(void) {
     if (Match_IsSeasonMode() || Match_IsLifeMode()) { if (Season_IsAllStarDay(Season_GetCalendar())) return 0; return 1; }
-    if (Match_IsLeagueMode()) { if (*League_GetSaveData() == 1) return 0; return 1; }
+    if (Match_IsLeagueMode()) { if (*(s32 *)League_GetSaveData() == 1) return 0; return 1; }
     return 0;
 }
 /* Gives a player's batting average, with this match added. */
@@ -2613,7 +2612,7 @@ u16 Match_GetPlayerAverage(u8 *arg0, s32 arg1) {
         u8 *s = *(u8 **)(arg0 + arg1 * 0x2C + 0x10C);
         return average32B628(s[6] - s[0xF] - s[0x10] - s[0xD] - s[0xE], s[7]);
     }
-    fn_1_4E282C(arg0, arg0[0], (u8)arg1);
+    fn_1_4E282C(arg0, (void *)arg0[0], (u8)arg1);
     if (simple32B628()) {
         return *(u16 *)(*(u8 **)(gMatch + 0x80) + 0x9E);
     } else {
@@ -2651,7 +2650,7 @@ static inline int B32B890(void) {
         return 1;
     }
     if (Match_IsLeagueMode() != 0) {
-        if (*League_GetSaveData() == 1) {
+        if (*(s32 *)League_GetSaveData() == 1) {
             return 0;
         }
         return 1;
@@ -2708,8 +2707,6 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
-extern s32 *League_GetSaveData(void);
-extern void fn_1_4E282C(u8 *, s32, u8);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[8]; u16 v; u8 padA[0x48]; } Player_32BBE0;
 typedef struct { Player_32BBE0 p[0x2C]; } Team_32BBE0;
@@ -2724,7 +2721,7 @@ static inline s32 IsBonus_32BBE0(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -2736,7 +2733,7 @@ u16 Match_GetPlayerHomeRuns(u8 *self, s32 idx) {
     if (Match_IsSuccessMode()) {
         return (*(u8 **)(self + idx * 0x2C + 0x10C))[0xA];
     }
-    fn_1_4E282C(self, self[0], idx);
+    fn_1_4E282C(self, (void *)self[0], idx);
     if (IsAlone_32BBE0()) {
         u16 v = *(u16 *)(*(u8 **)(gMatch + 0x80) + 0x9C);
         if (v == 0x3FF) return 0x3FF;
@@ -2758,8 +2755,6 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
-extern s32 *League_GetSaveData(void);
-extern void fn_1_4E282C(u8 *, s32, u8);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[0xA]; u16 v; u8 padC[0x46]; } Player_32BDB8;
 typedef struct { Player_32BDB8 p[0x2C]; } Team_32BDB8;
@@ -2774,7 +2769,7 @@ static inline s32 IsBonus_32BDB8(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -2786,7 +2781,7 @@ u16 Match_GetPlayerRunsBattedIn(u8 *self, s32 idx) {
     if (Match_IsSuccessMode()) {
         return (*(u8 **)(self + idx * 0x2C + 0x10C))[0xB];
     }
-    fn_1_4E282C(self, self[0], idx);
+    fn_1_4E282C(self, (void *)self[0], idx);
     if (IsAlone_32BDB8()) {
         u16 v = *(u16 *)(*(u8 **)(gMatch + 0x80) + 0x9A);
         if (v == 0x3FF) return 0x3FF;

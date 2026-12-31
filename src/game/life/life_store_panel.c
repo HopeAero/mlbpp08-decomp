@@ -25,6 +25,16 @@
 #include "game/life/life_item.h"
 #include "game/match/hud/zone_grid.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_career.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_player.h"
+#include "game/life/life_school_panel.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/success/success_game_over.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -60,21 +70,12 @@ public:
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern void TalkPanel_UpdateOpen(void *);
 extern void InsertPanel_SetStepDone(void *, s32);
-extern s32 LifeText_GetName(s32, s32);
 extern void LifeItemEntry_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void LifeStorePanel_ShowCells(void *);
 extern void LifeStorePanel_ShowName(void *);
-extern void *ListCursor_GetLastVisibleRow(void *);
-extern void ScrollBar_SetPosition(void *, void *, s32);
 
-extern void *TalkPanel_Destroy(void *, s32);
-extern void *TalkPanel_GetContent(void *);
-#pragma cplusplus on
-extern "C" void LifeItemEntry_Copy(void *, s32);
-#pragma cplusplus reset
 extern u8 *MessageQueue_GetDetails();
 extern void *LifeItemIcon_New(void *);
 extern void *LifeItemIconHolder_Access(void *);
@@ -89,11 +90,8 @@ public:
 };
 #pragma cplusplus reset
 extern void *Screen_CreatePanel(void *);
-extern void Layout_LoadPoint(void *, void *, s32);
 extern s32 LifeStoreItemList_FindEntry(void *arg0, u32 arg1);
 extern void CursorFrameHolder_Init(void *, int);
-extern void *ListCursor_Create(void *);
-
 
 #pragma dont_inline on
 
@@ -102,7 +100,6 @@ extern void *ListCursor_Create(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -119,12 +116,9 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus on
 extern "C" void *EventPanel_Create(void *);
 extern "C" void __construct_array(void *, void *, void *, int, int);
-extern "C" void YesNoWindowHolder_Init(void *, int);
 extern void *lbl_1_data_13AAA0[];
-extern "C" void PanelHolder_InitNull();
-extern "C" void NumberTextHolder_InitNull();
-extern "C" void NumberTextHolder_Destroy();
-extern "C" void PanelHolder_Destroy(void *, int);
+extern "C" void *NumberTextHolder_Destroy(void *, s32);
+extern "C" void *PanelHolder_Destroy(void *, s32);
 extern "C" void *LifeItemIconHolder_Destroy(void *, s32);
 extern "C" void LifeItemIconHolder_Init(int *, int);
 extern "C" void LabelHolder_Init(int *, int);
@@ -165,7 +159,6 @@ void *LifeStorePanel_Create(void *arg0) {
 void LifeItemIconHolder_Init(int *, int);
 extern void *EventPanel_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void YesNoWindowHolder_Init(void *, int);
 extern void *lbl_1_data_13AAA0[];
 /* Leaves empty the place that keeps the picture of an article. */
 void LifeItemIconHolder_InitNull(int *arg0) {
@@ -290,10 +283,8 @@ extern "C" void *LabelHolder_Destroy(VObjDel44E4D4 **arg0, int arg1);
 #pragma opt_common_subs off
 extern "C" {
 void *CursorFrameHolder_Destroy(void *, s32);
-void *YesNoWindowHolder_Destroy(void *, s32);
 s32 EventPanel_Destroy(s32 arg0, int arg1);
 void *LifeStoreItemList_Destroy(void *arg0, int arg1);
-void *ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_13AAA0[];
 void *LifeStorePanel_Destroy(u8 *self, s32 flag);
@@ -363,12 +354,10 @@ void *LifeStorePanel_New(void *arg0, void *arg1, void *arg2) {
     return p;
 }
 
-extern void EventPanel_Build(void *);
 extern void TalkPanel_ShowBack(void *, int);
 extern void LifeStorePanel_BuildLayers(void *);
 extern void *LifeStorePanel_AddWindow(void *, int, int, int, int);
 extern void *LifeStorePanel_StoreItem(void *);
-extern void TalkPanel_SetPageCount(void *, int);
 /* Shows the article received and tells if there is room for it at home. */
 void LifeStorePanel_Build(u8 *arg0) {
     EventPanel_Build(arg0);
@@ -384,8 +373,8 @@ void LifeStorePanel_Build(u8 *arg0) {
         TalkPanel_SetPageCount(arg0, 1);
     }
 }
-int YesNoWindow_SetText(); int YesNoWindow_Open(); int YesNoWindowHolder_Get(); int YesNoWindow_IsWaiting(); int YesNoWindow_ReadAnswer();
-int TalkPanel_GetPageCount(); int Input_IsRightPressed(); int Input_IsLeftPressed(); s32 ListCursor_MoveLeft(void *); s32 ListCursor_MoveRight(void *);
+int YesNoWindow_SetText(); int YesNoWindow_Open();  int YesNoWindow_IsWaiting(); int YesNoWindow_ReadAnswer();
+ int Input_IsRightPressed(); int Input_IsLeftPressed(); s32 ListCursor_MoveLeft(void *); s32 ListCursor_MoveRight(void *);
 #pragma opt_optimizecontrolflow off
 /* Handles the article received: goes on, or chooses which one to throw away when the house is full. */
 void LifeStorePanel_UpdateOpen(u8 *self) {
@@ -394,13 +383,12 @@ void LifeStorePanel_UpdateOpen(u8 *self) {
     s32 ListCursor_MoveUp(void *);
     void LifeStorePanel_StartScroll(u8 *arg0);
     void LifeStorePanel_ReplaceItem(void *arg0);
-    s32 TalkPanel_GetPage(void *);
     void LifeStorePanel_LockQuestion(void *arg0);
     u8 LifeStorePanel_UpdateScroll(u8 *arg0);
     TalkPanel_UpdateOpen(self);
     InsertPanel_SetStepDone(self, 0);
     if (((s32 (*)())TalkPanel_GetPage)(self) == 1) {
-        if (TalkPanel_GetPageCount(self) == 1) {
+        if ((s32)TalkPanel_GetPageCount(self) == 1) {
             InsertPanel_SetStepDone(self, 1);
         } else {
             if (TalkLog_Get() != 0 && TalkLog_IsVisible(TalkLog_Get()) != 0) return;
@@ -453,22 +441,22 @@ s0:
     return;
 s1:
     {
-        s32 r = LifeText_GetName(0x14, 0);
-        YesNoWindow_SetText(YesNoWindowHolder_Get(self + 0x680), r, 1, 0, 0x19);
-        YesNoWindow_Open(YesNoWindowHolder_Get(self + 0x680), 1, 1);
+        s32 r = (s32)LifeText_GetName(0x14, 0);
+        YesNoWindow_SetText((s32)YesNoWindowHolder_Get(self + 0x680), r, 1, 0, 0x19);
+        YesNoWindow_Open((s32)YesNoWindowHolder_Get(self + 0x680), 1, 1);
         *(s32 *)(self + 0x624) = 2;
         return;
     }
 s2:
     if (TalkLog_Get() != 0) {
         if (TalkLog_IsVisible(TalkLog_Get()) != 0) {
-            ((void (*)(s32, s32))LifeStorePanel_LockQuestion)(YesNoWindowHolder_Get(self + 0x680), 0);
+            ((void (*)(s32, s32))LifeStorePanel_LockQuestion)((s32)YesNoWindowHolder_Get(self + 0x680), 0);
             return;
         }
-        ((void (*)(s32, s32))LifeStorePanel_LockQuestion)(YesNoWindowHolder_Get(self + 0x680), 1);
+        ((void (*)(s32, s32))LifeStorePanel_LockQuestion)((s32)YesNoWindowHolder_Get(self + 0x680), 1);
     }
-    if (YesNoWindow_IsWaiting(YesNoWindowHolder_Get(self + 0x680)) != 0) return;
-    if (YesNoWindow_ReadAnswer(YesNoWindowHolder_Get(self + 0x680))) {
+    if (YesNoWindow_IsWaiting((s32)YesNoWindowHolder_Get(self + 0x680)) != 0) return;
+    if (YesNoWindow_ReadAnswer((s32)YesNoWindowHolder_Get(self + 0x680))) {
         LifeStorePanel_ReplaceItem(self);
         InsertPanel_SetStepDone(self, 1);
     } else {
@@ -478,13 +466,8 @@ s2:
 #pragma opt_optimizecontrolflow reset
 
 extern void Window_SetFixed(void *);
-extern s32 TalkPanel_GetPage(void *);
 extern void LifeStorePanel_BuildStorage(void *);
-extern s32 ListCursor_GetCount(void *);
-extern s32 ListCursor_GetIndex(void *);
 extern void *LifeStoreItemList_GetAt(void *, s32);
-extern void Life_RemoveThisItem(void *);
-extern void *Life_StoreItem(void *);
 /* Leaves the question window still or lets it be answered. */
 void LifeStorePanel_LockQuestion(void *arg0) {
     Window_SetFixed(arg0);
@@ -526,14 +509,12 @@ extern "C" {
 void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void Panel_SetPalette(void *, s32);
  void *ComposedPictureHolder_Get(void *); 
 void NumberTextHolder_Set(void *, void *); void *NumberTextHolder_Access(void *); void NumberText_SetAlign(void *, s32); void NumberText_SetSymbol(void *, s32);
-void *Life_GetHouse(void); s32 LifeHouse_GetStorageSize(void *); void NumberText_SetValue(void *, s32, s32, s32); s32 Life_CountHomeItems(void);
-void *Label_Add(void *, s32, u16); u16 *Life_GetHomeItem(s32);  
+ u32 LifeHouse_GetStorageSize(void *); void NumberText_SetValue(void *, s32, s32, s32); 
+void *Label_Add(void *, s32, u16);   
  void Pane_SetRect(void *, void *); 
-void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, s32); void ListCursor_SetColumns(void *, s32); void ListCursor_SetVisibleColumns(void *, s32);
-void ListCursor_SetVisibleRows(void *, s32);   void *ListCursor_CountRows(void *, s32);
-void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); void ScrollBar_SetPos(void *, f32, f32);
+void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); 
  void CursorFrameHolder_Set(void *, void *); void CursorFrame_SetSize(void *, f32, f32);
-void *YesNoWindow_Add(void *, s32, s32, s32, s32); void YesNoWindowHolder_Set(void *, void *);  
+void *YesNoWindow_Add(void *, s32, s32, s32, s32);   
 extern const s32 lbl_1_rodata_14CE8;
 }
 #define V(o) ((O461614 *)(o))
@@ -630,7 +611,7 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
     }
     NumberText_SetSymbol(NumberTextHolder_Access(self + 0x518), 0xD);
     {
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x510), (u8)LifeHouse_GetStorageSize(Life_GetHouse()), 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(self + 0x510), (u8)LifeHouse_GetStorageSize((void *)Life_GetHouse()), 1, 0);
     }
     {
         s32 n = Life_CountHomeItems();
@@ -690,7 +671,7 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
         y = p[1];
         p = Layout_GetPlace(0xF8C, 0x400103C0);
         y -= p[1];
-        *(void **)(self + 0x850) = ScrollBar_Add(self, self + 0x420, ListCursor_CountRows(self + 0x3AC, 0), 0.125f, ListCursor_GetVisibleRows(self + 0x3AC), 0, y, 0, 1);
+        *(void **)(self + 0x850) = ScrollBar_Add(self, self + 0x420, (void *)ListCursor_CountRows(self + 0x3AC, 0), 0.125f, ListCursor_GetVisibleRows(self + 0x3AC), 0, y, 0, 1);
     }
     Pane_SetRoot(fn_1_10D1C(), 0);
     ScrollBar_SetPos(*(void **)(self + 0x850), p[0], p[1]);
@@ -741,7 +722,7 @@ void LifeStorePanel_ReplaceItem(void *arg0) {
     s32 cur = ListCursor_GetIndex((u8 *)arg0 + 0x3AC);
     if (cur != n) {
         void **p = LifeStoreItemList_GetAt((u8 *)arg0 + 0x394, ListCursor_GetIndex((u8 *)arg0 + 0x3AC));
-        Life_RemoveThisItem(*p);
+        Life_RemoveThisItem((u32)*p);
         Life_StoreItem((u8 *)arg0 + 0x390);
     }
 }
@@ -868,8 +849,6 @@ public:
 #pragma cplusplus reset
 extern void *LifeItem_GetName(s32);
 extern void *LabelHolder_Access(void *);
-extern s32 ListCursor_GetVisibleRow(void *);
-extern s32 ListCursor_GetVisibleColumn(void *);
 extern void *CursorFrameHolder_Access(void *);
 
 /* Moves the storage until it reaches the row of the cursor. */
@@ -898,7 +877,7 @@ u8 LifeStorePanel_UpdateScroll(u8 *arg0) {
         }
     }
     if (((u32 (*)(void *))LifeStoreItemList_GetCount)(arg0 + 0x394) > 0xE) {
-        ScrollBar_SetPosition(*(void **)(arg0 + 0x850), ListCursor_GetLastVisibleRow(arg0 + 0x3AC), 0);
+        ScrollBar_SetPosition(*(void **)(arg0 + 0x850), (s32)ListCursor_GetLastVisibleRow(arg0 + 0x3AC), 0);
     }
     LifeStorePanel_ShowCells(arg0);
     LifeStorePanel_ShowName(arg0);
@@ -922,7 +901,6 @@ extern "C" void LifeStorePanel_ShowName(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void EventPanel_LoadFiles(void*, void*);
 struct Unk16 { s32 a; s32 b; s32 c; s32 d; };
 __declspec(section ".rodata") struct Unk16 lbl_1_rodata_2B558 = { 0xf8c, 0xf96, 0xf90, 0 };
 /* Asks for the files the panel that shows an article received and the storage of the house needs. */
@@ -939,8 +917,8 @@ extern "C" void *LifeStorePanel_AddWindow(void *arg0, int arg1, int arg2, int ar
     VCls462618 *obj = (VCls462618 *)Screen_CreatePanel((u8 *)arg0 + 0x2B0);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, (void *)arg2, arg3);
-    Layout_LoadPoint(b, (void *)arg2, arg4);
+    Layout_LoadPoint(a, (s32)arg2, arg3);
+    Layout_LoadPoint(b, (s32)arg2, arg4);
     Pane_SetRoot(obj, 0);
     obj->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPosXY(obj, a[0], a[1]);
@@ -959,8 +937,8 @@ void *LifeStorePanel_StoreItem(void *p) {
     void *obj = SurfBuilder_Create(0x40);
     s16 *q;
     SurfBuilder_AddGroup(obj, 0xF8C, 0x40000100);
-    LifeItemEntry_Copy(arg0 + 0x390, (s32)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0xADC));
-    *(void **)(arg0 + 0x418) = Life_StoreItem(arg0 + 0x390);
+    LifeItemEntry_Copy(arg0 + 0x390, (void *)((MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0xADC)));
+    *(void **)(arg0 + 0x418) = (void *)Life_StoreItem(arg0 + 0x390);
     Screen_AttachNode(arg0 + 0x1A0, arg0 + 0x2B0);
     Pane_SetRoot(arg0 + 0x1A0, 0);
     Picture_SetData(arg0 + 0x1A0, SurfBuilder_Build(obj, 1));
@@ -986,7 +964,7 @@ void LifeStorePanel_BuildLayers(void *p) {
     q = Layout_GetPlace(0xF96, 0x40000054);
     Pane_SetPosXY(arg0 + 0x420, (f32)q[0], (f32)q[1]);
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, (void *)0xF96, 0x40000030);
+    Layout_LoadPoint(a, 0xF96, 0x40000030);
     Pane_SetPosXY(arg0 + 0x2B0, a[0], a[1]);
 }
 #pragma dont_inline reset
@@ -1068,19 +1046,12 @@ extern "C" void LifeItemIconHolder_Set(void *, void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" {
 u8 (LifeSeason_GetTeamMood)(void *arg0);
-  void *TalkPanel_GetContent(void *);
 #pragma fp_contract off
 extern void TalkPanel_StepEnter(void *);
-extern void TalkPanel_StepLeave(u8 *);
-extern void TalkPanel_StartEnter(u8 *);
-extern void TalkPanel_StartLeave(u8 *);
 extern void TalkPanel_TurnPage(void *);
-extern s32 TalkPanel_HasMorePages(u8 *);
-extern void TalkPanel_NeedsAccept(void);
 
 }
 #pragma cplusplus reset
@@ -1103,8 +1074,7 @@ u8 LifeSeason_GetTeamMood(void *arg0);
 #pragma dont_inline reset
 
 extern void *CursorFrameHolder_Destroy(void *, s32);
-extern void PanelHolder_Destroy(void *, int);
-extern void *ListCursor_Destroy(void *, s32);
+extern void *PanelHolder_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma cplusplus on

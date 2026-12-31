@@ -23,6 +23,10 @@
 #include "game/model/model_set.h"
 #include "game/season/ui/season_own_part_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/day_simulator.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/season_practice_player_list.h"
+#include "game/stadium/ballpark.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -92,8 +96,6 @@ typedef struct T160C30 {
     s32 id;
 } T160C30;
 extern T160C30 gSeasonShopRules[];
-extern u32 TeamRecord_GetGamesPlayed(void *);
-extern s32 Team_CalcSeasonStat(s32, void *, s32);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 s32 SeasonShopItem_IsUnlocked(s32);
 s32 SeasonShopRule_Check(void *, s32);
@@ -148,7 +150,7 @@ extern "C" void SeasonPracticingPanel_ResetHeight(void *);
 
 extern s32 SeasonPractice_GetGear(s32);
 extern void *SeasonShopItem_GetPicture(void);
-extern void *SeasonShopItem_GetFile(void);
+extern s32 SeasonShopItem_GetFile(void);
 extern void *WindowHolder_Access(void *);
 extern void Window_AddPicture(void *, void *, void *, s32, s32);
 extern s32 lbl_1_data_160F00;
@@ -186,7 +188,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern int Season_GetUserTeam(void);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma opt_common_subs off
@@ -763,7 +764,7 @@ extern "C" void *SeasonPracticeIconHolder_Destroy(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 s32 SeasonShopItem_IsUnlocked(s32 arg0) {
-    if (gSeasonShopRules[arg0].unk8 > TeamRecord_GetGamesPlayed((void *)Season_GetUserTeam())) {
+    if (gSeasonShopRules[arg0].unk8 > TeamRecord_GetGamesPlayed((s32)Season_GetUserTeam())) {
         return 0;
     }
     return SeasonShopRule_Check(&gSeasonShopRules[arg0], arg0);
@@ -869,7 +870,7 @@ s32 fn_1_6B05D0(void) {
 
 extern u32 Contract_GetSalary(u32);
 s32 Team_IsLowPayroll(void) {
-    int a = Season_GetUserTeam();
+    int a = (s32)Season_GetUserTeam();
     int n = Roster_CountPlayers();
     u32 sum = 0;
     int i;
@@ -1018,7 +1019,7 @@ s32 SeasonPracticeGearPanel_AddGear(u8 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     a = SeasonShopItem_GetPicture();
-    b = SeasonShopItem_GetFile();
+    b = (void *)SeasonShopItem_GetFile();
     Window_AddPicture(WindowHolder_Access(arg0 + 0xDC), b, a, lbl_1_data_160F00, lbl_1_data_160F08[arg1]);
     return 1;
 }
@@ -1284,9 +1285,7 @@ int Math_GetSmallerInt_6B13C8(int a, int b) {
     return b;
 }
 
-extern void SeasonPracticeCamera_Create(void *);
 extern void *SeasonPracticeNodeHolder_Destroy(void *, s32);
-extern void SeasonPracticeCamera_Destroy(void *, s32);
 extern void *SeasonPracticeModelHolder_Destroy(void *, int);
 extern void *lbl_1_data_1611E8[];
 void SeasonPracticeModelHolder_InitNull(int *arg0);
@@ -1352,7 +1351,7 @@ void *SeasonPracticeScene_Destroy(void *arg0, int arg1) {
         SeasonPracticeNodeHolder_Destroy((u8 *)arg0 + 0x4C, -1);
         SeasonPracticeNodeHolder_Destroy((u8 *)arg0 + 0x48, -1);
         SeasonPracticeNodeHolder_Destroy((u8 *)arg0 + 0x44, -1);
-        SeasonPracticeCamera_Destroy((u8 *)arg0 + 0x38, 0);
+        SeasonPracticeCamera_Destroy((s32)((u8 *)arg0 + 0x38), 0);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1365,7 +1364,6 @@ extern int SeasonPracticeModelHolder_Get();
 extern int SeasonPracticeNodeHolder_Get();
 extern int SeasonPracticeNodeHolder_Access();
 extern s32 ModelSet_Init(void *, void *, void *);
-extern void SeasonPracticeCamera_SetCamera(void *, s32);
 extern void SeasonPracticeNodeHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
 extern void SeasonPracticeModelHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
 #pragma use_lmw_stmw on
@@ -1421,7 +1419,6 @@ void SeasonPracticeScene_Init(u8 *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern void CameraDirector_UseCamera(void *, void *);
 void SeasonPracticeScene_UseCamera(void *arg0) {
     void *p;
     SeasonPracticeMen_SetView(M2C_FIELD(arg0, void **, 0x1A00));
@@ -1429,10 +1426,9 @@ void SeasonPracticeScene_UseCamera(void *arg0) {
     CameraDirector_UseCamera(Stadium_Get(), p);
 }
 
-extern void SeasonPracticeMen_SetPractice(void *, void *);
 void SeasonPracticeScene_ShowPractice(void *arg0, void *arg1, void *arg2) {
     SeasonPractice_GetKind((s32)arg1);
-    SeasonPracticeMen_SetPractice(M2C_FIELD(arg0, void **, 0x1A00), SeasonPracticeCamera_ShowPractice((u8 *)arg0 + 0x38, arg1, arg2));
+    SeasonPracticeMen_SetPractice(M2C_FIELD(arg0, void **, 0x1A00), (s32)(SeasonPracticeCamera_ShowPractice((u8 *)arg0 + 0x38, arg1, arg2)));
     SeasonPracticeScene_UseCamera(arg0);
 }
 extern s32 PackedPlayer_GetBattingForm(void *);

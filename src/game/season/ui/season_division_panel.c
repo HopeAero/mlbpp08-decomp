@@ -39,6 +39,7 @@
 #include "game/league/league_flow.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/season_dates.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -691,16 +692,16 @@ extern s32 Season_GetToday(void);
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Season_GetCalendar(void);
-extern "C" s32 Season_CountDivisionTeams(s32, s32);
+extern "C" s32 Season_CountDivisionTeams(void *, s32);
 extern "C" s32 Season_GetLastSeasonIndex(void *);
-extern "C" s32 *Standings_GetDivisionRow(u8, s32, s32);
+extern "C" u8 *Standings_GetDivisionRow(void *, s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 
-extern "C" s32 Season_IsPeriodStart(s32, s32, s32);
+extern "C" s32 Season_IsPeriodStart(void *, s32, s32);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 
 #pragma cplusplus on
@@ -1648,7 +1649,7 @@ extern "C" void SeasonDivisionPanel_Build(S67BFFC *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 TeamRecord_GetWins(...);
+extern "C" s32 TeamRecord_GetWins(void *);
 extern "C" s32 Standings_GetRowPlace(...);
 extern "C" void TeamName_ShowTeam(void *, s32);
 struct O67C390 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -1659,8 +1660,8 @@ extern s32 lbl_1_data_15D828[2] ;
 /* Shows the clubs and results for the chosen division. */
 void SeasonDivisionPanel_FillDivisionStandings(void * self_, s32 a, s32 b) {
     S67C390 * self = (S67C390 *)self_;
-    s32 *ids = Standings_GetDivisionRow((u8)Season_GetLastSeasonIndex(Season_GetCalendar()), a, b);
-    s32 n = Season_CountDivisionTeams(a, b);
+    s32 *ids = (s32 *)Standings_GetDivisionRow((void *)((u8)Season_GetLastSeasonIndex(Season_GetCalendar())), a, b);
+    s32 n = Season_CountDivisionTeams((void *)a, b);
     s32 i;
     for (i = 0; i < n; i++) {
         s32 v8[4];
@@ -1957,8 +1958,7 @@ extern "C" void *SeasonDayTasks_New(void *arg0) {
 
 s32 Season_GetYesterday(void *);
 void *Season_GetCalendar(void);
-s32 Season_IsPeriodEnd(s32, s32, s32);
-s32 Season_IsPeriodStart(s32, s32, s32);
+s32 Season_IsPeriodStart(void *, s32, s32);
 s32 Season_GetYearIndex(void);
 void fn_1_67CE54(void) {
     fn_1_5E6E0C();
@@ -1979,11 +1979,11 @@ extern "C" void Season_StartDay(void *arg0) {
     s32 r;
     Season_RunDayEvents(arg0);
     r = Season_GetYesterday(arg0);
-    if (Season_IsPeriodEnd((s32)Season_GetCalendar(), 7, r) != 0) {
+    if (Season_IsPeriodEnd((void *)Season_GetCalendar(), 7, r) != 0) {
         SeasonPractice_DropLockedPractices();
     }
     r = Season_GetToday();
-    if (Season_IsPeriodStart((s32)Season_GetCalendar(), 0xd, r) != 0 && gSeasonSettings->f1 && Season_GetYearIndex() < 9) {
+    if (Season_IsPeriodStart((void *)Season_GetCalendar(), 0xd, r) != 0 && gSeasonSettings->f1 && Season_GetYearIndex() < 9) {
         Season_QueueFreeAgentRumors();
     }
     ((V67CE60 *)arg0)->vf24();

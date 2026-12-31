@@ -253,6 +253,8 @@ void fn_1_4A3E14(s32);
 void fn_1_4A3E6C(s32);
 void fn_1_4A3EC4(s32);
 void Life_ClearDay(void *);
+void Life_SetTrait(s32, u8);
+void Life_StoreWantedOrder(void *);
 
 #ifdef __cplusplus
 }

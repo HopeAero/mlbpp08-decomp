@@ -53,6 +53,7 @@ s32 LifeSettings_GetPitchMark(void *);
 void fn_1_4D8740(void *, s32);
 s32 fn_1_4D8750(void *);
 void LifeGoalLine_SetPos(void *, void *);
+s32 LifeSettings_Create(void *);
 
 #ifdef __cplusplus
 }

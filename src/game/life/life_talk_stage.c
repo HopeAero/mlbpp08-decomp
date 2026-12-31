@@ -41,6 +41,17 @@
 #include "game/roster/player_sheet.h"
 #include "game/season/ui/trade_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/voice_player_menu.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_shop_menu.h"
+#include "game/life/life_talk_screen.h"
+#include "game/life/life_zone_chart.h"
+#include "game/season/day_simulator.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -52,11 +63,10 @@ extern MenuCallback lbl_1_data_13A020[];
 extern void InsertPanel_Create(void *);
 void LifeCutInHolder_Init(int *, int);
 extern s32 LifeSeason_GetDayPart(void);
-extern s32 LifeChoiceList_GetChoice(s32);
 extern void LifeContact_AddTrust(void *, s32);
 extern s32 Season_GetYearIndex(void);
 extern s32 AllStar_GetHostLeague(void);
-extern void *Schedule_GetAllStarGame(void);
+extern s32 Schedule_GetAllStarGame(void);
 extern s32 Schedule_GetScore(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_1D748;
 extern int Life_GetRank(void);
@@ -98,25 +108,21 @@ extern void InsertHost_Build(void);
 extern void InsertHost_Update(void);
 extern void InsertHost_End(void);
 extern void *TalkPanel_Create(void *);
-extern void LifeStoryPictureHolder_Init(void *, s32);
 extern MenuCallback lbl_1_data_139F48[];
 void SpeechWindow_Build(void);
 extern void *Picture_Create(void *);
 extern s32 VoiceMenu_IsOpen(void *);
 extern u8 *Life_GetNewPlayer(void);
-extern void *VoiceMenu_GetVoice(void *);
-extern void PackedPlayer_SetVoiceKey(void *, void *);
+extern void PackedPlayer_SetVoiceKey(void *, u32);
 extern void fn_1_CC7C8(void *, s32);
 extern void *VoiceMenu_New(void *, s32);
-extern void *PackedPlayer_GetVoiceKey(void *);
-extern void VoiceMenu_Open(void *, void *);
+extern s32 PackedPlayer_GetVoiceKey(void *);
 extern void Match_SetMenuSide(s32);
 extern void *LifePreMatchMenu_Create(Unk8003E330 *);
 extern void *InsertPanel_Destroy(void *, s32);
 extern void fn_1_5E6E10(void *);
 extern void *Draft_Get(void);
 extern s32 Draft_IsBusy(void *);
-extern void *SeasonMessage_GetQueue(void);
 extern void fn_1_459228(void *, void *);
 #pragma cplusplus on
 struct VObjDel4575E8 { virtual ~VObjDel4575E8(); };
@@ -186,7 +192,6 @@ s32 Life_GetPlayerDivision(void);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void SeasonScreen_Build(void *);
 
-s32 Season_GetCalendar(void);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 
@@ -249,7 +254,7 @@ extern "C" void LifeVoiceMenu_Build(VObj4556F8 *arg0) {
     fn_1_CC7C8(arg0->vfD0(), 0);
     SeasonScreen_Build(arg0);
     *(void **)((u8 *)arg0 + 0x2B98) = VoiceMenu_New(arg0, 0);
-    VoiceMenu_Open(*(void **)((u8 *)arg0 + 0x2B98), PackedPlayer_GetVoiceKey(Life_GetNewPlayer()));
+    VoiceMenu_Open(*(void **)((u8 *)arg0 + 0x2B98), (void *)PackedPlayer_GetVoiceKey(Life_GetNewPlayer()));
     Screen_SetState(arg0, 5);
 }
 
@@ -261,7 +266,7 @@ extern "C" void LifeVoiceMenu_Update(VObj4556F8 *arg0) {
             Screen_SetState(arg0, 7);
         } else {
             void *p = Life_GetNewPlayer();
-            PackedPlayer_SetVoiceKey(p, VoiceMenu_GetVoice(*(void **)((u8 *)arg0 + 0x2B98)));
+            PackedPlayer_SetVoiceKey(p, (u32)((void *)VoiceMenu_GetVoice(*(void **)((u8 *)arg0 + 0x2B98))));
             arg0->vfC0(0x142, 0);
             Screen_SetState(arg0, 7);
         }
@@ -483,12 +488,9 @@ s32 LifeMatchEnd_Destroy(s32 arg0, int arg1) {
 
 extern void *Season_GetToday(void);
 extern void GameSummary_Init(void);
-extern s32 Season_GetUserTeam(void);
-extern s32 Season_IsRegularSeason(s32);
-extern s32 Season_IsAllStarDay(s32);
+extern s32 Season_IsRegularSeason(void *);
+extern s32 Season_IsAllStarDay(void *);
 extern void Schedule_FindRival(u32, s32, s32 *, s32 *);
-extern s32 HeadToHead_GetWins(s32, s32);
-extern s32 HeadToHead_GetLosses(s32, s32);
 extern void GameSummary_SetHeadToHead(void *, s32, s32, s32, s32);
 /* Prepares the end screen of an MLB Life match with the wins and losses against that rival this year. */
 void LifeMatchEnd_Init(void *arg0) {
@@ -498,15 +500,15 @@ void LifeMatchEnd_Init(void *arg0) {
     s32 len;
     s32 b;
     GameSummary_Init();
-    c = Season_GetUserTeam();
+    c = (s32)Season_GetUserTeam();
     b = (s32)Season_GetToday();
-    if (Season_IsRegularSeason(Season_GetCalendar()) != 0) {
-        if (Season_IsAllStarDay(Season_GetCalendar()) != 0) {
+    if (Season_IsRegularSeason((void *)Season_GetCalendar()) != 0) {
+        if (Season_IsAllStarDay((void *)Season_GetCalendar()) != 0) {
             ResultScreen_SetSeasonStats(arg0, 0);
         } else {
         Schedule_FindRival(b, c, &a, &d);
-        len = HeadToHead_GetWins(c, a);
-        b = HeadToHead_GetLosses(c, a);
+        len = HeadToHead_GetWins((void *)c, a);
+        b = HeadToHead_GetLosses((void *)c, a);
         GameSummary_SetHeadToHead(arg0, len + b, len, b, 0);
         }
     } else {
@@ -620,12 +622,9 @@ extern "C" {
     extern s32 lbl_1_data_1391B0[6];
     void LifeInputPanel_Build(void *);
     void *LifeInputPanel_GetGroup(void *);
-    VObj4563BC_134 *Screen_CreatePanel(void *, s32);
     void Picture_Load(void *, s32, s32);
     u32 __cvt_fp2unsigned(f32);
     void ListCursor_InitGrid(void *, s32, s32, s32, s32);
-    VObj4563BC_740 *CursorFrame_New(void *, s32);
-    void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
     void LifeDraftPanel_PlaceCursor(char *);
 }
 #pragma push
@@ -817,7 +816,7 @@ extern "C" void LifeDraftPanel_Build(Obj4563BC *self) {
     VObj4563BC_740 *o740;
 
     LifeInputPanel_Build(self);
-    o134 = Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
+    o134 = (VObj4563BC_134 *)Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
     self->unk134 = o134;
     Pane_SetRoot(o134, 0);
     SeasonLayout_GetPicturePosition(v0, 0xFA3, 0x400721A4);
@@ -846,7 +845,7 @@ extern "C" void LifeDraftPanel_Build(Obj4563BC *self) {
     }
 
     ListCursor_InitGrid(self->unk744, 5, 3, 1, 0);
-    o740 = CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
+    o740 = (VObj4563BC_740 *)CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
     self->unk740 = o740;
     Pane_SetRoot(o740, 0);
     CursorFrame_FitPictureFromFile(self->unk740, 0xFA3, 0x40072430, 1);
@@ -975,7 +974,6 @@ extern "C" void LifeDraftPanel_Update(Obj4567AC *self) {
 
 #pragma cplusplus reset
 
-extern void *LifeStoryPictureHolder_Destroy(void *, s32);
 extern void *LifePlacePictureHolder_Destroy(void *, s32);
 extern void *TalkPanel_Destroy(void *, s32);
 void LifeTalkStage_SetKind(u8 *arg0, s32 arg1);
@@ -1067,7 +1065,7 @@ void *LifeTalkStage_Create(u8 *arg0, void *arg1, void *arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_139F48);
     LifePlacePictureHolder_Init((int *)(arg0 + 0x19C), 0);
-    LifeStoryPictureHolder_Init(arg0 + 0x1A0, 0);
+    LifeStoryPictureHolder_Init((s32 *)(arg0 + 0x1A0), 0);
     arg0[0x1AC] = 0;
     arg0[0x1AD] = 0;
     return arg0;
@@ -1103,16 +1101,13 @@ extern s32 lbl_1_data_139E58[];
 extern void TalkPanel_Build(void *);
 extern u32 fn_1_4A3960(void);
 extern void *TalkPanel_GetContent(void *);
-extern void *LifePlacePicture_New(void *, s32);
 extern void LifePlacePictureHolder_Set(void *, void *);
 extern void *LifePlacePictureHolder_Access(void *);
-extern void *Layout_GetPlace(s32, void *);
+extern s16 *Layout_GetPlace(s32, s32);
 extern void *CharacterViews_Get(void);
 extern void LifeTalkStage_ShowCharacter(void *);
 extern s32 *Life_GetFamilyMember(s32);
-extern void *LifeStoryPicture_New(void *, s32);
-extern void LifeStoryPictureHolder_Set(void *, void *);
-extern void *LifeStoryPictureHolder_Get(void *);
+extern void *LifeStoryPicture_New(void *, void *);
 
 /* Sets which place and person a talk of MLB Life shows. */
 void LifeTalkStage_SetKind(u8 *arg0, s32 arg1) {
@@ -1131,12 +1126,12 @@ void LifeTalkStage_Build(u8 *arg0) {
         id = 0xA;
     }
 
-    LifePlacePictureHolder_Set(arg0 + 0x19C, LifePlacePicture_New(TalkPanel_GetContent(arg0), id));
+    LifePlacePictureHolder_Set(arg0 + 0x19C, LifePlacePicture_New(TalkPanel_GetContent(arg0), (void *)id));
 
-    pos = (s16 *)Layout_GetPlace(0x10AD, (void *)0x4000003C);
+    pos = (s16 *)Layout_GetPlace(0x10AD, 0x4000003C);
     Pane_SetPosXY(LifePlacePictureHolder_Access(arg0 + 0x19C), (f32)pos[0], (f32)pos[1]);
 
-    fn_1_71920(arg0 + 0x1A8, Layout_GetPlace(0x10AD, (void *)0x40000040));
+    fn_1_71920(arg0 + 0x1A8, (void *)Layout_GetPlace(0x10AD, 0x40000040));
 
     if (CharacterViews_Get() != 0) {
         LifeTalkStage_ShowCharacter(arg0);
@@ -1161,9 +1156,9 @@ void LifeTalkStage_Build(u8 *arg0) {
         }
     }
 
-    LifeStoryPictureHolder_Set(arg0 + 0x1A0, LifeStoryPicture_New(TalkPanel_GetContent(arg0), id));
+    LifeStoryPictureHolder_Set(arg0 + 0x1A0, LifeStoryPicture_New(TalkPanel_GetContent(arg0), (void *)id));
 
-    pos = (s16 *)Layout_GetPlace(0x10AD, (void *)0x40000040);
+    pos = (s16 *)Layout_GetPlace(0x10AD, 0x40000040);
     Pane_SetPosXY(LifeStoryPictureHolder_Get(arg0 + 0x1A0), (f32)pos[0], (f32)pos[1]);
 }
 typedef struct { u8 b[0xe4]; } Obj456EDC;
@@ -1268,7 +1263,6 @@ void LifeTalkStage_ShowCharacter(void *self_) {
     ((s32 (*)())InsertPanel_SetStepDone)(self, 1);
 }
 
-extern s32 LifePlacePicture_GetFile(s32);
 /* Asks for the pictures of the place and the face of a talk. */
 void LifeTalkStage_RequestFiles(u8 *arg0) {
     extern const struct Rod2B128 lbl_1_rodata_2B128;
@@ -1298,7 +1292,7 @@ void LifeTalkStage_RequestFiles(u8 *arg0) {
     }
     {
         struct Rod2B128 s = lbl_1_rodata_2B128;
-        s.b = LifePlacePicture_GetFile(id);
+        s.b = (s32)LifePlacePicture_GetFile(id);
         s.c = LifeStoryPicture_GetFile(id2);
         InsertPanel_LoadFiles(arg0, &s);
     }
@@ -1454,7 +1448,7 @@ void LifeCutInPanel_Build(Obj457798 *arg0) {
     LifeCutInHolder_Set(arg0->sub, LifeCutIn_New());
     LifeCutIn_Start(LifeCutInHolder_Access(arg0->sub));
     LifeCutIn_SetSpeed(LifeCutInHolder_Access(arg0->sub), 2);
-    p = Layout_GetPlace(0x10F9, lbl_1_data_139FA8[arg0->idx]);
+    p = (void *)Layout_GetPlace(0x10F9, (s32)lbl_1_data_139FA8[arg0->idx]);
     Pane_SetPosXY(LifeCutInHolder_Access(arg0->sub), (f32)p[0], (f32)p[1]);
     InsertPanel_SetStepDone(arg0, 0);
 }
@@ -1654,7 +1648,7 @@ int LifeContact_GetSmallerTrust(int a, int b) {
 s32 LifeTalkChoice_GiveGift(void) {
     void *a = LifePhoneMenu_GetCalled();
     u16 b = LifeContact_GetPersonId(a);
-    switch (LifeGirl_RateGift(b, LifeChoiceList_GetChoice(2))) {
+    switch (LifeGirl_RateGift(b, (s32)LifeChoiceList_GetChoice(2))) {
     case 0:
         LifeContact_AddTrust(a, 8);
         return 2;
@@ -1673,12 +1667,11 @@ u8 LifeTalkChoice_IsMatchTime(void) {
     return LifeSeason_GetDayPart() == 1;
 }
 
-extern void *LifeOffer_Get(void);
 extern const f32 lbl_1_rodata_2B150;
 extern const f32 lbl_1_rodata_2B154;
 /* Compares the salary of a contract offer with its base to choose what the agent says. */
 s32 LifeTalkChoice_RateOffer(void) {
-    void *p = LifeOffer_Get();
+    void *p = (void *)LifeOffer_Get();
     f32 a, q;
     LifeOffer_GetBaseSalary(p);
     LifeOffer_GetSalary(p);
@@ -1703,8 +1696,7 @@ u32 LifeSeason_GetOakley(void);
 void *fn_1_483C3C(void *, u16);
 u8 LifeContact_GetTrust(void *);
 u32 *LifePerson_GetBirthDate(u16);
-u32 Season_GetMonth(s32);
-u32 Season_GetDayOfMonth(s32);
+s32 Season_GetMonth(void *);
 /* Tells how close Oakley is to the MLB Life player. */
 u8 LifeContact_GetOakleyTrust(void) {
     u32 a = LifeSeason_GetOakley();
@@ -1725,8 +1717,8 @@ u8 LifeTalkChoice_IsGirlfriend(void) {
 /* Tells if today is the birthday of the one he talks to. */
 s32 LifeTalkChoice_IsBirthday(void) {
     u32 *p = LifePerson_GetBirthDate(LifeContact_GetPersonId(LifePhoneMenu_GetCalled()));
-    if (Season_GetMonth(Season_GetCalendar()) == ((*p >> 20) & 0xF) &&
-        Season_GetDayOfMonth(Season_GetCalendar()) == ((*p >> 15) & 0x1F)) {
+    if (Season_GetMonth((void *)Season_GetCalendar()) == ((*p >> 20) & 0xF) &&
+        Season_GetDayOfMonth((void *)Season_GetCalendar()) == ((*p >> 15) & 0x1F)) {
         return 1;
     }
     return 0;
@@ -1808,7 +1800,7 @@ u8 LifeTalkChoice_GetAllStarWinner(void) {
     u8 y;
     Season_GetYearIndex();
     r = AllStar_GetHostLeague();
-    p = Schedule_GetAllStarGame();
+    p = (void *)Schedule_GetAllStarGame();
     x = (u8)Schedule_GetScore(p, 1);
     y = Schedule_GetScore(p, 0);
     if (y > x) {
@@ -2016,7 +2008,7 @@ void LifeOfferPanel_Build(S45880C *self) {
     for (i = 0; i < 4; i++) {
         if ((u8)i != 3) {
             SurfBuilder_AddFromFile(self->x280, 0x1116, lbl_1_data_13A298[(u8)i]);
-        } else if (LifeOffer_GetYears(LifeOffer_Get()) <= 1) {
+        } else if (LifeOffer_GetYears((void *)LifeOffer_Get()) <= 1) {
             SurfBuilder_AddFromFileAtPlace(self->x280, 0x1116, lbl_1_data_13A298[(u8)i], 0x1116, 0x400000C0);
         } else {
             SurfBuilder_AddFromFileAtPlace(self->x280, 0x1116, 0x400009B0, 0x1116, 0x400000C0);
@@ -2034,11 +2026,11 @@ void LifeOfferPanel_Build(S45880C *self) {
     Pane_SetPosXY(self->x284, vD0.x, vD0.y);
     Screen_AttachNode(self->x5c0, ((void *(*)(void *))InsertPanel_GetParent)(self));
     Pane_SetRoot(self->x5c0, 0);
-    Picture_Load(self->x5c0, 0x1116, lbl_1_data_13A2A8[LifeOffer_GetYears(LifeOffer_Get())]);
+    Picture_Load(self->x5c0, 0x1116, lbl_1_data_13A2A8[LifeOffer_GetYears((void *)LifeOffer_Get())]);
     SeasonLayout_GetPicturePosition(&v90, 0x1116, 0x400000C8);
     Math_CopyVec4_F118(&vD0, &v90);
     Pane_SetPosXY(self->x5c0, vD0.x, vD0.y);
-    a = LifeOffer_GetSalary(LifeOffer_Get()) * 100;
+    a = LifeOffer_GetSalary((void *)LifeOffer_Get()) * 100;
     SeasonLayout_GetPicturePosition(&v70, 0x1116, 0x40000098);
     {
         f32 f = v70.x;
@@ -2153,10 +2145,9 @@ void LifeOfferPanel_Update(void *arg0) {
 }
 
 extern u16 Life_GetPlayerId(void);
-extern s32 Contract_WillBeFreeAgent(u16, int);
-extern void Contract_ApplyNextSalary(u16);
-extern void Contract_SetYears(u16, int);
-extern s32 Season_IsPeriodEnd(s32, int, s32);
+extern s32 Contract_WillBeFreeAgent(void *, s32);
+extern void Contract_ApplyNextSalary(void *);
+extern void Contract_SetYears(void *, u32);
 extern s32 Input_IsDeletePressed(void *);
 extern void *lbl_1_data_13A2DC[];
 /* On the last day to renew, signs the MLB Life player for one more year without asking. */
@@ -2164,9 +2155,9 @@ void Contract_ForceLifeRenewal(u8 *arg0) {
     void *p;
     s32 flag = 0;
     u16 id;
-    if (Contract_WillBeFreeAgent(Life_GetPlayerId(), 0) == 0) {
+    if (Contract_WillBeFreeAgent((void *)Life_GetPlayerId(), 0) == 0) {
         p = Season_GetToday();
-        if (Season_IsPeriodEnd(Season_GetCalendar(), 0xC, (s32)p) != 0) {
+        if (Season_IsPeriodEnd((void *)Season_GetCalendar(), 0xC, (s32)p) != 0) {
             flag = 1;
         }
     }
@@ -2175,8 +2166,8 @@ void Contract_ForceLifeRenewal(u8 *arg0) {
     }
     if (flag != 0) {
         id = Life_GetPlayerId();
-        Contract_ApplyNextSalary(id);
-        Contract_SetYears(id, 1);
+        Contract_ApplyNextSalary((void *)id);
+        Contract_SetYears((void *)id, 1);
         *(Blk12x *)(arg0 + 0x170) = *(Blk12x *)((u32 *)lbl_1_data_13A2DC);
     }
 }
@@ -2259,8 +2250,7 @@ extern "C" void fn_1_459228(void *arg0, void *__restrict arg1) {
 extern s32 DayTasks_IsBusy(void*);
 extern void Season_RunDayEvents(void*);
 extern void Season_RunNightEvents(void);
-extern s32 Season_IsInPeriod(s32, s32, void*);
-extern s32 Season_IsRuleDay(s32, s32, void*);
+extern s32 Season_IsInPeriod(void *, s32, s32);
 extern void WinterFreeAgents_New(void);
 extern void *WinterFreeAgents_Get(void);
 extern void fn_1_5F14D4(void);
@@ -2293,7 +2283,7 @@ public:
 /* Runs the events of the night in the league, and creates the draft on its day. */
 extern "C" void LifeSeason_RunNightEvents(Unk459260 *arg0) {
     Season_RunNightEvents();
-    if (Season_IsInPeriod(Season_GetCalendar(), 0xd, Season_GetToday()) != 0) {
+    if (Season_IsInPeriod((void *)Season_GetCalendar(), 0xd, (s32)Season_GetToday()) != 0) {
         WinterFreeAgents_New();
         WinterFreeAgents_Get();
         fn_1_5F14D4();
@@ -2303,7 +2293,7 @@ extern "C" void LifeSeason_RunNightEvents(Unk459260 *arg0) {
         WinterFreeAgents_EndDay();
         WinterFreeAgents_Free();
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 0, Season_GetToday()) != 0) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 0, (u32)Season_GetToday()) != 0) {
         Draft_New(arg0);
         Draft_Begin(Draft_Get(), 1);
     }
@@ -2554,8 +2544,7 @@ extern "C" void Life_AddMoney(s32);
 extern "C" void fn_1_4A3974(u32);
 extern "C" void Life_SignContract(u32, s32);
 extern "C" void LifeRank_CheckSalary(u32);
-extern "C" u16 *LifeText_FormatDollars(u32);
-extern "C" void WinterFreeAgents_SignFromRow(void *, void *);
+extern "C" void WinterFreeAgents_SignFromRow(void *, s32);
 extern "C" void RosterRow_Copy(void *, void *);
 extern "C" u8 gLifeSignedOffer[];
 
@@ -2571,7 +2560,7 @@ extern "C" void LifeOffer_TalkAboutRaise(u8 *arg0) {
         s32 i;
         Life_SignContract(Life_GetNextSalary(), 1);
         LifeRank_CheckSalary(Life_GetNextSalary());
-        p = LifeOffer_Get();
+        p = (void *)LifeOffer_Get();
         pct = Life_GetSalary();
         pct = (u32)(LifeOffer_GetSalary((int *)p) * 100) / pct;
         if (pct > 100) {
@@ -2583,14 +2572,14 @@ extern "C" void LifeOffer_TalkAboutRaise(u8 *arg0) {
         } else {
             msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(0x328, 1);
         }
-        str = LifeText_FormatDollars(LifeOffer_GetSalary((int *)p) * 100);
+        str = (u16 *)LifeText_FormatDollars((u32)(LifeOffer_GetSalary((int *)p) * 100));
         for (i = 0; i < 40; i++) {
             msg->text[i] = str[i];
             if (str[i] == 0xFFFF) break;
         }
         msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf14(0x69, 1);
         msg->value = Life_GetNextSalary() * 5;
-        str = LifeText_FormatDollars(Life_GetNextSalary() * 5 / 100 * 100);
+        str = (u16 *)LifeText_FormatDollars((u32)(Life_GetNextSalary() * 5 / 100 * 100));
         for (i = 0; i < 40; i++) {
             msg->text[i] = str[i];
             if (str[i] == 0xFFFF) break;
@@ -2606,7 +2595,7 @@ extern "C" void LifeOffer_TalkAboutRaise(u8 *arg0) {
         msg->team = ((Row4594F4 *)gLifeSignedOffer)->signTeam;
         Life_AddSigningToHistory(((Row4594F4 *)gLifeSignedOffer)->signTeam, 0);
         Life_SetNextSalary(((Row4594F4 *)gLifeSignedOffer)->salary);
-        WinterFreeAgents_SignFromRow(WinterFreeAgents_Get(), gLifeSignedOffer);
+        WinterFreeAgents_SignFromRow(WinterFreeAgents_Get(), (s32)gLifeSignedOffer);
         WinterFreeAgents_Free();
         RosterRow_Create(&empty);
         RosterRow_Copy(gLifeSignedOffer, &empty);

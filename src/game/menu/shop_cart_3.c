@@ -6,6 +6,7 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/save/unlocked_extras.h"
 #include "engine/2d/picture_anim.h"
+#include "engine/system/task.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -37,7 +38,6 @@ void *lbl_1_data_164658[4] = { 0, 0, (void *)ShopCart_Destroy, 0 };
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
 
 extern u32 gShopCart;
-extern void Task_Start(s32, s32, s32);
 extern u8 *gGameState;
 #pragma cplusplus on
 class C6EDA7C;
@@ -580,7 +580,7 @@ void *SoundMenu_New(s32 arg0) {
     if (p == 0) {
         return 0;
     }
-    Task_Start((s32)p, arg0, -1);
+    Task_Start((void *)p, (void *)arg0, -1);
     return p;
 }
 
@@ -592,7 +592,7 @@ void *SoundMenu_NewInMatch(s32 arg0) {
     if (p == 0) {
         return 0;
     }
-    Task_Start((s32)p, arg0, -1);
+    Task_Start((void *)p, (void *)arg0, -1);
     return p;
 }
 

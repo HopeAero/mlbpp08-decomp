@@ -4,12 +4,12 @@
 #include "game/roster/player_card.h"
 #include "game/success/success_match.h"
 #include "game/success/success_mate_row.h"
+#include "game/match/match_task.h"
 
 extern u8 lbl_1_bss_BA58[];
 extern u8 lbl_1_bss_BA48[];
 extern void *SuccessMate_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __register_global_object(void *, void *, void *);
 void fn_1_22B43C(void) {
     Player_ClearAbilities(lbl_1_bss_BA58 + 0x7C);
     __construct_array(lbl_1_bss_BA58 + 0x17C, SuccessMate_Create, SuccessMate_Destroy, 0x104, 0x28);

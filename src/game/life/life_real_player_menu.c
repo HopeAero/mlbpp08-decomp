@@ -29,6 +29,9 @@
 #include "game/menu/team_picker.h"
 #include "game/roster/player_code.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/ui/panel.h"
 typedef struct { u8 a; u8 b; } Pair29E20;
 extern void *lbl_1_data_134328[];
 #pragma cplusplus on
@@ -39,7 +42,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct VObj415024 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" void fn_1_14348(void);
 extern "C" void SeasonScreen_Refresh(void *);
 class Obj2C44 {
 public:
@@ -78,7 +80,7 @@ extern "C" u32 Node_IsVisible(void *);
 #pragma cplusplus reset
 void PlayerCard_SetInputLocked(void *, s32);
 void Life_SetPlayerId(u16);
-void Player_GetTeam(u16);
+void *Player_GetTeam(void *);
 void Season_SetUserTeam(void);
 void LifeRealPlayerMenu_BuildParts(void *);
 void LifeRealPlayerMenu_ShowTeam(void *);
@@ -89,7 +91,6 @@ void SeasonScreen_Init(void);
 s32 Life_PopNextScene(void *);
 void Screen_AddHelpButton(void *, s32, s32);
 void LifeFamilyNameMenu_Release(void);
-void *Screen_GetLayer(void *, s32);
 void *SeasonTeamPicker_New(void *, void *, s32);
 void SeasonTeamPicker_AddAllTeams(void);
 extern void *lbl_1_data_134428[];
@@ -98,17 +99,12 @@ extern void *LifeFamilyNameMenu_Create(void *);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void fn_1_17308(void *);
-void Screen_SetState(void *, s32);
 
 void SeasonScreen_Refresh(void *);
-void fn_1_17308(void *);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Screen_CreatePanel(void *, void *);
 
 #pragma dont_inline on
 
@@ -265,8 +261,7 @@ extern "C" void *LifeRealPlayerMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-void fn_1_10C98(void *, s32);
-void Player_Copy();
+void *Player_Copy(void *, void *);
 void PackedPlayer_SetId(void *, u16);
 #pragma cplusplus on
 typedef struct { u8 b[0xE4]; } Ret4141E0;
@@ -295,7 +290,7 @@ extern "C" void LifeRealPlayerMenu_Init(VObj4141E0 *arg0) {
     p = Life_GetNewPlayer();
     PackedPlayer_SetId(p, Player_GetId((u8 *)arg0 + 0x2BB4));
     Life_SetPlayerId(Player_GetId((void *)((s32)arg0 + 0x2BB4)));
-    Player_GetTeam(Life_GetPlayerId());
+    Player_GetTeam((void *)Life_GetPlayerId());
     Season_SetUserTeam();
     Player_Destroy(&a, -1);
 }
@@ -410,7 +405,7 @@ void LifeRealPlayerMenu_KeepChoice(void *arg0) {
     void *p = Life_GetNewPlayer();
     Player_Pack(p, (u8 *)arg0 + 0x2BB4);
     Life_SetPlayerId(Player_GetId((void *)((s32)arg0 + 0x2BB4)));
-    Player_GetTeam(Life_GetPlayerId());
+    Player_GetTeam((void *)Life_GetPlayerId());
     Season_SetUserTeam();
 }
 #pragma cplusplus on
@@ -434,7 +429,6 @@ struct Scene414710 {
     void *status;
 };
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
-extern "C" void Screen_SetState(void *, s32);
 extern "C" void LifeRealPlayerMenu_ShowTeam(void *);
 /* Slides the players out and the ones of the new team in. */
 extern "C" void LifeRealPlayerMenu_UpdateTeamSlide(Scene414710 *self) {
@@ -600,38 +594,38 @@ extern "C" s32 LifeRealPlayerMenu_MoveCursor(void *arg0) {
 
 extern int Input_IsTeamRightPressed(int);
 extern int Input_IsTeamLeftPressed(int);
-extern void TeamPicker_StartForward(int);
-extern void TeamPicker_StartNextGroup(int);
-extern void TeamPicker_StartBack(int);
-extern void TeamPicker_StartPreviousGroup(int);
-extern int SeasonTeamPicker_GetNextTeam(int);
-extern int SeasonTeamPicker_GetNextGroupTeam(int);
-extern int SeasonTeamPicker_GetPreviousTeam(int);
-extern int SeasonTeamPicker_GetPreviousGroupTeam(int);
+extern void TeamPicker_StartForward(void *);
+extern void TeamPicker_StartNextGroup(void *);
+extern void TeamPicker_StartBack(void *);
+extern void TeamPicker_StartPreviousGroup(void *);
+extern s32 SeasonTeamPicker_GetNextTeam(u8 *);
+extern s32 SeasonTeamPicker_GetNextGroupTeam(u8 *);
+extern s32 SeasonTeamPicker_GetPreviousTeam(void *);
+extern s32 SeasonTeamPicker_GetPreviousGroupTeam(u8 *);
 /* Changes the team or the division with the shoulder buttons. */
 int LifeRealPlayerMenu_ReadTeamButtons(char *p)
 {
     if (Input_IsTeamRightPressed(0)) {
-        TeamPicker_StartForward(*(int *)(p + 0x2E60));
-        *(int *)(p + 0x2B98) = SeasonTeamPicker_GetNextTeam(*(int *)(p + 0x2E60));
+        TeamPicker_StartForward((void *)(*(int *)(p + 0x2E60)));
+        *(int *)(p + 0x2B98) = SeasonTeamPicker_GetNextTeam((u8 *)(*(int *)(p + 0x2E60)));
         *(int *)(p + 0x2BAC) = 2;
         return 1;
     }
     if (Input_IsGroupRightPressed(0)) {
-        TeamPicker_StartNextGroup(*(int *)(p + 0x2E60));
-        *(int *)(p + 0x2B98) = SeasonTeamPicker_GetNextGroupTeam(*(int *)(p + 0x2E60));
+        TeamPicker_StartNextGroup((void *)(*(int *)(p + 0x2E60)));
+        *(int *)(p + 0x2B98) = SeasonTeamPicker_GetNextGroupTeam((u8 *)(*(int *)(p + 0x2E60)));
         *(int *)(p + 0x2BAC) = 2;
         return 1;
     }
     if (Input_IsTeamLeftPressed(0)) {
-        TeamPicker_StartBack(*(int *)(p + 0x2E60));
-        *(int *)(p + 0x2B98) = SeasonTeamPicker_GetPreviousTeam(*(int *)(p + 0x2E60));
+        TeamPicker_StartBack((void *)(*(int *)(p + 0x2E60)));
+        *(int *)(p + 0x2B98) = SeasonTeamPicker_GetPreviousTeam((void *)(*(int *)(p + 0x2E60)));
         *(int *)(p + 0x2BAC) = 1;
         return 1;
     }
     if (Input_IsGroupLeftPressed(0)) {
-        TeamPicker_StartPreviousGroup(*(int *)(p + 0x2E60));
-        *(int *)(p + 0x2B98) = SeasonTeamPicker_GetPreviousGroupTeam(*(int *)(p + 0x2E60));
+        TeamPicker_StartPreviousGroup((void *)(*(int *)(p + 0x2E60)));
+        *(int *)(p + 0x2B98) = SeasonTeamPicker_GetPreviousGroupTeam((u8 *)(*(int *)(p + 0x2E60)));
         *(int *)(p + 0x2BAC) = 1;
         return 1;
     }
@@ -753,14 +747,11 @@ void LifeRealPlayerMenu_OnLeave(void *arg0) {
 static const f32 kZero414710[1] = { 0.0f };
 
 #pragma cplusplus on
-extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void SeasonTeamPicker_SetTeam(void *, s32);
 extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Screen_CreatePanel(void *, void *);
 struct Panel415124 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -813,7 +804,7 @@ void LifeRealPlayerMenu_BuildParts(void * self_) {
     const struct { s32 id[4]; } items = { 0x4000006C, 0x40000068, 0x40000064, 0x40000060 };
     const u32 background[1] = { 0x400002BC };
     self->item = items.id[0];
-    Screen_AttachNode(&self->root, Screen_GetLayer(self, 4));
+    Screen_AttachNode(&self->root, (void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(&self->root, 0);
     Screen_AddTitle(self, lbl_1_rodata_29E00[0], background[0]);
     self->vfF8();
@@ -822,7 +813,7 @@ void LifeRealPlayerMenu_BuildParts(void * self_) {
     scrollPos[0] = pos[0];
     scrollPos[1] = pos[1];
     TeamPicker_SetPos(self->scroll, scrollPos);
-    self->icon = (Panel415124 *)Screen_CreatePanel(&self->root, (void *)4);
+    self->icon = (Panel415124 *)Screen_CreatePanel(&self->root, 4);
     self->icon->vf10(1);
     Pane_SetRoot(self->icon, 0);
     pos = Layout_GetPlace(lbl_1_rodata_29E00[0], items.id[3]);
@@ -851,8 +842,8 @@ void LifeRealPlayerMenu_BuildParts(void * self_) {
     self->cursor->vf10(0);
     pos = Layout_GetPlace(lbl_1_rodata_29E00[0], self->item);
     StretchFrame_SetPos(self->cursor, pos[0], pos[1]);
-    self->hint = PlayerCard_CreateIn(self, Screen_GetLayer(self, 9), 0, 1, 0);
-    Pane_SetRoot(PlayerCard_GetNode(self->hint), 0);
+    self->hint = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 1, 0);
+    Pane_SetRoot((void *)PlayerCard_GetNode(self->hint), 0);
     pos = Layout_GetPlace(lbl_1_rodata_29E00[0], items.id[1]);
     PlayerCard_SetPos(self->hint, pos[0], pos[1]);
     PlayerCard_SetInputLocked(self->hint, 1);
@@ -864,7 +855,7 @@ void LifeRealPlayerMenu_BuildParts(void * self_) {
 
 /* Builds the list of teams at the top. */
 void LifeRealPlayerMenu_BuildTeamPicker(void *arg0) {
-    *(void **)((char *)arg0 + 0x2E60) = SeasonTeamPicker_New(arg0, Screen_GetLayer(arg0, 3), 7);
+    *(void **)((char *)arg0 + 0x2E60) = SeasonTeamPicker_New(arg0, (void *)Screen_GetLayer(arg0, 3), 7);
     SeasonTeamPicker_AddAllTeams();
 }
 #pragma cplusplus on
@@ -954,11 +945,10 @@ void LifeRealPlayerMenu_DrawMinorsLine(void * self_, s32 cell) {
 
 s32 Roster_GetPlayerIdAt(s32, s32, s32);
 s32 PlayerTable_GetById(s32);
-void Player_Unpack(void *, s32);
+void Player_Unpack(void *, void *);
 s32 Roster_GetSlot(s32, s32);
-void Player_ReadRosterEntry(void *, s32);
+void Player_ReadRosterEntry(void *, void *);
 void *Lineup_GetPlayerInRow(s32, s16);
-void Player_Copy(void *, s32);
 void *LifeBabyNameMenu_Create(void *);
 void LifeFamilyNameMenu_BuildStep(void *);
 /* Gives the player of a team and a place of the list. */
@@ -966,10 +956,10 @@ void LifeRealPlayerMenu_GetPlayer(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     Player_Create(arg0);
     memset(arg0, 0, 0xE4);
     if (arg2 <= 0x1D) {
-        Player_Unpack(arg0, PlayerTable_GetById((u16)Roster_GetPlayerIdAt(arg2, arg3, 1)));
-        Player_ReadRosterEntry(arg0, Roster_GetSlot(arg2, arg3));
+        Player_Unpack(arg0, (void *)(PlayerTable_GetById((u16)Roster_GetPlayerIdAt(arg2, arg3, 1))));
+        Player_ReadRosterEntry(arg0, (void *)Roster_GetSlot(arg2, arg3));
     } else {
-        Player_Copy(arg0, *(s32 *)((char *)Lineup_GetPlayerInRow(0, (s16)arg3) + 0xC));
+        Player_Copy(arg0, (void *)(*(s32 *)((char *)Lineup_GetPlayerInRow(0, (s16)arg3) + 0xC)));
     }
 }
 
@@ -1146,12 +1136,9 @@ extern "C" void *LifePracticeListHolder_Destroy(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
-extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
@@ -1189,16 +1176,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 const s32 lbl_1_rodata_29EF8[16] = {
     31, 1607, 4280, 1671, 3037, 4243, 4245, 4170, 4246, 4150, 4334, 4005, 1700, 3964, 0, 0
 };

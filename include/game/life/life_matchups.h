@@ -15,6 +15,7 @@ void LifeStats_FindEasyPitchers(void *);
 void LifeStats_FindToughPitchers(void *);
 void *LifeStats_CopyMatchupList(void *, s32);
 s32 LifeStats_IsStatKnown(s32, s32);
+s32 fn_1_4BC808(void *);
 
 #ifdef __cplusplus
 }

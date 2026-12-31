@@ -34,6 +34,10 @@
 #include "game/stadium/collision_geometry.h"
 #include "game/stadium/stadium_mesh.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/match/bench_players.h"
+#include "game/match/hud/injury_banner.h"
+#include "game/match/match_load.h"
+#include "game/model/field_model.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -70,7 +74,6 @@ static inline void h2A0138(int a, u8 *p) {
 }
 extern u8 *gMiniMatch;
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
-extern s32 MatchLoad_Get();
 #pragma cplusplus on
 struct VObjF {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -583,7 +586,6 @@ void SideChangeScene_CopyPoint(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[1] = arg1[1];
 }
 typedef struct V2AA640 { f32 x, y, z, w; } V2AA640;
-s32 MatchLoad_GetCrew(s32);
 /* Makes the nineteen men of the scene of the change of sides and puts them in place. */
 void SideChangeScene_CreateMen(u8 *self) {
     void SideChangeScene_PlaceCoaches(u8 *arg0, void *arg1);
@@ -598,7 +600,7 @@ void SideChangeScene_CreateMen(u8 *self) {
     s32 i;
     s32 j;
 
-    r = MatchLoad_GetCrew(MatchLoad_Get());
+    r = (s32)MatchLoad_GetCrew((void *)MatchLoad_Get());
     ((void (*)(void *, s32, s32))ModelSet_Init)(self + 0x70, *(s32 *)(self + 0x48), 0);
     for (i = 0; i < 0x13; i++) {
         void *p = ((void *(*)(u32))Memory_New)(0x70);
@@ -681,8 +683,8 @@ void SideChangeScene_PlaceFielders(u8 *arg0) {
     SceneMan_WalkTo(*(void **)(arg0 + 0x1A14), arg0 + 0x1AF0, 0, 0);
 }
 
-extern s32 MatchCrew_GetFirstCoach(void *);
-extern s32 MatchCrew_GetThirdCoach(void *);
+extern void *MatchCrew_GetFirstCoach(void *);
+extern void *MatchCrew_GetThirdCoach(void *);
 extern void SceneMan_Dress(void *, s32, void *, s32);
 void fn_1_2AAA20(int *);
 void fn_1_2AAA20(int *arg0) {
@@ -697,7 +699,6 @@ void SceneMan_Dress(void *, s32, void *, s32);
 void SceneMan_StartClip(void *, s32, s32, s32);
 s32 Player_GetBatType(void *);
 void BatModel_SetType(void *, u8);
-void fn_1_319FE8(void *, s32);
 }
 /* who bats and runs: four entries in the game's data */
 typedef struct Runner_2AAA2C { u8 team; u8 pad1[7]; void *who; u8 padC[0xC]; } Runner_2AAA2C;
@@ -730,7 +731,7 @@ extern "C" void FieldScene_PlaceBatterAndRunners(Scene_2AA25C *self) {
                 BatModel_SetType(self->gauge, Player_GetBatType(RUNNER_2AAA2C(j).who));
                 ((VDelObj *)self->gauge)->vf10(1);
                 if (self->lookAtA.x < 0.0f) {
-                    fn_1_319FE8((void *)fn_1_2AA894(self->man[9]), 1);
+                    fn_1_319FE8((u8 *)((void *)fn_1_2AA894(self->man[9])), 1);
                     from = &start;
                     Math_SetVec4(&tmp.x, 9.0f, 0.0f, -10.0f);
                     start = tmp;
@@ -763,10 +764,10 @@ void fn_1_2AACBC(u8 *arg0, u8 arg1) {
     arg0[0x3C] = arg1;
 }
 void fn_1_2AAE50(int *, int);
-extern s32 MatchCrew_GetHomeUmpire(s32);
-extern s32 MatchCrew_GetFirstUmpire(s32);
-extern s32 MatchCrew_GetSecondUmpire(s32);
-extern s32 MatchCrew_GetThirdUmpire(s32);
+extern void *MatchCrew_GetHomeUmpire(void *);
+extern void *MatchCrew_GetFirstUmpire(void *);
+extern void *MatchCrew_GetSecondUmpire(void *);
+extern void *MatchCrew_GetThirdUmpire(void *);
 extern void SceneMan_StartMotion(void *, s32, s32, f32);
 extern void SceneMan_FacePlace(void *, void *);
 /* the four umpires */
@@ -777,10 +778,10 @@ void SideChangeScene_PlaceUmpires(Scene_2AA25C *self, s32 stadium) {
     VecS_2AA25C goal;
     s32 i;
     s32 j;
-    look[0] = MatchCrew_GetHomeUmpire(stadium);
-    look[1] = MatchCrew_GetFirstUmpire(stadium);
-    look[2] = MatchCrew_GetSecondUmpire(stadium);
-    look[3] = MatchCrew_GetThirdUmpire(stadium);
+    look[0] = (s32)MatchCrew_GetHomeUmpire((void *)stadium);
+    look[1] = (s32)MatchCrew_GetFirstUmpire((void *)stadium);
+    look[2] = (s32)MatchCrew_GetSecondUmpire((void *)stadium);
+    look[3] = (s32)MatchCrew_GetThirdUmpire((void *)stadium);
     for (i = 15, j = 0; i <= 18; i++, j++) {
         SceneMan_SetPosition(self->man[i], Math_SetVec4(&pos.x, 10.26739f * place[j][0], 0.0f, 10.26739f * place[j][1]), 1);
         SceneMan_Dress(self->man[i], 7, 0, look[j]);
@@ -801,8 +802,8 @@ void SideChangeScene_PlaceCoaches(u8 *arg0, void *arg1) {
     s32 look[2];
     s32 i;
     s32 j;
-    look[0] = MatchCrew_GetFirstCoach(arg1);
-    look[1] = MatchCrew_GetThirdCoach(arg1);
+    look[0] = (s32)MatchCrew_GetFirstCoach(arg1);
+    look[1] = (s32)MatchCrew_GetThirdCoach(arg1);
     for (i = 13, j = 0; i <= 14; i++, j++) {
         SceneMan_SetPosition(self->man[i], Math_SetVec4(&pos.x, 10.26739f * place[j][0], 0.0f, 10.26739f * place[j][1]), 1);
         SceneMan_Dress(self->man[i], 8, *(void **)(gMatch + 0x19EF0), look[j]);
@@ -925,7 +926,6 @@ typedef struct S2AB578 {
     void *p10;
     void *p14;
 } S2AB578;
-extern s32 FieldScene_FindFielder(void *, void *, s32);
 /* puts everybody back in his place for the start of the play */
 void SideChangeScene_PlaceForPlay(Scene_2AA25C *self) {
     VecT_2AA25C at;
@@ -938,7 +938,7 @@ void SideChangeScene_PlaceForPlay(Scene_2AA25C *self) {
     s32 j;
     s32 k;
     for (i = 0; i <= 8; i++) {
-        SceneMan_Dress(self->man[i], 5, *(void **)(gMatch + 0x19EF0), FieldScene_FindFielder(self, *(void **)(gMatch + 0x19EF0), i));
+        SceneMan_Dress(self->man[i], 5, *(void **)(gMatch + 0x19EF0), (s32)FieldScene_FindFielder(self, *(void **)(gMatch + 0x19EF0), i));
         at = *(Vec_2AA25C *)FieldScene_GetSpot(i);
         SceneMan_SetVisible(self->man[i], 1);
         fn_1_2AAE50((int *)self->man[i], 0);
@@ -1156,7 +1156,6 @@ void SideChangeScene_StopSounds(void *arg0) {
     }
 }
 
-extern void *InningBreakBoard_New(void *, s32);
 extern void *FieldScene_Destroy(void *, s32);
 #pragma cplusplus on
 /* When the picture is dark, the scene of the change of sides is over. */
@@ -1171,7 +1170,7 @@ extern "C" void SideChangeScene_WaitFadeOut(VObjG *arg0) {
 /* Opens the board shown over the change of sides. */
 void SideChangeScene_OpenBoard(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x1B10) == 0) {
-        *(void **)(arg0 + 0x1B10) = InningBreakBoard_New(arg0, *(s32 *)(arg0 + 0x50));
+        *(void **)(arg0 + 0x1B10) = InningBreakBoard_New(arg0, (void *)(*(s32 *)(arg0 + 0x50)));
     }
 }
 

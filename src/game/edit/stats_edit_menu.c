@@ -26,6 +26,9 @@
 #include "game/roster/player_card.h"
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_table.h"
 
 /* Screen object of this file (0xB1D0 bytes, vtable lbl_1_data_73B34). */
 typedef struct Screen2DA73C {
@@ -116,7 +119,6 @@ extern s32 lbl_1_data_73AC8[19] ;
 
 void StatsEditMenu_BuildParts(void *);
 s32 MenuSavePort_New(void *, s32);
-void Screen_SetState(void *, s32);
 void Screen_Update(void *);
 void StatsEditMenu_UpdateButtons(void *);
 void StatsEditMenu_UpdateDigits(void *);
@@ -137,7 +139,6 @@ void *StatsEditMenu_New(void *arg0) {
 extern void *lbl_1_data_73B34[];
 extern u8 lbl_1_bss_F97C[228];
 void __construct_array(void *, void *, void *, u32, u32);
-void **MyDataSession_Get(void);
 u16 Player_GetRunsBattedIn(void *);
 u16 Player_GetHomeRuns(void *);
 u16 Player_GetBattingAverage(void *);
@@ -154,8 +155,8 @@ void *StatsEditMenu_Create(void *arg0) {
     Picture_Create(self->node2DA0);
     __construct_array(self->nodes2EB0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
     Picture_Create(self->node30C0);
-    if (MyDataSession_Get() != 0) {
-        self->player = *MyDataSession_Get();
+    if ((void * *)MyDataSession_Get() != 0) {
+        self->player = *(void * *)MyDataSession_Get();
         if (self->player == 0) {
             self->player = lbl_1_bss_F97C;
         }
@@ -344,17 +345,6 @@ extern "C" void Screen_UpdateLeave(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
 extern "C" void StatsEditMenu_Refresh(u8 *arg0);
 extern "C" void StatsEditMenu_StartLeave(u8 *arg0);
 s32 lbl_1_data_73AC8[19] = {
@@ -979,15 +969,13 @@ struct Sprite_2DCA04 {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void setSize(f32 width, f32 height); /* 0x3C */
 };
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" s32 PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" void PlayerCard_SetPos(s32, f32, f32);
-extern "C" void *PlayerCard_GetNode(s32);
-extern "C" void PlayerCard_SetPlayer(s32, void *);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
+extern "C" void PlayerCard_SetPlayer(void *, void *);
 extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
 #pragma fp_contract off
@@ -999,7 +987,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    self->unk2B54 = Screen_CreatePanel(Screen_GetLayer(self, 10), 0);
+    self->unk2B54 = Screen_CreatePanel((void *)Screen_GetLayer(self, 10), 0);
     ((Sprite_2DCA04 *)self->unk2B54)->setSize(440.0f, 63.0f);
     ((Sprite_2DCA04 *)self->unk2B54)->setVisible(1);
     pos = Layout_GetPlace(0x486, 0x40000074);
@@ -1011,11 +999,11 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     SurfBuilder_AddFromFile(self->unk2A4C, 0x486, 0x40056288);
     SurfBuilder_AddFromFile(self->unk2A4C, 0x486, 0x400561F8);
     SurfBuilder_AddFromFile(self->unk2A4C, 0x486, 0x40056318);
-    Screen_AttachNode(self->node2A50, Screen_GetLayer(self, 10));
+    Screen_AttachNode(self->node2A50, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->node2A50, 0);
     Picture_SetData(self->node2A50, SurfBuilder_Build(self->unk2A4C, 1));
     ((Sprite_2DCA04 *)self->node2A50)->setVisible(1);
-    self->unk2B58 = Screen_CreatePanel(Screen_GetLayer(self, 11), 0);
+    self->unk2B58 = Screen_CreatePanel((void *)Screen_GetLayer(self, 11), 0);
     Panel_SetPalette(self->unk2B58, 3);
     ((Sprite_2DCA04 *)self->unk2B58)->setSize(320.0f, 94.0f);
     ((Sprite_2DCA04 *)self->unk2B58)->setVisible(1);
@@ -1090,7 +1078,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     }
     pos = Layout_GetPlace(0x487, 0x400000D0);
     Pane_SetPosXY(self->unk2C60[4], pos[0] + 10, pos[1] + 7);
-    self->unk2C60[5] = Screen_CreatePanel(Screen_GetLayer(self, 11), 0);
+    self->unk2C60[5] = Screen_CreatePanel((void *)Screen_GetLayer(self, 11), 0);
     Panel_SetPalette(self->unk2C60[5], 3);
     ((Sprite_2DCA04 *)self->unk2C60[5])->setSize(320.0f, 94.0f);
     ((Sprite_2DCA04 *)self->unk2C60[5])->setVisible(1);
@@ -1150,24 +1138,24 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     StatsEditMenu_ShowStats(self);
     self->unk2EA0 = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->unk2EA0, 0x486, 0x400003B0);
-    Screen_AttachNode(self->node2DA0, Screen_GetLayer(self, 11));
+    Screen_AttachNode(self->node2DA0, (void *)Screen_GetLayer(self, 11));
     Picture_SetData(self->node2DA0, SurfBuilder_Build(self->unk2EA0, 1));
     ((Sprite_2DCA04 *)self->node2DA0)->setVisible(0);
     Pane_SetRoot(self->node2DA0, 0);
     if (self->player != 0) {
         if (Player_GetMainPosition(self->player) == 1) {
-            self->unk2A44 = PlayerCard_CreateIn(self, Screen_GetLayer(self, 9), 0, 0, 0);
+            self->unk2A44 = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 0, 0);
         } else {
-            self->unk2A44 = PlayerCard_CreateIn(self, Screen_GetLayer(self, 9), 0, 1, 0);
+            self->unk2A44 = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 1, 0);
         }
         pos = Layout_GetPlace(0x486, 0x40000070);
-        PlayerCard_SetPos(self->unk2A44, pos[0], pos[1]);
-        Pane_SetRoot(PlayerCard_GetNode(self->unk2A44), 0);
+        PlayerCard_SetPos((void *)self->unk2A44, pos[0], pos[1]);
+        Pane_SetRoot((void *)PlayerCard_GetNode((void *)self->unk2A44), 0);
         if (self->player != 0) {
-            PlayerCard_SetPlayer(self->unk2A44, self->player);
+            PlayerCard_SetPlayer((void *)self->unk2A44, self->player);
         }
     }
-    self->cursorNode = StretchFrame_New(Screen_GetLayer(self, 11), 0);
+    self->cursorNode = StretchFrame_New((void *)Screen_GetLayer(self, 11), 0);
     StretchFrame_SetSize(self->cursorNode, 90.0f, 55.0f);
     ((Sprite_2DCA04 *)self->cursorNode)->setVisible(0);
     Pane_SetPosXY(self->cursorNode, 41.0f, 73.0f);
@@ -1177,7 +1165,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     SurfBuilder_AddFromFile(self->unk2A48, 0x486, 0x40000600);
     SurfBuilder_AddFromFile(self->unk2A48, 0x486, 0x40000648);
     for (s32 i = 0; i < 2; i++) {
-        Screen_AttachNode(self->nodes2EB0[i], Screen_GetLayer(self, 10));
+        Screen_AttachNode(self->nodes2EB0[i], (void *)Screen_GetLayer(self, 10));
         Picture_SetData(self->nodes2EB0[i], SurfBuilder_Build(self->unk2A48, 1));
         ((Sprite_2DCA04 *)self->nodes2EB0[i])->setVisible(0);
         Pane_SetRoot(self->nodes2EB0[i], 0);
@@ -1194,7 +1182,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     if (self->flags & 2) {
         ((Sprite_2DCA04 *)self->nodes2EB0[1])->setVisible(1);
     }
-    self->helpText = HelpBox_New(Screen_GetLayer(self, 11), 0x100, 0x30);
+    self->helpText = HelpBox_New((void *)Screen_GetLayer(self, 11), 0x100, 0x30);
     Pane_SetRoot(self->helpText, 0);
     HelpBox_SetLines(self->helpText, 1);
     HelpBox_SetText(self->helpText, DataMenu_GetText(lbl_1_rodata_254A8[self->cursor]));

@@ -16,6 +16,7 @@ void *StrengthTable_Destroy(void *, s32);
 u8 *StrengthTable_FindTeam(u8 *, s32);
 s32 StrengthTable_GetRank(u8 *, s32, s32);
 void *StrengthChart_CreateIn(void *);
+s32 SearchedPlayers_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

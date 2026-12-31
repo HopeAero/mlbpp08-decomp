@@ -1,5 +1,6 @@
 /* Functions from 0x80056074 to 0x80056D6C. */
 #include "common.h"
+#include "engine/memory.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -231,7 +232,6 @@ void Buttons_CreateBase(void **arg0) {
 #pragma dont_inline reset
 
 s32 Buttons_DestroyBase(s32 arg0, s32 arg1) {
-    void Memory_Delete(s32);
     extern u32 lbl_8031AE90;
 
     if (arg0 != 0) {
@@ -239,7 +239,7 @@ s32 Buttons_DestroyBase(s32 arg0, s32 arg1) {
             lbl_8031AE90 = 0;
         }
         if (arg1 > 0) {
-            Memory_Delete(arg0);
+            Memory_Delete((void *)arg0);
         }
     }
     return arg0;

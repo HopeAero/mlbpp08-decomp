@@ -17,6 +17,7 @@ void ShopItem_LoadTable(void);
 void *ShopItem_GetNamePicture(s32);
 s32 fn_1_6D585C(s32);
 void Save_PackUnlockedExtras(void *);
+void Save_UnpackUnlockedExtras(void *);
 
 #ifdef __cplusplus
 }

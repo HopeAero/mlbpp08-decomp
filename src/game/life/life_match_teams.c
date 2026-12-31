@@ -31,6 +31,9 @@
 #include "game/season/roster_plan.h"
 #include "game/sound/voice_team_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/match/lineup_rating.h"
+#include "game/menu/display_style_menu.h"
+#include "game/roster/batting_record_panel.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -126,7 +129,7 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void *Picture_ResolveData(void *, void *);
+extern void *Picture_ResolveData(s32, u32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeTypePanel_Create(void *);
 extern void *LifeInputPanel_Create(void *);
@@ -1323,7 +1326,7 @@ void PictureOption_SetChoices(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(s32 *)(p + 0x204) = arg2;
     *(s32 *)(p + 0x214) = arg3;
     Picture_SetAutoPos(p + 0x100, 0);
-    Picture_SetData(p + 0x100, Picture_ResolveData(*(void **)(p + 0x214), ((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)]));
+    Picture_SetData(p + 0x100, Picture_ResolveData((s32)(*(void **)(p + 0x214)), (u32)(((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)])));
 }
 
 /* Goes to the previous choice of an option and changes its picture. */
@@ -1335,7 +1338,7 @@ void PictureOption_PrevChoice(void *arg0) {
             *(s32 *)(p + 0x208) += *(s32 *)(p + 0x204);
         }
         Picture_SetAutoPos(p + 0x100, 0);
-        Picture_SetData(p + 0x100, Picture_ResolveData(*(void **)(p + 0x214), ((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)]));
+        Picture_SetData(p + 0x100, Picture_ResolveData((s32)(*(void **)(p + 0x214)), (u32)(((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)])));
     }
 }
 
@@ -1345,7 +1348,7 @@ void PictureOption_NextChoice(void *arg0) {
     if (*(u8 *)(p + 0x210) != 0) {
         *(s32 *)(p + 0x208) = (*(s32 *)(p + 0x208) + 1) % *(s32 *)(p + 0x204);
         Picture_SetAutoPos(p + 0x100, 0);
-        Picture_SetData(p + 0x100, Picture_ResolveData(*(void **)(p + 0x214), ((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)]));
+        Picture_SetData(p + 0x100, Picture_ResolveData((s32)(*(void **)(p + 0x214)), (u32)(((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)])));
     }
 }
 
@@ -1354,7 +1357,7 @@ void PictureOption_SetChoice(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     *(s32 *)(p + 0x208) = arg1;
     Picture_SetAutoPos(p + 0x100, 0);
-    Picture_SetData(p + 0x100, Picture_ResolveData(*(void **)(p + 0x214), ((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)]));
+    Picture_SetData(p + 0x100, Picture_ResolveData((s32)(*(void **)(p + 0x214)), (u32)(((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)])));
 }
 
 /* Creates an option whose value is shown with a picture and hangs it on the screen. */
@@ -1415,9 +1418,6 @@ typedef struct { u8 pad[0x14C]; u32 a : 26; u32 b : 1; u32 c : 5; } G3FE010;
 typedef struct { u16 id; u16 v : 4; u16 r : 12; } P3FE010;
 extern u16 Roster_GetTeamPlayerIdAt(void *, s16);
 extern K3FE010 *Roster_GetTeamSlot(void *, s16);
-extern P3FE010 *Lineup_GetSlot(void *, u16, u8, s32);
-extern void Lineup_RollConditions(u8 *, u8 *, u32, u8 *);
-extern void Lineup_BuildAuto(u8 *, u8 *, s32, u8 *);
 extern void Match_ClearTeamPlayers(s32);
 extern void Match_FillTeamPlayers(u8 *, u8 *, s32, s32, s32, u8 *);
 extern void Lineup_SetTeam(s32, u8 *, u8 *, s32);
@@ -1440,7 +1440,7 @@ void fn_1_3FE010(idx, team, c) s32 idx; void *team; u8 *c; {
             slot = Roster_GetTeamSlot(team, i);
             pl = PlayerTable_GetById(id);
             for (k = 0; k < 9; k++) {
-                P3FE010 *r = Lineup_GetSlot(team, k, c[0], 0);
+                P3FE010 *r = (P3FE010 *)Lineup_GetSlot(team, k, c[0], 0);
                 if (r->id == id) {
                     e->f.b2 = 1;
                     e->f.f9 = k + 1;
@@ -1463,7 +1463,7 @@ void fn_1_3FE010(idx, team, c) s32 idx; void *team; u8 *c; {
     ((void (*)(u8 *, u8 *, s32, void *, s32, u8 *))Match_FillTeamPlayers)(team, p, 0x2C, list, 0x2C, c);
     Lineup_RollConditions(team, p, 0x2C, c);
     if (c[3] != 0) {
-        Lineup_BuildAuto(team, p, 0x2C, c);
+        Lineup_BuildAuto(team, (s32)p, 0x2C, c);
     }
     Lineup_Sort(team, p, 0x2C, 0);
     Lineup_SetTeam(idx, team, p, 0x2C);
@@ -1580,7 +1580,8 @@ void Match_LoadClubPlayers(s32 idx, void *team) {
 
 extern void Match_FillTeamPlayers(u8 *, u8 *, s32, s32, s32, u8 *);
 /* Builds one team for the match from a list of players: rolls their form and makes the line-up if asked. */
-void Match_BuildTeamFromList(s32 idx, s32 a, s32 b, u8 *c) {
+void Match_BuildTeamFromList(u8 idx, void *a_, u16 b, u8 *c) {
+    s32 a = (s32)a_;
     u8 *q;
     u8 *p;
     Match_ClearTeamPlayers(idx);
@@ -1588,7 +1589,7 @@ void Match_BuildTeamFromList(s32 idx, s32 a, s32 b, u8 *c) {
     q = gMatch + idx * 0x2FC8 + 0x1810;
     Match_FillTeamPlayers(q, p, 0x2C, a, b, c);
     Lineup_RollConditions(q, p, 0x2C, c);
-    if (c[3] != 0) Lineup_BuildAuto(q, p, 0x2C, c);
+    if (c[3] != 0) Lineup_BuildAuto(q, (s32)p, 0x2C, c);
     Lineup_Sort(q, p, 0x2C, 0);
     Lineup_SetTeam(idx, q, p, 0x2C);
 }
@@ -1999,7 +2000,8 @@ static inline u8 *LHead3FF_Find(LHead3FF *head, s32 key) {
 
 #pragma function_align 4
 /* Finds an option of the match options list by its number. */
-u8 *OptionList_Find(u8 *list, s32 key) {
+u8 *OptionList_Find(u8 *list, void *key_) {
+    s32 key = (s32)key_;
     void **end;
     void **n = *(void ***)(list + 4);
     u8 *obj;
@@ -2193,7 +2195,7 @@ s32 LifeMatch_BuildMinorsTeam(S3FF5FC *self, u8 *pitcher, void *src) {
     return count;
 }
 #pragma use_lmw_stmw reset
-extern void Season_FindTodaysGame(void *, s32 *, s32 *, s32 *, s32 *, s32 *); extern void Team_CopyTactics(void *, s32); extern u8 *SeasonOptions_GetControls(void);
+extern void Season_FindTodaysGame(void *, s32 *, s32 *, s32 *, s32 *, s32 *);  extern u8 *SeasonOptions_GetControls(void);
 #pragma legacy_struct_alignment on
 typedef struct { u8 b[25]; } Name3FFA0C;
 typedef union { u8 b[0x24]; s32 align; } Info3FFA0C;
@@ -2209,7 +2211,7 @@ void LifeMatch_SetupTodaysGame(void *self) {
     void SeasonOptions_IsCpuCatchMarkHidden(void);
     void SeasonOptions_GetCpuPitchMark(void);
     void SeasonOptions_GetCpuBattingCursor(void);
-    void Season_PrepareMatch(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+    void Season_PrepareMatch(void *, s32, s32, s32);
     s32 a, b, c, d, e;
     Info3FFA0C info;
     Name3FFA0C name;
@@ -2251,8 +2253,8 @@ void LifeMatch_SetupTodaysGame(void *self) {
     Match_SetOptions(0, &name);
     Match_SetOptions(1, &info);
     gGameState[0x299] = 0;
-    Team_CopyTactics((u8 *)lbl_1_bss_12060 + 0x888, ((s32 (*)(s32))Team_GetTactics)(a));
-    Team_CopyTactics((u8 *)lbl_1_bss_12064 + 0x888, ((s32 (*)(s32))Team_GetTactics)(b));
+    Team_CopyTactics((u8 *)lbl_1_bss_12060 + 0x888, (void *)(((s32 (*)(s32))Team_GetTactics)(a)));
+    Team_CopyTactics((u8 *)lbl_1_bss_12064 + 0x888, (void *)(((s32 (*)(s32))Team_GetTactics)(b)));
     *((u8 *)lbl_1_bss_12060 + 0x884) = 0;
     *((u8 *)lbl_1_bss_12064 + 0x884) = 0;
 }
@@ -2272,8 +2274,7 @@ u32 SeasonOptionBits_GetCpuRunningLevel(u32 *arg0) {
 
 /* Gives the place where the options of Season are kept. */
 void *SeasonOptions_GetData(void) {
-    extern u8 *fn_1_B1990(void);
-    return fn_1_B1990() + 4;
+    return (u8 *)fn_1_B1990() + 4;
 }
 
 #pragma dont_inline on
@@ -2372,15 +2373,18 @@ s32 SeasonOptionBits_IsCpuStrikeZoneHidden(void *arg0) {
 }
 
 void* ModeMatch_Get(void);
-void Season_PrepareMatch(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void Season_PrepareMatch(void *, s32, s32, s32);
 void Match_CopyTeamsToLineups(void);
-void ModeMatch_SetupTeams(void *arg0, s32 arg1, s32 arg2);
 /* Sets up an MLB game of MLB Life between two given teams. */
-void LifeMatch_SetupGame(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void LifeMatch_SetupGame(void *arg0_, void *arg1_, void *arg2_, void *arg3_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
+    s32 arg2 = (s32)arg2_;
+    s32 arg3 = (s32)arg3_;
     ModeMatch_SetSeasonStatsOff(ModeMatch_Get(), 1);
-    Season_PrepareMatch(arg0, arg1, arg2, arg3);
+    Season_PrepareMatch((void *)arg0, arg1, arg2, arg3);
     Match_CopyTeamsToLineups();
-    ModeMatch_SetupTeams(ModeMatch_Get(), lbl_1_bss_12060, lbl_1_bss_12064);
+    ModeMatch_SetupTeams(ModeMatch_Get(), (void *)lbl_1_bss_12060, (void *)lbl_1_bss_12064);
 }
 
 void fn_1_3FFF3C(void) {
@@ -2461,7 +2465,7 @@ typedef struct { s32 a; s32 b; u8 c; u8 d; } A4000D4;
 typedef struct { s32 a; s32 zero; s32 rank; u8 c; u8 d; u8 e; u8 f; } S4000D4;
 extern void PlayerGenerator_ResetNames(void *);
 extern void PlayerGenerator_RefillNames(void *);
-extern void PlayerGenerator_CreatePlayer(void *, S4000D4 *, s32, s32);
+extern void PlayerGenerator_CreatePlayer(void *, void *, void *, s32);
 extern void PackedPlayer_SetOrigin(s32, s32);
 extern void PackedPlayer_SetUniformNumber(s32, u16);
 extern u16 Roster_PickFreeNumber(s32);
@@ -2506,7 +2510,7 @@ void Life_CreateSubstitute(void *self, A4000D4 *info, s32 pitch, s32 special) {
             }
         }
     }
-    PlayerGenerator_CreatePlayer(PlayerGenerator_Get(), &s, info->a, 0);
+    PlayerGenerator_CreatePlayer(PlayerGenerator_Get(), &s, (void *)info->a, 0);
     PackedPlayer_SetOrigin(info->a, 6);
     PackedPlayer_SetRecordTeam(info->a, Season_GetClubId(info->b));
     PackedPlayer_SetUniformNumber(info->a, Roster_PickFreeNumber(info->b));

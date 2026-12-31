@@ -8,6 +8,7 @@
 #include "game/profile/profile_record.h"
 #include "game/roster/player_code.h"
 #include "game/menu/team_select_menu.h"
+#include "game/profile/profile_table.h"
 extern s32 lbl_1_bss_25A10[];
 /* Packs this screen loads (0 ends each list). */
 const u32 lbl_1_rodata_4D468[10] = { 0xd6, 0x687, 0xbdd, 0x84, 0x49e, 0x219, 0x21a, 0x164, 0xbff, 0x0 };
@@ -492,7 +493,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-void *ProfileTable_GetSideRecord(s32);
 
 #pragma dont_inline on
 
@@ -744,10 +744,10 @@ static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     } else {
         self->f294C[i] = 1;
     }
-    if (ProfileTable_GetSideRecord(i) != 0) {
-        if (ProfileRecord_IsUsed(ProfileTable_GetSideRecord(i)) != 0) {
+    if ((void *)ProfileTable_GetSideRecord(i) != 0) {
+        if (ProfileRecord_IsUsed((void *)ProfileTable_GetSideRecord(i)) != 0) {
             s32 &kind = self->f2A34[i];
-            kind = ProfileRecord_GetSlot(ProfileTable_GetSideRecord(i));
+            kind = ProfileRecord_GetSlot((void *)ProfileTable_GetSideRecord(i));
             ListCursor_SetIndex(&self->slot[i], kind);
         } else {
             self->f2A34[i] = 0xFF;

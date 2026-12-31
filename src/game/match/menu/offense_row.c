@@ -17,6 +17,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/form_icon.h"
+#include "engine/2d/picture.h"
+#include "game/ui/batter_grade_row.h"
 
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 
@@ -106,8 +108,6 @@ struct Obj250168 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
 };
 extern "C" void *OffenseRow_Create(void *);
-extern "C" void *Picture_Create(void *);
-extern "C" void *Picture_Destroy(void *, s32);
 
 extern "C" s32 MatchSubReturn_SelectOption(Obj250168 *arg0) {
     arg0->vfC0(0x199, 2);
@@ -146,9 +146,8 @@ extern "C" Obj250168 *OffenseRow_Destroy(Obj250168 *arg0, int arg1) {
 
 extern "C" {
 extern s32 lbl_1_data_64810;
-s32 Picture_ResolveData(s32, s32);
-void Picture_SetData(void *, s32);
-u32 *Match_GetRules(void);
+void *Picture_ResolveData(s32, u32);
+void *Match_GetRules(void);
 void *PlayerRow_New(void *, s32, s32, s32);
 void *BatterGradeRow_New(void *, s32);
 }
@@ -179,10 +178,10 @@ extern "C" void OffenseRow_Build(u8 *arg0, s32 arg1) {
     s32 kind;
     Screen_AttachNode(arg0 + 0xE0, arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
-    Picture_SetData(arg0 + 0xE0, Picture_ResolveData(0x6D8, lbl_1_data_64810));
+    Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(0x6D8, (s32)lbl_1_data_64810)));
     Pane_SetX(arg0 + 0xE0, x);
     kind = 0;
-    if ((*Match_GetRules() >> 6) & 1) {
+    if ((*(u32 *)Match_GetRules() >> 6) & 1) {
         kind = 5;
     }
     *(void **)(arg0 + 0x1E0) = PlayerRow_New(arg0, arg1, kind, 1);
@@ -197,17 +196,14 @@ extern "C" void OffenseRow_Build(u8 *arg0, s32 arg1) {
 
 extern s32 lbl_1_data_64810;
 extern s32 lbl_1_data_64814;
-extern s32 Picture_IsAutoPos(void *);
-extern void Picture_SetAutoPos(void *, s32);
-extern s32 Picture_ResolveData(s32, s32);
-extern void Picture_SetData(void *, s32);
+extern void *Picture_ResolveData(s32, u32);
 void OffenseRow_SetAlternateBack(u8 *arg0, s32 arg1) {
     s32 saved = Picture_IsAutoPos(arg0 + 0xE0);
     Picture_SetAutoPos(arg0 + 0xE0, 0);
     if (arg1 != 0) {
-        Picture_SetData(arg0 + 0xE0, Picture_ResolveData(0x6D8, lbl_1_data_64814));
+        Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(0x6D8, (s32)lbl_1_data_64814)));
     } else {
-        Picture_SetData(arg0 + 0xE0, Picture_ResolveData(0x6D8, lbl_1_data_64810));
+        Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(0x6D8, (s32)lbl_1_data_64810)));
     }
     Picture_SetAutoPos(arg0 + 0xE0, saved);
 }
@@ -233,16 +229,13 @@ struct Obj250538 {
 };
 extern "C" Obj250538 *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void BatterGradeRow_SetPlayer(void *, int, int);
 extern "C" void OffenseRow_Fill(void *arg0, int arg1, int arg2, int arg3) {
     PlayerRow_GetPlate(*(void **)((u8 *)arg0 + 0x1E0))->vf44(arg1);
     FormIcon_SetPicture(PlayerRow_GetFormIcon(*(void **)((u8 *)arg0 + 0x1E0)), arg2);
-    BatterGradeRow_SetPlayer(*(void **)((u8 *)arg0 + 0x1E4), arg1, arg3);
+    BatterGradeRow_SetPlayer(*(void **)((u8 *)arg0 + 0x1E4), (void *)arg1, (void *)arg3);
 }
 #pragma cplusplus reset
 
-extern void *Picture_Create(void *);
-extern void *Picture_Destroy(void *, s32);
 
 extern void Screen_EndLeave(void *);
 extern void Screen_EndSheet(void *);

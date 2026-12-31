@@ -12,6 +12,8 @@
 #include "game/system/mode_loader.h"
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
+#include "engine/file/surf_builder.h"
+#include "game/screen.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -65,7 +67,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern u8 *MatchPlayer_GetBattingStats(void *);
 extern void *lbl_1_data_D940[];
@@ -151,12 +152,6 @@ extern void MilestonePanel_UpdatePlace(void *);
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
 #pragma cplusplus reset
 
 #pragma fp_contract off
@@ -309,7 +304,6 @@ extern void *SlideGroup_Create(void *);
 
 #pragma cplusplus reset
 
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -361,7 +355,6 @@ extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *SurfBuilder_Build(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline on
@@ -1281,21 +1274,20 @@ extern "C" void MilestonePanel_UpdatePaused(void *p) {
 struct VB1F78 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void MilestonePanel_UpdatePlace(void *);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *PictureGroup_New(void *);
 extern "C" void PictureGroup_SetParent(void *, void *);
-extern "C" void PictureGroup_Show(void *, s32, s32);
+extern "C" s32 PictureGroup_Show(void *, s32, void *);
 /* Creates the pictures and the two numbers of the panel of the milestones. */
 void * MilestonePanel_Build(void * self_) {
     u8 * self = (u8 *)self_;
-    Screen_AttachNode(self + 0x60, *(s32 *)(self + 0x38));
+    Screen_AttachNode(self + 0x60, (void *)(*(s32 *)(self + 0x38)));
     ((VB1F78 *)(self + 0x60))->v10(0);
-    Screen_AttachNode(self + 0x140, (s32)(self + 0x60));
+    Screen_AttachNode(self + 0x140, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x140, 0);
     ((VB1F78 *)(self + 0x140))->v10(0);
     *(void **)(self + 0x220) = SurfBuilder_Create(0x40);
     ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(*(void **)(self + 0x220)), (s32)(0x9DA), (s32)(0x40002144));
-    Screen_AttachNode(self + 0x230, (s32)(self + 0x140));
+    Screen_AttachNode(self + 0x230, (void *)((self + 0x140)));
     Pane_SetRoot(self + 0x230, 0);
     Picture_SetData(self + 0x230, SurfBuilder_Build(*(void **)(self + 0x220), 1));
     *(void **)(self + 0x330) = PictureGroup_New(self);

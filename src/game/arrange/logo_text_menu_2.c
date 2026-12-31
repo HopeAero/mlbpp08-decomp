@@ -25,6 +25,8 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/arrange_team.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -70,7 +72,6 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-extern u8 *Arrange_GetEditedSlot(void);
 
 void __construct_array(void *, void *, void *, s32, s32);
 
@@ -102,7 +103,6 @@ s32 ListCursor_MoveDown(void *);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_CreatePanel(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
 
@@ -154,8 +154,6 @@ extern "C" s32 ListCursor_MoveDown(void *);
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_CreatePanel(s32, s32);
-u8 *Arrange_GetEditedSlot(void);
 #define OB(o) (*(C431E4 **)(p + (o)))
 }
 #undef OB
@@ -370,7 +368,6 @@ extern "C" s32 LogoColorMenu_SelectOption(VObjC0 *arg0) {
 }
 #pragma cplusplus reset
 
-extern u8 *Arrange_GetEditedRecord(void);
 s32 LogoColorMenu_GetColor(void *arg0);
 /* Saves the colour chosen for the logo of the arrange team. */
 void Arrange_ConfirmLogoColor(void *arg0) {
@@ -515,8 +512,8 @@ extern "C" void LogoColorMenu_DrawCursor(void *arg0) {
 /* Shows the logo of the team in the colour under the cursor. */
 void LogoColorMenu_DrawPreview(void *arg0) {
     s32 idx = LogoColorMenu_GetColor(arg0);
-    u8 *s = Arrange_GetEditedSlot();
-    LogoLetters_ShowRecord(M2C_FIELD(arg0, void **, 0x29BC), Arrange_GetEditedSlot() + 0x42);
+    u8 *s = (u8 *)Arrange_GetEditedSlot();
+    LogoLetters_ShowRecord(M2C_FIELD(arg0, void **, 0x29BC), (u8 *)Arrange_GetEditedSlot() + 0x42);
     LogoLetters_SetLetters(M2C_FIELD(arg0, void **, 0x29BC), s + 0x72);
     LogoLetters_SetColor(M2C_FIELD(arg0, void **, 0x29BC), idx);
     ColorNumberLabel_SetNumber(M2C_FIELD(arg0, void **, 0x3600), idx + 1);
@@ -530,7 +527,6 @@ s32 LogoColorMenu_GetColor(void *arg0) {
 void *HelpBox_New(s32, s32, s32);
 void HelpBox_SetText(void *, void *);
 #pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
 /* Creates the three panels of the logo colour screen. */
 extern "C" void LogoColorMenu_BuildPanels(u8 *arg0) {
     f32 v[2] __attribute__((aligned(16)));
@@ -538,17 +534,17 @@ extern "C" void LogoColorMenu_BuildPanels(u8 *arg0) {
     s32 base = Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0x94B, 0x400000B0);
-    *(void **)(arg0 + 0x29A8) = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 0);
+    *(void **)(arg0 + 0x29A8) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(*(void **)(arg0 + 0x29A8), 0);
     (*(V46924 **)(arg0 + 0x29A8))->v3C(*(f32 *)(c + 0x40), *(f32 *)(c + 0x44));
     Pane_SetPosXY(*(void **)(arg0 + 0x29A8), v[0], v[1]);
     Layout_LoadPoint(v, 0x94B, 0x400000B4);
-    *(void **)(arg0 + 0x29AC) = Screen_CreatePanel(base, 0);
+    *(void **)(arg0 + 0x29AC) = Screen_CreatePanel((void *)base, 0);
     Pane_SetRoot(*(void **)(arg0 + 0x29AC), 0);
     (*(V46924 **)(arg0 + 0x29AC))->v3C(*(f32 *)(c + 0x48), *(f32 *)(c + 0x4C));
     Pane_SetPosXY(*(void **)(arg0 + 0x29AC), v[0], v[1]);
     Layout_LoadPoint(v, 0x94B, 0x400000B8);
-    *(void **)(arg0 + 0x29B0) = Screen_CreatePanel(base, 1);
+    *(void **)(arg0 + 0x29B0) = Screen_CreatePanel((void *)base, 1);
     Pane_SetRoot(*(void **)(arg0 + 0x29B0), 0);
     (*(V46924 **)(arg0 + 0x29B0))->v3C(*(f32 *)(c + 0x50), *(f32 *)(c + 0x54));
     Pane_SetPosXY(*(void **)(arg0 + 0x29B0), v[0], v[1]);

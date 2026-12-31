@@ -56,7 +56,7 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus on
 struct VObj2E5244 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 class V32FBDC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(int, int); };
 #pragma cplusplus reset
@@ -540,10 +540,9 @@ extern "C" void NumberText_SetDecimal(void *, s16, s16, s32, s32, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" VObj2E5244 *PlayerCard_GetNode(void *);
-extern "C" void PlayerCard_SetPlayer(void *, s32);
+extern "C" void PlayerCard_SetPlayer(void *, void *);
 extern "C" u8 Player_GetMainPosition(s32);
 extern "C" s32 Input_GetButtonPicture(s32, s32);
-extern "C" void NumberText_SetPageOf(void *, s32, s32, s32, s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
@@ -571,11 +570,11 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
 
     self->titleModel = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->titleModel, 0x486, 0x4002D904);
-    Screen_AttachNode(&self->title, Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(&self->title, (void *)Screen_GetLayer(self, 0xC));
     Picture_SetData(&self->title, SurfBuilder_Build(self->titleModel, 1));
     Pane_SetRoot(&self->title, 0);
 
-    self->statFrame = (Node2DF5B8 *)Screen_CreatePanel(Screen_GetLayer(self, 0xC), 0);
+    self->statFrame = (Node2DF5B8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 0xC), 0);
     Panel_SetPalette(self->statFrame, 3);
     self->statFrame->setSize(320.0f, 94.0f);
     self->statFrame->setVisible(1);
@@ -653,22 +652,22 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
     if (self->count != 0) {
         if (self->players[0] != 0) {
             if (Player_GetMainPosition(self->players[0]) == 1) {
-                self->picture = PlayerCard_CreateIn(self, Screen_GetLayer(self, 9), 0, 0, 0);
+                self->picture = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 0, 0);
             } else {
-                self->picture = PlayerCard_CreateIn(self, Screen_GetLayer(self, 9), 0, 1, 0);
+                self->picture = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 1, 0);
             }
         } else {
-            self->picture = PlayerCard_CreateIn(self, Screen_GetLayer(self, 9), 0, 1, 0);
+            self->picture = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 1, 0);
         }
         PlayerCard_SetPos(self->picture, 337.0f, 65.0f);
         Pane_SetRoot(PlayerCard_GetNode(self->picture), 0);
         PlayerCard_SetVisible(self->picture, 1);
         if (self->players[0] != 0) {
-            PlayerCard_SetPlayer(self->picture, self->players[0]);
+            PlayerCard_SetPlayer(self->picture, (void *)self->players[0]);
         }
     }
 
-    self->listFrame = (Node2DF5B8 *)Screen_CreatePanel(Screen_GetLayer(self, 0xB), 0);
+    self->listFrame = (Node2DF5B8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 0xB), 0);
     self->listFrame->setSize(320.0f, 256.0f);
     self->listFrame->setVisible(1);
     Pane_SetPosXY(self->listFrame, 14.0f, 157.0f);
@@ -678,26 +677,26 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
     for (i = 0; i < 9; i++) {
         SurfBuilder_AddFromFile(self->listModel, 0x486, s_listModels_2DEA34[i]);
     }
-    Screen_AttachNode(&self->listBack[0], Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(&self->listBack[0], (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(&self->listBack[0], 0);
     Picture_SetData(&self->listBack[0], SurfBuilder_Build(self->listModel, 1));
     self->listBack[0].setVisible(1);
 
-    Screen_AttachNode(&self->header, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(&self->header, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(&self->header, 0);
     Picture_Load(&self->header, 0x486, 0x4002DA28);
     Pane_SetPosXY(&self->header, 75.0f, 167.0f);
 
     if (self->pageCount > 1) {
-        self->pageText = (Node2DF5B8 *)NumberText_Create(Screen_GetLayer(self, 0xB), 1, 0x10);
+        self->pageText = (Node2DF5B8 *)NumberText_Create((void *)Screen_GetLayer(self, 0xB), 1, 0x10);
         Pane_SetRoot(self->pageText, 0);
         NumberText_SetAlign(self->pageText, 1);
-        NumberText_SetPageOf(self->pageText, self->page + 1, self->pageCount, PageDigits(self->page + 1), PageDigits(self->pageCount), 0);
+        NumberText_SetPageOf(self->pageText, (void *)(self->page + 1), (void *)self->pageCount, PageDigits(self->page + 1), PageDigits(self->pageCount), 0);
         pos = Layout_GetPlace(0x486, 0x4000CC1C);
         Pane_SetPosXY(self->pageText, pos[0], pos[1]);
 
         for (i = 0; i < 2; i++) {
-            Screen_AttachNode(&self->arrowKeys[i], Screen_GetLayer(self, 0xB));
+            Screen_AttachNode(&self->arrowKeys[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(&self->arrowKeys[i], 0);
             if (i == 0) {
                 Picture_Load(&self->arrowKeys[i], 0x1F, Input_GetButtonPicture(8, 0));
@@ -712,7 +711,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
         self->arrowKeys[1].setVisible(0);
 
         for (i = 0; i < 2; i++) {
-            self->arrows[i] = (Node2DF5B8 *)Screen_CreateButtonIcon(Screen_GetLayer(self, 0xB), i);
+            self->arrows[i] = (Node2DF5B8 *)Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xB), i);
             Pane_SetRoot(self->arrows[i], 0);
             self->arrows[i]->setVisible(1);
             if (i == 0) {
@@ -741,13 +740,13 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
         for (j = 0; j < n; j++) {
             col = j % 2;
             line = j / 2;
-            self->cells[j] = (Node2DF5B8 *)PlayerPlate_New(Screen_GetLayer(self, 0xB), 1);
+            self->cells[j] = (Node2DF5B8 *)PlayerPlate_New((void *)Screen_GetLayer(self, 0xB), 1);
             self->cells[j]->vf44(self->players[j]);
             Pane_SetRoot(self->cells[j], 0);
             self->cells[j]->setVisible(1);
             Pane_SetPosXY(self->cells[j], left + col * self->cellWidth, top + line * self->cellHeight);
 
-            Screen_AttachNode(&self->marks[j], Screen_GetLayer(self, 0xB));
+            Screen_AttachNode(&self->marks[j], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(&self->marks[j], 0);
             if (self->players[j] != 0) {
                 self->marks[j].setVisible(1);
@@ -762,7 +761,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
             Pane_SetPosXY(&self->marks[j], 98.0f + (left + col * self->cellWidth), top + line * self->cellHeight);
         }
 
-        self->cursorFrame = (Node2DF5B8 *)StretchFrame_New(Screen_GetLayer(self, 0xB), 0);
+        self->cursorFrame = (Node2DF5B8 *)StretchFrame_New((void *)Screen_GetLayer(self, 0xB), 0);
         Pane_SetRoot(self->cursorFrame, 0);
         StretchFrame_SetSize(self->cursorFrame, 136.0f, 38.0f);
         self->cursorFrame->setVisible(0);
@@ -771,7 +770,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
         Pane_SetPosXY(self->cursorFrame, x, y);
     }
 
-    self->dialog = (Node2DF5B8 *)YesNoWindow_Add(Screen_GetLayer(self, 0xD), 0, 3, 0, 0);
+    self->dialog = (Node2DF5B8 *)YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 0, 3, 0, 0);
     YesNoWindow_SetPictureFromFile(self->dialog, 0x5AE, 0x40000558, 1, 0x19);
     self->dialog->setVisible(0);
     YesNoWindow_SetBoxSize(self->dialog, 0x13D, 0xA0);
@@ -944,7 +943,7 @@ extern "C" void StatsEditSelectMenu_UpdateList(void *arg0) {
     }
     if (self->pageCount > 1) {
         if (turned == 1) {
-            NumberText_SetPageOf(self->pageText, self->nextPage + 1, self->pageCount, PageDigits(self->nextPage + 1), PageDigits(self->pageCount), 0);
+            NumberText_SetPageOf(self->pageText, (void *)(self->nextPage + 1), (void *)self->pageCount, PageDigits(self->nextPage + 1), PageDigits(self->pageCount), 0);
             self->page = self->nextPage;
             StatsEditSelectMenu_ShowPage((u8 *)self);
             moved = 1;
@@ -1071,7 +1070,7 @@ extern "C" void StatsEditSelectMenu_ShowPlayer(void *arg0) {
         } else {
             PlayerCard_SetSide(self->picture, 1);
         }
-        PlayerCard_SetPlayer(self->picture, self->players[index]);
+        PlayerCard_SetPlayer(self->picture, (void *)self->players[index]);
     } else {
         PlayerCard_SetSide(self->picture, 1);
     }
@@ -1181,7 +1180,7 @@ extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
 extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0) {
     s32 n = *(s16 *)(arg0 + 0x39e0);
     if (n > 1) {
-        NumberText_SetPageOf(*(void **)(arg0 + 0xDB70), *(s16 *)(arg0 + 0x39e4) + 1, n, PageDigits(*(s16 *)(arg0 + 0x39e4) + 1), PageDigits(n), 0);
+        NumberText_SetPageOf(*(void **)(arg0 + 0xDB70), (void *)(*(s16 *)(arg0 + 0x39e4) + 1), (void *)n, PageDigits(*(s16 *)(arg0 + 0x39e4) + 1), PageDigits(n), 0);
         *(s16 *)(arg0 + 0x39e2) = *(s16 *)(arg0 + 0x39e4);
         ((void (*)(void *))StatsEditSelectMenu_ShowPage)(arg0);
         if (*(s16 *)(arg0 + 0x39e2) == 0) {

@@ -7,6 +7,9 @@
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_voice.h"
 #include "engine/system/exit.h"
+#include "engine/memory.h"
+#include "engine/model/shape.h"
+#include "engine/system/engine.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -132,7 +135,6 @@ extern "C" MethodData gHomeMenuDrawStates[];
 
 #pragma cplusplus reset
 
-s32 Memory_Free(s32);
 
 typedef struct Unk8004E52C {
     s32 unk0;
@@ -140,7 +142,6 @@ typedef struct Unk8004E52C {
     s32 unk8;
 } Unk8004E52C;
 
-extern s32 Heap_AllocFromTail(void *, u32, s32);
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
 
@@ -158,8 +159,6 @@ extern u32 OSGetTick(void);
 
 u32 VIGetTvFormat(void);
 
-extern s32 Engine_GetGraphics(void);
-extern void *Engine_GetPad(void);
 extern void C_MTXOrtho(void*, f32, f32, f32, f32, f32, f32);
 extern void GXSetProjection(void*, s32);
 M2C_UNK GXSetNumChans(M2C_UNK);
@@ -192,7 +191,6 @@ s32 GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
 
 extern void* memset(void*, int, u32);
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -270,7 +268,6 @@ void GXBegin(s32, s32, s32);
 #pragma ppc_iro_level 1
 
 /* Clears the colour, alpha and depth asked for by drawing a quad over the whole screen, and puts the state back. */
-void Gfx_ClearBuffers(void *, s32, s32, f32 *, s32, f32);
 #pragma pop
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -439,14 +436,13 @@ void *HomeMenu_Destroy(void *arg0, s32 arg1) {
     extern s32 gHomeMenu;
     void HBMDelete(void);
     void HBMDeleteSound(void);
-    void Memory_Delete(void *);
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_80155E78);
         if (*(s32 *)((char *)arg0 + 4) == 3) {
             HBMDelete();
             HBMDeleteSound();
-            Memory_Free(*(s32 *)((char *)arg0 + 0x4328));
-            Memory_Free(*(s32 *)((char *)arg0 + 0x432C));
+            Memory_Free((void *)(*(s32 *)((char *)arg0 + 0x4328)));
+            Memory_Free((void *)(*(s32 *)((char *)arg0 + 0x432C)));
             *(s32 *)((char *)arg0 + 0x4328) = 0;
             *(s32 *)((char *)arg0 + 0x432C) = 0;
         }
@@ -553,7 +549,7 @@ struct Pad_8004CA0C {
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { void HomeMenu_CheckBlockedPress(void *); void HomeMenu_SetupData(void *, void *); void HBMCreate(void *); s32 Engine_GetGraphics(void);  void HBMCreateSound(s32, s32, s32);
+extern "C" { void HomeMenu_CheckBlockedPress(void *); void HomeMenu_SetupData(void *, void *); void HBMCreate(void *);   void HBMCreateSound(s32, s32, s32);
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32);
 extern u8 gMem1Heap[]; extern volatile s32 gHomeMenuDrawState; }
 extern "C" void HomeMenu_UpdateCreate(void *arg0) {
@@ -568,14 +564,14 @@ extern "C" void HomeMenu_UpdateCreate(void *arg0) {
         s32 state;
         HomeMenu_SetupData(p, p + 0x2C);
         HBMCreate(p + 0x2C);
-        *(s32 *)(p + 0x20) = Engine_GetGraphics() + 0x1E2C;
+        *(s32 *)(p + 0x20) = (s32)Engine_GetGraphics() + 0x1E2C;
         *(s32 *)(p + 0x42EC) = 5;
         *(s32 *)(p + 0xE8) = 0x3C0;
         gHomeMenuSpeakerOn[0] = 0;
         gHomeMenuSpeakerOn[1] = 0;
         gHomeMenuSpeakerOn[2] = 0;
         gHomeMenuSpeakerOn[3] = 0;
-        *(s32 *)(p + 0x4328) = Heap_AllocFromTail(gMem1Heap, 0x18700, 0x40);
+        *(s32 *)(p + 0x4328) = (s32)Heap_AllocFromTail(gMem1Heap, 0x18700, 0x40);
         file = HomeMenuFiles_GetFile((Unk8004E52CObject *)*(s32 *)(p + 0x4334), 4);
         size = file.unk8;
         data = (void *)file.unk0;
@@ -637,7 +633,7 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
             GXSetProjection(matrix, 1);
             HBMSetAdjustFlag(1);
             HBMInit();
-            self->renderMode = Engine_GetGraphics() + 0x1E2C;
+            self->renderMode = (s32)Engine_GetGraphics() + 0x1E2C;
             if (self->kind == 1) {
                 self->frame = 0;
                 gHomeMenuIconShown = 1;
@@ -765,7 +761,7 @@ extern "C" void HomeMenu_CheckBlockedPress(void *arg0) {
                     C_MTXOrtho(matrix, 228.0f, (-228.0f), (-416.0f), 416.0f, 0.0f, 500.0f);
                 }
                 GXSetProjection(matrix, 1);
-                *(s32 *)(self + 0x20) = Engine_GetGraphics() + 0x1E2C;
+                *(s32 *)(self + 0x20) = (s32)Engine_GetGraphics() + 0x1E2C;
                 zero = 0;
                 *(s32 *)(self + 0xB0) = zero;
                 gHomeMenuIconShown = 1;
@@ -925,7 +921,7 @@ void HomeMenu_Draw(void *arg0) {
     if (gHomeMenuOpen != 0) {
         f32 matrix[4][4];
 
-        Gfx_ClearBuffers((GfxState *)Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor(Engine_GetGraphics()), 1, 1.0f);
+        Gfx_ClearBuffers((GfxState *)Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor((s32)Engine_GetGraphics()), 1, 1.0f);
         PSMTXIdentity(&self->view);
         if (self->wideScreen == 0) {
             C_MTXOrtho(matrix, 228.0f, -228.0f, -304.0f, 304.0f, 0.0f, 500.0f);
@@ -935,9 +931,9 @@ void HomeMenu_Draw(void *arg0) {
         GXSetProjection(matrix, 1);
         GXSetViewport(0.0f, 0.0f, 512.0f, 456.0f, 0.0f, 1.0f);
         GXLoadPosMtxImm(&self->view, 3);
-        gfx = Engine_GetGraphics();
+        gfx = (s32)Engine_GetGraphics();
         h = (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ED0) / M2C_FIELD(gfx, f32 *, 0x1EF4));
-        gfx = Engine_GetGraphics();
+        gfx = (s32)Engine_GetGraphics();
         GXSetScissor(0, 0, (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ECC) / M2C_FIELD(gfx, f32 *, 0x1EF0)), h);
         GXSetCullMode(0);
         HomeMenu_PrepareDraw(self);
@@ -974,7 +970,7 @@ void HomeMenu_Draw(void *arg0) {
         {
             f32 matrix[4][4];
 
-            Gfx_ClearBuffers((GfxState *)Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor(Engine_GetGraphics()), 1, 1.0f);
+            Gfx_ClearBuffers((GfxState *)Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor((s32)Engine_GetGraphics()), 1, 1.0f);
             PSMTXIdentity(&self->view);
             if (self->wideScreen == 0) {
                 C_MTXOrtho(matrix, 228.0f, -228.0f, -304.0f, 304.0f, 0.0f, 500.0f);
@@ -984,9 +980,9 @@ void HomeMenu_Draw(void *arg0) {
             GXSetProjection(matrix, 1);
             GXSetViewport(0.0f, 0.0f, 512.0f, 456.0f, 0.0f, 1.0f);
             GXLoadPosMtxImm(&self->view, 3);
-            gfx = Engine_GetGraphics();
+            gfx = (s32)Engine_GetGraphics();
             h = (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ED0) / M2C_FIELD(gfx, f32 *, 0x1EF4));
-            gfx = Engine_GetGraphics();
+            gfx = (s32)Engine_GetGraphics();
             GXSetScissor(0, 0, (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ECC) / M2C_FIELD(gfx, f32 *, 0x1EF0)), h);
             GXSetCullMode(0);
             HomeMenu_PrepareDraw(self);
@@ -1298,7 +1294,6 @@ Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-s32 Memory_Free(s32);
 
 #pragma cplusplus on
 

@@ -58,7 +58,7 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Rod774120;
-extern void FieldScene_Create(void *, void *);
+extern void *FieldScene_Create(void *, s32);
 extern void RecordedCamera_Create(void *);
 extern void *lbl_1_data_1685D8[];
 extern void *lbl_1_data_168518[];
@@ -71,7 +71,6 @@ static inline int Ready7537B4(u8 *p) {
     s32 b = CelebrationCast_Update(p + 0x1ab0);
     return a && b;
 }
-extern void CameraDirector_UseCamera(void *, s32);
 
 #pragma cplusplus on
 class V77499C {
@@ -296,7 +295,7 @@ extern f32 Fade_GetOpacity(void);
 /* Prepares the celebration of a title won: the players, the pennant and the cameras. */
 extern "C" void *Celebration_Create(void *arg0, void *arg1, void *arg2) {
     u8 *p = (u8 *)arg0;
-    FieldScene_Create(arg0, arg2);
+    FieldScene_Create(arg0, (s32)arg2);
     *(void **)p = lbl_1_data_1685D8;
     *(s32 *)(p + 0x1A0C) = 0;
     *(void **)(p + 0x1A14) = arg1;
@@ -550,7 +549,6 @@ struct Self7531F4 {
 };
 extern "C" {
 void RecordedCamera_Apply(void *, void *);
-void CameraDirector_UseCamera(void *, s32);
 struct S7535E4;
 void Celebration_BuildPennant(struct S7535E4 *);
 f32 Fade_GetOpacity(void);
@@ -566,7 +564,7 @@ static inline void Notify7531F4(Self7531F4 *self) {
     RecordedCamera_Apply(self->f1A30, Scene_GetCamera(self->f54, 0));
     void *p = gStadium;
     if (p != 0) {
-        CameraDirector_UseCamera(p, (s32)Scene_GetCamera(self->f54, 0));
+        CameraDirector_UseCamera(p, (void *)Scene_GetCamera(self->f54, 0));
     }
 }
 /* Moves the celebration for one frame, changing shots behind a fade. */

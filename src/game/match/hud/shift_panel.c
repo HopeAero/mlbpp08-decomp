@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/screen.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -68,7 +69,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
@@ -516,8 +516,8 @@ extern "C" void ShiftPanel_Build(void *arg0) {
     s32 side;
     s16 *pos;
 
-    Screen_AttachNode(&self->group, self->parent);
-    Screen_AttachNode(&self->title, (s32)&self->group);
+    Screen_AttachNode(&self->group, (void *)self->parent);
+    Screen_AttachNode(&self->title, (void *)&self->group);
     side = gMatch[3] ^ gMatch[2] ^ 1;
     if (Input_GetControllerType(side) == 3) {
         Picture_Load(&self->title, 0x78, titleTexA96530);
@@ -527,7 +527,7 @@ extern "C" void ShiftPanel_Build(void *arg0) {
         Picture_Load(&self->title, 0x78, titleTexC96530);
     }
     self->title.vf10(0);
-    Screen_AttachNode(&self->field, (s32)&self->group);
+    Screen_AttachNode(&self->field, (void *)&self->group);
     Pane_SetRoot(&self->field, 0);
     Picture_Load(&self->field, 0x78, fieldTex96530);
     self->field.vf10(0);
@@ -544,12 +544,12 @@ extern "C" void ShiftPanel_Build(void *arg0) {
     pos = Layout_GetPlace(0x78, stepYPos96530);
     self->stepY = (f32)pos[1] - self->originY;
     for (i = 0; i < 7; i++) {
-        Screen_AttachNode(&self->fielder[i], (s32)&self->field);
+        Screen_AttachNode(&self->fielder[i], (void *)&self->field);
         Pane_SetRoot(&self->fielder[i], 0);
         Picture_Load(&self->fielder[i], 0x78, fielderTex96530);
     }
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->name[i], (s32)&self->group);
+        Screen_AttachNode(&self->name[i], (void *)&self->group);
         Picture_SetAutoPos(&self->name[i], 0);
         self->name[i].vf10(0);
         MatchLoad_Get();

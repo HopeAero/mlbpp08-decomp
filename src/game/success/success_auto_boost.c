@@ -2958,7 +2958,8 @@ void *SuccessAutoBoost_Create(void *arg0) {
 }
 
 /* Ends the choice of an ability to raise by itself. */
-int SuccessAutoBoost_Destroy(int arg0, int arg1) {
+int SuccessAutoBoost_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -2967,7 +2968,7 @@ int SuccessAutoBoost_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
-extern u8 Player_GetRoleAptitude(void *, u8);
+extern u8 Player_GetRoleAptitude(u8 *, u32);
 extern u32 SuccessAutoBoost_PickPitchingAbility(void *);
 extern void SuccessAutoBoost_PickPitchingBasic(void *);
 extern u32 SuccessAutoBoost_PickBattingAbility(void *);
@@ -2981,7 +2982,7 @@ s32 SuccessAutoBoost_Run(u8 *arg0) {
     s32 i;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         for (i = 0; i <= 2; i++) {
-            if (Player_GetRoleAptitude(lbl_1_bss_BA58, i)) {
+            if (Player_GetRoleAptitude((u8 *)lbl_1_bss_BA58, (u8)i)) {
                 break;
             }
         }

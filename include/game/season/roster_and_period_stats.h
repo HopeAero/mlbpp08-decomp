@@ -166,6 +166,15 @@ u32 MonthStats_GetLosses(u16);
 u32 MonthStats_GetSaves(u16);
 u32 MonthStats_GetStrikeouts(u16);
 s32 Postseason_IsMvp(u16);
+s32 MonthStats_GetOuts(void *);
+s32 WeekStats_GetOuts(void *);
+u32 MonthStats_GetGames(void *);
+u32 WeekStats_GetGames(void *);
+s32 WeekStats_GetEra(void *);
+s32 MonthStats_GetBlownSaves(void *);
+void ParkPicture_Load(void *, void *, s32);
+void BracketPiece_SetLit(void *, void *);
+void Postseason_IsQualified(void *);
 
 #ifdef __cplusplus
 }

@@ -10,6 +10,7 @@ extern "C" {
 
 void *SeasonTeamLogo_New(void *, s32);
 void SeasonTeamLogo_SetTeam(void *, s32, s32);
+void SeasonTeamLogo_SetMatchTeam(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -31,6 +31,8 @@ void *SpeechBalloon_New(void *);
 void SpeechBalloon_StartPulse(void *);
 void SpeechBalloon_Build(void *);
 void SpeechBalloon_Update(void *);
+void TeamNews_AddLevelMove(void *, void *);
+s32 TeamNews_HasLevelMove(void *, void *);
 
 #ifdef __cplusplus
 }

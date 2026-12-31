@@ -22,6 +22,8 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/offense_row.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/success/success_game_over.h"
 
 extern void *OffenseRowList_Destroy(void *, s32);
 extern void *ListCursor_Destroy(void *, s32);
@@ -103,7 +105,6 @@ struct Obj251A58 {
 };
 #pragma cplusplus reset
 extern s16 PlayerPlate_GetHeight(void);
-extern void ScrollBar_SetPosition(s32, s32, s32);
 extern void *lbl_1_data_649C8[];
 void OffenseRowChain_Clear(void *);
 
@@ -378,7 +379,6 @@ extern "C" void *fn_1_1B450(void *);
 extern "C" void LineupMenuFlags_SetHeader(u8 *, u8);
 extern "C" void LineupMenuFlags_SetControlTag(u8 *, u8);
 extern "C" void fn_1_1B448(void *, s32);
-extern "C" void fn_1_10C98(void *, s32);
 /* Enables header, team banner, control tag, and player sheet on batting substitution screens. */
 extern "C" void OffenseSubMenu_Init(Obj250BB8 *arg0) {
     LineupMenu_Init(arg0);
@@ -391,7 +391,6 @@ extern "C" void OffenseSubMenu_Init(Obj250BB8 *arg0) {
     fn_1_10C98(arg0->vfD0(), 1);
 }
 
-extern "C" void Screen_SetState(void *, s32);
 /* packs the page needs (0 ends the list) */
 const u32 packs250CC0[11] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x6D8, 0x689, 0x219, 0x29F, 0x7BF, 0 };
 /* Frees the main panel and base resources of a batting substitution screen. */
@@ -724,7 +723,6 @@ extern "C" s32 OffenseSubMenu_GoBack(Obj251400 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void MenuScreen_Refresh(void *);
 /* Refreshes a batting substitution screen and plays Success mode music if applicable. */
 extern "C" void OffenseSubMenu_Refresh(Obj251BA4 *arg0) {
     MenuScreen_Refresh(arg0);
@@ -787,12 +785,9 @@ struct O2514F4 {
     virtual void vfE8();
 };
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 void Pane_SetRect(void *, void *);
 s16 PlayerPlate_GetHeight(void);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
-void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 static s32 titlePos2514 = 0x400000C8, cursorTop2514 = 0x40000164, cursorNext2514 = 0x40000168, listPos2514 = 0x400000D4, headerPic2514 = 0x40000870, footerPic2514 = 0x400008B8;
 extern u8 lbl_1_bss_E9C0[];
 }
@@ -802,13 +797,13 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
     V2514F4 a;
     Math_ClearVec4(&a);
     Layout_LoadPoint(&a, 0x6d8, titlePos2514);
-    *(void **)(o + 0x3524) = Screen_CreatePanel(Screen_GetLayer(o, 4), 0);
+    *(void **)(o + 0x3524) = Screen_CreatePanel((void *)Screen_GetLayer(o, 4), 0);
     Pane_SetRoot(*(void **)(o + 0x3524), 0);
     (*(P2514F4 **)(o + 0x3524))->vf3C(499.0f, 267.0f);
     Pane_SetPosXY(*(void **)(o + 0x3524), a.x, a.y);
     Screen_AddPicture(o, 0x6d8, headerPic2514, 0xb);
     Screen_AddPicture(o, 0x6d8, footerPic2514, 0xb);
-    Screen_AttachNode(o + 0x3360, Screen_GetLayer(o, 0xb));
+    Screen_AttachNode(o + 0x3360, (void *)Screen_GetLayer(o, 0xb));
     Pane_SetRoot(o + 0x3360, 0);
     Pane_SetRect(o + 0x3360, lbl_1_bss_E9C0);
     Pane_SetRectTransformed(o + 0x3360, 1);
@@ -830,13 +825,13 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
     Math_ClearVec4(&d);
     Layout_LoadPoint(&c, 0x6d8, cursorTop2514);
     Layout_LoadPoint(&d, 0x6d8, cursorNext2514);
-    *(void **)(o + 0x3520) = ScrollBar_Add(o, 0.125f, Screen_GetLayer(o, 0xb), 0x28, 8, 7, (s32)(d.y - c.y), 0, 0);
+    *(void **)(o + 0x3520) = ScrollBar_Add(o, 0.125f, (void *)Screen_GetLayer(o, 0xb), 0x28, 8, 7, (s32)(d.y - c.y), 0, 0);
     Pane_SetRoot(fn_1_10D1C(*(void **)(o + 0x3520)), 0);
     ScrollBar_SetPos(*(void **)(o + 0x3520), c.x, c.y);
     self->vfE8();
     struct { s32 a[3]; } t = { { 6, 1, 1 } };
     for (s32 i = 0; i < 3; i++) {
-        void *q = CursorFrame_New(Screen_GetLayer(o, 0xc), t.a[i]);
+        void *q = CursorFrame_New((void *)Screen_GetLayer(o, 0xc), t.a[i]);
         Pane_SetRoot(q, 0);
         ((S2514F4 *)(o + 0x3240))->vf10(q);
     }
@@ -919,14 +914,13 @@ struct Obj251984 {
     Obj251984_Sub sub;
 };
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void ScrollBar_SetPosition(s32, s32, s32);
 /* Scrolls the batting substitution bench list up by one row. */
 extern "C" void OffenseSubMenu_ScrollUp(Obj251984 *arg0) {
     f32 v = PlayerPlate_GetHeight();
     arg0->sub.vf28();
     arg0->sub.vf10(8, 0.0f, v);
     arg0->sub.vf18((u8 *)arg0 + 0x3440);
-    ScrollBar_SetPosition(M2C_FIELD(arg0, s32 *, 0x3520), --M2C_FIELD(arg0, s32 *, 0x3528) + 7, 0);
+    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x3520), --M2C_FIELD(arg0, s32 *, 0x3528) + 7, 0);
     M2C_FIELD(arg0, s32 *, 0x32C8) = 2;
 }
 
@@ -938,7 +932,7 @@ extern "C" void OffenseSubMenu_ScrollDown(Obj251A58 *self) {
     self->sub.vf10(8, 0.0f, v);
     self->sub.vf18(self->unk3440);
     self->unk3528++;
-    ScrollBar_SetPosition(self->unk3520, self->unk3528 + 7, 0);
+    ScrollBar_SetPosition((void *)self->unk3520, self->unk3528 + 7, 0);
     self->unk32C8 = 2;
 }
 #pragma cplusplus reset
@@ -1019,14 +1013,14 @@ extern "C" void OffenseSubMenu_FillRow(void *arg0, Obj251BF4b *arg1, void *arg2)
 void OffenseSubMenu_ShowSheetForPlayer(void *arg0, void *arg1, int arg2) {
     s32 Match_GetGameMode(void);
     void PlayerSheet_ShowPlayerWithYears(void *, int, int);
-    void PlayerSheet_ShowPlayer(void *, int);
-    void PlayerSheet_SetInjury(void *, int);
+    void PlayerSheet_ShowPlayer(void *, void *);
+    void PlayerSheet_SetInjury(void *, void *);
     if (Match_GetGameMode() == 1) {
         PlayerSheet_ShowPlayerWithYears(fn_1_E4E08(arg0), *(int *)((char *)arg1 + 0xc), arg2);
     } else {
-        PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), *(int *)((char *)arg1 + 0xc));
+        PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), (void *)(*(int *)((char *)arg1 + 0xc)));
     }
-    PlayerSheet_SetInjury(fn_1_E4E08(arg0), *(u8 *)((char *)arg1 + 6));
+    PlayerSheet_SetInjury(fn_1_E4E08(arg0), (void *)(*(u8 *)((char *)arg1 + 6)));
 }
 
 s32 fn_1_251D10(void) { return 0; }
@@ -1116,15 +1110,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);

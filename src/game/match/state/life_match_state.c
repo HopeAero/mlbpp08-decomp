@@ -32,6 +32,8 @@
 #include "game/match/announcer.h"
 #include "game/match/field/play_calls.h"
 #include "game/quick_play/quick_play_screen.h"
+#include "engine/gfx/file_loader.h"
+#include "game/roster/player_code.h"
 #pragma dont_reuse_strings on
 u8 lbl_1_data_122ED0[36] = {
     0x0, 0x0, 0x0, 0x84, 0x0, 0x0, 0x2, 0x19, 0x0, 0x0, 0x8, 0x4f,
@@ -64,7 +66,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 extern void MatchState_NextStep(void *);
 #pragma cplusplus on
@@ -173,13 +174,10 @@ void LifeMatchState_SetStep(s32 *p, s32 val);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void MatchState_ResetForReturn(void *);
-void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
-s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void Announcer_CallMatchEnd(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
 extern __declspec(section ".data") u32 lbl_1_bss_11F14;
@@ -854,7 +852,7 @@ void LifeMatchState_RequestEmblems(u8 *arg0) {
 void LifeMatchState_WaitEmblems(u8 *arg0) {
     extern u8 lbl_1_data_122ED0[36];
     extern void LifeMatchState_NextStep(void *);
-    if (FileLoader_AreLoaded(Engine_GetFiles(), (s32)lbl_1_data_122ED0) != 0) {
+    if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)lbl_1_data_122ED0) != 0) {
         LifeMatchState_NextStep(arg0 + 0x3AAC);
     }
 }
@@ -1070,9 +1068,8 @@ void LifeMatchState_WaitPanels(u8 *arg0)
 
 /* Creates the cut-in pictures (MLB Life). */
 void LifeMatchState_CreateCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);
@@ -1776,7 +1773,6 @@ void LifeMatchState_UpdateQuickPlay(u8 *self) {
 
 /* Creates the ballpark, the models and the comments to go from quick play to the field (MLB Life). */
 void LifeMatchState_RecreateField(u8 *arg0) {
-    extern void Announcer_CallSideChange(void *);
     extern void MatchState_CreateClubData(void *);
     MatchState_CreateStadium(arg0);
     MatchState_CreateCommentary(arg0);
@@ -1958,7 +1954,6 @@ s32 Celebration_IsLoaded(u8 *arg0)
 void LifeMatchState_NextStep(void *arg0);
 typedef struct { f32 x; f32 y; } V306014;
 V306014 Ballpark_GetDugoutSpot();
-void Fade_UncoverFrom();
 #pragma opt_optimizecontrolflow off
 /* Tells the celebration who won, which title and which year, and starts it (MLB Life). */
 void LifeMatchState_StartCelebration(u8 *self) {

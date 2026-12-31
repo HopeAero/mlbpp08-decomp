@@ -8,6 +8,10 @@
 #include "engine/model/model_node.h"
 #include "engine/model/texture_table.h"
 #include "game/stadium/comerica_park.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/memory.h"
+#include "engine/model/skin_model.h"
+#include "game/screen.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -24,7 +28,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 
 extern u8 *gMatch;
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -39,8 +42,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2);
-extern void Memory_Delete(void *);
-void *PieceMesh_Destroy(void *, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -88,7 +89,6 @@ typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6FAD
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" void TextureScroll_SetSpeed(void *, f32, f32);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 class O6FBC80 {
 public:
@@ -109,7 +109,6 @@ typedef struct O6FBC80 O6FBC80;
 
 #pragma dont_inline reset
 
-extern void TextureScroll_SetSpeed(void *, f32, f32);
 
 /* Sets how fast the water of the fountains runs. */
 void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2) {
@@ -124,7 +123,6 @@ void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2) {
     }
 }
 
-extern void DeferredFree_Add(void *);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -159,12 +157,11 @@ s32 FireworkBurst_Destroy(s32 arg0, s32 arg1) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void *PieceMesh_Init(void *);
 extern void *ModelNode_Init(void *);
 extern s32 FireworkBurst_Build(u8 *, s32, s32);
 /* Creates one burst of the fireworks, still unlit. */
 s32 FireworkBurst_Open(s32 arg0, s32 arg1) {
-    s32 p = Memory_New(0x180);
+    s32 p = (s32)Memory_New(0x180);
     if (p != 0) {
         PieceMesh_Init((void *)(p + 4));
         ModelNode_Init((void *)(p + 0x20));
@@ -202,10 +199,8 @@ static s32 d_6FC48C = 0x40000060;
 extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
-extern "C" void TextureTable_SetTextures(void *, void *);
-extern "C" void TextureTable_SetPalettes(void *, void *);
-extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
-extern "C" void *PieceMesh_GetPiece(void *, s32);
+extern "C" s32 TextureTable_SetTextures(void *, void *);
+extern "C" s32 TextureTable_SetPalettes(void *, void *);
 extern "C" void MeshVertex_Init(void *);
 extern "C" s32 MeshPiece_AddVertex(void *, void *);
 extern "C" s32 rand(void);
@@ -229,7 +224,6 @@ static inline void setPos_6FC48C(void *o, f32 x, f32 y, f32 z) {
     v.w = 1.0f;
     Node3D_SetPosition(o, &v);
 }
-extern "C" void Screen_AttachNode(void *arg0, s32 arg1);
 #pragma opt_propagation off
 struct P6FC48C {
     f32 x, y, z, w;
@@ -256,7 +250,7 @@ extern "C" s32 FireworkBurst_Build(u8 *self, s32 arg1, s32 arg2) {
         *(void **)(self + j * 8 + 0x14C) = FileData_LoadPalette(0x198, 0x40000040);
     }
     PieceMesh_SetPieceCount(self + 4, 2);
-    Screen_AttachNode(self + 0x20, arg1);
+    Screen_AttachNode(self + 0x20, (void *)arg1);
     ((void (*)(void *, const P6FC48C &))Node3D_SetPosition)(self + 0x20, P6FC48C(0.0f, 0.0f, 0.0f));
     ModelNode_SetShader(self + 0x20, self + 4);
     *(void **)(self + 0x130) = TextureTable_Create(2);
@@ -267,12 +261,12 @@ extern "C" s32 FireworkBurst_Build(u8 *self, s32 arg1, s32 arg2) {
         c08_6FC48C(*(void **)(self + 0x130));
         *(void **)(self + 0x130) = 0;
     }
-    m2 = PieceMesh_GetPiece(self + 4, 1);
+    m2 = (void *)PieceMesh_GetPiece(self + 4, 1);
     MeshPiece_SetTexture(m2, 1);
     MeshPiece_AllocVertices(m2, 0, 8);
     cp_6FC48C(&a, &lbl_1_rodata_45660);
     cp_6FC48C(&b, &lbl_1_rodata_456E0);
-    m1 = PieceMesh_GetPiece(self + 4, 0);
+    m1 = (void *)PieceMesh_GetPiece(self + 4, 0);
     MeshPiece_SetTexture(m1, 0);
     MeshPiece_AllocVertices(m1, 0, 8);
     MeshVertex_Init(&x);
@@ -481,7 +475,6 @@ extern "C" void FireworkBurst_Update(u8 *self) {
 #pragma cplusplus reset
 
 extern "C" u8 gMem1Heap[];
-extern "C" void *Heap_Alloc(void *, s32, s32);
 #pragma use_lmw_stmw on
 /* Gets the memory for the two changing colours of a burst. */
 extern "C" s32 FireworkBurst_CreatePalettes(u8 *arg0) {

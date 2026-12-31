@@ -29,6 +29,11 @@
 #include "game/ui/rotation_badge.h"
 #include "engine/math/vec.h"
 #include "game/season/player_search.h"
+#include "engine/system/task.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/season/roster_plan.h"
+#include "game/season/skip_message_window.h"
+#include "game/season/team_score_list.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -94,7 +99,7 @@ extern void *PlayerRanking_Destroy(void *, int);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
 extern void *Draft_Create(void *);
 void Draft_Prepare(void *);
-extern s32 Season_GetCalendar(void);
+extern void *Season_GetCalendar(void);
 extern void Screen_Update(void *);
 #pragma cplusplus on
 struct Obj5DAE4C {
@@ -166,7 +171,7 @@ extern void *lbl_1_data_151DA0[];
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
 }
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
 extern void *Player_GetTeam(void *);
@@ -242,8 +247,6 @@ public:
 };
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Unk5DD540_vec;
-extern void SkipMessageWindow_SetText(s32, s32);
-extern void Window_StartOpening(s32);
 #pragma cplusplus on
 class Obj5DDF38 {
 public:
@@ -258,9 +261,7 @@ public:
 
 extern s32 Season_CountTeams();
 extern s32 *Draft_GetOrder(void);
-extern void Task_Start(void *, s32, s32);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
-extern void RosterPlan_DestroyShared(void);
+extern void RosterPlan_LoadTeam(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -934,7 +935,7 @@ public:
 extern void *fn_1_14340(void *);
 extern void *fn_1_14330(void *);
 extern void *StandingsTable_GetList(void *);
-extern void *StandingsTable_GetHeading(void *);
+extern s32 StandingsTable_GetHeading(void *);
 
 void SeasonScreen_RequestCommonFiles(void *);
 
@@ -1031,9 +1032,9 @@ extern "C" void SkipTarget_SetDay(void *, s32);
 
 #pragma cplusplus reset
 
-extern void fn_1_62FAEC(s32);
+extern void fn_1_62FAEC(void *);
 
-extern s32 fn_1_62FAF8(s32);
+extern s32 fn_1_62FAF8(void *);
 
 void *Season_GetChangeFlags(void);
 
@@ -1179,7 +1180,7 @@ void SkipDaysMenu_RequestFiles(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void fn_1_6063E4(void *, s32);
 extern "C" void SkipDaysMenu_FillStandings(void *);
 const s32 lbl_1_rodata_3D558[7] = { 4153, 3375, 1700, 1688, 1699, 2783, 0 };
@@ -1192,8 +1193,8 @@ extern "C" void SkipDaysMenu_Build(u8 *arg0) {
     f32 d[4] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, 0x6A3, t[0]);
-    *(void **)(arg0 + 0x2BAC) = ((VObj5DF778 *)arg0)->vfF0(Screen_GetLayer(arg0, 0xC));
-    *(void **)(arg0 + 0x2BB4) = Node_AddChild(Screen_GetLayer(arg0, 0));
+    *(void **)(arg0 + 0x2BAC) = ((VObj5DF778 *)arg0)->vfF0((void *)Screen_GetLayer(arg0, 0xC));
+    *(void **)(arg0 + 0x2BB4) = Node_AddChild((void *)Screen_GetLayer(arg0, 0));
     SeasonLayout_GetPicturePosition(a, 0x6A3, t[1]);
     Pane_SetPos(*(void **)(arg0 + 0x2BB4), a);
     Pane_SetRoot(*(void **)(arg0 + 0x2BB4), 0);
@@ -1201,7 +1202,7 @@ extern "C" void SkipDaysMenu_Build(u8 *arg0) {
     fn_1_6063E4(*(void **)(arg0 + 0x2BB0), 0);
     *(s32 *)(arg0 + 0x2BA4) = ((VObj5DF778 *)arg0)->vfF4();
     *(s32 *)(arg0 + 0x2BA8) = ((VObj5DF778 *)arg0)->vfF8();
-    *(void **)(arg0 + 0x2BB8) = SkipMessageWindow_New(arg0, Screen_GetLayer(arg0, 0xD), 0, 0);
+    *(void **)(arg0 + 0x2BB8) = SkipMessageWindow_New(arg0, (void *)Screen_GetLayer(arg0, 0xD), 0, 0);
     Pane_SetRoot(*(void **)(arg0 + 0x2BB8), 0);
     SeasonLayout_GetPicturePosition(b, 0x6A3, t[2]);
     Pane_SetPos(*(void **)(arg0 + 0x2BB8), b);
@@ -1219,9 +1220,9 @@ void SkipDaysMenu_StartEnter(void *arg0) {
     void *p;
     fn_1_14340(arg0);
     SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(*(void **)((u8 *)arg0 + 0x2BB0)), 1);
-    p = StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
+    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
     SlideGroup_Add(Screen_GetTransitions(arg0), p);
-    p = StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
+    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
     SlideGroup_Start(Screen_GetTransitions(arg0), p, 1, 2, 0, 5);
 }
 
@@ -1229,9 +1230,9 @@ void SkipDaysMenu_StartLeave(void *arg0) {
     void *p;
     fn_1_14330(arg0);
     SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(*(void **)((u8 *)arg0 + 0x2BB0)), 2);
-    p = StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
+    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
     SlideGroup_Add(Screen_GetTransitions(arg0), p);
-    p = StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
+    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
     SlideGroup_Start(Screen_GetTransitions(arg0), p, 2, 2, 0, 5);
 }
 
@@ -1267,13 +1268,13 @@ extern "C" void SkipDaysMenu_Update(Obj5DFA40 *arg0) {
 #pragma cplusplus reset
 
 void SkipDaysMenu_StepBegin(void *arg0) {
-    fn_1_62FAEC(*(s32 *)((char *)arg0 + 0x2BA8));
+    fn_1_62FAEC((void *)(*(s32 *)((char *)arg0 + 0x2BA8)));
     *(Unk5DD540_vec *)((char *)arg0 + 0x2B98) = state151B8C;
 }
 
 void SkipDaysMenu_FillStandings(void *);
 void SkipDaysMenu_StepWaitBegin(void *arg0) {
-    if (fn_1_62FAF8(*(s32 *)((u8 *)arg0 + 0x2BA8)) == 0) {
+    if (fn_1_62FAF8((void *)(*(s32 *)((u8 *)arg0 + 0x2BA8))) == 0) {
         DayAdvance_FlushMessages(*(void **)((u8 *)arg0 + 0x2BA4), 0);
         DayGames_StartDay(*(void **)((u8 *)arg0 + 0x2BAC));
         *(Unk5DD540_vec *)((u8 *)arg0 + 0x2B98) = state151B98;
@@ -1405,8 +1406,8 @@ void SkipDaysMenu_StepNextMessage(u8 *arg0) {
         *(Unk5DD540_vec *)(arg0 + 0x2B98) = state151BC8;
     } else {
         IntList_Last(it, arg0 + 0x2BBC);
-        SkipMessageWindow_SetText(*(s32 *)(arg0 + 0x2BB8), *IntListIter_Get(it));
-        Window_StartOpening(*(s32 *)(arg0 + 0x2BB8));
+        SkipMessageWindow_SetText((u8 *)(*(s32 *)(arg0 + 0x2BB8)), *IntListIter_Get(it));
+        Window_StartOpening((void *)(*(s32 *)(arg0 + 0x2BB8)));
         IntList_PopBack(arg0 + 0x2BBC);
         *(Unk5DD540_vec *)(arg0 + 0x2B98) = state151BD4;
     }
@@ -1452,7 +1453,7 @@ public:
 };
 extern "C" {
 u32 Season_GetToday(void);
-s32 Season_GetCalendar(void);
+void *Season_GetCalendar(void);
 void *Season_GetSkipTarget(void);
 s32 SkipTarget_IsPassed(void *);
 s32 fn_1_62DA9C(void *);
@@ -1467,22 +1468,22 @@ Unk5DD540_vec lbl_1_data_151C4C = { 0, -1, (s32)SkipDaysMenu_StepFinish };
 Unk5DD540_vec lbl_1_data_151C58 = { 0, -1, (s32)SkipDaysMenu_StepBegin };
 extern "C" void SkipDaysMenu_StepCheckStop(u8 *self) {
     self[0x2CE5] = 0;
-    if (((s32 (*)(s32, s32, u32))Season_IsInPeriod)(Season_GetCalendar(), 1, Season_GetToday()) != 0) {
+    if (((s32 (*)(s32, s32, u32))Season_IsInPeriod)((s32)Season_GetCalendar(), 1, Season_GetToday()) != 0) {
         SkipDaysMenu_FillStandings(self);
     }
     if (fn_1_62DA9C(Season_GetSkipTarget()) != 0) {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C10;
     } else if (SkipTarget_IsPassed(Season_GetSkipTarget()) != 0 || self[0x2CE6] != 0) {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C1C;
-    } else if (((s32 (*)(s32, s32, u32))Season_IsInPeriod)(Season_GetCalendar(), 0xE, Season_GetToday()) != 0) {
+    } else if (((s32 (*)(s32, s32, u32))Season_IsInPeriod)((s32)Season_GetCalendar(), 0xE, Season_GetToday()) != 0) {
         self[0x2CE7] = 1;
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C28;
     } else if (((Cls5E00F0 *)self)->q104() != 0) {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C34;
-    } else if (((Cls5E00F0 *)self)->q10C() != 0 && ((s32 (*)(s32, s32, u32))Season_IsRuleDay)(Season_GetCalendar(), 0, Season_GetToday()) != 0 &&
+    } else if (((Cls5E00F0 *)self)->q10C() != 0 && ((s32 (*)(s32, s32, u32))Season_IsRuleDay)((s32)Season_GetCalendar(), 0, Season_GetToday()) != 0 &&
                ((s32 (*)(void))SeasonOptions_IsDraftOn)() != 0) {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C40;
-    } else if (((Cls5E00F0 *)self)->q108() != 0 && ((s32 (*)(s32, s32, u32))Season_IsEventDay)(Season_GetCalendar(), 0x15, Season_GetToday()) != 0) {
+    } else if (((Cls5E00F0 *)self)->q108() != 0 && ((s32 (*)(s32, s32, u32))Season_IsEventDay)((s32)Season_GetCalendar(), 0x15, Season_GetToday()) != 0) {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C4C;
     } else {
         *(Unk5DD540_vec *)(self + 0x2B98) = lbl_1_data_151C58;
@@ -1570,7 +1571,7 @@ void *SeasonCelebrationScreen_New(void *arg0) {
         p = SeasonCelebrationScreen_Create(p);
     }
     if (p != 0) {
-        Task_Start(p, (s32)arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -1595,14 +1596,14 @@ extern "C" void SeasonCelebrationScreen_Build(Obj5E0628 *arg0) {
 
 #pragma cplusplus reset
 
-extern s32 SeasonCelebration_IsOver(s32);
+extern s32 SeasonCelebration_IsOver(void *);
 extern void *lbl_1_data_151ECC[];
 extern void *lbl_1_data_151E90[];
 extern void *gDraft[];
 #pragma cplusplus on
 extern "C" void SeasonCelebrationScreen_Update(Obj5E0628 *arg0) {
     Screen_Update(arg0);
-    if (SeasonCelebration_IsOver(*(s32 *)((u8 *)arg0 + 0x2B98)) != 0) {
+    if (SeasonCelebration_IsOver((void *)(*(s32 *)((u8 *)arg0 + 0x2B98))) != 0) {
         fn_1_E4D14(arg0->vfD0(), 1);
         SeasonScreen_FinishWithSound(arg0, 0, 0);
     }
@@ -1641,7 +1642,7 @@ void *Draft_New(void *arg0) {
     }
     gDraft[0] = p;
     if (p != 0) {
-        Task_Start(p, (s32)arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
         Draft_Prepare(gDraft[0]);
     }
     return gDraft[0];
@@ -1651,7 +1652,6 @@ void *Draft_New(void *arg0) {
 
 extern void *Draft_CreateBoard(void *);
 extern void *PlayerGenerator_New(void *, s32);
-extern void *RosterPlan_CreateShared(void);
 void* Draft_Get(void) { return gDraft[0]; }
 
 #pragma cplusplus on
@@ -1666,7 +1666,6 @@ extern "C" void Draft_Release(u8 *arg0) {
 #pragma cplusplus reset
 
 void Draft_Kill(void) {
-    extern void Task_Kill(void*);
     if (gDraft[0] != 0) {
         Task_Kill(gDraft[0]);
         gDraft[0] = 0;
@@ -1722,7 +1721,7 @@ void Draft_RunAutomatic(u8 *arg0) {
         p = Draft_GetOrder();
         for (i = 0; i < n; p++, i++) {
             s32 v = *p;
-            RosterPlan_LoadTeam(RosterPlan_GetShared(), v, 0);
+            RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)v, 0);
             { s32 r = Draft_PickForTeam(arg0, v); Draft_CommitPick(*(u8 **)(arg0 + 0x35fc), r, v); }
         }
         Draft_NextRound(*(u8 **)(arg0 + 0x35fc));
@@ -1770,7 +1769,6 @@ extern "C" s32 Draft_PickTopByKey(void *arg0, VObj5E0E98 *arg1, s32 arg2);
 extern "C" s32 fn_1_5E0F18(void *arg0, s32 arg1);
 #pragma opt_lifetimes off
 class V5E0C34 { public: virtual void vf08(); virtual void vf0C(); };
-extern "C" s32 Draft_NeedsBatter(void *);
 extern "C" s32 RosterPlan_FilterNeededFielders(void *, void *);
 extern "C" s32 RosterPlan_FilterNeededPitchers(void *, void *);
 /* Chooses the prospect a team of the machine takes, by what the team lacks. */
@@ -1782,7 +1780,7 @@ extern "C" s32 Draft_PickForTeam(u8 *self, s32 unused) {
     flag = 0;
     team = RosterPlan_GetShared();
     {
-        s32 r = Draft_NeedsBatter(team);
+        s32 r = Draft_NeedsBatter((u8 *)team);
         mode = 2;
         if (r) mode = 1;
     }
@@ -1853,7 +1851,6 @@ extern "C" s32 Draft_PickTopByKey(void *arg0, VObj5E0E98 *arg1, s32 arg2) {
 
 extern "C" void *RosterPlan_GetTeam(void);
 extern "C" s32 TeamRanking_IsNearTop(void *, s32, void *, s32);
-extern "C" s32 TeamRanking_IsAboveAverage(void *, s32, void *);
 #pragma dont_inline on
 const s32 lbl_1_rodata_3D5D0[2] = { 0, 0 };
 
@@ -1873,7 +1870,7 @@ extern "C" s32 fn_1_5E0F18(void *arg0, s32 arg1) {
         }
         fn_1_5CB9E0(&local, (Obj5CB9E0 *)fn_1_5CB9D8((u8 *)team));
         if (TeamRanking_IsNearTop(&local, kind, manager, 0) != 0) {
-            if (TeamRanking_IsAboveAverage(&local, kind, manager) != 0) {
+            if (TeamRanking_IsAboveAverage((u8 *)&local, kind, (s32)manager) != 0) {
                 return 1;
             }
         }

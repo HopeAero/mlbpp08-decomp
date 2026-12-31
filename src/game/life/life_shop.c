@@ -183,7 +183,7 @@ extern "C" void *Season_GetToday(void);
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
 extern "C" u16 Life_GetLastPitchDay(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
-extern "C" s32 Schedule_HasTeamGame(s32, s32);
+extern "C" s32 Schedule_HasTeamGame(void *, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
 extern "C" u16 Life_GetPlayerId(void);
 extern "C" V4C7F20 *fn_1_CD824(void);
@@ -203,7 +203,7 @@ static inline s32 L4C7F20_CountDays(void) {
             if (Season_IsInPeriod(Season_GetCalendar(), 8, day) == 0) {
                 return -1;
             }
-            if (day >= limit && Schedule_HasTeamGame(day, team) != 0) {
+            if (day >= limit && Schedule_HasTeamGame((void *)day, team) != 0) {
                 return count;
             }
             count++;

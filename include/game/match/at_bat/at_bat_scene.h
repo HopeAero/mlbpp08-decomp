@@ -54,6 +54,8 @@ void AtBatScene_HideBall(void *);
 void AtBatScene_ShowPitchCount(void *);
 void AtBatScene_ShowBounceDust(void *);
 void *AtBatScene_IsMatchupRecordShown(void *);
+void Runner_GetModelPos(u8, void *);
+void fn_1_751650(u8, void *);
 
 #ifdef __cplusplus
 }

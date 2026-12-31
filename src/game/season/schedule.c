@@ -14,6 +14,8 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/calendar_day_grid.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/season_dates.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -23,7 +25,6 @@ extern s32 lbl_1_data_155BE8[3];
 typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
 extern s32 Season_GetShortYear(void);
-extern s32 Season_CalcFirstWeekday(void *, s32, s32);
 
 /* First and last day of a week of the season calendar. */
 static inline s32 WeekStartDay(s32 week) {
@@ -126,7 +127,6 @@ void ClubTeamMap_FreeTreeBranch(void *tree, L617_Node *node);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern s32 Season_GetEventDate(void *, s32);
 extern void Schedule_PlaceSeries(void *, s32, s32, s32);
-extern void *Season_GetStopDate(void *, s32);
 extern void Schedule_PlaceSpringDay(s32);
 extern const s32 gPlayoffRoundFirstSeries[4];
 extern const s32 gPlayoffHomeSwapGames[6];
@@ -186,7 +186,6 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern s32 Season_GetYearIndex(void);
-extern void TeamIdList_Empty(void *);
 extern void TeamIdList_Add(void*, void*);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
@@ -1404,7 +1403,6 @@ void *Schedule_GetDateFromApril(void) {
 }
 
 extern void ScheduleMaker_Run(void);
-extern void ScheduleMaker_CopyDayGames(void *, void *, void *);
 /* Makes up a new schedule for the year. */
 void Schedule_Generate(void) {
     s32 b;
@@ -1572,7 +1570,7 @@ void Schedule_ClearSpringGames(void) {
     s32 i, j;
     for (i = 16; i <= 19; i++) {
         for (j = 0; j < 16; j++) {
-            Schedule_ClearGame(Season_GetStopDate(Season_GetCalendar(), i), j);
+            Schedule_ClearGame((void *)Season_GetStopDate(Season_GetCalendar(), i), j);
         }
     }
 }
@@ -1582,7 +1580,6 @@ typedef struct { u8 d[0x120]; } L623354;
 void Schedule_PlaceSpringDay(s32 self) {
     s32 SpringCamp_GetLeague(s32);
     extern u32 TeamIdList_GetCount(void *);
-    extern s32 *TeamIdList_GetAt(void *, s32);
     extern void TeamIdList_RemoveAt(void *, s32);
     extern void Schedule_MakeGame(void *, s32, s32, s32, s32);
     u8 out[0x10];
@@ -1602,10 +1599,10 @@ void Schedule_PlaceSpringDay(s32 self) {
     for (i = 0, k = 0; k < 2; k++) {
         while (TeamIdList_GetCount(&list[k]) >= 2) {
             idx = Random_GetBelow(TeamIdList_GetCount(&list[k]));
-            a = *TeamIdList_GetAt(&list[k], idx);
+            a = *(s32 *)TeamIdList_GetAt(&list[k], (void *)idx);
             TeamIdList_RemoveAt(&list[k], idx);
             idx = Random_GetBelow(TeamIdList_GetCount(&list[k]));
-            b = *TeamIdList_GetAt(&list[k], idx);
+            b = *(s32 *)TeamIdList_GetAt(&list[k], (void *)idx);
             TeamIdList_RemoveAt(&list[k], idx);
             Schedule_MakeGame(out, a, b, 0x4b0, 2);
             ((s32 (*)())Schedule_SetGame)(((s32 (*)(void *, s32))Season_GetStopDate)(Season_GetCalendar(), self), i, out);

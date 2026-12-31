@@ -5,6 +5,7 @@
 #include "FCE6CWidget.h"
 #include "engine/gfx/render_state.h"
 #include "engine/model/model_node.h"
+#include "game/model/model.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -267,7 +268,6 @@ struct Model755400 {
     u8 alive;
 };
 extern "C" void Model_SetGloveShape(void *, s32);
-extern "C" void Model_DressPlayer(void *);
 extern "C" void Model_SetShadowMode(void *, int);
 extern "C" void *ModelNode_Init(void *);
 extern "C" void ModelNode_SetModel(void *, void *);
@@ -292,7 +292,7 @@ extern "C" void CelebrationActor_SetPart(Model755400 *self, s32 mode, s32 loop, 
             ModelNode_SetRenderState(self->shade, stage);
             if (stage != 0) ((Shade755400 *)stage)->remove();
         }
-        Model_DressPlayer(self);
+        Model_DressPlayer((u8 *)self);
         self->shade->show(1);
     } else {
         if (self->shade != 0) self->shade->show(0);
@@ -323,7 +323,7 @@ extern "C" void CelebrationActor_SetPart(Model755400 *self, s32 mode, s32 loop, 
         }
         self->play(kind, loop, active);
         if (mode == 5) Model_SetGloveShape(self, 0);
-        Model_DressPlayer(self);
+        Model_DressPlayer((u8 *)self);
     }
     self->setFrame(frame);
     Model_SetShadowMode(self, 1);

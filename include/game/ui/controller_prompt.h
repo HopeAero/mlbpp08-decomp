@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *ControllerPrompt_New(void *);
+void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 
 #ifdef __cplusplus
 }

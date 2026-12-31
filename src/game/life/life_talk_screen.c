@@ -27,6 +27,16 @@
 #include "game/ui/panel.h"
 #include "game/life/life_player_box.h"
 #include "game/roster/player_pack.h"
+#include "game/life/life_command_bar.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_goal.h"
+#include "game/life/life_player.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/life/life_talk_stage.h"
+#include "game/screen.h"
+#include "game/season/message_queue.h"
+#include "game/season/season_dates.h"
+#include "game/ui/big_text.h"
 
 typedef struct FilePair41C470 { s32 file[2]; } FilePair41C470;
 typedef struct S1D550 { u8 pad0[4]; u32 unk4; u8 pad8[9]; u8 unk11; u8 pad12[0x1E]; } S1D550;
@@ -120,7 +130,6 @@ struct V41A004 { virtual void d8(); virtual void d12(); virtual void d16(); virt
 
 extern void PanelHolder_Init(void *, int);
 extern void HelpBoxHolder_Init(void *, int);
-extern void LifePlayerBoxHolder_Init(void *, int);
 extern void LifeStepStack_Create(s32 *);
 extern void LifeStepStack_SetOwner(int *, int);
 extern void LifeStoryPictureHolder_Init(int *, int);
@@ -140,7 +149,7 @@ void *LifeTalkScreen_Create(void *arg0) {
     BigTextHolder_Init((int *)(p + 0x2bbc), 0);
     HelpBoxHolder_Init(p + 0x2bc0, 0);
     LifePortraitFrameHolder_Init((int *)(p + 0x2bc4), 0);
-    LifePlayerBoxHolder_Init(p + 0x2bc8, 0);
+    LifePlayerBoxHolder_Init((s32 *)(p + 0x2bc8), 0);
     LifeNamePlateHolder_Init((int *)(p + 0x2bcc), 0);
     LifeTalkFaceHolder_Init((int *)(p + 0x2bd0), 0);
     LifeBackdropHolder_Init((int *)(p + 0x2bd4), 0);
@@ -167,7 +176,6 @@ extern void *LifeStoryPictureHolder_Destroy(void *, int);
 extern void *LifeBackdropHolder_Destroy(void *, int);
 extern void *LifeTalkFaceHolder_Destroy(void *, int);
 extern void *LifeNamePlateHolder_Destroy(void *, int);
-extern void *LifePlayerBoxHolder_Destroy(void *, s32);
 extern void *LifePortraitFrameHolder_Destroy(void *, int);
 extern void *HelpBoxHolder_Destroy(void *, s32);
 extern void *BigTextHolder_Destroy(void *, int);
@@ -247,10 +255,8 @@ void LifeTalkScreen_CreateCalls(void *arg0) {
     LifeTalkCalls_New(arg0);
 }
 
-void LifeTalkInserts_New(void *, s32, s32);
-void SpeechWindows_SetScreen(void *, void *, s32);
 void LifeTalkScreen_CreateInserts(void *arg0) {
-    LifeTalkInserts_New(arg0, M2C_FIELD(arg0, s32 *, 0x2B98), M2C_FIELD(arg0, s32 *, 0x2B9C));
+    LifeTalkInserts_New(arg0, (void *)M2C_FIELD(arg0, s32 *, 0x2B98), (void *)M2C_FIELD(arg0, s32 *, 0x2B9C));
 }
 
 extern void *SeasonMessage_Add(void *, s32, s32, s32, s32);
@@ -291,38 +297,29 @@ struct Q41AF70 { s16 x, y; Q41AF70(u32 v) : x(v >> 16), y(v) {} };
 extern "C" {
 void *LifeBackdropHolder_Get(void *);
 void *LifeStoryPictureHolder_Get(void *);
-void *LifePlayerBoxHolder_Get(void *);
 void *LifePortraitFrameHolder_Get(void *);
 void *PanelHolder_Access(void *);
 void *BigTextHolder_Get(void *);
 void *LifeNamePlateHolder_Get(void *);
 void *LifeTalkFaceHolder_Get(void *);
-s32 LifeBackdrop_New(s32, s32);
-s32 LifeStoryPicture_New(s32, s32);
-s32 LifePlayerBox_New(s32, void *);
-void LifePlayerBoxHolder_Set(void *, s32);
+void *LifeBackdrop_New(void *, void *);
+void *LifeStoryPicture_New(void *, void *);
 void PanelHolder_Set(void *, void *);
-void *BigText_Add(void *, s32, s32, s32, s32);
 void *LifeContactPlate_New(s32, s32);
-void *LifeTalkFace_New(s32);
 }
 extern const s32 lbl_1_rodata_14CE8;
 extern "C" void LifeBackdropHolder_Set(void *a0, void *a1);
 extern "C" void LifeStoryPictureHolder_Set(void *a0, void *a1);
 extern "C" u16 Life_GetPlayerId(void);
 extern "C" void *PlayerTable_GetById(u16);
-extern "C" s32 Season_GetTeamOfPlayer(u16);
 extern "C" s32 Life_GetShownCondition(void);
 extern "C" u8 Life_GetConditionTrend(void);
-extern "C" s32 Roster_IsPlayerInMajors(u16);
+extern "C" s32 Roster_IsPlayerInMajors(void *);
 extern "C" u8 Life_GetEnergy(void);
 extern "C" u8 Life_GetFatigue(void);
 extern "C" s32 Life_GetMoney(void);
-extern "C" s32 Season_GetYear(void *);
 extern "C" s32 Season_GetMonth(void *);
-extern "C" s32 Season_GetDayOfMonth(void *);
 extern "C" s32 Season_GetWeekday(void *);
-extern "C" void Screen_AttachNode(void *arg0, s32 arg1);
 extern "C" void LifePortraitFrameHolder_Set(void *a0, void *a1);
 extern "C" void BigTextHolder_Set(void *a0, void *a1);
 extern "C" void LifeNamePlateHolder_Set(void *a0, void *a1);
@@ -332,13 +329,13 @@ extern "C" void LifeTalkScreen_BuildStep(void *selfv) {
     u8 *self = (u8 *)selfv;
     s16 *pos;
     TalkScreen_Build(self);
-    LifeBackdropHolder_Set(self + 0x2BD4, (void *)LifeBackdrop_New(*(s32 *)(self + 0x2B98), -1));
+    LifeBackdropHolder_Set(self + 0x2BD4, (void *)LifeBackdrop_New((void *)(*(s32 *)(self + 0x2B98)), (void *)(-1)));
     Pane_SetPosXY(LifeBackdropHolder_Get(self + 0x2BD4), 0.0f, 91.0f);
     ((V41AF70 *)LifeBackdropHolder_Get(self + 0x2BD4))->v10(0);
-    LifeStoryPictureHolder_Set(self + 0x2BD8, (void *)LifeStoryPicture_New(*(s32 *)(self + 0x2B98), -1));
+    LifeStoryPictureHolder_Set(self + 0x2BD8, (void *)LifeStoryPicture_New((void *)(*(s32 *)(self + 0x2B98)), (void *)(-1)));
     Pane_SetPosXY(LifeStoryPictureHolder_Get(self + 0x2BD8), 156.0f, 91.0f);
     ((V41AF70 *)LifeStoryPictureHolder_Get(self + 0x2BD8))->v10(0);
-    LifePlayerBoxHolder_Set(self + 0x2BC8, LifePlayerBox_New(*(s32 *)(self + 0x2B98), self));
+    LifePlayerBoxHolder_Set(self + 0x2BC8, (void *)((s32)LifePlayerBox_New((void *)(*(s32 *)(self + 0x2B98)), self)));
     ((V41AF70 *)LifePlayerBoxHolder_Get(self + 0x2BC8))->v10(1);
     I41AF70 r = { 0 };
     r.a = (u32)PlayerTable_GetById(Life_GetPlayerId());
@@ -346,17 +343,17 @@ extern "C" void LifeTalkScreen_BuildStep(void *selfv) {
     r.c = Season_GetTeamOfPlayer(Life_GetPlayerId());
     r.d = Life_GetShownCondition();
     r.e = Life_GetConditionTrend();
-    r.f = Roster_IsPlayerInMajors(Life_GetPlayerId());
+    r.f = Roster_IsPlayerInMajors((void *)Life_GetPlayerId());
     r.g = Life_GetEnergy();
     r.h = Life_GetFatigue();
     r.i = Life_GetMoney();
-    r.j = Season_GetYear(Season_GetCalendar());
+    r.j = (s32)Season_GetYear(Season_GetCalendar());
     r.k = Season_GetMonth(Season_GetCalendar());
     r.l = Season_GetDayOfMonth(Season_GetCalendar());
     r.m = Season_GetWeekday(Season_GetCalendar());
     LifePlayerBox_SetValues(LifePlayerBoxHolder_Get(self + 0x2BC8), &r);
-    Screen_AttachNode(self + 0x2CE0, *(s32 *)(self + 0x2B98));
-    Screen_AttachNode(self + 0x2BE0, (s32)(self + 0x2CE0));
+    Screen_AttachNode(self + 0x2CE0, (void *)(*(s32 *)(self + 0x2B98)));
+    Screen_AttachNode(self + 0x2BE0, (void *)((self + 0x2CE0)));
     Pane_SetRoot(self + 0x2BE0, 0);
     Picture_Load(self + 0x2BE0, 0x10AD, 0x4000011C);
     LifePortraitFrameHolder_Set(self + 0x2BC4, LifePortraitFrame_New(self + 0x2CE0, 0, 1));
@@ -374,7 +371,7 @@ extern "C" void LifeTalkScreen_BuildStep(void *selfv) {
     Pane_SetPosXY(PanelHolder_Access(self + 0x2BB8), pos[0], pos[1]);
     pos = Layout_GetPlace(0x10AD, 0x40000034);
     Pane_SetPosXY(self + 0x2CE0, pos[0], pos[1]);
-    BigTextHolder_Set(self + 0x2BBC, BigText_Add(self + 0x2CE0, 0x80, (u16)lbl_1_rodata_14CE8, 0, 0));
+    BigTextHolder_Set(self + 0x2BBC, BigText_Add((s32)(self + 0x2CE0), 0x80, (u16)lbl_1_rodata_14CE8, 0, 0));
     Pane_SetRoot(BigTextHolder_Get(self + 0x2BBC), 0);
     Pane_AddY(BigTextHolder_Get(self + 0x2BBC), -50.0f);
     LifeNamePlateHolder_Set(self + 0x2BCC, LifeContactPlate_New(*(s32 *)(self + 0x2B98), 1));
@@ -383,7 +380,7 @@ extern "C" void LifeTalkScreen_BuildStep(void *selfv) {
     Q41AF70 p __attribute__((aligned(4))) = Q41AF70(LifePortraitFrame_GetNamePlace(LifePortraitFrameHolder_Get(self + 0x2BC4)));
     Pane_SetPosXY(LifeNamePlateHolder_Get(self + 0x2BCC), p.x, p.y);
     ((V41AF70 *)LifeNamePlateHolder_Get(self + 0x2BCC))->v10(0);
-    LifeTalkFaceHolder_Set(self + 0x2BD0, LifeTalkFace_New(*(s32 *)(self + 0x2B98)));
+    LifeTalkFaceHolder_Set(self + 0x2BD0, LifeTalkFace_New((void *)(*(s32 *)(self + 0x2B98))));
 
     Q41AF70 q __attribute__((aligned(4))) = Q41AF70(LifePortraitFrame_GetFacePlace(LifePortraitFrameHolder_Get(self + 0x2BC4)));
     Pane_SetPosXY(LifeTalkFaceHolder_Get(self + 0x2BD0), q.x, q.y);
@@ -437,8 +434,6 @@ void LifeTalkScreen_OnLeave(u8 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" void *MessageQueue_GetDetails(void *);
-extern "C" u8 *LifeSeason_GetTeamState(void);
 #pragma use_lmw_stmw on
 /* what the info panel shows: a text, a player or a fixed message */
 struct PanelInfo41B5C4 { s32 kind; s32 unk4; s16 message; u32 bits; s16 unk10; u8 unk12, unk13; };
@@ -465,9 +460,6 @@ void *LifeTalkFaceHolder_Get(void *);
 void *LifeContactInfo_Create(u8 *);
 u16 Life_GetPlayerId(void);
 void *PlayerTable_GetById(u16);
-void *Life_GetPlayerSlot(void);
-void LifeTalkFace_SetPicture(void *, s32, s32);
-u16 LifeSeason_GetOakley(void);
 u32 fn_1_4A3960(void);
 s32 Life_GetSpouse(void);
 }
@@ -495,7 +487,7 @@ extern "C" void LifeTalkScreen_ShowSpeaker(u8 *self, s32 item, s32 sub) {
         Text41B5C4 name;
         Player_Create(&name);
         player = PlayerTable_GetById(Life_GetPlayerId());
-        Player_UnpackWithRosterEntry(&name, Life_GetPlayerSlot(), player);
+        Player_UnpackWithRosterEntry(&name, (void *)Life_GetPlayerSlot(), player);
         ((Screen41B5C4 *)self)->addName(&name, (void *)((s32 (*)(void))LifeSeason_GetTeamState)());
         Player_SetUniformNumber(&name, 0);
         info.kind = 2;
@@ -513,7 +505,7 @@ extern "C" void LifeTalkScreen_ShowSpeaker(u8 *self, s32 item, s32 sub) {
         Text41B5C4 name;
         Player_Create(&name);
         player = PlayerTable_GetById(Life_GetPlayerId());
-        Player_UnpackWithRosterEntry(&name, Life_GetPlayerSlot(), player);
+        Player_UnpackWithRosterEntry(&name, (void *)Life_GetPlayerSlot(), player);
         ((Screen41B5C4 *)self)->addName(&name, (void *)((s32 (*)(void))LifeSeason_GetTeamState)());
         Player_SetUniformNumber(&name, 0);
         info.kind = 2;
@@ -789,8 +781,7 @@ extern "C" void fn_1_41C348(Cls41C348 *self, s32 arg) {
     self->vfF8(arg, 1);
 }
 
-extern "C" s32 LifeSeason_GetDayPart(void);
-extern "C" void *Life_GetHouse(void);
+extern "C" s32 Life_GetHouse(void);
 extern "C" s32 LifeBackdrop_FindHouse(void *, s32);
 extern "C" void LifeBackdrop_SetPicture(void *, s32);
 extern "C" void LifeStoryPicture_SetPicture(void *, s32);
@@ -800,7 +791,7 @@ extern "C" void *LifeBackdropHolder_Get(void *);
 extern "C" void LifeTalkScreen_SetPlace(u8 *arg0, s32 arg1) {
     if (arg1 == 0) {
         s32 x = LifeSeason_GetDayPart();
-        s32 ret = LifeBackdrop_FindHouse(Life_GetHouse(), x);
+        s32 ret = LifeBackdrop_FindHouse((void *)Life_GetHouse(), x);
         LifeBackdrop_SetPicture(LifeBackdropHolder_Get(arg0 + 0x2BD4), ret);
         ((Cls41C35C *)LifeBackdropHolder_Get(arg0 + 0x2BD4))->vf10(1);
         ((Cls41C35C *)LifeStoryPictureHolder_Get(arg0 + 0x2BD8))->vf10(0);
@@ -931,8 +922,7 @@ void LifeTalkScreen_BuildFigure(u8 *arg0) {
     extern void CharacterView_SetPlace(void *, f32, f32);
     extern u16 Life_GetPlayerId(void);
     extern void *PlayerTable_GetById(u16);
-    extern void *Life_GetPlayerSlot(void);
-    extern s32 Roster_IsPlayerInMajors(u16);
+    extern s32 Roster_IsPlayerInMajors(void *);
     extern void CharacterView_SetPose(void *, s32, void *);
     struct {
         u16 pos[2];
@@ -951,8 +941,8 @@ void LifeTalkScreen_BuildFigure(u8 *arg0) {
     label.pos[1] = r;
     CharacterView_SetPlace(obj, ((PackedPos *)label.pos)->x, ((PackedPos *)label.pos)->y);
     Player_Create(label.text);
-    Player_UnpackWithRosterEntry(label.text, Life_GetPlayerSlot(), PlayerTable_GetById(Life_GetPlayerId()));
-    flag = Roster_IsPlayerInMajors(Life_GetPlayerId());
+    Player_UnpackWithRosterEntry(label.text, (void *)Life_GetPlayerSlot(), PlayerTable_GetById(Life_GetPlayerId()));
+    flag = Roster_IsPlayerInMajors((void *)Life_GetPlayerId());
     v = Player_GetRecordTeam(label.text);
     if (flag == 0) {
         v = v + 0x5C;
@@ -1083,12 +1073,10 @@ extern "C" {
 void *PlayerTable_GetById(u16);
 void Player_Unpack(void *, void *);
 u16 Life_GetPlayerId(void);
-u8 *LifeSeason_GetTeamState(void);
-s32 Roster_IsPlayerInMajors(u16);
+s32 Roster_IsPlayerInMajors(void *);
 void Player_SetRecordTeam(void *, u8);
 void CharacterView_SetPose(void *, s32, void *);
 void Player_SetSkinColor(void *, u32);
-void *MessageQueue_GetDetails(void *);
 }
 /* Changes the figure for the one of the person who talks now. */
 extern "C" void LifeTalkScreen_ChangeFigure(u8 *self, s32 idx)
@@ -1103,8 +1091,8 @@ extern "C" void LifeTalkScreen_ChangeFigure(u8 *self, s32 idx)
     u16 num;
     Player_Create(&a);
     Player_Unpack(&a, PlayerTable_GetById(Life_GetPlayerId()));
-    s = LifeSeason_GetTeamState();
-    k = Roster_IsPlayerInMajors(Life_GetPlayerId());
+    s = (u8 *)LifeSeason_GetTeamState();
+    k = Roster_IsPlayerInMajors((void *)Life_GetPlayerId());
     num = Player_GetRecordTeam(&a);
     if ((u16)(num + 0xFFFF) <= 0x1D) {
         if (k == 0) {
@@ -1137,14 +1125,14 @@ extern "C" void LifeTalkScreen_ChangeFigure(u8 *self, s32 idx)
         R41C88C b;
         u16 t;
         Player_Create(&b);
-        t = *(u16 *)((u8 *)MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0xAE4);
+        t = *(u16 *)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0xAE4);
         if (t == 0) {
             ((void (*)(void *, s32))CharacterView_SetVisible)(m, 0);
         } else if (t != *(u16 *)(self + 0x2E10)) {
             u16 num;
             s32 k;
             Player_Unpack(&b, PlayerTable_GetById(t));
-            k = Roster_IsPlayerInMajors(t);
+            k = Roster_IsPlayerInMajors((void *)t);
                     num = Player_GetRecordTeam(&b);
                     if ((u16)(num + 0xFFFF) <= 0x1D) {
                         if (k == 0) num = num + 0x5C;
@@ -1160,14 +1148,14 @@ extern "C" void LifeTalkScreen_ChangeFigure(u8 *self, s32 idx)
         R41C88C c;
         u16 t;
         Player_Create(&c);
-        t = *(u16 *)((u8 *)MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0xAE6);
+        t = *(u16 *)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0xAE6);
         if (t == 0) {
             ((void (*)(void *, s32))CharacterView_SetVisible)(m, 0);
         } else if (t != *(u16 *)(self + 0x2E12)) {
             u16 num;
             s32 k;
             Player_Unpack(&c, PlayerTable_GetById(t));
-            k = Roster_IsPlayerInMajors(t);
+            k = Roster_IsPlayerInMajors((void *)t);
                     num = Player_GetRecordTeam(&c);
                     if ((u16)(num + 0xFFFF) <= 0x1D) {
                         if (k == 0) num = num + 0x5C;
@@ -1182,7 +1170,7 @@ extern "C" void LifeTalkScreen_ChangeFigure(u8 *self, s32 idx)
     } else if (idx == 0x13) {
         if ((u16)LifeSeason_GetOakley() != 0) {
             Player_Unpack(&a, PlayerTable_GetById(LifeSeason_GetOakley()));
-            k = Roster_IsPlayerInMajors(LifeSeason_GetOakley());
+            k = Roster_IsPlayerInMajors((void *)LifeSeason_GetOakley());
                     num = Player_GetRecordTeam(&a);
                     if ((u16)(num + 0xFFFF) <= 0x1D) {
                         if (k == 0) num = num + 0x5C;
@@ -1212,16 +1200,13 @@ void fn_1_41CCE8(void) {
 }
 extern u16 Life_GetPlayerId(void);
 extern void *PlayerTable_GetById(u16);
-extern s32 Season_GetTeamOfPlayer(u16);
 extern s32 Life_GetShownCondition(void);
 extern u8 Life_GetConditionTrend(void);
-extern s32 Roster_IsPlayerInMajors(u16);
+extern s32 Roster_IsPlayerInMajors(void *);
 extern u8 Life_GetEnergy(void);
 extern u8 Life_GetFatigue(void);
 extern s32 Life_GetMoney(void);
-extern s32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
-extern s32 Season_GetDayOfMonth(void *);
 extern s32 Season_GetWeekday(void *);
 extern u32 lbl_1_bss_1D550[];
 extern void LifeStatus_Copy(S41CDF4 *dst, const S41CDF4 *src);
@@ -1235,11 +1220,11 @@ extern "C" void LifeStatus_Keep(void) {
     r.c = Season_GetTeamOfPlayer(Life_GetPlayerId());
     r.d = Life_GetShownCondition();
     r.e = Life_GetConditionTrend();
-    r.f = Roster_IsPlayerInMajors(Life_GetPlayerId());
+    r.f = Roster_IsPlayerInMajors((void *)Life_GetPlayerId());
     r.g = Life_GetEnergy();
     r.h = Life_GetFatigue();
     r.i = Life_GetMoney();
-    r.j = Season_GetYear(Season_GetCalendar());
+    r.j = (s32)Season_GetYear(Season_GetCalendar());
     r.k = Season_GetMonth(Season_GetCalendar());
     r.l = Season_GetDayOfMonth(Season_GetCalendar());
     r.m = Season_GetWeekday(Season_GetCalendar());

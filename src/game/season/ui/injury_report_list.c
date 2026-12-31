@@ -109,7 +109,8 @@ void **ModeTools_InitBase(void **arg0) {
 }
 
 /* Releases storage when called as a deleting destructor for the match action base. */
-int ModeTools_DestroyBase(int arg0, int arg1) {
+int ModeTools_DestroyBase(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

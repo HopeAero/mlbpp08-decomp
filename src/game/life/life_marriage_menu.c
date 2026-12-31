@@ -17,12 +17,15 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_career.h"
+#include "game/life/life_children_box.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
 
 extern s32 lbl_1_data_134FD0[6];
 extern void *LifeChildrenBoxHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonScreen_Init(void *);
-extern void *Life_GetFamilyMember(u8);
 extern void LifeFamilyMember_Clear(void *);
 extern void *memset(void *, int, u32);
 extern void LifeChildrenBoxHolder_Init(int *, int);
@@ -56,8 +59,6 @@ struct V421164 {
 };
 #pragma cplusplus reset
 extern s32 Screen_GetLayer(void *, s32);
-extern void *Screen_CreatePanel(s32, s32);
-extern void *Picture_AddEmpty(s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 struct V421C1C {
@@ -180,7 +181,7 @@ void LifeMarriageMenu_Init(void *arg0) {
     *(u8 *)((char *)arg0 + 0x2BB2) = 0;
     for (i = 0; i < 6; i++) {
         slot = (u32 *)((char *)arg0 + (u8)i * 4 + 0x2B98);
-        *slot = (u32)Life_GetFamilyMember(i);
+        *slot = (u32)Life_GetFamilyMember((u8)i);
         LifeFamilyMember_Clear((void *)*slot);
     }
 }
@@ -393,7 +394,7 @@ extern "C" void LifeMarriageMenu_BuildLabels(void *arg0) {
     u8 i;
     for (i = 0; i < 4; i++) {
         p = (u8 *)arg0 + i * 4;
-        *(void **)(p + 0x2DF8) = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+        *(void **)(p + 0x2DF8) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
         Picture_Load(*(void **)(p + 0x2DF8), lbl_1_data_134FC8, *(s32 *)((u8 *)lbl_1_data_134FE8 + i * 4));
         (*(V421C1C **)(p + 0x2DF8))->v10(1);
     }
@@ -412,7 +413,7 @@ extern "C" void LifeMarriageMenu_BuildFrames(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, lbl_1_data_134FC8, s_rect0_421CA0[0]);
     Layout_LoadPoint(b, lbl_1_data_134FC8, s_rect0_421CA0[1]);
-    obj = Screen_CreatePanel(Screen_GetLayer(arg0, 8), 0);
+    obj = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 8), 0);
     *(void **)((u8 *)arg0 + 0x2DE4) = obj;
     Pane_SetRoot(obj, 0);
     (*(V421164 **)((u8 *)arg0 + 0x2DE4))->vf3C(b[0] - a[0], b[1] - a[1]);
@@ -420,7 +421,7 @@ extern "C" void LifeMarriageMenu_BuildFrames(void *arg0) {
     (*(V421164 **)((u8 *)arg0 + 0x2DE4))->vf10(1);
     Layout_LoadPoint(a, lbl_1_data_134FC8, s_rect1_421CA0[0]);
     Layout_LoadPoint(b, lbl_1_data_134FC8, s_rect1_421CA0[1]);
-    obj = Screen_CreatePanel(Screen_GetLayer(arg0, 8), 1);
+    obj = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 8), 1);
     *(void **)((u8 *)arg0 + 0x2DE8) = obj;
     Pane_SetRoot(obj, 0);
     (*(V421164 **)((u8 *)arg0 + 0x2DE8))->vf3C(b[0] - a[0], b[1] - a[1]);
@@ -445,7 +446,7 @@ extern "C" void LifeMarriageMenu_BuildOptions(void *arg0) {
     for (i = 0; i < 2; i++) {
         off = i * 4;
         p = (u8 *)arg0 + off;
-        *(void **)(p + 0x2E08) = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+        *(void **)(p + 0x2E08) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
         Picture_Load(*(void **)(p + 0x2E08), d->a0, *(s32 *)((u8 *)tbl + off));
         Pane_SetPos(*(void **)(p + 0x2E08), (u8 *)arg0 + i * 16 + 0x2BC0);
         (*(V421C1C **)(p + 0x2E08))->v10(1);
@@ -459,7 +460,7 @@ extern "C" void LifeMarriageMenu_BuildOptions(void *arg0) {
         for (j = 0; j < 6; j++) {
             off2 = j * 4;
             q = (u8 *)arg0 + off2;
-            *(void **)(q + 0x2E10) = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+            *(void **)(q + 0x2E10) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
             Picture_Load(*(void **)(q + 0x2E10), d->a0, *(s32 *)((u8 *)tbl2 + off2));
             Pane_SetPos(*(void **)(q + 0x2E10), (u8 *)arg0 + j * 16 + 0x2BE0);
             (*(V421C1C **)(q + 0x2E10))->v10(1);
@@ -469,7 +470,6 @@ extern "C" void LifeMarriageMenu_BuildOptions(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *LifeChildrenBox_New(s32, u32);
 extern void LifeChildrenBoxHolder_Set(void *, void *);
 #pragma cplusplus on
 /* Adds the five boxes with the combinations of boys and girls. */
@@ -481,7 +481,7 @@ extern "C" void LifeMarriageMenu_BuildChildrenBoxes(void *arg0) {
     Layout_LoadPoint(v, lbl_1_data_134FC8, lbl_1_data_135038);
     for (i = 0; i < 5; i++) {
         slot = (u8 *)arg0 + 0x2E28 + (u8)i * 4;
-        LifeChildrenBoxHolder_Set(slot, LifeChildrenBox_New(Screen_GetLayer(arg0, 0xB), (u8)i + 1));
+        LifeChildrenBoxHolder_Set(slot, LifeChildrenBox_New((void *)Screen_GetLayer(arg0, 0xB), (u8)i + 1));
         Pane_SetPos(LifeChildrenBoxHolder_Get(slot), v);
         ((V421164 *)LifeChildrenBoxHolder_Get(slot))->vf10(0);
     }
@@ -577,7 +577,7 @@ extern "C" void LifeMarriageMenu_UpdateMarried(void *arg0) {
     } else if (Input_IsCancelPressed(0)) {
         for (i = 0; i < 6; i++) {
             slot = (u32 *)(p + (u8)i * 4 + 0x2B98);
-            *slot = (u32)Life_GetFamilyMember(i);
+            *slot = (u32)Life_GetFamilyMember((u8)i);
             LifeFamilyMember_Clear((void *)*slot);
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);

@@ -16,6 +16,8 @@ s32 NandFile_GetCheckAnswer(void *);
 void *NandFile_Create(void *);
 void NandFile_Update(void *);
 s32 NandFile_Reset(void *);
+s32 NandFile_StartRead(void *, s32, void *, s32, s32);
+s32 NandFile_StartWrite(void *, s32, void *, s32, s32);
 
 #ifdef __cplusplus
 }

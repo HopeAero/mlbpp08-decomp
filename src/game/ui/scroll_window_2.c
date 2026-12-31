@@ -25,6 +25,9 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/surf_builder.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/season/ui/season_character.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -81,7 +84,6 @@ public:
     virtual void vf68(); virtual void vf6C();
 };
 #pragma cplusplus reset
-void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
 void ScrollList_Build(void *);
@@ -113,7 +115,6 @@ static inline void *L542CA4_Back(void *self) {
     }
     return L542CA4_Deref(p);
 }
-extern void *SurfBuilder_Create(int);
 static inline int L542CA4_Empty(void *self) {
     return M2C_FIELD(self, s32 *, 0xE0) == 0;
 }
@@ -306,8 +307,7 @@ extern s32 lbl_1_data_15A9C[];
 
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
-extern "C" void Panel_SetPalette(void *, void *);
+extern "C" void Panel_SetPalette(void *, s32);
 class Sprite54238C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 struct Block54238C { s32 *vt; Block54238C *next; Block54238C *prev; void *data[64]; };
 struct Deque54238C { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block54238C *next; Block54238C *prev; };
@@ -340,7 +340,7 @@ static inline void Push54238C(Deque54238C *q, void *p) {
 }
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void Panel_SetPalette(void *, void *);
+extern "C" void Panel_SetPalette(void *, s32);
 class Sprite5421D4 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 struct Block5421D4 { s32 *vt; Block5421D4 *next; Block5421D4 *prev; void *data[64]; };
 struct Deque5421D4 { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block5421D4 *next; Block5421D4 *prev; };
@@ -381,7 +381,7 @@ extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e) {
     Rect5421D4 r;
     ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&r, a, b[0], b[1]);
     Sprite5421D4 *p = (Sprite5421D4 *)Screen_CreatePanel(self, d);
-    Panel_SetPalette(p, e);
+    Panel_SetPalette(p, (s32)e);
     Pane_SetRoot(p, 0);
     p->v3C(Abs5421D4(r.x1 - r.x0), Abs5421D4(r.y0 - r.y1));
     Pane_SetPosXY(p, (f32)r.x0, (f32)r.y0);
@@ -393,9 +393,9 @@ extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e) {
 /* Adds a framed background panel sized from two layout coordinate IDs. */
 extern "C" void Window_AddPanelByIds(u8 *self, s32 a, s32 b, s32 c, s32 d, void *e) {
     Rect54238C r;
-    SeasonLayout_GetIntegerBounds(&r, a, b, c);
+    SeasonLayout_GetIntegerBounds(&r, (void *)a, b, c);
     Sprite54238C *p = (Sprite54238C *)Screen_CreatePanel(self, d);
-    Panel_SetPalette(p, e);
+    Panel_SetPalette(p, (s32)e);
     Pane_SetRoot(p, 0);
     p->v3C(Abs54238C(r.x1 - r.x0), Abs54238C(r.y0 - r.y1));
     Pane_SetPosXY(p, (f32)r.x0, (f32)r.y0);
@@ -405,8 +405,6 @@ extern "C" void Window_AddPanelByIds(u8 *self, s32 a, s32 b, s32 c, s32 d, void 
 #pragma inline_depth(smart)
 
 extern void Window_CommitDrawList(void *, void *);
-extern void SurfBuilder_AddFromFileAtPlace(void *, void *, s32, void *, s32);
-extern void SurfBuilder_AddFromFile(void *, void *, s32);
 /* Appends a panel pointer to a window's panel list. */
 void WindowPanelList_Push(s32 *arg0, const s32 *arg1) {
     s32 *n;
@@ -445,9 +443,9 @@ void Window_AddPictureArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *a
     q = arg5;
     for (i = 0; i < arg3; i++) {
         if (arg5 != 0) {
-            SurfBuilder_AddFromFileAtPlace(obj, arg1, arg2[i], arg4, *q);
+            SurfBuilder_AddFromFileAtPlace(obj, (s32)arg1, arg2[i], (s32)arg4, *q);
         } else if (arg2[i] != 0) {
-            SurfBuilder_AddFromFile(obj, arg1, arg2[i]);
+            SurfBuilder_AddFromFile(obj, (s32)arg1, arg2[i]);
         }
         q++;
     }
@@ -464,16 +462,15 @@ void Window_AddPlacedPicture(void *arg0, void *arg1, s32 arg2, s32 arg3, void *a
         obj = L542CA4_Get(arg0);
     }
     if (arg5 != 0) {
-        SurfBuilder_AddFromFileAtPlace(obj, arg1, arg2, arg4, arg5);
+        SurfBuilder_AddFromFileAtPlace(obj, (s32)arg1, arg2, (s32)arg4, arg5);
     } else {
-        SurfBuilder_AddFromFile(obj, arg1, arg2);
+        SurfBuilder_AddFromFile(obj, (s32)arg1, arg2);
     }
     Window_CommitDrawList(arg0, obj);
 }
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern void Window_CommitDrawList(void *, void *);
 static inline void *Q543E2C_At(const Q542A8C_It *it) {
     u32 i;
@@ -540,9 +537,9 @@ void Window_AddPicture(void *arg0, void *arg1, u32 arg2, void *arg3, u32 arg4) {
         obj = L542CA4_Get(arg0);
     }
     if (arg4 != 0) {
-        SurfBuilder_AddFromFileAtPlace(obj, arg1, arg2, arg3, arg4);
+        SurfBuilder_AddFromFileAtPlace(obj, (s32)arg1, arg2, (s32)arg3, arg4);
     } else {
-        SurfBuilder_AddFromFile(obj, arg1, arg2);
+        SurfBuilder_AddFromFile(obj, (s32)arg1, arg2);
     }
     Window_CommitDrawList(arg0, obj);
 }
@@ -560,8 +557,6 @@ void Window_AddImageAtXY(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     Window_CommitDrawList(arg0, obj);
 }
 
-extern void SurfBuilder_AddGroupAtPlace(void *, void *, s32, void *, s32);
-extern void SurfBuilder_AddGroup(void *, void *, s32);
 /* Adds several graphic text labels to a window in one call. */
 void Window_AddTextArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *arg4, s32 *arg5) {
     void *obj;
@@ -575,16 +570,15 @@ void Window_AddTextArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *arg4
     q = arg5;
     for (i = 0; i < arg3; i++) {
         if (arg5 != 0) {
-            SurfBuilder_AddGroupAtPlace(obj, arg1, arg2[i], arg4, *q);
+            SurfBuilder_AddGroupAtPlace(obj, (s32)arg1, arg2[i], (s32)arg4, *q);
         } else if (arg2[i] != 0) {
-            SurfBuilder_AddGroup(obj, arg1, arg2[i]);
+            SurfBuilder_AddGroup(obj, (s32)arg1, arg2[i]);
         }
         q++;
     }
     Window_CommitDrawList(arg0, obj);
 }
 
-extern void SurfBuilder_AddGroupAt(void *, void *, s32, s32, s32);
 /* Adds a graphic text label to a window at explicit screen coordinates. */
 void Window_AddTextAtXY(void *arg0, void *arg1, s32 arg2, s16 arg3, s16 arg4) {
     void *obj;
@@ -593,7 +587,7 @@ void Window_AddTextAtXY(void *arg0, void *arg1, s32 arg2, s16 arg3, s16 arg4) {
     } else {
         obj = L542CA4_Get(arg0);
     }
-    SurfBuilder_AddGroupAt(obj, arg1, arg2, arg3, arg4);
+    SurfBuilder_AddGroupAt(obj, (s32)arg1, arg2, (s32)arg3, (s32)arg4);
     Window_CommitDrawList(arg0, obj);
 }
 
@@ -606,9 +600,9 @@ void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
         obj = L542CA4_Get(arg0);
     }
     if (arg4 != 0) {
-        SurfBuilder_AddGroupAtPlace(obj, arg1, arg2, arg3, arg4);
+        SurfBuilder_AddGroupAtPlace(obj, (s32)arg1, arg2, (s32)arg3, arg4);
     } else {
-        SurfBuilder_AddGroup(obj, arg1, arg2);
+        SurfBuilder_AddGroup(obj, (s32)arg1, arg2);
     }
     Window_CommitDrawList(arg0, obj);
 }
@@ -616,7 +610,6 @@ void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void *SurfBuilder_Build(void *, s32);
 struct Block543794 { s32 *vt; Block543794 *next; Block543794 *prev; void *data[64]; };
 struct Deque543794 { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block543794 *next; Block543794 *prev; };
 struct Owner543794 { u8 pad0[0xDC]; Deque543794 shown; u8 padF8[0x1FC - 0xF8]; Deque543794 spare; u8 pad218[0x43C - 0x218]; u8 pooled; u8 last; };
@@ -788,14 +781,15 @@ void *Window_GetPictureList(void *arg0) {
     return (u8 *)arg0 + 0x1FC;
 }
 
-extern void Panel_SetPalette(void *, void *);
+extern void Panel_SetPalette(void *, s32);
 /* Changes the color style of every background panel in a window. */
-void Window_SetPanelColor(u8 *self, void *arg1) {
+void Window_SetPanelColor(u8 *self, s32 arg1_) {
+    void *arg1 = (void *)arg1_;
     Q542A8C_It it;
     it.idx = 0;
     it.cont = self + 0x31c;
     while (!Q543E2C_EqVal(&it, self + 0x31c, *(u32 *)(self + 0x320))) {
-        Panel_SetPalette(Q543E2C_At(&it), arg1);
+        Panel_SetPalette(Q543E2C_At(&it), (s32)arg1);
         it.idx++;
     }
 }
@@ -903,9 +897,7 @@ void ScrollPageCounter_SetColor(void *arg0, s32 arg1) {
     }
 }
 
-extern void TeamRoles_FixLineups(void *);
 extern void RosterPlan_LoadTeam(void *, void *, int);
-extern void TeamRoles_ApplyPlan(void);
 /* Fills a parameter block used to calculate how likely a trade is to succeed. */
 void Trade_InitChanceParams(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     arg0[0] = arg1;
@@ -952,7 +944,7 @@ void Roster_RefreshTeam(s32 arg0, void *arg1) {
         Rotation_Refresh(fn_1_CD824(), arg1);
     }
     if (arg0 & 2) {
-        TeamRoles_FixLineups(arg1);
+        TeamRoles_FixLineups((s32)arg1);
     }
     if (arg0 & 4) {
         Roster_ClearNonPitcherRoles(arg1);

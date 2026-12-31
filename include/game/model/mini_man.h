@@ -19,6 +19,7 @@ void Hud_ShowPlayerIcon(u8 *, u8 *, s32, s32);
 void MiniMan_SetVisible(void *, s32);
 void MiniMan_UpdateMark(void *);
 void MiniMan_SetDepth(void *, u8, f32);
+void *MiniMan_Create(void *, void *, s32, f32, f32);
 
 #ifdef __cplusplus
 }

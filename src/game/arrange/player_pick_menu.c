@@ -28,6 +28,14 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/match/match_task.h"
+#include "game/menu/team_setup_scene.h"
+#include "game/roster/player_code.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/team_logo.h"
 #pragma cplusplus on
 class VDel50588 {
 public:
@@ -36,9 +44,7 @@ public:
 extern "C" void PickSide_Release(u8 *);
 #pragma cplusplus reset
 
-extern s32 Arrange_GetHelpText(s32);
 extern void Math_ClearVec4(f32 *);
-extern void *Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
 class VObj48DB4 {
@@ -118,16 +124,9 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern void PlayerPickMenu_UpdateTeamButtons(void *);
-extern s32 ListCursor_GetIndex(void *);
-void MenuScreen_Refresh(void *);
-void *ListCursor_Create(void *);
-void Screen_SetState(void *, s32);
 
-extern void fn_1_16070(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *PlayerList_Create(void *);
-extern s32 PlayerList_Empty(void *);
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -154,7 +153,6 @@ extern "C" void Math_ClearVec4(f32 *);
 
 #pragma dont_inline reset
 
-extern void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 class VObj4FA00 {
 public:
@@ -166,7 +164,6 @@ public:
 
 #pragma opt_common_subs reset
 
-extern void TeamLogo_SetTeam(void *, void *);
 
 #pragma dont_inline on
 
@@ -185,11 +182,8 @@ extern void TeamLogo_SetTeam(void *, void *);
 #pragma cplusplus reset
 
 
-void *ListCursor_Destroy(void *, s32);
 
 
-void ListCursor_SetIndex(void *, s32);
-extern s32 ListCursor_GetCount(void *);
 
 #pragma cplusplus on
 
@@ -199,7 +193,6 @@ extern s32 ListCursor_GetCount(void *);
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 extern "C" {
-void Screen_SetState(void *, s32);
 void (TeamNameMenu_DeleteLetter)(void *arg0);
 void (TeamNameMenu_SetOnKeyboard)(void *arg0, s32 arg1);
 s32 Input_IsUpPressed(s32);
@@ -208,8 +201,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_SetIndex(void *, s32);
-s32 ListCursor_GetIndex(void *);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 
@@ -233,7 +224,6 @@ s32 ListCursor_MoveDown(void *);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V4B1F0 __attribute__((aligned(16)));
 extern "C" {
-void *CursorFrame_New(s32, s32);
 #define F(o) (*(f32 *)(tbl + (o)))
 
 }
@@ -306,7 +296,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *PlayerList_Destroy(void *, s32);
-extern void *NodeGroup_Destroy(void *, s32);
 void *PickPage_Destroy(void *arg0, s32 arg1);
 
 #pragma scheduling reset
@@ -394,7 +383,6 @@ void *PlayerPickMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 extern void *fn_1_1B450(void *);
-extern void fn_1_10C98(void *, s32);
 #pragma cplusplus on
 /* Gets a player picking screen ready before its files load. */
 extern "C" void PlayerPickMenu_Init(VRet48DB4 *arg0) {
@@ -454,9 +442,6 @@ void PlayerPickMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void *PlayerPickMenu_GetSide(u8 *, s32);
-extern void fn_1_17308(void *);
-void* PlayerPickMenu_GetSidePage(u8* arg0, s32 arg1);
 #pragma cplusplus on
 /* Builds a player picking screen. */
 extern "C" void PlayerPickMenu_Build(VObj48DB4 *arg0) {
@@ -665,7 +650,6 @@ extern "C" void PlayerPickMenu_UpdateTable(VObj48DB4 *arg0) {
 #pragma cplusplus reset
 #pragma opt_common_subs reset
 
-extern s32 PickHold_GetSide(void *);
 extern s32 PickHold_IsActive(void *);
 #pragma opt_common_subs off
 #pragma cplusplus on
@@ -848,8 +832,6 @@ void PickHold_Clear(void *arg0);
 void PickHold_Set(void *arg0, s32 arg1, s32 arg2);
 s32 PickHold_IsActive(void *arg0);
 int PlayerPlate_IsMarkVisible();
-u8 fn_1_16EA4(void *);
-void *PlayerPickMenu_GetCursorSide(u8 *);
 #pragma cplusplus on
 struct V4E460b { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void *v14(s32); };
 class V4E460 {
@@ -1074,12 +1056,10 @@ extern "C" void PlayerPickMenu_Cancel(VObj48DB4 *arg0) {
 #pragma cplusplus on
 extern "C" s32 Input_IsTeamRightPressed(s32);
 extern "C" s32 Input_IsTeamLeftPressed(s32);
-extern "C" s32 Input_IsGroupRightPressed(void *);
-extern "C" s32 Input_IsGroupLeftPressed(void *);
-extern "C" void TeamPicker_StartForward(s32);
-extern "C" void TeamPicker_StartBack(s32);
-extern "C" void TeamPicker_StartNextGroup(s32);
-extern "C" void TeamPicker_StartPreviousGroup(s32);
+extern "C" void TeamPicker_StartForward(void *);
+extern "C" void TeamPicker_StartBack(void *);
+extern "C" void TeamPicker_StartNextGroup(void *);
+extern "C" void TeamPicker_StartPreviousGroup(void *);
 /* Changes the team of the lower list, by one or by a whole group, with four buttons. */
 extern "C" void PlayerPickMenu_UpdateTeamButtons(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -1088,19 +1068,19 @@ extern "C" void PlayerPickMenu_UpdateTeamButtons(void *arg0) {
         return;
     }
     if (Input_IsTeamRightPressed(0) != 0) {
-        TeamPicker_StartForward(*(s32 *)(p + 0x2D4C));
+        TeamPicker_StartForward((void *)(*(s32 *)(p + 0x2D4C)));
         obj->v138();
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else if (Input_IsTeamLeftPressed(0) != 0) {
-        TeamPicker_StartBack(*(s32 *)(p + 0x2D4C));
+        TeamPicker_StartBack((void *)(*(s32 *)(p + 0x2D4C)));
         obj->v134();
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else if (Input_IsGroupRightPressed(0) != 0) {
-        TeamPicker_StartNextGroup(*(s32 *)(p + 0x2D4C));
+        TeamPicker_StartNextGroup((void *)(*(s32 *)(p + 0x2D4C)));
         obj->v140();
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else if (Input_IsGroupLeftPressed(0) != 0) {
-        TeamPicker_StartPreviousGroup(*(s32 *)(p + 0x2D4C));
+        TeamPicker_StartPreviousGroup((void *)(*(s32 *)(p + 0x2D4C)));
         obj->v13C();
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     }
@@ -1163,7 +1143,6 @@ extern "C" void PlayerPickMenu_EndTeamSlide(u8 *arg0) {
     ((VObj48DB4 *)arg0)->vF4();
 }
 
-extern "C" s32 PickHold_GetIndex(void *);
 /* Waits until the columns have slid, taking the mark of the held player with them. */
 extern "C" void PlayerPickMenu_WaitPageSlide(void *arg) {
     f32 v[2] __attribute__((aligned(16)));
@@ -1174,7 +1153,7 @@ extern "C" void PlayerPickMenu_WaitPageSlide(void *arg) {
     }
     if (((V4E9B4Sub *)(arg0 + 0x2CA0))->v2C() != 0 && PickHold_IsActive(arg0 + 0x2D5C) != 0) {
         u8 *obj = PickSide_GetPage(arg0 + PickHold_GetSide(arg0 + 0x2D5C) * 0x3E30 + 0x2D70);
-        Pane_GetWorldPos(v, ((VObj4B584 *)(obj + 0x1C0))->v14(PickHold_GetIndex(arg0 + 0x2D5C)));
+        Pane_GetWorldPos(v, ((VObj4B584 *)(obj + 0x1C0))->v14(PickHold_GetIndex((s32 *)(arg0 + 0x2D5C))));
         Pane_SetPosXY(*(void **)(arg0 + 0x2D48), v[0], v[1]);
     }
 }
@@ -1207,7 +1186,6 @@ extern "C" void PlayerPickMenu_ScrollRight(u8 *arg0, s32 arg1) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Window_SetFixed(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1268,7 +1246,6 @@ extern "C" __declspec(weak) void Math_ClearVec4(f32 *place) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 typedef f32 Vec4F07C[4] __attribute__((aligned(16)));
-s32 PickHold_GetIndex(void *);
 void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 struct V4F07C { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void *v14(s32); };
@@ -1384,7 +1361,7 @@ void PlayerPickMenu_DrawCursor(u8 *self) {
         g10_4F07C(P(0x2D44), 1);
         if (((s32 (*)(void *))PickHold_IsActive)(self + 0x2D5C) != 0) {
             p = ((u8 *(*)(u8 *))PickSide_GetPage)(self + PickHold_GetSide(self + 0x2D5C) * 0x3E30 + 0x2D70);
-            Pane_GetWorldPos(v10, g14_4F07C(p + 0x1C0, PickHold_GetIndex(self + 0x2D5C)));
+            Pane_GetWorldPos(v10, g14_4F07C(p + 0x1C0, PickHold_GetIndex((s32 *)(self + 0x2D5C))));
             Math_CopyVec4_F118(v40, v10);
             Pane_SetPosXY(P(0x2D48), v40[0], v40[1]);
             g10_4F07C(P(0x2D48), 1);
@@ -1425,7 +1402,7 @@ void PlayerPickMenu_DrawCards(void *self_) {
         if (PickHold_IsActive(self + 0x2D5C) != 0) {
             team = (u8 *)&((Page4F368 *)self)->side[PickHold_GetSide(self + 0x2D5C)];
             side = PickHold_GetSide(self + 0x2D5C) != 0;
-            player = PickSide_GetPlayer(team, PickHold_GetIndex(self + 0x2D5C));
+            player = PickSide_GetPlayer(team, PickHold_GetIndex((s32 *)(self + 0x2D5C)));
             if (!PlayerPickMenu_IsPlaceFree(self, player)) {
                 LineupMenu_SetCardVisible(self, side, 1);
                 PlayerCard_SetPlayer(LineupMenu_GetCard(self, side), player);
@@ -1459,14 +1436,11 @@ public:
 struct V4F970 { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
 extern void Math_ClearVec4(f32 *);
-extern void *Screen_GetLayer(void *, s32);
 extern void PlayerPickMenu_BuildTables(void *);
 extern void *TeamPicker_CreateIn(void *, void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 extern void Pane_SetRect(void *, void *);
-extern s32 Arrange_GetHelpText(s32);
-extern void MessageWindow_SetText(void *, s32, s32);
-extern void Window_SetFixed(void *, s32);
+extern void MessageWindow_SetText(void *, void *, s32);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
 }
@@ -1483,7 +1457,7 @@ extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
     f32 x;
     f32 y;
     ((VObj48DB4 *)self)->vE8();
-    Screen_AttachNode(self + 0x2BC0, Screen_GetLayer(self, 10));
+    Screen_AttachNode(self + 0x2BC0, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self + 0x2BC0, 0);
     Math_ClearVec4(v50);
     Layout_LoadPoint(v50, 0xAB2, 0x40000000 + 0x50);
@@ -1495,37 +1469,37 @@ extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
     PlayerPickMenu_BuildTables(self);
     Math_ClearVec4(v40);
     Layout_LoadPoint(v40, 0xAB2, 0x40000000 + 0x8C);
-    *(void **)(self + 0x2D4C) = TeamPicker_CreateIn(self, Screen_GetLayer(self, 9), 7);
+    *(void **)(self + 0x2D4C) = TeamPicker_CreateIn(self, (void *)Screen_GetLayer(self, 9), 7);
     TeamPicker_SetPos(*(void **)(self + 0x2D4C), ((f32 *(*)(f32 *, f32, f32))Math_SetPoint)(v10, v40[0], v40[1]));
-    *(void **)(self + 0x2D40) = CursorFrame_New((s32)Screen_GetLayer(self, 10), 6);
+    *(void **)(self + 0x2D40) = CursorFrame_New((void *)Screen_GetLayer(self, 10), 6);
     Pane_SetRoot(*(void **)(self + 0x2D40), 0);
     (*(V4F528 **)(self + 0x2D40))->v10(0);
-    *(void **)(self + 0x2D48) = CursorFrame_New((s32)Screen_GetLayer(self, 9), 1);
+    *(void **)(self + 0x2D48) = CursorFrame_New((void *)Screen_GetLayer(self, 9), 1);
     Pane_SetRoot(*(void **)(self + 0x2D48), 0);
     CursorFrame_SetStill(*(void **)(self + 0x2D48), 1);
     (*(V4F528 **)(self + 0x2D48))->v10(0);
     Pane_SetClipping(*(void **)(self + 0x2D48), 1);
     Pane_SetRect(*(void **)(self + 0x2D48), boardFrame4D7F0);
-    *(void **)(self + 0x2D44) = CursorFrame_New((s32)Screen_GetLayer(self, 9), 1);
+    *(void **)(self + 0x2D44) = CursorFrame_New((void *)Screen_GetLayer(self, 9), 1);
     Pane_SetRoot(*(void **)(self + 0x2D44), 0);
     (*(V4F528 **)(self + 0x2D44))->v10(0);
     x = Layout_GetWidth() / 2;
     y = 318.0f;
-    *(void **)(self + 0x2D50) = MessageWindow_New(Screen_GetLayer(self, 13), 1, 5);
+    *(void **)(self + 0x2D50) = MessageWindow_New((void *)Screen_GetLayer(self, 13), 1, 5);
     Pane_SetRoot(*(void **)(self + 0x2D50), 0);
     Pane_SetPosXY(*(void **)(self + 0x2D50), x, y);
-    MessageWindow_SetText(*(void **)(self + 0x2D50), Arrange_GetHelpText(8), 1);
+    MessageWindow_SetText(*(void **)(self + 0x2D50), (void *)Arrange_GetHelpText(8), 1);
     MessageWindow_Open(*(void **)(self + 0x2D50), 0, 0);
     Window_SetFixed(*(void **)(self + 0x2D50), 0);
     (*(V4F528 **)(self + 0x2D50))->v10(0);
-    *(void **)(self + 0x2D54) = MessageWindow_New(Screen_GetLayer(self, 13), 1, 5);
+    *(void **)(self + 0x2D54) = MessageWindow_New((void *)Screen_GetLayer(self, 13), 1, 5);
     Pane_SetRoot(*(void **)(self + 0x2D54), 0);
     Pane_SetPosXY(*(void **)(self + 0x2D54), x, y);
-    MessageWindow_SetText(*(void **)(self + 0x2D54), Arrange_GetHelpText(5), 1);
+    MessageWindow_SetText(*(void **)(self + 0x2D54), (void *)Arrange_GetHelpText(5), 1);
     MessageWindow_Open(*(void **)(self + 0x2D54), 0, 0);
     Window_SetFixed(*(void **)(self + 0x2D54), 0);
     (*(V4F528 **)(self + 0x2D54))->v10(0);
-    *(void **)(self + 0x2D58) = YesNoWindow_Add(Screen_GetLayer(self, 13), 1, 5, 0, 0);
+    *(void **)(self + 0x2D58) = YesNoWindow_Add((void *)Screen_GetLayer(self, 13), 1, 5, 0, 0);
     YesNoWindow_SetText(*(void **)(self + 0x2D58), (const f32 *)Arrange_GetHelpText(6), 1, 1, 0x19);
     ((void (*)(void *, f32, f32))Screen_SetNodePos)(*(void **)(self + 0x2D58), x, y);
     (*(V4F528 **)(self + 0x2D58))->v10(0);
@@ -1557,7 +1531,7 @@ void Screen_SetNodePos(void *arg0, f32 arg1, f32 arg2) {
     Pane_SetPosXY(arg0, arg1, arg2);
 }
 
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 /* Adds the buttons of the help line. */
 void PlayerPickMenu_AddHelp(void *arg0) {
     Screen_AddHelpItem(arg0, 0);
@@ -1634,8 +1608,6 @@ public:
 extern "C" {
 extern void Math_ClearVec4(f32 *);
 extern void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
-extern void *TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
-extern void *PositionBoard_CreateIn(void *);
 extern void PickPage_Build(u8 *, void *, s32);
 extern void *PickSide_GetOtherPage(void *);
 }
@@ -1654,7 +1626,7 @@ extern "C" void PlayerPickMenu_BuildTables(void *arg0) {
         f32 v40[4] __attribute__((aligned(16)));
         f32 v30[4] __attribute__((aligned(16)));
         obj = self + 0x2D70 + i * 0x3E30;
-        Screen_AttachNode(obj, Screen_GetLayer(self, 9));
+        Screen_AttachNode(obj, (void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(obj, 0);
         Layout_LoadPoint(v50, 0xAB2, ids[i][0]);
         *(void **)(obj + 0xE0) = Screen_CreatePanel(obj, 0);
@@ -1689,8 +1661,8 @@ extern "C" void PlayerPickMenu_BuildTables(void *arg0) {
             Math_ClearVec4(v10);
             Layout_LoadPoint(v20, 0xAB2, ids[i][2]);
             Layout_LoadPoint(v10, 0xAB2, ids[i][3]);
-            *(void **)(obj + 0xF0) = Screen_CreateButtonIcon(Screen_GetLayer(self, 13), 2);
-            *(void **)(obj + 0xF4) = Screen_CreateButtonIcon(Screen_GetLayer(self, 13), 3);
+            *(void **)(obj + 0xF0) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 13), 2);
+            *(void **)(obj + 0xF4) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 13), 3);
             (*(V4FAEC **)(obj + 0xF0))->v10(0);
             (*(V4FAEC **)(obj + 0xF4))->v10(0);
             Pane_SetRoot(*(void **)(obj + 0xF0), 0);
@@ -1750,7 +1722,6 @@ u16 Player_GetSavedNameLetter(void *, int);
 void *PlayerPickMenu_IsSpecialList(void *arg0, void *arg1);
 int Arrange_GetTeam();
 int Player_GetMainPosition();
-void PositionBoard_SetCount(void *, s32, s32);
 int PlayerTable_GetById();
 int PackedPlayer_GetMainPosition();
 #pragma cplusplus on
@@ -1779,7 +1750,7 @@ void PlayerPickMenu_ShowTeam(void *self, s32 idx, s32 x) {
     g10_500E8(P(0x6B94), 0);
     if (PlayerPickMenu_IsSpecialList(self, (void *)x) != 0) {
         g10_500E8(P(0x2E5C), 1);
-        TeamLogo_SetTeam(P(0x2E5C), (void *)x);
+        TeamLogo_SetTeam(P(0x2E5C), (s32)x);
     } else if (Team_IsArrange(x) != 0) {
         if (Arrange_IsTeamUsed(x) != 0) {
             h = (u8 *)Arrange_GetTeam(x);
@@ -1825,15 +1796,12 @@ void PlayerPickMenu_ShowTeam(void *self, s32 idx, s32 x) {
 #pragma inline_depth(smart)
 #undef P
 
-extern void* Team_IsPlayerList(void*);
 /* Tells whether a team number is not a club but one of the lists: free players, made ones, searched ones. */
 void* PlayerPickMenu_IsSpecialList(void* arg0, void* arg1) {
-    return Team_IsPlayerList(arg1);
+    return (void *)Team_IsPlayerList((s32)arg1);
 }
 
-extern void __register_global_object(void *, void *, void *);
 extern void *memset(void *, int, u32);
-extern void Player_SetSavedNameLetter(void *, s32, u16);
 /* Gives an empty player, used to fill the free places. */
 void *PlayerPickMenu_GetEmptyPlayer(void *arg0) {
     if (playerMade4D7F0 == 0) {
@@ -1884,7 +1852,6 @@ extern "C" void PlayerPickMenu_LeaveTable(u8 *arg0) {
     ((VObj48DB4 *)arg0)->vF4();
 }
 
-extern "C" void *NodeGroup_Create(void *);
 /* Prepares an empty table of names. */
 extern "C" void *PickPage_Create(u8 *arg0) {
     Pane_Create(arg0);
@@ -2034,8 +2001,6 @@ extern "C" void PickPage_Clear(u8 *arg0) {
     *(s32 *)(arg0 + 0x1EC) = 0;
 }
 
-extern void *PlayerList_Create(void *);
-extern s32 PlayerList_Empty(void *);
 #pragma cplusplus reset
 extern s16 PlayerPlate_GetWidth(void);
 #pragma cplusplus on
@@ -2158,7 +2123,8 @@ void *PlayerList_GetAt(void *arg0, u32 arg1) {
 }
 
 /* Adds a player to a side, with his number in the team. */
-void PickSide_AddPlayer(void *arg0, void *arg1, void *arg2) {
+void PickSide_AddPlayer(void *arg0, void *arg1, s32 arg2_) {
+    void *arg2 = (void *)arg2_;
     Player_SetId(arg1, arg2);
     fn_1_16EAC((u8 *)arg0 + 0x504, arg1);
 }
@@ -2221,19 +2187,6 @@ extern "C" void Screen_Suspend(void *);
 extern "C" void Screen_UpdateLeave(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_328B0(void);
-extern "C" s32 fn_1_328B4(void);
-extern "C" void fn_1_328BC(void);
 const s32 lbl_1_rodata_3508[4] = { 2, -1, 100, 30 };
 void * lbl_1_data_4B68[90] = {
     0, 0, (void *)PlayerPickMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

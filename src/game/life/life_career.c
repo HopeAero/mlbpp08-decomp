@@ -6,6 +6,8 @@
 #include "game/season/condition.h"
 #include "game/season/player_generator.h"
 #include "game/ui/glyph_text.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/season/roster_plan.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -35,7 +37,6 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Life_StepCondition(void);
-extern void *Player_FindConditionEntry(u16);
 extern void Life_SetWasInjured(u32);
 extern u8 Life_GetConditionSteps(void);
 typedef s32 Ret4A1C5C;
@@ -44,7 +45,6 @@ s32 Life_GetSpouse(void);
 extern u16 Life_GetPlayerId(void);
 typedef s32 Arg4A1BF4;
 extern void Life_SetShownCondition(Arg4A1BF4);
-extern s32 Player_GetAbsence(u16);
 extern void Life_SetCondition(s8);
 extern void Life_SetConditionTrend(s8);
 extern void Life_SetConditionSteps(s8);
@@ -260,12 +260,10 @@ s32 Life_CalcCareerStage(u32 arg0, u32 arg1) {
 
 void Life_StartDayCondition(void) {
     extern u32 Life_WasInjured(void);
-    extern s32 Player_GetAbsence(u16);
-    extern s32 LifeDay_GetFlags();
     extern void LifeDayFlags_SetRecovered(s32, u32);
     Life_SetConditionSteps(2);
-    if (Life_WasInjured() != 0 && Player_GetAbsence(Life_GetPlayerId()) != 1) {
-        LifeDayFlags_SetRecovered(LifeDay_GetFlags(), 1);
+    if (Life_WasInjured() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
+        LifeDayFlags_SetRecovered((s32)LifeDay_GetFlags(), 1);
     }
 }
 
@@ -280,10 +278,10 @@ void Life_UpdateCondition(void) {
     for (i = 0; i < n; i++) {
         Life_StepCondition();
     }
-    r = Player_GetAbsence(Life_GetPlayerId());
+    r = Player_GetAbsence((void *)Life_GetPlayerId());
     if (r == 0) {
         Life_SetShownCondition(Life_GetCondition());
-        q = Player_FindConditionEntry(Life_GetPlayerId());
+        q = (void *)Player_FindConditionEntry((void *)Life_GetPlayerId());
         Condition_SetForm((u8 *)q + 4, Life_GetCondition());
     } else if (r == 1) {
         Life_SetShownCondition(6);
@@ -298,11 +296,11 @@ extern void Life_SetWasInjured(u32);
 extern u8 Life_GetConditionSteps(void);
 /* Copies the form of the MLB Life player to what the screens show. */
 void Life_ShowCondition(void) {
-    s32 r = Player_GetAbsence(Life_GetPlayerId());
+    s32 r = Player_GetAbsence((void *)Life_GetPlayerId());
     if (r == 0) {
         void *q;
         Life_SetShownCondition(Life_GetCondition());
-        q = Player_FindConditionEntry(Life_GetPlayerId());
+        q = (void *)Player_FindConditionEntry((void *)Life_GetPlayerId());
         Condition_SetForm((u8 *)q + 4, Life_GetCondition());
     } else if (r == 1) {
         Life_SetShownCondition(6);
@@ -313,7 +311,7 @@ void Life_ShowCondition(void) {
 
 /* Shows the MLB Life player as injured or resting if he is. */
 void Life_ShowAbsence(void) {
-    s32 r = Player_GetAbsence(Life_GetPlayerId());
+    s32 r = Player_GetAbsence((void *)Life_GetPlayerId());
     if (r == 1) {
         Life_SetShownCondition(6);
     } else if (r == 2) {
@@ -349,7 +347,6 @@ void Life_StepCondition(void) {
     void Life_SetConditionDays(u8 arg0);
     s32 Life_JudgeBatting(void);
     s32 Life_JudgePitching(void);
-    s32 LifeDay_GetFlags();
     u8 Life_GetConditionTrend(void);
     s32 a;
     s32 b;
@@ -529,13 +526,12 @@ extern void Life_SetNextConditionDays(u8);
 #pragma dont_inline on
 /* Puts the form of the new MLB Life player in the middle. */
 void Life_ResetCondition(void) {
-    extern void *Player_FindConditionEntry(u16);
     extern s32 Life_GetConditionRow(s32, s32);
     Life_SetConditionSteps(2);
     Life_SetCondition(2);
     Life_SetShownCondition(2);
     Life_SetConditionTrend(1);
-    Condition_SetForm((u8 *)Player_FindConditionEntry(Life_GetPlayerId()) + 4, 2);
+    Condition_SetForm((u8 *)Player_FindConditionEntry((void *)Life_GetPlayerId()) + 4, 2);
     Life_SetConditionDays(Life_GetConditionMinDays(Life_GetConditionRow(1, 2)));
     Life_SetNextConditionDays(Life_GetConditionMinDays(Life_GetConditionRow(1, 1)));
 }
@@ -1263,7 +1259,8 @@ u32 Life_IsDating(s32 arg0) {
     return (*(u32 *)((u8 *)gLifePlayer + ((arg0 - 6) << 2) + 0x6824) >> 17) & 1;
 }
 #pragma pop
-void Life_StoreWantedOrder(u8 arg0) { ((u8 *)gLifePlayer)[0x17] = arg0; }
+void Life_StoreWantedOrder(void *arg0_) {
+    u8 arg0 = (u8)arg0_; ((u8 *)gLifePlayer)[0x17] = arg0; }
 
 /* Tells where in the order the MLB Life player asked to bat. */
 u8 Life_GetWantedOrder(void) { return ((u8 *)gLifePlayer)[0x17]; }
@@ -2166,7 +2163,6 @@ u32 LifeStats_GetPastCareerStat(s32 arg0) {
 
 void *Life_GetDayExp(void);
 extern void *memset(void *, int, u32);
-extern s32 LifeDay_GetFlags();
 extern void Life_SetMedicineCount(s32);
 extern void Life_StartDayCondition(void);
 

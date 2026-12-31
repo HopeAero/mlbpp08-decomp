@@ -10,6 +10,7 @@
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/roster/player_card.h"
 #include "engine/2d/palette_anim.h"
+#include "engine/system/task.h"
 u32 lbl_1_data_40EC8[4] = {
     0x40000068, 0x4000006C, 0x40000070, 0x40000074,
 };
@@ -26,7 +27,6 @@ extern void InningBoard_SetHeading(void *arg0, s32 i, u32 n);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void *lbl_1_data_40EF8[];
 extern void InningBoard_Build(void *);
-extern void Task_Kill(s32);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -402,7 +402,7 @@ void StepTask_Restart(void *arg0) {
 /* Closes the part the job had opened. */
 void StepTask_Release(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
-        Task_Kill(M2C_FIELD(arg0, s32 *, 0x3C));
+        Task_Kill((void *)M2C_FIELD(arg0, s32 *, 0x3C));
         M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     }
 }
@@ -528,8 +528,7 @@ void fn_1_1B3F9C(void) {
 }
 
 void fn_1_1B3FA0(void *arg0) {
-    extern void Task_Update(s32);
-    Task_Update(*(s32 *)((u8 *)arg0 + 0x3C));
+    Task_Update((void *)(*(s32 *)((u8 *)arg0 + 0x3C)));
 }
 
 #pragma cplusplus on

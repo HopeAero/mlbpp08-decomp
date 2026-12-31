@@ -28,6 +28,7 @@ void *NumberRollHolder_Destroy(void *, s32);
 void NumberRollHolder_Set(void *, void *);
 void LifeMoneyBox_SetValue(void *, s32, s32, void *, void *, s32);
 void *NumberRollHolder_Access(void *);
+void LifeSeason_SetSkipping(void *);
 
 #ifdef __cplusplus
 }

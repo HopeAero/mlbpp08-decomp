@@ -18,20 +18,17 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
 
-void Screen_SetState(void *, s32);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
 #endif
-extern "C" void Picture_Load(void *, void *, void *);
 #pragma cplusplus reset
 void Screen_Update(void *);
 void Input_IsRightPressed(void *);
@@ -47,7 +44,6 @@ s32 ListCursor_MoveRight(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Screen_SetState(void *, s32);
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
 struct VBase658 {
@@ -58,7 +54,6 @@ struct VBase658 {
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
@@ -155,8 +150,6 @@ extern void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-extern void *Picture_Destroy(void *, s32);
-extern void *Picture_Create(void *);
 extern void *lbl_1_data_136D78[];
 
 /* Starts the second page of a pitcher's statistics. */
@@ -371,16 +364,6 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
 const s32 screenFiles43D1A4[4] = { 3943, 4004, 0, 0 };
 
 /* Builds the second page of a pitcher's statistics: three buttons and the table. */
@@ -398,7 +381,7 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
     u8 j;
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
-    Screen_AttachNode(self + 0x2BA0, Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(self + 0x2BA0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2BA0, 0);
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(((W43D4A0 *)self)->part[(u8)i], self + 0x2BA0);
@@ -419,12 +402,12 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
     ((void (*)(void *, s32, s32, s32))ListCursor_InitLine)(self + 0x30B4, 3, 1, 1);
     Screen_AttachNode(self + 0x2F80, self + 0x2BA0);
     Pane_SetRoot(self + 0x2F80, 0);
-    Picture_Load(self + 0x2F80, (void *)0xF67, (void *)0x40021EC8);
+    Picture_Load(self + 0x2F80, 0xF67, 0x40021EC8);
     Pane_SetPosXY(self + 0x2F80, a.x + b.x, a.y);
     ((void (*)(V43D4A0 *))Vec2_InitZero)(&f);
     SeasonLayout_GetPicturePosition(&g, 0xF67, 0x40021B6C);
     Math_CopyVec4_F118(&f, ((V43D4A0 *(*)(V43D4A0 *, f32, f32))Math_SetPoint)(&h, g.x, g.y));
-    *(O43D4A0 **)(self + 0x3080) = ((O43D4A0 *(*)(void *, void *, V43D4A0 *))LifeStatsList_New)(self, Screen_GetLayer(self, 0xB), &f);
+    *(O43D4A0 **)(self + 0x3080) = ((O43D4A0 *(*)(void *, void *, V43D4A0 *))LifeStatsList_New)(self, (void *)Screen_GetLayer(self, 0xB), &f);
     (*(O43D4A0 **)(self + 0x3080))->v1C(0);
     (*(O43D4A0 **)(self + 0x3080))->v28(g.x, g.y);
     *(void **)(self + 0x3084) = CursorFrame_New(self + 0x2BA0, 0);

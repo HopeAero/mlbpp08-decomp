@@ -6,6 +6,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/file/file_data.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -17,7 +18,6 @@ extern int Text_GetLength(u8 *, u16 *);
 extern void *lbl_1_data_44FB0[];
 extern s32 gTextCount;
 extern const u32 lbl_1_rodata_14CC8[8];
-extern u32 FileData_LoadPalette(int, u32);
 
 
 extern void *TextBase_Destroy(void *, s32);
@@ -237,7 +237,7 @@ void Text_LoadCommonColors(u8 *arg0) {
     for (i = 0; i < 8; i++) {
         u32 v = *src;
         dst[0x158 / 4] = v;
-        dst[0x158 / 4] = FileData_LoadPalette(0x1F, v);
+        dst[0x158 / 4] = (u32)FileData_LoadPalette(0x1F, (u32)v);
         src++;
         dst++;
     }

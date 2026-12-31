@@ -21,6 +21,9 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/panel.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -108,7 +111,6 @@ struct ObjEF2F0 {
 };
 #pragma cplusplus reset
 extern s16 PlayerPlate_GetHeight(void);
-extern void ScrollBar_SetPosition(s32, s32, s32);
 
 typedef struct {
     s32 fields[5];
@@ -214,7 +216,8 @@ struct {
     }
 };
 /* Gets the layout descriptor of an option widget for single- or two-player mode. */
-EBA78Elem *MatchOptionsMenu_GetWidgetDesc(s32 arg0, s32 arg1) {
+EBA78Elem *MatchOptionsMenu_GetWidgetDesc(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     if (arg0 == 1 || arg0 == 4 || arg0 == 6) {
         return &lbl_1_data_16BA0.b[arg1];
     }
@@ -276,7 +279,7 @@ void MatchOptions_ResetDefaults(u8 *arg0, s32 arg1) {
     arg0[0x15] = 0;
 }
 
-extern void *Match_GetCustomOptions(s32);
+extern s8 *Match_GetCustomOptions(s32);
 /* Fills one side's match options block from a control mode and preset choice. */
 void MatchOptions_ApplyPreset(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *p = arg0;
@@ -311,7 +314,7 @@ void MatchOptions_ApplyPreset(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             } else if (arg3 == 1) {
                 p[15] = 0;
             } else if (arg3 == 3) {
-                src = Match_GetCustomOptions(0);
+                src = (void *)Match_GetCustomOptions(0);
                 p[0] = src[0];
                 p[1] = src[1];
                 p[2] = src[2];
@@ -382,7 +385,7 @@ void MatchOptions_ApplyPreset(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else if (arg3 == 1) {
             p[15] = 0;
         } else if (arg3 == 3) {
-            src = Match_GetCustomOptions(arg1);
+            src = (void *)Match_GetCustomOptions(arg1);
             p[0] = src[0];
             p[1] = src[1];
             p[2] = src[2];
@@ -516,7 +519,7 @@ s8 *Match_GetCpuCustomOptions(void);
 void MatchOptions_ResetAllCustom(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        MatchOptions_ApplyPreset(Match_GetCustomOptions(i), i, 1, 1);
+        MatchOptions_ApplyPreset((void *)Match_GetCustomOptions(i), i, 1, 1);
         MatchOptions_ApplyPreset(Match_GetOptionsAtStart(i), i, 1, 1);
     }
     MatchOptions_ApplyPreset(Match_GetCpuCustomOptions(), 1, 0, 1);
@@ -544,7 +547,7 @@ void *FielderMenu_New(void *arg0) {
 extern MenuCallback lbl_1_data_18640[];
 extern void __construct_array(void *, void *, void *, u32, u32);
 extern void *ListCursor_Create(void *);
-extern u32 *Match_GetRules(void);
+extern void *Match_GetRules(void);
 void *FielderMenu_InitBenchPanel(void *arg0);
 void LineupPick_Init(void *arg0);
 void FielderMenu_InitOptionFlags(u8 *arg0);
@@ -567,7 +570,7 @@ void *FielderMenu_Create(void *arg0) {
     *(int *)((u8 *)arg0 + 0x31AC) = 0;
     *(int *)((u8 *)arg0 + 0x31B0) = 0;
     *(int *)((u8 *)arg0 + 0x31B4) = 0;
-    *((u8 *)arg0 + 0x3251) = (*Match_GetRules() >> 5) & 1;
+    *((u8 *)arg0 + 0x3251) = (*(u32 *)Match_GetRules() >> 5) & 1;
     return arg0;
 }
 
@@ -809,7 +812,6 @@ extern "C" void LineupMenuFlags_SetControlTag(u8 *, u8);
 
 extern "C" void *fn_1_1B450(void *);
 extern "C" void fn_1_1B448(void *, s32);
-extern "C" void fn_1_10C98(void *, s32);
 extern "C" void LineupMenu_SaveBackup(void *);
 /* Initializes the fielder lineup editing screen and its display marks. */
 extern "C" void FielderMenu_Init(ECA44Obj *arg0) {
@@ -856,7 +858,6 @@ extern "C" void FielderMenu_Release(ECA44Obj *arg0) {
 extern const s32 lbl_1_rodata_E9E8[12] = {
     0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0,
 };
-extern "C" void Screen_SetState(void *, s32);
 /* Requests the graphics files needed by the fielder lineup screen. */
 extern "C" void FielderMenu_LoadFiles(void *arg0) {
     void *p = LineupMenu_AppendTeamLogoFile(arg0, (void *)lbl_1_rodata_E9E8);
@@ -900,8 +901,7 @@ public:
     u8 unk31BC[0xC];
 };
 
-extern "C" s32 Match_GetSide(s32);
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" u8 *Match_GetSide(s32);
 class ED30CPane {
 public:
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4();
@@ -926,10 +926,7 @@ struct ED30CHead2 {
 };
 struct ED30COwner2 : public ED30CHead2, public ED30CList {
 };
-extern "C" ED30CPane *Screen_CreatePanel(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void *fn_1_10D1C(void *);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" s32 Match_IsDhUsed(void);
 extern "C" void *LineupColumn_New(void *, void *, s32, s32);
@@ -952,7 +949,6 @@ extern "C" void FielderMenu_Build(ECCFCObj *arg0) {
     Screen_SetState(arg0, 5);
 }
 
-extern "C" void MenuScreen_Refresh(void *);
 /* Refreshes the cursors and player cards on the fielder lineup screen. */
 extern "C" void FielderMenu_Refresh(ECCFCObj *arg0) {
     MenuScreen_Refresh(arg0);
@@ -1124,9 +1120,9 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     Math_ClearVec4(c);
     Layout_LoadPoint(b, 0x33, 0x40045DC4);
     Layout_LoadPoint(c, 0x33, 0x40045DC8);
-    Screen_AttachNode((u8 *)arg0 + 0x2EF0, Screen_GetLayer(arg0, 2));
+    Screen_AttachNode((u8 *)arg0 + 0x2EF0, (void *)Screen_GetLayer(arg0, 2));
     Pane_SetRoot((u8 *)arg0 + 0x2EF0, 0);
-    *(ED30CPane **)((u8 *)arg0 + 0x3190) = Screen_CreatePanel((u8 *)arg0 + 0x2EF0, 0);
+    *(ED30CPane **)((u8 *)arg0 + 0x3190) = (ED30CPane *)Screen_CreatePanel((u8 *)arg0 + 0x2EF0, 0);
     Pane_SetRoot(*(ED30CPane **)((u8 *)arg0 + 0x3190), 0);
     (*(ED30CPane **)((u8 *)arg0 + 0x3190))->vf3C(159.0f, 328.0f);
     Pane_SetPosXY(*(ED30CPane **)((u8 *)arg0 + 0x3190), a[0], a[1]);
@@ -1143,7 +1139,7 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     f32 d[4] __attribute__((aligned(16)));
     Math_ClearVec4(d);
     Layout_LoadPoint(d, 0x33, 0x40045DB0);
-    *(void **)((u8 *)arg0 + 0x2B34) = LineupColumn_New(Screen_GetLayer(arg0, 10), arg0, Match_IsDhUsed(), 0);
+    *(void **)((u8 *)arg0 + 0x2B34) = LineupColumn_New((void *)Screen_GetLayer(arg0, 10), arg0, Match_IsDhUsed(), 0);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2B34), 0);
     Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2B34), d[0], d[1]);
     f32 e[4] __attribute__((aligned(16)));
@@ -1158,7 +1154,7 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     arg0->m59();
     s32 ids[5] = { 6, 1, 1, 2, 2 };
     for (s32 j = 0; j < 5; j++) {
-        void *item = CursorFrame_New(Screen_GetLayer(arg0, 12), ids[j]);
+        void *item = CursorFrame_New((void *)Screen_GetLayer(arg0, 12), ids[j]);
         Pane_SetRoot(item, 0);
         ((ED30COwner2 *)arg0)->vf10(item);
     }
@@ -1263,16 +1259,6 @@ extern "C" void Screen_Suspend(void *);
 extern "C" void Screen_UpdateLeave(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" s32 fn_1_14320(void *);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void *);
 const f32 lbl_1_rodata_EA40[2] = { 0.0f, 1.0f };
 
 /* Builds the top navigation buttons (Done, Pitchers, and optionally Minors). */
@@ -1296,7 +1282,7 @@ extern "C" void FielderMenu_BuildTopButtons(u8 *arg0) {
         count = 2;
     }
     for (i = 0; i < count; i++) {
-        Screen_AttachNode(arg0 + 0x2B40 + i * 0x100, Screen_GetLayer(arg0, 12));
+        Screen_AttachNode(arg0 + 0x2B40 + i * 0x100, (void *)Screen_GetLayer(arg0, 12));
         Pane_SetRoot(arg0 + 0x2B40 + i * 0x100, 0);
         Picture_SetData(arg0 + 0x2B40 + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
         Pane_SetPosXY(arg0 + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
@@ -1323,45 +1309,44 @@ void *FielderMenu_GetOptionFlags(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-extern "C" u8 Lineup_CountStarters(s32);
-extern "C" void *Match_GetRowPlayer(s32, u8);
+extern "C" u8 Lineup_CountStarters(u8 *);
+extern "C" void *Match_GetRowPlayer(void *, u8);
 extern "C" s32 Match_GetRowPosition(s32, u8);
 extern "C" u8 Match_GetRowForm(s32, u8);
 extern "C" ED974Item *LineupColumn_GetPlate(void *, s32);
 extern "C" void *LineupColumn_GetPositionBadge(void *, s32);
 extern "C" void *LineupColumn_GetFormIcon(void *, s32);
 extern "C" void PositionBadge_SetPosition(void *, u8);
-extern "C" u8 Match_CountTeamBench(s32);
-extern "C" u8 Match_CountTeamRelievers(s32);
-extern "C" u8 Match_GetBenchPlayerIndex(s32, s32);
-extern "C" u8 Match_GetRelieverIndex(s32, s32);
-extern "C" void ScrollBar_SetCount(s32, s32);
+extern "C" u8 Match_CountTeamBench(u8 *);
+extern "C" u8 Match_CountTeamRelievers(u8 *);
+extern "C" u8 Match_GetBenchPlayerIndex(u8 *, s32);
+extern "C" u8 Match_GetRelieverIndex(u8 *, s32);
 /* Populates the starting lineup table and the bench/reliever list from the team roster. */
 extern "C" void FielderMenu_FillLists(ECCFCObj *arg0) {
-    s32 p = Match_GetSide(arg0->m53());
+    s32 p = (s32)Match_GetSide(arg0->m53());
     s32 i;
-    arg0->unk31AC = Lineup_CountStarters(p);
+    arg0->unk31AC = Lineup_CountStarters((u8 *)p);
     for (i = 0; i < arg0->unk31AC; i++) {
-        void *entry = Match_GetRowPlayer(p, i);
+        void *entry = Match_GetRowPlayer((void *)p, i);
         s32 a = Match_GetRowPosition(p, i);
         s32 b = Match_GetRowForm(p, i);
         LineupColumn_GetPlate(*(void **)((u8 *)arg0 + 0x2B34), i)->vf44(*(void **)((u8 *)entry + 0xC));
         PositionBadge_SetPosition(LineupColumn_GetPositionBadge(*(void **)((u8 *)arg0 + 0x2B34), i), a);
         FormIcon_SetForm(LineupColumn_GetFormIcon(*(void **)((u8 *)arg0 + 0x2B34), i), b);
     }
-    arg0->unk31B0 = Match_CountTeamBench(p);
-    arg0->unk31B4 = Match_CountTeamRelievers(p);
+    arg0->unk31B0 = Match_CountTeamBench((u8 *)p);
+    arg0->unk31B4 = Match_CountTeamRelievers((u8 *)p);
     arg0->unk31B8 = arg0->unk31B0 + arg0->unk31B4;
     ((ED974Owner *)arg0)->vf1C(0);
     for (s32 j = 0; j < arg0->unk31B0; j++) {
-        u8 id = Match_GetBenchPlayerIndex(p, j);
+        u8 id = Match_GetBenchPlayerIndex((u8 *)p, j);
         FielderMenu_FillBenchRow(arg0, ((ED974Owner *)arg0)->vf14(j), (void *)id);
     }
     for (s32 k = 0; k < arg0->unk31B4; k++) {
-        u8 id = Match_GetRelieverIndex(p, k);
+        u8 id = Match_GetRelieverIndex((u8 *)p, k);
         FielderMenu_FillBenchRow(arg0, ((ED974Owner *)arg0)->vf14(arg0->unk31B0 + k), (void *)id);
     }
-    ScrollBar_SetCount(*(s32 *)((u8 *)arg0 + 0x3194), arg0->unk31B8);
+    ScrollBar_SetCount((void *)(*(s32 *)((u8 *)arg0 + 0x3194)), arg0->unk31B8);
     if (arg0->unk3198 > 0 && arg0->unk31B8 - arg0->unk3198 < 10) {
         FielderMenu_ScrollBenchUp((ObjEF2F0 *)arg0);
     }
@@ -1427,7 +1412,7 @@ extern "C" EDCC4Obj *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
 /* Displays a bench or reliever player's name and form icon in a list row. */
 extern "C" void FielderMenu_FillBenchRow(ECCFCObj *arg0, EDCC4Obj *arg1, void *arg2) {
-    s32 p = Match_GetSide(arg0->m53());
+    s32 p = (s32)Match_GetSide(arg0->m53());
     arg1->vf10(1);
     void *b = Match_GetPlayerRecord(p, arg2);
     PlayerRow_GetPlate(arg1)->vf44(b);
@@ -1813,7 +1798,7 @@ s32 FielderMenu_CanScrollDown(void *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Lineup_SwapPlayers(u8, u8, u8, s32);
+extern "C" void Lineup_SwapPlayers(s32, s16, s16, s32);
 extern "C" void Lineup_SwapRowPositions(u8, u8, u8, s32);
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1830,7 +1815,7 @@ extern "C" s32 FielderMenu_ApplySwap(ECCFCObj *arg0) {
         u8 x = Lineup_FindRowOfPlayer(arg0->m53(), arg0->m63());
         u8 y = Lineup_FindRowOfPlayer(arg0->m53(), arg0->m64());
         if (arg0->m66(x, y)) {
-            Lineup_SwapPlayers(arg0->m53(), x, y, 1);
+            Lineup_SwapPlayers((u8)arg0->m53(), (u8)x, (u8)y, 1);
             if (arg0->unk31A4 == 0 && LineupPick_GetColumn((int *)arg0->unk31BC) == 0) {
                 Lineup_SwapRowPositions(arg0->m53(), x, y, 1);
             }
@@ -1857,7 +1842,7 @@ extern "C" s32 Match_GetRowPlayerRecord(s32, u32);
 extern "C" u8 Player_GetMainPosition(s32);
 /* Checks whether two lineup slots are legally allowed to swap players under DH or non-DH rules. */
 extern "C" BOOL FielderMenu_CanSwapPlayers(ECCFCObj *arg0, u32 arg1, u32 arg2) {
-    s32 team = Match_GetSide(arg0->m53());
+    s32 team = (s32)Match_GetSide(arg0->m53());
     if (Match_IsDhUsed()) {
         s32 first = Match_GetRowPlayerRecord(team, arg1);
         s32 second = Match_GetRowPlayerRecord(team, arg2);
@@ -1946,7 +1931,7 @@ extern "C" void FielderMenu_ScrollBenchUp(ObjEF2F0 *arg0) {
     arg0->sub.vf28();
     arg0->sub.vf10(8, lbl_1_rodata_EA40[0], v);
     arg0->sub.vf18(arg0->unk30B0);
-    ScrollBar_SetPosition(arg0->unk3194, --arg0->unk3198 + 9, 0);
+    ScrollBar_SetPosition((void *)arg0->unk3194, --arg0->unk3198 + 9, 0);
     arg0->unk31A0 = 2;
 }
 
@@ -1957,7 +1942,7 @@ extern "C" void FielderMenu_ScrollBenchDown(ObjEF2F0 *arg0) {
     arg0->sub.vf28();
     arg0->sub.vf10(8, lbl_1_rodata_EA40[0], v);
     arg0->sub.vf18(arg0->unk30B0);
-    ScrollBar_SetPosition(arg0->unk3194, ++arg0->unk3198 + 9, 0);
+    ScrollBar_SetPosition((void *)arg0->unk3194, ++arg0->unk3198 + 9, 0);
     arg0->unk31A0 = 2;
 }
 

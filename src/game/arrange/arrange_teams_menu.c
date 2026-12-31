@@ -28,6 +28,10 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/award_display.h"
 
 #pragma cplusplus on
 struct VObj5A2C0 {
@@ -75,7 +79,6 @@ struct fn_1_59E98_Obj {
 extern u32 Arrange_IsTeamUsed(u32);
 extern s32 ArrangeTeamsMenu_GetTab(void *);
 extern void ArrangeTeamsMenu_SetStep(void *, s32);
-extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 struct V5813C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -94,22 +97,18 @@ struct V5813C {
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_3910;
 extern const f32 lbl_1_rodata_3914;
-extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern u8 lbl_1_data_5558[];
 extern void *Picture_GetData(void *);
 
 extern const u32 lbl_1_rodata_3870[];
-extern void *Picture_ResolveData(s32, void *);
-extern void MenuScreen_Refresh(void *);
+extern void *Picture_ResolveData(s32, u32);
 extern s32 Scene_HasCursor(void *, s32);
-extern void *Scene_LoadCursor(void *, s32, s32);
+extern s32 Scene_LoadCursor(void *, s32, s32);
 extern void TeamGrid_SetTeam(void *, void *, s32);
 extern void ArrangeTeamsMenu_DrawTabs(u8 *);
 extern void MenuScreen_Build(void *);
 extern void Screen_AddHelpItem(void *, s32);
 extern void ArrangeTeamsMenu_BuildParts(void *);
-extern s32 FileData_LoadPalette(s32, s32);
 extern void Picture_SetPalettes(void *, void *);
 extern const f32 lbl_1_rodata_3918;
 #pragma cplusplus on
@@ -118,9 +117,6 @@ struct Rec5A580 { u8 data[0xE4]; };
 #pragma cplusplus reset
 extern void *ArrangeTeamsMenu_Create(void *);
 extern void MenuScreen_Init(void);
-extern void *TeamListsMenu_Create(void *);
-extern void TeamListsMenu_Init(void *);
-extern void TeamListsMenu_Release(void *);
 extern void *lbl_1_data_5320[];
 #pragma cplusplus on
 class Obj59BB0 {
@@ -395,7 +391,7 @@ void ArrangeTeamsMenu_Refresh(u8 *arg0) {
     MenuScreen_Refresh(arg0);
     id = Scene_GetCurrent(Scene_GetManager());
     if (Scene_HasCursor(Scene_GetManager(), id) != 0) {
-        TeamGrid_SetTeam(*(void **)(arg0 + 0x29B8), Scene_LoadCursor(Scene_GetManager(), id, 1), 0);
+        TeamGrid_SetTeam(*(void **)(arg0 + 0x29B8), (void *)Scene_LoadCursor(Scene_GetManager(), id, 1), 0);
     }
     fn_1_244AE8(*(void **)(arg0 + 0x29B8), 1);
     ArrangeTeamsMenu_DrawTabs(arg0);
@@ -936,11 +932,9 @@ extern "C" int ArrangeTeamsMenu_GoBack(void *arg0) {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 void ArrangeTeamsMenu_BuildTabs(u8 *self);
-void Input_GetButtonPicture(void* arg0, void* arg1);
+void Input_GetButtonPicture(s32, void *);
 void fn_1_E5030(void *, s32, s32);
-void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 s32 fn_1_3EAEC(void *, s32);
 extern s32 lbl_1_data_5240;
@@ -960,12 +954,12 @@ void ArrangeTeamsMenu_BuildParts(void * p_) {
     Math_ClearVec4(&v60);
     Layout_LoadPoint(&v70, 0xa88, 0x400001e0);
     Layout_LoadPoint(&v60, 0xa88, 0x400001e4);
-    o = Screen_CreatePanel(Screen_GetLayer(p, 0xb), 1);
+    o = Screen_CreatePanel((void *)Screen_GetLayer(p, 0xb), 1);
     *(void **)(p + 0x29a8) = o;
     Pane_SetRoot(o, 0);
     OB(0x29a8)->m13(F(0x20), F(0x24));
     Pane_SetPosXY(OB(0x29a8), v70.x, v70.y);
-    o = Screen_CreatePanel(Screen_GetLayer(p, 0xb), 1);
+    o = Screen_CreatePanel((void *)Screen_GetLayer(p, 0xb), 1);
     *(void **)(p + 0x29ac) = o;
     Pane_SetRoot(o, 0);
     OB(0x29ac)->m13(F(0x20), F(0x28));
@@ -980,9 +974,9 @@ void ArrangeTeamsMenu_BuildParts(void * p_) {
         Layout_LoadPoint(&v40, 0xa88, 0x400001b4);
     }
     o = ((void *(*)(s32, s32))Input_GetButtonPicture)(4, 0);
-    Screen_AddPictureAt(p, 0x1f, o, 0xb, v50.x, v50.y);
+    Screen_AddPictureAt(p, 0x1f, (s32)o, 0xb, v50.x, v50.y);
     o = ((void *(*)(s32, s32))Input_GetButtonPicture)(5, 0);
-    Screen_AddPictureAt(p, 0x1f, o, 0xb, v40.x, v40.y);
+    Screen_AddPictureAt(p, 0x1f, (s32)o, 0xb, v40.x, v40.y);
     Math_ClearVec4(&v30);
     Math_ClearVec4(&v20);
     if (Input_IsWiiRemote(0) == 1) {
@@ -992,31 +986,31 @@ void ArrangeTeamsMenu_BuildParts(void * p_) {
         Layout_LoadPoint(&v30, 0xa88, 0x400001b8);
         Layout_LoadPoint(&v20, 0xa88, 0x400001bc);
     }
-    *(void **)(p + 0x29b0) = Screen_CreateButtonIcon(Screen_GetLayer(p, 0xb), 0);
-    *(void **)(p + 0x29b4) = Screen_CreateButtonIcon(Screen_GetLayer(p, 0xb), 1);
+    *(void **)(p + 0x29b0) = Screen_CreateButtonIcon((void *)Screen_GetLayer(p, 0xb), 0);
+    *(void **)(p + 0x29b4) = Screen_CreateButtonIcon((void *)Screen_GetLayer(p, 0xb), 1);
     Pane_SetRoot(OB(0x29b0), 0);
     Pane_SetRoot(OB(0x29b4), 0);
     Pane_SetPosXY(OB(0x29b0), v30.x, v30.y);
     Pane_SetPosXY(OB(0x29b4), v20.x, v20.y);
     Math_ClearVec4(&v10);
     Layout_LoadPoint(&v10, 0xa88, 0x400001f8);
-    o = TeamGrid_New(p, Screen_GetLayer(p, 0xb), 4, 0xa, 4, 0x92, 0, 1, F(0x18));
+    o = TeamGrid_New(p, (void *)Screen_GetLayer(p, 0xb), 4, 0xa, 4, 0x92, 0, 1, F(0x18));
     *(void **)(p + 0x29b8) = o;
     fn_1_3EAEC(o, 0);
     TeamGrid_SetPos(OB(0x29b8), v10.x, v10.y);
     fn_1_244AE8(OB(0x29b8), 0);
-    o = TeamGrid_New(p, Screen_GetLayer(p, 0xb), 1, 0xa, 4, 0x92, 0, 1, F(0x18));
+    o = TeamGrid_New(p, (void *)Screen_GetLayer(p, 0xb), 1, 0xa, 4, 0x92, 0, 1, F(0x18));
     *(void **)(p + 0x29bc) = o;
     fn_1_3EAEC(o, 0);
     TeamGrid_SetPos(OB(0x29bc), v10.x, v10.y);
     ((void (*)(void *, s32))TeamGrid_Show)(OB(0x29bc), 0);
-    Screen_AttachNode(p + 0x29c0, Screen_GetLayer(p, 0xb));
+    Screen_AttachNode(p + 0x29c0, (void *)Screen_GetLayer(p, 0xb));
     Pane_SetRoot(p + 0x29c0, 0);
     *(void **)(p + 0x2bc0) = SurfBuilder_Create(0x40);
-    Screen_AttachNode(p + 0x2ac0, Screen_GetLayer(p, 0xb));
+    Screen_AttachNode(p + 0x2ac0, (void *)Screen_GetLayer(p, 0xb));
     Pane_SetRoot(p + 0x2ac0, 0);
     ListCursor_InitLine(p + 0x293c, 3, 1, 0);
-    Screen_AttachNode(p + 0x3510, Screen_GetLayer(p, 0xb));
+    Screen_AttachNode(p + 0x3510, (void *)Screen_GetLayer(p, 0xb));
     Pane_SetRoot(p + 0x3510, 0);
     o = Screen_CreateButtonIcon(p + 0x3510, 0xa);
     *(void **)(p + 0x37f0) = o;
@@ -1028,7 +1022,7 @@ void ArrangeTeamsMenu_BuildParts(void * p_) {
     Picture_Load(p + 0x35f0, 0x1f, 0x40099034);
     Picture_Load(p + 0x36f0, 0x1f, 0x4009907c);
     ((C58FF8 *)(p + 0x3510))->m2(0);
-    Screen_AttachNode(p + 0x3800, Screen_GetLayer(p, 0xb));
+    Screen_AttachNode(p + 0x3800, (void *)Screen_GetLayer(p, 0xb));
     Pane_SetRoot(p + 0x3800, 0);
     Screen_AttachNode(p + 0x38e0, p + 0x3800);
     Pane_SetRoot(p + 0x38e0, 0);
@@ -1071,30 +1065,17 @@ extern void MenuScreen_CompilePictures(void *);
 extern void MenuScreen_HideSheet(void *);
 extern void MenuScreen_OpenSheet(void *);
 extern void MenuScreen_ShowSheet(void *);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
-extern s32 Screen_GoBack(void *);
 extern void Screen_GoToNextScene(void *);
-extern s32 Screen_IsEnterOver(u8 *);
-extern s32 Screen_IsLeaveOver(u8 *);
 extern void Screen_Resume(void *);
 extern void Screen_RunState(void *);
-extern void Screen_SetNextScene(void *, s32, s32);
-extern void Screen_ShowMainLayers(u8 *);
-extern void Screen_StartSlideIn(u8 *);
-extern void Screen_StartSlideOut(void *);
 extern void Screen_Suspend(void *);
-extern void Screen_UpdateEnter(void *);
-extern void Screen_UpdateHide(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void TeamListsMenu_BuildLogo(void *);
-extern void TeamListsMenu_FillLists(void *, void *, void *);
-extern void TeamListsMenu_LoadFiles(void *);
 extern void UniformNumberMenu_Build(void *arg0);
 extern void *UniformNumberMenu_Destroy(void *arg0, int arg1);
 extern s32 UniformNumberMenu_FillRows(s32 *self);
@@ -1106,18 +1087,6 @@ extern void UniformNumberMenu_LoadFiles(void *arg0);
 extern void UniformNumberMenu_OpenSheet(void *arg0);
 extern int UniformNumberMenu_SelectOption(void *arg0);
 extern void UniformNumberMenu_SetPlayerNumber(void *arg0, s32 arg1, s32 arg2);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
-extern void fn_1_230DD0(void *);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
@@ -1127,7 +1096,6 @@ const u32 lbl_1_rodata_3870[12] = {
 
 /* Creates the three tabs: edit, delete and copy. */
 void ArrangeTeamsMenu_BuildTabs(u8 *self) {
-    extern void *Screen_GetLayer(void *, s32);
     typedef struct { u8 sub[3][0x100]; void *res[3]; u8 pad[4]; } S59584;
     s32 tbl[3][4] = {
         {0x40001768, 0x40001450, 0x400557EC, 0x400556A8},
@@ -1140,17 +1108,17 @@ void ArrangeTeamsMenu_BuildTabs(u8 *self) {
         o->res[0] = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(o->res[0], 0xA88, tbl[i][1]);
         SurfBuilder_AddGroup(o->res[0], 0xA88, tbl[i][3]);
-        Screen_AttachNode(o->sub[0], Screen_GetLayer(self, 0xB));
+        Screen_AttachNode(o->sub[0], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(o->sub[0], 0);
         Picture_SetData(o->sub[0], SurfBuilder_Build(o->res[0], 1));
         o->res[1] = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(o->res[1], 0xA88, tbl[i][2]);
-        Screen_AttachNode(o->sub[1], Screen_GetLayer(self, 0xB));
+        Screen_AttachNode(o->sub[1], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(o->sub[1], 0);
         Picture_SetData(o->sub[1], SurfBuilder_Build(o->res[1], 1));
         o->res[2] = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(o->res[2], 0xA88, tbl[i][0]);
-        Screen_AttachNode(o->sub[2], Screen_GetLayer(self, 0xB));
+        Screen_AttachNode(o->sub[2], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(o->sub[2], 0);
         Picture_SetData(o->sub[2], SurfBuilder_Build(o->res[2], 1));
     }
@@ -1263,7 +1231,6 @@ void *DeleteTeamMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void *TeamListsMenu_Destroy(void *, s32);
 #pragma scheduling on
 /* Frees the screen that deletes a team. */
 void *DeleteTeamMenu_Destroy(void *arg0, int arg1) {
@@ -1298,8 +1265,6 @@ extern "C" void DeleteTeamMenu_Release(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void TeamListsMenu_Build(void *);
-extern void TeamListsMenu_Refresh(void *);
 #pragma cplusplus on
 class V59C3C {
 public:
@@ -1340,8 +1305,6 @@ extern "C" void DeleteTeamMenu_Refresh(void *arg0) {
     ((V59C3C *)arg0)->vfDC();
 }
 
-extern "C" void fn_1_16660(void *);
-extern "C" s32 TeamListsMenu_UpdateTabs(void *);
 extern "C" u8 *Arrange_GetEditedSlot(void);
 extern "C" void Arrange_DeleteTeam(u8 *);
 /* One frame of that screen: with yes deletes the team and leaves. */
@@ -1384,21 +1347,19 @@ extern "C" int DeleteTeamMenu_SelectOption(void *arg0) {
     return 1;
 }
 
-extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 #pragma cplusplus on
 /* Creates the question and its cursor. */
 extern "C" void DeleteTeamMenu_BuildParts(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0xA99, 0x40023AF0U);
-    M2C_FIELD(arg0, void **, 0x3308) = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 0);
+    M2C_FIELD(arg0, void **, 0x3308) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3308), 0);
     ((fn_1_59E98_Obj *)M2C_FIELD(arg0, void **, 0x3308))->vf3C(lbl_1_rodata_3910, lbl_1_rodata_3914);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3308), v[0], v[1]);
     Screen_AddPictureGroup(arg0, 0xA99, 0x40023F54, 0xC);
     Screen_AddPictureGroup(arg0, 0xA99, 0x40023EE8, 0xC);
-    M2C_FIELD(arg0, void **, 0x330C) = Screen_CreateButtonIcon(Screen_GetLayer(arg0, 5), 3);
+    M2C_FIELD(arg0, void **, 0x330C) = Screen_CreateButtonIcon((void *)Screen_GetLayer(arg0, 5), 3);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x330C), 0);
 }
 #pragma cplusplus reset
@@ -1474,7 +1435,6 @@ extern "C" void UniformNumberMenu_Init(void *arg0) {
         virtual void *vD0() = 0;
     };
     extern void SeasonScreen_Init(void *);
-    extern void fn_1_10C98(void *, s32);
     SeasonScreen_Init(arg0);
     fn_1_10C98(((V *)arg0)->vD0(), 1);
 }
@@ -1517,7 +1477,6 @@ u8 UniformNumberMenu_GetClub(void) {
 
 #pragma cplusplus on
 extern "C" u8 Arrange_CountPlayers(void);
-extern "C" u8 fn_1_16EA4(void *);
 #pragma use_lmw_stmw on
 /* Writes the new numbers in the players, majors first and minors after. */
 extern "C" void UniformNumberMenu_KeepNumbers(VObj5A2C0 *self, void **list) {
@@ -1585,8 +1544,7 @@ void UniformNumberMenu_ListNumbers(u8 *self, s32 *n1, s32 *n2, s32 *out) {
 #pragma cplusplus on
 extern "C" s32 UniformNumberMenu_GetRow(s32 *, s32);
 extern "C" s32 UniformNumberMenu_GetTabs(void *);
-extern "C" s32 PageArrows_GetIndex(s32);
-extern "C" void SeasonRosterNameRow_ShowEmptyRow(s32);
+extern "C" s32 PageArrows_GetIndex(void *);
 #pragma use_lmw_stmw on
 /* Fills the rows with the players of the majors or of the minors, by the tab. */
 extern "C" s32 UniformNumberMenu_FillRows(s32 *self) {
@@ -1597,7 +1555,7 @@ extern "C" s32 UniformNumberMenu_FillRows(s32 *self) {
     for (i = 0; i < n; i++) {
         s32 mode;
         ((Item5A580 *)UniformNumberMenu_GetRow(self, i))->v10(0);
-        mode = PageArrows_GetIndex(UniformNumberMenu_GetTabs(self));
+        mode = PageArrows_GetIndex((void *)UniformNumberMenu_GetTabs(self));
         if ((mode == 0 && fn_1_16EA4(&items[i]) == 1) || (mode == 1 && fn_1_16EA4(&items[i]) == 2)) {
             ((Item5A580 *)UniformNumberMenu_GetRow(self, count))->v44((u8 *)self + 0x30E4 + i * 0xE4);
             ((Item5A580 *)UniformNumberMenu_GetRow(self, count))->v10(1);
@@ -1605,7 +1563,7 @@ extern "C" s32 UniformNumberMenu_FillRows(s32 *self) {
         }
     }
     if (count == 0) {
-        SeasonRosterNameRow_ShowEmptyRow(UniformNumberMenu_GetRow(self, 0));
+        SeasonRosterNameRow_ShowEmptyRow((void *)UniformNumberMenu_GetRow(self, 0));
         ((Item5A580 *)UniformNumberMenu_GetRow(self, 0))->v10(1);
     }
     return count;
@@ -1667,7 +1625,7 @@ static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
         p = (u8 *)ButtonIcon_GetKindData(*(u32 *)(arg0 + 0x1E0));
         if ((u32)arg1 < p[4]) {
             arg0[0x1E4] = arg1;
-            *(s32 *)(arg0 + 0x1F8) = FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
+            *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
         }
     }
 }
@@ -1703,8 +1661,8 @@ extern "C" void ButtonIcon_Build(u8 *arg0) {
     Pane_SetRoot(arg0 + 0xE0, 0);
     p = (u8 *)ButtonIcon_GetKindData(*(s32 *)(arg0 + 0x1E0));
     if (p != 0 && p[4] != 0) {
-        Picture_SetData(arg0 + 0xE0, Picture_ResolveData(*(s32 *)p, *(void **)(p + 8)));
-        *(s32 *)(arg0 + 0x1F8) = FileData_LoadPalette(*(s32 *)p, *(s32 *)(p + 0xC));
+        Picture_SetData(arg0 + 0xE0, Picture_ResolveData(*(s32 *)p, (u32)(*(void **)(p + 8))));
+        *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, *(s32 *)(p + 0xC));
         *(s32 *)(arg0 + 0x1F0) = 1;
         *(void **)(arg0 + 0x1F4) = arg0 + 0x1F8;
         Picture_SetPalettes(arg0 + 0xE0, arg0 + 0x1F0);
@@ -1712,7 +1670,7 @@ extern "C" void ButtonIcon_Build(u8 *arg0) {
             u8 *q = (u8 *)ButtonIcon_GetKindData(*(s32 *)(arg0 + 0x1E0));
             if (q[4] != 0) {
                 arg0[0x1E4] = 0;
-                *(s32 *)(arg0 + 0x1F8) = FileData_LoadPalette(*(s32 *)q, *(s32 *)(q + 0xC));
+                *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)q, *(s32 *)(q + 0xC));
             }
         }
         arg0[0x1ED] = 1;
@@ -1729,7 +1687,7 @@ void ButtonIcon_SetFrame(void *arg0, s32 arg1) {
         p = (u8 *)ButtonIcon_GetKindData(*(u32 *)((u8 *)arg0 + 0x1E0));
         if ((u32)arg1 < p[4]) {
             *(u8 *)((u8 *)arg0 + 0x1E4) = arg1;
-            *(s32 *)((u8 *)arg0 + 0x1F8) = FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
+            *(s32 *)((u8 *)arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
         }
     }
 }
@@ -1738,8 +1696,8 @@ void ButtonIcon_SetFrame(void *arg0, s32 arg1) {
 /* Shows a button picture in its last colours, for when it cannot be used. */
 void ButtonIcon_SetGrey(void *arg0) {
     s32 *p = (s32 *)ButtonIcon_GetKindData(*(u32 *)((u8 *)arg0 + 0x1E0));
-    if (FileData_LoadPalette(p[0], p[7]) != 0) {
-        *(s32 *)((u8 *)arg0 + 0x1F8) = FileData_LoadPalette(p[0], p[7]);
+    if ((s32)FileData_LoadPalette(p[0], p[7]) != 0) {
+        *(s32 *)((u8 *)arg0 + 0x1F8) = (s32)FileData_LoadPalette(p[0], p[7]);
     }
 }
 const s32 lbl_1_rodata_38D0[4] = { 0, 2, 3, 0 };
@@ -1766,8 +1724,8 @@ void ButtonIcon_SetKind(u8 *arg0, s32 arg1) {
     *(u32 *)(arg0 + 0x1E0) = arg1;
     p = (u8 *)ButtonIcon_GetKindData(arg1);
     if (p != 0) {
-        Picture_SetData(arg0 + 0xE0, Picture_ResolveData(*(s32 *)p, *(void **)(p + 8)));
-        *(s32 *)(arg0 + 0x1F8) = FileData_LoadPalette(*(s32 *)p, *(s32 *)(p + 0xC));
+        Picture_SetData(arg0 + 0xE0, Picture_ResolveData(*(s32 *)p, (u32)(*(void **)(p + 8))));
+        *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, *(s32 *)(p + 0xC));
         *(s32 *)(arg0 + 0x1F0) = 1;
         *(void **)(arg0 + 0x1F4) = arg0 + 0x1F8;
         Picture_SetPalettes(arg0 + 0xE0, arg0 + 0x1F0);

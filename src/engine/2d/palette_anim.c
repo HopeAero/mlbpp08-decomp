@@ -2,11 +2,11 @@
 #include "common.h"
 #include "engine/file/flip_sprite.h"
 #include "engine/gfx/texture_scroll.h"
+#include "engine/memory.h"
 
 
 u8 *Picture_GetPalettes(s32);
-M2C_UNK Picture_SetPalettes(s32, s32);
-M2C_UNK Memory_DeleteArray(s32);
+void Picture_SetPalettes(void *, void *);
 M2C_UNK PaletteAnim_CopyPalettes();
 typedef struct Unk80021FCC {
     void *vtbl;
@@ -54,7 +54,6 @@ extern s32 UpdateTask_OnMessage(void *, void *);
 
 
 extern void *UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
 
 
 #pragma dont_inline on
@@ -206,7 +205,6 @@ Unk80021FCC *PaletteAnim_Create(Unk80021FCC *self) {
 }
 
 extern void *UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj80022044 {
 public:
@@ -232,21 +230,20 @@ extern "C" void *PaletteAnim_Destroy(void *arg0, s32 arg1) {
 
 void PaletteAnim_End(Unk80021FCC *arg0) {
     u8 *Picture_GetPalettes(s32);
-    M2C_UNK Picture_SetPalettes(s32, s32);
-    M2C_UNK Memory_DeleteArray(s32);
+    void Picture_SetPalettes(void *, void *);
     M2C_UNK PaletteAnim_CopyPalettes();
     if (arg0->picture != 0 && Picture_GetPalettes(arg0->picture) == arg0->palettes) {
-        Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
+        Picture_SetPalettes((void *)arg0->picture, (void *)arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
-        Memory_DeleteArray(arg0->copyBuffer);
+        Memory_DeleteArray((void *)arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
     if (arg0->picture != 0 && Picture_GetPalettes(arg0->picture) == arg0->palettes) {
-        Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
+        Picture_SetPalettes((void *)arg0->picture, (void *)arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
-        Memory_DeleteArray(arg0->copyBuffer);
+        Memory_DeleteArray((void *)arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
     arg0->picture = 0;
@@ -265,14 +262,13 @@ void PaletteAnim_Update(Unk80021FCC *arg0) {
 #pragma function_align 4
 /* Gives the picture its own copy of its palette list, so the animation can change entries. */
 s32 PaletteAnim_CopyPalettes(Unk80021FCC *arg0) {
-    s32 Memory_NewArray(s32);
     u8 *src;
     u32 i;
     if (arg0->picture != 0 && Picture_GetPalettes(arg0->picture) == arg0->palettes) {
-        Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
+        Picture_SetPalettes((void *)arg0->picture, (void *)arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
-        Memory_DeleteArray(arg0->copyBuffer);
+        Memory_DeleteArray((void *)arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
     if (arg0->picture == 0) {
@@ -286,13 +282,13 @@ s32 PaletteAnim_CopyPalettes(Unk80021FCC *arg0) {
     M2C_FIELD(arg0, s32 *, 0x48) = M2C_FIELD(src, s32 *, 0);
     M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(src, s32 *, 4);
     if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
-        arg0->copyBuffer = Memory_NewArray(M2C_FIELD(arg0, s32 *, 0x48) * 4);
+        arg0->copyBuffer = (s32)Memory_NewArray((s32)(M2C_FIELD(arg0, s32 *, 0x48) * 4));
     }
     M2C_FIELD(arg0, s32 *, 0x4C) = arg0->copyBuffer;
     for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x48); i++) {
         M2C_FIELD(arg0, s32 **, 0x4C)[i] = M2C_FIELD(arg0->savedPalettes, s32 **, 4)[i];
     }
-    Picture_SetPalettes(arg0->picture, (s32)arg0->palettes);
+    Picture_SetPalettes((void *)arg0->picture, (void *)arg0->palettes);
     return 1;
 }
 #pragma function_align reset

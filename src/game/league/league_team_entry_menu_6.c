@@ -25,6 +25,8 @@
 #include "game/save/save_port.h"
 #include "game/season/condition.h"
 #include "game/season/player_stat_records.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/player_pack.h"
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
@@ -36,7 +38,6 @@ class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void
 #pragma cplusplus reset
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
-extern "C" void Player_GetRoleSettings(void *, s32);
 #pragma cplusplus reset
 
 /* Index of the first of the four records whose counter has run out, or -1. */
@@ -444,8 +445,6 @@ extern "C" { void *memset(void *, int, unsigned long); }
 
 #pragma cplusplus reset
 
-s32 Team_IsMlb(void *);
-s32 Team_IsArrange(void *);
 void LeagueSave_LoadTeamPlayers(void *, void *, void *);
 
 #pragma dont_inline on
@@ -1070,7 +1069,6 @@ extern "C" void LeagueStartWindow_BuildParts(u8 *arg0, void *arg1) {
 
 #pragma optimize_for_size reset
 void LeagueStartWindow_SetController(void *arg0, s32 arg1, s32 arg2) {
-    extern void ControllerPrompt_Show(void *, s32, s32, s32, s32);
     s32 v;
     s32 a;
     s32 b;
@@ -1488,7 +1486,7 @@ void LeagueSave_ClearData(u8 *arg0) {
 }
 
 extern void PlayerTable_SetMainTable(void *, s32, s32);
-extern void Roster_SetTeamTable(u32, u32, u32, u32);
+extern void Roster_SetTeamTable(void *, s32, s32, s32);
 void Player_SetSeasonStatsTable(u32, u32, u16);
 void TeamRecord_SetTable(u32, u32);
 void LeagueTeam_SetTable(u32, u32);
@@ -1507,7 +1505,7 @@ void League_InitPlayerTables(void *arg0) {
     PlayerTable_SetRecordsFrom5001(0);
     PlayerTable_SetRecordsFrom5321(0);
     PlayerTable_SetRecordsFrom7001(0);
-    Roster_SetTeamTable((u32)(p + 0xF6A4), 8, 0x28, 0);
+    Roster_SetTeamTable((void *)((u32)(p + 0xF6A4)), 8, 0x28, 0);
     LeagueTeamBests_SetTable(p + 0x19930, (void *)0x228);
     SavedTeams_SetTable((u32)(p + 0x310), 0xAA);
     SavedConditions_SetTable((u32)(p + 0x3E30), 0x14);
@@ -1536,12 +1534,8 @@ static inline Player3B5FB0 *PlayerOf(Rosters3B5FB0 *self, u32 idx) { return &sel
 static inline Look3B5FB0 *LookOf(Rosters3B5FB0 *self, u32 idx) { return &self->look[idx]; }
 static inline Entry3B5FB0 *EntryOf(Rosters3B5FB0 *self, u32 idx) { return &self->entry[idx]; }
 void LeagueSave_LoadTeamPlayers(void *arg0, void *arg1, void *arg2) {
-    extern s32 Team_IsMlb(void *);
-    extern s32 Team_IsArrange(void *);
     extern u8 *Arrange_GetTeam(u32);
-    extern void Player_GetRoleSettings(void *, s32);
     extern u16 Player_GetSavedNameLetter(void *, s32);
-    extern void Player_Pack(void *, void *);
     extern void PackedPlayer_SetId(void *, u16);
     u8 *in;
     Entry3B5FB0 *out;
@@ -1555,10 +1549,10 @@ void LeagueSave_LoadTeamPlayers(void *arg0, void *arg1, void *arg2) {
     u16 newId;
     u16 id;
     Rosters3B5FB0 *self = (Rosters3B5FB0 *)arg0;
-    if (Team_IsMlb(arg2) != 0) {
+    if (Team_IsMlb((s32)arg2) != 0) {
         s32 first = ((s32)arg2 - 1) * 40;
         memcpy(&self->entry[idx], &lbl_1_bss_13434[first], sizeof(Entry3B5FB0) * 40);
-    } else if (Team_IsArrange(arg2) != 0) {
+    } else if (Team_IsArrange((s32)arg2) != 0) {
         Entry3B5FB0 list[40];
         memset(list, 0, sizeof(list));
         p = Arrange_GetTeam((u32)arg2) + 0x7C;
@@ -1566,7 +1560,7 @@ void LeagueSave_LoadTeamPlayers(void *arg0, void *arg1, void *arg2) {
         out = list;
         count = 0;
         while ((u16)Player_GetSavedNameLetter(in, 0) != 0xFFFF && count < 40) {
-            Player_GetRoleSettings(out, (s32)in);
+            Player_GetRoleSettings(out, (void *)in);
             in += 0xE4;
             out++;
             count++;
@@ -1584,9 +1578,9 @@ void LeagueSave_LoadTeamPlayers(void *arg0, void *arg1, void *arg2) {
         newId = idx + k + 6001;
         id = self->entry[idx + k].id;
         if (id != 0) {
-            if (Team_IsMlb(arg2) != 0) {
+            if (Team_IsMlb((s32)arg2) != 0) {
                 memcpy(PlayerOf(self, idx + k), &lbl_1_bss_13428[id - 1], sizeof(Player3B5FB0));
-            } else if (Team_IsArrange(arg2) != 0) {
+            } else if (Team_IsArrange((s32)arg2) != 0) {
                 src = Arrange_GetTeam((u32)arg2) + 0x7C + k * 0xE4;
                 if ((u16)Player_GetSavedNameLetter(src, 0) != 0xFFFF)
                     Player_Pack(PlayerOf(self, idx + k), src);

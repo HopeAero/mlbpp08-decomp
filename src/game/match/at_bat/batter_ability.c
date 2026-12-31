@@ -10,6 +10,7 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
+#include "game/match/at_bat/at_bat_input.h"
 
 extern s32 Math_ClampBetween(s32, s32, s32);
 extern u8 *gAtBat;
@@ -336,7 +337,6 @@ extern s32 Match_IsLifeMode(void);
 extern u8 Injury_GetLoweredBatterAbilities(u32);
 extern s8 Player_GetVersusLeftyTrait(void *);
 extern s8 Player_GetClutchTrait(void *);
-extern void SuccessMatch_MarkOwnCharge(void *, s32);
 
 #pragma push
 /* the player who bats in that place of the batting order */
@@ -550,7 +550,7 @@ void Batter_CalcPowerAndContact(void) {
         }
         AT_BAT_265E0C->unk37CD1 = 0;
         AT_BAT_265E0C->lastPitcherPlayer = MATCH_265E0C(u8, 0x19F98);
-        SuccessMatch_MarkOwnCharge(&AT_BAT_265E0C->lastPitcherRecord, 1);
+        SuccessMatch_MarkOwnCharge((u8 *)&AT_BAT_265E0C->lastPitcherRecord, 1);
         AT_BAT_265E0C->lastPitcherRecord = MATCH_265E0C(s32, 0x19FAC);
     }
 }

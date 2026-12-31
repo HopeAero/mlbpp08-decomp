@@ -13,6 +13,7 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
 #include "game/arrange/team_mark.h"
+#include "game/arrange/arrange_team.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -403,7 +404,6 @@ extern "C" void TeamLogo_ShowKind(void *arg0) {
  * the second set is the one used when the sprite's 0xE0 flag is on. */
 typedef struct PictureRef { s32 resource; s32 archive; } PictureRef;
 extern void TeamLogo_CreateListDrawing(u8 *);
-extern void *Arrange_BuildWorkTeam(u8, u8, u8, u8, void *);
 
 /* Tells whether a team logo is showing the big mark of an Arrange team. */
 s32 TeamLogo_HasBigMark(void *__restrict arg0) {
@@ -546,7 +546,7 @@ extern "C" void TeamLogo_LoadPicture(void *arg0) {
     } else if (Team_IsArrange(panel->id) || Team_IsExpansion(panel->id)) {
         switch (panel->source) {
         case 1:
-            TeamLogo_ShowArrangeTeam(panel, Arrange_BuildWorkTeam(panel->group[0], panel->group[1], panel->group[2], panel->group[3],
+            TeamLogo_ShowArrangeTeam(panel, (void *)Arrange_BuildWorkTeam(panel->group[0], panel->group[1], panel->group[2], panel->group[3],
                                           panel->player));
             break;
         case 2:

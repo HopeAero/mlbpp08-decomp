@@ -18,6 +18,7 @@ void DiscErrorScreen_SetMessage(u8 *, s32);
 s32 FileLoader_AreLoaded(void *, void *);
 s32 FileLoader_Init(void *, s32);
 s32 FileLoader_IsLoaded(void *, s32);
+s32 FileLoader_RequestInto(void *, s32, void *, void *);
 
 #ifdef __cplusplus
 }

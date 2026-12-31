@@ -30,6 +30,13 @@
 #include "engine/gfx/camera.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/match/hud/replay_wipe.h"
+#include "engine/sound/sound_director.h"
+#include "game/edit/looks_editor.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/controller_prompt.h"
+#include "game/ui/panel.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -60,7 +67,6 @@ public:
 };
 #pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void fn_1_16070(void *, s32);
 
 extern const f32 lbl_1_rodata_BFD4;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; } SlotCC4D0;
@@ -103,14 +109,8 @@ extern void *Scene_GetManager(void);
 #pragma scheduling reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Screen_ForgetChild(void *, void *);
-extern void Screen_SetState(void *, s32);
-extern void Math_ClearVec4(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, s32);
-extern "C" struct MenuWidget *Screen_CreatePanel(void *, s32);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -829,17 +829,14 @@ void* MainMenu_New(void* arg0) {
 extern "C" {
 extern void *lbl_1_data_1484C[];
 void *ListCursor_Create(void *);
-void Math_ClearVec4(void *);
-void Math_CopyVec4_F118(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 Vec *Math_SetVec4(Vec *, f32, f32, f32);
-Color *Math_SetFourFloats(Color *, f32, f32, f32, f32);
 void *Scene_GetManager(void);
 s32 Scene_LoadCursor(void *, s32, s32);
 void ListCursor_InitGrid(void *, s32, s32, s32, s32);
 s32 Match_GetGameMode(void);
 s32 Scene_GetPrevious(void *);
-void Fade_UncoverFrom(s32, s32, s32, s32);
+s32 Fade_UncoverFrom(s32, s32, s32, s32);
 f32 Fade_GetOpacity(void);
 s32 Fade_SetColorVector(void *);
 void Match_SetGameMode(s32);
@@ -911,8 +908,8 @@ extern "C" void *MainMenu_Create(void *arg0) {
         self->face[i][1] = 0;
         self->face[i][2] = 0;
         self->face[i][3] = 0;
-        Math_CopyVec4_F118(self->labelSpeed[i], (s32)Math_SetVec4(&speed, 0.0f, 0.0f, 0.0f));
-        Math_CopyVec4_F118(self->labelAngle[i], (s32)Math_SetVec4(&angle, 0.0f, 0.0f, 0.0f));
+        Math_CopyVec4_F118(self->labelSpeed[i], (void *)Math_SetVec4(&speed, 0.0f, 0.0f, 0.0f));
+        Math_CopyVec4_F118(self->labelAngle[i], (void *)Math_SetVec4(&angle, 0.0f, 0.0f, 0.0f));
         self->shine[i] = 0;
         self->shineAngle[i] = 6.2831855f;
         self->pulseCount[i] = 0;
@@ -920,7 +917,7 @@ extern "C" void *MainMenu_Create(void *arg0) {
     }
     {
         Vec swing;
-        Math_CopyVec4_F118(self->unk2B30, (s32)Math_SetVec4(&swing, -0.2f, -0.2f, -0.2f));
+        Math_CopyVec4_F118(self->unk2B30, (void *)Math_SetVec4(&swing, -0.2f, -0.2f, -0.2f));
     }
     for (i = 0; i < 2; i++) {
         self->remoteArt[i] = 0;
@@ -936,11 +933,11 @@ extern "C" void *MainMenu_Create(void *arg0) {
         Fade_UncoverFrom(30, 0, 0, 0);
     } else if (0.0f != Fade_GetOpacity()) {
         Color fade;
-        Fade_SetColorVector(Math_SetFourFloats(&fade, 0.0f, 0.0f, 0.0f, Fade_GetOpacity()));
+        Fade_SetColorVector((Color *)Math_SetFourFloats(&fade, 0.0f, 0.0f, 0.0f, Fade_GetOpacity()));
         Fade_UncoverFrom(30, 0, 0, 0);
     } else {
         Color fade;
-        Fade_SetColorVector(Math_SetFourFloats(&fade, 0.0f, 0.0f, 0.0f, Fade_GetOpacity()));
+        Fade_SetColorVector((Color *)Math_SetFourFloats(&fade, 0.0f, 0.0f, 0.0f, Fade_GetOpacity()));
     }
     Match_SetGameMode(12);
     *(s16 *)(Match_GetPracticeSettings() + 6) = 0;
@@ -1096,10 +1093,8 @@ s32 MergedPad_IsGcPadConnected(void *);
 s32 MergedPad_GetDeviceKind(void *);
 void Node3D_SetRotationY(void *, f32);
 f32 fn_1_CF020(Quad *);
-void TexQuad_Show(Quad *, s32);
 void Screen_SetQuadAlpha(void *, f32);
 void Node3D_SetRotationZ(void *, f32);
-u16 *MainMenu_GetHelpText(s32);
 void MainMenu_AnimateButtons(MainMenu *);
 void MainMenu_PulseButtonPlates(MainMenu *);
 void MainMenu_SortButtons(MainMenu *);
@@ -1208,7 +1203,7 @@ extern "C" void MainMenu_Update(MainMenu *self) {
         Screen_AttachNode(self->flash, (void *)&self->buttonPart[1][ListCursor_GetIndex(self->cursor)]);
         pos = Layout_GetPlace(0xB3, sFlashLocator[ListCursor_GetIndex(self->cursor)]);
         Pane_SetPosXY(self->flash, pos[0], pos[1]);
-        self->helpText->SetText(MainMenu_GetHelpText(sModeHelp[MainMenu_GetChosenMode(self)]));
+        self->helpText->SetText((u16 *)MainMenu_GetHelpText(sModeHelp[MainMenu_GetChosenMode(self)]));
         MainMenu_SortButtons(self);
         self->labelAngle[ListCursor_GetIndex(self->cursor)][1] -= sLabelSpin;
     }
@@ -1306,7 +1301,6 @@ void MainMenu_UpdateLeave(void *arg0) {
 }
 /* Runs the "attach the controller" dialog, then leaves for the chosen mode. */
 #pragma cplusplus on
-extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern "C" void Input_SetControllerType(s32, s32);
 #pragma opt_common_subs off
 /* Runs the window that explains the controls of the mode chosen; on A it enters the mode. */
@@ -1428,34 +1422,28 @@ s32 MainMenu_IsLeaveOver(void *arg0) {
 
 extern "C" {
 Vec *Math_SetVec4(Vec *, f32, f32, f32); /* w = 1 */
-Color *Math_SetFourFloats(Color *, f32, f32, f32, f32);
 FRect *Math_SetRect(FRect *, f32, f32, f32, f32);
 }
 
 extern "C" {
-void *Screen_GetLayer(MainMenu *, s32);
 void Node3D_SetUniformScale(void *, f32);
 void Node3D_SetRotationZ(void *, f32);
 Node3D *PictureModel_NewFromGroup(void *, s32, s32, f32, f32, s32);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
 void Node3D_SetScale(void *, void *);
-MenuWidget *Screen_CreatePanel(void *, s32);
 void *Surf_Create(s32, void **, s32, void **, s32);
 MenuWidget *Label_Add(void *, s32, s32);
-u16 *MainMenu_GetHelpText(s32);
 Quad *TexQuad_New(void *, void *, void *, s32, Color *, Color *, Color *, Color *);
-void TexQuad_SetIgnoreParent(Quad *, s32);
+void TexQuad_SetIgnoreParent(void *, s32);
 void TexQuad_SetTexelRect(Quad *, s32, s32, s32, s32);
 void TexQuad_SetSize(void *, f32, f32);
 void *TexQuad_GetRenderState(Quad *);
 void *TexQuad_GetModel(Quad *);
-void TexQuad_Show(Quad *, s32);
 void Screen_SetQuadAlpha(void *, f32);
 void CursorFrame_SetSize(void *, f32, f32);
 void Quad_SetRect(void *, void *);
 void Quad_SetCornerColor(void *, s32, void *);
-MenuWidget *ControllerPrompt_New(void *);
 void Input_SetControllerType(s32, s32);
 u16 fn_1_D0824(const MenuRect *);
 u16 fn_1_D082C(const MenuRect *);
@@ -1524,7 +1512,7 @@ extern "C" void MainMenu_Build(MainMenu *self) {
     Node3D_SetY(&self->ring[0], 1769.0f);
     Node3D_SetY(&self->ring[1], -1655.0f);
 
-    self->unk30B0 = Screen_CreatePanel(Screen_GetLayer(self, 4), 6);
+    self->unk30B0 = (MenuWidget *)Screen_CreatePanel((void *)Screen_GetLayer(self, 4), 6);
     Pane_SetRoot(self->unk30B0, 0);
     self->unk30B0->vf3C(486.0f, 92.0f);
     pos = Layout_GetPlace(0xB3, 0x40000090);
@@ -1538,11 +1526,11 @@ extern "C" void MainMenu_Build(MainMenu *self) {
     Pane_SetRoot(&self->teamNode, 0);
     Picture_SetData(&self->teamNode, fn_1_B9BC8(self->teamSurf));
 
-    self->helpText = Label_Add(Screen_GetLayer(self, 4), 0x90, 0x30);
+    self->helpText = Label_Add((void *)Screen_GetLayer(self, 4), 0x90, 0x30);
     Pane_SetRoot(self->helpText, 0);
     pos = Layout_GetPlace(0xB3, 0x400000C8);
     Pane_SetPosXY(self->helpText, pos[0], pos[1]);
-    self->helpText->SetText(MainMenu_GetHelpText(sModeHelp[MainMenu_GetChosenMode(self)]));
+    self->helpText->SetText((u16 *)MainMenu_GetHelpText(sModeHelp[MainMenu_GetChosenMode(self)]));
 
     self->ovalArt[0][0] = FileData_LoadTexture(0xB3, 0x4006AB80);
     self->ovalArt[0][1] = FileData_LoadPalette(0xB3, 0x4007ADC0);
@@ -1561,10 +1549,10 @@ extern "C" void MainMenu_Build(MainMenu *self) {
 
         Screen_AttachNode(&self->buttonPart[0][bi], (void *)&self->button[bi]);
         Node3D_SetIgnoreParent(&self->buttonPart[0][bi], 0);
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->buttonQuad[0][bi] = TexQuad_New(&self->button[bi], self->ovalArt[0][0], self->ovalArt[0][1], 0x12,&cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_SetIgnoreParent(self->buttonQuad[0][bi], 0);
         TexQuad_SetTexelRect(self->buttonQuad[0][bi], fn_1_D0824(&sOvalBody[0]), fn_1_D082C(&sOvalBody[0]),
@@ -1574,10 +1562,10 @@ extern "C" void MainMenu_Build(MainMenu *self) {
 
         {
         Color d, c, b, a;
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->buttonQuad[1][bi] = TexQuad_New(TexQuad_GetModel(self->buttonQuad[0][bi]), self->ovalArt[1][0], self->ovalArt[1][1], 0x12,&cornerD, &cornerC, &cornerB, &cornerA);
         }
         TexQuad_SetIgnoreParent(self->buttonQuad[1][bi], 0);
@@ -1593,10 +1581,10 @@ extern "C" void MainMenu_Build(MainMenu *self) {
 
         {
         Color d, c, b, a;
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->buttonQuad[2][bi] = TexQuad_New(TexQuad_GetModel(self->buttonQuad[0][bi]), self->ovalArt[2][0], self->ovalArt[2][1], 0xA,&cornerD, &cornerC, &cornerB, &cornerA);
         }
         TexQuad_SetIgnoreParent(self->buttonQuad[2][bi], 0);
@@ -1612,10 +1600,10 @@ extern "C" void MainMenu_Build(MainMenu *self) {
         Node3D_SetY(&self->buttonPart[2][bi], -12.0f);
         {
         Color d, c, b, a;
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->buttonQuad[3][bi] = TexQuad_New(&self->buttonPart[2][bi], self->ovalArt[2][0], self->ovalArt[2][1], 0xA,&cornerD, &cornerC, &cornerB, &cornerA);
         }
         TexQuad_SetIgnoreParent(self->buttonQuad[3][bi], 0);
@@ -1661,10 +1649,10 @@ extern "C" void MainMenu_Build(MainMenu *self) {
             void *pal = FileData_LoadPalette(0xB3, mode->pal);
             {
             Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->face[fi][fj] = TexQuad_New(&self->buttonPart[3][fi], tex, pal, 0x12,&cornerD, &cornerC, &cornerB, &cornerA);
             }
             TexQuad_SetIgnoreParent(self->face[fi][fj], 0);
@@ -1709,11 +1697,11 @@ extern "C" void MainMenu_Build(MainMenu *self) {
     Screen_AttachNode(self->dialogBox, (void *)&self->dialogLayer);
     Pane_SetRoot(self->dialogBox, 0);
     { FRect rect; Quad_SetRect(self->dialogBox, Math_SetRect(&rect, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight())); }
-    { Color c; Quad_SetCornerColor(self->dialogBox, 0, Math_SetFourFloats(&c, 0.0f, 0.0f, 0.0f, 0.75f)); }
-    { Color c; Quad_SetCornerColor(self->dialogBox, 1, Math_SetFourFloats(&c, 0.0f, 0.0f, 0.0f, 0.75f)); }
-    { Color c; Quad_SetCornerColor(self->dialogBox, 2, Math_SetFourFloats(&c, 0.0f, 0.0f, 0.0f, 0.75f)); }
-    { Color c; Quad_SetCornerColor(self->dialogBox, 3, Math_SetFourFloats(&c, 0.0f, 0.0f, 0.0f, 0.75f)); }
-    self->dialog = ControllerPrompt_New(&self->dialogLayer);
+    { Color c; Quad_SetCornerColor(self->dialogBox, 0, (Color *)Math_SetFourFloats(&c, 0.0f, 0.0f, 0.0f, 0.75f)); }
+    { Color c; Quad_SetCornerColor(self->dialogBox, 1, (Color *)Math_SetFourFloats(&c, 0.0f, 0.0f, 0.0f, 0.75f)); }
+    { Color c; Quad_SetCornerColor(self->dialogBox, 2, (Color *)Math_SetFourFloats(&c, 0.0f, 0.0f, 0.0f, 0.75f)); }
+    { Color c; Quad_SetCornerColor(self->dialogBox, 3, (Color *)Math_SetFourFloats(&c, 0.0f, 0.0f, 0.0f, 0.75f)); }
+    self->dialog = (MenuWidget *)ControllerPrompt_New(&self->dialogLayer);
     Pane_SetRoot(self->dialog, 0);
     Input_SetControllerType(0, 5);
     Input_SetControllerType(1, 5);
@@ -1776,7 +1764,7 @@ extern "C" void MainMenu_AnimateButtons(MainMenu *self) {
 
     Math_ClearVec4(&scale);
     for (i = 0; i < 12; i++) {
-        Math_CopyVec4_F118(&scale, (s32)Node3D_GetScale(&self->button[i]));
+        Math_CopyVec4_F118(&scale, (void *)Node3D_GetScale(&self->button[i]));
         if (i == ListCursor_GetIndex(self->cursor)) {
             f32 x;
             f32 y;
@@ -2000,25 +1988,9 @@ extern void Screen_EndSheet(void *);
 extern void Screen_GoToNextScene(void *);
 extern void Screen_Resume(void *);
 extern void Screen_RunState(void *);
-extern void Screen_StartBuild(void *);
 extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void *);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const u8 lbl_1_rodata_C6F0[112] = {
     0, 224, 1, 17, 1, 0, 1, 13, 1, 20, 1, 10, 1, 9, 1, 0, 0, 0, 1, 7, 1, 10, 1, 17, 1, 0, 1, 14, 0, 0, 0, 224, 1,
     19, 1, 3, 1, 4, 0, 253, 1, 4, 1, 15, 1, 4, 1, 10, 1, 9, 0, 0, 0, 232, 1, 10, 0, 255, 1, 0, 0, 9, 31, 254, 0,

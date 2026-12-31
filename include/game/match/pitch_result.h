@@ -43,6 +43,7 @@ void PitchResult_BuildParts(void *);
 void PitchResult_ShowTeam(void *);
 s32 PitchResult_SumCounts(void *, void *);
 void PitchResult_MirrorCounts(void *, void *);
+void TableRow_AddNumber(void *, void *);
 
 #ifdef __cplusplus
 }

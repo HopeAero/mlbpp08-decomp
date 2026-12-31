@@ -21,6 +21,11 @@
 #include "game/match/hud/replay_wipe.h"
 #include "game/menu/main_menu.h"
 #include "game/roster/player_card.h"
+#include "engine/2d/picture.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/gfx/random.h"
+#include "engine/sound/sound_director.h"
+#include "game/edit/looks_editor.h"
 
 typedef struct DD6A8Slot {
     u8 flags : 5;
@@ -42,7 +47,6 @@ static inline u8 DD6A8_LimitByte(u8 value, u8 max)
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern void *Picture_Create(void *);
 static inline void E592C_Free(void **slot) {
     if (*slot != 0) {
         Memory_DeleteArray(*slot);
@@ -57,7 +61,6 @@ struct VObjD9998 {
 extern void FileLoader_ReleaseList(void *, s32);
 const u32 lbl_1_rodata_E3D0[] = { 31, 1607, 1636, 0 };
 void *PointsScreen_Create(void *);
-extern void Screen_SetState(void *, int);
 typedef struct E3564_Entry {
     void *unk0;
     void *unk4;
@@ -125,7 +128,6 @@ static inline int fn_1_E740C_valid(u32 idx) {
 
 #pragma dont_inline reset
 
-extern s32 FileLoader_IsLoaded(void*, s32);
 
 #pragma dont_inline on
 
@@ -452,7 +454,6 @@ struct Points_E0D88 {
 extern "C" {
 void *SlideGroup_Create(void *);
 void Math_ClearVec4(f32 *);
-void *Picture_Create(void *);
 }
 extern void *lbl_1_data_16080[];
 /* the pictures: title pieces for each kind of screen, captions, where each digit goes */
@@ -539,7 +540,6 @@ extern "C" void *PointsScreen_Create(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Picture_Destroy(void *, s32);
 extern void *lbl_1_data_16080[];
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -715,7 +715,6 @@ extern "C" void PointsScreen_Build(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 void Screen_Update(void *);
-void Picture_Load(void *, int, void *);
 void Shop_EarnPoints(s32);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 void SlideGroup_Update(void *);
@@ -723,8 +722,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-s16 *Layout_GetPlace(s32, s32);
-void Screen_SetState(void *, int);
 void PointsScreen_UpdateDigits(Points_E0D88 *);
 void PointsScreen_UpdateParty(Points_E0D88 *);
 }
@@ -741,7 +738,7 @@ extern "C" void PointsScreen_Update(Points_E0D88 *self) {
                 for (i = 0; i < 6; i++, d++) {
                     if (d->state == 3) d->state = 2;
                 }
-                if (self->mode == 0) Picture_Load(self->caption, 0x664, (void *)s_caption_E0D88[1]);
+                if (self->mode == 0) Picture_Load(self->caption, 0x664, (s32)s_caption_E0D88[1]);
             } else {
                 self->wait--;
                 Digit_E0D88 *d = self->digit;
@@ -750,7 +747,7 @@ extern "C" void PointsScreen_Update(Points_E0D88 *self) {
                         d->state = 2;
                         if (i == 0) {
                             self->partyTime = 0x78;
-                            Picture_Load(self->caption, 0x664, (void *)s_caption_E0D88[1]);
+                            Picture_Load(self->caption, 0x664, (s32)s_caption_E0D88[1]);
                         }
                     }
                 }
@@ -914,13 +911,10 @@ void fn_1_E1C94(void) {
 typedef struct Colour_E1C98 { f32 r, g, b, a; } __attribute__((aligned(16))) Colour_E1C98;
 #pragma cplusplus on
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 Colour_E1C98 *Math_SetRect(Colour_E1C98 *, f32, f32, f32, f32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Picture_SetData(void *, void *);
 void *TexQuad_NewFromFile(void *, s32, s32, s32, s32, Colour_E1C98 *, Colour_E1C98 *, Colour_E1C98 *, Colour_E1C98 *);
-void TexQuad_Show(void *, s32);
 }
 /* builds the screen: background, title, the six digits, the question with its two answers, the confetti and the sparks */
 extern "C" void PointsScreen_BuildParts(void *arg0) {
@@ -936,10 +930,10 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
     if (self->mode == 0) {
         for (s32 j = 0; j < 3; j++) SurfBuilder_AddFromFile(self->titleImage, 0x664, s_longTitle_E0D88[j]);
         Screen_AttachNode(self->title, (void *)self->page);
-        Picture_Load(self->title, 0x664, SurfBuilder_Build(self->titleImage, 1));
+        Picture_Load(self->title, 0x664, (s32)SurfBuilder_Build(self->titleImage, 1));
         Pane_SetRoot(self->title, 0);
         Screen_AttachNode(self->caption, (void *)self->page);
-        Picture_Load(self->caption, 0x664, (void *)s_caption_E0D88[0]);
+        Picture_Load(self->caption, 0x664, (s32)s_caption_E0D88[0]);
         Pane_SetRoot(self->caption, 0);
         Screen_AttachNode(self->counter, (void *)self->page);
         Pane_SetRoot(self->counter, 0);
@@ -968,7 +962,7 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
     } else if (self->mode == 1) {
         for (s32 j = 0; j < 2; j++) SurfBuilder_AddFromFile(self->titleImage, 0x664, s_shortTitle_E0D88[j]);
         Screen_AttachNode(self->title, (void *)self->page);
-        Picture_Load(self->title, 0x664, SurfBuilder_Build(self->titleImage, 1));
+        Picture_Load(self->title, 0x664, (s32)SurfBuilder_Build(self->titleImage, 1));
         Pane_SetRoot(self->title, 0);
     }
     Screen_AttachNode(self->menu, (void *)Screen_GetLayer(self, 9));
@@ -998,7 +992,7 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
         cornerB = *(Colour_E1C98 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerC = *(Colour_E1C98 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerD = *(Colour_E1C98 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-        self->paper[i] = TexQuad_NewFromFile(Screen_GetLayer(self, 13), 0x664, s_partyImage_E0D88[1], s_partyColours_E0D88[1], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
+        self->paper[i] = TexQuad_NewFromFile((void *)Screen_GetLayer(self, 13), 0x664, s_partyImage_E0D88[1], s_partyColours_E0D88[1], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_Show(self->paper[i], 0);
     }
     for (i = 0; i < 100; i++) {
@@ -1007,7 +1001,7 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
         cornerB = *(Colour_E1C98 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerC = *(Colour_E1C98 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerD = *(Colour_E1C98 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-        self->spark[i] = TexQuad_NewFromFile(Screen_GetLayer(self, 13), 0x664, s_partyImage_E0D88[0], s_partyColours_E0D88[0], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
+        self->spark[i] = TexQuad_NewFromFile((void *)Screen_GetLayer(self, 13), 0x664, s_partyImage_E0D88[0], s_partyColours_E0D88[0], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_Show(self->spark[i], 0);
     }
 }
@@ -1135,10 +1129,9 @@ extern "C" void PointsScreen_UpdateParty(Points_E0D88 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Random_GetRange(s32, void *);
 /* a random number below the limit */
 s32 Rand_GetUpTo(s32 arg0) {
-    return Random_GetRange(0, (void *)arg0);
+    return Random_GetRange(0, (s32)arg0);
 }
 
 f32 fn_1_E2BF0(u8 *arg0) {
@@ -1328,9 +1321,9 @@ s32 *File_DestroyRequest(s32 *arg0, s32 arg1) {
 }
 
 extern void FileLoader_RequestList(void *, s32);
-extern void FileLoader_AreLoaded(void *, s32);
 /* Asks for a list of files to be loaded and remembers which list it was. */
-void File_RequestList(s32 *arg0, s32 arg1) {
+void File_RequestList(s32 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     *arg0 = arg1;
     FileLoader_RequestList(Engine_GetFiles(), *arg0);
 }
@@ -1348,7 +1341,7 @@ s32 File_HasRequest(s32 *arg0) {
 
 /* Tells whether the files of a request are in memory. */
 void File_IsRequestReady(s32 *arg0) {
-    FileLoader_AreLoaded(Engine_GetFiles(), *arg0);
+    FileLoader_AreLoaded(Engine_GetFiles(), (void *)*arg0);
 }
 
 /* an empty pool of buffers */
@@ -1424,7 +1417,6 @@ void FilePool_FreeMemory(void *arg0) {
 }
 
 void FilePool_Release(E3564_Pool *arg0, s32 arg1);
-extern s32 FileLoader_RequestInto(void *, void *, void *, s32);
 #pragma push
 #pragma function_align 4
 /* Loads the file one user needs, sharing it if it was already in the store. */
@@ -1451,7 +1443,7 @@ void FilePool_Load(E3564_Pool *arg0, void *arg1, s32 arg2) {
                 if (q->unk4 == 0) {
                     q->unk4 = arg0->unk194[arg2];
                     q->unk8 = 1;
-                    FileLoader_RequestInto(Engine_GetFiles(), q->unk4, q->unk0, arg0->unk4);
+                    FileLoader_RequestInto(Engine_GetFiles(), (s32)q->unk4, q->unk0, (void *)arg0->unk4);
                     break;
                 }
                 q++;
@@ -1492,17 +1484,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 struct SparkPlan_E0D88 s_sparkPlan_E0D88[20] = {
     { 110.0f, 120.0f, 1.0f, 0.0f, 119 },
     { 220.0f, 100.0f, 0.5f, 0.0f, 115 },

@@ -8,6 +8,7 @@
 #include "engine/file/surf.h"
 #include "game/arrange/team_mark.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/file/file_data.h"
 
 typedef struct {
     u8 pad[0xDC];
@@ -19,8 +20,6 @@ typedef struct {
 } TexturePaletteState49010;
 
 extern void *lbl_1_data_4510[68];
-extern void *FileData_LoadTexture(s32, s32);
-extern s32 FileData_LoadPalette(s32, s32);
 
 #pragma cplusplus on
 class VObjDel4A8B4 { public: virtual void v08(s32); };
@@ -195,10 +194,10 @@ extern void Surf_SetAllQuads(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #pragma optimization_level 4
 static inline void Load48DB4(Obj48DB4b *obj, s32 e0, s32 i) {
         obj->texture = FileData_LoadTexture(ids48[i], lbl_1_data_45A8[i]);
-        obj->palettes[0] = FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][0]);
-        obj->palettes[1] = FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][1]);
-        obj->palettes[2] = FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][2]);
-        obj->palettes[3] = FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][3]);
+        obj->palettes[0] = (s32)FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][0]);
+        obj->palettes[1] = (s32)FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][1]);
+        obj->palettes[2] = (s32)FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][2]);
+        obj->palettes[3] = (s32)FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][3]);
         obj->material = Surf_Create(1, &obj->texture, 4, obj->palettes, 1);
         Surf_SetAllQuads(obj->material, 0, e0, 0, 0, 0, 0, 0x9e, 0xbe, 0);
 }
@@ -263,10 +262,10 @@ extern "C" void *TeamMarkPicture_Destroy(void *arg0, s32 arg1) {
 void TeamMarkPicture_SetMark(TexturePaletteState49010 *state, s32 index) {
     state->resourceIndex = index;
     state->texture = FileData_LoadTexture(ids48[index], lbl_1_data_45A8[index]);
-    state->palettes[0] = FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][0]);
-    state->palettes[1] = FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][1]);
-    state->palettes[2] = FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][2]);
-    state->palettes[3] = FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][3]);
+    state->palettes[0] = (s32)FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][0]);
+    state->palettes[1] = (s32)FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][1]);
+    state->palettes[2] = (s32)FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][2]);
+    state->palettes[3] = (s32)FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][3]);
     Surf_SetTextures(state->material, 1, (u32)&state->texture);
     Surf_SetPalettes(state->material, 4, (u32)state->palettes);
 }

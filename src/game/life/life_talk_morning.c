@@ -8,6 +8,12 @@
 #include "game/life/life_player.h"
 #include "game/life/life_talk_match.h"
 #include "game/life/life_people.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_talk_call.h"
+#include "game/life/life_talk_day.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
 typedef struct UnkBits_1_3A0 {
     u32 unk0;
     u32 unk4_0 : 12;
@@ -24,7 +30,6 @@ typedef struct UnkBits_1_47B72C {
     u32 unk0_8 : 24;
 } UnkBits_1_47B72C;
 
-extern void *LifeDay_GetFlags(void);
 int LifeDayFlags_IsFormHeld(void *);
 void LifeDayFlags_SetFormHeld(void *, int);
 s32 *LifeAwardLineList_FindEntry(void *, u32);
@@ -43,9 +48,6 @@ struct fn_1_4072EC_cls {
 #pragma use_lmw_stmw reset
 
 s32 LifeContact_GetKind(void);
-void fn_1_46E358(s32);
-u16 LifeContact_GetId(s32);
-s32 LifeContact_GetPersonId(s32);
 s32 Life_GetPlayerId(void);
 s32 Season_GetToday(void);
 s32 Life_GetSpouse(void);
@@ -54,12 +56,12 @@ static inline u16 fn_1_479AA0_GetId(s32 obj) {
     u16 id;
 
     kind = LifeContact_GetKind();
-    fn_1_46E358(obj);
+    fn_1_46E358((s32 *)obj);
     id = 0;
     if (kind == 1) {
-        id = LifeContact_GetId(obj);
+        id = LifeContact_GetId((void *)obj);
     } else if (kind == 2) {
-        id = LifeContact_GetPersonId(obj);
+        id = LifeContact_GetPersonId((void *)obj);
     }
     return id;
 }
@@ -69,9 +71,9 @@ static inline u16 fn_1_479AA0_GetId(s32 obj) {
 #pragma use_lmw_stmw reset
 
 void LifeTalk_TellFormHeld(void) {
-    if (LifeDayFlags_IsFormHeld(LifeDay_GetFlags())) {
+    if (LifeDayFlags_IsFormHeld((void *)LifeDay_GetFlags())) {
         LifeTalk_QueueStory(0x60, 0);
-        LifeDayFlags_SetFormHeld(LifeDay_GetFlags(), 0);
+        LifeDayFlags_SetFormHeld((void *)LifeDay_GetFlags(), 0);
     }
 }
 
@@ -86,18 +88,14 @@ void LifeDayFlags_SetFormHeld(void *arg0, int arg1) {
 }
 typedef struct { u8 data[0x120]; } List47B3B4;
 extern void Life_AddFans(s32);
-extern s32 Season_GetCalendar(void);
 extern u32 LifeDayFlags_IsRecovered(UnkBits_1_3A0 *);
 extern void LifeDayFlags_SetRecovered(UnkBits_1_3A0 *, u32);
 extern void LifeDayFlags_SetBabyBorn(UnkBits_1_47B72C *, u32);
 extern u32 LifeDayFlags_IsBabyExpected(u32 *);
 extern void LifeDayFlags_SetBabyExpected(UnkBits_1_47B72C *, u32);
 extern void LifeSceneQueue_Add(void *, s32);
-extern void *Life_GetBabyDueDay(void);
-extern s32 Season_GetMonthAt(s32, void *);
-extern s32 Season_GetDayOfMonthAt(s32, void *);
-extern s32 Season_IsStopDay(s32, s32, u32);
-extern s32 Awards_IsWinner(s32, s32, u16);
+extern s32 Life_GetBabyDueDay(void);
+extern s32 Season_IsStopDay(void *, s32, s32);
 extern void Life_AddRankPoints(s32);
 extern void *LifeAwardLineList_Create(void *);
 extern void *LifeAwardLineList_Destroy(void *, int);
@@ -108,11 +106,11 @@ extern s32 *LifeAwardLineList_GetAt(void *, u32);
 #pragma use_lmw_stmw on
 /* news of the day that wait to be told: a new friend, a date that was missed and what a game brought */
 void LifeTalk_TellMorningNews(void) {
-    if (LifeDayFlags_IsRecovered(LifeDay_GetFlags()) != 0) {
+    if (LifeDayFlags_IsRecovered((void *)LifeDay_GetFlags()) != 0) {
         LifeTalk_QueueStory(0xDB, 0);
-        LifeDayFlags_SetRecovered(LifeDay_GetFlags(), 0);
+        LifeDayFlags_SetRecovered((void *)LifeDay_GetFlags(), 0);
     }
-    if (LifeDayFlags_IsBabyBorn(LifeDay_GetFlags()) != 0) {
+    if (LifeDayFlags_IsBabyBorn((void *)LifeDay_GetFlags()) != 0) {
         s32 partner = Life_GetSpouse();
         s32 *place = Life_AddBaby();
         s32 character;
@@ -138,9 +136,9 @@ void LifeTalk_TellMorningNews(void) {
         }
         LifeSceneQueue_Add(LifeSceneQueue_Get(), 0x196);
         LifeSceneQueue_Add(LifeSceneQueue_Get(), 0x163);
-        LifeDayFlags_SetBabyBorn(LifeDay_GetFlags(), 0);
+        LifeDayFlags_SetBabyBorn((void *)LifeDay_GetFlags(), 0);
     }
-    if (LifeDayFlags_IsBabyExpected(LifeDay_GetFlags()) != 0) {
+    if (LifeDayFlags_IsBabyExpected((void *)LifeDay_GetFlags()) != 0) {
         s32 talks[7] = { 0x21B, 0x21C, 0x21D, 0x21E, 0x21F, 0x220, 0x221 };
         u16 which = (u16)Life_GetSpouse() - 6;
         void *date;
@@ -149,15 +147,15 @@ void LifeTalk_TellMorningNews(void) {
         if (which > 5) {
             which = 6;
         }
-        date = Life_GetBabyDueDay();
-        month = Season_GetMonthAt(Season_GetCalendar(), date);
-        day = Season_GetDayOfMonthAt(Season_GetCalendar(), date);
+        date = (void *)Life_GetBabyDueDay();
+        month = Season_GetMonthAt((void *)Season_GetCalendar(), (s32)date);
+        day = Season_GetDayOfMonthAt((void *)Season_GetCalendar(), (s32)date);
         LifeTalk_QueueGirlTalk(talks[which], 0);
         LifeTalk_SetNumber(0, month);
         LifeTalk_SetNumber(1, day);
-        LifeDayFlags_SetBabyExpected(LifeDay_GetFlags(), 0);
+        LifeDayFlags_SetBabyExpected((void *)LifeDay_GetFlags(), 0);
     }
-    if (Season_IsStopDay(Season_GetCalendar(), 0, Season_GetToday()) != 0) {
+    if (Season_IsStopDay((void *)Season_GetCalendar(), 0, (u32)Season_GetToday()) != 0) {
         List47B3B4 news;
         u8 i;
         u8 j;

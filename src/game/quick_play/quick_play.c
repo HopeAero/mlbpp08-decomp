@@ -28,6 +28,8 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/roster/player_pack.h"
 #include "game/ui/glyph_text.h"
+#include "game/match/announcer.h"
+#include "game/roster/player_sheet.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -48,7 +50,6 @@ extern void QuickPlay_SetStep(int);
 typedef u16 Arg743014;
 extern void PitchLog_SetResult(Arg743014);
 extern u8 Player_GetPower(void *);
-extern u8 Player_GetContact(u8 *);
 extern u8 Player_GetRunSpeed(void *);
 extern s8 Player_GetStealTacticTrait(void *);
 extern s8 Player_GetStealingTrait(void *);
@@ -155,7 +156,7 @@ extern void QuickPlay_ClearView(void);
 BOOL QuickPlay_IsUserFielding(void);
 extern void QuickPlay_NextStep(void);
 extern s8 Player_GetBuntTrait(void *);
-extern s8 Player_GetSafePitchTrait(s32);
+extern s8 Player_GetSafePitchTrait(void *);
 extern u8 Player_GetMainPosition(void *);
 BOOL QuickPlay_IsUserFielding(void);
 #pragma auto_inline off
@@ -669,7 +670,6 @@ extern s8 Player_GetThrowingTrait(void *);
 extern u8 Player_HasHeadfirstSlideTrait(void *);
 extern s32 Player_HasPivotManTrait(void *);
 extern s8 Player_GetCatcherTrait(void *);
-extern u8 Player_GetErrorResistance(u8 *);
 extern s32 fn_1_724460(void);
 extern s32 QuickPlay_DecideSteal(void);
 extern s32 QuickPlay_GetSwingEagerness(void);
@@ -679,7 +679,6 @@ extern s8 Player_GetQuickReleaseTrait(void *);
 extern s8 Player_GetLuckTrait(void *);
 extern s8 Player_HasGyroballTrait(void *);
 extern s32 Pitch_CalcFlightFrames(f32, u8);
-extern u8 Player_GetArmStrength(u8 *);
 extern void QuickPlay_ProtectOwnPitcher(void);
 extern void QuickPlay_SetPitchQuality(void);
 extern void QuickPlay_NextStep(void);
@@ -919,7 +918,6 @@ void QuickPlay_ChangeSides(void) {
     }
 }
 
-extern void Announcer_CallOuts(void *);
 /* Quick play: adds an out. */
 void QuickPlay_AddOut(void) {
     gMatch[0x1C]++;
@@ -1321,7 +1319,7 @@ void QuickPlay_RollPitch(void) {
             QuickPlay_ResolveBallSwing();
         }
     } else if ((playState->x37715 & 0x22) && !SuccessMatch_IsAnyNow()) {
-        if ((Rand_Range(1) == 0 && Player_GetSafePitchTrait((s32)gameState->x19FA0) < 0) || Rand_Range(3) == 0) {
+        if ((Rand_Range(1) == 0 && Player_GetSafePitchTrait((void *)gameState->x19FA0) < 0) || Rand_Range(3) == 0) {
             QuickPlay_ResolveGuessedSwing();
         } else {
             QuickPlay_ResolveBallSwing();
@@ -1488,11 +1486,10 @@ u8 QuickPlay_RollMissedPitch(void) {
     return 0;
 }
 
-extern u8 Player_GetControl(s32);
 /* Quick play: rolls whether a walk is in fact a batter hit by the pitch, by the pitcher's control. */
 int QuickPlay_RollHitByPitch(void) {
     int ret = 0;
-    u8 v = Player_GetControl(*(s32 *)(gMatch + 0x19FA0));
+    u8 v = Player_GetControl((void *)(*(s32 *)(gMatch + 0x19FA0)));
     switch ((u8)Ability_GetLetter(3, v)) {
     case 0:
         if (Rand_TestPerMille(0x14) != 0) ret = 1;
@@ -2107,7 +2104,7 @@ s32 QuickPlay_RollScoreFromSecond(void) {
 /* Quick play: the runners move one base with a hit, some of them two. */
 void QuickPlay_ResolveSingle(s32 arg0) {
     extern u8 Match_IsPinchHitterAtBat(void);
-    extern u8 Player_GetThrowingHand(s32);
+    extern u8 Player_GetThrowingHand(void *);
     extern void Bases_ScoreRunner(s32);
 
     if (*((u8 *)gAtBat[0] + 0x37772) != 0) {
@@ -2118,7 +2115,7 @@ void QuickPlay_ResolveSingle(s32 arg0) {
             Bases_RemoveRunner(3);
             Bases_RemoveRunner(2);
             Math_AddToCounter(*(u8 **)(gMatch + 0x19F18) + 0xB, 2);
-            if (Player_GetThrowingHand(*(s32 *)(gMatch + 0x19FA0)) == 1) {
+            if (Player_GetThrowingHand((void *)(*(s32 *)(gMatch + 0x19FA0))) == 1) {
                 Math_AddToCounter(*(u8 **)(gMatch + 0x19F18) + 0x28, 2);
             }
             if (Bases_CountScoringAtPitch() != 0) {
@@ -2874,10 +2871,10 @@ s32 QuickPlay_RunPlateAppearance(void) {
    to win it. */
 void QuickPlay_CountHomeRunKind(void) {
     extern u8 **lbl_1_bss_12068;
-    extern u8 Player_GetThrowingHand(s32);
+    extern u8 Player_GetThrowingHand(void *);
     extern void Stats_AddOne(void *);
     typedef struct { u8 a : 2; u8 b : 1; u8 c : 5; } F723C0C;
-    if (Player_GetThrowingHand(*(s32 *)(gMatch + 0x19FA0)) == 1) {
+    if (Player_GetThrowingHand((void *)(*(s32 *)(gMatch + 0x19FA0))) == 1) {
         Stats_AddOne(*(u8 **)(gMatch + 0x19F18) + 0x27);
     }
     if (Bases_CountScoringAtPitch() != 0) {
@@ -3081,7 +3078,7 @@ s8 QuickPlay_RollSwing(void) {
 /* Quick play: rolls whether a safe pitcher avoids the damage when the batter has guessed his pitch. */
 s32 QuickPlay_RollGuessEscape(void) {
     s32 ret = 0;
-    if ((s8)Player_GetSafePitchTrait(*(s32 *)(gMatch + 0x19FA0)) > 0 && Rand_Range(4) == 0) {
+    if ((s8)Player_GetSafePitchTrait((void *)(*(s32 *)(gMatch + 0x19FA0))) > 0 && Rand_Range(4) == 0) {
         ret = 1;
     }
     return ret;

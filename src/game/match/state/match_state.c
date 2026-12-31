@@ -37,6 +37,8 @@
 #include "engine/2d/palette_anim.h"
 #include "game/match/field/defense_formation.h"
 #include "game/menu/keyboard.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/announcer.h"
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -71,8 +73,6 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
-extern s32 FileLoader_IsLoaded(void *, s32);
-extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 extern void MatchState_NextStep(void *);
 #pragma cplusplus on
@@ -194,7 +194,6 @@ extern "C" Vt327B3C *PadManager_GetRemote(void *, s32);
 extern u8 Player_GetBattingSide(void *);
 extern void CommentaryTask_CallClosing(void *);
 extern void CommentaryTask_CallMatchOver(void *);
-extern void Announcer_CallMatchEnd(void *);
 void* MatchState_GetSpareScene(void);
 void* MatchState_GetWalkedInRunScene(void);
 void* MatchState_GetResultScene(void);
@@ -514,7 +513,7 @@ void MatchState_Update(void *arg0) {
 /* Lets go of everything a match used and puts the player's sound settings back. */
 void MatchState_Release(void *arg0) {
     extern s8 *gGameState;
-    extern s8 *Text_GetLanguage(void);
+    extern void *Text_GetLanguage(void);
     void RemoteSpeaker_Close(void);
     void RecordWatch_Close(void);
     void MatchState_ReleaseReplay(void);
@@ -1150,7 +1149,7 @@ void MatchState_RequestFiles(u8 *arg0) {
 /* Waits until the first list of files is loaded. */
 void MatchState_WaitFiles(u8 *arg0)
 {
-    if (FileLoader_AreLoaded(Engine_GetFiles(), *(s32 *)(arg0 + 0x38)) != 0) {
+    if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)(*(s32 *)(arg0 + 0x38))) != 0) {
         MatchState_NextStep(arg0 + 0x3A70);
     }
 }
@@ -1171,7 +1170,7 @@ void MatchState_RequestExtraFiles(u8 *arg0)
 /* Waits until the second list of files is loaded. */
 void MatchState_WaitExtraFiles(u8 *arg0)
 {
-    if (FileLoader_AreLoaded(Engine_GetFiles(), *(s32 *)(arg0 + 0x3C)) != 0) {
+    if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)(*(s32 *)(arg0 + 0x3C))) != 0) {
         MatchState_NextStep(arg0 + 0x3A70);
     }
 }
@@ -1306,7 +1305,6 @@ void MatchState_WaitIntroFade(u8 *arg0) {
 
 /* After a short wait, has the announcer call the first batter; a cut demo ends here. */
 void MatchState_EndIntro(u8 *arg0) {
-    extern void Announcer_CallSideChange(void *);
     s32 n = *(s32 *)(arg0 + 0x44);
     if (n <= 0) {
         if (gMatch[0x3D2] != 0 && arg0[0x64] != 0) {
@@ -1720,7 +1718,7 @@ void MatchState_StartFieldPlay(u8 *arg0)
 
 /* Uncovers the view of the field and starts the play at once. */
 void MatchState_FadeInFieldPlay(u8 *arg0) {
-    void Fade_UncoverFrom(int, int, int, int);
+    s32 Fade_UncoverFrom(s32, s32, s32, s32);
     void MatchState_RunNextStep(s32 *);
     Fade_UncoverFrom(1, 0, 0, 0);
     MatchState_RunNextStep((s32 *)(arg0 + 0x3A70));
@@ -2792,8 +2790,6 @@ extern "C" void MatchState_WaitPauseFiles(u8 *arg0) {
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsSuccessMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern s32 FileLoader_IsLoaded(void *, s32);
-    extern s32 FileLoader_AreLoaded(void *, s32);
     extern void FileLoader_RequestList(void *, s32);
     extern void MatchState_NextStep(void *);
     u8 *v;
@@ -2801,7 +2797,7 @@ extern "C" void MatchState_WaitPauseFiles(u8 *arg0) {
     v = MatchLoad_GetHudFiles();
     if (!(Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsSuccessMode() != 0 || Match_IsLifeMode() != 0)) {
         if (FileLoader_IsLoaded(Engine_GetFiles(), 0x460) == 0) return;
-    } else if (FileLoader_AreLoaded(Engine_GetFiles(), (s32)v) == 0) return;
+    } else if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)v) == 0) return;
     {
         {
             v = ((C2F4F00 *)arg0)->g();
@@ -2825,7 +2821,7 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 void MatchState_WaitPauseModeFiles(void **arg0) {
     extern void MatchState_NextStep(void *);
     s32 p = V2F4FCC_call20(arg0);
-    if (p == 0 || FileLoader_AreLoaded(Engine_GetFiles(), p) != 0) {
+    if (p == 0 || FileLoader_AreLoaded(Engine_GetFiles(), (void *)p) != 0) {
         Match_RequestHudFiles();
         MatchState_NextStep((u8 *)arg0 + 0x3A70);
     }
@@ -2844,10 +2840,10 @@ void MatchState_WaitPausePanels(u8 *arg0) {
 
 /* Creates the cut-in pictures again. */
 void MatchState_CreatePauseCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
+    extern void *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern void MatchState_NextStep(void *);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);
@@ -2880,7 +2876,7 @@ void MatchState_RequestPauseExtraFiles(u8 *arg0) {
 /* Waits until the second list of files is back. */
 void MatchState_WaitPauseExtraFiles(u8 *arg0)
 {
-    if (FileLoader_AreLoaded(Engine_GetFiles(), *(s32 *)(arg0 + 0x3C)) != 0) {
+    if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)(*(s32 *)(arg0 + 0x3C))) != 0) {
         MatchState_NextStep(arg0 + 0x3A70);
     }
 }
@@ -2888,10 +2884,10 @@ void MatchState_WaitPauseExtraFiles(u8 *arg0)
 /* Goes back to the match and applies the changes; if a player was changed, first shows who comes in. */
 void MatchState_ReturnFromPause(u8 *arg0) {
     extern u8 *gMatch;
-    extern u8 *Match_GetChangeState(void);
+    extern s8 *Match_GetChangeState(void);
     extern s32 Ballpark_Show(void *, s32);
     extern void MatchState_SetStep(s32 *, s32);
-    u8 *q = Match_GetChangeState();
+    u8 *q = (u8 *)Match_GetChangeState();
     s32 found = 0;
     if (q != 0) {
         if (*(s32 *)(q + 0xA8) != 0) {
@@ -3468,11 +3464,11 @@ void MatchState_RunHighlights(u8 *arg0) {
 
 /* Asks for the files needed to show the best plays. */
 void MatchState_RequestHighlights(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
+    extern void *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern s32 FileLoader_Request(void *, s32);
     if (MatchState_GetCutIns() == 0) {
-        if (*Text_GetLanguage() == 0) {
+        if (*(s8 *)Text_GetLanguage() == 0) {
             CutIn_New(arg0, 0);
         } else {
             CutIn_New(arg0, 1);
@@ -3486,7 +3482,6 @@ void MatchState_RequestHighlights(u8 *arg0) {
 /* Starts the best plays, with a comment. */
 void MatchState_StartHighlights(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
-    extern s32 FileLoader_IsLoaded(void *, s32);
     extern void Replay_Play(void *, s32);
     extern void CommentaryTask_CallHighlights(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) == 0) {

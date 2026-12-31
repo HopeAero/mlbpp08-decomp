@@ -107,7 +107,7 @@ typedef struct Unk5F3978 {
     u32 unk104_3 : 29;
 } Unk5F3978;
 extern void *lbl_1_data_153F4C[];
-extern void *Schedule_GetSlot(s32, s32);
+extern void *Schedule_GetSlot(void *, s32);
 #pragma cplusplus on
 class Unk5F0FCCDel {
 public:
@@ -666,7 +666,7 @@ extern "C" void DayGamesBoard_Update(u8 *arg0) {
             n = *(s32 *)(*(u8 **)(arg0 + 0x40) + 0x60) - 1;
             *(s32 *)(arg0 + 0x38) = n;
             x = *(u8 **)(arg0 + n * 4 + 0x44);
-            g = (u8 *)Schedule_GetSlot(*(s32 *)(arg0 + 0x3C), n);
+            g = (u8 *)Schedule_GetSlot((void *)(*(s32 *)(arg0 + 0x3C)), n);
             ScoreLine_ShowResult(x, Schedule_GetScore(g, 0), Schedule_GetScore(g, 1));
             c = ((u8 (*)(void))Match_GetHalfInning)();
             GameScoreLine_SetInning(x, ((u8 (*)(void))Match_GetInning)(), c);
@@ -704,14 +704,14 @@ extern "C" void DayGamesBoard_StartSimulation(void *arg0, u32 arg1) {
     }
 }
 
-extern "C" void *Schedule_GetSlot(s32, s32);
+extern "C" void *Schedule_GetSlot(void *, s32);
 extern "C" s32 Schedule_GetGameTeam(void *, s32);
 extern "C" void DayGamesBoard_SetDate(u8 *arg0, s32 arg1) {
     s32 n = 0;
     s32 i;
     *(s32 *)(arg0 + 0x3C) = arg1;
     for (i = 0; i < 16; i++) {
-        void *game = Schedule_GetSlot(*(s32 *)(arg0 + 0x3C), i);
+        void *game = Schedule_GetSlot((void *)(*(s32 *)(arg0 + 0x3C)), i);
         if (Schedule_HasGame((struct Unk5FD28C *)game) == 0) {
             (*(VObj606088 **)(arg0 + n * 4 + 0x44))->vf10(0);
         } else {

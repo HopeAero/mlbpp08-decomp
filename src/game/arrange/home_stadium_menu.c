@@ -15,6 +15,7 @@
 #include "engine/2d/picture_group.h"
 #include "game/arrange/initial_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
 
 #pragma cplusplus on
 struct VObj532A4 {
@@ -42,7 +43,6 @@ struct VObj55498 {
 #pragma cplusplus reset
 
 extern void* lbl_1_data_4CD0[16];
-s32 FileData_LoadPalette(s32, s32);
 void Picture_SetPalettes(void*, void*);
 void* TeamFlag_Create(void*, s32);
 void TeamInitial_SetLetter(void*);
@@ -164,7 +164,7 @@ void TeamFlag_SetCapColor(void *arg0, u32 arg1) {
         Ids513BC ids = {
     { 0x40027d20, 0x40027d60, 0x40027da0, 0x40027de0, 0x40027e20, 0x40027e60, 0x40027ea0, 0x40027ee0, 0x40027f20, 0x40027f60, 0x40027fa0, 0x40027fe0, 0x40028020, 0x40028060, 0x400280a0, 0x400280e0, 0x40028120, 0x40028160, 0x400281a0, 0x400281e0, 0x40028220, 0x40028260, 0x400282a0, 0x400282e0, 0x40028320, 0x40028360, 0x400283a0, 0x400283e0, 0x40028420, 0x40028460, 0x400284a0, 0x400284e0 }
 };
-        M2C_FIELD(arg0, s32 *, 0x1F8) = FileData_LoadPalette(0x219, ids.v[arg1]);
+        M2C_FIELD(arg0, s32 *, 0x1F8) = (s32)FileData_LoadPalette(0x219, ids.v[arg1]);
         TeamFlag_SetMode(arg0, 0);
     }
 }

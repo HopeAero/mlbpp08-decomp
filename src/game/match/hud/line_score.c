@@ -15,6 +15,8 @@
 #include "game/sound/commentary_queue.h"
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
+#include "game/arrange/arrange_team.h"
+#include "game/season/ui/season_team_logo.h"
 s32 teamPlaces19B1EC[2][2] = { { 0x4000B7D0, 0x4000B7D4 }, { 0x4000A020, 0x4000A024 } };
 s32 inningPlaces19B1EC[2][4] = { { 0x4000B7F8, 0x4000B7FC, 0x4000B800, 0x4000B804 }, { 0x4000A048, 0x4000A04C, 0x4000A050, 0x4000A054 } };
 s32 runPlaces19B1EC[2][6] = { { 0x4000B808, 0x4000B80C, 0x4000B810, 0x4000B814, 0x4000B818, 0x4000B81C }, { 0x4000A058, 0x4000A05C, 0x4000A060, 0x4000A064, 0x4000A068, 0x4000A06C } };
@@ -457,12 +459,10 @@ extern "C" void *LineScore_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void TeamLogo_ShowArrangeTeam(void *, s32);
+s32 TeamLogo_ShowArrangeTeam(void *, void *);
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
-void SeasonTeamLogo_SetMatchTeam(void *, Team_19B1EC *);
-s32 Arrange_BuildMatchTeam(Team_19B1EC *);
 void *NumberText_CreateWithStyle(void *, NumberStyle_19B1EC *, s32);
 void NumberText_SetAlign(void *, s32);
 void ButtonPicture_SetButton(void *, s32, s32);
@@ -507,7 +507,7 @@ extern "C" void LineScore_Build(Board_19B1EC *self) {
             u8 id = teams[i]->id;
             TeamLogo_SetTeam(self->teams[i], id);
             if (Team_IsArrange(id)) {
-                TeamLogo_ShowArrangeTeam(self->teams[i], Arrange_BuildMatchTeam(teams[i]));
+                TeamLogo_ShowArrangeTeam(self->teams[i], (void *)(Arrange_BuildMatchTeam((u8 *)teams[i])));
             }
         }
     }

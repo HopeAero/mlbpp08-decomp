@@ -62,6 +62,19 @@ void PlayerSearch_SetThrowingHandFilter(void *, s32);
 void PlayerSearch_AddPitcherTypeFilter(void *, s32);
 void PlayerSearch_Reset(void *);
 void *ClubIdList_DestroyOuter(void *, s32);
+void SeasonFeats_SetBattingFeat(void *, s32, s32, void *);
+void *SeasonFeats_GetBattingFeat(void *, s32, s32);
+void SeasonFeats_SetBattingFeatCount(void *, s32, s32);
+void SeasonFeats_AddBattingFeatCount(void *, s32);
+void *SeasonFeats_ClearBattingFeatRow(void *, s32);
+void SeasonFeats_SetPitchingFeat(void *, s32, s32, void *);
+void *SeasonFeats_GetPitchingFeat(void *, s32, s32);
+void SeasonFeats_SetPitchingFeatCount(void *, s32, s32);
+void SeasonFeats_AddPitchingFeatCount(void *, s32);
+void SeasonFeats_ClearPitchingFeatRow(void *, s32);
+void PlayerSearch_SetSavedNameFilter(void *, void *);
+void PlayerSearch_SetLastNameFilter(void *, void *);
+void PlayerSearch_SetFirstNameFilter(void *, void *);
 
 #ifdef __cplusplus
 }

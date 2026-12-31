@@ -22,21 +22,20 @@
 #include "game/life/life_news.h"
 #include "game/season/trade.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/surf_builder.h"
+#include "game/screen.h"
+#include "game/season/day_simulator.h"
 extern s32 Season_GetEventDate(void *, s32);
 extern void RosterWork_End(void);
 extern void Season_SetDate(void);
 extern void Season_SetToday(void);
-extern s32 Season_GetUserTeam(void);
 extern void Season_GetTeamStadium(void);
 extern void Travel_SetPlace(void);
-extern void SurfBuilder_AddFromFile(void *, void *, s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void UpdateTask_End_4B1C(void *);
 extern void *lbl_1_data_1333E0[];
 extern void *lbl_1_data_13355C[];
 void LifeStatsKind_Clear(void *arg0);
 extern void *Pane_Create(void *);
-extern void Screen_AttachNode(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Vec_Subtract(void *, void *, void *);
 extern void *Pane_Destroy(void *, s32);
@@ -71,7 +70,6 @@ typedef struct UnkFlags40A9 {
 } UnkFlags40A9;
 
 extern void Pane_SetRoot(void *, s32);
-void *SurfBuilder_Create(s32);
 void LifeConditionGauge_Build(void *, void *);
 void *LifeConditionGauge_Create(void *arg0);
 
@@ -179,7 +177,7 @@ typedef struct { u8 p0[0x35]; u8 b35; u8 p36[0x40 - 0x36]; V409E38 a; V409E38 b;
 extern s32 lbl_1_data_1333D8;
 extern s32 lbl_1_data_1333DC;
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" s32 Pane_GetPos(void*);
+extern "C" void *Pane_GetPos(void *);
 extern "C" void Vec_Scale2(void *, void *, f32);
 extern "C" void Vec_Scale(void *, void *, f32);
 extern "C" void Vec_Add(void *, void *, void *);
@@ -217,12 +215,7 @@ extern "C" void LifeConditionGauge_Update(S409E38 *self) {
 #pragma opt_optimizecontrolflow off
 #pragma opt_propagation off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec40A054;
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, void *, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, void *, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void SeasonLayout_GetPictureBoundsByPair(void *, s32, void *);
@@ -233,7 +226,6 @@ extern "C" s32 Life_GetConditionDays(void);
 extern "C" u8 Life_GetConditionDaysPassed(void);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetPlaying(void *, s32);
 #define P40A054(o) (*(void **)(self + (o)))
@@ -263,17 +255,17 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
     u8 *self;
 //END
     self = (u8 *)self_;
-    Screen_AttachNode(self + 0x70, (s32)src);
+    Screen_AttachNode(self + 0x70, (void *)src);
     Pane_SetRoot(self + 0x70, 0);
-    Screen_AttachNode(self + 0x150, (s32)(self + 0x70));
+    Screen_AttachNode(self + 0x150, (void *)((self + 0x70)));
     Pane_SetRoot(self + 0x150, 0);
     Picture_SetAutoPos(self + 0x150, 0);
     P40A054(0x350) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(P40A054(0x350), (void *)0x10EE, s00_40A);
-    SurfBuilder_AddFromFile(P40A054(0x350), (void *)0x10EE, s04_40A);
-    SurfBuilder_AddFromFile(P40A054(0x350), (void *)0x10EE, s08_40A);
+    SurfBuilder_AddGroup(P40A054(0x350), 0x10EE, s00_40A);
+    SurfBuilder_AddFromFile(P40A054(0x350), 0x10EE, s04_40A);
+    SurfBuilder_AddFromFile(P40A054(0x350), 0x10EE, s08_40A);
     Picture_SetData(self + 0x150, SurfBuilder_Build(P40A054(0x350), 1));
-    Screen_AttachNode(self + 0x250, (s32)(self + 0x70));
+    Screen_AttachNode(self + 0x250, (void *)((self + 0x70)));
     Pane_SetRoot(self + 0x250, 0);
     Pane_SetClipping(self + 0x250, 1);
     Pane_SetRectTransformed(self + 0x250, 1);
@@ -338,7 +330,7 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
         SurfBuilder_AddFromFileAt(P40A054(0x354), 0x10EE, s0C_40A[kind], pos.x, pos.y);
     }
     if (flag == 1) {
-        SurfBuilder_AddFromFile(P40A054(0x354), (void *)0x10EE, s20_40A);
+        SurfBuilder_AddFromFile(P40A054(0x354), 0x10EE, s20_40A);
         {
             Vec40A054 v;
             SeasonLayout_GetPicturePosition(&v, 0x10EE, (void *)s38_40A);
@@ -356,7 +348,7 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
             F40A054(0x5C) = v.w;
         }
     } else {
-        SurfBuilder_AddFromFile(P40A054(0x354), (void *)0x10EE, s24_40A);
+        SurfBuilder_AddFromFile(P40A054(0x354), 0x10EE, s24_40A);
         {
             Vec40A054 v;
             SeasonLayout_GetPicturePosition(&v, 0x10EE, (void *)s40_40A);
@@ -493,7 +485,7 @@ void LifeRosterWork_RunToday(void *arg0) {
     extern u8 Roster_GetSlotLevel(void);
     extern s32 Season_GetToday(void);
     extern s32 Season_IsEventDay(void *, s32, u32);
-    extern void RosterPlan_LoadTeam(void *, s32, s32);
+    extern void RosterPlan_LoadTeam(void *, void *, s32);
     extern void *MajorsPicker_Create(void *);
     extern void MajorsPicker_MovePlayer(void *, u16, s32, s32);
     char buf[0x1B88];
@@ -512,7 +504,7 @@ void LifeRosterWork_RunToday(void *arg0) {
         LifeMove_AskCallUp(flags, 1);
     }
     if (LifeMove_MustGoDown(flags) != 0 || LifeMove_MustGoUp(flags) != 0) {
-        RosterPlan_LoadTeam(RosterPlan_GetShared(), Season_GetUserTeam(), 1);
+        RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)Season_GetUserTeam(), 1);
         MajorsPicker_Create(buf);
         if (LifeMove_MustGoDown(flags) != 0) {
             MajorsPicker_MovePlayer(buf, id, 1, 1);
@@ -617,7 +609,7 @@ void* LifeCalendar_Create(void* arg0) {
     return arg0;
 }
 
-extern void Calendar_Destroy(void *, int);
+extern s32 Calendar_Destroy(void *, s32);
 s32 LifeCalendar_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         Calendar_Destroy((void *)arg0, 0);
@@ -972,9 +964,9 @@ void LifeStatsTable_SetPoint(void* arg0, void *arg1) {
     Pane_SetPos((u8*)arg0 + 0x40, arg1);
 }
 
-extern s32 Pane_GetPos(void*);
+extern void *Pane_GetPos(void *);
 s32 LifeStatsTable_GetPoint(void* arg0) {
-    return Pane_GetPos((u8*)arg0 + 0x40);
+    return (s32)Pane_GetPos((u8*)arg0 + 0x40);
 }
 
 extern s32 Pane_GetX(void*);
@@ -1028,8 +1020,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec40B4AC;
 typedef struct { s32 a; s32 b; u8 c; u8 d[2]; u8 e; u8 f; u8 pad[0x33]; } __attribute__((aligned(16))) Arg40B4AC;
 void *LifeStatsGrid_InitSetup(u8 *arg0);
 s32 LifeStatsTable_GetLayout(void *arg0, u32 arg1);
-void Screen_AttachNode(void *, s32);
-void *LifeStatsGrid_New(void *, void *, void *);
 void SeasonLayout_GetPicturePosition(void *, s32, void *);
 void Pane_SetRoot(void *, s32);
 extern void *lbl_1_data_1334F8;
@@ -1045,7 +1035,7 @@ void LifeStatsTable_Build(u8 *self, s32 arg1) {
     u8 i;
 
     Math_ClearVec4(&pos);
-    Screen_AttachNode(self + 0x40, arg1);
+    Screen_AttachNode(self + 0x40, (void *)arg1);
     Pane_SetRoot(self + 0x40, 0);
     *(void **)(self + 0x120) = LifeStatsTitle_New(self + 0x40, *(s32 *)(self + 0x218));
     Pane_SetRoot(*(void **)(self + 0x120), 0);
@@ -1079,7 +1069,7 @@ void LifeStatsTable_Build(u8 *self, s32 arg1) {
     }
     (*(s32 *)(self + 0x214))++;
     *(s32 *)(self + 0x210) += 0x1C;
-    Screen_AttachNode(self + 0x130, (s32)(self + 0x40));
+    Screen_AttachNode(self + 0x130, (void *)((self + 0x40)));
     Pane_SetRoot(self + 0x130, 0);
 }
 #pragma function_align reset
@@ -1204,7 +1194,7 @@ void *LifeCareerCard_New(void *arg0, void *arg1) {
     p = Memory_New(0x8B0);
     if (p != NULL) p = LifeCareerCard_Create(p);
     if (p == NULL) return NULL;
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     LifeCareerCard_InitValues(p, arg1);
     LifeCareerCard_BuildParts(p);
     return p;

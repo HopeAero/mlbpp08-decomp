@@ -7,6 +7,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/match/effect.h"
 #include "game/roster/player_card.h"
+#include "game/match/field/play_calls.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -245,7 +246,6 @@ void Match_GetPlayerHomeRuns(void);
 s8 Bases_FindClosePlayRunner(s8);
 s32 Runner_IsInPlay(s32);
 void *Ballpark_GetFieldingDugout(void *);
-u8 *Play_GetScene(void);
 s32 FieldModel_GetMotion(void *, s32, s32);
 u8 Umpire_FindNearestToBall(void);
 void Math_StepHeadTilt(s32, s16 *, u8 *);
@@ -261,8 +261,8 @@ Vec Vec_Subtract(const Vec &, const Vec &);
 void Fielder_ReturnToPosition(s32);
 u8 Defense_PickFielderByButton(void);
 void Defense_SwitchToNearest(void);
-void Defense_ShowCursor(s32);
-void Defense_ShowHelperCursor(s32);
+void Defense_ShowCursor(void *);
+void Defense_ShowHelperCursor(void *);
 void Defense_PickControlledFielder(void);
 void Defense_SwapRundownHelper(void);
 s32 Play_IsLongInfieldThrow(s32);
@@ -735,8 +735,8 @@ void Runner_WatchBallStopped(void) {
     u16 way = run->way;
     run->tiltTo = 0;
     if (field->nowRunner < 4) {
-        if (Play_GetScene() && *(void **)(Play_GetScene() + field->nowRunner * 4 + 0xD0)) {
-            switch ((u32)FieldModel_GetMotion(*(void **)(Play_GetScene() + field->nowRunner * 4 + 0xD0), 0, 2)) {
+        if ((u8 *)Play_GetScene() && *(void **)((u8 *)Play_GetScene() + field->nowRunner * 4 + 0xD0)) {
+            switch ((u32)FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + field->nowRunner * 4 + 0xD0), 0, 2)) {
             case 670:
             case 677:
                 run->way = Math_WrapWholeDegrees(run->way + 90);
@@ -769,8 +769,8 @@ void Runner_LowerHead(void) { run->tiltTo = -45; }
 /* While he turns to go on or go back, the runner looks to the side he is turning to. */
 void Runner_LookAlongPath(void) {
     if (field->nowRunner < 4) {
-        if (Play_GetScene() && *(void **)(Play_GetScene() + field->nowRunner * 4 + 0xD0)) {
-            switch ((u32)FieldModel_GetMotion(*(void **)(Play_GetScene() + field->nowRunner * 4 + 0xD0), 0, 2)) {
+        if ((u8 *)Play_GetScene() && *(void **)((u8 *)Play_GetScene() + field->nowRunner * 4 + 0xD0)) {
+            switch ((u32)FieldModel_GetMotion(*(void **)((u8 *)Play_GetScene() + field->nowRunner * 4 + 0xD0), 0, 2)) {
             case 670:
             case 677:
                 run->tiltTo = 0;
@@ -888,8 +888,8 @@ void Fielder_WatchRunners(void) {
 void Fielder_WatchBatter(void) {
     Field *f = field;
     man->tiltTo = 0;
-    if (field->unk9 && Play_GetScene()) {
-        Vec at = PlayScene_GetBatterPos(Play_GetScene());
+    if (field->unk9 && (u8 *)Play_GetScene()) {
+        Vec at = PlayScene_GetBatterPos((u8 *)Play_GetScene());
         f32 z = man->z;
         f32 x = man->x;
         man->look = faceTo(degreesTo(x, z, at.x / 10.26739f, at.z / 10.26739f), man->way, man->head);
@@ -1009,8 +1009,8 @@ void Fielder_ChooseLook(void) {
         man->look = 180;
         if (man->step == 0 && field->now == 3 && field->runner[0].step == 1) {
             man->tiltTo = 0;
-            if (field->unk9 && Play_GetScene()) {
-                Vec at = PlayScene_GetBatterPos(Play_GetScene());
+            if (field->unk9 && (u8 *)Play_GetScene()) {
+                Vec at = PlayScene_GetBatterPos((u8 *)Play_GetScene());
                 man->look = faceTo(degreesTo(man->x, man->z, at.x / 10.26739f, at.z / 10.26739f), man->way, man->head);
             } else {
                 man->look = faceTo(degreesTo(man->x, man->z, field->runner[0].x, field->runner[0].z), man->way, man->head);
@@ -1138,7 +1138,7 @@ void Defense_UpdateControlledFielder(void) {
         } else if (!(gGameState + (match->unk2 ^ match->unk3 ^ 1))[0x2B8]) {
             Defense_HideCursor();
         } else {
-            Defense_ShowCursor(field->chosen);
+            Defense_ShowCursor((void *)field->chosen);
         }
     }
 }
@@ -1556,7 +1556,7 @@ void Defense_UpdateHelperCursor(void) {
             f32 ball = span(0.0f, 0.0f, field->ballX, field->ballZ);
             f32 other = span(0.0f, 0.0f, field->fielder[field->unk13C->number - 1].x, field->fielder[field->unk13C->number - 1].z);
             if (f->thrown || ball > other) {
-                Defense_ShowHelperCursor(number);
+                Defense_ShowHelperCursor((void *)number);
             } else {
                 Defense_HideHelperCursor();
             }
@@ -2226,7 +2226,7 @@ u8 Fielder_CanReachInDive(u8 i) {
     f32 x;
     f32 z;
     f32 gap;
-    if (Play_GetScene() && PlayScene_GetGlovePos(Play_GetScene(), &glove, i)) {
+    if ((u8 *)Play_GetScene() && PlayScene_GetGlovePos((u8 *)Play_GetScene(), &glove, i)) {
         Vec_DivideSelf(&glove, 10.26739f);
         shown = 1;
     }
@@ -2386,9 +2386,9 @@ u8 Fielder_CanReachInJump(u8 i) {
     if (span(field->fielder[i].x, field->fielder[i].z, field->ballX, field->ballZ) < 1.0f) {
         return 1;
     }
-    if (Play_GetScene() && (man->catching == 6 || man->catching == 5 || man->catching == 7)) {
+    if ((u8 *)Play_GetScene() && (man->catching == 6 || man->catching == 5 || man->catching == 7)) {
         Vec glove;
-        if (!PlayScene_GetGlovePos(Play_GetScene(), &glove, i)) {
+        if (!PlayScene_GetGlovePos((u8 *)Play_GetScene(), &glove, i)) {
             return 0;
         }
         Vec_DivideSelf(&glove, 10.26739f);

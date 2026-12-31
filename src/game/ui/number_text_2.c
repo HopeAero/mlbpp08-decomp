@@ -10,6 +10,10 @@
 #include "game/mii/mii.h"
 #include "game/roster/pitch_chart.h"
 #include "game/arrange/arrange_search_mode.h"
+#include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_sheet.h"
 extern void *ButtonBar_New(void *, s32);
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
@@ -78,7 +82,6 @@ extern void NumberText_SetStyle(void *, s32);
 extern void NumberText_SetKind(void *, s32);
 extern void NumberText_SetPlaces(void *, s32);
 extern void fn_1_A433C(void *, s16);
-extern void *FileData_LoadTexture(void *, s32);
 typedef struct E5798Bits {
     u32 pad0 : 2;
     u32 field : 8;
@@ -101,10 +104,9 @@ extern void NumberText_PlaceDigits(void *);
 extern void NumberText_SplitDigits(void *, void *, u32, u32, s32);
 extern const f32 lbl_1_rodata_E770;
 
-extern void Screen_SetState(void *, int);
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
 extern void NumberText_SetDecimal(void *, s16, s32, s32, s32, s32);
-s32 Picture_ResolveData(s32, s32);
+void *Picture_ResolveData(s32, u32);
 
 
 #pragma scheduling off
@@ -192,7 +194,6 @@ s32 Picture_ResolveData(s32, s32);
 
 #pragma scheduling off
 
-extern void *FileData_LoadPalette(s32, s32);
 #pragma scheduling reset
 
 #pragma scheduling off
@@ -253,7 +254,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 struct V_E39AC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
@@ -294,9 +294,7 @@ struct V_E39AC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus on
 extern "C" void fn_1_2301C8(void *);
 extern "C" void fn_1_E4D14(u8 *, u8);
-extern "C" void fn_1_16070(void *, s32);
 extern "C" void fn_1_CC7C8(void *, s32);
-extern "C" void fn_1_10C98(void *, s32);
 /* Sets the usual parts of a menu: background, picture at the foot, frame and help bar, without the player's sheet. */
 extern "C" void MenuScreen_Init(void *arg0) {
     fn_1_2301C8(arg0);
@@ -310,11 +308,9 @@ extern "C" void MenuScreen_Init(void *arg0) {
 #pragma dont_inline reset
 
 extern void Screen_Release(u8 *);
-extern void Screen_Build(void *);
+extern void Screen_Build(u8 *);
 extern s32 fn_1_E4DF0(void *);
-extern s32 PlayerSheet_CreateIn(s32, s32);
 extern s32 PlayerSheet_GetNode();
-extern void Pane_SetY(s32, f32);
 extern void PlayerSheet_SetInputLocked(s32, int);
 void fn_1_E4D14(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 
@@ -384,7 +380,7 @@ public:
 /* Builds the common parts of a menu screen and lets it enter. */
 extern "C" void MenuScreen_Build(void *arg0) {
     ((ScreenE4D20 *)arg0)->onClose();
-    Screen_Build(arg0);
+    Screen_Build((u8 *)arg0);
     ((ScreenE4D20 *)arg0)->afterClose();
     Screen_SetState(arg0, 5);
 }
@@ -394,8 +390,8 @@ extern "C" void MenuScreen_Build(void *arg0) {
 /* Creates the big player sheet of a menu, hidden. */
 void MenuScreen_CreateSheet(void *arg0) {
     s32 temp = fn_1_E4DF0(arg0);
-    M2C_FIELD(arg0, s32 *, 0x2934) = PlayerSheet_CreateIn(fn_1_E4DE8(arg0), temp);
-    Pane_SetY(PlayerSheet_GetNode(), 32.0f);
+    M2C_FIELD(arg0, s32 *, 0x2934) = (s32)PlayerSheet_CreateIn((void *)fn_1_E4DE8(arg0), (void *)temp);
+    Pane_SetY((void *)PlayerSheet_GetNode(), 32.0f);
     PlayerSheet_SetInputLocked(M2C_FIELD(arg0, s32 *, 0x2934), 1);
 }
 
@@ -467,8 +463,6 @@ s32 fn_1_E4F60(u8 *);
 s32 fn_1_E4F68(u8 *);
 s32 fn_1_E4F70(u8 *);
 s32 fn_1_E4F78(void *);
-void *Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 }
 struct fn_1_E4E6C_Obj {
@@ -495,7 +489,7 @@ extern "C" void MenuScreen_BuildParts(void *arg0) {
         flag = 1;
     }
     if (fn_1_E4F68(o->vfD0())) {
-        M2C_FIELD(arg0, void **, 0x2930) = ButtonBar_New(Screen_GetLayer(arg0, 6), flag);
+        M2C_FIELD(arg0, void **, 0x2930) = ButtonBar_New((void *)Screen_GetLayer(arg0, 6), flag);
         Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2930), 0);
     }
     if (fn_1_E4F70(o->vfD0())) {
@@ -532,7 +526,7 @@ void fn_1_E4F80(void* arg0, s32 arg1) {
 
 /* Puts the title picture of a screen, from a file. */
 void Screen_AddTitle(void *arg0, s32 arg1, s32 arg2) {
-    fn_1_E4F80(arg0, Picture_ResolveData(arg1, arg2));
+    fn_1_E4F80(arg0, (s32)Picture_ResolveData(arg1, (s32)arg2));
 }
 #pragma dont_inline reset
 
@@ -544,9 +538,9 @@ M2C_UNK fn_1_E4FC8(s32 arg0, s32 arg1, f32 farg0, f32 farg1) {
 #pragma dont_inline on
 /* Puts the title picture of a screen, from a file, at a given place. */
 void Screen_AddTitleAt(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
-    s32 Picture_ResolveData(s32, s32);
+    void *Picture_ResolveData(s32, u32);
     M2C_UNK fn_1_E4FC8(s32, s32, f32, f32);
-    fn_1_E4FC8(arg0, Picture_ResolveData(arg1, arg2), farg0, farg1);
+    fn_1_E4FC8(arg0, (s32)Picture_ResolveData(arg1, (s32)arg2), farg0, farg1);
 }
 #pragma dont_inline reset
 
@@ -566,7 +560,8 @@ extern "C" void Screen_AddHelpPicture(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 /* Adds a button to the help bar of the screen, with a label already loaded. */
-void Screen_AddHelpButtonPicture(void *arg0, void *arg1, void *arg2) {
+void Screen_AddHelpButtonPicture(void *arg0, s32 arg1_, void *arg2) {
+    void *arg1 = (void *)arg1_;
     extern void ButtonBar_AddPicture(void *, void *, void *);
     void *p = *(void **)((char *)arg0 + 0x2930);
     if (p != 0) {
@@ -899,7 +894,7 @@ void NumberText_SetKind(void *arg0, s32 arg1) {
     if (r != 0) {
         v = *(s32 *)(r + 0x10);
         *(s32 *)(p + 0xFC) = v;
-        *(void **)(p + 0xFC) = FileData_LoadTexture(*(void **)r, v);
+        *(void **)(p + 0xFC) = FileData_LoadTexture((s32)(*(void **)r), v);
         *(s32 *)(p + 0x130) = 1;
         *(void **)(p + 0x134) = p + 0xFC;
         *(s16 *)(p + 0x15C) = *(s16 *)(r + 8);
@@ -1774,11 +1769,9 @@ void *DigitList_DestroyLink(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void Pane_ClearChanged(void *);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
-extern void Pane_EndClip(void *);
 extern void Picture_GetLocalRect(void);
 void *lbl_1_data_162F8[16] = {
     0, 0, (void *)NumberText_Destroy, (void *)Picture_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void

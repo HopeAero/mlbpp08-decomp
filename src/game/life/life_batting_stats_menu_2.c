@@ -23,6 +23,10 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_start_days.h"
+#include "game/ui/stretch_frame.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -41,10 +45,7 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
-extern void *CursorFrame_New(s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Task_Start(void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonScreen_Build(void *);
 extern void *lbl_1_data_135508[];
@@ -82,7 +83,7 @@ public:
 };
 #pragma cplusplus reset
 
-void CursorFrame_SetStill(s32, s32);
+void CursorFrame_SetStill(void *, s32);
 
 extern void *lbl_1_data_1355F8[];
 
@@ -101,7 +102,7 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void CursorFrame_SetStill(s32, s32);
+extern "C" void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus off
@@ -270,7 +271,7 @@ static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 static inline void set426898(void *p, s32 v) { ((O426898 *)p)->v2C(v); }
 static inline void flag426898(u8 *self, s32 v) {
     self[0x30b0] = v;
-    CursorFrame_SetStill(*(s32 *)(self + 0x3084), !self[0x30b0]);
+    CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), !self[0x30b0]);
     set426898(*(void **)(self + 0x3080), self[0x30b0]);
     on426898(self + 0x2f80, !self[0x30b0]);
 }
@@ -363,9 +364,7 @@ void LifeBattingStatsMenu_Build(void * self_) {
     u8 * self = (u8 *)self_;
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
     extern void Vec_Subtract(void *, void *, void *);
-    extern void LifeStatsGrid_InitSetup(void *);
     extern s32 Life_GetMinorsStat(s32);
-    extern void *LifeStatsGrid_New(void *, s32, void *);
     extern u32 lbl_1_data_1354F0[];
     extern u32 lbl_1_data_1354F8[];
     Cfg426C10 cfg;
@@ -425,7 +424,7 @@ void LifeBattingStatsMenu_Build(void * self_) {
     if (flag != 0) Pane_SetPosXY(self + 0x2f80, a.x + 2.0f * b.x, a.y);
     else Pane_SetPosXY(self + 0x2f80, a.x, a.y);
     v10426C10(self + 0x2f80, self[0x30b0] == 0);
-    LifeStatsGrid_InitSetup(&cfg);
+    LifeStatsGrid_InitSetup((u8 *)&cfg);
     cfg.x0 = 2;
     cfg.x4 = flag != 0 ? 2 : 1;
     cfg.x8 = 1;
@@ -453,15 +452,15 @@ void LifeBattingStatsMenu_Build(void * self_) {
     Math_CopyVec4_F118(&d, &m);
     cfg.pts[3].x = d.x;
     cfg.pts[3].y = d.y;
-    *(void **)(self + 0x3080) = LifeStatsGrid_New(self, Screen_GetLayer(self, 0xb), &cfg);
+    *(void **)(self + 0x3080) = LifeStatsGrid_New(self, (void *)Screen_GetLayer(self, 0xb), &cfg);
     v1C426C10(*(void **)(self + 0x3080), 0);
     v28426C10(*(void **)(self + 0x3080), (const f32 *)&c);
     v2C426C10(*(void **)(self + 0x3080), self[0x30b0]);
-    *(void **)(self + 0x3084) = CursorFrame_New((s32)(self + 0x2ba0), 0);
+    *(void **)(self + 0x3084) = CursorFrame_New((void *)((self + 0x2ba0)), 0);
     ((s32 (*)())Pane_SetRoot)(*(void **)(self + 0x3084), 0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0x3084), 0xf67, (void *)lbl_1_data_1354F8[0], 1);
+    CursorFrame_FitPictureFromFile(*(void **)(self + 0x3084), 0xf67, (s32)lbl_1_data_1354F8[0], 1);
     v10426C10(*(void **)(self + 0x3084), 0);
-    CursorFrame_SetStill(*(s32 *)(self + 0x3084), self[0x30b0] == 0);
+    CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), self[0x30b0] == 0);
     LifeBattingStatsMenu_PlaceCursor(self);
 }
 #pragma pop
@@ -487,7 +486,6 @@ void *LifeDayGamesMenu_Create(void *arg0) {
 #pragma dont_inline reset
 
 extern void *lbl_1_data_1355F8[];
-extern void Task_Start(void *, s32, s32);
 void *LifeDayGamesMenu_Create(void *arg0);
 extern void DayGamesMenu_Destroy(void *, int);
 /* Deletes the screen with the games of the day, after the player's match. */
@@ -506,13 +504,11 @@ void *LifeDayGamesMenu_New(s32 arg0) {
         p = LifeDayGamesMenu_Create(p);
     }
     if (p != 0) {
-        Task_Start(p, arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
 
-extern s32 Life_PlanToday(void *);
-extern s32 LifePlan_IsSplit(void *);
 #pragma cplusplus on
 class VObj62B6A4 { public:
     virtual s32 vf08(s32);
@@ -602,7 +598,7 @@ void *LifeOtherDayGamesMenu_New(s32 arg0) {
         p = LifeOtherDayGamesMenu_Create(p);
     }
     if (p != 0) {
-        Task_Start(p, arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -682,7 +678,7 @@ void *LifeContactMenu_New(s32 arg0) {
     if (p != 0) {
         p = LifeContactMenu_Create(p);
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 

@@ -23,6 +23,7 @@ s32 AskingSalary_CalcPerformanceRate(void *, void *);
 void AllStar_CountLeaguePlayers(void *);
 void AllStar_StoreVoteCandidate(void *, s32, void *, void *, void *);
 void **AskingSalaryBase_Init(void *);
+s32 AskingSalaryBase_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

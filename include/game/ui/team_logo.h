@@ -22,6 +22,7 @@ void *NameText_Destroy(void *, s32);
 void NameText_SetColor(void *, s32);
 s32 TeamLogo_HasBigMark(void *);
 void TeamLogo_ShowDefaultMark(void *, s32, s32);
+s32 NameText_Init(void *, s32, u16);
 
 #ifdef __cplusplus
 }

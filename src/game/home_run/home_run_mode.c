@@ -24,6 +24,7 @@
 #include "game/ui/stretch_frame.h"
 #include "game/life/life_trait_panel.h"
 #include "game/match/injury_scene.h"
+#include "game/arrange/home_stadium_menu.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern u32 Node_IsVisible(void *);
@@ -31,7 +32,6 @@ extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-extern u32 *HomeRunMode_GetCurrentResult(void);
 extern void *fn_1_337A08(void *);
 
 extern void *gField;
@@ -521,7 +521,6 @@ extern "C" void fn_1_3383F0(void *self_) {
 void HomeRunMode_PlaceRecord(void *arg0, s32 index, s32 type);
 void HomeRunMode_StoreTry(void);
 s32 HomeRunMode_BeatsRecord();
-u8 *HomeRunMode_GetSettings(void);
 void fn_1_338EFC(void * self_) {
     u8 * self = (u8 *)self_;
     u8 v;
@@ -687,7 +686,7 @@ void HomeRunMode_StoreTry(void)
     extern u8 *gAtBat;
     *(u16 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x18) = *(u16 *)(gAtBat + 0x37C0E);
     *((u8 *)HomeRunMode_GetRankingEntry(10) + 0x1A) = *(gAtBat + 0x37C10);
-    *(u32 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x20) = *HomeRunMode_GetCurrentResult();
+    *(u32 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x20) = *(u32 *)HomeRunMode_GetCurrentResult();
 }
 
 extern void Screen_EndSheet(void *);

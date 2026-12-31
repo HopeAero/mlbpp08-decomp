@@ -76,6 +76,9 @@ s32 Voice_GetExcitedName(s32);
 s32 Voice_GetMainName(s32);
 s32 Voice_GetColorName(s32);
 s32 Voice_GetNameVariant(s32, s32);
+u16 *Text_Append(u16 *, u16 *);
+void Screen_AddHelpPicture(void *, s32, s32);
+void NumberText_SetPageOf(void *, void *, void *, s32, s32, s32);
 
 #ifdef __cplusplus
 }

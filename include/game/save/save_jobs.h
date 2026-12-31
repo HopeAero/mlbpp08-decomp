@@ -39,6 +39,8 @@ void SaveWindow_Update(void *);
 void *SlotSaveLayout_BuildPath(void *);
 void RefObject_Release_701F8(void *);
 s32 SlotSavePort_StartSummaryRead(void *, void *, void *, void *, s32);
+s32 PastSavePort_StartRead(void *, void *, s32);
+s32 SaveWindow_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

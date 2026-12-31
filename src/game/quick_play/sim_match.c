@@ -16,6 +16,8 @@
 #include "game/success/success_ability_list.h"
 #include "game/ui/points_screen.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "game/match/match_setup.h"
+#include "game/profile/profile_table.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -251,9 +253,8 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
 
-extern u8 Player_GetControl(s32);
+extern u8 Player_GetControl(void *);
 
 #pragma dont_inline on
 
@@ -342,7 +343,6 @@ extern "C" void Stats_AddOne(void *);
 
 #pragma dont_inline reset
 
-void *ProfileTable_GetSideRecord(s32);
 
 #pragma dont_inline on
 
@@ -595,10 +595,10 @@ static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     } else {
         self->f294C[i] = 1;
     }
-    if (ProfileTable_GetSideRecord(i) != 0) {
-        if (ProfileRecord_IsUsed(ProfileTable_GetSideRecord(i)) != 0) {
+    if ((void *)ProfileTable_GetSideRecord(i) != 0) {
+        if (ProfileRecord_IsUsed((void *)ProfileTable_GetSideRecord(i)) != 0) {
             s32 &kind = self->f2A34[i];
-            kind = ProfileRecord_GetSlot(ProfileTable_GetSideRecord(i));
+            kind = ProfileRecord_GetSlot((void *)ProfileTable_GetSideRecord(i));
             ListCursor_SetIndex(&self->slot[i], kind);
         } else {
             self->f2A34[i] = 0xFF;
@@ -939,7 +939,6 @@ extern "C" void SimMatch_Clear(void *);
 extern "C" void SimMatch_RatePitchers(void *);
 extern "C" void SimMatch_NotePitcherUsed(void *, s32);
 /* Match worked out only with numbers: gets both teams, their batters, pitchers and line-ups ready. */
-extern "C" void Match_Start(void);
 extern "C" s32 Season_IsSpringTraining(void *);
 void SimMatch_Start(void *arg0) {
 
@@ -2011,7 +2010,7 @@ void SimMatch_CalcPitcherRating(void *a, void *b, s32 *c, s32 *d, s32 *e, s32 *f
     *f = n;
     x = (u8)Player_GetPitchSpeed(b);
     y = (u8)Player_GetStamina(b);
-    z = (u8)Player_GetControl((s32)b);
+    z = (u8)Player_GetControl((void *)b);
     switch ((s8)Player_GetPitchMixTrait(b)) {
     case -1:
         x -= 3;
@@ -2941,7 +2940,7 @@ void SimMatch_ApplyTraits(Match768878 *self, s32 power, s32 *hit, s32 *out) {
     if (Player_HasIntimidatingPitcherTrait(pitcher) != 0) {
         effect76A76C(0x31);
     }
-    if ((u32)SimMatch_RandBelow(self, Player_GetControl((s32)pitcher) + 1) < 15) {
+    if ((u32)SimMatch_RandBelow(self, Player_GetControl((void *)pitcher) + 1) < 15) {
         switch (Player_GetSafePitchTrait(pitcher)) {
         case -1:
             effect76A76C(0x32);
@@ -3337,7 +3336,7 @@ void SimMatch_ApplyWalkTraits(u8 *self, s32 *a, s32 *b) {
     case -1: ADD(0x83); break;
     case 1: ADD(0x84); break;
     }
-    if ((u32)SimMatch_RandBelow(self, (u8)Player_GetControl((s32)p31) + 1) < 7) {
+    if ((u32)SimMatch_RandBelow(self, (u8)Player_GetControl((void *)p31) + 1) < 7) {
         switch (Player_GetSafePitchTrait(p31)) {
         case -1: ADD(0x85); break;
         case 1: ADD(0x86); break;
@@ -3387,7 +3386,6 @@ extern void SimMatch_AddOuts(void *arg0, s32 arg1, s32 arg2);
 extern void SimMatch_MoveRunner(void *arg0, s32 arg1, s32 arg2);
 extern void SimMatch_ClearBase(u8 *arg0, s32 arg1);
 extern u8 Player_GetArmStrength(u8 *);
-extern s8 Player_GetCatcherTrait(void *);
 /* Match worked out only with numbers: lets the runner on first try to steal second, unless his team is ahead by
    one to six runs. */
 void SimMatch_TrySteal(void *self_) {
@@ -3451,14 +3449,14 @@ void SimMatch_TryWildPitch(void *self_) {
         lim = Player_HasPoorSetPositionTrait(p) ? 0x50 : 0x3c;
 
         if ((u32)SimMatch_RandBelow(self_, 0x64) >= lim) {
-            if (Player_GetControl((s32)p) > 0xaa) {
+            if (Player_GetControl((void *)p) > 0xaa) {
                 val = 1;
-            } else if (Player_GetControl((s32)p) > 0x96) {
+            } else if (Player_GetControl((void *)p) > 0x96) {
                 val = 2;
-            } else if (Player_GetControl((s32)p) > 0x82) {
+            } else if (Player_GetControl((void *)p) > 0x82) {
                 val = 3;
             } else {
-                val = Player_GetControl((s32)p) > 0x6e ? 4 : 5;
+                val = Player_GetControl((void *)p) > 0x6e ? 4 : 5;
             }
             if ((u32)SimMatch_RandBelow(self_, 0x64) < val) {
                 ((void (*)(void *, s32))SimMatch_ApplyWildPitch)(self_, *(s32 *)((u8 *)self_ + 0x10000 - 0x5150));
@@ -3824,7 +3822,6 @@ void SimMatch_MarkBatterUsed(void *arg0, void *arg1) {
     *p |= 1;
 }
 
-extern void AllStar_SetMvp(s32);
 /* Match worked out only with numbers: on All-Star day, gives the best player of the winning team to the season. */
 void SimMatch_StoreAllStarMvp(u8 *arg0) {
     typedef struct { u8 pad0[0x10]; u16 *player; u8 pad14[0x174]; } Slot;
@@ -3856,7 +3853,7 @@ void SimMatch_StoreAllStarMvp(u8 *arg0) {
             }
         }
         if (id != 0) {
-            AllStar_SetMvp(id);
+            AllStar_SetMvp((void *)id);
         }
     }
 }
@@ -5305,7 +5302,7 @@ void SimMatch_CountPitches(u8 *p, s32 n) {
     if (*(B770828 **)(p + 0x10000 - 0x6358) != 0) {
         *(u16 *)((*(B770828 **)(p + 0x10000 - 0x6358))->x10->x18 + 4) = *(u16 *)((*(B770828 **)(p + 0x10000 - 0x6358))->x10->x18 + 4) + n;
     }
-    v = Player_GetControl((*(B770828 **)(p + 0x10000 - 0x6358))->x10->xc);
+    v = Player_GetControl((void *)((*(B770828 **)(p + 0x10000 - 0x6358))->x10->xc));
     if (v > 140) m = 0.8 * n;
     else if (v > 120) m = 0.7 * n;
     else if (v > 100) m = 0.6 * n;

@@ -15,6 +15,7 @@
 #include "engine/system/scene.h"
 #include "engine/gfx/camera.h"
 #include "game/model/model_set.h"
+#include "engine/file/file_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1076,7 +1077,6 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
 
 #pragma inline_depth(smart)
 
-extern void *FileData_GetAddress(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1367,7 +1367,7 @@ extern "C" s32 FieldScene_CreateLights(u8 *arg0, void *arg1) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
-    f32 *e = (f32 *)FileData_GetAddress((void *)0xbff, (void *)0x40000020);
+    f32 *e = (f32 *)FileData_GetAddress(0xbff, 0x40000020);
     void *p;
     p = Memory_New(0x40);
     if (p != 0) {
@@ -1441,7 +1441,7 @@ void FieldScene_WaitFiles(u8 *arg0) {
 }
 
 void FieldScene_Build(u8 *arg0) {
-    void Fade_UncoverFrom(int, int, int, int);
+    s32 Fade_UncoverFrom(s32, s32, s32, s32);
     if (Fade_GetOpacity() != 0.0f) {
         Fade_UncoverFrom(0xF, 0, 0, 0);
     }

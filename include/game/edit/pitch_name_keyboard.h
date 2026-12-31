@@ -26,6 +26,9 @@ void PaletteCycler_BindPicture(void *, void *);
 void PaletteCycler_SetPalette(void *, s32, s32);
 void AnimatedSprite_SetData(u8 *, s32, s32, s32, s32);
 void *PaletteCycler_New(void *, s32);
+void PageCounter_SetPartPos(void *, s32, f32, f32);
+void PageCounter_SetTotal(void *, s32);
+void PageCounter_SetColor(void *, s32);
 
 #ifdef __cplusplus
 }

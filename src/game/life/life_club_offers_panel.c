@@ -29,8 +29,11 @@
 #include "game/ui/stretch_frame.h"
 #include "game/life/life_items_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/life/life_shop_menu.h"
+#include "game/season/message_queue.h"
+#include "game/ui/talk_log.h"
 
-extern u16 *LifeText_FormatDollars(u32);
 extern void LifeItemEntry_Create(void *);
 typedef struct Unk2B200 { u32 unk0; u32 unk4; } Unk2B200;
 extern int LifeClubOfferRowList_ReadCount(int *);
@@ -94,7 +97,7 @@ void ListCursor_InitLine(void *, s32, s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 Season_IsPeriodStart(void *, s32, s32);
 int LifeClubOfferRowList_Add(int *);
-void LifeClubOfferRow_SetOffer(void *, s32, s32);
+void LifeClubOfferRow_SetOffer(void *, s32 *, s32 *);
 s32 fn_1_45E8A0(void *);
 s32 fn_1_45E898(void *);
 void fn_1_45E880(s32 *);
@@ -113,9 +116,7 @@ extern s32 lbl_1_data_13A888;
 #define LD(v, f, id) G(void (*)(void *, s32, s32), SeasonLayout_GetPicturePosition)(&v, f, id)
 #define CP(d, s) G(void (*)(void *, void *), Math_CopyVec4_F118)(&d, &s)
 extern "C" void Panel_SetPalette(void *arg0, s32 arg1);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void NumberText_SetAlign(void *arg0, u32 arg1);
-extern "C" void Picture_Load(void *, s32, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" const f32 lbl_1_rodata_2B4C0[1] = { 0.0f };
@@ -337,15 +338,13 @@ public:
 struct Obj45F50C;
 struct Obj45F690;
 extern "C" {
-s32 TalkLog_IsVisible(s32);
 s32 LifeClubOfferRowList_GetCount(int *arg0);
 void *LifeClubOfferRowList_GetAt(void *arg0, void *arg1);
 void LifeClubOffersPanel_StartScroll(u8 *arg0);
 void (LifeClubOffersPanel_ShowQuestion)(struct Obj45F690 *self);
-s32 LifeClubOfferRow_GetContract(void *);
-s32 LifeClubOfferRow_GetExtra(void *);
+u8 *LifeClubOfferRow_GetContract(void *);
+u8 *LifeClubOfferRow_GetExtra(void *);
 void InsertPanel_Update(void *);
-s32 TalkLog_Get(void);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
@@ -362,7 +361,7 @@ s32 ListCursor_MoveRight(void *);
 /* Handles the panel with the offers of the clubs: moves the cursor, asks if he signs and scrolls. */
 void LifeClubOffersPanel_Update(u8 *self) {
     InsertPanel_Update(self);
-    if (TalkLog_Get() != 0 && TalkLog_IsVisible(TalkLog_Get()) != 0) return;
+    if ((s32)TalkLog_Get() != 0 && TalkLog_IsVisible((void *)TalkLog_Get()) != 0) return;
     if (self[0x7D0] == 0) return;
     if (self[0x730] != 0) {
         if (((V45E8E8 *)(self + 0x6B0))->v1C()) {
@@ -382,8 +381,8 @@ void LifeClubOffersPanel_Update(u8 *self) {
             u32 n = LifeClubOfferRowList_GetCount((int *)(self + 0x490));
             if (ListCursor_GetIndex(self + 0x734) < n) {
                 LifeClubOfferRow_SetOffer(*(void **)(self + 0x9E4),
-                    LifeClubOfferRow_GetExtra(*(void **)LifeClubOfferRowList_GetAt(self + 0x490, (void *)ListCursor_GetIndex(self + 0x734))),
-                    LifeClubOfferRow_GetContract(*(void **)LifeClubOfferRowList_GetAt(self + 0x490, (void *)ListCursor_GetIndex(self + 0x734))));
+                    (s32 *)((s32)LifeClubOfferRow_GetExtra(*(void **)LifeClubOfferRowList_GetAt(self + 0x490, (void *)ListCursor_GetIndex(self + 0x734)))),
+                    (s32 *)((s32)LifeClubOfferRow_GetContract(*(void **)LifeClubOfferRowList_GetAt(self + 0x490, (void *)ListCursor_GetIndex(self + 0x734)))));
                 ((V45E8E8 *)(self + 0x900))->v10(1);
                 ListCursor_SetIndex(self + 0xB18, 0);
                 self[0xB14] = 1;
@@ -478,12 +477,12 @@ extern "C" void LifeClubOffersPanel_Finish(u8 *self) {
         s32 n;
         M45EC7C *m;
         LifeClubOfferRow_SetSigningTeam(CUR, v);
-        n = *(s32 *)(LifeClubOfferRow_GetContract(CUR) + 4);
+        n = *(s32 *)((s32)LifeClubOfferRow_GetContract(CUR) + 4);
         if (v == Life_GetPlayerTeam()) {
             MGR->vf0C(0x334, 1)->x10 = v;
-            Life_SetNextSalary(*(s32 *)(LifeClubOfferRow_GetContract(CUR) + 4));
-            fn_1_4BC400(*(s32 *)(LifeClubOfferRow_GetExtra(CUR) + 4), *(s32 *)(LifeClubOfferRow_GetExtra(CUR) + 8));
-            WinterFreeAgents_SignFromRow(WinterFreeAgents_Get(), LifeClubOfferRow_GetContract(CUR));
+            Life_SetNextSalary(*(s32 *)((s32)LifeClubOfferRow_GetContract(CUR) + 4));
+            fn_1_4BC400(*(s32 *)((s32)LifeClubOfferRow_GetExtra(CUR) + 4), *(s32 *)((s32)LifeClubOfferRow_GetExtra(CUR) + 8));
+            WinterFreeAgents_SignFromRow(WinterFreeAgents_Get(), (s32)LifeClubOfferRow_GetContract(CUR));
             WinterFreeAgents_Free();
         } else {
 
@@ -493,7 +492,7 @@ extern "C" void LifeClubOffersPanel_Finish(u8 *self) {
             s.h = 2;
             s.b = 1;
             LifeItemEntry_Copy(mm + 0xADC, &s);
-            LifeOffer_KeepSigned(LifeClubOfferRow_GetContract(CUR));
+            LifeOffer_KeepSigned((s32)LifeClubOfferRow_GetContract(CUR));
         }
         {
             M45EC7C *m2 = MGR->vf14(0x69, 1);
@@ -501,7 +500,7 @@ extern "C" void LifeClubOffersPanel_Finish(u8 *self) {
             u16 *src;
             m2->x18 = n * 5;
             q = m2->x18 / 100;
-            src = LifeText_FormatDollars(q * 100);
+            src = (u16 *)LifeText_FormatDollars((u32)(q * 100));
             for (i = 0; i < 40; i++) {
                 m2->ids[i] = src[i];
                 if (src[i] == 0xFFFF) break;
@@ -661,7 +660,6 @@ u32 lbl_1_data_13A8A4 = 0;
 u32 lbl_1_data_13A8A8[4] = { 0x40009038, 0x4000903C, 0x40009040, 0x40009044 };
 extern "C" {
     void SeasonLayout_GetPicturePosition(void *, s32, s32);
-    void Picture_Load(void *, s32, void *);
 }
 #pragma cplusplus reset
 
@@ -785,7 +783,7 @@ extern "C" void LifeClubOffersPanel_ShowQuestion(Obj45F690 *self) {
                 SurfBuilder_AddFromFileAtPlace(self->unk9EC, 0x1101, lbl_1_data_13A88C[i], 0x1101, lbl_1_data_13A8A8[i - 1]);
             }
         }
-        Picture_Load(self->unk9F0, 0x1101, SurfBuilder_Build(self->unk9EC, 1));
+        Picture_Load(self->unk9F0, 0x1101, (s32)SurfBuilder_Build(self->unk9EC, 1));
         SeasonLayout_GetPicturePosition(v20, 0x1101, 0x40009028);
         Math_CopyVec4_F118(self->unkB00, v20);
         SeasonLayout_GetPicturePosition(v60, 0x1101, 0x4000902C);
@@ -807,7 +805,7 @@ extern "C" void LifeClubOffersPanel_ShowQuestion(Obj45F690 *self) {
                 SurfBuilder_AddFromFileAtPlace(self->unk9EC, 0x1101, lbl_1_data_13A898[i], 0x1101, lbl_1_data_13A8A8[i + 1]);
             }
         }
-        Picture_Load(self->unk9F0, 0x1101, SurfBuilder_Build(self->unk9EC, 1));
+        Picture_Load(self->unk9F0, 0x1101, (s32)SurfBuilder_Build(self->unk9EC, 1));
         SeasonLayout_GetPicturePosition(v10, 0x1101, 0x40009030);
         Math_CopyVec4_F118(self->unkB00, v10);
         SeasonLayout_GetPicturePosition(v30, 0x1101, 0x40009034);

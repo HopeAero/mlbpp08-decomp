@@ -23,6 +23,9 @@
 #include "game/season/ui/travel_map.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/arrange_team.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -81,7 +84,6 @@ void Screen_AddHelpItem(void *, s32);
 void TeamPanel_SetName(void *, void *);
 void TeamPanel_SetInitial(void *, s32);
 void TeamPanel_SetInitialColor(void *, s32);
-extern u8 *Arrange_GetEditedSlot(void);
 s32 TextField_GetChars(void *);
 void fn_1_E4000(void *, void *);
 void fn_1_CC690(void *, s32);
@@ -117,7 +119,7 @@ void *InitialMenu_Create(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2B54) = 0;
     M2C_FIELD(arg0, s32 *, 0x2B58) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
-    p = Arrange_GetEditedSlot();
+    p = (u8 *)Arrange_GetEditedSlot();
     for (i = 0; i < 2; i++) {
         s[i] = ((u16 *)&lbl_1_rodata_2C70)[i];
     }
@@ -357,13 +359,13 @@ extern "C" s32 InitialMenu_SelectOption(VObjC0 *arg0) {
 }
 #pragma cplusplus reset
 
-s32 TextField_TypeChar(void *, s32);
+s32 TextField_TypeChar(void *, u16 *);
 #pragma cplusplus on
 #pragma inline_depth(0)
 /* Takes the letter typed and shows it over the mark of the team. */
 extern "C" void InitialMenu_TypeLetter(VObj41298 *arg0, s32 arg1) {
     u16 v;
-    if (TextField_TypeChar(fn_1_CA6FC(arg0), arg1) != 0) {
+    if (TextField_TypeChar(fn_1_CA6FC(arg0), (u16 *)arg1) != 0) {
         ListCursor_SetIndex((u8 *)arg0 + 0x2B5C, 2);
         arg0->vF0();
         InitialMenu_SetOnKeyboard(arg0, 0);
@@ -390,7 +392,7 @@ extern "C" void InitialMenu_LeaveKeyboard(VObj41298 *arg0) {
 
 /* Saves the letter chosen as the initial of the arrange team. */
 void Arrange_ConfirmInitial(void *arg0) {
-    u8 *p = Arrange_GetEditedSlot();
+    u8 *p = (u8 *)Arrange_GetEditedSlot();
     u16 v = *(u16 *)TextField_GetChars(M2C_FIELD(arg0, void **, 0x2944));
     if (v == 0) {
         p[0x57] = 0;
@@ -403,11 +405,9 @@ void Arrange_ConfirmInitial(void *arg0) {
 class C41BB8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void *Screen_CreatePanel(s32, s32);
 void Panel_SetPalette(void *, s32);
-void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
+void KeyboardScreen_BuildParts(void *, void *, s32, s32, s32);
 void InitialMenu_BuildButtons(u8 *arg0);
-void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 extern const s32 lbl_1_rodata_2C50[];
 #define F(o) (*(f32 *)(tbl + (o)))
@@ -419,13 +419,13 @@ void InitialMenu_BuildParts(u8 *p) {
 
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, 0x948, 0x40000070);
-    o = (C41BB8 *)Screen_CreatePanel(Screen_GetLayer(p, 5), 0);
+    o = (C41BB8 *)Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
     *(C41BB8 **)(p + 0x2b54) = o;
     Pane_SetRoot(o, 0);
     (*(C41BB8 **)(p + 0x2b54))->m13(F(0x24), F(0x28));
     Pane_SetPosXY(*(C41BB8 **)(p + 0x2b54), v.x, v.y);
     Layout_LoadPoint(&v, 0x948, 0x40000074);
-    o = (C41BB8 *)Screen_CreatePanel(Screen_GetLayer(p, 5), 0);
+    o = (C41BB8 *)Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
     *(C41BB8 **)(p + 0x2b58) = o;
     Pane_SetRoot(o, 0);
     (*(C41BB8 **)(p + 0x2b58))->m13(F(0x2c), F(0x30));
@@ -437,9 +437,9 @@ void InitialMenu_BuildParts(u8 *p) {
     *(C41BB8 **)(p + 0x2bcc) = o;
     Pane_SetRoot(o, 0);
     Pane_SetPosXY(*(C41BB8 **)(p + 0x2bcc), v.x, v.y);
-    KeyboardScreen_BuildParts(p, Screen_GetLayer(p, 0xb), 1, 1, 0);
+    KeyboardScreen_BuildParts(p, (void *)Screen_GetLayer(p, 0xb), 1, 1, 0);
     InitialMenu_BuildButtons(p);
-    o = (C41BB8 *)CursorFrame_New(Screen_GetLayer(p, 0xb), 6);
+    o = (C41BB8 *)CursorFrame_New((void *)Screen_GetLayer(p, 0xb), 6);
     *(C41BB8 **)(p + 0x2b50) = o;
     Pane_SetRoot(o, 0);
     CursorFrame_SetSize(*(C41BB8 **)(p + 0x2b50), F(0x34), F(0x38));
@@ -451,7 +451,7 @@ void InitialMenu_BuildParts(u8 *p) {
 
 /* Shows the name, initial and city the team has now. */
 void InitialMenu_Start(void *arg0) {
-    u8 *p = Arrange_GetEditedSlot() + 0x42;
+    u8 *p = (u8 *)Arrange_GetEditedSlot() + 0x42;
     TeamPanel_SetName(M2C_FIELD(arg0, void **, 0x2BCC), p);
     TeamPanel_SetInitial(M2C_FIELD(arg0, void **, 0x2BCC), p[0x15]);
     TeamPanel_SetInitialColor(M2C_FIELD(arg0, void **, 0x2BCC), p[0x1C]);

@@ -13,6 +13,7 @@
 #include "game/season/player_generator.h"
 #include "game/life/life_talk_call.h"
 #include "game/season/condition_and_rotation.h"
+#include "game/season/ui/season_character.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -28,7 +29,7 @@ typedef struct DraftGen {
     unsigned char r;
     unsigned char one;
 } DraftGen;
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 #pragma cplusplus on
 struct CObj53EA30 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(s32); virtual s32 vf14(u16); };
@@ -88,7 +89,7 @@ class VObj5D1604 { public:
 };
 #pragma cplusplus reset
 extern int PlayerTable_IsPitcher(void *);
-extern s32 Team_GetLeague(s32);
+extern s32 Team_GetLeague(void *);
 extern s32 AllStarPositionList_GetCount();
 extern void AllStarPicker_FillPool(void *, s32, s32);
 extern u32 AllStarPicker_PickPitchers(void *, s32, s32, u32);
@@ -101,7 +102,7 @@ static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) 
     dst->body = src->body;
 }
 extern u32 lbl_1_rodata_3D1F0[12];
-int AllStar_GetHostLeague(s32);
+s32 AllStar_GetHostLeague(void *);
 void AllStarPositionList_Push(void *, void *);
 typedef struct Scene_5CDE8C { u8 pad0[0x1B4]; u8 wishes[4][0x120]; u8 list[0x1AE8]; } Scene_5CDE8C;
 void AllStarPicker_PickReserveFielders(Scene_5CDE8C *, s32);
@@ -189,7 +190,7 @@ u32 Player_GetSeasonAverage(void *);
 
 #pragma dont_inline reset
 
-extern u8 PlayerTable_GetMainPosition(void *);
+extern u32 PlayerTable_GetMainPosition(u16);
 
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
@@ -342,7 +343,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *PlayerFilter_Get(void);
 static inline void refresh5CACD0(void *self) { ((VObj5D1604 *)self)->vf10(); }
 static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter_Get())->vf10(team); }
 #pragma cplusplus reset
@@ -380,7 +380,6 @@ extern s32 *Season_GetTeamList();
 #pragma cplusplus on
 extern "C" {
 void *Player_GetTeam(void *);
-void *PlayerFilter_Get(void);
 }
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -537,7 +536,7 @@ s32 AllStar_GetVotes(u16);
 s32 PlayerRanking_GetPlayer(void *, s32);
 s32 PlayerRanking_GetScore(void *, s32);
 int Math_LimitTop_5CCB08(int a, int b);
-void AllStar_StoreVoteCandidate(s32, s32, u16, s32, s32);
+void AllStar_StoreVoteCandidate(void *, s32, void *, void *, void *);
 }
 #pragma dont_inline off
 static inline void listFreePlayers_5CC8D4(void *list, s32 team) {
@@ -589,7 +588,7 @@ extern "C" void AllStarPicker_CalcFinalVotes(Scene_5CC8D4 *self, s32 team, s32 l
         if ((u16)best != 0) {
             s32 cost = PlayerRanking_GetScore(list, rank);
             cost += Random_GetRange((5 - rank) * 100, (5 - rank) * 100 + 99);
-            AllStar_StoreVoteCandidate(team, 7, (u16)best, rank + 1, Math_LimitTop_5CCB08(cost, 9999999));
+            AllStar_StoreVoteCandidate((void *)team, 7, (void *)((u16)best), (void *)(rank + 1), (void *)Math_LimitTop_5CCB08(cost, 9999999));
             ((void (*)(void *, u16))PlayerSearch_RemoveCandidate)(list, (u16)best);
         }
     }
@@ -604,14 +603,12 @@ int Math_LimitTop_5CCB08(int a, int b) {
     }
     return b;
 }
-extern u16 PlayerScoreEntry_GetPlayerId(void *);
 extern int Math_LimitTop_5CCB08(int a, int b);
 extern s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level);
 #pragma cplusplus on
 class List_5CCB1C { public: virtual s32 count(); virtual void clear(); };
 extern "C" {
 void *PlayerScoreList_Destroy(void *, s32);
-void *PlayerScoreList_GetEntry(u8 *, u32);
 void PlayerScoreList_Empty(void *);
 void PlayerSearch_RequirePlayedPosition(void *, s32);
 s32 Player_GetSeasonGamesAtPosition(u16, s32);
@@ -701,7 +698,7 @@ extern "C" void AllStarPicker_CalcFanVotes(u8 *self, s32 team, s32 level) {
                 if ((u16)player != 0) {
                     cost = PlayerRanking_GetScore(pool, i);
                     cost += Random_GetRange((5 - i) * 100, (5 - i) * 100 + 99);
-                    AllStar_StoreVoteCandidate(team, slots.at[kind], (u16)player, i + 1, cost);
+                    AllStar_StoreVoteCandidate((void *)team, slots.at[kind], (void *)((u16)player), (void *)(i + 1), (void *)cost);
                     ((void (*)(void *, u16))PlayerSearch_RemoveCandidate)(pool, (u16)player);
                 }
             }
@@ -867,7 +864,7 @@ void AllStarPicker_RemoveIneligible(void *arg0) {
             } else if (id) {
                 ((s32 (*)())List_AddPlayerId)(&list, &id);
                 if (*(s32 *)(e + 0x28) == 2) {
-                    u8 r = PlayerTable_GetMainPosition((void *)id);
+                    u8 r = PlayerTable_GetMainPosition((u16)((void *)id));
                     if (r == 1) {
                         v1 = AllStar_GetPositionFilter(self, r);
                         AllStarPositionList_Push(self + side * 0x120 + 0x3F4, &v1);
@@ -916,7 +913,7 @@ extern "C" s32 AllStarPicker_IsEligible(void *arg0, void *arg1, s32 arg2) {
     if (r == 0x20 || r == 0x2C) {
         return 0;
     }
-    if (Player_IsMoveLocked(arg1) != 0 || arg2 != Team_GetLeague(r)) {
+    if (Player_IsMoveLocked(arg1) != 0 || arg2 != Team_GetLeague((void *)r)) {
         return 0;
     }
     return 1;
@@ -947,7 +944,7 @@ void AllStarPicker_AddVoteWinners(void *self_, s32 team, s32 mask) {
     s32 pos;
     s32 j;
     count = 7;
-    if (!AllStar_GetHostLeague(Season_GetYearIndex()) && team == 0) count = 8;
+    if (!AllStar_GetHostLeague((void *)Season_GetYearIndex()) && team == 0) count = 8;
     list = ((S5CD64C *)self)->lists[team].a;
     n = 0;
     e = tbl.e;
@@ -986,7 +983,7 @@ void AllStarPicker_PickReserves(void *arg0, s32 arg1) {
     s32 n;
     s32 i;
     n = 0xc;
-    if (AllStar_GetHostLeague(Season_GetYearIndex()) == 0 && arg1 == 0) {
+    if (AllStar_GetHostLeague((void *)Season_GetYearIndex()) == 0 && arg1 == 0) {
         n = 0xb;
     }
     for (i = 0; i < n; i++) {
@@ -998,7 +995,6 @@ void AllStarPicker_PickReserves(void *arg0, s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 void *PlayerScoreList_Destroy(void *, s32);
-void *PlayerScoreList_GetEntry(u8 *, u32);
 void PlayerRanking_SetPlayers(void *, void *);
 s32 PlayerRanking_GetPlayer(void *, s32);
 void *PlayerScoreEntry_Init(void *, u16, s32);
@@ -1130,14 +1126,14 @@ u32 PerformanceScore_ScaleByAtBats(void *arg0, u32 arg1);
 s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level) {
     s32 total;
     u16 part1, part2, part3, part4, part5;
-    part1 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)self + 0x124, 0), level * 10, Player_GetSeasonHits(player), 100);
+    part1 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 0), level * 10, Player_GetSeasonHits(player), 100);
     total = part1;
-    part2 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)self + 0x124, 1), 0, Player_GetSeasonHomeRuns(player), 100);
+    part2 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 1), 0, Player_GetSeasonHomeRuns(player), 100);
     total += part2;
-    part3 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)self + 0x124, 2), level * 5, Player_GetSeasonRunsBattedIn(player), 100);
+    part3 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 2), level * 5, Player_GetSeasonRunsBattedIn(player), 100);
     total += part3;
-    part4 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)self + 0x124, 4), 250, Player_GetSeasonAverage(player), 100);
-    part5 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32)self + 0x124, 5), 500, Player_GetSeasonOps(player), 100);
+    part4 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 4), 250, Player_GetSeasonAverage(player), 100);
+    part5 = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)((s32)self + 0x124), 5), 500, Player_GetSeasonOps(player), 100);
     return total + (u16)PerformanceScore_ScaleByAtBats(player, (u16)(part4 + part5));
 }
 #pragma opt_common_subs reset
@@ -1327,9 +1323,6 @@ extern "C" u32 AllStarPicker_PickPitchers(void *arg0, s32 arg1, s32 arg2, u32 ar
 
 s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
     extern s32 AllStar_GetPlayerId(s32, s32);
-    extern s32 PlayerScoreList_GetCount(void *);
-    extern void *PlayerScoreList_GetEntry(u8 *, u32);
-    extern u16 PlayerScoreEntry_GetPlayerId(void *);
     extern u8 PlayerTable_GetPitcherRole(u16);
     extern s32 PlayerRanking_GetPlayer(void *, s32);
     extern void *PlayerScoreEntry_Init(void *, u16, s32);
@@ -1354,7 +1347,7 @@ s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
         }
     }
     PlayerRanking_SetPlayers(arg0 + 0x634, players);
-    n = PlayerScoreList_GetCount(players);
+    n = PlayerScoreList_GetCount((s32 *)players);
     for (j = 0; j < n; j++) {
         score = ((s32 (*)(void *, u16, s32))LeagueBests_CalcPitcherScore)(arg0 + 0x124, PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(players, j)), 1);
         kind = PlayerTable_GetPitcherRole(PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(players, j)));

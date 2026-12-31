@@ -20,6 +20,8 @@
 #include "game/success/training_cards.h"
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/picture_group.h"
+#include "engine/system/task.h"
+#include "game/success/success_match.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -36,7 +38,6 @@ extern s32 SuccessWipe_GetStep(s8 *);
 extern u8 lbl_1_bss_BA58[];
 s32 SuccessStage_GetCommandLayer(void *);
 void *SuccessStage_Get(void);
-extern void Task_Kill(s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -69,7 +70,6 @@ extern void Pane_SetRoot();
 extern u8 *gMatch;
 extern void *Pane_Create(void *);
 
-extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
@@ -490,7 +490,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 
 #pragma opt_propagation reset
 
-extern s32 SuccessStatusPanel_Get();
 
 #pragma cplusplus on
 
@@ -892,7 +891,6 @@ extern u8 lbl_1_bss_BA58[];
 /* Creates the stage where the story is seen: background, characters, date, map and message log. */
 void *SuccessStage_Open(void *arg0, void *arg1) {
     extern void *gSuccessStage[];
-    extern void *Task_Start(void *, void *, s32);
     extern void *SuccessStage_Create(void *, void *);
     void *obj;
     if (gSuccessStage[0] != 0) {
@@ -1119,20 +1117,19 @@ extern "C" void SuccessStage_Update(u8 *arg0) {
 
 /* Lets go of the parts and loaders of the stage. */
 void SuccessStage_Release(u8 *arg0) {
-    extern s32 SuccessStatusPanel_Get();
     s32 r;
     SuccessStage_DestroyParts(arg0);
     if (SuccessFaceFiles_Get() != 0 && *(s32 *)(arg0 + 0x100) != 0) {
-        Task_Kill(*(s32 *)(arg0 + 0x100));
+        Task_Kill((void *)(*(s32 *)(arg0 + 0x100)));
         *(s32 *)(arg0 + 0x100) = 0;
     }
     if (SuccessBackground_Get() != 0 && *(s32 *)(arg0 + 0xFC) != 0) {
-        Task_Kill(*(s32 *)(arg0 + 0xFC));
+        Task_Kill((void *)(*(s32 *)(arg0 + 0xFC)));
         *(s32 *)(arg0 + 0xFC) = 0;
     }
-    r = SuccessStatusPanel_Get();
+    r = (s32)SuccessStatusPanel_Get();
     if ((unsigned)r != 0 && r != 0) {
-        Task_Kill(r);
+        Task_Kill((void *)r);
     }
     FileList_Release((void *)scenes17900);
     gSuccessStage[0] = 0;

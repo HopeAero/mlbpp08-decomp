@@ -9,6 +9,7 @@
 #include "game/success/success_log.h"
 #include "game/success/success_stage.h"
 #include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct VObj1C0FEC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -75,7 +76,6 @@ extern "C" void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *CursorFrame_New(s32, s32);
 
 #pragma cplusplus reset
 
@@ -399,7 +399,6 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
     void SuccessDataMenu_DrawTitle(u8 *);
     void SuccessDataMenu_PlaceMark(void *, s32);
     void fn_1_1F044C(void *, s32, void *);
-    void *CursorFrame_New(s32, s32);
     void CursorFrame_SetSize(void *, f32, f32);
     void *obj;
 
@@ -420,7 +419,7 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
         Node_SetAlpha(obj, 0.7f);
         SuccessDataMenu_PlaceMark(arg0, arg0[0x11C]);
     }
-    obj = CursorFrame_New((s32)*(void **)(arg0 + 0x10C), 0);
+    obj = CursorFrame_New((void *)((s32)*(void **)(arg0 + 0x10C)), 0);
     *(void **)(arg0 + 0x118) = obj;
     Pane_SetRoot(obj, 0);
     CursorFrame_SetSize(*(void **)(arg0 + 0x118), 69.0f, 45.0f);

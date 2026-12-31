@@ -28,9 +28,15 @@
 #include "game/menu/main_menu.h"
 #include "game/roster/player_code.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "engine/sound/sound.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/engine.h"
+#include "game/edit/looks_editor.h"
+#include "game/ui/stretch_frame.h"
 
 
-extern void Sound_PlayEffect(s32, s32);
 
 #pragma cplusplus on
 class Obj3BC0Cls {
@@ -60,10 +66,7 @@ public:
 };
 #pragma cplusplus reset
 
-extern s32 Engine_GetSound(void);
-extern void Sound_PlayMusic(s32, s32, s32);
 
-extern void Screen_SetState(void *, s32);
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
 
@@ -259,8 +262,6 @@ extern void Screen_SetState(void *, s32);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void *Picture_Destroy(void *, s32);
-extern void *Picture_Create(void *);
 
 #pragma optimization_level 4
 #pragma opt_optimizecontrolflow off
@@ -268,7 +269,6 @@ extern void *Picture_Create(void *);
 #pragma opt_optimizecontrolflow reset
 #pragma optimization_level reset
 
-extern s32 FileData_LoadPalette(s32, s32);
 
 #pragma function_align 4
 
@@ -496,7 +496,6 @@ extern "C" void WiiRemoteMenu_Release(ModeScreen_19F254 *self) {
 #pragma cplusplus reset
 
 
-extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
 
 extern "C" void WiiRemoteMenu_Init(Obj19F738Cls *arg0) {
@@ -511,7 +510,7 @@ void WiiRemoteMenu_LoadFiles(void *arg0) {
 }
 
 void WiiRemoteMenu_Build(void *arg0) {
-    Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
+    Sound_PlayMusic((void *)Engine_GetSound(), 0x3C01, 0);
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
     }
@@ -535,17 +534,12 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 void Scene_SaveCursor(void *, s32, s32);
-Spot_19F254 *Layout_GetPlace(s32, u32);
 void HelpBox_SetText(void *, void *);
 void WiiRemoteMenu_SortCards(u8 *);
 f32 WiiRemoteMenu_WrapAngle(f32);
 void Node3D_SetRotationY(void *, f32);
 void Screen_SetQuadAlpha(void *, f32);
-void TexQuad_Show(void *, s32);
 void WiiRemoteMenu_PulseCardPlates(ModeScreen_19F254 *, void *);
-void Sound_PlayEffect(s32, s32);
-s32 Engine_GetSound(void);
-void Screen_SetState(void *, s32);
 }
 /* An angle brought back to one turn. */
 #define WRAP_19F870(self, a) (((f32 (*)(void *, f32))WiiRemoteMenu_WrapAngle)(self, a))
@@ -566,7 +560,7 @@ extern "C" void WiiRemoteMenu_Update(ModeScreen_19F254 *self) {
     changed = 0;
     if (Input_IsRightPressed(0)) {
         if (self->chosen == 0) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
+            Sound_PlayEffect((void *)Engine_GetSound(), 0x1000);
             self->chosen = 1;
             self->spinning[self->chosen] = spinOnChoice_19F254[0];
             changed = 1;
@@ -577,7 +571,7 @@ extern "C" void WiiRemoteMenu_Update(ModeScreen_19F254 *self) {
         }
     } else if (Input_IsLeftPressed(0)) {
         if (self->chosen == 1) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
+            Sound_PlayEffect((void *)Engine_GetSound(), 0x1000);
             self->chosen = 0;
             self->spinning[self->chosen] = spinOnChoice_19F254[0];
             changed = 1;
@@ -587,14 +581,14 @@ extern "C" void WiiRemoteMenu_Update(ModeScreen_19F254 *self) {
             }
         }
     } else if (Input_IsAcceptPressed(0)) {
-        Sound_PlayEffect(Engine_GetSound(), 0x1001);
+        Sound_PlayEffect((void *)Engine_GetSound(), 0x1001);
         Scene_SaveCursor(Scene_GetManager(), 6, self->chosen);
         Match_SetGameMode(self->chosen == 0 ? (mode = 0) : (mode = 8));
         fn_1_7580E8(3);
         self->vfC0(cards_19F254[self->chosen].scene, 0);
         Screen_SetState(self, 7);
     } else if (Input_IsCancelPressed(0)) {
-        Sound_PlayEffect(Engine_GetSound(), 0x1002);
+        Sound_PlayEffect((void *)Engine_GetSound(), 0x1002);
         Scene_SaveCursor(Scene_GetManager(), 6, 0);
         self->vfC0(0x1A1, 0);
         Screen_SetState(self, 7);
@@ -602,7 +596,7 @@ extern "C" void WiiRemoteMenu_Update(ModeScreen_19F254 *self) {
     if (changed) {
         Spot_19F254 *spot;
         Screen_AttachNode(self->window, &self->fronts[self->chosen]);
-        spot = Layout_GetPlace(0xB3, windowSpots_19F254[self->chosen]);
+        spot = (Spot_19F254 *)Layout_GetPlace(0xB3, (u32)windowSpots_19F254[self->chosen]);
         Pane_SetPosXY(self->window, spot->x, spot->y);
         HelpBox_SetText(self->text, MainMenu_GetHelpText(messages_19F254[self->chosen]));
         WiiRemoteMenu_SortCards((u8 *)self);
@@ -709,13 +703,8 @@ s32 WiiRemoteMenu_IsLeaveOver(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void *Engine_GetRootNode(void);
 void Screen_AddHelpButton(void *, s32, s32);
-void *Screen_GetLayer(void *, s32);
-void Picture_SetData(void *, void *);
 void *HelpBox_New(void *, s32, s32);
-s32 FileData_LoadTexture(s32, s32);
-s32 FileData_LoadPalette(s32, s32);
 void Node3D_SetScale(void *, void *);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
@@ -724,8 +713,6 @@ void TexQuad_SetSize(void *, f32, f32);
 void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 void *TexQuad_GetRenderState(void *);
 void *TexQuad_GetModel(void *);
-Window_19F254 *CursorFrame_New(void *, s32);
-void CursorFrame_SetOwnPicture(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 }
 #pragma dont_inline off
@@ -760,13 +747,13 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
     SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000D84);
     SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000CF4);
     SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000DCC);
-    Screen_AttachNode(self->title, Screen_GetLayer(self, 1));
+    Screen_AttachNode(self->title, (void *)Screen_GetLayer(self, 1));
     Pane_SetRoot(self->title, 0);
     Picture_SetData(self->title, SurfBuilder_Build(self->titleFile, 1));
-    self->text = HelpBox_New(Screen_GetLayer(self, 4), 0x100, 0x30);
+    self->text = HelpBox_New((void *)Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(self->text, 0);
     HelpBox_SetLines(self->text, 2);
-    spot = Layout_GetPlace(0xB3, 0x40000090);
+    spot = (Spot_19F254 *)Layout_GetPlace(0xB3, 0x40000090);
     Pane_SetPosXY(self->text, spot->x, spot->y);
     HelpBox_SetText(self->text, MainMenu_GetHelpText(messages_19F254[self->chosen]));
 
@@ -774,7 +761,7 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
     for (picture = leftPictures_19F254; *(const s32 *)picture != 0; picture++) {
         SurfBuilder_AddFromFile(self->leftFile, 0xB3, *picture);
     }
-    Screen_AttachNode(self->left, Screen_GetLayer(self, 10));
+    Screen_AttachNode(self->left, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->left, 0);
     Picture_SetData(self->left, SurfBuilder_Build(self->leftFile, 1));
 
@@ -782,7 +769,7 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
     for (picture = rightPictures_19F254; *(const s32 *)picture != 0; picture++) {
         SurfBuilder_AddFromFile(self->rightFile, 0xB3, *picture);
     }
-    Screen_AttachNode(self->right, Screen_GetLayer(self, 9));
+    Screen_AttachNode(self->right, (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->right, 0);
     Picture_SetData(self->right, SurfBuilder_Build(self->rightFile, 1));
 
@@ -790,16 +777,16 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
     for (picture = helpPictures_19F254; *(const s32 *)picture != 0; picture++) {
         SurfBuilder_AddFromFile(self->helpFile, 0xB3, *picture);
     }
-    Screen_AttachNode(self->help, Screen_GetLayer(self, 12));
+    Screen_AttachNode(self->help, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->help, 0);
     Picture_SetData(self->help, SurfBuilder_Build(self->helpFile, 1));
 
-    self->plateTexture = FileData_LoadTexture(0xB3, 0x4006AB80);
-    self->platePalette = FileData_LoadPalette(0xB3, 0x4007ADC0);
-    self->glowTexture = FileData_LoadTexture(0xB3, 0x4008B040);
-    self->glowPalette = FileData_LoadPalette(0xB3, 0x4009B280);
-    self->frameTexture = FileData_LoadTexture(0xB3, 0x4007ADE0);
-    self->framePalette = FileData_LoadPalette(0xB3, 0x4008B020);
+    self->plateTexture = (s32)FileData_LoadTexture(0xB3, 0x4006AB80);
+    self->platePalette = (s32)FileData_LoadPalette(0xB3, 0x4007ADC0);
+    self->glowTexture = (s32)FileData_LoadTexture(0xB3, 0x4008B040);
+    self->glowPalette = (s32)FileData_LoadPalette(0xB3, 0x4009B280);
+    self->frameTexture = (s32)FileData_LoadTexture(0xB3, 0x4007ADE0);
+    self->framePalette = (s32)FileData_LoadPalette(0xB3, 0x4008B020);
 
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->cards[i], self->camera);
@@ -867,17 +854,17 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
     self->windowLook.pictures[10] = 0x4002A900;
     self->windowLook.marginX = 5;
     self->windowLook.marginY = 5;
-    self->window = CursorFrame_New(&self->fronts[self->chosen], 0);
+    self->window = (Window_19F254 *)CursorFrame_New(&self->fronts[self->chosen], 0);
     CursorFrame_SetSize(self->window, 96.0f, 112.0f);
     CursorFrame_SetOwnPicture(self->window, &self->windowLook);
-    spot = Layout_GetPlace(0xB3, windowSpots_19F254[self->chosen]);
+    spot = (Spot_19F254 *)Layout_GetPlace(0xB3, (u32)windowSpots_19F254[self->chosen]);
     Pane_SetPosXY(self->window, spot->x, spot->y);
     self->window->vf10(0);
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            s32 texture = FileData_LoadTexture(0xB3, cards_19F254[i].texture);
-            s32 palette = FileData_LoadPalette(0xB3, cards_19F254[i].palette);
+            s32 texture = (s32)FileData_LoadTexture(0xB3, cards_19F254[i].texture);
+            s32 palette = (s32)FileData_LoadPalette(0xB3, cards_19F254[i].palette);
             self->faces[i][j] = TexQuad_New(&self->cubes[i], texture, palette, 0x12);
             TexQuad_SetIgnoreParent(self->faces[i][j], 0);
             Node_SetDrawPass(TexQuad_GetModel(self->faces[i][j]), 8);
@@ -1129,17 +1116,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_3F5E4[55] = {
     0, 0, (void *)WiiRemoteMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)WiiRemoteMenu_Release, (void *)WiiRemoteMenu_Init, (void *)Screen_AreFilesReady, (void *)WiiRemoteMenu_LoadFiles,

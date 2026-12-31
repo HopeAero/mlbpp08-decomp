@@ -9,10 +9,9 @@
 #include "game/season/ui/shop_notices.h"
 #include "engine/2d/palette_anim.h"
 #include "game/menu/shop_menu.h"
+#include "game/arrange/fielder_select_menu.h"
 
 void fn_1_6E0D08(void *, s32);
-void SaveJob_SetSection(void *, s32);
-void SaveJob_SetBuffer(void *, void *, s32);
 extern void SaveJob_Write(void *);
 extern void SaveJob_Read(void *);
 extern void *lbl_1_data_1644F8[];
@@ -570,7 +569,7 @@ extern "C" void ExtrasSave_StartSave(void *arg0) {
     fn_1_6E0D08(arg0, 0);
     SaveJob_SetSection(arg0, 1);
     *(u8 *)((u8 *)arg0 + 0xA4) = 0;
-    SaveJob_SetBuffer(arg0, *(void **)((u8 *)arg0 + 0xA0), 0x16A);
+    SaveJob_SetBuffer(arg0, (s32)(*(void **)((u8 *)arg0 + 0xA0)), 0x16A);
     ((VObj_6D5BE0 *)arg0)->vf1C();
 }
 #pragma cplusplus reset
@@ -597,7 +596,7 @@ extern "C" void fn_1_6E0D14(void *arg0) {
     fn_1_6E0D08(arg0, 0);
     SaveJob_SetSection(arg0, 1);
     *(u8 *)((u8 *)arg0 + 0xA4) = 1;
-    SaveJob_SetBuffer(arg0, *(void **)((u8 *)arg0 + 0xA0), 0x16A);
+    SaveJob_SetBuffer(arg0, (s32)(*(void **)((u8 *)arg0 + 0xA0)), 0x16A);
     ((VObj_6D5BE0 *)arg0)->vf1C();
 }
 #pragma cplusplus reset

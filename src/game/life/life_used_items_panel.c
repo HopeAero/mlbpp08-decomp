@@ -13,6 +13,12 @@
 #include "game/roster/player_card.h"
 #include "game/season/draft_prospects.h"
 #include "game/ui/panel.h"
+#include "game/life/life_debut_scene.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_practice.h"
+#include "game/life/life_talk_day.h"
 
 extern void *lbl_1_data_13AEF8[];
 extern void *TimedTalkPanel_Create(void *);
@@ -22,15 +28,11 @@ void *LifeUsedItemsPanel_Create(void *, int, int);
 extern void TalkPanel_Create(void*);
 extern void TalkPanel_Build(void *);
 extern void *TalkPanel_GetContent(void *);
-extern int TalkPanel_GetKind(void *);
+extern u8 *TalkPanel_GetKind(void *);
 extern void PanelHolder_Set(void *, void *);
 extern void *PanelHolder_Access(void *);
 extern void Panel_SetPalette(void *, s32);
 extern void *lbl_1_data_13AFB8[];
-extern void LifeDayPlanHolder_Init(void *, int);
-extern void LifeCommandBarHolder_Init(void *, int);
-extern void *LifeCommandBarHolder_Destroy(void *, s32);
-extern void *LifeDayPlanHolder_Destroy(void *, s32);
 void *LifeTourPanel_Create(void *, int, int);
 extern void *TalkPanel_Destroy(void *, s32);
 extern s32 LifeItemList_Clear(void *);
@@ -44,20 +46,18 @@ extern int LifeItemList_Append();
 #pragma use_lmw_stmw reset
 
 s32 LifeContact_GetKind(void);
-void fn_1_46E358(s32);
-u16 LifeContact_GetId(s32);
-s32 LifeContact_GetPersonId(s32);
+u16 LifeContact_GetId(void *);
 static inline u16 fn_1_479AA0_GetId(s32 obj) {
     s32 kind;
     u16 id;
 
     kind = LifeContact_GetKind();
-    fn_1_46E358(obj);
+    fn_1_46E358((s32 *)obj);
     id = 0;
     if (kind == 1) {
-        id = LifeContact_GetId(obj);
+        id = LifeContact_GetId((void *)obj);
     } else if (kind == 2) {
-        id = LifeContact_GetPersonId(obj);
+        id = LifeContact_GetPersonId((void *)obj);
     }
     return id;
 }
@@ -132,14 +132,11 @@ s32 *LifeItemList_GetSlot(void *, u32);
 void LifeItemList_Add(void *);
 void LifeItemList_Empty(void *);
 void LifeItemEntry_Create(u16 *);
-void *Life_IsAtHome(void);
-void LifePractice_ListItems(List47BCD8 *, void *);
-void LifeRest_ListItems(void *, void *);
-s32 LifeItem_GetPicture(s32);
+s32 Life_IsAtHome(void);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 Sprite47BCD8 *PictureHolder_Access(void *);
 void PictureHolder_Set(void *, void *);
-f32 Math_GetRectWidth(const Rect47BCD8 *);
+f32 Math_GetRectWidth(f32 *);
 void Math_GetRectHeight(f32 *);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 }
@@ -170,16 +167,16 @@ extern "C" void LifeUsedItemsPanel_Build(u8 *self_) {
     TimedTalkPanel_Build();
     LifeItemList_Create(&list);
     if (self->kind == 0)
-        LifePractice_ListItems(&list, Life_IsAtHome());
+        LifePractice_ListItems(&list, (s32)Life_IsAtHome());
     else if (self->kind == 1)
-        LifeRest_ListItems(&list, Life_IsAtHome());
+        LifeRest_ListItems(&list, (void *)Life_IsAtHome());
     else if (self->kind == 2)
         Add47BCD8(&list, 0xCC);
     for (s32 i = 0; i < 10; i++) {
-        text = LifeItem_GetPicture(*(u16 *)*LifeItemList_GetSlot(&list, 0));
+        text = (s32)LifeItem_GetPicture(*(u16 *)*LifeItemList_GetSlot(&list, 0));
         PictureHolder_Set(&self->sprites[i], Picture_AddFromFile(TalkPanel_GetContent(self), 0xF90, text, 0));
         PictureHolder_Access(&self->sprites[i])->Show(0);
-        width = (s32)Math_GetRectWidth(&PictureHolder_Access(&self->sprites[i])->Bounds());
+        width = (s32)Math_GetRectWidth((f32 *)(&PictureHolder_Access(&self->sprites[i])->Bounds()));
         height = (s32)((f32 (*)(const Rect47BCD8 *))Math_GetRectHeight)(&PictureHolder_Access(&self->sprites[i])->Bounds());
     }
     f32 pos[4] __attribute__((aligned(16)));
@@ -187,7 +184,7 @@ extern "C" void LifeUsedItemsPanel_Build(u8 *self_) {
     s32 total = fn_1_469FD0(&list);
     count = total > 10 ? 10 : total;
     for (i = 0; i < count; i++) {
-        text = LifeItem_GetPicture(*(u16 *)*LifeItemList_GetSlot(&list, i));
+        text = (s32)LifeItem_GetPicture(*(u16 *)*LifeItemList_GetSlot(&list, i));
         Picture_Load(PictureHolder_Access(&self->sprites[i]), 0xF90, text);
         Pane_SetPosXY(PictureHolder_Access(&self->sprites[i]), pos[0] - (f32)(width / 2 * count) + (f32)(width * i), pos[1] - (f32)(height / 2));
         PictureHolder_Access(&self->sprites[i])->Show(1);
@@ -310,9 +307,9 @@ extern "C" void LifeColorPanel_Build(void *arg0) {
     ((VObjC2CC *)PanelHolder_Access(w->sub))->vf3C(200.0f, 200.0f);
     Pane_SetRoot(PanelHolder_Access(w->sub), 0);
     Pane_SetPosXY(PanelHolder_Access(w->sub), 100.0f, 100.0f);
-    if (TalkPanel_GetKind(arg0) == 1) {
+    if ((s32)TalkPanel_GetKind(arg0) == 1) {
         Panel_SetPalette(PanelHolder_Access(w->sub), 4);
-    } else if (TalkPanel_GetKind(arg0) == 2) {
+    } else if ((s32)TalkPanel_GetKind(arg0) == 2) {
         Panel_SetPalette(PanelHolder_Access(w->sub), 13);
     }
 }
@@ -328,8 +325,8 @@ void LifeColorPanel_RequestFiles(void *arg0) {
 void *LifeTourPanel_Create(void *arg0, int arg1, int arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13AFB8);
-    LifeDayPlanHolder_Init((char *)arg0 + 0x19C, 0);
-    LifeCommandBarHolder_Init((char *)arg0 + 0x1A0, 0);
+    LifeDayPlanHolder_Init((s32 *)((char *)arg0 + 0x19C), 0);
+    LifeCommandBarHolder_Init((s32 *)((char *)arg0 + 0x1A0), 0);
     Picture_Create((char *)arg0 + 0x1B0);
     return arg0;
 }

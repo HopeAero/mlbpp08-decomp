@@ -1475,14 +1475,14 @@ void TeamGrid_PlaceCursor(void *, s32);
 void TeamGrid_UpdateScrollBar(void *, s32, s32);
 void TeamGrid_ScrollToCursor(void *, s32, s32);
 void TeamGrid_SetIndex(void *arg0, s32 arg1, s32 arg2);
-void *ListCursor_MoveUp(void *);
+s32 ListCursor_MoveUp(void *);
 /* Moves the cursor of a grid of teams up. */
 void *TeamGrid_MoveUp(void *arg0) {
     void *p;
     if (*(s32 *)((char *)arg0 + 0x5C) == 2) {
         return 0;
     }
-    p = ListCursor_MoveUp((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    p = (void *)ListCursor_MoveUp((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
     if (p != 0) {
         TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
         TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
@@ -1491,14 +1491,14 @@ void *TeamGrid_MoveUp(void *arg0) {
     return p;
 }
 
-void *ListCursor_MoveDown(void *);
+s32 ListCursor_MoveDown(void *);
 /* Moves the cursor of a grid of teams down. */
 void *TeamGrid_MoveDown(void *arg0) {
     void *p;
     if (*(s32 *)((char *)arg0 + 0x5C) == 2) {
         return 0;
     }
-    p = ListCursor_MoveDown((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    p = (void *)ListCursor_MoveDown((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
     if (p != 0) {
         TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
         TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
@@ -1507,14 +1507,14 @@ void *TeamGrid_MoveDown(void *arg0) {
     return p;
 }
 
-void *ListCursor_MoveLeft(void *);
+s32 ListCursor_MoveLeft(void *);
 /* Moves the cursor of a grid of teams to the left. */
 void *TeamGrid_MoveLeft(void *arg0) {
     void *p;
     if (*(s32 *)((char *)arg0 + 0x5C) == 2) {
         return 0;
     }
-    p = ListCursor_MoveLeft((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    p = (void *)ListCursor_MoveLeft((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
     if (p != 0) {
         TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
         TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
@@ -1523,14 +1523,14 @@ void *TeamGrid_MoveLeft(void *arg0) {
     return p;
 }
 
-void *ListCursor_MoveRight(void *);
+s32 ListCursor_MoveRight(void *);
 /* Moves the cursor of a grid of teams to the right. */
 void *TeamGrid_MoveRight(void *arg0) {
     void *p;
     if (*(s32 *)((char *)arg0 + 0x5C) == 2) {
         return 0;
     }
-    p = ListCursor_MoveRight((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    p = (void *)ListCursor_MoveRight((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
     if (p != 0) {
         TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
         TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
@@ -1576,7 +1576,8 @@ void TeamGrid_SetIndex(void *arg0, s32 arg1, s32 arg2) {
 #pragma push
 #pragma use_lmw_stmw on
 /* Puts the cursor of a grid on a given team. */
-void TeamGrid_SetTeam(void *arg0, s32 arg1, s32 arg2) {
+void TeamGrid_SetTeam(void *arg0, void *arg1_, s32 arg2) {
+    s32 arg1 = (s32)arg1_;
     s32 i;
     s32 found = 0;
     for (i = 0; i < *(s32 *)((char *)arg0 + 0x60); i++) {

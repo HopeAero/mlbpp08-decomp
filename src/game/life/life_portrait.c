@@ -17,6 +17,7 @@
 #include "engine/2d/picture_group.h"
 #include "game/life/life_trait_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/roster/player_pack.h"
 int LifePortraitSteps_Destroy(int arg0, int arg1);
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
@@ -280,10 +281,10 @@ s32 LifePortrait_SetPoint(void* arg0) {
     return Pane_SetPos((u8*)arg0 + 0x70);
 }
 
-extern s32 Pane_GetPos(void*);
+extern void *Pane_GetPos(void *);
 /* Gives the place of the portrait. */
 s32 LifePortrait_GetPoint(void* arg0) {
-    return Pane_GetPos((u8*)arg0 + 0x70);
+    return (s32)Pane_GetPos((u8*)arg0 + 0x70);
 }
 
 extern s32 Pane_GetX(void*);
@@ -308,7 +309,6 @@ s32 LifePortrait_GetGroup(s32 arg0) {
 /* Builds the portrait: frame and plate with the name in the colour of his positions. */
 extern "C" void LifePortrait_Build(void *p) {
     extern void *PlayerPlate_New(s32, s32);
-    extern s32 PackedPlayer_GetSavedName(void *);
     extern void PlayerPlate_SetName(void *, s32);
     extern void LifePortraitSteps_SetOwner(int *, int);
     s32 *tbl;
@@ -336,7 +336,7 @@ extern "C" void LifePortrait_Build(void *p) {
     Pane_SetRoot(*(void **)(arg0 + 0x154), 0);
     Pane_SetPos(*(void **)(arg0 + 0x154), buf);
     PlayerPlate_SetBack(*(void **)(arg0 + 0x154), 0x16);
-    PlayerPlate_SetName(*(void **)(arg0 + 0x154), PackedPlayer_GetSavedName(mgr));
+    PlayerPlate_SetName(*(void **)(arg0 + 0x154), (s32)PackedPlayer_GetSavedName(mgr));
     PlayerPlate_SetBack(*(void **)(arg0 + 0x154), PackedPlayer_GetPlateBack(mgr));
     ((VObj49D7B0 *)*(void **)(arg0 + 0x154))->vf10(1);
     LifePortraitSteps_SetOwner((int *)(arg0 + 0x38), (int)arg0);

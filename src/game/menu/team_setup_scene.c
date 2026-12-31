@@ -22,6 +22,13 @@
 #include "game/ui/rotation_badge.h"
 #include "game/mii/mii.h"
 #include "game/roster/player_pack.h"
+#include "engine/2d/picture.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/life/life_match_teams.h"
+#include "game/match/cpu_sub.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/season/ui/season_team_logo.h"
+#include "game/ui/team_logo.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -78,7 +85,6 @@ static inline void advance115034(S115034 *p) {
 }
 extern const s32 lbl_1_rodata_ED90[];
 extern u8 *Match_GetSide(s32);
-extern void Match_BuildMlbTeam(u8, s32);
 #pragma cplusplus on
 class VObjFC9A8 {
 public:
@@ -91,7 +97,6 @@ public:
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
 extern void *lbl_1_data_190C8[];
-extern void *Picture_Create(void *);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -279,7 +284,6 @@ extern s32 Match_IsDhUsed(void);
 extern s32 Arrange_GetTeam(s32);
 extern u16 Player_GetSavedNameLetter(void *, s32);
 extern void Lineup_InitRequest(void *);
-extern void Match_BuildTeamFromList(u8, void *, u16, void *);
 extern void *memset(void *, int, u32);
 extern s32 Lineup_GetMinorPitcherCount(u8);
 extern s32 Lineup_GetActiveCount(u8);
@@ -287,10 +291,6 @@ extern s32 Lineup_GetMinorFielderCount(u8);
 extern void* Lineup_GetPlayer(u8, s16);
 extern s32 Match_GetUniformKind(s32);
 extern void fn_1_77A10(void*, u8);
-extern void *Picture_Destroy(void *, s32);
-extern void Picture_SetAutoPos(void*, s32);
-extern void Picture_SetData(void*, s32);
-extern void Picture_Load(void*, s32, s32);
 void* TeamSetupScene_Init(void* arg0);
 
 typedef struct UnkFCE9C {
@@ -467,9 +467,10 @@ void PlayerRow_SetRolePictureFromFile(UnkFCE9C *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Sets a player row's extra role icon to a preloaded picture. */
-void PlayerRow_SetRolePicture(UnkFCE9C *arg0, s32 arg1) {
+void PlayerRow_SetRolePicture(UnkFCE9C *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     Picture_SetAutoPos(&arg0->unkF0, 0);
-    Picture_SetData(&arg0->unkF0, arg1);
+    Picture_SetData(&arg0->unkF0, (void *)arg1);
 }
 
 /* Creates the step that prepares both teams before a match. */
@@ -532,7 +533,7 @@ void TeamSetupScene_BuildTeams(void) {
     for (i = 0; i < 2; i++) {
         s32 v = *Match_GetSide(i);
         if (Team_IsMlb(v)) {
-            Match_BuildMlbTeam(i, v);
+            Match_BuildMlbTeam((u8)i, (void *)v);
         } else if (Team_IsArrange(v)) {
             Match_BuildArrangeTeam(i, v, 9);
         } else if (Team_IsMii(v)) {
@@ -805,7 +806,7 @@ void *StadiumPreview_New(void *arg0, s32 arg1, s32 arg2) {
     Surf_SetQuadArea(M2C_FIELD(p, void **, 0xEC), 0, 0, 0, 0, 0, 0x100, 0x100, 0);
     Screen_AttachNode(p + 0xF0, (void *)p);
     ((s32 (*)(void *, int))Pane_SetRoot)(p + 0xF0, 0);
-    Picture_SetData(p + 0xF0, M2C_FIELD(p, s32 *, 0xEC) + 0x1C);
+    Picture_SetData(p + 0xF0, (void *)(M2C_FIELD(p, s32 *, 0xEC) + 0x1C));
     return p;
 }
 
@@ -832,9 +833,6 @@ extern "C" void* StadiumPreview_Destroy(void* arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma scheduling off
 extern int Match_GetGameMode(void);
-extern void *TeamCell_Create(s32, s32, s32);
-extern void *SeasonTeamCell_New(s32, s32, s32);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern s32 Season_IsAllStarDay(void *);
 #pragma cplusplus on
 class VObjFDCDC {
@@ -850,17 +848,11 @@ u32 StadiumPreview_GetFile(s32 arg0) {
     return lbl_1_data_191F8[arg0 * 5];
 }
 
-extern void *TeamLogo_CreateIn(s32);
-extern void TeamLogo_SetKind(void *, s32);
-extern void *SeasonTeamLogo_New(s32, s32);
-extern void SeasonTeamLogo_SetTeam(void *, s32, s32);
-extern void TeamLogo_SetTeam(void *, s32);
-extern void TeamLogo_ShowArrangeTeam(void *, s32);
-extern void *TeamLogo_CreateFor(s32, s32, s32);
-extern void TeamLogo_ShowDefaultMark(void *, s32, s32);
+extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
 #pragma scheduling on
 /* Creates and positions a team logo widget for MLB, Arrange, League, Season, Life, or Mii teams. */
-void *TeamLogo_CreateForMatch(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 x, f32 y) {
+void *TeamLogo_CreateForMatch(void *arg0_, s32 arg1, s32 arg2, s32 arg3, f32 x, f32 y) {
+    s32 arg0 = (s32)arg0_;
     void *obj;
     if (Match_GetGameMode() == 2) {
         void *p;
@@ -869,7 +861,7 @@ void *TeamLogo_CreateForMatch(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 x, f32
         } else {
             p = League_GetSecondTeam();
         }
-        obj = TeamLogo_CreateIn(arg0);
+        obj = TeamLogo_CreateIn((void *)arg0);
         TeamLogo_SetKind(obj, arg2);
         TeamLogo_ShowLeagueTeam(obj, p);
     } else if (Match_GetGameMode() == 1 || Match_GetGameMode() == 11) {
@@ -885,16 +877,16 @@ void *TeamLogo_CreateForMatch(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 x, f32
         } else {
             v = Season_GetTodaysRival();
         }
-        obj = SeasonTeamLogo_New(arg0, arg2);
+        obj = SeasonTeamLogo_New((void *)arg0, arg2);
         SeasonTeamLogo_SetTeam(obj, v, 2);
     } else if (Team_IsArrange(arg1)) {
         s32 t = Arrange_GetTeam(arg1);
-        obj = TeamLogo_CreateIn(arg0);
+        obj = TeamLogo_CreateIn((void *)arg0);
         TeamLogo_SetTeam(obj, arg1);
         TeamLogo_SetKind(obj, arg2);
-        TeamLogo_ShowArrangeTeam(obj, t);
+        TeamLogo_ShowArrangeTeam(obj, (void *)t);
     } else {
-        obj = TeamLogo_CreateFor(arg0, arg1, arg2);
+        obj = TeamLogo_CreateFor((void *)arg0, arg1, arg2);
         if (Team_IsMii(arg1) && arg2 == 2) {
             TeamLogo_ShowDefaultMark(obj, arg1, arg3);
         }
@@ -916,7 +908,7 @@ extern "C" void *TeamCell_CreateForMatch(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
         } else {
             p = League_GetSecondTeam();
         }
-        obj = TeamCell_Create(arg0, 0, arg3);
+        obj = TeamCell_Create((void *)arg0, 0, arg3);
         fn_1_CC9F0(obj, p);
     } else if (Match_GetGameMode() == 1 || Match_GetGameMode() == 11) {
         s32 v;
@@ -931,24 +923,22 @@ extern "C" void *TeamCell_CreateForMatch(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
         } else {
             v = Season_GetTodaysRival();
         }
-        obj = SeasonTeamCell_New(arg0, arg3, 0);
+        obj = SeasonTeamCell_New((void *)arg0, arg3, 0);
         SeasonTeamCell_SetTeam(obj, v, 2, 2);
     } else if (Team_IsArrange(arg1)) {
         s32 t = Arrange_GetTeam(arg1);
-        obj = TeamCell_Create(arg0, 0, arg3);
+        obj = TeamCell_Create((void *)arg0, 0, arg3);
         ((VObjFDCDC *)obj)->vf44(arg1);
         ((VObjFDCDC *)obj)->vf40(t);
     } else {
-        obj = TeamCell_Create(arg0, arg1, arg3);
+        obj = TeamCell_Create((void *)arg0, arg1, arg3);
     }
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(obj, x, y);
     ((s32 (*)(void *, s32))Pane_SetRoot)(obj, 0);
     return obj;
 }
 #pragma cplusplus reset
-extern s32 League_GetTeamLogoFile(void *);
 extern s32 Season_GetTeamLogoFile(s32, s32);
-extern s32 TeamLogo_GetFile(s32);
 #pragma scheduling on
 /* Gets the archive file identifier of a team's logo for the active game mode. */
 s32 TeamLogo_GetMatchFile(s32 arg0, s32 arg1) {
@@ -960,7 +950,7 @@ s32 TeamLogo_GetMatchFile(s32 arg0, s32 arg1) {
         } else {
             p = League_GetSecondTeam();
         }
-        return League_GetTeamLogoFile(p);
+        return League_GetTeamLogoFile((s32)p);
     }
     if (Match_GetGameMode() == 1 || Match_GetGameMode() == 11) {
         if (Season_IsAllStarDay(Season_GetCalendar())) {
@@ -979,7 +969,7 @@ s32 TeamLogo_GetMatchFile(s32 arg0, s32 arg1) {
     if (Team_IsMii(arg0)) {
         return 0x164;
     }
-    return TeamLogo_GetFile(arg0);
+    return (s32)TeamLogo_GetFile(arg0);
 }
 
 extern void Screen_EndLeave(void *);

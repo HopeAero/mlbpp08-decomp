@@ -7,15 +7,15 @@
 #include "engine/2d/sprite.h"
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/gfx.h"
+#include "engine/file/disc_queue.h"
 
 
-void EffectNode_SetEffect(void *arg0, s32 arg1) {
+void EffectNode_SetEffect(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
 }
 
 extern void *lbl_801466E0[];
-void Node_InsertAt(void *, s32, s32);
-void Node_Detach(void *);
 void *EffectNode_Init(void *arg0) {
     Node_Init(arg0);
     M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_801466E0);
@@ -54,14 +54,14 @@ struct Sprite80013418 {
 
 extern s32 gGraphics;
 void TexSet_Reset(void);
-void ScreenEffect_Apply(s32);
+void ScreenEffect_Apply(void *);
 void EffectNode_DrawSelf(void *arg0) {
     s32 value;
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
     value = M2C_FIELD(arg0, s32 *, 0x40);
     if (value != 0) {
-        ScreenEffect_Apply(value);
+        ScreenEffect_Apply((void *)value);
     }
 }
 
@@ -84,7 +84,7 @@ extern "C" void *FadeScreen_Create(void *arg0) {
         mode = M2C_FIELD(p, s32 *, 0x3C);
         M2C_FIELD(p, s32 *, 0x38) = -1;
         if (mode != 0) {
-            Node_InsertAt(p + 0x40, mode, M2C_FIELD(p, s32 *, 0x38));
+            Node_InsertAt(p + 0x40, (void *)mode, M2C_FIELD(p, s32 *, 0x38));
         } else {
             Node_Detach(p + 0x40);
         }
@@ -98,7 +98,7 @@ void FadeScreen_SetParent(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg2;
     M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
     if (arg1) {
-        Node_InsertAt((u8 *)arg0 + 0x40, arg1, arg2);
+        Node_InsertAt((u8 *)arg0 + 0x40, (void *)arg1, arg2);
     } else {
         Node_Detach((u8 *)arg0 + 0x40);
     }
@@ -123,7 +123,8 @@ f32 FadeScreen_GetOpacity(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x16C);
 }
 
-void FadeScreen_SetFrames(void *arg0, u32 arg1) {
+void FadeScreen_SetFrames(void *arg0, void *arg1_) {
+    u32 arg1 = (u32)arg1_;
     f32 v = (f32)arg1;
     M2C_FIELD(arg0, f32 *, 0x178) = 0.016666668f * v;
 }
@@ -236,7 +237,7 @@ extern "C" void FadeScreen_Update(u8 *self) {
         Node_SetColor(self + 0x40, self + 0x160);
         *(s32 *)(self + 0x38) = -1;
         if (*(s32 *)(self + 0x3C) != 0) {
-            Node_InsertAt(self + 0x40, *(s32 *)(self + 0x3C), -1);
+            Node_InsertAt(self + 0x40, (void *)(*(s32 *)(self + 0x3C)), -1);
         } else {
             Node_Detach(self + 0x40);
         }

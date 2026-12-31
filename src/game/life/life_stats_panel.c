@@ -17,6 +17,7 @@
 #include "game/ui/number_text.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/match/hud/zone_grid.h"
+#include "game/life/life_talk_screen.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -43,7 +44,6 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     }
     return mode == 3 ? b : 0;
 }
-extern void *LifePortraitFrameHolder_Get(void *);
 extern void LifePortraitFrame_GetFacePlace(void);
 #pragma cplusplus on
 class Unk4CE03C {
@@ -70,9 +70,7 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 extern u32 lbl_1_data_140894[3];
 extern void *lbl_1_data_140908[];
 extern void *NumberTextHolder_Destroy(void *, s32);
-extern void *LifePortraitFrameHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Init(void *, s32);
-extern void LifePortraitFrameHolder_Init(void *, s32);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
@@ -619,7 +617,7 @@ void *LifeStatsPanel_Create(void *arg0) {
     NumberTextHolder_Init((u8 *)arg0 + 0xFC, 0);
     Picture_Create((u8 *)arg0 + 0x100);
     ComposedPictureHolder_Init((u8 *)arg0 + 0x200, 0);
-    LifePortraitFrameHolder_Init((u8 *)arg0 + 0x204, 0);
+    LifePortraitFrameHolder_Init((s32 *)((u8 *)arg0 + 0x204), 0);
     Picture_Create((u8 *)arg0 + 0x210);
     return arg0;
 }
@@ -656,7 +654,6 @@ void *NumberTextHolder_Access(void *);
 void *ComposedPictureHolder_Get(void *);
 void *LifePortraitFrame_New(void *, s32, s32);
 
-void LifePortraitFrameHolder_Set(void *, void *);
 
 void NumberText_SetSymbol(void *, s32);
 

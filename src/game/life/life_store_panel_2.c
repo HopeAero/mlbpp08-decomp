@@ -19,6 +19,7 @@
 #include "game/season/ui/talk_panel.h"
 #include "game/league/league_flow.h"
 #include "game/match/hud/zone_grid.h"
+#include "game/season/ui/season_team_cell.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -254,8 +255,7 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual s32 v28();
 };
 extern "C" {
-   s32 Roster_IsPlayerInMajors(u16); void *SeasonTeamCell_New(void *, s32, u8);
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32); 
+   s32 Roster_IsPlayerInMajors(void *); 
 void LifeMoodPanel_PlaceMark(void *p);
 u8 (LifeSeason_GetTeamMood)(void *arg0);
 #pragma fp_contract off
@@ -293,11 +293,11 @@ void LifeMoodPanel_Build(u8 *self) {
     Pane_SetPosXY(SeasonTeamCellHolder_Access(self + 0x1A0), p[0], p[1]);
     v = Season_GetMode();
     n = ((V462E3C *)v)->v28();
-    SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(self + 0x1A0), (void *)n, 2, 0);
-    if (Roster_IsPlayerInMajors((u16)Life_GetPlayerId())) {
-        SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(self + 0x1A0), (void *)n, 2, 0);
+    SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(self + 0x1A0), (s32)n, 2, 0);
+    if (Roster_IsPlayerInMajors((void *)((u16)Life_GetPlayerId()))) {
+        SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(self + 0x1A0), (s32)n, 2, 0);
     } else {
-        SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(self + 0x1A0), (void *)n, 2, 1);
+        SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(self + 0x1A0), (s32)n, 2, 1);
     }
     p = Layout_GetPlace(0x1118, 0x40000054);
     fn_1_71920(self + 0x3B4, p);

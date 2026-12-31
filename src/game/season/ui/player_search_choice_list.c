@@ -8,6 +8,7 @@
 #include "game/season/search_session_and_feats.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/ui/panel.h"
 
 extern void *lbl_1_data_14D9F0[];
 extern void *lbl_1_data_14DA60[];
@@ -348,7 +349,6 @@ s32 PlayerSearch_GetFilterGroup(s32);
 Vec59FE3C SeasonLayout_GetPicturePosition(s32, s32);
 Rect59FE3C SeasonLayout_GetIntegerBounds(s32, s32, s32);
 void *ScrollListBase_GetBackNode(void *);
-Sprite59FE3C *Screen_CreatePanel(void *, s32);
 void Pane_SetPos(void *, void *);
 s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
@@ -357,13 +357,13 @@ void *ScrollListBase_GetRootNode(void *);
 void CursorFrame_SetSizeVector(void *, Colors59FE3C);
 void ScrollList_InitByIds(void *, void *, s32, s32 *, s32, s32, s32);
 void *ScrollListBase_GetContentNode(void *);
-Sprite59FE3C *Window_New(void *);
+void *Window_New(void *);
 void Window_SetImmediateDraw(void *, s32);
 void Window_AddText(void *, s32, s32, s32, s32);
 void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 void Window_FlushBatch(void *);
 void CardEntryList_Add(void *, const s32 &);
-void ScrollListBase_AddRowNode(void *, s32, s32);
+void ScrollListBase_AddRowNode(void *, void *, s32);
 void ScrollListBase_AddScrollBarByIds(void *, s32, s32 *, s32);
 }
 /* the marks beside the first row and the rows in between */
@@ -399,7 +399,7 @@ const s32 lbl_1_rodata_3C470[4] = { 0, 2, 3, 4 };
 extern "C" void PlayerSearchChoiceList_BuildRows(void *arg0) {
     s32 picture = PlayerSearch_GetFilterGroup(self->kind);
     for (s32 i = 0; i < 2; i++) {
-        self->cursor[i] = Screen_CreatePanel(ScrollListBase_GetBackNode(self), 0);
+        self->cursor[i] = (Sprite59FE3C *)Screen_CreatePanel(ScrollListBase_GetBackNode(self), 0);
         Pane_SetRoot(self->cursor[i], 0);
         Pane_SetPos(self->cursor[i], &SeasonLayout_GetPicturePosition(0xAFC, cursorPlace59FE3C[0]));
         self->cursor[i]->SetWidth(Rect_GetWidth(&SeasonLayout_GetIntegerBounds(0xAFC, cursorPlace59FE3C[0], cursorPlace59FE3C[1])));
@@ -425,7 +425,7 @@ extern "C" void PlayerSearchChoiceList_BuildRows(void *arg0) {
         }
         Vec59FE3C place = SeasonLayout_GetPicturePosition(0xAFC, rowPlace59FE3C[0]);
         place.y += i * Rect_GetHeight(&SeasonLayout_GetIntegerBounds(0xAFC, rowPlace59FE3C[0], rowPlace59FE3C[1]));
-        Sprite59FE3C *sprite = Window_New(ScrollListBase_GetContentNode(self));
+        Sprite59FE3C *sprite = (Sprite59FE3C *)Window_New(ScrollListBase_GetContentNode(self));
         Pane_SetRoot(sprite, 0);
         Window_SetImmediateDraw(sprite, 0);
         Window_AddText(sprite, 0xAFC, pictures59FE3C[picture], 0, 0);
@@ -436,7 +436,7 @@ extern "C" void PlayerSearchChoiceList_BuildRows(void *arg0) {
         SearchChoiceNodeList_Add(self->rows, &sprite);
         Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xAFC, namePlace59FE3C[0]));
         place.y += i * Rect_GetHeight(&SeasonLayout_GetIntegerBounds(0xAFC, namePlace59FE3C[0], namePlace59FE3C[1]));
-        sprite = Window_New(ScrollListBase_GetContentNode(self));
+        sprite = (Sprite59FE3C *)Window_New(ScrollListBase_GetContentNode(self));
         Pane_SetRoot(sprite, 0);
         Window_AddText(sprite, 0xAFC, namePicture59FE3C, 0, 0);
         Pane_SetPos(sprite, &place);
@@ -444,7 +444,7 @@ extern "C" void PlayerSearchChoiceList_BuildRows(void *arg0) {
         CardEntryList_Add(self->flags, shown);
         sprite->Show(shown);
         SearchChoiceNodeList_Add(self->names, &sprite);
-        ScrollListBase_AddRowNode(self, *SearchChoiceNodeList_Get(self->rows, i), 0);
+        ScrollListBase_AddRowNode(self, (void *)*SearchChoiceNodeList_Get(self->rows, i), 0);
     }
     ScrollListBase_AddScrollBarByIds(self, 0xAFC, helpPlace59FE3C, 1);
 }

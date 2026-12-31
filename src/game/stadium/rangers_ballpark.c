@@ -10,27 +10,25 @@
 #include "game/stadium/fireworks.h"
 #include "game/stadium/stadium.h"
 #include "game/stadium/stadium_mesh.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 #pragma cplusplus on
 struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(); };
 #pragma cplusplus reset
 
-extern void Task_Kill(void *);
 extern u32 __ptmf_null[4];
 extern u32 lbl_1_data_167368[3];
 
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Memory_New(s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
     p[1] = a;
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
@@ -181,7 +179,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -298,7 +296,7 @@ extern void *lbl_1_data_167380[];
 
 /* Creates Rangers Ballpark (Texas) when that stadium is chosen. */
 s32 RangersBallpark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x850);
+    s32 result = (s32)Memory_New(0x850);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_167380);
@@ -306,7 +304,7 @@ s32 RangersBallpark_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(u32 *)(result + 0x83C) = 0;
         *(u8 *)(result + 0x840) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

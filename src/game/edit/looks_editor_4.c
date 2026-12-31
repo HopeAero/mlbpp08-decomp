@@ -18,12 +18,12 @@
 #include "engine/2d/picture_group.h"
 #include "game/roster/player_list_sort.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/screen.h"
 #pragma cplusplus on
 
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
 void *TeamWordmark_CreateIn(void *, s32, s32);
-void TeamWordmark_RefreshArrangeTeam(void *, void *);
 typedef struct { s32 v[9]; } Tbl161D8;
 void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 void MenuScreen_Refresh(void *);
@@ -102,7 +102,6 @@ u8 *Arrange_GetEditedPlayer(s32);
 u8 fn_1_16EA4(void *);
 int fn_1_16EAC();
 s32 fn_1_17634(void *);
-void Screen_AttachNode(void *, s32);
 
 s32 Screen_CreatePanel(s32, s32);
 
@@ -346,7 +345,6 @@ void fn_1_15E20(void *arg0, void *arg1) { fn_1_15E18((int *)arg0, (int)((char *)
 /* Tells whether there are parts left when going through a group. */
 int NodeList_HasMore(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
-void Screen_DetachNode(void *);
 void NodeList_ClearPlace(s32 *);
 void NodeList_CopyPlace(s32 *, s32 *);
 #pragma cplusplus on
@@ -508,7 +506,7 @@ extern "C" void TeamListsMenu_LoadFiles(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void TeamListsMenu_BuildLists(u8 *self);
-extern "C" void Input_GetButtonPicture(void *, void *);
+extern "C" void Input_GetButtonPicture(s32, void *);
 struct O162E8 { virtual void p08(); virtual void p0C(); virtual void p10(); virtual void p14(); virtual void p18(); virtual void p1C(); virtual void p20(); virtual void p24(); virtual void p28(); virtual void p2C(); virtual void p30(); virtual void p34(); virtual void p38(); virtual void m3C(f32, f32); };
 struct S162E8 {
 #define P(o) virtual void p##o();
@@ -520,7 +518,7 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 /* Builds the screen: two panels, the logo of the team, the two tabs and the names of its players. */
 extern "C" void TeamListsMenu_Build(u8 *self) {
     MenuScreen_Build(self);
-    Screen_AttachNode(self + 0x2940, (Screen_GetLayer)(self, 0xb));
+    Screen_AttachNode(self + 0x2940, (void *)((Screen_GetLayer)(self, 0xb)));
     Pane_SetRoot(self + 0x2940, 0);
     V162E8 a, b;
     Math_ClearVec4(&a);
@@ -546,11 +544,11 @@ extern "C" void TeamListsMenu_Build(u8 *self) {
         Layout_LoadPoint(&c, 0xa99, 0x400000ec);
         Layout_LoadPoint(&d, 0xa99, 0x400000f0);
     }
-    Screen_AttachNode(self + 0x3100, (s32)(self + 0x2940));
+    Screen_AttachNode(self + 0x3100, (void *)((self + 0x2940)));
     Pane_SetRoot(self + 0x3100, 0);
     Picture_Load(self + 0x3100, 0x1f, (s32)((s32 (*)(s32, s32))Input_GetButtonPicture)(4, 0));
     Pane_SetPosXY(self + 0x3100, c.x, c.y);
-    Screen_AttachNode(self + 0x3200, (s32)(self + 0x2940));
+    Screen_AttachNode(self + 0x3200, (void *)((self + 0x2940)));
     Pane_SetRoot(self + 0x3200, 0);
     Picture_Load(self + 0x3200, 0x1f, (s32)((s32 (*)(s32, s32))Input_GetButtonPicture)(5, 0));
     Pane_SetPosXY(self + 0x3200, d.x, d.y);
@@ -659,17 +657,17 @@ extern "C" void TeamListsMenu_BuildLists(u8 *self)
         e->p0 = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(e->p0, 0xA99, row[1]);
         SurfBuilder_AddGroup(e->p0, 0xA99, row[3]);
-        Screen_AttachNode(e->a, (s32)(self + 0x2940));
+        Screen_AttachNode(e->a, (void *)((self + 0x2940)));
         Pane_SetRoot(e->a, 0);
         Picture_SetData(e->a, SurfBuilder_Build(e->p0, 1));
         e->p1 = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(e->p1, 0xA99, row[2]);
-        Screen_AttachNode(e->b, (s32)(self + 0x2940));
+        Screen_AttachNode(e->b, (void *)((self + 0x2940)));
         Pane_SetRoot(e->b, 0);
         Picture_SetData(e->b, SurfBuilder_Build(e->p1, 1));
         e->p2 = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(e->p2, 0xA99, row[0]);
-        Screen_AttachNode(e->c, (s32)(self + 0x2940));
+        Screen_AttachNode(e->c, (void *)((self + 0x2940)));
         Pane_SetRoot(e->c, 0);
         Picture_SetData(e->c, SurfBuilder_Build(e->p2, 1));
     }

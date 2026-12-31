@@ -8,6 +8,10 @@
 #include "game/life/life_career.h"
 #include "game/life/life_stat_readers.h"
 #include "game/season/player_generator.h"
+#include "engine/gfx/render_state.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/texture_table.h"
+#include "engine/system/model_textures.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -197,10 +201,10 @@ extern "C" {
 #pragma cplusplus reset
 
 extern void Task_Init(void *);
-extern void *PieceMesh_Init(void *);
 extern void *lbl_1_data_145490[];
 
-void *ParticleEmitter_Create(void *arg0, int arg1, int arg2, int arg3, int arg4) {
+void *ParticleEmitter_Create(void *arg0, void *arg1_, u32 arg2, u32 arg3, u32 arg4) {
+    int arg1 = (int)arg1_;
     char *p = arg0;
     Task_Init(arg0);
     *(void **)p = ((char *)lbl_1_data_145490);
@@ -256,23 +260,12 @@ extern "C" s32 ParticleEmitter_RunStep(fn_1_527AC4_Cls *arg0, s32 *arg1) {
 
 #pragma cplusplus on
 extern "C" void *ModelNode_Init(void *);
-extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
 extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
-extern "C" VObj526550 *PieceMesh_GetPiece(void *, s32);
-extern "C" VObj526550 *RenderState_Create(void);
-extern "C" void RenderState_SetDepthWrite(void *, s32);
-extern "C" void RenderState_SetDepthCompare(void *, s32);
-extern "C" void RenderState_SetDepthTest(void *, s32);
-extern "C" void RenderState_SetLighting(void *, s32);
-extern "C" void RenderState_SetBlend(void *, s32);
-extern "C" void RenderState_SetBlendMode(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" VObj526550 *TextureTable_Create(s32);
-extern "C" void TextureTable_SetTextures(void *, void *);
-extern "C" void TextureTable_SetPalettes(void *, void *);
+extern "C" s32 TextureTable_SetTextures(void *, void *);
+extern "C" s32 TextureTable_SetPalettes(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
-extern "C" VObj526550 *NullTextures_Get(void);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void MeshVertex_Init(void *);
 extern "C" void Particle_Create(f32 *);
@@ -299,10 +292,10 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
     color[3] = 1.0f;
     Node3D_SetPosition(*(void **)(self + 0x74), color);
     ModelNode_SetShader(*(void **)(self + 0x74), self + 0x5C);
-    o = PieceMesh_GetPiece(self + 0x5C, 0);
+    o = (VObj526550 *)PieceMesh_GetPiece(self + 0x5C, 0);
     MeshPiece_SetTexture(o, 0);
     MeshPiece_AllocVertices(o, 0, *(s32 *)(self + 0x44) << 2);
-    o = RenderState_Create();
+    o = (VObj526550 *)RenderState_Create();
     RenderState_SetDepthWrite(o, 0);
     RenderState_SetDepthCompare(o, 2);
     RenderState_SetDepthTest(o, 1);
@@ -314,7 +307,7 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
         o->vf08();
     }
     if (*(s32 *)(self + 0x180) != 0) {
-        o = TextureTable_Create(1);
+        o = (VObj526550 *)TextureTable_Create(1);
         TextureTable_SetTextures(o, self + 0x180);
         TextureTable_SetPalettes(o, self + 0x190);
         ModelNode_SetTextureSet(*(void **)(self + 0x74), o);
@@ -322,7 +315,7 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
             o->vf08();
         }
     } else {
-        o = NullTextures_Get();
+        o = (VObj526550 *)NullTextures_Get();
         ModelNode_SetTextureSet(*(void **)(self + 0x74), o);
         if (o != 0) {
             o->vf08();
@@ -473,7 +466,7 @@ extern "C" void ParticleEmitter_UpdateParticles(void *arg0) {
     v[1].zero();
     v[2].zero();
     v[3].zero();
-    o = PieceMesh_GetPiece(self->gfx, 0);
+    o = (VObj526550 *)PieceMesh_GetPiece(self->gfx, 0);
     MeshPiece_Reset(o);
     for (i = 0; i < self->count; p++, i++) {
         if (p->life > 0.0f) {
@@ -688,8 +681,8 @@ typedef struct { s32 a, b; u32 c; u8 d; u8 pad[3]; } E529754;
 extern "C" {
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" R529754 *Record_GetCareerBatting(s32, s32);
-extern "C" R529754 *Record_GetSeasonBatting(s32, s32);
-extern "C" R529754 *Record_GetSeasonPitching(s32, s32);
+extern "C" u8 *Record_GetSeasonBatting(s32, s32);
+extern "C" u8 *Record_GetSeasonPitching(s32, s32);
 extern "C" R529754 *Record_GetCareerPitching(s32, s32);
 }
 extern u16 gPlayerPostseasonStatsFirstId;
@@ -968,14 +961,14 @@ void RecordWatch_Load(void * e_) {
         HEAD(Record_GetCareerBatting, 6, 4);
         HEAD(Record_GetCareerPitching, 7, 8);
     }
-    { R529754 *p = Record_GetSeasonBatting(0, 1); s32 z; e[8].a = p->v26; z = 0; e[8].b = z; e[8].c = p->v24; p = Record_GetSeasonBatting(0, 2); if (e[8].c == p->v24) e[8].d = 1; else e[8].d = z; }
-    { R529754 *p = Record_GetSeasonBatting(0xd, 1); s32 z; e[9].a = p->v26; z = 0; e[9].b = z; e[9].c = p->v24; p = Record_GetSeasonBatting(0xd, 2); if (e[9].c == p->v24) e[9].d = 1; else e[9].d = z; }
-    { R529754 *p = Record_GetSeasonBatting(0xe, 1); s32 z; e[10].a = p->v26; z = 0; e[10].b = z; e[10].c = p->v24; p = Record_GetSeasonBatting(0xe, 2); if (e[10].c == p->v24) e[10].d = 1; else e[10].d = z; }
-    { R529754 *p = Record_GetSeasonBatting(4, 1); s32 z; e[11].a = p->v26; z = 0; e[11].b = z; e[11].c = p->v24; p = Record_GetSeasonBatting(4, 2); if (e[11].c == p->v24) e[11].d = 1; else e[11].d = z; }
-    { R529754 *p = Record_GetSeasonBatting(8, 1); s32 z; e[12].a = p->v26; z = 0; e[12].b = z; e[12].c = p->v24; p = Record_GetSeasonBatting(8, 2); if (e[12].c == p->v24) e[12].d = 1; else e[12].d = z; }
-    { R529754 *p = Record_GetSeasonBatting(9, 1); s32 z; e[13].a = p->v26; z = 0; e[13].b = z; e[13].c = p->v24; p = Record_GetSeasonBatting(9, 2); if (e[13].c == p->v24) e[13].d = 1; else e[13].d = z; }
-    { R529754 *p = Record_GetSeasonBatting(2, 1); s32 z; e[14].a = p->v26; z = 0; e[14].b = z; e[14].c = p->v24; p = Record_GetSeasonBatting(2, 2); if (e[14].c == p->v24) e[14].d = 1; else e[14].d = z; }
-    { R529754 *p = Record_GetSeasonPitching(8, 1); s32 z; e[15].a = p->v26; z = 0; e[15].c = p->v24; e[15].b = z; p = Record_GetSeasonPitching(8, 2); if (e[15].c == p->v24) e[15].d = 1; else e[15].d = z; }
+    { R529754 *p = (R529754 *)Record_GetSeasonBatting(0, 1); s32 z; e[8].a = p->v26; z = 0; e[8].b = z; e[8].c = p->v24; p = (R529754 *)Record_GetSeasonBatting(0, 2); if (e[8].c == p->v24) e[8].d = 1; else e[8].d = z; }
+    { R529754 *p = (R529754 *)Record_GetSeasonBatting(0xd, 1); s32 z; e[9].a = p->v26; z = 0; e[9].b = z; e[9].c = p->v24; p = (R529754 *)Record_GetSeasonBatting(0xd, 2); if (e[9].c == p->v24) e[9].d = 1; else e[9].d = z; }
+    { R529754 *p = (R529754 *)Record_GetSeasonBatting(0xe, 1); s32 z; e[10].a = p->v26; z = 0; e[10].b = z; e[10].c = p->v24; p = (R529754 *)Record_GetSeasonBatting(0xe, 2); if (e[10].c == p->v24) e[10].d = 1; else e[10].d = z; }
+    { R529754 *p = (R529754 *)Record_GetSeasonBatting(4, 1); s32 z; e[11].a = p->v26; z = 0; e[11].b = z; e[11].c = p->v24; p = (R529754 *)Record_GetSeasonBatting(4, 2); if (e[11].c == p->v24) e[11].d = 1; else e[11].d = z; }
+    { R529754 *p = (R529754 *)Record_GetSeasonBatting(8, 1); s32 z; e[12].a = p->v26; z = 0; e[12].b = z; e[12].c = p->v24; p = (R529754 *)Record_GetSeasonBatting(8, 2); if (e[12].c == p->v24) e[12].d = 1; else e[12].d = z; }
+    { R529754 *p = (R529754 *)Record_GetSeasonBatting(9, 1); s32 z; e[13].a = p->v26; z = 0; e[13].b = z; e[13].c = p->v24; p = (R529754 *)Record_GetSeasonBatting(9, 2); if (e[13].c == p->v24) e[13].d = 1; else e[13].d = z; }
+    { R529754 *p = (R529754 *)Record_GetSeasonBatting(2, 1); s32 z; e[14].a = p->v26; z = 0; e[14].b = z; e[14].c = p->v24; p = (R529754 *)Record_GetSeasonBatting(2, 2); if (e[14].c == p->v24) e[14].d = 1; else e[14].d = z; }
+    { R529754 *p = (R529754 *)Record_GetSeasonPitching(8, 1); s32 z; e[15].a = p->v26; z = 0; e[15].c = p->v24; e[15].b = z; p = (R529754 *)Record_GetSeasonPitching(8, 2); if (e[15].c == p->v24) e[15].d = 1; else e[15].d = z; }
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset

@@ -9,7 +9,6 @@
 #include "game/match/hud/score_card.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/scene_man.h"
-#include "game/match/walked_in_run_scene.h"
 #include "engine/scene/node3d.h"
 #include "engine/system/scene.h"
 #include "game/arrange/arrange_teams_menu.h"
@@ -18,6 +17,19 @@
 #include "game/match/field/play_scene.h"
 #include "game/mii/mii_teams.h"
 #include "game/model/model_set.h"
+#include "engine/file/file_data.h"
+#include "game/anim/anim.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *Input_GetPad(s32);
+s32 fn_1_4E3468(u32);
+s32 fn_1_4E3500(u32);
+s32 fn_1_4E3598(u32);
+s32 fn_1_4E3630(u32);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 extern "C" {
@@ -76,10 +88,10 @@ public:
     virtual ~VObj502128();
 };
 #pragma cplusplus reset
-extern void *FieldScene_Create(void *, void *);
+extern void *FieldScene_Create(void *, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -235,7 +247,7 @@ void *SpareScene_Open(void *arg0, void *arg1) {
     }
     p = Memory_New(0x1A10);
     if (p != 0) {
-        FieldScene_Create(p, arg1);
+        FieldScene_Create(p, (s32)arg1);
         ((u32 *)p)[0] = (u32)((u32 *)lbl_1_data_141580);
         ((s32 *)p)[0x38 / 4] = 1;
     }
@@ -357,7 +369,7 @@ void *WalkedInRunScene_Open(void *arg0, void *arg1) {
     }
     p = Memory_New(0x1AB0);
     if (p != 0) {
-        FieldScene_Create(p, arg1);
+        FieldScene_Create(p, (s32)arg1);
         ((u32 *)p)[0] = (u32)((u32 *)lbl_1_data_1415C0);
         RecordedCamera_Create((char *)p + 0x1A10, ((u32 *)lbl_1_data_1415C0));
         ((s32 *)p)[0x1AA4 / 4] = 0;
@@ -434,11 +446,11 @@ struct VX4E2A48 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s3
 struct Self4E2A48 { u8 pad00[0x44]; s32 unk44; s32 unk48; u8 pad4C[0x1A90 - 0x4C]; Node4E2A48 *items[5]; VX4E2A48 *unk1AA4; };
 extern "C" {
 extern void *MatchLoad_Get(void *);
-extern s32 MatchLoad_GetCrew(void *);
+extern void *MatchLoad_GetCrew(void *);
 extern void FieldScene_Build(void *);
 extern s32 FieldScene_CreateNodes(void *, s32);
 extern void RecordedCamera_Load(void *, s32, s32);
-extern void ModelSet_Init(void *, s32, s32);
+extern s32 ModelSet_Init(void *, void *, void *);
 extern void *SceneMan_Create(void *);
 extern s32 SceneMan_CreateModel(void *, void *, s32);
 extern void SceneMan_SetVisible(void *, s32);
@@ -450,7 +462,7 @@ extern void *BatModel_Create(void *);
 extern s32 BatModel_Attach(void *, s32, s32, s32);
 static inline u8 G4E2A48(u8 *p) { return p[0x57]; }
 extern void BatModel_SetType(void *, u8);
-extern void SceneMan_SetupMember(void *, s32, s32, s32);
+extern s32 SceneMan_SetupMember(void *, s32, void *, s32);
 extern void SceneMan_SetPosition(void *, void *, s32);
 extern void Model_SetRotation(void *, void *);
 extern void Anim_SetFrame(void *, s32, s32, f32);
@@ -461,7 +473,7 @@ extern void SceneMan_FacePlace(void *, void *);
 /* Builds the scene of a run walked in: the runner from third, the next batter, catcher, umpire and pitcher. */
 extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
     s32 i;
-    s32 id = MatchLoad_GetCrew(MatchLoad_Get(self));
+    s32 id = (s32)MatchLoad_GetCrew(MatchLoad_Get(self));
     Team4E2A48 *team = *(Team4E2A48 **)((u8 *)gMatch + 0x20000 - 0x6110);
     u8 *player;
     FieldScene_Build(self);
@@ -472,7 +484,7 @@ extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
     Ballpark_GetStadium();
     Stadium_ShowOutside();
     RecordedCamera_Load((u8 *)self + 0x1A10, 0xBCC, 0x40005F7C);
-    ModelSet_Init((u8 *)self + 0x70, self->unk48, 0);
+    ModelSet_Init((u8 *)self + 0x70, (void *)self->unk48, 0);
     for (i = 0; i < 5; i++) {
         void *p = Memory_New(0x70);
         if (p != 0) p = SceneMan_Create(p);
@@ -514,7 +526,7 @@ extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
     }
     BatModel_SetType(self->unk1AA4, G4E2A48(player));
     self->unk1AA4->vf10(1);
-    SceneMan_SetupMember(self->items[2], 1, id, 0);
+    SceneMan_SetupMember(self->items[2], 1, (void *)id, 0);
     if (t.x < 0.0f) {
         SceneMan_SetPosition(self->items[2], &V4E2A48(16.5275f, 0.0f, 28.0159f, 1.0f), 0);
         SceneMan_SetPosition(self->items[1], &V4E2A48(-29.184f, 0.0f, 13.751f, 1.0f), 0);
@@ -527,11 +539,11 @@ extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
     SceneMan_WalkTo(self->items[2], &V4E2A48(0.0f, 0.0f, -100.0f, 1.0f), 0, 0);
     DressedFieldModel_AdvanceMotion(self->items[2]->unk18, 1, 20.0f);
     SceneMan_Update(self->items[2]);
-    SceneMan_SetupMember(self->items[3], 0xB, id, 1);
+    SceneMan_SetupMember(self->items[3], 0xB, (void *)id, 1);
     SceneMan_SetPosition(self->items[3], &V4E2A48(0.0f, 0.0f, 24.0f, 1.0f), 0);
     SceneMan_StartMotion(self->items[3], 0x13, 0, 1.0f);
     SceneMan_FacePlace(self->items[3], &V4E2A48(0.0f, 0.0f, 0.0f, 1.0f));
-    SceneMan_SetupMember(self->items[4], 0xA, id, 1);
+    SceneMan_SetupMember(self->items[4], 0xA, (void *)id, 1);
     SceneMan_StartMotion(self->items[4], 0x13, 0, 1.0f);
     SceneMan_FacePlace(self->items[4], &V4E2A48(200.0f, 0.0f, -200.0f, 1.0f));
 }
@@ -550,12 +562,9 @@ extern "C" {
 extern void FieldScene_Update(void);
 extern void RecordedCamera_Apply(void *, void *);
 extern void Model_GetBoneTransform(f32 (*)[4], void *, s32);
-extern void SceneMan_GetPosition(V4E2F18 *, void *);
+extern void SceneMan_GetPosition(f32 *, void *);
 extern void Vec_Subtract(void *, void *, void *);
-extern V4E2F18 *Anim_GetHeadTurn(void *);
 extern f64 atan2(f64, f64);
-extern void Anim_SetHeadTurn(void *, void *);
-extern void Anim_UpdateBlend(void *, s32);
 extern void ScoreCard_Start(void *, s32, s32);
 extern s32 BatModel_IsVisible(void *);
 extern void BatModel_SetTransform(void *, f32 (*)[4]);
@@ -580,9 +589,9 @@ extern "C" void WalkedInRunScene_Update(Self4E2F18 *self) {
         }
         Model_GetBonePosition(&a, self->items[0]->unk18, 0x12);
         if (a.z < 0.0f) {
-            SceneMan_GetPosition(&b, self->items[3]);
+            SceneMan_GetPosition((f32 *)&b, self->items[3]);
             Vec_Subtract(&c, &a, &b);
-            Cp4E2F18(&d, Anim_GetHeadTurn(self->items[3]->unk18 + 0x250));
+            Cp4E2F18(&d, (V4E2F18 *)Anim_GetHeadTurn(self->items[3]->unk18 + 0x250));
             d.z = -0.2f;
             d.y = -(f32)atan2(c.x, -c.z);
             Anim_SetHeadTurn(self->items[3]->unk18 + 0x250, &d);
@@ -592,7 +601,7 @@ extern "C" void WalkedInRunScene_Update(Self4E2F18 *self) {
                 ScoreCard_Start(gScoreCard[0], 1, 1);
                 self->unk1AAC = 1;
             }
-            Cp4E2F18(&d2, Anim_GetHeadTurn(self->items[3]->unk18 + 0x250));
+            Cp4E2F18(&d2, (V4E2F18 *)Anim_GetHeadTurn(self->items[3]->unk18 + 0x250));
             d2.z += 0.003;
             if (d2.z >= -0.05f) d2.z = -0.05f;
             Anim_SetHeadTurn(self->items[3]->unk18 + 0x250, &d2);
@@ -617,7 +626,6 @@ extern "C" void WalkedInRunScene_Update(Self4E2F18 *self) {
 #pragma ppc_iro_level reset
 #pragma function_align reset
 
-extern void *FileData_GetAddress(int, void *);
 extern void *lbl_1_data_141600;
 extern void *lbl_1_data_141618[4];
 extern void *lbl_1_data_141628[4];
@@ -635,35 +643,35 @@ s32 WalkedInRunScene_Destroy(s32 arg0, int arg1) {
 }
 
 u32 fn_1_4E324C(void) {
-    return *(u32 *)FileData_GetAddress(0x647, lbl_1_data_141600);
+    return *(u32 *)FileData_GetAddress(0x647, (s32)lbl_1_data_141600);
 }
 
 extern void *lbl_1_data_141604;
 u32 MenuBackgroundMotion_GetFrameCount(void) {
-    return *(u32 *)FileData_GetAddress(0x647, lbl_1_data_141604);
+    return *(u32 *)FileData_GetAddress(0x647, (s32)lbl_1_data_141604);
 }
 
 extern void *lbl_1_data_141608;
 u32 fn_1_4E32AC(void) {
-    return *(u32 *)FileData_GetAddress(0x647, lbl_1_data_141608);
+    return *(u32 *)FileData_GetAddress(0x647, (s32)lbl_1_data_141608);
 }
 
 extern void *lbl_1_data_14160C;
 u32 fn_1_4E32DC(void) {
-    return *(u32 *)FileData_GetAddress(0x647, lbl_1_data_14160C);
+    return *(u32 *)FileData_GetAddress(0x647, (s32)lbl_1_data_14160C);
 }
 
 extern f32 lbl_1_data_141610[];
 u32 fn_1_4E330C(void) {
-    return *(u32 *)FileData_GetAddress(0x647, (*(void * *)lbl_1_data_141610));
+    return *(u32 *)FileData_GetAddress(0x647, (s32)((*(void * *)lbl_1_data_141610)));
 }
 
 void *fn_1_4E333C(void *arg0, int arg1) {
-    return FileData_GetAddress(0x647, lbl_1_data_141618[arg1]);
+    return FileData_GetAddress(0x647, (s32)lbl_1_data_141618[arg1]);
 }
 
 void *MenuBackgroundMotion_GetFrame(void *arg0, int arg1, int arg2) {
-    return (u8 *)FileData_GetAddress(0x647, lbl_1_data_141628[arg1]) + arg2 * 0x28;
+    return (u8 *)FileData_GetAddress(0x647, (s32)lbl_1_data_141628[arg1]) + arg2 * 0x28;
 }
 
 extern void *lbl_1_data_141638[];

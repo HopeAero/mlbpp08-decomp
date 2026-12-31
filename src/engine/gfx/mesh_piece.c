@@ -1,11 +1,11 @@
 /* Functions from 0x80018C28 to 0x8001926C. */
 #include "common.h"
 #include "engine/gfx/gfx.h"
+#include "engine/memory.h"
 
 typedef struct { s32 unk0; s32 kind; s32 unk8[3]; s32 texture; } Piece_80019214; s32 MeshPiece_CalcListSize(const Piece_80019214 *arg0, s32 arg1);
 
 typedef struct Unk80019144Entry { s32 unk[16]; } Unk80019144Entry;
-extern void Memory_Delete(void *);
 
 
 #pragma opt_common_subs off
@@ -21,8 +21,6 @@ extern void Memory_Delete(void *);
 
 
 
-extern void Memory_Delete(void *);
-extern void Memory_DeleteArray(void *);
 extern void *lbl_801468F0[];
 
 
@@ -88,14 +86,13 @@ void *MeshPiece_Destroy(void *arg0, s32 arg1) {
 }
 
 s32 MeshPiece_AllocVertices(void *arg0, s32 arg1, s32 arg2) {
-    s32 Memory_NewArray(s32);
     s32 DisplayListBuffer_Init(void *, s32, s32);
     s32 p;
 
     if (arg2 <= 0) {
         return 0;
     }
-    p = Memory_NewArray(arg2 << 6);
+    p = (s32)Memory_NewArray((s32)(arg2 << 6));
     M2C_FIELD(arg0, s32 *, 0x10) = p;
     if (p == 0) {
         return 0;
@@ -139,7 +136,6 @@ union Fifo_80018E58 {
 };
 extern "C" {
 void *DisplayListBuffer_GetWriteCursor(void *);
-void DisplayListBuffer_EndWrite(void *, void *);
 u32 Color_GetBytes(Vec4_80018E58 *);
 void GXBegin(s32, s32, s32);
 void GXBeginDisplayList(void *, u32);

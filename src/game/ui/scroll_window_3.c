@@ -8,12 +8,13 @@
 #include "game/success/success_game_over.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/ui/stretch_frame.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
-extern "C" s32 ScrollListBase_GetVisibleItems(void *);
-extern "C" int ScrollListBase_GetPerLine(void *);
-extern "C" int ScrollListBase_GetExtraRows(void *);
+extern "C" s32 ScrollListBase_GetVisibleItems(u8 *);
+extern "C" void *ScrollListBase_GetPerLine(void *);
+extern "C" void *ScrollListBase_GetExtraRows(void *);
 extern "C" int ScrollListBase_GetCount(void *);
 extern "C" void ScrollNodeList_Begin(void *, s32);
 extern "C" void *ScrollNodeListIter_Deref(void *);
@@ -121,7 +122,7 @@ struct Vec4_548 {
 extern "C" void ScrollList_InitByIds(void *, s32, void *, s32 *, s32, s32, s32);
 
 extern "C" void ScrollListBase_ClearCustomSteps(void *);
-extern "C" void ScrollListBase_Init(void *, void *, s32);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
 extern "C" void ScrollListBase_InitClip(u8 *, s32);
 extern "C" u8 ScrollListBase_IsActive(void *);
 extern "C" void ScrollListBase_SetPosition(void *, void *);
@@ -217,7 +218,6 @@ extern "C" void *ScrollList_Create(void *);
 
 extern void fn_1_54566C(void *);
 extern unsigned int Node_IsVisible(void *);
-extern s32 CursorFrame_IsBlinking(u8 *);
 extern s32 TabbedScrollList_HasHeader(void *arg0);
 void ScrollList_Build(void *);
 
@@ -432,7 +432,6 @@ void *ScrollRangeList_Init(void *arg0) {
 
 void ScrollListBase_Build(void *);
 void *ScrollListBase_GetSlide(void *);
-void Slide_SetForgetsAtEnd(void *, s32);
 /* Builds the base nodes of a scrolling list and configures its slide animation. */
 void ScrollList_Build(void *arg0) {
     ScrollListBase_Build(arg0);
@@ -461,7 +460,7 @@ extern "C" void ScrollList_SetCount(void *, s32, s32);
 extern "C" s32 ScrollListBase_GetVisibleLines(void *);
 /* Prepares a list that scrolls: its rows, columns and place on the screen. */
 extern "C" void ScrollList_Init(void *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6) {
-    ScrollListBase_Init(arg0, arg2, arg4);
+    ScrollListBase_Init((u8 *)arg0, arg2, arg4);
     M2C_FIELD(arg0, s32 *, 0x884) = arg1;
     Math_CopyVec4_F118((u8 *)arg0 + 0x890, arg3);
     ScrollListBase_SetPerLine(arg0, arg6);
@@ -499,14 +498,14 @@ extern "C" void ScrollList_UpdateVisibleNodes(void *arg0, s32 arg1) {
     s32 it[2];
     s32 end1[2];
     s32 end2[2];
-    s32 a = ScrollListBase_GetVisibleItems(arg0);
-    s32 b = ScrollListBase_GetPerLine(arg0);
+    s32 a = ScrollListBase_GetVisibleItems((u8 *)arg0);
+    s32 b = (s32)ScrollListBase_GetPerLine(arg0);
     s32 start = *(s32 *)((u8 *)arg0 + 0x1E0);
     if (start > 0) {
-        start = b * (*(s32 *)((u8 *)arg0 + 0x1E0) - ScrollListBase_GetExtraRows(arg0));
+        start = b * (*(s32 *)((u8 *)arg0 + 0x1E0) - (s32)ScrollListBase_GetExtraRows(arg0));
     }
     s32 n = ScrollListBase_GetCount(arg0);
-    s32 c = ScrollListBase_GetExtraRows(arg0);
+    s32 c = (s32)ScrollListBase_GetExtraRows(arg0);
     s32 m = b * (*(s32 *)((u8 *)arg0 + 0x1E0) + (c + a));
     if (m < n) {
         n = m;
@@ -759,7 +758,7 @@ extern "C" void ScrollList_SetInputActive(void *, void *);
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
-extern int ScrollListBase_GetPerLine(void *);
+extern void *ScrollListBase_GetPerLine(void *);
 /* Checks whether the list cursor is currently visible and blinking. */
 int ScrollList_IsCursorActive(const void *arg0);
 

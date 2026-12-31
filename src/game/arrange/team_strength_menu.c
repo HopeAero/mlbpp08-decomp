@@ -17,6 +17,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/system/task.h"
+#include "game/edit/looks_editor.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -167,7 +169,6 @@ extern "C" void *Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
-void Task_Start(void *, s32, s32);
 #pragma cplusplus on
 class VCls3E698 {
 public:
@@ -195,10 +196,7 @@ extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-void MenuScreen_Refresh(void *);
-void Screen_SetState(void *, s32);
 
-extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
 class VCls3E604 {
 public:
@@ -377,8 +375,8 @@ virtual void v51();
 virtual void v52();
 virtual void v53();
 virtual void sel(s32 n); };
-extern "C" { void *Screen_GetLayer(void *, s32);  void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void TeamGrid_SetTeam(void *, void *, s32); void *Scene_LoadCursor(void *, s32, s32); s32 Scene_HasCursor(void *, s32);  }
+extern "C" {   void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
+void TeamGrid_SetTeam(void *, void *, s32); s32 Scene_LoadCursor(void *, s32, s32); s32 Scene_HasCursor(void *, s32);  }
 extern "C" s32 Pane_SetRoot(void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 fn_1_3EAEC(void *, s32);
@@ -389,17 +387,17 @@ extern "C" void StrengthTable_Fill(void *);
 extern "C" void TeamStrengthMenu_BuildParts(void *self) {
     u8 *p = (u8 *)self;
     s16 *q;
-    *(void **)(p + 0x45B4) = Screen_CreatePanel(Screen_GetLayer(self, 5), 0);
+    *(void **)(p + 0x45B4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(p + 0x45B4), 0);
     (*(V1_3E8E4 **)(p + 0x45B4))->set(504.0f, 105.0f);
     q = Layout_GetPlace(0xA8B, 0x40026A90);
     Pane_SetPosXY(*(void **)(p + 0x45B4), q[0], q[1]);
-    *(void **)(p + 0x45B0) = TeamGrid_New(self, Screen_GetLayer(self, 5), 2, 0xA, 2, 0x92, 0, 1, 0.0f);
+    *(void **)(p + 0x45B0) = TeamGrid_New(self, (void *)Screen_GetLayer(self, 5), 2, 0xA, 2, 0x92, 0, 1, 0.0f);
     ((void (*)(void *, s32))fn_1_3EAEC)(*(void **)(p + 0x45B0), 0);
     q = Layout_GetPlace(0xA8B, 0x40026A98);
     TeamGrid_SetPos(*(void **)(p + 0x45B0), q[0], q[1]);
-    if (Scene_HasCursor(Scene_GetManager(), 0x4E)) TeamGrid_SetTeam(*(void **)(p + 0x45B0), Scene_LoadCursor(Scene_GetManager(), 0x4E, 0), 0);
-    *(void **)(p + 0x2938) = StrengthChart_CreateIn(Screen_GetLayer(self, 4));
+    if (Scene_HasCursor(Scene_GetManager(), 0x4E)) TeamGrid_SetTeam(*(void **)(p + 0x45B0), (void *)Scene_LoadCursor(Scene_GetManager(), 0x4E, 0), 0);
+    *(void **)(p + 0x2938) = StrengthChart_CreateIn((void *)Screen_GetLayer(self, 4));
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(p + 0x2938), 0);
     q = Layout_GetPlace(0xA8B, 0x40026A94);
     Pane_SetPosXY(*(void **)(p + 0x2938), q[0], q[1]);
@@ -459,7 +457,7 @@ void *CityMenu_New(s32 arg0) {
     if (p != NULL) {
         p = CityMenu_Create(p);
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 
@@ -572,16 +570,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 void *lbl_1_data_3B18[56] = {
     0, 0, (void *)CityMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)CityMenu_Release, (void *)CityMenu_Init, (void *)Screen_AreFilesReady, (void *)CityMenu_LoadFiles,

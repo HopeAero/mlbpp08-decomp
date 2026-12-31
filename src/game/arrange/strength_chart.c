@@ -16,6 +16,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "engine/system/task.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -282,7 +284,6 @@ struct Panel3D8C8 {
     f32 values[20];
 };
 extern "C" {
-Node3D8C8 *Screen_CreatePanel(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void Math_ClearRect(void *);
 void Math_CopyVec4(void *, const Rect3D8C8 &);
@@ -302,14 +303,14 @@ extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
     Pos3D8C8 *p;
     f32 dx1, y3, stepY4, y1, dx2, pairY4, y2, dy2, x4, x3, x1, dy1, stepX4, y4, dy3, dx3, x2;
     s32 i, n;
-    self->root = Screen_CreatePanel(self, 0);
+    self->root = (Node3D8C8 *)Screen_CreatePanel(self, 0);
     Pane_SetRoot(self->root, 0);
     self->root->setSize(502.0f, 303.0f);
     Screen_AttachNode(self->back, (void *)self);
     Pane_SetRoot(self->back, 0);
     Screen_AttachNode(self->numbers, (void *)self);
     Pane_SetRoot(self->numbers, 0);
-    self->window = Screen_CreatePanel(self->back, 1);
+    self->window = (Node3D8C8 *)Screen_CreatePanel(self->back, 1);
     Pane_SetRoot(self->window, 0);
     self->window->setSize(234.0f, 92.0f);
     p = POS(0x40000134);
@@ -470,7 +471,6 @@ extern const f32 lbl_1_rodata_2B2C;
 extern const f32 lbl_1_rodata_2B3C[];
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetFloat(void *, f32, s32, s32, s32);
-void Task_Start(void *, s32, s32);
 void *TeamStrengthMenu_Create(void *);
 extern void *lbl_1_data_3A30[];
 /* Gives a number without its sign. */
@@ -553,7 +553,7 @@ void *TeamStrengthMenu_New(s32 arg0) {
     if (p != NULL) {
         p = TeamStrengthMenu_Create(p);
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 
