@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -1087,7 +1088,7 @@ extern "C" void Scoreboard_Build(void *arg0) {
     Picture_SetData(&self->back, SurfBuilder_Build(self->image, 1));
     Screen_AttachNode(&self->ordinal, (void *)&self->back);
     Pane_SetRoot(&self->ordinal, 0);
-    u8 *team[2] = { *(u8 **)(gMatch + 0x19EF8), *(u8 **)(gMatch + 0x19EFC) };
+    u8 *team[2] = { ((MatchState *)gMatch)->away, ((MatchState *)gMatch)->home };
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
         for (i = 0; i < 2; i++) {
             self->teamMark[i] = (Object_AE61C *)TeamLogo_CreateOtherIn(&self->board);

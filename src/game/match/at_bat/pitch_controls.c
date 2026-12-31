@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/system/engine.h"
 #include "game/match/at_bat/at_bat_scene.h"
@@ -124,7 +125,7 @@ s32 Pitch_IsPickoffOrdered(void) {
 
 /* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = gMatch[0x19] != 0;
+    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -138,7 +139,7 @@ u32 Pitch_GetSlotForStick(u32 buttons) {
 
 #pragma dont_inline on
 void Pitch_SelectSlot(u32 buttons) {
-    void *pitcher = *(void **)(gMatch + 0x19FA0);
+    void *pitcher = (void *)((MatchState *)gMatch)->fielder[0].who;
     u32 kind = Pitch_GetSlotForStick(buttons);
     u8 level;
     if (kind == 0) {
@@ -206,7 +207,7 @@ void Pitch_UpdateSelection(void) {
 
 void Pitch_SelectFastball(void) {
     gAtBat[0x37710] = 1;
-    gAtBat[0x37711] = Player_GetPitchType(*(void **)(gMatch + 0x19FA0), 1);
+    gAtBat[0x37711] = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, 1);
     gAtBat[0x37732] = 0;
 }
 #pragma opt_common_subs off
@@ -238,7 +239,7 @@ void Pitch_MoveTarget(void) {
         gAtBat[0x37711] = 1;
     }
     if (gAtBat[0x375d7] != 0 || gAtBat[0x37732] != 0) {
-        *(f32 *)(gAtBat + 0x376d0) = gMatch[0x18] != 0 ? -10.25f : 10.25f;
+        *(f32 *)(gAtBat + 0x376d0) = ((MatchState *)gMatch)->leftBatter != 0 ? -10.25f : 10.25f;
         *(f32 *)(gAtBat + 0x376d4) = 20.2173904f;
         return;
     }
@@ -418,7 +419,7 @@ void Pitch_ResetRelease(void) {
     gAtBat[0x37736] = 0;
     gAtBat[0x37737] = 0;
     gAtBat[0x37738] = 0;
-    p = *(s8 **)(*(u8 **)(gMatch + 0x19EF4) + 0x890);
+    p = *(s8 **)(((MatchState *)gMatch)->teams[1] + 0x890);
     if (p[9] == 0 && p[0x14] != 0) {
         *(f32 *)(gAtBat + 0x376FC) = c[0x104 / 4] - *(f32 *)(gAtBat + 0x376F8) / c[0x120 / 4];
         *(f32 *)(gAtBat + 0x37700) = c[0x104 / 4];
@@ -450,10 +451,10 @@ void Pitch_UpdateWindupControls(void) {
     s32 Sound_PlayForPitcher();
     const f32 *c = lbl_1_rodata_211C8;
     s32 s = ((s32 (*)(void *))PitcherAnim_GetMotion)(PlateGroup_GetPitcherAnim(AtBatScene_GetPlateGroup(AtBatScene_Get())));
-    s32 idx = (gMatch[2] ^ gMatch[3]) ^ 1;
+    s32 idx = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1;
     if (gMatch[0x6c8] == 0 && (*(u8 **)&gGameState)[idx + 0x2b8] == 0) {
         if (gAtBat[0x375d7] != 0 || gAtBat[0x37732] != 0) {
-            *(f32 *)(gAtBat + 0x376d0) = gMatch[0x18] != 0 ? c[0xc0 / 4] : c[0xc4 / 4];
+            *(f32 *)(gAtBat + 0x376d0) = ((MatchState *)gMatch)->leftBatter != 0 ? c[0xc0 / 4] : c[0xc4 / 4];
             *(f32 *)(gAtBat + 0x376d4) = c[0xc8 / 4];
             if (gAtBat[0x37717]++ == 3) {
                 ((void (*)(s32))Sound_PlayForPitcher)(0x2080);
@@ -502,7 +503,7 @@ void Pitch_UpdateWindupControls(void) {
             }
         }
     } else {
-        s8 *o = *(s8 **)(*(u8 **)(gMatch + 0x19ef4) + 0x890);
+        s8 *o = *(s8 **)(((MatchState *)gMatch)->teams[1] + 0x890);
         if (o[9] == 0 && o[0x14] != 0) {
             if (gAtBat[0x37717]++ > 10) {
                 ((void (*)(void))Pitch_MoveTarget)();
@@ -537,14 +538,14 @@ const u32 lbl_1_rodata_212D0[8] = {
 };
 
 void Pitch_UpdateFlightControls(void) {
-    u8 *p = *(u8 **)(*(u8 **)(gMatch + 0x19EF4) + 0x890);
+    u8 *p = *(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890);
     s32 side;
     if ((s8)p[9] == 0 && (s8)p[0x14] != 0) {
         Pitch_UpdateLateRelease();
     } else {
         Pitch_CountAfterRelease();
     }
-    side = gMatch[2] ^ gMatch[3] ^ 1;
+    side = ((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3 ^ 1;
     if (*(s32 *)(gAtBat + 0x37644) == 0xA && gGameState[0x2B8 + side] == 0) {
         if (*(f32 *)(gAtBat + 0x3773C) > 12.4f) {
             RemoteShake_CountStrong(RemoteShake_Get(), side, 1);
@@ -553,8 +554,8 @@ void Pitch_UpdateFlightControls(void) {
         }
     }
     {
-        s32 s = gMatch[2] ^ gMatch[3];
-        if (gMatch[0x6C7] == 0 && gGameState[0x2B8 + s] == 0 && *(s32 *)(gAtBat + 0x37644) == 0x18) {
+        s32 s = ((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3;
+        if (((MatchState *)gMatch)->cpuBats == 0 && gGameState[0x2B8 + s] == 0 && *(s32 *)(gAtBat + 0x37644) == 0x18) {
             Sound_PlayForBatter(0x207A);
         }
     }

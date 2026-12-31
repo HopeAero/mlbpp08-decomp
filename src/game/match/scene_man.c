@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "engine/scene/node.h"
@@ -197,13 +199,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
@@ -1052,7 +1054,7 @@ extern "C" s32 SceneMan_SetupMember(Man_317E8C *self, s32 index, void *mgr, s32 
         }
     } else if (15 <= index && index <= 18) {
         s32 base = index - 15;
-        if (*(s8 *)(gField + base * 0xAC + 0x225E) == 0) return 0;
+        if (((FieldPlay *)gField)->runner[base].from == 0) return 0;
         team = *(s32 *)(gMatch + 0x19EF0);
         player = *(void **)(gMatch + 0x19F40 + base * 0x18);
     }
@@ -1104,7 +1106,7 @@ extern "C" s32 SceneMan_SetupMember(Man_317E8C *self, s32 index, void *mgr, s32 
         Vec_317E8C pos;
         if (index <= 8) {
             SceneMan_IsWayToDugoutClear(self, index);
-            pos = Vec_317E8C(10.26739f * *(f32 *)(gField + index * 0x150 + 0x2C8), 0.0f, 10.26739f * *(f32 *)(gField + index * 0x150 + 0x2CC), 1.0f);
+            pos = Vec_317E8C(10.26739f * ((FieldPlay *)gField)->fielder[index].x, 0.0f, 10.26739f * ((FieldPlay *)gField)->fielder[index].z, 1.0f);
         } else if (index <= 14) {
             Spot_317E8C spot = *(Spot_317E8C *)FieldScene_GetSpot(index);
             pos = Vec_317E8C(*(f32 *)&spot.a, 0.0f, *(f32 *)&spot.b, 1.0f);
@@ -1163,7 +1165,7 @@ extern "C" s32 SceneMan_IsWayToDugoutClear(void *arg0, s32 index) {
         Vec_317E8C from(target.x, 0.5f, 0.0f, 1.0f);
         Vec_317E8C to;
         if (index >= 0) {
-            to = Vec_317E8C(10.26739f * *(f32 *)(gField + index * 0x150 + 0x2C8), 0.5f, 10.26739f * *(f32 *)(gField + index * 0x150 + 0x2CC), 1.0f);
+            to = Vec_317E8C(10.26739f * ((FieldPlay *)gField)->fielder[index].x, 0.5f, 10.26739f * ((FieldPlay *)gField)->fielder[index].z, 1.0f);
         } else {
             to = Vec_317E8C(*(Vec_317E8C *)Model_GetPosition(self->model));
             to.y += 0.5f;

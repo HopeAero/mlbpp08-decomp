@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/practice/types.h"
 #include "engine/sound/sound.h"
@@ -465,7 +466,7 @@ extern "C" void PracticeTeamMenu_Update(TeamChoice_2A90D0 *self) {
         } else {
             Match_SetStadium(Team_GetHomeStadium(TeamGrid_GetTeam(self->grid, 0)));
         }
-        gMatch[0x29] = 0;
+        ((MatchState *)gMatch)->unk29 = 0;
         Match_SetControlMode(0);
         Match_SetDhUsed(0);
         match->f3 = 0;
@@ -508,24 +509,24 @@ extern "C" void PracticeTeamMenu_Update(TeamChoice_2A90D0 *self) {
         }
         switch (self->mode) {
         case 0:
-            gMatch[3] = 0;
+            ((MatchState *)gMatch)->unk3 = 0;
             Match_SetFirstTeamHome(0);
             self->vfC0(0x31, 0);
             break;
         case 1:
-            gMatch[3] = 1;
+            ((MatchState *)gMatch)->unk3 = 1;
             Match_SetFirstTeamHome(1);
             self->vfC0(0x32, 0);
             break;
         case 5:
         case 2:
-            gMatch[3] = 1;
+            ((MatchState *)gMatch)->unk3 = 1;
             Match_SetFirstTeamHome(1);
             self->vfC0(0x34, 0);
             break;
         case 3:
         case 4:
-            gMatch[3] = 0;
+            ((MatchState *)gMatch)->unk3 = 0;
             Match_SetFirstTeamHome(0);
             self->vfC0(0x33, 0);
             break;

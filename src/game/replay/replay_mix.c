@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/memory.h"
@@ -1556,20 +1557,20 @@ void fn_1_537B38(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Notes in the recording how the match is: inning, count, score, wind and mood of the crowd. */
 extern "C" void Replay_StoreMatchState(u8 *arg0) {
-    arg0[4] = ((u8 *)gMatch)[0x0];
-    arg0[5] = ((u8 *)gMatch)[0x2];
-    arg0[6] = ((u8 *)gMatch)[0x1A];
-    arg0[7] = ((u8 *)gMatch)[0x1B];
-    arg0[8] = ((u8 *)gMatch)[0x1C];
-    arg0[9] = lbl_1_bss_12068[2][0x803];
-    arg0[10] = lbl_1_bss_12068[3][0x803];
-    arg0[11] = lbl_1_bss_12068[2][0x804];
-    arg0[12] = lbl_1_bss_12068[3][0x804];
-    arg0[13] = lbl_1_bss_12068[2][0x805];
-    arg0[14] = lbl_1_bss_12068[3][0x805];
-    arg0[16] = ((u8 *)gMatch)[0x16];
-    arg0[17] = ((u8 *)gMatch)[0x14];
-    arg0[18] = ((u8 *)gMatch)[0x12];
+    arg0[4] = ((MatchState *)gMatch)->inning;
+    arg0[5] = ((MatchState *)gMatch)->bottom;
+    arg0[6] = ((MatchState *)gMatch)->strikes;
+    arg0[7] = ((MatchState *)gMatch)->balls;
+    arg0[8] = ((MatchState *)gMatch)->outs;
+    arg0[9] = ((MatchTeam *)lbl_1_bss_12068[2])->runs;
+    arg0[10] = ((MatchTeam *)lbl_1_bss_12068[3])->runs;
+    arg0[11] = ((MatchTeam *)lbl_1_bss_12068[2])->hits;
+    arg0[12] = ((MatchTeam *)lbl_1_bss_12068[3])->hits;
+    arg0[13] = ((MatchTeam *)lbl_1_bss_12068[2])->errors;
+    arg0[14] = ((MatchTeam *)lbl_1_bss_12068[3])->errors;
+    arg0[16] = ((MatchState *)gMatch)->rain;
+    arg0[17] = ((MatchState *)gMatch)->windFrom;
+    arg0[18] = ((MatchState *)gMatch)->windSpeed;
     if (gStadium != 0) {
         arg0[15] = Ballpark_GetCrowdMood(gStadium);
         *(s32 *)arg0 = ((VObj537B3C *)Ballpark_GetStadium())->v90();

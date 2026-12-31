@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
@@ -414,7 +415,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -503,7 +504,7 @@ void BattingPractice_Start(void) {
     void Player_SetSkinColor(void *, u32);
     ((void (*)(void))AtBat_ResetCamera)();
     if (((s32 (*)(void))Match_IsPracticeMode)() != 0 && *(s8 *)(gGameState + 0x13A) != 1) {
-        void *team = *(void **)(gMatch + 0x19FA0);
+        void *team = (void *)((MatchState *)gMatch)->fielder[0].who;
         u8 value;
         const u8 *p;
         const u8 *q;
@@ -526,10 +527,10 @@ void BattingPractice_Start(void) {
         }
         ((void (*)(void *, s32))Player_SetOwnPitchType)(team, 0);
         ((void (*)(void *, s32))Player_SetPitcherRole)(team, 0);
-        gMatch[0x19] = ((u8 (*)(void *))Player_GetThrowingHand)(team);
-        gMatch[0x18] = ((u8 (*)(void *))Player_GetBattingSide)(*(void **)(gMatch + 0x19F10));
-        if (gMatch[0x18] >= 2) {
-            gMatch[0x18] = gMatch[0x19] ^ 1;
+        ((MatchState *)gMatch)->leftPitcher = ((u8 (*)(void *))Player_GetThrowingHand)(team);
+        ((MatchState *)gMatch)->leftBatter = ((u8 (*)(void *))Player_GetBattingSide)((void *)((MatchState *)gMatch)->batter.who);
+        if (((MatchState *)gMatch)->leftBatter >= 2) {
+            ((MatchState *)gMatch)->leftBatter = ((MatchState *)gMatch)->leftPitcher ^ 1;
         }
     }
     if (((s32 (*)(void))Match_IsPracticeMode)() != 0 || ((s32 (*)(void))Match_IsHomeRunMode)() != 0) {
@@ -576,19 +577,19 @@ void BattingPractice_PreparePitch(void) {
     if (((s32 (*)(void))Match_IsSuccessMode)() == 0) {
         s32 a = *(s8 *)(gGameState + 0x13A);
         if (a == 9 || (a == 1 && *(s8 *)(gGameState + 0x13B) == 9)) {
-            gMatch[0x6C5] = 0;
+            ((MatchState *)gMatch)->unk6C5 = 0;
             gMatch[0x6C8] = 0;
         }
     }
     if (((s32 (*)(void))Match_IsSuccessMode)() == 0) {
-        gMatch[0x6C7] = 0;
+        ((MatchState *)gMatch)->cpuBats = 0;
     }
     ((void (*)(void))AtBat_ResetCamera)();
     G725660[0x79AB] = 0;
     ((void (*)(void))Pitch_SelectHeldSlot)();
     *(u16 *)(G725660 + 0x75BA) = 0xFD;
     *(f32 *)(G725660 + 0x75A8) = 0.0f;
-    *(u16 *)(gMatch + 0x9E) = ((u16 (*)(void *))Player_GetPitchingForm)(*(void **)(gMatch + 0x19FA0));
+    *(u16 *)(gMatch + 0x9E) = ((u16 (*)(void *))Player_GetPitchingForm)((void *)((MatchState *)gMatch)->fielder[0].who);
     *(s8 *)(G725660 + 0x7687) = -1;
     G725660[0x7686] = 0;
     ((void (*)(s32))AtBat_NotifyBatter)(1);
@@ -617,7 +618,7 @@ void BattingPractice_UpdateReady(void) {
             }
             Batter_Update();
             Pitch_UpdateSelection();
-            side = *(s8 *)(*(u8 **)(*(u8 **)(gMatch + 0x19EF4) + 0x890) + 0xF);
+            side = *(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF);
             if (side == 0) {
                 Hud_ShowPitchList(0.0f, 0.0f);
             } else if (side == 1) {
@@ -659,7 +660,7 @@ void BattingPractice_UpdateWindup(void) {
         BattingPractice_UpdatePitcher();
     }
     Pitch_UpdateWindupControls();
-    side = *(s8 *)(*(u8 **)(*(u8 **)(gMatch + 0x19EF4) + 0x890) + 0xF);
+    side = *(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF);
     if (side == 0) {
         Hud_ShowPitchList(0.0f, 0.0f);
     } else if (side == 1) {
@@ -678,7 +679,7 @@ extern void BattingPractice_InitPitchFlight(void);
 /* Batting practice: the ball leaves the pitcher's hand. */
 void BattingPractice_ReleasePitch(void) {
     BattingPractice_InitPitchFlight();
-    (*(u16 *)(*(u8 **)(gMatch + 0x19FAC) + 4))++;
+    (*(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4))++;
     *(u8 *)(((s32 *)gAtBat)[0] + 0x37714) = 0;
     *(u8 *)(((s32 *)gAtBat)[0] + 0x379B0) = 0;
     *(f32 *)(((s32 *)gAtBat)[0] + 0x376A8) = 0.0f;
@@ -846,11 +847,11 @@ void BattingPractice_UpdateAfterPitch(void) {
             ((void (*)(void *))AtBatScene_ClearPitchHint)(AtBatScene_Get());
         }
         if (SuccessMatch_IsChallenge() != 0) {
-            if (gMatch[0x1A] > 2) {
+            if (((MatchState *)gMatch)->strikes > 2) {
                 lbl_1_bss_BA58[0x2CF5] = 0x6D;
                 P726050[0x7998] = 0;
             }
-            if (gMatch[0x1B] > 3) {
+            if (((MatchState *)gMatch)->balls > 3) {
                 lbl_1_bss_BA58[0x2CF5] = 0x1F;
                 P726050[0x7998] = 0;
             }
@@ -884,7 +885,7 @@ extern s32 BattingPractice_IsDecided(void);
 #pragma dont_inline on
 /* Batting practice: after a pause, throws another pitch or ends the practice and keeps the best score. */
 void BattingPractice_CheckEnd(void) {
-    if (SuccessMatch_IsChallenge() != 0 && gMatch[0x1A] < 3 && gMatch[0x1B] < 4 && AtBatScene_Get() != 0) {
+    if (SuccessMatch_IsChallenge() != 0 && ((MatchState *)gMatch)->strikes < 3 && ((MatchState *)gMatch)->balls < 4 && AtBatScene_Get() != 0) {
         AtBatScene_RefreshScoreboard(AtBatScene_Get());
     }
     if ((*(u8 *)(((s32 *)gAtBat)[0] + 0x3756A))++ > 0x28) {
@@ -1021,14 +1022,14 @@ void BattingPractice_ScoreHit(void) {
                 } else if (v <= 0x87) {
                     t[0x7998] = 0;
                 } else if (v == 0x88) {
-                    if (gMatch[0x1a] >= 2 && gMatch[0x3b] == 4) {
+                    if (((MatchState *)gMatch)->strikes >= 2 && ((MatchState *)gMatch)->play == 4) {
                         t[0x7998] = 0;
                         lbl_1_bss_BA58[0x2cf5] = 0x6d;
                         *(u16 *)(G + 0x75ba) = 0x6d;
                     }
-                    if (gMatch[0x1a] < 2) gMatch[0x1a]++;
+                    if (((MatchState *)gMatch)->strikes < 2) ((MatchState *)gMatch)->strikes++;
                 } else if (v != 0x8b) {
-                    if (gMatch[0x1a] < 2) gMatch[0x1a]++;
+                    if (((MatchState *)gMatch)->strikes < 2) ((MatchState *)gMatch)->strikes++;
                 }
             }
         }

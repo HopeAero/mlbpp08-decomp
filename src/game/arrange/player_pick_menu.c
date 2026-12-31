@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -2089,7 +2090,7 @@ void PickSide_AddPlayer(void *arg0, void *arg1, s32 arg2_) {
 
 /* Sets a player's identity number. */
 void Player_SetId(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u16 *, 0x4C) = (u16)(u32)arg1;
+    ((Player *)arg0)->id = (u16)(u32)arg1;
 }
 
 #pragma dont_inline on
@@ -2101,7 +2102,7 @@ u16 PickSide_GetPlayerNumber(void *arg0, u32 arg1) {
 
 /* Tells a player's identity number. */
 u16 Player_GetId(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 0x4C);
+    return ((Player *)arg0)->id;
 }
 
 void fn_1_50EAC(void) {

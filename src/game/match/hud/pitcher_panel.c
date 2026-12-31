@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -565,8 +566,8 @@ void *PitcherPanel_Create(void *self_, void *a, void *b) {
     for (i = 0; i < 10; i++) {
         self->x510[i] = 0xFFFF;
     }
-    if (*(s32 *)(gMatch + 0x30) == 0 && gMatch[0] == 1 && gMatch[0x1A] == 0 &&
-        gMatch[0x1B] == 0 && gMatch[0x1C] == 0) {
+    if (*(s32 *)(gMatch + 0x30) == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0 &&
+        ((MatchState *)gMatch)->balls == 0 && ((MatchState *)gMatch)->outs == 0) {
         lbl_1_bss_78E0 = 0;
     }
     return self;
@@ -607,7 +608,7 @@ extern "C" {
 void PitcherPanel_Update(u8 *self) {
     s32 v = Input_GetControllerType(0);
     if (self[0x780] != 0 && v != 0) {
-        u8 flag = gMatch[0x18] == 0;
+        u8 flag = ((MatchState *)gMatch)->leftBatter == 0;
         s16 *p;
         ((V9183CObj *)(self + 0x580))->vf10(1);
         if (*(s32 *)(gAtBat + 0x37720) <= 1) {
@@ -825,11 +826,11 @@ extern "C" void PitcherPanel_SetData(u8 *self, s32 a, u16 *arr, s32 b, u16 c, u1
         }
     }
     if (*(u16 *)(self + 0x50A) == 0xFFFF) {
-        *(u16 *)(self + 0x50A) = Match_GetPlayerEra(*(void **)(gMatch + 0x19EF4), gMatch[0x19F98]);
+        *(u16 *)(self + 0x50A) = Match_GetPlayerEra((void *)((MatchState *)gMatch)->teams[1], ((MatchState *)gMatch)->fielder[0].player);
     }
     NumberText_SetEra(*(void **)(self + 0x500), *(u16 *)(self + 0x50A), 0);
     if (*(u16 *)(self + 0x50C) == 0xFFFF) {
-        *(u16 *)(self + 0x50C) = (*(u8 **)(gMatch + 0x19FAC))[0x10];
+        *(u16 *)(self + 0x50C) = (((MatchState *)gMatch)->fielder[0].record)[0x10];
     }
     NumberText_SetValue(*(void **)(self + 0x504), *(u16 *)(self + 0x50C), 1, 0);
     if (((s32 (*)(u32))MatchLoad_IsInQuickPlay)(MatchLoad_Get()) != 0) {

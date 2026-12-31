@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
@@ -227,7 +228,7 @@ static inline s32 fn_1_237088_find(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk38758;
-    target = gMatch[0x19F08];
+    target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38651[i];
@@ -251,7 +252,7 @@ static inline s32 findOtherTeamIndex(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk3875C;
-    target = gMatch[0x19F08];
+    target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38748[i];
@@ -547,7 +548,7 @@ void CpuSub_ConsiderPinchHitter(void) {
         const PinchHitRule *rule;
 
         CpuSub_GetEntryPlayer((Unk236EEntry *)entry);
-        inning = gMatch[0];
+        inning = ((MatchState *)gMatch)->inning;
         lead = Match_GetFieldingLead() + 100;
         bases = 1 << Bases_GetMask();
         for (rule = sPinchHitRules[level]; rule->positions != 0; rule++) {
@@ -671,7 +672,7 @@ extern "C" s32 CpuSub_RatePinchHitter(const MatchPlayerInfo &info, u32 position,
         result = CpuSub_RateContactHitter(info, current);
         break;
     }
-    if (current == 0 && ((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= gMatch[0]) {
+    if (current == 0 && ((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= ((MatchState *)gMatch)->inning) {
         result = 0xFFFF;
     }
     return result;
@@ -716,7 +717,7 @@ extern "C" s32 CpuSub_RatePowerHitter(const MatchPlayerInfo &info, s32 current) 
         score += (s8)player[0x7A] * 8;
     } else {
         score += (s8)Traits_HasPinchHitter(player + 0x7C) * 30;
-        if (((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= gMatch[0]) {
+        if (((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= ((MatchState *)gMatch)->inning) {
             score = 0xFFFF;
         }
     }
@@ -764,7 +765,7 @@ extern "C" s32 CpuSub_RateContactHitter(const MatchPlayerInfo &info, s32 current
     } else {
         score += (s8)Traits_HasPinchHitter(player + 0x7C) * 30;
         score += (s8)Traits_HasTwoStrikeWeakness(player + 0x7C) * -20;
-        if (((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= gMatch[0]) {
+        if (((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= ((MatchState *)gMatch)->inning) {
             score = 0xFFFF;
         }
     }
@@ -785,8 +786,8 @@ s32 CpuSub_WillBatAgain(s32 arg0) {
         return 0;
     }
     start = ((u8 *)CpuSub_GetTeam())[5];
-    end = start + 3 * (gMatch[1] - gMatch[0]);
-    end += 3 - gMatch[0x1C];
+    end = start + 3 * (gMatch[1] - ((MatchState *)gMatch)->inning);
+    end += 3 - ((MatchState *)gMatch)->outs;
     if (start <= idx && idx < end) {
         return 1;
     }
@@ -1016,7 +1017,7 @@ s32 CpuSub_CanHitForPitcher(void) {
 #pragma push
 #pragma inline_depth(0)
 s32 CpuSub_IsPitcherBattingInLastInning(void) {
-    if (gMatch[0x28] > gMatch[0]) {
+    if (gMatch[0x28] > ((MatchState *)gMatch)->inning) {
         return 0;
     }
     return (*(u8 **)((u8 *)CpuSub_GetBatter() + 0xC))[0x62] == 1;
@@ -1072,7 +1073,7 @@ s32 CpuSub_HasOverduePinchHitter(void) {
         if (!(*entry & 1)) {
             u32 val = *(u32 *)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0x24);
             if (((val >> 10) & 7) == 1) {
-                if (((val >> 5) & 0x1F) + 2 <= gMatch[0]) {
+                if (((val >> 5) & 0x1F) + 2 <= ((MatchState *)gMatch)->inning) {
                     ret = 1;
                     break;
                 }

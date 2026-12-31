@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -1515,7 +1516,7 @@ void TeamSelectMenu_StoreTeams(Screen7606 *self) {
     } else {
         gGameState[0x1F] = Team_GetHomeStadium(team);
     }
-    gMatch[4] = gGameState[0x1F];
+    ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
 }
 #pragma pop
 

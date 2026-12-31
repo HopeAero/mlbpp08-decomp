@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
@@ -924,9 +925,9 @@ void SimMatch_Clear(void *self) {
     *(s32 *)(p + 0xaeb4) = 0;
     p[0xaebd] = 0x8d;
     p[0xaebe] = 0x8d;
-    gMatch[0x1a122] = 0xff;
-    gMatch[0x1a123] = 0xff;
-    gMatch[0x1a124] = 0xff;
+    ((MatchState *)gMatch)->unk1A122 = 0xff;
+    ((MatchState *)gMatch)->unk1A123 = 0xff;
+    ((MatchState *)gMatch)->unk1A124 = 0xff;
     for (i = 0, off = 0; i < 100; i++, off += 7) {
         u8 *q = p + off;
         q[0x9d05] = 0xff;
@@ -1108,7 +1109,7 @@ void SimMatch_StoreResults(void * self_) {
         SimMatch_CopyTeam(gMatch + 0x6d8 + i * 0x89c, (u8 *)self + 4 + i * 0x89c);
     }
     memcpy((u8 *)gAtBat[0] + 0x37cec, self->buf, 0x578);
-    side = gMatch[3];
+    side = ((MatchState *)gMatch)->unk3;
     for (j = 0; j < self->num[side]; j++) {
         (*(G7672B0 **)gAtBat)->t[side].e[j].b0 = self->it[j].z;
         (*(G7672B0 **)gAtBat)->t[side].e[j].b2 = self->it[j].x;
@@ -1599,7 +1600,7 @@ s32 SimMatch_FinishPlateAppearance(u8 *arg0) {
                 SimMatch_MarkWinningHit(arg0);
                 SimMatch_MarkWinningHomeRun(arg0);
                 flag = 1;
-                gMatch[0x59] = 1;
+                ((MatchState *)gMatch)->unk59 = 1;
             }
         }
     }
@@ -1680,8 +1681,8 @@ void SimMatch_FinishMatch(u8 *arg0) {
         SimMatch_CalcPitcherFatigue((u8 *)self, i);
     }
     SimMatch_StoreAllStarMvp((u8 *)self);
-    gMatch[0] = self->unkAEA0;
-    gMatch[2] = self->unkAEB0;
+    ((MatchState *)gMatch)->inning = self->unkAEA0;
+    ((MatchState *)gMatch)->bottom = self->unkAEB0;
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -1996,7 +1997,7 @@ void SimMatch_BuildLineups(void *self_) {
             if (o[4] != 0) {
                 u8 a = o[5] - 1;
                 u8 b = o[2] - 1;
-                if (gMatch[0x29] == 0 || b != 0) {
+                if (((MatchState *)gMatch)->unk29 == 0 || b != 0) {
                     *(u8 **)((u8 *)self_ + 0x10000 + side * 0x24 + a * 4 - 0x63f8) = (u8 *)self_ + 0x10000 + side * 0x820 + i * 0x34 - 0x7438;
                 }
                 *(u8 **)((u8 *)self_ + 0x10000 + side * 0x24 + b * 4 - 0x63b0) = (u8 *)self_ + 0x10000 + side * 0x820 + i * 0x34 - 0x7438;
@@ -2253,7 +2254,7 @@ void SimMatch_BringInPitcher(u8 *arg0, s32 idx) {
     SimMatch_SetPosition(arg0, *(s32 *)(arg0 + 0xAEB4), p->unk0, 1);
     SimMatch_MarkPitcherUsed(arg0, old);
     g->chosen[*(s32 *)(arg0 + 0xAEB0)][0] = &g->items[*(s32 *)(arg0 + 0xAEB4)][id];
-    if (gMatch[0x29] == 0) {
+    if (((MatchState *)gMatch)->unk29 == 0) {
         g->byPosition[*(s32 *)(arg0 + 0xAEB4)][n - 1] = &g->items[*(s32 *)(arg0 + 0xAEB4)][id];
     }
     arg0[0xAEBD] = 0x8D;
@@ -3463,29 +3464,29 @@ SimMatch_SetWinner(self, players[*(s32 *)(self + 0x10000 + team * 4 - 0x6334)].h
 
 /* Match worked out only with numbers: notes which team scored first and which one is ahead now. */
 void SimMatch_NoteLead(u8 *arg0) {
-    if (gMatch[0x1A122] == 0xFF) {
-        gMatch[0x1A122] = *(s32 *)(arg0 + 0xAEB0);
+    if (((MatchState *)gMatch)->unk1A122 == 0xFF) {
+        ((MatchState *)gMatch)->unk1A122 = *(s32 *)(arg0 + 0xAEB0);
         return;
     }
-    if (gMatch[0x1A123] == 0xFF) {
-        if (gMatch[0x1A122] == 0) {
+    if (((MatchState *)gMatch)->unk1A123 == 0xFF) {
+        if (((MatchState *)gMatch)->unk1A122 == 0) {
             if (*(s32 *)(arg0 + 0x9CD4) < *(s32 *)(arg0 + 0x9CD8)) {
-                gMatch[0x1A123] = 1;
-                gMatch[0x1A124] = 0;
+                ((MatchState *)gMatch)->unk1A123 = 1;
+                ((MatchState *)gMatch)->unk1A124 = 0;
             }
-        } else if (gMatch[0x1A122] == 1) {
+        } else if (((MatchState *)gMatch)->unk1A122 == 1) {
             if (*(s32 *)(arg0 + 0x9CD4) > *(s32 *)(arg0 + 0x9CD8)) {
-                gMatch[0x1A123] = 0;
-                gMatch[0x1A124] = 1;
+                ((MatchState *)gMatch)->unk1A123 = 0;
+                ((MatchState *)gMatch)->unk1A124 = 1;
             }
         }
     } else {
         if (*(s32 *)(arg0 + 0x9CD4) > *(s32 *)(arg0 + 0x9CD8)) {
-            gMatch[0x1A123] = 0;
-            gMatch[0x1A124] = 1;
+            ((MatchState *)gMatch)->unk1A123 = 0;
+            ((MatchState *)gMatch)->unk1A124 = 1;
         } else if (*(s32 *)(arg0 + 0x9CD4) < *(s32 *)(arg0 + 0x9CD8)) {
-            gMatch[0x1A123] = 1;
-            gMatch[0x1A124] = 0;
+            ((MatchState *)gMatch)->unk1A123 = 1;
+            ((MatchState *)gMatch)->unk1A124 = 0;
         }
     }
 }

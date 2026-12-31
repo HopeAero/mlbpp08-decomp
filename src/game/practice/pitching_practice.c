@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
@@ -409,7 +410,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -603,7 +604,7 @@ void PitchingPractice_UpdateReady(void) {
             gMatch[0x21] = 0;
             P727EAC[0x79B0]++;
             Pitch_UpdateSelection();
-            side = *(s8 *)(*(u8 **)(*(u8 **)(gMatch + 0x19EF4) + 0x890) + 0xF);
+            side = *(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF);
             if (side == 0) {
                 Hud_ShowPitchList(0.0f, 0.0f);
             } else if (side == 1) {

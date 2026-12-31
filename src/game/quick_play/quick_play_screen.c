@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -1382,13 +1384,13 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
             return;
         }
         if (end == 2) {
-            gAtBat[0x375C5] = gMatch[0x19F08];
+            gAtBat[0x375C5] = ((MatchState *)gMatch)->batter.player;
             PLAY_508254(u8, 0x42) = self->unk27D;
             PLAY_508254(u8, 0x41) = 1;
             PLAY_508254(u8, 0x1A1) = 1;
             ((void (*)(void *))fn_1_50BC38)(self);
             QuickPlay_FinishHalfInningStart();
-            if (*(u16 *)(*(u8 **)(gMatch + 0x19FAC) + 4) == 0 && (*(u8 **)(gMatch + 0x19FAC))[8] == 0) {
+            if (*(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) == 0 && (((MatchState *)gMatch)->fielder[0].record)[8] == 0) {
                 gAtBat[0x37734] = 1;
             }
             if (Match_IsSuccessMode() || Match_IsLifeMode()) {
@@ -1416,7 +1418,7 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
             QuickPlay_CopyView();
         }
         fn_1_50E938();
-            if (gMatch[0x84] == 0xFF || gMatch[0x59] != 0) {
+            if (gMatch[0x84] == 0xFF || ((MatchState *)gMatch)->unk59 != 0) {
                 gMatch[0x84] = 0xFF;
                 if (self->window != 0) {
                     gMatch[0x5F] = 1;
@@ -1997,7 +1999,7 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
     QuickPlayScreen_RefreshOrders(self, 0);
     if (--self->wait < 0) {
         self->wait = viewSteps_5065C8[gQuickPlaySpeed];
-        if (gMatch[0x84] == 0xFF || gMatch[0x59] != 0) {
+        if (gMatch[0x84] == 0xFF || ((MatchState *)gMatch)->unk59 != 0) {
             self->step = 4;
             if (self->callText != 0) {
                 CallText_Show(self->callText, 1);
@@ -2148,8 +2150,8 @@ extern "C" void QuickPlayScreen_CheckPitcher(u8 *arg0) {
         NEXT_STEP(self, state143A98);
         return;
     }
-    if (gMatch[0x29] == 0 && Match_GetFieldingTeamNumber() == 0 && gQuickPlaySpeed != 1 && ((u8 (*)(void *))QuickPlay_HasPitcherChanged)(self) != 0) {
-        if ((*(u8 **)(gMatch + 0x19FAC))[0x19] == 0) {
+    if (((MatchState *)gMatch)->unk29 == 0 && Match_GetFieldingTeamNumber() == 0 && gQuickPlaySpeed != 1 && ((u8 (*)(void *))QuickPlay_HasPitcherChanged)(self) != 0) {
+        if ((((MatchState *)gMatch)->fielder[0].record)[0x19] == 0) {
             fn_1_73BEB4();
         } else {
             fn_1_73BECC();
@@ -2251,8 +2253,8 @@ void QuickPlayScreen_GoToField(u8 *arg0) {
     if (Match_IsLifeMode() != 0 && (*(u8 **)(gMatch + 0x19F18))[0x36] != 0xB) {
         AtBat_SetState(2);
     }
-    if (gMatch[0x1C] > 2) {
-        gMatch[0x1C] = 2;
+    if (((MatchState *)gMatch)->outs > 2) {
+        ((MatchState *)gMatch)->outs = 2;
     }
     arg0[0x28A] = 1;
     if (Match_IsSuccessMode() == 0) {
@@ -2426,7 +2428,7 @@ extern "C" void QuickPlayScreen_DrawFielders(void *arg0) {
                 }
             }
             {
-                s32 has = gMatch[2] == 0;
+                s32 has = ((MatchState *)gMatch)->bottom == 0;
                 s32 n = Player_GetRecordTeam(*(void **)(*(u8 **)(EN + 0x528) + 0xC));
                 if (((s32 (*)(void *, u8, s32, s32))MiniMan_HasPinstripes)(*(void **)(EN + 0x528), n, 0, has)) {
                     ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50A8 *)arg0)->arr[i]), (s32)(tex), (s32)(*(void **)(EN + 0x518)));
@@ -2477,7 +2479,7 @@ extern "C" void QuickPlayScreen_DrawRunners(void *arg0) {
                 }
             }
             {
-                s32 has = gMatch[2] != 0;
+                s32 has = ((MatchState *)gMatch)->bottom != 0;
                 s32 n = Player_GetRecordTeam(*(void **)(*(u8 **)(PLAYER_50AA + 0x918) + 0xC));
                 if (((s32 (*)(void *, u8, s32, s32))MiniMan_HasPinstripes)(*(void **)(PLAYER_50AA + 0x918), n, 1, has)) {
                     ((s32 (*)(s32, s32, s32))MiniMan_SetPictures)((s32)(((S50AA *)arg0)->arr[i]), (s32)(tex), (s32)(*(void **)(PLAYER_50AA + 0x908)));
@@ -3087,7 +3089,7 @@ extern "C" s32 Match_CheckHandOver(void *arg0) {
                 wanted = Season_GetFollowedPitcher();
             } else {
                 wanted = choice->batter;
-                current = order[gMatch[0x19F98]];
+                current = order[((MatchState *)gMatch)->fielder[0].player];
             }
             same = 0;
             if (TEAM_50BD28(0x19EF4) == team && current == wanted) {
@@ -3113,7 +3115,7 @@ extern "C" s32 Match_CheckHandOver(void *arg0) {
                 wanted = Season_GetFollowedBatter();
             } else {
                 wanted = choice->pitcher;
-                current = order[gMatch[0x19F08]];
+                current = order[((MatchState *)gMatch)->batter.player];
             }
             same = 0;
             if (TEAM_50BD28(0x19EF0) == team && current == wanted) {
@@ -3335,13 +3337,13 @@ void QuickPlayScreen_RefreshScoreboard(u8 *arg0) {
     extern s32 Scoreboard_SetState(s32, u8 *, u8 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
     if (*(s32 *)(arg0 + 0x21C) != 0) {
         Scoreboard_SetState(*(s32 *)(arg0 + 0x21C),
-                   *(u8 **)(gMatch + 0x19EF8),
-                   *(u8 **)(gMatch + 0x19EFC),
-                   gMatch[0], gMatch[2], gMatch[4],
-                   gMatch[0x12], gMatch[0x14],
-                   gMatch[0x1A], gMatch[0x1B], gMatch[0x1C],
-                   (*(u8 **)(gMatch + 0x19EF8))[0x803],
-                   (*(u8 **)(gMatch + 0x19EFC))[0x803],
+                   ((MatchState *)gMatch)->away,
+                   ((MatchState *)gMatch)->home,
+                   ((MatchState *)gMatch)->inning, ((MatchState *)gMatch)->bottom, ((MatchState *)gMatch)->unk4,
+                   ((MatchState *)gMatch)->windSpeed, ((MatchState *)gMatch)->windFrom,
+                   ((MatchState *)gMatch)->strikes, ((MatchState *)gMatch)->balls, ((MatchState *)gMatch)->outs,
+                   ((MatchTeam *)((MatchState *)gMatch)->away)->runs,
+                   ((MatchTeam *)((MatchState *)gMatch)->home)->runs,
                    gAtBat[0x37B90], gAtBat[0x37BB8],
                    gAtBat[0x37BE0], gAtBat[0x375D8]);
     }
@@ -3413,8 +3415,8 @@ void QuickPlayScreen_HideRunsFlip(u8 *arg0) {
 
 /* Notes the runs that have already been shown. */
 void QuickPlayScreen_NoteRuns(void) {
-    ((Bss_EAD8b *)gMiniMatch)->unk1BC = *(u8 *)(*(u8 **)(gMatch + 0x19EF8) + 0x803);
-    ((Bss_EAD8b *)gMiniMatch)->unk1BD = *(u8 *)(*(u8 **)(gMatch + 0x19EFC) + 0x803);
+    ((Bss_EAD8b *)gMiniMatch)->unk1BC = *(u8 *)(((MatchState *)gMatch)->away + 0x803);
+    ((Bss_EAD8b *)gMiniMatch)->unk1BD = *(u8 *)(((MatchState *)gMatch)->home + 0x803);
     ((Bss_EAD8b *)gMiniMatch)->unk1BB = 0;
 }
 
@@ -3544,11 +3546,11 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
     }
     near = 0;
     if (*(u16 *)(gGameState + 4) != 0) {
-        if (gMatch[2] != 0) {
+        if (((MatchState *)gMatch)->bottom != 0) {
             near = 1;
         }
     } else {
-        if (gMatch[2] == 0) {
+        if (((MatchState *)gMatch)->bottom == 0) {
             near = 1;
         }
     }
@@ -3901,7 +3903,7 @@ s32 QuickPlay_NeedsRealPitcher(void) {
     s32 found = 0;
     u32 i;
     u32 j;
-    if (gMatch[0x29] == 0) {
+    if (((MatchState *)gMatch)->unk29 == 0) {
         for (i = 0; i < 9; i++) {
             if (P50E6CC[(u8)i * 6 + 9] == 1 && (u8)Player_GetMainPosition(*(void **)(P50E6CC + P50E6CC[(u8)i * 6 + 8] * 0x2c + 0x104)) != 1) {
                 if (gGameState[((s32 (*)())fn_1_18A72C)() * 0x17 + 0x108] - gGameState[((s32 (*)())fn_1_18A72C)() * 0x17 + 0x105] > 0) {
@@ -3929,8 +3931,8 @@ s32 QuickPlay_HasPitcherChanged(void) {
     u8 i;
     u8 v;
     for (i = 0; i < 9; i++) {
-        if ((*(u8 **)(gMatch + 0x19EF4))[i * 6 + 9] == 1) {
-            v = (*(u8 **)(gMatch + 0x19EF4) + i * 6)[8];
+        if ((((MatchState *)gMatch)->teams[1])[i * 6 + 9] == 1) {
+            v = (((MatchState *)gMatch)->teams[1] + i * 6)[8];
             break;
         }
     }
@@ -4028,8 +4030,8 @@ s32 QuickPlayScreen_CheckSuccessHandOver(u8 *arg0) {
     extern void Match_ApplyPlaySettings(void);
     State_5065C8 s;
     if (Match_IsSuccessMode() != 0) {
-        if (fn_1_1CBA60() != 0 && gMatch[0] == 8) {
-            gAtBat[0x375C5] = gMatch[0x19F08];
+        if (fn_1_1CBA60() != 0 && ((MatchState *)gMatch)->inning == 8) {
+            gAtBat[0x375C5] = ((MatchState *)gMatch)->batter.player;
             ((u8 *)gMiniMatch)[0x42] = arg0[0x27D];
             ((u8 *)gMiniMatch)[0x41] = 1;
             ((u8 *)gMiniMatch)[0x1A1] = 0;

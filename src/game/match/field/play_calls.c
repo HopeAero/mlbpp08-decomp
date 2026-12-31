@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -339,17 +340,17 @@ u8 Play_GetHomeRunKind(void) {
         case 1:
         case 2:
         case 3:
-            if (lbl_1_bss_12068[0][0x803] + 2 > lbl_1_bss_12068[1][0x803] && lbl_1_bss_12068[0][0x803] < lbl_1_bss_12068[1][0x803]) {
+            if (((MatchTeam *)lbl_1_bss_12068[0])->runs + 2 > ((MatchTeam *)lbl_1_bss_12068[1])->runs && ((MatchTeam *)lbl_1_bss_12068[0])->runs < ((MatchTeam *)lbl_1_bss_12068[1])->runs) {
                 flags |= 0x20;
             }
             break;
         case 4:
-            if (lbl_1_bss_12068[0][0x803] + 3 > lbl_1_bss_12068[1][0x803] && lbl_1_bss_12068[0][0x803] < lbl_1_bss_12068[1][0x803]) {
+            if (((MatchTeam *)lbl_1_bss_12068[0])->runs + 3 > ((MatchTeam *)lbl_1_bss_12068[1])->runs && ((MatchTeam *)lbl_1_bss_12068[0])->runs < ((MatchTeam *)lbl_1_bss_12068[1])->runs) {
                 flags |= 0x20;
             }
             break;
         case 5:
-            if (lbl_1_bss_12068[0][0x803] + 4 > lbl_1_bss_12068[1][0x803] && lbl_1_bss_12068[0][0x803] < lbl_1_bss_12068[1][0x803]) {
+            if (((MatchTeam *)lbl_1_bss_12068[0])->runs + 4 > ((MatchTeam *)lbl_1_bss_12068[1])->runs && ((MatchTeam *)lbl_1_bss_12068[0])->runs < ((MatchTeam *)lbl_1_bss_12068[1])->runs) {
                 flags |= 0x20;
             }
             break;
@@ -358,7 +359,7 @@ u8 Play_GetHomeRunKind(void) {
             flags |= 0x40;
         }
         if (((MatchState *)gMatch)->inning == 1 && (lbl_1_bss_12068[0] + 0x806)[((MatchState *)gMatch)->inning] == 0 &&
-            lbl_1_bss_12068[0][5] == 0 && !(flags & 0x40)) {
+            ((MatchTeam *)lbl_1_bss_12068[0])->current == 0 && !(flags & 0x40)) {
             flags |= 0x80;
         }
         p = *(u8 **)((u8 *)gMatch + 0x19F18);
@@ -393,8 +394,8 @@ u8 Play_GetHomeRunKind(void) {
 /* 1 when the runs of this hit win the game or end it early */
 u8 Play_IsGameEndingHomeRun(void) {
     u8 ends = 0;
-    u16 batting = lbl_1_bss_12068[0][0x803];
-    u16 fielding = lbl_1_bss_12068[1][0x803];
+    u16 batting = ((MatchTeam *)lbl_1_bss_12068[0])->runs;
+    u16 fielding = ((MatchTeam *)lbl_1_bss_12068[1])->runs;
     switch (((FieldPlay *)gField)->unk114) {
     case 1:
     case 2:
@@ -505,7 +506,7 @@ extern void Hud_HideFielderArrows();
 extern void Hud_HidePitchPanel(void);
 /* Shows the distance of a home run and the batter's home run number, and hides the other panels. */
 void Hud_ShowHomeRunPanel(s32 arg0) {
-    Hud_PlaceHomeRunDistance((u16)*(f32 *)((u8 *)gMatch + 0xA4), arg0);
+    Hud_PlaceHomeRunDistance((u16)((MatchState *)gMatch)->hitDistance, arg0);
     Hud_HideScorePanel();
     Hud_HideRunnerMarkers();
     Hud_HideWindPanel();
@@ -535,7 +536,7 @@ extern void PlayScene_UpdateOuts();
 /* Refreshes the lamps of the outs; one more blinks while an infield fly is in the air. */
 void Hud_UpdateOuts(void) {
     u32 v = *((u8 *)gMatch + 0x1C);
-    if (*((u8 *)gField + 0x5A) != 0 && *((u8 *)gField + 0x31FE) == 0 && (*(u16 *)((u8 *)gField + 2) & 8) != 0) {
+    if (*((u8 *)gField + 0x5A) != 0 && *((u8 *)gField + 0x31FE) == 0 && (((FieldPlay *)gField)->time & 8) != 0) {
         v++;
     }
     if (Play_GetScene() != 0) {
@@ -550,19 +551,19 @@ void Hud_HideFielderName(void) {
 
 /* Refreshes the panel with the score of both teams after a run. */
 void Hud_UpdateScorePanel(void) {
-    if (((u8 *)gMatch)[2] != 0) {
-        Hud_DrawScorePanel(lbl_1_bss_12068[1][0x803], *(u16 *)((u8 *)gField + 0x102), 2);
+    if (((MatchState *)gMatch)->bottom != 0) {
+        Hud_DrawScorePanel(((MatchTeam *)lbl_1_bss_12068[1])->runs, *(u16 *)((u8 *)gField + 0x102), 2);
     } else {
-        Hud_DrawScorePanel(*(u16 *)((u8 *)gField + 0x102), lbl_1_bss_12068[1][0x803], 1);
+        Hud_DrawScorePanel(*(u16 *)((u8 *)gField + 0x102), ((MatchTeam *)lbl_1_bss_12068[1])->runs, 1);
     }
 }
 
 /* Starts to show the panel with the new score. */
 void Hud_StartScorePanel(void) {
-    if (((s8 *)gField)[9] != 0 || ((u8 *)gField)[0xD] != 0) {
+    if (((FieldPlay *)gField)->overFence != 0 || ((FieldPlay *)gField)->inningOver != 0) {
         return;
     }
-    *(u16 *)((u8 *)gField + 0x102) = lbl_1_bss_12068[0][0x803];
+    *(u16 *)((u8 *)gField + 0x102) = ((MatchTeam *)lbl_1_bss_12068[0])->runs;
     ((u8 *)gField)[0x100] = 0x5A;
 }
 
@@ -607,10 +608,10 @@ void Hud_StartFielderName(void) {
 /* In baserunning practice, shows for a moment the name of the runner who starts. */
 void Hud_UpdateRunnerName(void) {
     u8 *q;
-    if (*(u16 *)((u8 *)gField + 0x20) == 0) {
+    if (((FieldPlay *)gField)->unk20 == 0) {
         return;
     }
-    *(u16 *)((u8 *)gField + 0x20) -= 1;
+    ((FieldPlay *)gField)->unk20 -= 1;
     q = *(u8 **)((u8 *)gField + 0x11C);
     if (q == 0) {
         return;

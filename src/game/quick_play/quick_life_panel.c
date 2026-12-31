@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/quick_play/types.h"
 #include "game/screen.h"
@@ -962,7 +963,7 @@ extern "C" void QuickLifePanel_Refresh(void *arg0) {
             }
         }
     }
-    outs = gMatch[0x1C];
+    outs = ((MatchState *)gMatch)->outs;
     SurfBuilder_Clear(self->baseImages);
     switch (outs) {
     case 0:

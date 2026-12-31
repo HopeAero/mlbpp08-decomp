@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
@@ -124,13 +126,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
@@ -451,10 +453,10 @@ int PlayerList_ComparePosition(u8 *arg0, u8 *arg1)
 
 extern u8 Player_GetOtherPosition(void *, s32);
 s32 PlayerList_ComparePositionAndNumber(u8 *arg0, u8 *arg1) {
-    if (arg0[0x62] == arg1[0x62]) {
+    if (((Player *)arg0)->mainPosition == ((Player *)arg1)->mainPosition) {
         if (Player_GetOtherPosition(arg0, 0) == Player_GetOtherPosition(arg1, 0)) {
             if (Player_GetOtherPosition(arg0, 1) == Player_GetOtherPosition(arg1, 1)) {
-                if ((*(u16 *)(arg0 + 0x52) & 0xFF) > (*(u16 *)(arg1 + 0x52) & 0xFF)) {
+                if ((((Player *)arg0)->uniformNumber & 0xFF) > (((Player *)arg1)->uniformNumber & 0xFF)) {
                     return 1;
                 }
             } else if (Player_GetOtherPosition(arg0, 1) > Player_GetOtherPosition(arg1, 1)) {
@@ -463,7 +465,7 @@ s32 PlayerList_ComparePositionAndNumber(u8 *arg0, u8 *arg1) {
         } else if (Player_GetOtherPosition(arg0, 0) > Player_GetOtherPosition(arg1, 0)) {
             return 1;
         }
-    } else if (arg0[0x62] > arg1[0x62]) {
+    } else if (((Player *)arg0)->mainPosition > ((Player *)arg1)->mainPosition) {
         return 1;
     }
     return 0;

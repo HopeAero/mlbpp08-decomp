@@ -1,5 +1,8 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -156,13 +159,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
@@ -1019,9 +1022,9 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
     self->speaker[2] = 0;
     self->speaker[3] = 0;
     self->speaker[4] = 0;
-    if ((*(u8 **)(gMatch + 0x19efc))[0x803] == (*(u8 **)(gMatch + 0x19ef8))[0x803]) {
+    if (((MatchTeam *)((MatchState *)gMatch)->home)->runs == ((MatchTeam *)((MatchState *)gMatch)->away)->runs) {
         self->kind = 5;
-    } else if (gMatch[0x59] != 0) {
+    } else if (((MatchState *)gMatch)->unk59 != 0) {
         u8 play = gMatch[0x3e];
         if (play == 0x1b || play == 0x1c || play == 0x1d) {
             self->kind = 2;
@@ -1030,7 +1033,7 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
         } else {
             self->kind = 3;
             self->far = 1;
-            if (gMatch[0x3b] == 0 || gMatch[0x3b] == 4) {
+            if (((MatchState *)gMatch)->play == 0 || ((MatchState *)gMatch)->play == 4) {
                 if (gMatch[0x3e] <= 0x1a) {
                     self->far = 0;
                 } else if (gMatch[0x3e] >= 0x2e && gMatch[0x3e] <= 0x3f) {
@@ -1190,8 +1193,8 @@ static inline void facePark31D(Scene31D *self) {
 static inline void walkOut31D(Scene31D *self) {
     Vec31D pos(0.0f, 0.0f, 10.26739f * -18.4f);
     Vec31D turn(0.0f, 0.0f, 0.0f);
-    pos.x = 10.26739f * *(f32 *)((u8 *)gField + 0x2C8);
-    pos.z = 10.26739f * *(f32 *)((u8 *)gField + 0x2CC);
+    pos.x = 10.26739f * ((FieldPlay *)gField)->fielder[0].x;
+    pos.z = 10.26739f * ((FieldPlay *)gField)->fielder[0].z;
     Spot31D spot = Ballpark_GetDugoutSpot(gStadium, 1);
     Vec31D target(10.26739f * spot.x, 0.0f, 10.26739f * spot.y);
     Vec31D way = Vec_Subtract(target, pos);
@@ -1246,7 +1249,7 @@ extern "C" void MatchEndScene_Update(Scene31D *self) {
     s32 crowd = 0;
     if (self->kind == 2 && self->cut == 3 && self->frame == 90) {
         cheer = true;
-        switch (((u8 *)gField)[0x114]) {
+        switch (((FieldPlay *)gField)->unk114) {
         case 1:
         case 2:
         case 3:
@@ -1287,15 +1290,15 @@ extern "C" void MatchEndScene_PlaceMeeting(Scene31D *self) {
     Vec31D pos;
     if (self->far == 0) {
         s32 who = 0;
-        s8 place = *(s8 *)((u8 *)gField + who * 0xAC + 0x225E);
+        s8 place = ((FieldPlay *)gField)->runner[who].from;
         if (place <= 3) {
             self->ball.x = 10.26739f * 13.0f;
             self->ball.y = 0.0f;
             self->ball.z = 10.26739f * -26.0f;
         } else if (place == 4) {
-            self->ball.x = 10.26739f * *(f32 *)((u8 *)gField + who * 0xAC + 0x2234);
-            self->ball.y = 10.26739f * *(f32 *)((u8 *)gField + who * 0xAC + 0x223C);
-            self->ball.z = 10.26739f * *(f32 *)((u8 *)gField + who * 0xAC + 0x2238);
+            self->ball.x = 10.26739f * ((FieldPlay *)gField)->runner[who].x;
+            self->ball.y = 10.26739f * ((FieldPlay *)gField)->runner[who].y;
+            self->ball.z = 10.26739f * ((FieldPlay *)gField)->runner[who].z;
         } else if (place <= 7) {
             self->ball.x = 10.26739f * -13.0f;
             self->ball.y = 0.0f;
@@ -1332,7 +1335,7 @@ struct Field31D { u8 pad0[0x2C8]; struct { f32 x, y; u8 pad8[0x148]; } man[9]; }
 extern "C" void MatchEndScene_PlaceMen(Scene31D *self) {
     s32 i;
     void *team = MatchLoad_GetCrew((void *)MatchLoad_Get());
-    if (gMatch[0x2B] == 1) {
+    if (((MatchState *)gMatch)->unk2B == 1) {
         for (i = 0; i < 9; i++) {
             ((Field31D *)gField)->man[i].x = (*(Defense31D **)&gAtBat)->man[i].x;
             ((Field31D *)gField)->man[i].y = (*(Defense31D **)&gAtBat)->man[i].y;

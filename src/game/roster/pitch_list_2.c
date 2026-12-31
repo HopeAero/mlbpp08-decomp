@@ -1,5 +1,6 @@
 /* Functions from 0x00089124 to 0x00089F2C of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -159,7 +160,7 @@ void PitchName_Refresh(NameLabel_8930C *self) {
     s32 pitch;
     u16 u;
     Surf_SetQuadCount(self->quads, 0);
-    if (*(s8 *)(*(u8 **)(*(u8 **)(gMatch + 0x19EF4) + 0x890) + 0xF) != 1 && gMatch[0x21] == 0) {
+    if (*(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF) != 1 && gMatch[0x21] == 0) {
         if (*(s32 *)(gAtBat + 0x377F8) & 0xF800) {
             return;
         }
@@ -335,8 +336,8 @@ void PitchCount_UpdatePlace(u8 *arg0) {
         Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + 0x14C));
         Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + 0x154));
     } else {
-        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + gMatch[0x18] * 4 + 0x14C));
-        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + gMatch[0x18] * 4 + 0x154));
+        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x14C));
+        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x154));
     }
 }
 
@@ -347,16 +348,16 @@ extern "C" void PitchCount_Show(void *arg0, s32 arg1) {
     ((VCallObj96324 *)(self + 0x40))->vf10();
     if (arg1 != 0) {
         {
-            u32 v = *(u16 *)(*(u8 **)(gMatch + 0x19FAC) + 4);
+            u32 v = *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4);
             NumberText_SetValue(*(void **)(self + 0x140), v > 999 ? 999 : v, 1, 0);
         }
         {
-            u8 *p = *(u8 **)(gMatch + 0x19FAC);
+            u8 *p = ((MatchState *)gMatch)->fielder[0].record;
             u32 v = *(u16 *)(p + 4) >= *(u16 *)(p + 6) ? (u32)(*(u16 *)(p + 4) - *(u16 *)(p + 6)) : (u32)*(u16 *)(p + 4);
             NumberText_SetValue(*(void **)(self + 0x144), v > 999 ? 999 : v, 1, 0);
         }
         {
-            u32 v = *(u16 *)(*(u8 **)(gMatch + 0x19FAC) + 6);
+            u32 v = *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 6);
             NumberText_SetValue(*(void **)(self + 0x148), v > 999 ? 999 : v, 1, 0);
         }
     }
@@ -400,8 +401,8 @@ void PitchCount_Build(void * self_, void * arg1_) {
     v = Layout_GetPlace(0x78, 0x40006608);
     self->x[1] = v[0];
     self->y[1] = v[1];
-    Pane_SetX(self->obj, self->x[gMatch[0x18]]);
-    Pane_SetY(self->obj, self->y[gMatch[0x18]]);
+    Pane_SetX(self->obj, self->x[((MatchState *)gMatch)->leftBatter]);
+    Pane_SetY(self->obj, self->y[((MatchState *)gMatch)->leftBatter]);
     self->p140 = NumberText_Create(self->obj, 2, 3);
     Pane_SetRoot(self->p140, 0);
     ((s32 (*)())NumberText_SetAlign)(self->p140, 1);

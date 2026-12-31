@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -2459,38 +2460,38 @@ extern "C" void SeasonStats_StoreMatch(Obj62FE84 *self, u8 *a, u8 *b, void *d) {
     switch (((s32 (*)(s32, s32))Season_GetPhaseAt)((s32)(Season_GetCalendar()), (s32)(id))) {
     case 0:
         if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, (s32)id) != 0) {
-            self->vf1C(a, b[0x886]);
-            self->vf1C(b, a[0x886]);
+            self->vf1C(a, ((MatchTeam *)b)->unk886);
+            self->vf1C(b, ((MatchTeam *)a)->unk886);
         } else {
             SeasonStats_StoreTeam(a);
             SeasonStats_StoreTeam(b);
             PeriodStats_StoreTeam(self, a);
             PeriodStats_StoreTeam(self, b);
-            self->vf14(a, b[0x886]);
-            self->vf14(b, a[0x886]);
+            self->vf14(a, ((MatchTeam *)b)->unk886);
+            self->vf14(b, ((MatchTeam *)a)->unk886);
             TeamStats_StoreMatch((s32)self, (struct O6304C8 *)a, (struct O6304C8 *)b, (s32)d);
-            TeamPeriod_StoreMatch(self, 1, ((s32 (*)(s32))MatchTeam_GetSeasonTeam)((s32)(a)), a[0x803], b[0x803]);
-            TeamPeriod_StoreMatch(self, 0, ((s32 (*)(s32))MatchTeam_GetSeasonTeam)((s32)(b)), b[0x803], a[0x803]);
+            TeamPeriod_StoreMatch(self, 1, ((s32 (*)(s32))MatchTeam_GetSeasonTeam)((s32)(a)), ((MatchTeam *)a)->runs, ((MatchTeam *)b)->runs);
+            TeamPeriod_StoreMatch(self, 0, ((s32 (*)(s32))MatchTeam_GetSeasonTeam)((s32)(b)), ((MatchTeam *)b)->runs, ((MatchTeam *)a)->runs);
         }
         break;
     case 2:
     case 3:
         PeriodStats_StoreTeam(self, a);
         PeriodStats_StoreTeam(self, b);
-        self->vf24(a, b[0x886]);
-        self->vf24(b, a[0x886]);
+        self->vf24(a, ((MatchTeam *)b)->unk886);
+        self->vf24(b, ((MatchTeam *)a)->unk886);
         break;
     case 4:
         PeriodStats_StoreTeam(self, a);
         PeriodStats_StoreTeam(self, b);
-        self->vf20(a, b[0x886]);
-        self->vf20(b, a[0x886]);
-        self->vf24(a, b[0x886]);
-        self->vf24(b, a[0x886]);
+        self->vf20(a, ((MatchTeam *)b)->unk886);
+        self->vf20(b, ((MatchTeam *)a)->unk886);
+        self->vf24(a, ((MatchTeam *)b)->unk886);
+        self->vf24(b, ((MatchTeam *)a)->unk886);
         break;
     case 7:
-        self->vf18(a, b[0x886]);
-        self->vf18(b, a[0x886]);
+        self->vf18(a, ((MatchTeam *)b)->unk886);
+        self->vf18(b, ((MatchTeam *)a)->unk886);
         break;
     }
 }
@@ -2526,37 +2527,37 @@ extern "C" void SeasonStats_StoreTie(Obj630178 *self, u8 *a, u8 *b) {
     switch (((s32 (*)(s32, s32))Season_GetPhaseAt)((s32)(Season_GetCalendar()), (s32)(id))) {
     case 0:
         if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, (s32)id) != 0) {
-            self->vf1C(a, b[0x886]);
-            self->vf1C(b, a[0x886]);
+            self->vf1C(a, ((MatchTeam *)b)->unk886);
+            self->vf1C(b, ((MatchTeam *)a)->unk886);
         } else {
             SeasonStats_StoreTeam(a);
             SeasonStats_StoreTeam(b);
             PeriodStats_StoreTeam(self, a);
             PeriodStats_StoreTeam(self, b);
-            self->vf14(a, b[0x886]);
-            self->vf14(b, a[0x886]);
-            TeamPeriod_StoreMatch(self, 1, ((s32 (*)(s32))MatchTeam_GetSeasonTeam)((s32)(a)), a[0x803], b[0x803]);
-            TeamPeriod_StoreMatch(self, 1, ((s32 (*)(s32))MatchTeam_GetSeasonTeam)((s32)(b)), b[0x803], a[0x803]);
+            self->vf14(a, ((MatchTeam *)b)->unk886);
+            self->vf14(b, ((MatchTeam *)a)->unk886);
+            TeamPeriod_StoreMatch(self, 1, ((s32 (*)(s32))MatchTeam_GetSeasonTeam)((s32)(a)), ((MatchTeam *)a)->runs, ((MatchTeam *)b)->runs);
+            TeamPeriod_StoreMatch(self, 1, ((s32 (*)(s32))MatchTeam_GetSeasonTeam)((s32)(b)), ((MatchTeam *)b)->runs, ((MatchTeam *)a)->runs);
         }
         break;
     case 2:
     case 3:
         PeriodStats_StoreTeam(self, a);
         PeriodStats_StoreTeam(self, b);
-        self->vf24(a, b[0x886]);
-        self->vf24(b, a[0x886]);
+        self->vf24(a, ((MatchTeam *)b)->unk886);
+        self->vf24(b, ((MatchTeam *)a)->unk886);
         break;
     case 4:
         PeriodStats_StoreTeam(self, a);
         PeriodStats_StoreTeam(self, b);
-        self->vf20(a, b[0x886]);
-        self->vf20(b, a[0x886]);
-        self->vf24(a, b[0x886]);
-        self->vf24(b, a[0x886]);
+        self->vf20(a, ((MatchTeam *)b)->unk886);
+        self->vf20(b, ((MatchTeam *)a)->unk886);
+        self->vf24(a, ((MatchTeam *)b)->unk886);
+        self->vf24(b, ((MatchTeam *)a)->unk886);
         break;
     case 7:
-        self->vf18(a, b[0x886]);
-        self->vf18(b, a[0x886]);
+        self->vf18(a, ((MatchTeam *)b)->unk886);
+        self->vf18(b, ((MatchTeam *)a)->unk886);
         break;
     }
 }
@@ -2573,10 +2574,10 @@ void Schedule_StoreMatchScore(void *unused, u8 *arg1, u8 *arg2, s32 arg3) {
     Team_GetDivision(r);
     if (arg3 == 0) {
         r = (void *)Season_GetTodaysGameSlot();
-        Schedule_StoreResult(Season_GetToday(), r, arg1[0x803], arg2[0x803]);
+        Schedule_StoreResult(Season_GetToday(), r, ((MatchTeam *)arg1)->runs, ((MatchTeam *)arg2)->runs);
     } else {
         r = (void *)Season_GetTodaysGameSlot();
-        Schedule_StoreResult(Season_GetToday(), r, arg2[0x803], arg1[0x803]);
+        Schedule_StoreResult(Season_GetToday(), r, ((MatchTeam *)arg2)->runs, ((MatchTeam *)arg1)->runs);
     }
 }
 extern void TeamRecord_StoreMatch(u8 *arg0, u8 *arg1, void *arg2);

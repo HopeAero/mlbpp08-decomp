@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -267,7 +268,7 @@ extern "C" void *MatchTitle_Create(void *arg0, void *parent) {
     self->teams[0] = *(u8 **)(gMatch + 0x20000 - 0x6108);
     self->teamIds[1] = **(u8 **)(gMatch + 0x20000 - 0x6104);
     self->teamIds[0] = **(u8 **)(gMatch + 0x20000 - 0x6108);
-    self->stadium = gMatch[4];
+    self->stadium = ((MatchState *)gMatch)->unk4;
     return self;
 }
 #pragma cplusplus reset
@@ -1127,7 +1128,7 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
             TeamLogo_ShowArrangeTeam(self->emblems[i], (void *)made);
             TeamWordmark_RefreshArrangeTeam(self->names[i], (void *)made);
         } else if (Team_IsMii(self->teamIds[i]) != 0) {
-            TeamLogo_ShowDefaultMark(self->emblems[i], self->teamIds[i], gMatch[3] != 0 ? i ^ 1 : i);
+            TeamLogo_ShowDefaultMark(self->emblems[i], self->teamIds[i], ((MatchState *)gMatch)->unk3 != 0 ? i ^ 1 : i);
             TeamWordmark_SetTeam(self->names[i], self->teamIds[i]);
         } else {
             TeamLogo_SetTeam(self->emblems[i], self->teamIds[i]);
@@ -1205,7 +1206,7 @@ void MatchTitle_RequestFiles(void) {
     if (lbl_1_bss_79E0 == 0) {
         lbl_1_bss_79E0 = (s32)FileSet_New();
         Scene_UpdateFileSet(lbl_1_bss_79E0, (const char *)commonFile_C1758, 0);
-        FileSet_Add(lbl_1_bss_79E0, (s32)((const char *)lbl_1_data_10B78[gMatch[4]][0]));
+        FileSet_Add(lbl_1_bss_79E0, (s32)((const char *)lbl_1_data_10B78[((MatchState *)gMatch)->unk4][0]));
         lbl_1_bss_79E4 = MatchTitle_GetKind();
         if (lbl_1_bss_79E4 != 0 && lbl_1_bss_79E4 != 0x18) {
             FileSet_Add(lbl_1_bss_79E0, (s32)((const char *)kindFiles_C1758[lbl_1_bss_79E4]));

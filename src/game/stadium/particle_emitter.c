@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -693,7 +694,7 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
     if (Match_IsSeasonMode() == 0 && Match_IsLifeMode() == 0) {
         return 0;
     }
-    if (gField[8]) {
+    if (((FieldPlay *)gField)->foul) {
         return 0;
     }
     {
@@ -763,7 +764,7 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
                 }
             }
         }
-        if (gField[0x114] == 5) {
+        if (((FieldPlay *)gField)->unk114 == 5) {
             if (Match_IsSeasonMode()) {
                 rec.value[0] = PL->x2F + ((wB5288CC(rec.id, 0x7c) >> 4) & 0x7f);
             }
@@ -867,7 +868,7 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
             }
         }
     }
-    if (gField[0x19] || gField[0x1a]) {
+    if (((FieldPlay *)gField)->unk19 || gField[0x1a]) {
         if (Match_IsLifeMode()) {
             team = &PL;
             rec.value[0] = (*team)->xB + LifeStats_GetRunsBattedInUpTo((s16)game);

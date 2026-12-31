@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -1243,7 +1244,7 @@ extern "C" void MatchLooks_BeginForms(SeqHost *arg0) {
 extern "C" void MatchLooks_LoadBattingForm(SeqHost153368 *arg0) {
     s32 i;
     s32 idx = arg0->slot;
-    u8 *tbl = *(u8 **)(gMatch + 0x19EF0);
+    u8 *tbl = ((MatchState *)gMatch)->teams[0];
     u8 *p = *(u8 **)(tbl + *(u8 *)(tbl + idx * 6 + 8) * 0x2C + 0x104);
     if (idx < 9) {
         MotionFiles_LoadBattingForm(MotionFiles_Get(), *(u16 *)(p + 0x5C), idx);
@@ -1281,9 +1282,9 @@ extern "C" void MatchLooks_WaitBattingForm(SeqHost *arg0) {
 /* Asks for the pitching form of the pitcher and the three others that go with it. */
 extern "C" void MatchLooks_LoadPitchingForm(SeqHost153368 *arg0) {
     s32 i;
-    u8 *tbl = *(u8 **)(gMatch + 0x19EF4);
+    u8 *tbl = ((MatchState *)gMatch)->teams[1];
     u8 *p = tbl;
-    s32 n = gMatch[0x29] + 9;
+    s32 n = ((MatchState *)gMatch)->unk29 + 9;
     s32 r;
     for (i = 0; i < n; i++) {
         if (p[9] == 1) {
@@ -1357,9 +1358,9 @@ extern "C" void MatchLooks_BeginFaces(SeqHost *arg0) {
 extern "C" void MatchLooks_LoadAwayFace(SeqHost153368 *arg0) {
     s32 i;
     s32 idx = arg0->slot;
-    u8 *base = *(u8 **)(gMatch + 0x19EF8);
+    u8 *base = ((MatchState *)gMatch)->away;
     void *p = *(void **)(base + *(u8 *)(base + idx * 6 + 8) * 0x2C + 0x104);
-    if (idx < gMatch[0x29] + 9) {
+    if (idx < ((MatchState *)gMatch)->unk29 + 9) {
         ModelFiles_LoadPlayerFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), 0, idx);
     } else {
         arg0->slot = 0;
@@ -1392,9 +1393,9 @@ extern "C" void MatchLooks_WaitAwayFace(SeqHost *arg0) {
 extern "C" void MatchLooks_LoadHomeFace(SeqHost153368 *arg0) {
     s32 i;
     s32 idx = arg0->slot;
-    u8 *tbl = *(u8 **)(gMatch + 0x19EFC);
+    u8 *tbl = ((MatchState *)gMatch)->home;
     void *p = *(void **)(tbl + *(u8 *)(tbl + idx * 6 + 8) * 0x2C + 0x104);
-    if (idx < gMatch[0x29] + 9) {
+    if (idx < ((MatchState *)gMatch)->unk29 + 9) {
         ModelFiles_LoadPlayerFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), 1, idx);
     } else {
         arg0->slot = 0;
@@ -1478,9 +1479,9 @@ extern "C" void MatchLooks_WaitCrewFace(SeqHost *arg0) {
 extern "C" void MatchLooks_LoadAwayUniform(SeqHost1517E0 *arg0) {
     s32 i;
     s32 idx = arg0->slot;
-    u8 *tbl = *(u8 **)(gMatch + 0x19EF8);
+    u8 *tbl = ((MatchState *)gMatch)->away;
     s32 v = *(s32 *)(tbl + *(u8 *)(tbl + idx * 6 + 8) * 0x2C + 0x104);
-    if (idx < gMatch[0x29] + 9) {
+    if (idx < ((MatchState *)gMatch)->unk29 + 9) {
         ModelFiles_LoadPlayerUniform(ModelFiles_Get(), ((void *(*)(s32, void *))Look_GetTeamUniform)(v, tbl), 0, idx);
     } else {
         arg0->slot = 0;
@@ -1513,9 +1514,9 @@ extern "C" void MatchLooks_WaitAwayUniform(SeqHost *arg0) {
 extern "C" void MatchLooks_LoadHomeUniform(SeqHost1517E0 *arg0) {
     s32 i;
     s32 idx = arg0->slot;
-    u8 *tbl = *(u8 **)(gMatch + 0x19EFC);
+    u8 *tbl = ((MatchState *)gMatch)->home;
     s32 v = *(s32 *)(tbl + *(u8 *)(tbl + idx * 6 + 8) * 0x2C + 0x104);
-    if (idx < gMatch[0x29] + 9) {
+    if (idx < ((MatchState *)gMatch)->unk29 + 9) {
         ModelFiles_LoadPlayerUniform(ModelFiles_Get(), ((void *(*)(s32, void *))Look_GetTeamUniform)(v, tbl), 1, idx);
     } else {
         arg0->slot = 0;
@@ -1679,7 +1680,7 @@ extern "C" void ModelFiles_LoadPlayerUniform(void *, void *, s32, s32);
 /* Asks for the uniform of an extra player of the visiting team. */
 extern "C" void MatchLooks_LoadExtraAwayUniform(SeqHost1517E0 *arg0) {
     s32 i;
-    void *obj = *(void **)(gMatch + 0x19EF8);
+    void *obj = (void *)((MatchState *)gMatch)->away;
     s32 v = (s32)arg0->extraAway;
     if (v != 0) {
         void *p = ((void *(*)(s32, void *))Look_GetTeamUniform)(v, obj);
@@ -1712,7 +1713,7 @@ extern "C" void MatchLooks_WaitExtraAwayUniform(SeqHost *arg0) {
 /* Asks for the uniform of an extra player of the home team. */
 extern "C" void MatchLooks_LoadExtraHomeUniform(SeqHost151C54 *arg0) {
     s32 i;
-    void *obj = *(void **)(gMatch + 0x19EFC);
+    void *obj = (void *)((MatchState *)gMatch)->home;
     s32 v = (s32)arg0->extraHome;
     if ((s32)v != 0) {
         void *p = ((void *(*)(s32, void *))Look_GetTeamUniform)(v, obj);

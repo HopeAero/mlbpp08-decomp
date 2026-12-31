@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -685,9 +686,9 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
     }
     playerId = 0;
     if (type == 0) {
-        playerId = Team_FindPlayerId(arg0, *(u8 **)(gMatch + 0x19EF0), *(u32 *)(gMatch + 0x19F10));
+        playerId = Team_FindPlayerId(arg0, ((MatchState *)gMatch)->teams[0], *(u32 *)(gMatch + 0x19F10));
     } else if ((u32)type == 1) {
-        playerId = Team_FindPlayerId(arg0, *(u8 **)(gMatch + 0x19EF4), *(u32 *)(gMatch + 0x19FA0));
+        playerId = Team_FindPlayerId(arg0, ((MatchState *)gMatch)->teams[1], *(u32 *)(gMatch + 0x19FA0));
     }
     recordIndex = 0;
     if (Match_IsLifeMode() != 0) {
@@ -774,9 +775,9 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
             } else {
                 baseCount = ((u32 (*)(u16))Player_GetCareerStrikeouts)(playerId);
             }
-            added = (*(u8 **)(gMatch + 0x19FAC))[0x10];
+            added = (((MatchState *)gMatch)->fielder[0].record)[0x10];
         }
-        if (((s32 (*)(void))Match_GetBattingDeficit)() > 0 && gMatch[1] == 9 && gMatch[0] >= gMatch[1]) {
+        if (((s32 (*)(void))Match_GetBattingDeficit)() > 0 && gMatch[1] == 9 && ((MatchState *)gMatch)->inning >= gMatch[1]) {
             if (((s32 (*)(void))Match_IsPerfectGame)() != 0) {
                 check21 = 1;
             } else if (((s32 (*)(void))Match_IsNoHitter)() != 0) {
@@ -833,13 +834,13 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
     case 20:
         if (check20 != 0) {
             id = kind;
-            vb = 3 - gMatch[0x1C];
+            vb = 3 - ((MatchState *)gMatch)->outs;
         }
         break;
     case 21:
         if (check21 != 0) {
             id = kind;
-            vb = 3 - gMatch[0x1C];
+            vb = 3 - ((MatchState *)gMatch)->outs;
         }
         break;
     }

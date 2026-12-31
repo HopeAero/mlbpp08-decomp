@@ -280,7 +280,7 @@ void Defense_UpdateFielders(void) {
 /* Tells whether the fielder is being moved with the stick and not with the cross pad. */
 u8 Fielder_IsStickAnalog(void *arg0) {
     u8 ret = 0;
-    if ((*(u32 *)((u8 *)gField + 0x294) & 0x80000000) != 0) {
+    if ((((FieldPlay *)gField)->buttons & 0x80000000) != 0) {
         ret = 1;
     }
     return ret;
@@ -1206,7 +1206,7 @@ void Fielder_LetBallThrough(void) {
         ((FieldPlay *)gField)->unkF0 = -1;
         Play_SettleHitBases();
         M2C_FIELD(gField, s8 *, 0x56) = ((FieldPlay *)gField)->runner[0].from >> 1;
-        if (M2C_FIELD(gField, s8 *, 0x56) == 0) {
+        if ((s8)((FieldPlay *)gField)->unk56 == 0) {
             M2C_FIELD(gField, s8 *, 0x56) = 1;
         }
         Play_RecordError(((FieldPlay *)gField)->now + 1);
@@ -1330,7 +1330,7 @@ void Fielder_DropThrow(void) {
         if (((FieldPlay *)gField)->aside != 0 && ((FieldPlay *)gField)->aside != 1) {
             Bases_FindRunnerGoingTo(((FieldPlay *)gField)->thrownTo);
             if (((FieldPlay *)gField)->errorKind != 0) {
-                Play_RecordError(M2C_FIELD(gField, s8 *, 0x1BD) + 1);
+                Play_RecordError((s8)((FieldPlay *)gField)->errorBy + 1);
                 started = 1;
             }
         }
@@ -1397,7 +1397,7 @@ void Fielder_OverrunGrounder(void) {
         ((FieldPlay *)gField)->unkF0 = -1;
         Play_SettleHitBases();
         M2C_FIELD(gField, s8 *, 0x56) = ((FieldPlay *)gField)->runner[0].from >> 1;
-        if (M2C_FIELD(gField, s8 *, 0x56) == 0) {
+        if ((s8)((FieldPlay *)gField)->unk56 == 0) {
             M2C_FIELD(gField, s8 *, 0x56) = 1;
         }
         Play_RecordError(((FieldPlay *)gField)->now + 1);
@@ -1476,17 +1476,17 @@ static inline void setWait(WaitTable waits) {
 s32 Fielder_PickHardHitResult(void) {
     if (Fielder_GetCatchSide() == 0) {
         if ((Rand_Get() & 3) == 0) {
-            if (*(f32 *)((u8 *)gField + 0x3218) > 0.26f) {
+            if (((FieldPlay *)gField)->ballY > 0.26f) {
                 return 0;
             }
-            return (*(u16 *)((u8 *)gField + 2) & 3) ? 0 : 3;
+            return (((FieldPlay *)gField)->time & 3) ? 0 : 3;
         }
     } else {
         if (Rand_Get() & 1) {
-            if (*(f32 *)((u8 *)gField + 0x3218) > 0.26f) {
+            if (((FieldPlay *)gField)->ballY > 0.26f) {
                 return 2;
             }
-            return (*(u16 *)((u8 *)gField + 2) & 3) ? 1 : 3;
+            return (((FieldPlay *)gField)->time & 3) ? 1 : 3;
         }
     }
     return -1;
@@ -1921,7 +1921,7 @@ void Fielder_PlayCatchByHeight(void) {
 
 /* Forgets the base the ball was going to. */
 void Defense_ClearThrowTarget(void) {
-    ((s8 *)gField)[0x3205] = -1;
+    ((FieldPlay *)gField)->throwTarget = -1;
 }
 
 extern const f32 gArmRatioFactors[];
@@ -2020,7 +2020,7 @@ s32 Bases_GetLoneRunnerStep(s8 *arg0) {
 /* How much farther from the base than the runner the ball may be for this fielder to still get him out, by his
    arm. */
 f32 Fielder_GetThrowRatioLimit(u8 arg0) {
-    return gArmRatioFactors[((u8 *)gCurrentFielder)[0x59]] * Defense_GetThrowRatioLimit();
+    return gArmRatioFactors[((FieldFielder *)gCurrentFielder)->arm] * Defense_GetThrowRatioLimit();
 }
 
 #pragma push
@@ -2149,7 +2149,7 @@ s32 Bases_IsRunnerComingToThrow(s8 arg0) {
     if (arg0 <= 0) {
         return 0;
     }
-    if ((u8)Bases_FindRunnerGoingTo(M2C_FIELD(gField, u8 *, 0x3205)) > 3) {
+    if ((u8)Bases_FindRunnerGoingTo((u8)((FieldPlay *)gField)->throwTarget) > 3) {
         return 0;
     }
     return 1;
@@ -2220,7 +2220,7 @@ void Fielder_SaveCatchMovement(s32 arg0) {
 void Fielder_RecordCatch(u8 arg0) {
     s32 off = arg0 * 0x150;
 
-    M2C_FIELD((u8 *)gField + off, u8 *, 0x376) = M2C_FIELD(gField, u8 *, 0x3205);
+    M2C_FIELD((u8 *)gField + off, u8 *, 0x376) = (u8)((FieldPlay *)gField)->throwTarget;
     M2C_FIELD((u8 *)gField + off, s32 *, 0x378) = (s32)((FieldPlay *)gField)->throwCount;
     M2C_FIELD((u8 *)gField + off, u16 *, 0x37C) = ((FieldPlay *)gField)->time;
     M2C_FIELD((u8 *)gField + off, f32 *, 0x368) = M2C_FIELD((u8 *)gField + off, f32 *, 0x2D4);
@@ -2253,7 +2253,7 @@ void Fielder_CatchThrow(void) {
     } else {
         if (((MatchState *)gMatch)->unk26 != 0 && ((FieldPlay *)gField)->throwTarget > 0) {
             if (Bases_FindClosePlayRunner(((FieldFielder *)gCurrentFielder)->base) >= 0) {
-                if ((s32)M2C_FIELD(gField, u8 *, 0x1B3) == 3) {
+                if ((s32)(u8)((FieldPlay *)gField)->aside == 3) {
                     if ((Rand_Get() & 0x1FF) < ((FieldFielder *)gCurrentFielder)->clumsy * 2) {
                         Fielder_DropThrow();
                         return;
@@ -2264,7 +2264,7 @@ void Fielder_CatchThrow(void) {
                         return;
                     }
                 }
-            } else if ((s32)M2C_FIELD(gField, u8 *, 0x1B3) == 3) {
+            } else if ((s32)(u8)((FieldPlay *)gField)->aside == 3) {
                 if ((Rand_Get() & 0x1FF) < ((FieldFielder *)gCurrentFielder)->clumsy * 2) {
                     Fielder_DropThrow();
                     return;
@@ -2272,11 +2272,11 @@ void Fielder_CatchThrow(void) {
             }
         }
         if (((FieldFielder *)gCurrentFielder)->base > 0) {
-            Umpire_JudgeThrowToBase(M2C_FIELD(gCurrentFielder, u8 *, 0x43));
+            Umpire_JudgeThrowToBase((u8)((FieldFielder *)gCurrentFielder)->base);
         }
         Defense_SetCursorOnBase();
     }
-    Defense_SetBaseFielder(M2C_FIELD(gCurrentFielder, u8 *, 0x43));
+    Defense_SetBaseFielder((u8)((FieldFielder *)gCurrentFielder)->base);
     if (((FieldFielder *)gCurrentFielder)->base != ((FieldPlay *)gField)->throwTarget) {
         Fielder_CatchThrowOffBase();
         return;
@@ -2451,7 +2451,7 @@ void Fielder_CatchWhileJumping(void) {
 
     Play_JudgeFirstTouch();
     if (((FieldPlay *)gField)->thrown != 0) {
-        if ((s32)M2C_FIELD(gField, u8 *, 0x1B3) == 2) {
+        if ((s32)(u8)((FieldPlay *)gField)->aside == 2) {
             s32 runner;
             ((FieldPlay *)gField)->throwsCaught += 1;
             runner = Bases_FindRunnerGoingTo(((FieldPlay *)gField)->thrownTo);
@@ -3482,7 +3482,7 @@ u8 Fielder_TryTagMidMotion(u8 idx)
         return 0;
     }
     M2C_FIELD(gField, u16 *, 0xAE) = Math_GetDirTo(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, M2C_FIELD(p, f32 *, 0x2234), M2C_FIELD(p, f32 *, 0x2238));
-    M2C_FIELD(gField, u8 *, 0xAD) = Math_GetEighth(M2C_FIELD(gField, u16 *, 0xAE));
+    M2C_FIELD(gField, u8 *, 0xAD) = Math_GetEighth((u16)((FieldPlay *)gField)->unkAE);
     if (!Fielder_CanTagMidMotion(idx)) {
         return 0;
     }
@@ -3545,7 +3545,7 @@ void Fielder_TagOutRunner(u8 idx) {
     extern void Fielder_PutOutRunner(u8);
     u8 *p;
     s32 kind;
-    if ((*(s16 *)((u8 *)gCurrentFielder + 0x44) & 0x10) == 0) {
+    if ((((FieldFielder *)gCurrentFielder)->flags & 0x10) == 0) {
         p = (u8 *)gField + idx * 0xac;
         if (*(s8 *)(p + 0x2260) == 0 || (*(s16 *)(p + 0x2262) & 0x1000) == 0) {
             Fielder_PlayTagMotion(idx);
@@ -3560,7 +3560,7 @@ void Fielder_TagOutRunner(u8 idx) {
             if (kind == 4) {
                 Sound_PlayEffect(Engine_GetSound(), 0x202d);
             }
-            if (((u8 *)gMatch)[2] != 0) {
+            if (((MatchState *)gMatch)->bottom != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x20b6);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x209b);
@@ -3575,7 +3575,7 @@ void Fielder_TagOutMidMotion(u8 idx) {
     extern void Fielder_PutOutRunner(u8);
     u8 *p;
     s32 kind;
-    if ((*(s16 *)((u8 *)gCurrentFielder + 0x44) & 0x10) == 0) {
+    if ((((FieldFielder *)gCurrentFielder)->flags & 0x10) == 0) {
         p = (u8 *)gField + idx * 0xac;
         if (*(s8 *)(p + 0x2260) == 0 || (*(s16 *)(p + 0x2262) & 0x1000) == 0) {
             if (CommentaryTask_Get() != 0) {
@@ -3589,7 +3589,7 @@ void Fielder_TagOutMidMotion(u8 idx) {
             if (kind == 4) {
                 Sound_PlayEffect(Engine_GetSound(), 0x202d);
             }
-            if (((u8 *)gMatch)[2] != 0) {
+            if (((MatchState *)gMatch)->bottom != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x20b6);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x209b);
@@ -3611,8 +3611,8 @@ u8 Fielder_TryTagRunner(u8 idx) {
         return 0;
     }
     M2C_FIELD(gField, u16 *, 0xAE) = Math_GetDirTo(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z, ((FieldPlay *)gField)->runner[idx].x, ((FieldPlay *)gField)->runner[idx].z);
-    M2C_FIELD(gField, u8 *, 0xAD) = Math_GetEighth(M2C_FIELD(gField, u16 *, 0xAE));
-    diff = M2C_FIELD(gCurrentFielder, s16 *, 0x32) - ((FieldPlay *)gField)->unkAE;
+    M2C_FIELD(gField, u8 *, 0xAD) = Math_GetEighth((u16)((FieldPlay *)gField)->unkAE);
+    diff = (s16)((FieldFielder *)gCurrentFielder)->way - ((FieldPlay *)gField)->unkAE;
     if (!Fielder_CanTagRunner(idx)) {
         if ((u16)(diff + 0x16) <= 0x2C) {
             ((FieldPlay *)gField)->unkAE = -1;
@@ -3840,10 +3840,10 @@ void Fielder_StayOnBaseWithBall(u8 arg0)
 #pragma ppc_iro_level 0
 /* The fielder puts a runner out and gets the credit. */
 void Fielder_PutOutRunner(u8 arg0) {
-    if (arg0 == 0 && ((u8 *)gField)[0x22] == 0 && (*(s16 *)((u8 *)gField + 0x2262) & 0x1000)) {
-        ((u8 *)gField)[0xC7] = 1;
+    if (arg0 == 0 && ((FieldPlay *)gField)->unk22 == 0 && (((FieldPlay *)gField)->runner[0].flags & 0x1000)) {
+        ((FieldPlay *)gField)->unkC7 = 1;
     }
-    ((u8 *)gField)[0xC6] = ((u8 *)gCurrentFielder)[0xE];
+    ((FieldPlay *)gField)->putoutBy = ((FieldFielder *)gCurrentFielder)->number;
     ((void (*)(u8))Umpire_CallRunnerOut)(arg0);
 }
 #pragma ppc_iro_level reset
@@ -3983,8 +3983,8 @@ void Fielder_ThrowAlongArrival(u8 arg0) {
 
 /* The button makes a running fielder reach for the ball without stopping. */
 void Fielder_StartLungingCatch(void) {
-    ((u8 *)gCurrentFielder)[0x88] = 1;
-    ((u8 *)gCurrentFielder)[0xD4] = 10;
+    ((FieldFielder *)gCurrentFielder)->unk88 = 1;
+    ((FieldFielder *)gCurrentFielder)->catching = 10;
     if (CommentaryTask_Get() != 0) {
         CommentaryTask_CallSlideForBall(CommentaryTask_Get());
     }
@@ -3993,8 +3993,8 @@ void Fielder_StartLungingCatch(void) {
 
 /* The button makes a fielder at full speed slide feet first to catch the ball. */
 void Fielder_StartSlidingCatch(void) {
-    ((u8 *)gCurrentFielder)[0x88] = 1;
-    ((u8 *)gCurrentFielder)[0xD4] = 2;
+    ((FieldFielder *)gCurrentFielder)->unk88 = 1;
+    ((FieldFielder *)gCurrentFielder)->catching = 2;
     if (CommentaryTask_Get() != 0) {
         CommentaryTask_CallSlideForBall(CommentaryTask_Get());
     }
@@ -4002,28 +4002,28 @@ void Fielder_StartSlidingCatch(void) {
 }
 /* Puts a fielder at full speed in a feet first slide. */
 void Fielder_SlideAtFullSpeed(void) {
-    Play_RaiseJumpDust(*(f32 *)((u8 *)gCurrentFielder + 0x18), *(f32 *)((u8 *)gCurrentFielder + 0x1C));
-    *(s16 *)((u8 *)gCurrentFielder + 0x44) |= 0x10;
-    if ((s8)((u8 *)gCurrentFielder)[0x43] > 0) {
+    Play_RaiseJumpDust(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z);
+    ((FieldFielder *)gCurrentFielder)->flags |= 0x10;
+    if ((s8)(u8)((FieldFielder *)gCurrentFielder)->base > 0) {
         Fielder_LeaveBase();
     }
-    if (*(u16 *)((u8 *)gCurrentFielder + 0x80) < 0x28) {
-        *(u16 *)((u8 *)gCurrentFielder + 0x30) = Math_GetDirTo(*(f32 *)((u8 *)gCurrentFielder + 0x18), *(f32 *)((u8 *)gCurrentFielder + 0x1C),
-            *(f32 *)((u8 *)gField + 0x3210), *(f32 *)((u8 *)gField + 0x3214));
-        *(u16 *)((u8 *)gCurrentFielder + 0xA4) = 0;
-        ((u8 *)gCurrentFielder)[0xD4] = 3;
-        *(f32 *)((u8 *)gCurrentFielder + 0x2C) = Fielder_GetJumpSpeed(((u8 *)gCurrentFielder)[0x58]);
+    if (((FieldFielder *)gCurrentFielder)->push < 0x28) {
+        ((FieldFielder *)gCurrentFielder)->goal = Math_GetDirTo(((FieldFielder *)gCurrentFielder)->x, ((FieldFielder *)gCurrentFielder)->z,
+            ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ);
+        ((FieldFielder *)gCurrentFielder)->wait = 0;
+        ((FieldFielder *)gCurrentFielder)->catching = 3;
+        ((FieldFielder *)gCurrentFielder)->vy = Fielder_GetJumpSpeed(((FieldFielder *)gCurrentFielder)->fielding);
         Fielder_StopRunning();
-        Fielder_PlayJumpMotion(((u8 *)gField)[0x31FC]);
+        Fielder_PlayJumpMotion(((FieldPlay *)gField)->now);
         Fielder_SetState(0, 3);
     } else {
-        Fielder_PlaySlidingCatchMotion(((u8 *)gField)[0x31FC]);
-        *(u16 *)((u8 *)gCurrentFielder + 0xA4) = 0x41;
+        Fielder_PlaySlidingCatchMotion(((FieldPlay *)gField)->now);
+        ((FieldFielder *)gCurrentFielder)->wait = 0x41;
         Fielder_WatchBall();
-        if ((s8)((u8 *)gCurrentFielder)[0x43] > 0) {
+        if ((s8)(u8)((FieldFielder *)gCurrentFielder)->base > 0) {
             Fielder_LeaveBase();
         }
-        *(s8 *)((u8 *)gField + 0x3207) = -1;
+        ((FieldPlay *)gField)->throwTo = -1;
         Fielder_MoveAtPace(0.85f);
         if (((s32 *)gFielderProbe)[6] != 0) {
             Fielder_HitWall();
@@ -4087,12 +4087,12 @@ void Fielder_AimThrowToBase(u8 who_) {
     f32 pow;
     u8 r = Fielder_GetThrowToBase(&ang, &pow, who);
     s32 dir = ((s32 (*)())Math_GetEighth)(ang);
-    ((u8 *)gCurrentFielder)[0xDF] = (dir + 8 - ((u8 *)gCurrentFielder)[0x34]) & 7;
-    *(u16 *)((u8 *)gCurrentFielder + 0xE0) = (ang + 0x168 - *(u16 *)((u8 *)gCurrentFielder + 0x32)) % 0x168;
-    ((u8 *)gField)[0x25] = r;
+    ((FieldFielder *)gCurrentFielder)->throwSide = (dir + 8 - ((FieldFielder *)gCurrentFielder)->dir) & 7;
+    ((FieldFielder *)gCurrentFielder)->unkE0 = (ang + 0x168 - ((FieldFielder *)gCurrentFielder)->way) % 0x168;
+    ((FieldPlay *)gField)->askedBase = r;
     ((u8 *)gField)[0x3205] = r;
-    *(f32 *)((u8 *)gField + 0xB4) = pow;
-    *(s16 *)((u8 *)gField + 0xAE) = *(s16 *)&ang;
+    ((FieldPlay *)gField)->throwDistance = pow;
+    ((FieldPlay *)gField)->unkAE = *(s16 *)&ang;
     ((u8 *)gField)[0x24] = r;
 }
 extern void Fielder_AimThrowToBase(u8);
@@ -4335,9 +4335,9 @@ s32 Fielder_CanTrySpecialCatch(s32 arg0) {
 
 /* Notes that a hard ball beat the pitcher or an infielder. */
 void Play_MarkInfieldDeflection(void) {
-    u8 v = ((u8 *)gCurrentFielder)[0xE];
+    u8 v = ((FieldFielder *)gCurrentFielder)->number;
     if ((u8)(v + 0xFD) <= 3 || v == 1) {
-        ((u8 *)gField)[0x47] = 1;
+        ((FieldPlay *)gField)->unk47 = 1;
     }
 }
 

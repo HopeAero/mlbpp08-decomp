@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/picture.h"
@@ -622,7 +624,7 @@ extern "C" void RunsFlip_Update(void *arg0) {
     Numbers_50EEE0 *self = (Numbers_50EEE0 *)arg0;
     u16 tens, ones;
     f32 turn;
-    Math_SplitTwoDigits((*(u8 **)(gMatch + 0x19EF8))[0x803], &tens, &ones);
+    Math_SplitTwoDigits(((MatchTeam *)((MatchState *)gMatch)->away)->runs, &tens, &ones);
     if (tens != 0) {
         self->pitcherTens->vf10(1);
         Picture_Load(self->pitcherTens, 0x2A4, digits_50EEE0[tens]);
@@ -634,7 +636,7 @@ extern "C" void RunsFlip_Update(void *arg0) {
         Picture_Load(self->pitcherOnes, 0x2A4, digits_50EEE0[ones]);
         Pane_SetPosXY(self->pitcherOnes, 192.0f, 180.0f);
     }
-    Math_SplitTwoDigits((*(u8 **)(gMatch + 0x19EFC))[0x803], &tens, &ones);
+    Math_SplitTwoDigits(((MatchTeam *)((MatchState *)gMatch)->home)->runs, &tens, &ones);
     if (tens != 0) {
         self->batterTens->vf10(1);
         Picture_Load(self->batterTens, 0x2A4, digits_50EEE0[tens]);

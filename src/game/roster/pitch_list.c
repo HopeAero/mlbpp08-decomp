@@ -1,5 +1,6 @@
 /* Functions from 0x0008843C to 0x00089124 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -163,9 +164,9 @@ extern "C" void PitchList_Update(u8 *arg0) {
     mode = gAtBat[0x375D8];
     if (arg0[0x107C] != mode) {
         if (mode == 0) {
-            PitchList_SetPitcher(arg0, *(void **)(gMatch + 0x19FA0), 0);
+            PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 0);
         } else if (mode == 1 || mode == 2) {
-            PitchList_SetPitcher(arg0, *(void **)(gMatch + 0x19FA0), 1);
+            PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 1);
         }
         arg0[0x107C] = mode;
     }
@@ -258,9 +259,9 @@ u8 PitchSlot_GetLevel(u8 *arg0) {
 void PitchList_Refresh(void *arg0) {
     u8 mode = gAtBat[0x375D8];
     if (mode == 0) {
-        PitchList_SetPitcher(arg0, *(void **)(gMatch + 0x19FA0), 0);
+        PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 0);
     } else if (mode == 1 || mode == 2) {
-        PitchList_SetPitcher(arg0, *(void **)(gMatch + 0x19FA0), 1);
+        PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 1);
     }
 }
 #pragma cplusplus on
@@ -272,7 +273,7 @@ extern "C" void PitchList_UpdateChosen(void *arg0) {
     u8 current;
     u8 chosen;
     s16 *pos;
-    if ((s32)(*(u8 **)(*(u8 **)(gMatch + 0x19EF4) + 0x890))[0xF] != 1) {
+    if ((s32)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890))[0xF] != 1) {
         self->level->show(0);
         return;
     }
@@ -353,7 +354,7 @@ extern "C" void PitchList_Build(void *arg0, void *parent) {
         self->palettes[i].count = 1;
         self->palettes[i].colors = &self->colors[i];
     }
-    PitchList_SetPitcher(self, *(void **)(gMatch + 0x19FA0), gAtBat[0x375D8] == 1);
+    PitchList_SetPitcher(self, (void *)((MatchState *)gMatch)->fielder[0].who, gAtBat[0x375D8] == 1);
 }
 #pragma cplusplus reset
 

@@ -1,5 +1,7 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "engine/system/task.h"
 #include "game/sound/commentary_facts.h"
@@ -381,7 +383,7 @@ void *UmpireMotions_GetMotion(void *arg0, s32 arg1) {
 
 f32 Commentary_GetBallHeight(void) {
     extern void *gField;
-    return *(f32 *)((u8 *)gField + 0x3218);
+    return ((FieldPlay *)gField)->ballY;
 }
 
 s32 Commentary_GetHitLift(void) {
@@ -409,7 +411,7 @@ int Commentary_LandsNearFence(u8 *arg0, f32 arg1) {
 
 f32 Commentary_GetLandingX(void) {
     extern u8 *gMatch;
-    return *(f32 *)(gMatch + 0x36C);
+    return ((MatchState *)gMatch)->fallX;
 }
 
 extern f32 lbl_1_rodata_13298;
@@ -421,7 +423,7 @@ void *Commentary_GetFacts(u8 *arg0) {
 
 int Commentary_GetStadium(void) {
     extern u8 *gMatch;
-    return gMatch[4];
+    return ((MatchState *)gMatch)->unk4;
 }
 
 #pragma dont_inline on
@@ -600,7 +602,7 @@ void Commentary_Reset(void * self_) {
     self[0x1EF] = 0;
 }
 
-s32 Commentary_IsAtBat(void) { return gMatch[0x2B] == 1; }
+s32 Commentary_IsAtBat(void) { return ((MatchState *)gMatch)->unk2B == 1; }
 
 s32 Commentary_IsPitcherSteppingOff(void) { return gAtBat[0x37568] == 0x19; }
 
@@ -1471,7 +1473,7 @@ void Commentary_NoteTopic(void *arg0, u16 arg1) {
 extern u8 *gMatch;
 #pragma dont_inline on
 s32 Commentary_GetBattingPlayer(void) {
-    return gMatch[3] ^ gMatch[2];
+    return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
 }
 
 u32 Commentary_GetPlateAppearanceCount(u32 arg0) {
@@ -1514,7 +1516,7 @@ s32 Commentary_IsTopicRecent(u8 *arg0, u16 arg1) {
 s32 Commentary_HasRunnerTaggedUp(s32 arg0) {
     s32 ret = 0;
     if (Commentary_IsRunnerIndex(arg0) != 0) {
-        ret = (*(s16 *)((u8 *)gField + arg0 * 0xAC + 0x2262) >> 10) & 1;
+        ret = (((FieldPlay *)gField)->runner[arg0].flags >> 10) & 1;
     }
     return ret;
 }
@@ -1964,24 +1966,24 @@ void *Commentary_SayInjuryResult(void *arg0, void *arg1, s32 arg2) {
 
 s32 Commentary_IsBallHeld(void) {
     extern void *gField;
-    return ((u8 *)gField)[0x3202] == 1;
+    return ((FieldPlay *)gField)->thrown == 1;
 }
 
 s32 Commentary_IsFoul(void) {
     extern void *gField;
-    return ((u8 *)gField)[8] == 1;
+    return ((FieldPlay *)gField)->foul == 1;
 }
 
 s32 Commentary_HasFairMark(void) {
-    return *(s16 *)((u8 *)gField + 6) != 0;
+    return ((FieldPlay *)gField)->fairMark != 0;
 }
 
 s32 Commentary_IsOverFence(void) {
-    return ((s8 *)gField)[9] == 1;
+    return ((FieldPlay *)gField)->overFence == 1;
 }
 
 s32 Commentary_HasBounced(void) {
-    return ((u8 *)gField)[0x31FE] != 0;
+    return ((FieldPlay *)gField)->bounces != 0;
 }
 
 u8 Commentary_HasBatTouchedBall(void) {
@@ -2012,7 +2014,7 @@ void Commentary_UpdateFormationNotes(u8 *arg0) {
     }
 }
 
-s32 Commentary_IsInfieldNormal(void) { return gMatch[0x55] == 0; }
+s32 Commentary_IsInfieldNormal(void) { return ((MatchState *)gMatch)->unk55 == 0; }
 
 s32 Commentary_HasInfieldMoved(void) {
     s32 ret = 0;
@@ -2063,12 +2065,12 @@ s32 Commentary_GetFirstTeam(void) { return (s32)(gMatch + 0x6D8); }
 s32 Commentary_GetBatterSlot(void) {
     s32 ret = 0;
     if (gMatch != 0) {
-        ret = gMatch[0x19F08];
+        ret = ((MatchState *)gMatch)->batter.player;
     }
     return ret;
 }
 
-f32 Commentary_GetHitDistance(void) { return *(f32 *)(gMatch + 0xA4); }
+f32 Commentary_GetHitDistance(void) { return ((MatchState *)gMatch)->hitDistance; }
 
 void Commentary_AddVoiceName(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
@@ -2426,7 +2428,7 @@ void Commentary_SayStartingFielder(void *arg0, s32 arg1_, s32 arg2) {
 }
 #pragma dont_inline reset
 
-s32 Commentary_IsBottomHalf(void) { return gMatch[2] == 1; }
+s32 Commentary_IsBottomHalf(void) { return ((MatchState *)gMatch)->bottom == 1; }
 
 void *Commentary_GetVisitorTeam(void) {
     return lbl_1_bss_12068[2];
@@ -2630,7 +2632,7 @@ u32 arg0;
 
 void *Commentary_GetChaserNumber(void) {
     extern void *gField;
-    return (void *)((u8 *)gField)[0x3204];
+    return (void *)((FieldPlay *)gField)->chosen;
 }
 
 s32 Commentary_GetRunner(void *arg0) {

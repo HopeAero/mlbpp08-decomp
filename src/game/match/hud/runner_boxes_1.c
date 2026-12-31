@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -754,7 +755,7 @@ extern "C" void RunnerBoxes_Build(void *self_) {
     }
     for (s32 j = 0; j < 3; j++) {
         Screen_AttachNode(&self->card[j], (void *)self->nodeB);
-        u8 kind = Input_GetControllerType((gMatch[3] ^ gMatch[2]) ^ 1);
+        u8 kind = Input_GetControllerType((((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
         if (kind == 5) kind = 0;
         s32 (*e)[20] = gAtBat[0x375D8] == 1 ? &lbl_1_data_FCE0[kind][j] : &lbl_1_data_F920[kind][j];
         if (*(s8 *)*(u8 **)(*(u8 **)(lbl_1_bss_12068 + 4) + 0x890) == 0) {
@@ -769,7 +770,7 @@ extern "C" void RunnerBoxes_Build(void *self_) {
             }
         } else {
             s32 n;
-            list[0] = ((s32 (*)(s32))fn_1_79B98)((gMatch[2] ^ gMatch[3]) ^ 1) ? &(*e)[8] : &(*e)[4];
+            list[0] = ((s32 (*)(s32))fn_1_79B98)((((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1) ? &(*e)[8] : &(*e)[4];
             list[1] = &(*e)[12];
             list[2] = &(*e)[16];
             for (n = 0; n < 3; n++) {
@@ -856,7 +857,7 @@ extern "C" void RunnerBoxes_Update(u8 *self) {
     if ((s32)*(u8 *)((A0B9BFC *)lbl_1_bss_12068)->p4->p890 == 1) {
         for (s32 i = 0; i < 3; i++) {
             s32 (*e)[20];
-            s32 side = (gMatch[2] ^ gMatch[3]) ^ 1;
+            s32 side = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1;
             u8 n = Input_GetControllerType(side);
             if (gAtBat[0x375d8] == 1) e = &lbl_1_data_FCE0[n][i];
             else e = &lbl_1_data_F920[n][i];
@@ -897,7 +898,7 @@ static inline s32 mode_B9E64(u8 *p) { return p[9]; }
 /* Shows the windows of the bases that have a runner, with his model and his name. */
 extern "C" void RunnerBoxes_Refresh(u8 *self) {
     s32 i;
-    s32 x = (gMatch[2] ^ gMatch[3]) ^ 1;
+    s32 x = (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1;
     for (i = 0; i < 3; i++) {
         if (Practice_IsFielding() != 0) {
             v2_B9E64(self + 0x3f0 + i * 0xe0, 0);

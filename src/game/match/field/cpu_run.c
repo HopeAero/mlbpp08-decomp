@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
 #include "pair.h"
@@ -113,7 +115,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
             return i;
         }
     }
-    return *(s8 *)(gField + 0x2462) <= 0 ? 3 : -1;
+    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 
@@ -937,7 +939,7 @@ extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
     gField[i * 0x150 + 0xEC1] = 2;
-    if (gMatch[0x18] != 0) {
+    if (((MatchState *)gMatch)->leftBatter != 0) {
         *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
         *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
     } else {
@@ -1190,14 +1192,14 @@ static inline s32 isNextBaseTaken(void) {
     extern u8 *gCurrentRunner;
     extern u8 *gMatch;
     extern f32 lbl_1_rodata_28B68;
-    if ((s32)gCurrentRunner[0x2E] == 8) return 1;
-    if ((s8)gField[9] != 0) {
-        if (gField[0x31FD] != 0 || gMatch[0x20000 - 0x60B0] == 0xFF || (s32)gField[0x230A] != 3 || !(*(f32 *)(gField + 0x2318) < lbl_1_rodata_28B68)) {
-            gCurrentRunner[0x86] = 1;
+    if ((s32)(u8)((FieldRunner *)gCurrentRunner)->from == 8) return 1;
+    if ((s8)(u8)((FieldPlay *)gField)->overFence != 0) {
+        if (((FieldPlay *)gField)->nowRunner != 0 || gMatch[0x20000 - 0x60B0] == 0xFF || (s32)(u8)((FieldPlay *)gField)->runner[1].from != 3 || !(((FieldPlay *)gField)->runner[1].distFromBase < lbl_1_rodata_28B68)) {
+            ((FieldRunner *)gCurrentRunner)->unk86 = 1;
             return 0;
         }
     }
-    return *(s32 *)(gField + 0x118 + ((s8)gCurrentRunner[0x2E] + 1) * 4) != 0;
+    return *(s32 *)(gField + 0x118 + ((s8)(u8)((FieldRunner *)gCurrentRunner)->from + 1) * 4) != 0;
 }
 
 #pragma dont_inline off
@@ -1232,43 +1234,43 @@ extern void (*gCpuRunFuncs[])(void);
 /* Makes the computer's runners press the button to run faster, more often at the higher levels. */
 void CpuRun_PressHurry(u8 unused0) {
 
-    switch (gMatch[0x6D2]) {
+    switch (((MatchState *)gMatch)->runLevel) {
     case 0:
-        if (*(u16 *)(gField + 2) % 11 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 11 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
         break;
     case 1:
-        if (*(u16 *)(gField + 2) % 9 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 9 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
         break;
     case 2:
-        if (*(u16 *)(gField + 2) % 7 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 7 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
         break;
     case 3:
-        if (*(u16 *)(gField + 2) % 5 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 5 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
         break;
     case 4:
-        if (*(u16 *)(gField + 2) % 3 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
+        if (((FieldPlay *)gField)->time % 3 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
         break;
     }
 }
 
 /* Decides for the computer what a runner does this frame. */
 void CpuRun_Update(void) {
-    u8 *p = gField + gField[0x31FD] * 0xAC;
+    u8 *p = gField + ((FieldPlay *)gField)->nowRunner * 0xAC;
     *(f32 *)(p + 0x227C) = *(f32 *)(p + 0x2278);
     if (Traits_HasAggressiveRunning(p + 0x22C8)) {
         *(f32 *)(p + 0x227C) *= 1.1f;
     }
-    if (gField[0] != 0) {
+    if (((FieldPlay *)gField)->state != 0) {
         gCpuRunFuncs[*gCurrentRunner]();
     }
-    CpuRun_PressHurry(gField[0x31FD]);
+    CpuRun_PressHurry(((FieldPlay *)gField)->nowRunner);
 }
 
 /* The computer thinks for the batter who runs to first, by the step he is in. */
 void CpuRun_UpdateBatterRun(void) {
     extern u8 *gCurrentRunner;
     extern void (*gCpuBatterRunFuncs[])(void);
-    gCpuBatterRunFuncs[gCurrentRunner[1]]();
+    gCpuBatterRunFuncs[((FieldRunner *)gCurrentRunner)->step]();
 }
 
 /* Decides whether the batter, on his way to first, goes on to second. */
@@ -1292,11 +1294,11 @@ void CpuRun_TryDouble(void)
         return;
     }
     if ((s8)p[0x3205] == 1) {
-        if (*(f32 *)(gCurrentRunner + 0x4C) > 3.5f) {
+        if (((FieldRunner *)gCurrentRunner)->cpuRatioFar > 3.5f) {
             *(s32 *)(p + 0x28C) = 0x1020;
         }
     } else {
-        if (*(f32 *)(gCurrentRunner + 0x4C) > 2.3f) {
+        if (((FieldRunner *)gCurrentRunner)->cpuRatioFar > 2.3f) {
             *(s32 *)(p + 0x28C) = 0x1020;
         }
     }
@@ -1684,12 +1686,12 @@ void fn_1_3F12DC(void) {}
 
 /* Goes on to the greeting of the coach when the batter's home run motion has ended. */
 void CpuRun_UpdateHomeRunScene(void) {
-    if (gField[0x31FD] == 0 && Play_GetScene() != 0) {
-        if (gCurrentRunner[1] == 2) {
+    if (((FieldPlay *)gField)->nowRunner == 0 && Play_GetScene() != 0) {
+        if (((FieldRunner *)gCurrentRunner)->step == 2) {
             if ((u8)PlayScene_IsRunnerMotionDone(Play_GetScene(), 0)) {
                 Runner_StartCoachGreeting();
             }
-        } else if (gField[0x2231] == 4 && gField[0x22B0] != 1) {
+        } else if (((FieldPlay *)gField)->runner[0].step == 4 && ((FieldPlay *)gField)->runner[0].scored != 1) {
             PlayScene_IsHomeArrivalDone(Play_GetScene());
         }
     }

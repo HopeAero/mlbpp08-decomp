@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "pair.h"
 #include "game/match/announcer.h"
@@ -937,7 +939,7 @@ u8 Player_GetPitchLevel(u8 *arg0, u8 arg1) {
     }
     e = *(u8 *)(arg1 + (s32)arg0 + 0xA8);
     if ((u32)((e >> 3) & 0x1F) == 1) {
-        v = arg0[0x90];
+        v = ((Player *)arg0)->pitchSpeed;
         if (v < 0x82) {
             return 1;
         }
@@ -951,7 +953,7 @@ u8 Player_GetPitchLevel(u8 *arg0, u8 arg1) {
 
 /* Tells the second or third position a player can play. */
 void Player_GetOtherPosition(u8 *arg0, u8 arg1) {
-    Player_PickPositionByRank(arg1 + 1, arg0[0x62], arg0[0x63], arg0[0x64], arg0[0x65], arg0[0x66], arg0[0x67], arg0[0x68], arg0[0x69], arg0[0x6A], arg0[0x6B]);
+    Player_PickPositionByRank(arg1 + 1, ((Player *)arg0)->mainPosition, ((Player *)arg0)->aptitudes[0], ((Player *)arg0)->aptitudes[1], ((Player *)arg0)->aptitudes[2], ((Player *)arg0)->aptitudes[3], ((Player *)arg0)->aptitudes[4], ((Player *)arg0)->aptitudes[5], ((Player *)arg0)->aptitudes[6], ((Player *)arg0)->aptitudes[7], ((Player *)arg0)->aptitudes[8]);
 }
 
 /* Writes the short name of a player, the one seen on the field and in lists, up to ten letters. */
@@ -959,16 +961,16 @@ void Player_SetSavedName(u8 *arg0, u16 *arg1) {
     if (arg1 == 0) {
         return;
     }
-    *(u16 *)(arg0 + 0x0) = arg1[0];
-    *(u16 *)(arg0 + 0x2) = arg1[1];
-    *(u16 *)(arg0 + 0x4) = arg1[2];
-    *(u16 *)(arg0 + 0x6) = arg1[3];
-    *(u16 *)(arg0 + 0x8) = arg1[4];
-    *(u16 *)(arg0 + 0xA) = arg1[5];
-    *(u16 *)(arg0 + 0xC) = arg1[6];
-    *(u16 *)(arg0 + 0xE) = arg1[7];
-    *(u16 *)(arg0 + 0x10) = arg1[8];
-    *(u16 *)(arg0 + 0x12) = arg1[9];
+    ((Player *)arg0)->shortName[0] = arg1[0];
+    ((Player *)arg0)->shortName[1] = arg1[1];
+    ((Player *)arg0)->shortName[2] = arg1[2];
+    ((Player *)arg0)->shortName[3] = arg1[3];
+    ((Player *)arg0)->shortName[4] = arg1[4];
+    ((Player *)arg0)->shortName[5] = arg1[5];
+    ((Player *)arg0)->shortName[6] = arg1[6];
+    ((Player *)arg0)->shortName[7] = arg1[7];
+    ((Player *)arg0)->shortName[8] = arg1[8];
+    ((Player *)arg0)->shortName[9] = arg1[9];
 }
 
 /* Writes the last name of a player. */
@@ -976,20 +978,20 @@ void Player_SetLastName(u8 *arg0, u16 *arg1) {
     if (arg1 == 0) {
         return;
     }
-    *(u16 *)(arg0 + 0x14) = arg1[0];
-    *(u16 *)(arg0 + 0x16) = arg1[1];
-    *(u16 *)(arg0 + 0x18) = arg1[2];
-    *(u16 *)(arg0 + 0x1A) = arg1[3];
-    *(u16 *)(arg0 + 0x1C) = arg1[4];
-    *(u16 *)(arg0 + 0x1E) = arg1[5];
-    *(u16 *)(arg0 + 0x20) = arg1[6];
-    *(u16 *)(arg0 + 0x22) = arg1[7];
-    *(u16 *)(arg0 + 0x24) = arg1[8];
-    *(u16 *)(arg0 + 0x26) = arg1[9];
-    *(u16 *)(arg0 + 0x28) = arg1[10];
-    *(u16 *)(arg0 + 0x2A) = arg1[11];
-    *(u16 *)(arg0 + 0x2C) = arg1[12];
-    *(u16 *)(arg0 + 0x2E) = arg1[13];
+    ((Player *)arg0)->lastName[0] = arg1[0];
+    ((Player *)arg0)->lastName[1] = arg1[1];
+    ((Player *)arg0)->lastName[2] = arg1[2];
+    ((Player *)arg0)->lastName[3] = arg1[3];
+    ((Player *)arg0)->lastName[4] = arg1[4];
+    ((Player *)arg0)->lastName[5] = arg1[5];
+    ((Player *)arg0)->lastName[6] = arg1[6];
+    ((Player *)arg0)->lastName[7] = arg1[7];
+    ((Player *)arg0)->lastName[8] = arg1[8];
+    ((Player *)arg0)->lastName[9] = arg1[9];
+    ((Player *)arg0)->lastName[10] = arg1[10];
+    ((Player *)arg0)->lastName[11] = arg1[11];
+    ((Player *)arg0)->lastName[12] = arg1[12];
+    ((Player *)arg0)->lastName[13] = arg1[13];
 }
 
 /* Writes the first name of a player. */
@@ -997,20 +999,20 @@ void Player_SetFirstName(u8 *arg0, u16 *arg1) {
     if (arg1 == 0) {
         return;
     }
-    *(u16 *)(arg0 + 0x30) = arg1[0];
-    *(u16 *)(arg0 + 0x32) = arg1[1];
-    *(u16 *)(arg0 + 0x34) = arg1[2];
-    *(u16 *)(arg0 + 0x36) = arg1[3];
-    *(u16 *)(arg0 + 0x38) = arg1[4];
-    *(u16 *)(arg0 + 0x3A) = arg1[5];
-    *(u16 *)(arg0 + 0x3C) = arg1[6];
-    *(u16 *)(arg0 + 0x3E) = arg1[7];
-    *(u16 *)(arg0 + 0x40) = arg1[8];
-    *(u16 *)(arg0 + 0x42) = arg1[9];
-    *(u16 *)(arg0 + 0x44) = arg1[10];
-    *(u16 *)(arg0 + 0x46) = arg1[11];
-    *(u16 *)(arg0 + 0x48) = arg1[12];
-    *(u16 *)(arg0 + 0x4A) = arg1[13];
+    ((Player *)arg0)->firstName[0] = arg1[0];
+    ((Player *)arg0)->firstName[1] = arg1[1];
+    ((Player *)arg0)->firstName[2] = arg1[2];
+    ((Player *)arg0)->firstName[3] = arg1[3];
+    ((Player *)arg0)->firstName[4] = arg1[4];
+    ((Player *)arg0)->firstName[5] = arg1[5];
+    ((Player *)arg0)->firstName[6] = arg1[6];
+    ((Player *)arg0)->firstName[7] = arg1[7];
+    ((Player *)arg0)->firstName[8] = arg1[8];
+    ((Player *)arg0)->firstName[9] = arg1[9];
+    ((Player *)arg0)->firstName[10] = arg1[10];
+    ((Player *)arg0)->firstName[11] = arg1[11];
+    ((Player *)arg0)->firstName[12] = arg1[12];
+    ((Player *)arg0)->firstName[13] = arg1[13];
 }
 
 void fn_1_3FB5D0(u8 *arg0, u8 *arg1) {
@@ -1047,7 +1049,7 @@ void Bat_StartLoose(void) {
     } else {
         *(u8 *)(C + 0x3058) = 1;
     }
-    if (gMatch[0x18]) {
+    if (((MatchState *)gMatch)->leftBatter) {
         a = 180.0f - *(s16 *)(G + 0x7682);
         if (a > 180.0f) {
             a -= 360.0f;
@@ -1072,10 +1074,10 @@ void Bat_StartLoose(void) {
     }
     F(0x3024) *= 0.8f;
     F(0x3020) += 0.1f;
-    if (!gMatch[0x18]) {
+    if (!((MatchState *)gMatch)->leftBatter) {
         F(0x3020) *= -1.0f;
     }
-    if (gMatch[0x3B] == 4 && *(u8 *)(G + 0x7686) == 3) {
+    if (((MatchState *)gMatch)->play == 4 && *(u8 *)(G + 0x7686) == 3) {
         F(0x3020) *= -1.0f;
     }
     F(0x302C) = Rand_Range(0x167);

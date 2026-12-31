@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_team.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -2875,8 +2877,8 @@ void MiniMatch_Start(u8 mode) {
     if (mode == 1 || mode == 3) {
         MiniMatch_FinishPitcherChange();
         gMiniMatch[1] = 2;
-        gMiniMatch[0x1BC] = lbl_1_bss_12068[2][0x803];
-        gMiniMatch[0x1BD] = lbl_1_bss_12068[3][0x803];
+        gMiniMatch[0x1BC] = ((MatchTeam *)lbl_1_bss_12068[2])->runs;
+        gMiniMatch[0x1BD] = ((MatchTeam *)lbl_1_bss_12068[3])->runs;
     } else {
         gMiniMatch[1] = 0;
         gMiniMatch[0x1BC] = 0;
@@ -2895,7 +2897,7 @@ void MiniMatch_Start(u8 mode) {
     gMiniMatch[0x1BB] = 0;
     gMiniMatch[0x29] = 0;
     gMiniMatch[0] = 4;
-    gMatch[0x3C8] = 4;
+    ((MatchState *)gMatch)->unk3C8 = 4;
 }
 
 void fn_1_2869E4(void) {
@@ -3077,40 +3079,40 @@ void QuickPlay_UpdatePitchArrival(void) {
             PitchLog_SetResult(0x89);
         }
     } else {
-        if (gMatch[0x3d4] == 0) {
+        if (((MatchState *)gMatch)->unk3D4 == 0) {
             gMatch[0x3da] = 1;
         }
         PitchLog_SetResult(0x8a);
     }
-    switch (gMatch[0x3b]) {
+    switch (((MatchState *)gMatch)->play) {
     case 5:
     case 7:
-        gMatch[0x1b] = 0;
-        gMatch[0x1a] = 0;
+        ((MatchState *)gMatch)->balls = 0;
+        ((MatchState *)gMatch)->strikes = 0;
         break;
     case 3:
     case 6:
-        if (gMatch[0x1b] >= 4) {
-            gMatch[0x1b] = 0;
-            gMatch[0x1a] = 0;
+        if (((MatchState *)gMatch)->balls >= 4) {
+            ((MatchState *)gMatch)->balls = 0;
+            ((MatchState *)gMatch)->strikes = 0;
             gMatch[0x3d] = 1;
             gAtBat[0x37cd0] = gAtBat[0x375c6];
             ((void (*)(u8 *, s32))SuccessMatch_MarkOwnCharge)(gAtBat + 0x37ccc, 1);
             *(u32 *)(gAtBat + 0x37ccc) = *(u32 *)(gAtBat + 0x375e4);
-            gAtBat[0x375c6] = gMatch[0x19f98];
+            gAtBat[0x375c6] = ((MatchState *)gMatch)->fielder[0].player;
             *(u32 *)(gAtBat + 0x375e4) = *(u32 *)(gMatch + 0x19fac);
             if (Bases_CountOccupied() == 3) {
                 Sound_PlayEffect(Engine_GetSound(), 0x2006);
                 Match_LogResult(0x1f, 1);
                 gAtBat[0x37650] = 4;
-                gMatch[0x1b] = 4;
+                ((MatchState *)gMatch)->balls = 4;
             } else {
                 Match_LogResult(0x1f, 0);
                 AtBat_StartRunnersMoving();
             }
-        } else if (gMatch[0x1a] > 2) {
-            if (gMatch[0x1c] == 2) {
-                gMatch[0x3b] = 0;
+        } else if (((MatchState *)gMatch)->strikes > 2) {
+            if (((MatchState *)gMatch)->outs == 2) {
+                ((MatchState *)gMatch)->play = 0;
                 gAtBat[0x37650] = 4;
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x2028);
@@ -3126,7 +3128,7 @@ void QuickPlay_UpdatePitchArrival(void) {
     }
     MiniMatch_KeepCount();
     Match_CheckWalkOff();
-    if (gMatch[0x59] != 0) {
+    if (((MatchState *)gMatch)->unk59 != 0) {
         MiniMatch_GoToEnd();
     } else {
         gMiniMatch[0xc] = 0x1e;
@@ -3140,9 +3142,9 @@ void MiniMatch_CallCountEnd(void) {
     extern u8 *gMatch;
     if (gMiniMatch[0xc]-- == 0) {
         gMiniMatch[0xc] = 0x1e;
-        if (gMatch[0x1a] >= 3) {
+        if (((MatchState *)gMatch)->strikes >= 3) {
             MiniMatch_ShowCall(0x10, 0x3c);
-        } else if (gMatch[0x1b] >= 4) {
+        } else if (((MatchState *)gMatch)->balls >= 4) {
             MiniMatch_ShowCall(5, 0x3c);
         } else {
             gMiniMatch[0xc] = 0;
@@ -3319,7 +3321,7 @@ void MiniMatch_AwardHitByPitch(void) {
     } else {
         Match_LogResult(0x20, 0);
     }
-    p = *(u8 **)(gMatch + 0x19FAC);
+    p = ((MatchState *)gMatch)->fielder[0].record;
     *(u16 *)(p + 6) += 1;
     PitchLog_SetResult(0x20);
     Bases_AdvanceForced();
@@ -3338,7 +3340,7 @@ void MiniMatch_UpdateHitByPitch(void) {
 void MiniMatch_StartPickoff(void) {
     extern u8 *gMiniMatch;
     extern u8 *gMatch;
-    gMatch[0x3b] = 2;
+    ((MatchState *)gMatch)->play = 2;
     gMiniMatch[1] = 7;
 }
 #pragma use_lmw_stmw on
@@ -3350,16 +3352,16 @@ void MiniMatch_StartPlay(void) {
     MiniMatch_UpdateFielders();
     MiniMatch_UpdateRunners();
     gMatch[0x2C] = 0;
-    gMatch[0x2B] = 2;
+    ((MatchState *)gMatch)->unk2B = 2;
     MiniMatch_CopyFielderPlaces();
     Play_Reset();
     *(u16 *)(gMiniMatch + 6) = 0;
     *(s32 *)(gMiniMatch + 8) = 0;
     gMiniMatch[0xD] = 1;
-    if (*(u16 *)(gMiniMatch + 0x1D0) == 2 && gMatch[0x3B] == 2) {
+    if (*(u16 *)(gMiniMatch + 0x1D0) == 2 && ((MatchState *)gMatch)->play == 2) {
         gMatch[0x60] = 1;
     }
-    if (gMatch[0x3B] != 2) {
+    if (((MatchState *)gMatch)->play != 2) {
         gMiniMatch[0x59] = 1;
     }
     for (i = 0; i < 9; i++) {

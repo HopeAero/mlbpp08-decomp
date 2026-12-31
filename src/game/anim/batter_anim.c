@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "game/model/model_set.h"
@@ -4028,7 +4029,7 @@ static inline s32 isMode_131B14(u8 mode, u16 kind) {
 /* Starts the pose with which the batter watches his long ball go. */
 void BatterAnim_StartHomeRunWatch(Obj_131B14 *self) {
     s32 i;
-    u8 *game = *(u8 **)(gMatch + 0x19F10);
+    u8 *game = ((MatchState *)gMatch)->batter.who;
     u8 mode = game[0x51];
     u16 kind = *(u16 *)(game + 0x4C);
     if (mode == 1 && self->mirrored == 0) {
@@ -4078,7 +4079,7 @@ void BatterAnim_EndHomeRunWatch(void) {
 /* Starts what the batter does when his long ball is a home run. */
 void BatterAnim_StartHomeRunJoy(Obj_131B14 *self) {
     s32 i;
-    u8 *game = *(u8 **)(gMatch + 0x19F10);
+    u8 *game = ((MatchState *)gMatch)->batter.who;
     u8 mode = game[0x51];
     u16 kind = *(u16 *)(game + 0x4C);
     if (mode == 1 && self->mirrored == 0) {

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -596,12 +597,12 @@ static inline void place_B4A34(void *part, u32 id) {
 /* Shows the moving pictures of the gesture each player has to make, the warm-up throws left and the word about the
    swing. */
 extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
-    u8 other = gMatch[3] ^ gMatch[2];
+    u8 other = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
     s32 i;
     s16 *at;
     s32 now;
     self->counter.show(0);
-    u8 solo = gMatch[0x18] == 0;
+    u8 solo = ((MatchState *)gMatch)->leftBatter == 0;
     self->frame++;
     for (i = 0; i < 2; i++) {
         if (gMatch[0x6DC + i * 0x89C] == 1) {
@@ -782,7 +783,7 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
     s32 i;
     s32 j;
     Screen_AttachNode(&self->root, (void *)parent);
-    u8 other = gMatch[3] ^ gMatch[2];
+    u8 other = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
     self->counterTexture = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->counterTexture, 0xDAF, 0x40001144);
     SurfBuilder_AddFromFile(self->counterTexture, 0xDAF, 0x4000133C);
@@ -891,7 +892,7 @@ extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
     case 14 ... 0x7f: Picture_Load(self + 0x1150, 0xdaf, 0x40000e84); break;
     }
     if (gGameState[0xe] == 1) {
-        if (gMatch[0x18] == 0) {
+        if (((MatchState *)gMatch)->leftBatter == 0) {
             p = Layout_GetPlace(0xdaf, 0x400000a0);
             Pane_SetPosXY(self + 0x1050, p[0], p[1]);
             p = Layout_GetPlace(0xdaf, 0x400000a4);
@@ -903,7 +904,7 @@ extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         }
     } else {
-        if (gMatch[0x18] == 0) {
+        if (((MatchState *)gMatch)->leftBatter == 0) {
             p = Layout_GetPlace(0xdaf, 0x400000a0);
             Pane_SetPosXY(self + 0x1050, p[0], p[1]);
             p = Layout_GetPlace(0xdaf, 0x400000a4);

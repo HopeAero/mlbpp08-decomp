@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -328,7 +329,7 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
                 s16 *pos;
                 if (gAtBat[0x375D8] == 2) {
                     pos = Layout_GetPlace(0x7EE, 0x4000F810);
-                } else if (gMatch[0x18] != 0) {
+                } else if (((MatchState *)gMatch)->leftBatter != 0) {
                     pos = Layout_GetPlace(0x7EE, 0x4000F808);
                 } else {
                     pos = Layout_GetPlace(0x7EE, 0x4000F804);

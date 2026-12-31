@@ -342,12 +342,12 @@ void Fielder_ChooseThrowMotion(void);
 static inline u8 Pressed35F24C(void) {
     u32 b;
     if (gAtBat[0x37584] != 0) return 1;
-    b = *(u32 *)((u8 *)gMatch + 0xA8) & 0x7E;
+    b = ((MatchState *)gMatch)->flags & 0x7E;
     if (b != 0) {
-        *(u32 *)((u8 *)gCurrentFielder + 0x14C) |= b;
-        *(u32 *)((u8 *)gMatch + 0xA8) = 0;
+        ((FieldFielder *)gCurrentFielder)->buttons |= b;
+        ((MatchState *)gMatch)->flags = 0;
     }
-    return (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x7E) != 0;
+    return (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) != 0;
 }
 
 /* One frame of a fielder who stands with the ball. */
@@ -364,12 +364,12 @@ static inline u8 Chk35F5D8a(void) {
 static inline u8 Chk35F5D8b(void) {
     u32 bits;
     if (gAtBat[0x37584] != 0) return 1;
-    bits = *(u32 *)((u8 *)gMatch + 0xA8) & 0x7E;
+    bits = ((MatchState *)gMatch)->flags & 0x7E;
     if (bits != 0) {
-        *(u32 *)((u8 *)gCurrentFielder + 0x14C) |= bits;
-        *(u32 *)((u8 *)gMatch + 0xA8) = 0;
+        ((FieldFielder *)gCurrentFielder)->buttons |= bits;
+        ((MatchState *)gMatch)->flags = 0;
     }
-    return (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x7E) != 0;
+    return (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) != 0;
 }
 /* frames taken off the wait before a throw: by the arm of the fielder (0x58 of the control block) and the frame of play */
 const u8 pace35FB38[16][8] = {
@@ -467,16 +467,16 @@ void Fielder_UpdateFakeThrow(void) {
     ((void (*)(void))Fielder_UpdateCursor)();
     if ((u8)Fielder_TagNearbyRunners() == 0) {
         if (Chk35F5D8a() != 0) {
-            Fielder_RepeatFakeThrowMotion(((u8 *)gField)[0x31FC]);
-            *(u16 *)((u8 *)gCurrentFielder + 0xA4) = 0x28;
+            Fielder_RepeatFakeThrowMotion(((FieldPlay *)gField)->now);
+            ((FieldFielder *)gCurrentFielder)->wait = 0x28;
         } else if (Chk35F5D8b() != 0) {
             Fielder_ThrowToOrderedBase();
-        } else if (*(u16 *)((u8 *)gCurrentFielder + 0x80) >= 0x28) {
+        } else if (((FieldFielder *)gCurrentFielder)->push >= 0x28) {
             ((void (*)(void))Fielder_SetStartFrames)();
-            *(u16 *)((u8 *)gCurrentFielder + 0x36) = 0xB4;
-            Fielder_UpdateSpeedLevel(((u8 *)gField)[0x31FC]);
-            Fielder_StartRunningFakeMotion(((u8 *)gField)[0x31FC]);
-            *(u16 *)((u8 *)gCurrentFielder + 0xA4) = 0x28;
+            ((FieldFielder *)gCurrentFielder)->look = 0xB4;
+            Fielder_UpdateSpeedLevel(((FieldPlay *)gField)->now);
+            Fielder_StartRunningFakeMotion(((FieldPlay *)gField)->now);
+            ((FieldFielder *)gCurrentFielder)->wait = 0x28;
             Fielder_SetState(6, 0xA);
         } else {
             u8 *s = (u8 *)gCurrentFielder;
@@ -484,7 +484,7 @@ void Fielder_UpdateFakeThrow(void) {
             if (n != 0) {
                 *(u16 *)(s + 0xA4) = n - 1;
             } else {
-                ((s32 (*)())Fielder_PlayStandMotion)(((u8 *)gField)[0x31FC]);
+                ((s32 (*)())Fielder_PlayStandMotion)(((FieldPlay *)gField)->now);
                 Fielder_SetStep(0);
             }
         }
@@ -588,7 +588,7 @@ void fn_1_35FAA4(void) {
 void Fielder_FinishRunningCatch(void) {
     ((void (*)(void))Fielder_QueueThrow)();
     if (((FieldFielder *)gCurrentFielder)->base > 0) {
-        Fielder_TouchBaseWithBall(M2C_FIELD(gCurrentFielder, u8 *, 0x43));
+        Fielder_TouchBaseWithBall((u8)((FieldFielder *)gCurrentFielder)->base);
     }
     if (((FieldFielder *)gCurrentFielder)->throwWait != 0) {
         ((FieldFielder *)gCurrentFielder)->throwWait--;
@@ -617,12 +617,12 @@ void Fielder_CountDownTimer(u8 arg0) {
 static inline u8 Chk361488(void) {
     u32 bits;
     if (gAtBat[0x37584] != 0) return 1;
-    bits = *(u32 *)((u8 *)gMatch + 0xA8) & 0x7E;
+    bits = ((MatchState *)gMatch)->flags & 0x7E;
     if (bits != 0) {
-        *(u32 *)((u8 *)gCurrentFielder + 0x14C) |= bits;
-        *(u32 *)((u8 *)gMatch + 0xA8) = 0;
+        ((FieldFielder *)gCurrentFielder)->buttons |= bits;
+        ((MatchState *)gMatch)->flags = 0;
     }
-    return (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x7E) != 0;
+    return (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) != 0;
 }
 extern s32 Fielder_IsBarehandCatch(s32);
 
@@ -814,7 +814,7 @@ s32 Fielder_TrySpecialThrow(u8 to) {
     }
     if ((Defense_IsInfielder(FIELD_INDEX) || FIELD_INDEX <= 1) && FIELD_STATE(u32, 0x1CC) == 0 && Bases_IsRunnerComingTo(base) &&
         fn_1_3F1540(base) > 15.0f && base == 1 && FIELD_CTRL(f32, 0x1C) > -50.0f && man->fielding > 4) {
-        if (!(*(f32 *)((u8 *)gField + 0x3214) >= 0.3f) && !(0.3f - *(f32 *)((u8 *)gField + 0x3214) < Math_GetAbsolute(*(f32 *)((u8 *)gField + 0x3210))) &&
+        if (!(((FieldPlay *)gField)->ballZ >= 0.3f) && !(0.3f - ((FieldPlay *)gField)->ballZ < Math_GetAbsolute(((FieldPlay *)gField)->ballX)) &&
             ok1 && dist > 13.0f && dist <= 40.0f && Fielder_IsBarehandCatch(FIELD_INDEX)) {
             FIELD_STATE(u8, 0x27) = 0x12;
             FIELD_CTRL(u16, 0x48) = 0;
@@ -1002,8 +1002,8 @@ s32 Fielder_TrySpecialThrow(u8 to) {
     }
     ok9 = ahead35FB9C(way);
     if (Defense_IsOutfielder(FIELD_INDEX)) {
-        if (!(*(f32 *)((u8 *)gField + 0x3214) >= 0.3f) && !(0.3f - *(f32 *)((u8 *)gField + 0x3214) < Math_GetAbsolute(*(f32 *)((u8 *)gField + 0x3210))) &&
-            (base == 3 || base == 4) && *(u32 *)((u8 *)gField + 0x1CC) == 0 && (Bases_IsRunnerComingTo(base) || Bases_IsRunnerAtStep((u8)((base - 1) * 2))) &&
+        if (!(((FieldPlay *)gField)->ballZ >= 0.3f) && !(0.3f - ((FieldPlay *)gField)->ballZ < Math_GetAbsolute(((FieldPlay *)gField)->ballX)) &&
+            (base == 3 || base == 4) && ((FieldPlay *)gField)->throwCount == 0 && (Bases_IsRunnerComingTo(base) || Bases_IsRunnerAtStep((u8)((base - 1) * 2))) &&
             FIELD_CTRL(u16, 0x10C) > 30 && ok9 && dist > 55.0f) {
             FIELD_CTRL(u16, 0x48) = 0;
             FIELD_STATE(u8, 0x27) = 0x13;
@@ -1212,24 +1212,24 @@ void Fielder_WaitAfterWall(void) {
     s8 r = Fielder_GetOrderedThrow(&ang, &pow);
         if ((s8)r >= 0) {
             s32 dir = ((s32 (*)())Math_GetEighth)(ang);
-            ((u8 *)gField)[0x2AA] = (dir + 0xC - ((u8 *)gCurrentFielder)[0x34]) & 7;
+            ((u8 *)gField)[0x2AA] = (dir + 0xC - ((FieldFielder *)gCurrentFielder)->dir) & 7;
             if (((u8 *)gField)[0x2AA] == 4) {
                 ((s32 (*)())Fielder_ThrowToOrderedBase)();
-                *(u16 *)((u8 *)gCurrentFielder + 0x48) = 0;
-            } else if ((s8)r != 0 || ((u8 *)gCurrentFielder)[0xE] >= 7) {
-                if ((((u8 *)gField)[0x2AA] == 5 && !(*(s16 *)((u8 *)gCurrentFielder + 0x44) & 0x20)) || (((u8 *)gField)[0x2AA] == 3 && (*(s16 *)((u8 *)gCurrentFielder + 0x44) & 0x20))) {
-                    *(u16 *)((u8 *)gCurrentFielder + 0x48) >>= 1;
+                ((FieldFielder *)gCurrentFielder)->timer = 0;
+            } else if ((s8)r != 0 || ((FieldFielder *)gCurrentFielder)->number >= 7) {
+                if ((((u8 *)gField)[0x2AA] == 5 && !(((FieldFielder *)gCurrentFielder)->flags & 0x20)) || (((u8 *)gField)[0x2AA] == 3 && (((FieldFielder *)gCurrentFielder)->flags & 0x20))) {
+                    ((FieldFielder *)gCurrentFielder)->timer >>= 1;
                 }
-                ((u8 *)gField)[0x25] = r;
-                *(f32 *)((u8 *)gField + 0xB4) = pow;
-                *(s16 *)((u8 *)gField + 0xAE) = *(s16 *)&ang;
+                ((FieldPlay *)gField)->askedBase = r;
+                ((FieldPlay *)gField)->throwDistance = pow;
+                ((FieldPlay *)gField)->unkAE = *(s16 *)&ang;
                 Fielder_SetStep(7);
             }
             return;
         }
     }
     {
-        if ((*(u16 *)((u8 *)gCurrentFielder + 0x48))-- == 0) {
+        if ((((FieldFielder *)gCurrentFielder)->timer)-- == 0) {
             Fielder_StandWithBall();
         }
     }
@@ -1471,7 +1471,7 @@ s32 Fielder_TryFeedToSecond(u32 idx) {
     }
     if (*(f32 *)(g + 0xB4) > 9.0f && *(f32 *)(g + 0xB4) < 30.0f &&
         (idx == 3 || idx == 5) && dir != 0 && (s32)g[0x3205] == 2 && ((s32 (*)(s32))Bases_IsRunnerComingTo)((s8)*(volatile u8 *)(g + 0x3205)) != 0 &&
-        *(u32 *)((u8 *)gField + 0x1CC) == 1) {
+        ((FieldPlay *)gField)->throwCount == 1) {
         if (dir == 1) {
             *(s16 *)((u8 *)gField + off + 0x3C2) = 0x5A;
         } else {
@@ -1663,39 +1663,39 @@ void Defense_ChargeWrongThrow(void) {
         if (s[0x19F50] == 0xFF && s[0x19F68] == 0xFF &&
             (s[0x19F80] == 0xFF || (g = (u8 *)gField, (s32)g[0x3205] == 2))) {
             g[0x44] = 1;
-            ((u8 *)gField)[0x45] = ((u8 *)gField)[0x31FC];
-            ((u8 *)gField)[0xF4] = ((u8 *)gCurrentFielder)[0xE];
-            ((u8 *)gField)[0x46] = 0;
+            ((FieldPlay *)gField)->chargedBy = ((FieldPlay *)gField)->now;
+            ((FieldPlay *)gField)->chargedNumber = ((FieldFielder *)gCurrentFielder)->number;
+            ((FieldPlay *)gField)->chargedRunner = 0;
         }
     }
-    ((u8 *)gField)[0x2FB6]++;
+    ((FieldPlay *)gField)->unk2FB6++;
 }
 /* The fielder begins a throw: motion, count of throws and possible mistake. */
 void Fielder_StartThrow(void) {
     ((u8 *)gField)[0x201] = 0;
     ((u8 *)gCurrentFielder)[0x135] = 0;
-    *(u16 *)((u8 *)gField + 0x274) = 0xA;
-    if (*(u16 *)((u8 *)gCurrentFielder + 0x11A) != 0) {
-        ((u8 *)gCurrentFielder)[0x11C] = 1;
+    ((FieldPlay *)gField)->unk274 = 0xA;
+    if ((u16)((FieldFielder *)gCurrentFielder)->troubleTime != 0) {
+        ((FieldFielder *)gCurrentFielder)->unk11C = 1;
     }
-    if (*(u32 *)((u8 *)gField + 0x1CC) < 0xF423F) {
-        *(u32 *)((u8 *)gField + 0x1CC) += 1;
+    if (((FieldPlay *)gField)->throwCount < 0xF423F) {
+        ((FieldPlay *)gField)->throwCount += 1;
     }
     Fielder_ChooseThrowMotion();
-    if (((u8 *)gMatch)[0x3B] == 2 && ((u8 *)gCurrentFielder)[0xE] == 1 && ((u8 *)gField)[0x2FB6] == 0) {
-        *(u16 *)((u8 *)gCurrentFielder + 0x48) = 0;
+    if (((MatchState *)gMatch)->play == 2 && ((FieldFielder *)gCurrentFielder)->number == 1 && ((FieldPlay *)gField)->unk2FB6 == 0) {
+        ((FieldFielder *)gCurrentFielder)->timer = 0;
     } else {
-        *(u16 *)((u8 *)gCurrentFielder + 0x48) = 0x1E;
+        ((FieldFielder *)gCurrentFielder)->timer = 0x1E;
     }
-    *(u16 *)((u8 *)gField + 0xC4) |= 1 << ((u8 *)gCurrentFielder)[0xE];
-    if (((u8 *)gCurrentFielder)[0xE] < 7 && ((u8 *)gField)[0x2FB6] == 0 && (s8)((u8 *)gField)[0x44] == 0 && ((u8 *)gField)[8] == 0 && ((u8 *)gField)[0x22] == 0) {
+    *(u16 *)((u8 *)gField + 0xC4) |= 1 << ((FieldFielder *)gCurrentFielder)->number;
+    if (((FieldFielder *)gCurrentFielder)->number < 7 && ((FieldPlay *)gField)->unk2FB6 == 0 && (s8)(u8)((FieldPlay *)gField)->chargedError == 0 && ((FieldPlay *)gField)->foul == 0 && ((FieldPlay *)gField)->unk22 == 0) {
         Defense_ChargeWrongThrow();
     } else {
-        ((u8 *)gField)[0x2FB6]++;
+        ((FieldPlay *)gField)->unk2FB6++;
     }
-    if (((u8 *)gField)[0x27] > 7) {
-        ((u8 *)gField)[0x26] = ((u8 *)gField)[0x27];
-        ((u8 *)gField)[0x27] = 0;
+    if (((FieldPlay *)gField)->throwKind27 > 7) {
+        ((FieldPlay *)gField)->throwKind26 = ((FieldPlay *)gField)->throwKind27;
+        ((FieldPlay *)gField)->throwKind27 = 0;
     }
     ((u8 *)gField)[0x2A8] = 0;
     Fielder_ChangeState(7);
@@ -1708,7 +1708,7 @@ void Fielder_ThrowToOrderedBase(void) {
     if (g[0xD] != 0 && g[0x3204] == 3 && Match_IsSuccessMode() == 0) {
         flag = 1;
     }
-    if (flag != 0 && (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x20000)) {
+    if (flag != 0 && (((FieldFielder *)gCurrentFielder)->buttons & 0x20000)) {
         Fielder_StartThrow();
         ((u8 *)gField)[0x3205] = 0;
     } else {
@@ -1716,16 +1716,16 @@ void Fielder_ThrowToOrderedBase(void) {
         f32 pow;
     s8 r = Fielder_GetOrderedThrow(&ang, &pow);
         s32 dir = ((s32 (*)())Math_GetEighth)(ang);
-        *(u16 *)((u8 *)gCurrentFielder + 0xE0) = (ang + 0x168 - *(u16 *)((u8 *)gCurrentFielder + 0x32)) % 0x168;
-        ((u8 *)gCurrentFielder)[0xDF] = (dir + 8 - ((u8 *)gCurrentFielder)[0x34]) & 7;
+        ((FieldFielder *)gCurrentFielder)->unkE0 = (ang + 0x168 - ((FieldFielder *)gCurrentFielder)->way) % 0x168;
+        ((FieldFielder *)gCurrentFielder)->throwSide = (dir + 8 - ((FieldFielder *)gCurrentFielder)->dir) & 7;
         if ((s8)r >= 0) {
-            if ((s8)r > 0 && ((u8 *)gCurrentFielder)[0xE] > 6 && pow <= 3.7f) {
+            if ((s8)r > 0 && ((FieldFielder *)gCurrentFielder)->number > 6 && pow <= 3.7f) {
                 return;
             }
-            ((u8 *)gField)[0x25] = r;
+            ((FieldPlay *)gField)->askedBase = r;
             ((u8 *)gField)[0x3205] = r;
-            *(f32 *)((u8 *)gField + 0xB4) = pow;
-            *(s16 *)((u8 *)gField + 0xAE) = *(s16 *)&ang;
+            ((FieldPlay *)gField)->throwDistance = pow;
+            ((FieldPlay *)gField)->unkAE = *(s16 *)&ang;
             Fielder_StartThrow();
             ((u8 *)gField)[0x24] = r;
         }
@@ -1738,7 +1738,7 @@ u8 Fielder_GetOrderedBase(void) {
     u8 c;
     u32 b;
     if (flag != 0) return flag;
-    c = M2C_FIELD(gField, u8 *, 0x3207);
+    c = (u8)((FieldPlay *)gField)->throwTo;
     if ((s8)c >= 0) {
         ((FieldPlay *)gField)->throwTo = -1;
         return c;

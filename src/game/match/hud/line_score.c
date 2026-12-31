@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -355,7 +356,7 @@ extern "C" Board_19B1EC *LineScore_Create(Board_19B1EC *self, s32 mode, s32 turn
     self->y = y;
     self->small = small;
     self->mode = mode;
-    self->innings = gMatch[0];
+    self->innings = ((MatchState *)gMatch)->inning;
     Pane_Create(self->body);
     self->frame = 0;
     Picture_Create(self->back);
@@ -731,7 +732,7 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
                 self->hits[0][j]->show(1);
                 LineScore_SetHits((u8 *)self, 0, j, TEAM(0)->inningHits[j]);
             }
-            if (j < self->innings - 1 || gMatch[2] == 1) {
+            if (j < self->innings - 1 || ((MatchState *)gMatch)->bottom == 1) {
                 self->runs[1][j]->show(1);
                 LineScore_SetRuns(self, 1, j, TEAM(1)->inningRuns[j], 0);
                 last = TEAM(1)->inningRuns[j];
@@ -748,7 +749,7 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
                 self->hits[0][j]->show(1);
                 LineScore_SetHits((u8 *)self, 0, j, TEAM(0)->extraHits[j]);
             }
-            if (j < count - 1 || gMatch[2] == 1) {
+            if (j < count - 1 || ((MatchState *)gMatch)->bottom == 1) {
                 self->runs[1][j]->show(1);
                 LineScore_SetRuns(self, 1, j, TEAM(1)->extraRuns[j], 0);
                 last = TEAM(1)->extraRuns[j];
@@ -761,11 +762,11 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
     }
     u8 *game = gMatch;
     if ((game[0x5F] && TEAM(1)->runs > TEAM(0)->runs) || (TEAM(1)->runs > TEAM(0)->runs && (Match_IsSuccessMode() || Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) && gMatch[0x88] && gMatch[0x84] == 0xFF)) {
-        if (self->innings >= gMatch[0]) {
+        if (self->innings >= ((MatchState *)gMatch)->inning) {
             u16 inning = self->innings > 10 ? self->innings - 10 : self->innings;
             s32 at = inning - 1;
             self->runs[1][at]->show(1);
-            if (gMatch[2] == 0) {
+            if (((MatchState *)gMatch)->bottom == 0) {
                 LineScore_SetRuns(self, 1, at, 0, 1);
             } else {
                 LineScore_SetRuns(self, 1, at, last, 0);
@@ -881,7 +882,7 @@ void LineScore_TurnPage(u8 *arg0) {
 
 
 s32 LineScore_HasTwoPages(void *arg0) {
-    return gMatch[0] > 10;
+    return ((MatchState *)gMatch)->inning > 10;
 }
 
 extern void Pane_Update(void *);

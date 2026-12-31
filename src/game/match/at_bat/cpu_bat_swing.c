@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/at_bat/types.h"
 #include "game/match/at_bat/bat.h"
@@ -55,7 +56,7 @@ extern u32 Player_GetPitchType(void *, u8);
 
 /* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = gMatch[0x19] != 0;
+    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -117,7 +118,7 @@ extern const u8 lbl_1_rodata_20A30[2][13];
 #pragma dont_inline off
 #pragma inline_depth(8)
 #define BATTERS_264D10(team) ((Batter264D10 *)(gAtBat + (team) * (s32)(41 * sizeof(Batter264D10))))
-static inline s32 team264D10(void) { return gMatch[3] ^ gMatch[2] ^ 1; }
+static inline s32 team264D10(void) { return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1; }
 static inline s16 *kindWeight264D10(s32 kind) { return &PITCH_264D10->kind[kind]; }
 /* The computer batter gives more weight to the pitches this pitcher throws most. */
 void CpuBat_WeighPitcherHabits(void) {
@@ -130,7 +131,7 @@ void CpuBat_WeighPitcherHabits(void) {
     s32 total;
 
     team = team264D10();
-    if (gMatch[0x1A] == 0 && gMatch[0x1B] == 0) {
+    if (((MatchState *)gMatch)->strikes == 0 && ((MatchState *)gMatch)->balls == 0) {
         seen = &BATTERS_264D10(team)[(gAtBat + 0x3864A)[team]].count[1].kind[1];
     } else {
         seen = &BATTERS_264D10(team)[(gAtBat + 0x3864A)[team]].count[0].kind[1];
@@ -142,7 +143,7 @@ void CpuBat_WeighPitcherHabits(void) {
     }
     if (total != 0) {
         for (n = 0; n < 13; n++) {
-            kind = lbl_1_rodata_20A30[gMatch[0x19]][n];
+            kind = lbl_1_rodata_20A30[((MatchState *)gMatch)->leftPitcher][n];
             times = seen[n];
             times = times * *kindWeight264D10(kind) / total;
             *kindWeight264D10(kind) += times;
@@ -155,7 +156,7 @@ void CpuBat_WeighPitcherHabits(void) {
 typedef struct { u8 pad0[0x37936]; s16 w[13]; u8 sel; u8 pad37951[0x37960 - 0x37951]; u8 done; } G265010;
 /* The computer batter picks which pitch to expect. */
 void CpuBat_PickExpectedPitch(void) {
-    void *team = *(void **)(gMatch + 0x19FA0);
+    void *team = (void *)((MatchState *)gMatch)->fielder[0].who;
     s32 r;
     s32 i;
     s32 v;
@@ -197,7 +198,7 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 /* The computer batter spots a repeated order of pitches and expects the next one. */
 void CpuBat_SpotPitchPattern(void)
 {
-    H265184 *h = (H265184 *)(gAtBat + 0x34fe0) + ((gMatch[3] ^ gMatch[2]) ^ 1);
+    H265184 *h = (H265184 *)(gAtBat + 0x34fe0) + ((((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
     E265184 *last = get265184(h, 1);
     s32 r = 0;
     if (last) {
@@ -226,7 +227,7 @@ void CpuBat_SpotPitchPattern(void)
             E265184 *b = get265184(h, 2);
             E265184 *c = get265184(h, 3);
             E265184 *d = get265184(h, 4);
-            if (b && c && d && last->c == c->c && b->c == d->c && gMatch[0x1a] < 2) r = b->c;
+            if (b && c && d && last->c == c->c && b->c == d->c && ((MatchState *)gMatch)->strikes < 2) r = b->c;
         }
     }
     if (r && (u8)Player_GetPitchType(*(void **)(gMatch + 0x20000 - 0x6060), (u8)r)) gAtBat[0x37950] = r;
@@ -251,7 +252,7 @@ typedef struct Pitch2655C4 {
 #pragma inline_depth(8)
 #define BATTERS_2655C4(team) ((Batter2655C4 *)(gAtBat + (team) * (s32)(41 * sizeof(Batter2655C4))))
 static inline u8 *placesSeen2655C4(s32 team) {
-    if (gMatch[0x1A] == 0 && gMatch[0x1B] == 0) {
+    if (((MatchState *)gMatch)->strikes == 0 && ((MatchState *)gMatch)->balls == 0) {
         return &BATTERS_2655C4(team)[(gAtBat + 0x3864A)[team]].count[1].course[0][0][1];
     }
     return &BATTERS_2655C4(team)[(gAtBat + 0x3864A)[team]].count[0].course[0][0][1];
@@ -308,8 +309,8 @@ void CpuBat_InitPlaceWeights(void) {
     s32 row;    /* offset of the row in bytes */
     Zones265474 *batter;
     u8 side;
-    side = gMatch[0x19];
-    leftHanded = gMatch[0x18];
+    side = ((MatchState *)gMatch)->leftPitcher;
+    leftHanded = ((MatchState *)gMatch)->leftBatter;
     batter = *(Zones265474 **)(gMatch + 0x19FA0);
     for (i = 0, row = 0; i < 5; i++, row += 10) {
         for (j = 0; j < 5; j++) {
@@ -479,7 +480,7 @@ s32 CpuBat_CalcSwingTimer(void) {
     if (PITCH_2659DC->guess == 0) {
         level = 1;
     } else {
-        level = Player_GetPitchType(*(void **)(gMatch + 0x19FA0), PITCH_2659DC->guess);
+        level = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, PITCH_2659DC->guess);
     }
     speed = Pitch_CalcSpeed(level);
     result = Pitch_CalcFlightFrames(speed, level);
@@ -548,8 +549,8 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     f32 limit;
     level = gMatch[0x6D0];
     batter = *(Batter265B64 **)(gMatch + 0x19F10);
-    strikes = gMatch[0x1B];
-    balls = gMatch[0x1A];
+    strikes = ((MatchState *)gMatch)->balls;
+    balls = ((MatchState *)gMatch)->strikes;
     lead = Match_GetFieldingLead();
     pitch = PITCH_265B64;
     aimX = 0.050051667f * pitch->aimX;
@@ -563,8 +564,8 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     limit += 0.0039999997f * ((lead > -5 ? (lead < 5 ? lead : 5) : -5) + 5);
     limit += 0.0026666666f * batter->patience;
     limit += 0.04f * ((s8)Traits_GetPatience(batter->record) + 1);
-    if (gMatch[0] <= gMatch[1]) {
-        limit += 0.04f * gMatch[0] / gMatch[1];
+    if (((MatchState *)gMatch)->inning <= gMatch[1]) {
+        limit += 0.04f * ((MatchState *)gMatch)->inning / gMatch[1];
     } else {
         limit += 0.04f;
     }

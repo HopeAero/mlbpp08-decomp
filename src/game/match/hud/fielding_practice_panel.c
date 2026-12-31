@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -574,7 +575,7 @@ extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
                     self->number[i][1].vf10(0);
                 }
             }
-            Pane_SetY(self->outs, (f32)(gMatch[0x6C7] != 0 ? 0x61 : 0x4A));
+            Pane_SetY(self->outs, (f32)(((MatchState *)gMatch)->cpuBats != 0 ? 0x61 : 0x4A));
         }
     }
 }

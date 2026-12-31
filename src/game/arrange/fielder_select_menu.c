@@ -1,5 +1,6 @@
 /* Functions from 0x0002E088 to 0x000328C0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/player.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -1400,7 +1401,7 @@ void Player_SetLevel(void *arg0, u32 arg1) {
     if (arg1 > 2) {
         arg1 = 2;
     }
-    M2C_FIELD(arg0, u8 *, 0x55) = arg1;
+    ((Player *)arg0)->level = arg1;
 }
 
 /* Tells how many pitchers the major league squad has. */

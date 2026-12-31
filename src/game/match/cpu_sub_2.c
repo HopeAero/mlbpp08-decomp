@@ -1,5 +1,6 @@
 /* Functions from 0x0023A6FC to 0x0023BFB4 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/cpu_sub_fielders.h"
@@ -299,7 +300,7 @@ void CpuSub_PickPinchRunners(void) {
                     const PinchRunRule *rule;
 
                     CpuSub_GetEntryPlayer(entry);
-                    inning = gMatch[0];
+                    inning = ((MatchState *)gMatch)->inning;
                     lead = Match_GetFieldingLead() + 100;
                     Bases_GetMask();
                     rule = lbl_1_data_614E8[level];

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -561,7 +562,7 @@ extern "C" void PitchHistory_Build(void *self_) {
 #pragma ppc_iro_level reset
 
 #pragma cplusplus on
-static inline s32 sideOf() { return !(gMatch[3] ^ gMatch[2]); }
+static inline s32 sideOf() { return !(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom); }
 
 /* Gathers the last pitches thrown to this batter, 99 at most, one group for each turn at bat. */
 extern "C" void PitchHistory_Collect(u8 *self) {
@@ -638,7 +639,7 @@ extern "C" void PitchHistory_ShowTurn(u8 *self, s32 idx) {
     if (n != -1) {
         for (k = 0; k < m; k++) {
             u8 *p = *(u8 **)(self + n * 4 + k * 4 + 0xB54);
-            void *v = *(void **)(*(u8 **)(gMatch + 0x19EF4) + p[0] * 0x2C + 0x104);
+            void *v = *(void **)(((MatchState *)gMatch)->teams[1] + p[0] * 0x2C + 0x104);
             u8 f;
             if (v != 0) {
                 f = Player_GetThrowingHand(v);
@@ -716,8 +717,8 @@ void PitchHistory_CalcPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 y) {
 void PitchHistory_RefreshZones(u8 *arg0) {
     u8 *p;
     s32 i;
-    void *obj = *(void **)(gMatch + 0x19F10);
-    u8 flag = gMatch[0x18];
+    void *obj = (void *)((MatchState *)gMatch)->batter.who;
+    u8 flag = ((MatchState *)gMatch)->leftBatter;
     if (gAtBat[0x375D8] != 0) {
         flag ^= 1;
     }

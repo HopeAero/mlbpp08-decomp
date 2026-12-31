@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "FCE6CWidget.h"
@@ -439,7 +440,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -668,7 +669,7 @@ static const u8 lbl_1_rodata_47818[6] = {0x01, 0x02, 0x03, 0x06, 0x08, 0x0A};
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (gMatch[0x1A] == 2 && gMatch[0x1B] == 3 && gMatch[0x1C] == 2) {
+    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
         if (*(u8 *)(((s32 *)&gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)&gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -896,7 +897,7 @@ void Decision_SetLeadChange(void) {
 
 /* When the match is tied, forgets who would win it, lose it or save it. */
 void Decision_ClearOnTie(void) {
-    if (gMatch[0x3D4] != 0) return;
+    if (((MatchState *)gMatch)->unk3D4 != 0) return;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759D) = 0xFF;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759C) = 0xFF;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759F) = 0;
@@ -904,9 +905,9 @@ void Decision_ClearOnTie(void) {
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x375A0) = 0xFF;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x375A1) = 0;
     gMatch[0x64] = 0xFF;
-    if ((*(u8 **)(gMatch + 0x19FA0))[0x51] == 8) return;
+    if ((((MatchState *)gMatch)->fielder[0].who)[0x51] == 8) return;
     **(s16 **)(gMatch + 0x19FA4) -= 10;
-    (*(u8 **)(gMatch + 0x19FA4))[6] += 2;
+    ((u8 *)((MatchState *)gMatch)->fielder[0].unkC)[6] += 2;
 }
 
 /* After five innings, gives the win for now to the starter whose team is ahead. */
@@ -914,12 +915,12 @@ void Decision_CheckStarterWin(void) {
     extern u8 *gMatch;
     extern G73F324 *gAtBat;
 
-    if (gMatch[0x3D4] == 0
-        && *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (gMatch[3] ^ gMatch[2])) != 0xFF
-        && gMatch[0] + gMatch[2] == 6
+    if (((MatchState *)gMatch)->unk3D4 == 0
+        && *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom)) != 0xFF
+        && ((MatchState *)gMatch)->inning + ((MatchState *)gMatch)->bottom == 6
         && Match_GetBattingDeficit() < 0
         && Match_IsBattingSideStarterIn()) {
-        *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759C) = *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (gMatch[3] ^ gMatch[2]));
+        *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759C) = *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom));
         *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759D) = 0xFF;
         *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759E) = 0x2D;
         *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759F) = 0;
@@ -998,13 +999,13 @@ void Decision_AddReliever(void) {
 
 /* At the end of a half inning, notes the outs of the relievers who may get the win. */
 void Decision_UpdateReliefWin(void) {
-    if (gMatch[0x3D4] == 0) {
+    if (((MatchState *)gMatch)->unk3D4 == 0) {
         if (Match_GetBattingDeficit() > 0 && Match_IsStarterPitching() == 0) {
-            if (*(((u8 **)&gAtBat)[0] + 0x3759C) == gMatch[0x19F98]) {
-                *(((u8 **)&gAtBat)[0] + 0x3759E) = (*(u8 **)(gMatch + 0x19FAC))[8];
-            } else if (*(((u8 **)&gAtBat)[0] + 0x3759F) < (*(u8 **)(gMatch + 0x19FAC))[8]) {
-                *(((u8 **)&gAtBat)[0] + 0x3759D) = gMatch[0x19F98];
-                *(((u8 **)&gAtBat)[0] + 0x3759F) = (*(u8 **)(gMatch + 0x19FAC))[8];
+            if (*(((u8 **)&gAtBat)[0] + 0x3759C) == ((MatchState *)gMatch)->fielder[0].player) {
+                *(((u8 **)&gAtBat)[0] + 0x3759E) = (((MatchState *)gMatch)->fielder[0].record)[8];
+            } else if (*(((u8 **)&gAtBat)[0] + 0x3759F) < (((MatchState *)gMatch)->fielder[0].record)[8]) {
+                *(((u8 **)&gAtBat)[0] + 0x3759D) = ((MatchState *)gMatch)->fielder[0].player;
+                *(((u8 **)&gAtBat)[0] + 0x3759F) = (((MatchState *)gMatch)->fielder[0].record)[8];
             }
         }
         *(((u8 **)&gAtBat)[0] + 0x375A3) = 0xFF;
@@ -1012,10 +1013,10 @@ void Decision_UpdateReliefWin(void) {
 }
 /* Writes in each fielder's record the position he plays now. */
 void Lineup_KeepPositions(void) {
-    if (gMatch[0x3d4] == 0) {
+    if (((MatchState *)gMatch)->unk3D4 == 0) {
         s32 n;
         s32 off = 0;
-        n = (gMatch[0x29] != 0) + 9;
+        n = (((MatchState *)gMatch)->unk29 != 0) + 9;
         while (n-- > 0) {
             u8 *q = lbl_1_bss_12068[1];
             u8 *s = q + off;
@@ -1089,10 +1090,10 @@ void Decision_Finish(void) {
     u8 vb;
     int n = ((s32(*)(void))Match_GetBattingDeficit)();
     if (n > 0) {
-        a = gMatch[3] ^ gMatch[2];
+        a = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
         i = a ^ 1;
     } else {
-        i = gMatch[3] ^ gMatch[2];
+        i = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
         a = i ^ 1;
     }
     gAtBat->x759C = Next73F324(i);
@@ -1106,20 +1107,20 @@ void Decision_Finish(void) {
     if (gAtBat->x759C == gAtBat->x75A0 || gAtBat->x75A1 != 0) {
         gAtBat->x75A0 = 0xFF;
     }
-    if (gAtBat->x38648[gMatch[3] ^ gMatch[2]] == 0xFF) {
-        gAtBat->x38648[gMatch[3] ^ gMatch[2]] = 0;
+    if (gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom] == 0xFF) {
+        gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom] = 0;
     }
-    if (gAtBat->x38648[gMatch[3] ^ gMatch[2] ^ 1] == 0xFF) {
-        gAtBat->x38648[gMatch[3] ^ gMatch[2] ^ 1] = 0;
+    if (gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1] == 0xFF) {
+        gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1] = 0;
     }
-    for (i = 0; i <= gAtBat->x38648[gMatch[3] ^ gMatch[2]]; i++) {
-        p = &(*(P73F324 **)(gMatch + 0x19F00))[Side73F324(gMatch[3] ^ gMatch[2])->r[i].id];
+    for (i = 0; i <= gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom]; i++) {
+        p = &(*(P73F324 **)(gMatch + 0x19F00))[Side73F324(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom)->r[i].id];
         if (p->b2.f40) {
             p->x3 = 4;
         }
     }
-    for (i = 0; i <= gAtBat->x38648[gMatch[3] ^ gMatch[2] ^ 1]; i++) {
-        p = &(*(P73F324 **)(gMatch + 0x19F04))[Side73F324(gMatch[3] ^ gMatch[2] ^ 1)->r[i].id];
+    for (i = 0; i <= gAtBat->x38648[((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1]; i++) {
+        p = &(*(P73F324 **)(gMatch + 0x19F04))[Side73F324(((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1)->r[i].id];
         if (p->b2.f40) {
             p->x3 = 4;
         }

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/quick_play/types.h"
 #include "game/screen.h"
@@ -938,7 +939,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
     for (i = 0; i < 2; i++) {
         SurfBuilder_AddGroup(self->fieldImages, 0x1040, fieldIds_512624[i]);
     }
-    switch (gMatch[0x1C]) {
+    switch (((MatchState *)gMatch)->outs) {
     case 0:
         place = Layout_GetPlace(0x1040, outPlaceIds_512624[0]);
         SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, outIds_512624[0], place[0], place[1]);

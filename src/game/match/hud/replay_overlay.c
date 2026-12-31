@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/sound/sound.h"
@@ -651,7 +652,7 @@ void HomeRunPanel_Refresh(u8 *self) {
     {
         u8 *g = gAtBat;
         n = (u16)(*(u16 *)(g + 0x37C08) > 99 ? 99 : *(u16 *)(g + 0x37C08));
-        if (*(u16 *)(g + 0x37C0E) > 9 && *(u16 *)(*(u8 **)(gMatch + 0x19FAC) + 4) == *(u16 *)(g + 0x37C0E)) {
+        if (*(u16 *)(g + 0x37C0E) > 9 && *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) == *(u16 *)(g + 0x37C0E)) {
             Picture_SetData(self + 0x2D0, SurfBuilder_Build(*(void **)(self + 0x400), 1));
             V10_A0DC4(*(void **)(self + 0x3FC), 0);
             return;
@@ -675,7 +676,7 @@ void HomeRunMode_Restart(void) {
     *(u8 *)(gAtBat + 0x37C10) = 0;
     *(u16 *)(gAtBat + 0x37C12) = 0;
     *(u8 *)(gAtBat + 0x37C14) = 0;
-    *(u16 *)(*(u8 **)(gMatch + 0x19FAC) + 4) = 0;
+    *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) = 0;
     *(u16 *)(gAtBat + 0x37C0A) = *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18);
     *(u8 *)(gAtBat + 0x37C0C) = HomeRunMode_GetRanking()[0x1A];
     Sound_PlayEffect(Engine_GetSound(), 0x40F);

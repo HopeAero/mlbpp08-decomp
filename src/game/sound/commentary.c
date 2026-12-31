@@ -1,5 +1,7 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/hud/milestone_panel.h"
 #include "engine/math/vec.h"
@@ -922,7 +924,7 @@ u32 fn_1_188C14(void) { return fn_1_188C18(); }
 u32 fn_1_188C18(void) {
     u32 r = 0;
     do {
-        r = gMatch[0x59] == 1;
+        r = ((MatchState *)gMatch)->unk59 == 1;
         break;
     } while (1);
     return r;
@@ -938,7 +940,7 @@ u32 fn_1_188C78(void);
 u32 fn_1_188C74(void) { return fn_1_188C78(); }
 u32 fn_1_188C78(void) {
     for (;;) {
-        return gMatch[0x5A] != 0;
+        return ((MatchState *)gMatch)->unk5A != 0;
     }
 }
 
@@ -1175,11 +1177,11 @@ s32 fn_1_1893EC(void *arg0) {
 
 f32 fn_1_18948C(void) {
     extern void *gField;
-    return *(f32 *)((u8 *)gField + 0x3210);
+    return ((FieldPlay *)gField)->ballX;
 }
 
 #pragma fp_contract reset
-f32 fn_1_18949C(void) { return *(f32 *)((u8 *)gField + 0x3214); }
+f32 fn_1_18949C(void) { return ((FieldPlay *)gField)->ballZ; }
 
 extern f32 fn_1_1893DC(void *, f32, f32, f32, f32);
 s32 fn_1_1894AC(void *arg0) {
@@ -1302,7 +1304,7 @@ int fn_1_1898AC(void) {
 
 u32 fn_1_1898EC(void) {
     extern u8 *gMatch;
-    return gMatch[0];
+    return ((MatchState *)gMatch)->inning;
 }
 
 #pragma dont_inline reset
@@ -1403,7 +1405,7 @@ s32 fn_1_189D0C(s32 arg0) {
     if (Commentary_IsRunnerIndex(arg0) != 0) {
         s16 v;
         var_r31 = 0;
-        v = *(s16 *)((u8 *)gField + arg0 * 0xAC + 0x2262);
+        v = ((FieldPlay *)gField)->runner[arg0].flags;
         if (v != -1 && (v & 0x8000)) {
             var_r31 = 1;
         }
@@ -1433,7 +1435,7 @@ f32 fn_1_189E3C(s32 arg0) {
     extern void *gField;
     f32 var_f31 = originCoord[0];
     if (Commentary_IsRunnerIndex(arg0) != 0) {
-        var_f31 = *(f32 *)((u8 *)gField + arg0 * 0xAC + 0x226C);
+        var_f31 = ((FieldPlay *)gField)->runner[arg0].distFromBase;
     }
     return var_f31;
 }
@@ -1448,7 +1450,7 @@ s32 fn_1_189EA0(void) {
 
 u32 fn_1_189EEC(void) {
     extern void *gField;
-    return ((u8 *)gField)[0x3209];
+    return ((FieldPlay *)gField)->lastHolder;
 }
 
 s32 fn_1_189EFC(s32 arg0) {
@@ -1475,7 +1477,7 @@ s32 fn_1_189F58(u8 *arg0) {
 
 s32 fn_1_189FD8(void) {
     extern void *gField;
-    return ((s8 *)gField)[0x3205];
+    return ((FieldPlay *)gField)->throwTarget;
 }
 
 s32 fn_1_18A038(void);
@@ -1489,7 +1491,7 @@ s32 fn_1_189FEC(void) {
 
 s32 fn_1_18A038(void) {
     extern void *gField;
-    return ((u8 *)gField)[0x39];
+    return ((FieldPlay *)gField)->firstTouch;
 }
 
 s32 fn_1_18A048(s32 arg0) {
@@ -1679,7 +1681,7 @@ u32 arg0;
 
 extern f32 fn_1_18AC10(void);
 
-s32 fn_1_18A72C(void) { return (gMatch[3] ^ gMatch[2]) ^ 1; }
+s32 fn_1_18A72C(void) { return (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1; }
 
 s32 fn_1_18A748(void *arg0) {
     extern f32 lbl_1_rodata_132B0;
@@ -1746,7 +1748,7 @@ u8 fn_1_18A9D4(void) {
     return *fn_1_18AA38(v / 6);
 }
 
-u16 fn_1_18AA28(void) { return *(u16 *)(gMatch + 0x3A0); }
+u16 fn_1_18AA28(void) { return ((MatchState *)gMatch)->fallFrame; }
 
 u8 *fn_1_18AA38(u8 arg0) { return gMatch + arg0 * 16 + 0xBC; }
 
@@ -1760,9 +1762,9 @@ f32 fn_1_18AA50(s32 arg0) {
     return ret;
 }
 
-f32 fn_1_18AB04(u8 arg0) { return *(f32 *)(gMatch + arg0 * 16 + 0xB0); }
+f32 fn_1_18AB04(u8 arg0) { return ((MatchState *)gMatch)->path[arg0].x; }
 
-f32 fn_1_18AB1C(u8 arg0) { return *(f32 *)(gMatch + arg0 * 16 + 0xB4); }
+f32 fn_1_18AB1C(u8 arg0) { return ((MatchState *)gMatch)->path[arg0].z; }
 
 #pragma push
 #pragma opt_lifetimes off
@@ -1779,7 +1781,7 @@ s32 fn_1_18AB34(void *arg0) {
 }
 #pragma pop
 extern s32 CommentaryFacts_CalcFielderRunAngle(void *, void *);
-f32 fn_1_18AC10(void) { return *(f32 *)(gMatch + 0x370); }
+f32 fn_1_18AC10(void) { return ((MatchState *)gMatch)->fallZ; }
 
 #pragma cplusplus on
 extern "C" s32 fn_1_18AC20(u8 *arg0) {
@@ -1842,7 +1844,7 @@ s32 fn_1_18AD4C(void *arg0) {
 }
 
 u32 fn_1_18AF44(void) {
-    return gMatch[0x1C];
+    return ((MatchState *)gMatch)->outs;
 }
 
 s32 fn_1_18AF54(void) {
@@ -2584,7 +2586,7 @@ s32 fn_1_18CE00(void) {
 }
 
 s32 fn_1_18CE34(void) {
-    return gMatch[0x2B] == 2;
+    return ((MatchState *)gMatch)->unk2B == 2;
 }
 
 s32 fn_1_18CE50(void) {
@@ -3615,7 +3617,7 @@ s32 Commentary_CheckCondition(void *arg0, u32 arg1) {
         result = fn_1_191188();
         break;
     case 91:
-        result = ((u8 *)gField)[0x3200] != 0;
+        result = ((FieldPlay *)gField)->outOfField != 0;
         break;
     case 92:
         result = fn_1_1911A8();
@@ -4870,28 +4872,28 @@ s32 Commentary_CheckCondition(void *arg0, u32 arg1) {
 }
 
 s32 fn_1_19114C(void) {
-    return ((s8 *)gField)[0x1B3] != 0;
+    return ((FieldPlay *)gField)->aside != 0;
 }
 
 s32 fn_1_19116C(void) {
-    return ((u8 *)gField)[0x3201] == 1;
+    return ((FieldPlay *)gField)->held == 1;
 }
 
 s32 fn_1_191188(void) {
     return gAtBat[0x37686] != 0;
 }
 
-s32 fn_1_1911A8(void) { return gMatch[0x3AE] == 2; }
+s32 fn_1_1911A8(void) { return ((MatchState *)gMatch)->hitSide == 2; }
 
-s32 fn_1_1911C4(void) { return gMatch[0x3AE] == 1; }
+s32 fn_1_1911C4(void) { return ((MatchState *)gMatch)->hitSide == 1; }
 
-s32 fn_1_1911E0(void) { return ((s8 *)gField)[0x44] == 2; }
+s32 fn_1_1911E0(void) { return ((FieldPlay *)gField)->chargedError == 2; }
 
 u8 fn_1_191200(void) { return gAtBat[0x376B0] & 1; }
 
-s32 fn_1_191218(void) { return (*(u32 *)(gMatch + 0x340) & ~0x70) != 0; }
+s32 fn_1_191218(void) { return (((MatchState *)gMatch)->firstHit & ~0x70) != 0; }
 
-s32 fn_1_191238(void) { return gMatch[0x3B] == 2; }
+s32 fn_1_191238(void) { return ((MatchState *)gMatch)->play == 2; }
 
 BOOL fn_1_191254(void) { return *(u32 *)((u8 *)gField + 0x11C) != 0; }
 
@@ -4965,7 +4967,7 @@ s32 fn_1_191564(s32 arg0) {
     return var_r31;
 }
 
-s32 fn_1_1915C8(void) { return ((s8 *)gField)[0x44] != 0; }
+s32 fn_1_1915C8(void) { return ((FieldPlay *)gField)->chargedError != 0; }
 
 s32 fn_1_1915E8(void) {
     s32 Commentary_GetRunnerPlace();
@@ -4977,7 +4979,7 @@ s32 fn_1_191620(void) {
     return (u32)Commentary_GetRunnerPlace() >= 8;
 }
 
-s32 fn_1_191658(void) { return gMatch[0x3B] == 1; }
+s32 fn_1_191658(void) { return ((MatchState *)gMatch)->play == 1; }
 
 BOOL fn_1_191478(void) {
     BOOL ret = 0;
@@ -5044,7 +5046,7 @@ s32 fn_1_191730(void) {
 }
 
 s32 fn_1_19175C(void) {
-    return *(s32 *)((u8 *)gField + 0x1CC) != 0;
+    return (s32)((FieldPlay *)gField)->throwCount != 0;
 }
 
 s32 fn_1_191778(void) {
@@ -5073,22 +5075,22 @@ s32 fn_1_19180C(void) {
 }
 
 s32 fn_1_191854(void) {
-    return ((u8 *)gMatch)[0x3B] == 0;
+    return ((MatchState *)gMatch)->play == 0;
 }
 
 s32 fn_1_19186C(void) {
-    return gMatch[0x3C8] == 4;
+    return ((MatchState *)gMatch)->unk3C8 == 4;
 }
 
 s32 fn_1_191888(void) {
-    return ((u8 *)gField)[0x31FF] == 1;
+    return ((FieldPlay *)gField)->hitFence == 1;
 }
 
 s32 fn_1_1918A4(void) {
-    return ((u8 *)gField)[0xE] == 1;
+    return ((FieldPlay *)gField)->buntFoulOut == 1;
 }
 
-s32 fn_1_1918C0(void) { return gMatch[0x3AE] == 5; }
+s32 fn_1_1918C0(void) { return ((MatchState *)gMatch)->hitSide == 5; }
 
 s32 fn_1_1918DC(void) { return (gAtBat[0x375D3] & 3) != 0; }
 
@@ -5102,9 +5104,9 @@ s32 fn_1_191920(s32 arg0) {
     return ret != 0;
 }
 
-s32 fn_1_191988(void) { return gMatch[0x3B2] != 0; }
+s32 fn_1_191988(void) { return ((MatchState *)gMatch)->unk3B2 != 0; }
 
-s32 fn_1_1919A4(void) { return ((u8 *)gField)[0x272] != 0; }
+s32 fn_1_1919A4(void) { return ((FieldPlay *)gField)->unk272 != 0; }
 
 u32 fn_1_1919C0(void) { return (gAtBat[0x37715] >> 1) & 1; }
 
@@ -5127,7 +5129,7 @@ u16 fn_1_191A24(void) {
 
 u32 fn_1_191A7C(void) {
     extern u8 *gMatch;
-    return gMatch[0x19F98];
+    return ((MatchState *)gMatch)->fielder[0].player;
 }
 
 s32 fn_1_191A90(void) {
@@ -5157,7 +5159,7 @@ int fn_1_191B24(void) {
 
 s32 fn_1_191B64(void) { return gMatch[0x1A088] == 0; }
 
-s32 fn_1_191B80(void) { return ((u8 *)gField)[0x54] == 1; }
+s32 fn_1_191B80(void) { return ((FieldPlay *)gField)->groundRuleDouble == 1; }
 
 s32 fn_1_191B9C(void) { return gAtBat[0x37779] == 1; }
 
@@ -5179,7 +5181,7 @@ s32 fn_1_191CC0(void) { return gAtBat[0x37C3E] != 0; }
 
 s32 fn_1_191CE0(void) { return gAtBat[0x37689] == 2; }
 
-s32 fn_1_191D00(void) { return gMatch[0x18] == 0; }
+s32 fn_1_191D00(void) { return ((MatchState *)gMatch)->leftBatter == 0; }
 
 u32 fn_1_191D18(void) { return (gAtBat[0x376B0] >> 2) & 1; }
 
@@ -5206,7 +5208,7 @@ s8 Player_HasHitForAvgTrait(void *arg0) {
 extern u8 *gAtBat;
 extern s8 Player_GetBuntTrait();
 u8 fn_1_191DD0(void) {
-    return gMatch[0x18];
+    return ((MatchState *)gMatch)->leftBatter;
 }
 
 s32 fn_1_191DE0(void) {
@@ -5302,22 +5304,22 @@ s32 fn_1_1920B4(void) {
 
 s32 fn_1_192104(void) { return gAtBat[0x37568] == 11; }
 
-s32 fn_1_192124(void) { return gMatch[0x55] == 1; }
+s32 fn_1_192124(void) { return ((MatchState *)gMatch)->unk55 == 1; }
 
-s32 fn_1_192140(void) { return gMatch[0x55] == 3; }
+s32 fn_1_192140(void) { return ((MatchState *)gMatch)->unk55 == 3; }
 
-s32 fn_1_19215C(void) { return gMatch[0x55] == 2; }
+s32 fn_1_19215C(void) { return ((MatchState *)gMatch)->unk55 == 2; }
 
-s32 fn_1_192178(void) { return gMatch[0x3AE] == 0; }
+s32 fn_1_192178(void) { return ((MatchState *)gMatch)->hitSide == 0; }
 
-s32 fn_1_192190(void) { return gMatch[0x3AE] == 3; }
+s32 fn_1_192190(void) { return ((MatchState *)gMatch)->hitSide == 3; }
 
 s32 fn_1_1921AC(void) {
     extern u8 *gGameState;
     return gGameState[0x12] == 1;
 }
 
-s32 fn_1_1921C8(void) { return gMatch[0x5B] == 0; }
+s32 fn_1_1921C8(void) { return ((MatchState *)gMatch)->unk5B == 0; }
 
 u8 fn_1_1921E0(u32 arg0) {
     u8 ret = 0;
@@ -5327,7 +5329,7 @@ u8 fn_1_1921E0(u32 arg0) {
     return ret;
 }
 
-s32 fn_1_19223C(void) { return ((u8 *)gField)[0x18] != 0; }
+s32 fn_1_19223C(void) { return ((FieldPlay *)gField)->unk18 != 0; }
 
 /* Tells whether the player shows no tiredness or feelings. */
 s8 Player_HasPokerFaceTrait(void *arg0) {
@@ -5384,16 +5386,16 @@ u32 fn_1_192414(void *arg0) {
     return ret;
 }
 
-s32 fn_1_192464(void) { return gMatch[0x3B] == 3; }
+s32 fn_1_192464(void) { return ((MatchState *)gMatch)->play == 3; }
 
 s32 fn_1_192480(void) {
     extern u8 *gMatch;
-    return gMatch[0x3B] == 6;
+    return ((MatchState *)gMatch)->play == 6;
 }
 
-s32 fn_1_19249C(void) { return gMatch[0x3B] == 7; }
+s32 fn_1_19249C(void) { return ((MatchState *)gMatch)->play == 7; }
 
-s32 fn_1_1924B8(void) { return gMatch[0x3B] == 5; }
+s32 fn_1_1924B8(void) { return ((MatchState *)gMatch)->play == 5; }
 
 s32 fn_1_1924D4(void) {
     extern u8 *gAtBat;
@@ -6103,17 +6105,17 @@ u8 *fn_1_194708(void) {
 
 u16 fn_1_194718(void) {
     extern u8 *gMatch;
-    return *(u16 *)(gMatch + 0x39E);
+    return ((MatchState *)gMatch)->lowFrame;
 }
 
 u8 fn_1_194728(void) {
     extern u8 *gMatch;
-    return gMatch[0x1A];
+    return ((MatchState *)gMatch)->strikes;
 }
 
 u16 fn_1_194738(void) {
     extern void *gField;
-    return *(u16 *)((u8 *)gField + 2);
+    return ((FieldPlay *)gField)->time;
 }
 
 s16 fn_1_194748(void) {
@@ -6130,7 +6132,7 @@ u8 fn_1_19475C(void) {
 }
 
 u8 fn_1_19477C(void) {
-    return ((u8 *)gField)[0xB0];
+    return ((FieldPlay *)gField)->throwsCaught;
 }
 
 u16 fn_1_19478C(u32 arg0) {
@@ -6199,7 +6201,7 @@ s32 fn_1_1948DC() {
 
 u8 fn_1_194950(void) {
     extern void *gField;
-    return ((u8 *)gField)[0x31FE];
+    return ((FieldPlay *)gField)->bounces;
 }
 
 s16 fn_1_194960(void) {
@@ -6244,7 +6246,7 @@ u8 fn_1_194A40(void) {
 
 u8 fn_1_194A80(void) {
     extern u8 *gMatch;
-    return gMatch[0x1B];
+    return ((MatchState *)gMatch)->balls;
 }
 
 u8 fn_1_194A90(void) {

@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -1264,7 +1265,7 @@ s32 PointsScreen_CalcMatchPoints(void) {
             return p[0] * 200;
         }
         if (mode == 1) {
-            return gMatch[0] * 200;
+            return ((MatchState *)gMatch)->inning * 200;
         }
     }
     return 0;

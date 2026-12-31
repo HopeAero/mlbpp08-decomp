@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -567,15 +568,15 @@ extern "C" void ModeMatch_SetupTeams(void *arg0, void *arg1, void *arg2) {
 #pragma cplusplus reset
 
 s32 Match_IsExtraInnings(void) {
-    return gMatch[1] < gMatch[0];
+    return gMatch[1] < ((MatchState *)gMatch)->inning;
 }
 
 s32 Match_IsWalkOff(void) {
-    return gMatch[0x59] != 0;
+    return ((MatchState *)gMatch)->unk59 != 0;
 }
 
 s32 Match_GetFirstScoringTeam(void) {
-    u8 idx = gMatch[0x1A122];
+    u8 idx = ((MatchState *)gMatch)->unk1A122;
     if (idx > 1) {
         return 0x2C;
     }
@@ -583,7 +584,7 @@ s32 Match_GetFirstScoringTeam(void) {
 }
 
 s32 Match_GetGoAheadTeam(void) {
-    u8 idx = gMatch[0x1A123];
+    u8 idx = ((MatchState *)gMatch)->unk1A123;
     if (idx > 1) {
         return 0x2C;
     }
@@ -591,7 +592,7 @@ s32 Match_GetGoAheadTeam(void) {
 }
 
 s32 Match_GetOvertakenTeam(void) {
-    u8 idx = gMatch[0x1A124];
+    u8 idx = ((MatchState *)gMatch)->unk1A124;
     if (idx > 1) {
         return 0x2C;
     }

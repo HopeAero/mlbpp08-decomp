@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/system/engine.h"
 #include "FCE6CWidget.h"
@@ -653,10 +654,10 @@ void *Batter_Update(void) {
 
 /* Runs one frame of the batter when the pitch has passed the plate. */
 void Batter_UpdatePastPlate(void) {
-    if (gMatch[0x6C7] != 0) {
+    if (((MatchState *)gMatch)->cpuBats != 0) {
         CpuBat_Update();
         CpuRun_UpdateStealPlan();
-    } else if (gMatch[0x6CD] != 0) {
+    } else if (((MatchState *)gMatch)->cpuRuns != 0) {
         CpuRun_UpdateStealPlan();
     }
     gBatterStatesPastPlate[*(s32 *)((u8 *)gAtBat[0] + 0x37654)]();
@@ -664,10 +665,10 @@ void Batter_UpdatePastPlate(void) {
 
 /* Runs one frame of the batter after the pitch has been called. */
 void Batter_UpdateAfterCall(void) {
-    if (gMatch[0x6C7] != 0) {
+    if (((MatchState *)gMatch)->cpuBats != 0) {
         CpuBat_Update();
         CpuRun_UpdateStealPlan();
-    } else if (gMatch[0x6CD] != 0) {
+    } else if (((MatchState *)gMatch)->cpuRuns != 0) {
         CpuRun_UpdateStealPlan();
     }
     gBatterStatesAfterCall[*(s32 *)((u8 *)gAtBat[0] + 0x37654)]();
@@ -776,7 +777,7 @@ void Batter_UpdateSwingEnd(void) {
     *(s16 *)((u8 *)gAtBat[0] + 0x37678) -= 1;
     if (Batter_IsSwingDone()) {
         Batter_PickSwingFinish();
-        v = gMatch[2] ^ gMatch[3];
+        v = ((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3;
         if (*(gGameState + v + 0x2B8) == 0) {
             if (*((u8 *)gAtBat[0] + 0x3767C) != 0) {
                 RemoteShake_CountStrong(RemoteShake_Get(), v, 0);
@@ -876,7 +877,7 @@ void Batter_ReturnToReady(void) {
    outs. */
 s32 Bat_IsSqueeze(void) {
     s32 ret = 0;
-    if ((gMatch[0x1C] != 2 || Match_IsPracticeMode() != 0)
+    if ((((MatchState *)gMatch)->outs != 2 || Match_IsPracticeMode() != 0)
         && *((u8 *)gAtBat[0] + 0x37772) >= 2
         && *((u8 *)gAtBat[0] + 0x37650) >= 1) {
         ret = 1;
@@ -1774,7 +1775,7 @@ s32 Pitch_GetArrivalStep(s32 arg0) {
         return Pitch_GetZoneRow(*(f32 *)((u8 *)gAtBat[0] + 0x37754));
     }
     f = *(f32 *)((u8 *)gAtBat[0] + 0x37750);
-    return Pitch_GetZoneColumn(gMatch[0x18], f);
+    return Pitch_GetZoneColumn(((MatchState *)gMatch)->leftBatter, f);
 }
 
 /* Which of the nine parts of the strike zone the pitch crosses, 0xFF outside of it. */
@@ -1819,7 +1820,7 @@ s32 Pitch_GetFinalStep(s32 arg0) {
         return Pitch_GetZoneRow(*(f32 *)((u8 *)gAtBat[0] + 0x37628));
     }
     f = *(f32 *)((u8 *)gAtBat[0] + 0x37624);
-    return Pitch_GetZoneColumn(gMatch[0x18], f);
+    return Pitch_GetZoneColumn(((MatchState *)gMatch)->leftBatter, f);
 }
 
 /* Tells the catcher the column or the row of the zone where the pitch will end. */
@@ -1829,7 +1830,7 @@ s32 Catcher_GetPitchStep(s32 arg0) {
         return Pitch_GetZoneRow(*(f32 *)((u8 *)gAtBat[0] + 0x37628));
     }
     f = *(f32 *)((u8 *)gAtBat[0] + 0x37624);
-    return Pitch_GetZoneColumn(gMatch[0x18], f);
+    return Pitch_GetZoneColumn(((MatchState *)gMatch)->leftBatter, f);
 }
 
 /* Tells in which of five sectors the hit goes, from the batter's pull side to the other. */
@@ -1837,7 +1838,7 @@ s32 Bat_GetHitSector(void) {
     s16 v;
     s16 raw;
     raw = *(s16 *)((u8 *)gAtBat[0] + 0x37680);
-    if (gMatch[0x18] != 0) {
+    if (((MatchState *)gMatch)->leftBatter != 0) {
         v = (s16)(raw * lbl_1_rodata_466F4);
     } else {
         v = raw;
@@ -1851,7 +1852,7 @@ s32 Bat_GetHitSector(void) {
 /* Tells how inside or outside the pitch is, from -2 inside to 2 outside. */
 s32 Pitch_GetInsideOutside(void) {
     f32 f = *(f32 *)((u8 *)gAtBat[0] + 0x37624);
-    u8 v = Pitch_GetZoneColumn(gMatch[0x18], f);
+    u8 v = Pitch_GetZoneColumn(((MatchState *)gMatch)->leftBatter, f);
     if (v <= 1) return -2;
     if (v <= 3) return -1;
     if (v >= 9) return 2;

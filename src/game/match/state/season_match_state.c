@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/state/types.h"
 #include "engine/sound/sound.h"
@@ -179,13 +180,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
@@ -1759,7 +1760,7 @@ void SeasonMatchState_CloseMatchViews(u8 *arg0)
         if (Replay_Get() != 0) {
             MatchState_ReleaseReplay();
         }
-        if (gMatch[0x2B] == 1) {
+        if (((MatchState *)gMatch)->unk2B == 1) {
             AtBat_CloseScene();
         } else {
             PlayTask_Close();
@@ -1828,7 +1829,7 @@ void SeasonMatchState_StartCelebration(u8 *self) {
     } else {
     if (*(u32 *)(gMatch + 0x19efc) == *(u32 *)(gMatch + 0x19ef0)) {
         ((void (*)(void *, s32))fn_1_306200)(Celebration_Get(), 0);
-        ((void (*)(void *, s32))Celebration_SetLastPitcher)(Celebration_Get(), *(s16 *)(gMatch + 0x3b0));
+        ((void (*)(void *, s32))Celebration_SetLastPitcher)(Celebration_Get(), ((MatchState *)gMatch)->hitter);
     } else {
         ((void (*)(void *, s32))fn_1_306200)(Celebration_Get(), 1);
     }

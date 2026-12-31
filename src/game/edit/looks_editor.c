@@ -1,5 +1,6 @@
 /* Functions from 0x0000F7B8 to 0x000159D0 of ovl_main. */
 #include "common.h"
+#include "game/roster/player.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -1487,47 +1488,47 @@ void Screen_SetState(void *arg0, s32 arg1) {
 
 /* Tells the skin and eye colour of a player. */
 u8 Player_GetSkinColor(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x56);
+    return ((Player *)arg0)->skinColor;
 }
 
 /* Tells which hairstyle a player has; 0 is none. */
 u32 Player_GetHairStyle(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xD6);
+    return ((Player *)arg0)->hairStyle;
 }
 
 /* Tells a player's hair colour. */
 u32 Player_GetHairColor(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xD7);
+    return ((Player *)arg0)->hairColor;
 }
 
 /* Tells which beard a player has; 0 is none. */
 u32 Player_GetBeard(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xD8);
+    return ((Player *)arg0)->beard;
 }
 
 /* Tells a player's beard colour. */
 u32 Player_GetBeardColor(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xD9);
+    return ((Player *)arg0)->beardColor;
 }
 
 /* Tells which glasses or eye paint a player wears; 0 is none. */
 u32 Player_GetGlasses(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xDC);
+    return ((Player *)arg0)->glasses;
 }
 
 /* Tells the colour of a player's glasses. */
 u32 Player_GetGlassesColor(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xDD);
+    return ((Player *)arg0)->glassesColor;
 }
 
 /* Tells on which ears a player wears earrings. */
 u32 Player_GetEarringSide(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xDA);
+    return ((Player *)arg0)->earringSide;
 }
 
 /* Tells the colour of a player's earrings. */
 u32 Player_GetEarringColor(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xDB);
+    return ((Player *)arg0)->earringColor;
 }
 
 s32 fn_1_1310C(void *arg0) {
@@ -1539,7 +1540,7 @@ void Player_SetSkinColor(void *arg0, u32 arg1) {
     if (arg1 > 11) {
         arg1 = 11;
     }
-    M2C_FIELD(arg0, u8 *, 0x56) = arg1;
+    ((Player *)arg0)->skinColor = arg1;
 }
 
 /* Changes the hair colour of a player: one of 14. */
@@ -1547,7 +1548,7 @@ void Player_SetHairColor(void *arg0, u32 arg1) {
     if (arg1 > 0xD) {
         arg1 = 0xD;
     }
-    M2C_FIELD(arg0, u8 *, 0xD7) = arg1;
+    ((Player *)arg0)->hairColor = arg1;
 }
 
 /* Changes the beard colour of a player: one of 14. */
@@ -1571,7 +1572,7 @@ void Player_SetEarringColor(void *arg0, u32 arg1) {
     if (arg1 > 9) {
         arg1 = 9;
     }
-    M2C_FIELD(arg0, u8 *, 0xDB) = arg1;
+    ((Player *)arg0)->earringColor = arg1;
 }
 
 /* Sets a player's hairstyle. */
@@ -1579,7 +1580,7 @@ void Player_SetHairStyle(void *arg0, u32 arg1) {
     if (arg1 > 0x15) {
         arg1 = 0x15;
     }
-    M2C_FIELD(arg0, u8 *, 0xD6) = arg1;
+    ((Player *)arg0)->hairStyle = arg1;
 }
 
 /* Sets a player's beard. */
@@ -1587,7 +1588,7 @@ void Player_SetBeard(void *arg0, u32 arg1) {
     if (arg1 > 0x1C) {
         arg1 = 0x1C;
     }
-    M2C_FIELD(arg0, u8 *, 0xD8) = arg1;
+    ((Player *)arg0)->beard = arg1;
 }
 
 /* Sets a player's glasses or eye paint. */
@@ -1595,7 +1596,7 @@ void Player_SetGlasses(void *arg0, u32 arg1) {
     if (arg1 > 14) {
         arg1 = 14;
     }
-    M2C_FIELD(arg0, u8 *, 0xDC) = arg1;
+    ((Player *)arg0)->glasses = arg1;
 }
 
 /* Sets on which ears a player wears earrings. */
@@ -1603,7 +1604,7 @@ void Player_SetEarringSide(void *arg0, u32 arg1) {
     if (arg1 > 3) {
         arg1 = 3;
     }
-    M2C_FIELD(arg0, u8 *, 0xDA) = arg1;
+    ((Player *)arg0)->earringSide = arg1;
 }
 
 #pragma dont_inline reset

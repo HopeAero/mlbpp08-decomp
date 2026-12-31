@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -910,7 +911,7 @@ extern "C" void StadiumSelectMenu_StoreStadium(u8 *arg0) {
     if (((VObjC4 *)arg0)->vfC4() != 0x1A1) {
         u8 id;
         gGameState[0x1F] = ((s32 *)(arg0 + 0x296C))[*(s32 *)(arg0 + 0x2938)];
-        gMatch[4] = gGameState[0x1F];
+        ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
         id = *(u16 *)(gGameState + 4) == 0 ? gGameState[0x14] : gGameState[0x13];
         if (Team_GetMlbLeague(id) == 0) {
             gGameState[0x10] = 1;

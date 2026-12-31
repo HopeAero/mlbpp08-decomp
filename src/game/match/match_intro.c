@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -189,13 +190,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
@@ -1191,7 +1192,7 @@ extern "C" void MatchIntro_Build(void *arg0) {
     s32 kind;
     u32 special;
 
-    gMatch[0x3C8] = 0;
+    ((MatchState *)gMatch)->unk3C8 = 0;
     ((Field_320978 *)Ballpark_GetStadium())->reset(0);
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
@@ -1247,7 +1248,7 @@ extern "C" void MatchIntro_Build(void *arg0) {
     CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(self->res54, 0));
     showMatchup = 0;
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        if (gMatch[0x16] == 0) {
+        if (((MatchState *)gMatch)->rain == 0) {
             kind = ModeMatch_Get()->vf18((void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EFC))), (void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EF8))));
             special = ModeMatch_Get()->vf1C(kind, (void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EFC))), (void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EF8))));
             if (kind == 0 || kind == 1 || (kind == 5 && special == 1)) showMatchup = 1;
@@ -2076,7 +2077,7 @@ void MatchIntro_ShowPlayerName(u8 *arg0) {
         }
     }
     if (found >= 10) found = 0;
-    IntroCard_ShowPlayer(*(s32 *)(arg0 + 0x1a60), *(void **)(gMatch + 0x19EFC), found);
+    IntroCard_ShowPlayer(*(s32 *)(arg0 + 0x1a60), (void *)((MatchState *)gMatch)->home, found);
 }
 
 /* Starts to close the opening scene. */

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/hud/types.h"
 #include "engine/system/engine.h"
 #include "game/menu/boot_scene.h"
@@ -260,7 +261,7 @@ void Match_RequestHudFiles(void) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x1CA);
     }
     Match_RequestTeamNameFiles();
-    ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), lbl_1_data_A700[gMatch[4]]);
+    ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), lbl_1_data_A700[((MatchState *)gMatch)->unk4]);
     Text_GetLanguage();
     ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x460);
     if (Match_IsSuccessMode() != 0) {
@@ -279,7 +280,7 @@ void Match_RequestHudFiles(void) {
     if (Input_GetControllerType(0) == 0) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0xDAF);
     }
-    if (gMatch[0x3D2] == 1) {
+    if (((MatchState *)gMatch)->unk3D2 == 1) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x665);
     }
     if (Match_IsHomeRunMode() == 0) {
@@ -507,14 +508,14 @@ s32 QuickPlay_StartAfterLoading(s32 arg0) {
             QuickPlay_StartMatch();
             Match_Start();
             gMatch[0x88] = 1;
-            gMatch[4] = gGameState[0x1F];
+            ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
             Match_RefreshPlace();
             break;
         case 2:
             QuickPlay_StartMatch();
             Match_Start();
             gMatch[0x88] = 2;
-            gMatch[4] = gGameState[0x1F];
+            ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
             Match_RefreshPlace();
             break;
         }

@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -123,7 +124,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
             return i;
         }
     }
-    return *(s8 *)(gField + 0x2462) <= 0 ? 3 : -1;
+    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 

@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -152,13 +154,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
@@ -895,9 +897,9 @@ void Effect_SetDustDrift(void *arg0) {
     Work31A06C *w = (Work31A06C *)FlipSprite_GetWork(arg0);
     s32 a;
     s32 b;
-    if (gMatch[0x16] == 0) {
-        a = gMatch[0x12];
-        b = gMatch[0x14];
+    if (((MatchState *)gMatch)->rain == 0) {
+        a = ((MatchState *)gMatch)->windSpeed;
+        b = ((MatchState *)gMatch)->windFrom;
         if (a > 4) {
             a = 4;
         }
@@ -913,7 +915,7 @@ void Effect_SetDustDrift(void *arg0) {
 
 /* When a mark over a head ends, notes that no fielder has one. */
 void Effect_ForgetMarkedFielder(void) {
-    ((u8 *)gField)[0x2FE4] = 0;
+    ((FieldPlay *)gField)->unk2FE4 = 0;
 }
 
 extern u8 lbl_1_bss_11FE8[];
@@ -980,9 +982,9 @@ void Effect_SetFootDustDrift(void *arg0) {
     Work31A290 *work = (Work31A290 *)FlipSprite_GetWork(arg0);
     s32 b;
     s32 a;
-    if (gMatch[0x16] == 0) {
-        a = gMatch[0x12];
-        b = gMatch[0x14];
+    if (((MatchState *)gMatch)->rain == 0) {
+        a = ((MatchState *)gMatch)->windSpeed;
+        b = ((MatchState *)gMatch)->windFrom;
         if (a > 4) {
             a = 4;
         }
@@ -1147,8 +1149,8 @@ void Effect_RaiseFootDust(void *arg0, f32 x, f32 y, f32 z) {
     if (self->pooled == 0) {
         Effect_CreateFootDust(arg0, x, y, z);
     } else if (Effect_AreEnabled()) {
-        if (gMatch[0x16] != 0) {
-            switch (gMatch[0x16]) {
+        if (((MatchState *)gMatch)->rain != 0) {
+            switch (((MatchState *)gMatch)->rain) {
             case 1:
                 size = 0.6f;
                 break;
@@ -1189,7 +1191,7 @@ extern "C" void Effect_StartDustAt(void *arg0, s32 fieldPos, f32 x, f32 y, f32 z
     if (Effect_AreEnabled() != 0) {
         emitter = FlipSprite_Create(arg0);
         if (emitter != NULL) {
-            if (gMatch[0x16] == 0) {
+            if (((MatchState *)gMatch)->rain == 0) {
                 FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
                 FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
@@ -1250,9 +1252,9 @@ void Effect_SetSlideDustDrift(void *arg0) {
     s32 power;
     f32 speed;
     f32 d;
-    if (gMatch[0x16] == 0) {
-        power = gMatch[0x12];
-        dir = gMatch[0x14];
+    if (((MatchState *)gMatch)->rain == 0) {
+        power = ((MatchState *)gMatch)->windSpeed;
+        dir = ((MatchState *)gMatch)->windFrom;
         if (power > 4) {
             power = 4;
         }
@@ -1291,7 +1293,7 @@ extern "C" void Effect_CreateSlideDust(void *arg0, s32 index) {
     if (Effect_AreEnabled() != 0) {
         emitter = FlipSprite_Create(arg0);
         if (emitter != NULL) {
-            if (gMatch[0x16] == 0) {
+            if (((MatchState *)gMatch)->rain == 0) {
                 FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
                 FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
@@ -1307,12 +1309,12 @@ extern "C" void Effect_CreateSlideDust(void *arg0, s32 index) {
                 Node_SetDrawPass(model, 5);
                 Node_SetAlpha(model, 1.0f);
                 Effect_SetPlace((s32)arg0, (f32 *)((u8 *)model + 0x40),
-                            *(f32 *)((u8 *)gField + index * 0xAC + 0x2234) + Random_GetFloatAroundZero(0.5f),
-                            *(f32 *)((u8 *)gField + index * 0xAC + 0x2238) + Random_GetFloatAroundZero(0.5f),
-                            *(f32 *)((u8 *)gField + index * 0xAC + 0x223C) + Random_GetFloat_8005F7B8(0.4f));
-                if (gMatch[0x16] == 0) {
+                            ((FieldPlay *)gField)->runner[index].x + Random_GetFloatAroundZero(0.5f),
+                            ((FieldPlay *)gField)->runner[index].z + Random_GetFloatAroundZero(0.5f),
+                            ((FieldPlay *)gField)->runner[index].y + Random_GetFloat_8005F7B8(0.4f));
+                if (((MatchState *)gMatch)->rain == 0) {
                     Node3D_SetUniformScale(model, 1.4f + Random_GetFloatAroundZero(0.3f));
-                    switch (gMatch[0x12]) {
+                    switch (((MatchState *)gMatch)->windSpeed) {
                     case 2:
                         Node_SetAlpha(model, 0.9f);
                         break;
@@ -1324,7 +1326,7 @@ extern "C" void Effect_CreateSlideDust(void *arg0, s32 index) {
                         break;
                     }
                 } else {
-                    switch (gMatch[0x16]) {
+                    switch (((MatchState *)gMatch)->rain) {
                     case 1:
                         size = 0.6f;
                         break;
@@ -1376,9 +1378,9 @@ void Effect_SetHeadSlideDustDrift(void *arg0, f32 dirX, f32 dirY) {
     s32 power;
     f32 speed;
     f32 d;
-    if (gMatch[0x16] == 0) {
-        power = gMatch[0x12];
-        dir = gMatch[0x14];
+    if (((MatchState *)gMatch)->rain == 0) {
+        power = ((MatchState *)gMatch)->windSpeed;
+        dir = ((MatchState *)gMatch)->windFrom;
         if (power > 4) {
             power = 4;
         }
@@ -1424,8 +1426,8 @@ extern "C" void Effect_CreateHeadSlideDust(void *arg0, s32 index) {
         emitter = FlipSprite_Create(arg0);
         Math_ClearVec4((f32 *)&dir);
         if (emitter) {
-            Vec4_Set(&dir, *(f32 *)((u8 *)gField + index * 0xAC + 0x2240),
-                        *(f32 *)((u8 *)gField + index * 0xAC + 0x2248), 0.0f, 1.0f);
+            Vec4_Set(&dir, ((FieldPlay *)gField)->runner[index].vx,
+                        ((FieldPlay *)gField)->runner[index].vz, 0.0f, 1.0f);
             Vec_NormalizeSelf(&dir);
             t = dir.x;
             dir.x = dir.y;
@@ -1442,7 +1444,7 @@ extern "C" void Effect_CreateHeadSlideDust(void *arg0, s32 index) {
                 Vec4_Set(&dir, 0.0f, 0.0f, 0.0f, 1.0f);
                 break;
             }
-            if (gMatch[0x16] == 0) {
+            if (((MatchState *)gMatch)->rain == 0) {
                 FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
                 FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
@@ -1459,12 +1461,12 @@ extern "C" void Effect_CreateHeadSlideDust(void *arg0, s32 index) {
                 Node_SetDrawPass(model, 5);
                 Node_SetAlpha(model, 1.0f);
                 Effect_SetPlace((s32)arg0, (f32 *)((u8 *)model + 0x40),
-                            0.5f * dir.x + (*(f32 *)((u8 *)gField + index * 0xAC + 0x2234) + Random_GetFloatAroundZero(0.25f)),
-                            0.5f * dir.y + (*(f32 *)((u8 *)gField + index * 0xAC + 0x2238) + Random_GetFloatAroundZero(0.25f)),
-                            *(f32 *)((u8 *)gField + index * 0xAC + 0x223C) + Random_GetFloat_8005F7B8(0.4f));
-                if (gMatch[0x16] == 0) {
+                            0.5f * dir.x + (((FieldPlay *)gField)->runner[index].x + Random_GetFloatAroundZero(0.25f)),
+                            0.5f * dir.y + (((FieldPlay *)gField)->runner[index].z + Random_GetFloatAroundZero(0.25f)),
+                            ((FieldPlay *)gField)->runner[index].y + Random_GetFloat_8005F7B8(0.4f));
+                if (((MatchState *)gMatch)->rain == 0) {
                     Node3D_SetUniformScale(model, 1.5f + Random_GetFloatAroundZero(0.4f));
-                    switch (gMatch[0x12]) {
+                    switch (((MatchState *)gMatch)->windSpeed) {
                     case 2:
                         Node_SetAlpha(model, 0.9f);
                         break;
@@ -1476,7 +1478,7 @@ extern "C" void Effect_CreateHeadSlideDust(void *arg0, s32 index) {
                         break;
                     }
                 } else {
-                    switch (gMatch[0x16]) {
+                    switch (((MatchState *)gMatch)->rain) {
                     case 1:
                         size = 0.8f;
                         break;
@@ -1513,8 +1515,8 @@ void Effect_RaiseHeadSlideDust(void *arg0, s32 index) {
     } else if (Effect_AreEnabled() != 0) {
         Math_ClearVec4((f32 *)&dir);
         if (((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext] != 0) {
-            Vec4_Set(&dir, *(f32 *)((u8 *)gField + index * 0xAC + 0x2240),
-                        *(f32 *)((u8 *)gField + index * 0xAC + 0x2248), 0.0f, 1.0f);
+            Vec4_Set(&dir, ((FieldPlay *)gField)->runner[index].vx,
+                        ((FieldPlay *)gField)->runner[index].vz, 0.0f, 1.0f);
             Vec_NormalizeSelf(&dir);
             t = dir.x;
             dir.x = dir.y;
@@ -1531,7 +1533,7 @@ void Effect_RaiseHeadSlideDust(void *arg0, s32 index) {
                 Vec4_Set(&dir, 0.0f, 0.0f, 0.0f, 1.0f);
                 break;
             }
-            if (gMatch[0x16] != 0) {
+            if (((MatchState *)gMatch)->rain != 0) {
                 Vec4_Set(&dir, 0.0f, 0.0f, 0.0f, 1.0f);
             }
             FlipSprite_Restart(((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext]);
@@ -1542,12 +1544,12 @@ void Effect_RaiseHeadSlideDust(void *arg0, s32 index) {
             model = FlipSprite_GetModelNode(((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext]);
             if (model) {
                 Effect_SetPlace((s32)arg0, (f32 *)((u8 *)model + 0x40),
-                            0.5f * dir.x + (*(f32 *)((u8 *)gField + index * 0xAC + 0x2234) + Random_GetFloatAroundZero(0.25f)),
-                            0.5f * dir.y + (*(f32 *)((u8 *)gField + index * 0xAC + 0x2238) + Random_GetFloatAroundZero(0.25f)),
-                            *(f32 *)((u8 *)gField + index * 0xAC + 0x223C) + Random_GetFloat_8005F7B8(0.4f));
-                if (gMatch[0x16] == 0) {
+                            0.5f * dir.x + (((FieldPlay *)gField)->runner[index].x + Random_GetFloatAroundZero(0.25f)),
+                            0.5f * dir.y + (((FieldPlay *)gField)->runner[index].z + Random_GetFloatAroundZero(0.25f)),
+                            ((FieldPlay *)gField)->runner[index].y + Random_GetFloat_8005F7B8(0.4f));
+                if (((MatchState *)gMatch)->rain == 0) {
                     Node3D_SetUniformScale(model, 1.5f + Random_GetFloatAroundZero(0.4f));
-                    switch (gMatch[0x12]) {
+                    switch (((MatchState *)gMatch)->windSpeed) {
                     case 2:
                         Node_SetAlpha(model, 0.9f);
                         break;
@@ -1559,7 +1561,7 @@ void Effect_RaiseHeadSlideDust(void *arg0, s32 index) {
                         break;
                     }
                 } else {
-                    switch (gMatch[0x16]) {
+                    switch (((MatchState *)gMatch)->rain) {
                     case 1:
                         size = 0.8f;
                         break;
@@ -1609,8 +1611,8 @@ extern "C" void Effect_CreateFootDust(void *arg0, f32 x, f32 y, f32 z) {
     Vt31D254 *model;
     f32 size;
     if (Effect_AreEnabled() != 0) {
-        if (gMatch[0x16] != 0) {
-            switch (gMatch[0x16]) {
+        if (((MatchState *)gMatch)->rain != 0) {
+            switch (((MatchState *)gMatch)->rain) {
             case 1:
                 size = 0.6f;
                 break;
@@ -1664,12 +1666,12 @@ void Effect_RaiseSlideDust(void *arg0, s32 index) {
             model = (u8 *)FlipSprite_GetModelNode(((Effects_31A76C *)arg0)->spark[((Effects_31A76C *)arg0)->sparkNext]);
             if (model != NULL) {
                 Effect_SetPlace((s32)arg0, (f32 *)(model + 0x40),
-                            *(f32 *)((u8 *)gField + index * 0xAC + 0x2234) + Random_GetFloatAroundZero(0.5f),
-                            *(f32 *)((u8 *)gField + index * 0xAC + 0x2238) + Random_GetFloatAroundZero(0.5f),
-                            *(f32 *)((u8 *)gField + index * 0xAC + 0x223C) + Random_GetFloat_8005F7B8(0.4f));
-                if (gMatch[0x16] == 0) {
+                            ((FieldPlay *)gField)->runner[index].x + Random_GetFloatAroundZero(0.5f),
+                            ((FieldPlay *)gField)->runner[index].z + Random_GetFloatAroundZero(0.5f),
+                            ((FieldPlay *)gField)->runner[index].y + Random_GetFloat_8005F7B8(0.4f));
+                if (((MatchState *)gMatch)->rain == 0) {
                     Node3D_SetUniformScale(model, 1.4f + Random_GetFloatAroundZero(0.3f));
-                    switch (gMatch[0x12]) {
+                    switch (((MatchState *)gMatch)->windSpeed) {
                     case 2:
                         Node_SetAlpha(model, 0.9f);
                         break;
@@ -1681,7 +1683,7 @@ void Effect_RaiseSlideDust(void *arg0, s32 index) {
                         break;
                     }
                 } else {
-                    switch (gMatch[0x16]) {
+                    switch (((MatchState *)gMatch)->rain) {
                     case 1:
                         size = 0.6f;
                         break;
@@ -1742,7 +1744,7 @@ extern "C" void Effect_ShowFielderHurt(void *arg0, s32 arg1) {
     Vt31D254 *obj;
     u8 *e;
     if (Effect_AreEnabled() != 0) {
-        ((u8 *)gField)[0x2FE4] = arg1 + 1;
+        ((FieldPlay *)gField)->unk2FE4 = arg1 + 1;
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
             FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001CEE0, 0, 0);
@@ -1892,7 +1894,7 @@ s32 Effect_SpinRegret(void *arg0) {
         Angle_WrapVec3(b + 0x14);
         Node3D_SetChanged(b, 1);
     }
-    ((u8 *)gField)[0x2FE4] = lbl_1_bss_11FF8[0];
+    ((FieldPlay *)gField)->unk2FE4 = lbl_1_bss_11FF8[0];
     return 1;
 }
 
@@ -1905,7 +1907,7 @@ void Effect_SetRegretSpin(void *arg0) {
 
 /* Ends the mark of a fielder who missed the ball. */
 void Effect_ForgetRegret(void) {
-    ((u8 *)gField)[0x2FE4] = 0;
+    ((FieldPlay *)gField)->unk2FE4 = 0;
     lbl_1_bss_11FF8[0] = 0;
 }
 
@@ -1916,8 +1918,8 @@ void Effect_ShowFielderRegret(void *arg0, s32 arg1) {
     f32 *b;
     u8 *e;
     if (Effect_AreEnabled() != 0) {
-        ((u8 *)gField)[0x2FE4] = arg1 + 1;
-        lbl_1_bss_11FF8[0] = ((u8 *)gField)[0x2FE4];
+        ((FieldPlay *)gField)->unk2FE4 = arg1 + 1;
+        lbl_1_bss_11FF8[0] = ((FieldPlay *)gField)->unk2FE4;
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
             FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001DB00, 0, 0);
@@ -1946,7 +1948,7 @@ void Effect_RaiseBounceDust(u8 *p, f32 x, f32 y, f32 z, f32 s) {
     void *m;
     void *q;
     if (Effect_AreEnabled() && Match_IsHomeRunMode() == 0 && (m = FlipSprite_Create(p)) != 0) {
-        if (gMatch[0x16] == 0)
+        if (((MatchState *)gMatch)->rain == 0)
             FlipSprite_Load(m, *(s32 *)(p + 0x38), 0x461, 0x4001CC40, *(s32 *)(p + 0xf8), *(s32 *)(p + 0xfc));
         else
             FlipSprite_Load(m, *(s32 *)(p + 0x38), 0x461, 0x4001CC40, *(s32 *)(p + 0xf0), *(s32 *)(p + 0xf4));

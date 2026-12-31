@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/profile/types.h"
 #include "engine/file/surf_builder.h"
@@ -679,7 +680,7 @@ static inline void Count111F2C(u16 *p, u32 a, u32 b)
 
 static inline s32 Flag111F2C(void)
 {
-    if (gMatch[0x27] && gMatch[0x5A]) {
+    if (gMatch[0x27] && ((MatchState *)gMatch)->unk5A) {
         return 1;
     }
     return 0;
@@ -707,7 +708,7 @@ static inline void count111B40(u16 *p, u32 a, u32 b) {
     if ((s32)p[2] > 9999) p[2] = 9999;
 }
 static inline s32 flag111B40(void) {
-    if (gMatch[0x27] && gMatch[0x5A]) return 1;
+    if (gMatch[0x27] && ((MatchState *)gMatch)->unk5A) return 1;
     return 0;
 }
 static inline void result111B40(void) {
@@ -968,7 +969,7 @@ static inline void Count112DA4(Rec112DA4 *p, u32 a, u32 b)
 
 static inline s32 Flag112DA4(void)
 {
-    if (gMatch[0x27] && gMatch[0x5A]) {
+    if (gMatch[0x27] && ((MatchState *)gMatch)->unk5A) {
         return 1;
     }
     return 0;
@@ -979,13 +980,13 @@ static inline s32 counts112DA4(s32 kind, u8 ours, u8 theirs, s32 diff) {
     s32 ok = 0;
     switch (kind) {
     case 0:
-        if (gMatch[0x1A122] <= 1 && Match_GetSide(gMatch[0x1A122]) == *(u8 **)(gMatch + 0x78)) ok = 1;
+        if (((MatchState *)gMatch)->unk1A122 <= 1 && Match_GetSide(((MatchState *)gMatch)->unk1A122) == *(u8 **)(gMatch + 0x78)) ok = 1;
         break;
     case 1:
-        if (gMatch[0x1A123] <= 1) ok = 1;
+        if (((MatchState *)gMatch)->unk1A123 <= 1) ok = 1;
         break;
     case 2:
-        if (gMatch[0x59]) ok = 1;
+        if (((MatchState *)gMatch)->unk59) ok = 1;
         break;
     case 3:
         if (ours == 0 || theirs == 0) ok = 1;
@@ -994,7 +995,7 @@ static inline s32 counts112DA4(s32 kind, u8 ours, u8 theirs, s32 diff) {
         if (abs(diff) == 1) ok = 1;
         break;
     case 5:
-        if (gMatch[1] < gMatch[0]) ok = 1;
+        if (gMatch[1] < ((MatchState *)gMatch)->inning) ok = 1;
         break;
     }
     return ok;

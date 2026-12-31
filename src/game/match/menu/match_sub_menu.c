@@ -246,7 +246,7 @@ static inline s32 fn_1_237088_find(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk38758;
-    target = gMatch[0x19F08];
+    target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38651[i];
@@ -270,7 +270,7 @@ static inline s32 findOtherTeamIndex(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk3875C;
-    target = gMatch[0x19F08];
+    target = ((MatchState *)gMatch)->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38748[i];
@@ -1720,7 +1720,7 @@ void MatchSub_ApplyFieldingPitcher(void) {
     extern u8 Match_GetRowPosition(void *, u8);
     extern u8 Match_GetRowPlayerIndex(void *, u8);
     extern u8 *Match_GetRowPitchingRecord(void *, u8);
-    u8 *team = *(u8 **)(gMatch + 0x19EF4);
+    u8 *team = ((MatchState *)gMatch)->teams[1];
     u8 n = Lineup_CountStarters(team);
     u8 i;
 
@@ -1748,7 +1748,7 @@ void MatchSub_ApplyBattingPitcher(void) {
     extern u8 *Match_GetRowPlayerRecord(void *, u8);
     extern u8 Match_GetRowPlayerIndex(void *, u8);
     extern u8 *Match_GetRowPitchingRecord(void *, u8);
-    u8 *team = *(u8 **)(gMatch + 0x19EF0);
+    u8 *team = ((MatchState *)gMatch)->teams[0];
     u8 n = Lineup_CountStarters(team);
     u32 value;
     u8 i;
@@ -2248,7 +2248,7 @@ void MatchSub_ApplyFieldingSub(int a, int b)
 /* Swaps the defensive positions of two starting players on the fielding team. */
 void MatchSub_SwapFieldingPositions(int a, int b)
 {
-    u8 *base = *(u8 **)(gMatch + 0x19EF4);
+    u8 *base = ((MatchState *)gMatch)->teams[1];
     u8 t = (base + a * 6)[9];
     (base + a * 6)[9] = (base + b * 6)[9];
     (base + b * 6)[9] = t;
@@ -2346,7 +2346,7 @@ void MatchSub_UndoBullpenAndSubs(void) {
     u8 v_0;
     u8 i;
     u8 mask;
-    if (team == *(u8 * *)(gMatch + 0x19EF0)) {
+    if (team == ((MatchState *)gMatch)->teams[0]) {
         if (obj[0xB1] & 1) {
             i = (team + obj[0xB2] * 6)[8];
             if (i == gGameState[0x2A6] || i == gGameState[0x2A7]) {
@@ -2361,7 +2361,7 @@ void MatchSub_UndoBullpenAndSubs(void) {
                 obj[0xB1] &= ~1;
             }
         }
-        for (team = *(u8 * *)(gMatch + 0x19EF0), k = 1; k < 4; k++) {
+        for (team = ((MatchState *)gMatch)->teams[0], k = 1; k < 4; k++) {
             switch (k) {
             case 1:
                 mask = 2;
@@ -2401,7 +2401,7 @@ void MatchSub_UndoBullpenAndSubs(void) {
         Match_RefreshFielders();
         MatchSub_BuildBenchList(team, 1);
     } else {
-        other = *(u8 **)(gMatch + 0x19EF4);
+        other = ((MatchState *)gMatch)->teams[1];
         if (team == other) {
             load_24D0BC(other);
         }
@@ -2423,9 +2423,9 @@ void MatchSub_SaveBackup(void) {
     *(u8 **)gGameState = *(u16 *)(gGameState + 6) ? lbl_1_bss_12064 : lbl_1_bss_12060;
     Save24D440(*(u8 **)gGameState);
     Match_GetBattingTeam();
-    gGameState[0x2A3] = gMatch[0x19F50];
-    gGameState[0x2A4] = gMatch[0x19F68];
-    gGameState[0x2A5] = gMatch[0x19F80];
+    gGameState[0x2A3] = ((MatchState *)gMatch)->runner[1].player;
+    gGameState[0x2A4] = ((MatchState *)gMatch)->runner[2].player;
+    gGameState[0x2A5] = ((MatchState *)gMatch)->runner[3].player;
     gGameState[0x29C] = MatchSub_GetRunnerRow(1);
     gGameState[0x29E] = MatchSub_GetRunnerRow(2);
     gGameState[0x2A0] = MatchSub_GetRunnerRow(3);
@@ -2444,7 +2444,7 @@ void MatchSub_SaveBackup(void) {
     }
     gGameState[0x28C] = gGameState[0x28B];
     gGameState[0x28D] = 0;
-    gGameState[0x294] = gMatch[0x19F98];
+    gGameState[0x294] = ((MatchState *)gMatch)->fielder[0].player;
     Match_GetChangeState()[0xC2] = ((u8 *)Match_GetFieldingTeam())[0x885];
     p = *(u8 **)gGameState;
     gGameState[0x2A6] = p[0x801];

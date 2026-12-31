@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/at_bat/types.h"
 #include "game/match/at_bat/at_bat.h"
@@ -59,7 +60,7 @@ typedef void (P25E::*P25EFn)(int);
 
 /* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = gMatch[0x19] != 0;
+    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -109,7 +110,7 @@ typedef struct Pitch264D10 {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #define BATTERS_264D10(team) ((Batter264D10 *)(gAtBat + (team) * (s32)(41 * sizeof(Batter264D10))))
-static inline s32 team264D10(void) { return gMatch[3] ^ gMatch[2] ^ 1; }
+static inline s32 team264D10(void) { return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1; }
 static inline s16 *kindWeight264D10(s32 kind) { return &PITCH_264D10->kind[kind]; }
 /* gives more weight to the pitches this batter has seen most */
 
@@ -147,7 +148,7 @@ typedef struct Pitch2655C4 {
 #pragma inline_depth(8)
 #define BATTERS_2655C4(team) ((Batter2655C4 *)(gAtBat + (team) * (s32)(41 * sizeof(Batter2655C4))))
 static inline u8 *placesSeen2655C4(s32 team) {
-    if (gMatch[0x1A] == 0 && gMatch[0x1B] == 0) {
+    if (((MatchState *)gMatch)->strikes == 0 && ((MatchState *)gMatch)->balls == 0) {
         return &BATTERS_2655C4(team)[(gAtBat + 0x3864A)[team]].count[1].course[0][0][1];
     }
     return &BATTERS_2655C4(team)[(gAtBat + 0x3864A)[team]].count[0].course[0][0][1];
@@ -298,8 +299,8 @@ void Batter_CalcPowerAndContact(void) {
         }
     }
 
-    if (gMatch[0x19]) {
-        if (gMatch[0x18]) {
+    if (((MatchState *)gMatch)->leftPitcher) {
+        if (((MatchState *)gMatch)->leftBatter) {
             ADD_POWER_265E0C(-15);
             ADD_CONTACT_265E0C(-10);
         }
@@ -324,7 +325,7 @@ void Batter_CalcPowerAndContact(void) {
                 ADD_CONTACT_265E0C(-20);
             }
         }
-    } else if (gMatch[0x18] == 0) {
+    } else if (((MatchState *)gMatch)->leftBatter == 0) {
         ADD_POWER_265E0C(-10);
         ADD_CONTACT_265E0C(-10);
     }
@@ -363,10 +364,10 @@ void Batter_CalcPowerAndContact(void) {
         ADD_POWER_265E0C(20);
         ADD_CONTACT_265E0C(20);
     }
-    if (Player_HasTwoStrikeWeaknessTrait(batter) && condition != 0 && gMatch[0x1A] == 2 && gMatch[0x1B] < 3) {
+    if (Player_HasTwoStrikeWeaknessTrait(batter) && condition != 0 && ((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls < 3) {
         ADD_CONTACT_265E0C(-40);
     }
-    if (Player_HasFirstPitchTrait(batter) && condition < 4 && gMatch[0x1A] == 0) {
+    if (Player_HasFirstPitchTrait(batter) && condition < 4 && ((MatchState *)gMatch)->strikes == 0) {
         ADD_POWER_265E0C(5);
         ADD_CONTACT_265E0C(15);
     }
@@ -374,7 +375,7 @@ void Batter_CalcPowerAndContact(void) {
         ADD_POWER_265E0C(-10);
         ADD_CONTACT_265E0C(-40);
     }
-    if (Player_HasToughOutTrait(batter) && condition < 4 && gMatch[0x1A] == 2) {
+    if (Player_HasToughOutTrait(batter) && condition < 4 && ((MatchState *)gMatch)->strikes == 2) {
         ADD_CONTACT_265E0C(5);
     }
     if (Player_HasHotHitterTrait(batter) && condition < 4 && MATCH_265E0C(u8 *, 0x19F18)[7] == 2) {
@@ -384,7 +385,7 @@ void Batter_CalcPowerAndContact(void) {
     if (Player_HasBackToBackTrait(batter) && condition < 4) {
         runners = AT_BAT_265E0C->runner[0] | AT_BAT_265E0C->runner[1] | AT_BAT_265E0C->runner[2];
         if (runners != 0 ||
-            (MATCH_265E0C(u8 *, 0x19EF0) + gMatch[0])[0x806] || gMatch[0x1C]) {
+            (MATCH_265E0C(u8 *, 0x19EF0) + ((MatchState *)gMatch)->inning)[0x806] || ((MatchState *)gMatch)->outs) {
             before = (*lbl_1_bss_12068)[5];
             if (before == 0) before = 8; else before--;
             for (i = 8; i > 0; i--) {
@@ -398,7 +399,7 @@ void Batter_CalcPowerAndContact(void) {
             }
         }
     }
-    if (Match_GetBattingDeficit() > 0 && gMatch[0] > 6 && Player_HasRallyHitterTrait(batter) && condition < 4) {
+    if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning > 6 && Player_HasRallyHitterTrait(batter) && condition < 4) {
         ADD_POWER_265E0C(15);
         ADD_CONTACT_265E0C(10);
     }
@@ -410,12 +411,12 @@ void Batter_CalcPowerAndContact(void) {
         ADD_CONTACT_265E0C(Trait_CalcBattingMorale() * 5);
     }
 
-    if (gMatch[0] >= gMatch[1] && Player_GetWalkOffTrait(batter) >= 2 && condition < 4 &&
-        Match_GetBattingDeficit() < Bases_CountOccupied() + 1 && gMatch[2]) {
+    if (((MatchState *)gMatch)->inning >= gMatch[1] && Player_GetWalkOffTrait(batter) >= 2 && condition < 4 &&
+        Match_GetBattingDeficit() < Bases_CountOccupied() + 1 && ((MatchState *)gMatch)->bottom) {
         ADD_POWER_265E0C(20);
     }
-    if ((Player_GetWalkOffTrait(batter) == 1 || Player_GetWalkOffTrait(batter) == 3) && gMatch[0] >= gMatch[1] &&
-        gMatch[2] && condition < 4) {
+    if ((Player_GetWalkOffTrait(batter) == 1 || Player_GetWalkOffTrait(batter) == 3) && ((MatchState *)gMatch)->inning >= gMatch[1] &&
+        ((MatchState *)gMatch)->bottom && condition < 4) {
         if (((AT_BAT_265E0C->runner[1] || AT_BAT_265E0C->runner[2]) && Match_GetBattingDeficit() == 0) ||
             (AT_BAT_265E0C->runner[1] && AT_BAT_265E0C->runner[2] && Match_GetBattingDeficit() == 1)) {
             ADD_CONTACT_265E0C(20);
@@ -457,7 +458,7 @@ void Batter_CalcPowerAndContact(void) {
         AT_BAT_265E0C->reachShown = 1.6f + (2.8f - 1.6f) / 100.0f * (AT_BAT_265E0C->baseContact - 25);
     }
 
-    if ((gMatch[0x1A] | gMatch[0x1B]) == 0) {
+    if ((((MatchState *)gMatch)->strikes | ((MatchState *)gMatch)->balls) == 0) {
         AtBat_ClearPitchList();
         AT_BAT_265E0C->count = 0;
         for (row = 0; row < 3; row++) {

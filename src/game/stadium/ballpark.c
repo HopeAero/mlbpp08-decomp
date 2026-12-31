@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/stadium/types.h"
 #include "engine/system/task.h"
@@ -567,12 +568,12 @@ Vec2f702290 Ballpark_GetDugoutSpot(void *arg0) {
 
 /* Gives the dugout of the team at bat. */
 void Ballpark_GetBattingDugout(void *arg0) {
-    Stadium_GetDugoutSpot(M2C_FIELD(arg0, void **, 0x3C), gMatch[2] == 0);
+    Stadium_GetDugoutSpot(M2C_FIELD(arg0, void **, 0x3C), ((MatchState *)gMatch)->bottom == 0);
 }
 
 /* Gives the dugout of the team in the field. */
 void Ballpark_GetFieldingDugout(void *arg0) {
-    Stadium_GetDugoutSpot(M2C_FIELD(arg0, void **, 0x3C), gMatch[2] != 0);
+    Stadium_GetDugoutSpot(M2C_FIELD(arg0, void **, 0x3C), ((MatchState *)gMatch)->bottom != 0);
 }
 
 void fn_1_702320(void *arg0, void *arg1) {
@@ -600,7 +601,7 @@ void Ballpark_GetOnDeckSpot(void *arg0) {
 extern void fn_1_6E7734_2(void *, int);
 /* Gives the place where the next batter of the team at bat waits. */
 void Ballpark_GetBattingOnDeckSpot(void *arg0) {
-    fn_1_6E7734_2(M2C_FIELD(arg0, void **, 0x3C), gMatch[2] == 0);
+    fn_1_6E7734_2(M2C_FIELD(arg0, void **, 0x3C), ((MatchState *)gMatch)->bottom == 0);
 }
 
 #pragma cplusplus on

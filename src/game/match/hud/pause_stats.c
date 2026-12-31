@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -150,7 +151,7 @@ extern "C" void *PauseStats_Create(void *arg0) {
     s32 pitcher;
     UpdateTask_Create(self);
     self->vt = lbl_1_data_10AF8;
-    self->pitching = gMatch[3] ^ gMatch[2];
+    self->pitching = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
     StepState_Create(self->chooser);
     self->hand = 0;
     self->pageCount = 0;
@@ -374,7 +375,7 @@ void PauseStats_UpdateHidden(void * self_) {
                 (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(gMatch + 0x20000 - 0x60F0));
                 FormIcon_SetPicture(*(void **)(self + 0x258), *(u8 *)(gMatch + 0x20000 - 0x60F5));
                 v = 2;
-                if (gMatch[0x18] == 1) {
+                if (((MatchState *)gMatch)->leftBatter == 1) {
                     v = 1;
                 }
                 *(s32 *)(self + 0x48) = v;
@@ -997,7 +998,7 @@ void PauseStats_UpdatePlace(void * self_) {
     s32 i;
 
     if (self[0x35] == 0) {
-        if (gMatch[0x18] == 1) p = Layout_GetPlace(0x1117, 0x40000184);
+        if (((MatchState *)gMatch)->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x40000184);
         else p = Layout_GetPlace(0x1117, 0x40000174);
     } else {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x40000194);
@@ -1005,7 +1006,7 @@ void PauseStats_UpdatePlace(void * self_) {
     }
     Pane_SetPosXY(self + 0x60, p[0], p[1]);
     if (self[0x35] == 0) {
-        if (gMatch[0x18] == 1) p = Layout_GetPlace(0x1117, 0x4000018C);
+        if (((MatchState *)gMatch)->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x4000018C);
         else p = Layout_GetPlace(0x1117, 0x4000017C);
     } else {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x40000198);
@@ -1013,7 +1014,7 @@ void PauseStats_UpdatePlace(void * self_) {
     }
     Pane_SetPosXY(self + 0x350, p[0], p[1]);
     if (self[0x35] == 0) {
-        if (gMatch[0x18] == 1) p = Layout_GetPlace(0x1117, 0x40000188);
+        if (((MatchState *)gMatch)->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x40000188);
         else p = Layout_GetPlace(0x1117, 0x40000178);
     } else {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x4000019C);
@@ -1032,10 +1033,10 @@ void PauseStats_UpdatePlace(void * self_) {
     if ((*(u8 **)gAtBat)[0x375D8] == 1) {
         Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD78));
         Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD84));
-    } else if (gMatch[0x18] == 1) {
+    } else if (((MatchState *)gMatch)->leftBatter == 1) {
         Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD70));
         Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD7C));
-    } else if (gMatch[0x18] == 0) {
+    } else if (((MatchState *)gMatch)->leftBatter == 0) {
         Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD74));
         Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD80));
     }

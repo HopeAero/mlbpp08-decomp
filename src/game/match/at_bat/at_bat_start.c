@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "FCE6CWidget.h"
@@ -432,7 +433,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -659,7 +660,7 @@ static const u8 lbl_1_rodata_47818[6] = {0x01, 0x02, 0x03, 0x06, 0x08, 0x0A};
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (gMatch[0x1A] == 2 && gMatch[0x1B] == 3 && gMatch[0x1C] == 2) {
+    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -799,12 +800,12 @@ void AtBat_StartHalfInning(void) {
     }
     P[0x767c] = 0;
     AtBat_ResetPitcherSide();
-    if (gMatch[2] != 0) {
+    if (((MatchState *)gMatch)->bottom != 0) {
         f = gMatch[0x9d] == 0;
     } else {
         f = gMatch[0x9c] == 0;
     }
-    m = gMatch[0];
+    m = ((MatchState *)gMatch)->inning;
     if (m == 10 && f != 0) {
         AtBat_SetUpStartingPitcher();
         AtBat_StartWarmUp();
@@ -826,12 +827,12 @@ void AtBat_StartHalfInning(void) {
 void AtBat_StartInningBatter(void) {
     extern s32 Match_HasInnings(void);
     extern void AtBat_ResetForBatter(void);
-    if (gMatch[0x3D2] == 0 && gMatch[0x3D4] == 0 && gMatch[0x51] == 0 && gMatch[0x6CA] != 0) {
+    if (((MatchState *)gMatch)->unk3D2 == 0 && ((MatchState *)gMatch)->unk3D4 == 0 && gMatch[0x51] == 0 && gMatch[0x6CA] != 0) {
         if (Match_HasInnings() != 0 && gMatch[0x4E] == 0) {
             CpuSub_UpdatePitcher();
         }
     }
-    if (gMatch[0x4E] == 0 || gMatch[0x3D2] != 0) {
+    if (gMatch[0x4E] == 0 || ((MatchState *)gMatch)->unk3D2 != 0) {
         CpuSub_SetStep(0);
         gMatch[0x4E] = 0;
         AtBat_ClearPlans();

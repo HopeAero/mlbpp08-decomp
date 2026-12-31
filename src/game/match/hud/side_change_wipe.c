@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -621,7 +622,7 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     }
     { Color_BB0DC scale; Node3D_SetScale(&self->emblem, Math_SetVec4(&scale, 1.0f, 0.8571f, 1.0f)); }
     if (Team_IsMii(emblem) != 0) {
-        u8 away = (gMatch[3] ^ gMatch[2]) != 0;
+        u8 away = (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) != 0;
         image = FileData_LoadTexture(madeEmblems_BB0DC[12].file, madeEmblems_BB0DC[12].image);
         palette = FileData_LoadPalette(madeEmblems_BB0DC[12].file, madeEmblems_BB0DC[12].palette[away]);
             {

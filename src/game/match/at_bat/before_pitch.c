@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "FCE6CWidget.h"
@@ -419,7 +420,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (*(u8 **)(gMatch + 0x19EF4))[0x885] = 1;
+        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
     }
 }
 
@@ -562,7 +563,7 @@ void AtBat_NotifyCatcher(void *arg0);
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (gMatch[0x1A] == 2 && gMatch[0x1B] == 3 && gMatch[0x1C] == 2) {
+    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -834,7 +835,7 @@ u8 Pitcher_HasReachedPickoffFrame(void) {
     v = ((f32 (*)(s32))Anim_GetControllerFrame)(((s32 (*)(s32))PlateGroup_GetPitcherAnim)(((s32 (*)(void *))AtBatScene_GetPlateGroup)(AtBatScene_Get())));
     t = *(u8 *)((u8 *)gAtBat[0] + 0x37584);
     if (t == 1) {
-        if (gMatch[0x19] != 0) {
+        if (((MatchState *)gMatch)->leftPitcher != 0) {
             return v >= 8.0f;
         }
         return v >= 9.5f;
@@ -843,7 +844,7 @@ u8 Pitcher_HasReachedPickoffFrame(void) {
         return v >= 24.0f;
     }
     if (t == 3) {
-        if (gMatch[0x19] != 0) {
+        if (((MatchState *)gMatch)->leftPitcher != 0) {
             return v >= 9.5f;
         }
         return v >= 8.0f;
@@ -887,12 +888,12 @@ void AtBat_NotifyPitcher(void *arg0) {
 /* Tells the pitcher how the at-bat ended, so that he celebrates, is annoyed or goes on. */
 void AtBat_NotifyPitcherOfResult(void) {
     if (AtBatScene_Get() != 0) {
-        if (gMatch[0x1a] > 2 && gMatch[0x1c] == 2) {
+        if (((MatchState *)gMatch)->strikes > 2 && ((MatchState *)gMatch)->outs == 2) {
             if (Match_GetBattingDeficit() >= 0) {
                 u8 *g = gMatch;
                 u8 *h = g + 0x20000;
                 if ((*(u8 **)(h - 0x6110) + g[0])[0x806] == 0 || (*(u8 **)(h - 0x60fc))[0xb] == 0) {
-                    if (Match_GetBattingDeficit() > 0 && gMatch[0] >= gMatch[1]) {
+                    if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= gMatch[1]) {
                         AtBat_NotifyPitcher((void *)0x16);
                     } else {
                         AtBat_NotifyPitcher((void *)0xa);
@@ -901,7 +902,7 @@ void AtBat_NotifyPitcherOfResult(void) {
                 }
                 return;
             }
-        } else if (gMatch[0x1b] == 4
+        } else if (((MatchState *)gMatch)->balls == 4
                    && ((u8 *)gAtBat[0])[0x37857] == 0
                    && ((u8 *)gAtBat[0])[0x375d7] == 0
                    && ((u8 *)gAtBat[0])[0x37713] != 3) {
@@ -1046,7 +1047,7 @@ void Fielder_PlayIdleGesture(void) {
     (*(s32 *)(P + P[0x75d5] * 0x24 + 0x79c4))--;
     if (*(s32 *)(P + P[0x75d5] * 0x24 + 0x79c4) == 0) {
         s32 x = Random_GetBelow_8005F600(5);
-        if (gMatch[0x16] != 0) {
+        if (((MatchState *)gMatch)->rain != 0) {
             if (x < 2) {
                 ((s32 (*)())Fielder_PlayMotionBeforePitch)(P[0x75d5], 0x1ac);
             } else if (x == 2) {

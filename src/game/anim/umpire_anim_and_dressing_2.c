@@ -1,5 +1,6 @@
 /* Functions from 0x001495FC to 0x0014BF54 of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -1301,13 +1302,13 @@ void Look_DressForMatch(void *self, u32 id, u8 *data) {
         if (e == 0) {
             if (id == (u32)MatchCrew_GetFirstCoach(g)) {
                 if (*(u16 *)((u8 *)gGameState + 4) == 0) {
-                    if (gMatch[2] == 0) {
+                    if (((MatchState *)gMatch)->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 10));
                     } else {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 1, 10));
                     }
                 } else {
-                    if (gMatch[2] == 0) {
+                    if (((MatchState *)gMatch)->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 1, 10));
                     } else {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 10));
@@ -1315,13 +1316,13 @@ void Look_DressForMatch(void *self, u32 id, u8 *data) {
                 }
             } else if (id == (u32)MatchCrew_GetThirdCoach(g)) {
                 if (*(u16 *)((u8 *)gGameState + 4) == 0) {
-                    if (gMatch[2] == 0) {
+                    if (((MatchState *)gMatch)->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 11));
                     } else {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 1, 11));
                     }
                 } else {
-                    if (gMatch[2] == 0) {
+                    if (((MatchState *)gMatch)->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 1, 11));
                     } else {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 11));
@@ -1686,7 +1687,7 @@ void Look_ApplyUniform(void *self, u32 id, u8 *data) {
     } else {
         p = *(u8 **)(data + 0x894);
         if (p != 0 && (p[0x1B] & 4)) {
-            if (data == *(u8 **)(gMatch + 0x19EFC)) {
+            if (data == ((MatchState *)gMatch)->home) {
                 if (flag == 0) {
                     Model_SetUniform(self, UniformPainter_GetUniform((void *)UniformPainter_Get(), 0));
                 } else {

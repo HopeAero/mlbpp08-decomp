@@ -456,27 +456,27 @@ void Fielder_StartRunFromStand(void) {
 static inline u8 Pressed35F24C(void) {
     u32 b;
     if (gAtBat[0x37584] != 0) return 1;
-    b = *(u32 *)((u8 *)gMatch + 0xA8) & 0x7E;
+    b = ((MatchState *)gMatch)->flags & 0x7E;
     if (b != 0) {
-        *(u32 *)((u8 *)gCurrentFielder + 0x14C) |= b;
-        *(u32 *)((u8 *)gMatch + 0xA8) = 0;
+        ((FieldFielder *)gCurrentFielder)->buttons |= b;
+        ((MatchState *)gMatch)->flags = 0;
     }
-    return (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x7E) != 0;
+    return (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) != 0;
 }
 /* One frame of a fielder right after tagging a runner; he can throw at once. */
 void Fielder_UpdateAfterTag(void) {
-    u16 ang = *(u16 *)((u8 *)gCurrentFielder + 0x32);
+    u16 ang = ((FieldFielder *)gCurrentFielder)->way;
     if ((u8)Fielder_TagNearbyRunners() == 0) {
-        if (((u8 *)gCurrentFielder)[0xD] == 1) {
-            if ((*(u16 *)((u8 *)gCurrentFielder + 0x48))-- != 0) {
+        if (((FieldFielder *)gCurrentFielder)->step == 1) {
+            if ((((FieldFielder *)gCurrentFielder)->timer)-- != 0) {
                 ((s32 (*)())Math_AddToAngle)(&ang, 0x2D);
-                Fielder_SetDir(((u8 *)gField)[0x31FC], ang);
+                Fielder_SetDir(((FieldPlay *)gField)->now, ang);
             } else {
                 Fielder_HoldBallStill();
             }
         } else if (Pressed35F24C()) {
             Fielder_ThrowToOrderedBase();
-        } else if ((*(u16 *)((u8 *)gCurrentFielder + 0x48))-- == 0) {
+        } else if ((((FieldFielder *)gCurrentFielder)->timer)-- == 0) {
             Fielder_HoldBallStill();
         }
     }

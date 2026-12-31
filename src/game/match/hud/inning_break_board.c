@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -809,7 +810,7 @@ public:
 };
 /* Puts the logo of the team that is going to bat. */
 extern "C" void InningBreakBoard_RefreshTeam(void *arg0) {
-    u8 *p = *(u8 **)(gMatch + 0x19EF4);
+    u8 *p = ((MatchState *)gMatch)->teams[1];
     u8 id;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
         SeasonTeamCell_SetMatchTeam(*(void **)((char *)arg0 + 0x314), p);
@@ -832,7 +833,7 @@ extern "C" void InningBreakBoard_RefreshBatters(void *a0) {
     s32 i = 0;
     u8 *p = buf;
     u8 idx;
-    u8 *rec = *(u8 **)(gMatch + 0x19EF4);
+    u8 *rec = ((MatchState *)gMatch)->teams[1];
     for (; i < 3; i++) {
         *p = rec[5] + i;
         if (*p > 8) {

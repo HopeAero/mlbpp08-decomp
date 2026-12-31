@@ -208,13 +208,13 @@ extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
+    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
         return 1;
     }
     return 0;
@@ -1626,7 +1626,7 @@ void fn_1_32EF54(void) {
 
 void fn_1_32EF58(void) {
     extern u8 *gMatch;
-    gMatch[4] = gGameState[0x1F];
+    ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
     (*(u8 **)&gHomeRunMode)[0x100E] = gGameState[0x1F];
     (*(u8 **)&gHomeRunMode)[0xFEF] = gGameState[0x1F];
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
@@ -314,27 +315,27 @@ void RangersBallpark_Build(void *arg0) {
 
 /* Changes the wind of Rangers Ballpark (Texas): it always blows the same way and only its strength changes. */
 void RangersBallpark_ChangeWind(u8 *arg0, s32 arg1) {
-    if (gMatch[0x11] == 0 || arg0[0x794] != 0) {
-        gMatch[0x11] = 0;
-        gMatch[0x12] = 0;
-        gMatch[0x14] = 0;
-        gMatch[0x13] = 0;
+    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
+        ((MatchState *)gMatch)->wind = 0;
+        ((MatchState *)gMatch)->windSpeed = 0;
+        ((MatchState *)gMatch)->windFrom = 0;
+        ((MatchState *)gMatch)->unk13 = 0;
     } else {
-        gMatch[0x14] = 3;
-        gMatch[0x13] = 3;
+        ((MatchState *)gMatch)->windFrom = 3;
+        ((MatchState *)gMatch)->unk13 = 3;
         if (arg1 != 0) {
-            gMatch[0x12] = Random_GetBelow_8005F600(3) + 1;
+            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            gMatch[0x12]++;
+            ((MatchState *)gMatch)->windSpeed++;
         } else if ((u32)Random_GetBelow_8005F600(4) == 1) {
-            gMatch[0x12]--;
+            ((MatchState *)gMatch)->windSpeed--;
         }
-        if (gMatch[0x12] > 3) {
-            gMatch[0x12] = 3;
+        if (((MatchState *)gMatch)->windSpeed > 3) {
+            ((MatchState *)gMatch)->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, gMatch[0x14], gMatch[0x12]);
+    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
 }
 
 #pragma cplusplus on
