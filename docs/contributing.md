@@ -22,7 +22,7 @@ It builds and has to end with `nothing was lost`.
 
    | Change | How |
    | --- | --- |
-   | Fields of structures, local variables, comments | directly in the `.c` |
+   | Fields of structures, local variables, comments | directly in the `.c`, or in the `.h` that declares them |
    | Functions and global data | `python tools/rename.py OLD NEW`, which changes `symbols.txt`, sources and documents at once |
    | Move or rename a file | `git mv`, and its path in `configure.py` and `splits.txt` (and its name in `__sinit_\name_c` of `symbols.txt`, if there is one); then `python tools/files_index.py`, which writes `docs/files.md` and `docs/es/archivos.md` again |
    | Code that does not match yet | in its `.c`; then `python tools/check.py --update` |
@@ -44,11 +44,20 @@ progress table of the two READMEs. They are written again at each sync of the de
 | Global data | `g` + `PascalCase` | `gHitFlightRates` |
 | Function | `Area_VerbObject` | `Ball_PredictLanding` |
 
-- Each file declares its own structures. The same object must have the same field names in every file, but do not join them
-  in a common header: it changes what the compiler sees.
 - The same `unk30` can be in several structures of a file with different meanings: do not search and replace blindly.
 - `#pragma` lines, odd compiler versions and strange ways of writing are there on purpose.
 - The comparison does not see `case` values or the contents of tables. Look at those with special care.
+
+## Headers
+
+**Shared types, functions and data are declared once, in a header.** The `.c` files include it and do not declare them again.
+
+- What only one file uses stays in that file.
+- The signature in the header is the one of the function's definition, not the one that some caller guessed.
+- If a file stops matching with the header, first try a cast in the call or the right type for the variable. A local
+  declaration is only accepted if `python tools/check.py` shows that it is needed, with a comment that says why.
+- Older files still declare everything by themselves. They are moved to headers little by little, checking each batch;
+  until then, the same object must have the same field names in every file.
 
 ## What never goes into the repository
 

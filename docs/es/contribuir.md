@@ -22,7 +22,7 @@ Compila y tiene que terminar con `nothing was lost` (no se perdió nada).
 
    | Cambio | Cómo |
    | --- | --- |
-   | Campos de estructuras, variables locales, comentarios | directamente en el `.c` |
+   | Campos de estructuras, variables locales, comentarios | directamente en el `.c`, o en el `.h` que los declara |
    | Funciones y datos globales | `python tools/rename.py VIEJO NUEVO`, que cambia a la vez `symbols.txt`, las fuentes y los documentos |
    | Mover o renombrar un archivo | `git mv`, y su ruta en `configure.py` y en `splits.txt` (y su nombre en `__sinit_\nombre_c` de `symbols.txt`, si lo hay); después `python tools/files_index.py`, que vuelve a escribir `docs/files.md` y `docs/es/archivos.md` |
    | Código que aún no coincide | en su `.c`; después `python tools/check.py --update` |
@@ -45,11 +45,21 @@ la duda en `DUDAS.md`.
 | Dato global | `g` + `PascalCase` | `gHitFlightRates` |
 | Función | `Area_VerboObjeto` | `Ball_PredictLanding` |
 
-- Cada archivo declara sus propias estructuras. El mismo objeto debe tener los mismos nombres de campo en todos, pero no hay
-  que juntarlas en una cabecera común: cambia lo que ve el compilador.
 - El mismo `unk30` puede estar en varias estructuras de un archivo con significados distintos: no buscar y reemplazar a ciegas.
 - Los `#pragma`, las versiones raras de compilador y las formas extrañas de escribir están a propósito.
 - La comparación no ve los valores de los `case` ni el contenido de las tablas. Mirarlos con especial cuidado.
+
+## Cabeceras
+
+**Los tipos, funciones y datos compartidos se declaran una sola vez, en una cabecera.** Los `.c` la incluyen y no los vuelven
+a declarar.
+
+- Lo que solo usa un archivo se queda en ese archivo.
+- La firma de la cabecera es la de la definición de la función, no la que supuso quien la llama.
+- Si un archivo deja de coincidir con la cabecera, primero se prueba un cast en la llamada o el tipo correcto de la variable.
+  Una declaración local solo se acepta si `python tools/check.py` demuestra que hace falta, con un comentario que diga por qué.
+- Los archivos antiguos todavía declaran todo por su cuenta. Se pasan a cabeceras poco a poco, comprobando cada tanda;
+  mientras tanto, el mismo objeto debe tener los mismos nombres de campo en todos.
 
 ## Lo que nunca va al repositorio
 
