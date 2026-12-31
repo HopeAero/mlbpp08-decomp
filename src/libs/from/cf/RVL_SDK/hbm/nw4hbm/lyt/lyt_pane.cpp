@@ -3,6 +3,9 @@
 #include "revolution/hbm/nw4hbm/lyt/common.h"
 #include "revolution/hbm/nw4hbm/lyt/layout.h"
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace {
 using namespace nw4hbm;
 using namespace nw4hbm::lyt;

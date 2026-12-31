@@ -43,7 +43,7 @@ extern DSPTaskInfo* __DSP_last_task;
 
 
 BOOL __DSP_rude_task_pending;
-u32 lbl_8031B6A0;
+DSPTaskInfo *__DSP_tmp_task;
 DSPTaskInfo* __DSP_tmp_task;
 
 extern DSPTaskInfo* __DSP_rude_task;
@@ -356,7 +356,7 @@ void __DSP_remove_task(DSPTaskInfo* task) {
 }
 
 DSPTaskInfo * __DSP_rude_task;
-extern u32 lbl_8031B6A0;
+extern DSPTaskInfo *__DSP_tmp_task;
 extern DSPTaskInfo * __DSP_last_task;
 extern DSPTaskInfo * __DSP_first_task;
 extern DSPTaskInfo * __DSP_curr_task;

@@ -307,4 +307,4 @@ void bta_hh_trace_dev_db(void) {
     APPL_TRACE(DEBUG, "*********************************************************");
 }
 
-const u32 lbl_8031CAD0[2];
+BD_ADDR const bd_addr_null;

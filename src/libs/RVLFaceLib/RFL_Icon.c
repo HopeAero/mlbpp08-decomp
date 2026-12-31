@@ -155,4 +155,4 @@ void RFLSetIconDrawDoneCallback(RFLCallback callback) {
     RFLiGetManager()->iconDrawCb = callback;
 }
 
-const s32 lbl_8031C258[2] = { 4, 0 };
+const s32 __EXIFreq[2] = { 4, 0 };

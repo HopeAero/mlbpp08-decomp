@@ -411,4 +411,4 @@ void __malloc_free_all(){
 
 const unsigned long fix_pool_sizes[6] = { 4, 12, 20, 36, 52, 68 };
 u32 __msl_constraint_handler;
-u32 lbl_8031B908[2];
+u32 errno[2];

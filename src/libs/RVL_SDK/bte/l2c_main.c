@@ -542,4 +542,4 @@ void l2c_process_held_packets(BOOLEAN timed_out) {
     }
 }
 
-u32 lbl_8030C148[262];
+u32 rfc_cb[262];

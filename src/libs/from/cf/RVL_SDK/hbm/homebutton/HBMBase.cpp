@@ -13,6 +13,9 @@
 
 #include <cstring>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 struct AnmControllerTable
 {
     int pane;

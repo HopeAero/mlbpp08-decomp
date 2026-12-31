@@ -110,9 +110,9 @@ typedef struct GXRenderModeObj {
     u8 vfilter[7];
 } GXRenderModeObj;
 
-extern GXRenderModeObj lbl_80229AD0;
-extern GXRenderModeObj lbl_80229B84;
-extern GXRenderModeObj lbl_80229B48;
+extern GXRenderModeObj GXNtsc480IntDf;
+extern GXRenderModeObj GXPal528IntDf;
+extern GXRenderModeObj GXMpal480IntDf;
 extern char lbl_80155DF0[];
 extern char lbl_80155E00[];
 u32 VIGetTvFormat(void);
@@ -1630,7 +1630,7 @@ void Gfx_PickRenderMode(void *arg0) {
     case 0:
         {
             s32 h = *(s32 *)((u8 *)arg0 + 0x1ED0);
-            CopyRenderModeObj(p, &lbl_80229AD0);
+            CopyRenderModeObj(p, &GXNtsc480IntDf);
             p->viWidth = 640;
             p->viXOrigin = (720 - p->viWidth) / 2;
             p->viHeight = h;
@@ -1641,10 +1641,10 @@ void Gfx_PickRenderMode(void *arg0) {
         }
         break;
     case 1:
-        CopyRenderModeObj(p, &lbl_80229B84);
+        CopyRenderModeObj(p, &GXPal528IntDf);
         break;
     case 2:
-        CopyRenderModeObj(p, &lbl_80229B48);
+        CopyRenderModeObj(p, &GXMpal480IntDf);
         break;
     default:
         OSPanic(lbl_80155DF0, 0x7B0, lbl_80155E00);

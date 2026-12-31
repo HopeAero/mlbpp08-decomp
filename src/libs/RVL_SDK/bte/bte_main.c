@@ -73,7 +73,6 @@ static BOOLEAN enable_dbg_msg;
 UINT8 volatile bte_target_mode;
 extern u8 lbl_8031A8E8[];
 OSAlarm _bte_alarm;
-u32 lbl_8031B7C8;
 
 
 /*******************************************************************************
@@ -150,7 +149,7 @@ void bta_usb_close_evt(INT8 param_1) {
     }
 }
 
-const u8 lbl_8012C860[12] = { 64, 2, 4, 0, 0, 15, 32, 0, 19, 136, 0, 0 };
+const u8 bta_dm_cfg[12] = { 64, 2, 4, 0, 0, 15, 32, 0, 19, 136, 0, 0 };
 const u8 lbl_8012C86C[12] = { 0, 2, 1, 14, 1, 2, 14, 2, 2, 18, 255, 1 };
 const u8 lbl_8012C878[20] = { 0, 5, 0, 10, 255, 1, 8, 255, 1, 6, 255, 1, 7, 255, 1, 18, 255, 2, 0, 0 };
 const u8 lbl_8012C88C[76] = {

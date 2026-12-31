@@ -4,6 +4,9 @@
 
 #include <new.h>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 struct TextureFlipInfo {
     /* 0x00 */ u8 coords[4][2];
     /* 0x08 */ u8 idx[2];

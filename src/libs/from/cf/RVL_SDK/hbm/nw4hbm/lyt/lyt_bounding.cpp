@@ -6,6 +6,9 @@
 
 #include "revolution/hbm/nw4hbm/ut.h"
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace nw4hbm {
 namespace lyt {
 

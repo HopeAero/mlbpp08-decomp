@@ -3,6 +3,9 @@
 #include "nw4r/ut/LinkList.h"
 #include <revolution/types.h>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace nw4r {
     namespace ut {
         namespace detail {

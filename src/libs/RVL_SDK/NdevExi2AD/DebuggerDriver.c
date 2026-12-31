@@ -132,7 +132,7 @@ void DBOpen(void) {}
 
 void DBClose(void) {}
 
-u32 lbl_8031AA10[2] = { 0x7fffffff, 0 };
+u32 __float_nan[2] = { 0x7fffffff, 0 };
 u32 gap_10_8031B8A4_sbss;
 u32 __DBRecvDataSize;
 u32 __DBRecvMail;

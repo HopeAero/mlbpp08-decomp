@@ -8,6 +8,9 @@
 
 #include <string.h>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 static const GXColorS10 DefaultBlackColor = {0, 0, 0, 0};
 
 #if defined(VERSION_R4QK01)

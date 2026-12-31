@@ -563,12 +563,12 @@ void Heap_Free(void *heapArg, void *ptr) {
 
 s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
     M2C_UNK OSFreeToHeap(s32, s32);
-    extern s32 lbl_8031A598;
+    extern s32 __OSCurrHeap;
     s32 var_r0;
     s32 var_r0_2;
 
     if (arg0 != NULL) {
-        OSFreeToHeap(lbl_8031A598, *arg0);
+        OSFreeToHeap(__OSCurrHeap, *arg0);
         *arg0 = 0;
         if ((arg1 > 0) && (arg0 != NULL)) {
             if (((u32) M2C_FIELD(&gMem1Heap, u32 *, 0) <= (u32) arg0) && ((u32) arg0 < (u32) (M2C_FIELD(&gMem1Heap, u32 *, 0) + M2C_FIELD(&gMem1Heap, s32 *, 4)))) {

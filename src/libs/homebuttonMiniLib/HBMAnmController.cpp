@@ -5,6 +5,9 @@
 #include <nw4r/lyt.h>
 #include <nw4r/ut.h>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace homebutton {
 
 GroupAnmController::GroupAnmController() : mpGroup(), mpAnimGroup() {}

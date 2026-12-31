@@ -83,7 +83,7 @@ BOOL AXFXReverbHiExpInit(AXFX_REVERBHI_EXP* reverb) {
 }
 
 /* starts the effect again with its present parameters */
-s32 fn_800BC288(void *fx) {
+s32 AXFXReverbHiExpSettings(void *fx) {
     s32 inner;
     s32 outer;
     s32 undo;

@@ -3,6 +3,9 @@
 #include "string.h"
 #include "revolution/os.h"
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace homebutton {
 
 RemoteSpk* RemoteSpk::spInstance;

@@ -2,6 +2,9 @@
 
 #include <homebuttonMiniLib.h>
 
+extern "C" void Memory_Delete(void *);
+inline void operator delete(void *p) { Memory_Delete(p); }
+
 namespace homebutton {
 
 void FrameController::init(int anmType, f32 maxFrame, f32 minFrame, f32 delta) {
