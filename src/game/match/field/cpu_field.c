@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/field/types.h"
 #include "game/match/field/fielder.h"
 #include "game/match/field/fielder_catch.h"
 #include "game/match/field/fielder_with_ball.h"
@@ -18,7 +20,6 @@ extern void Vec_NormalizeSelf(void *);
 extern void *gStadiumMesh;
 
 extern void *gField;
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern u8 Math_GetEighth(u16);
 
@@ -73,7 +74,6 @@ extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void *gMatch;
 extern f32 gBasePositions[];
-typedef struct { f32 x, y; } V2_36C4FC;
 extern V2_36C4FC gRundownSpots[];
 static inline s32 fn_1_368984_check(void) {
     u8 *p = gField;
@@ -86,7 +86,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();
@@ -261,7 +260,6 @@ const u8 fieldLimits372358[1][8] = {
     {32, 19, 9, 5, 1, 1, 0, 0}
 };
 const u8 fieldLimitsLate372358[8] = {65, 45, 20, 11, 2, 2, 0, 0};
-typedef struct SteerPt { f32 x, y; } SteerPt;
 #define STEER_OR(a) \
     { \
         SteerBits tbl = {{2, 4, 8, 16, 32}}; \
@@ -278,7 +276,6 @@ typedef struct SteerPt { f32 x, y; } SteerPt;
         u8 *q = (u8 *)gField + ((u8 *)gField)[0x31FC] * 0x150; \
         Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), ((SteerPt *)gBasePositions)[a].x, ((SteerPt *)gBasePositions)[a].y), q + 0x3F8, q + 0x3FA); \
     }
-typedef struct SteerBits { u32 v[5]; } SteerBits;
 #define STEER_OR_V(a, v) \
     { \
         SteerBits tbl = {{2, 4, 8, 16, 32}}; \

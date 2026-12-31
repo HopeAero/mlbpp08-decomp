@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/memory.h"
 #include "pair.h"
 #include "engine/gfx/random.h"
@@ -10,16 +11,7 @@
 #include "game/season/player_generator.h"
 #include "game/season/season_setup_and_calendar.h"
 #pragma cplusplus on
-class Unk4CE03C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-};
 static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-class Unk4DC208 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -67,14 +59,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class Unk4C092C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(void *);
-};
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
@@ -168,7 +152,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(void *, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);

@@ -1,5 +1,7 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -28,9 +30,6 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture_group.h"
 #include "game/edit/looks_editor.h"
-#pragma cplusplus on
-class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
-#pragma cplusplus reset
 
 extern void *lbl_1_data_40014[];
 void *PitchReplayPanel_Create(void *, void *);
@@ -53,7 +52,6 @@ extern void PitchResult_ShowTeam(void *);
 extern void PitchPlotResult_FillTeamTypes(void *);
 extern s32 PitchPlotResult_ShowPreviousPitch(void *);
 #pragma cplusplus on
-struct VObj1AAB3C { virtual ~VObj1AAB3C(); };
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus reset
 typedef struct { u16 v[7]; } U16x7;
@@ -64,44 +62,6 @@ s32 PitchResult_GetChosenResult(void *arg0);
 u16 PitchPlotResult_ClassifyResult(void *arg0, u16 arg1);
 extern void PitchMark_LoadPicture(void *);
 #pragma cplusplus on
-struct Obj7FC4 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-struct ObjVt08 {
-    virtual void vf08(int);
-};
-struct ObjVtC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
-};
-struct ObjVtE4 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void *vfDC(); virtual void vfE0(); virtual void vfE4();
-};
 struct ObjVt40 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -536,7 +496,6 @@ void *PitchReplayPanel_New(void *arg0) {
     return obj;
 }
 #pragma cplusplus on
-struct Vb1A88E8 { f32 x, y, z, w; };
 typedef Vb1A88E8 V1A88E8 __attribute__((aligned(16)));
 struct Icon1A88E8 { s32 index; u32 pos; };
 struct IconSet1A88E8 { Icon1A88E8 at[2][2]; };
@@ -907,8 +866,6 @@ extern "C" void PitchPlotResult_HideMarks(void *arg0) {
 #pragma c99 on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct VS1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
-struct VM1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
 extern "C" void PitchReplayPanel_SetType(void *arg0, s32 arg1);
 extern "C" void PitchReplayPanel_SetMark(void *arg0);
 extern "C" s32 PitchPath_Clear(float *arg0);

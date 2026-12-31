@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
@@ -33,9 +34,6 @@ void TableSlide_SetPart(void *, s32, s32);
 #ifdef __cplusplus
 }
 #endif
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -88,7 +86,6 @@ extern void TableSlide_InitPart(void *);
 extern void Slide_SetForgetsAtEnd(void *, s32);
 extern void TableSlide_SetFixedAcross(u8 *, int, u8);
 extern void TableSlide_SetFixedDown(u8 *, int, u8);
-
 
 #pragma dont_inline on
 
@@ -154,7 +151,6 @@ extern void TableSlide_SetFixedDown(u8 *, int, u8);
 
 #pragma ppc_iro_level reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -200,7 +196,6 @@ extern void TableSlide_SetFixedDown(u8 *, int, u8);
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling once
 #pragma dont_inline off
@@ -980,7 +975,6 @@ const f32 lbl_1_rodata_14DD0[2] = { 0.0f, 0.0f };
 const s32 lbl_1_rodata_14DD8[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
 
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
-
 
 #pragma dont_inline on
 #pragma dont_inline reset

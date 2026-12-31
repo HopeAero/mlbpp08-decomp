@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/system/types.h"
 #include "engine/memory.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/scoreboard.h"
@@ -29,7 +31,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-typedef struct { s32 a, b; void *c; } PmfB81F4;
 static PmfB81F4 lbl_1_data_F628 = { 0, -1, (void *)GameRoot_RunStart };
 static PmfB81F4 lbl_1_data_F634 = { 0, -1, (void *)GameRoot_RunStart };
 static char lbl_1_data_F640[] = "StepInitialize";
@@ -41,10 +42,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -349,15 +346,6 @@ struct StackAE0C {
 
 #pragma dont_inline reset
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} AC738_Vec;
-typedef struct {
-    AC738_Vec vec;
-    s32 unkC;
-} AC738_Entry;
 void StepStack_Run(void *, AC738_Entry *, int);
 
 #pragma schedule off

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/memory.h"
@@ -23,22 +24,6 @@
 extern "C" {
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-class VObj4E4030 {
-public:
-    virtual void vf08(s32);
-};
-struct Obj4E3F3C {
-    void *vtbl0; void *vtbl4; s32 unk8; s32 unkC; s32 unk10;
-    void *vtbl14; VObj4E4030 *obj; void *link;
-    u8 pad[0x190];
-    void *vtbl1B0; s32 unk1B4;
-};
-#pragma cplusplus reset
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -133,7 +118,6 @@ extern __declspec(section ".data") u32 gSeasonState;
 extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
-
 
 #pragma dont_inline on
 
@@ -239,9 +223,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 

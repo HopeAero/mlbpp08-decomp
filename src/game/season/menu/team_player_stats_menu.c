@@ -1,5 +1,7 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -37,21 +39,6 @@ extern void CursorFrame_SetStill(void *, s32);
 extern void *StatsRowList_GetCursor(void *, s32);
 
 #pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-struct V555FC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(int); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(int);
-};
-struct VObj55AE30 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 struct VObj5559D8 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
@@ -69,8 +56,6 @@ struct VObj5559D8 {
 };
 #pragma cplusplus reset
 
-struct T555A84 { s32 a, b, c; };
-struct TT555A84 { struct T555A84 t[4]; };
 void TeamPlayerStatsMenu_InstallStepMethod(void *, void *);
 void SeasonScreen_Build(void *);
 void fn_1_10C98(void *, s32);
@@ -110,10 +95,6 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsHelpPressed();

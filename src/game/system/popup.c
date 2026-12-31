@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -36,12 +37,6 @@ extern u8 *gMatch;
 
 #pragma cplusplus on
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 typedef void (P25E::*P25EFn)(int);
 
 
@@ -128,8 +123,6 @@ extern "C" {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u8 a, b, c, d[13]; } E265184;
-typedef struct { E265184 e[300]; s32 n; } H265184;
 static inline E265184 *get265184(H265184 *h, s32 k) {
     if (k >= 0 && k <= h->n) return &h->e[h->n - k];
     return 0;
@@ -247,12 +240,6 @@ s32 Input_IsRightPressed(s32 pad);
 s32 Input_IsLeftPressed(s32 pad);
 
 #pragma cplusplus on
-struct VObj270154b {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
 
 #pragma opt_loop_invariants off
 #pragma legacy_struct_alignment on
@@ -1306,7 +1293,6 @@ extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-typedef struct { u16 c[9]; } Tab27BD58;
 __declspec(section ".rodata") static Tab27BD58 from_27BD58_22FF4 = { { 0xDC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
 __declspec(section ".rodata") static Tab27BD58 lbl_1_rodata_23008 = { { 0xFC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
 #pragma legacy_struct_alignment on
@@ -1365,9 +1351,7 @@ static inline s32 len27BF88(const u16 *s) {
     }
     return n;
 }
-typedef struct Table27BF88_1 { u16 v[14]; } Table27BF88_1;
 __declspec(section ".rodata") static Table27BF88_1 lbl_1_rodata_2301C = { { 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cc,0x00eb,0xffff } };
-typedef struct Table27BF88_2 { u16 v[14]; } Table27BF88_2;
 __declspec(section ".rodata") static Table27BF88_2 lbl_1_rodata_23038 = { { 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cd,0x00eb,0xffff } };
 /* seven numbers that no function of the file reads */
 const f32 lbl_1_rodata_23054[7] = { -26.0f, 56.0f, 0.5f, 0.5f, 210.0f, 32.0f, 0.0f };

@@ -1,5 +1,6 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/gfx/random.h"
 #include "game/league/league_team_menus.h"
 #include "game/life/life_club_offers_panel.h"
@@ -33,38 +34,18 @@ const u16 lbl_1_rodata_2BA88[] = { 0, 0xFFFF };
 const u16 lbl_1_rodata_2BA8C[] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF };
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
-struct VObj4615B0 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int a);
-};
 inline void fn_1_4615B0_call(void *p) {
     ((VObj4615B0 *)p)->vf10(0);
 }
 inline void VObj4615B0_vf10(void *p, int a) {
     ((VObj4615B0 *)p)->vf10(a);
 }
-class Obj462108 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj462108_vf14(void *p) {
     return (*(Obj462108 **)p)->vf14();
 }
-class Obj464214 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 inline void *Obj464214_vf14(Obj464214 **p) {
     return (*p)->vf14();
 }
-class Obj46CD30 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj46CD30_vf14(void *p) {
     return (*(Obj46CD30 **)p)->vf14();
 }
@@ -226,7 +207,6 @@ s32 Life_GetPlayerId(void);
 s32 Season_IsAllStarDay(void *);
 s32 Season_IsInPeriod(void *, s32, s32);
 void Life_AddMoney(s32);
-typedef struct { u32 v[6]; } Record465938;
 extern const Record465938 lbl_1_rodata_2BAF8;
 extern const Record465938 lbl_1_rodata_2BB10;
 
@@ -304,7 +284,6 @@ u32 fn_1_46C794(void *);
 
 #pragma use_lmw_stmw reset
 
-typedef struct Entry46DA54 { u16 id; u16 flags; } Entry46DA54;
 #pragma use_lmw_stmw on
 #pragma function_align 4
 

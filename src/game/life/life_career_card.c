@@ -1,5 +1,7 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -19,9 +21,6 @@
 #include "engine/file/surf_builder.h"
 #include "game/life/life_trait_panel.h"
 #pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
 struct D890C_Holder {
     D6A40_Del *object;
 };
@@ -107,20 +106,7 @@ extern void LifeCareerCard_BuildTeams(void *);
 extern void LifeCareerCard_Refresh(void *);
 
 #pragma cplusplus on
-class Obj40B4AC {
-public:
-    virtual void f8();
-    virtual void fC();
-    virtual void f10();
-    virtual void f14();
-    virtual void f18();
-    virtual void f1C(s32 a);
-    virtual void f20();
-    virtual void f24();
-    virtual void f28(f32 x, f32 y);
-};
 static inline void vA40B4AC(void *p, s32 a) { ((Obj40B4AC *)p)->f1C(a); }
-typedef struct { f32 x, y; } P40B4AC;
 static inline void vB40B4AC(void *p, P40B4AC *v) { ((Obj40B4AC *)p)->f28(v->x, v->y); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec40B4AC;

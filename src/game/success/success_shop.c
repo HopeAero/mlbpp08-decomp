@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -56,24 +57,11 @@ extern void SuccessShop_UpdateScrollBar(void *);
 extern void SuccessShop_DrawArrows(void *);
 extern u32 lbl_1_data_5B178[];
 extern void CursorFrame_SetSize(void *, f32, f32);
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 
-#pragma cplusplus reset
 extern s32 SuccessItem_FindGearSlot(void *, s32, s32);
-
 
 extern u32 SuccessShop_Slide(void*, int);
 
-#pragma cplusplus on
-struct V21DA9C {
-    virtual void vf8(); virtual void vfC();
-    virtual void vf10(int); virtual void vf14();
-};
-#pragma cplusplus reset
 extern void Picture_SetData(void *, void *);
 
 typedef struct ItemPair221F54 {
@@ -230,7 +218,6 @@ extern "C" void __construct_array(void *, s32 (*)(s32), void *(*)(void *, int), 
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -250,12 +237,6 @@ extern "C" void __construct_array(void *, s32 (*)(s32), void *(*)(void *, int), 
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-struct S1FC120Obj {
-    virtual ~S1FC120Obj();
-};
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -267,7 +248,6 @@ struct S1FC120Obj {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 
 extern "C" {
 }
@@ -365,7 +345,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-
 extern int Input_IsCancelPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -397,17 +376,6 @@ extern int Input_IsAcceptPressed(int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct VObj_214050 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual void vf30(s32, s32, s32, s32);
-    virtual s32 vf34();
-};
-
-#pragma cplusplus reset
 
 #pragma optimization_level 0
 #pragma peephole off
@@ -458,7 +426,6 @@ struct VObj_214050 {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" {

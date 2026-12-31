@@ -1,5 +1,7 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -36,13 +38,10 @@ void PackedDate_Copy(s32 *, s32 *);
 #endif
 #pragma cplusplus on
 class VObjDel41DCBC { public: virtual void v08(s32); };
-struct D6A40_Del { virtual ~D6A40_Del(); };
 struct D890C_Holder { D6A40_Del *object; };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-typedef struct S41C2 { s32 a, b; } S41C2;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
 
 /* The switch in LifeTalkScreen_ShowSpeaker supplies the 33 case addresses when recovered. */
@@ -75,10 +74,6 @@ s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus reset
 
 /* A screen position packed as x in the high half and y in the low half. */
-typedef struct PackedPos {
-    s16 x;
-    s16 y;
-} PackedPos;
 
 
 #pragma c99 on

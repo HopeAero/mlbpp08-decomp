@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "FCE6CWidget.h"
 #include "game/match/celebration_cast.h"
 #include "game/match/field/runner_before_pitch.h"
@@ -14,15 +16,10 @@
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
-typedef struct Rec71F0FC { u8 x0[0x17A]; u8 x17A[0x17A]; u8 x2F4[0x763]; } Rec71F0FC;
-typedef struct LineupSlot { u8 flags; u8 player; u8 position; u8 pad3[3]; } LineupSlot;
-typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupPlayer;
-typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
@@ -32,29 +29,10 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-class V77499C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual int v1C();
-};
 static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-class V17B4B0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(int);
-};
 static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-struct VPad74B81C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
-struct V17B4B4 : V17B4B0 {
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30();
-    virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40();
-    virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(int);
-};
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
@@ -66,29 +44,9 @@ extern u8 **lbl_1_bss_12068;
 extern void *gAtBat[];
 extern s8 Traits_HasPickoff(void *);
 
-typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-class ObjV7585D0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC();
-};
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 
@@ -102,7 +60,6 @@ struct BatVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 typedef struct BatVec BatVec;
 typedef struct { f32 x, y, z, w; } Vec16 __attribute__((aligned(16)));
 typedef struct { u8 pad0[0x30]; BatVec stick[5]; u8 pad80[0xF0]; } TeamInput;
-typedef struct { u16 x0; u8 x2, x3, x4, x5; } SwingResult;
 typedef struct { u16 fullSwings, swings; SwingResult results[2][2][3]; u16 x4C, x4E, x50, x52, x54; } SwingStats;
 typedef struct { u8 x0; u8 pad1[0x17]; } BaseRunner;
 typedef struct {
@@ -295,22 +252,6 @@ typedef struct {
 } GameState;
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
-typedef struct PitchAim {
-    u8 pad0[0x37750];
-    f32 x37750;
-    f32 x37754;
-    u8 pad37758[0x84];
-    u32 x377DC;
-    u8 pad377E0[0x170];
-    u8 x37950;
-    u8 pad37951[0x7];
-    s8 x37958;
-    u8 pad37959[0x13];
-    f32 x3796C;
-    f32 x37970;
-    f32 x37974;
-    f32 x37978;
-} PitchAim;
 #define pitchAim (*(PitchAim **)gAtBat)
 #define gameState (*(GameState **)&gMatch)
 
@@ -357,7 +298,6 @@ static inline s32 bat_input(void) {
 #pragma fp_contract off
 
 /* How far the cursor may be from the pitch for the help to act, by its level. Not const: the copy is made after the registers are saved. */
-typedef struct { f32 v[5]; } CursorReach;
 __declspec(section ".rodata") static CursorReach cursorReach = { { 0.8f, 1.3f, 2.8f, 5.0f, 100.0f } };
 
 #pragma fp_contract reset
@@ -648,12 +588,6 @@ static inline s32 startForcedRunners(void) {
 #pragma pop
 
 /* The match state's input history (seen from gAtBat[0]). */
-typedef struct Hist735098 {
-    u8 pad0[0x37587];
-    u8 last;
-    u8 log[15];
-    u8 count; /* 0x37597 */
-} Hist735098;
 
 #pragma dont_inline reset
 
@@ -693,7 +627,6 @@ static inline void SetSlotStep(s32 step) {
 #undef P
 
 #pragma cplusplus on
-struct V738174 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 inline void Call738174(void *o) { ((V738174 *)o)->vf10(0); }
 #pragma cplusplus reset
 #pragma dont_inline off
@@ -762,8 +695,6 @@ inline void Call738174(void *o) { ((V738174 *)o)->vf10(0); }
 
 #pragma opt_propagation reset
 #pragma function_align 4
-typedef struct { u8 pad0[5]; u8 x5; u8 pad1[2]; u8 x8; u8 x9; u8 pad2[0x1C]; u16 x26; u16 x28; } S73E6E8;
-typedef struct { u8 id; u8 pad[0x17]; } B73E6E8;
 #define G (*(u8 **)gAtBat)
 #define GG gMatch
 #define MAIN (*(S73E6E8 **)(GG + 0x19FAC))
@@ -788,30 +719,19 @@ static inline s32 Count73E6E8(void) {
 
 #pragma push
 #pragma opt_common_subs off
-typedef struct E73FFD4 { u8 x0, x1, x2, x3, x4; u8 pad5[0x23]; } E73FFD4;
-typedef struct P73FFD4 { u8 pad0[0x7650]; u8 x7650; u8 pad1[0x11F]; u8 x7770[3]; u8 x7773[3]; u8 pad2[0xC]; s8 x7782[3]; u8 pad3[0x40B]; E73FFD4 e[4]; } P73FFD4;
 #define P ((P73FFD4 *)((u8 *)gAtBat[0] + 0x30000))
 
 #undef P
 #pragma pop
 
-typedef struct {
-    u8 pad0[0x37568]; u8 mode; u8 pad1[0x37650 - 0x37569]; u8 level; u8 pad2[0x37770 - 0x37651];
-    u8 state[9]; u8 seen; u8 pad3[0x37782 - 0x3777A]; s8 count[1];
-} G7402B8;
 #define G (*(G7402B8 **)gAtBat)
 
 #undef G
 
-typedef struct {
-    u8 pad0[0x37584]; u8 mode; u8 pad1[0x37770 - 0x37585]; u8 state[9]; u8 seen; u8 pad2[0x37782 - 0x3777A]; s8 count[1];
-} G740ED4;
 #define G (*(G740ED4 **)gAtBat)
 
 #undef G
 
-typedef struct { u8 pad[6]; u16 h6; u16 h8; u8 rest[0x1E]; } Row74114C;
-typedef struct { u8 pad0[0x37B90]; Row74114C rows[1]; } G74114C;
 #define G (*(G74114C **)gAtBat)
 
 #undef G
@@ -820,12 +740,6 @@ typedef struct { u8 pad0[0x37B90]; Row74114C rows[1]; } G74114C;
 
 #undef G2
 
-typedef struct { u8 pad[0x803]; u8 rank; } P741BF8;
-typedef struct {
-    u8 pad0[2]; u8 side; u8 pad1[0x6D8 - 3]; u8 base[0x19EF0 - 0x6D8];
-    u8 *cur; u8 pad2[4]; P741BF8 *p0; P741BF8 *p1; u8 pad3[0x1A122 - 0x19F00];
-    u8 first; u8 lead; u8 other;
-} G741BF8;
 #define G ((G741BF8 *)gMatch)
 
 #undef G
@@ -886,9 +800,6 @@ static inline s32 C744C98(s32 y) {
 #undef G
 
 #pragma use_lmw_stmw on
-typedef struct S745990 { u8 pad0[0xc]; u8 *p0c; u8 pad10[4]; u8 *p14; u8 *p18; u8 pad1c[0x10]; } S745990;
-typedef struct T745990 { S745990 s[40]; u8 cur; u8 pad1[0x89c - 0x6e1]; } T745990;
-typedef struct G745990 { u8 pad[0x7d0]; T745990 t[2]; } G745990;
 #define T (((G745990 *)gMatch)->t)
 
 #pragma use_lmw_stmw reset
@@ -897,7 +808,6 @@ typedef struct G745990 { u8 pad[0x7d0]; T745990 t[2]; } G745990;
 #pragma function_align 4
 
 #pragma function_align reset
-typedef struct { void *player; s32 unk4; u8 *name; u8 pad[0xC]; } E745C90;
 #define G (*(u8 **)gAtBat)
 #define E (((E745C90 *)(gMatch + 0x19FA0))[num])
 
@@ -947,7 +857,6 @@ extern const s32 lbl_1_rodata_47E88[];
 
 #pragma push
 #pragma opt_common_subs off
-typedef struct P747F64 { u8 pad[0x7598]; u8 x[2]; } P747F64;
 #define P ((P747F64 *)((u8 *)gAtBat[0] + 0x30000))
 #define T ((u8 **)lbl_1_bss_12068)
 
@@ -970,7 +879,6 @@ s32 Match_IsPerfectGame(void) {
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
-typedef struct P74806C { u8 pad[0x7598]; u8 x[2]; } P74806C;
 #define P ((P74806C *)((u8 *)gAtBat[0] + 0x30000))
 #define T ((u8 **)lbl_1_bss_12068)
 /* Tells whether the present pitcher has allowed no hits, though somebody reached base. */
@@ -1087,11 +995,6 @@ void Decision_Reset(void) {
     ((u8 *)((s32 *)gAtBat)[0])[0x3759E] = 0;
     ((u8 *)((s32 *)gAtBat)[0])[0x3759F] = 0;
 }
-typedef struct { u8 id; u8 x1; u8 x2; u8 idx; u8 x4; u8 flag; u8 x6; } R74843C;
-typedef struct {
-    u8 p0[0x37598]; u8 a[2]; u8 p1[0x375BD - 0x3759A]; u8 b[2]; u8 c[2]; u8 p2[2]; u8 cnt[2];
-    u8 p3[0x38264 - 0x375C5]; R74843C rec[2][40];
-} B74843C;
 #define B (*(B74843C **)gAtBat)
 #define T(k) (lbl_1_bss_12068[k])
 #pragma opt_unroll_loops off
@@ -1154,8 +1057,6 @@ void Match_NoteStarters(void) {
 #pragma function_align reset
 #pragma opt_unroll_loops reset
 
-typedef struct { u8 value; u8 pad[2]; u8 kind; u8 mode; u8 flag; u8 last; } Rec7486A4;
-typedef struct { u8 pad0[0x375C3]; u8 count[0x38264 - 0x375C3]; Rec7486A4 recs[1][40]; } G7486A4;
 #define G (*(G7486A4 **)gAtBat)
 /* Adds a player who comes in to the list of those who have batted in each place of the order. */
 void Lineup_AddAppearance(u8 n_, u8 kind, u8 value) {

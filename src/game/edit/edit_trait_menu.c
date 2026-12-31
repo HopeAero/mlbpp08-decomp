@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/edit/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -44,10 +46,6 @@ typedef struct Obj5050B4 {
     s32 (*fn)(s32, s32);
 } Obj5050B4;
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -73,12 +71,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 fn_1_2B5940(void *);
 extern void *PlayerTable_GetById(u16);
 extern void Screen_UpdateLeave(void *);
-#pragma cplusplus on
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 class VCls506424 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -266,9 +258,6 @@ extern void fn_1_17308(void *);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -476,7 +465,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-
 #pragma function_align 4
 #define F47(o) ((s32)Player_GetMainPosition((o) + 0x7B98))
 
@@ -550,11 +538,6 @@ extern s32 Input_IsRightPressed(s32);
 #pragma opt_strength_reduction off
 #pragma cplusplus on
 /* a player of the team in one of the two lists */
-struct Entry_4FF6E8 {
-    void *player;
-    u8 other;
-    u16 number;
-};
 extern "C" {
 }
 /* closes the uniform number screen */
@@ -618,69 +601,6 @@ int Traits_Destroy(int arg0, int arg1);
 
 #pragma cplusplus on
 #pragma dont_inline off
-class V502830 {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void m46(s32, s32);
-    virtual s32 m47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void m54();
-};
-struct S502830 {
-    u8 pad0[0x2938]; s32 x2938; u8 pad293c[0x2954 - 0x293c]; u8 x2954[0x2cb4 - 0x2954]; void *x2cb4; u8 pad2cb8[8]; void *x2cc0;
-    u8 pad2cc4[0x2dd0 - 0x2cc4]; u8 x2dd0; u8 x2dd1; u8 pad2dd2[0x2ddc - 0x2dd2]; s32 x2ddc; void *x2de0; void *x2de4; void *x2de8;
-};
-struct D502830 { u8 x0; u8 x1; u8 pad2[2]; s32 x4; u8 pad8[0xc]; s32 x14; s32 x18; u8 pad1c[4]; s32 x20; u8 x24[0xe4]; u8 x108[0xe4]; u8 x1ec[0xe4]; u8 x2d0[4]; };
 extern "C" {
 void Screen_SetState(void *, s32);
 void *Player_Copy(void *, void *);

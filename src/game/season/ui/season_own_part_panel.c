@@ -1,5 +1,8 @@
 /* Functions from 0x006CFA78 to 0x006D1FF8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -105,7 +108,6 @@ static s32 logoPos6CFA[2] = { 0x400000EC, 0x400000F0 };
 static s32 buttonPos6CFA[9] = { 0x400000C8, 0x400000CC, 0x400000D0, 0x400000D4, 0x400000D8, 0x400000DC, 0x400000E0, 0x400000E4, 0x400000E8 };
 static s32 windowPos6CFA = 0x400000F8;
 #pragma cplusplus on
-struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
@@ -138,23 +140,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern u32 Roster_GetPlayerIdAt(s32, s32, s32);
 extern u32 Contract_GetSalary(u16);
 extern const s32 lbl_1_rodata_44AE8[];
-#pragma cplusplus on
-struct VObj6CF604 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj6CF6E8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(s32);
-};
-#pragma cplusplus reset
 void CursorFrame_SetStill(void *, s32);
 void *CursorFrameHolder_Access(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
@@ -162,18 +147,6 @@ extern void Pane_SetPos(void *, void *);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 extern s32 PlayerTable_GetById(s32);
 
-
-#pragma cplusplus on
-class VCls1C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(void *);
-};
-#pragma cplusplus reset
 extern s32 Roster_CountPlayers(void);
 extern s32 fn_1_107A00(s32, s32, s32);
 

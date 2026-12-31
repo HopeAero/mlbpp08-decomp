@@ -1,5 +1,6 @@
 /* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -25,7 +26,6 @@
 #include "game/menu/name_keyboard.h"
 #include "game/profile/profile_match.h"
 #pragma cplusplus on
-struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
     virtual void vf08();
     virtual void vf0C();
@@ -68,11 +68,6 @@ typedef struct { s32 v[4]; } Rod16_517CC0;
 #pragma cplusplus on
 struct fn_1_516980_cls {
     virtual void vf08(s32 a);
-};
-struct fn_1_516448_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32 a);
 };
 struct fn_1_5185DC_cls {
     virtual void vf08();

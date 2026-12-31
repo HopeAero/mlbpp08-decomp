@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "game/match/field/ball.h"
@@ -95,16 +97,6 @@ extern void Stadium_RequestFiles(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-class O6FBC80 {
-public:
-    virtual void f08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void f18();
-    u8 pad[0x5C];
-    f32 col[4];
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }
@@ -141,7 +133,6 @@ static inline s32 fn_1_6FCECC_init(u8 *p) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-typedef struct C6FC8C8 { f32 x, y, z, w; } C6FC8C8;
 static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
     s->x = x;
     s->y = y;
@@ -224,10 +215,6 @@ struct B6FFDDC {
     B6FFDDC() { ModelNode_Init(this); }
 };
 
-struct Q6FFDDC {
-    f32 x, y, z, w;
-    Q6FFDDC() { x = y = z = 0.0f; w = 1.0f; }
-};
 
 struct T6FFDDC {
     s32 f0;
@@ -380,20 +367,6 @@ public:
     virtual void vf00();
     virtual void vf04();
     virtual void vf10(s32 a);
-};
-class VObjAC {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vAC(s32 a);
 };
 #endif
 /* Moves Miller Park (Milwaukee) one frame, and its roof while it is closing. */

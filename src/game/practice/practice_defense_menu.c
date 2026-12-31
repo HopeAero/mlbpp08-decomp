@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/practice/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -32,7 +34,6 @@
 /* Packs this screen loads (0 ends the list). */
 const u32 packs_2A1114[12] = { 0x1f, 0x647, 0x495, 0x69b, 0x689, 0x134, 0x687, 0xbdd, 0x219, 0x29f, 0x7bf, 0x0 };
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -40,15 +41,6 @@ extern MSortState I296;
 #define MS_N (I296.n)
 #define MS_A (I296.a)
 #define MS_B (I296.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -60,24 +52,6 @@ extern s32 Player_IsUsed(void *);
 extern void ListCursor_SetCount(void *, s32);
 extern s32 ListCursor_GetCount(void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-#pragma cplusplus on
-class VObj2A50DC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
 extern s32 ListCursor_GetColumn(void *);
 extern void ListCursor_SetIndex(void *, s32);
 extern void PlayerSheet_ShowPlayer(void *, void *);
@@ -103,23 +77,6 @@ extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
 extern void PlayerCard_SetPlayer(void *, void *);
-
-
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
-
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -282,7 +239,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void Screen_UpdateLeave(void *);
 s8 *Match_GetPracticeSettings(void);
 
@@ -315,7 +271,6 @@ extern "C" s32 Match_GetTeam(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 
@@ -708,22 +663,6 @@ extern void ListCursor_CopyPlace(void *, void *);
 extern void PracticeDefenseMenu_SwapSlots(void *, s32, s32, s32, s32);
 extern s32 PracticeDefenseMenu_GetLineupRow(u8 *, int, int);
 extern s32 PracticeDefenseMenu_GetPlayerData(void *, s16);
-#pragma cplusplus on
-struct VObj2A11C0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32 a, s32 b);
-};
-#pragma cplusplus reset
 /* Handles switching reserve pages, swapping players or defensive positions, and starting defense practice. */
 void PracticeDefenseMenu_Update(u8 *p) {
     s32 changed, i, limit;

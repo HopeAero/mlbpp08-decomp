@@ -1,5 +1,6 @@
 /* Functions from 0x0000F7B8 to 0x000159D0 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -8,7 +9,6 @@
 #include "engine/2d/picture_anim.h"
 #include "game/screen.h"
 #pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
 struct V143C8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
 typedef struct { s32 a; f32 b; } Pair14E3C;

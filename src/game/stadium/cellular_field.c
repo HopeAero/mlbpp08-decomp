@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
 #include "engine/system/scene.h"
@@ -11,11 +12,6 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
-
-#pragma cplusplus on
-struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(); };
-#pragma cplusplus reset
-
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -50,10 +46,8 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern void Stadium_SetAtBatView(void *);
-typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
 extern u32 lbl_1_data_1656A4[3];
-typedef struct { u32 x, y, z; } Vec3u_6F61B0;
 extern f32 PlayCamera_GetDistance(void *);
 extern void PlayCamera_Approach(void *, f32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
@@ -110,7 +104,6 @@ void fn_1_6FAD90(void *arg0) {
     Stadium_Build(arg0);
 }
 
-typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6FAD94;
 #define G6F (*(G_6FAD94 **)&gMatch)
 /* Changes the wind of U.S. Cellular Field (Chicago): any direction, never calm and stronger than elsewhere. */
 void CellularField_ChangeWind(u8 *arg0, s32 arg1) {

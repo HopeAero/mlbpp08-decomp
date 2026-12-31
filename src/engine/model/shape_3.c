@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/types.h"
 #include "engine/model/shape.h"
 #include "engine/system/main_state.h"
 #include "engine/memory.h"
@@ -35,16 +36,10 @@ static inline s32 GameHeap_Contains(GameHeap *heap, u32 ptr) {
 #pragma opt_optimizecontrolflow off
 
 /* the camera of the renderer (object at least 0x2BC long) */
-typedef struct Vec4_80055928 {
-    f32 x, y, z, w;
-} Vec4_80055928;
 
 struct Camera_80055928;
 typedef void (Camera_80055928::*Method_80055928)();
 
-struct Mtx34_80055928 {
-    f32 m[3][4];
-};
 
 struct Camera_80055928 {
     void *vtable;

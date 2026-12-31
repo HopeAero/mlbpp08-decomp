@@ -1,5 +1,7 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -28,22 +30,6 @@ void *fn_1_73C2C(u32, s32);
 }
 #endif
 #pragma cplusplus on
-struct S6F7C8 {
-    s32 state;
-    u8 unk4;
-    s32 unk8;
-    s32 unkC;
-    void (S6F7C8::*m10)();
-    void *unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    u8 unk2C;
-    s32 unk30;
-    s32 unk34;
-    void *unk38;
-    s32 unk3C;
-};
 extern void (S6F7C8::*const __ptmf_null)();
 #pragma cplusplus reset
 #define RET_6B374 void *
@@ -699,21 +685,10 @@ extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct C71EAC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(u8);
-    char pad[0xb1c];
-    u8 flags[9];
-};
 
 extern void *lbl_1_data_8958[16];
 
 #pragma cplusplus on
-struct Pair71F98 {
-    s32 v[2];
-};
 struct Info71F98 {
     s32 x0;
     Pair71F98 x4;
@@ -743,9 +718,6 @@ struct Info71F98 {
 };
 #pragma cplusplus reset
 
-struct VObj73E20 {
-    virtual void vf08(s32);
-};
 
 extern "C" void *StretchFrame_Create(void *, s32, s32);
 

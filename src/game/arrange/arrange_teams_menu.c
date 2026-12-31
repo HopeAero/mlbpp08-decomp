@@ -1,5 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -118,21 +119,9 @@ struct Rec5A580 { u8 data[0xE4]; };
 extern void *ArrangeTeamsMenu_Create(void *);
 extern void MenuScreen_Init(void);
 extern void *lbl_1_data_5320[];
-#pragma cplusplus on
-class Obj59BB0 {
-public:
-    virtual ~Obj59BB0();
-};
-#pragma cplusplus reset
 extern __declspec(section ".rodata") s32 lbl_1_rodata_3900[];
 extern __declspec(section ".rodata") s32 lbl_1_rodata_38E0[];
 #pragma cplusplus on
-class L59A28_VObj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 struct Fn5A778Base {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual struct Fn5A778Obj *vf20(void *, s32);
@@ -150,37 +139,6 @@ struct Fn5A778Obj : Fn5A778Base {
 #pragma cplusplus reset
 extern void *lbl_1_data_5518[];
 #pragma cplusplus on
-class L617C8_Obj {
-public:
-    u8 pad0[4];
-    L617C8_Obj *unk4;
-    u8 pad8[8];
-    virtual ~L617C8_Obj(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-};
-class L624E8_Sub {
-public:
-    u8 pad0[4];
-    virtual void vf08(); virtual s32 vf0C(); virtual void vf10(); virtual void vf14();
-    virtual s32 vf18(s32);
-};
-class L624E8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual L624E8_Sub *vf20(); virtual s32 *vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual s32 vf40(); virtual s32 vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void *vf50();
-    virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60();
-    u8 pad4[0x34];
-    s32 unk38;
-    L617C8_Obj *unk3C;
-    u8 pad40[0x40];
-    s32 unk80;
-    void (L624E8_Obj::*unk84)(int);
-    u8 unk90;
-};
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 typedef struct L598A0_Tbl { s32 v[3]; } L598A0_Tbl;
@@ -532,21 +490,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" void ArrangeTeamsMenu_DrawAnswerCursor(void *);
 extern "C" void Arrange_CopyTeam(s32, s32);
 extern "C" void Arrange_MarkChanged(void);
-class V5829C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual s32 vfB8(s32); virtual s32 vfBC(); virtual void vfC0(s32, s32);
-};
 class V59CEC : public V5829C {
 public:
     virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0();
@@ -744,12 +687,6 @@ public:
     virtual void vf0C();
     virtual void vf10();
 };
-class V589F8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(void *); virtual void v44(s32);
-};
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 struct S589F8 { u8 p0[0x2AC0]; V589F8 m2AC0; u8 p1[0x3510 - 0x2AC4]; V589F8 m3510; u8 p2[0x3800 - 0x3514]; V589F8 m3800; };
 extern "C" {
@@ -868,7 +805,6 @@ void ButtonIcon_SetPressed(void *arg0, s32 arg1) {
     }
 }
 
-
 /* Sets whether a button picture blinks. */
 void ButtonIcon_SetBlinking(void *arg0, s32 arg1) {
     ((u8 *)arg0)[0x1ec] = arg1;
@@ -929,7 +865,6 @@ extern "C" int ArrangeTeamsMenu_GoBack(void *arg0) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void ArrangeTeamsMenu_BuildTabs(u8 *self);
@@ -1503,7 +1438,6 @@ extern "C" void UniformNumberMenu_KeepNumbers(VObj5A2C0 *self, void **list) {
 void UniformNumberMenu_SetPlayerNumber(void *arg0, s32 arg1, s32 arg2) {
     Player_SetUniformNumber(Arrange_GetEditedSlot() + arg1 * 0xE4 + 0x7C, arg2);
 }
-typedef struct { u8 pad[0xE4]; } E_5A404;
 #pragma use_lmw_stmw on
 extern u16 Player_GetUniformNumber(void *);
 extern void *Player_Copy(void *, void *);

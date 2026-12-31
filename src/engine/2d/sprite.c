@@ -1,5 +1,6 @@
 /* Functions from 0x8001CFC4 to 0x8001D974, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -10,16 +11,6 @@
 #include "engine/gfx/render_state.h"
 
 #pragma cplusplus on
-struct VObj8001CF04 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-};
 struct Res8001D25C : VObj8001CF04 {
     s32 unk4;
     s32 refCount;
@@ -40,11 +31,6 @@ typedef struct ScrRect {
     s16 x1, y1;
 } ScrRect;
 
-typedef struct Flags8 {
-    u8 b7 : 1;
-    u8 b6 : 1;
-    u8 rest : 6;
-} Flags8;
 
 typedef struct RectOwner {
     u8 pad0[0xE8];

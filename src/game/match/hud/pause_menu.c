@@ -1,5 +1,7 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -43,26 +45,6 @@ extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *, s32, void *);
 extern void CursorFrame_SetKind(void *, s32);
 
 extern void CursorFrame_SetStill(void *, s32);
-#pragma cplusplus on
-struct UnkC7CB0Cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(f32);
-    virtual void vf44(f32);
-};
-#pragma cplusplus reset
 
 extern s32 fn_1_8B374(void *);
 
@@ -97,12 +79,6 @@ extern s32 fn_1_8B374(void *);
 extern void* gReplay[];
 void PauseMenu_Finish(void *arg0);
 
-#pragma cplusplus on
-struct DtorC9A9C {
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
-
 #pragma scheduling off
 
 #pragma scheduling reset
@@ -132,16 +108,6 @@ struct DtorC9A9C {
 
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VCallObjC4DAC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(s32); virtual void vf44(u8);
-};
 #pragma cplusplus reset
 
 #pragma cplusplus on

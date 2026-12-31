@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/stadium/types.h"
 #include "engine/system/task.h"
 #include "game/match/field/ball.h"
 #include "game/match/hud/batter_panel.h"
@@ -59,20 +61,6 @@ void Ballpark_SetVideoBoardParent(void *, s32);
 #endif
 
 #pragma cplusplus on
-struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(); };
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct V702380 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(s32, s32);
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C();
-};
 struct O702380 { u8 pad[0x3C]; V702380 *stadium; s32 state; };
 #pragma cplusplus reset
 typedef struct { void *(*create)(void *, s32, s32); s32 unk4; } Entry701DD0;
@@ -87,7 +75,6 @@ struct V701DD0 {
     virtual void vf48(); virtual void vf4C(); virtual void vf50(s32);
 };
 #pragma cplusplus reset
-
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -123,12 +110,6 @@ extern void Stadium_SetVideoBoardParent(void *);
 extern void Stadium_GetOnDeckSpot(s32);
 typedef struct { f32 x, y; } Vec2f702290;
 extern f32 lbl_1_rodata_45AD0;
-#pragma cplusplus on
-struct V700D2C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14();
-    virtual s32 vf18(); virtual s32 vf1C();
-};
-#pragma cplusplus reset
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -172,16 +153,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-class O6FBC80 {
-public:
-    virtual void f08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void f18();
-    u8 pad[0x5C];
-    f32 col[4];
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }
@@ -218,7 +189,6 @@ static inline s32 fn_1_6FCECC_init(u8 *p) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-typedef struct C6FC8C8 { f32 x, y, z, w; } C6FC8C8;
 static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
     s->x = x;
     s->y = y;
@@ -299,11 +269,6 @@ struct A6FFDDC {
 struct B6FFDDC {
     u8 pad[0x110];
     B6FFDDC() { ModelNode_Init(this); }
-};
-
-struct Q6FFDDC {
-    f32 x, y, z, w;
-    Q6FFDDC() { x = y = z = 0.0f; w = 1.0f; }
 };
 
 struct T6FFDDC {

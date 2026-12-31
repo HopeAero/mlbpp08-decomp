@@ -1,5 +1,7 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -115,50 +117,14 @@ const s8 lbl_1_rodata_2A9D0[10][5] = {
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
-#pragma cplusplus on
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
-#pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
-typedef struct {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 rest : 15;
-    u16 id;
-} DatedEntry4443C0;
 typedef struct { s32 w[3]; } Unk435214;
 typedef struct { Unk435214 e[2]; } Unk435214Tbl;
 extern void *lbl_1_rodata_2AA70[];
 void LifePasswordMenu_SetHandler(void *arg0, Unk435214 arg1);
-#pragma cplusplus on
-class Obj43B55C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual s32 vf44();
-    virtual s32 vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
-class VObj441CF0 {
-public:
-    virtual void v08(s32);
-};
-struct D6A40_Del { virtual ~D6A40_Del(); };
 struct D890C_Holder { D6A40_Del *object; };
 #pragma cplusplus reset
 
@@ -206,68 +172,9 @@ s32 Input_IsCancelPressed(s32);
 
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
-struct VBase658 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class Obj444B30 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6C();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7C();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8C();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9C();
-    virtual void vfA0();
-    virtual void vfA4();
-    virtual void vfA8();
-    virtual void vfAC();
-    virtual void vfB0();
-    virtual void vfB4();
-    virtual void vfB8();
-    virtual void vfBC();
-    virtual void vfC0(s32 arg1, s32 arg2);
-};
 #pragma cplusplus reset
 
 #pragma dont_inline on

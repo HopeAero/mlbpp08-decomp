@@ -1,5 +1,7 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -29,16 +31,6 @@ struct V593C50A { virtual void vf08(); virtual void vf0C(int, f32); virtual int 
 extern "C" V593C50A *SeasonAnimatedPicture_GetTimer(void *);
 extern "C" V593C50A *SeasonAnimatedPicture_GetFader(void *);
 extern "C" s32 __cvt_fp2unsigned(f32);
-class Vt593Dtor {
-public:
-    virtual void vf08(s32);
-};
-class Vt593Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -262,20 +254,7 @@ static inline f32 Wrap59257C(f64 x) {
     }
     return v;
 }
-typedef struct {
-    s32 state;
-    u8 unk4;
-    u8 done;
-    f32 from;
-    f32 to;
-    f32 value;
-    f32 speed;
-} Fade5920C8;
 
-typedef struct {
-    u8 pad0[0xFC];
-    Fade5920C8 fade[3];
-} Self5920C8;
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -309,23 +288,7 @@ static inline void Start5920C8(Self5920C8 *self, s32 i, f32 v, f32 from, f32 to,
 
 #pragma dont_inline reset
 
-typedef struct {
-    s32 state;
-    u8 unk4;
-    u8 done;
-    f32 from;
-    f32 to;
-    f32 value;
-    f32 speed;
-} Fade59269C;
 
-typedef struct {
-    u8 pad0[0xFC];
-    Fade59269C fade[3];
-    f32 unk144;
-    u8 up;
-    u8 down;
-} Self59269C;
 
 #pragma dont_inline off
 #pragma inline_depth(8)

@@ -1,5 +1,7 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
@@ -19,36 +21,9 @@ void *CardList_Init(void *);
 void *CardList_DestroyBase(void *, int);
 int CardList_FreeBlocks(void *);
 extern void* gExtrasSave[];
-#pragma cplusplus on
-class VObj_6D5BE0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual s32 vf40();
-    virtual void vf44();
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_164528[];
 void CardEntry_Init(void *);
 #pragma cplusplus on
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
 struct Del_6E0C6C {
     static void operator delete(void *p) { Memory_Delete(p); }
 };
@@ -57,7 +32,6 @@ static inline void Free_6E0C6C(void *p) {
 }
 #pragma cplusplus reset
 void *ShopRowList_Init(void *);
-
 
 #pragma dont_inline on
 
@@ -107,7 +81,6 @@ static inline s32 Get6D5E38(void *arg0) {
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -138,7 +111,6 @@ static inline s32 Get6D5E38(void *arg0) {
 #pragma scheduling reset
 #pragma pop
 
-
 #pragma function_align reset
 
 #pragma cplusplus on
@@ -158,22 +130,12 @@ static inline s32 Get6D5E38(void *arg0) {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6DAA8C;
 /* builds the parts of the menu and sets every pointer and counter to its first value */
 
-
 void *ShopRowList_DestroyBase(void *, int);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-struct Part6DAEEC { virtual ~Part6DAEEC(); };
 /* the menu seen from entry i of its pointer lists */
-struct Slot6DAEEC {
-    u8 pad0[0x33BC];
-    Part6DAEEC *arrowBack;
-    u8 pad33C0[8];
-    Part6DAEEC *arrow;
-    u8 pad33CC[0x38A0 - 0x33CC];
-    Part6DAEEC *mark;
-};
 extern "C" {
 }
 /* deletes the parts made by the menu, then takes down its own members; frees the menu when mode is above 0 */
@@ -254,7 +216,6 @@ static inline void first6DE7F4(void *it, void *list) {
 
 #pragma cplusplus on
 /* 16-bit text of 0x1B0 bytes, made with GlyphText_CreateFromNumber and ended with GlyphText_Destroy */
-typedef struct { u16 code[0xD8]; } Text6DED84;
 /* picks the help text for what is on screen and shows it when it changes */
 
 #pragma cplusplus reset
@@ -264,12 +225,6 @@ typedef struct { u16 code[0xD8]; } Text6DED84;
 #pragma function_align reset
 
 /* two lists of five rows; the cursor of each one is in cursor[1] and cursor[2] */
-typedef struct {
-    u8 pad0[0x2948];
-    s32 list;
-    u8 pad294C[0x295E - 0x294C];
-    s16 cursor[3];
-} Lists6DF2CC;
 /* moves the cursor of the list in use down one row, or five */
 
 /* moves the cursor of the list in use up one row, or five */

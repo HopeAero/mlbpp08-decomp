@@ -1,5 +1,6 @@
 /* Functions from 0x00089124 to 0x00089F2C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -28,13 +29,6 @@
         (dst) = cur_ / len_;                            \
     }
 extern void *Surf_Create(s32, void *, s32, void *, s32);
-#pragma cplusplus on
-struct VObjB8094Cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -42,19 +36,6 @@ extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-#pragma cplusplus on
-class VCallObj96324 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(int);
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 extern const f32 lbl_1_rodata_51D8[];
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -147,25 +128,7 @@ extern "C" void *PitchName_Destroy(void *arg0, int arg1) {
 extern void Surf_SetQuad(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #pragma inline_depth(smart)
 /* one letter of the uniform font: which sheet, column and row it is on, and how much narrower than a cell */
-typedef struct { u8 sheet; u8 column; u8 row; s8 trim; } Glyph_8930C;
-typedef struct { u8 pad0[0x18]; u8 sheet; u8 blend; u8 pad1A[2]; } Quad_8930C;
-typedef struct { u8 pad0[0x18]; Quad_8930C *quads; } Quads_8930C;
 /* a name written letter by letter over an optional line */
-typedef struct {
-    u8 pad0[0x10];
-    Quads_8930C *quads;     /* 0x10 */
-    u8 pad14[0x60 - 0x14];
-    f32 drawX;              /* 0x60 */
-    f32 drawY;              /* 0x64 */
-    u8 pad68[0x120 - 0x68];
-    f32 x;                  /* 0x120 */
-    f32 y;                  /* 0x124 */
-    u16 cellWidth;          /* 0x128 */
-    u16 cellHeight;         /* 0x12A */
-    s32 length;             /* 0x12C */
-    u8 underlined;          /* 0x130 */
-    u16 width;              /* 0x132 */
-} NameLabel_8930C;
 extern void Surf_SetQuadCount(void *, s32);
 extern void Surf_SetQuadX(void *, s32, s32, s16);
 extern void Surf_SetQuadY(void *, s32, s16, s16);

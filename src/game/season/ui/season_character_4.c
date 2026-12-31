@@ -1,5 +1,7 @@
 /* Functions from 0x0053C9DC to 0x0053FD44 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -27,7 +29,6 @@
 #include "game/season/day_simulator.h"
 #include "game/season/player_search.h"
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
@@ -43,10 +44,6 @@ class Cls53CBF4 {
 public:
     virtual void vf08(f32, f32, f32); virtual void vf0C(f32); virtual s32 vf10(); virtual s32 vf14();
 };
-class Dtor53F298 {
-public:
-    virtual void vf08(s32);
-};
 class Cls53CD88 {
 public:
     virtual void vf08(); virtual void vf0C(s32, f32); virtual void vf10(); virtual void vf14();
@@ -57,36 +54,18 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(f32);
     virtual void vf18(void *);
 };
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
 typedef struct Ent53E60C { u16 id; u16 kind : 4; u16 rest : 12; } Ent53E60C;
 class Cls53E3C8 {
 public:
     virtual void vf08(); virtual s32 vf0C();
 };
-class Cls53FAD0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 struct Obj53FA40 {
     u8 pad[0x104];
     void (Obj53FA40::*pmf)();
 };
-class Cls53B6B8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14(void *);
-};
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } Tri53FAD0;
 #pragma force_active on
 
 #pragma force_active reset
@@ -118,9 +97,6 @@ s32 SeasonAnimatedPicture_GetFader(void *arg0);
 void SeasonPulseEffect_ApplyAnimatedScale(void *arg0);
 extern const f32 lbl_1_rodata_36DE8[4];
 extern void *gTeamRoles[];
-#pragma cplusplus on
-struct VDel53D0F4 { virtual void vf08(int); };
-#pragma cplusplus reset
 #pragma cplusplus on
 struct Vec4A16 {
     f32 x, y, z, w;
@@ -1197,9 +1173,6 @@ Ent53E60C *TeamRoles_GetSavedLineup(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma ppc_iro_level 1
 #pragma cplusplus on
-class Panel53E45C { public: virtual void v08(); virtual void v0C(); };
-class Mode53E45C { public: virtual void v08(); virtual s32 v0C(); };
-typedef struct { u8 pad[8]; Panel53E45C panel; } Self53E45C;
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void Open_53E45C(void *self) { ((Self53E45C *)self)->panel.v0C(); }

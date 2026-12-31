@@ -1,5 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -24,48 +27,18 @@
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
-typedef struct OptionsValues {
-    u8 pad0[0x2B98];
-    s32 cur[3][18];  /* 0x2B98 */
-    u8 pad1[0x2C84 - 0x2C70];
-    s32 help[18];    /* 0x2C84 */
-    s32 orig[3][18]; /* 0x2CCC */
-    s32 padBackup[17]; /* 0x2DA4: Controller Setup values kept when a row becomes 3 */
-    u8 pad3[0x2DEC - 0x2DE8];
-    u8 linked;        /* 0x2DEC: Season rows 4-5 follow row 3 unless set */
-    u8 pad4[3];
-    void *cursor;     /* 0x2DF0: the list cursor */
-    void *buttons[2]; /* 0x2DF4: OK, CANCEL */
-    void *arrows[2];  /* 0x2DFC: L/R tab arrows */
-    void *tabs;       /* 0x2E04: the 3-tab control */
-    void *rows[18];   /* 0x2E08: row widgets */
-} OptionsValues;
 
 /* One tab of option values (2 columns x 9 rows), copied as a whole. */
-typedef struct OptionsTab {
-    u32 v[2][9];
-} OptionsTab;
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-struct VObj670C34 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual int vf4C();
-};
 static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
 static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void *PointsTotalHolder_Destroy(void *, int);
-struct VObjDel649A74 { virtual ~VObjDel649A74(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct D6A40_Del { virtual ~D6A40_Del(); };
-struct Del68105CA { virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual ~Del68105CA(); };
 struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; } };
 struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete p; } };
 #pragma cplusplus reset
@@ -78,7 +51,6 @@ extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-struct Rod12 { u32 a, b, c; };
 extern void *Text_GetSeasonText(s32, s32);
 extern void *SeasonMatchPointsMenu_Create(void *);
 extern void *lbl_1_data_15A3B0[];
@@ -87,14 +59,6 @@ extern void SeasonScreen_Init(void *);
 extern void *fn_1_CC724(void *);
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj65D {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Screen_AddTitleAt(void *, f32, f32, int, int);
@@ -107,27 +71,12 @@ typedef struct { s32 a, b, c; } Unk15A3A4;
 typedef struct { char pad[0x2B98]; void *obj; int unk; Unk15A3A4 d; char pad2[4]; } Unk65EF4C;
 extern void *lbl_1_data_15A3A4[];
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 extern void TalkLog_SetEnabled(void *, s32);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
-typedef struct AbilityReview {
-    s32 score;
-    s32 flags;
-    u8 position;
-    s32 lowStat;
-    s32 lowRank;
-    s32 highStat;
-    s32 highRank;
-} AbilityReview;
-
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
@@ -170,9 +119,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
@@ -213,7 +159,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -234,7 +179,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma cplusplus on
 /* The options list cursor (scene 0x12D, +0x2DF0): vf38 says whether the row under it changed. */
-struct VCursor65015C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual s32 vf38(); };
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -282,9 +226,7 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
@@ -299,11 +241,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Unk6534D0 {
-public:
-    char pad[0x2BA0];
-    void (Unk6534D0::*cb)();
-};
 
 #pragma cplusplus on
 
@@ -361,11 +298,9 @@ extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -470,7 +405,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -486,7 +420,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -520,7 +453,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 #pragma cplusplus on
-struct V658E98 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(f32); virtual void v44(f32); };
 static inline void v40658E98(void *p, f32 a) { ((V658E98 *)p)->v40(a); }
 static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
 #pragma cplusplus reset
@@ -675,7 +607,6 @@ static inline bool is65D0CC(u8 x) { if (x == 2) { return true; } else { return f
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 

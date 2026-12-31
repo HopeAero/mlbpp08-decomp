@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/hud/types.h"
 #include "engine/memory.h"
 #include "game/match/hud/batting_practice_panel.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
@@ -67,7 +68,6 @@ void PitchChart_AttachTo(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset

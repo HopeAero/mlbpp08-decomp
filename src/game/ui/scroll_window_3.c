@@ -1,5 +1,7 @@
 /* Functions from 0x0054501C to 0x00545BF4 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -26,15 +28,6 @@ void *ScrollList_Destroy(void *, s32);
 void *ScrollList_Create(void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-class VtObj_1_5449E8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual int vf54(int);
-    virtual void vf58();
-};
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 extern "C" void ScrollList_Update(void *);
 #pragma cplusplus reset
@@ -47,28 +40,6 @@ extern void Pane_SetPos(void *, void *);
 extern void Vec_Scale2(void *, void *, f32);
 extern void Vec_Add(void *, void *, void *);
 #pragma cplusplus on
-class Unk546C10 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual int vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(void *, int);
-};
 extern "C" void ScrollListBase_SetActive(void *);
 extern "C" s32 ScrollList_IsBusy(void *);
 #pragma cplusplus reset
@@ -78,35 +49,7 @@ void ScrollNodeListIter_Init(void *arg0, s32 arg1, s32 arg2);
 void ScrollRangeListIter_Init(void *arg0, s32 arg1, s32 arg2);
 int fn_1_54592C();
 int ScrollNodeList_GetSize();
-#pragma cplusplus on
-class VtObj_1_540674 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(int);
-};
-#pragma cplusplus reset
 
-#pragma cplusplus reset
-#pragma cplusplus on
-class VtObj_1_548394 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Vec4_548 {
@@ -373,17 +316,6 @@ void *ScrollList_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct Bits_1_8AC {
-    u8 a80 : 1; u8 a40 : 1; u8 a20 : 1; u8 a10 : 1; u8 a08 : 1; u8 a04 : 1; u8 a02 : 1; u8 a01 : 1;
-    u8 b80 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; u8 b08 : 1; u8 b04 : 1; u8 b02 : 1; u8 b01 : 1;
-    u8 c80 : 1; u8 c40 : 1; u8 c20 : 1; u8 c10 : 1; u8 c0F : 4;
-} Bits_1_8AC;
-typedef struct ListOwner545930 {
-    u8 pad0[0xAC];
-    s32 unkAC[2];
-    u8 padB4[0x7F8];
-    Bits_1_8AC flags;
-} ListOwner545930;
 extern void *lbl_1_data_146548[];
 extern void *lbl_1_data_1465AC[3];
 void ScrollListBase_Create(void *);
@@ -774,7 +706,6 @@ void ScrollList_SetPageTotal(s32 arg0, s32 arg1);
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
-class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
 #define CNT547050() (((s32 (*)(void *))ScrollListBase_GetScrollPos)(self))
 #define V_547050 ((V547050 *)ScrollListBase_GetSlide(self))
 #pragma opt_common_subs reset

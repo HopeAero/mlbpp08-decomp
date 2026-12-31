@@ -1,5 +1,6 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -23,15 +24,6 @@
 #include "game/season/season_dates.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
-struct SeasonDayTask {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void Start(); /* +0x20 */
-};
 struct SeasonDay {
     virtual void vf08();
     virtual void vf0C();
@@ -57,7 +49,6 @@ void *Contract_CreateRenewalTask(void *);
 void ContractRenewalTask_Start(void *);
 s32 AllStarPicker_Destroy(void *, s32);
 #pragma cplusplus on
-struct VObjDel5EBDCC { virtual ~VObjDel5EBDCC(); };
 class Ptr5EBDCC {
 public:
     VObjDel5EBDCC *p;
@@ -83,7 +74,6 @@ public:
         inline ~PtrEC() { if (p != 0) p->vf18(1); }
     } m_EC;
 };
-struct V5EBDCCDel { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~V5EBDCCDel(); };
 class PtrEC2 {
 public:
     V5EBDCCDel *p;
@@ -115,13 +105,6 @@ struct V5E6B14 {
     u8 unk60; u8 unk61; u8 unk62; u8 unk63;
 };
 #pragma cplusplus reset
-class Obj5E6988 {
-public:
-    u8 pad0[0x44];
-    int state;
-    u8 pad48[0x10];
-    f32 f58;
-};
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 extern void *lbl_1_data_1528F8[];
 class Obj5E69E4 {
@@ -152,19 +135,6 @@ extern void *WindowHolder_Destroy(void *, s32);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-class Unk38EC88Cls {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-struct Unk5E61F4 {
-    u8 pad[0x19C];
-    u32 b[15];
-    u32 a[15];
-};
-#pragma cplusplus reset
 extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *PlayerRowHolder_Get(void *);

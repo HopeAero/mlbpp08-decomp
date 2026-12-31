@@ -1,5 +1,8 @@
 /* Functions from 0x00648348 to 0x00649DB4 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -32,58 +35,22 @@
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
-typedef struct OptionsValues {
-    u8 pad0[0x2B98];
-    s32 cur[3][18];  /* 0x2B98 */
-    u8 pad1[0x2C84 - 0x2C70];
-    s32 help[18];    /* 0x2C84 */
-    s32 orig[3][18]; /* 0x2CCC */
-    s32 padBackup[17]; /* 0x2DA4: Controller Setup values kept when a row becomes 3 */
-    u8 pad3[0x2DEC - 0x2DE8];
-    u8 linked;        /* 0x2DEC: Season rows 4-5 follow row 3 unless set */
-    u8 pad4[3];
-    void *cursor;     /* 0x2DF0: the list cursor */
-    void *buttons[2]; /* 0x2DF4: OK, CANCEL */
-    void *arrows[2];  /* 0x2DFC: L/R tab arrows */
-    void *tabs;       /* 0x2E04: the 3-tab control */
-    void *rows[18];   /* 0x2E08: row widgets */
-} OptionsValues;
 
 /* One tab of option values (2 columns x 9 rows), copied as a whole. */
-typedef struct OptionsTab {
-    u32 v[2][9];
-} OptionsTab;
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
-struct VObjDel649A74 { virtual ~VObjDel649A74(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct D6A40_Del { virtual ~D6A40_Del(); };
-struct Del68105CA { virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual ~Del68105CA(); };
 struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; } };
 struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete p; } };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct Ptmf646A48 {
-    u8 pad[0x2B98];
-    void (Ptmf646A48::*pmf)();
-};
-#pragma cplusplus reset
 extern void Scene_HideBackground(void);
 extern s32 Input_IsAcceptPressed(s32);
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
-class Obj64996C { public: virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9(); virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void vC0(s32, s32); };
-#pragma cplusplus reset
-#pragma cplusplus on
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
-class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VT64AAFC { virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(int); };
 #pragma cplusplus reset
 extern void *NodeHolder_Access(void *);
 extern void *NodeHolder_Get(void *);
@@ -97,56 +64,18 @@ extern void PictureHolder_Set(void *, void *);
 extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
 void *PictureHolder_Access(void *);
-typedef struct { char b[0x20]; } Blk20;
 extern void *PlayerRowHolder_Get(void *);
 extern void PlayerNameCard_ShowRecord(void *, void *);
-#pragma cplusplus on
-struct Obj661704Base {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-    virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC();
-    virtual void vfF0(); virtual void vfF4();
-};
-struct Obj661704 : Obj661704Base {
-    char pad[0x2B94];
-    void *rosterCheck;
-};
-#pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 extern void fn_1_CC7C8(void *, s32);
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj65D {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 #pragma cplusplus reset
 extern void *PictureHolder_Destroy(void *, s32);
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
@@ -886,9 +815,6 @@ extern "C" void SeasonTextRollLeadersHolder_Replace(VObjDel649A74 **arg0, VObjDe
 void SeasonTextRollDivisionHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 #pragma cplusplus reset
 

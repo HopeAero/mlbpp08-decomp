@@ -1,5 +1,7 @@
 /* Functions from 0x001BDC48 to 0x001C0FEC of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -25,24 +27,8 @@
 #include "game/success/success_match.h"
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
 extern void SuccessCharMake_ShowPosition(void *, s32);
-#pragma cplusplus on
-struct VObj1C068C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28();
-};
-#pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[];
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void Picture_SetAlpha(void *, s32);
-#pragma cplusplus on
-struct V1BF694 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int); };
-#pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -50,49 +36,8 @@ extern u16 lbl_1_data_45728[];
 
 extern const s32 lbl_1_rodata_172B0[];
 extern u32 SuccessDataMenu_Slide(void*, int);
-#pragma cplusplus on
-struct fn_1_1BE5A8_obj {
-    virtual void vf08(s32 arg);
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct MenuStateObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(s32 arg);
-    u8 pad[0x31];
-    s8 state;
-};
-#pragma cplusplus reset
 
 extern u8 lbl_1_bss_BA58[];
-#pragma cplusplus on
-struct fn_1_1B9E18_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual s32 vf2C();
-    char pad[0x1C];
-    f32 f20;
-    f32 f24;
-    s32 f28;
-    char pad2[1];
-    u8 f2D;
-    u8 f2E;
-    char pad3[1];
-    u8 f30[0x44];
-};
-#pragma cplusplus reset
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -210,7 +155,6 @@ extern s32 Input_IsLeftPressed(s32);
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling once
 #pragma dont_inline off
@@ -1548,7 +1492,6 @@ extern "C" void SuccessCharMake_DrawScrollBar(void *arg0) {
 #pragma cplusplus on
 #pragma opt_propagation off
 /* Cursor sprite per screen kind (.rodata+0x17188). */
-typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 const CursorKind17188 cursorKind17188[24] = {
     { 1.0f, 9, 0, 0 },      { 0.7f, 11, -18, 1 },   { 0.74f, 11, 2, 1 },    { 0.7f, 11, -6, 1 },
     { 1.0f, 11, -10, 1 },   { 1.0f, 11, -10, 1 },   { 0.84f, 11, -10, 1 },  { 0.8f, 11, -10, 1 },
@@ -2539,25 +2482,6 @@ extern "C" void SuccessDataMenu_PlaceMark(void *arg0, s32 arg1);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
-struct G1C19D0 {
-    u8 pad0[0x108];
-    u8 step;
-    u8 unk109;
-    u8 pad10A[0x2E];
-    Bits1C19D0 unk138;
-    Bits1C19D0 unk139;
-    Bits1C19D0 unk13A;
-    u8 pad13B[3];
-    u8 unk13E;
-    u8 pad13F[0x2B09];
-    u8 unk2C48;
-    u8 unk2C49;
-    u8 unk2C4A;
-    u8 unk2C4B;
-    u8 unk2C4C;
-    u8 unk2C4D;
-};
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 #pragma cplusplus reset
 
@@ -2580,12 +2504,6 @@ extern u8 lbl_1_bss_BA58[232];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct G1C306C {
-    u8 pad0[0x111];
-    u8 no;
-    u8 used[0x44];
-    u8 kind;
-};
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 

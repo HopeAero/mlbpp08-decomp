@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -39,35 +40,12 @@ void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern u8 Player_GetBattingSide(void *);
 #pragma cplusplus on
 class VObj4F9190 { public: virtual void vf08(); virtual void vf0C(); virtual s32 vf10(); };
-class VDel4FB554 { public: virtual void vf08(s32); };
 extern void *lbl_1_data_142BFC[];
 extern void *lbl_1_data_142C10[];
 extern void *lbl_1_data_142C24[];
-class VArg4F9190 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-class VChild4E23E0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38();
-    virtual void vf3C(); virtual void vf40(void *);
-};
-class VSelf4E23E0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-    u8 pad[0xE0 - 4];
-    VChild4E23E0 *child;
-    f32 unkE4, unkE8, unkEC, unkF0;
-};
 #pragma cplusplus reset
 typedef struct { u8 pad[0x7B58]; void *firstBaseLetter; u8 pad2[0xC]; void *rightFieldLetter; void *centerFieldLetter; void *leftFieldLetter; u8 pad3[0x24]; u8 player[1]; } Obj4F4B64;
 extern u8 Player_GetAptitude(void *, s32);
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -91,16 +69,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void Screen_UpdateLeave(void *);
-#pragma cplusplus on
-class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VCls501FE8 { public: virtual void vf08(s32); };
-#pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
@@ -143,14 +111,6 @@ extern void *lbl_1_data_142C4C[];
 extern void *SlideGroup_Create(void *);
 extern void Panel_SetPalette(void *, s32);
 extern void EditPanel_SetHeight(void *, s32);
-#pragma cplusplus on
-class V4FDA24 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *EditAbilityMenu_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -179,7 +139,6 @@ extern __declspec(section ".data") u32 gSeasonState;
 extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
-
 
 #pragma dont_inline on
 
@@ -274,9 +233,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -412,7 +368,6 @@ typedef struct NumberLayout4EA854 {
     void *format;
     u8 decimals;
 } NumberLayout4EA854;
-
 
 #pragma cplusplus on
 

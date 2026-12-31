@@ -1,5 +1,7 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -20,11 +22,6 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/life/life_advantage_panel.h"
-#pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
-#pragma cplusplus reset
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
@@ -42,64 +39,6 @@ extern s32 Input_IsCancelPressed(s32);
 extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveRight(void *);
 #pragma cplusplus on
-class Obj40352C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual s32 vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(int);
-    virtual void vf48(); virtual void vf4C(int); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    u8 pad[0x844 - 4];
-    u8 m844[1];
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct fn_1_405DF8_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(void *a);
-};
-struct fn_1_401774_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(void *a);
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-};
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
 struct fn_1_4040EC_obj {
     char pad0[0xE0];
     fn_1_4071D8_cls *obj;
@@ -155,11 +94,6 @@ struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(1
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct fn_1_40315C_cls {
-    virtual ~fn_1_40315C_cls();
-    virtual void vf0C();
-    virtual void vf10();
-};
 extern "C" void LifeInputPanel_Release(void *);
 
 #pragma cplusplus reset
@@ -202,10 +136,6 @@ Pmf403B2C lbl_1_data_132830 = { 0, 0xFFFFFFFF, (u32)ChangeArrow_Wait };
 Pmf403B2C lbl_1_data_13283C = { 0, 0xFFFFFFFF, (u32)ChangeArrow_FadeOut };
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void *Picture_GetData(void *);
-class V4039CC {
-public:
-    virtual void vf08(int);
-};
 typedef void (V4039CC::*State4039CC)();
 extern void *lbl_1_data_132848[];
 

@@ -1,5 +1,6 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -20,12 +21,6 @@ u32 lbl_1_data_3F6C8[6][4] = {
 };
 u32 lbl_1_data_3F728[4] = { 0x40000b5c, 0x40000bc8, 0x40000c34, 0x40000ca0 };
 u32 lbl_1_data_3F738[3] = { 0x400000a0, 0x400000a8, 0x400000a4 };
-class VObj1A1D54 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void *ControllerPrompt_New(void *arg0) {

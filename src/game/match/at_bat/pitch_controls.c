@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/system/engine.h"
 #include "game/match/at_bat/at_bat_scene.h"
 #include "game/match/at_bat/pitch_controls.h"
@@ -22,12 +23,6 @@ extern u8 *gMatch;
 
 #pragma cplusplus on
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 typedef void (P25E::*P25EFn)(int);
 
 #pragma dont_inline on

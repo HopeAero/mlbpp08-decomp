@@ -1,5 +1,7 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -33,54 +35,12 @@ extern s32 Input_IsCancelPressed(s32);
 extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveRight(void *);
 #pragma cplusplus on
-class Obj40352C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual s32 vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(int);
-    virtual void vf48(); virtual void vf4C(int); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    u8 pad[0x844 - 4];
-    u8 m844[1];
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct fn_1_401774_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(void *a);
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-};
 struct fn_1_403864_cls {
     virtual void vf08(int a);
 };
 struct fn_1_403864_obj {
     char pad0[0xE8];
     fn_1_403864_cls *obj;
-};
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
 };
 struct fn_1_4029B0_cls {
     virtual void vf08();
@@ -949,11 +909,6 @@ void *LifeHandPanel_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-struct fn_1_40315C_cls {
-    virtual ~fn_1_40315C_cls();
-    virtual void vf0C();
-    virtual void vf10();
-};
 extern "C" void LifeInputPanel_Release(void *);
 /* Frees the frame and the cursor of the panel of hands. */
 extern "C" void LifeHandPanel_Release(void *arg0) {
@@ -1165,10 +1120,6 @@ extern "C" void *ChangeArrow_Destroy(fn_1_403864_obj *arg0, int arg1) {
     return arg0;
 }
 
-class V4039CC {
-public:
-    virtual void vf08(int);
-};
 typedef void (V4039CC::*State4039CC)();
 
 void *lbl_1_data_1326C8[28] = {

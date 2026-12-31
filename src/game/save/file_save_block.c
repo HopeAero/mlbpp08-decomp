@@ -1,5 +1,7 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/save/types.h"
 #include "engine/memory.h"
 #include "game/arrange/arrange_team.h"
 #include "game/arrange/arrange_teams_menu.h"
@@ -35,54 +37,6 @@ public:
 };
 extern "C" unsigned long strlen(const char *);
 extern "C" s8 *lbl_1_data_6BEC;
-class L602FC_Buf {
-public:
-    s32 unk0;
-    u8 pad4[0x100];
-    virtual void vf08(); virtual s32 *vf0C(s32); virtual s32 vf10(); virtual void vf14();
-    virtual void vf18(); virtual int vf1C(); virtual void vf20(); virtual u32 vf24();
-    virtual int vf28();
-};
-class L602FC_Obj {
-public:
-    u8 pad0[0x38];
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual L602FC_Buf *vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void *vf30();
-};
-class L617C8_Obj {
-public:
-    u8 pad0[4];
-    L617C8_Obj *unk4;
-    u8 pad8[8];
-    virtual ~L617C8_Obj(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-};
-struct Pad60C3C { s32 unk0; struct Node60C3C *next; s32 unk8; };
-struct Node60C3C : Pad60C3C { virtual ~Node60C3C(); };
-class L624E8_Sub {
-public:
-    u8 pad0[4];
-    virtual void vf08(); virtual s32 vf0C(); virtual void vf10(); virtual void vf14();
-    virtual s32 vf18(s32);
-};
-class L624E8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual L624E8_Sub *vf20(); virtual s32 *vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual s32 vf40(); virtual s32 vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void *vf50();
-    virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60();
-    u8 pad4[0x34];
-    s32 unk38;
-    L617C8_Obj *unk3C;
-    u8 pad40[0x40];
-    s32 unk80;
-    void (L624E8_Obj::*unk84)(int);
-    u8 unk90;
-};
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
@@ -120,7 +74,6 @@ extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-typedef struct { u8 pad[0xE4]; } E_5A404;
 #pragma use_lmw_stmw on
 static inline u8 *Get_5A404(s32 i) {
     return (u8 *)&((E_5A404 *)Arrange_GetEditedSlot())[i];

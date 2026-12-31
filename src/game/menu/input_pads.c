@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -31,10 +32,6 @@ typedef struct {
     s32 unk3C;
 } Slot1E0B8;
 extern Slot1E0B8 gInputPads[2];
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -205,9 +202,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -362,7 +356,6 @@ extern "C" void Input_UpdatePads() {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-typedef struct { s32 x, y, z; } V4E3E70;
 typedef struct { f32 a, b; u8 pad8[8]; V4E3E70 v0; V4E3E70 v1; u8 pad28[0xc]; V4E3E70 v2; } S4E3E70;
 static inline void set4E3E70(V4E3E70 *v) { v->x = 0; v->y = 0; v->z = 0; }
 void Input_InitPads(void) {

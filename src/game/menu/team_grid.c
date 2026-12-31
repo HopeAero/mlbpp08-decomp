@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -26,44 +27,6 @@
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-#pragma cplusplus on
-class V24A0B4 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
-    virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class Fn24036CDel { public: virtual ~Fn24036CDel(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class V24D870 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void *vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-class V2443C0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-class V244B94 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
-#pragma cplusplus reset
 extern u8 *gMatch;
 extern void TeamGrid_PlaceCursor(void *, s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
@@ -212,54 +175,10 @@ typedef struct TextSprite {
     u8 fixedLength;
 } TextSprite;
 
-typedef struct Unk2375Inner {
-    u8 unk0;
-    u8 pad1;
-    u8 unk2;
-    u8 pad3;
-    u8 unk4;
-    u8 pad5[8];
-    u8 unkD;
-    u8 unkE;
-    u8 padF;
-    u8 unk10;
-} Unk2375Inner;
-
-typedef struct Unk236EEntry {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-} Unk236EEntry;
-
 /* Tests of the substitution rules, and the helpers that read the two teams' lists. */
 typedef int (*ReliefCondition)(void);
 
-typedef struct Unk2375Outer {
-    u8 pad0[0x3864C];
-    u8 unk3864C;
-    u8 pad3864D[2];
-    u8 unk3864F[2];
-    Unk236EEntry unk38651[40];
-    u8 pad38741[3];
-    u8 *unk38744;
-    Unk236EEntry *unk38748;
-    u8 *unk3874C;
-    void *unk38750;
-    u8 pad38754[4];
-    Unk2375Inner *unk38758;
-    Unk2375Inner *unk3875C;
-} Unk2375Outer;
-
 /* What Unk2375Outer.unk38750 points to; Unk2375Outer has one of its own at 0x3864A. */
-typedef struct Unk23B248Side {
-    u8 pad0[4];
-    u8 unk4;
-    u8 pad5[2];
-    Unk236EEntry entries[40];
-} Unk23B248Side;
 
 extern Unk2375Outer *gAtBat;
 
@@ -516,32 +435,9 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 extern u8 *gMatch;
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
-typedef struct FielderChangeRule {
-    u16 positions;
-    u8 firstInning;
-    u8 lastInning;
-    u8 condition;
-    u8 minLead;
-    u8 maxLead;
-    u8 fielderCondition;
-    u8 force;
-    u8 rating;
-} FielderChangeRule;
 
 /* When the computer sends in a pinch hitter: a row applies to the batting positions in its mask, between two
    innings and two score differences (0 = no limit), with the bases as in its mask. */
-typedef struct PinchHitRule {
-    u16 positions;
-    u8 firstInning;
-    u8 lastInning;
-    u8 condition;
-    u8 minLead;
-    u8 maxLead;
-    u8 bases;
-    u8 playerCondition;
-    u8 force;
-    u8 rating;
-} PinchHitRule;
 /* By the computer's level, three steps each. */
 
 static inline s32 hasFieldersLeft(void) {
@@ -550,20 +446,6 @@ static inline s32 hasFieldersLeft(void) {
 
 /* When the computer changes its pitcher. The limits work as in PinchHitRule; the last three are the least the
    pitcher must have done (0 = any). */
-typedef struct PitcherChangeRule {
-    u16 positions;
-    u8 firstInning;
-    u8 lastInning;
-    u8 condition;
-    u8 minLead;
-    u8 maxLead;
-    u8 minStat0B;
-    u8 minStat1F;
-    u8 minStat04;
-    u8 pitcherCondition;
-    u8 force;
-    u8 rating;
-} PitcherChangeRule;
 
 /* Somebody who isn't a pitcher is on the mound, and the pitcher may be changed. */
 static inline s32 needsRealPitcher(void) {
@@ -654,12 +536,6 @@ static inline s32 ratingSwapGain(s32 aa, s32 ab, s32 ba, s32 bb) {
 #pragma pop
 
 /* A player of the match: their data and their turn in the pitching order. */
-typedef struct MatchPlayerInfo {
-    u8 unk0[0xC];
-    u8 *player; /* +0x62: level at each position */
-    u8 unk10[0x14];
-    u32 state; /* bits 10-12: kind, bits 5-9: turn */
-} MatchPlayerInfo;
 
 #pragma push
 #pragma dont_inline on
@@ -893,14 +769,12 @@ static inline u32 isSubstitute(u32 position) {
 
 /* Pictures of the id sprite (lbl_1_data_61890): six rows, one per display mode, for each kind of id;
  * the second set is the one used when the sprite's 0xE0 flag is on. */
-typedef struct PictureRef { s32 resource; s32 archive; } PictureRef;
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
 /* The same tables as rows of {file, message id}, one row per language. */
-typedef struct NameRef61890 { s32 file; void *name; } NameRef61890;
 
 #pragma dont_inline on
 
@@ -987,7 +861,6 @@ typedef struct NameRef61890 { s32 file; void *name; } NameRef61890;
 
 #pragma cplusplus on
 
-typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *x14; } P241B34;
 #define C241B34(p) ((P241B34 *)TeamPicker_GetEntry(p))
 #pragma opt_common_subs off
 
@@ -1012,9 +885,6 @@ extern void (Pane_SetPos)(void *);
 #pragma dont_inline on
 
 #pragma cplusplus on
-struct Unk243460Obj {
-    virtual void vf08(int);
-};
 extern "C" {
 static inline void Unk243460Obj_vf08(void *p, int arg) {
     ((Unk243460Obj *)p)->vf08(arg);

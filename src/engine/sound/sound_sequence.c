@@ -1,5 +1,6 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/types.h"
 #include "engine/file/disc_queue.h"
 #include "engine/sound/sound_director.h"
 #include "engine/sound/sound_engine.h"
@@ -17,64 +18,18 @@ extern u8 gSoundVoiceOrders[];
 extern s32 gSoundStopFlags;
 extern f32 lbl_8031BCB8;
 /* Addresses of a wave as the voice wants them: in nibbles, high half first. */
-typedef struct Addr { u16 loopFlag; u16 format; u16 loopHi; u16 loopLo; u16 endHi; u16 endLo; u16 curHi; u16 curLo; } Addr;
 /* How a wave is to be played: its addresses, its ADPCM coefficients and the state of its loop. */
-typedef struct WaveHeader {
-    Addr address;
-    u8 adpcm[0x28];
-    u8 loop[8];
-} WaveHeader;
 /* Volume envelope of a channel: the levels go from 0 to 255 and count turns of the sound thread. */
-typedef struct SndEnvelope {
-    u8 state;
-    u8 attack;
-    u8 decay;
-    u8 sustain;
-    u8 hold;
-    u8 release;
-    u8 unk6[2];
-    f64 step;
-    f64 level;
-    u32 count;
-    u8 unk1C[4];
-} SndEnvelope;
 /* The voice of the console that a channel uses; only what the envelopes read. */
-typedef struct SndVoice {
-    u8 unk0[0x38];
-    u16 state;
-} SndVoice;
-typedef struct SndChannel {
-    s32 magic;
-    u16 index;
-    u8 unk6[2];
-    s32 id;
-    u8 unkC[0x220];
-    u32 options;
-    u8 unk230[0x18];
-    SndVoice *voice;
-    s32 volume;
-    u32 magicEnd;
-} SndChannel;
 extern SndEnvelope gSoundEnvelopes[55];
 extern SndChannel lbl_80236930[55];
 extern s32 gSoundEnvelopeTimes[];
 extern s16 gSoundEnvelopeDb[256];
 /* A bank of waves: how many it has and where they are described. */
-typedef struct WaveBank {
-    s16 kind;
-    s16 count;
-    void *waves;
-    s32 unk8;
-    s32 unkC;
-} WaveBank;
 extern WaveBank lbl_8023EC20[180];
 extern WaveBank lbl_8023EC10[1];
 extern volatile s32 lbl_8023E940[180];
 /* Voice bank pieces: start pointer and byte size. */
-typedef struct VoicePiece {
-    u8 *ptr;
-    s32 size;
-} VoicePiece;
 extern VoicePiece lbl_802418B8[16];
 extern s32 WPADControlSpeaker(u32, s32, void*);
 extern void RemoteSpeaker_StartPlay(u32, s32);
@@ -149,7 +104,6 @@ extern u16 lbl_80154D4C[258];
 extern u8 lbl_80154F50[132];
 s32 SoundSeq_IsCodeValid(void *);
 /* code is where the channel reads its sequence; it moves while the sound plays. */
-typedef struct Obj80030470 { u8 pad0[8]; s32 id; u8 padC[0x18]; u8 *volatile code; } Obj80030470;
 extern u8 gSoundHeapBuffer[];
 extern s16 gSoundVolumeDb[];
 
@@ -161,25 +115,8 @@ extern s32 lbl_8031ACB8;
 extern s32 gSoundPhraseLevel;
 extern s32 gSoundPhraseLevelStep;
 /* Order for other sounds that a sequence gives; the sound thread carries it out on its next turn. */
-typedef struct SndChange {
-    s16 kind;
-    s32 id;
-    s16 a;
-    s16 b;
-    s16 c;
-    s32 owner;
-} SndChange;
 extern SndChange lbl_80240B68[48];
 /* Lowers the sounds of a range of numbers while another one plays. */
-typedef struct SndDuck {
-    s32 first;
-    u8 unk4[8];
-    s32 last;
-    u8 unk10[4];
-    s32 loudest;
-    s32 volume;
-    u8 unk1C[8];
-} SndDuck;
 extern SndDuck lbl_80242748[8];
 extern u16 lbl_80154FD4[258];
 
@@ -296,20 +233,6 @@ static inline u32 getVoiceAddr(s32 idx) {
 }
 
 /* Order for the voices of the console: what to change, on which channel and the value. */
-typedef struct VoiceOrder8002C860 {
-    s16 kind;
-    s16 channel;
-    u32 value;
-    f32 time;
-    u8 unkC[16];
-} VoiceOrder8002C860;
-typedef struct SndChannel8002C860 {
-    u8 unk0[0x10];
-    u16 wave;
-    u8 unk12[0xE];
-    u16 bank;
-    u8 unk22[0x232];
-} SndChannel8002C860;
 #define channels8002C860 ((SndChannel8002C860 *)lbl_80236930)
 #define orders8002C860 ((VoiceOrder8002C860 *)gSoundVoiceOrders)
 static inline u32 wave8002C860(s32 index) {
@@ -2709,13 +2632,6 @@ extern char gSoundDirAlt[];
 #pragma auto_inline reset
 
 /* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
-typedef struct VoiceBankDesc {
-    char* name;
-    s32 offset;
-    s32 size;
-    s32 entrynum;
-    s32 flags;
-} VoiceBankDesc;
 
 extern char gSoundDir[0xC0];
 extern char gSoundDirAlt[0xC0];
@@ -2757,15 +2673,6 @@ static inline s32 VoiceBankOffset(VoiceBankDesc *table, s32 i) {
 }
 
 /* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
-typedef struct VoiceWork {
-    char dir0[0xC0];
-    char dir1[0xC0];
-    struct {
-        void *ptr;
-        s32 count;
-    } slot[4];
-    s32 data[4][0x20];
-} VoiceWork;
 
 static inline void VoiceWorkPath(VoiceWork *w, char *buf, char *name, s32 alt) {
     if (name == NULL) {
@@ -2986,7 +2893,6 @@ static inline s32 KssStream_IndexReadBusy(KssStream *s) {
 #pragma dont_inline reset
 
 /* Per voice bank (voiceN.bin): its phrase sector table once loaded (u16 per phrase) and how many phrases. */
-typedef struct KssSecTable { u16 *sectors; s32 count; s32 pad; } KssSecTable;
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on

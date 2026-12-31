@@ -1,5 +1,7 @@
 /* Functions from 0x8004C4EC to 0x80050D28. */
 #include "common.h"
+#include "engine/types.h"
+#include "engine/gfx/types.h"
 #include "unk8003E330.h"
 #include "engine/system/exit.h"
 #include "engine/memory.h"
@@ -13,42 +15,7 @@ struct Vec4_42730 {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct PtmfHolder {
-    char pad0[8];
-    void (PtmfHolder::*pmf8)();
-    char pad14[0x3c - 0x14];
-    void (PtmfHolder::*pmf3C)();
-    char pad48[0x60 - 0x48];
-    void (PtmfHolder::*pmf60)();
-    char pad6C[0x14C - 0x6C];
-    s32 requestKind;
-    s32 path;
-    s8 permission;
-    char pad155[3];
-    s32 result;
-    u8 fileOpen;
-    char pad15D[3];
-    s32 ioResult;
-    s32 cardFlags;
-    s32 buffer;
-    s32 filePos;
-    s32 bytesLeft;
-    s32 size;
-    s32 start;
-    s32 data;
-    s32 dataPos;
-    char pad184[12];
-    s32 waitFrames;
-    s8 waiting;
-    char pad195[11];
-    void (PtmfHolder::*pmf1A0)(s32);
-};
 /* a pointer to a method as the compiler writes it: the offset of the object, no virtual index, the function */
-typedef struct MethodData {
-    s32 offset;
-    s32 index;
-    void *function;
-} MethodData;
 typedef void (PtmfHolder::*StepMethod)();
 typedef void (PtmfHolder::*FadeMethod)(s32);
 extern "C" MethodData lbl_80155FFC;

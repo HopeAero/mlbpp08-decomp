@@ -1,5 +1,6 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -20,9 +21,6 @@
 #include "game/arrange/fielder_select_menu.h"
 #include "game/menu/album_card.h"
 #include "game/menu/name_keyboard.h"
-#pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
-#pragma cplusplus reset
 extern void *NoticeQueue_CreateEntry();
 
 extern s32 lbl_1_data_163810[];
@@ -66,52 +64,9 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObj_6D5BE0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual s32 vf40();
-    virtual void vf44();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6D9F8C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6D7BDC {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 class VObj_6D6414 {
 public:
     virtual s32 *vf08();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6DAA10 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
 };
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -130,24 +85,6 @@ struct VObj_6D75D0 {
     virtual void vf08();
     virtual int vf0C();
     virtual void *vf10(s32);
-};
-class VObj_6D76A8 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(void *);
-    virtual int vf40();
 };
 #pragma cplusplus reset
 void ShopNotices_AddWindows();

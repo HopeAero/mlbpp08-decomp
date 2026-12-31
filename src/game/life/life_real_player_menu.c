@@ -1,5 +1,7 @@
 /* Functions from 0x00413ED8 to 0x00415F60 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -35,20 +37,7 @@
 typedef struct { u8 a; u8 b; } Pair29E20;
 extern void *lbl_1_data_134328[];
 #pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct VObj415024 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 extern "C" void SeasonScreen_Refresh(void *);
-class Obj2C44 {
-public:
-    virtual ~Obj2C44();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -63,13 +52,6 @@ struct VObjC0 {
     virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
     virtual void vfB8(); virtual void vfBC();
     virtual void vfC0(s32, s32);
-};
-struct VObj412AB8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *);
 };
 extern "C" VObj412AB8 *PlayerPlate_New(void *, s32);
 extern "C" s32 Input_IsUpPressed(s32);

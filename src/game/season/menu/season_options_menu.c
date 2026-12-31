@@ -1,5 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -89,55 +92,21 @@ struct Unk8 { s32 a; s32 b; };
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
-typedef struct OptionsValues {
-    u8 pad0[0x2B98];
-    s32 cur[3][18];  /* 0x2B98 */
-    u8 pad1[0x2C84 - 0x2C70];
-    s32 help[18];    /* 0x2C84 */
-    s32 orig[3][18]; /* 0x2CCC */
-    s32 padBackup[17]; /* 0x2DA4: Controller Setup values kept when a row becomes 3 */
-    u8 pad3[0x2DEC - 0x2DE8];
-    u8 linked;        /* 0x2DEC: Season rows 4-5 follow row 3 unless set */
-    u8 pad4[3];
-    void *cursor;     /* 0x2DF0: the list cursor */
-    void *buttons[2]; /* 0x2DF4: OK, CANCEL */
-    void *arrows[2];  /* 0x2DFC: L/R tab arrows */
-    void *tabs;       /* 0x2E04: the 3-tab control */
-    void *rows[18];   /* 0x2E08: row widgets */
-} OptionsValues;
 
 /* One tab of option values (2 columns x 9 rows), copied as a whole. */
-typedef struct OptionsTab {
-    u32 v[2][9];
-} OptionsTab;
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 extern int ScrollListBase_GetIndex();
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-struct VObj670C34 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual int vf4C();
-};
 static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
 static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
 #pragma cplusplus reset
 s32 OptionRow_IsLocked(void *);
 #pragma cplusplus on
 extern "C" void CursorFrame_SetKind(void *, s32);
-struct Ptmf655A20 {
-    u8 pad[0x2B98];
-    void (Ptmf655A20::*pmf)();
-};
 extern "C" void Screen_Update(void *);
-struct VObjDel649A74 { virtual ~VObjDel649A74(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct D6A40_Del { virtual ~D6A40_Del(); };
-struct Del68105CA { virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual ~Del68105CA(); };
 struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; } };
 struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete p; } };
 #pragma cplusplus reset
@@ -191,12 +160,6 @@ extern void Screen_SetState(void *, int);
 extern void *SeasonScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void SeasonCharacter_SetKindAndFace(void *, s32, s32);
-#pragma cplusplus on
-struct VObj655070 { virtual void vf08(s32, s32); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
-#pragma cplusplus reset
 extern void DayAdvance_SetRunning(void *, int);
 #pragma cplusplus on
 class Obj659DF8 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(s32, s32); };
@@ -253,12 +216,6 @@ struct VObj65CF58 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 struct Tbl159A28 { s32 unk0; s32 rosterPanelPos; s32 playerListPos; s32 unkC; s32 buttonPos[2]; };
 struct Scr65CF58 { u8 pad0[0x30AC]; void *buttons[2]; VObj65CF58 *playerList; void *messageWindow; void *cursorFrame; void *rosterPanel; };
 #pragma cplusplus reset
-struct Rod12 { u32 a, b, c; };
-typedef struct Unk556F1C_Entry {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk556F1C_Entry;
 typedef struct Unk65683C_Table { Unk556F1C_Entry e[8]; } Unk65683C_Table;
 extern void *const lbl_1_rodata_40090[];
 extern void OfficeMenu_InstallStepMethod(void *, Unk556F1C_Entry *);
@@ -274,49 +231,6 @@ extern __declspec(section ".rodata") s32 lbl_1_rodata_40178[];
 s32 Season_GetMonth(void);
 s32 Season_GetYearIndex(void);
 #pragma cplusplus on
-struct VObj65E8F8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C();
-};
-struct Obj65E8F8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8();
-    char pad[0x2B94];
-    VObj65E8F8 *a2B98;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj6778EC {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(int);
-};
-struct Obj6778EC {
-    char pad0[0x2BA8];
-    VObj6778EC *a2BA8;
-    char pad2BAC[4];
-    void *a2BB0[10];
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj659A94 { char pad0[0x2BE8]; void (Obj659A94::*m2BE8)(); };
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 struct VObj659AD0 {
@@ -332,41 +246,6 @@ struct Obj659AD0 : Obj65E8F8 {
     char pad2BB0[0x2BE4 - 0x2BB0];
     s32 i2BE4;
 };
-struct VObj659BE4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-struct Obj659BE4 {
-    char pad0[0x2BA8];
-    void *a2BA8[2];
-    VObj659BE4 *a2BB0[2];
-    char pad2BB8[0x2BE4 - 0x2BB8];
-    s32 i2BE4;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj661704Base {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-    virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC();
-    virtual void vfF0(); virtual void vfF4();
-};
-struct Obj661704 : Obj661704Base {
-    char pad[0x2B94];
-    void *rosterCheck;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj6555C0 { virtual ~VObj6555C0(); };
 #pragma cplusplus reset
 extern void *lbl_1_data_1589D4[];
 #pragma cplusplus on
@@ -405,37 +284,9 @@ extern void LineupBackup_Free(void);
 extern u32 Season_GetPlayStyle(void);
 extern void *Season_GetCalendar(void);
 #pragma cplusplus on
-struct VObj652B {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(int, int);
-};
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj64C {
-    virtual ~VObj64C();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj65D {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" VObj65D *CursorFrameHolder_Access(void *);
 #pragma cplusplus reset
 extern void *CursorFrameHolder_Destroy(void *, s32);
@@ -466,11 +317,6 @@ struct VObjC0 {
 #pragma cplusplus reset
 void fn_1_DA864(void *, void *);
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 void* fn_1_3041EC(void);
@@ -503,15 +349,6 @@ extern s32 YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void *PlayerTable_GetById(u32);
 extern u8 PackedPlayer_GetMainPosition(void *);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
-typedef struct AbilityReview {
-    s32 score;
-    s32 flags;
-    u8 position;
-    s32 lowStat;
-    s32 lowRank;
-    s32 highStat;
-    s32 highRank;
-} AbilityReview;
 extern void *Roster_GetManager(void);
 extern s32 Roster_FindPlayer(void *, u32);
 extern void OfficeMenu_ChangePanel(void *);
@@ -545,13 +382,6 @@ extern void __destroy_arr(void *, void *, int, int);
 extern s32 Season_CountTeams();
 extern int GrowthResultList_ReadCount(int *);
 extern void GrowthResultList_SetPosition(void *, s32, s32);
-#pragma cplusplus on
-struct VObj64B {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 struct VObj653 {
     virtual void vf08();
@@ -591,11 +421,6 @@ void fn_1_14348(void *);
 extern void *memset(void *, int, unsigned long);
 void fn_1_17308(void *);
 void OfficeBalloon_SetPictureSet(void *, s32);
-typedef struct Unk55CDA8 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk55CDA8;
 
 typedef struct D8008_Node {
     u8 pad0[0x8];
@@ -664,16 +489,6 @@ extern void CursorFrame_SetSizeKind(void *, int);
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
 s32 Screen_GetLayer(void *, s32);
-#pragma cplusplus on
-struct VObj64C0 {
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(u16);
-};
-#pragma cplusplus reset
 extern Unk8003E330 *SeasonSetupSearchResultsMenu_Create(Unk8003E330 *);
 extern void *SeasonCreatedPlayerMenu_Create(void *);
 extern void *SeasonPointsScreen_Create(void *);
@@ -720,15 +535,11 @@ extern "C" s32 Rect_GetHeight(void *);
 
 #pragma cplusplus reset
 
-
 extern void *SeasonMessage_Add(void *, void *, void *, void *, void *);
 
 extern void *OfficeBalloon_New();
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
@@ -850,7 +661,6 @@ void SeasonOptionsMenu_MoveCursor(u8 *);
 void SeasonOptionsMenu_FinishApplyPrompt(u8 *);
 #pragma cplusplus on
 /* The options list cursor (scene 0x12D, +0x2DF0): vf38 says whether the row under it changed. */
-struct VCursor65015C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual s32 vf38(); };
 #pragma cplusplus reset
 void SeasonOptionsRowHolder_Init(int *, int);
 void SeasonOptionsRowHolder_InitNull(void *arg0) {
@@ -3165,11 +2975,6 @@ extern "C" void ScrollList_SetCursorStill(void *, int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Unk6534D0 {
-public:
-    char pad[0x2BA0];
-    void (Unk6534D0::*cb)();
-};
 /* Updates the Season progress review. */
 extern "C" void SeasonGrowthReviewMenu_Update(Unk6534D0 *arg0) {
     SeasonGrowthMenu_Update(arg0);
@@ -4576,13 +4381,6 @@ extern "C" s32 SeasonAlternateSystemMenu_WasEntered(void *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-struct Rect655F5C { f32 v[4]; };
-struct VObj655F5C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual Rect655F5C vf38();
-};
 extern "C" f32 Math_GetRectHeight(const Rect655F5C &);
 extern "C" f32 Math_GetRectWidth(const Rect655F5C &);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
@@ -5999,7 +5797,6 @@ extern "C" void SeasonExpansionChoiceMenu_RefreshOptionHelp(void *self) {
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 void Panel_SetPalette(void *, s32);
 #pragma cplusplus on
-struct V658E98 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(f32); virtual void v44(f32); };
 static inline void v40658E98(void *p, f32 a) { ((V658E98 *)p)->v40(a); }
 static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
 #pragma cplusplus reset

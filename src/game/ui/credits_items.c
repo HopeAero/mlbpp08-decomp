@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
@@ -30,7 +31,6 @@ void *SavedPlayerBrowser_New(void *);
 #endif
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -38,15 +38,6 @@ extern MSortState I296;
 #define MS_N (I296.n)
 #define MS_A (I296.a)
 #define MS_B (I296.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -54,21 +45,12 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
         s->tbl[k].b = -1;
     }
 }
-#pragma cplusplus on
-struct VObj2B485C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-#pragma cplusplus on
-class Del28276C {
-public:
-    virtual ~Del28276C();
-};
-#pragma cplusplus reset
 extern void Vec_Scale(void *, f32, void *);
 extern void Vec_Add(void *, void *, void *);
 extern void *Vec_AddSelf(void *, void *);
@@ -80,22 +62,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 typedef struct S2C23C8 { s32 a, b, c; f32 d, e; } S2C23C8;
-
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
-
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -273,25 +239,12 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 #pragma cplusplus reset
 
 /* The match settings word of Match_GetRules, with the two flags of Bits297E7C.b apart. */
-typedef struct Bits2A8078 {
-    u32 a : 3;
-    u32 pad1 : 6;
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 c : 2;
-    u32 f : 1;
-    u32 pad2 : 11;
-    u32 d : 1;
-    u32 pad3 : 6;
-} Bits2A8078;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-
 
 #pragma dont_inline on
 
@@ -374,10 +327,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct VObj2B3214 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32);
-};
 
 #pragma use_lmw_stmw on
 
@@ -434,8 +383,6 @@ extern "C" void *Vec_NormalizeSelf(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-
 
 #pragma dont_inline on
 

@@ -1,5 +1,6 @@
 /* Functions from 0x000EBA78 to 0x000EF62C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -756,10 +757,6 @@ void LinkedListIter_Init(s32 *arg0) {
 void LinkedListIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 #pragma cplusplus on
-class EC8BCObj {
-public:
-    virtual void m0(); virtual void m1(); virtual void m2(); virtual void *vf14();
-};
 /* Returns a pointer to the value stored in the iterator's current node. */
 extern "C" void *LinkedListIter_GetValuePtr(void *arg0) {
     return (*(EC8BCObj **)arg0)->vf14();

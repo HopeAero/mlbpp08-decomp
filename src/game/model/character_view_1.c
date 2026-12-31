@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/model/texture_set.h"
 #include "game/anim/umpire_anim_and_dressing.h"
@@ -8,7 +9,6 @@
 #include "game/anim/character_view_anim.h"
 #include "game/model/model.h"
 #include "game/profile/profile_match.h"
-typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
     for (i = 0; i < 235; i++) {
@@ -30,7 +30,6 @@ typedef struct S115034 {
     u8 *tbl[3];
 } S115034;
 #pragma cplusplus on
-struct Obj115034 { int unk0; };
 typedef void (Obj115034::*Fn115034)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -47,11 +46,9 @@ static inline void advance115034(S115034 *p) {
 }
 extern void Anim_SetMoverMirrored(void *, s32);
 
-typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
 extern void __ptmf_scall(s32, void *);
 #pragma cplusplus on
-class SeqOwnerSt { public: u8 pad0; };
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
 static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
@@ -113,10 +110,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-#pragma cplusplus on
-struct S115E10Obj { void f(); };
-struct S115E10Ent { void (S115E10Obj::*fn)(); s32 pad; };
-#pragma cplusplus reset
 typedef struct S115E10Sub { u8 pad0[0x18]; s32 unk18; } S115E10Sub;
 typedef struct S115E10 { u8 pad0[4]; void *unk4; u8 pad8[0xC]; S115E10Sub *unk14; u8 pad18[0x20]; u8 unk38; u8 pad39[3]; void *owner; s32 count[3]; s32 index; s32 pad50[3]; u8 *ptr[3]; } S115E10;
 static inline void S115E10_inc(S115E10 *p) {
@@ -135,11 +128,8 @@ static inline void S115E10_call(S115E10 *p) {
     (((S115E10Obj *)p->owner)->*(e[c].fn))();
 }
 #pragma cplusplus reset
-typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
-typedef struct UnkPal { u8 pad0[4]; Rgba8 *colors; } UnkPal;
 
 #pragma cplusplus on
-class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
 typedef struct SeqStep { SeqOwnerFn fn; s32 unkC; } SeqStep;
 class SeqSm {
@@ -154,7 +144,6 @@ public:
     void call() { (owner->*(table()[current()].fn))(); }
 };
 static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
-typedef struct SeqVec { s32 *begin; s32 *end; } SeqVec;
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];
@@ -493,14 +482,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma dont_inline reset
 
 /* State of the bit packer: one value and its bit width per entry, 0xFF ends the widths. */
-typedef struct BitPacker8300 {
-    s32 count;
-    s32 unk4;
-    u8 *values;
-    u8 *widths;
-    s32 unk10;
-    s32 unk14;
-} BitPacker8300;
 #pragma cplusplus on
 
 #pragma cplusplus off
@@ -549,7 +530,6 @@ typedef struct BitPacker8300 {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -814,8 +794,6 @@ typedef struct BitPacker8300 {
 #pragma scheduling reset
 
 #pragma cplusplus on
-typedef struct Pmf_144ABC { s32 delta; s32 index; void (*fn)(); } Pmf_144ABC;
-typedef struct Step_144ABC { Pmf_144ABC v; const char *name; } Step_144ABC;
 #pragma explicit_zero_data on
 Pmf_144ABC s_144ABC_first0 = { 0, -1, (void (*)())UmpireAnim_StepBegin };
 Pmf_144ABC s_144ABC_first1 = { 0, -1, (void (*)())UmpireAnim_StepRunGesture };
@@ -835,8 +813,6 @@ Pmf_144ABC s_144ABC_src1 = { 0, -1, (void (*)())UmpireAnim_StepRunGesture };
 #pragma cplusplus on
 /* What runs a list of steps: the owner, the step each level starts with, the level, and what is running at each one. */
 struct StepRun { s32 unk0; void *anim; u8 pad8[0x18]; void *owner; s32 first[3]; s32 level; s32 step[3]; void *table[3]; s32 count[3]; };
-typedef struct Pmf_144D10 { s32 delta; s32 index; void (*fn)(); } Pmf_144D10;
-typedef struct Step_144D10 { Pmf_144D10 v; const char *name; } Step_144D10;
 #pragma explicit_zero_data on
 static char s_144D10_name[9][4] = { "" };
 static Step_144D10 s_144D10_dst[9] = { { { 0, 0, 0 }, s_144D10_name[0] }, { { 0, 0, 0 }, s_144D10_name[1] }, { { 0, 0, 0 }, s_144D10_name[2] }, { { 0, 0, 0 }, s_144D10_name[3] }, { { 0, 0, 0 }, s_144D10_name[4] }, { { 0, 0, 0 }, s_144D10_name[5] }, { { 0, 0, 0 }, s_144D10_name[6] }, { { 0, 0, 0 }, s_144D10_name[7] }, { { 0, 0, 0 }, s_144D10_name[8] } };
@@ -858,8 +834,6 @@ static Pmf_144D10 s_144D10_src8 = { 0, -1, (void (*)())UmpireAnim_RunHomeRun };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-typedef struct Pmf_144F18 { s32 delta; s32 index; void (*fn)(); } Pmf_144F18;
-typedef struct Step_144F18 { Pmf_144F18 v; const char *name; } Step_144F18;
 #pragma explicit_zero_data on
 static char s_144F18_name[3][4] = { "" };
 static Step_144F18 s_144F18_dst[3] = { { { 0, 0, 0 }, s_144F18_name[0] }, { { 0, 0, 0 }, s_144F18_name[1] }, { { 0, 0, 0 }, s_144F18_name[2] } };
@@ -875,8 +849,6 @@ static Pmf_144F18 s_144F18_src2 = { 0, -1, (void (*)())UmpireAnim_EndReady };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-typedef struct Pmf_145244 { s32 delta; s32 index; void (*fn)(); } Pmf_145244;
-typedef struct Step_145244 { Pmf_145244 v; const char *name; } Step_145244;
 #pragma explicit_zero_data on
 static char s_145244_name[5][4] = { "" };
 static Step_145244 s_145244_dst[5] = { { { 0, 0, 0 }, s_145244_name[0] }, { { 0, 0, 0 }, s_145244_name[1] }, { { 0, 0, 0 }, s_145244_name[2] }, { { 0, 0, 0 }, s_145244_name[3] }, { { 0, 0, 0 }, s_145244_name[4] } };
@@ -896,8 +868,6 @@ static Pmf_145244 s_145244_src4 = { 0, -1, (void (*)())UmpireAnim_EndStrike };
 #pragma scheduling on
 
 #pragma cplusplus on
-typedef struct Pmf_145A20 { s32 delta; s32 index; void (*fn)(); } Pmf_145A20;
-typedef struct Step_145A20 { Pmf_145A20 v; const char *name; } Step_145A20;
 #pragma explicit_zero_data on
 static char s_145A20_name[5][4] = { "" };
 static Step_145A20 s_145A20_dst[5] = { { { 0, 0, 0 }, s_145A20_name[0] }, { { 0, 0, 0 }, s_145A20_name[1] }, { { 0, 0, 0 }, s_145A20_name[2] }, { { 0, 0, 0 }, s_145A20_name[3] }, { { 0, 0, 0 }, s_145A20_name[4] } };
@@ -915,8 +885,6 @@ static Pmf_145A20 s_145A20_src4 = { 0, -1, (void (*)())UmpireAnim_EndBall };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-typedef struct Pmf_1461FC { s32 delta; s32 index; void (*fn)(); } Pmf_1461FC;
-typedef struct Step_1461FC { Pmf_1461FC v; const char *name; } Step_1461FC;
 #pragma explicit_zero_data on
 static char s_1461FC_name[5][4] = { "" };
 static Step_1461FC s_1461FC_dst[5] = { { { 0, 0, 0 }, s_1461FC_name[0] }, { { 0, 0, 0 }, s_1461FC_name[1] }, { { 0, 0, 0 }, s_1461FC_name[2] }, { { 0, 0, 0 }, s_1461FC_name[3] }, { { 0, 0, 0 }, s_1461FC_name[4] } };
@@ -934,8 +902,6 @@ static Pmf_1461FC s_1461FC_src4 = { 0, -1, (void (*)())UmpireAnim_EndHitByPitch 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-typedef struct Pmf_1469D8 { s32 delta; s32 index; void (*fn)(); } Pmf_1469D8;
-typedef struct Step_1469D8 { Pmf_1469D8 v; const char *name; } Step_1469D8;
 #pragma explicit_zero_data on
 static char s_1469D8_name[4][4] = { "" };
 static Step_1469D8 s_1469D8_dst[4] = { { { 0, 0, 0 }, s_1469D8_name[0] }, { { 0, 0, 0 }, s_1469D8_name[1] }, { { 0, 0, 0 }, s_1469D8_name[2] }, { { 0, 0, 0 }, s_1469D8_name[3] } };
@@ -952,8 +918,6 @@ static Pmf_1469D8 s_1469D8_src3 = { 0, -1, (void (*)())UmpireAnim_EndCloseBall }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-typedef struct Pmf_146FA4 { s32 delta; s32 index; void (*fn)(); } Pmf_146FA4;
-typedef struct Step_146FA4 { Pmf_146FA4 v; const char *name; } Step_146FA4;
 #pragma explicit_zero_data on
 static char s_146FA4_name[4][4] = { "" };
 static Step_146FA4 s_146FA4_dst[4] = { { { 0, 0, 0 }, s_146FA4_name[0] }, { { 0, 0, 0 }, s_146FA4_name[1] }, { { 0, 0, 0 }, s_146FA4_name[2] }, { { 0, 0, 0 }, s_146FA4_name[3] } };
@@ -970,8 +934,6 @@ static Pmf_146FA4 s_146FA4_src3 = { 0, -1, (void (*)())UmpireAnim_EndLastStrike 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-typedef struct Pmf_147570 { s32 delta; s32 index; void (*fn)(); } Pmf_147570;
-typedef struct Step_147570 { Pmf_147570 v; const char *name; } Step_147570;
 #pragma explicit_zero_data on
 static char s_147570_name[4][4] = { "" };
 static Step_147570 s_147570_dst[4] = { { { 0, 0, 0 }, s_147570_name[0] }, { { 0, 0, 0 }, s_147570_name[1] }, { { 0, 0, 0 }, s_147570_name[2] }, { { 0, 0, 0 }, s_147570_name[3] } };
@@ -988,8 +950,6 @@ static Pmf_147570 s_147570_src3 = { 0, -1, (void (*)())UmpireAnim_EndFoul };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-typedef struct Pmf_147B3C { s32 delta; s32 index; void (*fn)(); } Pmf_147B3C;
-typedef struct Step_147B3C { Pmf_147B3C v; const char *name; } Step_147B3C;
 #pragma explicit_zero_data on
 static char s_147B3C_name[4][4] = { "" };
 static Step_147B3C s_147B3C_dst[4] = { { { 0, 0, 0 }, s_147B3C_name[0] }, { { 0, 0, 0 }, s_147B3C_name[1] }, { { 0, 0, 0 }, s_147B3C_name[2] }, { { 0, 0, 0 }, s_147B3C_name[3] } };
@@ -1012,10 +972,7 @@ extern void* gUniformPainter[];
 
 #pragma use_lmw_stmw reset
 
-typedef struct { u8 r, g, b, a; } Col149DA4;
-
 #pragma use_lmw_stmw on
-typedef struct G1485E8 { s32 mode; s32 pad; s32 team[1]; } G1485E8;
 static s32 t1D830[26] = { 0x40000680, 0x400010C0, 0x40001B00, 0x40002540, 0x40002F80, 0x400039C0, 0x40004400, 0x40004E40, 0x40005880, 0x400062C0, 0x40006D00, 0x40007740, 0x40008180, 0x40008BC0, 0x40009600, 0x4000A040, 0x4000AA80, 0x4000B4C0, 0x4000BF00, 0x4000C940, 0x4000D380, 0x4000DDC0, 0x4000E800, 0x4000F240, 0x4000FC80, 0x400106C0 };
 static s32 t1D898[26] = { 0x40011320, 0x40011D60, 0x400127A0, 0x400131E0, 0x40013C20, 0x40014660, 0x400150A0, 0x40015AE0, 0x40016520, 0x40016F60, 0x400179A0, 0x400183E0, 0x40018E20, 0x40019860, 0x4001A2A0, 0x4001ACE0, 0x4001B720, 0x4001C160, 0x4001CBA0, 0x4001D5E0, 0x4001E020, 0x4001EA60, 0x4001F4A0, 0x4001FEE0, 0x40020920, 0x40021360 };
 #define G (*(u8 **)gUniformPainter)
@@ -1030,7 +987,6 @@ Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 en
 #define SET(i, c) ((void (*)(void *, s32, void *))PaletteCopy_SetColor)(obj, i, &(c))
 #define GRAD(s, e) for (k = (s) + 1; k < (e); k++) { Rgba8 t = ((Rgba8 (*)(void *, C4, s32, C4, s32, s32))Math_BlendColor)(self, hi.w, s, lo.w, e, k); SET(k, t); }
 #define ID(off) (((s32 *)(self + (off)))[idx])
-typedef struct { s32 v; } C4;
 static inline void get1487D0(void *obj, Rgba8 *out) {
     Rgba8 g = ((Rgba8 (*)(void *, s32))PaletteCopy_GetColor)(obj, 0x71);
     Math_CopyColor(out, &g);
@@ -1081,8 +1037,6 @@ static inline Rgba8 blend149620(Rgba8 from, s32 start, Rgba8 to, s32 end, s32 no
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off
-typedef struct { u8 r, g, b, pad3[9]; } First1498A0;
-typedef struct { u8 pad0[4]; First1498A0 colour[1]; } Table1498A0;
 static inline Rgba8 firstColour1498A0(void *palette, s32 i) {
     Rgba8 c;
     First1498A0 *entry = &((Table1498A0 *)((UnkPal *)palette)->colors)->colour[i];
@@ -1111,7 +1065,6 @@ static inline Rgba8 blendCopies1498A0(const Rgba8 *from, s32 start, const Rgba8 
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 static inline void FinishLoad1C08(u8 *data) {
     if (data[0x1C08] != 0) {

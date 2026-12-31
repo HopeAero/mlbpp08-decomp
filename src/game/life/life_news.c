@@ -1,5 +1,6 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/memory.h"
 #include "game/life/life_choice_list.h"
 #include "game/life/life_player.h"
@@ -10,45 +11,18 @@
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 extern const u8 lbl_1_rodata_2B928[];
 #pragma cplusplus on
-class VObj46065C {
-public:
-    virtual ~VObj46065C() {}
-};
-struct VObj46CF4C {
-    virtual void vf08(int a);
-};
-struct VObj4615B0 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int a);
-};
 inline void fn_1_4615B0_call(void *p) {
     ((VObj4615B0 *)p)->vf10(0);
 }
 inline void VObj4615B0_vf10(void *p, int a) {
     ((VObj4615B0 *)p)->vf10(a);
 }
-class Obj462108 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj462108_vf14(void *p) {
     return (*(Obj462108 **)p)->vf14();
 }
-class Obj464214 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 inline void *Obj464214_vf14(Obj464214 **p) {
     return (*p)->vf14();
 }
-class Obj46CD30 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj46CD30_vf14(void *p) {
     return (*(Obj46CD30 **)p)->vf14();
 }

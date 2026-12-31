@@ -1,8 +1,9 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "game/season/ui/season_animated_picture.h"
 #pragma cplusplus on
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern Obj5718C8Fn lbl_1_data_149FF0[];
 extern "C" void Pane_Draw(void *);
@@ -17,18 +18,6 @@ extern "C" void SeasonAnimatedPicture_Finish(u8 *);
 
 
 #pragma cplusplus on
-class Unk56AF50 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24(void *);
-    virtual void *vf28();
-};
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 extern "C" Unk56AF50 *Season_GetMode(void);
 class Unk53EA30 {
@@ -39,16 +28,6 @@ public:
 extern "C" Unk53EA30 *PlayerFilter_Get(void);
 extern "C" s32 Season_IsArrangePlace(void);
 extern "C" s32 fn_1_62AB40(void *);
-class Unk5719BC {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20();
-    virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30();
-    virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40();
-    virtual void vf44();
-};
 #pragma cplusplus reset
 
 
@@ -254,16 +233,6 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline reset
 #pragma cplusplus on
 #pragma dont_inline on
-struct O56E7FC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual s32 v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual s32 v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual s32 v74();
-};
-struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 #define CUR (((T56E7FC *)self)->o[*(s32 *)(self + 0x2ba8)])
 
 #pragma dont_inline reset

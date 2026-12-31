@@ -1,5 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -31,13 +34,7 @@
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-struct Ptmf655A20 {
-    u8 pad[0x2B98];
-    void (Ptmf655A20::*pmf)();
-};
 extern "C" void Screen_Update(void *);
-struct VObjDel649A74 { virtual ~VObjDel649A74(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 
 extern s32 Input_IsAcceptPressed(s32);
@@ -60,12 +57,6 @@ extern void SeasonScreen_Init(void *);
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObj65D {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" VObj65D *CursorFrameHolder_Access(void *);
 #pragma cplusplus reset
 extern void SeasonScreen_Build(void *);
@@ -89,11 +80,6 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
@@ -102,11 +88,6 @@ extern void TalkLog_SetEnabled(void *, s32);
 void SeasonScreen_Build(void *);
 
 void SeasonScreen_Refresh(void *);
-typedef struct Unk55CDA8 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk55CDA8;
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
@@ -138,9 +119,6 @@ extern "C" s32 Rect_GetHeight(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
@@ -552,9 +530,6 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern void Screen_WaitFiles(void *);
 
 #pragma cplusplus on
-struct Obj65FC00 {
-    char pad0[0x2BB0]; s32 m2BB0; char pad1[0x2BCC - 0x2BB4]; char m2BCC[12]; void *m2BD8;
-};
 typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
@@ -590,7 +565,6 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 
 #pragma cplusplus on
-struct V661980 { virtual void v08(s32, s32); };
 static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)

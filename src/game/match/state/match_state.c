@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -43,21 +45,16 @@ void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
 
-typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
     *dst = *src;
 }
-typedef struct { s32 a, b, c; } Src302304;
-typedef struct { s32 a, b, c, pad; } Dst302304;
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
     dst->b = src->b;
     dst->c = src->c;
 }
 #pragma cplusplus on
-struct Base302304 {};
 typedef void (Base302304::*BaseFn302304)();
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct SeqStep41D334 { SeqFn41D334 fn; s32 unkC; } SeqStep41D334;
 typedef struct SeqSm41D334 {
@@ -76,18 +73,8 @@ extern s32 Match_IsLifeMode(void);
 extern void FileLoader_RequestList(void *, s32);
 extern void MatchState_NextStep(void *);
 #pragma cplusplus on
-struct VObj2F4F00 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual u8 *v20();
-};
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } Tri2E4E38;
 extern void *ModelFiles_Get(void);
 extern void *MotionFiles_Get(void);
 extern void *PauseMenu_New(void *, void *);
@@ -97,13 +84,10 @@ void MatchState_EnterReplay();
 s32 Scene_IsMatchBack(u8 *arg0);
 extern f32 Fade_GetOpacity(void);
 #pragma cplusplus on
-struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
 extern s32 SuccessMatch_GetOccasion(void);
-typedef struct { s32 a, b, c; } V12D;
-typedef struct { s32 a, b, c, d; } V16D;
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16A;
 static inline void Copy124278(V12D *d, V12D *s) {
     s32 a = s->a, b = s->b, c = s->c;
@@ -117,7 +101,6 @@ static inline void Set2F8534(V16D *d, V12D v) {
     d->c = v.c;
 }
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
-typedef struct { s32 d, v; void (*fn)(); } Pmf12;
 static inline void V16D_set(V16D *d, const V12D *s) {
     d->a = s->a;
     d->b = s->b;
@@ -133,10 +116,6 @@ extern s8 lbl_1_bss_11F49;
 extern s8 lbl_1_bss_11F4D;
 void MatchState_RunLevel(s32 *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus on
-struct Cls302040 {
-    void f0(); void f1(); void f2(); void f3();
-    void f4(); void f5(); void f6(); void f7();
-};
 typedef void (Cls302040::*Pmf302040)();
 #pragma push
 #pragma always_inline on
@@ -223,19 +202,7 @@ extern __declspec(section ".data") s32 lbl_1_bss_11F00;
 extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
 extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
-typedef struct { u8 pad0[0x7C]; u8 unk7C[0x68]; } Rec2ED044;
 /* The object gEditSession points to. */
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 pad2[0xA];
-    s32 unkC;
-    s32 unk10;
-    u8 pad14[8];
-    s32 unk1C;
-    s32 unk20;
-    Rec2ED044 recs[4];
-} Obj2ED044;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
@@ -970,11 +937,6 @@ int MatchState_IsDemoEndOver(arg0)
 }
 
 #pragma cplusplus on
-class Vt2F172C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
 extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 /* Tells whether the demo match must stop: time is up, the fifth inning begins or a button is pressed. */
 extern "C" s32 MatchState_IsDemoOver(void *arg0) {
@@ -2814,7 +2776,6 @@ extern "C" void MatchState_WaitPauseFiles(u8 *arg0) {
 
 extern void *MatchState_GetCutIns(void);
 #pragma cplusplus on
-struct V2F4FCC { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual s32 v20(); };
 inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma cplusplus reset
 /* Waits for the files of the mode and asks for the panels. */

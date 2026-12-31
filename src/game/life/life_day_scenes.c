@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -37,34 +39,14 @@ struct It483 {
     u32 idx;
     int operator==(const It483 &o) const { return list == o.list && idx == o.idx; }
 };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 /* packed date: year since 1900, then the month */
-typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 #pragma use_lmw_stmw on
 
-typedef struct V3I485 { s32 x, y, z; } V3I485;
-typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
 
-#pragma cplusplus on
-struct Obj47F8B4 {
-    virtual void vf08(void *); virtual void vf0C(void *); virtual void vf10(void *); virtual void vf14(void *);
-    virtual void vf18(void *); virtual void vf1C(void *); virtual void vf20(void *); virtual void vf24(void *);
-    virtual void vf28(void *); virtual void vf2C(void *); virtual void vf30(void *); virtual void vf34(void *);
-    virtual void vf38(void *); virtual void vf3C(void *); virtual void vf40(void *); virtual void vf44(void *);
-    virtual void vf48(void *); virtual void vf4C(void *); virtual void vf50(void *); virtual void vf54(void *);
-    virtual void vf58(void *); virtual void vf5C(void *); virtual void vf60(void *); virtual void vf64(void *);
-    virtual void vf68(void *); virtual void vf6C(void *); virtual void vf70(void *); virtual void vf74(void *);
-    virtual void vf78(void *); virtual void vf7C(void *); virtual void vf80(void *); virtual void vf84(void *);
-    virtual void vf88(void *); virtual void vf8C(void *); virtual void vf90(void *); virtual void vf94(void *);
-    virtual void vf98(void *); virtual void vf9C(void *); virtual void vfA0(void *); virtual void vfA4(void *);
-    virtual void vfA8(void *); virtual void vfAC(void *); virtual void vfB0(void *); virtual void vfB4(void *);
-    virtual void vfB8(void *); virtual void vfBC(void *); virtual void vfC0(void *, s32);
-};
-#pragma cplusplus reset
 extern s32 Life_PopNextScene(void *);
 extern void LifeSceneQueue_Add(void *, s32);
 extern void Screen_Build(void);

@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -39,16 +40,8 @@
 struct V716F34 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
 #pragma cplusplus reset
 #include "FCE6CWidget.h"
-#pragma cplusplus on
-struct VDelObj75CB {
-    virtual void vf08(s32 arg);
-    virtual void vf0C();
-    virtual void vf10(s32 arg);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
@@ -58,58 +51,19 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-class V77499C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual int v1C();
-};
 static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-class V17B4B0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(int);
-};
 static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-struct VPad74B81C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
-struct V17B4B4 : V17B4B0 {
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30();
-    virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40();
-    virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(int);
-};
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern u8 *gMatch;
 extern u8 *gGameState;
 
-typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-class ObjV7585D0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC();
-};
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 
@@ -117,7 +71,6 @@ extern void Fade_SetColor(s32, s32, s32);
 extern s32 Fade_StartTo(f32);
 
 extern s32 fn_1_8B374(void *);
-
 
 extern s32 Fade_UncoverFrom(s32, s32, s32, s32);
 extern s32 Input_IsFinishPressed(s32);

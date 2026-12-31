@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/match/field/fielder_catch.h"
 #include "game/match/field/fielder_motion.h"
 #include "game/match/field/runner.h"
@@ -17,7 +18,6 @@ extern void PlayScene_SetFielderMotionAt(void *, s32, s32, s32, s32);
 extern void Fielder_LookAhead(void);
 extern u8 Math_GetEighthTo(f32, f32, f32, f32);
 
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern u8 *gGameState;
 
 extern void Fielder_PlayPlainRunMotion(s32);
@@ -74,7 +74,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();

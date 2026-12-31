@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/cpu_sub_fielders.h"
@@ -149,55 +150,14 @@ typedef struct TextSprite {
     u8 fixedLength;
 } TextSprite;
 
-typedef struct Unk2375Inner {
-    u8 unk0;
-    u8 pad1;
-    u8 unk2;
-    u8 pad3;
-    u8 unk4;
-    u8 pad5[8];
-    u8 unkD;
-    u8 unkE;
-    u8 padF;
-    u8 unk10;
-} Unk2375Inner;
 
-typedef struct Unk236EEntry {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-} Unk236EEntry;
 
 /* Tests of the substitution rules, and the helpers that read the two teams' lists. */
 typedef int (*ReliefCondition)(void);
 typedef s32 (*SubstituteCondition)(void);
 
-typedef struct Unk2375Outer {
-    u8 pad0[0x3864C];
-    u8 unk3864C;
-    u8 pad3864D[2];
-    u8 unk3864F[2];
-    Unk236EEntry unk38651[40];
-    u8 pad38741[3];
-    u8 *unk38744;
-    Unk236EEntry *unk38748;
-    u8 *unk3874C;
-    void *unk38750;
-    u8 pad38754[4];
-    Unk2375Inner *unk38758;
-    Unk2375Inner *unk3875C;
-} Unk2375Outer;
 
 /* What Unk2375Outer.unk38750 points to; Unk2375Outer has one of its own at 0x3864A. */
-typedef struct Unk23B248Side {
-    u8 pad0[4];
-    u8 unk4;
-    u8 pad5[2];
-    Unk236EEntry entries[40];
-} Unk23B248Side;
 
 extern Unk2375Outer *gAtBat;
 
@@ -450,32 +410,9 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 extern u8 *gMatch;
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
-typedef struct FielderChangeRule {
-    u16 positions;
-    u8 firstInning;
-    u8 lastInning;
-    u8 condition;
-    u8 minLead;
-    u8 maxLead;
-    u8 fielderCondition;
-    u8 force;
-    u8 rating;
-} FielderChangeRule;
 
 /* When the computer sends in a pinch hitter: a row applies to the batting positions in its mask, between two
    innings and two score differences (0 = no limit), with the bases as in its mask. */
-typedef struct PinchHitRule {
-    u16 positions;
-    u8 firstInning;
-    u8 lastInning;
-    u8 condition;
-    u8 minLead;
-    u8 maxLead;
-    u8 bases;
-    u8 playerCondition;
-    u8 force;
-    u8 rating;
-} PinchHitRule;
 extern const PinchHitRule lbl_1_rodata_1F5D8[];
 extern const PinchHitRule lbl_1_rodata_1F680[];
 s32 CpuSub_AcceptAlways_2394BC(void);
@@ -512,20 +449,6 @@ static inline s32 hasFieldersLeft(void) {
 
 /* When the computer changes its pitcher. The limits work as in PinchHitRule; the last three are the least the
    pitcher must have done (0 = any). */
-typedef struct PitcherChangeRule {
-    u16 positions;
-    u8 firstInning;
-    u8 lastInning;
-    u8 condition;
-    u8 minLead;
-    u8 maxLead;
-    u8 minStat0B;
-    u8 minStat1F;
-    u8 minStat04;
-    u8 pitcherCondition;
-    u8 force;
-    u8 rating;
-} PitcherChangeRule;
 
 /* Somebody who isn't a pitcher is on the mound, and the pitcher may be changed. */
 static inline s32 needsRealPitcher(void) {
@@ -661,12 +584,6 @@ void CpuSub_ConsiderPinchHitter(void) {
 #pragma pop
 
 /* A player of the match: their data and their turn in the pitching order. */
-typedef struct MatchPlayerInfo {
-    u8 unk0[0xC];
-    u8 *player; /* +0x62: level at each position */
-    u8 unk10[0x14];
-    u32 state; /* bits 10-12: kind, bits 5-9: turn */
-} MatchPlayerInfo;
 #pragma cplusplus on
 extern "C" s32 CpuSub_RatePowerHitter(const MatchPlayerInfo &info, s32 current);
 extern "C" s32 CpuSub_RateContactHitter(const MatchPlayerInfo &info, s32 current);

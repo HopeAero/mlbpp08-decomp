@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -26,20 +29,13 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/trade_report_list.h"
 #pragma cplusplus on
-struct Ptmf56E6D4 {
-    u8 pad[0x2B98];
-    void (Ptmf56E6D4::*pmf)();
-};
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
-struct T56E710 { s32 a, b, c; };
-struct TT56E710 { struct T56E710 t[5]; };
 void SeasonRosterNewsMenu_InstallStepMethod(void *, void *);
 
 extern void SeasonScreen_Init(void *);
@@ -61,11 +57,6 @@ struct VObj56EB34 {
     virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
     virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4(s32);
 };
-struct VObj562D68 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 #pragma cplusplus reset
 extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_230DD0(void *);
@@ -84,12 +75,6 @@ extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 #pragma cplusplus on
-class Unk56093C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 class Vt56E490Del {
 public:
@@ -471,16 +456,6 @@ void SeasonRosterNewsMenu_InstallStepMethod(void *__restrict arg0, void *__restr
 #pragma dont_inline reset
 #pragma cplusplus on
 #pragma dont_inline on
-struct O56E7FC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual s32 v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual s32 v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual s32 v74();
-};
-struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 #define CUR (((T56E7FC *)self)->o[*(s32 *)(self + 0x2ba8)])
 /* Lets the player change tabs, browse teams or open a player card. */
 extern "C" void SeasonRosterNewsMenu_HandleListInput(u8 *self) {

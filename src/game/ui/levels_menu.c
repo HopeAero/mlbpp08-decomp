@@ -1,6 +1,7 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
-typedef struct Obj541 { void **vt; } Obj541;
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -33,7 +34,6 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "game/season/ui/season_change_gauge.h"
 #include "game/ui/page_scroll_list.h"
 void ScrollList_SetCursorStill(void *, s32);
-typedef struct { s32 a, b, c; } L5BB54_Vec;
 struct T54863C { s32 a, b, c; };
 struct TT54863C { struct T54863C t[5]; };
 typedef struct L5D0D0_Node L5D0D0_Node;
@@ -42,31 +42,6 @@ void *LevelListNode_Create();
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
-typedef struct S549738 { u16 a; s32 b; u8 c; u8 d; u8 e; } S549738;
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-class VObj54A704 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28();
-};
-class VObj544500 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void *vf28();
-};
-class VObj544A94 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual int vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual int vf64();
-};
-#pragma cplusplus reset
 extern void *ListCursor_Destroy(void *, s32);
 extern void *CursorFrameHolder_Destroy(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
@@ -84,15 +59,6 @@ void LevelRow_Copy(S549738 *__restrict, S549738 *__restrict);
 extern s32 lbl_1_data_15AB4[];
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-class VtObj_1_5449E8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual int vf54(int);
-    virtual void vf58();
-};
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 class VObj54819C { public: virtual ~VObj54819C(); };
 #pragma cplusplus reset
@@ -104,7 +70,6 @@ extern void CursorFrame_SetStill(void *, s32);
 extern int ListCursor_GetIndex(void *);
 extern void Pane_SetPos(void *, void *);
 extern const f32 lbl_1_rodata_36F68;
-typedef struct L542CA4_Iter { u32 idx; void *list; } L542CA4_Iter;
 static inline void *L542CA4_Deref(L542CA4_Iter *it) {
     u32 i;
     u32 off = it->idx & 0x3F;
@@ -199,8 +164,6 @@ static inline void *L543C28_Get(void *self) {
     return L543C28_Deref(p);
 }
 
-typedef struct Q542A8C_Node { u32 pad0; struct Q542A8C_Node *next; u32 pad8; void *items[1]; } Q542A8C_Node;
-typedef struct Q542A8C_It { u32 idx; u8 *cont; } Q542A8C_It;
 static inline void *q5425F8_at(Q542A8C_It *p) {
     Q542A8C_Node *node = (Q542A8C_Node *)(p->cont + 0x10);
     u32 blk = p->idx >> 6;
@@ -219,12 +182,6 @@ void LevelList_Clear(void *);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class VtObj_1_548394 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" VtObj_1_548394 *CursorFrameHolder_Access(void *);
 extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
@@ -277,19 +234,10 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 
 extern void *PlayerTable_GetById(u16);
 #pragma cplusplus on
-class VCell540D94 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *);
-};
 extern "C" VCell540D94 *PictureHolder_Access(void *);
 
 #pragma cplusplus reset
@@ -299,8 +247,6 @@ extern "C" VCell540D94 *PictureHolder_Access(void *);
 extern s32 lbl_1_data_15A9C[];
 
 #pragma cplusplus on
-struct Head541364 { s32 *vt; VObjDel44E4D4 *next; Head541364 *prev; };
-struct List541364 { s32 *vt; s32 size; s32 cap; s32 n; Head541364 head; };
 static inline void HeadInit541364(Head541364 *h) { h->next = 0; }
 static inline void Dtor541364(List541364 *p, s32 *vt, s32 *headVt) {
     if (p != 0) {
@@ -329,11 +275,8 @@ static inline void Dtor541364(List541364 *p, s32 *vt, s32 *headVt) {
 
 #pragma cplusplus reset
 
-
 #pragma inline_depth(8)
 #pragma cplusplus on
-struct Block54238C { s32 *vt; Block54238C *next; Block54238C *prev; void *data[64]; };
-struct Deque54238C { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block54238C *next; Block54238C *prev; };
 static inline s32 Abs54238C(s32 v) { return v < 0 ? -v : v; }
 static inline Block54238C *NewBlock54238C(void) {
     Block54238C *b = (Block54238C *)Memory_NewInHeap(0x10c, 1);
@@ -443,8 +386,6 @@ static inline void *L542CA4_Get_542A8C(void *self) {
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma cplusplus on
-struct Block543794 { s32 *vt; Block543794 *next; Block543794 *prev; void *data[64]; };
-struct Deque543794 { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block543794 *next; Block543794 *prev; };
 static inline Block543794 *NewBlockA543794(void) {
     Block543794 *b = (Block543794 *)Memory_NewInHeap(0x10c, 1);
     if (b != 0) {
@@ -626,7 +567,6 @@ extern int ListCursor_GetIndex(void *);
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
-class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
 extern "C" { }
 #define CNT547050() (((s32 (*)(void *))ScrollListBase_GetScrollPos)(self))
 #define V_547050 ((V547050 *)ScrollListBase_GetSlide(self))
@@ -1289,7 +1229,6 @@ extern "C" void LevelRow_Swap(S549738 *arg0, S549738 *arg1) {
 #pragma cplusplus reset
 
 #ifndef HAVE_S549738
-typedef struct S549738 { u16 a; s32 b; u8 c; u8 d; u8 e; } S549738;
 #endif
 void *fn_1_549734(void *arg0) { return arg0; }
 

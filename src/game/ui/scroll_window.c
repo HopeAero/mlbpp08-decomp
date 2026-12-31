@@ -1,5 +1,7 @@
 /* Functions from 0x00540674 to 0x005421D4 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -20,10 +22,6 @@
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
-typedef struct S549738 { u16 a; s32 b; u8 c; u8 d; u8 e; } S549738;
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 void *ScrollList_Destroy(void *, s32);
 extern void *CursorFrameHolder_Destroy(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
@@ -42,18 +40,8 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern s32 lbl_1_data_15AB4[];
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-class VtObj_1_5449E8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual int vf54(int);
-    virtual void vf58();
-};
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 extern "C" void ScrollList_Update(void *);
-class VtObj547988 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void *vf4C(); };
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ScrollList_Build(void *);
@@ -77,24 +65,6 @@ extern void FormIconHolder_Init(s32 *, s32);
 int fn_1_54592C();
 int ScrollNodeList_GetSize();
 #pragma cplusplus on
-class VtObj_1_540674 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(int);
-};
 /* Creates a scrolling player column for the major and minor league roster screen. */
 extern "C" void *RosterScrollList_New(void *arg0, int arg1, void *arg2) {
     VtObj_1_540674 *p;
@@ -130,12 +100,6 @@ void *RosterScrollList_Create(void *arg0, int arg1) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class VtObj_1_548394 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" VtObj_1_548394 *CursorFrameHolder_Access(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -348,14 +312,6 @@ extern void *PlayerTable_GetById(u16);
 u32 Condition_IsMoveLocked(UnkBits_1_328 *);
 int PlayerRowCellHolder_Access(int *);
 #pragma cplusplus on
-class VCell540D94 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *);
-};
 extern "C" VCell540D94 *PictureHolder_Access(void *);
 /* Redraws every row in the column with player names, condition faces, lock dimming, and badges. */
 extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
@@ -514,8 +470,6 @@ void WindowPanelList_Init(s32 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void Window_Clear(void *);
-struct Head541364 { s32 *vt; VObjDel44E4D4 *next; Head541364 *prev; };
-struct List541364 { s32 *vt; s32 size; s32 cap; s32 n; Head541364 head; };
 static inline void Dtor541364(List541364 *p, s32 *vt, s32 *headVt) {
     if (p != 0) {
         if (p != 0) {
@@ -948,7 +902,6 @@ void ScrollList_SetPageTotal(s32 arg0, s32 arg1);
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
-class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
 #define CNT547050() (((s32 (*)(void *))ScrollListBase_GetScrollPos)(self))
 #define V_547050 ((V547050 *)ScrollListBase_GetSlide(self))
 #pragma opt_common_subs reset

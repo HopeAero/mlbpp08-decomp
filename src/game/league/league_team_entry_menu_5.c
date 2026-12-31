@@ -1,5 +1,7 @@
 /* Functions from 0x003B31E8 to 0x003B4724 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -26,9 +28,6 @@
 #include "game/ui/panel.h"
 #include "game/arrange/arrange_search_mode.h"
 extern void Vec_Add(void *, void *, void *);
-#pragma cplusplus on
-class Obj3979C4 { public: virtual void v08(s32); };
-#pragma cplusplus reset
 extern const f32 lbl_1_rodata_287C8[];
 #pragma cplusplus on
 class Obj3B3F { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(f32); virtual void v44(f32); };
@@ -37,33 +36,11 @@ class Obj3B3F { public: virtual void v08(); virtual void v0C(); virtual void v10
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 extern void Pane_SetPos(void *, void *);
-typedef struct Ent3B3668 { u8 a; u32 b; u32 c; u8 d; u8 e; } Ent3B3668;
 extern int LeagueTeam_GetGamesPlayed(void *);
 extern int LeagueTeam_GetWins(void *);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
-struct VCls39890C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual VCls39890C *vf20(s32, s32);
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-};
 extern "C" void LeagueMatchList_AddCard(void *, void *);
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 extern s32 LeagueHeadToHead_GetLosses();
@@ -88,23 +65,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
-
-#pragma cplusplus on
-struct Unk38A10C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void *vfC4();
-};
-#pragma cplusplus reset
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -396,7 +356,6 @@ extern "C" s32 LeagueTeam_CalcGamesBehind(s32 arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
 #define LOOP397EEC(n, base) { s32 i; s32 off; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
 #define LOOPB397EEC(n, base) { s32 off; s32 i; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
@@ -530,10 +489,6 @@ s32 Rect_GetHeight(void *);
 
 #pragma cplusplus reset
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class Obj3A11 { public: virtual void vf08(s32); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -676,7 +631,6 @@ extern void LeagueMatchList_SetKind(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(s32 f); };
 #define SH3A9D4C(off, f) (*(V3A9D4C **)(self + (off)))->show(f)
 #pragma use_lmw_stmw on
 #pragma opt_propagation off

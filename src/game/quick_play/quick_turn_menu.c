@@ -1,5 +1,6 @@
 /* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -29,7 +30,6 @@ s32 SeasonOwnPartPanel_IsReleased(void *);
 }
 #endif
 #pragma cplusplus on
-struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
     virtual void vf08();
     virtual void vf0C();
@@ -55,11 +55,6 @@ void HelpBox_SetText(void *, void *);
 struct fn_1_515DA8_obj {
     u8 pad[0x38];
     void (fn_1_515DA8_obj::*pm)();
-};
-struct fn_1_516448_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32 a);
 };
 struct fn_1_515A6C_cls {
     virtual void vf08();

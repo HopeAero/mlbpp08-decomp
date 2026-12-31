@@ -1,5 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -28,45 +31,17 @@
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
-typedef struct OptionsValues {
-    u8 pad0[0x2B98];
-    s32 cur[3][18];  /* 0x2B98 */
-    u8 pad1[0x2C84 - 0x2C70];
-    s32 help[18];    /* 0x2C84 */
-    s32 orig[3][18]; /* 0x2CCC */
-    s32 padBackup[17]; /* 0x2DA4: Controller Setup values kept when a row becomes 3 */
-    u8 pad3[0x2DEC - 0x2DE8];
-    u8 linked;        /* 0x2DEC: Season rows 4-5 follow row 3 unless set */
-    u8 pad4[3];
-    void *cursor;     /* 0x2DF0: the list cursor */
-    void *buttons[2]; /* 0x2DF4: OK, CANCEL */
-    void *arrows[2];  /* 0x2DFC: L/R tab arrows */
-    void *tabs;       /* 0x2E04: the 3-tab control */
-    void *rows[18];   /* 0x2E08: row widgets */
-} OptionsValues;
 
 /* One tab of option values (2 columns x 9 rows), copied as a whole. */
-typedef struct OptionsTab {
-    u32 v[2][9];
-} OptionsTab;
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-struct VObj670C34 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual int vf4C();
-};
 static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
 static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct Del68105CA { virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual ~Del68105CA(); };
 struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; } };
 struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete p; } };
 #pragma cplusplus reset
@@ -89,22 +64,9 @@ extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
 extern void Pane_SetPos(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
-#pragma cplusplus on
-class VObj65D {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
@@ -112,15 +74,6 @@ typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 extern void TalkLog_SetEnabled(void *, s32);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
-typedef struct AbilityReview {
-    s32 score;
-    s32 flags;
-    u8 position;
-    s32 lowStat;
-    s32 lowRank;
-    s32 highStat;
-    s32 highRank;
-} AbilityReview;
 
 extern void *SeasonTeamCellHolder_Destroy(void *, s32);
 extern void *NumberTextHolder_Destroy(void *, s32);
@@ -178,9 +131,6 @@ extern "C" void Window_AddTextAtXY(void *, s32, s32, s16, s16);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
@@ -221,7 +171,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -242,7 +191,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma cplusplus on
 /* The options list cursor (scene 0x12D, +0x2DF0): vf38 says whether the row under it changed. */
-struct VCursor65015C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual s32 vf38(); };
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -293,7 +241,6 @@ s32 Rect_GetHeight(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -362,7 +309,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -479,7 +425,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 
 #pragma cplusplus reset
 
-
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -512,7 +457,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 #pragma cplusplus on
-struct V658E98 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(f32); virtual void v44(f32); };
 static inline void v40658E98(void *p, f32 a) { ((V658E98 *)p)->v40(a); }
 static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
 #pragma cplusplus reset
@@ -681,16 +625,12 @@ static inline bool is65D0CC(u8 x) { if (x == 2) { return true; } else { return f
 #pragma dont_inline on
 
 #pragma cplusplus on
-struct Obj65FC00 {
-    char pad0[0x2BB0]; s32 m2BB0; char pad1[0x2BCC - 0x2BB4]; char m2BCC[12]; void *m2BD8;
-};
 typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
 
 #pragma inline_depth(8)
 #pragma cplusplus on
-struct V6601C0 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 v3C(); };
 static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
@@ -720,60 +660,7 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 
 #pragma dont_inline reset
 
-
-
 #pragma cplusplus on
-struct V661980 { virtual void v08(s32, s32); };
-class W661980 {
-public:
-    virtual void f8();
-    virtual void fC();
-    virtual void f10();
-    virtual void f14();
-    virtual void f18();
-    virtual void f1C();
-    virtual void f20();
-    virtual void f24();
-    virtual void f28();
-    virtual void f2C();
-    virtual void f30();
-    virtual void f34();
-    virtual void f38();
-    virtual void f3C();
-    virtual void f40();
-    virtual void f44();
-    virtual void f48();
-    virtual void f4C();
-    virtual void f50();
-    virtual void f54();
-    virtual void f58();
-    virtual void f5C();
-    virtual void f60();
-    virtual void f64();
-    virtual void f68();
-    virtual void f6C();
-    virtual void f70();
-    virtual void f74();
-    virtual void f78();
-    virtual void f7C();
-    virtual void f80();
-    virtual void f84();
-    virtual void f88();
-    virtual void f8C();
-    virtual void f90();
-    virtual void f94();
-    virtual void f98();
-    virtual void f9C();
-    virtual void fA0();
-    virtual void fA4();
-    virtual void fA8();
-    virtual void fAC();
-    virtual void fB0();
-    virtual void fB4();
-    virtual void fB8();
-    virtual void fBC();
-    virtual void fC0(s32, s32);
-};
 static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
 static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
 #pragma cplusplus reset
@@ -811,18 +698,10 @@ struct V6635A8 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma use_lmw_stmw reset
 
 /* A batting-order slot of the team data (Lineup_GetSavedWithoutDh/Lineup_GetSavedWithDh return 9 of them). */
-typedef struct L672E_Dst { u16 id; u16 a : 4; u16 b : 1; u16 rest : 11; } L672E_Dst;
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus reset
 /* One row of the MLB/AAA list (read back by ArrangeExport_ConfirmPlayers). */
-typedef struct RosterItem664 {
-    u16 id;       /* +0x0 */
-    u8 pad2[6];
-    bool isAAA;   /* +0x8: slot level 2 */
-    bool locked;  /* +0x9: in a lineup or in the Rotation_GetPitcher list */
-    u8 mode;      /* +0xA */
-} RosterItem664;
 
 #pragma cplusplus reset
 
@@ -840,9 +719,6 @@ extern "C" void Pane_SetPos(void *, void *);
 void SeasonScreen_OpenHelpOverlay(void *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
 #pragma cplusplus on
-struct V664888 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual s32 v4C();
-};
 static inline s32 v3C664888(void *o) { return ((V664888 *)o)->v3C(); }
 static inline s32 v4C664888(void *o) { return ((V664888 *)o)->v4C(); }
 
@@ -929,7 +805,6 @@ struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-class VX66767C { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
@@ -941,7 +816,6 @@ static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-struct V667A08 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 v3C(); };
 static inline void v10667A08(void *p, s32 a) { ((V667A08 *)p)->v10(a); }
 static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma cplusplus reset
@@ -1004,7 +878,6 @@ void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
@@ -1131,11 +1004,6 @@ void (fn_1_66B5F4)(u8 *p) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus on
-struct IdPair66E354 { u16 a, b; };
-struct Table66E354 {
-    IdPair66E354 ids[96];
-    u32 values[64];
-};
 inline Table66E354 *copyTable66E354(Table66E354 *dst, const Table66E354 *src) {
     *dst = *src;
     return dst;
@@ -1209,24 +1077,9 @@ inline Table66E354 *copyTable66E354(Table66E354 *dst, const Table66E354 *src) {
 #pragma cplusplus reset
 
 /* Value stored per player id in the lineup screen's map (LineupSnapshotMap_InsertRecord inserts it). */
-typedef struct LineupPlayer672 {
-    void *rec;    /* +0x0: PlayerTable_GetById(id) */
-    void *slot;   /* +0x4: roster slot */
-    s32 index;    /* +0x8: card index */
-} LineupPlayer672;
 /* One batting-order row of the lineup screen (read back by SeasonBattingOrderMenu_CopyOrderToRoster). */
-typedef struct LineupRow672 {
-    u8 index;     /* card index, 0xFF for the pitcher's slot */
-    u8 pos;       /* L672E_Dst.a */
-    u8 flag;      /* L672E_Dst.b */
-} LineupRow672;
 /* Map from player id to LineupPlayer672 (vtable, then the tree header used by LineupSnapshotMap_InitTree). */
-typedef struct LineupMap672 { void *vtbl; u8 tree[0xC]; } LineupMap672;
 /* What the map's iterator points at (LineupSnapshotMap_GetRecordAtPosition). */
-typedef struct LineupPair672 {
-    u16 id;
-    LineupPlayer672 value;
-} LineupPair672;
 
 #pragma optimize_for_size on
 
@@ -1349,11 +1202,6 @@ void tmp_b(void *arg0, int arg1) {
         if ((u8)PlayerTable_GetMainPosition(p[2]) == 1 && (u32)arg1 == (u8)PlayerTable_GetThrowingHand(p[2])) count++;
     }
 }
-
-#pragma cplusplus on
-struct Unk67A808Cls { virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15(); };
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 

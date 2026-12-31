@@ -1,5 +1,7 @@
 /* Functions from 0x00649DB4 to 0x0064AF68 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -38,10 +40,6 @@
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
 
-#pragma cplusplus on
-struct VObjDel649A74 { virtual ~VObjDel649A74(); };
-#pragma cplusplus reset
-
 extern void *OfficeStadiumPicture_New(void *);
 extern void Math_SetPoint(void *, f32, f32);
 extern void OfficeStadiumPicture_ShowCurrent(void *);
@@ -55,9 +53,6 @@ extern void *TalkScreen_StepShowMessage(void);
 extern void SeasonIntro_ShowStartingFunds(void *);
 extern void fn_1_697C54(void *, s32);
 #pragma cplusplus on
-struct VT64AAFC { virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
 struct VT64AA90 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual int vf1C(); virtual void vf20(); virtual void vf24(); virtual int vf28(); };
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -70,60 +65,13 @@ extern void TalkScreen_StepRepeat(void);
 struct VObj64AA14 { virtual void vf08(); virtual void vf0C(int, float); virtual void vf10(); virtual void vf14(); virtual void vf18(int); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
-#pragma cplusplus on
-struct VObj659BE4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj661704Base {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-    virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC();
-    virtual void vfF0(); virtual void vfF4();
-};
-struct Obj661704 : Obj661704Base {
-    char pad[0x2B94];
-    void *rosterCheck;
-};
-#pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
-struct VObj652B {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(int, int);
-};
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
 
 void fn_1_DA864(void *, void *);
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 s32 OfficeHeader_SetPayroll(void *arg0);
@@ -570,9 +518,6 @@ void SeasonIntro_StartEnter(u8 *arg0) {
 }
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 extern void *lbl_1_data_1579F8[];
 /* Updates the active step of the office introduction. */

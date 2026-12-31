@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
 #include "game/replay/replay_mix.h"
@@ -10,12 +11,6 @@
 #include "game/stadium/stadium_mesh.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
-
-#pragma cplusplus on
-struct VObj10 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
@@ -133,7 +128,6 @@ void WrigleyField_Build(void *arg0) {
     }
 }
 
-typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6F5828;
 #define G6F (*(G_6F5828 **)&gMatch)
 /* Changes the wind of Wrigley Field (Chicago): any direction, never calm and stronger than elsewhere. */
 void WrigleyField_ChangeWind(u8 *arg0, s32 arg1) {

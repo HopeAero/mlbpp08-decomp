@@ -1,5 +1,6 @@
 /* Functions from 0x80007360 to 0x8000A594. */
 #include "common.h"
+#include "engine/file/types.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/picture_group.h"
 #include "engine/file/surf.h"
@@ -75,8 +76,6 @@ struct RefCounted80008134 {
 };
 #pragma cplusplus reset
 
-typedef struct Item { s16 fields[14]; } Item;
-typedef struct Container { u32 first; u32 count; u32 pad[4]; Item *items; } Container;
 
 typedef struct IdList80009708 { u32 count; u32 *ids; } IdList80009708;
 typedef struct Part80009708 {
@@ -848,27 +847,7 @@ void *SurfBuilder_Create(s32 arg0) {
     return (void *)result;
 }
 struct Node_800083DC;
-typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
-typedef struct Queue_800083DC { void *vtbl; s32 size; s32 blocks; s32 used; Head_800083DC head; } Queue_800083DC;
 /* sprite: a queue of offsets, a queue of images and two tables of ids */
-typedef struct Sprite_800083DC {
-    void *vtbl;
-    Queue_800083DC layers;
-    u8 pad20[0x100];
-    void *vtbl120;
-    Queue_800083DC offsets;
-    u8 pad140[0x80];
-    void *vtbl1C0;
-    u16 unk1C4;
-    u16 unk1C6;
-    u16 unk1C8;
-    u16 capacity;
-    u8 unk1CC;
-    u8 unk1CD;
-    u32 *idsA;
-    u32 *idsB;
-    void *unk1D8;
-} Sprite_800083DC;
 #pragma push
 #pragma cplusplus on
 #pragma always_inline on
@@ -1625,38 +1604,6 @@ extern "C" void *fn_8000A4A4(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-typedef struct SurfVertex8000A594 {
-    s16 fields[10];
-    u8 color[4];
-    u8 pad18[4];
-} SurfVertex8000A594;
-typedef struct SurfPair8000A594 { s32 unk0; s32 unk4; } SurfPair8000A594;
-typedef struct SurfHeader8000A594 {
-    u32 magic;
-    u32 size;
-    s32 unk8;
-    s16 unkC, unkE;
-    s16 unk10, unk12;
-    s16 unk14;
-    u16 count;
-    SurfVertex8000A594 *items;
-    SurfPair8000A594 *pairA;
-    SurfPair8000A594 *pairB;
-    s32 unk24;
-    s32 unk28;
-} SurfHeader8000A594;
-typedef struct Surf8000A594 {
-    void *vtbl;
-    u32 count;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    SurfVertex8000A594 *items;
-    SurfHeader8000A594 header;
-    SurfPair8000A594 pairA;
-    SurfPair8000A594 pairB;
-} Surf8000A594;
 #pragma push
 #pragma use_lmw_stmw on
 s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {

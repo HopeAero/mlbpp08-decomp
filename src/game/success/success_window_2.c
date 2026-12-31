@@ -1,5 +1,6 @@
 /* Functions from 0x001F170C to 0x001F17E8 of ovl_main. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/file/surf_builder.h"
 #include "item_data.h"
 #include "game/match/hud/wind_panel.h"
@@ -205,41 +206,6 @@ extern u8 lbl_1_bss_BA58[];
 
 
 #pragma cplusplus on
-struct Card1E6D1C { u8 id; u8 a[8]; };
-struct Left1E6D1C {
-    u8 z;
-    u8 flag0 : 1;
-    u8 flag1 : 1;
-    u8 flag2 : 1;
-    u8 flag3 : 1;
-    u8 rest : 4;
-    u32 a : 3;
-    u32 b : 3;
-    u32 c : 3;
-    u32 d : 3;
-    u32 e : 3;
-    u32 y : 1;
-    u32 f : 3;
-    u32 g : 3;
-    u32 h : 3;
-    u32 i : 3;
-    u32 j : 3;
-    u32 x : 17;
-    s16 used[9];
-    void clearSecond() { f = 0; g = 0; h = 0; i = 0; j = 0; }
-    void clearFlags() { flag0 = 0; flag1 = 0; flag2 = 0; flag3 = 0; }
-    void clearFirst() { a = 0; b = 0; c = 0; d = 0; e = 0; }
-};
-struct G1E6D1C {
-    u8 pad0[0x2A5B];
-    u8 unk2A5B;
-    Card1E6D1C cards[3][5];
-    u8 items[12];
-    u8 pad2AEF;
-    u32 unk2AF0[4];
-    u8 pad2B00[0x12C];
-    Left1E6D1C left;
-};
 namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 

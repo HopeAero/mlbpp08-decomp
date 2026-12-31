@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -31,7 +32,6 @@ extern u32 Node_IsVisible(void *);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern void *fn_1_337A08(void *);
 
 extern void *gField;
@@ -57,7 +57,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();

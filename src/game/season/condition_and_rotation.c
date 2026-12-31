@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -54,8 +55,6 @@ s32 fn_1_57D4D8(u16);
 }
 #endif
 /* Which of the numbers of a player go in the columns. */
-typedef struct Q57C96C_Node { u32 pad0; struct Q57C96C_Node *next; u32 pad8; void *items[1]; } Q57C96C_Node;
-typedef struct Q57C96C_It { u32 idx; u8 *cont; } Q57C96C_It;
 static inline void *Q57C96C_At(const Q57C96C_It *it) {
     u32 i;
     Q57C96C_Node *node;
@@ -83,12 +82,6 @@ static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
     }
     return flag;
 }
-#pragma cplusplus on
-class VObj586D98 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 class VObj57D1D8 {
 public:
@@ -793,7 +786,6 @@ s32 ModeMatch_ShowsMilestones(void) { return 0; }
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 // x
 #pragma use_lmw_stmw on
@@ -851,12 +843,6 @@ struct Vec57FD00 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-struct Fn5826F4Cls {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_1_58286C_tmp(void *arg0, s32 arg1) {

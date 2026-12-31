@@ -1,5 +1,6 @@
 /* Functions from 0x006D1FF8 to 0x006D2550 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "unk8003E330.h"
@@ -9,7 +10,6 @@
 #include "game/season/day_simulator.h"
 /* ids of pictures, areas and points of the page */
 /* each button: free and chosen */
-typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
 static inline void Call6D2448(Tbl6D2448 *t, s32 i) { t->fn[i](); }
 static inline void RunPlayer6D2448(s32 team, int *entry, Tbl6D2448 *t, s32 i) { if (entry[3] == team) Call6D2448(t, i); }
 extern __declspec(section ".rodata") Tbl6D2448 lbl_1_rodata_44B28;
@@ -20,7 +20,6 @@ extern int LeaderBoard_GetCount(void *, int);
 extern int *LeaderBoard_GetEntry(void *, int, int);
 extern void LeaderBoard_Free(void);
 #pragma cplusplus on
-struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 

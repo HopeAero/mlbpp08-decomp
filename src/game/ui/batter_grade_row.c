@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
 #include "game/roster/player_card.h"
@@ -14,12 +15,6 @@ void *BatterGradeRow_Destroy(void *, s32);
 #ifdef __cplusplus
 }
 #endif
-typedef struct Vec4f {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4f;
 
 
 extern void* lbl_1_data_16E8[];

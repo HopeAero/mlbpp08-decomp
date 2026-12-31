@@ -1,5 +1,7 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -39,11 +41,6 @@ void *fn_1_57AD3C(void *);
 #endif
 #define L57B958_DEFINED
 #pragma cplusplus on
-class VObj57979C {
-public:
-    virtual ~VObj57979C();
-};
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 /* Deletes the object a slot points at and clears the slot. */
 static inline void SafeDelete57979C(VObj57979C *&p) {
     if (p != 0) {
@@ -86,7 +83,6 @@ struct V57B094 { virtual void v0(); virtual void vf0C(f32, int); virtual void v2
 struct V57A6FC { virtual void vf08(int); };
 struct V57A794 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(void *); };
 extern "C" V57B094 *SeasonAnimatedPicture_GetFader(void *);
-struct V57AC84 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void *vf24(void *); virtual void v8(); virtual void v9(); virtual void v10(); virtual void vf34(void *, void *, void *); };
 extern "C" V57AC84 *Season_GetMode(void);
 #pragma cplusplus reset
 extern void *lbl_1_data_14B59C[];
@@ -98,12 +94,9 @@ extern "C" void *SeasonAnimatedPicture_GetPicture(void *);
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
-class V578A { public: virtual void v0(); virtual void vf0c(void *, int); virtual void v2(); virtual void v3(); virtual void vf18(void *); virtual s32 vf1c(); virtual void v6(); virtual void v7(); virtual void vf28(); };
-typedef struct S578Pt { s32 a, b; } S578Pt;
 typedef struct S578Rect { S578Pt p, q; } __attribute__((aligned(16))) S578Rect;
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 /* list refreshed by RosterEventList_DrawVisibleEvents: eleven visible rows, picture ids in pack 0x6AA */
 void MonthIcon_SetMonth(void *, s32);
 
@@ -136,9 +129,6 @@ struct V57A1A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32
 #pragma cplusplus reset
 extern void *Pane_Destroy(void *, s32);
 extern s32 MonthlyAwardDisplay_DrawWinnerByRole(void *, s32);
-#pragma cplusplus on
-struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
-#pragma cplusplus reset
 extern void *lbl_1_data_14B348[];
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
 extern void PaletteWindow_SetPalette(void *, s32, s32);
@@ -215,9 +205,6 @@ struct V57A948B { virtual void vf08(); virtual void vf0C(); virtual void vf10(s3
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-typedef struct Node576CD8 { void *prev; struct Node576CD8 *next; s32 unk8; void *items[64]; } Node576CD8;
-typedef struct List576CD8 { void *vt; u32 count; u8 pad8[8]; Node576CD8 first; } List576CD8;
 
 static inline void *Node576CD8_At(Node576CD8 *node, u32 i) {
     u32 chunk = i >> 6;
@@ -315,7 +302,6 @@ static inline BOOL List576CD8_IsEnd(List576CD8 *list, u32 i) {
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V578864;
 #pragma dont_inline off
 #pragma auto_inline on
-struct C578864 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(int); };
 static inline void c_578864(void *o, int a) { ((C578864 *)o)->v3C(a); }
 
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -376,7 +362,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma scheduling reset
-
 
 #pragma use_lmw_stmw on
 
@@ -841,7 +826,6 @@ extern void *lbl_1_data_14B560[];
 extern u32 lbl_1_data_14B4E8[2];
 extern u32 lbl_1_data_14B4E0[2];
 extern void *lbl_1_data_14B4F0[];
-struct Rod12 { u32 a, b, c; };
 #pragma cplusplus on
 struct V4C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void vf4c(); };
 #pragma cplusplus reset

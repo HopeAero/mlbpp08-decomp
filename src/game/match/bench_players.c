@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "engine/memory.h"
 #include "game/match/match_load.h"
 #include "game/match/match_queries.h"
@@ -13,29 +15,16 @@
 #include "game/stadium/stadium.h"
 #include "game/match/state/exhibition_match_state.h"
 
-typedef struct { s32 a, b, c; } Src302304;
-typedef struct { s32 a, b, c, pad; } Dst302304;
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
     dst->b = src->b;
     dst->c = src->c;
 }
 #pragma cplusplus on
-struct Base302304 {};
 typedef void (Base302304::*BaseFn302304)();
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj2F4F00 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual u8 *v20();
-};
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
@@ -45,11 +34,6 @@ typedef struct { f32 x, y; } Vec2f317408;
 struct EntrantList;
 extern void BenchPlayers_SeatTeam(struct EntrantList *, u32);
 #pragma cplusplus on
-class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct ObjVt31F114 { virtual void vf08(int); };
-struct Pm31F530 { };
 class Cam3232C4;
 typedef void (Cam3232C4::*Cam3232C4Fn)();
 class Cam3232C4 {
@@ -64,8 +48,6 @@ typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 extern void Model_SetPosition(void *, void *);
 extern void Model_SetRotation(void *, void *);
-typedef struct { s32 a, b, c; } V12D;
-typedef struct { s32 a, b, c, d; } V16D;
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16A;
 static inline void Copy124278(V12D *d, V12D *s) {
     s32 a = s->a, b = s->b, c = s->c;
@@ -79,18 +61,12 @@ static inline void Set2F8534(V16D *d, V12D v) {
     d->c = v.c;
 }
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
-typedef struct { s32 d, v; void (*fn)(); } Pmf12;
-typedef struct { V12D v; s32 d; } V16E;
 static inline void V16D_set(V16D *d, const V12D *s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
 }
 #pragma cplusplus on
-struct Cls302040 {
-    void f0(); void f1(); void f2(); void f3();
-    void f4(); void f5(); void f6(); void f7();
-};
 typedef void (Cls302040::*Pmf302040)();
 #pragma push
 #pragma always_inline on
@@ -335,7 +311,6 @@ static V12D s_2F391C_src6;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct V2F4FCC { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual s32 v20(); };
 inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma cplusplus reset
 
@@ -722,7 +697,6 @@ static V12D s_302640_src4 = { 0, -1, 1 };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
 typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -892,7 +866,6 @@ static V12D s_30B160_src4 = { 0, -1, 1 };
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-struct Base30C208 {};
 typedef void (Base30C208::*BaseFn30C208)();
 struct Step30C208 {
     BaseFn30C208 fn;
@@ -958,39 +931,6 @@ static V12D s_30C964_src2 = { 0, -1, 1 };
 
 #pragma use_lmw_stmw reset
 
-typedef struct {
-    u8 pad0[0x4C];
-    u16 rating;
-    u8 pad4E[3];
-    u8 unk51;
-    u8 pad52[0x10];
-    u8 position;
-    u8 pad63[0x19];
-    u8 pitcher[4];
-} SortPlayer;
-
-typedef struct {
-    u8 slot;
-    u8 player;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-} SortEntry;
-
-typedef struct {
-    u8 pad0[0x5C];
-    u32 unk5C_0 : 22;
-    u32 position : 4;
-    u32 unk5C_26 : 6;
-} SortInfo;
-
-typedef struct {
-    void *unk0;
-    SortInfo *info;
-    SortPlayer *player;
-} SortSlot;
-
 static inline u32 IsSortSlotUsed(const SortSlot *slot) {
     return slot->unk0 != 0 && slot->info != 0;
 }
@@ -1014,45 +954,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 
 #pragma push
 #pragma dont_inline off
-typedef struct {
-    u32 flag : 1;
-    u32 pad1 : 3;
-    u32 b : 4;
-    u32 pad8 : 1;
-    u32 a : 4;
-    u32 rest : 19;
-} Flags314B64;
-
-typedef struct {
-    u8 pad0[0x50];
-    u32 unk50;
-    u8 pad54[8];
-    u32 unk5C_0 : 22;
-    u32 position : 4;
-    u32 unk5C_26 : 6;
-} Info314B64;
-
-typedef struct {
-    u32 unk0_0 : 16;
-    u32 kind : 2;
-    u32 unk0_18 : 14;
-} Head314B64;
-
-typedef struct {
-    u8 pad0[0x51];
-    u8 unk51;
-    u8 pad52[3];
-    u8 unk55;
-    u8 pad56[0xC];
-    u8 position;
-} Player314B64;
-
-typedef struct {
-    Head314B64 *unk0;
-    Info314B64 *info;
-    Player314B64 *player;
-    Flags314B64 flags;
-} Slot314B64;
 
 static inline u32 IsUsed314B64(const Slot314B64 *slot) {
     return slot->unk0 != 0 && slot->info != 0;
@@ -1201,12 +1102,6 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
 #pragma use_lmw_stmw reset
 
 #pragma function_align 4
-typedef struct {
-    f32 *data[7];
-    u16 frames;
-    u8 fixed[7];
-    u8 pad25[3];
-} Entry315A04;
 
 typedef struct { f32 x, y, z, w; } Vec315A04 __attribute__((aligned(16)));
 

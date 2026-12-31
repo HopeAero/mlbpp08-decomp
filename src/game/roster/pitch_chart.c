@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -27,13 +28,6 @@ extern Ids5FAC lbl_1_data_480;
 
 extern void* Picture_GetData(void* arg0);
 void Pane_SetRoot(void *arg0, s32 arg1);
-#pragma cplusplus on
-struct UnkA2FCCls {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct VObj5D {
@@ -96,7 +90,6 @@ void PitchChart_AttachTo(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on

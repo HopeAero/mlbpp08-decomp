@@ -1,5 +1,6 @@
 /* Functions from 0x8000EA88 to 0x8000F7C4. */
 #include "common.h"
+#include "engine/model/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "draw_passes.h"
@@ -15,11 +16,6 @@
 #include "engine/model/projected_shadow_shader.h"
 
 #pragma cplusplus on
-struct VObj_80010A50 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 struct VObj_8000F6C0 {
     virtual void vf08();
     virtual void vf0C();
@@ -403,11 +399,6 @@ struct Color_8000FA94 {
     Color_8000FA94(f32 red, f32 green, f32 blue, f32 alpha) { r = red; g = green; b = blue; a = alpha; }
 } __attribute__((aligned(16)));
 /* a picture on the screen; its scene node starts at 0x160 */
-struct Sprite_8000FA94 {
-    u8 pad0[0x160];
-    u8 node[0x40];
-    f32 x, y, z, w;
-};
 extern "C" {
 }
 namespace Pictures_8000FA94 { /* the four corners are white unless the caller says otherwise */
@@ -428,11 +419,6 @@ struct Color_8000FD3C {
     Color_8000FD3C(f32 red, f32 green, f32 blue, f32 alpha) { r = red; g = green; b = blue; a = alpha; }
 } __attribute__((aligned(16)));
 /* a picture on the screen; its scene node starts at 0x160 */
-struct Sprite_8000FD3C {
-    u8 pad0[0x160];
-    u8 node[0x40];
-    f32 x, y, z, w;
-};
 extern "C" {
 }
 namespace Pictures_8000FD3C { /* the four corners are white unless the caller says otherwise */

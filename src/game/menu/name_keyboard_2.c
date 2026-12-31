@@ -1,5 +1,7 @@
 /* Functions from 0x0022CF0C to 0x002316B8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -21,34 +23,11 @@
 #include "engine/system/task.h"
 
 #pragma cplusplus on
-class VObjC0_22 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(void *, int);
-};
 class VObj2308E4 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual s32 vf28();
-};
-class VObj231524 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 *vf14();
-};
-class VObj231058 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
 class VObj230B18 {
 public:
@@ -70,58 +49,18 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C();
 };
-class VObj22E1A8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC();
-};
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-struct VObj231348 {
-    virtual ~VObj231348();
-};
-class VObj22FCAC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 #pragma cplusplus reset
 extern void ScreenBase_Release(void *);
 extern void ScreenBase_Init(void);
-typedef struct L5B898_Obj { void *vtbl; int list[8]; } L5B898_Obj;
 extern s32 lbl_1_data_60510[];
-typedef struct { s32 kind; s32 column; } PanelSlot1B748;
 /* lbl_1_rodata_1B748: the slots, then the floats their screen uses (+0x70) */
 void *SlidePieces_CreateEnd(void *);
 extern void *lbl_1_data_604E0[];
 
 extern s32 SlideGroup_IsOver(void *);
 extern s32 *SlidePieces_GetEntry(void *);
-typedef struct {
-    void *unk0;
-    u8 pad04[0x2C];
-    s32 unk30;
-    u8 pad34[0x0C];
-    f32 unk40[4];
-    s32 unk50;
-    s32 unk54;
-    u16 unk58;
-    u16 unk5A;
-    u8 pad5C[0x18];
-    u8 unk74;
-} S2322EC;
 extern void SlideGroup_MovePiece();
 extern void SlidePieces_MoveNext(void *, void *, s32);
 extern void *lbl_1_data_604EC[];
@@ -1070,9 +1009,6 @@ extern void *Math_SetVec4(void *, f32, f32, f32);
 /* Leaves an entry of the group empty. */
 void SlideGroup_InitPiece(void *arg0);
 
-typedef struct Unk231790 {
-    s32 unk0[4];
-} Unk231790;
 
 /* Copies a rectangle. */
 void SlideGroup_CopyBox(void *, void *);

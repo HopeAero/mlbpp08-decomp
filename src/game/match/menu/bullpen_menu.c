@@ -1,5 +1,7 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -37,31 +39,9 @@
 #include "game/arrange/pitcher_role_menu.h"
 
 #pragma cplusplus on
-class V24A0B4 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
-    virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
-};
 struct S24A0B4 { u8 pad0[0x32AC]; u8 at32AC[0x3670 - 0x32AC]; u8 at3670[0x4130 - 0x3670]; void *at4130; u8 pad[0x4140 - 0x4134]; V24A0B4 at4140; };
 extern "C" s16 PlayerPlate_GetHeight(void);
 extern "C" s32 ListCursor_GetLastVisibleRow(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-class V24D870 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void *vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
 #pragma cplusplus reset
 extern u8 *Match_GetChangeState(void);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -332,7 +312,6 @@ extern void Pane_SetPos(void *, void *);
 
 #pragma cplusplus on
 
-typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *x14; } P241B34;
 #define C241B34(p) ((P241B34 *)TeamPicker_GetEntry(p))
 #pragma opt_common_subs off
 
@@ -635,41 +614,6 @@ public:
     virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
 };
 
-class Unk2472D4Sub {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void unk10(s32);
-};
-
-class Unk248778 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void unkC0(s32, s32);
-    virtual void *vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0();
-    virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0();
-    virtual void vfE4();
-    virtual void unkE8();
-    virtual void unkEC();
-
-    u8 pad4[0x3384];
-    Unk2472D4Sub *unk3388;
-    Unk2472D4Sub *unk338C;
-    u8 pad3390[0x1030];
-    Unk2472D4Sub unk43C0;
-    u8 pad43C4[0xFC];
-    Unk2472D4Sub unk44C0;
-};
 class D246BB8 { public: virtual ~D246BB8(); };
 extern "C" {  }
 typedef struct {
@@ -796,15 +740,6 @@ extern "C" void BullpenMenu_SlideOutWarmup(u8 *arg0) {
 
 #pragma cplusplus on
 
-class Unk24EC24Sub {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40();
-    virtual void vf44(void *);
-};
-
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
 extern "C" void BullpenMenu_UpdateTopButtons(void *);
@@ -840,70 +775,6 @@ s32 BullpenMenu_HasChanges(void *arg0);
 s32 ListCursor_GetCurrentColumnBottom(void *);
 void BullpenMenu_ResetChanges(u8 *arg0);
 #pragma cplusplus  on
-class V247414 {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual s32 v44(s32);
-    virtual s32 v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual s32 v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
-    virtual void v60();
-};
 static inline void a247414(void *o) { ((V247414 *)o)->v57(); }
 static inline s32 b247414(void *o, s32 x) { return ((V247414 *)o)->v44(x); }
 static inline s32 c247414(void *o) { return ((V247414 *)o)->v45(); }
@@ -1863,7 +1734,6 @@ extern "C" s32 PlayerPlate_SetName(...);
 #pragma opt_propagation off
 struct A249DC4 { virtual void v0(); virtual void v1(); virtual void m(s32); };
 struct B249DC4 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void m(void *); };
-struct S249DC4 { u8 p0[0x4090]; void *o90[1]; u8 p1[0x44a0 - 0x4094]; void *a[2]; void *b[2]; void *c[2]; u8 p2[0x4b04 - 0x44b8]; u8 *e[1]; };
 #define S ((S249DC4 *)self)
 #define P(o) (*(void **)(self + (o)))
 #define CP(f) ((void (*)(void *, void *))f)

@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -8,26 +10,6 @@
 #include "engine/2d/pane.h"
 #include "game/menu/name_keyboard.h"
 #include "game/screen.h"
-#pragma cplusplus on
-struct V9183CObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(void *);
-};
-#pragma cplusplus reset
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -53,13 +35,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-#pragma cplusplus on
-struct VObjB8094Cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern s32 CheerPanel_UpdateMotion(float *);
 extern s32 CheerPanel_MoveStill(u8 *);
 extern s32 CheerPanel_MoveHop(void *);
@@ -74,17 +49,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj96324 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(int);
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -141,7 +105,6 @@ extern void SlideGroup_Update(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset

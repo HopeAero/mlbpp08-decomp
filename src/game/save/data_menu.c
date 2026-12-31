@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/save/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -29,11 +30,7 @@
 #include "game/edit/looks_editor.h"
 #include "game/roster/player_table.h"
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
-typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
 
-#pragma cplusplus on
-struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
-#pragma cplusplus reset
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
 extern void *lbl_1_data_73224[];
 extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
@@ -50,13 +47,6 @@ const u16 charIds_2C4774[8] = { 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF };
 const s32 pageStart_2C4774[4] = { 0, 10, 12, 14 };
 extern void *SavedPlayersStore_GetSlotState(void *, s32);
 extern void Player_WriteCodeWithStats(void *, void *);
-#pragma cplusplus on
-struct VCls2D4A68 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern void *__construct_array(void *, void *, void *, s32, s32);
 extern void SavePort_SelectChannel();
 typedef struct Grid2C8 {
@@ -544,9 +534,6 @@ void DataMenu_Update(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void DataMenu_RefreshCursor(void *);
-struct V2C54CC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct N2C54CC : V2C54CC { u8 pad[0xdc]; };
-struct S2C54CC { u8 pad[0x4860]; N2C54CC n[8]; };
 #define P2C54CC ((S2C54CC *)self)
 /* Animates the current My Data menu page sliding off screen before changing pages. */
 void DataMenu_SlidePageOut(void * self_) {

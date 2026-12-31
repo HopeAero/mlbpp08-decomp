@@ -1,5 +1,7 @@
 /* Functions from 0x005C9C80 to 0x005CC69C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -39,52 +41,14 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 struct CObj5CBC04 { virtual void *vf08(); virtual void vf0C(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct CObj53EA30 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(s32); virtual s32 vf14(u16); };
 #pragma cplusplus reset
 extern void PlayerSearch_RemoveCandidate(void *, int);
 extern int PlayerRanking_Create();
 extern void *PlayerRanking_Destroy(void *, int);
-typedef struct { u32 a, b, c; } Pmf5C9D58;
 extern s32 lbl_1_data_150420;
 extern s32 lbl_1_data_150424;
 #pragma cplusplus on
-struct Obj5DAE4C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104();
-    virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114();
-    virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134();
-    virtual void vf138(); virtual void vf13C(); virtual void vf140(); virtual void vf144();
-    virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154();
-    virtual void vf158(); virtual void vf15C(); virtual void vf160(); virtual void vf164();
-    virtual void vf168(); virtual void vf16C(); virtual void vf170(); virtual void *vf174();
-    virtual void *vf178(); virtual void *vf17C(); virtual void *vf180(); virtual void vf184();
-    virtual void vf188(); virtual void vf18C(); virtual void vf190(); virtual void vf194();
-    virtual void vf198(); virtual s32 vf19C(); virtual void vf1A0();
-    char pad4[0x2B94]; void *m2B98; void *m2B9C; void *m2BA0; void *m2BA4; s32 m2BA8; void *m2BAC; void *m2BB0; void *m2BB4;
-};
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj5D1604 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(s32, s32);
-};
 #pragma cplusplus reset
 extern s32 FreeAgentMap_GetCount(void *);
 extern void FreeAgentMap_Clear(void *);
@@ -103,8 +67,6 @@ extern u32 fn_1_107A00(void *, s32, s32);
 extern int PlayerTable_IsPitcher(void *);
 void *FreeAgentNode_SetPair(u16 *arg0, const u16 *arg1, s32 arg2);
 extern u8 lbl_1_data_14FAA0[];
-typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
-typedef struct { void *vt; u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0;
 extern s32 lbl_1_bss_2096C;
 
 typedef struct Node5CBE84 Node5CBE84;
@@ -139,7 +101,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void RosterPlan_LoadTeam(void *, void *, s32);
 #pragma dont_inline on
 
@@ -156,7 +117,6 @@ int Contract_GetSeasonsTo6Years(void *arg0);
 
 #pragma function_align 4
 #pragma function_align reset
-
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -211,7 +171,6 @@ extern s32 RosterPlan_GetRole(void *, void *);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -225,12 +184,6 @@ extern s32 RosterPlan_GetRole(void *, void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-#pragma cplusplus on
-
-struct Obj5C9E40 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma cplusplus on

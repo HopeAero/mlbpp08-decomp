@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -45,9 +46,6 @@ void LifePlayerSheetMenu_RequestFigureFiles(void *);
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 s32 *LifePanelList_GetAt(void *, u32);
-#pragma cplusplus on
-struct V43F95C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(s32); };
-#pragma cplusplus reset
 void LifePlayerSheetMenu_WaitFigureFiles(u8 *);
 void LifePlayerSheetMenu_AllowFigures(void *);
 #pragma cplusplus on
@@ -59,20 +57,9 @@ public:
 extern void SeasonScreen_Init(void *);
 extern s32 Scene_GetPrevious(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
-typedef struct {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 rest : 15;
-    u16 id;
-} DatedEntry4443C0;
 void *LifePlayerSheetMenu_Create(void *);
 
 #pragma cplusplus on
-class VObj441CF0 {
-public:
-    virtual void v08(s32);
-};
 class VObj441E14 {
 public:
     virtual ~VObj441E14() {}
@@ -108,17 +95,10 @@ extern s32 MenuBatterAnim_IsLoaded(void *);
 extern s32 MenuPitcherAnim_IsLoaded(void *);
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
-struct VBase658 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -846,26 +826,6 @@ extern void *LifeInputPanel_GetGroup(void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 #pragma push
 #pragma cplusplus on
-class C43F9E4 { public:
-virtual void p0();
-virtual void p1();
-virtual void p2();
-virtual void p3();
-virtual void p4();
-virtual void p5();
-virtual void v6(s32);
-virtual void p7();
-virtual void p8();
-virtual void p9();
-virtual void p10();
-virtual void p11();
-virtual void p12();
-virtual void p13();
-virtual s32 v14();
-virtual void v15(s32);
-virtual s32 v16();
-virtual void v17(s32);
-};
 #define O43F9E4 (*(C43F9E4 **)LifePanelList_At(self + 0xA044, self[0xA180]))
 /* Changes to the next question, or to the one before, and slides it in. */
 extern "C" void LifePlayerSheetMenu_ChangeQuestion(u8 *self) {

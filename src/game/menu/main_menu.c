@@ -1,5 +1,7 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -47,29 +49,9 @@ void Picture_SetPieceArea(void *, s32, s32, s32, s32, s32, s32, s32);
 }
 #endif
 
-#pragma cplusplus on
-class VObjD0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC();
-    virtual void *vD0();
-};
-#pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern const f32 lbl_1_rodata_BFD4;
-typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; } SlotCC4D0;
 
 extern s32 ListCursor_GetIndex(void *);
 
@@ -121,21 +103,6 @@ extern void Screen_ForgetChild(void *, void *);
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VCC42C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-
-struct SCC42C {
-    char pad[0xF0];
-    s32 mode;
-    char pad2[0x1B4 - 0xF4];
-    VCC42C *items[5];
-};
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -505,170 +472,27 @@ extern void Scene_AddFile(void *, s32);
 typedef struct MainMenu MainMenu;
 
 /* A sub-rectangle of a texture atlas, in texels. Getters fn_1_D0824 .. MainMenu_GetRectBottom. */
-typedef struct MenuRect {
-    u16 x;
-    u16 y;
-    u16 w;
-    u16 h;
-} MenuRect;
 
 /* Art of one team: pack and the texture/palette locators inside it. */
-typedef struct TeamArt {
-    s32 pack;
-    s32 tex;
-    s32 pal;
-} TeamArt;
 
 /* One game mode: scene it opens and its button label (tex/pal filled in by __sinit_\main_menu_c). */
-typedef struct ModeEntry {
-    s32 scene;
-    s32 tex;
-    s32 pal;
-    MenuRect normal;
-    MenuRect selected;
-} ModeEntry;
 
 /* lbl_1_data_14410: the unit's static tables (.data is not split per unit, so they are one block here). */
-typedef struct MainMenuTables {
-    TeamArt teamArt[32];        /* 0x000: 30 teams (help box picture), then the 2 label atlases */
-    ModeEntry modes[12];        /* 0x180 */
-    MenuRect ovalRects[3][2];   /* 0x2D0: oval layers 1, 3, 4: normal, selected */
-    s32 buttonMode[12];         /* 0x300: button -> mode (also lbl_1_data_14710) */
-    s32 flashLocator[12];       /* 0x330: button -> 2D position of the flash, pack 0xB3 */
-    f32 buttonPos[12][3];       /* 0x360 */
-    s32 modeHelp[12];           /* 0x3F0: mode -> help text (MainMenu_GetHelpText) */
-    s32 remoteArt[2];           /* 0x420: Wii Remote pictures */
-    f32 labelSpin;              /* 0x428: label turn when the cursor moves */
-    u8 shineOn;                 /* 0x42C */
-} MainMenuTables;
-
-typedef struct ArtPair {
-    s32 id[2];
-} ArtPair;
 
 /* lbl_1_rodata_C5C8: the unit's constant pool (.rodata is not split per unit either). */
-typedef struct MainMenuConsts {
-    s32 teamRequest[3];         /* 0x00: pack request passed to Scene_SetFiles */
-    f32 zero;                   /* 0x0C */
-    f32 twoPi;                  /* 0x10 */
-    f32 unk14;                  /* 0x14: -0.2 */
-    f32 one;                    /* 0x18 */
-    f32 halfPi;                 /* 0x1C */
-    f32 pi;                     /* 0x20 */
-    f32 unk24;                  /* 0x24 */
-    f64 unk28;                  /* 0x28: 0.8 */
-    f32 unk30;                  /* 0x30: 0.8 */
-    f32 negHalfPi;              /* 0x34 */
-    f32 negPi;                  /* 0x38 */
-    f32 unk3C;                  /* 0x3C */
-    f32 unk40;                  /* 0x40 */
-    f32 unk44;                  /* 0x44 */
-    f32 unk48;                  /* 0x48: 0.001 */
-    f32 unk4C;                  /* 0x4C */
-    f64 intToFloat;             /* 0x50: 0x4330000080000000 */
-    f32 fadeStep;               /* 0x58: 0.1 */
-    f32 unk5C;                  /* 0x5C: 120 */
-    ArtPair ringArt;            /* 0x60 */
-    f32 cameraZ;                /* 0x68: 1800 */
-    f32 unk6C;                  /* 0x6C: -1 */
-    f32 unk70;                  /* 0x70: 1.25 */
-    f32 unk74;                  /* 0x74: 0.125 */
-    f32 unk78;                  /* 0x78: -1250 */
-    f32 unk7C;                  /* 0x7C: 1769 */
-    f32 unk80;                  /* 0x80: -1655 */
-    f32 unk84;                  /* 0x84: 486 */
-    f32 unk88;                  /* 0x88: 92 */
-    f32 unk8C;                  /* 0x8C: 1.15 */
-    f32 ovalW;                  /* 0x90: 160 */
-    f32 ovalH;                  /* 0x94: 136 */
-    f32 unk98;                  /* 0x98: 3 */
-    f32 unk9C;                  /* 0x9C: 0.93 */
-    f32 ringW;                  /* 0xA0: 137 */
-    f32 ringH;                  /* 0xA4: 81 */
-    f32 unkA8;                  /* 0xA8: 15 */
-    f32 unkAC;                  /* 0xAC: -0.8 */
-    f32 unkB0;                  /* 0xB0: -12 */
-    f32 plateW;                 /* 0xB4: 101 */
-    f32 plateH;                 /* 0xB8: 35 */
-    f32 unkBC;                  /* 0xBC: -30 */
-    f32 unkC0;                  /* 0xC0: -75 */
-    f32 unkC4;                  /* 0xC4: 96 */
-    f32 unkC8;                  /* 0xC8: 112 */
-    f32 labelScale;             /* 0xCC: 1.1 */
-    f32 unkD0;                  /* 0xD0: 60 */
-    f32 unkD4;                  /* 0xD4: -60 */
-    f32 threeHalfPi;            /* 0xD8 */
-    f32 unkDC;                  /* 0xDC: 0.75 */
-    f64 uintToFloat;            /* 0xE0: 0x4330000000000000 */
-} MainMenuConsts;
 
 /* Transform node, 0xF0 bytes (ctor Node3D_Init, dtor Node3D_Destroy); vtable slot 0x10 shows/hides it. */
-typedef struct Node3DVtbl {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-    void *unkC;
-    void (*setVisible)(void *, s32);
-} Node3DVtbl;
-
-typedef struct Node3D {
-    Node3DVtbl *vtbl;
-    u8 unk4[0x44];
-    f32 unk48;
-    f32 unk4C;
-    f32 unk50;
-    f32 unk54;
-    u8 unk58[0x98];
-} Node3D;
 
 /* 2D layout node, 0x100 bytes (ctor Picture_Create, dtor Picture_Destroy). */
-typedef struct Node2D {
-    Node3DVtbl *vtbl;
-    u8 unk4[0xFC];
-} Node2D;
 
 /* Layer node, 0xE0 bytes (ctor Pane_Create). */
-typedef struct Layer {
-    Node3DVtbl *vtbl;
-    u8 unk4[0xDC];
-} Layer;
 
 /* Textured quad made by TexQuad_New; its transform node is at 0x160. */
-typedef struct Quad {
-    u8 unk0[0x160];
-    Node3D node;
-} Quad;
 
 /* Polymorphic UI object (text box, picture, flash). */
-#pragma cplusplus on
-struct MenuWidget {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void SetVisible(s32 visible);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-    virtual void SetText(u16 *text);
-};
-#pragma cplusplus reset
 typedef struct MenuWidget MenuWidget;
 
 /* Pictures of the flash animation (ctor Picture_ClearDescription). */
-typedef struct FlashImages {
-    s32 pack;
-    s32 images[11];
-    s16 unk30;
-    s16 unk32;
-    u8 unk34[0xC];
-} FlashImages;
 
 typedef struct MainMenuVtbl {
     u8 unk0[0xC0];

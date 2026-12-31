@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/pane.h"
 #include "game/arrange/batting_order_menu.h"
@@ -27,14 +28,6 @@ extern s32 lbl_1_data_53AF0[];
 extern const f32 lbl_1_rodata_18588[];
 extern void SuccessStatusPanel_DrawMoney(void *);
 extern void SuccessStatusPanel_DrawVitality(void *);
-typedef struct S1FC624 { u8 pad[0x8C]; s32 target; s32 cur; } S1FC624;
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-
-#pragma cplusplus reset
 
 typedef struct S1FC75C {
     u8 pad[0x78];
@@ -47,21 +40,12 @@ typedef struct S1FC75C {
 } S1FC75C;
 extern void SuccessStatusPanel_ShowVitalityWarning(S1FC75C *);
 
-
-
 extern u8 lbl_1_bss_E850[];
 #include "item_data.h"
 extern void *FormIcon_New(void *, void *);
 extern void *PlayerPlate_New(void *, s32);
 extern void SuccessStatusPanel_UpdateAutoHide(void *);
 extern void Picture_SetPalettes(void *, void *);
-#pragma cplusplus on
-struct Unk1FEB54 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern u8 *gMatch;
@@ -118,7 +102,6 @@ static u8 s_217968_2[0x14];
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -144,7 +127,6 @@ static u8 s_217968_2[0x14];
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -231,7 +213,6 @@ extern "C" void SuccessStatusPanel_Build(void *arg0) {
     SuccessStatusPanel_Hide(p);
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -561,9 +542,6 @@ extern "C" void SuccessStatusPanel_ShowAtOnce(u8 *arg0) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct S1FC120Obj {
-    virtual ~S1FC120Obj();
-};
 extern "C" void SuccessStatusPanel_DrawPicture(u8 *, s32, s32, s16, s16);
 extern "C" void SuccessStatusPanel_DrawLabels(u8 *);
 extern "C" void SuccessStatusPanel_DrawName(void *);

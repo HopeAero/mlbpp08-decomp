@@ -1,5 +1,7 @@
 /* Functions from 0x00613AC0 to 0x0061A9A0 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -66,11 +68,7 @@ typedef struct Unk618Entry { s32 w[10]; } Unk618Entry;
 void *TieNode_Create();
 extern void *memset(void *, int, unsigned long);
 void Bracket_ClearSwaps(u8 *arg0);
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern u32 fn_1_107A00(s32, s32, s32);
-struct Rod12_6155 { u32 a, b, c; };
 extern void *lbl_1_data_155438[];
 extern void *lbl_1_data_15542C[];
 void DaySimulator_SetActive(void *arg0, u8 arg1);
@@ -116,12 +114,6 @@ public:
 #pragma cplusplus reset
 extern s32 BracketScreen_StartDay(void *);
 #pragma cplusplus on
-class Obj63999C {
-public:
-    u8 pad0[0x38];
-    int state;
-    int prevState;
-};
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern void *lbl_1_data_1555D8[];
@@ -145,14 +137,6 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj624D54 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 struct VObj6147B8 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -161,15 +145,8 @@ struct VObj6147B8 {
     virtual void vf48(); virtual void vf4C(); virtual void vf50(int);
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-struct VObj625740 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj610A34 { virtual void vf08(int); };
-#pragma cplusplus reset
 extern s32 Season_GetMonth(void *);
 extern void Pane_SetPos(void *, void *);
-typedef struct L617_Node { u8 pad[8]; s32 u8_; s32 uC; struct L617_Node *left; struct L617_Node *right; } L617_Node;
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern s32 Season_GetEventDate(void *, s32);
 struct D8008_Tree;
@@ -177,30 +154,11 @@ extern s32 Season_IsTeamPlace();
 extern s32 Roster_CountPlayers();
 struct D8008_Tree;
 #pragma cplusplus on
-class L62EB20_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual int vf20();
-    u8 pad0[0x38];
-    s32 prev;
-    s32 state;
-    u8 pad1[0x8];
-    u8 sub[0x20];
-    u8 flag;
-    u8 clr1;
-    u8 clr2;
-};
 extern "C" void (L62EB20_Obj::*lbl_1_data_1560E0[])();
 extern "C" s32 DaySimulator_IsRunning(u8 *);
 #pragma cplusplus reset
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
-typedef struct L632_Ent { u32 p0; u32 p1; s32 v[2]; s32 pad:25; s32 sel:3; s32 rest:4; } L632_Ent;
 extern s32 Season_GetYear();
 extern s32 Season_GetYearIndex(void);
 extern s32 Schedule_HasGame(void *);
@@ -209,14 +167,6 @@ extern const u32 lbl_1_rodata_3EF20[];
 extern s32 StandingsRow_GetTeam(void *);
 extern s32 Season_CountDivisionTeams(void *, s32);
 typedef struct L5D0D0_Node L5D0D0_Node;
-#pragma cplusplus on
-class L6284C0_VObj {
-public:
-    virtual void vf08(int);
-    L6284C0_VObj *unk4;
-    L6284C0_VObj *unk8;
-};
-#pragma cplusplus reset
 s32 Schedule_GetGameTeam(void *, s32);
 #pragma cplusplus on
 class VCls40 {
@@ -266,9 +216,6 @@ typedef struct D8008_Tree {
 extern D8008_Node *TeamSeriesTree_Find(D8008_Tree *, void *);
 extern void TeamSeriesMap_Clear(void *);
 
-
-
-
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -315,12 +262,10 @@ struct VObj08 {
 
 #pragma cplusplus reset
 
-
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -435,7 +380,6 @@ public:
 #pragma dont_inline reset
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -482,8 +426,6 @@ extern BOOL Postseason_HasTeamQualified(u8, s32);
 extern s32 Schedule_GetGame(s32, s32);
 
 #pragma dont_inline on
-
-
 
 #pragma dont_inline reset
 
@@ -1202,7 +1144,6 @@ extern void Bracket_ShowSeriesTeams(u8 *, s32, s32);
 extern void Bracket_SelectSeries(u8 *, s32);
 typedef struct { s32 x0, x4, x8; u32 xc; s32 x10, x14; void *x18; } E615088;
 #pragma cplusplus on
-struct O615088 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void f(void *); };
 #define CALL615088(q, ...) ((*(O615088 **)(q))->f(__VA_ARGS__))
 extern "C" void BracketScreen_StartMoves(void *p);
 /* Starts the movements asked for in the bracket: winners going up a round, teams that appear. */
@@ -1431,8 +1372,6 @@ int BracketMoveList_Push(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 DaySimulator_IsPlayingGame(void *arg0);
 extern "C" u32 DaySimulator_AreGamesDone(u8 *arg0);
-struct V6158DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual s32 vf20(); };
-struct U6158DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline s32 G6158DC(void *p) { return ((V6158DC *)p)->vf20(); }
@@ -1747,7 +1686,6 @@ void BracketScreen_ShowWholeBracket(u8 *arg0) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-class Part6162D8 { public: virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(void *); };
 static inline void addPart6162D8(void *p, void *a) { ((Part6162D8 *)p)->v4(a); }
 static inline void showPart6162D8(void *p, s32 a) { ((Part6162D8 *)p)->v2(a); }
 #pragma cplusplus reset
@@ -2566,7 +2504,6 @@ s32 Postseason_CheckWildCardClinch();
 #pragma inline_depth(8)
 #pragma dont_inline off
 #pragma cplusplus on
-struct V617C10 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 static inline void a617C10(void *o) { ((V617C10 *)o)->v08(); }
 static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 #pragma cplusplus reset
@@ -3018,9 +2955,6 @@ void TieList_Clear(void *arg0) {
 
 void TieListIter_Init(int* arg0, int arg1);
 
-typedef struct ListNodeVtbl { void *unk0; void *unk4; void (*dtor)(void *, int); } ListNodeVtbl;
-typedef struct ListNode { ListNodeVtbl *vtbl; struct ListNode *next; struct ListNode *prev; } ListNode;
-
 #pragma cplusplus on
 class L618B44Del { public: virtual ~L618B44Del(); };
 
@@ -3306,8 +3240,6 @@ s32 Postseason_GetPlaceIndex(s32 a, s32 b) {
     }
     return 8;
 }
-typedef struct { s32 val; s32 id; } Cand619260;
-typedef struct { s32 w[6]; } List619260;
 
 void PostseasonSeed_Copy(void *arg0, void *arg1);
 
@@ -4038,7 +3970,6 @@ void Standings_Update(void) {
     }
 }
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -4048,7 +3979,6 @@ void Standings_Update(void) {
 extern "C" void Standings_UpdateLeague(s32 arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 /* Works out the standings of a division. */
@@ -4207,7 +4137,6 @@ extern u32 Random_GetBelowSafe(u32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset

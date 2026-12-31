@@ -1,5 +1,7 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -24,11 +26,6 @@
 extern void *lbl_1_data_14B238[];
 #define L57B958_DEFINED
 #pragma cplusplus on
-class VObj57979C {
-public:
-    virtual ~VObj57979C();
-};
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 /* Deletes the object a slot points at and clears the slot. */
 static inline void SafeDelete57979C(VObj57979C *&p) {
     if (p != 0) {
@@ -56,8 +53,6 @@ extern const f32 lbl_1_rodata_3A880[];
 extern void Pane_SetPos(void *, void *);
 extern void Vec_Scale(void *, void *, f32);
 #pragma cplusplus on
-class V578A { public: virtual void v0(); virtual void vf0c(void *, int); virtual void v2(); virtual void v3(); virtual void vf18(void *); virtual s32 vf1c(); virtual void v6(); virtual void v7(); virtual void vf28(); };
-class V578B { public: virtual void v0(); virtual void v1(); virtual void vf10(int); };
 struct C578 {
     char pad[0xdc];
     W578 w;
@@ -70,11 +65,9 @@ extern "C" V578A *fn_1_D8A78(void *);
 extern "C" V578B *NodeHolder_Access(void *);
 extern "C" void *NodeHolder_Get(void *);
 extern void *lbl_1_data_14B124[];
-typedef struct S578Pt { s32 a, b; } S578Pt;
 typedef struct S578Rect { S578Pt p, q; } __attribute__((aligned(16))) S578Rect;
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 /* list refreshed by RosterEventList_DrawVisibleEvents: eleven visible rows, picture ids in pack 0x6AA */
 void MonthIcon_SetMonth(O3A *, s32);
 extern void Window_SetImmediateDraw(void *, s32);
@@ -83,9 +76,6 @@ extern void *SeasonMessagePanel_DestroyDetailHolder(void *, s32);
 extern void *SeasonMessagePanel_DestroyPromptHolder(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
 extern void *fn_1_D89B4(void *, s32);
-#pragma cplusplus on
-struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
-#pragma cplusplus reset
 #pragma cplusplus on
 struct V2C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void vf2c(); };
 struct V3C2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(void *); };
@@ -131,10 +121,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-class V578DtorObj { public: virtual ~V578DtorObj(); };
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -168,9 +154,6 @@ class V578DtorObj { public: virtual ~V578DtorObj(); };
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-typedef struct Node576CD8 { void *prev; struct Node576CD8 *next; s32 unk8; void *items[64]; } Node576CD8;
-typedef struct List576CD8 { void *vt; u32 count; u8 pad8[8]; Node576CD8 first; } List576CD8;
 
 static inline void *Node576CD8_At(Node576CD8 *node, u32 i) {
     u32 chunk = i >> 6;
@@ -311,7 +294,6 @@ extern "C" void *SeasonMessagePanel_New(void *arg0, void *arg1) {
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V578864;
 #pragma dont_inline off
 #pragma auto_inline on
-struct C578864 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(int); };
 static inline void c_578864(void *o, int a) { ((C578864 *)o)->v3C(a); }
 s32 titleTex578864 = 0x40020E0C;
 s32 lbl_1_data_14B0E4 = 0x40020E10;

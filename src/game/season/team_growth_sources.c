@@ -1,5 +1,7 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -24,16 +26,6 @@
 #include "game/season/season_practice_data.h"
 extern void *lbl_1_data_15E320[];
 #pragma cplusplus on
-class Unk68546C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
 class Unk687B38 {
 public:
     virtual void vf08();
@@ -139,7 +131,6 @@ extern void *OldPlayerTree_Insert();
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus on
-class V686090 { public: virtual s32 m0(); virtual void m1(); };
 static inline s32 m0_686090(void *o) { return ((V686090 *)o)->m0(); }
 static inline void m1_686090(void *o) { ((V686090 *)o)->m1(); }
 #pragma cplusplus reset

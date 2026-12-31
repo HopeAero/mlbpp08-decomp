@@ -1,5 +1,7 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -43,25 +45,6 @@ s32 StrategyOption_GetValue(void *);
 extern void *lbl_1_data_2A78[];
 void *StrategyOption_Create(void *);
 int StrategyOption_Destroy(int, int);
-#pragma cplusplus on
-class VObjD0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC();
-    virtual void *vD0();
-};
-#pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern s32 StrategyMenu_Create(s32);
 
@@ -79,31 +62,6 @@ struct Holder2464C {
     VObj member;
     u8 pad1[0x36A4 - 0x2C20 - sizeof(VObj)];
     u8 flag;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj130 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC(); virtual void vD0(); virtual void vD4();
-    virtual void vD8(); virtual u8 *vDC(); virtual void vE0(); virtual void vE4();
-    virtual void vE8(); virtual void vEC(); virtual void vF0(); virtual void vF4();
-    virtual void vF8(); virtual void vFC(); virtual void v100(); virtual void v104();
-    virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114();
-    virtual void v118(); virtual void v11C(); virtual void v120(); virtual void v124();
-    virtual void v128(); virtual void v12C();
-    virtual void v130(int);
 };
 #pragma cplusplus reset
 extern void StrategyMenu_BuildParts(void *);
@@ -148,7 +106,6 @@ typedef struct Obj2495C {
 #define D(x) if (x) { delete x; x = 0; }
 
 #pragma pop
-
 
 #pragma cplusplus on
 
@@ -325,55 +282,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 void Screen_Update(void *);
 #pragma cplusplus on
-class V241A4 { public:
-    virtual void m0();
-    virtual void m1();
-    virtual void m2();
-    virtual void m3();
-    virtual void m4();
-    virtual void m5();
-    virtual void m6();
-    virtual void m7();
-    virtual void m8();
-    virtual void m9();
-    virtual void m10();
-    virtual void m11();
-    virtual void m12();
-    virtual void m13();
-    virtual void m14();
-    virtual void m15();
-    virtual void m16();
-    virtual void m17();
-    virtual void m18();
-    virtual void m19();
-    virtual void m20();
-    virtual void m21();
-    virtual void m22();
-    virtual void m23();
-    virtual void m24();
-    virtual void m25();
-    virtual void m26();
-    virtual void m27();
-    virtual void m28();
-    virtual void m29();
-    virtual void m30();
-    virtual void m31();
-    virtual void m32();
-    virtual void m33();
-    virtual void m34();
-    virtual void m35();
-    virtual void m36();
-    virtual void m37();
-    virtual void m38();
-    virtual void m39();
-    virtual void m40();
-    virtual void m41();
-    virtual void m42();
-    virtual void m43();
-    virtual s32 m44(s32);
-    virtual s32 m45();
-};
-class W241A4 { public: virtual void m0(); virtual void m1(); virtual void m2(s32); };
 static inline s32 v44_241A4(void *o, s32 a) { return ((V241A4 *)o)->m44(a); }
 static inline s32 v45_241A4(void *o) { return ((V241A4 *)o)->m45(); }
 static inline void w2_241A4(void *o, s32 a) { ((W241A4 *)o)->m2(a); }
@@ -795,7 +703,6 @@ void StrategyOption_SetValue(void *arg0, s32 arg1) {
     *(s32 *)((char *)arg0 + 8) = arg1;
     StrategyOption_Draw(arg0);
 }
-
 
 /* Shows the picture of the value of a setting. */
 void StrategyOption_Draw(void *arg0) {

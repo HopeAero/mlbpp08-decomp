@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -11,20 +12,8 @@
 #include "game/ui/label_and_slides.h"
 extern void *lbl_1_data_161880[16];
 #pragma cplusplus on
-class Obj6BD6D0 {
-};
 typedef void (Obj6BD6D0::*Obj6BD6D0Fn)();
-class Obj6B67B0 {
-};
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObjB {
-public:
-    virtual void vf08(s32);
-    virtual void vf0C();
-    virtual void f10(s32);
-};
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_161870[];
@@ -153,5 +142,4 @@ void *lbl_1_data_161880[16] = {
 
 #pragma dont_inline on
  #pragma dont_inline reset
-
 

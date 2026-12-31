@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/life/life_form_panel.h"
@@ -21,10 +23,6 @@ void LifeContactPanel_SetFullRows(void *, void *);
 #endif
 typedef struct Link483D20 { s32 unk0; s32 unk4; } Link483D20;
 #pragma cplusplus on
-class VObj483D20 {
-public:
-    virtual void vf08(s32);
-};
 struct Holder483D20 {
     void *vtbl;
     VObj483D20 *obj;
@@ -39,17 +37,12 @@ struct Obj483D20 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus on
-struct Obj482E8C {
-    virtual ~Obj482E8C();
-};
 struct Obj482F7C {
     virtual void vf08(s32);
 };
@@ -58,12 +51,6 @@ extern void *lbl_1_bss_1D818;
 #include "unk8003E330.h"
 #include "pair.h"
 
-typedef struct Date489 {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 pad : 15;
-} Date489;
 typedef struct Ev487 {
     s32 a;
     s32 b;
@@ -91,7 +78,6 @@ extern void *lbl_1_data_13B778[3];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
 #define SELF ((C4802DC *)self)
 #define SUB (*(C4802DC **)(self + 0x240))
 #pragma dont_inline on
@@ -126,14 +112,6 @@ extern void **PanelPictureList_At(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-class VObj4824A8 {
-public:
-    virtual ~VObj4824A8();
-};
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 

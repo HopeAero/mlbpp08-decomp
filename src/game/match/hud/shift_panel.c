@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -33,13 +35,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_9D54[];
 extern void ShiftPanel_Build(void *);
-#pragma cplusplus on
-struct VObjB8094Cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern s32 MatchLoad_IsInQuickPlay(void);
 extern s32 MatchLoad_Get();
 extern u8 *gGameState;
@@ -51,10 +46,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -64,10 +55,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     }
     *slot = 0;
 }
-class VCallObjB0660 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-};
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern s32 Input_GetControllerType(s32);
@@ -108,14 +95,12 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset

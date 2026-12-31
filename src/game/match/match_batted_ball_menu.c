@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -24,21 +25,12 @@
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 void Screen_SetState(void *, s32);
 s32 Input_IsCancelPressed(s32);
 /* One result to enter in the records: two values, each tried in two tables. */
-typedef struct Record52A088 {
-    u16 id;
-    s32 best;        /* +0x04 */
-    u32 value[2];    /* +0x08 */
-    s32 kindB[2];    /* +0x10 */
-    s32 kindA[2];    /* +0x18 */
-    s32 index[2];    /* +0x20 */
-} Record52A088;
 extern s32 MatchBattedBallMenu_GetFielderCount(void *, s32, s32, s32);
 extern u16 MatchBattedBallMenu_SumFielderCounts(void *, s32, s32, s32);
 extern s32 MatchBattedBallMenu_SumFielders(void *, s32, s32);
@@ -57,21 +49,8 @@ class Cls539700 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
-class Dtor53F298 {
-public:
-    virtual void vf08(s32);
-};
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
-struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -114,43 +93,12 @@ struct Vec4A16 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 extern Ent532 *gMatch;
 extern u8 **lbl_1_bss_12068;
 
 s32 Match_GetGameMode(void);
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
-#pragma cplusplus on
-struct ObjVtC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
-};
-struct ObjVtB8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual int vfB8(int); virtual int vfBC(); virtual void vfC0(int, int);
-};
-#pragma cplusplus reset
 extern u32 lbl_1_data_14588C;
 extern u32 lbl_1_data_145890;
 
@@ -209,9 +157,6 @@ extern "C" {
 
 extern void *gRecordWatch[];
 #pragma cplusplus on
-struct Base528884 {
-    ~Base528884() {}
-};
 struct Single528884 : Base528884 {
     ~Single528884() {}
     static void operator delete(void *p) {
@@ -789,7 +734,6 @@ void MatchBattedBallMenu_MoveLeft(void *arg0) {
 }
 
 #pragma cplusplus on
-struct V53B21C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 static inline void V53B21C_call3C(void *p) { ((V53B21C *)p)->vf3C(); }
 #pragma cplusplus reset
 void MatchBattedBallMenu_MoveRight(void *arg0) {
@@ -1174,7 +1118,6 @@ extern "C" void MatchBattedBallMenu_ShowFielderCounts(void *self_) {
 #pragma scheduling reset
 
 typedef struct Q53A998 { f32 x, y, z, w; } __attribute__((aligned(16))) Q53A998;
-typedef struct { s32 a, b; } H53A998; typedef struct { H53A998 x, y; } I53A998;
 static inline void copy53A998(Q53A998 *d, Q53A998 *s) { *(I53A998 *)d = *(I53A998 *)s; }
 struct T53A998 { s32 v[9]; };
 extern "C" void MatchBattedBallMenu_PlaceNumber(void *, void *, f32 *);
@@ -1201,7 +1144,6 @@ extern "C" void MatchBattedBallMenu_ShowFielderCount(u8 *self, s32 type, s32 val
 #pragma dont_inline reset
 #pragma legacy_struct_alignment reset
 
-struct R53AB10 { u8 pad[0xC]; s16 x; s16 y; };
 extern "C" void MatchBattedBallMenu_PlaceNumber(void *self, void *obj, f32 *pos) {
     s16 a, b, c, d;
     NumberText_GetDigitSize(obj, &a, &b);

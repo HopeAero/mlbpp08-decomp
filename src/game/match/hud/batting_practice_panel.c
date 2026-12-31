@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -44,17 +46,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj96324 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(int);
-};
-class VCallObjA9020 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 extern "C" s32 SuccessMatch_IsBattingPractice(void);
 extern "C" s32 SuccessMatch_GetPracticeCount(void);
 extern "C" void BattingPracticePanel_Refresh(u8 *arg0);
@@ -64,10 +55,6 @@ extern "C" void BattingPracticePanel_RefreshTiming(u8 *arg0);
 extern "C" void BattingPracticePanel_RefreshSeconds(u8 *arg0);
 extern "C" void BattingPracticePanel_RefreshContact(u8 *arg0);
 extern "C" void BattingPracticePanel_RefreshDistance(u8 *arg0);
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -125,7 +112,6 @@ void BattingPracticePanel_Build(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset

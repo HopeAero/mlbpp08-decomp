@@ -1,5 +1,7 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -22,52 +24,10 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/batting_box_score.h"
 #include "game/roster/player_code.h"
-#pragma cplusplus on
-struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
-class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
-#pragma cplusplus reset
 
 extern void BoxScoreTable_Update(void);
 extern void BoxScoreTable_Release(void);
 #pragma cplusplus on
-struct Obj7FC4 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-struct ObjVt08 {
-    virtual void vf08(int);
-};
-struct ObjVtC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
-};
-struct ObjVtE4 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void *vfDC(); virtual void vfE0(); virtual void vfE4();
-};
 struct ObjVt14 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
     virtual void *vf14();
@@ -166,7 +126,6 @@ struct Vec1A6BBC { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -210,7 +169,6 @@ extern "C" inline void Math_ClearVec4(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Vb1A88E8 { f32 x, y, z, w; };
 typedef Vb1A88E8 V1A88E8 __attribute__((aligned(16)));
 extern "C" void *PlayerPlate_New(void *, s32);
 
@@ -243,8 +201,6 @@ static inline void HideItems_1A94E0(void *arg0) {
 #pragma c99 on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct VS1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
-struct VM1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void call803C_r1A965C(void *w, s32 k, s32 r) { PitchMark_SetType(w, (u8)k, (u8)r); }
@@ -279,7 +235,6 @@ static inline u8 addB(u8 x, u8 y) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on

@@ -1,5 +1,6 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -35,58 +36,10 @@ s32 Save_IsUnlocked(s32);
 #endif
 
 #pragma cplusplus on
-struct VObj53388 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32); };
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-class VObjC0_50 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(void *, int);
-};
-struct VObj52164 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-struct VObj52108 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual int vf1C();
-};
-struct VObjD0_50 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
 struct VObj5309C {
     virtual void vf08();
     virtual void vf0C();
@@ -119,9 +72,7 @@ void *MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern "C" void Pane_SetRoot(void *, s32);
 
@@ -132,12 +83,9 @@ extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -145,57 +93,10 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 struct HomeStadiumScene *HomeStadiumMenu_Create(struct HomeStadiumScene *);
 
-#pragma cplusplus on
-struct HsObj { virtual ~HsObj(); };
-#pragma cplusplus reset
 /* Arrange > Original Team > HOME STADIUM (scene 0x5C; MLB Life Expansion Team too), 0x55B0 bytes */
-typedef struct HomeStadiumScene {
-    u8 base[0x2938];          /* 0x0000 scene base (MenuScreen_Create), vtable lbl_1_data_4DD8 */
-    void *bg;                 /* 0x2938 background object */
-    u8 pad293C[4];            /* 0x293C */
-    u8 rootNode[0xE0];        /* 0x2940 node */
-    u8 listNode[0xE0];        /* 0x2A20 node holding the rows */
-    void *scrollBar;          /* 0x2B00 */
-    u8 pad2B04[0xC];          /* 0x2B04 */
-    u8 scroller[0x80];        /* 0x2B10 scroll animator (Slide_Create) */
-    u8 scrolling;             /* 0x2B90 */
-    u8 pad2B91[3];            /* 0x2B91 */
-    s32 preload;              /* 0x2B94 next menu pack to preload */
-    s16 rowX;                 /* 0x2B98 */
-    s16 rowY;                 /* 0x2B9A */
-    s16 rowDX;                /* 0x2B9C column step */
-    s16 rowDY;                /* 0x2B9E row step */
-    s16 cursorX;              /* 0x2BA0 */
-    s16 cursorY;              /* 0x2BA2 */
-    s16 cursorDX;             /* 0x2BA4 */
-    s16 cursorDY;             /* 0x2BA6 */
-    s16 count;                /* 0x2BA8 entries in list */
-    u8 pad2BAA[2];            /* 0x2BAA */
-    void *view;               /* 0x2BAC stadium picture (StadiumPicture_New) */
-    struct HsObj *rows[38];           /* 0x2BB0 row buttons */
-    u8 pad2C48[8];            /* 0x2C48 */
-    u8 names[38][0x100];      /* 0x2C50 name nodes */
-    s32 list[38];             /* 0x5250 stadium numbers */
-    u8 loaded[38];            /* 0x52E8 menu pack requested, by stadium */
-    u8 active;                /* 0x530E */
-    u8 pad530F;               /* 0x530F */
-    s32 shown;                /* 0x5310 stadium drawn in the view */
-    void *labels;             /* 0x5314 */
-    u8 pad5318[8];            /* 0x5318 */
-    u8 labelNode[0x100];      /* 0x5320 */
-    u8 roofNode[0x100];       /* 0x5420 */
-    struct HsObj *nums[5];            /* 0x5520 number widgets (fences) */
-    u8 flag5534;              /* 0x5534 */
-    u8 pad5535[3];            /* 0x5535 */
-    u8 cursor[0x6C];          /* 0x5538 list widget */
-    void *arrow;              /* 0x55A4 */
-    s32 state;                /* 0x55A8 */
-    u8 pad55AC[4];            /* 0x55AC */
-} HomeStadiumScene;
 
 void *MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);

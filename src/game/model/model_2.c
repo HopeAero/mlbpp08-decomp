@@ -1,5 +1,7 @@
 /* Functions from 0x00166D88 to 0x0016FAE0 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/model/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/model/model_node.h"
@@ -116,13 +118,6 @@ extern void __construct_array(void *, void *, void *, int, int);
 extern "C" void Model_SetRoleAndGear(void *, int);
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj16683C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 struct VObj16FA1C {
     virtual void vf08();
     virtual void vf0C();
@@ -147,27 +142,6 @@ struct VObj16D498 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj1705D8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(f32);
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(int);
-};
 struct Obj16D83C {
     void *vtable;
     VObj16683C *items[6];
@@ -5101,24 +5075,6 @@ void BatModel_UpdateBrokenShadow(u8 *arg0) {
 /* Each frame changes the model of the bat if its state, hand or type has changed. */
 void BatModel_Update(u8 *arg0);
 #pragma cplusplus on
-class BatPart {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void show(s32);
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void setModel(s32, s32);
-};
 
 #define BAT(at) ((BatPart *)(self + (at)))
 const f32 lbl_1_rodata_12E28[2] = { 0.017453292f, 0.0f };

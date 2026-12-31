@@ -1,5 +1,6 @@
 /* Functions from 0x80020654 to 0x80020BF0. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -266,13 +267,6 @@ struct Color_8002183C {
 #pragma function_align 4
 #pragma function_align reset
 
-typedef struct Unk80022380 {
-    void **vtbl;
-    u8 unk4[0x30];
-    u8 unk34_7 : 1;
-    u8 unk34_6 : 1;
-    u8 unk34_0 : 6;
-} Unk80022380;
 
 #pragma scheduling on
 #pragma scheduling reset

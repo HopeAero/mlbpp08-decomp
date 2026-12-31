@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -17,18 +18,11 @@ void *LifeZoneChart_Create(void *arg0);
 extern void PitchChart_AttachTo(void *, void *);
 typedef struct Panel400ED8 Panel400ED8;
 extern void LifeZoneChart_Build(Panel400ED8 *, void *, void *);
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void LifeZoneChart_ShowSide(void *, s32);
 extern void Picture_SetPalettes(void *, void *);
 
 extern s32 Pane_SetPos();
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 

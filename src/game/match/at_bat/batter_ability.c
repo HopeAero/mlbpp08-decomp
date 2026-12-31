@@ -1,5 +1,7 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/at_bat/types.h"
 #include "game/match/at_bat/at_bat.h"
 #include "game/match/at_bat/bat.h"
 #include "game/match/at_bat/batter_ability.h"
@@ -19,12 +21,6 @@ extern u8 **lbl_1_bss_12068;
 
 #pragma cplusplus on
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 typedef void (P25E::*P25EFn)(int);
 
 #pragma dont_inline on
@@ -97,15 +93,6 @@ extern "C" {
 #pragma cplusplus reset
 
 /* how often a batter saw each kind of pitch, and where it went */
-typedef struct Tendency264D10 {
-    u8 kind[14];           /* from 1 */
-    u8 unkE[14];
-    u8 course[5][5][14];
-} Tendency264D10;
-typedef struct Batter264D10 {
-    Tendency264D10 count[7];    /* 0: all, 1: with no balls and no strikes */
-    u8 unkA56;
-} Batter264D10;
 typedef struct Pitch264D10 {
     Batter264D10 batter[2][41];
     u8 pad34FDE[0x37904 - 2 * 41 * sizeof(Batter264D10)];
@@ -135,8 +122,6 @@ static inline s16 *kindWeight264D10(s32 kind) { return &PITCH_264D10->kind[kind]
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u8 a, b, c, d[13]; } E265184;
-typedef struct { E265184 e[300]; s32 n; } H265184;
 static inline E265184 *get265184(H265184 *h, s32 k) {
     if (k >= 0 && k <= h->n) return &h->e[h->n - k];
     return 0;
@@ -145,15 +130,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 #pragma pop
 #pragma function_align reset
 /* how often a batter saw each kind of pitch, and where it went */
-typedef struct Tendency2655C4 {
-    u8 kind[14];           /* from 1 */
-    u8 unkE[14];
-    u8 course[5][5][14];
-} Tendency2655C4;
-typedef struct Batter2655C4 {
-    Tendency2655C4 count[7];    /* 0: all, 1: with no balls and no strikes */
-    u8 unkA56;
-} Batter2655C4;
 typedef struct Pitch2655C4 {
     Batter2655C4 batter[2][41];
     u8 pad34FDE[0x37904 - 2 * 41 * sizeof(Batter2655C4)];
@@ -195,15 +171,6 @@ static inline s32 timesSeen2655C4(u8 *line) {
     return total;
 }
 /* how often a batter saw each kind of pitch, and where it went */
-typedef struct Tendency265474 {
-    u8 kind[14];           /* from 1 */
-    u8 unkE[14];
-    u8 course[5][5][14];
-} Tendency265474;
-typedef struct Batter265474 {
-    Tendency265474 count[7];    /* 0: all, 1: with no balls and no strikes */
-    u8 unkA56;
-} Batter265474;
 typedef struct Pitch265474 {
     Batter265474 batter[2][41];
     u8 pad34FDE[0x37904 - 2 * 41 * sizeof(Batter265474)];
@@ -218,7 +185,6 @@ typedef struct Pitch265474 {
 #define TEAM_265474 ((gMatch[3] ^ gMatch[2]) ^ 1)
 
 /* a player's record: strength of the batter in each of the nine zones */
-typedef struct Zones265474 { u8 pad0[0xCD]; s8 zone[3][3]; } Zones265474;
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -240,15 +206,6 @@ static inline s32 zone265474(Zones265474 *batter, u32 row, u32 column, u8 leftHa
 #pragma function_align reset
 #pragma pop
 /* how often a batter saw each kind of pitch, and where it went */
-typedef struct Tendency2657C4 {
-    u8 kind[14];           /* from 1 */
-    u8 unkE[14];
-    u8 course[5][5][14];
-} Tendency2657C4;
-typedef struct Batter2657C4 {
-    Tendency2657C4 count[7];    /* 0: all, 1: with no balls and no strikes */
-    u8 unkA56;
-} Batter2657C4;
 typedef struct Pitch2657C4 {
     Batter2657C4 batter[2][41];
     u8 pad34FDE[0x37904 - 2 * 41 * sizeof(Batter2657C4)];
@@ -286,46 +243,7 @@ static inline s32 Pick2657C4(s32 *at, s32 draw) {
 #pragma peephole off
 
 #pragma peephole reset
-typedef struct AtBat265E0C {
-    u8 pad0[0x37588];
-    u8 history[15];
-    u8 count;
-    u8 pad37598[0x37658 - 0x37598];
-    u8 batContact;
-    u8 baseContact;
-    u8 pad3765A[2];
-    f32 reachNormal;
-    f32 reachShown;
-    f32 reachPower;
-    u8 pad37668[0x3768C - 0x37668];
-    u16 batPower;
-    u8 pad3768E[0x37770 - 0x3768E];
-    u8 runner[3];          /* somebody on first, second and third base */
-    u8 pad37773[0x37CCC - 0x37773];
-    s32 lastPitcherRecord;
-    u8 lastPitcherPlayer;
-    u8 unk37CD1;
-} AtBat265E0C;
 /* a player of the line-up, in the match's own copy of the team */
-typedef struct Entry265E0C {
-    u8 pad0[6];
-    u8 unk6;
-    u8 pad7[0x14 - 7];
-    u8 *results;           /* of the match, 0x42: the last eight times at bat */
-    u8 pad18[0x2C - 0x18];
-} Entry265E0C;
-typedef struct Order265E0C {
-    u8 player;
-    u8 pad1[5];
-} Order265E0C;
-typedef struct Team265E0C {
-    u8 pad0[5];
-    u8 atBat;              /* place in the batting order */
-    u8 pad6[2];
-    Order265E0C order[9];
-    u8 pad3E[0xF8 - 0x3E];
-    Entry265E0C entry[40];
-} Team265E0C;
 #define AT_BAT_265E0C ((AtBat265E0C *)gAtBat)
 #define MATCH_265E0C(type, off) (*(type *)(gMatch + (off)))
 #define ADD_POWER_265E0C(n) (AT_BAT_265E0C->batPower = Math_ClampToU16(AT_BAT_265E0C->batPower + (n)))

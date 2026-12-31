@@ -1,5 +1,7 @@
 /* Functions from 0x006D95C8 to 0x006DAA8C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -22,28 +24,6 @@ void *ShopRowBase_Create(void *);
 extern void *ShopCart_Get(void);
 void *ShopCart_GetEntry(void);
 void Screen_AttachNode(void *, s32);
-#pragma cplusplus on
-class VObj_6D9F8C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6D7BDC {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6DAA10 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 void ShopSubitemRow_DrawMark(void *, s32, s32);
 void ShopItemRow_DrawMark(void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -97,7 +77,6 @@ extern void *ShopWallet_Get(void *);
 #pragma opt_lifetimes reset
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-extern void *ShopCardPool_Get(void);
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
@@ -146,14 +125,6 @@ extern "C" void Pane_UpdateMatrix(void *);
 void Screen_AttachNode(void *, s32);
 #pragma function_align reset
 #pragma cplusplus on
-class D954CObj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32 index); virtual void vf40(); virtual void vf44();
-    virtual void vf48();
-};
 
 extern "C" void *ShopItemRow_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -231,10 +202,6 @@ extern "C" void *ShopItemRow_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void NumberText_SetAlign(void *, s32);
-class V6D9854 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
 #pragma dont_inline off
 static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
 #pragma cplusplus reset
@@ -280,11 +247,6 @@ void ShopItemRow_Build(u8 *self) {
 extern "C" void ShopItemRow_ClearAmount(void *arg0);
 extern "C" s32 ShopItem_GetKind(void *);
 extern "C" s32 fn_1_6D9D00(s8 *arg0);
-struct V6D9AD8 {
-    virtual void v8();
-    virtual void vC();
-    virtual void v10(s32);
-};
 static inline void A6D9AD8(void *p, s32 a) { ((V6D9AD8 *)p)->v10(a); }
 #pragma cplusplus reset
 void *ShopItem_Get();

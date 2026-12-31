@@ -1,5 +1,7 @@
 /* Functions from 0x00462A08 to 0x004633E8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -20,10 +22,6 @@
 #include "game/league/league_flow.h"
 #include "game/match/hud/zone_grid.h"
 #include "game/season/ui/season_team_cell.h"
-#pragma cplusplus on
-struct VObjDel462A08 { virtual ~VObjDel462A08(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern void InsertPanel_SetStepDone(void *, s32);
@@ -89,12 +87,6 @@ extern "C" void LabelHolder_Set(VObjDel462A08 **arg0, VObjDel462A08 *arg1);
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline on
-struct O461614 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-};
 extern "C" {
  void *ComposedPictureHolder_Get(void *);  }
 #define V(o) ((O461614 *)(o))

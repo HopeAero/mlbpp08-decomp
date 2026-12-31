@@ -1,5 +1,6 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -22,23 +23,9 @@
 #include "game/life/life_menu.h"
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
-class VObj46065C {
-public:
-    virtual ~VObj46065C() {}
-};
-struct VObj4615B0 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int a);
-};
 inline void VObj4615B0_vf10(void *p, int a) {
     ((VObj4615B0 *)p)->vf10(a);
 }
-class Obj462108 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
@@ -53,7 +40,6 @@ extern u8 lbl_1_bss_1D774[4];
 extern void LifeItemEntry_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
-
 extern void TalkPanel_Create(void*);
 extern void *lbl_1_data_13AA38[];
 typedef struct Obj460878 { u8 pad[0x19C]; u8 sub; } Obj460878;
@@ -61,16 +47,6 @@ extern u8 *TalkPanel_GetKind(void *);
 extern void *LifeChoiceList_New(void *, void *, void *);
 extern void *LifeChoicePanel_Create(void *, int, int);
 extern void InsertPanel_LoadFiles(void*, void*);
-
-
-#pragma cplusplus on
-class Unk463678VNode {
-public:
-    virtual void vf08(s32 flag);
-    Unk463678VNode *unk4;
-    Unk463678VNode *unk8;
-};
-#pragma cplusplus reset
 
 extern void *lbl_1_data_13A9A8[];
 extern void *lbl_1_data_13A948[];
@@ -533,7 +509,6 @@ void *lbl_1_data_13A9A8[14] = {
 void *lbl_1_data_13A9E0[3] = { 0, 0, (void *)LifeMessage_Destroy };
 void *lbl_1_data_13A9EC[3] = { 0, 0, (void *)SeasonMessageExtraList_DestroyBase };
 void *lbl_1_data_13A9F8[4] = { 0, 0, (void *)SeasonMessageExtraList_DestroyBlock, 0 };
-
 
 /* Does what was chosen in a talk: go out, change the agent, or enjoy a hobby alone. */
 void LifeChoicePanel_RunChoice(void *arg0) {

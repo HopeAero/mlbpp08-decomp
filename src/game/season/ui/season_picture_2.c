@@ -1,5 +1,8 @@
 /* Functions from 0x005ED614 to 0x005EE9B4 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -17,16 +20,12 @@
 #include "game/season/season_setup_and_calendar.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
-struct VDel5ED620 { virtual ~VDel5ED620(); };
 struct Mem5ED620 { VDel5ED620 *p; };
 struct Obj5ED620 { char pad0[0x58]; Mem5ED620 m_58; Mem5ED620 m_5C; Mem5ED620 m_60; Mem5ED620 m_64; };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *TimedValueHolder_Destroy(void *, s32);
 extern void *SeasonPictureFrame_Destroy(void *, s32);
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -60,7 +59,6 @@ class V5EE124 { public:
 #pragma cplusplus reset
 extern void *PaletteWindowHolder_Access(void *);
 extern void SeasonPictureBack_SetKind(void *);
-typedef struct { s32 a, b, c; } Vec5EDA8C;
 extern void *lbl_1_data_1538E0[];
 extern void *lbl_1_data_1538EC[];
 extern void *lbl_1_data_1538F8[];
@@ -99,15 +97,8 @@ extern void SeasonPicturePanel_SetKind(u8 *, s32);
 extern void SeasonPictureLogo_SetKind(u8 *, u32);
 void SeasonPictureFigure_SetTeam(void *arg0, void *arg1);
 #pragma cplusplus on
-struct VObj5EECA8 {
-    virtual void vf08(f32, f32, f32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 struct V5EE898 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~V5EE898(); };
-struct V5EE6E4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual int vf14(); };
 
-struct V5F88A8 { virtual ~V5F88A8(); };
 struct PtrDC5EE900 { V5F88A8 *p; ~PtrDC5EE900() { if (p != 0) delete p; } };
 struct PtrE05EE900 { V5EE898 *p; ~PtrE05EE900() { if (p != 0) delete p; } };
 struct Obj5EE900 { char pad[0xDC]; PtrDC5EE900 m_DC; PtrE05EE900 m_E0; };
@@ -121,11 +112,6 @@ extern f32 TimedValue_GetCurrentValue(void);
 extern void NodeHolder_Access(void *);
 extern void Pane_SetX(f32);
 #pragma cplusplus on
-class Obj60A7B0 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 #pragma cplusplus reset
 
@@ -170,9 +156,6 @@ extern "C" void *SeasonPicture_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct V5ED744 { virtual ~V5ED744(); };
-struct W5ED744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~W5ED744(); };
-struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 extern "C" void *lbl_1_data_1538C8[];
 typedef struct {
@@ -684,7 +667,6 @@ extern "C" void *SeasonPictureTitle_Destroy(Obj5EE900 *arg0, s32 arg1) {
 }
 
 #pragma scheduling on
-
 
 #pragma scheduling reset
 #pragma cplusplus reset

@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -154,47 +155,11 @@ struct Flags138 { u8 b7 : 1; u8 b6 : 1; u8 rest : 6; };
 typedef struct { u8 pad[0x15C]; u16 unk0 : 1; u16 f : 1; u16 rest : 14; } Bits1D9;
 typedef struct { u8 pad[0x15C]; u16 high : 3; u16 pending : 1; u16 low : 12; } Flags1D8574;
 extern void FileLoader_Release(void *, void *);
-#pragma cplusplus on
-class Obj1F01B0 {
-public:
-    virtual ~Obj1F01B0();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj1EA {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void vf1C(s32);
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
-#pragma cplusplus reset
 extern u8 Player_GetMainPosition(void *);
 extern u8 lbl_1_bss_93E0[2];
 
 extern u8 *gGameState;
 extern void* gSuccessTalk[];
-#pragma cplusplus on
-class Obj1EF804 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38();
-};
-class Obj1F0AD8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
-#pragma cplusplus reset
 extern void *Label_Add(void *, s32, u16);
 extern void SuccessResume_DrawDate(void *);
 extern u32 lbl_1_data_4B2E8[];
@@ -205,29 +170,7 @@ void SuccessSaveMenu_Destroy(u8 *arg0);
 extern u16 lbl_1_bss_93EA;
 void SuccessFaces_Load(void *arg0, s32 arg1, u16 arg2);
 #pragma cplusplus on
-class Obj1EBD04 {
-public:
-    virtual void vf8();
-    virtual void vfC();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj1E951 {
-public:
-    virtual void vf08(s32);
-};
 /* A menu with four text slots (0x70), their windows (0x80) and a mask of the slots in use. */
-struct Menu1EB25C {
-    u8 pad0[0x70];
-    Obj1E951 *text[4];
-    Obj1EBD04 *window[4];
-    u16 used;
-    u8 pad92[0xA];
-    u8 entry[5][2];   /* 0x9C */
-    u8 padA6[6];
-    Obj1EBD04 *panel[5];   /* 0xAC */
-};
 class VObj1E4734 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -611,33 +554,6 @@ extern "C" void SuccessTalk_HideCursor(void *arg0)
 }
 
 /* Text window: four lines of up to 58 characters and one for the speaker, each ended by lbl_1_rodata_14CF4. */
-typedef struct {
-    u8 pad0[0xEC];
-    void *unkEC;
-    u8 padF0[0x6C];
-    u16 unk15C_0 : 2;
-    u16 unk15C_2 : 1;
-    u16 unk15C_3 : 1;
-    u16 unk15C_4 : 1;
-    u16 unk15C_5 : 11;
-    u8 pad15E[0x3A];
-    u16 unk198[4][59];
-    u8 pad370[0x49C];
-    s16 unk80C;
-    s16 unk80E;
-    s16 unk810;
-    u16 unk812;
-    u8 pad814[0x18];
-    s16 unk82C;
-    s16 unk82E;
-    u16 unk830[59];
-    u8 unk8A6;
-    u8 unk8A7;
-    u8 unk8A8;
-    u8 pad8A9[0xF];
-    u16 unk8B8;
-    u16 unk8BA;
-} TextWindow1D9270;
 
 /* How a choice icon is shown: 0 hidden, 1 lit, 2 dimmed. */
 static inline s32 choiceIconState(u8 *obj, s32 index) {
@@ -1635,7 +1551,6 @@ extern "C" void SuccessTalk_ClearText(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 /* Places the mark after the last letter or beside the choice. */
@@ -4476,11 +4391,6 @@ extern "C" void *SuccessTalk_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-
-class V1DF354 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int);
-};
 
 /* Notes that the script of the conversation has ended. */
 extern "C" void SuccessTalk_ForgetChild(void *arg0, void *arg1) {

@@ -1,5 +1,7 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -55,25 +57,15 @@
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
 
 #pragma cplusplus on
-struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
+   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
-struct Ptmf640300 {
-    u8 pad[0x2B98];
-    void (Ptmf640300::*pmf)();
-};
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
-class Obj63999C {
-public:
-    u8 pad0[0x38];
-    int state;
-    int prevState;
-};
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern void CandidateList_SetCursorStill(void *, s32);
@@ -83,9 +75,6 @@ extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *);
 #pragma cplusplus reset
 extern void DraftMenu_FillList(void *);
 extern void DraftProspectMenu_SetStep(void *, int);
-#pragma cplusplus on
-struct VObj625740 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern s32 Rect_GetWidth(void *);
@@ -94,24 +83,6 @@ extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
 extern void SeasonScreen_RequestCommonFiles(void *);
 extern void *PlayerTable_GetById();
 #pragma cplusplus on
-class L62EB20_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual int vf20();
-    u8 pad0[0x38];
-    s32 prev;
-    s32 state;
-    u8 pad1[0x8];
-    u8 sub[0x20];
-    u8 flag;
-    u8 clr1;
-    u8 clr2;
-};
 extern "C" void (L62EB20_Obj::*lbl_1_data_1560E0[])();
 #pragma cplusplus reset
 extern __declspec(section ".data") u32 gTeamHistory;
@@ -533,9 +504,6 @@ s32 Postseason_GetQualifierNow(s32 x);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-typedef struct { s32 val; s32 id; } Cand619260;
-typedef struct { s32 w[6]; } List619260;
 
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
@@ -1405,60 +1373,6 @@ extern void Screen_SetState(void *, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VObj64160C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6C();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7C();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8C();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9C();
-    virtual void vfA0();
-    virtual void vfA4();
-    virtual void vfA8();
-    virtual void vfAC();
-    virtual void vfB0();
-    virtual void vfB4();
-    virtual void vfB8();
-    virtual void vfBC();
-    virtual void vfC0(int, int);
-};
-
 #pragma cplusplus reset
 
 #pragma function_align 4

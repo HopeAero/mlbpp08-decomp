@@ -1,11 +1,6 @@
 /* Functions from 0x001795E8 to 0x00181CE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-typedef struct Vec4f {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4f;
+#include "game/types.h"
 
 extern f64 sin(f64);
 extern f64 cos(f64);

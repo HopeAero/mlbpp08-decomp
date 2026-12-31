@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -37,7 +38,6 @@
 #include "engine/system/engine.h"
 #include "game/edit/looks_editor.h"
 #include "game/roster/pitch_list.h"
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -46,15 +46,6 @@ extern MSortState I296;
 #define MS_A (I296.a)
 #define MS_B (I296.b)
 extern void *memcpy(void *, const void *, unsigned long);
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -66,24 +57,6 @@ extern s32 Player_IsUsed(void *);
 extern void ListCursor_SetCount(void *, s32);
 extern s32 ListCursor_GetCount(void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-#pragma cplusplus on
-class VObj2A50DC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
 extern void ListCursor_SetIndex(void *, s32);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 void Match_SetOptionPreset(int, int);
@@ -123,15 +96,6 @@ static inline void ClearWork_29509C(void) {
 #pragma pop
 extern u8 *gGameState;
 #pragma cplusplus on
-struct VObjF {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-    virtual s32 vf40(s32 arg);
-    virtual void vf44();
-    virtual s32 vf48(s32 arg);
-};
 extern "C" {
 VObjF *PadManager_GetMergedPad(s32, s32);
 }
@@ -150,23 +114,6 @@ extern s32 ListCursor_GetVisibleRows(void *);
 extern void PlayerCard_SetPlayer(void *, void *);
 extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
-
-
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
-
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -344,8 +291,6 @@ static inline f32 mirrorForSide(u8 side, f32 value) {
 #pragma dont_inline reset
 
 /* The batter (0) and the runners on each base (1-3). */
-typedef struct { u8 player; u8 pad[0x17]; } BaseSlot;
-typedef struct { u8 pad[0x19F38]; BaseSlot slot[4]; } BaseSlotOwner;
 static inline BaseSlot *getBaseSlot(s32 base) {
     return &((BaseSlotOwner *)gMatch)->slot[base];
 }
@@ -380,7 +325,6 @@ static inline BaseSlot *getBaseSlot(s32 base) {
 #pragma dont_inline on
 
 #pragma dont_inline off
-typedef struct V3_292000 { f32 x, y, z; } V3_292000;
 
 static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 {
@@ -429,7 +373,6 @@ static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 void Screen_UpdateLeave(void *);
 u8 *Match_GetPracticeSettings(void);

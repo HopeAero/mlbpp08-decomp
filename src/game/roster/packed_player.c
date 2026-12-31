@@ -1,6 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #pragma ipa file
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -51,10 +52,6 @@ typedef struct {
     u32 c : 3;
     u32 pad2 : 2;
 } BitWord60;
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -80,9 +77,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 typedef struct Bits4E59C8 { u32 f0 : 3; u32 f1 : 3; u32 f2 : 3; u32 f3 : 3; u32 f4 : 3; u32 f5 : 3; u32 f6 : 3; u32 f7 : 3; u32 f8 : 3; u32 pad : 5; } Bits4E59C8;
 typedef struct Bits5C { u32 pad : 26; u32 f0 : 3; u32 f1 : 3; } Bits5C;
 typedef struct Bits60 { u32 f0 : 3; u32 f1 : 3; u32 f2 : 3; u32 f3 : 3; u32 f4 : 3; u32 f5 : 3; u32 f6 : 3; u32 f7 : 3; u32 f8 : 3; u32 f9 : 3; u32 pad : 2; } Bits60;
-#pragma cplusplus on
-class VCls501FE8 { public: virtual void vf08(s32); };
-#pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern s32 PictureGroup_Show(void *, s32, void *);
@@ -231,9 +225,6 @@ extern Ret4E5B0C PackedPlayer_GetAptitude(void *, s32);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -259,7 +250,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-typedef struct { s32 x, y, z; } V4E3E70;
 static inline void set4E3E70(V4E3E70 *v) { v->x = 0; v->y = 0; v->z = 0; }
 
 #pragma function_align 4
@@ -271,10 +261,6 @@ static inline void set4E3E70(V4E3E70 *v) { v->x = 0; v->y = 0; v->z = 0; }
 #pragma inline_depth(8)
 #pragma cplusplus on
 /* text kept in blocks of 200 glyphs: a list whose head is part of the object */
-class GlyphBlock { public: virtual ~GlyphBlock(); GlyphBlock *next; GlyphBlock *prev; u16 glyph[200]; };
-struct GlyphHead { void *vt; GlyphBlock *next; GlyphBlock *prev; };
-struct GlyphList { void *vt; u32 count; s32 blocks; s32 used; GlyphHead head; };
-struct GlyphText { void *vt; GlyphList list; u8 pad20[0x1B0 - 0x20]; void *vt1B0; u16 *flat; };
 static inline void initHead(GlyphHead *n) {
     n->vt = lbl_1_data_1417CC;
     n->prev = (GlyphBlock *)n;

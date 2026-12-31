@@ -1,5 +1,7 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
@@ -44,9 +46,7 @@ void LifeTalkScreen_ChangeFigure(u8 *self, s32 idx);
 typedef struct S41CDF4 { u32 a; u32 b; u8 c; u32 d; u8 e; u8 f; u32 g, h, i, j, k, l, m; } S41CDF4;
 typedef struct S41CF84 { u8 a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, aA, aB, aC, aD, aE, aF; u32 a10; u8 a14; } S41CF84;
 #pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
 struct D890C_Holder { D6A40_Del *object; };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct SeqStep41D334 { SeqFn41D334 fn; s32 unkC; } SeqStep41D334;
 typedef struct SeqSm41D334 {
@@ -58,7 +58,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-typedef struct S371C { int pad; int a[3]; int n; } S371C;
 typedef struct VObj41C { struct VT41C *vt; u8 pad[0x2DC0 - 4]; s32 i2DC0; s32 i2DC4; } VObj41C;
 struct VT41C { u8 pad[0xF0]; void (*f0)(VObj41C *, s32); };
 #pragma cplusplus on
@@ -96,7 +95,6 @@ void LifeStepStack_Run(void *, void *, s32);
 s32 LifeBackdrop_GetFile(void);
 void LifeStepStack_GoNext(void *);
 typedef struct S41C3 { s32 a, b, c; } S41C3;
-typedef struct S41C2 { s32 a, b; } S41C2;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
 void *LifeTalkScreen_Create(void *);
 void LifeTalkScreen_LoadFigure(u8 *);
@@ -122,7 +120,6 @@ extern int CharacterViews_WaitFiles(void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-struct V41A004 { virtual void d8(); virtual void d12(); virtual void d16(); virtual void d20(); virtual void d24(); virtual void d28(); virtual void d32(); virtual void d36(); virtual void d40(); virtual void d44(); virtual void d48(); virtual void d52(); virtual void d56(); virtual void d60(); virtual void d64(); virtual void d68(); virtual void d72(); virtual void d76(); virtual void d80(); virtual void d84(); virtual void d88(); virtual void d92(); virtual void d96(); virtual void d100(); virtual void d104(); virtual void d108(); virtual void d112(); virtual void d116(); virtual void d120(); virtual void d124(); virtual void d128(); virtual void d132(); virtual void d136(); virtual void d140(); virtual void d144(); virtual void d148(); virtual void d152(); virtual void d156(); virtual void d160(); virtual void d164(); virtual void d168(); virtual void d172(); virtual void d176(); virtual void d180(); virtual void d184(); virtual void d188(); virtual void vC0(s32, s32); };
 #define CALL41A004(s) ((V41A004 *)(s))->vC0(0x198, 0)
 
 #undef CALL41A004
@@ -417,10 +414,6 @@ void LifeTalkScreen_Update(u8 *arg0) {
 }
 
 /* A screen position packed as x in the high half and y in the low half. */
-typedef struct PackedPos {
-    s16 x;
-    s16 y;
-} PackedPos;
 
 extern void *LifePortraitFrameHolder_Get(void *);
 extern void Player_SetRecordTeam(void *, u8);

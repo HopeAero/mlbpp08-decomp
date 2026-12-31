@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/stadium/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -21,12 +23,6 @@
 #include "engine/memory.h"
 #include "engine/model/texture_table.h"
 #include "engine/system/task.h"
-
-#pragma cplusplus on
-struct VObj10 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -58,12 +54,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 #pragma cplusplus on
 struct Glare_700A5C;
 extern "C" Glare_700A5C *LampGlare_Create(Glare_700A5C *, s32, s32, s32, s32);
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V700D2C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14();
-    virtual s32 vf18(); virtual s32 vf1C();
-};
 #pragma cplusplus reset
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -110,16 +100,6 @@ extern void *memset(void *, int, u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
 extern "C" void ModelNode_SetTextureSet(void *, void *);
-class O6FBC80 {
-public:
-    virtual void f08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void f18();
-    u8 pad[0x5C];
-    f32 col[4];
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }
@@ -156,7 +136,6 @@ static inline s32 fn_1_6FCECC_init(u8 *p) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-typedef struct C6FC8C8 { f32 x, y, z, w; } C6FC8C8;
 static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
     s->x = x;
     s->y = y;
@@ -171,7 +150,6 @@ static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 
@@ -238,11 +216,6 @@ struct A6FFDDC {
 struct B6FFDDC {
     u8 pad[0x110];
     B6FFDDC() { ModelNode_Init(this); }
-};
-
-struct Q6FFDDC {
-    f32 x, y, z, w;
-    Q6FFDDC() { x = y = z = 0.0f; w = 1.0f; }
 };
 
 struct T6FFDDC {

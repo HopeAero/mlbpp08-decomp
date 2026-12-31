@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
@@ -19,10 +20,6 @@
 #include "game/menu/ability_plate.h"
 #include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
-struct Ptmf550B68 {
-    u8 pad[0x2B98];
-    void (Ptmf550B68::*pmf)();
-};
 extern "C" void Screen_Update(void *);
 extern "C" s32 AbilitySearchMenu_IsGradedAbility(s32 arg0, s32 arg1, s32 arg2);
 extern "C" void AbilitySearchMenu_RefreshFilterButtons(void *);
@@ -39,22 +36,6 @@ extern void ScrollList_SetCursorStill(void *, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 extern void ListCursor_SetIndex(void *, s32);
 typedef struct S5555E0 { u8 pad[0x3184]; u8 a[0x6C]; u8 b[0x6C]; } S5555E0;
-#pragma cplusplus on
-struct V555FC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(int); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(int);
-};
-struct VObj55AE30 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern s32 PageArrows_GetIndex(void *);
 extern s32 ListCursor_GetIndex(void *);
 void *memcpy(void *, const void *, unsigned long);

@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -38,27 +40,9 @@ extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-#pragma cplusplus on
-class VCallObjA3C48 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
-};
-class VCallObj9EB98 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 extern void PositionBadge_SetPosition(void *, void *);
 extern void *PitchHistory_Create(void *, s32);
 extern u8 *gMatch;
-extern u8 *gGameState;
 extern void __destroy_arr(void *, void *, s32, s32);
 void PitchChart_AttachTo(void *, void *);
 
@@ -103,7 +87,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset
@@ -350,12 +333,6 @@ void fn_1_9DAC0(void) {
 }
 #pragma cplusplus on
 extern "C" void *PlayerPlate_New(void *, void *);
-struct V9DE48 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(void *);
-};
 static inline void vis9DE48(void *o, int v) { ((V9DE48 *)o)->vf10(v); }
 static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
 #pragma cplusplus reset
@@ -386,31 +363,7 @@ typedef struct {
 #pragma dont_inline off
 #pragma cplusplus on
 /* arrows and names at the edge of the screen for the fielders the camera does not show (left, centre and right field) */
-struct EdgeSprite {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void show(s32);
-    u8 pad4[0xFC];
-};
-struct EdgePoint { f32 x, y, z, w; };
 struct EdgeSpot { EdgePoint at; } __attribute__((aligned(16)));
-struct EdgeMarks {
-    u8 pad0[0x35];
-    u8 offScreen;       /* 0x35 */
-    u8 pad36[2];
-    s32 side;           /* 0x38: which of the 8 edges and corners */
-    u16 blink;          /* 0x3C */
-    u8 pad3E[0xA];
-    u8 paletteA[8];     /* 0x48 */
-    u8 paletteB[8];     /* 0x50 */
-    f32 nameX[8];       /* 0x58 */
-    f32 nameY[8];       /* 0x78 */
-    u8 pad98[8];
-    EdgeSprite arrow[4]; /* 0xA0 */
-    EdgeSprite name[3];  /* 0x4A0 */
-    u8 pad7A0[0x118];
-    s8 set;             /* 0x8B8 */
-};
 extern "C" void EdgeMarks_Project(EdgePoint *, EdgeMarks *, f32, f32);
 extern "C" void EdgeMarks_DrawLeftFielder(EdgeMarks *, s32);
 extern "C" void EdgeMarks_DrawCenterFielder(EdgeMarks *, s32);

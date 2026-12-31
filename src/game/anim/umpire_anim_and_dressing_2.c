@@ -1,5 +1,6 @@
 /* Functions from 0x001495FC to 0x0014BF54 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -47,22 +48,18 @@ void Uniform_BuildForUserTeam(void);
 }
 #endif
 #pragma cplusplus on
-struct Obj115034 { int unk0; };
 typedef void (Obj115034::*Fn115034)();
 #pragma cplusplus reset
 extern void *lbl_1_data_1DAC8[];
 typedef struct { s32 pad0; s32 f4; s32 pad8; s32 padC; } Row14A844;
 typedef struct { u8 pad[0x80]; s32 f80; u8 pad84[8]; Row14A844 *f8C; s32 f90; } Obj14A844;
 
-typedef struct { s32 a, b, c; } V3_11AA64;
-typedef struct { V3_11AA64 v; s32 pad; V3_11AA64 w; s32 pad2[7]; } Pair_11AA64;
 extern void *lbl_1_data_1D900[];
 extern void *lbl_1_data_1D90C[];
 extern void *lbl_1_data_1D920[];
 extern s8 lbl_1_bss_8384;
 typedef struct { u8 pad0[0x58]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk14A2A0;
 #pragma cplusplus on
-class SeqOwnerSt { public: u8 pad0; };
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
 static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
@@ -70,23 +67,14 @@ static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt 
 #define S23D38_SRC { 0, -1, 0 }
 #define S23D38_DST { S23D38_SRC, 0 }
 extern void *ModelFiles_Get(void);
-typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
-typedef struct UnkPal { u8 pad0[4]; Rgba8 *colors; } UnkPal;
 
-typedef struct Link1565BC { void* vt; int pad; struct Link1565BC* prev; struct Link1565BC* next; } Link1565BC;
 typedef struct Obj14A1A8 { u8 pad[0x38]; Link1565BC a; Link1565BC b; } Obj14A1A8;
 #pragma cplusplus on
-class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
 #pragma cplusplus on
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-typedef struct Unk1_bss_23118 {
-    u8 pad0[0x13A];
-    s8 unk13A;
-    s8 unk13B;
-} Unk1_bss_23118;
 extern Unk1_bss_23118* gGameState;
 extern u8 *gMatch;
 extern s32 Match_IsSeasonMode(void);
@@ -708,7 +696,6 @@ extern void* gUniformPainter[];
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-typedef struct { u8 r, g, b, a; } Col149DA4;
 /* Sets the letter of the cap of one uniform. */
 
 /* Paints the colours of one uniform from its choices. */
@@ -733,7 +720,6 @@ typedef struct { u8 r, g, b, a; } Col149DA4;
 
 /* Chooses the kind of lines of a made-up uniform: none, piping or stripes. */
 #pragma use_lmw_stmw on
-typedef struct G1485E8 { s32 mode; s32 pad; s32 team[1]; } G1485E8;
 #define G (*(u8 **)gUniformPainter)
 #define GS ((G1485E8 *)*(u8 **)gUniformPainter)
 /* Gives one painted uniform, ready to be put on a player. */
@@ -751,7 +737,6 @@ Rgba8 UniformPainter_GetDarkTone(UnkPal *p, s32 i);
 #define SET(i, c) ((void (*)(void *, s32, void *))PaletteCopy_SetColor)(obj, i, &(c))
 #define GRAD(s, e) for (k = (s) + 1; k < (e); k++) { Rgba8 t = ((Rgba8 (*)(void *, C4, s32, C4, s32, s32))Math_BlendColor)(self, hi.w, s, lo.w, e, k); SET(k, t); }
 #define ID(off) (((s32 *)(self + (off)))[idx])
-typedef struct { s32 v; } C4;
 #undef SET
 #undef GRAD
 #undef ID
@@ -821,8 +806,6 @@ typedef struct { u8 pad0[0x1F08]; u8 ramp[64][0x28]; } Ramps1498A0;
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off
-typedef struct { u8 r, g, b, pad3[9]; } First1498A0;
-typedef struct { u8 pad0[4]; First1498A0 colour[1]; } Table1498A0;
 static inline Rgba8 firstColour1498A0(void *palette, s32 i) {
     Rgba8 c;
     First1498A0 *entry = &((Table1498A0 *)((UnkPal *)palette)->colors)->colour[i];

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -10,23 +11,6 @@
 #include "engine/2d/picture_group.h"
 
 #pragma cplusplus on
-class VChild4E23E0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38();
-    virtual void vf3C(); virtual void vf40(void *);
-};
-class VSelf4E23E0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-    u8 pad[0xE0 - 4];
-    VChild4E23E0 *child;
-    f32 unkE4, unkE8, unkEC, unkF0;
-};
 class V4E2230 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -40,10 +24,6 @@ extern "C" void *Label_Add(void *, s32, s32);
 extern "C" u32 lbl_1_rodata_14CE8;
 extern "C" f32 lbl_1_rodata_2FB58[4];
 #pragma cplusplus reset
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -103,13 +83,6 @@ static inline void initLayer507160(void **slot, void **parent) {
     }
 }
 extern void *lbl_1_data_141540[];
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
-#pragma cplusplus on
-class C3A75 {
-public:
-    virtual void vf08(s32 a);
-};
-#pragma cplusplus reset
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;

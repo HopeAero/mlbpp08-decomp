@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/menu/types.h"
 #include "game/menu/match_options_menu.h"
 #include "game/life/life_match_teams.h"
 
@@ -415,34 +416,6 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *p) {
 #pragma opt_lifetimes off
 #pragma cplusplus on
 #pragma dont_inline on
-class CE8A6C {
-public:
-    virtual void f8();
-    virtual void fC();
-    virtual void f10();
-    virtual void f14();
-    virtual void f18();
-    virtual void f1C();
-    virtual void f20();
-    virtual void f24();
-    virtual void f28();
-    virtual void f2C();
-    virtual void f30();
-    virtual void f34();
-    virtual void f38();
-    virtual void f3C();
-    virtual void f40();
-    virtual void f44();
-    virtual void f48();
-    virtual void f4C();
-    virtual void f50();
-    virtual void f54();
-    virtual void f58();
-    virtual void f5C();
-    virtual void f60(void*,s32,s32);
-    virtual void f64();
-    virtual s32 f68();
-};
 #define A(n,v) MatchOptionsMenu_SetItemValue(self, base + n, (void *)(v))
 #define OBJ(x) ((CE8A6C *)(x))
 #define B(o) (*(u8 *)(q + (o)))
@@ -486,7 +459,6 @@ public:
 #pragma opt_common_subs off
 #pragma dont_inline on
 #pragma cplusplus on
-struct V_E9174 { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual s32 v68(); };
 #define GET(n) ((V_E9174 *)OptionList_Find(PLIST, (void *)n))->v68()
 #pragma cplusplus reset
 #pragma dont_inline reset

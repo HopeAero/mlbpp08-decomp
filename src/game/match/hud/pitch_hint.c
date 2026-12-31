@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -17,10 +18,6 @@ extern u8 *gMatch;
 
 extern void PitchChart_AttachTo(void *, void *);
 #pragma cplusplus on
-class VObjC14E0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 struct ObjC6084 {
     u8 unk0[0x150];
     VObjC14E0 backNode;

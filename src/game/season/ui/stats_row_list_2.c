@@ -1,5 +1,7 @@
 /* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
@@ -19,7 +21,6 @@
 #include "engine/2d/pane.h"
 #include "game/season/ui/season_character.h"
 #include "game/ui/page_scroll_list.h"
-struct Rod12 { u32 a, b, c; };
 struct Pair8 { s32 a, b; };
 struct Rod16 { u32 a, b, c, d; };
 #pragma cplusplus on
@@ -140,12 +141,6 @@ extern "C" {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct VObj5B0018_Pad {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual s32 vf14(s32);
-};
 struct VObj5B0018_Self {
     virtual void vf08();
     virtual void vf0C();

@@ -1,5 +1,7 @@
 /* Functions from 0x00233AFC to 0x002351D8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -43,13 +45,6 @@ typedef struct {
 } List234E14;
 
 #pragma cplusplus on
-struct VObj231348 {
-    virtual ~VObj231348();
-};
-class VObj22FCAC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 class VObj234A74 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -335,44 +330,8 @@ typedef struct {
 } Unk23483C;
 
 /* the ballpark part of the crowd sound state (gSoundMatchSetup) */
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-} Unk234340;
 
 /* the game situation part of the crowd sound state (gSoundSituation) */
-typedef struct {
-    s32 unk0;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u8 unk14;
-    u8 unk15;
-    u8 unk16;
-    u8 unk17;
-    u8 unk18;
-    u8 unk19;
-    u8 unk1A;
-    u8 unk1B;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 unk30;
-    u8 pad31[0x50 - 0x31];
-} Unk2340D4;
 extern u32 Match_GetBattingPlayer(void);
 extern Unk23483C *gMatch;
 extern u8 *gGameState;

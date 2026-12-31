@@ -1,5 +1,7 @@
 /* Functions from 0x0000F7B8 to 0x0001F828 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/arrange/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -28,18 +30,6 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
-#pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
-struct V1A3AC {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(s32 id, s32 flag);
-};
-#pragma cplusplus reset
 void RoleMenu_DrawCursor(void *);
 void PlayerCard_SetPlayer(void *, void *);
 void PlayerCard_SetInjury(void *, void *);
@@ -55,9 +45,6 @@ struct Item10D54 : Obj2 {
     u8 pad[0xFC];
 };
 /* A list of up to 40 rows; each row shows four marks taken from its flags. */
-struct MarkFlags198B0 {
-    u32 v[5];
-};
 struct MarkList198B0 {
     u8 pad0[0x2D60];
     Item10D54 emptyLabel;
@@ -87,53 +74,8 @@ class VObj {
 public:
     virtual ~VObj();
 };
-class Obj1CA08 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
-    virtual void vf18(void *); virtual s32 vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-};
-class Obj18C80 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32 a, s32 b);
-    virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-class Obj1F318 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104();
-    virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114();
-    virtual void vf118(); virtual s32 vf11C(); virtual s32 vf120();
-};
 #pragma cplusplus reset
 void *FielderRoleMenu_Create(void *);
-typedef struct ListNodeVtbl { void *unk0; void *unk4; void (*dtor)(void *, int); } ListNodeVtbl;
-typedef struct ListNode { ListNodeVtbl *vtbl; struct ListNode *next; struct ListNode *prev; } ListNode;
 extern int Traits_Destroy();
 void __construct_array(void *, void *, void *, s32, s32);
 void RoleMenu_DrawHelp(void *, s32);

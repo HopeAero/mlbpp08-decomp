@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -55,13 +56,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *Picture_AddFromImage(void *, void *, s16 *);
-
-#pragma cplusplus on
-struct V21DA9C {
-    virtual void vf8(); virtual void vfC();
-    virtual void vf10(int); virtual void vf14();
-};
-#pragma cplusplus reset
 
 extern u8 lbl_1_bss_E850[];
 extern s32 SuccessItem_IsOwned(void *, s32);
@@ -165,17 +159,6 @@ M2C_UNK SuccessVersus_UpdateParts(void *);
 extern u8 *gMatch;
 
 #pragma cplusplus on
-struct Unk21E318 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(int);
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct Unk21F478 {
     virtual void vf08();
     virtual void vf0C();
@@ -268,7 +251,6 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -391,18 +373,6 @@ extern "C" {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class V20C968 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
 extern "C" {
 #pragma cplusplus on
 
@@ -1012,7 +982,6 @@ extern "C" void SuccessVersus_BuildTeams(void *arg0) {
     }
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Builds the logos of the two teams, hidden. */

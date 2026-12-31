@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
 #include "game/replay/replay_mix.h"
@@ -13,7 +14,6 @@
 #include "engine/system/task.h"
 
 extern void GreatAmericanPark_StartSmoke(void *);
-typedef struct { u32 w0, w1, w2; } W6F6068;
 extern u32 lbl_1_data_165430[3];
 extern u32 __ptmf_null[4];
 
@@ -26,10 +26,8 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern void Stadium_SetAtBatView(void *);
-typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
 extern u32 lbl_1_data_16543C[3];
-typedef struct { u32 x, y, z; } Vec3u_6F61B0;
 extern f32 PlayCamera_GetDistance(void *);
 extern void PlayCamera_Approach(void *, f32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
@@ -39,7 +37,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
     }
 }
 
-typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6F5828;
 #define G6F (*(G_6F5828 **)&gMatch)
 
 #pragma function_align 4
@@ -72,15 +69,6 @@ void fn_1_6F6064(void *arg0) {
 }
 
 #pragma cplusplus on
-struct V6F6068 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual s32 vf6C();
-};
 /* Starts, moves and ends the show of Great American Ball Park (Cincinnati) for a home run: smoke from its two
    chimneys. */
 extern "C" void GreatAmericanPark_RunHomeRunShow(u8 *arg0, s32 arg1) {

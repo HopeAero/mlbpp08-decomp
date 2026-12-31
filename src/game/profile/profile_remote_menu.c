@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -40,8 +41,6 @@ void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
 struct V523694 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(); };
 struct V5236F8 { virtual void vf08(); virtual s32 vf0C(); };
-struct V52373C { virtual void vf08(int); };
-struct V522EF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 #pragma cplusplus reset
 void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_145030[];

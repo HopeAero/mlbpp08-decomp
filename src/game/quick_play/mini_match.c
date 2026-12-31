@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -30,7 +31,6 @@ const f32 lbl_1_rodata_231A8_t[29] = {
 };
 static const s8 lbl_1_rodata_2321C_t[29] = { 0, 1, 1, 6, 5, 5, 5, 5, 5, 5, 6, 5, 7, 5, 5, 5, 6, 5, 7, 6, 5, 5, 5, 7, 6, 5, 1, 1, 0 };
 
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -38,15 +38,6 @@ extern MSortState I296;
 #define MS_N (I296.n)
 #define MS_A (I296.a)
 #define MS_B (I296.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -150,21 +141,7 @@ extern void (*lbl_1_data_6E3B0[4])(void);
 
 extern void (*lbl_1_data_6E3A0[4])(void);
 
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
 
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -3123,8 +3100,6 @@ void MiniMatch_ClearStealMarks(void) {
 }
 
 /* The batter (0) and the runners on each base (1-3). */
-typedef struct { u8 player; u8 pad[0x17]; } BaseSlot;
-typedef struct { u8 pad[0x19F38]; BaseSlot slot[4]; } BaseSlotOwner;
 static inline BaseSlot *getBaseSlot(s32 base) {
     return &((BaseSlotOwner *)gMatch)->slot[base];
 }
@@ -4442,7 +4417,6 @@ u8 fn_1_291B40(arg0) u32 arg0; {
 }
 
 #pragma dont_inline off
-typedef struct V3_292000 { f32 x, y, z; } V3_292000;
 
 static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 {

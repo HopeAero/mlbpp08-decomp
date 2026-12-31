@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -29,12 +31,6 @@ extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-#pragma cplusplus on
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_95E8[16];
 extern void PracticeHelp_Build(void *);
 extern s32 Input_GetControllerType(s32);
@@ -79,7 +75,6 @@ extern s32 Input_GetControllerType(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset

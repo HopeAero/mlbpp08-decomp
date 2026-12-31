@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006925E0 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -20,9 +21,6 @@
 #include "game/season/ui/weekly_award_row.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/season/day_simulator.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct Virt6912E8 {

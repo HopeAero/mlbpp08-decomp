@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "game/match/bench_players.h"
@@ -33,9 +35,7 @@ extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
 extern void FileList_AddFile(void *, s32);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern void *Ballpark_GetStadium(void);
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern void Model_SetRotation(void *, void *);
 
 
@@ -59,7 +59,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();

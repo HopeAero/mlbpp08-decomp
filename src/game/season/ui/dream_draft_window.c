@@ -1,5 +1,8 @@
 /* Functions from 0x00570D4C to 0x005713B0 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -13,34 +16,14 @@
 #include "game/ui/panel.h"
 #include "engine/math/vec.h"
 #pragma cplusplus on
-class Vt570318 {
-public:
-    virtual void vf08(s32);
-};
 extern void *lbl_1_data_149F68[];
 extern "C" void *WindowBox_Destroy(void *, int);
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
-class Cls572EA4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40();
-    virtual void vf44(); virtual void vf48(); virtual void vf4C();
-};
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 
 extern void WindowBox_SetScale(void *, f32, f32);
-#pragma cplusplus on
-class Obj5712E4 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #pragma cplusplus reset
@@ -83,7 +66,6 @@ extern void PlayerNameCard_ShowPlayer();
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -250,16 +232,6 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline reset
 #pragma cplusplus on
 #pragma dont_inline on
-struct O56E7FC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual s32 v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual s32 v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual s32 v74();
-};
-struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 #define CUR (((T56E7FC *)self)->o[*(s32 *)(self + 0x2ba8)])
 
 #pragma dont_inline reset
@@ -288,7 +260,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 

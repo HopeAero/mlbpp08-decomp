@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -22,15 +23,10 @@
 #include "game/match/hud/replay_wipe.h"
 #include "game/match/hud/pitching_practice_panel.h"
 
-#pragma cplusplus on
-struct DtorBAD98 { virtual void vf08(s32); };
-#pragma cplusplus reset
-
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_10920[];
 
 extern u8 *gMatch;
-
 
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);

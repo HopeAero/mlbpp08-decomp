@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -8,11 +9,6 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
 #include "game/roster/player_card.h"
-
-typedef struct DD6A8Slot {
-    u8 flags : 5;
-    u8 amount : 3;
-} DD6A8Slot;
 
 static inline u8 DD6A8_ClampByte(u8 value, u8 min, u8 max)
 {
@@ -35,11 +31,6 @@ static inline void E592C_Free(void **slot) {
     }
     *slot = 0;
 }
-#pragma cplusplus on
-struct VObjD9998 {
-    virtual ~VObjD9998();
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_161A8[];
 static const f32 lbl_1_rodata_E3E8 = 12000.0f;
 static const f32 lbl_1_rodata_E3EC = 0.9f;
@@ -49,7 +40,6 @@ static inline int fn_1_E740C_valid(u32 idx) {
     }
     return 1;
 }
-
 
 #pragma scheduling off
 
@@ -150,14 +140,6 @@ static inline int fn_1_E740C_valid(u32 idx) {
 #pragma scheduling 750
 
 #pragma scheduling reset
-
-typedef struct DB954Args {
-    s16 a;
-    s16 b;
-    s32 c;
-    u8 d[4];
-    s32 e;
-} DB954Args;
 
 static inline void DB954ArgsInit(DB954Args *args, s32 width, s32 height) {
     args->a = width;

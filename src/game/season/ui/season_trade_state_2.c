@@ -1,5 +1,7 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -11,7 +13,6 @@
 #include "game/ui/scroll_window.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 #pragma cplusplus on
-struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
@@ -29,7 +30,6 @@ extern void *lbl_1_data_1627CC[];
 extern const f32 lbl_1_rodata_44730[];
 extern void *NumberTextHolder_Destroy(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
-typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 
 #pragma cplusplus on
@@ -50,12 +50,6 @@ public:
     virtual void vf38();
     virtual void vf3C();
     virtual void vf40(void *);
-};
-class VObj6C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
 };
 #pragma cplusplus reset
 

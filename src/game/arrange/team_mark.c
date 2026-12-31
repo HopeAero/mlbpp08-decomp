@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -54,42 +55,6 @@ class V4B470 { public: virtual void v0(); virtual void v1(); virtual void vf10(v
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class VObjDel4A8B4 { public: virtual void v08(s32); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj48DB4 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC(); virtual void vD0(); virtual void vD4();
-    virtual void vD8(); virtual void vDC(); virtual void vE0(); virtual void vE4();
-    virtual void vE8(); virtual void vEC(); virtual void vF0(); virtual void vF4();
-    virtual void vF8(); virtual void vFC(); virtual void v100(); virtual void v104();
-    virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114();
-    virtual void v118(); virtual void v11C(); virtual void v120(); virtual void v124();
-    virtual void v128(); virtual void v12C(); virtual void v130(); virtual void v134();
-    virtual void v138(); virtual void v13C(); virtual void v140(); virtual void v144();
-    virtual void v148(); virtual void v14C(); virtual void v150(); virtual void v154();
-    virtual s32 v158();
-};
-struct VObj4B584 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10(s32);
-    virtual void *v14(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 
 extern "C" {
 }
@@ -115,7 +80,6 @@ void MenuScreen_Refresh(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_SetState(void *, s32);
 extern void *memcpy(void *, const void *, u32);
-
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -627,22 +591,6 @@ void TextField_EraseAt(void *, s32);
 void TextField_CursorLeft(void *);
 
 #pragma cplusplus on
-struct VObjDC {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual s32 vfDC(s32);
-};
 extern "C" void TeamNameMenu_UpdateButtons(void *);
 extern "C" s32 Keyboard_IsShowingVariants(void *);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -1034,14 +982,12 @@ void TeamNameMenu_SetOnKeyboard(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-struct D4B934 { virtual ~D4B934(); };
 #define DEL(o) if (*(D4B934 **)(self + o) != 0) { delete *(D4B934 **)(self + o); *(D4B934 **)(self + o) = 0; }
 #undef DEL
 #pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void KeyboardScreen_ReceiveKey(void *, void *);
 extern void MenuScreen_BuildBackground(void *);

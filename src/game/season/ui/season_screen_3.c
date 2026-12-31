@@ -1,5 +1,6 @@
 /* Functions from 0x005762D4 to 0x00576F60 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
@@ -7,11 +8,6 @@
 #include "engine/2d/picture.h"
 #define L57B958_DEFINED
 
-
-
-#pragma cplusplus on
-struct VObj575 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -19,7 +15,6 @@ struct VObj575 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -44,13 +39,11 @@ struct VObj575 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -61,14 +54,12 @@ struct VObj575 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
 extern void fn_1_5779A8();
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -84,10 +75,6 @@ extern void fn_1_5779A8();
 #pragma cplusplus reset
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
-
-
-typedef struct Node576CD8 { void *prev; struct Node576CD8 *next; s32 unk8; void *items[64]; } Node576CD8;
-typedef struct List576CD8 { void *vt; u32 count; u8 pad8[8]; Node576CD8 first; } List576CD8;
 
 static inline void *Node576CD8_At(Node576CD8 *node, u32 i) {
     u32 chunk = i >> 6;
@@ -106,8 +93,6 @@ static inline BOOL List576CD8_IsEnd(List576CD8 *list, u32 i) {
     }
     return end;
 }
-
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -156,31 +141,24 @@ extern "C" void Picture_ApplyDepthMask(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -196,34 +174,27 @@ s32 arg2;
     }
 }
 
-
 #pragma dont_inline reset
 
 extern void fn_1_5779A8(void *, s32);
 
-
 #pragma scheduling on
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 #pragma inline_depth(0)
 #pragma inline_depth(smart)
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma inline_depth(0)
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 

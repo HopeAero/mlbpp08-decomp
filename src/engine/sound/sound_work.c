@@ -1,5 +1,6 @@
 /* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/types.h"
 #include "engine/sound/phrase_stream.h"
 #include "engine/sound/sound_director.h"
 #include "engine/sound/sound_engine.h"
@@ -14,53 +15,13 @@ static const u8 streamConfig1[20] = { 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0,
 static const u8 streamConfig2[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
 extern s32 lbl_8031A1B8, lbl_8031AC98, lbl_8031ACA0;
-typedef struct Unk802407E8 {
-    u32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    u8 unkA[2];
-    u32 unkC;
-    u8 unk10[0x28];
-} Unk802407E8;
 extern u32 lbl_8031ACF0[2], lbl_8031ACE8[2];
 /* Header of a heap block; the user's memory starts 0x40 bytes after it. */
-typedef struct MemBlock {
-    struct MemBlock *next;
-    struct MemBlock *prev;
-    s32 used;
-    u32 size;
-    u32 magic;
-    u8 pad14[0x2C];
-} MemBlock;
 
 extern s32 lbl_8031AC10, lbl_8031AC14;
 extern s32 lbl_8031AC24, lbl_8031AC28;
 extern s32 lbl_8031AC34, lbl_8031AC38, lbl_8031AC3C;
 
-typedef struct Unk80240B68 {
-    s16 unk0;
-    s16 unk2;
-    s32 unk4;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s32 unk10;
-} Unk80240B68;
-typedef struct Unk800283FCPacket {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    u8 unk10[0x24];
-    s32 unk34;
-    u8 unk38[0x14];
-    s32 unk4C;
-    u8 unk50[0x14];
-} Unk800283FCPacket;
 void *memset(void *, int, unsigned long);
 
 extern s32 gSoundVoicePanMode, lbl_8031ACA8;
@@ -68,72 +29,8 @@ extern const f32 lbl_8031BC90, lbl_8031BC94;
 
 extern s32 lbl_8031ACDC;
 
-typedef struct Rec8002A3B0 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5[3];
-    u32 unk8;
-    s32 *unkC;
-} Rec8002A3B0;
-typedef struct Set8002A3B0 {
-    Rec8002A3B0 *records;
-    u8 unk4[4];
-    s32 count;
-    u8 unkC[4];
-    u16 first;
-    u16 last;
-} Set8002A3B0;
-typedef struct Unk8023FD68 {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-} Unk8023FD68;
 
-typedef struct Unk80236930 {
-    u8 unk0[4];
-    u16 unk4;
-    u8 unk6[2];
-    s32 unk8;
-    u8 unkC[6];
-    s16 unk12;
-    u8 unk14[2];
-    s16 unk16;
-    u8 unk18[0x14];
-    s32 unk2C;
-    u8 unk30[0xF8];
-    s32 unk128;
-    s32 unk12C;
-    u8 unk130[0x8C];
-    s32 unk1BC;
-    u8 unk1C0[0x24];
-    s32 unk1E4;
-    s32 unk1E8;
-    s32 unk1EC;
-    s32 unk1F0;
-    s32 unk1F4;
-    f32 unk1F8;
-    f32 unk1FC;
-    u32 unk200;
-    u8 unk204[0x50];
-} Unk80236930;
 
-typedef struct Bank8002873C { struct Snd8002873C *sounds; s32 count; } Bank8002873C;
 #pragma cplusplus on
 extern "C" {
 Unk80236930 lbl_80236930[55];
@@ -161,29 +58,11 @@ u8 lbl_80243EB8[4096];
 
 extern u8 gSoundLevels[28];
 
-typedef struct Unk80236890 {
-    u8 unk0[0x17];
-    u8 strikes;
-    u8 balls;
-    u8 outs;
-    u8 unk1A;
-    u8 unk1B;
-    s32 inning;
-    s32 half;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 unk30[0x20];
-} Unk80236890;
 
 typedef struct Vec4A8002 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec4A8002;
 
-typedef struct UnkListNode {
-    struct UnkListNode *next;
-    void *unk4;
-} UnkListNode;
 extern UnkListNode *gDrawListBuckets;
 extern UnkListNode *lbl_8031ABE0;
 extern s32 gDrawListBucketCount;
@@ -405,10 +284,6 @@ extern const f32 lbl_8031BC74;
 #pragma cplusplus reset
 
 /* A textured quad: one vertex per corner. */
-typedef struct Quad80023C10 {
-    u8 pad0[0x20];
-    f32 vertices[4][16];
-} Quad80023C10;
 
 static inline f32 *Vec4_SetPoint(f32 *v, f32 x, f32 y, f32 z) {
     v[0] = x;
@@ -533,12 +408,6 @@ extern "C" {
 extern volatile s32 lbl_8031ACC4;
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep, gSoundPhraseLevel, gSoundPhraseLevelStep;
 /* One of the 55 channels; only what is prepared here. */
-typedef struct SndChannel80027588 {
-    s32 magic;
-    u16 index;
-    u8 unk6[0x24A];
-    u32 magicEnd;
-} SndChannel80027588;
 /* Clears every table of the sound engine and starts its two threads: the worker and the 5 ms timer. */
 
 }
@@ -607,13 +476,6 @@ extern u32 lbl_8031ACE8[2];
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
 
-typedef struct SndFadeOrder80028290 {
-    s32 id;
-    u16 kind;
-    s16 target;
-    s16 time;
-    u16 unkA;
-} SndFadeOrder80028290;
 #define orders80028290 ((SndFadeOrder80028290 *)lbl_802418A8)
 static inline s32 next80028290(void) {
     s32 index = ++lbl_8031ACDC;
@@ -637,22 +499,6 @@ static inline s32 next80028290(void) {
 #pragma inline_depth(4)
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-typedef struct Snd8002873C {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5[3];
-    u32 flags;
-    s32 unkC;
-} Snd8002873C;
-typedef struct Req8002873C {
-    s32 id;
-    u8 unk4[0x58];
-    s32 voice;
-    u32 flags;
-} Req8002873C;
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
 #pragma cplusplus on
 struct SndRequest80028DAC;
@@ -730,12 +576,6 @@ static inline s32 fadeTime800283FC(Unk800283FCPacket *req) {
 #pragma pop
 
 #pragma pop
-typedef struct SndRequest80028914 {
-    s32 id;
-    u8 unk4[0x58];
-    s32 channel;
-    u32 flags;
-} SndRequest80028914;
 extern u8 gSoundHeapBuffer[];
 static inline s32 findChannel80028914(void) {
     s32 i;
@@ -873,15 +713,6 @@ class F800290C8 { public: f32 v; F800290C8() {} F800290C8 &operator=(const F8002
 #pragma cplusplus reset
 #pragma pop
 /* One of the 55 channels: what matters here is what it plays and how important it is. */
-typedef struct SndChannel8002920C {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[6];
-    u16 priority;
-    u8 unk14[0x220];
-    s32 unk234;
-    u8 unk238[0x1C];
-} SndChannel8002920C;
 /* First channel of a run of `count` that already plays the sound, or -1. */
 static inline s32 findRun8002920C(s32 id, s32 first, s32 size, s32 count) {
     SndChannel8002920C *p;
@@ -945,18 +776,6 @@ static inline s32 random80029868(void) {
 
 #pragma optimize_for_size reset
 /* What to say in one situation: a run of phrases and how to choose one. */
-typedef struct SndSpeech80029E58 {
-    u16 first;
-    u16 count;
-    u16 mode;
-    u16 last;
-    u16 wait;
-    u16 volume;
-    u8 flags;
-    u8 spread;
-    u8 stream;
-    u8 waitStream;
-} SndSpeech80029E58;
 extern SndSpeech80029E58 lbl_8020C388[];
 #define speech80029E58 (*(SndSpeech80029E58 *)lbl_80242878)
 static inline s32 mode80029E58(s32 id, s32 mode) {
@@ -1159,30 +978,6 @@ extern u8 gSoundHeapBuffer[];
 extern s32 gSoundHeapMemory;
 extern s32 gSoundHeapFirst;
 inline void *operator new(unsigned long, void *p) { return p; }
-struct Blk8002B2C8 {
-    Blk8002B2C8 *next;
-    Blk8002B2C8 *prev;
-    s32 used;
-    u32 size;
-    u32 magic;
-    Blk8002B2C8(Blk8002B2C8 *n, Blk8002B2C8 *p, s32 u, u32 s) {
-        next = n;
-        prev = p;
-        used = u;
-        size = s;
-        magic = 0x50414548;
-    }
-    void insert(Blk8002B2C8 *b) {
-        next->prev = b;
-        next = b;
-    }
-    void unlink() {
-        prev->next = next;
-        next->prev = prev;
-        prev = this;
-        next = this;
-    }
-};
 static inline Blk8002B2C8 &head8002B2C8(void) {
     static Blk8002B2C8 head((Blk8002B2C8 *)gSoundHeapFirst, (Blk8002B2C8 *)gSoundHeapFirst, 1, 20);
     return head;

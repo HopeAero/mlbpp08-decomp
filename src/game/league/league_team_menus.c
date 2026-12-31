@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -65,16 +67,12 @@ typedef void (*ScreenCallback)(void);
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-typedef struct T398330_A { u32 a, b, c; } T398330_A;
-typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
     Window_AddPicture(o, 0x945, x, 0x93E, p->b);
 }
-typedef struct LNode3FF27C { struct LNode3FF27C *next; struct LNode3FF27C *prev; } LNode3FF27C;
-typedef struct LList3FF27C { int pad; LNode3FF27C *first; LNode3FF27C *tail; } LList3FF27C;
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
     n->next = (LNode3FF27C *)&list->first;
@@ -82,10 +80,6 @@ static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     list->tail = n;
 }
 struct Ent3FF138;
-struct Vt3FF138 { char pad[0x44]; void (*vf44)(void *); void (*vf48)(void *); char pad3[0x10]; int (*vf5c)(void *); };
-struct Node3FF138 { struct Node3FF138 *next; struct Node3FF138 *prev; struct Ent3FF138 *data; };
-struct Ent3FF138 { struct Vt3FF138 *vt; char pad[0xe4]; int id; };
-struct Obj3FF138 { char pad[4]; struct Node3FF138 head; struct Ent3FF138 *cur; };
 static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
     struct Node3FF138 *n = self->head.next;
     if (&self->head == n) n = 0;
@@ -101,20 +95,7 @@ static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
     }
 }
 /* The block at +4 of S3AEEF4, copied member by member. */
-typedef struct S3AEAE4 {
-    u16 h04, h06, h08, h0A, h0C, h0E, h10, h12, h14, h16, h18, h1A, h1C, h1E;
-    u16 h20, h22, h24, h26, h28, h2A, h2C, h2E, h30, h32, h34, h36, h38, h3A;
-} S3AEAE4;
 #pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-struct Node3FEF30 { Node3FEF30 *next; Node3FEF30 *prev; char *obj; };
-struct Sel3FEF30 {
-    int pad0;
-    Node3FEF30 *head;
-    int pad8;
-    int padC;
-    void **cur;
-};
 static inline char *Find3FEF30(Sel3FEF30 *self, int id) {
     Node3FEF30 *end = (Node3FEF30 *)((char *)self + 4);
     Node3FEF30 *n = self->head;
@@ -131,7 +112,6 @@ static inline char *Find3FEF30(Sel3FEF30 *self, int id) {
     }
     return 0;
 }
-struct LNode3FF2A8 { LNode3FF2A8 *next; LNode3FF2A8 *prev; VDel5557D4 *obj; };
 static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
     LNode3FF2A8 *node = *(LNode3FF2A8 **)(list + 4);
     if ((u8 *)node == list + 4) {
@@ -182,9 +162,6 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC();
     virtual void vfC0(void *, int);
 };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern u32 lbl_1_data_128AF8[];
@@ -287,7 +264,6 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
 static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
 static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
@@ -300,11 +276,9 @@ static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((cha
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-class Obj38BA { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 extern void fn_1_E4D14(void *, s32);
@@ -314,33 +288,10 @@ extern void fn_1_10C98(void *, s32);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 extern "C" void Screen_SetState(void *, s32);
-class Obj38F0D8 {
-public:
-    virtual ~Obj38F0D8();
-};
-class Obj38C4D4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual s32 vfB8(s32); virtual s32 vfBC();
-};
 #pragma cplusplus reset
 extern s32 LeagueTeamCards_IsChosenShaded(void *);
 extern s32 LeagueTeamCards_GetIndex(void *);
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
@@ -351,9 +302,6 @@ static inline u32 read12BE48(u8 *table, s32 offset) {
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *memset(void *, int, u32);
 extern void *fn_1_CD830(void *, s32);
-#pragma cplusplus on
-class Obj3A09 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
-#pragma cplusplus reset
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
@@ -383,22 +331,6 @@ void LeagueChampionScreen_BuildPicture(void *);
 s32 League_IsSkipping(void);
 void LeagueAutoPress_Start(void *);
 void LeagueInput_SetWait(s32, s32);
-#pragma cplusplus on
-struct Unk38A10C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void *vfC4();
-};
-#pragma cplusplus reset
 s32 Screen_GetLayer(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
@@ -414,11 +346,6 @@ extern Unk135C8 gLeagueInput[2];
 
 extern void LeagueChampionScreen_PressAccept(void *);
 
-typedef struct Unk3DD330 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk3DD330;
 /* member-function state constants {0, -1, func} of PlayTask_Create */
 extern Unk3DD330 lbl_1_data_131CD4;
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -509,21 +436,6 @@ s32 LeagueSaveScreen_Destroy(s32 arg0, int arg1) {
 }
 
 #pragma cplusplus on
-struct Obj388274 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
 extern "C" void LeagueSaveScreen_Init(Obj388274 *arg0) {
     SeasonScreen_Init(arg0);
     fn_1_16070(arg0->vfD0(), 0);
@@ -657,24 +569,6 @@ extern "C" s32 LeagueFielderRoleMenu_GoBack(void *arg0) {
 #pragma cplusplus reset
 void* RosterList_GetPlayerIds(void* arg0);
 s32 RosterList_GetCount(void *);
-#pragma cplusplus on
-class Fn388900Obj {
-public:
-    virtual void vf00();virtual void vf04();virtual void vf08();virtual void vf0C();
-    virtual void vf10();virtual void vf14();virtual void vf18();virtual void vf1C();
-    virtual void vf20();virtual void vf24();virtual void vf28();virtual void vf2C();
-    virtual void vf30();virtual void vf34();virtual void vf38();virtual void vf3C();
-    virtual void vf40();virtual void vf44();virtual void vf48();virtual void vf4C();
-    virtual void vf50();virtual void vf54();virtual void vf58();virtual void vf5C();
-    virtual void vf60();virtual void vf64();virtual void vf68();virtual void vf6C();
-    virtual void vf70();virtual void vf74();virtual void vf78();virtual void vf7C();
-    virtual void vf80();virtual void vf84();virtual void vf88();virtual void vf8C();
-    virtual void vf90();virtual void vf94();virtual void vf98();virtual void vf9C();
-    virtual void vfA0();virtual void vfA4();virtual void vfA8();virtual void vfAC();
-    virtual void vfB0();virtual void vfB4();
-    virtual void vfC0(s32, s32);
-};
-#pragma cplusplus reset
 void LeagueFielderRoleMenu_GetRosterPlayers(u8* arg0) {
     RosterList_GetPlayers(arg0 + 0xFF34);
 }
@@ -1247,12 +1141,6 @@ void LeaguePitcherRoleMenu_GetPlayerIds(s32 arg0) {
 
 #pragma cplusplus on
 /* Record slots of an Obj389930 (at 0x41D0). */
-class Sub389930 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void *v18(void *, u8);
-    u8 pad4[0x27BC];
-};
 class Obj389930 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -1899,9 +1787,6 @@ void LeagueLevelsMenu_BuildPreviewCards(void *arg0) {
     }
 }
 
-#pragma cplusplus on
-class V38A98C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void *vf24(s32); };
-#pragma cplusplus reset
 u8 PackedPlayer_GetMainPosition(void *);
 void PlayerCard_SetSide(void *, s32, u32);
 void PlayerCard_SetInjury(void *, u8);

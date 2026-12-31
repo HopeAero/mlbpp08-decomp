@@ -1,5 +1,7 @@
 /* Functions from 0x005EB2E4 to 0x005EBED8 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -13,13 +15,11 @@
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObjDel5EBDCC { virtual ~VObjDel5EBDCC(); };
 class Ptr5EBDCC {
 public:
     VObjDel5EBDCC *p;
     inline ~Ptr5EBDCC() { if (p != 0) delete p; }
 };
-struct V5EBDCCDel { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~V5EBDCCDel(); };
 class PtrEC2 {
 public:
     V5EBDCCDel *p;
@@ -39,39 +39,11 @@ struct V5EBCA8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32
 extern "C" void fn_1_5ED0E4(s32);
 extern "C" void fn_1_5ED0E8(s32, s32);
 extern "C" s32 fn_1_5ED0EC(s32);
-struct Obj5ED4 {
-    virtual void vf08(f32, f32, f32);
-};
-struct Obj5ED3 {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-    virtual void vf14(int);
-    virtual void vf18(int);
-};
-struct V5EB6F0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~V5EB6F0(); };
-struct Obj5EB660 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual int vf14();
-};
-struct Del5ED0F4 { virtual ~Del5ED0F4(); };
-class Obj5E6988 {
-public:
-    u8 pad0[0x44];
-    int state;
-    u8 pad48[0x10];
-    f32 f58;
-};
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
 extern void *lbl_1_data_152DA8[];
 extern s32 SeasonPictureBand_UpdateMove(s32);
 extern void *SeasonPictureBand_New(void *);
-#pragma cplusplus on
-struct VObjV08 { virtual void vf08(int); };
-#pragma cplusplus reset
 extern void SeasonPictureBand_SetPlace(void *, s32);
 extern void SeasonPictureFigure_SetLeaving(u8 *, s32);
 extern void *SeasonPictureBandHolder_Destroy(void *, int);
@@ -108,8 +80,6 @@ extern void *lbl_1_data_152D60[];
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -191,7 +161,6 @@ extern void *lbl_1_data_152D60[];
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on

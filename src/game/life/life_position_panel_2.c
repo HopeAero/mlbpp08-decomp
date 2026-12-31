@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -60,7 +61,6 @@ struct Obj4C056C {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Obj4CD330 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
@@ -69,31 +69,6 @@ extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
-class Unk4C0398 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    u8 pad4[0x11C];
-    Unk4C0398 *frame;
-};
 class Unk4BFD64 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -798,19 +773,7 @@ void fn_1_4C0928(void) {
 }
 
 #pragma cplusplus on
-class Unk4C092C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(void *);
-};
 extern "C" void *LifePositionPanel_Create(void *);
-class Unk4C0ACC {
-public:
-    virtual void vf08(s32);
-};
 
 /* Creates the panel that asks for the position of the new player. */
 extern "C" void *LifePositionPanel_New(void *arg0, void *arg1) {
@@ -987,17 +950,6 @@ void LifePositionPanel_Open(char *self) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class Obj4C0E90 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual s32 vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(int);
-    virtual void vf48(); virtual void vf4C(int); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    u8 pad[0xB44 - 4];
-    u8 mB44[1];
-};
 extern "C" {
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);

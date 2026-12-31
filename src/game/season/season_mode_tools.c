@@ -1,5 +1,7 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -31,19 +33,12 @@
 #include "engine/file/file_data.h"
 #include "game/season/player_generator.h"
 #include "game/season/schedule_maker.h"
-#pragma cplusplus on
-class VObj68D8A4 {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
 extern void Season_AddArrangeTeam(void *, u32, void *);
 extern void ArrangeImport_KeepClub(void *, void *);
 extern void Season_SetArrangeRecord(void *, s32);
 extern int SpringCamp_GetSite_631194(int);
 extern void Season_SetCampSite(int, int);
 extern void *gExpansionTeams[];
-typedef struct S69051C { char pad[0x108]; void *u108; f32 u10C; f32 u110; } S69051C;
 extern void *lbl_1_data_15EF38[];
 #pragma cplusplus on
 class VCls40 {
@@ -74,32 +69,7 @@ void __destroy_arr(void *, void *, int, int);
 
 extern void* gPlayerFilter[];
 extern void CleanupList_Add(void *, void (*)(void));
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 
-#pragma cplusplus on
-struct VObj690564 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-};
-struct VObj6905E4 {
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern s32 lbl_1_data_15EF10[10];
 typedef struct Res69032C {
     void *unk0[3];
@@ -151,35 +121,6 @@ typedef struct O6905F8 {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct Obj68A530_Sub {
-    u8 pad0[0x44];
-    s32 unk44;
-    s32 unk48;
-};
-struct Obj68A530 {
-    u8 pad0[0x2C64];
-    u8 m2C64[44][0xA20];
-    u8 m1E9E4[0x10];
-    Obj68A530_Sub *m1E9F4;
-    s32 *m1E9F8;
-    s32 m1E9FC;
-    u16 m1EA00;
-    u16 pad1EA02;
-    s32 m1EA04;
-    s32 m1EA08;
-    void *m1EA0C;
-    void *m1EA10;
-    s32 m1EA14;
-    s32 m1EA18;
-    s32 m1EA1C;
-    s32 m1EA20;
-    s32 m1EA24;
-    u8 pad1EA28[8];
-    void *m1EA30;
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 typedef void (Obj68A530::*Obj68A530Fn)();
@@ -573,32 +514,6 @@ void* SeasonGameRecorder_Create(void*);
 #pragma cplusplus on
 struct VObj690B24 {
     virtual void vf08(void *);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj5C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void *vf5C();
 };
 #pragma cplusplus reset
 void* fn_1_690A64(void) {

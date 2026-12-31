@@ -1,5 +1,6 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -16,11 +17,6 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
-#pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
-#pragma cplusplus reset
 extern s32 lbl_1_data_133318[14];
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
@@ -98,7 +94,6 @@ typedef struct {
     u8 unk9;
     u8 unkA[6];
 } Data60AB0;
-
 
 extern const Data60AB0 lbl_1_rodata_292C0[];
 void *LifeText_GetName(s32, s32);

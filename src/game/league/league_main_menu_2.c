@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -46,36 +48,12 @@ extern "C" {
 extern u32 lbl_1_data_12A170[2];
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-class Obj3979C4 { public: virtual void v08(s32); };
-#pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 #pragma cplusplus on
-struct VCls39890C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual VCls39890C *vf20(s32, s32);
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-};
 extern "C" VCls39890C *LeagueMainMatchCard_New(VCls39890C *);
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 extern s32 LeagueHeadToHead_GetLosses();
@@ -93,7 +71,6 @@ extern void LeagueSave_ClearData();
 extern void League_InitPlayerTables(void *);
 extern void LeagueMode_ResetState(void);
 extern u8 *gGameState;
-typedef struct { u8 b[16]; } Bytes16;
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
 
@@ -745,7 +722,6 @@ void *LeagueMainMatchCard_Create(void *arg0) {
     return arg0;
 }
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 struct S397EEC {
     void *vt; u8 pad0[0xEC - 4]; D397EEC *ec; D397EEC *f0; D397EEC *f4[2]; D397EEC *fc[2]; D397EEC *f104[2]; D397EEC *f10c; D397EEC *f110; D397EEC *f114[3];
 };

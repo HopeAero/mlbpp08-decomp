@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -3443,11 +3444,6 @@ void PlayerCard_SetFilled(void *arg0, u8 arg1) {
 }
 
 #pragma cplusplus on
-struct Unk4AE0Cls {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-};
 /* Shows or hides the player card. */
 extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1) {
     *((u8 *)arg0 + 0x35) = arg1;

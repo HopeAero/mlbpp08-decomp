@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -55,21 +56,10 @@ extern void Model_SetPosition(void *, void *);
 extern void *lbl_1_data_13EDE0[];
 extern void *LifeDaySimulator_Create(void *);
 #pragma cplusplus on
-class Unk4CE03C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-};
 static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-class Unk4DC208 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Obj4CCFCC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
-struct Obj4CD330 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 struct Slot4CD5E8 : public Obj4CD330 { u8 unk_004[0x228C]; };
 struct Owner4CD5E8 { u8 unk_0000[0x88E0]; Slot4CD5E8 slot[6]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
@@ -84,15 +74,6 @@ struct ScrollMove {
 extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
-class VCls1C_4CC {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(void *);
-};
 class VCls50_4CC {
 public:
     virtual void vf08();
@@ -122,31 +103,6 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     v[3] = 1.0f;
 }
 #pragma cplusplus on
-class Unk4C0398 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    u8 pad4[0x11C];
-    Unk4C0398 *frame;
-};
 extern "C" {
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
@@ -201,19 +157,7 @@ extern void LifeInputPanel_KeepChoice(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class Unk4C092C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(void *);
-};
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
-class Unk4C0ACC {
-public:
-    virtual void vf08(s32);
-};
 
 extern "C" {
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -234,17 +178,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class Obj4C0E90 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual s32 vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(int);
-    virtual void vf48(); virtual void vf4C(int); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    u8 pad[0xB44 - 4];
-    u8 mB44[1];
-};
 extern "C" {
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
@@ -336,7 +269,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void *Season_GetToday(void);
 #pragma cplusplus reset
 #pragma cplusplus on
-struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(void *, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
@@ -851,7 +783,6 @@ extern u8 PackedPlayer_GetBattingSide(void *);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 
 #pragma cplusplus on
-struct C4CD708V { virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(void *); };
 static inline void call58_4CD708(void *o, void *h) { ((C4CD708V *)o)->v58(h); }
 static inline void call10_4CD708(void *o, int a) { ((C4CD708V *)o)->v10(a); }
 #pragma cplusplus reset

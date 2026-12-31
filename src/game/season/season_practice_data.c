@@ -1,5 +1,7 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -37,20 +39,12 @@
 #include "game/season/ui/season_picture.h"
 #include "game/success/success_item.h"
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
 public:
     VObjDel44E4D4 *p;
     inline ~Ptr6AF074() { if (p != 0) delete p; }
 };
 #pragma cplusplus reset
-typedef struct Chunk6A28F4 {
-    void *vtbl;
-    u32 count;
-    s32 unk08;
-    s32 unk0C;
-    u8 head[0x210];
-} Chunk6A28F4;
 static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u32 n = idx >> 6;
     u32 off = idx & 0x3F;
@@ -67,28 +61,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     }
     return 0;
 }
-#pragma cplusplus on
-struct VObj6A55A0 {
-    virtual void vf08(int);
-};
-struct VObj6A5690 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-};
-#pragma cplusplus reset
-typedef struct DLNode { void *vt; struct DLNode *next; struct DLNode *prev; } DLNode;
 extern void *PictureHolder_Destroy(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -97,10 +69,6 @@ extern u32 PackedPlayer_GetPitchType(void *, u32);
 extern void NumberText_SetSymbol(void *, s32);
 typedef struct S6ADC34 { u8 pad0[0x18]; void *f18; u16 f1C; u16 f1E; u8 pad20[0x58]; s32 f78; } S6ADC34;
 #pragma cplusplus on
-class Obj6A041C {
-public:
-    int pad;
-};
 typedef void (Obj6A041C::*Obj6A041CFn)();
 extern "C" s32 SeasonPractice_GetFieldRole();
 #pragma cplusplus reset
@@ -108,25 +76,6 @@ extern s32 SeasonPractice_GetFieldRole();
 extern s32 lbl_1_data_160810[];
 extern void *lbl_1_data_160818[];
 extern void *SeasonFriendshipPlayerHolder_Destroy(void *, int);
-#pragma cplusplus on
-class Unk6A9C4C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
-#pragma cplusplus reset
 extern void SeasonFriendshipChart_SetSize(void *, s32);
 extern void SeasonFriendshipPlayer_ShowPlayer(void *, s32, u16);
 extern void SeasonFriendshipPlayer_ShowLevel(void *, s32, s32);
@@ -152,31 +101,12 @@ void *SeasonPracticeFreeList_Init(void *);
 void *SeasonPracticeFreeList_Create(void *);
 s32 SeasonShopItem_SetDaysLeft(u8 *, s32);
 #pragma cplusplus on
-class Obj6A0A98 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj6A1254 {
-public:
-    u8 pad0[0x200];
-    int state;
-};
 typedef void (Obj6A1254::*Obj6A1254Fn)();
-typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 extern "C" void Pane_Draw(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-class V6A6918 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 #pragma cplusplus reset
 extern u32 SeasonPracticeKind_GetCell(s32);
 extern int SeasonPracticeRecordMap_ArePositionsEqual(void *, void *);
@@ -243,12 +173,6 @@ typedef struct {
 } D8008_Tree;
 
 #pragma cplusplus on
-class Obj6A597C {
-public:
-    u8 pad0[4];
-    u8 m4[0xF0];
-    u16 mF4;
-};
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern s32 SeasonPractice_GetKind(s32);
@@ -398,7 +322,6 @@ extern s32 SeasonPractice_GetKind(s32);
 
 s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
-class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
@@ -486,8 +409,6 @@ u32 SeasonPracticeKind_GetPracticeCount(s32);
 void *SeasonPracticeKind_GetByCell(s32);
 
 #pragma cplusplus on
-class Obj6A92A8 {
-};
 typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 #pragma cplusplus reset

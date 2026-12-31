@@ -1,5 +1,7 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -26,12 +28,6 @@ extern u8 *gMatch;
 
 #pragma cplusplus on
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 extern "C" void *Label_Add(void *, void *, void *);
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -60,14 +56,6 @@ extern "C" void MainFlowTask_New(void *arg0) {
     }
 }
 
-struct X25E8D4 {
-    char pad0[0x38];
-    void (X25E8D4::*m38)(int);
-    s32 f44;
-    s32 f48;
-    s32 f4c;
-    void StepInitialize(int);
-};
 typedef void (X25E8D4::*F25E8D4)(int);
 extern "C" void MainFlowTask_StepInitialize(P25E *arg0, s32 arg1);
 /* the first step, kept as the pointer to a member function that it was */
@@ -191,20 +179,6 @@ extern "C" void *HelpBox_Create(void *arg0) {
     return arg0;
 }
 
-struct VObj25EC40 {
-    virtual void vf08(s32);
-};
-struct Cls25ED {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-    virtual void vf40();
-    virtual void vf44(f32);
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual s32 vf58();
-};
 struct Hdr25ED { char pad0[0x158]; Cls25ED *o158; };
 
 /* Destroys a framed help-text box and its inner text label. */

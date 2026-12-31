@@ -1,5 +1,6 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -36,10 +37,6 @@ extern void Pane_SetPos(void *, void *);
 extern s32 lbl_1_bss_BA40[];
 void SuccessBackground_ReleaseSlot(void *, u8);
 
-#pragma cplusplus on
-class V228A_A { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
-class V228A_B { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
 struct BA58Flags13A { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; };
 extern u8 lbl_1_bss_BA58[232];
 extern void* lbl_1_bss_BA30[];
@@ -96,25 +93,6 @@ extern u8 Player_GetMainPosition(void *);
 #pragma use_lmw_stmw reset
 
 /* lbl_1_bss_BA58 as the structure it is: the byte array above makes every store look like it could change it */
-typedef struct {
-    u8 pad0[0xFE];
-    u8 unkFE;
-    u8 padFF[0x139 - 0xFF];
-    u8 unk139_0 : 4;
-    u8 unk139_4 : 1;
-    u8 unk139_5 : 3;
-    u8 pad13A[0x13D - 0x13A];
-    u8 unk13D;
-    u8 unk13E;
-    u8 pad13F[0x141 - 0x13F];
-    u8 unk141;
-    u8 unk142;
-    u8 pad143[0x2C48 - 0x143];
-    u8 unk2C48;
-    u8 unk2C49;
-    u8 unk2C4A;
-    u8 pad2C4B[0x2D58 - 0x2C4B];
-} StateBA58;
 #pragma cplusplus on
 namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 #pragma cplusplus reset

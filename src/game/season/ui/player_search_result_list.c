@@ -1,5 +1,6 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -29,7 +30,6 @@ static inline void push59B9D4(int *s, int v) {
     s[3]++;
 }
 
-
 extern void *PlayerSearchResultList_Create(u8 *);
 
 extern void *memset(void *, int, unsigned long);
@@ -42,13 +42,6 @@ extern void StatsRowList_Create(void *);
 
 #pragma cplusplus reset
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class Unk59D594Obj {
-public:
-    virtual void vf08(int);
-};
 #pragma cplusplus reset
 
 extern s32 Node_IsVisible(void *);

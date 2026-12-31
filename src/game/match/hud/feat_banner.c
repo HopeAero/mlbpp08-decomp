@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -12,26 +14,6 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
-#pragma cplusplus on
-struct V9183CObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(void *);
-};
-#pragma cplusplus reset
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -66,14 +48,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
 extern "C" s32 Match_IsSuccessMode(void);
-class VCallObjA3C48 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -83,11 +57,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     }
     *slot = 0;
 }
-class VCallObjA73FC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, int);
-};
 #pragma cplusplus reset
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
@@ -132,7 +101,6 @@ extern u8 *gMatch;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset
@@ -245,7 +213,6 @@ extern void *Label_Add(void *, s32, u16);
 #pragma function_align reset
 
 #pragma cplusplus on
-class V981D8 { public: virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02C(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04C(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05C(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06C(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07C(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08C(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09C(); virtual void v0A0(); virtual void v0A4(); virtual void v0A8(); virtual void v0AC(); virtual void v0B0(); virtual void v0B4(); virtual void v0B8(); virtual void v0BC(); virtual void v0C0(s32, s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma always_inline on
@@ -296,7 +263,6 @@ static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-class V9BBF0 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BBF0(void *o, int a) { ((V9BBF0 *)o)->v10(a); }
 static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma cplusplus reset
@@ -311,7 +277,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-class V9BFB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
 static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 #pragma cplusplus reset
@@ -347,12 +312,6 @@ static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 
 #pragma cplusplus on
 extern "C" void *PlayerPlate_New(void *, s32);
-struct V9DE48 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(void *);
-};
 static inline void vis9DE48(void *o, int v) { ((V9DE48 *)o)->vf10(v); }
 static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
 #pragma cplusplus reset
@@ -407,7 +366,6 @@ extern u8 *gMatch;
 #pragma opt_propagation off
 extern u8 *gMatch;
 #pragma cplusplus on
-class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 #pragma cplusplus reset
 #pragma push
@@ -455,7 +413,6 @@ s32 Match_IsLifeMode(void);
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma  cplusplus on
-class VA4974 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A4974(void *o, int a) { ((VA4974 *)o)->v10(a); }
 #pragma cplusplus reset
 
@@ -484,11 +441,6 @@ extern "C" s32 Match_IsLifeMode(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct MatchPanel_A5978;
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VA5BE4 { public: virtual ~VA5BE4(); };
 #define DA5(off) if (*(VA5BE4 **)(s + off) != 0) { delete *(VA5BE4 **)(s + off); *(VA5BE4 **)(s + off) = 0; }
 
 #pragma cplusplus reset
@@ -526,42 +478,9 @@ extern "C" {
 #pragma cplusplus reset
 #pragma cplusplus on
 /* the panel with the batter and the pitcher: each one has two places on the screen */
-struct MatchPanel_A5978 {
-    u8 base[0x38];
-    void *owner;
-    s32 parent;
-    u8 root[0xE0];
-    u8 pitcher[0xE0];
-    u8 batter[0xE0];
-    void *pitcherImages;
-    u8 pad2E4[0xC];
-    u8 pitcherPicture[0x100];
-    void *number;
-    void *name;
-    void *condition;
-    void *batterImages;
-    u8 batterPicture[0x100];
-    void *average;
-    void *homeRuns;
-    u8 pad508[0x24];
-    f32 batterX, batterY, pitcherX, pitcherY;
-    f32 batterX2, batterY2, pitcherX2, pitcherY2;
-    u8 pad54C[0x34];
-    u8 streak[0xE0];
-    u8 streakText[0x100];
-    struct {
-        s32 file;
-        s16 x, y, width, height, a, b;
-        s32 digits, sign, none;
-    } layout;
-    void *streakNumber;
-};
 extern "C" {
 }
 /* "DUMMY" in the numbers of the font */
-struct Name_A5978 {
-    u16 letters[6];
-};
 
 #pragma legacy_struct_alignment on
 /* builds the panel: places for each kind of game, pictures, numbers, the name of the batter and the count of the streak */
@@ -1249,7 +1168,6 @@ void FeatBanner_Build(void *arg0) {
 #pragma cplusplus reset
 extern const u16 lbl_1_rodata_14CF2;
 /* a sentence is made of up to six parts: nothing, a fixed text or the number */
-typedef struct { s32 kind; u16 *text; } A8AB8_Part;
 typedef struct { A8AB8_Part part[6]; } A8AB8_Sentence;
 extern A8AB8_Sentence lbl_1_data_BB18[];
 extern void Pane_Update(void *);

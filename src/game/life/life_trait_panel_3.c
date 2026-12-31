@@ -1,5 +1,7 @@
 /* Functions from 0x004DD938 to 0x004E2230 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -17,18 +19,6 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 
-#pragma cplusplus on
-class VDel4FB554 { public: virtual void vf08(s32); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class VCls4E1308 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(void *); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(s32, s32, s32);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 class VCls4DDBF0 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();

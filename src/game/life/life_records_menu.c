@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -25,13 +26,6 @@
 
 extern void SeasonScreen_Init(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
-typedef struct {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 rest : 15;
-    u16 id;
-} DatedEntry4443C0;
 
 extern void *lbl_1_data_137B80[];
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -65,27 +59,12 @@ extern s32 PageArrows_GetIndex(void *);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 
-#pragma cplusplus on
-class VDel438544 {
-public:
-    virtual ~VDel438544();
-};
-
-#pragma cplusplus reset
-
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
-struct VBase658 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -102,7 +81,6 @@ extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -120,11 +98,9 @@ extern "C" s32 PageArrows_GetIndex(void *);
 
 #pragma cplusplus off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Screen_Update(void *);
 #pragma cplusplus on
@@ -188,7 +164,6 @@ extern void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -209,31 +184,10 @@ extern s32 Input_IsCancelPressed(s32);
 
 extern void SeasonScreen_Build(void *);
 
-
 void Screen_Update(void *);
 
 #pragma push
 #pragma cplusplus on
-class C43F9E4 { public:
-virtual void p0();
-virtual void p1();
-virtual void p2();
-virtual void p3();
-virtual void p4();
-virtual void p5();
-virtual void v6(s32);
-virtual void p7();
-virtual void p8();
-virtual void p9();
-virtual void p10();
-virtual void p11();
-virtual void p12();
-virtual void p13();
-virtual s32 v14();
-virtual void v15(s32);
-virtual s32 v16();
-virtual void v17(s32);
-};
 #define O43F9E4 (*(C43F9E4 **)LifePanelList_At(self + 0xA044, self[0xA180]))
 
 #pragma pop
@@ -259,7 +213,6 @@ virtual void v17(s32);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 const s32 screenFiles442[6] = { 0x1F, 0x647, 0x29F, 0x7BF, 0xEE1, 0x0 };
 static s32 backTex442 = 0x4000160C;

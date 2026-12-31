@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/field/fielder_speed_and_look.h"
@@ -7,7 +8,6 @@
 #include "game/success/success_congrats.h"
 #include "engine/system/engine.h"
 #include "game/replay/replay_mix.h"
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
 #define MS_J (lbl_1_bss_EAE0.j)
@@ -49,36 +49,13 @@ static inline void ClearWork_29509C(void) {
 extern void Vec_Add(void *, void *, void *);
 extern u8 *gGameState;
 #pragma cplusplus on
-struct VObjF {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-    virtual s32 vf40(s32 arg);
-    virtual void vf44();
-    virtual s32 vf48(s32 arg);
-};
 extern "C" {
 VObjF *PadManager_GetMergedPad(s32, s32);
 }
 #pragma cplusplus reset
 extern f64 sqrt(f64);
 
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
 
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -821,7 +798,6 @@ s32 Match_IsRealMatch(void) {
 }
 #pragma dont_inline reset
 
-typedef struct { u8 pad0[0xd]; u8 mode; u8 pad1[0x12a]; u16 sub; } G2960E4;
 #pragma push
 #pragma dont_inline off
 static inline s32 Is2960E4(u32 n) {
@@ -848,7 +824,6 @@ s32 Practice_IsSingleSkill(void) {
 }
 #pragma pop
 
-typedef struct { u8 pad0[0xd]; u8 mode; u8 pad1[0x12a]; u16 sub; } G296158;
 #pragma push
 #pragma dont_inline off
 static inline s32 Is296158(void) {
@@ -942,7 +917,6 @@ s32 Match_IsFullMatch(void) {
     return ret;
 }
 
-typedef struct { u8 pad0[0xd]; u8 mode; u8 pad1[0x12a]; u16 sub; } G296390;
 #pragma push
 #pragma dont_inline off
 static inline s32 Is296390(u32 n) {
@@ -974,7 +948,6 @@ s32 Match_IsBattingDrill(void) {
 #pragma pop
 
 #pragma opt_propagation off
-typedef struct { u8 pad0[0xd]; u8 mode; } G296448;
 #pragma push
 #pragma dont_inline off
 static inline s32 IsB296448(void) {

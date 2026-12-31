@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -61,16 +62,6 @@ extern void Pane_SetPos(void *, void *);
 class VObj08 {
 public:
     virtual void vf08(int);
-};
-class VObj694DF8 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_15F3F0[];

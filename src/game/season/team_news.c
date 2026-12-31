@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -48,11 +49,6 @@ extern void *Picture_AddEmpty(void);
 extern void Window_AddPictureArray(void *, int, int, int, int, int);
 extern int lbl_1_rodata_3C578[];
 #pragma cplusplus on
-struct V5A7008 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-struct Obj5A7008 {
-    char pad0[0xF4]; void *mF4; V5A7008 *mF8[4]; s32 m108;
-    void fn5A70A8();
-};
 typedef void (Obj5A7008::*Obj5A7008Fn)();
 extern Obj5A7008Fn lbl_1_data_14DEC8[];
 #pragma cplusplus reset
@@ -63,26 +59,6 @@ extern void *CleanupList_DestroyLink(void *, int);
 extern unsigned char lbl_1_data_14DEE0[72];
 extern f32 lbl_1_data_14DEB8[4];
 void *CleanupList_CreateLink(void *, void *);
-#pragma cplusplus on
-struct VObj5A6F90 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void *vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual int vf44();
-};
-#pragma cplusplus reset
 extern void CleanupList_FreeLink(void *);
 extern void* gModeFormations[];
 #pragma scheduling 7450

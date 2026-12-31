@@ -1,5 +1,6 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -12,16 +13,6 @@
 typedef void (*MenuCallback)(void);
 
 extern void *memset(void *, int, u32);
-
-#pragma cplusplus on
-class VObj231058 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-struct VObj231348 {
-    virtual ~VObj231348();
-};
-#pragma cplusplus reset
 
 typedef struct {
     u32 unk0;
@@ -424,12 +415,6 @@ u32 *Layout_ResolveRows(s32 arg0, u32 arg1) {
 }
 
 /* one row of a picture layout: a texture and where it goes, or a pair of animations for the rows after it */
-typedef struct {
-    u32 texture;
-    s32 x;
-    s32 y;
-    s32 flags;
-} LayoutRow23306C;
 #pragma cplusplus on
 class VObj23306C {
 public:
@@ -686,15 +671,6 @@ s32 Team_GetHomeStadium(s32 arg0) {
 }
 
 /* the pictures of one entry: a resource file and the texture and palette of each kind */
-typedef struct {
-    s32 file;
-    s32 iconImage;
-    s32 iconPalette;
-    s32 smallImage;
-    s32 smallPalette;
-    s32 largeImage;
-    s32 largePalette;
-} Picture233868;
 typedef struct {
     u8 pad0[0x18];
     u8 unk18;

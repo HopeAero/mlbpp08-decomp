@@ -1,5 +1,6 @@
 /* Functions from 0x0023BFB4 to 0x0023CFE4 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -10,12 +11,6 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
 
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class V2443C0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
 #pragma cplusplus on
 struct VObj23C5E0 {
     virtual void v08(s32);
@@ -93,7 +88,6 @@ static inline void loadLabelPalette(s32 index) {
 }
 extern void *lbl_1_data_61848[];
 extern void *lbl_1_data_617E0[];
-
 
 #pragma auto_inline off
 
@@ -259,21 +253,6 @@ extern f32 lbl_1_data_617C0[4];
 #pragma ppc_iro_level reset
 
 #pragma cplusplus on
-struct Fn23C1CCObj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(s32, s32); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C();
-    u8 pad[0xE4];
-    s32 unkE8;
-    s32 unkEC;
-    u8 unkF0;
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
 /* Starts the cell of a team: which team, what kind of cell and which set of logos. */
 extern "C" void *TeamCell_Init(Fn23C1CCObj *obj, s32 arg1, s32 arg2, s32 arg3) {
     Pane_Create(obj);
@@ -422,7 +401,6 @@ extern void TeamLogo_SetTeam(void *, s32);
 s32 fn_1_23C44C(void *arg0, void *arg1) {
     return TeamLogo_ShowArrangeTeam(M2C_FIELD(arg0, void **, 0xE4), arg1);
 }
-
 
 #pragma cplusplus on
 /* Puts a team in a cell with the colour of its league. */

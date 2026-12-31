@@ -1,5 +1,7 @@
 /* Functions from 0x004633E8 to 0x0046474C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -32,22 +34,6 @@
 #include "game/league/league_flow.h"
 #include "game/season/ui/season_change_gauge.h"
 #include "game/success/success_game_over.h"
-#pragma cplusplus on
-class Obj464214 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
-class Obj4620C4 {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void *vf10();
-};
-class Obj462128 {
-public:
-    virtual void vf08(); virtual void *vf0C();
-};
-#pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern void InsertPanel_SetStepDone(void *, s32);
@@ -76,12 +62,6 @@ extern void *lbl_1_data_13AC00[];
 void LifeTeammateListIter_Set(int* arg0, int arg1);
 
 #pragma cplusplus on
-class Unk463678VNode {
-public:
-    virtual void vf08(s32 flag);
-    Unk463678VNode *unk4;
-    Unk463678VNode *unk8;
-};
 struct Unk463678V {
     u8 pad0[4];
     Unk463678VNode unk4;
@@ -143,12 +123,6 @@ extern "C" void *CursorFrameHolder_Access(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline on
-struct O461614 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-};
 extern "C" {
 void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *);  
  void Pane_SetRect(void *, void *); 
@@ -618,7 +592,6 @@ extern "C" void *LifeTeammateListIter_Previous(void *arg0) {
 }
 #pragma cplusplus reset
 
-struct Unk16 { s32 a; s32 b; s32 c; s32 d; };
 extern struct Unk16 lbl_1_rodata_2B5A8;
 /* Asks for the files the panel with the players who came to the team this year needs. */
 void LifeNewTeammatesPanel_RequestFiles(void *arg0) {

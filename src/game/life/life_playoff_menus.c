@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
@@ -32,13 +33,6 @@ typedef struct Unk8003E330 {
 extern void SeasonScreen_Init(void *);
 extern void fn_1_4CED80(void);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
-typedef struct {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 rest : 15;
-    u16 id;
-} DatedEntry4443C0;
 
 extern void LifeBracket_New(void *);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
@@ -170,26 +164,6 @@ extern "C" void SeasonScreen_Refresh(void *);
 
 #pragma push
 #pragma cplusplus on
-class C43F9E4 { public:
-virtual void p0();
-virtual void p1();
-virtual void p2();
-virtual void p3();
-virtual void p4();
-virtual void p5();
-virtual void v6(s32);
-virtual void p7();
-virtual void p8();
-virtual void p9();
-virtual void p10();
-virtual void p11();
-virtual void p12();
-virtual void p13();
-virtual s32 v14();
-virtual void v15(s32);
-virtual s32 v16();
-virtual void v17(s32);
-};
 #define O43F9E4 (*(C43F9E4 **)LifePanelList_At(self + 0xA044, self[0xA180]))
 
 #pragma pop

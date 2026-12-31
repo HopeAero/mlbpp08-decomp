@@ -1,5 +1,6 @@
 /* Functions from 0x002088F0 to 0x0020D50C of ovl_main. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -32,31 +33,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void CursorFrame_SetSize(void *, f32, f32);
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-struct VObj_1FE2B0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual void vf30(s32, s32, s32, s32);
-    virtual s32 vf34();
-};
-struct Obj20ABB0 {
-    u8 pad0[0xA0];
-    void *unkA0;
-    u8 padA4[0x12C];
-    V1FC75C *unk1D0[2];
-    s8 unk1D8, unk1D9, unk1DA, unk1DB;
-    u8 pad1DC[4];
-    f32 unk1E0;
-    u8 pad1E4[0x657];
-    s8 unk83B;
-};
 
-#pragma cplusplus reset
 extern const f32 lbl_1_rodata_18B38[];
 
 #include "item_data.h"
@@ -481,9 +458,6 @@ extern int Input_IsLeftPressed(int);
 extern int Input_IsCancelPressed(int);
 extern void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0);
 extern void SuccessBoostMenu_DrawPitchingRow(u8 *, s32);
-#pragma cplusplus on
-struct VDel213ECC { virtual void v08(int); };
-#pragma cplusplus reset
 
 extern s32 lbl_1_data_59800[];
 extern u8 lbl_1_data_599BC[];
@@ -513,8 +487,6 @@ extern "C" void SuccessBoostMenu_ShowHighlight(Obj20ABB0 *);
 #pragma cplusplus reset
 extern void SuccessBoostMenu_DrawHighlight(void *, s32);
 
-
-
 #include "item_data.h"
 extern s8 lbl_1_bss_B934[2];
 extern s8 lbl_1_bss_B938[2];
@@ -538,27 +510,9 @@ extern void SuccessBoostMenu_RateSelected(u8 *p);
 extern void SuccessBoostMenu_DrawLine(void *, s32, s32, s32);
 extern void SuccessBoostMenu_DrawList(u8 *arg0);
 extern u8 lbl_1_data_59458[][0x9C];
-#pragma cplusplus on
-struct Unk1FEB54 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern s32 Text_GetAbilityHelp(u8, u8);
 extern void* SuccessGamble_Get(void);
 extern s32 SuccessGamble_Open(void *, s32);
-
-#pragma cplusplus on
-struct Unk21E318 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(int);
-};
-#pragma cplusplus reset
 
 extern void SuccessBoostMenu_Refresh(void *, s32);
 
@@ -603,8 +557,6 @@ s8 lbl_1_bss_B94C[2];
 
 #pragma dont_inline on
 
-
-
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
 extern "C" int Input_IsUpPressed(int);
@@ -613,16 +565,12 @@ extern "C" int Input_IsUpPressed(int);
 
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
 
 #pragma pop
 
 #pragma cplusplus on
-struct S1FC120Obj {
-    virtual ~S1FC120Obj();
-};
 extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 
@@ -3568,18 +3516,6 @@ int SuccessGamble_WaitEntry(void* arg0) {
 }
 
 #pragma cplusplus on
-class V20C968 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
 extern "C" {
 s32 SuccessGamble_ReadButtons(u8 *);
 u32 SuccessGamble_UpdatePlay(void *);

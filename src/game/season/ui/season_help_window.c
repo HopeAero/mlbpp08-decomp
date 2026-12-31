@@ -1,5 +1,7 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -17,9 +19,6 @@
 #include "game/season/menu/season_help_panel.h"
 #include "game/system/file_set.h"
 #include "game/ui/scroll_window.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void SeasonHelpWindow_ShowPage(void *, s32);
@@ -28,31 +27,15 @@ unsigned int SeasonHelpWindow_IsVisible(char *arg0);
 extern void *Picture_AddFromFile(void *, void *, void *, s16 *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
 extern unsigned int Node_IsVisible(void *);
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 extern void *WindowHolder_Access(void *);
 #pragma cplusplus on
-class VCls5BAB {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual s32 vf1C(s32, s32);
-};
 inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
     return ((VCls5BAB *)o)->vf1C((s32)a, b);
 }
@@ -264,8 +247,6 @@ void WindowHolder_Set(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-typedef struct { u8 pad0[0x7D8]; u8 b7D8; u8 pad1[0x89C - 0x7D9]; } Team5BF31C;
-typedef struct { u8 pad0[0x6D8]; Team5BF31C teams[2]; } G5BF31C;
 extern G5BF31C *gMatch;
 static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
 

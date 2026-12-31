@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/field/ball.h"
 #include "game/match/play_camera.h"
@@ -29,7 +30,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
     }
 }
 
-typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6F5828;
 #define G6F (*(G_6F5828 **)&gMatch)
 
 #pragma function_align 4

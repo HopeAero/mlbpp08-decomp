@@ -1,5 +1,7 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -17,13 +19,6 @@
 #include "game/season/ui/unsigned_players_panel.h"
 #include "game/ui/panel.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
-#pragma cplusplus on
-class Obj4620C4 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct V5EF1D4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -97,22 +92,13 @@ extern void *lbl_1_data_153B88[];
 extern void InsertPanel_StepShown(void *);
 extern void InsertPanel_StepLeave(void *);
 extern void *lbl_1_data_153A40[];
-typedef struct { s32 a, b, c; } Vec5EDA8C;
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
-#pragma cplusplus on
-struct V5F01BC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
 
-#pragma cplusplus reset
 extern void *EventPanel_Destroy(void *, int);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 void *EventPanel_Create();
 #pragma cplusplus on
-class Obj60A7B0 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 #pragma cplusplus reset
 
@@ -128,29 +114,6 @@ typedef struct { s32 v[3]; } Vec5EF804;
 extern void *lbl_1_data_153A58[];
 extern void *lbl_1_data_153A4C[];
 #pragma cplusplus on
-struct VObj606088 {
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj5EF468 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-};
 static inline void Call10_5EF468(VObj5EF468 *o) {
     o->vf10(0);
 }
@@ -164,7 +127,6 @@ extern void EventPanel_LoadFiles(void *, void *);
 
 #pragma cplusplus on
 extern "C" void *Node_AddChild();
-struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -610,14 +572,6 @@ void SpeechWindowList_PopBack(void *arg0) {
 #pragma cplusplus reset
 
 typedef struct L5D0D0_Node L5D0D0_Node;
-#pragma cplusplus on
-class L5F01DC_VObj {
-public:
-    virtual void vf08(int);
-    L5F01DC_VObj *unk4;
-    L5F01DC_VObj *unk8;
-};
-#pragma cplusplus reset
 L5D0D0_Node *SpeechWindowListIter_GetNode(void *arg0, L5D0D0_Node **arg1);
 s32 SpeechWindowList_GetCount(void *arg0);
 

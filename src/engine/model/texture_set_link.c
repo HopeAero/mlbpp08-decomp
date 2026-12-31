@@ -1,12 +1,9 @@
 #pragma ipa file
 /* Functions from 0x80016CDC to 0x8001775C: a doubly linked list whose two directions keep each other in step. */
 #include "common.h"
+#include "engine/model/types.h"
 #pragma function_align 4
 #pragma use_lmw_stmw on
-typedef struct Link80016CDC {
-    struct Link80016CDC *next;
-    struct Link80016CDC *prev;
-} Link80016CDC;
 /* what owns a link: the link is its first member */
 typedef struct Node80016CDC {
     Link80016CDC link;

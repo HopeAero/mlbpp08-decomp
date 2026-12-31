@@ -1,5 +1,6 @@
 /* Functions from 0x00239B10 to 0x0023A6FC of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/cpu_sub_fielders.h"
 #include "game/match/cpu_sub_team.h"
@@ -16,45 +17,10 @@ extern u32 Traits_GetPitcherRole(void *);
 extern s32 CpuSub_IsPitcherOverworked(void *);
 extern u8 *gMatch;
 
-typedef struct Unk2375Inner {
-    u8 unk0;
-    u8 pad1;
-    u8 unk2;
-    u8 pad3;
-    u8 unk4;
-    u8 pad5[8];
-    u8 unkD;
-    u8 unkE;
-    u8 padF;
-    u8 unk10;
-} Unk2375Inner;
 
-typedef struct Unk236EEntry {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-} Unk236EEntry;
 
 typedef s32 (*SubstituteCondition)(void);
 
-typedef struct Unk2375Outer {
-    u8 pad0[0x3864C];
-    u8 unk3864C;
-    u8 pad3864D[2];
-    u8 unk3864F[2];
-    Unk236EEntry unk38651[40];
-    u8 pad38741[3];
-    u8 *unk38744;
-    Unk236EEntry *unk38748;
-    u8 *unk3874C;
-    void *unk38750;
-    u8 pad38754[4];
-    Unk2375Inner *unk38758;
-    Unk2375Inner *unk3875C;
-} Unk2375Outer;
 
 extern Unk2375Outer *gAtBat;
 
@@ -136,20 +102,6 @@ extern s32 Match_GetBattingLead(void);
 
 /* When the computer changes its pitcher. The limits work as in PinchHitRule; the last three are the least the
    pitcher must have done (0 = any). */
-typedef struct PitcherChangeRule {
-    u16 positions;
-    u8 firstInning;
-    u8 lastInning;
-    u8 condition;
-    u8 minLead;
-    u8 maxLead;
-    u8 minStat0B;
-    u8 minStat1F;
-    u8 minStat04;
-    u8 pitcherCondition;
-    u8 force;
-    u8 rating;
-} PitcherChangeRule;
 static const PitcherChangeRule pitcherChangeRules[130] = {
     { 0x1, 0, 5, 0, 0, 0, 0, 6, 0, 0, 0, 2 },
     { 0x1, 0, 5, 0, 0, 0, 8, 0, 0, 0, 0, 2 },

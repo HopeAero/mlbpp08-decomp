@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -42,13 +43,6 @@ static const s16 s211CCC_tbl5[11][2] = {
 };
 extern u8 gSuccessBoostTable[];
 extern void CursorFrame_SetSize(void *, f32, f32);
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-
-#pragma cplusplus reset
 
 #include "item_data.h"
 extern void Quad_Create(void *, void *);

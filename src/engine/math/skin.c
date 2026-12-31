@@ -1,6 +1,7 @@
 #pragma ipa file
 /* Functions from 0x80056D6C to 0x800580E8. */
 #include "common.h"
+#include "engine/types.h"
 #include "engine/math/mtx.h"
 #include "engine/math/skin.h"
 #include "engine/model/shape.h"
@@ -12,16 +13,10 @@
 #pragma opt_optimizecontrolflow off
 
 /* the camera of the renderer (object at least 0x2BC long) */
-typedef struct Vec4_80055928 {
-    f32 x, y, z, w;
-} Vec4_80055928;
 
 struct Camera_80055928;
 typedef void (Camera_80055928::*Method_80055928)();
 
-struct Mtx34_80055928 {
-    f32 m[3][4];
-};
 
 struct Camera_80055928 {
     void *vtable;

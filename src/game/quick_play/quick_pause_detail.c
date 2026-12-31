@@ -1,5 +1,6 @@
 /* Functions from 0x00515178 to 0x00515A50 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -19,7 +20,6 @@ extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_144370[];
 void *QuickPauseDetail_Create(void *arg0);
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct fn_1_515178_cls {
     virtual void vf08();
     virtual void vf0C();

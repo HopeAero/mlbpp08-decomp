@@ -1,5 +1,6 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -129,9 +130,6 @@ extern void *lbl_1_data_15F8E0[];
 struct V69D520 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20();
-};
-struct V69F32C {
-    virtual void vf08(int);
 };
 struct V69F5D0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();

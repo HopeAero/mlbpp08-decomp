@@ -1,5 +1,7 @@
 /* Functions from 0x005421D4 to 0x0054501C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -30,23 +32,6 @@
 #include "game/season/ui/season_character.h"
 
 #define HAVE_S549738
-#pragma cplusplus on
-class VObj544500 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void *vf28();
-};
-class VObj544A94 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual int vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual int vf64();
-};
-#pragma cplusplus reset
 int ScrollList_DidPlayMoveSound(u8 *arg0);
 u32 ScrollList_IsInputEnabled(void *arg0);
 void TabbedScrollList_CheckHeaderInput(u8 *arg0, s32 arg1, s32 arg2);
@@ -59,20 +44,10 @@ extern s32 lbl_1_data_15AB4[];
 typedef struct Obj5447E4 { u8 pad[0x8E0]; u8 m8E0[4]; } Obj5447E4;
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-class VtObj_1_5449E8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual int vf54(int);
-    virtual void vf58();
-};
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 extern void *lbl_1_data_146488[];
 extern "C" void ScrollList_Update(void *);
 extern "C" s32 ScrollList_NeedsRefresh(void *);
-class VtObj547988 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void *vf4C(); };
 class VtObj_1_544C7C {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -89,7 +64,6 @@ void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
 void ScrollList_Build(void *);
 extern void TabbedScrollList_UpdateHeaderPos(void *);
 extern void Pane_SetPos(void *, void *);
-typedef struct L542CA4_Iter { u32 idx; void *list; } L542CA4_Iter;
 static inline void *L542CA4_Deref(L542CA4_Iter *it) {
     u32 i;
     u32 off = it->idx & 0x3F;
@@ -207,9 +181,6 @@ public:
 };
 #pragma cplusplus reset
 
-typedef struct Q542A8C_Node { u32 pad0; struct Q542A8C_Node *next; u32 pad8; void *items[1]; } Q542A8C_Node;
-typedef struct Q542A8C_It { u32 idx; u8 *cont; } Q542A8C_It;
-
 extern s32 lbl_1_data_15A84[];
 int fn_1_54592C();
 int ScrollNodeList_GetSize();
@@ -217,26 +188,6 @@ extern s32 lbl_1_data_1464C8[];
 typedef struct { void (*f[4])(s32); } Tbl36F50;
 extern const Tbl36F50 lbl_1_rodata_36F50;
 s32 TabbedScrollList_MapHeaderDir(u8 *, s32);
-#pragma cplusplus on
-class VtObj_1_540674 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(int);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -309,8 +260,6 @@ extern s32 lbl_1_data_15A9C[];
 #pragma cplusplus on
 extern "C" void Panel_SetPalette(void *, s32);
 class Sprite54238C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
-struct Block54238C { s32 *vt; Block54238C *next; Block54238C *prev; void *data[64]; };
-struct Deque54238C { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block54238C *next; Block54238C *prev; };
 struct Rect54238C { s32 x0, y0, x1, y1; };
 static inline s32 Abs54238C(s32 v) { return v < 0 ? -v : v; }
 static inline Block54238C *NewBlock54238C(void) {
@@ -610,8 +559,6 @@ void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma cplusplus on
-struct Block543794 { s32 *vt; Block543794 *next; Block543794 *prev; void *data[64]; };
-struct Deque543794 { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block543794 *next; Block543794 *prev; };
 struct Owner543794 { u8 pad0[0xDC]; Deque543794 shown; u8 padF8[0x1FC - 0xF8]; Deque543794 spare; u8 pad218[0x43C - 0x218]; u8 pooled; u8 last; };
 static inline Block543794 *NewBlockA543794(void) {
     Block543794 *b = (Block543794 *)Memory_NewInHeap(0x10c, 1);
@@ -1417,7 +1364,6 @@ void ScrollList_SetPageTotal(s32 arg0, s32 arg1);
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
-class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
 #define CNT547050() (((s32 (*)(void *))ScrollListBase_GetScrollPos)(self))
 #define V_547050 ((V547050 *)ScrollListBase_GetSlide(self))
 #pragma opt_common_subs reset

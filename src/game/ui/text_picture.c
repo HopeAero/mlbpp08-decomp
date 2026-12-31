@@ -1,5 +1,7 @@
 /* Functions from 0x00710038 to 0x007114D8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
 #include "engine/file/file_data.h"
@@ -164,20 +166,6 @@ public:
     virtual void vf04();
     virtual void vf10(s32 a);
 };
-class VObjAC {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vAC(s32 a);
-};
 #endif
 
 #pragma cplusplus reset
@@ -214,20 +202,6 @@ public:
     virtual void vf00();
     virtual void vf04();
     virtual void vf10(s32 a);
-};
-class VObjAC {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vAC(s32 a);
 };
 #endif
 
@@ -678,8 +652,6 @@ void *StadiumTree_FindVisible(u32 *arg0, void *arg1_) {
 #pragma function_align 4
 /* a tree of boxes: marks the entries of the leaves that the view touches */
 typedef struct { f32 v[4]; } Box71091C __attribute__((aligned(16)));
-typedef struct { f32 box[4]; u16 child[2]; u16 first[2]; s8 count[2]; u8 pad[2]; } Node71091C;
-typedef struct { Node71091C *nodes; u16 *list; u8 *hit; u32 total; void *view; } Tree71091C;
 void Stadium_MarkVisibleParts(void *, s32, s32);
 static inline void setBox71091C(Box71091C *b, f32 x, f32 y, f32 z, f32 w) {
     b->v[0] = x;
@@ -875,34 +847,10 @@ void TextPicture_Create(void *arg0) {
     p[15] = 0;
 }
 /* a picture that text is drawn on (I8 or I4), and the blocks it owns */
-typedef struct {
-    void *vt;
-    void *block;
-    u8 isArray : 1;
-    u8 isNew : 1;
-} DeferredFree711110;
 extern DeferredFree711110 *lbl_8031AAE0;
 extern s32 lbl_8031AAE4;
 extern s32 lbl_8031AAE8;
 extern void *lbl_1_data_167598[];
-typedef struct TextImage711110 {
-    u32 flags;
-    u32 cellWidth;
-    u32 cellHeight;
-    u32 maxWidth;
-    u32 maxHeight;
-    u32 width;
-    u32 height;
-    s32 format;
-    u32 style;
-    u32 color;
-    u32 size;
-    void *texObj;
-    u8 *pixels;
-    void *tlutObj;
-    u8 *texels;
-    void *palette;
-} TextImage711110;
 static inline void freeLater711110(void *block) {
     if (block != 0) {
         DeferredFree711110 *pool = lbl_8031AAE0;

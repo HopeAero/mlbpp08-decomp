@@ -1,5 +1,7 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -98,50 +100,21 @@ void *gPlaceRecords[1];
 void *gModeFormations[1];
 void *gSeasonFeats[1];
 #include "unk8003E330.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern void *gWeekdayPictures[];
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 extern void MonthIcon_SetMonth(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern s32 Pane_SetPosXY();
-#pragma cplusplus on
-class VCls5B9 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
-#pragma cplusplus reset
 extern u16 gPlayerSeasonDataFirstId;
 extern u32 gPlayerSeasonData;
 extern u32 gPlayerSeasonDataSize;
@@ -200,18 +173,8 @@ extern s32 gSubstitutePositions[];
 extern void *lbl_1_data_14FE90[];
 extern void *PlayerRanking_Create(void);
 extern void PlayerSearch_ExcludeLifePlayer(void);
-typedef struct {
-    void **vtable;
-    void **unk4;
-} Obj5C25EC;
 
 #pragma cplusplus on
-class Obj5C2604Base {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 class Obj5C2604 {
 public:
     void *vtable;
@@ -285,16 +248,6 @@ extern "C" void *Pane_Destroy(void *, s32);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VCls5BC0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-
 #pragma cplusplus reset
 
 #pragma dont_inline on

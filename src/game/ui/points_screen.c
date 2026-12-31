@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -27,11 +28,6 @@
 #include "engine/sound/sound_director.h"
 #include "game/edit/looks_editor.h"
 
-typedef struct DD6A8Slot {
-    u8 flags : 5;
-    u8 amount : 3;
-} DD6A8Slot;
-
 static inline u8 DD6A8_ClampByte(u8 value, u8 min, u8 max)
 {
     if (value < min) value = min;
@@ -53,11 +49,6 @@ static inline void E592C_Free(void **slot) {
     }
     *slot = 0;
 }
-#pragma cplusplus on
-struct VObjD9998 {
-    virtual ~VObjD9998();
-};
-#pragma cplusplus reset
 extern void FileLoader_ReleaseList(void *, s32);
 const u32 lbl_1_rodata_E3D0[] = { 31, 1607, 1636, 0 };
 void *PointsScreen_Create(void *);
@@ -128,7 +119,6 @@ static inline int fn_1_E740C_valid(u32 idx) {
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -187,14 +177,6 @@ extern u8 *gMatch;
 #pragma scheduling 750
 
 #pragma scheduling reset
-
-typedef struct DB954Args {
-    s16 a;
-    s16 b;
-    s32 c;
-    u8 d[4];
-    s32 e;
-} DB954Args;
 
 static inline void DB954ArgsInit(DB954Args *args, s32 width, s32 height) {
     args->a = width;
@@ -675,20 +657,6 @@ extern "C" void PointsScreen_StartBuild(u8 *arg0) {
 
 #pragma scheduling reset
 #pragma cplusplus on
-struct fn_1_E14A0_Obj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
-};
 /* In Exhibition, after the points goes to scene 1E. */
 extern "C" void PointsScreen_GoToNextScene(fn_1_E14A0_Obj *arg0) {
     if (Match_IsExhibitionMode() != 0) {

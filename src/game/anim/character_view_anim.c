@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "engine/gfx/random.h"
 #include "game/model/model_files.h"
@@ -8,7 +9,6 @@
 #include "game/ui/window_box.h"
 #include "game/anim/anim.h"
 #include "game/model/model.h"
-typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
     for (i = 0; i < 235; i++) {
@@ -32,7 +32,6 @@ typedef struct S115034 {
     u8 *tbl[3];
 } S115034;
 #pragma cplusplus on
-struct Obj115034 { int unk0; };
 typedef void (Obj115034::*Fn115034)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -48,11 +47,9 @@ static inline void advance115034(S115034 *p) {
     }
 }
 
-typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
 extern void __ptmf_scall(s32, void *);
 #pragma cplusplus on
-class SeqOwnerSt { public: u8 pad0; };
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
 static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
@@ -73,7 +70,6 @@ static inline void Unk11AA64_run(Unk11AA64 *arg0, void *arg1, s32 arg2) {
     arg0->mode[arg0->index] = -1;
     arg0->index--;
 }
-typedef struct { V3_11AA64 v; s32 pad; V3_11AA64 w; s32 pad2; } Pair32_1147E0;
 typedef struct { u8 pad0[0x3C]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk1147E0;
 static inline void Unk1147E0_run(Unk1147E0 *arg0, void *arg1, s32 arg2) {
     void *fn;
@@ -119,10 +115,6 @@ extern s32 MotionFiles_IsBattingFormReady(void *, s32);
 extern void PitchingForm_GetReleaseFrame(void);
 extern s32 PitchingForm_GetNumber(void *);
 extern s32 Anim_Advance(void *, s32, s32, s32, f32);
-#pragma cplusplus on
-struct S115E10Obj { void f(); };
-struct S115E10Ent { void (S115E10Obj::*fn)(); s32 pad; };
-#pragma cplusplus reset
 typedef struct S115E10Sub { u8 pad0[0x18]; s32 outroMotion; } S115E10Sub;
 typedef struct S115E10 { u8 pad0[4]; void *anim; u8 pad8[0xC]; S115E10Sub *poseRow; u8 pad18[0x20]; u8 moving; u8 pad39[3]; void *owner; s32 count[3]; s32 index; s32 pad50[3]; u8 *ptr[3]; } S115E10;
 static inline void S115E10_inc(S115E10 *p) {
@@ -151,7 +143,6 @@ typedef struct Unk11971C { void *unk0; void *anim; u8 pad8[0x2C]; s32 timer; u8 
 typedef struct Unk11901C { u8 pad0[0x34]; s32 timer; u8 pad38[8]; s32 count[3]; s32 index; } Unk11901C;
 
 #pragma cplusplus on
-class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
 typedef struct SeqStep { SeqOwnerFn fn; s32 unkC; } SeqStep;
 class SeqSm {
@@ -166,7 +157,6 @@ public:
     void call() { (owner->*(table()[current()].fn))(); }
 };
 static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
-typedef struct SeqVec { s32 *begin; s32 *end; } SeqVec;
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];
@@ -396,7 +386,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 #pragma scheduling reset
 
@@ -425,8 +414,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma scheduling reset
 #pragma cplusplus reset
 
-typedef struct B105310 { s32 a; s16 b[8]; u8 c[6]; } B105310;
-typedef struct A105310 { s32 a0, a1, a2; s16 b0, b1, b2, b3; u16 c0, c1; B105310 *p; s32 d0, d1, d2, d3; } A105310;
 static inline void Copy105310(A105310 *dst, A105310 *s, B105310 *q) {
     B105310 *p;
     dst->a0 = s->a0; dst->a1 = s->a1; dst->a2 = s->a2;
@@ -618,14 +605,6 @@ static inline void Start108C78(u8 *p) {
 #pragma dont_inline reset
 
 /* State of the bit packer: one value and its bit width per entry, 0xFF ends the widths. */
-typedef struct BitPacker8300 {
-    s32 count;
-    s32 unk4;
-    u8 *values;
-    u8 *widths;
-    s32 unk10;
-    s32 unk14;
-} BitPacker8300;
 #pragma cplusplus on
 
 #pragma cplusplus off
@@ -670,13 +649,11 @@ typedef struct BitPacker8300 {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
-typedef struct { u8 n; u8 id[40]; } List11277C;
 static inline void clr_11277C(List11277C *l) { s32 i; l->n = 0; for (i = 0; i < 40; i++) l->id[i] = 0; }
 
 #pragma use_lmw_stmw reset
 #pragma function_align 4
 #pragma use_lmw_stmw on
-typedef struct { u8 n; u8 id[40]; } List11353C;
 static inline s32 sum_11353C(u8 *q) { s32 i; s32 s = 0; for (i = 0; i < 14; i++) s += q[i]; return s; }
 static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 40; i++) l->id[i] = 0; }
 

@@ -1,5 +1,7 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -30,7 +32,6 @@
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-class V557C4CA { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 class V557C4CB { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
@@ -56,21 +57,6 @@ struct VObj557588 {
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
     virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
     virtual void v58(); virtual void v5C(); virtual void v60(); virtual s32 v64();
-};
-struct VDel5557D4 { virtual void vf08(int); };
-struct V555FC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(int); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(int);
-};
-struct VObj55AE30 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
 };
 #pragma cplusplus reset
 extern s32 ScrollListBase_GetIndex(void);
@@ -147,10 +133,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsHelpPressed();
@@ -404,14 +386,6 @@ extern "C" void PlayerRankingsMenu_Update(Ptmf444AF4 *arg0) {
 }
 #pragma cplusplus reset
 
-typedef struct Unk556F1C_Entry {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk556F1C_Entry;
-typedef struct Unk556F1C_Table {
-    Unk556F1C_Entry e[6];
-} Unk556F1C_Table;
 extern void *const lbl_1_rodata_378C0[];
 void PlayerRankingsMenu_InstallStepMethod(void *, void *);
 /* Selects the active step for the player rankings display. */

@@ -1,5 +1,6 @@
 /* Functions from 0x00159878 to 0x00166758 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -36,14 +37,12 @@ typedef struct { s32 a, b, c; } V3_159DC8;
 extern s8 lbl_1_bss_8A84;
 typedef struct { u8 pad0[0x190]; s32 unk190; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk159DC8;
 #pragma cplusplus on
-class SeqOwner159 { public: u8 pad0; };
 typedef void (SeqOwner159::*SeqOwnerFn159)();
 typedef struct SeqStep159 { SeqOwnerFn159 fn; s32 unkC; } SeqStep159;
 static inline void SeqStep159_call(void *owner, SeqStep159 *step) { (((SeqOwner159 *)owner)->*(step->fn))(); }
 #pragma cplusplus reset
 
 /* One texture slot of the tables PieceTextures_Apply fills in. */
-typedef struct TexSlot158FB4 { s32 tex; s32 unk4; } TexSlot158FB4;
 /* Texture handles of a model, 0x10 bytes apart; 0 when the model has none. */
 typedef struct TexSource158FB4 {
     u8 pad0[0xC4];

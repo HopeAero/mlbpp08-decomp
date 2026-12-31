@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -48,17 +50,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj96324 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(int);
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -68,10 +59,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     }
     *slot = 0;
 }
-class VCallObjB0660 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-};
 #pragma cplusplus reset
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -101,39 +88,7 @@ extern void *lbl_1_data_94F0[];
 
 #pragma cplusplus on
 /* one pitch of a pitcher: its variant and its strength */
-struct Pitch_887A0 {
-    u8 type : 5;
-    u8 level : 3;
-};
-struct Palette_887A0 {
-    s32 count;
-    s32 *colors;
-};
-class Part_887A0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void show(int on);
-    u8 pad4[0x100 - 4];
-};
 /* the chart that shows the pitches a pitcher knows, one icon per direction */
-struct PitchChart_887A0 {
-    void *vtable;
-    u8 pad4[0x40 - 4];
-    u8 node[0x120 - 0x40];
-    Pitch_887A0 pitches[12];    /* 0x120 */
-    u8 pad12C[0x130 - 0x12C];
-    Part_887A0 back;            /* 0x130 */
-    Part_887A0 icons[12];       /* 0x230: six directions, first and second pitch */
-    Part_887A0 chosenIcon;      /* 0xE30 */
-    Part_887A0 flash;           /* 0xF30 */
-    Part_887A0 *level;          /* 0x1030 */
-    s32 colors[4];              /* 0x1034 */
-    Palette_887A0 palettes[4];  /* 0x1044 */
-    u8 shown[12];               /* 0x1064 */
-    u8 chosen;                  /* 0x1070 */
-    f32 angle;                  /* 0x1074 */
-    s32 mirrored;               /* 0x1078 */
-    u8 mode;                    /* 0x107C */
-};
 extern "C" void Picture_SetPalettes(void *, void *);
 /* reads the pitches of a player and places their icons */
 
@@ -153,25 +108,7 @@ extern "C" void Picture_SetPalettes(void *, void *);
 
 #pragma inline_depth(smart)
 /* one letter of the uniform font: which sheet, column and row it is on, and how much narrower than a cell */
-typedef struct { u8 sheet; u8 column; u8 row; s8 trim; } Glyph_8930C;
-typedef struct { u8 pad0[0x18]; u8 sheet; u8 blend; u8 pad1A[2]; } Quad_8930C;
-typedef struct { u8 pad0[0x18]; Quad_8930C *quads; } Quads_8930C;
 /* a name written letter by letter over an optional line */
-typedef struct {
-    u8 pad0[0x10];
-    Quads_8930C *quads;     /* 0x10 */
-    u8 pad14[0x60 - 0x14];
-    f32 drawX;              /* 0x60 */
-    f32 drawY;              /* 0x64 */
-    u8 pad68[0x120 - 0x68];
-    f32 x;                  /* 0x120 */
-    f32 y;                  /* 0x124 */
-    u16 cellWidth;          /* 0x128 */
-    u16 cellHeight;         /* 0x12A */
-    s32 length;             /* 0x12C */
-    u8 underlined;          /* 0x130 */
-    u16 width;              /* 0x132 */
-} NameLabel_8930C;
 /* keeps the name centred on its place */
 static inline void moveTo_8930C(NameLabel_8930C *self, f32 x, f32 y) {
     f32 offset;

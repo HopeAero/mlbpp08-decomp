@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/field/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -47,16 +49,12 @@ static f32 s_reboundPace[5] = { 10.1f, 10.1f, 9.12f, 9.86f, 9.6f };
 static f32 s_infieldPace[5] = { 9.5f, 8.8f, 8.2f, 7.85f, 7.5f };
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-typedef struct T398330_A { u32 a, b, c; } T398330_A;
-typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
     Window_AddPicture(o, 0x945, x, 0x93E, p->b);
 }
-typedef struct LNode3FF27C { struct LNode3FF27C *next; struct LNode3FF27C *prev; } LNode3FF27C;
-typedef struct LList3FF27C { int pad; LNode3FF27C *first; LNode3FF27C *tail; } LList3FF27C;
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
     n->next = (LNode3FF27C *)&list->first;
@@ -64,10 +62,6 @@ static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     list->tail = n;
 }
 struct Ent3FF138;
-struct Vt3FF138 { char pad[0x44]; void (*vf44)(void *); void (*vf48)(void *); char pad3[0x10]; int (*vf5c)(void *); };
-struct Node3FF138 { struct Node3FF138 *next; struct Node3FF138 *prev; struct Ent3FF138 *data; };
-struct Ent3FF138 { struct Vt3FF138 *vt; char pad[0xe4]; int id; };
-struct Obj3FF138 { char pad[4]; struct Node3FF138 head; struct Ent3FF138 *cur; };
 static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
     struct Node3FF138 *n = self->head.next;
     if (&self->head == n) n = 0;
@@ -83,20 +77,7 @@ static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
     }
 }
 /* The block at +4 of S3AEEF4, copied member by member. */
-typedef struct S3AEAE4 {
-    u16 h04, h06, h08, h0A, h0C, h0E, h10, h12, h14, h16, h18, h1A, h1C, h1E;
-    u16 h20, h22, h24, h26, h28, h2A, h2C, h2E, h30, h32, h34, h36, h38, h3A;
-} S3AEAE4;
 #pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-struct Node3FEF30 { Node3FEF30 *next; Node3FEF30 *prev; char *obj; };
-struct Sel3FEF30 {
-    int pad0;
-    Node3FEF30 *head;
-    int pad8;
-    int padC;
-    void **cur;
-};
 static inline char *Find3FEF30(Sel3FEF30 *self, int id) {
     Node3FEF30 *end = (Node3FEF30 *)((char *)self + 4);
     Node3FEF30 *n = self->head;
@@ -113,7 +94,6 @@ static inline char *Find3FEF30(Sel3FEF30 *self, int id) {
     }
     return 0;
 }
-struct LNode3FF2A8 { LNode3FF2A8 *next; LNode3FF2A8 *prev; VDel5557D4 *obj; };
 static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
     LNode3FF2A8 *node = *(LNode3FF2A8 **)(list + 4);
     if ((u8 *)node == list + 4) {
@@ -184,7 +164,6 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 #pragma cplusplus on
-class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
 static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
 static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
@@ -193,11 +172,9 @@ static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((cha
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-class Obj38BA { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 extern u8 gMem1Heap[];
@@ -208,14 +185,8 @@ extern void Announcer_CallRunsCard(void *);
 extern void *Ballpark_GetStadium(void);
 extern void Play_UpdateCallText(void);
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
-typedef struct Unk38Vec { s32 v[3]; } Unk38Vec;
-typedef struct Unk3B50Tbl { Unk38Vec e[6]; } Unk3B50Tbl;
 extern Unk3B50Tbl lbl_1_data_12D5D0;
 
 static inline u32 read12BE48(u8 *table, s32 offset) {
@@ -238,11 +209,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-typedef struct Unk3DD330 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk3DD330;
 /* member-function state constants {0, -1, func} of PlayTask_Create */
 extern Unk3DD330 lbl_1_data_131CD4;
 extern float gArmThrowPace[];
@@ -312,12 +278,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma cplusplus on
 /* Record slots of an Obj389930 (at 0x41D0). */
-class Sub389930 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void *v18(void *, u8);
-    u8 pad4[0x27BC];
-};
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -806,21 +766,7 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 #pragma dont_inline on
 
 #pragma cplusplus on
-class Obj3A62B0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32); virtual void vf40(); virtual void vf44(s32);
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(u16); virtual void vf54(u16);
-};
 /* The screen of LeagueTeamFiguresMenu_Build: six rows of six icons, and the two teams' entries. */
-struct Screen3A62B0 {
-    u8 unk0[0x2BC0];
-    Obj3A62B0 *icons[6][6];
-    u8 unk2C50[0x1C];
-    u8 teams[2][0xC20];
-};
 #pragma cplusplus reset
 #pragma push
 #pragma dont_inline off
@@ -894,13 +840,6 @@ struct Screen3A62B0 {
 #pragma use_lmw_stmw on
 
 /* The score screen: a moving list of four rows. */
-typedef struct S3AA044 {
-    u8 pad0[0x2C18];
-    void *list;              /* 0x2C18 */
-    u8 rows[0x1B4];          /* 0x2C1C: read through LeagueScheduleRowList_GetAt */
-    f32 listPos[4];          /* 0x2DD0 */
-    s32 rowHeight;           /* 0x2DE0 */
-} S3AA044;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1025,12 +964,6 @@ static inline f32 *setQuad(f32 *quad, f32 x, f32 y, f32 w, f32 h) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Panel3B4A6C {
-    u8 pad0[0x50];
-    s32 count;   /* 0x50 */
-    u8 pad54[4];
-    u32 state[2]; /* 0x58 */
-};
 
 static inline s32 isAllDone3B4A6C(u8 *self) {
     Panel3B4A6C *panel = (Panel3B4A6C *)self;
@@ -2299,70 +2232,9 @@ extern u8 lbl_1_bss_13642;
 extern f32 lbl_1_bss_13644;
 extern u8 *gAtBat;
 /* One point of the ball's path, six frames after the one before. */
-typedef struct { f32 x; f32 z; f32 height; f32 unkC; } PathPoint3D8C14;
-typedef struct { f32 x; f32 z; } Point3D8C14;
-typedef struct {
-    u8 pad0[0x1C];
-    u8 outs;                    /* 0x1C */
-    u8 pad1D[0xB0 - 0x1D];
-    PathPoint3D8C14 path[41];   /* 0xB0 */
-    u8 pad340[0x24];
-    Point3D8C14 before;         /* 0x364: last bounce but one */
-    Point3D8C14 bounce;         /* 0x36C */
-    Point3D8C14 stop;           /* 0x374 */
-    u8 pad37C[0x10];
-    Point3D8C14 second;         /* 0x38C: where the second man goes */
-    Point3D8C14 first;          /* 0x394: where the first one goes */
-    u8 pad39C[2];
-    u16 beforeTime;             /* 0x39E */
-    u16 bounceTime;             /* 0x3A0 */
-    u16 stopTime;               /* 0x3A2 */
-    u8 pad3A4[4];
-    u16 secondTime;             /* 0x3A8 */
-    u16 reboundTime;            /* 0x3AA */
-    u8 pad3AC[0x6C5 - 0x3AC];
-    u8 byHand;                  /* 0x6C5 */
-    u8 pad6C6[8];
-    u8 unk6CE;
-    u8 pad6CF[2];
-    u8 level;                   /* 0x6D1 */
-} Game3D8C14;
-typedef struct {
-    u8 pad0[0x28];
-    f32 x;                      /* 0x28 */
-    f32 z;                      /* 0x2C */
-    u8 pad30[0x3A];
-    u8 speed;                   /* 0x6A */
-    u8 pad6B[0x150 - 0x6B];
-} Fielder3D8C14;
-typedef struct {
-    u8 pad0[0x48];
-    u8 fielder;                 /* 0x48: who the ball goes to, 1-9 */
-    u8 pad49[7];
-    u8 unk50;
-    u8 pad51[0xB7];
-    f32 pace;                   /* 0x108 */
-    f32 stopPace;               /* 0x10C */
-    u8 pad110[0x40];
-    u8 unk150;
-    u8 unk151;
-    u8 unk152;
-    u8 unk153;
-    u8 unk154;
-    u8 pad155[0xB];
-    u16 catchTime;              /* 0x160 */
-    u16 otherTime;              /* 0x162 */
-    u16 backTime;               /* 0x164 */
-    u8 pad166[2];
-    Point3D8C14 catchPoint;     /* 0x168 */
-    Point3D8C14 otherPoint;     /* 0x170 */
-    Point3D8C14 backPoint;      /* 0x178 */
-} State3D8C14;
 #define GAME ((Game3D8C14 *)gMatch)
 #define STATE ((State3D8C14 *)gField)
-typedef struct { u8 pad0[0x150]; Fielder3D8C14 man[10]; } Men3D8C14;
 #define FIELDER (((Men3D8C14 *)gField)->man)
-typedef struct { u8 pad0[0x2A0]; Fielder3D8C14 man[9]; } OutMen3D8C14;
 #define MEN (((OutMen3D8C14 *)gField)->man)
 /* What the man who covers a base has to spare. */
 f32 s_margin = 1.02f;

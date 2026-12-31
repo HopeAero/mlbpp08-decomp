@@ -1,5 +1,6 @@
 /* Functions from 0x0008843C to 0x00089124 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -32,12 +33,6 @@ extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-#pragma cplusplus on
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_92A0[];
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -179,39 +174,7 @@ extern "C" void PitchList_Update(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 /* one pitch of a pitcher: its variant and its strength */
-struct Pitch_887A0 {
-    u8 type : 5;
-    u8 level : 3;
-};
-struct Palette_887A0 {
-    s32 count;
-    s32 *colors;
-};
-class Part_887A0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void show(int on);
-    u8 pad4[0x100 - 4];
-};
 /* the chart that shows the pitches a pitcher knows, one icon per direction */
-struct PitchChart_887A0 {
-    void *vtable;
-    u8 pad4[0x40 - 4];
-    u8 node[0x120 - 0x40];
-    Pitch_887A0 pitches[12];    /* 0x120 */
-    u8 pad12C[0x130 - 0x12C];
-    Part_887A0 back;            /* 0x130 */
-    Part_887A0 icons[12];       /* 0x230: six directions, first and second pitch */
-    Part_887A0 chosenIcon;      /* 0xE30 */
-    Part_887A0 flash;           /* 0xF30 */
-    Part_887A0 *level;          /* 0x1030 */
-    s32 colors[4];              /* 0x1034 */
-    Palette_887A0 palettes[4];  /* 0x1044 */
-    u8 shown[12];               /* 0x1064 */
-    u8 chosen;                  /* 0x1070 */
-    f32 angle;                  /* 0x1074 */
-    s32 mirrored;               /* 0x1078 */
-    u8 mode;                    /* 0x107C */
-};
 u32 s_icons_887A0[2][6] = {
     { 0x400CBE60, 0x400CBEA8, 0x400CBEF0, 0x400CBF38, 0x400CBF80, 0x400CBFC8 },
     { 0x400CBE60, 0x400CBFC8, 0x400CBF80, 0x400CBF38, 0x400CBEF0, 0x400CBEA8 }

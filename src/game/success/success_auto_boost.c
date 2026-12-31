@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -76,24 +77,7 @@ extern int SuccessAutoBoost_FindNextPitch(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern s16 gSuccessBoostCosts[];
 extern void SuccessBoostMenu_ApplyAbility(void *);
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-struct Obj20ABB0 {
-    u8 pad0[0xA0];
-    void *unkA0;
-    u8 padA4[0x12C];
-    V1FC75C *unk1D0[2];
-    s8 unk1D8, unk1D9, unk1DA, unk1DB;
-    u8 pad1DC[4];
-    f32 unk1E0;
-    u8 pad1E4[0x657];
-    s8 unk83B;
-};
 
-#pragma cplusplus reset
 extern s32 SuccessItem_Remove(void *, s32, s32);
 
 extern u8 lbl_1_bss_E850[];
@@ -117,17 +101,6 @@ extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern s16 lbl_1_bss_93F2;
 extern u32 SuccessBoostMenu_IsGambleReady(u8 *);
-
-#pragma cplusplus on
-struct Unk21E318 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(int);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct Unk205FD8 {
@@ -202,7 +175,6 @@ extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);

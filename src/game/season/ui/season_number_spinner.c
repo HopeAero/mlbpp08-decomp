@@ -1,5 +1,7 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -22,21 +24,11 @@ typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void
 typedef struct L57B958_Tbl { L57B958_Ptmf e[2]; } L57B958_Tbl;
 extern u8 lbl_1_rodata_3A8E0[];
 extern void SeasonNumberSpinner_InstallStepMethod(void *, L57B958_Ptmf *);
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void *ListCursor_Create(void *);
 extern void *lbl_1_data_14B630[];
-#pragma cplusplus on
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
-#pragma cplusplus reset
 extern void *SeasonNumberSpinner_Create(void *, s32, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_SetPos(void *, void *);
-#pragma cplusplus on
-class V578B { public: virtual void v0(); virtual void v1(); virtual void vf10(int); };
-#pragma cplusplus reset
-
 
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
@@ -169,7 +161,6 @@ extern void NumberText_SetAlign(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma scheduling on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -199,7 +190,6 @@ extern void NumberText_SetAlign(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off

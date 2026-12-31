@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -15,49 +16,7 @@
 #include "engine/2d/picture_group.h"
 #include "game/roster/packed_player.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
-typedef struct MatchSetup {
-    u8 pad0[4];
-    u16 teamAHome; /* 0x04: teamA plays at home */
-    u16 f6;
-    u8 pad8[5];
-    u8 fD;         /* 0x0D: Match_GetGameMode() */
-    u8 fE;         /* 0x0E: 2 in Season mode */
-    u8 padF;
-    s8 dh;         /* 0x10: designated hitter (the home team's league has one) */
-    u8 pad11[2];
-    u8 teamA;      /* 0x13 */
-    u8 teamB;      /* 0x14 */
-    u8 pad15[3];
-    u8 sideA;      /* 0x18: 0 when teamA is at home */
-    u8 sideB;      /* 0x19 */
-    u8 pad1A[5];
-    u8 stadium;    /* 0x1F: the home team's park, or 0x21/0x25 at random for a special game */
-    u8 pad20[0x12C];
-    u32 b0 : 3;    /* 0x14C bit fields, from the top bit */
-    u32 b3 : 2;
-    u32 b5 : 4;
-    u32 b9 : 1;
-    u32 b10 : 1;
-    u32 b11 : 2;   /* Schedule_GetWeather(date, home) */
-    u32 b13 : 1;
-    u32 b14 : 1;
-    u32 b15 : 1;
-    u32 b16 : 3;   /* 0 on event 7 days, else 3 */
-    u32 b19 : 3;
-    u32 b22 : 2;
-    u32 b24 : 1;
-    u32 b25 : 1;
-    u32 b26 : 1;
-    u32 b27 : 2;
-    u32 b29 : 3;
-} MatchSetup;
 /* Player record, word 0x5C: main fielding position (1 = pitcher). */
-typedef struct PlayerPos5C {
-    u8 pad0[0x5C];
-    u32 pad5C : 22;
-    u32 pos : 4;
-    u32 pad5C_6 : 6;
-} PlayerPos5C;
 static inline void SetPlayerPos(PlayerPos5C *player, u8 pos) {
     if (pos < 1) {
         pos = 1;
@@ -74,13 +33,6 @@ extern const s32 lbl_1_rodata_3DFF8[2];
 extern u8 lbl_1_data_15498C[12], lbl_1_data_154998[12], lbl_1_data_1549A4[12], lbl_1_data_154980[12], lbl_1_data_1549B0[12];
 extern u8 lbl_1_data_15495C[12], lbl_1_data_154968[12];
 /* Object with 32 numbered child icons on a layout. */
-typedef struct Obj605F00 {
-    u8 pad0[0x38];
-    void *m_38;
-    void *m_3C[0x20];
-    void *m_BC; /* layout */
-    u8 m_C0;
-} Obj605F00;
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -109,10 +61,6 @@ typedef struct Unk5F3978 {
 extern void *lbl_1_data_153F4C[];
 extern void *Schedule_GetSlot(void *, s32);
 #pragma cplusplus on
-class Unk5F0FCCDel {
-public:
-    virtual ~Unk5F0FCCDel();
-};
 class Ptr5F0FCC {
 public:
     Unk5F0FCCDel *p;
@@ -123,31 +71,10 @@ public:
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 
 #pragma cplusplus on
-class Obj60A7B0 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct VObj5F4DD4 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
 static inline void Call3C_5F4DD4(VObj5F4DD4 *o) {
     o->vf3C();
 }
@@ -156,11 +83,6 @@ static inline void Call10_5F4DD4(VObj5F4DD4 *o) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj606088 {
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 static inline void Del606088(VObj606088 *o) {
     if (o != 0) {
         o->vf08(1);
@@ -168,22 +90,6 @@ static inline void Del606088(VObj606088 *o) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj5EF468 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-};
 static inline void Call10_5EF468(VObj5EF468 *o) {
     o->vf10(0);
 }
@@ -192,14 +98,6 @@ static inline void Call3C_5EF468(VObj5EF468 *o, f32 a, f32 b) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj5F59EC {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-};
 static inline void Call5F59EC(VObj5F59EC *o) {
     o->vf1C();
 }
@@ -209,9 +107,6 @@ static inline void Call5F59EC(VObj5F59EC *o) {
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
-struct V5ED744 { virtual ~V5ED744(); };
-struct W5ED744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~W5ED744(); };
-struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 extern "C" PM5ED744 lbl_1_data_1538C8;
 typedef struct {
@@ -395,7 +290,6 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus on
-struct V5F14F8 { virtual void v08(); virtual void v0C(); virtual s32 v10(s32); virtual s32 v14(s32); };
 static inline s32 v14_5F14F8(void *o, s32 x) { return ((V5F14F8 *)o)->v14(x); }
 static inline s32 v10_5F14F8(void *o, s32 x) { return ((V5F14F8 *)o)->v10(x); }
 #pragma cplusplus reset
@@ -433,12 +327,6 @@ static inline s32 v10_5F14F8(void *o, s32 x) { return ((V5F14F8 *)o)->v10(x); }
 #pragma use_lmw_stmw on
 
 /* Records of the two 0x696-entry tables of the block built by SeasonData_Clear. */
-typedef struct Unk5F3AE4 {
-    u8 unk0[0x18];
-} Unk5F3AE4;
-typedef struct Unk5F3B14 {
-    u8 unk0[0x84];
-} Unk5F3B14;
 /* The 0x119828-byte block that SeasonSaveBlock_Init allocates at +0x60 (SeasonWork_FillSave saves it). */
 typedef struct Unk5F3884 {
     u8 unk0[0x47D9C];                   /* SeasonData_ClearLeague */
@@ -456,15 +344,6 @@ typedef struct Unk5F3884 {
 
 
 /* Tail of the Season block: three plain words and four packed ones; only the low bits of each are kept. */
-typedef struct Unk5F3B54 {
-    u32 w0;
-    u32 w1;
-    u32 w2;
-    u32 x3 : 28; u32 v3 : 4;
-    u32 x4 : 28; u32 v4 : 4;
-    u32 x5 : 24; u32 v5 : 8;
-    u32 x6 : 25; u32 v6 : 7;
-} Unk5F3B54;
 
 
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */

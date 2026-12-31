@@ -1,5 +1,7 @@
 /* Functions from 0x006D8484 to 0x006D95C8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -47,9 +49,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 void ShopCardList_StartScroll(void *);
 void ScrollBar_SetPosition(void *, s32, s32);
 #pragma cplusplus on
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
 struct Del_6E0C6C {
     static void operator delete(void *p) { Memory_Delete(p); }
 };
@@ -63,12 +62,6 @@ class D9134Obj {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual s32 vf1C();
-};
-class D9324Obj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32);
-    virtual void vf14(); virtual void vf18(void *); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28();
 };
 extern const f32 lbl_1_rodata_44CE0[];
 extern "C" void ShopCardList_ShowTeam(struct S6D8E18 *);
@@ -608,14 +601,6 @@ s32 ShopItem_FindByBattingForm(s32 value) {
 }
 #pragma function_align reset
 #pragma cplusplus on
-class D954CObj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32 index); virtual void vf40(); virtual void vf44();
-    virtual void vf48();
-};
 extern "C" void *ShopItemRow_New(s32 arg0) {
     void *obj = Memory_NewInHeap(0x4F0, 1);
     if (obj != 0) {
@@ -632,20 +617,11 @@ extern "C" void *ShopItemRow_New(s32 arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V6D9854 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
 #pragma dont_inline off
 static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-struct V6D9AD8 {
-    virtual void v8();
-    virtual void vC();
-    virtual void v10(s32);
-};
 static inline void A6D9AD8(void *p, s32 a) { ((V6D9AD8 *)p)->v10(a); }
 #pragma cplusplus reset
 

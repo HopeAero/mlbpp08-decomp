@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/system/popup.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/glyph_text.h"
@@ -15,12 +16,6 @@ extern u8 *gMatch;
 
 #pragma cplusplus on
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 typedef void (P25E::*P25EFn)(int);
 
 #pragma dont_inline on
@@ -99,8 +94,6 @@ extern "C" {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u8 a, b, c, d[13]; } E265184;
-typedef struct { E265184 e[300]; s32 n; } H265184;
 static inline E265184 *get265184(H265184 *h, s32 k) {
     if (k >= 0 && k <= h->n) return &h->e[h->n - k];
     return 0;
@@ -210,56 +203,6 @@ extern "C" { }
 #pragma cplusplus reset
 
 #pragma cplusplus  on
-class V26FA7C {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual s32 v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual s32 v44(s32);
-    virtual s32 v45();
-    virtual void v46();
-};
 static inline s32 a26FA7C(void *o) { return ((V26FA7C *)o)->v13(); }
 static inline s32 b26FA7C(void *o, s32 x) { return ((V26FA7C *)o)->v44(x); }
 static inline s32 c26FA7C(void *o) { return ((V26FA7C *)o)->v45(); }
@@ -317,12 +260,6 @@ struct Vec275804 { f32 x, y; } __attribute__((aligned(16)));
 #pragma legacy_struct_alignment on
 #pragma fp_contract off
 #pragma cplusplus  on
-struct O275804 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32); virtual void vf40(const void *);
-};
 extern "C" {
 }
 #define P(o) (*(void **)(self + (o)))
@@ -369,11 +306,6 @@ extern "C" {
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-struct O277B90 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
-    virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
-};
 struct V2_277B90 { f32 x, y; } __attribute__((aligned(16)));
 extern "C" {
 }
@@ -1252,8 +1184,6 @@ void* Popup_GetLineSource(s32 arg0) {
 }
 #pragma function_align 4
 #pragma dont_inline off
-typedef struct { u16 code[5]; } Word27903C;
-typedef struct { u16 code[2]; } Forms27903C;
 __declspec(section ".rodata") static Word27903C lbl_1_rodata_22E30 = { { 238, 231, 234, 239, 0xFFFF } };
 __declspec(section ".rodata") static Forms27903C forms27903C_22E3C = { { 220, 221 } };
 /* compares n codes of two 16-bit texts */

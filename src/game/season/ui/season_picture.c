@@ -1,5 +1,7 @@
 /* Functions from 0x005E9A90 to 0x005EB2E4 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -28,22 +30,7 @@
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
 #pragma cplusplus on
-struct V5EC670Cls { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(s32); };
-struct Obj5E85Del {
-    virtual void vf08(int);
-};
-struct Del5ED0F4 { virtual ~Del5ED0F4(); };
-class Obj5E6988 {
-public:
-    u8 pad0[0x44];
-    int state;
-    u8 pad48[0x10];
-    f32 f58;
-};
 typedef void (Obj5E6988::*Obj5E6988Fn)();
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObjV08 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -81,8 +68,6 @@ extern void *PlayerRowHolder_Get(void *);
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

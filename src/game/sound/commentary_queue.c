@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/system/task.h"
 #include "game/sound/commentary_facts.h"
 #include "game/ui/points_screen.h"
@@ -20,7 +21,6 @@ extern s32 Commentary_IsBottomHalf(void);
 extern const f32 lbl_1_rodata_132A4;
 
 typedef struct { s32 unk_0x0; s32 unk_0x4; s32 unk_0x8; } Entry3AFD0;
-typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 typedef struct { s32 unk_0x0; s32 unk_0x4; s32 unk_0x8; s32 unk_0xC; s32 unk_0x10; s32 unk_0x14; s32 unk_0x18; } Entry3BBD8;
 typedef struct { void *vt; s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; } Obj182094;
 extern Entry3BBD8 gPitchingForms[];

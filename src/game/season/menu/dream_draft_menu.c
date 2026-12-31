@@ -1,5 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -37,14 +40,8 @@
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 extern "C" void CursorFrame_SetKind(void *, s32);
-struct Ptmf655A20 {
-    u8 pad[0x2B98];
-    void (Ptmf655A20::*pmf)();
-};
 extern "C" void Screen_Update(void *);
 extern "C" void *SeasonShop_DestroyMoneyHolder(void *, int);
-struct VObjDel649A74 { virtual ~VObjDel649A74(); };
-struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
 
 extern void *lbl_1_data_15B018[];
@@ -60,19 +57,10 @@ extern void Screen_SetState(void *, int);
 extern void *SeasonModeTask_Get(void);
 void **fn_1_6644F0(void **);
 extern void __construct_array(void *, void *, void *, int, int);
-#pragma cplusplus on
-class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
-#pragma cplusplus reset
 typedef struct { u32 a[55]; } Tbl40710;
 extern const s32 lbl_1_rodata_40710[];
 extern void *SeasonMessagePanel_SetMessageText(void *, void *);
 extern void *SeasonMessagePanelHolder_Get(void *);
-#pragma cplusplus on
-class Obj66FF00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj660128 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-#pragma cplusplus reset
 extern s32 lbl_1_data_15ADA8[4];
 extern s32 lbl_1_data_15ADB8[4];
 extern void *ArrangeExportColumnHolder_Get(void *);
@@ -87,8 +75,6 @@ extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-struct T555A84 { s32 a, b, c; };
-struct TT555A84 { struct T555A84 t[4]; };
 extern __declspec(section ".rodata") void *lbl_1_rodata_40810[];
 extern f32 lbl_1_data_15B260[];
 extern void *lbl_1_data_15B278[];
@@ -101,58 +87,13 @@ u8 *SeasonSetup_GetExpansionChoice(void *arg0);
 s32 Season_GetPlaceRecord(s32);
 extern void *Text_GetSeasonText(s32, s32);
 extern void HelpBox_SetText(void *, void *);
-#pragma cplusplus on
-struct Obj661704Base {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-    virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC();
-    virtual void vfF0(); virtual void vfF4();
-};
-struct Obj661704 : Obj661704Base {
-    char pad[0x2B94];
-    void *rosterCheck;
-};
-#pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 void* fn_1_E4D1C();
 #pragma cplusplus on
-struct VObj652B {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(int, int);
-};
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObj65D {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" VObj65D *CursorFrameHolder_Access(void *);
 #pragma cplusplus reset
 extern void *CursorFrameHolder_Destroy(void *, s32);
@@ -163,11 +104,6 @@ extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
@@ -182,13 +118,6 @@ extern void fn_1_6C72F8(void);
 extern void SeasonTravelDayAdvance_Create(void);
 extern void HelpBoxHolder_Init(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
-#pragma cplusplus on
-struct VObj64B {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern s32 Finance_GetMoney(void);
 void SeasonScreen_Refresh(void *);
 void fn_1_14348(void *);
@@ -196,11 +125,6 @@ extern void *memset(void *, int, unsigned long);
 void *DreamDraftMenu_Create(void *);
 int fn_1_62FAF8(void *);
 void fn_1_17308(void *);
-typedef struct Unk55CDA8 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk55CDA8;
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
@@ -224,7 +148,6 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 void SeasonMessagePanelHolder_Init(int* arg0, int arg1);
 s32 Screen_GetLayer(void *, s32);
-
 
 #pragma cplusplus reset
 
@@ -256,9 +179,6 @@ extern "C" int ArrangeExport_SelectOption(VObj661D18 *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
@@ -285,7 +205,6 @@ s32 Input_IsDeletePressed(s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -340,9 +259,7 @@ void CursorFrameHolder_Set(void *, void *);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 
@@ -384,7 +301,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -407,7 +323,6 @@ void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 void *ListCursor_Destroy(void *, s32);
 void *ListCursor_Create(void *);
@@ -436,7 +351,6 @@ struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 void Screen_GoToNextScene(void *);
-
 
 #pragma dont_inline on
 
@@ -523,7 +437,6 @@ extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
-
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -709,9 +622,6 @@ void SeasonFieldMenu_Release(void *);
 
 extern void SeasonFieldMenu_Update(void *);
 #pragma cplusplus on
-struct Obj65FC00 {
-    char pad0[0x2BB0]; s32 m2BB0; char pad1[0x2BCC - 0x2BB4]; char m2BCC[12]; void *m2BD8;
-};
 typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
@@ -744,27 +654,9 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-struct VObj661D18 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
-};
-#pragma cplusplus reset
-
 extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
-struct V661980 { virtual void v08(s32, s32); };
 static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)
@@ -1032,17 +924,9 @@ void ArrangeExport_SizeCursor(void *arg0, void *arg1) {
 }
 
 /* A batting-order slot of the team data (Lineup_GetSavedWithoutDh/Lineup_GetSavedWithDh return 9 of them). */
-typedef struct L672E_Dst { u16 id; u16 a : 4; u16 b : 1; u16 rest : 11; } L672E_Dst;
 u8 Roster_GetSlotLevel(void *);
 #pragma cplusplus on
 /* One row of the MLB/AAA list (read back by ArrangeExport_ConfirmPlayers). */
-typedef struct RosterItem664 {
-    u16 id;       /* +0x0 */
-    u8 pad2[6];
-    bool isAAA;   /* +0x8: slot level 2 */
-    bool locked;  /* +0x9: in a lineup or in the Rotation_GetPitcher list */
-    u8 mode;      /* +0xA */
-} RosterItem664;
 typedef struct RosterScene664 {
     u8 pad0[0x2BAC];
     bool isAAA[44];   /* +0x2BAC */
@@ -1177,7 +1061,6 @@ void *SeasonShop_Destroy(void *arg0, s32 arg1) {
 }
 
 void *SeasonShop_Create(void *arg0);
-struct Rod16_6646 { u32 a, b, c, d; };
 extern __declspec(section ".rodata") struct Rod16_6646 lbl_1_rodata_40700;
 /* Creates the shop of Season for the scene manager. */
 void *SeasonShop_New(void *arg0) {
@@ -1265,9 +1148,6 @@ void SeasonShopList_RefreshResetButton(u8 *);
 void SeasonShopList_Reset(u8 *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
 #pragma cplusplus on
-struct V664888 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual s32 v4C();
-};
 static inline s32 v3C664888(void *o) { return ((V664888 *)o)->v3C(); }
 static inline s32 v4C664888(void *o) { return ((V664888 *)o)->v4C(); }
 /* One frame of the shop: puts goods in the order, takes them out, and buys or leaves. */

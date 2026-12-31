@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/save/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -30,9 +31,6 @@
 #include "game/edit/looks_editor.h"
 #include "game/ui/number_text.h"
 
-#pragma cplusplus on
-struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
-#pragma cplusplus reset
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
 extern void *PasswordNameScreen_New(void);
 extern int NameScreen_IsDone(void *);
@@ -74,37 +72,7 @@ struct S2CD238 {
 };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct VCls2D4A68 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj2D59C8 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern void PlayerSheet_SetInputLocked(void *, int);
-#pragma cplusplus on
-struct VCls2CC2C4 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C();
-    virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C();
-    virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C();
-    virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C();
-    virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(s32, s32);
-};
-#pragma cplusplus reset
 extern void *__construct_array(void *, void *, void *, s32, s32);
 
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -126,13 +94,9 @@ static inline void del2C4F78(VDelObj2C4F78 **pp) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-
 extern void Screen_Update(void *);
 
 #pragma cplusplus on
-struct V2C54CC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct N2C54CC : V2C54CC { u8 pad[0xdc]; };
-struct S2C54CC { u8 pad[0x4860]; N2C54CC n[8]; };
 #define P2C54CC ((S2C54CC *)self)
 
 #pragma cplusplus reset

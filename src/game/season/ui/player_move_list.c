@@ -1,5 +1,6 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -46,13 +47,6 @@ extern void *PlayerSearch_GetResultList(void *);
 extern u32 PlayerRanking_GetPlayer(void *, s32);
 #pragma cplusplus on
 struct V6863C0 { virtual s32 vf08(); virtual void vf0C(); };
-class Unk68546C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
 class Unk686654 {
 public:
     virtual void vf08();
@@ -502,7 +496,6 @@ void RosterPlan_AddCoveredKinds(void *, void *);
 void RosterPlan_FilterNeededPitchers(void *, void *);
 extern u8 *gDreamDraftPool;
 #pragma cplusplus on
-class V686090 { public: virtual s32 m0(); virtual void m1(); };
 static inline s32 m0_686090(void *o) { return ((V686090 *)o)->m0(); }
 static inline void m1_686090(void *o) { ((V686090 *)o)->m1(); }
 #pragma cplusplus reset

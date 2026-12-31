@@ -1,5 +1,6 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -13,9 +14,6 @@
 #else
 #endif
 extern s32 lbl_1_data_15F990[2];
-#pragma cplusplus on
-struct F7D0V { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(s32); };
-#pragma cplusplus reset
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_421E8[];
 void Pane_SetPos(void *, void *);
@@ -66,7 +64,6 @@ typedef struct OptionValues {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct V69A464Obj { virtual void vf8(s32); };
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_common_subs reset

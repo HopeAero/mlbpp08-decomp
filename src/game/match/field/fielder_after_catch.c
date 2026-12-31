@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/field/types.h"
 #include "game/match/field/fielder.h"
 #include "game/match/field/fielder_after_catch.h"
 #include "game/match/field/fielder_catch.h"
@@ -19,7 +21,6 @@ extern void Fielder_LookAhead(void);
 extern void Fielder_ChooseLook(void);
 extern f32 gFielderProbe[];
 
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern u16 Fielder_GetStickDir(u8);
 extern u8 Math_GetEighth(u16);
@@ -52,7 +53,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();
@@ -142,14 +142,6 @@ typedef struct Runner_352254 {
     /* 3C */ f32 distFromBase, ratioBack, ratioNext;
     u8 pad48[0xAC - 0x48];
 } Runner_352254;
-typedef struct Player_352254 {
-    u8 pad0[0x74];
-    /* 74 */ u8 unk74;
-    u8 pad75;
-    /* 76 */ u8 unk76;
-    u8 pad77[5];
-    /* 7C */ u8 unk7C[4];
-} Player_352254;
 typedef struct Fielder_352254 {
     s32 pad0;
     /* 04 */ Player_352254 *player;
@@ -327,11 +319,6 @@ typedef struct Match_352254 {
     /* 19F68 */ u8 unk19F68;
 } Match_352254;
 /* A moving point that is tested against the walls of the stadium. */
-typedef struct Mover_352254 {
-    /* 00 */ f32 x, y, z;
-    /* 0C */ f32 vx, vy, vz;
-    /* 18 */ s32 hit;
-} Mover_352254;
 #define PLAY_352254 ((Play_352254 *)gField)
 #define PLAY_VIEW_352254 ((const Play_352254 *)gField) /* only to look */
 #define PLAY_VIEW_352254 ((const Play_352254 *)gField) /* only to look */
@@ -430,9 +417,6 @@ static inline void tryStart353834(void *owner) {
 #pragma dont_inline reset
 
 /* A table of frame counts, indexed by the level of the fielder. */
-typedef struct {
-    const u8 *frames;
-} WaitTable;
 
 static inline WaitTable waitTable(const u8 *frames) {
     WaitTable waits;
@@ -523,10 +507,6 @@ static inline s32 isAtBase_356424(Fielder_352254 *man) {
 #pragma dont_inline off
 #pragma auto_inline off
 /* Where each fielder stood when the ball was hit. */
-typedef struct Trace_3577B0 {
-    f32 x, z;
-    u8 pad8[0x24 - 8];
-} Trace_3577B0;
 #define TRACE_3577B0(i) (((Trace_3577B0 *)(gAtBat + 0x379C8))[i])
 static inline void placeFrom_3577B0(u32 i, f32 (*places)[2]) {
     PLAY_352254->fielder[i].x = places[(u8)i][0];

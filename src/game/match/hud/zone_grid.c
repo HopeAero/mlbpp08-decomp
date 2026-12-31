@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -26,23 +27,6 @@ struct V713B4 {
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_88F0[26];
 #pragma cplusplus on
-struct S6F7C8 {
-    s32 state;
-    u8 unk4;
-    s32 unk8;
-    s32 unkC;
-    void (S6F7C8::*m10)();
-    void *unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    u8 unk2C;
-    s32 unk30;
-    s32 unk34;
-    void *unk38;
-    s32 unk3C;
-};
-struct Tbl6F674 { void (S6F7C8::*e[3])(); };
 extern Tbl6F674 lbl_1_data_8770;
 extern void (S6F7C8::*const __ptmf_null)();
 static inline s32 IsReady6FB04(void *mgr) {
@@ -61,30 +45,6 @@ extern int SaveBlock_GetKind(void *);
 #define RET_6B374 void *
 #define RETV_6B374 return arg0;
 #pragma cplusplus on
-struct V6EFF4 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18();
-};
-struct V6E0F0 {
-    virtual ~V6E0F0();
-    virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual s32 v1C();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct B6887C { char pad[0x38]; };
-struct C6707C : B6887C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual int v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual int v68();
-    char pad3C[0x318 - 0x3C];
-    int i318;
-    int i31C;
-};
 static inline int IsKind67(C6707C *t) { return t->i31C == 6 || t->i31C == 7; }
 static inline int IsState8Kind67(C6707C *t) { return t->i318 == 8 && IsKind67(t); }
 #pragma cplusplus reset
@@ -290,7 +250,6 @@ static inline s32 get_state_665F8(void) {
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma scheduling on
 
@@ -724,20 +683,6 @@ static inline void SetState6818C(void *ctx, s32 state) {
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-class V6D788 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C();
-};
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
 #pragma scheduling reset
 
@@ -878,7 +823,6 @@ static inline s32 IsC6FE7C(u8 *p)
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -888,7 +832,6 @@ static inline s32 IsC6FE7C(u8 *p)
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 #pragma cplusplus on
 extern "C" void Pane_SetRoot(void *, s32);
@@ -1251,14 +1194,6 @@ int fn_1_71E98(u8 *arg0) {
 }
 
 #pragma cplusplus on
-struct C71EAC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(u8);
-    char pad[0xb1c];
-    u8 flags[9];
-};
 
 /* Turns off the nine squares of the board. */
 extern "C" void ZoneGrid_ClearSquares(C71EAC *p) {
@@ -1270,9 +1205,6 @@ extern "C" void ZoneGrid_ClearSquares(C71EAC *p) {
 }
 
 #pragma cplusplus on
-struct Pair71F98 {
-    s32 v[2];
-};
 struct Info71F98 {
     s32 x0;
     Pair71F98 x4;

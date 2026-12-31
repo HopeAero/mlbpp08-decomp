@@ -1,5 +1,7 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -29,23 +31,9 @@ extern "C" s16 PlayerPlate_GetHeight(void);
 #pragma cplusplus reset
 extern u8 *Match_GetChangeState(void);
 
-typedef struct Unk24E004 {
-    void* unk0;
-} Unk24E004;
 
-typedef struct Unk24DEB0SubVTable {
-    u8 pad0[0x10];
-    void (*unk10)(void *, s32);
-} Unk24DEB0SubVTable;
 
-typedef struct Unk24DEB0Sub {
-    Unk24DEB0SubVTable *vtable;
-} Unk24DEB0Sub;
 
-typedef struct Unk24DEB0 {
-    u8 pad0[0x3860];
-    Unk24DEB0Sub unk3860;
-} Unk24DEB0;
 
 extern void CursorFrame_SetStill(void *, s32);
 
@@ -270,7 +258,6 @@ extern void Pane_SetPos(void *, void *);
 
 #pragma cplusplus on
 
-typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *x14; } P241B34;
 #define C241B34(p) ((P241B34 *)TeamPicker_GetEntry(p))
 #pragma opt_common_subs off
 
@@ -356,41 +343,7 @@ extern "C" {
 #pragma cplusplus on
 extern "C" void *fn_1_1B450(void *);
 
-class Unk2472D4Sub {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void unk10(s32);
-};
 
-class Unk248778 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void unkC0(s32, s32);
-    virtual void *vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0();
-    virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0();
-    virtual void vfE4();
-    virtual void unkE8();
-    virtual void unkEC();
-
-    u8 pad4[0x3384];
-    Unk2472D4Sub *unk3388;
-    Unk2472D4Sub *unk338C;
-    u8 pad3390[0x1030];
-    Unk2472D4Sub unk43C0;
-    u8 pad43C4[0xFC];
-    Unk2472D4Sub unk44C0;
-};
 
 #pragma cplusplus reset
 
@@ -433,14 +386,6 @@ public:
     s32 unk31B4;
     s32 unk31B8;
 };
-class Unk24EC24Sub {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40();
-    virtual void vf44(void *);
-};
 
 extern "C" void *Match_GetFieldingTeam(void);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
@@ -472,7 +417,6 @@ extern "C" {
 
 extern "C" s32 WarmUpGauge_SetValue(...);
 #pragma opt_propagation off
-struct S249DC4 { u8 p0[0x4090]; void *o90[1]; u8 p1[0x44a0 - 0x4094]; void *a[2]; void *b[2]; void *c[2]; u8 p2[0x4b04 - 0x44b8]; u8 *e[1]; };
 #define S ((S249DC4 *)self)
 #define P(o) (*(void **)(self + (o)))
 #define CP(f) ((void (*)(void *, void *))f)

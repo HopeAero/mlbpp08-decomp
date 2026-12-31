@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -33,7 +36,6 @@ extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 struct VObj5630BC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual s32 vf3C(); };
 extern "C" void Screen_Update(void *);
@@ -41,20 +43,12 @@ extern "C" void Screen_Update(void *);
 extern void NumberText_SetEra(void *, u16, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_SetPos(void *, void *);
-typedef struct { s32 a, b, c; } Words3_5739;
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
 
 extern void SeasonScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
-#pragma cplusplus on
-struct VObj562D68 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern s32 Screen_GetLayer(void *, s32);
 extern void *lbl_1_data_148F68[];
 extern void fn_1_17308(void *);
@@ -71,17 +65,9 @@ const s32 files563880[5] = { 0xBDE, 0xD4A, 0xFA4, 0x1039, 0 };
 const s32 rowCounts563880[2] = { 18, 29 };
 const s32 help563880[18] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 };
 const s32 yearHelp563880[29] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 };
-typedef struct Unk55CDA8 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk55CDA8;
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
 extern void Screen_Update(void *);
-typedef struct Unk5609EC {
-    Unk55CDA8 e[3];
-} Unk5609EC;
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 #pragma dont_inline on
@@ -93,36 +79,7 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 #pragma dont_inline reset
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
-class Unk56093C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-class Unk560C38 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C();
-    virtual void vf50(s32, s32);
-};
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-class Unk5608BC {
-public:
-    char pad[0x2B9C];
-    void (Unk5608BC::*cb)();
-};
-class Obj55EFBC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(void *); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual s32 vf64();
-};
 s32 lbl_1_data_148930[2] = { 0x400A1A6C, 0 };
 static s32 s_titleIds[2] = { 0x400A19B4, 0x400001B4 };
 static s32 s_iconIds[2] = { 0x400A2014, 0x40020CA4 };

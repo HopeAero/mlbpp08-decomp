@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -35,16 +36,12 @@
 #include "game/menu/display_style_menu.h"
 #include "game/roster/batting_record_panel.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-typedef struct T398330_A { u32 a, b, c; } T398330_A;
-typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
     Window_AddPicture(o, 0x945, x, 0x93E, p->b);
 }
-typedef struct LNode3FF27C { struct LNode3FF27C *next; struct LNode3FF27C *prev; } LNode3FF27C;
-typedef struct LList3FF27C { int pad; LNode3FF27C *first; LNode3FF27C *tail; } LList3FF27C;
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
     n->next = (LNode3FF27C *)&list->first;
@@ -52,10 +49,6 @@ static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     list->tail = n;
 }
 struct Ent3FF138;
-struct Vt3FF138 { char pad[0x44]; void (*vf44)(void *); void (*vf48)(void *); char pad3[0x10]; int (*vf5c)(void *); };
-struct Node3FF138 { struct Node3FF138 *next; struct Node3FF138 *prev; struct Ent3FF138 *data; };
-struct Ent3FF138 { struct Vt3FF138 *vt; char pad[0xe4]; int id; };
-struct Obj3FF138 { char pad[4]; struct Node3FF138 head; struct Ent3FF138 *cur; };
 static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
     struct Node3FF138 *n = self->head.next;
     if (&self->head == n) n = 0;
@@ -71,15 +64,6 @@ static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
     }
 }
 #pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-struct Node3FEF30 { Node3FEF30 *next; Node3FEF30 *prev; char *obj; };
-struct Sel3FEF30 {
-    int pad0;
-    Node3FEF30 *head;
-    int pad8;
-    int padC;
-    void **cur;
-};
 static inline char *Find3FEF30(Sel3FEF30 *self, int id) {
     Node3FEF30 *end = (Node3FEF30 *)((char *)self + 4);
     Node3FEF30 *n = self->head;
@@ -104,7 +88,6 @@ struct Cur3FEF30 {
     virtual void v44(); virtual void v48(); virtual void s17(); virtual void s18();
     virtual int v54();
 };
-struct LNode3FF2A8 { LNode3FF2A8 *next; LNode3FF2A8 *prev; VDel5557D4 *obj; };
 static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
     LNode3FF2A8 *node = *(LNode3FF2A8 **)(list + 4);
     if ((u8 *)node == list + 4) {
@@ -171,7 +154,6 @@ extern void *lbl_1_data_132170[];
 extern void *lbl_1_data_1321D0[];
 extern void *lbl_1_data_132230[];
 #pragma cplusplus on
-class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
 static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
 static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
@@ -180,18 +162,12 @@ static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((cha
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-class Obj38BA { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 

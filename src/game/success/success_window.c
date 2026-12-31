@@ -1,5 +1,6 @@
 /* Functions from 0x001EFBD0 to 0x001F170C of ovl_main. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -23,26 +24,6 @@ extern void *lbl_1_data_52AB0[];
 extern u8 lbl_1_bss_BA58[];
 extern s32 FileLoader_Request(void *, s32);
 extern void FileLoader_Release(void *, void *);
-#pragma cplusplus on
-class Obj1F01B0 {
-public:
-    virtual ~Obj1F01B0();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj1EA {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void vf1C(s32);
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
-#pragma cplusplus reset
 extern void *SuccessWindow_Create(void *);
 extern u8 *Picture_GetData(void *);
 
@@ -51,28 +32,6 @@ extern u8 *gGameState;
 extern s32 lbl_1_data_52AE8[][6];
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma cplusplus on
-class Obj1EF804 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38();
-};
-class Obj1F0AD8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
-class L1EFCA8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(s32, s32 = 0);
-};
 struct L1EFCA8_Ent { u8 pad[0x14]; u8 r; u8 g; u8 b; u8 pad2[0x1C - 0x17]; };
 struct L1EFCA8_List { u8 pad[0x16]; u16 count; L1EFCA8_Ent *ents; };
 #pragma cplusplus reset
@@ -247,7 +206,6 @@ extern void FileList_Load(void*);
 
 extern int FileList_IsLoaded(void *);
 
-
 extern void FileList_Release(void *);
 
 #pragma cplusplus reset
@@ -262,7 +220,6 @@ extern "C" void Picture_SetClipSides(void *arg0, s32 arg1, s32 arg2, s32 arg3, s
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void *ShortBag_Assign(void *arg0, void *arg1);
@@ -293,41 +250,6 @@ s32 ShortBag_GetCount(void *arg0);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Card1E6D1C { u8 id; u8 a[8]; };
-struct Left1E6D1C {
-    u8 z;
-    u8 flag0 : 1;
-    u8 flag1 : 1;
-    u8 flag2 : 1;
-    u8 flag3 : 1;
-    u8 rest : 4;
-    u32 a : 3;
-    u32 b : 3;
-    u32 c : 3;
-    u32 d : 3;
-    u32 e : 3;
-    u32 y : 1;
-    u32 f : 3;
-    u32 g : 3;
-    u32 h : 3;
-    u32 i : 3;
-    u32 j : 3;
-    u32 x : 17;
-    s16 used[9];
-    void clearSecond() { f = 0; g = 0; h = 0; i = 0; j = 0; }
-    void clearFlags() { flag0 = 0; flag1 = 0; flag2 = 0; flag3 = 0; }
-    void clearFirst() { a = 0; b = 0; c = 0; d = 0; e = 0; }
-};
-struct G1E6D1C {
-    u8 pad0[0x2A5B];
-    u8 unk2A5B;
-    Card1E6D1C cards[3][5];
-    u8 items[12];
-    u8 pad2AEF;
-    u32 unk2AF0[4];
-    u8 pad2B00[0x12C];
-    Left1E6D1C left;
-};
 namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 

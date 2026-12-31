@@ -1,5 +1,6 @@
 /* Functions from 0x8000F7C4 to 0x80010B40. */
 #include "common.h"
+#include "engine/model/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -23,14 +24,6 @@ void Node_Detach_80010AEC(void *);
 #ifdef __cplusplus
 }
 #endif
-
-#pragma cplusplus on
-struct VObj_80010A50 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 void Node_SetAlpha(void *, f32);
 extern void *LoadingSign_Destroy(u8 *arg0, s32 arg1);
@@ -182,11 +175,6 @@ public:
     u8 pad4[0xFC];
 };
 /* a picture on the screen; its scene node starts at 0x160 */
-struct Sprite_8000FA94 {
-    u8 pad0[0x160];
-    u8 node[0x40];
-    f32 x, y, z, w;
-};
 struct Rect_8000FA94 { u32 x, y, width, height; };
 struct Screen_8000FA94 {
     u8 pad0[0x38];
@@ -273,11 +261,6 @@ struct Color_8000FD3C {
     Color_8000FD3C(f32 red, f32 green, f32 blue, f32 alpha) { r = red; g = green; b = blue; a = alpha; }
 } __attribute__((aligned(16)));
 /* a picture on the screen; its scene node starts at 0x160 */
-struct Sprite_8000FD3C {
-    u8 pad0[0x160];
-    u8 node[0x40];
-    f32 x, y, z, w;
-};
 struct LetterRect_8000FD3C { u32 x, y, width, height; };
 /* loading screen: ten letters and their shadows */
 struct LoadingScreen_8000FD3C {

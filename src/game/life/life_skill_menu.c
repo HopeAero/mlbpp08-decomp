@@ -1,5 +1,7 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -27,7 +29,6 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/panel.h"
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 extern "C" void SeasonScreen_Refresh(void *);
 struct VObj4129D4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -35,12 +36,6 @@ struct VObj4129D4 {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38();
     virtual void vf3C(f32, f32);
-};
-class Obj2C44 {
-public:
-    virtual ~Obj2C44();
-    virtual void vf0C();
-    virtual void vf10(s32);
 };
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -57,13 +52,6 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC();
     virtual void vfC0(s32, s32);
 };
-struct VObj412AB8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *);
-};
 extern "C" VObj412AB8 *PlayerPlate_New(void *, s32);
 #pragma cplusplus reset
 void SeasonScreen_Build(void *);
@@ -72,7 +60,6 @@ void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_134238[];
 
-struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void LifeSkillGrid_NextPlace(f32 *arg0, u8 arg1, f32 *arg2, u8 *arg3, u8 *arg4, f32 arg5, f32 arg6);
 void Pane_SetPos(void *, void *);

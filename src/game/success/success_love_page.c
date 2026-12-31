@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -21,7 +22,6 @@
 #include "engine/file/surf_builder.h"
 
 #pragma cplusplus on
-struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
 struct VObj214AF8s { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); };
 #pragma cplusplus reset
 typedef void (*VF214AF8)(void *, int);
@@ -32,7 +32,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 
 extern void *Picture_AddFromImage(void *, void *, s16 *);
-
 
 #include "item_data.h"
 const s32 lbl_1_rodata_1A130[2] = { 0x104C, 0 };
@@ -53,17 +52,6 @@ u32 lbl_1_data_5A3B8[1] = {
 };
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
-
-#pragma cplusplus on
-struct Unk21E318 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(int);
-};
-#pragma cplusplus reset
 
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
@@ -130,14 +118,6 @@ extern void *SuccessDataMenu_Get(void);
 extern s32 SuccessDataMenu_IsEntryDone(void);
 extern u32 SuccessAssessmentPage_Slide(void*, int);
 extern void SuccessAssessmentPage_Build(void *);
-#pragma cplusplus on
-class V1FA7A0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int);
-};
-
-#pragma cplusplus reset
-
 
 #pragma dont_inline reset
 
@@ -241,13 +221,6 @@ extern "C" u32 SuccessAssessmentPage_Slide(void*, int);
 extern u32 SuccessAssessmentPage_Slide(void*, int);
 
 #pragma cplusplus on
-struct VObj_214050 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual void vf30(s32, s32, s32, s32);
-    virtual s32 vf34();
-};
 
 /* Slides the assessment page in or out sideways. */
 extern "C" u32 SuccessAssessmentPage_Slide(void *arg0, int arg1) {

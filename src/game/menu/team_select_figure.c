@@ -1,5 +1,6 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -27,19 +28,7 @@ void TeamSelectFigure_UpdateMotion(u8 *);
 #ifdef __cplusplus
 }
 #endif
-#pragma cplusplus on
-class VObj22E214 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
-#pragma cplusplus on
-struct Ptmf22B770 {
-    u8 pad[0xdc];
-    void (Ptmf22B770::*pmf)();
-};
-#pragma cplusplus reset
 extern const s32 lbl_1_rodata_1AC80[];
 extern s32 lbl_1_data_5FFE0[];
 extern s32 lbl_1_data_5FFEC[];
@@ -50,7 +39,6 @@ extern void *lbl_1_data_5FFF8[];
 typedef struct { f32 x, y, z; } Vec22B888;
 extern void *DressedModel_Create(void *);
 
-typedef struct { s32 a, b, c; } Data60090;
 extern void *lbl_1_data_5FF5C[];
 extern Data60090 lbl_1_data_5FF2C[4];
 extern f32 lbl_1_data_5FF1C[4];

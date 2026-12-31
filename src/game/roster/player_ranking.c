@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "pair.h"
 #include "game/arrange/pitcher_select_menu.h"
@@ -42,7 +43,6 @@ public:
 };
 #pragma cplusplus reset
 typedef struct { u32 a, b, c; } Unk58D2C0;
-typedef struct { s32 a, b, c; } Unk589D00;
 void *SearchCondition_InitWithData();
 extern s32 lbl_1_data_14CA2C;
 extern s32 lbl_1_data_14CA20[];
@@ -63,14 +63,6 @@ void PlayerScoreListIter_Init(void *, s32, s32);
 void SearchCondition_Init(u32 *);
 void SearchCondition_InitWithValues();
 #pragma cplusplus on
-class Vt593Dtor {
-public:
-    virtual void vf08(s32);
-};
-class VDel_58C90C {
-public:
-    virtual ~VDel_58C90C();
-};
 struct Node_58C594 {
     virtual void vf08(int);
     Node_58C594 *next;
@@ -133,9 +125,6 @@ void NumberPairList_CreateFromMap(void *, void *);
 void *NumberPairListPtr_GetList(void *);
 void *NumberPairListIter_Get(void *);
 void *NumberPairListIter_Next(void *);
-#pragma cplusplus on
-struct V58C344 { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-#pragma cplusplus reset
 void *NumberPairListPtr_Destroy(void *, int);
 int NumberPairListIter_NotEqual(void *, void *);
 void NumberPairList_End(void *, void *);

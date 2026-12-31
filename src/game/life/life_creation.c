@@ -1,5 +1,7 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/memory.h"
 #include "pair.h"
 #include "engine/gfx/random.h"
@@ -10,31 +12,6 @@
 #include "game/roster/packed_player.h"
 #include "game/ui/glyph_text.h"
 #include "game/life/life_growth_extra.h"
-typedef struct Fn4A2A60Obj {
-    u8 pad0[0x4C];
-    u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
-    u32 pad50;
-    u32 a54_0 : 12; u32 a54_12 : 20;
-    u32 pad58;
-    u32 a5C_0 : 22; u32 a5C_22 : 4; u32 a5C_26 : 6;
-    u32 pad60[2];
-    u32 a68_0 : 20; u32 a68_20 : 3; u32 a68_23 : 4; u32 a68_27 : 5;
-    u32 a6C_0 : 8; u32 a6C_8 : 4; u32 a6C_12 : 4; u32 a6C_16 : 4; u32 a6C_20 : 4; u32 a6C_24 : 8;
-    u32 pad70[2];
-    u32 a78_0 : 6; u32 a78_6 : 8; u32 a78_14 : 16; u32 a78_30 : 2;
-    u32 pad7C;
-    u32 a80_0 : 20; u32 a80_20 : 11; u32 a80_31 : 1;
-    u32 a84_0 : 4; u32 a84_4 : 5; u32 a84_9 : 23;
-} Fn4A2A60Obj;
-typedef struct { u8 v[10]; } Stats4ADD94;
-typedef struct {
-    u32 : 27, a64_27 : 2, a64_29 : 2, : 1;
-    u32 a68_0 : 2, : 6, a68_8 : 2, a68_10 : 2, a68_12 : 2, : 4, a68_18 : 2, : 12;
-    u32 : 24, a6C_24 : 2, a6C_26 : 3, a6C_29 : 3;
-    u32 a70_0 : 1, a70_1 : 2, : 4, a70_7 : 1, : 9, a70_17 : 2, a70_19 : 2, a70_21 : 2, : 4, a70_27 : 2, a70_29 : 2, a70_31 : 1;
-    u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
-    u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
-} Flags4ADD94;
 static inline u8 GetStat4ADD94(Stats4ADD94 *s, s32 i) { return s->v[i]; }
 static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 extern void LifeCreation_GiveBreakingBalls(void *, Fn4A2A60Obj *, s32);
@@ -46,7 +23,6 @@ public:
     virtual void vf08(s32);
 };
 struct L4AEFF8 { s32 unk0; s32 unk4; };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 struct H4AEFF8 {
     void *vtbl;
@@ -65,11 +41,6 @@ struct O4AEFF8 {
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
 #pragma force_active reset
-#pragma cplusplus on
-struct fn_1_49E8A0_child {
-    virtual void vf08(s32 arg);
-};
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 
@@ -158,7 +129,6 @@ struct fn_1_49E8A0_child {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -178,7 +148,6 @@ struct fn_1_49E8A0_child {
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 #pragma dont_inline on
 
@@ -222,7 +191,6 @@ u8 PackedPlayer_GetPitchType(void *, u8);
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 void **fn_1_4AB914(void **arg0) {
     extern void *lbl_1_data_13DA70[];

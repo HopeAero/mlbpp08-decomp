@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -27,20 +28,11 @@ void *RecordWatch_Open(void);
 }
 #endif
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 typedef struct { u32 unk0; u32 unk4; u32 unk8; u8 unkC; } Entry52A2B0;
 /* One result to enter in the records: two values, each tried in two tables. */
-typedef struct Record52A088 {
-    u16 id;
-    s32 best;        /* +0x04 */
-    u32 value[2];    /* +0x08 */
-    s32 kindB[2];    /* +0x10 */
-    s32 kindA[2];    /* +0x18 */
-    s32 index[2];    /* +0x20 */
-} Record52A088;
 typedef struct { void **vt; u8 pad[0x30]; void *p34; u8 pad2[0x3C]; void *p74; } O527E8C;
 
 #pragma cplusplus on
@@ -53,23 +45,8 @@ class Dtor527E8C {
 public:
     virtual ~Dtor527E8C();
 };
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
-class VObj526550 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
 struct ParticleVec5284E0 { f32 x, y, z, w; };
 struct ParticlePair5284E0 { u32 a, b; };
 union ParticleRow5284E0 {
@@ -87,7 +64,6 @@ struct ParticleC5284E0 {
     f32 unk88;
     f32 unk8C;
 };
-struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -98,8 +74,6 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
     c[3] = a;
 }
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } Tri53FAD0;
-typedef struct { s32 *ptr; s32 w4; s32 w8; u8 bC; } Entry53FD44;
 #pragma force_active on
 static Entry53FD44 s_tblA0_53FD44[0x21] = { { (s32 *)1, 0, 0, 0 } };
 static Entry53FD44 s_tbl2B0_53FD44[4][6] = { { { (s32 *)1, 0, 0, 0 } } };
@@ -131,7 +105,6 @@ struct Vec4A16 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 extern Ent532 *gMatch;
 void *memset(void *, int, unsigned long);
 
@@ -141,7 +114,6 @@ void *memset(void *, int, unsigned long);
 
 #pragma dont_inline on
 #pragma cplusplus on
-class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s32); };
 #define VC(o) ((O525424 *)(o))->f10(1)
 
 #pragma cplusplus reset
@@ -178,7 +150,6 @@ class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class VObj5270E4 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct Obj527F58 {
     /* 0x00 */ u8 unk_00[0x38];
     /* 0x38 */ s32 unk38;
@@ -608,9 +579,6 @@ s32 ParticleEmitter_AddParticle(u8 *self, struct ParticleC5284E0 *src) {
 
 extern void *gRecordWatch[];
 #pragma cplusplus on
-struct Base528884 {
-    ~Base528884() {}
-};
 struct Single528884 : Base528884 {
     ~Single528884() {}
     static void operator delete(void *p) {
@@ -665,8 +633,6 @@ extern "C" s32 RecordWatch_TryBreak(Entry52A2B0 *entries, u32 kind, s32 index, u
 #pragma opt_propagation off
 #pragma function_align 4
 #pragma use_lmw_stmw on
-typedef struct { u16 v; u8 pad[0xa]; u32 id; u8 pad2[0x1c]; } P529D50;
-typedef struct { u8 pad[0xf8]; P529D50 e[40]; } L529D50;
 static inline u16 find529D50(L529D50 *l, u32 id) {
     for (u8 i = 0; i < 40; i++) {
         P529D50 *e = &l->e[i];
@@ -676,7 +642,6 @@ static inline u16 find529D50(L529D50 *l, u32 id) {
 }
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u8 pad[0x24]; u16 v24, v26; u32 pad28a : 16; s32 kind : 4; u32 rest : 12; } R529754;
 typedef struct { s32 a, b; u32 c; u8 d; u8 pad[3]; } E529754;
 extern "C" {
 extern "C" s32 Match_IsSeasonMode(void);
@@ -1093,8 +1058,6 @@ s32 RecordWatch_TryTie(Entry52A2B0 *entries, u32 kind, s32 index, u32 a, u32 b) 
 }
 #pragma function_align 4
 #pragma c99 on
-typedef struct { u16 v; u8 pad[0xa]; u32 id; u8 pad2[0x1c]; } P52A394;
-typedef struct { u8 pad[0xf8]; P52A394 e[40]; } L52A394;
 static inline u16 find52A394(u32 *pid, L52A394 **pl) {
     u8 i;
     u32 x = *pid;

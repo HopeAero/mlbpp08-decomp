@@ -1,5 +1,6 @@
 /* Functions from 0x005BB9C8 to 0x005BE6D0 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -31,16 +32,9 @@
 extern void *lbl_1_data_14FA60[];
 extern void *lbl_1_data_14F990[];
 extern void TeamScoreList_Clear(void *);
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern u8 *TeamRanking_GetRow(u8 *, s32, s32);
 extern u8 TeamRanking_GetLeagueIndex(void *, void *);
@@ -234,16 +228,6 @@ extern "C" void TeamName_ShowTeam(u8 *arg0, s32 arg1) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObj5BBC9C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(s32);
-};
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec5BBC9C;
 extern "C" s32 TeamName_AddPicture(u8 *);
 extern "C" void Picture_LoadPalettes(void *, s32, void *);
@@ -323,12 +307,6 @@ void TeamName_SetTextX(void *arg0, f32 arg1) {
 }
 
 #pragma cplusplus on
-class VCls5BC0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" s32 TeamName_AddPicture(u8 *arg0) {
     if (*(void **)(arg0 + 0xE8) != 0) {
         return 1;
@@ -1042,35 +1020,8 @@ typedef struct Unk5BD834 {
     u32 pad : 12;
 } Unk5BD834;
 
-typedef struct Unk5BD944 {
-    u32 unk0;
-    u32 a : 10;
-    u32 b : 10;
-    u32 pad : 12;
-} Unk5BD944;
 
-typedef struct Unk5BDE6C {
-    u32 unk0;
-    u32 unk4;
-    u32 pad8 : 10;
-    u32 c : 10;
-    u32 d : 10;
-    u32 e : 2;
-    u32 unkC[3];
-    s32 pad18 : 20;
-    s32 s : 10;
-    s32 f : 2;
-} Unk5BDE6C;
 
-typedef struct Unk5BDA14 {
-    u32 unk0;
-    u32 a : 10;
-    u32 b : 10;
-    u32 c : 10;
-    u32 pad4 : 2;
-    u32 d : 10;
-    u32 pad8 : 22;
-} Unk5BDA14;
 
 typedef struct Unk5BE288 {
     u32 unk[5];
@@ -1081,14 +1032,6 @@ typedef struct Unk5BE288 {
     u32 pad18 : 22;
 } Unk5BE288;
 
-typedef struct Unk5BDF48 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 a : 10;
-    u32 b : 10;
-    u32 pad : 12;
-} Unk5BDF48;
 
 typedef struct Unk5BE018 {
     u32 unk0;

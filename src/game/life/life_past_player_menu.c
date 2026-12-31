@@ -1,5 +1,6 @@
 /* Functions from 0x00417998 to 0x004188EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -32,9 +33,6 @@ public:
     virtual ~VObj417998();
     virtual void vf0C();
     virtual void vf10(int);
-};
-struct D6A40_Del {
-    virtual ~D6A40_Del();
 };
 struct D890C_Holder {
     D6A40_Del *object;

@@ -1,5 +1,6 @@
 /* Functions from 0x00425B94 to 0x004265A0 of ovl_main. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -32,18 +33,6 @@ extern void LifeBatterStatsMenu_Build(void *);
 void *LifeBatterStatsMenu_Create(void *arg0);
 extern void *lbl_1_data_135400[];
 extern void *Math_SetPoint(void *, f32, f32);
-#pragma cplusplus on
-class Obj425D84 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-class Obj425D24 {
-public:
-    virtual ~Obj425D24();
-};
-#pragma cplusplus reset
 
 void CursorFrame_SetStill(void *, s32);
 
@@ -127,12 +116,6 @@ void LifeBatterStatsMenu_BuildStep(void *arg0) {
 }
 #pragma push
 #pragma cplusplus  on
-class V4260B4 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14();
-    virtual void v18(); virtual void v1C(s32); virtual void v20(); virtual void v24();
-    virtual void v28(f32, f32);
-};
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -309,56 +292,6 @@ void *LifeBattingStatsMenu_New(s32 arg0) {
 /* Starts the screen of batting statistics. */
 
 #pragma cplusplus on
-class O426898 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
-class V426898 { public:
-    virtual void u0();
-    virtual void u1();
-    virtual void u2();
-    virtual void u3();
-    virtual void u4();
-    virtual void u5();
-    virtual void u6();
-    virtual void u7();
-    virtual void u8();
-    virtual void u9();
-    virtual void u10();
-    virtual void u11();
-    virtual void u12();
-    virtual void u13();
-    virtual void u14();
-    virtual void u15();
-    virtual void u16();
-    virtual void u17();
-    virtual void u18();
-    virtual void u19();
-    virtual void u20();
-    virtual void u21();
-    virtual void u22();
-    virtual void u23();
-    virtual void u24();
-    virtual void u25();
-    virtual void u26();
-    virtual void u27();
-    virtual void u28();
-    virtual void u29();
-    virtual void u30();
-    virtual void u31();
-    virtual void u32();
-    virtual void u33();
-    virtual void u34();
-    virtual void u35();
-    virtual void u36();
-    virtual void u37();
-    virtual void u38();
-    virtual void u39();
-    virtual void u40();
-    virtual void u41();
-    virtual void u42();
-    virtual void u43();
-    virtual void u44();
-    virtual void u45();
-    virtual void msg(void *, s32);
-};
 static inline void msg426898(void *p, void *m, s32 a) { ((V426898 *)p)->msg(m, a); }
 static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 #define SND(x) Sound_PlayEffect(Engine_GetSound(), x)

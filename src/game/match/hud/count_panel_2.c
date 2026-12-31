@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -14,18 +15,11 @@
 #include "game/ui/number_text.h"
 extern u8 lbl_1_data_40EF8[];
 #pragma cplusplus on
-struct V1CE0EC { virtual ~V1CE0EC(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern u8 *gGameState;
 
 extern u8 *gMatch;
-
 
 #pragma dont_inline on
 

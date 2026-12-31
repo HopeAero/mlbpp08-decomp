@@ -1,5 +1,7 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -20,14 +22,9 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
 /* A screen position packed as x in the high half and y in the low half. */
-typedef struct PackedPos {
-    s16 x;
-    s16 y;
-} PackedPos;
 
 #pragma cplusplus on
 
-struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
@@ -40,13 +37,7 @@ void SeasonScreen_Init(void *);
 
 #pragma optimize_for_size reset
 
-
-
 void Screen_RunState(void *);
-
-#pragma cplusplus on
-struct VDel436128 { virtual void vf08(int); };
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -85,7 +76,6 @@ struct VDel436128 { virtual void vf08(int); };
 void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
 typedef struct S436C08 S436C08;
 void LifeRumorsMenu_Build(S436C08 *);
-
 
 void Pane_SetPos(void *, void *);
 #pragma cplusplus on

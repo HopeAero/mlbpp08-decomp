@@ -1,5 +1,7 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -42,25 +44,17 @@ typedef struct L4BF290_Obj {
     void* unk390[3];
 } L4BF290_Obj;
 
-#pragma cplusplus on
-struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
-#pragma cplusplus reset
 typedef struct { s32 x, y, z; } L4BE9A0_Tri;
 typedef struct { L4BE9A0_Tri e[2]; } L4BE9A0_Tbl;
 extern void LifeAmountInput_CopyStep(void *, s32 *);
 extern void *LifeAmountInput_Create(void *, void *, void *, void *);
 extern f64 sin(f64);
-#pragma cplusplus on
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-
 
 #pragma dont_inline on
 

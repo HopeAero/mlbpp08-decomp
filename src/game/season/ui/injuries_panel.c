@@ -1,5 +1,6 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -18,22 +19,12 @@
 #include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
-struct SeasonDayTask {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void Start(); /* +0x20 */
-};
 #pragma cplusplus reset
 extern s32 lbl_1_bss_2096C[3]; /* [0]: the number of seasons (10) */
 extern const s32 lbl_1_rodata_3D918[11]; /* events 1-10, 12: news of the first kind */
 extern const s32 lbl_1_rodata_3D944[5];  /* events 13-17: news of the second kind */
 s32 Season_IsStartOfMonth(void *, s32, void *);
 #pragma cplusplus on
-struct VObjDel5EBDCC { virtual ~VObjDel5EBDCC(); };
 class Ptr5EBDCC {
 public:
     VObjDel5EBDCC *p;
@@ -59,7 +50,6 @@ public:
         inline ~PtrEC() { if (p != 0) p->vf18(1); }
     } m_EC;
 };
-struct V5EBDCCDel { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~V5EBDCCDel(); };
 class PtrEC2 {
 public:
     V5EBDCCDel *p;
@@ -69,13 +59,6 @@ public:
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus reset
-class Obj5E6988 {
-public:
-    u8 pad0[0x44];
-    int state;
-    u8 pad48[0x10];
-    f32 f58;
-};
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);

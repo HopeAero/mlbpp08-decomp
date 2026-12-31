@@ -1,5 +1,7 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
@@ -256,21 +258,7 @@ static inline u32 kind198FB4(u8 *p) {
 
 #pragma cplusplus on
 /* a frame made of nine sprites: four corners, four sides that grow, and the middle */
-struct Point_19D0B4 {
-    f32 x, y, z, w;
-    Point_19D0B4() { x = y = z = 0.0f; w = 1.0f; }
-};
 typedef Point_19D0B4 Place_19D0B4 __attribute__((aligned(16)));
-struct SpriteInfo_19D0B4 {
-    s16 pad0[2];
-    s16 left, top, right, bottom;
-    s16 texture[4];
-};
-struct Sheet_19D0B4 {
-    u8 pad00[0x18];
-    SpriteInfo_19D0B4 *sprites;
-    void *colours;
-};
 extern "C" {
 void *memset(void *, int, unsigned long);
 void *Picture_ResolveData(s32, u32);
@@ -376,27 +364,7 @@ static inline s32 Measure19DE38(f32 *first, f32 *last, u32 kind) {
 #pragma function_align 4
 
 #pragma cplusplus on
-struct Obj19E5F4 {
-    virtual void release() = 0;
-};
-struct Sub19E5F4 {
-    u8 pad[0x110];
-};
 /* The 0x2A0-byte object PictureModel_CreateFromGroup builds and PictureModel_Destroy destroys. */
-struct Self19E5F4 {
-    void *vt;
-    u8 pad4[0xF8];
-    u16 count;
-    u8 padFE[6];
-    void **items;
-    void *buf108;
-    void *buf10C;
-    u8 sub110[0x18];
-    Obj19E5F4 *obj128;
-    u8 pad12C[4];
-    Sub19E5F4 sub130;
-    Obj19E5F4 *obj240;
-};
 #pragma cplusplus reset
 #pragma dont_inline off
 #pragma opt_unroll_loops off

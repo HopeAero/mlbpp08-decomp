@@ -1,5 +1,7 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -21,38 +23,12 @@ void AllStarHeading_SetPosition(void *, s32);
 extern u32 lbl_1_data_150338[2];
 extern u32 lbl_1_data_150340[1];
 extern void *Picture_AddFromFile(void *, s32, u32, u32);
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, int, int);
 extern void Window_Clear(void *);
-#pragma cplusplus on
-class VCls5B9 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
-#pragma cplusplus reset
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
@@ -73,7 +49,6 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
-
 
 extern void *PictureHolder_Destroy(void *, s32);
 
@@ -140,16 +115,6 @@ void *Window_New(void);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VCls5BC0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -381,23 +346,6 @@ void Window_FlushBatch(void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-class VClsE0 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
 struct VObjE0 {
     char pad[0xDC];
     VClsE0 *obj;
@@ -428,7 +376,6 @@ struct VObjE4 {
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma opt_loop_invariants off
 #pragma opt_propagation off

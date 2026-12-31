@@ -1,5 +1,7 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/memory.h"
 #include "game/life/life_baby.h"
 #include "game/life/life_contact_panel.h"
@@ -23,25 +25,9 @@ typedef struct UnkBits_1_3A0 {
     u32 unk4_29 : 3;
 } UnkBits_1_3A0;
 
-typedef struct UnkBits_1_47B72C {
-    u32 unk0_0 : 6;
-    u32 unk0_6 : 1;
-    u32 unk0_7 : 1;
-    u32 unk0_8 : 24;
-} UnkBits_1_47B72C;
-
 int LifeDayFlags_IsFormHeld(void *);
 void LifeDayFlags_SetFormHeld(void *, int);
 s32 *LifeAwardLineList_FindEntry(void *, u32);
-
-#pragma cplusplus on
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 

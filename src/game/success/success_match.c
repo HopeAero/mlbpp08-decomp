@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -53,25 +54,10 @@ extern void *lbl_1_data_53AD0[];
 extern void Player_Destroy(void *, int);
 extern void __destroy_arr(void *, void (*)(void *, int), u32, u32);
 extern int Input_IsAcceptPressed(int);
-typedef struct S1FC624 { u8 pad[0x8C]; s32 target; s32 cur; } S1FC624;
 extern void Fade_SetFrames(int);
 extern void *Player_Copy(void *, void *);
 
 extern void SuccessAbilityList_MoveCursor(void *, s32);
-#pragma cplusplus on
-struct V1FAE0C {
-    virtual void vf8(); virtual void vfC();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual int vf1C();
-    virtual void vf20(); virtual void vf24();
-    u8 pad4[0x238 - 4];
-    s8 f238;
-    u8 pad239;
-    u8 f23A;
-    u8 f23B;
-    u8 pad23C[8];
-    s32 f244;
-};
-#pragma cplusplus reset
 void* SuccessPitcherMenu_Create(void* arg0);
 extern void *lbl_1_data_53A78[];
 extern void* gSuccessAbilityList[];
@@ -126,17 +112,6 @@ struct Obj1F73C8 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
     virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0();
     virtual void vfD4(); virtual void vfD8(); virtual s32 vfDC();
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct Unk21E318 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(int);
 };
 #pragma cplusplus reset
 
@@ -1976,10 +1951,6 @@ s32 SuccessAbilityList_UpdateUse(void *);
 int SuccessAbilityList_WaitExit(void *);
 int SuccessAbilityList_Finish(void *);
 #pragma cplusplus on
-class V1FA7A0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int);
-};
 /* Runs the page of abilities through its steps. */
 extern "C" void SuccessAbilityList_Update(void *arg0) {
     switch (*(s8 *)((u8 *)arg0 + 0x35)) {

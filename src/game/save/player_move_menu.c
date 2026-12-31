@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/save/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -35,22 +36,11 @@
 #include "game/match/match_task.h"
 #include "game/save/data_menu.h"
 extern void *memset(void *, int, unsigned long);
-typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
 
-#pragma cplusplus on
-struct VSub2D0964 {
-    u8 pad0[0x14A2C];
-    virtual void vf08();
-    virtual s32 vf0C();
-};
-#pragma cplusplus reset
 typedef struct S2D9A58 {
     u8 pad0[0x1A3B0];
     void *unk1A3B0;
 } S2D9A58;
-#pragma cplusplus on
-struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
-#pragma cplusplus reset
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
 #pragma cplusplus on
 struct VObj2D5E28 {
@@ -69,7 +59,6 @@ typedef struct { s32 v[6]; } T2D5E28;
 extern void *PlayerMoveMenu_GetBlankPlayer(s32);
 extern void *Player_Copy(void *, void *);
 extern void Player_SetMainPosition(void *, s32);
-typedef struct { u8 pad0[0x10]; s8 guard; u8 pad1[3]; u8 reg[0xc]; u8 obj[0xe4]; } S2D2208;
 extern S2D2208 lbl_1_bss_F868;
 void PlayerMovePick_Clear(void *);
 struct S2D5AE4;
@@ -83,38 +72,10 @@ extern s32 PlayerMoveMenu_IsBlankPlayer(void *);
 extern void Player_WriteCodeWithStats(void *, void *);
 extern s32 Save_PackFields(void *, void *, void *);
 #pragma cplusplus on
-struct VCls2D4A68 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 struct VSub2D59C8 {
     virtual void vf08(); virtual void vf0C();
     virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *);
     virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
-};
-struct VObj2D59C8 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VCls2CC2C4 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C();
-    virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C();
-    virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C();
-    virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C();
-    virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -130,32 +91,6 @@ struct V2D5D5C {
 #pragma cplusplus on
 struct V2DA678 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VItem2D0A70 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(void *);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj2CDC34 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
 extern void *__construct_array(void *, void *, void *, s32, s32);
@@ -191,9 +126,6 @@ extern void Screen_Update(void *);
 extern u8 *gMatch;
 
 #pragma cplusplus on
-struct V2C54CC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct N2C54CC : V2C54CC { u8 pad[0xdc]; };
-struct S2C54CC { u8 pad[0x4860]; N2C54CC n[8]; };
 #define P2C54CC ((S2C54CC *)self)
 
 #pragma cplusplus reset

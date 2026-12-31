@@ -1,5 +1,7 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -16,12 +18,6 @@
 
 extern void *lbl_1_data_65398[18];
 #pragma cplusplus on
-struct Obj25E1B4 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-};
 extern "C" void *BatterStatsPanel_Create(void *);
 /* Allocates, attaches, and builds the bottom batter game-stats panel for the lineup overview screen. */
 extern "C" void *BatterStatsPanel_New(void *arg0) {
@@ -101,12 +97,6 @@ extern "C" void BatterStatsPanel_Release(char *arg0) {
     }
 }
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 extern "C" void *Label_Add(void *, void *, void *);
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -229,14 +219,6 @@ void *lbl_1_data_65398[18] = {
     (void *)BatterStatsPanel_Release, (void *)BatterStatsPanel_Fill, (void *)BatterStatsPanel_Build
 };
 
-struct X25E8D4 {
-    char pad0[0x38];
-    void (X25E8D4::*m38)(int);
-    s32 f44;
-    s32 f48;
-    s32 f4c;
-    void StepInitialize(int);
-};
 typedef void (X25E8D4::*F25E8D4)(int);
 
 #pragma dont_inline on

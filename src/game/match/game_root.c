@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -91,7 +92,6 @@ extern s32 lbl_1_bss_12064;
 extern s32 lbl_1_bss_12068;
 extern s32 lbl_1_bss_2311C;
 extern u8 *gGameRoot[4];
-typedef struct { s32 a, b; void *c; } PmfB81F4;
 static PmfB81F4 lbl_1_data_F628 = { 0, -1, (void *)GameRoot_RunStart };
 static PmfB81F4 lbl_1_data_F634 = { 0, -1, (void *)GameRoot_RunStart };
 static char lbl_1_data_F640[] = "StepInitialize";
@@ -104,10 +104,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {

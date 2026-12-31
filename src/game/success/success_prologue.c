@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -25,9 +26,7 @@
 
 extern int Input_IsCancelPressed(int);
 #pragma cplusplus on
-struct VObj213ECCa { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 struct VObj213ECCb { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); };
-struct VDel213ECC { virtual void v08(int); };
 #pragma cplusplus reset
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -43,7 +42,6 @@ extern void Fade_SetFrames(int);
 extern void *Pane_Create(void *);
 
 extern void *Picture_AddFromImage(void *, void *, s16 *);
-
 
 #include "item_data.h"
 static u32 s5A210[4] = {
@@ -79,17 +77,6 @@ extern void Color_Copy(f32 *, f32 *);
 extern u8 lbl_1_bss_BA58[];
 extern s32 Fade_StartTo(f32);
 extern f32 Fade_GetOpacity(void);
-
-#pragma cplusplus on
-struct Unk21E318 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(int);
-};
-#pragma cplusplus reset
 
 static u8 s_217968_0[0x1C];
 static u8 s_217968_1[0x1C];
@@ -175,17 +162,8 @@ extern s32 Fade_StartUncover(void);
 
 #pragma dont_inline on
 
-
 extern void *SuccessDataMenu_Get(void);
 extern s32 SuccessDataMenu_IsEntryDone(void);
-#pragma cplusplus on
-class V1FA7A0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int);
-};
-
-#pragma cplusplus reset
-
 
 #pragma dont_inline reset
 
@@ -249,11 +227,9 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 

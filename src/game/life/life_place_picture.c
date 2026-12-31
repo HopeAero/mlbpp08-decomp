@@ -1,5 +1,7 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -10,7 +12,6 @@
 #include "game/life/life_career.h"
 #include "game/roster/pitch_chart.h"
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
@@ -22,7 +23,6 @@ extern void* lbl_1_data_13C8F8[68];
 
 #pragma cplusplus on
 struct V498FA8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); };
-struct V499050 { virtual void vf08(s32 flag); };
 struct S499050 { u8 pad0[0xE0]; V499050 *obj; };
 #pragma cplusplus reset
 extern void *lbl_1_data_13CA60[];

@@ -1,5 +1,6 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
 #include "game/arrange/edit_team.h"
@@ -20,8 +21,6 @@ static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
     }
     return node + idx * 0x70;
 }
-struct Rank3D0B0 { s32 unk0; s32 id; u8 pad8[0x18]; f32 rate[20]; };
-struct RankNode3D0B0 { s32 unk0; RankNode3D0B0 *next; s32 unk8; Rank3D0B0 elems[64]; };
 static inline Rank3D0B0 *ChunkList_70_At(u8 *list, u32 i) {
     u32 chunk = i >> 6;
     u32 idx = i & 0x3F;
@@ -58,13 +57,6 @@ int TeamStrength_Destroy(int, int);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
-class VCls3D3DC {
-public:
-    virtual void vf08(s32); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-};
 struct L3C7DC { s32 vtable; s32 next; };
 struct H3C7DC {
     void *vtbl;
@@ -645,8 +637,6 @@ extern "C" u8 *Arrange_GetTeam(void *);
 extern void *lbl_1_data_39A8[];
 extern void *lbl_1_data_39C0[];
 }
-struct Pair3CA60 { s32 v[2]; };
-struct Fl3CA60 { f32 v[20]; };
 struct Item3CA60 {
     void *vt; void *id; s32 x8; Pair3CA60 p0, p1; s32 x1C; Fl3CA60 m;
     inline void Init() {
@@ -656,9 +646,7 @@ struct Item3CA60 {
     inline Item3CA60() { vt = ((u8 *)lbl_1_data_39A8); id = 0; Init(); }
     inline void operator=(const Item3CA60 &o) { id = o.id; x8 = o.x8; p0 = o.p0; p1 = o.p1; x1C = o.x1C; m = o.m; }
 };
-struct Node3CA60 { void *vt; Node3CA60 *prev; Node3CA60 *next; u8 items[0x1c00]; };
 class Del3CA60 { public: virtual ~Del3CA60(); };
-struct List3CA60 { u8 pad[8]; s32 total, count, idx; u8 head[4]; Node3CA60 *first; Node3CA60 *last; };
 static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
     ((Item3CA60 *)self->last->items)[self->idx] = e;
     self->total++;

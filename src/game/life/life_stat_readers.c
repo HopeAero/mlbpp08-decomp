@@ -1,5 +1,7 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "pair.h"
 #include "game/match/match_setup.h"
 #include "game/league/league_team_menus.h"
@@ -20,31 +22,6 @@
 #include "game/life/life_items_menu.h"
 #include "game/life/life_talk_screen.h"
 #include "game/season/season_setup_and_calendar.h"
-typedef struct Fn4A2A60Obj {
-    u8 pad0[0x4C];
-    u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
-    u32 pad50;
-    u32 a54_0 : 12; u32 a54_12 : 20;
-    u32 pad58;
-    u32 a5C_0 : 22; u32 a5C_22 : 4; u32 a5C_26 : 6;
-    u32 pad60[2];
-    u32 a68_0 : 20; u32 a68_20 : 3; u32 a68_23 : 4; u32 a68_27 : 5;
-    u32 a6C_0 : 8; u32 a6C_8 : 4; u32 a6C_12 : 4; u32 a6C_16 : 4; u32 a6C_20 : 4; u32 a6C_24 : 8;
-    u32 pad70[2];
-    u32 a78_0 : 6; u32 a78_6 : 8; u32 a78_14 : 16; u32 a78_30 : 2;
-    u32 pad7C;
-    u32 a80_0 : 20; u32 a80_20 : 11; u32 a80_31 : 1;
-    u32 a84_0 : 4; u32 a84_4 : 5; u32 a84_9 : 23;
-} Fn4A2A60Obj;
-typedef struct { u8 v[10]; } Stats4ADD94;
-typedef struct {
-    u32 : 27, a64_27 : 2, a64_29 : 2, : 1;
-    u32 a68_0 : 2, : 6, a68_8 : 2, a68_10 : 2, a68_12 : 2, : 4, a68_18 : 2, : 12;
-    u32 : 24, a6C_24 : 2, a6C_26 : 3, a6C_29 : 3;
-    u32 a70_0 : 1, a70_1 : 2, : 4, a70_7 : 1, : 9, a70_17 : 2, a70_19 : 2, a70_21 : 2, : 4, a70_27 : 2, a70_29 : 2, a70_31 : 1;
-    u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
-    u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
-} Flags4ADD94;
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -64,14 +41,11 @@ static inline void SetFlag74_7(Fn4A2A60Obj *p, u32 v) {
 static inline u8 GetStat4ADD94(Stats4ADD94 *s, s32 i) { return s->v[i]; }
 static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline s32 get49C420(s32 *p) { return p[3]; }
-typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
 extern u16 Life_GetPlayerId(void);
-typedef struct Pair13CE90 { s32 a, b; } Pair13CE90;
 static s32 lbl_1_data_13CE90[2] = {0x1055, 0};
 static s32 sIds13CE98[4] = {0x40000548, 0x40000500, 0x40000590, 0x400004B8};
 static s32 sIds13CEA8[4] = {0x400007D4, 0x400006D0, 0x400006D0, 0x400008D8};
@@ -92,11 +66,6 @@ static V3_49B5D4 sMethod49B5D4 = { 0, -1, (s32)LifePortrait_StepLoadFace };
 static V3_49B5D4 sMethod49B6D4 = { 0, -1, (s32)LifePortrait_StepPlaceFace };
 static V3_49B5D4 sMethod49B840 = { 0, -1, (s32)fn_1_49B840 };
 static V3_49B5D4 sMethod49B844 = { 0, -1, (s32)fn_1_49B844 };
-#pragma cplusplus on
-struct fn_1_49E8A0_child {
-    virtual void vf08(s32 arg);
-};
-#pragma cplusplus reset
 extern u32 *Life_GetFeatFlags(void);
 extern void PlayerNumberList_PopBack(void *arg0);
 extern void *PlayerNumberListIter_Copy(void *arg0, void *arg1);
@@ -125,20 +94,6 @@ extern void PlayerNumberList_GetEnd(void *arg0, void *arg1);
 void *Life_GetPlayerRecord(void);
 s32 Season_GetYearIndex(void);
 void Life_KeepYearRecord(s32, void *);
-typedef struct Flag487 {
-    u32 pad : 13;
-    u32 f : 1;
-    u32 rest : 18;
-} Flag487;
-
-typedef struct { u16 a, b; } U16Pair;
-
-typedef struct UnkBits_1_47B72C {
-    u32 unk0_0 : 6;
-    u32 unk0_6 : 1;
-    u32 unk0_7 : 1;
-    u32 unk0_8 : 24;
-} UnkBits_1_47B72C;
 
 typedef struct Unk4B99F4 {
     u32 unk0_0 : 10;
@@ -200,7 +155,6 @@ extern s32 Season_GetToday(void);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -267,7 +221,6 @@ extern s32 Life_IsPlayerInMinors(void);
 #pragma cplusplus on
 inline s32 Entry13CE90_x8(void **e) { return (s32)e[2]; }
 inline s32 Entry13CE90_xC(void **e) { return (s32)e[3]; }
-struct E13CE90 { s32 a, b, c, d; };
 inline s32 Entry13CE90_f(E13CE90 *e) { return e->d; }
 
 #pragma cplusplus on
@@ -369,7 +322,6 @@ u8 *Life_GetDayBatting(void);
 
 extern u32 *LifeStats_GetPastCareer(void);
 
-
 extern u32 Life_CalcYearTax(u32);
 #pragma dont_inline on
 
@@ -382,7 +334,6 @@ extern u32 Life_CalcYearTax(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern s32 Season_IsEventDay(void *, s32, u32);
 extern s32 Season_IsInPeriod(void *, s32, s32);

@@ -1,5 +1,6 @@
 /* Functions from 0x00427708 to 0x00427F04 of ovl_main. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -26,37 +27,6 @@ extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 void LifeContactMenu_Build(void *);
 extern void SeasonScreen_Build(void *);
-#pragma cplusplus on
-class Obj425D84 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-class Obj427380 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4(int);
-};
-class Obj425D24 {
-public:
-    virtual ~Obj425D24();
-};
-#pragma cplusplus reset
-
 
 extern void SeasonScreen_Init(void *);
 extern void SeasonScreen_Refresh(void *);
@@ -92,56 +62,6 @@ extern void SeasonScreen_UpdateHelpOverlay(void *);
 #pragma pop
 
 #pragma cplusplus on
-class O426898 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
-class V426898 { public:
-    virtual void u0();
-    virtual void u1();
-    virtual void u2();
-    virtual void u3();
-    virtual void u4();
-    virtual void u5();
-    virtual void u6();
-    virtual void u7();
-    virtual void u8();
-    virtual void u9();
-    virtual void u10();
-    virtual void u11();
-    virtual void u12();
-    virtual void u13();
-    virtual void u14();
-    virtual void u15();
-    virtual void u16();
-    virtual void u17();
-    virtual void u18();
-    virtual void u19();
-    virtual void u20();
-    virtual void u21();
-    virtual void u22();
-    virtual void u23();
-    virtual void u24();
-    virtual void u25();
-    virtual void u26();
-    virtual void u27();
-    virtual void u28();
-    virtual void u29();
-    virtual void u30();
-    virtual void u31();
-    virtual void u32();
-    virtual void u33();
-    virtual void u34();
-    virtual void u35();
-    virtual void u36();
-    virtual void u37();
-    virtual void u38();
-    virtual void u39();
-    virtual void u40();
-    virtual void u41();
-    virtual void u42();
-    virtual void u43();
-    virtual void u44();
-    virtual void u45();
-    virtual void msg(void *, s32);
-};
 static inline void msg426898(void *p, void *m, s32 a) { ((V426898 *)p)->msg(m, a); }
 static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 #define SND(x) Sound_PlayEffect(Engine_GetSound(), x)

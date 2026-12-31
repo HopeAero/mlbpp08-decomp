@@ -1,5 +1,7 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -21,20 +23,6 @@ void fn_1_235EE4(void *);
 }
 #endif
 
-#pragma cplusplus on
-class VObj231524 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 *vf14();
-};
-class VObj231058 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-class VObj22FCAC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern void Node3D_SetLocalMatrix(void *, void *);
 /* lbl_1_rodata_1B748: the slots, then the floats their screen uses (+0x70) */
 
@@ -42,7 +30,6 @@ extern void Node3D_SetLocalMatrix(void *, void *);
 extern "C" void Node3D_SetChanged(void *, s32);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -197,7 +184,6 @@ extern "C" void ModelNode_SetRenderState(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -233,7 +219,6 @@ extern "C" void ModelNode_SetRenderState(void *, void *);
 #pragma peephole off
 
 #pragma peephole reset
-
 
 #pragma dont_inline on
 
@@ -330,23 +315,8 @@ extern "C" const s32 lbl_1_data_60820[];
 #pragma cplusplus reset
 
 /* one row of a picture layout: a texture and where it goes, or a pair of animations for the rows after it */
-typedef struct {
-    u32 texture;
-    s32 x;
-    s32 y;
-    s32 flags;
-} LayoutRow23306C;
 
 /* the pictures of one entry: a resource file and the texture and palette of each kind */
-typedef struct {
-    s32 file;
-    s32 iconImage;
-    s32 iconPalette;
-    s32 smallImage;
-    s32 smallPalette;
-    s32 largeImage;
-    s32 largePalette;
-} Picture233868;
 
 #pragma cplusplus on
 
@@ -400,44 +370,8 @@ typedef struct {
 } Unk23483C;
 
 /* the ballpark part of the crowd sound state (gSoundMatchSetup) */
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-} Unk234340;
 
 /* the game situation part of the crowd sound state (gSoundSituation) */
-typedef struct {
-    s32 unk0;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u8 unk14;
-    u8 unk15;
-    u8 unk16;
-    u8 unk17;
-    u8 unk18;
-    u8 unk19;
-    u8 unk1A;
-    u8 unk1B;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 unk30;
-    u8 pad31[0x50 - 0x31];
-} Unk2340D4;
 extern Unk23483C *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
@@ -454,7 +388,6 @@ extern void StrikeZone_DrawFrame(void *, void *, s32);
 
 #pragma function_align reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

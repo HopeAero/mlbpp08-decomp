@@ -1,5 +1,6 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -14,9 +15,6 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
 
-#pragma cplusplus on
-struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
-#pragma cplusplus reset
 #pragma cplusplus on
 struct V4BE668 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void vf1c(void *); };
 #pragma cplusplus reset

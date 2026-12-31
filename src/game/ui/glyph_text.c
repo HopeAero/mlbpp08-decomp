@@ -1,6 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #pragma ipa file
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -14,10 +15,6 @@ extern "C" {
 extern void *lbl_1_data_1417A8[];
 extern void *lbl_1_data_1417B4[];
 #pragma cplusplus on
-class VObj4E4030 {
-public:
-    virtual void vf08(s32);
-};
 struct Holder4E4030 {
     void *vtbl;
     VObj4E4030 *obj;
@@ -31,19 +28,9 @@ struct Obj4E4030 {
     Holder4E4030 holder;
     Link4E4030 *link;
 };
-struct Obj4E3F3C {
-    void *vtbl0; void *vtbl4; s32 unk8; s32 unkC; s32 unk10;
-    void *vtbl14; VObj4E4030 *obj; void *link;
-    u8 pad[0x190];
-    void *vtbl1B0; s32 unk1B4;
-};
 #pragma cplusplus reset
 extern void *lbl_1_data_1417C0[];
 extern void *lbl_1_data_1417CC[];
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -75,9 +62,6 @@ typedef struct Unk4E5558 {
     u8 pad7C[0x17];
     Ent4E5558 ent[13];
 } Unk4E5558;
-#pragma cplusplus on
-class VCls501FE8 { public: virtual void vf08(s32); };
-#pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern s32 PictureGroup_Show(void *, s32, void *);
@@ -131,7 +115,6 @@ extern __declspec(section ".data") u32 gSeasonState;
 extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
-
 
 #pragma dont_inline on
 
@@ -225,9 +208,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -253,7 +233,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-typedef struct { s32 x, y, z; } V4E3E70;
 static inline void set4E3E70(V4E3E70 *v) { v->x = 0; v->y = 0; v->z = 0; }
 
 #pragma function_align 4
@@ -272,10 +251,6 @@ void Memory_ClearBytes(u8 *arg0, s32 arg1) {
 #pragma inline_depth(8)
 #pragma cplusplus on
 /* text kept in blocks of 200 glyphs: a list whose head is part of the object */
-class GlyphBlock { public: virtual ~GlyphBlock(); GlyphBlock *next; GlyphBlock *prev; u16 glyph[200]; };
-struct GlyphHead { void *vt; GlyphBlock *next; GlyphBlock *prev; };
-struct GlyphList { void *vt; u32 count; s32 blocks; s32 used; GlyphHead head; };
-struct GlyphText { void *vt; GlyphList list; u8 pad20[0x1B0 - 0x20]; void *vt1B0; u16 *flat; };
 static inline void initHead(GlyphHead *n) {
     n->vt = ((u32 *)lbl_1_data_1417CC);
     n->prev = (GlyphBlock *)n;

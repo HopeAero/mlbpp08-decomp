@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/life/life_stats_grid.h"
@@ -18,7 +19,6 @@
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
 extern unsigned int Node_IsVisible(void *);
 extern void TabbedRowList_DrawVisibleRows(void *);
@@ -52,24 +52,9 @@ struct Obj5C04B8 {
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
-class VCls5BAB {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual s32 vf1C(s32, s32);
-};
 inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
     return ((VCls5BAB *)o)->vf1C((s32)a, b);
 }
@@ -176,16 +161,6 @@ static s32 tE8_5BBC9C[4] = { 0x400419e0, 0x40041a20, 0x40041a60, 0x400419a0 };
 #pragma opt_propagation reset
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObj5BBC9C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(s32);
-};
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec5BBC9C;
 
 static inline void Show5BBC9C(u8 *self) {
@@ -305,8 +280,6 @@ static F5BEA40 d_5BEA40[2] = { (F5BEA40)TeamFigureRow_SumPitching, (F5BEA40)Team
 #pragma dont_inline on
 
 #pragma dont_inline reset
-typedef struct { u8 pad0[0x7D8]; u8 b7D8; u8 pad1[0x89C - 0x7D9]; } Team5BF31C;
-typedef struct { u8 pad0[0x6D8]; Team5BF31C teams[2]; } G5BF31C;
 extern G5BF31C *gMatch;
 static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
 

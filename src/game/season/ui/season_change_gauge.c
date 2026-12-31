@@ -1,5 +1,7 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -24,10 +26,6 @@ public:
 };
 extern "C" int Roster_FindPlayerSlotIndex(void *arg0);
 extern "C" void *Roster_GetPlayerSlot(void *arg0);
-class Vt593Dtor {
-public:
-    virtual void vf08(s32);
-};
 extern "C" void *PlayerTable_GetById(void *);
 #pragma cplusplus reset
 u8 PlayerTable_GetMainPosition(void *);
@@ -318,20 +316,7 @@ static inline f32 Wrap59257C(f64 x) {
     }
     return v;
 }
-typedef struct {
-    s32 state;
-    u8 unk4;
-    u8 done;
-    f32 from;
-    f32 to;
-    f32 value;
-    f32 speed;
-} Fade5920C8;
 
-typedef struct {
-    u8 pad0[0xFC];
-    Fade5920C8 fade[3];
-} Self5920C8;
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -407,23 +392,7 @@ extern void SeasonChangeGauge_AdvanceBars(void *);
 f32 SeasonChangeGauge_GetBarFraction(u8 *arg0, s32 arg1) {
     return *(f32 *)(arg0 + arg1 * 0x18 + 0x10C);
 }
-typedef struct {
-    s32 state;
-    u8 unk4;
-    u8 done;
-    f32 from;
-    f32 to;
-    f32 value;
-    f32 speed;
-} Fade59269C;
 
-typedef struct {
-    u8 pad0[0xFC];
-    Fade59269C fade[3];
-    f32 unk144;
-    u8 up;
-    u8 down;
-} Self59269C;
 
 #pragma dont_inline off
 #pragma inline_depth(8)
